@@ -289,7 +289,7 @@ try{
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:graphicsArgs});
   report.browser=browser.version();
   const {buildBR30NativeRoute}=await import('./verify-b-r30-native-route.ts');
-  const route=buildBR30NativeRoute(segment==='descent-camp');
+  const route=buildBR30NativeRoute(segment==='descent-camp',segment==='roundtrip'&&process.env.B33_COMPACT_ROUTE==='1');
   const {page,evidence,westWindow}=await openTown('b-r30-'+segment);
   const result={scope:'normal entry and in-game location chooser; actual W/S/Shift and mouse, not full spawn walk or underground entry',down:0,up:0,complete:false,legalWindow:null,route};
   report.bR30=result;
