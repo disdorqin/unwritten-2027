@@ -176,6 +176,22 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   crystal.position.set(reachable.east, reachable.top + 4.7, -reachable.north);
   crystal.scale.set(1.6, 4.7, 1.45);
   group.add(crystal);
+
+  // Six low stone roots visibly pin the crystal plinth into the island's top
+  // crust. They sit well inside the existing walkable top disk and deliberately
+  // do not alter support/collision: those contracts stay with supportAt/blocked.
+  const rootMaterial = new MeshLambertMaterial({ color: '#68786c', flatShading: true });
+  const rootGeometry = new BoxGeometry(4.5, .24, .48);
+  for (let index = 0; index < 6; index++) {
+    const angle = index * fullTurn / 6 + Math.PI / 12;
+    const root = new Mesh(rootGeometry, rootMaterial);
+    root.name = `isle-crystal-root-tendril-${index}`;
+    root.position.set(reachable.east + Math.cos(angle) * 3.55,
+      reachable.top + .08, -reachable.north + Math.sin(angle) * 3.55);
+    root.rotation.y = -angle;
+    root.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+    group.add(root);
+  }
   // Tree GLBs are attached through loadFloatingGardenTreeAssets after the world group is built.
 
   const stairStart = { east: 211, north: 344 };

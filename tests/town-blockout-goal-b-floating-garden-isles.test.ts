@@ -56,6 +56,14 @@ test('walkable floating isle owns a separate support surface and a real stair ro
 
   assert.equal((garden.group.getObjectByName('isle-walkable-stair-treads') as { isInstancedMesh?: boolean })?.isInstancedMesh, true);
   assert.equal(garden.group.getObjectByName('isle-root-crystal-cluster')?.type, 'Mesh');
+  const tendrils = Array.from({ length: 6 }, (_, index) => garden.group.getObjectByName(`isle-crystal-root-tendril-${index}`) as any);
+  assert.ok(tendrils.every(Boolean), 'six visible low roots should tie the crystal plinth into the island crust');
+  assert.equal(new Set(tendrils.map(root => root.geometry)).size, 1, 'repeated tendrils share one geometry');
+  assert.ok(tendrils.every(root => root.userData.visualOnly && root.userData.support === false && root.userData.collision === false));
+  assert.ok(tendrils.every(root => Math.hypot(root.position.x - 250, root.position.z + 280) < 6),
+    'root details remain on the inner island-top surface, away from the stair landing');
+  assert.deepEqual(garden.surfaceAt(250, 280, 72), { height: 72, kind: 'island-top' }, 'root dressing does not redefine island support');
+  assert.equal(garden.blocked(250, 280, 72), false, 'root dressing does not change the canonical top collision query');
   assert.equal(garden.group.children.filter(child => child.name.startsWith('isle-distant-rock-')).length, 2);
 
   garden.dispose();
