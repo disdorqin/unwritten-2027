@@ -51,9 +51,13 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
         upper: ring.decks.upper.height,
       },
     });
-    ring.group.add(expeditionPort.group);
-    ring.group.add(lifeBand.group);
-    ring.group.add(deckZones.group);
+    // These independent scene builders author their roots in world E/N space.
+    // Convert once to the ring-local frame before parenting; their support
+    // queries and immutable anchors deliberately remain in world coordinates.
+    for (const component of [expeditionPort, lifeBand, deckZones]) {
+      component.group.position.sub(ring.group.position);
+      ring.group.add(component.group);
+    }
     let disposed = false;
     function dispose() {
       if (disposed) return;

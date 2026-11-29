@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, Mesh, BoxGeometry, MeshStandardMaterial } from 'three';
+import { Group, Mesh, BoxGeometry, MeshStandardMaterial, Vector3 } from 'three';
 import { createGoalBWeiyangScene } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-scene.ts';
 
 test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed cabin ports', async () => {
@@ -31,6 +31,19 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
       { id: 'lower-east-maintenance', deck: 'lower' },
     ]);
     assert.ok(scene.group.getObjectByName('expedition-navigation-console-base'));
+    scene.group.updateMatrixWorld(true);
+    const position = (object: { getWorldPosition(v: Vector3): Vector3 }) => object.getWorldPosition(new Vector3()).toArray();
+    assert.deepEqual(position(scene.expeditionPort.group), [256, 0, -218]);
+    assert.deepEqual(position(scene.lifeBand.group), [296, 0, -256]);
+    assert.deepEqual(position(scene.deckZones.group), [256, 0, -256]);
+    for (const anchor of scene.deckZones.anchors) {
+      const room = scene.group.getObjectByName(`weiyang-zone-${anchor.id}`)!;
+      const [x, y, z] = position(room);
+      assert.ok(Math.hypot(x-anchor.east, y-anchor.height, z+anchor.north) < 1e-6, `${anchor.id} visual root matches physical anchor`);
+    }
+    const floor = scene.group.getObjectByName('life-band-main-corridor-floor')!;
+    const [fx, fy, fz] = position(floor);
+    assert.ok(Math.abs(fx-322)<1e-6 && Math.abs(fy+.08)<1e-6 && Math.abs(fz+256)<1e-6, 'actual life-band floor remains at the walkable corridor');
     assert.deepEqual(scene.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
     for (const deck of ['lower', 'middle', 'upper'] as const) {
       assert.equal(scene.ringFloorHeightAt(259, 256, deck), scene.decks[deck].height);
