@@ -34,6 +34,10 @@ test('separate return station has two reachable real feet, a solid roof and no u
    assert.ok(ceiling&&Math.abs(ceiling.point.y-p.height-3.5)<.001);
   }
   for(const p of bay.parts){
+   if(p.at[1]-r30ReturnBayFloor(p.at[2])>3){
+    const a=site.futureAperture;
+    assert.ok(p.at[0]+p.size[0]/2<=a.minX+1e-8||p.at[0]-p.size[0]/2>=a.maxX-1e-8||p.at[2]+p.size[2]/2<=a.minZ+1e-8||p.at[2]-p.size[2]/2>=a.maxZ-1e-8,'collar must stay outside future aperture');
+   }
    if(p.fixture===undefined)continue;
    const f=r30ReturnBayFixtures[p.fixture];
    assert.ok(Math.abs(p.at[0]-f.x)+p.size[0]/2<=f.width/2+1e-6);
