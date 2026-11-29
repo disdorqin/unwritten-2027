@@ -13,8 +13,8 @@ test('GB24 deterministic garden sky is visual-only, raycast-free and releases ow
   assert.equal(first.texture.wrapS, RepeatWrapping, 'equirectangular texture repeats cleanly at the longitude seam');
   assert.deepEqual(firstPixels, secondPixels, 'a fixed build produces identical sky pixels');
   for (let y = 0; y < first.texture.image.height; y += 1) {
-    const row = y * first.texture.image.width * 4;
-    const seam = row + (first.texture.image.width - 1) * 4;
+    const row: number = y * first.texture.image.width * 4;
+    const seam: number = row + (first.texture.image.width - 1) * 4;
     assert.deepEqual([...firstPixels.slice(row, row + 4)], [...firstPixels.slice(seam, seam + 4)]);
   }
   assert.equal(first.shell.frustumCulled, false);

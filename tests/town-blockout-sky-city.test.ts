@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ShaderMaterial } from 'three';
 import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
-  type Mesh, type MeshLambertMaterial } from 'three';
+  type Mesh, type MeshLambertMaterial, type MeshStandardMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
 import { mountSkyCityHost } from '../tools/voxel-tavern/town-blockout/sky-city-host';
 import { createSkyCitySite } from '../tools/voxel-tavern/town-blockout/sky-city-site';
@@ -83,10 +83,10 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const crystal = full.group.getObjectByName('sky-city-stardust-crystal')!;
   const rootPulse = full.group.getObjectByName('sky-city-root-pulse')!;
   const crystalMaterials: Array<{ emissiveIntensity: number }> = [];
-  crystal.traverse(object => { const mesh = object as Mesh; const material = mesh.material as { emissiveIntensity?: number };
+  crystal.traverse(object => { const mesh = object as Mesh; const material = mesh.material as unknown as { emissiveIntensity?: number };
     if (mesh.isMesh && typeof material.emissiveIntensity === 'number') crystalMaterials.push(material as { emissiveIntensity: number }); });
   const rootPulseMaterial = rootPulse.children.find(object => (object as Mesh).isMesh) as Mesh;
-  const rootPulseEmissive = rootPulseMaterial.material as { emissiveIntensity: number };
+  const rootPulseEmissive = rootPulseMaterial.material as unknown as { emissiveIntensity: number };
   const guardianFlower = full.group.getObjectByName('sky-city-guardian-flower-hand')!;
   const waterfall = full.group.getObjectByName('four-water-curtains') as Mesh;
   const waterfallMaterial = waterfall.material as ShaderMaterial;
