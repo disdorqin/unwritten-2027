@@ -76,6 +76,7 @@ function parseArgs(argv) {
     else if (arg === '--height') options.height = Math.max(240, Number(next()) | 0);
     else if (arg === '--swiftshader') options.swiftshader = true;
     else if (arg === '--cold') options.cold = true;
+    else if (arg === '--audit') options.audit = true;
     else if (arg === '--isolated') options.isolated = true;
     else if (arg === '--browser') options.browser = next();
     else if (arg === '--no-server') options.server = false;
@@ -132,6 +133,7 @@ import { GpuTimer as __epGpuTimer } from './engine-perf/adapters/gpu-timer.ts';
 import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe.ts';
 import { ShaderDigest as __epShaderDigest } from './engine-perf/adapters/shader-digest.ts';
 import { ShaderWarmup as __epShaderWarmup, warmBySweep as __epSweepWarm } from './engine-perf/adapters/shader-warmup.ts';
+import { auditScene as __epAuditScene } from './engine-perf/adapters/scene-audit.ts';
 const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
 const __epDigest = __epShaderDigest.install(WebGL2RenderingContext.prototype);
 const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
@@ -242,6 +244,10 @@ __ep.mark = (name) => {
 };
 __ep.clear = () => { __ep.frames.length = 0; __ep.marks.length = 0; __ep.steps.length = 0; };
 __ep.shaderDigest = () => (__epDigest ? __epDigest.read() : null);
+__ep.audit = (options = {}) => __epAuditScene(scene, {
+  skipInvisible: options.skipInvisible !== false,
+  topGroups: Number.isFinite(options.topGroups) ? options.topGroups : 24,
+});
 __ep.memory = () => ({
   geometries: renderer.info.memory.geometries,
   textures: renderer.info.memory.textures,
@@ -623,6 +629,42 @@ async function runConfig(browser, options, configName) {
   return result;
 }
 
+async function runAudit(browser, options) {
+  const context = await browser.newContext({
+    viewport: { width: options.width, height: options.height },
+    deviceScaleFactor: 1,
+  });
+  const { page, injected } = await preparePage(context);
+  const url = `${options.url}${options.url.includes('?') ? '&' : '?'}profile`;
+  const startedAt = Date.now();
+  await waitReady(page, options, url);
+  const keys = options.sites ?? SITES.map((site) => site.key);
+  const sites = [];
+  for (const key of keys) {
+    const site = SITES.find((candidate) => candidate.key === key);
+    if (!site) throw new Error(`unknown site ${key}; use --list-sites to print keys`);
+    const state = await goToSite(page, site);
+    await waitFrames(page, 12);
+    const sample = await page.evaluate(() => {
+      const ep = globalThis.__enginePerf;
+      return { audit: ep.audit(), render: ep.memory(), programs: ep.programs().length, frame: ep.frames.length };
+    });
+    const audit = sample.audit;
+    sites.push({
+      site: key,
+      label: site.label,
+      landed: state,
+      frame: sample.frame,
+      programs: sample.programs,
+      render: sample.render,
+      audit,
+    });
+    console.log(`[audit] ${site.key}: meshes ${audit.meshes} tris ${audit.triangles} draws ${sample.render.calls} hiddenMeshes ${audit.hidden.meshes} dyn ${audit.classification.dynamicMeshes} multi ${audit.classification.multiMaterialMeshes} zero ${audit.classification.zeroInstanceMeshes} static ${audit.classification.staticMeshes} batches ${audit.batching.batches.length} saved ${audit.batching.savedDraws} materials ${audit.materials.unique} warnings ${audit.warnings.length}`);
+  }
+  await context.close();
+  return { sites, injected: injected(), elapsedMs: Date.now() - startedAt, url };
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.listSites) {
@@ -646,6 +688,32 @@ async function main() {
   const browserVersion = browser.version();
   const runs = [];
   let browserClosed = false;
+  if (options.audit) {
+    try {
+      const audited = await runAudit(browser, options);
+      const evidence = {
+        schema: 'town-engine-perf/scene-audit@1',
+        generatedAt: new Date().toISOString(),
+        browser: 'chromium ' + browserVersion,
+        options: { sites: options.sites ?? SITES.map((site) => site.key), width: options.width, height: options.height },
+        notes: [
+          'Counts come from the real town scene via the same auditScene the compiler uses.',
+          'draws/triangles are renderer.info values for the last rendered frame at the site, not a budget claim.',
+          'hidden.* measures subtrees behind invisible ancestors; they are not drawn and are never batched.',
+          'classification separates dynamic ancestors, multi-material, morph, custom shader and zero-instance meshes.',
+          'savedDraws is the planner upside reported by the audit; it is not a measured frame-rate gain.',
+        ],
+        ...audited,
+      };
+      await mkdir(path.dirname(options.out), { recursive: true });
+      await writeFile(options.out, JSON.stringify(evidence, null, 2));
+      console.log(`[audit] evidence -> ${options.out}`);
+    } finally {
+      await browser.close();
+      if (server) server.kill();
+    }
+    return;
+  }
   try {
     for (let round = 0; round < options.rounds; round += 1) {
       const order = round % 2 === 0 ? options.configs : [...options.configs].reverse();

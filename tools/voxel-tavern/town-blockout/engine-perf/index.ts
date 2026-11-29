@@ -1,4 +1,5 @@
 export * from './residency';
+export * from './assets/asset-descriptor';
 export * from './core/contracts';
 export * from './core/registry';
 export * from './core/planner';
@@ -10,6 +11,7 @@ export * from './streaming/build-coordinator';
 export * from './rendering/visibility';
 export * from './rendering/batching';
 export * from './rendering/batch-planner';
+export * from './rendering/compile-plan';
 export * from './rendering/face-culling';
 export * from './rendering/occlusion';
 export * from './simulation/visual-scheduler';

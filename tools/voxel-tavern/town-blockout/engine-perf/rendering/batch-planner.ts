@@ -24,7 +24,7 @@ export type BatchEntry = Readonly<{
 }>;
 
 export type BatchSkipReason = 'ineligible' | 'single-member' | 'invalid';
-export type BatchSkip = Readonly<{id: string; reason: BatchSkipReason}>;
+export type BatchSkip = Readonly<{id: string; reason: BatchSkipReason; detail?: string}>;
 
 export type BatchPlan = Readonly<{
   batches: readonly BatchEntry[];
@@ -95,7 +95,7 @@ export function planBatches(candidates: readonly BatchCandidate[], options: Batc
     drawsBefore += 1;
     const key = batchKey(candidate);
     if (key === undefined) {
-      skipped.push({id: candidate.id, reason: 'ineligible'});
+      skipped.push({id: candidate.id, reason: 'ineligible', detail: candidate.ineligibleReason});
       continue;
     }
     const group = groups.get(key);

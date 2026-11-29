@@ -29,5 +29,41 @@ F0 契约冻结和CI（总控已初始化）；F1 生产浏览器真实测绘与
 GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；共享CI runner不能证明玩家电脑FPS。核心禁止外部/adapter依赖，adapter允许three及内部接口；跨宿主访问只能由总控桥传入。静态检查不是恶意代码沙箱。
 发布证据门：node --import tsx tools/check-engine-perf-release.mjs <evidence.json>。缺真实原始报告直接失败；JSON格式见下。发布门只检查声明和阈值，不能替代总控实机/视觉/碰撞及SHA审核。每个PC/真实手机、8个场景至少3个配对，>=120连续帧/arm，固定条件、交错顺序、完整长帧；不删除异常数据。60/30FPS目标约16.7/33.3ms，脚本按17/34ms容差检测，并列目标达成；转向未达到目标时至少P95下降30%才通过暂定候选门，不能标作绝对达标。实际全局发布门仍由总控决定，不自动部署。
 证据schema（字段说明，非实际数据）：scope=production-browser; baselineSha/candidateSha完整40位; checks={sameContent,sameQuality,coverage,collision,interaction,multiplayer,rollback}全为true且可核；runs=[{runId,deviceClass:'pc'|'mobile-real',case:'plaza-turn'|'crater-turn'|'front-turn'|'rear-turn'|'walk-stream'|'sled'|'cable'|'cold-entry',sameConditions,hardware,viewport,dpr,quality,rawEvidence,errorCount,baseline:FrameCounters[],candidate:FrameCounters[]}]; gpuMs不支持时null。原始证据留.evidence/或审核附件，不提交巨量缓存/私密数据。CI不自动运行伪造证据，不得为了通过阈值隐藏模型、改画质、缩短路线。
+## PF01 审计 v2（真实诊断）
+`adapters/scene-audit.ts` 现在与编译器共用判定谓词，并解决旧统计四类缺口：
+
+- 隐藏祖先：含不可见祖先的整棵子树单独记入 `hidden.{objects,meshes,triangles}`，不再把其中子件算成可见开销（旧做法会遇到 `visible=false` 只跳自身、祖先隐藏仍统计）。`skipInvisible:false` 才计入可见。
+- 多材质：三角形按 `geometry.groups` + `drawRange` 精确分配到各材质；单材质时忽略 groups（renderer 单材质整批绘制）。不再用平均值掩盖热材质。
+- 动态父级：`perfDynamic` 沿父链传递，分类为 `classification.dynamicMeshes`，并区分 `selfDynamicMeshes`。
+- 零实例：`InstancedMesh.count===0` 记 `zeroInstanceMeshes`、0 三角形、不进合批候选。
+- 另分类 skinned/transparent/interactive/multi-material/morph/custom-shader；每个不合格候选把首个原因经 `BatchSkip.detail` 带到规划报告，审计与编译器对 `custom-shader` 使用同一个谓词（`adapters/three-material-rules.ts`）。
+
+真实场景证据（PC 无头 Chrome，六站点，`.evidence/engine-perf/pf01-scene-audit.json`）：
+
+| 站点 | 可见网格 | 可见三角 | 实绘 draws | 隐藏子树网格/三角 | 静态 | Instanced | 透明 | 自定义着色器 | 零实例 | 材质 | 规划省 draws |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| plaza | 2126 | 2850426 | 542 | 2290 / 2811234 | 2023 | 511 | 24 | 81 | 1 | 703 | 1035 |
+| craterRim | 2115 | 2682640 | 87 | 2396 / 3701330 | 2025 | 500 | 24 | 68 | 1 | 699 | 1038 |
+| ridgePass | 2212 | 3021172 | 676 | 2647 / 3402556 | 2104 | 568 | 24 | 86 | 1 | 691 | 1056 |
+| northForest | 2219 | 3065102 | 521 | 2797 / 4103868 | 2105 | 574 | 24 | 92 | 1 | 687 | 1053 |
+| iceRink | 2256 | 2926508 | 553 | 3055 / 3863060 | 2150 | 588 | 27 | 81 | 0 | 712 | 1069 |
+| station | 2306 | 3229486 | 990 | 3135 / 3805322 | 2183 | 615 | 27 | 98 | 1 | 721 | 1071 |
+
+结论：隐藏子树约占全树一半（旧的可见统计会把它当开销，新的按未绘制单列）；可见内容里零多材质、零动态父级，但 68–98 个自定义着色器网格无法合批；站点 draws 87–990、实绘三角 1.16–2.58M，站台超原 300 draws 预算，是后续 PF04/PF05 的真实瓶颈。`dynamicMeshes===0` 说明现存门/动画不靠 `perfDynamic` 标记驱动，接线时必须补宿主标记或改用可变实例路径。
+
+采集命令（真 WebGL，勿与其它 GPU 任务并行）：
+`node --import tsx tools/verify-engine-perf-profile.mjs --audit --sites plaza,craterRim,ridgePass,northForest,iceRink,station --out .evidence/engine-perf/pf01-scene-audit.json`
+
+## PF02-A 静态世界编译器
+三层：`assets/asset-descriptor.ts`（纯核心资产契约）→`rendering/compile-plan.ts`（纯核心 CPU 规划）→`adapters/static-world-compiler.ts`（Three 真实实现）。
+
+- 资产契约：`AssetPartDescriptor` 含 owner/domainId/spaceId/floorId/assetId/partId/geometryRev/materialRev/transformRev/三维 bounds/kind/coverageRequired/prototypeId/stateGroup/variantId/pickId/supportId/shadow 标志。`assetResourceKey` 不含相机/昼夜/状态 epoch；`assetBaseResourceKey` 不含 variant，供多态共享底座；`AssetRegistry` 维护 dirty 序列，`VariantStateTracker` 拒绝旧 sequence。
+- 编译规划：同空间块+同材质签名+同属性布局+同 shadow/layers/renderOrder 才成组；同 geometryId 且放置数≥2 走 InstancedMesh，否则同组多件合并；单件/不安全原样 passthrough 并记豁免原因。预算 `minMergeMembers=2, maxTrianglesPerBatch=60000, maxMembersPerBatch=4096, maxInstancesPerBatch=8192`。
+- Three 编译器：`compileStaticWorld({root,...})` 遍历真实场景，烘焙 root-local 世界矩阵，按 cell/楼层/空间分 chunk；多材质按 groups 拆分；镜像固定件在合并路径翻转缠绕、实例路径豁免；每次编译输出 `StaticCompileReport`（candidates/sourceDraws/drawsAfter/savedDraws/三角/字节/豁免台账/chunks）与 `CompiledChunk`（含 `ChunkDescriptor` 可直接进 `PerfEngine`）。
+- 安全边界：绝不动 `root.visible`、不删除 authoring 对象、不改碰撞/pick；`apply()` 只把被完全代理的原 mesh `layers.mask` 置 0 并记录原值，`restore()` 还原；`dispose()` 只释放自建几何；`builder()` 返回的 payload `owned:false`，淘汰只从父级移除，共享几何不释放。
+- 当前限制：编译器一次性同步编译；Worker/分帧上传属于 PF03；尚未接入生产 viewer（F 只交独立开关补丁）。
+
+验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（另有全量 `tests/town-engine-perf-*.test.ts` 141 项）。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
