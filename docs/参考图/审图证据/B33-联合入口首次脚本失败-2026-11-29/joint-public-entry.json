@@ -1,0 +1,45 @@
+{
+  "scope": "actual frozen A production client + B server, normal UI entry; profile events are read-only instrumentation; no seeded repair or cable release, no clock jumps, no boarding claim",
+  "clients": [
+    {
+      "index": 1,
+      "profile": true,
+      "joins": [
+        {
+          "id": 1,
+          "epochMs": 1795917641722
+        }
+      ],
+      "lines": {
+        "1": {
+          "stage": "dormant",
+          "version": 0,
+          "wokeAt": null,
+          "openedAt": null,
+          "flags": {
+            "cableLine1Open": false,
+            "cableLine2Open": false
+          }
+        },
+        "2": {
+          "stage": "dormant",
+          "version": 0,
+          "wokeAt": null,
+          "openedAt": null,
+          "flags": {
+            "cableLine1Open": false,
+            "cableLine2Open": false
+          }
+        }
+      },
+      "poses": 3,
+      "sockets": [
+        "ws://127.0.0.1:58064/presence"
+      ],
+      "entry": "东 223.0 m · 北 180.0 m · 行走"
+    }
+  ],
+  "errors": [],
+  "complete": false,
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#town-panel-toggle')\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"小镇菜单\" type=\"button\" aria-label=\"小镇设置\" aria-expanded=\"false\" id=\"town-panel-toggle\" aria-haspopup=\"dialog\" class=\"town-hud-button\" data-chat-unread=\"false\" aria-controls=\"town-settings\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <canvas width=\"623\" height=\"350\" tabindex=\"0\" aria-label=\"雪镇建模预览\" data-engine=\"three.js r183\"></canvas> from <main id=\"scene\" aria-label=\"雪镇三维场景\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing click action\u001b[22m\n\u001b[2m      - <canvas width=\"623\" height=\"350\" tabindex=\"0\" aria-label=\"雪镇建模预览\" data-engine=\"three.js r183\"></canvas> from <main id=\"scene\" aria-label=\"雪镇三维场景\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing click action\u001b[22m\n\u001b[2m       - <canvas width=\"623\" height=\"350\" tabindex=\"0\" aria-label=\"雪镇建模预览\" data-engine=\"three.js r183\"></canvas> from <main id=\"scene\" aria-label=\"雪镇三维场景\">…</main> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\tools\\verify-b33-joint-public-entry.mjs:57:46"
+}
