@@ -230,6 +230,17 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - `createPrimedWarm({renderer, resolve, prime})`：把 `primeSeam` 适配成 `RetentionWarmupDriver` 的 `warm(ids)` 契约；无法解析的 seam id 视为接线错误，整批失败以便重试；
 - 6 个单测（`tests/town-engine-perf-warmup-prime.test.ts`）覆盖共享纹理去重、材质数组、maxTextures 截断、程序数增量、预算中途停止、缺失 info 的 renderer。`tests/town-engine-perf-warmup-prime-driver.test.ts` 另有 4 个组合用例：喂流→队列→驱动→预热整链、最近缝先预、未知 id 失败、取消回池后重试成功。
 
+### 进入前预热的真实结果（2026-11-29，单对抽样，不是 A/B/A）
+
+`tools/verify-engine-perf-profile.mjs --prime-before-jump` 在跳转之前，对目标落点半径 60m 内的网格做一次真实预热：逐网格 `renderer.compile`，再经 `collectSeamTextures` + `renderer.initTexture` 上传材质纹理。两支都只跑 `--sites craterRim --steps 16 --rounds 1 --configs default --cold --isolated`，差别只有预跳转预热开关。
+
+| 臂 | still p95 | firstTurn p95 | firstTurn max | 预热统计 |
+| --- | --- | --- | --- | --- |
+| 冷启动（无预热） | 17.5ms | 33.5ms | 1149.7ms | — |
+| 预跳转预热 | 17.3ms | 50.0ms | 1116.4ms | 258 网格、+13 程序、48 纹理、24ms |
+
+结论（负结果，不夸大）：预跳转预热只多编译 13 个程序、上传 48 张纹理；首转最大帧从 1149.7ms 到 1116.4ms 属噪声级，p95 反而更差。**这证明只靠 `renderer.compile` 提前编译程序与纹理不足以消除坑口首转长帧**：剩余成本在首次真实绘制的顶点/索引缓冲上传，以及 current 光照/雾组合下未被覆盖的程序变体；有效的做法是 PF03-A 的驻留上传预算，或更早地做一次真实绘制把上传摊到移动过程中。两臂是冷启动单对，不是 ABBA，不构成发布证据。
+
 ### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
 
 命令（三条臂各起一次浏览器，冷启动隔离）：

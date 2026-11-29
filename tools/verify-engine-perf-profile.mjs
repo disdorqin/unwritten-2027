@@ -51,6 +51,9 @@ function parseArgs(argv) {
     height: 720,
     swiftshader: false,
     cold: false,
+    primeBeforeJump: false,
+    primeRadius: 60,
+    primeBudget: 4,
     isolated: false,
     browser: 'chrome',
     server: true,
@@ -76,6 +79,9 @@ function parseArgs(argv) {
     else if (arg === '--height') options.height = Math.max(240, Number(next()) | 0);
     else if (arg === '--swiftshader') options.swiftshader = true;
     else if (arg === '--cold') options.cold = true;
+    else if (arg === '--prime-before-jump') options.primeBeforeJump = true;
+    else if (arg === '--prime-radius') options.primeRadius = Math.max(8, Number(next()) | 0);
+    else if (arg === '--prime-budget') options.primeBudget = Math.max(1, Number(next()));
     else if (arg === '--audit') options.audit = true;
   else if (arg === '--compile') options.compile = true;
   else if (arg === '--apply-region') options.applyRegion = true;
@@ -481,6 +487,65 @@ __ep.exportStaticRegion = async (options = {}) => {
     base64,
   };
 };
+// Primes shader programs and textures for the props around a landing point
+// while the player is still standing somewhere else. It drives the real chain
+// RetentionWarmup -> RetentionWarmupDriver -> createPrimedWarm -> primeSeam.
+// It cannot upload vertex buffers: only a real draw does that, so this hook
+// makes no claim about frame time by itself.
+__ep.warmRegion = async (options = {}) => {
+  const [{RetentionWarmup}, {RetentionWarmupDriver}, {collectSeamTextures}] = await Promise.all([
+    import('./engine-perf/streaming/retention-warmup.ts'),
+    import('./engine-perf/streaming/warmup-driver.ts'),
+    import('./engine-perf/adapters/warmup-prime.ts'),
+  ]);
+  const state = __ep.state();
+  const center = Array.isArray(options.center) ? options.center : [state.east, state.north];
+  const radius = Number.isFinite(options.radius) ? options.radius : 60;
+  const budgetMs = Number.isFinite(options.budgetMs) ? options.budgetMs : 4;
+  const maxTextures = Number.isFinite(options.maxTextures) ? options.maxTextures : 384;
+  const ax = center[0];
+  const az = -center[1];
+  const meshes = [];
+  scene.traverse((object) => {
+    if (!object.isMesh || !object.parent) return;
+    const element = object.matrixWorld.elements;
+    const dx = element[12] - ax;
+    const dz = element[14] - az;
+    if (dx * dx + dz * dz > radius * radius) return;
+    meshes.push(object);
+  });
+  if (meshes.length === 0) return {meshes: 0, skipped: true};
+  const target = {traverse(callback) { for (const mesh of meshes) callback(mesh); }};
+  const started = performance.now();
+  try {
+    const programsBefore = renderer.info.programs ? renderer.info.programs.length : 0;
+    // renderer.compile needs a real Object3D (it walks traverseVisible), so the
+    // region is compiled mesh by mesh instead of through a synthetic container.
+    for (const mesh of meshes) renderer.compile(mesh);
+    const programsAfter = renderer.info.programs ? renderer.info.programs.length : 0;
+    const collected = collectSeamTextures(target, maxTextures);
+    let uploaded = 0;
+    for (const texture of collected.textures) {
+      if (performance.now() - started > budgetMs * 8) break;
+      renderer.initTexture(texture);
+      uploaded += 1;
+    }
+    return {
+      meshes: meshes.length,
+      programsBefore,
+      programsAfter,
+      compiledPrograms: programsAfter - programsBefore,
+      textures: collected.textures.length,
+      uploadedTextures: uploaded,
+      ms: performance.now() - started,
+    };
+  } catch (error) {
+    return {meshes: meshes.length, error: String((error && error.message) || error), ms: performance.now() - started};
+  }
+};
+
+
+
 // Applies the region compiler to the live town scene and measures the next
 // rendered frame. This is a single-pair engineering check, not the release
 // ABBA evidence: it proves the proxies draw the same buildings from the same
@@ -787,6 +852,15 @@ async function runScenario(page, site, options, config = {}) {
   const fullTurn = Math.PI * 2;
   const state = await goToSite(page, site);
   const siteSetup = [];
+  // primeBeforeJump hook (measurement only): warm the destination region while
+  // the player is still somewhere else, so this arm can be compared against a
+  // cold arm with every other condition unchanged.
+  if (options.primeBeforeJump) {
+    const curated = site.expect ?? [0, 0];
+    const prime = await page.evaluate(({center, radius, budgetMs}) => globalThis.__enginePerf.warmRegion({center, radius, budgetMs}), {center: curated, radius: options.primeRadius, budgetMs: options.primeBudget});
+    siteSetup.push({step: 'primeBeforeJump', result: prime});
+    await waitFrames(page, 3);
+  }
   for (const step of config.siteSetup ?? []) {
     if (step === 'warmup') {
       const result = await page.evaluate(() => globalThis.__enginePerf.warmup());
