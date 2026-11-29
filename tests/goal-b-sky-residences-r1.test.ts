@@ -119,3 +119,25 @@ test('GB11 ordinary residences stay shut while the three designated service inte
       `${residence.name} keeps its masonry boundary solid`);
   }
 });
+
+test('GB11 clinic and seed-store interiors have supported two-way center aisles', () => {
+  const island = buildSkyCityIsland();
+  const district = buildSkyCityDistrict((x, z, radius) => island.supports(x, z, radius));
+  try {
+    for (const plot of skyCityDistrictPlots.filter(item => item.use === 'clinic' || item.use === 'seed')) {
+      const entry = plot.z + plot.d / 2 + 1;
+      const back = plot.z - plot.d / 2 + 1;
+      const outward = walkLine(district.blocked, { x: plot.x, z: entry }, { x: plot.x, z: back });
+      const returnPath = walkLine(district.blocked, { x: plot.x, z: back }, { x: plot.x, z: entry });
+      assert.ok(outward.length > 100 && returnPath.length > 100, `${plot.name} traversal covers the full room depth`);
+      for (const [index, point] of outward.entries()) {
+        if (index % 4 === 0 || index === outward.length - 1) {
+          assert.equal(island.supports(point.x, point.z, .28), true,
+            `${plot.name} has real island support at ${point.x.toFixed(2)},${point.z.toFixed(2)}`);
+        }
+      }
+    }
+  } finally {
+    island.group.clear();
+  }
+});
