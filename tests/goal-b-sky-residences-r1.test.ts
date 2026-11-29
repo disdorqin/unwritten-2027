@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildSkyCityDistrict, skyCityDistrictPlots } from '../tools/voxel-tavern/town-blockout/sky-city-district';
 import { buildSkyCityIsland } from '../tools/voxel-tavern/town-blockout/sky-city-island';
+import { buildGoalBSkyCityScene } from '../tools/voxel-tavern/town-blockout/goal-b-sky-city-scene';
+import { skyCityRingLap } from '../tools/voxel-tavern/town-blockout/goal-b-sky-ring-route';
 
 type Foot = { x: number; z: number };
 
@@ -50,6 +52,51 @@ test('GB11 ordinary residences complete the seven-unit cluster on actual island 
     }
   }
   island.group.clear();
+});
+
+test('GB07 every ordinary residence porch is reachable from the spring-road ring', () => {
+  const candidate = buildGoalBSkyCityScene();
+  candidate.update({ kind: 'city' }, 0);
+  try {
+    // Flood-fill the actual candidate foot/collision model at 0.5 m spacing;
+    // this checks a traversable ground path rather than proximity or a mesh.
+    const scale = .5;
+    const key = (east: number, south: number) => `${Math.round(east / scale)},${Math.round(south / scale)}`;
+    const queue: [number, number][] = [];
+    const visited = new Set<string>();
+    for (const [x, z] of skyCityRingLap()) {
+      const east = Math.round(x / scale) * scale;
+      const south = Math.round(z / scale) * scale;
+      const at = candidate.site.toWorld({ x: east, y: 0, z: south });
+      const id = key(east, south);
+      if (!visited.has(id) && candidate.host.step(at, at.east, at.north)) {
+        visited.add(id);
+        queue.push([east, south]);
+      }
+    }
+    const directions = [[scale, 0], [-scale, 0], [0, scale], [0, -scale]] as const;
+    for (let index = 0; index < queue.length; index++) {
+      const [east, south] = queue[index]!;
+      const from = candidate.site.toWorld({ x: east, y: 0, z: south });
+      for (const [de, ds] of directions) {
+        const nextEast = east + de;
+        const nextSouth = south + ds;
+        const id = key(nextEast, nextSouth);
+        if (visited.has(id) || Math.abs(nextEast) > 58 || Math.abs(nextSouth) > 58) continue;
+        const next = candidate.site.toWorld({ x: nextEast, y: 0, z: nextSouth });
+        if (!candidate.host.step(from, next.east, next.north)) continue;
+        visited.add(id);
+        queue.push([nextEast, nextSouth]);
+      }
+    }
+    for (const home of skyCityDistrictPlots.filter(plot => plot.use === 'home')) {
+      const porchEast = home.x;
+      const porchSouth = home.z + home.d / 2 + 1;
+      assert.ok(visited.has(key(porchEast, porchSouth)), `${home.name} porch joins the spring-road ring`);
+    }
+  } finally {
+    candidate.dispose();
+  }
 });
 
 test('GB11 ordinary residences stay shut while the three designated service interiors remain open', () => {
