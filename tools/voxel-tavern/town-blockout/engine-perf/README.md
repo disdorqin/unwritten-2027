@@ -77,5 +77,21 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 
 验证：`node --import tsx --test tests/town-engine-perf-variant.test.ts`（8 用例）；全量 149 用例见上。
 
+## PF03-A 驻留零重建与持久实例缓冲
+
+两个交付物：
+
+- 引擎层：`PerfEngine` 对已驻留、revision 未变的静态 chunk 只做显示/隐藏；`tests/town-engine-perf-resident-turns.test.ts` 用真实帧循环证明「原地 240 帧转身 + 带内抖动」期间 `buildsCompleted/uploadsCompleted/showCount/hideCount` 全部不变（builder 1 次、port upload 1 次），跨带行走只重建 1 次，返回时最多再 1 次。
+- 宿主路径：`adapters/aerial-instance-batches.ts` 是 `tools/voxel-tavern/town-blockout/town-view-batches.ts` 的持久化替换候选，公开形状同为 `{group, update, warm}`，另有 `stats()/resetStats()/dispose()/restore()`。宿主每次相机变化都会重写全部可见实例槽并把整段 `instanceMatrix` 标脏；本模块保留同样的可见性/面剔除/实例资格规则，但：
+  - 容量单调增长（`MIN_CAPACITY=64`，翻倍），缩小不释放，来回转身不再因容量边界重建 `InstancedMesh`；
+  - `instanceMatrix.version` 变化时按矩阵逐项比较，未变的实例对象复用身份，因此移动一个实例只脏一个槽；
+  - 只写变化槽，只上传 `[minChanged,maxChanged]` 这一段的字节范围（`addUpdateRange`），同视角重复帧直接跳过、零写入零上传；
+  - 源对象仅在本帧内抑制图层，`restore()/dispose()` 恢复。
+- 实测（`tests/town-engine-perf-aerial-batches.test.ts`，7 用例，同场景同 360° 路径）：8 方向两轮转身里宿主 batcher 的 `setMatrixAt` 写入次数是本模块的 2 倍以上（断言 `< host/2`），本模块首个方向后 `reallocations=0/builds=0`；单实例移动只写 2 个槽（该实例的 2 个可见面），`uploadedInstances=2`。这些是 CPU 侧槽位/上传范围计数，不是 GPU 毫秒数。
+- 接线方式（F 不直接改 viewer）：宿主把 `createTownViewBatches()` 换成 `createAerialInstanceBatches()`，把 `group` 挂到同一父级、在渲染前调用 `update(enabled, camera, roots)`、启动时调用 `warm(roots)`；不满足资格的对象（透明/多材质/自定义着色器/动态实例矩阵/镜像）照旧由原路径绘制。
+- 坑口长帧定位结论（承接 P32 证据，未声称已修）：P32 轨迹里坑口长帧主体是首显时的变体着色器编译（`getProgramInfoLog`）与新 buffer 上传（`bufferData`），不是视角切换的实例写入；因此本模块只消掉转身重写/重传，首显编译仍须由预编译/预热路径（PF03-B/PF04）覆盖。
+
+验证：`node --import tsx --test tests/town-engine-perf-aerial-batches.test.ts tests/town-engine-perf-resident-turns.test.ts`；全量 158 用例见上。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
