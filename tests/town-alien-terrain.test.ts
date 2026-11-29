@@ -60,6 +60,20 @@ test('GA21/22: domain sampler protects station foundations and eases route grade
   }
 });
 
+test('GA23/24: frozen quarry and impact crater POIs are carved into the support terrain', () => {
+  const quarry = createGoalADomainSampler(GOAL_A_DOMAINS[1]);
+  const quarryCenter = quarry.sample(224, 256).height;
+  const quarryRim = quarry.sample(224, 176).height;
+  assert.ok(quarryRim - quarryCenter >= 24, 'quarry has a walk-in stepped pit with real height difference');
+  const relay = createGoalADomainSampler(GOAL_A_DOMAINS[2]);
+  const craterFloor = relay.sample(230, 240).height;
+  const craterOuter = relay.sample(321, 240).height;
+  assert.ok(craterOuter - craterFloor >= 8, 'impact basin has a navigable outer rim and lower floor');
+  const relaySpec = PLANET_SPECS['silent-signal'];
+  const natural = createTerrainSampler({ ...relaySpec, impactCraterCount: 8 }).sample(230, 240).height;
+  assert.ok(Math.abs((natural - craterFloor) - 16) < 1e-8, 'the frozen impact crater depth is in support terrain');
+});
+
 test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', () => {
   const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
   const west = buildTerrainChunk(sampler, { x: 0, z: 0 });

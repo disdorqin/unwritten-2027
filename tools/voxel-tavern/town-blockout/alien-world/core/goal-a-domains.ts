@@ -95,6 +95,7 @@ export function createGoalADomainSampler(domain: GoalADomainManifest): TerrainSa
     bounds: domain.bounds,
     originEast: domain.sampleOrigin.east,
     originNorth: domain.sampleOrigin.north,
+    impactCraterCount: domain.id === 'alien-signal-relay' ? 8 : planetSpec.impactCraterCount,
   });
   const baseSampler = createTerrainSampler(spec);
   const foundationHeights = domain.pois.filter(({ kind }) => kind === 'building').map((building) => ({
@@ -112,6 +113,41 @@ export function createGoalADomainSampler(domain: GoalADomainManifest): TerrainSa
       height += (padHeight - height) * blend;
     }
     return height;
+  };
+  const quarry = domain.pois.find(({ id }) => id === 'open-pit-quarry');
+  const impact = domain.pois.find(({ id }) => id === 'impact-crater-ring');
+  const landformHeight = (east: number, north: number): number => {
+    let offset = 0;
+    if (quarry) {
+      const radius = Math.hypot(east - quarry.east, north - quarry.north) / (quarry.radius ?? 80);
+      // Four readable mining benches: broad flat work floor, three stepped cuts, raised rim.
+      if (radius < 1.08) {
+        const bands = [
+          { edge: 0.36, height: -30 },
+          { edge: 0.55, height: -22 },
+          { edge: 0.73, height: -14 },
+          { edge: 0.9, height: -6 },
+          { edge: 1.0, height: 4 },
+          { edge: 1.08, height: 0 },
+        ];
+        let priorEdge = 0, priorHeight = bands[0].height;
+        for (const band of bands) {
+          if (radius <= band.edge) {
+            const t = clamp01((radius - priorEdge) / Math.max(0.0001, band.edge - priorEdge));
+            offset = priorHeight + (band.height - priorHeight) * smoothstep(t);
+            break;
+          }
+          priorEdge = band.edge;
+          priorHeight = band.height;
+        }
+      }
+    }
+    if (impact) {
+      const r = Math.hypot(east - impact.east, north - impact.north) / (impact.radius ?? 75);
+      if (r <= 0.72) offset += -16 * (1 - smoothstep(clamp01(r / 0.72)));
+      else if (r < 1) offset += 5 * smoothstep(clamp01((r - 0.72) / 0.28));
+    }
+    return offset;
   };
   const routeHeights = domain.route.map((point) => baseSampler.sample(point.east, point.north).height);
   for (let i = 1; i < routeHeights.length; i++) {
@@ -140,6 +176,12 @@ export function createGoalADomainSampler(domain: GoalADomainManifest): TerrainSa
     sample(east: number, north: number): TerrainSample {
       const natural = baseSampler.sample(east, north);
       let height = foundation(east, north, natural);
+      height += landformHeight(east, north);
+      const edgeDistance = Math.min(east, north, domain.bounds.maxEast - east, domain.bounds.maxNorth - north);
+      if (edgeDistance < domain.boundaryMargin) {
+        const cliff = smoothstep(clamp01((domain.boundaryMargin - edgeDistance) / domain.boundaryMargin));
+        height -= cliff * 25;
+      }
       // POI/path protection produces a 3.5m clear road bed with eased, finite shoulders.
       const distance = Math.min(...domain.route.slice(0, -1).map((a, i) => {
         const b = domain.route[i + 1];

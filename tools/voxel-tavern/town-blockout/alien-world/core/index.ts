@@ -29,11 +29,13 @@ export interface TerrainChunkKey {
   readonly z: number;
 }
 
+export type TerrainLod = 2 | 8 | 32;
+
 export interface TerrainChunk {
   readonly ownerId: string;
   readonly revision: string;
   readonly key: TerrainChunkKey;
-  readonly lod: 2 | 8 | 32;
+  readonly lod: TerrainLod;
   readonly spacing: number;
   readonly resolution: number;
   readonly bounds: TerrainBounds;
@@ -56,7 +58,7 @@ export interface TerrainSampleRegion {
   readonly ownerId: string;
   readonly revision: string;
   readonly bounds: TerrainBounds;
-  readonly lod: 2 | 8 | 32;
+  readonly lod: TerrainLod;
   readonly chunks: readonly TerrainChunk[];
   isDisposed(): boolean;
   dispose(): void;
@@ -191,7 +193,7 @@ export function createTerrainSampler(spec: PlanetSpec): TerrainSampler {
 /** Build a 64m chunk at the canonical 2m near LOD. This is the geometry authority for the
  * 256m hand-off sample and is intentionally plain data so client and server use identical input. */
 export function buildTerrainChunk(
-  sampler: TerrainSampler, key: TerrainChunkKey, lod: 2 | 8 | 32 = 2, signal?: AbortSignal,
+  sampler: TerrainSampler, key: TerrainChunkKey, lod: TerrainLod = 2, signal?: AbortSignal,
 ): TerrainChunk {
   if (!Number.isInteger(key.x) || !Number.isInteger(key.z)) throw new RangeError('chunk key must be integral');
   if (lod !== 2 && lod !== 8 && lod !== 32) throw new RangeError('unsupported terrain LOD');
@@ -269,7 +271,7 @@ export function supportOnChunk(chunk: TerrainChunk, east: number, north: number)
 
 /** Build the required 256x256m first hand-off from sixteen stable 64m chunks. */
 export function build256mTerrainSample(
-  sampler: TerrainSampler, lod: 2 | 8 | 32 = 2, signal?: AbortSignal,
+  sampler: TerrainSampler, lod: TerrainLod = 2, signal?: AbortSignal,
 ): TerrainSampleRegion {
   const chunks: TerrainChunk[] = [];
   try {
