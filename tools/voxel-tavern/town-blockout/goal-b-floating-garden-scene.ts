@@ -61,6 +61,17 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
       islands,
       pois,
       trees,
+      supportHeightAt(east: number, north: number) {
+        const islandSupport = islands.supportAt(east, north);
+        if (islandSupport) return islandSupport.height;
+        const height = options.supportAt(east, north);
+        return height !== undefined && Number.isFinite(height) ? height : undefined;
+      },
+      /** Terrain-only floor for gliding; elevated island/stair support is still used for takeoff and checks. */
+      landingHeightAt(east: number, north: number) {
+        const height = options.supportAt(east, north);
+        return height !== undefined && Number.isFinite(height) ? height : undefined;
+      },
       surfaceAt(east: number, north: number, feet: number) {
         const floating = islands.surfaceAt(east, north, feet);
         if (floating) return floating;

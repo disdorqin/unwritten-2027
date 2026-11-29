@@ -235,11 +235,7 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
 
   const farIsles = islands.slice(1);
   let disposed = false;
-  function surfaceAt(east: number, north: number, feet: number): GardenSupport | undefined {
-    if (![east, north, feet].every(Number.isFinite)) return undefined;
-    if (inTopDisk(reachable, east, north, .32) && feet >= reachable.top - .05 && Math.abs(feet - reachable.top) <= .55) {
-      return { height: reachable.top, kind: 'island-top' };
-    }
+  function stairSupportAt(east: number, north: number): GardenSupport | undefined {
     const dx = stairEnd.east - stairStart.east;
     const dn = stairEnd.north - stairStart.north;
     const lengthSquared = dx * dx + dn * dn;
@@ -251,11 +247,24 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
     const terrain = options.terrainSupport(nearestEast, nearestNorth);
     if (terrain === undefined || !Number.isFinite(terrain)) return undefined;
     const height = supportedStartHeight + rise * (index + 1);
-    if (Math.abs(feet - height) <= .18) return { height, kind: 'stair' };
-    if (inTopDisk(reachable, east, north, .32) && Math.abs(feet - reachable.top) <= .55) {
-      return { height: reachable.top, kind: 'island-top' };
+    return { height, kind: 'stair' };
+  }
+
+  function supportAt(east: number, north: number): GardenSupport | undefined {
+    if (![east, north].every(Number.isFinite)) return undefined;
+    if (inTopDisk(reachable, east, north, .32)) return { height: reachable.top, kind: 'island-top' };
+    return stairSupportAt(east, north);
+  }
+
+  function surfaceAt(east: number, north: number, feet: number): GardenSupport | undefined {
+    if (!Number.isFinite(feet)) return undefined;
+    let support = supportAt(east, north);
+    if (support?.kind === 'island-top') {
+      if (feet >= reachable.top - .05 && Math.abs(feet - reachable.top) <= .55) return support;
+      support = stairSupportAt(east, north);
     }
-    return undefined;
+    if (!support || Math.abs(feet - support.height) > (support.kind === 'stair' ? .18 : .55)) return undefined;
+    return support;
   }
 
   function blocked(east: number, north: number, feet: number, bodyHeight = 1.8, radius = .28) {
@@ -274,6 +283,7 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   return {
     group,
     stair: { start: stairStart, end: stairEnd, treadCount, rise, treadDepth: stepRun + .05 },
+    supportAt,
     surfaceAt,
     blocked,
     dispose() {
