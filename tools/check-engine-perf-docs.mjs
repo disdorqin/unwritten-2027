@@ -130,6 +130,57 @@ for (const anchor of ANCHORS) {
   else if (!line.includes(anchor.contains)) problems.push(`anchor drifted: ${anchor.path}:${anchor.line} no longer contains "${anchor.contains}"`);
 }
 
+// The handoff §1 table cites files relative to the engine directory; resolve
+// those bare prefixes so a missing module is caught like a missing document.
+const ENGINE_SUBDIR = /^(adapters|assets|rendering|streaming|core|cache|physics|simulation|metrics)\//;
+
+const resolvePackageToken = (token) => {
+  if (token.includes('*')) return undefined;
+  const first = (token.startsWith('node ') ? token.slice(5) : token).split(' ')[0];
+  if (first.startsWith('engine-perf/')) return {kind: 'code', path: `tools/voxel-tavern/town-blockout/${first}`};
+  if (ENGINE_SUBDIR.test(first)) return {kind: 'code', path: `${ENGINE}/${first}`};
+  if (first.startsWith('tests/') || first.startsWith('tools/')) return {kind: 'code', path: first};
+  if (first.startsWith('.evidence/')) return {kind: 'evidence', path: first};
+  if (/^[A-Za-z0-9._-]+\.(json|png)$/.test(first)) return {kind: 'evidence', path: `.evidence/engine-perf/${first}`};
+  return undefined;
+};
+
+const isTracked = (path) => {
+  try {
+    execSync(`git ls-files --error-unmatch "${path}"`, {stdio: 'ignore'});
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// 5. The handoff §1 package table must point at real files/tests/evidence and
+//    every package row must carry at least one machine-checkable reference.
+let packageRows = 0;
+let packageTargets = 0;
+if (existsSync(HANDOFF)) {
+  const handoffLines = readFileSync(HANDOFF, 'utf8').split('\n');
+  const start = handoffLines.findIndex((line) => line.startsWith('## 1.'));
+  const end = handoffLines.findIndex((line, index) => index > start && line.startsWith('## 2.'));
+  for (const line of handoffLines.slice(start < 0 ? 0 : start, end < 0 ? handoffLines.length : end)) {
+    if (!line.startsWith('| PF')) continue;
+    packageRows += 1;
+    let rowTargets = 0;
+    for (const match of line.matchAll(/`([^`]+)`/g)) {
+      const resolvedTarget = resolvePackageToken(match[1]);
+      if (!resolvedTarget) continue;
+      rowTargets += 1;
+      packageTargets += 1;
+      const present =
+        resolvedTarget.kind === 'evidence'
+          ? existsSync(resolvedTarget.path)
+          : existsSync(resolvedTarget.path) && isTracked(resolvedTarget.path);
+      if (!present) problems.push(`handoff §1 ${resolvedTarget.kind} missing: ${resolvedTarget.path} (from "${match[1]}")`);
+    }
+    if (rowTargets === 0) problems.push(`handoff §1 row has no machine-checkable path: ${line.slice(0, 48)}…`);
+  }
+}
+
 let resolved = 0;
 for (const sha of [...commits].sort()) {
   try {
@@ -154,6 +205,8 @@ const result = {
   resolvedCommits: resolved,
   browserStages: browserStages.length,
   baselineStages: baselineStages.length,
+  packageRows,
+  packageTargets,
   problems,
 };
 console.log(JSON.stringify(result, null, 2));

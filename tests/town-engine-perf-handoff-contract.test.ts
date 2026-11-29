@@ -154,6 +154,21 @@ test('the lightmap sidecar keeps the axis and validates axis drift', () => {
   assert.ok(problems.some((problem) => problem.includes('axis')), `expected an axis problem, got ${problems.join('; ')}`);
 });
 
+test('loadStaticPack rejects tampered and truncated pack bytes', () => {
+  const bytes = readPack('station-40m');
+
+  const badMagic = bytes.slice();
+  badMagic[0] = 0x00;
+  assert.throws(() => loadStaticPack(badMagic), /magic is not TWPK/);
+
+  assert.throws(() => loadStaticPack(bytes.slice(0, 40)), /overruns buffer/);
+
+  const badVersion = bytes.slice();
+  badVersion[4] = 0xff;
+  badVersion[5] = 0xff;
+  assert.throws(() => loadStaticPack(badVersion), /unsupported version/);
+});
+
 test('the shipped impostor manifest still declares what the field and planner read', () => {
   const path = 'assets-source/impostor/front-ridge/manifest.json';
   const manifest = JSON.parse(readFileSync(path, 'utf8')) as {
