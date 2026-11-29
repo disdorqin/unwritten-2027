@@ -68,6 +68,15 @@ test('hub entry prepares the room then commits only the canonical supported entr
   assert.equal(t.committed.length, 1);
 });
 
+test('the same hub adapter accepts exactly the six registered red, garden and signal rooms', async () => {
+  for (const manifest of goalBExpeditionManifests) {
+    const t = rig();
+    assert.equal((await t.adapter.request('pilot', manifest.domainId)).kind, 'entered', manifest.domainId);
+    assert.equal(t.read().domainId, manifest.domainId);
+    assert.equal(t.committed.length, 1);
+  }
+});
+
 test('return requires the registered local return anchor and returns to the registered hub landing', async () => {
   const t = rig();
   t.move({ ...hubGate });
