@@ -248,5 +248,5 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-29 CA03 静默中继站维护地坪样件
 - 在现有24×24m中继站的校准层增加入口导向嵌条、中心天线对准环与三组注册记号；完全复用原站结构/门洞/锚点、支撑与阻挡。新增仅为贴地静态视觉，不加碰撞、光源、交互、任务或材料权威。整组归A/`alien-signal-relay`/`relay-station/service-floor`，21件共享BoxGeometry及两种原生像素色系材质，资源由现有站点asset.dispose统一拥有和释放；不加外部包，不改共享性能引擎。
 - 实挂点：`geometry/goal-a-region.ts` 的现有 `createSilentRelayStation()` 资产组；模块 `geometry/silent-relay-service-dressing.ts`。测试确认标记仍在底座尺寸范围内、视觉件贴合既有平台高度、station.collision逐项不变、组件本身不新增碰撞/互动且随原站资源生命周期释放；完整512m host scene dispose仍清空。验证：`node --import tsx --test tests/town-alien-silent-relay-service-dressing.test.ts tests/town-alien-region-scene.test.ts` 4/4，`npx tsc --noEmit`、`git diff --check`通过；此前中继真实键鼠E任务及回门候选路线7.0m浏览器回归也实际通过。
-- 此为CA03一个视觉小样，不等于OS16/OS17导入、整站CA03完成或R4/R5图对审；未实测目标真机画面/FPS，仍需同位姿参考图精修。独立包SHA待提交回填。
+- `e53516ee891115e38b5a6d8d8b7f8baf89d878c4` 已推送lane-c。此为CA03一个视觉小样，不等于OS16/OS17导入、整站CA03完成或R4/R5图对审；未实测目标真机画面/FPS，仍需同位姿参考图精修。
 
