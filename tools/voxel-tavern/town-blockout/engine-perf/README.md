@@ -227,7 +227,8 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - `collectSeamTextures(object)`：遍历材质槽（map/normalMap/roughnessMap/…/transmissionMap），按纹理对象去重——共享材质与共享图集只上传一次；
 - `primeSeam(renderer, {id, object, camera}, {budgetMs, now, maxTextures})`：`renderer.compile(object, camera)` 编译程序，再对每张未上传纹理调 `renderer.initTexture`；预算在 seam 内逐张检查，超限立即停、剩余项留在队列；输出 `compiledPrograms / textures / uploadedTextures / skippedTextures / milliseconds / budgetExceeded`；
 - 语义边界：**顶点/索引缓冲仍会在第一次真实绘制时上传**（three 没有公开的“只上传顶点缓冲”API）。这个模块只消除着色器编译与纹理上传，不能声称消除全部首显长帧；
-- 6 个单测（`tests/town-engine-perf-warmup-prime.test.ts`）覆盖共享纹理去重、材质数组、maxTextures 截断、程序数增量、预算中途停止、缺失 info 的 renderer。
+- `createPrimedWarm({renderer, resolve, prime})`：把 `primeSeam` 适配成 `RetentionWarmupDriver` 的 `warm(ids)` 契约；无法解析的 seam id 视为接线错误，整批失败以便重试；
+- 6 个单测（`tests/town-engine-perf-warmup-prime.test.ts`）覆盖共享纹理去重、材质数组、maxTextures 截断、程序数增量、预算中途停止、缺失 info 的 renderer。`tests/town-engine-perf-warmup-prime-driver.test.ts` 另有 4 个组合用例：喂流→队列→驱动→预热整链、最近缝先预、未知 id 失败、取消回池后重试成功。
 
 ### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
 

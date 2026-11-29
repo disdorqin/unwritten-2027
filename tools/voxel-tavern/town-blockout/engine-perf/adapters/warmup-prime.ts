@@ -161,3 +161,33 @@ export function primeSeams(
 ): PrimeStats[] {
   return seams.map((seam) => primeSeam(renderer, seam, options));
 }
+
+export type PrimedWarmOptions = {
+  renderer: WarmRendererLike;
+  /** Host map from a warm-up seam id to the object that seam represents. */
+  resolve: (id: string) => WarmSeam | undefined;
+  prime?: PrimeOptions;
+  onStats?: (stats: PrimeStats) => void;
+};
+
+/**
+ * Adapt `primeSeam` to `RetentionWarmupDriver`'s `warm(ids)` contract. The
+ * driver expects a boolean: `false` marks the whole batch failed so the queue
+ * can retry later. An unresolved id is a wiring error, not a transient miss —
+ * the feed only emits ids for loaded cells — so it fails the batch.
+ */
+export function createPrimedWarm(options: PrimedWarmOptions): (ids: readonly string[]) => boolean {
+  return (ids) => {
+    let ok = true;
+    for (const id of ids) {
+      const seam = options.resolve(id);
+      if (!seam) {
+        ok = false;
+        continue;
+      }
+      const stats = primeSeam(options.renderer, seam, options.prime);
+      options.onStats?.(stats);
+    }
+    return ok;
+  };
+}
