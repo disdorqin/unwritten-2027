@@ -293,6 +293,7 @@ document.addEventListener('mousemove', (event) => {
   if (!walking || document.pointerLockElement !== canvas) return;
   yaw -= event.movementX * 0.0022;
   pitch = Math.max(-1.25, Math.min(1.25, pitch - event.movementY * 0.0019));
+  syncEye();
 });
 canvas.addEventListener('click', () => { if (walking && !document.pointerLockElement) canvas.requestPointerLock?.(); });
 

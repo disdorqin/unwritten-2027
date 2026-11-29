@@ -203,3 +203,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-29 R6现场任务视线校验
 - 四处域内任务回归现在除路线接合、0.25m支撑/碰撞步进与交互距离外，还沿真实POI局部focus执行第一人称眼点射线，复现候选宿主的遮挡容差规则；检查首个命中不是提前超过3.5m的远端遮挡物。
 - 目标field-interaction测试4/4通过；当前尚未验证浏览器实按E完成，更未证明服务端权威/正式进度接入。属于局部候选验证增量，不代替R6实玩与R7阶段门。
+
+## 2026-11-29 R6第一人称勘测交互实走
+- 浏览器实走发现本地预览鼠标转向只更新yaw/pitch变量，站立转身时未同步camera.rotation，导致现场设备虽在视野/距离附近却无法稳定对准。`preview.ts`的pointer-lock mousemove现在立即调用`syncEye()`，站立转身和移动中的朝向保持一致。
+- 新增`tests/browser/goal-a-alien-field-interaction.spec.ts`：通过真实pointer-lock鼠标/W键，从E64/N64入口走到降落站南门、室内测绘台，站定转身后按E。Edge浏览器实测走过三段、支撑Δ0.00m、提示可见、最终显示“勘测完成：地形点与回门基准已登记”，页面错误0。仅实际验证赤砾降落站一条候选流程，其他三域、生产权威、多人持久化与正式转场仍未验。
+- Playwright实际输入用例1/1通过；Goal-A地形/模型/交互/地下宿主聚焦42/42、`npx tsc --noEmit`和`git diff --check`通过；`node tools/run.mjs build`通过。构建仍显示既有大chunk与libopus-wasm externalize警告，非本次修改引入。
