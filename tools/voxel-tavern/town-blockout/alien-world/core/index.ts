@@ -77,6 +77,8 @@ export interface PlanetSpec {
   readonly terraceMix?: number;
   readonly riverValleyDepth?: number;
   readonly impactCraterCount?: number;
+  readonly originEast?: number;
+  readonly originNorth?: number;
 }
 
 export const TERRAIN_REVISION = 'ga21-terrain-v1';
@@ -122,8 +124,8 @@ function craterField(spec: PlanetSpec, east: number, north: number): number {
   const count = spec.impactCraterCount ?? 0;
   for (let i = 0; i < count; i++) {
     const seed = (spec.seed + Math.imul(i + 1, 0x9e3779b9)) >>> 0;
-    const cx = 32 + ((hashCell(seed, i, 17) + 1) * 0.5) * 448;
-    const cz = 32 + ((hashCell(seed, 31, i) + 1) * 0.5) * 448;
+    const cx = (spec.originEast ?? 0) + 32 + ((hashCell(seed, i, 17) + 1) * 0.5) * 448;
+    const cz = (spec.originNorth ?? 0) + 32 + ((hashCell(seed, 31, i) + 1) * 0.5) * 448;
     const radius = 30 + ((hashCell(seed, 7, i + 11) + 1) * 0.5) * 70;
     const depth = 8 + ((hashCell(seed, 13, i + 5) + 1) * 0.5) * 12;
     const rim = 3 + ((hashCell(seed, 19, i + 23) + 1) * 0.5) * 5;
@@ -156,14 +158,18 @@ export function createTerrainSampler(spec: PlanetSpec): TerrainSampler {
         throw new RangeError(`sample outside ${spec.id} bounds`);
       let sum = 0, weight = 0, scale = spec.macroScale, amplitude = spec.amplitude;
       for (let octave = 0; octave < spec.octaves; octave++) {
-        sum += valueNoise2D((spec.seed + octave) >>> 0, east / scale, north / scale) * amplitude;
+        const globalEast = east + (spec.originEast ?? 0);
+        const globalNorth = north + (spec.originNorth ?? 0);
+        sum += valueNoise2D((spec.seed + octave) >>> 0, globalEast / scale, globalNorth / scale) * amplitude;
         weight += amplitude;
         scale /= 2;
         amplitude /= 2;
       }
       let height = spec.baseline + sum / weight * spec.amplitude;
       if (spec.ridgeScale && spec.ridgeAmplitude) {
-        const ridgeNoise = valueNoise2D(spec.seed ^ 0xa511e9b3, east / spec.ridgeScale, north / spec.ridgeScale);
+        const ridgeNoise = valueNoise2D(spec.seed ^ 0xa511e9b3,
+          (east + (spec.originEast ?? 0)) / spec.ridgeScale,
+          (north + (spec.originNorth ?? 0)) / spec.ridgeScale);
         height += (1 - Math.abs(ridgeNoise)) * spec.ridgeAmplitude;
       }
       if (spec.terraceStep && spec.terraceMix) {
@@ -171,11 +177,12 @@ export function createTerrainSampler(spec: PlanetSpec): TerrainSampler {
         height += (stepped - height) * spec.terraceMix;
       }
       if (spec.riverValleyDepth) {
-        const channel = 128 + valueNoise2D(spec.seed ^ 0x63d83595, east / 120, 0.5) * 60;
-        const shore = 1 - smoothstep(clamp01(Math.abs(north - channel) / 24));
+        const globalEast = east + (spec.originEast ?? 0), globalNorth = north + (spec.originNorth ?? 0);
+        const channel = (spec.originNorth ?? 0) + 128 + valueNoise2D(spec.seed ^ 0x63d83595, globalEast / 120, 0.5) * 60;
+        const shore = 1 - smoothstep(clamp01(Math.abs(globalNorth - channel) / 24));
         height -= shore * spec.riverValleyDepth;
       }
-      height += craterField(spec, east, north);
+      height += craterField(spec, east + (spec.originEast ?? 0), north + (spec.originNorth ?? 0));
       return Object.freeze({ east, north, height });
     },
   });

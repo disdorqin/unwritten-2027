@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createGoalADomainSampler, GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
 import {
   build256mTerrainSample, buildTerrainChunk, createTerrainSampler, PLANET_BOUNDS, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportInSample, supportOnChunk,
   sampleFixture, TERRAIN_REVISION, valueNoise2D,
@@ -13,6 +14,28 @@ test('GA21: planet specs freeze the shared IDs, seeds, revision, and 256m bounds
   assert.deepEqual(SAMPLE_BOUNDS, { minEast: 0, minNorth: 0, maxEast: 256, maxNorth: 256 });
   assert.deepEqual(PLANET_BOUNDS, { minEast: 0, minNorth: 0, maxEast: 512, maxNorth: 512 });
   assert.equal(SAMPLE_FIXTURE_POINTS.length, 7);
+});
+
+test('GA23/24: frozen Goal-A 512m domains expose two POIs, ingress, return, and safe perimeter', () => {
+  assert.deepEqual(GOAL_A_DOMAINS.map(({ id }) => id), [
+    'alien-red-landing', 'alien-red-quarry', 'alien-signal-relay', 'alien-signal-observatory',
+  ]);
+  for (const domain of GOAL_A_DOMAINS) {
+    assert.equal(domain.owner, 'goal-a');
+    assert.equal(domain.bounds.maxEast, 512);
+    assert.equal(domain.bounds.maxNorth, 512);
+    assert.deepEqual([domain.entry.east, domain.entry.north], [64, 64]);
+    assert.deepEqual([domain.return.east, domain.return.north], [80, 64]);
+    assert.equal(domain.pois.length, 2);
+    assert.ok(domain.route.length >= 5);
+    for (const p of [...domain.route, ...domain.pois]) {
+      assert.ok(p.east >= domain.boundaryMargin && p.east <= 512 - domain.boundaryMargin, `${domain.id} east`);
+      assert.ok(p.north >= domain.boundaryMargin && p.north <= 512 - domain.boundaryMargin, `${domain.id} north`);
+    }
+  }
+  const landing = GOAL_A_DOMAINS[0], quarry = GOAL_A_DOMAINS[1];
+  assert.notEqual(createGoalADomainSampler(landing).sample(128, 128).height,
+    createGoalADomainSampler(quarry).sample(128, 128).height, 'global sample origins select distinct deterministic terrain');
 });
 
 test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', () => {
