@@ -93,5 +93,18 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 
 验证：`node --import tsx --test tests/town-engine-perf-aerial-batches.test.ts tests/town-engine-perf-resident-turns.test.ts`；全量 158 用例见上。
 
+## PF02-C 远景多视角图集替身（R3）
+
+三层，均可独立运行：
+
+- 离线烘焙：`tools/build-impostor-atlas.mjs`（Playwright + 现有 Vite bake 页 `engine-perf-demo/impostor.html`/`impostor-bake.ts`）直接读取 `front-ridge-vegetation.ts` 的真实 pine/flagpine/shrub 原型几何，不重做模型。每个原型默认渲染 8 个方位（仰角 `[0]`，可传 `--elevations=-30,0,30`），用**跟随相机的视角对齐中性光**（不烘太阳方向），2px 内缩留透明保护边，打包成 `1024×128` PNG 并写出 manifest。烘焙产物在 `assets-source/impostor/front-ridge/`（`manifest.json` + 3 张图集），带源文件 revision、图集 revision、bounds、pivot、逐块覆盖率、alphaCutoff、SRGB、内存估算与所有权字段。
+- 纯核心：`assets/impostor-manifest.ts` 定义 schema（`town-engine-perf/impostor-manifest@1`）、校验、图集内存账、`projectedHeightPx`（投影高度定义 LOD，不用距离）、`chooseImpostorRepresentation`（32px 进入、38.4px 退出，20% 滞回）、方位/仰角最近块、`planImpostorInstances`（豁免交互/地标、未知原型、近景、实例预算、按距离裁剪）与 `planImpostorMemory`（设备纹理尺寸/内存预算拒绝）。
+- Three 适配：`adapters/impostor-render.ts` 的 `ImpostorField` 只用 `InstancedMesh` 平面 + 自定义着色器：绕 Y 轴 billboard（树保持竖直），按相机方位选列、按相机俯仰选行，`alphaTest` 裁剪，`uTint` 接受宿主昼夜亮度（图像本身不含太阳方向）。`update(camera,candidates)` 返回 `showImpostor/showMesh` 供宿主隐藏/恢复真实网格；已写入的实例槽只在位置/缩放/图块变化时重写并按 `[min,max]` 段上传，同视角重复帧零写入零上传。任一原型加载失败、超纹理上限或超内存预算即整类回退简化 3D（`failedPrototypes` 可见）。
+- 安全边界：host 仍拥有真实网格、拾取、碰撞、天气与联机；可走地形/建筑内部/桥梁/重要交互不得替换为图片（manifest 与 planner 的 `exempt` 字段是宿主白名单入口）；F 不改 viewer，只给独立开关与替换点（远树按原型筛选后传 `candidates`，`showImpostor` 时把对应源对象从 3D 路径隐藏）。
+- 当前限制：本轮只烘焙前山 pine/flagpine/shrub（浮庭 4 树种与其余落区未做）；图集只有单仰角，缆车/滑翔机俯视角度尚未验证；尚未接入生产 viewer，也没有真机/同画质 A/B 帧时间证据。图集 `lighting` 固定 `view-aligned-neutral`，不允许烘昼夜太阳。
+- 采样实测（PC 无头 Chrome，真实 WebGL）：图集烘焙时对每个轮廓做 2px alpha 膨胀 + 颜色渗色。原因是远树在 128px 块内只有约 40px 宽，mip 平均会把 32px 块的覆盖降到 0.3 以下并整体被 `alphaTest` 裁掉（实测三棵树在 300m 处 0 像素）；膨胀后按基础层双线性采样可保留轮廓。代价是极远距离轻微闪烁，属已记录限制。
+- 运行时证据：`node tools/verify-impostor-runtime.mjs`（Vite 5213 + Playwright 真实 WebGL，3 棵 120m 远树，独立 `perspective` 相机）输出 `.evidence/engine-perf/pf02c-impostor-runtime.json`：`loadedPrototypes=3`、`instances=3`、`draws=1`、`renderTriangles=6`、`programs=1`、`glError=0`、`alphaPixels=85`、第二帧 `uploads/writes` 增量 0；截图 `.evidence/engine-perf/impostor-runtime-debug.png` 可见三个独立树形轮廓。这是功能证据，不是帧率证据。
+- 烘焙命令：`node tools/build-impostor-atlas.mjs --out assets-source/impostor/front-ridge`（失败 exit 1，运行时回退 3D）。验证：`node --import tsx --test tests/town-engine-perf-impostor.test.ts`（13 用例，含真实 manifest/PNG 头校验与“基础层采样”断言）；全量 `tests/town-engine-perf-*.test.ts` 171 项。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
