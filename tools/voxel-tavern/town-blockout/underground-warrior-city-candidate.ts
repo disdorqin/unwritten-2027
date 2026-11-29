@@ -5,6 +5,7 @@ import {mountWarriorStoneDistrict} from './underground-warrior-stone-district.js
 import {createWarriorForgeHall,warriorForgeHallSite} from './underground-warrior-forge-hall.js';
 import {createWarriorSquare} from './underground-warrior-square.js';
 import {mountWarriorCa01ArchSample} from './underground-warrior-ca01-arch-sample.js';
+import {createWarriorForgePractice} from './town-c-r30-forge-practice.js';
 /** Offline candidate assembly, not a production registration or authority port.
  * Reuses existing canonical assets, at their actual relative ENY positions. */
 export function createWarriorCityCandidate(){
@@ -18,6 +19,7 @@ export function createWarriorCityCandidate(){
  });
  if(district.kind!=='ready'){shell.dispose();throw Error('existing city district '+district.kind)}
  const forge=createWarriorForgeHall({...warriorForgeHallSite,height:0});group.add(forge.group);
+ const forgePractice=createWarriorForgePractice(forge.group);
  const square=createWarriorSquare();square.group.position.y+=165;group.add(square.group);
  const squareBoxes=square.colliders.map(b=>({min:[b.min[0],b.min[1]+165,b.min[2]],max:[b.max[0],b.max[1]+165,b.max[2]]}));
  const existing=[...district.colliders,...forge.colliders,...squareBoxes],baseIndex=createStaticFootIndex(existing);
@@ -70,8 +72,8 @@ export function createWarriorCityCandidate(){
    child.visible=false;
  }
  let instancedPieces=0;group.traverse(o=>{if(o instanceof InstancedMesh&&o.visible)instancedPieces+=o.count});
- return {group,shell,district,forge,square,ca01Arch,canStand,colliders,instancedPieces,spatialChunks,
+ return {group,shell,district,forge,forgePractice,square,ca01Arch,canStand,colliders,instancedPieces,spatialChunks,
    dispose(){group.removeFromParent();for(const chunk of spatialChunks){chunk.removeFromParent();chunk.dispose();}
      for(const material of simpleMaterials.values())material.dispose();
-     ca01Arch.dispose();square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
+     forgePractice.dispose();ca01Arch.dispose();square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
 }

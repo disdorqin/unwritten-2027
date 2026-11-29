@@ -295,3 +295,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在既有C2/U-17泵房与原维修反馈基础上扩展 `town-c-r30-pump-host.test.ts` 的候选宿主验收：真实U-17泵压到jammed→E拆盖→三次命中石屑→拉复位杆回running；再完整重复一次并断言`repairedJams=2`。同步确认盖板/堵塞石屑按snapshot阶段真实显隐；场景仍使用既有773件/502+碰撞泵房与U17 revision/accepted-foot闸口，不新造水/船/奖励/库存权威。
 - 复验中原测试仅驱动pump与journal，未经过维修stage；现在完整链路由原host.dispatch送给原U17 `interact()`，每一步需当前对应角色的受理脚点/可视检查和最新revision。`node --import tsx --test tests/town-c-r30-pump-host.test.ts` 1/1通过；`node tools/run.mjs check`与`git diff --check`通过。是U17本地host candidate回归，不是生产玩家/多人渡河/跨层连续行走证据。
 - GA12仍缺：正常第一人称实际走完整泵房内外路线、断水/不同水位时搬运/渡船等实走验收；公共viewer/Presence仍由owner负责。本包只补AX03维护练习证据，不改owner接口和协议。
+
+## 2026-11-29 AX04 勇士城锻造温窗练习样件
+- `town-c-r30-forge-practice.ts`作为A-owned本地候选挂在既有勇士城铁砧面，加入带稳定ID的三态温窗锭、三道锤击标记和独立状态条；静态候选件不加碰撞/占道，不覆盖真实U7温度针、锻炉phase或物品/奖励/核心授权。活动API可开始、A/D选温窗、E检查、错序回退、R复位、Esc取消；正确冷却→锻烧→淬火后锤印与材质/状态条变色，可重复练习。
+- 新增 `tests/town-c-r30-forge-practice.test.ts` 验错序、温窗选择、三击完成、复位/取消、实体显示、资源owner与dispose。连同现有forge geometry/heat tests 3/3，`node tools/run.mjs check`、`git diff --check`通过。候选静态模型无独立碰撞，不改变当前门洞/路由。此是A-owned候选活动接口，不是公共viewer中的键鼠接线或U7正式锻炉状态。
+- 未改C2场景/正式剧情、U7 schema/Presence协议/原温度可视化。AX04主体可见样件与可重复反馈已成，R6仍需与真实正常玩家输入宿主实接并在连续行走中验收。
