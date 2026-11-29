@@ -2,7 +2,7 @@
 ## 候选交接
 ## 候选一键复核
 
-`node tools/verify-engine-perf-candidate.mjs` 串行跑完候选的全部验收：类型检查、依赖边界、文档-证据审计、A/B/A 对照自检、全量单测，以及 10 个真实 WebGL 校验器（impostor 运行时/A-B、静态编译样板、体素 AO、mesh AO、lightMap、静态包城镇/区域、天空之城、地下矿区），写 `.evidence/engine-perf/candidate-verification.json`。2026-11-29 实测 **15/15 阶段通过，总耗时约 63s**（本机无头 Chrome 158，D3D11）。
+`node tools/verify-engine-perf-candidate.mjs` 串行跑完候选的全部验收：类型检查、依赖边界、文档-证据审计、A/B/A 对照自检、全量单测、基线档案指纹核对，以及 10 个真实 WebGL 校验器（impostor 运行时/A-B、静态编译样板、体素 AO、mesh AO、lightMap、静态包城镇/区域、天空之城、地下矿区），写 `.evidence/engine-perf/candidate-verification.json`。2026-11-29 实测 **16/16 阶段通过，总耗时约 64s**（本机无头 Chrome 158，D3D11）。
 
 `--quick` 只跑静态四阶段（约 11s）；`--only compiler-sample,sky-city` 只跑指定阶段。它只证明模块仍能在真实 WebGL 下加载并匹配自己的计数器，**不测量帧率，也不是 PF07 发布证据**。
 同内容回归：`engine-perf/evidence-baseline.json` 记录每个浏览器阶段的确定性计数（draws/triangles/chunks/bytes/AO·lightMap texel 数、材质键、revision），一键复核会逐项比对并在漂移时失败。2026-11-29 实测：把 `sky-city.stats.callsBefore` 改成 999 后该阶段报 FAIL，改回 112 后 PASS。改动行为后用 `--update-baseline` 显式重录；`--no-baseline` 只跑功能检查。计时字段（bakeMs/loadMs/fetchMs）刻意不入基线。

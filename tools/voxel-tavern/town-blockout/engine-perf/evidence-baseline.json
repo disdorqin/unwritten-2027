@@ -1,6 +1,6 @@
 {
   "schema": "town-engine-perf/evidence-baseline@1",
-  "recordedAt": "2026-11-29T15:59:40.627Z",
+  "recordedAt": "2026-11-29T17:41:24.841Z",
   "environment": "Windows 10, headless Chrome 158 (ANGLE D3D11), 960x540, Vite dev server",
   "notes": [
     "Deterministic counters captured from the real-WebGL verifiers. A candidate that changes draws, triangles, chunks, bytes or AO/lightmap texels must update this file explicitly (tools/verify-engine-perf-candidate.mjs --update-baseline).",
@@ -446,5 +446,6 @@
         }
       }
     }
-  }
+  },
+  "candidateProfileFingerprint": "799be123"
 }

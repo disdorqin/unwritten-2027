@@ -19,10 +19,20 @@ import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 
+import {candidateProfileFingerprint, createCandidateProfile} from './voxel-tavern/town-blockout/engine-perf/candidate-profile.ts';
+
 const ROOT = process.cwd();
 const EVIDENCE = resolve(ROOT, '.evidence/engine-perf/candidate-verification.json');
 const BASELINE = resolve(ROOT, 'tools/voxel-tavern/town-blockout/engine-perf/evidence-baseline.json');
 const NODE = process.execPath;
+
+/**
+ * The baseline pins per-stage counters, but those counters were recorded under a
+ * specific candidate profile (budgets, residency bands, LOD thresholds). If the
+ * profile changes, the old baseline is describing a different policy. Bind the
+ * fingerprint so a policy edit cannot silently keep a stale baseline green.
+ */
+const PROFILE_FINGERPRINT = candidateProfileFingerprint(createCandidateProfile());
 
 const tsxTests = () =>
   readdirSync(resolve(ROOT, 'tests'))
@@ -37,7 +47,7 @@ const staticStages = () => [
     args: ['node_modules/typescript/bin/tsc', '-p', 'tools/voxel-tavern/engine-perf-tsconfig.json', '--noEmit'],
   },
   {name: 'boundary', command: NODE, args: ['tools/check-engine-perf-boundary.mjs']},
-  {name: 'docs-audit', command: NODE, args: ['tools/check-engine-perf-docs.mjs']},
+  {name: 'docs-audit', command: NODE, args: ['--import', 'tsx', 'tools/check-engine-perf-docs.mjs']},
   {name: 'abba-selfcheck', command: NODE, args: ['--import', 'tsx', 'tools/check-engine-perf-abba.mjs']},
   {name: 'unit-suite', command: NODE, args: ['--import', 'tsx', '--test', ...tsxTests()]},
 ];
@@ -172,7 +182,6 @@ const main = () => {
     console.log(`${passed ? 'PASS' : 'FAIL'} ${stage.name} (${(ms / 1000).toFixed(1)}s, exit ${exitCode})${suffix}`);
   }
 
-  const failed = results.filter((result) => result.status !== 'pass');
   if (options.updateBaseline && baseline) {
     const evidenceByStage = {};
     for (const result of results) {
@@ -181,9 +190,34 @@ const main = () => {
       const file = resolve(ROOT, contract.evidence);
       if (existsSync(file)) evidenceByStage[result.name] = {data: JSON.parse(readFileSync(file, 'utf8'))};
     }
-    writeFileSync(BASELINE, `${JSON.stringify({...captureBaseline(baseline, evidenceByStage), recordedAt: new Date().toISOString()}, null, 2)}\n`, 'utf8');
+    writeFileSync(
+      BASELINE,
+      `${JSON.stringify({...captureBaseline(baseline, evidenceByStage), candidateProfileFingerprint: PROFILE_FINGERPRINT, recordedAt: new Date().toISOString()}, null, 2)}\n`,
+      'utf8',
+    );
     console.log(`baseline updated → ${BASELINE}`);
+    baseline.candidateProfileFingerprint = PROFILE_FINGERPRINT;
   }
+
+  if (!options.noBaseline && baseline) {
+    const stored = typeof baseline.candidateProfileFingerprint === 'string' ? baseline.candidateProfileFingerprint : null;
+    const matches = stored !== null && stored === PROFILE_FINGERPRINT;
+    results.push({
+      name: 'baseline-profile',
+      command: 'candidateProfileFingerprint(createCandidateProfile())',
+      status: matches ? 'pass' : 'fail',
+      exitCode: matches ? 0 : 1,
+      ms: 0,
+      evidence: null,
+      baseline: {checked: matches, recorded: stored, current: PROFILE_FINGERPRINT},
+      outputTail: matches
+        ? undefined
+        : `baseline profile fingerprint ${stored ?? '(missing)'} != current ${PROFILE_FINGERPRINT}; run --update-baseline after a deliberate profile change`,
+    });
+    console.log(`${matches ? 'PASS' : 'FAIL'} baseline-profile (fingerprint ${PROFILE_FINGERPRINT})`);
+  }
+
+  const failed = results.filter((result) => result.status !== 'pass');
   const report = {
     schema: 'town-engine-perf/candidate-verification@1',
     generatedAt: new Date().toISOString(),

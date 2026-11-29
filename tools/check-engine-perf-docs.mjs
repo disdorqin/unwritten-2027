@@ -15,6 +15,8 @@
 import {execSync} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 
+import {candidateProfileFingerprint, createCandidateProfile} from './voxel-tavern/town-blockout/engine-perf/candidate-profile.ts';
+
 const ENGINE = 'tools/voxel-tavern/town-blockout/engine-perf';
 const DOCS = [
   `${ENGINE}/README.md`,
@@ -80,16 +82,31 @@ if (!existsSync(VERIFIER)) {
   problems.push(`missing verifier: ${VERIFIER}`);
 } else {
   const source = readFileSync(VERIFIER, 'utf8');
-  const browserBlock = source.slice(source.indexOf('browserStages ='));
+  const start = source.indexOf('browserStages =');
+  const end = source.indexOf('const stages', start);
+  const browserBlock = source.slice(start, end === -1 ? undefined : end);
   for (const match of browserBlock.matchAll(/name: '([a-z0-9-]+)'/g)) browserStages.push(match[1]);
 }
 
 let baselineStages = [];
+let baselineProfileFingerprint = null;
 if (!existsSync(BASELINE)) {
   problems.push(`missing baseline: ${BASELINE}`);
 } else {
   const baseline = JSON.parse(readFileSync(BASELINE, 'utf8'));
   baselineStages = Object.keys(baseline.stages ?? {});
+  baselineProfileFingerprint =
+    typeof baseline.candidateProfileFingerprint === 'string' ? baseline.candidateProfileFingerprint : null;
+  // The counters in the baseline were recorded under a specific candidate policy.
+  // If budgets/LOD/residency change, the old counters describe a different policy.
+  const profileFingerprint = candidateProfileFingerprint(createCandidateProfile());
+  if (baselineProfileFingerprint === null) {
+    problems.push('baseline is missing candidateProfileFingerprint (re-record with --update-baseline)');
+  } else if (baselineProfileFingerprint !== profileFingerprint) {
+    problems.push(
+      `baseline profile fingerprint ${baselineProfileFingerprint} != current ${profileFingerprint} (re-record with --update-baseline)`,
+    );
+  }
 }
 
 if (browserStages.length !== baselineStages.length) {
@@ -231,6 +248,7 @@ const result = {
   resolvedCommits: resolved,
   browserStages: browserStages.length,
   baselineStages: baselineStages.length,
+  baselineProfileFingerprint,
   packageRows,
   packageTargets,
   completedRows,
