@@ -1,0 +1,137 @@
+{
+  "schema": "town-engine-perf/comparison@1",
+  "generatedAt": "2026-11-29T17:47:09.145Z",
+  "metric": "gapMs",
+  "site": "craterRim",
+  "mark": "firstTurn",
+  "thresholdPercent": 5,
+  "driftTolerancePercent": 15,
+  "arms": {
+    "baselines": [
+      {
+        "label": "baseline#1",
+        "path": ".evidence/engine-perf/pf03b-crater-b1.json",
+        "frames": 59,
+        "summary": {
+          "count": 59,
+          "mean": 76.54,
+          "p50": 16.7,
+          "p95": 583.2,
+          "p99": 883.1,
+          "max": 883.1,
+          "longFrames": 9,
+          "longFrameShare": 0.1525
+        }
+      },
+      {
+        "label": "baseline#2",
+        "path": ".evidence/engine-perf/pf03b-crater-b2.json",
+        "frames": 63,
+        "summary": {
+          "count": 63,
+          "mean": 73.26,
+          "p50": 16.7,
+          "p95": 499.9,
+          "p99": 916.5,
+          "max": 916.5,
+          "longFrames": 9,
+          "longFrameShare": 0.1429
+        }
+      }
+    ],
+    "candidate": {
+      "label": "candidate",
+      "path": ".evidence/engine-perf/pf03b-crater-candidate.json",
+      "frames": 63,
+      "summary": {
+        "count": 63,
+        "mean": 70.88,
+        "p50": 16.7,
+        "p95": 483.2,
+        "p99": 866.5,
+        "max": 866.5,
+        "longFrames": 10,
+        "longFrameShare": 0.1587
+      }
+    }
+  },
+  "verdict": {
+    "kind": "order-confounded",
+    "reasons": [
+      "baseline arms drift 16.66% (tolerance 15%); the order is the experiment"
+    ],
+    "drift": {
+      "p95SpreadPercent": 16.66,
+      "confounded": true,
+      "p95s": [
+        583.2,
+        499.9
+      ]
+    },
+    "firstHalf": {
+      "baseline": {
+        "count": 59,
+        "mean": 76.54,
+        "p50": 16.7,
+        "p95": 583.2,
+        "p99": 883.1,
+        "max": 883.1,
+        "longFrames": 9,
+        "longFrameShare": 0.1525
+      },
+      "candidate": {
+        "count": 63,
+        "mean": 70.88,
+        "p50": 16.7,
+        "p95": 483.2,
+        "p99": 866.5,
+        "max": 866.5,
+        "longFrames": 10,
+        "longFrameShare": 0.1587
+      },
+      "p95DeltaPercent": -17.15,
+      "meanDeltaPercent": -7.39,
+      "longFrameShareDeltaPercent": 4.07,
+      "verdict": "improved",
+      "reasons": [
+        "p95 dropped 17.15% (dead band 5%)"
+      ]
+    },
+    "lastHalf": {
+      "baseline": {
+        "count": 63,
+        "mean": 73.26,
+        "p50": 16.7,
+        "p95": 499.9,
+        "p99": 916.5,
+        "max": 916.5,
+        "longFrames": 9,
+        "longFrameShare": 0.1429
+      },
+      "candidate": {
+        "count": 63,
+        "mean": 70.88,
+        "p50": 16.7,
+        "p95": 483.2,
+        "p99": 866.5,
+        "max": 866.5,
+        "longFrames": 10,
+        "longFrameShare": 0.1587
+      },
+      "p95DeltaPercent": -3.34,
+      "meanDeltaPercent": -3.25,
+      "longFrameShareDeltaPercent": 11.06,
+      "verdict": "inconclusive",
+      "reasons": [
+        "p95 moved -3.34% inside the 5% dead band",
+        "long-frame share rose 11.06% while p95 stayed flat",
+        "a percentile win that adds long frames is not a pass"
+      ]
+    }
+  },
+  "notes": [
+    "p95 over frame gapMs is a wall-clock interval capped by vsync; it is not GPU time.",
+    "ABBA means two baseline arms around one candidate arm; drift above the tolerance makes the result order-confounded.",
+    "This tool only reads recorded evidence. It cannot prove the browser ran the expected code."
+  ]
+}

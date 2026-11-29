@@ -1,10 +1,10 @@
 {
   "schema": "town-engine-perf/candidate-verification@1",
-  "generatedAt": "2026-11-29T17:42:44.956Z",
+  "generatedAt": "2026-11-29T17:49:23.394Z",
   "host": "win32",
   "node": "v24.19.0",
   "quick": false,
-  "elapsedMs": 64399,
+  "elapsedMs": 65224,
   "summary": {
     "total": 16,
     "passed": 16,
@@ -16,7 +16,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe node_modules/typescript/bin/tsc -p tools/voxel-tavern/engine-perf-tsconfig.json --noEmit",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4760,
+      "ms": 4725,
       "evidence": null,
       "baseline": null
     },
@@ -25,7 +25,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/check-engine-perf-boundary.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 399,
+      "ms": 394,
       "evidence": null,
       "baseline": null
     },
@@ -34,7 +34,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe --import tsx tools/check-engine-perf-docs.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 11539,
+      "ms": 11922,
       "evidence": null,
       "baseline": null
     },
@@ -43,7 +43,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe --import tsx tools/check-engine-perf-abba.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 191,
+      "ms": 192,
       "evidence": null,
       "baseline": null
     },
@@ -52,7 +52,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe --import tsx --test D:\\snowtown\\tests\\town-engine-perf-adapter.test.ts D:\\snowtown\\tests\\town-engine-perf-aerial-batches.test.ts D:\\snowtown\\tests\\town-engine-perf-assets.test.ts D:\\snowtown\\tests\\town-engine-perf-candidate-profile.test.ts D:\\snowtown\\tests\\town-engine-perf-comparison.test.ts D:\\snowtown\\tests\\town-engine-perf-compile-plan.test.ts D:\\snowtown\\tests\\town-engine-perf-core.test.ts D:\\snowtown\\tests\\town-engine-perf-executor.test.ts D:\\snowtown\\tests\\town-engine-perf-frame-prewarm.test.ts D:\\snowtown\\tests\\town-engine-perf-gpu-timer.test.ts D:\\snowtown\\tests\\town-engine-perf-handoff-contract.test.ts D:\\snowtown\\tests\\town-engine-perf-impostor-lod.test.ts D:\\snowtown\\tests\\town-engine-perf-impostor.test.ts D:\\snowtown\\tests\\town-engine-perf-lightmap-atlas.test.ts D:\\snowtown\\tests\\town-engine-perf-mesh-ao.test.ts D:\\snowtown\\tests\\town-engine-perf-release-gate.test.ts D:\\snowtown\\tests\\town-engine-perf-rendering.test.ts D:\\snowtown\\tests\\town-engine-perf-residency.test.ts D:\\snowtown\\tests\\town-engine-perf-resident-turns.test.ts D:\\snowtown\\tests\\town-engine-perf-retention-warmup.test.ts D:\\snowtown\\tests\\town-engine-perf-scene-audit.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-digest.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-sweep.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-warmup.test.ts D:\\snowtown\\tests\\town-engine-perf-simulation.test.ts D:\\snowtown\\tests\\town-engine-perf-static-compiler.test.ts D:\\snowtown\\tests\\town-engine-perf-static-pack.test.ts D:\\snowtown\\tests\\town-engine-perf-three-adapters.test.ts D:\\snowtown\\tests\\town-engine-perf-three-visibility.test.ts D:\\snowtown\\tests\\town-engine-perf-variant.test.ts D:\\snowtown\\tests\\town-engine-perf-voxel-ao.test.ts D:\\snowtown\\tests\\town-engine-perf-warm.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-driver.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-feed.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-lifecycle.test.ts D:\\snowtown\\tests\\town-engine-perf-worker-builder.test.ts D:\\snowtown\\tests\\town-engine-perf-worker-thread.test.ts D:\\snowtown\\tests\\town-engine-perf-world-audit.test.ts",
       "status": "pass",
       "exitCode": 0,
-      "ms": 3201,
+      "ms": 3525,
       "evidence": null,
       "baseline": null
     },
@@ -61,7 +61,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-impostor-runtime.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4007,
+      "ms": 3917,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -77,7 +77,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-impostor-lod.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 3681,
+      "ms": 3735,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -93,7 +93,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-compiler-sample.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 3715,
+      "ms": 3772,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -109,7 +109,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-voxel-ao.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4023,
+      "ms": 4076,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -125,7 +125,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-mesh-ao.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 5193,
+      "ms": 5184,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -141,7 +141,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-mesh-lightmap.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4707,
+      "ms": 4701,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -157,7 +157,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-static-pack.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4069,
+      "ms": 4090,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -173,7 +173,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-static-pack.mjs --page region",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4077,
+      "ms": 4111,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -189,7 +189,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-sky-city-region.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 4374,
+      "ms": 4455,
       "evidence": {
         "exists": true,
         "ok": true,
@@ -205,7 +205,7 @@
       "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-underground-region.mjs",
       "status": "pass",
       "exitCode": 0,
-      "ms": 6424,
+      "ms": 6384,
       "evidence": {
         "exists": true,
         "ok": true,

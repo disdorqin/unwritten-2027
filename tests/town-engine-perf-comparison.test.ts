@@ -119,4 +119,31 @@ describe('comparison: profile evidence extraction', () => {
     assert.equal(all.length, 1);
     assert.equal(all[0]!.gapMs, 30);
   });
+
+  it('derives mark windows from marks[] when frames carry no mark of their own', () => {
+    const frames = Array.from({length: 10}, (_, index) => frame(index + 1));
+    const run = {
+      label: 'profiled arm',
+      scenarios: [
+        {
+          site: 'craterRim',
+          marks: [
+            {name: 'still', frame: 2},
+            {name: 'firstTurn', frame: 4},
+            {name: 'repeatTurn', frame: 7},
+          ],
+          frames,
+        },
+      ],
+    };
+    const firstTurn = extractScenarioFrames(run, {site: 'craterRim', mark: 'firstTurn'});
+    assert.deepEqual(firstTurn.map((sample) => sample.gapMs), [5, 6, 7]);
+    const repeatTurn = extractScenarioFrames(run, {site: 'craterRim', mark: 'repeatTurn'});
+    assert.deepEqual(repeatTurn.map((sample) => sample.gapMs), [8, 9, 10]);
+    const still = extractScenarioFrames(run, {mark: 'still'});
+    assert.deepEqual(still.map((sample) => sample.gapMs), [3, 4]);
+    // An unknown mark must yield nothing; the CLI turns that into a hard error
+    // instead of silently comparing whole runs.
+    assert.equal(extractScenarioFrames(run, {site: 'craterRim', mark: 'missing'}).length, 0);
+  });
 });

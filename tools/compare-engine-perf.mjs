@@ -26,7 +26,7 @@ function takeAll(flag) {
 
 function usage() {
   console.error(
-    'usage: node --import tsx tools/compare-engine-perf.mjs --candidate c.json [--baseline b1.json --baseline b2.json] [--site plaza] [--metric gapMs] [--threshold 5] [--drift 15] [--out file.json] [--fail-on-regress]',
+    'usage: node --import tsx tools/compare-engine-perf.mjs --candidate c.json [--baseline b1.json --baseline b2.json] [--site plaza] [--mark firstTurn] [--metric gapMs] [--threshold 5] [--drift 15] [--out file.json] [--fail-on-regress]',
   );
   process.exit(2);
 }
@@ -38,6 +38,7 @@ if (candidatePaths.length !== 1) usage();
 const baselinePaths = takeAll('--baseline');
 if (baselinePaths.length === 0) usage();
 const site = take('--site');
+const mark = take('--mark');
 const metric = take('--metric') ?? 'gapMs';
 const threshold = Number(take('--threshold') ?? 5);
 const drift = Number(take('--drift') ?? 15);
@@ -47,9 +48,13 @@ const failOnRegress = args.includes('--fail-on-regress');
 function loadArm(path, label) {
   const document = JSON.parse(readFileSync(path, 'utf8'));
   if (!Array.isArray(document.runs)) throw new Error(`${path}: missing runs[]`);
-  const frames = document.runs.flatMap((run) => extractScenarioFrames(run, site === undefined ? {} : {site}));
+  const frames = document.runs.flatMap((run) =>
+    extractScenarioFrames(run, mark === undefined ? (site === undefined ? {} : {site}) : {site, mark}),
+  );
   if (frames.length === 0) {
-    throw new Error(`${path}: no frames${site === undefined ? '' : ` for site ${site}`}`);
+    const where = site === undefined ? '' : ` for site ${site}`;
+    const window = mark === undefined ? '' : ` and mark ${mark}`;
+    throw new Error(`${path}: no frames${where}${window}`);
   }
   return {label, path, frames};
 }
@@ -62,7 +67,7 @@ function table(frames, label) {
   return `${label}: frames=${summary.count} mean=${summary.mean} p50=${summary.p50} p95=${summary.p95} p99=${summary.p99} max=${summary.max} long=${summary.longFrames} (${(summary.longFrameShare * 100).toFixed(1)}%)`;
 }
 
-console.log('metric:', metric, site === undefined ? '' : `site=${site}`);
+console.log('metric:', metric, site === undefined ? '' : `site=${site}`, mark === undefined ? '' : `mark=${mark}`);
 for (const arm of baselines) console.log(table(arm.frames, arm.label));
 console.log(table(candidate.frames, candidate.label));
 
@@ -97,6 +102,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   metric,
   site: site ?? null,
+  mark: mark ?? null,
   thresholdPercent: threshold,
   driftTolerancePercent: drift,
   arms: {

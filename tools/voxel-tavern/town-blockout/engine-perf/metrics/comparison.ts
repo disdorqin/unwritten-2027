@@ -25,6 +25,8 @@ export type ProfileRunLike = {
   label?: string;
   scenarios?: ReadonlyArray<{
     site?: string;
+    /** Markers recorded by the profiler; `frame` is the first frame of the window. */
+    marks?: ReadonlyArray<{name?: string; frame?: number}>;
     frames?: ReadonlyArray<Partial<FrameSample>>;
   }>;
 };
@@ -260,8 +262,33 @@ export function extractScenarioFrames(
   const frames: FrameSample[] = [];
   for (const scenario of run.scenarios ?? []) {
     if (options.site !== undefined && scenario.site !== options.site) continue;
-    for (const frame of scenario.frames ?? []) {
-      if (options.mark !== undefined && frame.mark !== options.mark) continue;
+    // Frames usually carry no mark; the profiler records markers as `marks[]`
+    // with the first frame of each window. Derive the window boundaries here so
+    // `--mark firstTurn` cannot silently fall back to "every frame" (which made
+    // an earlier crater comparison summarize the whole run instead of the turn).
+    const windows = new Map<string, {start: number; end: number}>();
+    const marks = (scenario.marks ?? [])
+      .filter((mark): mark is {name: string; frame: number} =>
+        typeof mark?.name === 'string' && typeof mark?.frame === 'number',
+      )
+      .sort((left, right) => left.frame - right.frame);
+    for (let index = 0; index < marks.length; index += 1) {
+      windows.set(marks[index].name, {
+        start: marks[index].frame,
+        end: index + 1 < marks.length ? marks[index + 1].frame : Number.POSITIVE_INFINITY,
+      });
+    }
+    const sourceFrames = scenario.frames ?? [];
+    for (let index = 0; index < sourceFrames.length; index += 1) {
+      const frame = sourceFrames[index];
+      if (options.mark !== undefined) {
+        if (frame.mark !== undefined) {
+          if (frame.mark !== options.mark) continue;
+        } else {
+          const window = windows.get(options.mark);
+          if (!window || index < window.start || index >= window.end) continue;
+        }
+      }
       frames.push({
         gapMs: finite(frame.gapMs) ? frame.gapMs : 0,
         renderMs: finite(frame.renderMs) ? frame.renderMs : 0,

@@ -7,7 +7,7 @@
 `--quick` 只跑静态四阶段（约 11s）；`--only compiler-sample,sky-city` 只跑指定阶段。它只证明模块仍能在真实 WebGL 下加载并匹配自己的计数器，**不测量帧率，也不是 PF07 发布证据**。
 同内容回归：`engine-perf/evidence-baseline.json` 记录每个浏览器阶段的确定性计数（draws/triangles/chunks/bytes/AO·lightMap texel 数、材质键、revision），一键复核会逐项比对并在漂移时失败。2026-11-29 实测：把 `sky-city.stats.callsBefore` 改成 999 后该阶段报 FAIL，改回 112 后 PASS。改动行为后用 `--update-baseline` 显式重录；`--no-baseline` 只跑功能检查。计时字段（bakeMs/loadMs/fetchMs）刻意不入基线。
 
-`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：46 处证据引用必须存在且非 `ok:false`；基线 10 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 13 行工包表内 42 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡记录的提交必须可解析。实测把 README 改成「11 个真实 WebGL 校验器」立即 FAIL。
+`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：53 处证据引用必须存在且非 `ok:false`；基线 10 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 13 行工包表内 42 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡记录的提交必须可解析。实测把 README 改成「11 个真实 WebGL 校验器」立即 FAIL。
 
 接线契约另有独立单测 `tests/town-engine-perf-handoff-contract.test.ts`（6 用例）：`createAerialInstanceBatches()` 必须提供 `{group,update,warm}` 且相机不变时重复 `update` 零上传/零重建；三个半径包经 `loadStaticPack` 解码后的 revision/统计必须与 manifest 一致，篡改魔数/版本或截断字节必须抛错；宿主 `materialFor` 覆盖的材质不得被 `dispose()` 释放；lightMap 侧车必须保留 `axis` 且轴漂移即报错；impostor manifest 的列数/瓦片/覆盖/图集文件仍满足 field 与 planner 的假设。
 
@@ -220,7 +220,30 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
 
 ## PF05 首轮站点证据（六个真实场景图）
-### PF05 逐区证据索引（先看这张表）
+### ### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
+
+命令（三条臂各起一次浏览器，冷启动隔离）：
+
+```powershell
+node --import tsx tools/verify-engine-perf-profile.mjs --sites craterRim --steps 24 --rounds 1 --configs default --cold --isolated --out .evidence/engine-perf/pf03b-crater-b1.json
+# 应用 docs/.../0001-viewer-aerial-batcher.patch 后再跑一次，写入 -candidate.json
+# 还原 viewer.ts 后再跑一次，写入 -b2.json
+node tools/compare-engine-perf.mjs --baseline .evidence/engine-perf/pf03b-crater-b1.json --baseline .evidence/engine-perf/pf03b-crater-b2.json --candidate .evidence/engine-perf/pf03b-crater-candidate.json --site craterRim --mark firstTurn --out .evidence/engine-perf/pf03b-crater-firstturn.json
+```
+
+首转窗口（marks[] 的 `firstTurn` 区间，约 60 帧/臂）：
+
+| 臂 | 帧 | p50 | p95 | p99 | max | 长帧 |
+| --- | --- | --- | --- | --- | --- | --- |
+| B1 基线（冷） | 59 | 16.7 | 583.2 | 883.1 | 883.1 | 9（15.3%） |
+| A 候选 batcher | 63 | 16.7 | 483.2 | 866.5 | 866.5 | 10（15.9%） |
+| B2 基线（热） | 63 | 16.7 | 499.9 | 916.5 | 916.5 | 9（14.3%） |
+
+结论：**order-confounded**（两基线 p95 漂移 16.66% > 15% 容差）；候选对首基线 -17.15%、对末基线 -3.34%，即热态下没有可证明的改善。三臂 max 都在 866–916ms，**batcher 不是坑口首转长帧的主因**；长帧仍在 PF03-B 预编译/预上传方向。证据：`.evidence/engine-perf/pf03b-crater-firstturn.json`。三条原始臂各约 440KB，未纳入 Git（按上面的命令可原样重录），只有汇总 JSON 入库。
+
+`--mark` 依赖 profile 证据的 `runs[].scenarios[].marks[]`（记录窗口首帧）；comparison 现在按窗口边界切帧，未知 mark 直接报错，不再静默退化成整段。
+
+PF05 逐区证据索引（先看这张表）
 
 | 区域 / 形态 | 证据文件 | 采集方式 | 性质 |
 | --- | --- | --- | --- |
