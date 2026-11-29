@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { ShaderMaterial } from 'three';
 import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
   type Mesh, type MeshLambertMaterial, type MeshStandardMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
@@ -79,6 +80,8 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
   const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
   const guardianFlower = full.group.getObjectByName('sky-city-guardian-flower-hand')!;
+  const waterfall = full.group.getObjectByName('four-water-curtains') as Mesh;
+  const waterfallMaterial = waterfall.material as ShaderMaterial;
   const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
   const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
   const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
@@ -92,6 +95,8 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
   assert.ok(guardianFlower);
+  assert.ok(waterfall?.isMesh && waterfallMaterial?.isShaderMaterial);
+  assert.equal(waterfallMaterial.uniforms.time?.value, 0);
   const flowerHome = guardianFlower.position.clone();
   const flowerHomeRotation = guardianFlower.rotation.clone();
 
@@ -120,9 +125,15 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const petalBefore = petalTransform();
   try {
     for (let cycle = 0; cycle < 4; cycle++) {
+      const emptyCityTime = 31 + cycle;
+      full.update(emptyCityTime);
+      assert.equal(waterfallMaterial.uniforms.time.value, emptyCityTime,
+        'the cloud waterfall flows continuously in the empty city');
       full.dreamPresentation(true);
       const elapsed = 2.5 + cycle;
       full.update(elapsed);
+      assert.equal(waterfallMaterial.uniforms.time.value, elapsed,
+        'the waterfall keeps flowing without a dream-state reset');
       assert.equal(windows.visible, true);
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
