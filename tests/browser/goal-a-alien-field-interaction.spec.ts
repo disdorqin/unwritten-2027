@@ -19,18 +19,21 @@ const approaches = [
 ] as const;
 
 for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, navigate, turn in place, and complete its field task`, async ({ page }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(900_000);
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto(preview);
   await page.locator('#position').waitFor();
+  // Keep pointer-lock's synthetic cursor in a wide virtual viewport for the
+  // long out-and-back walk; a narrow cursor range clips 180° southbound turns.
+  await page.setViewportSize({ width: 8192, height: 900 });
   await page.waitForTimeout(1600);
   await page.locator('#domain').selectOption(approach.domainId);
   await page.waitForTimeout(500);
   const domain = GOAL_A_DOMAINS.find(({ id }) => id === approach.domainId)!;
 
   // Keep real pointer-lock input inside the viewport and count actual browser deltas.
-  let cursorX = 1200, cursorY = 450;
+  let cursorX = 4096, cursorY = 450;
   await page.evaluate(() => {
     (window as Window & { __goalAPointerMoves?: Array<{ x: number; y: number }> }).__goalAPointerMoves = [];
     document.addEventListener('mousemove', (event) => {
@@ -69,17 +72,24 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     await page.waitForTimeout(100);
   };
   const walkTo = async (targetEast: number, targetNorth: number): Promise<void> => {
+    let stagnantAttempts = 0;
+    let priorDistance = Number.POSITIVE_INFINITY;
     for (let attempt = 0; attempt < 80; attempt++) {
       const current = await position();
       const eastDelta = targetEast - current.east;
       const northDelta = targetNorth - current.north;
       const distance = Math.hypot(eastDelta, northDelta);
       if (distance <= 0.35) return;
+      stagnantAttempts = distance >= priorDistance - 0.08 ? stagnantAttempts + 1 : 0;
+      priorDistance = distance;
+      if (stagnantAttempts >= 8) {
+        throw new Error(`route blocked at ${current.east.toFixed(2)}/${current.north.toFixed(2)} toward ${targetEast}/${targetNorth}; ${distance.toFixed(2)}m remains`);
+      }
       await turn(-Math.atan2(eastDelta, northDelta));
       await page.keyboard.down('w');
-      await page.waitForTimeout(Math.min(550, Math.max(100, (distance - 0.15) / 4.1 * 1000)));
+      await page.waitForTimeout(Math.min(2500, Math.max(100, (distance - 0.25) / 4.1 * 850)));
       await page.keyboard.up('w');
-      await page.waitForTimeout(550);
+      await page.waitForTimeout(100);
     }
     const finalPosition = await position();
     throw new Error(`could not walk to ${targetEast}/${targetNorth}; stopped at ${finalPosition.east}/${finalPosition.north}`);
@@ -151,6 +161,37 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
       }
       from = [toEast, toNorth];
     }
+  }
+  if (domain.id !== 'alien-red-landing') {
+    // Retrace the task spur, then follow the already registered route to the
+    // return anchor. The observatory has just completed its platform spur above.
+    const joinEast = approach.path[0]![0], joinNorth = approach.path[0]![1];
+    const joinIndex = domain.route.findIndex(({ east, north }) => Math.hypot(east - joinEast, north - joinNorth) < 0.01);
+    expect(joinIndex).toBeGreaterThan(0);
+    let returnWaypoints: readonly (readonly [number, number])[];
+    if (domain.id === 'alien-signal-observatory') {
+      let platformJoinIndex = -1;
+      domain.route.forEach(({ east, north }, index) => {
+        if (Math.hypot(east - 360, north - 352) < 0.01) platformJoinIndex = index;
+      });
+      expect(platformJoinIndex).toBeGreaterThan(joinIndex);
+      returnWaypoints = domain.route.slice(platformJoinIndex + 1).map(({ east, north }) => [east, north] as const);
+    } else {
+      returnWaypoints = [
+        ...approach.path.slice(0, -1).reverse().map(([east, north]) => [east, north] as const),
+        ...domain.route.slice(joinIndex + 1).map(({ east, north }) => [east, north] as const),
+      ];
+    }
+    for (const [targetEast, targetNorth] of returnWaypoints) {
+      const from = await position();
+      const subdivisions = Math.max(1, Math.ceil(Math.hypot(targetEast - from.east, targetNorth - from.north) / 12));
+      for (let step = 1; step <= subdivisions; step++) {
+        const t = step / subdivisions;
+        await walkTo(from.east + (targetEast - from.east) * t, from.north + (targetNorth - from.north) * t);
+      }
+    }
+    const returned = await position();
+    expect(Math.hypot(returned.east - domain.return.east, returned.north - domain.return.north)).toBeLessThan(1);
   }
   expect(pageErrors).toEqual([]);
 });

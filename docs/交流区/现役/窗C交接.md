@@ -240,3 +240,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 验证：`node --import tsx --test tests/town-c-r30-workface-dressing.test.ts tests/town-c-r30-workbay.test.ts tests/town-c-r30-mainline-host.test.ts tests/town-c-r30-shallow-gallery.test.ts` 4/4；`npx tsc --noEmit`、`git diff --check`通过。Chrome/D3D11实挂既有地下host预览，`node tools/verify-town-c-r30-camp.mjs workface`无页面错误；工作面机位实看`.evidence/c-r30-workface/workface.jpg`，入口可信W走行2.7m、rejected=0。此测量属于桌面review fixture，不代表正式Presence/生产玩家/手机性能或地下整体可玩验收。
 - 本包文件为`town-c-r30-workface-dressing.ts`、`underground-domain-host.ts`、对应测试、既有矿井review fixture与运行器、本交接卡。已用同一host clearance查询阻止正常站立胶囊穿过箱体/支护；SHA待提交回填。GA02–20、GA25–26、CA01–04、四层真实authority/生产阶段门仍有未结项。
 
+## 2026-11-29 外星落区 POI 后第一人称回程复核
+- 扩展 `tests/browser/goal-a-alien-field-interaction.spec.ts`：红砾采石场、静默中继站从任务点回退维修支线，再依已登记道路逐段走至本域回门锚；静默观测中心在原站内任务和观星坪阶梯往返后沿剩余登记路返回。延续真实 pointer-lock 鼠标转向与 W 行走，不传送玩家。红砾降落站原有南门退出回门段不变。以宽虚拟光标视口避免长流程鼠标角度在窄宽度被裁；按步距预测W按压时间以完成真实长距离候选路线。
+- 已通过红砾采石场 `npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-red-quarry"` 1/1，约6.6分钟：维修任务成功，逆走入口支路并沿回程路抵达E80/N64；未发生页面错误。其余中继与观测中心完整回门尚待串行实走验证；该测试只验证候选本地几何/键鼠，不代表生产viewer、回门交互、跨域transfer或多人权威。原四个候选回门目前仍是视觉标记，需要总控接线与权限裁定。
+- 本包SHA待推送回填；GA21–26采样/资产单测与 `npx tsc --noEmit`、`git diff --check`后续复验。继续剩余两个落区回程，再走原生−90到深层链路；此项只是R6局部候选闭环，不能当作R7/GA25/26完成。
+
