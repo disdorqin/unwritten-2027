@@ -14,6 +14,8 @@ type LegacyCabin = {
   isWalkable(east: number, north: number, radius?: number): boolean;
   dispose(): void;
 };
+type CabinBlocker = Readonly<{ minX: number; maxX: number; minNorth: number; maxNorth: number }>;
+type LocalCabinFixture = Readonly<{ group: Group; blockers: readonly CabinBlocker[] }>;
 
 const labels: Readonly<Record<GoalBWeiyangCabinId, string>> = {
   docking: '对接环', bridge: '舰桥', broadcast: '广播室', captain: '船长室', reactor: '轮机核心',
@@ -37,6 +39,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
   const ownedGeometry = new Set<BufferGeometry>();
   const ownedMaterial = new Set<Material>();
   const fixtures: Group[] = [];
+  const fixtureBlockers = new Map<GoalBWeiyangCabinId, readonly CabinBlocker[]>();
   const imported = new Map<GoalBWeiyangCabinId, LegacyCabin>();
   const sources: Record<GoalBWeiyangCabinId, 'legacy-orbital' | 'goal-b-local-fixture'> = {
     docking: 'goal-b-local-fixture', bridge: 'legacy-orbital', broadcast: 'goal-b-local-fixture',
@@ -76,8 +79,10 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
       room.add(legacy.group);
       imported.set(id, legacy);
     } else {
-      fixtures.push(buildLocalCabinFixture(id, extents[id], ownedGeometry, ownedMaterial));
-      room.add(fixtures.at(-1)!);
+      const fixture = buildLocalCabinFixture(id, extents[id], ownedGeometry, ownedMaterial);
+      fixtures.push(fixture.group);
+      fixtureBlockers.set(id, fixture.blockers);
+      room.add(fixture.group);
     }
     return Object.freeze({ id, label: labels[id], source: sources[id], port, room });
   });
@@ -112,7 +117,10 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     const cabinClear = id === 'bridge' || id === 'captain'
       ? imported.get(id)?.isWalkable(local.east, local.north, radius) ?? false
       : Math.abs(local.east) <= 2.6 - radius && local.north >= radius && local.north <= extents[id] - radius;
-    return cabinClear && cabinDetails.isWalkable(id, local.east, local.north, radius);
+    if (!cabinClear || !cabinDetails.isWalkable(id, local.east, local.north, radius)) return false;
+    const dx = (blocker: CabinBlocker) => Math.max(blocker.minX - local.east, local.east - blocker.maxX, 0);
+    const dn = (blocker: CabinBlocker) => Math.max(blocker.minNorth - local.north, local.north - blocker.maxNorth, 0);
+    return !(fixtureBlockers.get(id) ?? []).some(blocker => Math.hypot(dx(blocker), dn(blocker)) <= radius);
   }
 
   let disposed = false;
@@ -162,9 +170,10 @@ function fitPanoramaToWindow(window: Mesh, texture: Texture) {
 function buildLocalCabinFixture(
   id: GoalBWeiyangCabinId, depth: number,
   geometries: Set<BufferGeometry>, materials: Set<Material>,
-) {
+): LocalCabinFixture {
   const room = new Group();
   room.name = `goal-b-weiyang-${id}-visual-fixture`;
+  const blockers: CabinBlocker[] = [];
   const box = new BoxGeometry(1, 1, 1);
   geometries.add(box);
   const hull = new MeshStandardMaterial({ color: id === 'reactor' ? 0x3d4851 : 0x46545c, roughness: .84, metalness: .28 });
@@ -186,6 +195,12 @@ function buildLocalCabinFixture(
     mesh.position.set(x, y, -n);
     mesh.scale.set(width, height, length);
     room.add(mesh);
+    if (y - height / 2 < 1.8 && y + height / 2 > 0) {
+      blockers.push({
+        minX: x - width / 2, maxX: x + width / 2,
+        minNorth: n - length / 2, maxNorth: n + length / 2,
+      });
+    }
     return mesh;
   };
   add(`${id}-deck`, dark, 0, -.08, depth / 2, halfWidth * 2, .16, depth);
@@ -218,5 +233,5 @@ function buildLocalCabinFixture(
     }
     add('reactor-access-catwalk', dark, 0, 2.7, depth * .56, 5.0, .14, 1.0);
   }
-  return room;
+  return { group: room, blockers };
 }

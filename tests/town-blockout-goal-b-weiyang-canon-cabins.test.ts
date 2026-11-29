@@ -10,6 +10,14 @@ function worldAtPort(port: { east: number; north: number; yaw: number }, north: 
   return { east: port.east - Math.sin(theta) * north, north: port.north + Math.cos(theta) * north };
 }
 
+function worldAtLocal(port: { east: number; north: number; yaw: number }, east: number, north: number) {
+  const theta = port.yaw + Math.PI;
+  return {
+    east: port.east + Math.cos(theta) * east - Math.sin(theta) * north,
+    north: port.north + Math.sin(theta) * east + Math.cos(theta) * north,
+  };
+}
+
 test('five canonical cabins mount on frozen ports with clear walk-in entries', () => {
   const ring = createGoalBWeiyangMainRing();
   const hostBefore = [...ring.group.children];
@@ -33,6 +41,28 @@ test('five canonical cabins mount on frozen ports with clear walk-in entries', (
     assert.ok(ring.group.getObjectByName('reactor-disabled-core'));
     assert.equal(cabins.isWalkable(cabins.cabins[0]!.port.east, cabins.cabins[0]!.port.north, 'docking'), false,
       'the seam exactly at the door plane is not reported as a supported capsule center');
+
+    const dockingDoor = cabins.cabins.find(cabin => cabin.id === 'docking')!.port;
+    const dockingDoorCenter = worldAtLocal(dockingDoor, 0, 7.82);
+    const dockingDoorApproach = worldAtLocal(dockingDoor, 0, 7.25);
+    assert.equal(cabins.isWalkable(dockingDoorCenter.east, dockingDoorCenter.north, 'docking'), false,
+      'the closed inner pressure door blocks the full capsule footprint');
+    assert.equal(cabins.isWalkable(dockingDoorApproach.east, dockingDoorApproach.north, 'docking'), true,
+      'the player can approach but not cross the closed inner door');
+    const broadcastPort = cabins.cabins.find(cabin => cabin.id === 'broadcast')!.port;
+    const broadcastConsole = worldAtLocal(broadcastPort, 0, 2.15);
+    const broadcastSideAisle = worldAtLocal(broadcastPort, 1.5, 2.15);
+    assert.equal(cabins.isWalkable(broadcastConsole.east, broadcastConsole.north, 'broadcast'), false,
+      'broadcast radio console footprint blocks the capsule');
+    assert.equal(cabins.isWalkable(broadcastSideAisle.east, broadcastSideAisle.north, 'broadcast'), true,
+      'broadcast console keeps a supported side aisle');
+    const reactorPort = cabins.cabins.find(cabin => cabin.id === 'reactor')!.port;
+    const reactorCore = worldAtLocal(reactorPort, 0, 6.72);
+    const reactorSideAisle = worldAtLocal(reactorPort, 2, 6.72);
+    assert.equal(cabins.isWalkable(reactorCore.east, reactorCore.north, 'reactor'), false,
+      'reactor shell footprint blocks the capsule');
+    assert.equal(cabins.isWalkable(reactorSideAisle.east, reactorSideAisle.north, 'reactor'), true,
+      'reactor shell leaves a walkable service aisle');
   } finally {
     cabins.dispose();
     cabins.dispose();
