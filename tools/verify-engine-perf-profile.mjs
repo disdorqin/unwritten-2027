@@ -1,0 +1,595 @@
+/**
+ * Real-browser performance attribution harness for the town blockout.
+ *
+ * This tool answers one question with numbers: which stage of a frame actually
+ * costs time when the player turns, turns again, or moves fast - CPU JS, index
+ * rebuilds, GPU command submission, GPU execution, uploads, shader compiles or
+ * long tasks.
+ *
+ * It measures the *unmodified* production page: the viewer module is served
+ * through `page.route` with a small measurement tail appended, so pose, yaw and
+ * a render hook are reachable without editing repository source. The injected
+ * tail imports the shipped `engine-perf` GPU timer and WebGL probe, which makes
+ * this run a real-browser proof of those two modules.
+ *
+ * Run: node --import tsx tools/verify-engine-perf-profile.mjs --out .evidence/engine-perf/profile.json
+ * Options:
+ *   --url <url>            base URL (default http://127.0.0.1:5200/town-blockout.html)
+ *   --sites a,b,c          site keys from `--list-sites` (default all six)
+ *   --steps 36             one turn step is 360/steps degrees
+ *   --rounds 2             ABBA rounds per config
+ *   --configs default,cullOff,wideCache
+ *   --width 1280 --height 720
+ *   --swiftshader          render without a real GPU (functional only, never perf evidence)
+ *   --browser chrome|msedge
+ *   --no-server            do not start the dev server
+ *   --settle 2             frames to wait after each pose/yaw step
+ *
+ * The evidence JSON keeps every raw frame: interval, render submit ms, GPU ms
+ * (null when unavailable), draw calls, triangles, uploaded bytes, shader
+ * compiles, texture bytes and the frame's scenario mark.
+ */
+import { mkdir, writeFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import process from 'node:process';
+import { chromium } from 'playwright';
+import { summarizeSamples } from './voxel-tavern/town-blockout/engine-perf/metrics/frame-sampler.ts';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+
+function parseArgs(argv) {
+  const options = {
+    url: 'http://127.0.0.1:5200/town-blockout.html',
+    sites: undefined,
+    steps: 36,
+    rounds: 2,
+    configs: ['default', 'cullOff', 'wideCache'],
+    width: 1280,
+    height: 720,
+    swiftshader: false,
+    browser: 'chrome',
+    server: true,
+    settleFrames: 2,
+    out: path.join(ROOT, '.evidence/engine-perf', `profile-${new Date().toISOString().replace(/[:.]/g, '-')}.json`),
+    listSites: false,
+    timeoutMs: 180000,
+  };
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    const next = () => {
+      const value = argv[index + 1];
+      if (value === undefined) throw new Error(`${arg} needs a value`);
+      index += 1;
+      return value;
+    };
+    if (arg === '--url') options.url = next();
+    else if (arg === '--sites') options.sites = next().split(',').map((value) => value.trim()).filter(Boolean);
+    else if (arg === '--steps') options.steps = Math.max(4, Number(next()) | 0);
+    else if (arg === '--rounds') options.rounds = Math.max(1, Number(next()) | 0);
+    else if (arg === '--configs') options.configs = next().split(',').map((value) => value.trim()).filter(Boolean);
+    else if (arg === '--width') options.width = Math.max(320, Number(next()) | 0);
+    else if (arg === '--height') options.height = Math.max(240, Number(next()) | 0);
+    else if (arg === '--swiftshader') options.swiftshader = true;
+    else if (arg === '--browser') options.browser = next();
+    else if (arg === '--no-server') options.server = false;
+    else if (arg === '--settle') options.settleFrames = Math.max(1, Number(next()) | 0);
+    else if (arg === '--out') options.out = path.resolve(next());
+    else if (arg === '--list-sites') options.listSites = true;
+    else if (arg === '--timeout') options.timeoutMs = Math.max(30000, Number(next()) | 0);
+    else if (arg === '--help' || arg === '-h') {
+      console.log('see the header of tools/verify-engine-perf-profile.mjs for options');
+      process.exit(0);
+    } else throw new Error(`unknown argument ${arg}`);
+  }
+  return options;
+}
+
+/**
+ * Sites use the production `#jump` selector so every measurement starts on the
+ * same curated, walkable ground the audit used. `lookEast`/`lookNorth` is the
+ * heading target: the harness turns the camera exactly toward that world point.
+ *
+ * The six audit sites are: plaza, crater rim facing town, crater floor, front
+ * ridge mid station, cloud terrace and rear mountain. The last three live in
+ * the summit/cable domain and need the cable ride path; they are measured once
+ * the streaming adapter is wired to that scene.
+ */
+const SITES = [
+  { key: 'plaza', label: '广场', jump: '广场南侧', lookEast: 0, lookNorth: 159 },
+  { key: 'craterRim', label: '坑口朝镇', jump: '陨石坑口', lookEast: 0, lookNorth: 20, expect: [2, 159] },
+  { key: 'ridgePass', label: '山口', jump: '山口', lookEast: 0, lookNorth: 0, expect: [290, 300] },
+  { key: 'northForest', label: '北侧森林街区', jump: '北侧森林街区', lookEast: 159, lookNorth: 219.5, expect: [93, 378] },
+  { key: 'iceRink', label: '冰湖雪球场', jump: '冰湖雪球场', lookEast: 0, lookNorth: 0, expect: [350, 92.5] },
+  { key: 'station', label: '火车站', jump: '火车站', lookEast: 0, lookNorth: 0, expect: [526, 305] },
+];
+
+const CONFIGS = {
+  default: { label: '默认', query: 'profile' },
+  cullOff: { label: '关行走地形裁剪', query: 'profile&mTerrainCullOff' },
+  wideCache: { label: '宽角缓存', query: 'profile&mTurnCacheWide' },
+  warmup: { label: '加载期预热全部程序', query: 'profile', setup: ['warmup'] },
+  noCheck: { label: '关闭着色器错误回读', query: 'profile', setup: ['noCheck'] },
+  warmupNoCheck: { label: '预热+关闭错误回读', query: 'profile', setup: ['warmup', 'noCheck'] },
+  siteWarm: { label: '到位后预热当前视野', query: 'profile', siteSetup: ['warmup'] },
+  siteWarmNoCheck: { label: '到位后预热+关闭错误回读', query: 'profile', setup: ['noCheck'], siteSetup: ['warmup'] },
+};
+
+/** Appended to the viewer module. Runs inside the real page module scope. */
+const MEASUREMENT_TAIL = `
+;/* === engine-perf measurement tail (injected by tools/verify-engine-perf-profile.mjs) === */
+import { GpuTimer as __epGpuTimer } from './engine-perf/adapters/gpu-timer.ts';
+import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe.ts';
+const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
+const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
+const __ep = {
+  frames: [],
+  marks: [],
+  steps: [],
+  profile: null,
+  lastRenderMs: 0,
+  probeInstalled: Boolean(__epProbe && __epProbe.installed),
+  gpuTimer: Boolean(__epGpu),
+  maxFrames: 40000,
+};
+globalThis.__enginePerf = __ep;
+__ep.state = () => ({
+  east: x, north: n, ground, yaw, pitch, walking,
+  lookAllowed: lookAllowed(), moveAllowed: moveAllowed(),
+});
+__ep.teleport = (east, north) => settleTownLanding(east, north);
+__ep.setYaw = (value) => { yaw = value; };
+__ep.setPitch = (value) => { pitch = value; };
+__ep.setPose = (east, north, heading, tilt) => {
+  const landed = Number.isFinite(east) && Number.isFinite(north) ? settleTownLanding(east, north) : false;
+  if (Number.isFinite(heading)) yaw = heading;
+  if (Number.isFinite(tilt)) pitch = tilt;
+  return landed;
+};
+__ep.lookAt = (targetEast, targetNorth, tilt) => {
+  yaw = Math.atan2(targetEast - x, targetNorth - n);
+  if (Number.isFinite(tilt)) pitch = tilt;
+  return { yaw, pitch };
+};
+__ep.jump = (label) => {
+  selector.value = label;
+  const ok = visitSelectedDestination();
+  return { ok, ...__ep.state() };
+};
+__ep.programs = () => (renderer.info.programs ?? []).map((program) => ({
+  id: program.id, key: program.cacheKey, used: program.usedTimes,
+}));
+__ep.setCheckShaderErrors = (value) => {
+  renderer.debug.checkShaderErrors = Boolean(value);
+  return renderer.debug.checkShaderErrors;
+};
+__ep.probeRead = () => {
+  const frame = __epProbe ? __epProbe.read() : null;
+  if (__epProbe) __epProbe.beginFrame();
+  return frame;
+};
+__ep.warmup = async () => {
+  if (__epProbe) __epProbe.beginFrame();
+  const before = (renderer.info.programs ?? []).length;
+  const started = performance.now();
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch (error) {
+    return { ok: false, error: String(error), ms: performance.now() - started, programsBefore: before, programsAfter: (renderer.info.programs ?? []).length };
+  }
+  const probe = __ep.probeRead();
+  return {
+    ok: true,
+    ms: performance.now() - started,
+    programsBefore: before,
+    programsAfter: (renderer.info.programs ?? []).length,
+    compiles: probe ? probe.shaderCompiles : null,
+    links: probe ? probe.shaderLinks : null,
+    parallelShaderCompile: renderer.extensions.has('KHR_parallel_shader_compile'),
+  };
+};
+__ep.mark = (name) => {
+  __ep.marks.push({ name, at: performance.now(), frame: __ep.frames.length });
+  return __ep.marks.length;
+};
+__ep.clear = () => { __ep.frames.length = 0; __ep.marks.length = 0; __ep.steps.length = 0; };
+__ep.memory = () => ({
+  geometries: renderer.info.memory.geometries,
+  textures: renderer.info.memory.textures,
+  programs: renderer.info.programs ? renderer.info.programs.length : null,
+  calls: renderer.info.render.calls,
+  triangles: renderer.info.render.triangles,
+  points: renderer.info.render.points,
+});
+document.addEventListener('town-frame-profile', (event) => { __ep.profile = event.detail; }, true);
+const __epRender = renderer.render.bind(renderer);
+renderer.render = (sceneArg, cameraArg) => {
+  if (__epProbe) __epProbe.beginFrame();
+  if (__epGpu) __epGpu.begin();
+  const startedAt = performance.now();
+  __epRender(sceneArg, cameraArg);
+  __ep.lastRenderMs = performance.now() - startedAt;
+  if (__epGpu) { __epGpu.end(); __epGpu.poll(); }
+};
+let __epLastFrameAt = performance.now();
+const __epSample = (now) => {
+  if (__ep.frames.length < __ep.maxFrames) {
+    const probe = __epProbe ? __epProbe.read() : null;
+    const profile = __ep.profile;
+    __ep.frames.push({
+      at: now,
+      gapMs: now - __epLastFrameAt,
+      renderMs: __ep.lastRenderMs,
+      gpuMs: __epGpu ? __epGpu.read() : null,
+      draws: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      points: renderer.info.render.points,
+      bufferBytes: probe ? probe.bufferBytes : 0,
+      textureBytes: probe ? probe.textureBytes : 0,
+      uploadCalls: probe ? probe.uploadCalls : 0,
+      shaderCompiles: probe ? probe.shaderCompiles : 0,
+      shaderLinks: probe ? probe.shaderLinks : 0,
+      textureUploads: probe ? probe.textureUploads : 0,
+      detailMs: profile ? profile.detailMs : null,
+      movementMs: profile ? profile.movementMs : null,
+      weatherMs: profile ? profile.weatherMs : null,
+      feedbackMs: profile ? profile.feedbackMs : null,
+      mark: __ep.marks.length ? __ep.marks[__ep.marks.length - 1].name : null,
+    });
+  }
+  __epLastFrameAt = now;
+  requestAnimationFrame(__epSample);
+};
+requestAnimationFrame(__epSample);
+`;
+
+async function waitForServer(url, timeoutMs = 60000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(url, { method: 'GET' });
+      if (response.ok) return true;
+    } catch {
+      /* not up yet */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return false;
+}
+
+function startDevServer() {
+  const child = spawn(process.execPath, [
+    path.join(ROOT, 'node_modules/vite/bin/vite.js'),
+    'tools/voxel-tavern',
+    '--port', '5200',
+    '--strictPort',
+  ], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  let output = '';
+  child.stdout.on('data', (chunk) => { output += chunk.toString(); });
+  child.stderr.on('data', (chunk) => { output += chunk.toString(); });
+  child.on('exit', (code) => {
+    if (code !== 0) console.error(`[perf-profile] dev server exited ${code}: ${output.slice(-2000)}`);
+  });
+  return child;
+}
+
+function launchArgs(options) {
+  const args = [
+    '--disable-background-timer-throttling',
+    '--disable-renderer-backgrounding',
+    '--disable-backgrounding-occluded-windows',
+    '--autoplay-policy=no-user-gesture-required',
+  ];
+  if (options.swiftshader) {
+    args.push('--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
+  } else {
+    args.push('--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization');
+  }
+  return args;
+}
+
+async function preparePage(context) {
+  const page = await context.newPage();
+  let injected = 0;
+  await page.route('**/town-blockout/viewer.ts*', async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    if (body.includes('engine-perf measurement tail')) return route.fulfill({ response, body });
+    injected += 1;
+    return route.fulfill({ response, body: `${body}\n${MEASUREMENT_TAIL}` });
+  });
+  await page.addInitScript(() => {
+    try { localStorage.setItem('unwritten.quality.tier.v1', 'smooth'); } catch { /* ignore */ }
+  });
+  return { page, injected: () => injected };
+}
+
+async function waitReady(page, options, url) {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console.error: ${message.text()}`);
+  });
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: options.timeoutMs });
+  // Desktop entry auto-starts; the guide button only appears for embedded chat
+  // browsers, so readiness is "the loading gate lifted and a canvas exists".
+  try {
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#scene canvas');
+      const failed = document.getElementById('town-entry-error');
+      return (Boolean(canvas) && !document.body.classList.contains('town-entry-pending')) ||
+        Boolean(failed && !failed.hidden);
+    }, undefined, { timeout: options.timeoutMs });
+  } catch (error) {
+    throw new Error(`entry never became ready. page errors: ${errors.slice(-8).join(' | ') || 'none'}`);
+  }
+  const failure = await page.evaluate(() => {
+    const failed = document.getElementById('town-entry-error');
+    return failed && !failed.hidden ? failed.textContent?.trim() : null;
+  });
+  if (failure) throw new Error(`entry failed: ${failure}. page errors: ${errors.slice(-8).join(' | ') || 'none'}`);
+  await page.waitForFunction(() => {
+    const perf = globalThis.__enginePerf;
+    return Boolean(perf) && perf.frames.length > 20 && Boolean(perf.profile);
+  }, undefined, { timeout: options.timeoutMs });
+  const canvas = page.locator('#scene canvas');
+  await canvas.click({ position: { x: 40, y: 40 } });
+}
+
+async function frameCount(page) {
+  return page.evaluate(() => globalThis.__enginePerf.frames.length);
+}
+
+async function waitFrames(page, count) {
+  const start = await frameCount(page);
+  await page.waitForFunction(
+    ({ start, count }) => globalThis.__enginePerf.frames.length >= start + count,
+    { start, count },
+    { timeout: 30000 },
+  );
+}
+
+async function mark(page, name) {
+  await page.evaluate((value) => globalThis.__enginePerf.mark(value), name);
+}
+
+async function turnBy(page, fromYaw, delta, steps, settle) {
+  for (let step = 1; step <= steps; step += 1) {
+    const yaw = fromYaw + (delta * step) / steps;
+    await page.evaluate((value) => {
+      const perf = globalThis.__enginePerf;
+      perf.steps.push({ at: performance.now(), yaw: value, frame: perf.frames.length });
+      perf.setYaw(value);
+    }, yaw);
+    await waitFrames(page, settle);
+  }
+}
+
+async function goToSite(page, site) {
+  const result = await page.evaluate((label) => globalThis.__enginePerf.jump(label), site.jump);
+  await waitFrames(page, 6);
+  await page.evaluate(({ lookEast, lookNorth }) => globalThis.__enginePerf.lookAt(lookEast, lookNorth, -0.05), site);
+  await waitFrames(page, 30);
+  const state = await page.evaluate(() => globalThis.__enginePerf.state());
+  const drift = site.expect
+    ? Math.hypot(state.east - site.expect[0], state.north - site.expect[1])
+    : null;
+  if (!result.ok) throw new Error(`jump to ${site.jump} failed: ${JSON.stringify(state)}`);
+  if (drift !== null && drift > 6) {
+    console.warn(`[perf-profile] ${site.key}: landed ${drift.toFixed(1)}m from the curated point; recording actual position`);
+  }
+  return { ...state, requestedJump: site.jump, jumpOk: result.ok, driftFromCurated: drift };
+}
+
+async function runScenario(page, site, options, config = {}) {
+  const stepCount = options.steps;
+  const fullTurn = Math.PI * 2;
+  const state = await goToSite(page, site);
+  const siteSetup = [];
+  for (const step of config.siteSetup ?? []) {
+    if (step === 'warmup') {
+      const result = await page.evaluate(() => globalThis.__enginePerf.warmup());
+      siteSetup.push({ step, result });
+      await waitFrames(page, 4);
+    }
+  }
+  if (!state.walking) console.warn(`[perf-profile] ${site.key}: player is not walking; turn culling would be inactive`);
+  const yaw0 = state.yaw;
+  await mark(page, 'still');
+  await waitFrames(page, 90);
+  await mark(page, 'firstTurn');
+  await turnBy(page, yaw0, fullTurn, stepCount, options.settleFrames);
+  await mark(page, 'repeatTurn');
+  await turnBy(page, yaw0, fullTurn, stepCount, options.settleFrames);
+  await mark(page, 'walkStraight');
+  await page.keyboard.down('w');
+  try { await waitFrames(page, 90); } finally { await page.keyboard.up('w'); }
+  await mark(page, 'walkTurn');
+  await page.keyboard.down('w');
+  try {
+    await turnBy(page, yaw0, Math.PI, Math.max(8, Math.round(stepCount / 2)), options.settleFrames);
+  } finally { await page.keyboard.up('w'); }
+  await mark(page, 'end');
+  return { ...state, yaw0, siteSetup };
+}
+
+function selectFrames(frames, fromMark, toMark) {
+  const from = frames.findIndex((frame) => frame.mark === fromMark);
+  const to = from < 0 ? -1 : frames.findIndex((frame, index) => index > from && frame.mark === toMark);
+  return from < 0 ? [] : frames.slice(from, to < 0 ? frames.length : to);
+}
+
+function summarizeScenario(frames, fromMark, toMark) {
+  const selected = selectFrames(frames, fromMark, toMark);
+  const summary = summarizeSamples(selected.map((frame) => ({
+    atMs: frame.at,
+    frameMs: frame.gapMs,
+    longTaskMs: frame.longTaskMs ?? 0,
+    counters: {
+      frameMs: frame.gapMs,
+      cpuStages: {
+        render: frame.renderMs,
+        detail: frame.detailMs ?? 0,
+        movement: frame.movementMs ?? 0,
+        weather: frame.weatherMs ?? 0,
+        feedback: frame.feedbackMs ?? 0,
+      },
+      gpuMs: frame.gpuMs,
+      draws: frame.draws,
+      triangles: frame.triangles,
+      uploadBytes: frame.bufferBytes,
+      cacheHits: 0,
+      cacheMisses: 0,
+    },
+  })));
+  const bufferBytes = selected.reduce((total, frame) => total + frame.bufferBytes, 0);
+  const textureBytes = selected.reduce((total, frame) => total + frame.textureBytes, 0);
+  const shaderCompiles = selected.reduce((total, frame) => total + frame.shaderCompiles, 0);
+  const textureUploads = selected.reduce((total, frame) => total + frame.textureUploads, 0);
+  const trimmed = selected.slice(2).map((frame) => frame.gapMs);
+  return {
+    ...summary,
+    frames: selected.length,
+    bufferBytes,
+    textureBytes,
+    shaderCompiles,
+    textureUploads,
+    slowest: selected
+      .map((frame, index) => ({ index, at: frame.at, gapMs: frame.gapMs, renderMs: frame.renderMs, detailMs: frame.detailMs, gpuMs: frame.gpuMs, bufferBytes: frame.bufferBytes, drawCalls: frame.draws }))
+      .sort((left, right) => right.gapMs - left.gapMs)
+      .slice(0, 5),
+    p95WithoutWarmup: trimmed.length ? summarizeSamples(trimmed.map((gapMs, index) => ({ atMs: index, frameMs: gapMs }))).p95 : null,
+  };
+}
+
+async function runConfig(browser, options, configName) {
+  const config = CONFIGS[configName];
+  if (!config) throw new Error(`unknown config ${configName}`);
+  const context = await browser.newContext({
+    viewport: { width: options.width, height: options.height },
+    deviceScaleFactor: 1,
+  });
+  const { page, injected } = await preparePage(context);
+  const url = `${options.url}${options.url.includes('?') ? '&' : '?'}${config.query}`;
+  const startedAt = Date.now();
+  await waitReady(page, options, url);
+  const armSetup = [];
+  for (const step of config.setup ?? []) {
+    if (step === 'noCheck') {
+      armSetup.push({ step, result: await page.evaluate(() => globalThis.__enginePerf.setCheckShaderErrors(false)) });
+    } else if (step === 'warmup') {
+      const result = await page.evaluate(() => globalThis.__enginePerf.warmup());
+      armSetup.push({ step, result });
+      console.log(`[perf-profile] ${configName} warmup ${JSON.stringify(result)}`);
+      await waitFrames(page, 4);
+    }
+  }
+  const memoryStart = await page.evaluate(() => globalThis.__enginePerf.memory());
+  const sites = options.sites ?? SITES.map((site) => site.key);
+  const scenarios = [];
+  for (const siteKey of sites) {
+    const site = SITES.find((candidate) => candidate.key === siteKey);
+    if (!site) throw new Error(`unknown site ${siteKey}; use --list-sites to print keys`);
+    const before = await frameCount(page);
+    const state = await runScenario(page, site, options, config);
+    const frames = await page.evaluate(() => globalThis.__enginePerf.frames);
+    const slice = frames.slice(before);
+    const marks = await page.evaluate(() => globalThis.__enginePerf.marks);
+    const steps = await page.evaluate(() => globalThis.__enginePerf.steps);
+    const summary = Object.fromEntries(
+      ['still', 'firstTurn', 'repeatTurn', 'walkStraight', 'walkTurn'].map((name) => [name, summarizeScenario(slice, name, name === 'walkTurn' ? 'end' : undefined)]),
+    );
+    scenarios.push({
+      site: site.key,
+      label: site.label,
+      requested: { jump: site.jump, lookEast: site.lookEast, lookNorth: site.lookNorth },
+      landed: state,
+      siteSetup: state.siteSetup ?? [],
+      marks: marks.slice(-6),
+      turnSteps: steps.length,
+      summary,
+      frames: slice,
+    });
+    const first = summary.firstTurn;
+    console.log(`[perf-profile] ${configName} ${site.key}: still p95 ${summary.still.p95.toFixed(1)}ms | firstTurn p95 ${first.p95.toFixed(1)}ms max ${first.max.toFixed(1)}ms | repeatTurn p95 ${summary.repeatTurn.p95.toFixed(1)}ms | buffers ${first.bufferBytes}B compiles ${first.shaderCompiles} | render ${first.stageP95.render.toFixed(1)}ms detail ${first.stageP95.detail.toFixed(1)}ms gpu ${first.gpuMsP95 === null ? 'n/a' : first.gpuMsP95.toFixed(1)}`);
+  }
+  const memoryEnd = await page.evaluate(() => globalThis.__enginePerf.memory());
+  const programs = await page.evaluate(() => globalThis.__enginePerf.programs());
+  const programKeys = new Set(programs.map((program) => program.key));
+  const result = {
+    config: configName,
+    label: config.label,
+    url,
+    armSetup,
+    programs: { count: programs.length, uniqueKeys: programKeys.size, compilesTotal: programs.reduce((sum, program) => sum + (program.used ?? 0), 0) },
+    viewport: { width: options.width, height: options.height },
+    injectedViewer: injected(),
+    probeInstalled: await page.evaluate(() => globalThis.__enginePerf.probeInstalled),
+    gpuTimerAvailable: await page.evaluate(() => globalThis.__enginePerf.gpuTimer),
+    swiftShader: options.swiftshader,
+    elapsedMs: Date.now() - startedAt,
+    memoryStart,
+    memoryEnd,
+    scenarios,
+  };
+  await context.close();
+  return result;
+}
+
+async function main() {
+  const options = parseArgs(process.argv.slice(2));
+  if (options.listSites) {
+    for (const site of SITES) console.log(`${site.key}\t${site.label}\tjump=${site.jump}\tlookAt=${site.lookEast},${site.lookNorth}`);
+    return;
+  }
+  let server;
+  if (options.server) {
+    const healthy = await waitForServer('http://127.0.0.1:5200/town-blockout.html', 1200);
+    if (!healthy) {
+      console.log('[perf-profile] starting vite dev server on 5200');
+      server = startDevServer();
+      if (!await waitForServer('http://127.0.0.1:5200/town-blockout.html', 60000)) throw new Error('dev server did not come up');
+    }
+  }
+  const browser = await chromium.launch({
+    channel: options.browser === 'msedge' ? 'msedge' : 'chrome',
+    headless: true,
+    args: launchArgs(options),
+  });
+  const browserVersion = browser.version();
+  const runs = [];
+  try {
+    for (let round = 0; round < options.rounds; round += 1) {
+      const order = round % 2 === 0 ? options.configs : [...options.configs].reverse();
+      for (const configName of order) {
+        console.log(`[perf-profile] round ${round + 1}/${options.rounds} config ${configName}`);
+        runs.push({ round: round + 1, ...(await runConfig(browser, options, configName)) });
+      }
+    }
+  } finally {
+    await browser.close();
+    if (server) server.kill();
+  }
+  const evidence = {
+    schema: 'town-engine-perf/profile@1',
+    generatedAt: new Date().toISOString(),
+    browser: 'chromium ' + browserVersion,
+    options: { sites: options.sites ?? SITES.map((site) => site.key), steps: options.steps, settleFrames: options.settleFrames, rounds: options.rounds, configs: options.configs },
+    notes: [
+      'gapMs is the wall-clock frame interval between animation frames (vsync capped).',
+      'renderMs is the JS time spent inside renderer.render (command submission, not GPU execution).',
+      'gpuMs comes only from EXT_disjoint_timer_query_webgl2 and is null when unavailable.',
+      'bufferBytes counts bufferData/bufferSubData payloads: index rebuilds and attribute uploads.',
+      'swiftShader runs are functional evidence only and must not be used as performance proof.',
+    ],
+    runs,
+  };
+  await mkdir(path.dirname(options.out), { recursive: true });
+  await writeFile(options.out, JSON.stringify(evidence, null, 2));
+  console.log(`[perf-profile] evidence -> ${options.out}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

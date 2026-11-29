@@ -3,6 +3,7 @@ export * from './core/contracts';
 export * from './core/registry';
 export * from './core/planner';
 export * from './core/engine';
+export * from './core/spatial-index';
 export * from './cache/resource-cache';
 export * from './streaming/budget-queue';
 export * from './streaming/build-coordinator';
