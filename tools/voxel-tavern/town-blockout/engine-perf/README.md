@@ -65,5 +65,17 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 
 验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（另有全量 `tests/town-engine-perf-*.test.ts` 141 项）。
 
+## PF02-B 多态与状态差异层
+
+两层：`assets/variant-set.ts`（纯核心状态/差异）→`adapters/variant-switch.ts`（Three 实际切换）。
+
+- `VariantSlot` 把「公共静态底座」与「离散状态」分开：`basePartIds/baseRevision` 永不属于任何变体资源；`variants[variantId]` 只列该状态独有的部件与 revision。因此状态翻转时重建键里根本没有底座部件。
+- `VariantSet.apply()` 处理权威消息 `{domainId,assetId,stateGroup,stateId,sequence}`：每 slot 严格递增、旧 sequence/未知 slot/未知 variant 直接拒绝；同一状态被权威重申时返回 `changed:false` 与空差异，调用方可零工作跳过。
+- `VariantSwitchController`：用 `ResourceCache`（租约+字节预算）、`BuildCoordinator`（同一变体并发去重）与 `ThreeRenderPort` 完成「构建→上传→warm→显示→释放旧」。变体上传后先隐藏，warm 通过且未被更新的 sequence 取代才显示；被取代的异步结果永远不会闪现，构建失败/取消保留旧状态可见。重复切换已缓存且 revision 未变的变体是 cache hit：0 build、0 upload。
+- 四 fixture（真实 Three 对象与端口，见 `tests/town-engine-perf-variant.test.ts`）：同房灯开关（只建 bulb；off/on 循环命中缓存）、天空之城梦/空（共享 `sky-wall` 底座永不出现在 build 键）、矿点采集（只换 crystal/rubble，pick target 与碰撞代理节点数、父级、可见性不变）、未央号舱门（五轮开关只上传两个叶片各一次）。
+- 真实玩家路径的边界：F 只提供控制器与状态集，不接管权威状态、拾取、碰撞、联机；宿主把既有状态消息转成 `VariantStateMessage`，由宿主决定哪些状态组走此路径（未知模型仍走原路径）。
+
+验证：`node --import tsx --test tests/town-engine-perf-variant.test.ts`（8 用例）；全量 149 用例见上。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。

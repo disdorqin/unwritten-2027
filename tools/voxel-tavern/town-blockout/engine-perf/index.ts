@@ -1,5 +1,6 @@
-export * from './residency';
+﻿export * from './residency';
 export * from './assets/asset-descriptor';
+export * from './assets/variant-set';
 export * from './core/contracts';
 export * from './core/registry';
 export * from './core/planner';
