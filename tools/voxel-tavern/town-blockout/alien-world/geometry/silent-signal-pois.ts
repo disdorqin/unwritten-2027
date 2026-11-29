@@ -1,0 +1,303 @@
+import {
+  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
+  MeshStandardMaterial, SphereGeometry, Vector3,
+} from 'three';
+
+export interface SilentSize { readonly east: number; readonly height: number; readonly north: number }
+
+/** Axis-aligned solid used by the host adapter; center is local E/Y/-N metres. */
+export interface SilentCollisionBox {
+  readonly center: readonly [number, number, number];
+  readonly size: readonly [number, number, number];
+  readonly role: 'support' | 'blocker';
+}
+
+export interface SilentPoiAsset {
+  readonly id: string;
+  /** Group origin is the asset's ground-plane center; units are metres, Y up, Z = -north. */
+  readonly group: Group;
+  readonly size: SilentSize;
+  readonly collision: readonly SilentCollisionBox[];
+  /** For bowl/ramp assets, this exact visible triangulation is the support/collision authority. */
+  readonly supportGeometry?: BufferGeometry;
+  dispose(): void;
+}
+
+const MAT = {
+  basalt: new MeshStandardMaterial({ color: '#252a32', roughness: 0.94, flatShading: true }),
+  shadow: new MeshStandardMaterial({ color: '#141920', roughness: 0.91, flatShading: true }),
+  silver: new MeshStandardMaterial({ color: '#929ba7', metalness: 0.48, roughness: 0.57, flatShading: true }),
+  pale: new MeshStandardMaterial({ color: '#bdc5ce', metalness: 0.36, roughness: 0.64, flatShading: true }),
+  cold: new MeshStandardMaterial({ color: '#69c8d9', emissive: '#174552', emissiveIntensity: 0.42, metalness: 0.2, roughness: 0.38 }),
+  darkGlass: new MeshStandardMaterial({ color: '#101e28', emissive: '#092c39', emissiveIntensity: 0.22, metalness: 0.5, roughness: 0.2 }),
+};
+
+function mesh<T extends BufferGeometry>(geometry: T, material: MeshStandardMaterial, at: readonly [number, number, number]): Mesh<T, MeshStandardMaterial> {
+  const m = new Mesh(geometry, material);
+  m.position.set(...at);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function box(group: Group, material: MeshStandardMaterial, at: readonly [number, number, number], size: readonly [number, number, number], rotationY = 0): void {
+  const m = mesh(new BoxGeometry(...size), material, at);
+  m.rotation.y = rotationY;
+  group.add(m);
+}
+
+function cylinder(
+  group: Group, material: MeshStandardMaterial, at: readonly [number, number, number],
+  radiusTop: number, radiusBottom: number, height: number, sides = 8, rotation: readonly [number, number, number] = [0, 0, 0],
+): void {
+  const m = mesh(new CylinderGeometry(radiusTop, radiusBottom, height, sides, 1, false), material, at);
+  m.rotation.set(...rotation);
+  group.add(m);
+}
+
+function cone(group: Group, material: MeshStandardMaterial, at: readonly [number, number, number], radius: number, height: number, sides = 8): void {
+  group.add(mesh(new ConeGeometry(radius, height, sides), material, at));
+}
+
+function segment(group: Group, material: MeshStandardMaterial, start: Vector3, end: Vector3, thickness: number): void {
+  const delta = end.clone().sub(start);
+  const beam = mesh(new CylinderGeometry(thickness, thickness, delta.length(), 6), material, [0, 0, 0]);
+  beam.position.copy(start).add(end).multiplyScalar(0.5);
+  beam.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), delta.normalize());
+  group.add(beam);
+}
+
+function collider(center: readonly [number, number, number], size: readonly [number, number, number], role: SilentCollisionBox['role']): SilentCollisionBox {
+  return Object.freeze({ center, size, role });
+}
+
+function asset(
+  id: string, group: Group, size: SilentSize, collision: SilentCollisionBox[], supportGeometry?: BufferGeometry,
+): SilentPoiAsset {
+  let disposed = false;
+  return Object.freeze({
+    id, group, size: Object.freeze(size), collision: Object.freeze(collision), supportGeometry,
+    dispose() {
+      if (disposed) return;
+      const geometries = new Set<BufferGeometry>();
+      const materials = new Set<MeshStandardMaterial>();
+      group.traverse((object) => {
+        if (!(object instanceof Mesh)) return;
+        geometries.add(object.geometry);
+        const material = object.material;
+        if (Array.isArray(material)) material.forEach((entry) => { if (entry instanceof MeshStandardMaterial) materials.add(entry); });
+        else if (material instanceof MeshStandardMaterial) materials.add(material);
+      });
+      geometries.forEach((geometry) => geometry.dispose());
+      materials.forEach((material) => {
+        if (Object.values(MAT).includes(material)) return;
+        material.dispose();
+      });
+      disposed = true;
+    },
+  });
+}
+
+function createFootPlatform(group: Group, width: number, depth: number): void {
+  // Center deck plus four flush extension plates creates an actual, walkable 90%-footprint pad.
+  box(group, MAT.shadow, [0, 0.14, 0], [width * 0.58, 0.28, depth * 0.58]);
+  box(group, MAT.silver, [0, 0.31, 0], [width * 0.42, 0.08, depth * 0.42]);
+  box(group, MAT.basalt, [-width * 0.38, 0.12, 0], [width * 0.22, 0.24, depth * 0.56]);
+  box(group, MAT.basalt, [width * 0.38, 0.12, 0], [width * 0.22, 0.24, depth * 0.56]);
+  box(group, MAT.basalt, [0, 0.12, -depth * 0.38], [width * 0.56, 0.24, depth * 0.22]);
+  box(group, MAT.basalt, [0, 0.12, depth * 0.38], [width * 0.56, 0.24, depth * 0.22]);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    const x = Math.cos(a) * width * 0.35;
+    const z = Math.sin(a) * depth * 0.35;
+    box(group, MAT.basalt, [x, 0.11, z], [width * 0.12, 0.22, depth * 0.12], a);
+  }
+}
+
+/** 24×24m relay station, centered on the frozen E376/N340 anchor. */
+export function createSilentRelayStation(): SilentPoiAsset {
+  const group = new Group();
+  group.name = 'goal-a:silent-signal:relay-station';
+  createFootPlatform(group, 24, 24);
+  // Hexagonal instrument bunker with a recessed, clearly readable entry bay.
+  cylinder(group, MAT.basalt, [0, 2.1, 0], 5.1, 5.1, 3.5, 6);
+  cylinder(group, MAT.shadow, [0, 4.15, 0], 4.9, 5.1, 0.8, 6);
+  box(group, MAT.darkGlass, [0, 1.55, -5.05], [2.4, 2.0, 0.12]);
+  box(group, MAT.pale, [0, 0.45, -5.2], [3.1, 0.12, 1.3]);
+  // Tower, ring braces, three radial booms and segmented dish.
+  cylinder(group, MAT.silver, [0, 6.7, 0], 0.42, 0.68, 5.6, 8);
+  cylinder(group, MAT.cold, [0, 8.6, 0], 1.3, 1.3, 0.22, 12);
+  cylinder(group, MAT.silver, [0, 9.45, 0], 1.65, 0.24, 1.35, 12);
+  cone(group, MAT.cold, [0, 10.32, 0], 0.5, 0.9, 8);
+  for (let i = 0; i < 3; i++) {
+    const a = i * (Math.PI * 2 / 3);
+    const x = Math.cos(a), z = Math.sin(a);
+    segment(group, MAT.pale, new Vector3(x * 0.5, 4.9, z * 0.5), new Vector3(x * 4.6, 7.1, z * 4.6), 0.12);
+    box(group, MAT.darkGlass, [x * 5.3, 5.7, z * 5.3], [3.4, 0.16, 2.0], -a);
+    box(group, MAT.silver, [x * 5.3, 5.85, z * 5.3], [3.4, 0.08, 0.12], -a);
+  }
+  // Calibration console / tactile service box and illuminated status bar.
+  box(group, MAT.basalt, [4.9, 0.85, -2.2], [2.4, 1.5, 1.4], -0.2);
+  box(group, MAT.cold, [4.9, 1.22, -2.94], [1.2, 0.24, 0.06], -0.2);
+  for (let i = 0; i < 4; i++) cylinder(group, MAT.silver, [-5 + i * 3.3, 0.72, 5.7], 0.19, 0.25, 0.9, 6);
+  const collision = [
+    collider([0, 0.14, 0], [13.92, 0.28, 13.92], 'support'),
+    collider([0, 0.31, 0], [10.08, 0.08, 10.08], 'support'),
+    collider([-9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
+    collider([9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
+    collider([0, 0.12, -9.12], [13.44, 0.24, 5.28], 'support'),
+    collider([0, 0.12, 9.12], [13.44, 0.24, 5.28], 'support'),
+    collider([0, 2.1, 0], [10.2, 3.5, 10.2], 'blocker'),
+    collider([0, 6.7, 0], [1.2, 5.6, 1.2], 'blocker'),
+    collider([4.9, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker'),
+    collider([0, 0.45, -5.2], [3.1, 0.12, 1.3], 'support'),
+  ];
+  return asset('signal-relay-station', group, { east: 24, height: 11, north: 24 }, collision);
+}
+
+/** 40×32m observatory with segmented array and an accessible central floor. */
+export function createSilentObservationCenter(): SilentPoiAsset {
+  const group = new Group();
+  group.name = 'goal-a:silent-signal:observation-center';
+  createFootPlatform(group, 40, 32);
+  // Four low octagonal rooms around a central instrument atrium leave a 4m entry lane.
+  box(group, MAT.basalt, [-8, 1.8, -4], [11, 3.2, 10]);
+  box(group, MAT.basalt, [8, 1.8, -4], [11, 3.2, 10]);
+  box(group, MAT.shadow, [-8, 1.8, 7], [11, 3.2, 8]);
+  box(group, MAT.shadow, [8, 1.8, 7], [11, 3.2, 8]);
+  // Sloped roof ribs, cut-out lightwell and colored observation glazing.
+  for (const x of [-13, -3, 3, 13]) {
+    segment(group, MAT.silver, new Vector3(x, 3.35, -8.8), new Vector3(x * 0.72, 5.2, -0.5), 0.18);
+    segment(group, MAT.silver, new Vector3(x * 0.72, 5.2, -0.5), new Vector3(x, 3.35, 8.8), 0.18);
+  }
+  box(group, MAT.darkGlass, [0, 3.3, -4.1], [5.5, 0.08, 2.4]);
+  box(group, MAT.cold, [0, 2.5, -9.18], [5.2, 0.26, 0.08]);
+  box(group, MAT.cold, [0, 2.5, 9.18], [5.2, 0.26, 0.08]);
+  // Central map table, three instrument pedestals, and a segmented long-baseline array.
+  cylinder(group, MAT.shadow, [0, 0.8, 0], 2.6, 2.9, 1.6, 8);
+  cylinder(group, MAT.cold, [0, 1.68, 0], 2.2, 2.2, 0.14, 12);
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3 - Math.PI / 2;
+    const x = Math.cos(a) * 12.5, z = Math.sin(a) * 9;
+    cylinder(group, MAT.silver, [x, 1.25, z], 0.72, 0.95, 2.5, 8);
+    cylinder(group, MAT.darkGlass, [x, 2.58, z], 1.05, 0.28, 0.45, 8);
+    cone(group, MAT.cold, [x, 3.08, z], 0.72, 0.65, 8);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = -16 + i * 8;
+    box(group, MAT.silver, [x, 0.45, 12], [3.4, 0.7, 1.2]);
+    box(group, MAT.darkGlass, [x, 1.05, 12], [2.6, 0.5, 0.8], -0.18);
+  }
+  box(group, MAT.basalt, [0, 0.58, -12], [4.2, 1.16, 2.4]);
+  box(group, MAT.cold, [0, 1.15, -13.24], [2.2, 0.18, 0.08]);
+  const collision = [
+    collider([0, 0.14, 0], [23.2, 0.28, 18.56], 'support'),
+    collider([-15.2, 0.12, 0], [8.8, 0.24, 17.92], 'support'),
+    collider([15.2, 0.12, 0], [8.8, 0.24, 17.92], 'support'),
+    collider([0, 0.12, -12.16], [22.4, 0.24, 7.04], 'support'),
+    collider([0, 0.12, 12.16], [22.4, 0.24, 7.04], 'support'),
+    collider([-8, 1.8, -4], [11, 3.2, 10], 'blocker'),
+    collider([8, 1.8, -4], [11, 3.2, 10], 'blocker'),
+    collider([-8, 1.8, 7], [11, 3.2, 8], 'blocker'),
+    collider([8, 1.8, 7], [11, 3.2, 8], 'blocker'),
+    collider([0, 0.8, 0], [5.8, 1.6, 5.8], 'blocker'),
+  ];
+  return asset('observation-center-array', group, { east: 40, height: 5.6, north: 32 }, collision);
+}
+
+/** 48×32m open-air star platform: real pad, tripod instruments, safe low rails. */
+export function createSilentStargazingPlatform(): SilentPoiAsset {
+  const group = new Group();
+  group.name = 'goal-a:silent-signal:stargazing-platform';
+  // Octagonal pad, central star chart, four arc railings with intentional 4m openings.
+  const pad = mesh(new CylinderGeometry(15.6, 16, 0.36, 8), MAT.basalt, [0, 0.18, 0]);
+  pad.scale.x = 1.5;
+  group.add(pad);
+  const inlay = mesh(new CylinderGeometry(12.9, 12.9, 0.08, 8), MAT.silver, [0, 0.39, 0]);
+  inlay.scale.x = 1.5;
+  group.add(inlay);
+  cylinder(group, MAT.darkGlass, [0, 0.49, 0], 5.2, 5.2, 0.12, 12);
+  cylinder(group, MAT.cold, [0, 0.58, 0], 4.5, 4.5, 0.08, 12);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * 13.4, z = sz * 13.4;
+    for (let n = 0; n < 4; n++) {
+      const px = x + sx * (n - 1.5) * 0.75;
+      const pz = z + sz * (n - 1.5) * 0.75;
+      cylinder(group, MAT.silver, [px, 0.9, pz], 0.08, 0.08, 1.05, 6);
+    }
+    box(group, MAT.silver, [x, 1.34, z], [4.3, 0.08, 0.08], Math.atan2(sz, sx));
+  }
+  // Three readable low-tech telescope gimbals, all within footprint.
+  for (let i = 0; i < 3; i++) {
+    const x = -7 + i * 7, z = -5;
+    cylinder(group, MAT.shadow, [x, 0.84, z], 0.9, 1.15, 1.3, 8);
+    segment(group, MAT.pale, new Vector3(x, 1.35, z), new Vector3(x - 0.9, 3.25, z - 1.4), 0.12);
+    segment(group, MAT.pale, new Vector3(x, 1.35, z), new Vector3(x + 0.9, 3.25, z - 1.4), 0.12);
+    segment(group, MAT.silver, new Vector3(x, 1.35, z), new Vector3(x, 3.25, z + 1.2), 0.1);
+    cylinder(group, MAT.silver, [x, 3.6, z - 1.5], 0.44, 0.44, 2.5, 8, [Math.PI / 2.3, 0, 0]);
+    cylinder(group, MAT.cold, [x, 3.6, z - 2.78], 0.28, 0.28, 0.12, 8, [Math.PI / 2.3, 0, 0]);
+  }
+  // Low, segmented information kiosk.
+  box(group, MAT.shadow, [8.3, 0.88, 3.4], [2.4, 1.5, 1.6], -0.1);
+  box(group, MAT.cold, [8.3, 1.28, 2.56], [1.2, 0.28, 0.07], -0.1);
+  const collision = [
+    collider([0, 0.18, 0], [46.8, 0.36, 31.2], 'support'),
+    collider([0, 0.49, 0], [7.36, 0.12, 7.36], 'blocker'),
+    collider([8.3, 0.88, 3.4], [2.4, 1.5, 1.6], 'blocker'),
+    collider([-7, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
+    collider([0, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
+    collider([7, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
+  ];
+  return asset('silent-stargazing-platform', group, { east: 48, height: 5, north: 32 }, collision);
+}
+
+/** Crater bowl/rim mesh for the frozen 60–90m impact-crater ring POI. */
+export function createSilentImpactCrater(radius = 75, depth = 16, rimHeight = 5): SilentPoiAsset {
+  if (![radius, depth, rimHeight].every(Number.isFinite) || radius < 60 || radius > 90 || depth < 8 || depth > 20 || rimHeight < 3 || rimHeight > 8)
+    throw new RangeError('crater dimensions must stay inside the frozen domain range');
+  const group = new Group();
+  group.name = 'goal-a:silent-signal:impact-crater';
+  const segments = 96, rings = 12;
+  const positions: number[] = [], colors: number[] = [], indices: number[] = [];
+  const baseColor = new Color('#313640'), innerColor = new Color('#171b22'), rimColor = new Color('#59616d');
+  for (let ring = 0; ring <= rings; ring++) {
+    const t = ring / rings;
+    const radial = radius * t;
+    const wall = t < 0.72 ? -depth * (1 - smooth(t / 0.72)) : rimHeight * smooth((t - 0.72) / 0.28);
+    const color = t < 0.68 ? innerColor.clone().lerp(baseColor, t / 0.68) : baseColor.clone().lerp(rimColor, (t - 0.68) / 0.32);
+    for (let side = 0; side <= segments; side++) {
+      const angle = side / segments * Math.PI * 2;
+      const roughness = 1 + 0.012 * Math.sin(angle * 11) + 0.007 * Math.sin(angle * 23 + 0.6);
+      positions.push(Math.cos(angle) * radial * roughness, wall, Math.sin(angle) * radial * roughness);
+      colors.push(color.r, color.g, color.b);
+    }
+  }
+  const row = segments + 1;
+  for (let ring = 0; ring < rings; ring++) for (let side = 0; side < segments; side++) {
+    const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
+    indices.push(a, c, b, b, c, d);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const surfaceMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.98, flatShading: true });
+  const bowl = mesh(geometry, surfaceMaterial, [0, 0, 0]);
+  group.add(bowl);
+  // Six isolated hexagonal basalt shards on the rim; leave the crater-ring walk line broad.
+  for (let i = 0; i < 6; i++) {
+    const a = (i + 0.25) * Math.PI / 3;
+    const x = Math.cos(a) * radius * 0.87, z = Math.sin(a) * radius * 0.87;
+    const height = 2.4 + (i % 3) * 1.1;
+    cylinder(group, MAT.basalt, [x, height / 2, z], 1.25, 1.8, height, 6, [0, a, 0]);
+    cone(group, MAT.silver, [x, height + 0.6, z], 1.0, 1.2, 6);
+  }
+  return asset('impact-crater-ring', group, { east: radius * 2, height: depth + rimHeight + 4, north: radius * 2 }, [], geometry);
+}
+
+function smooth(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  return x * x * (3 - 2 * x);
+}
+
