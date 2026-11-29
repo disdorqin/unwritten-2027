@@ -17,9 +17,14 @@ test('GB24 reuses snow-wing input with real room support and lands on a sampled 
   const flight = createGoalBFloatingGardenFlight({
     supportHeightAt: scene.supportHeightAt,
     landingHeightAt: scene.landingHeightAt,
-    blocked: open,
+    blocked: scene.blocked,
     contains: point => point.east >= 0 && point.east <= 512 && point.north >= 0 && point.north <= 512,
-    sweep: () => undefined,
+    sweep: (a,b,r,h) => {
+      for(let i=1;i<=4;i++){
+        const t=i/4;
+        if(scene.blocked(a.east+(b.east-a.east)*t,a.north+(b.north-a.north)*t,a.height+(b.height-a.height)*t,r,h))return 'scene-collision';
+      }
+    },
     recoveryAt: () => ({ east: 80, north: 64, height: 45 }),
   });
   try {
@@ -35,18 +40,18 @@ test('GB24 reuses snow-wing input with real room support and lands on a sampled 
     assert.equal(scene.supportHeightAt(64, 64), 45, 'the injected ground remains the base support');
     assert.equal(scene.landingHeightAt(250, 280), 45, 'the glider uses canonical ground below the floating isle');
     const launch = {
-      east: 250, north: 280, height: 72, heading: Math.atan2(130, 80), speed: 15,
-      claimed: true, drop: 27, pathClear: true,
+      ...scene.islands.launch, speed: 15, claimed: true, drop: 27, pathClear: true,
     } as const;
     assert.equal(flight.launch({ ...launch, claimed: false }), false);
     assert.equal(flight.launch(launch), true);
 
     let state = flight.snapshot()!;
     for (let step = 0; step < 1_200 && state.phase !== 'landed'; step += 1) {
-      state = flight.advance(1 / 60, {})!;
+      state = flight.advance(1 / 60, {pitch:-.45})!;
     }
     assert.equal(state.phase, 'landed');
     assert.equal(state.recovered, false);
+    assert.ok(Math.hypot(state.east-380,state.north-360)<3.5,'real scene glide reaches the certified landing apron');
     assert.ok(Math.abs(scene.supportHeightAt(state.east, state.north)! - state.height) <= .55,
       'touchdown must match the composed scene support callback');
   } finally {

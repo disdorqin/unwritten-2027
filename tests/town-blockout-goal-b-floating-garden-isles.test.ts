@@ -31,7 +31,10 @@ test('walkable floating isle owns a separate support surface and a real stair ro
   assert.ok(steps >= 130 && steps <= 160, `expected roughly 150 real risers, got ${steps}`);
   assert.ok(rise > 0 && rise <= .18, `riser exceeds 0.18m: ${rise}`);
   assert.ok(treadDepth >= .35, `tread is too shallow: ${treadDepth}`);
-  assert.ok(Math.hypot(to.east - 250, to.north - 280) < 7.1, 'stair landing must meet the actual island-top support disc');
+  assert.ok(Math.hypot(to.east-250,to.north-280)>15.5+.28,'rising stair reaches full height outside solid rock');
+  assert.ok(Math.hypot(garden.landing.end.east-250,garden.landing.end.north-280)<7.1,'level landing reaches the island-top disc');
+  assert.ok(garden.group.getObjectByName('isle-level-landing-bridge'));
+  assert.ok(garden.group.getObjectByName('isle-glide-launch-deck'));
   assert.deepEqual(garden.surfaceAt(from.east, from.north, 48), { height: 48 + rise, kind: 'stair' });
   for (let index = 0; index < steps; index++) {
     const fraction = (index + .5) / steps;
@@ -50,7 +53,15 @@ test('walkable floating isle owns a separate support surface and a real stair ro
       assert.ok(garden.surfaceAt(gapEast, gapNorth, gapFeet), `support gap between treads ${index} and ${index + 1}`);
     }
   }
-  assert.deepEqual(garden.surfaceAt(to.east, to.north, 72), { height: 72, kind: 'island-top' }, 'top tread must blend into the island landing');
+  assert.deepEqual(garden.surfaceAt(to.east,to.north,72),{height:72,kind:'landing'},'top tread meets real level bridge');
+  for(let i=0;i<=100;i++){
+    const f=i/100,e=to.east+(garden.landing.end.east-to.east)*f,n=to.north+(garden.landing.end.north-to.north)*f;
+    assert.equal(garden.surfaceAt(e,n,72)?.height,72,'continuous level bridge');
+    assert.equal(garden.blocked(e,n,72),false,'bridge center clear of solid rock and rail');
+  }
+  assert.deepEqual(garden.surfaceAt(garden.landing.end.east,garden.landing.end.north,72),{height:72,kind:'island-top'});
+  assert.deepEqual(garden.surfaceAt(garden.launch.east,garden.launch.north,72),{height:72,kind:'launch-platform'});
+  assert.equal(garden.blocked(garden.launch.east,garden.launch.north,72),false);
   assert.equal(garden.blocked(250, 280, 52), true, 'the sloped rock body blocks walking through its underside');
   assert.equal(garden.blocked(250, 280, 72), false, 'the top support remains walkable');
 

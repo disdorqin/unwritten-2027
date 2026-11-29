@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { floatingGardenPreset } from '../presets/floating-garden';
 
 export type GardenTerrainSupport = (east: number, north: number) => number | undefined;
-export type GardenSupport = Readonly<{ height: number; kind: 'island-top' | 'stair' }>;
+export type GardenSupport = Readonly<{ height: number; kind: 'island-top' | 'stair' | 'landing' | 'launch-platform' }>;
 export type FloatingGardenIslesOptions = Readonly<{
   /** Ground from Goal-A's sampler, never a private terrain approximation. */
   terrainSupport: GardenTerrainSupport;
@@ -173,7 +173,9 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   const crystal = new Mesh(new IcosahedronGeometry(1, 1),
     new MeshLambertMaterial({ color: floatingGardenPreset.palette.crystal, emissive: '#315e58', flatShading: true }));
   crystal.name = 'isle-root-crystal-cluster';
-  crystal.position.set(reachable.east, reachable.top + 4.7, -reachable.north);
+  // The frozen centre is a real viewpoint, not a solid crystal occupying
+  // the player's capsule. Suspend its lower tip above 2.4 m headroom.
+  crystal.position.set(reachable.east, reachable.top + 7.15, -reachable.north);
   crystal.scale.set(1.6, 4.7, 1.45);
   group.add(crystal);
 
@@ -195,7 +197,12 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   // Tree GLBs are attached through loadFloatingGardenTreeAssets after the world group is built.
 
   const stairStart = { east: 211, north: 344 };
-  const stairEnd = { east: 245, north: 282 };
+  const landingEnd = { east: 245, north: 282 };
+  // Reach full island height before entering its rock silhouette. The last
+  // 17% of the old line is now a level landing bridge, not rising through rock.
+  const join=.83;
+  const stairEnd={east:stairStart.east+(landingEnd.east-stairStart.east)*join,
+    north:stairStart.north+(landingEnd.north-stairStart.north)*join};
   const treadWidth = 3.1;
   const startHeight = options.terrainSupport(stairStart.east, stairStart.north);
   if (startHeight === undefined || !Number.isFinite(startHeight)) {
@@ -271,14 +278,94 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   treadMesh.computeBoundingSphere();
   riserMesh.computeBoundingSphere();
   group.add(treadMesh, riserMesh);
+  const bridgeLength=Math.hypot(landingEnd.east-stairEnd.east,landingEnd.north-stairEnd.north);
+  const landingGeo=new BoxGeometry(1,1,1);
+  const landingDeck=new Mesh(landingGeo,materials[0]!);
+  landingDeck.name='isle-level-landing-bridge';
+  landingDeck.position.set((stairEnd.east+landingEnd.east)/2,reachable.top-.12,-(stairEnd.north+landingEnd.north)/2);
+  landingDeck.rotation.y=yaw;landingDeck.scale.set(bridgeLength+.12,.24,treadWidth);group.add(landingDeck);
+  // A restrained stone-and-metal railing follows both real stair shoulders.
+  // Instance posts/rails together, preserving 2.5m clear walking width.
+  const railMaterial=new MeshLambertMaterial({color:'#776b51',flatShading:true});
+  const railGeometry=new BoxGeometry(1,1,1);
+  const postsCount=Math.ceil(routeLength/2.2);
+  const bridgePosts=Math.ceil(bridgeLength/2.2);
+  const railPosts=new InstancedMesh(railGeometry,railMaterial,2*(postsCount+bridgePosts+1));
+  const railBeams=new InstancedMesh(railGeometry,railMaterial,2*(postsCount+bridgePosts));
+  railPosts.name='isle-stair-rail-posts';railBeams.name='isle-stair-rail-beams';
+  const postPoints:Vector3[][]=[[],[]];
+  for(const [sideIndex,side] of [-1,1].entries()){
+    const points=postPoints[sideIndex]!;
+    for(let i=0;i<=postsCount+bridgePosts;i++){
+      const t=i<=postsCount?i/postsCount:1+(i-postsCount)/bridgePosts*bridgeLength/routeLength;
+      const e=stairStart.east+(stairEnd.east-stairStart.east)*t+sideEast*1.50*side;
+      const n=stairStart.north+(stairEnd.north-stairStart.north)*t+sideNorth*1.50*side;
+      const y=i<=postsCount?supportedStartHeight+Math.min(treadCount,Math.floor(t*treadCount)+1)*rise:reachable.top;
+      points.push(new Vector3(e,y,-n));
+      stepBase.position.set(e,y+.48,-n);stepBase.rotation.set(0,yaw,0);stepBase.scale.set(.12,.96,.12);stepBase.updateMatrix();
+      railPosts.setMatrixAt(sideIndex*(postsCount+bridgePosts+1)+i,stepBase.matrix);
+    }
+    for(let i=0;i<points.length-1;i++){
+      const p=points[i]!,q=points[i+1]!,axis=q.clone().sub(p);
+      stepBase.position.copy(p).addScaledVector(axis,.5);stepBase.position.y+=.94;
+      stepBase.quaternion.setFromUnitVectors(new Vector3(1,0,0),axis.clone().normalize());
+      stepBase.scale.set(axis.length()+.03,.10,.12);stepBase.updateMatrix();
+      railBeams.setMatrixAt(sideIndex*(postsCount+bridgePosts)+i,stepBase.matrix);
+    }
+  }
+  for(const batch of [railPosts,railBeams]){batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);}
+  // A real 3.4m wide departure deck reaches beyond the rock. It shares the
+  // island's top height and has a free end facing the frozen glide-ring POI.
+  const launchHeading=Math.atan2(130,80),launchDx=Math.sin(launchHeading),launchDn=Math.cos(launchHeading);
+  const launchStart=11.5,launchEnd=21,launchHalf=1.7;
+  const launchDeck=new Mesh(landingGeo,materials[0]!);launchDeck.name='isle-glide-launch-deck';
+  launchDeck.position.set(reachable.east+launchDx*(launchStart+launchEnd)/2,reachable.top-.12,-reachable.north-launchDn*(launchStart+launchEnd)/2);
+  launchDeck.rotation.y=-launchHeading;launchDeck.scale.set(launchHalf*2,.24,launchEnd-launchStart);group.add(launchDeck);
+  // Three transverse strengthening bands and an explicit open launch lip.
+  // Rotation is measured from north (local -Z), so the deck's long axis is
+  // aligned to the same direction used by the snow-wing input.
+  const launchRailGeometry=new BoxGeometry(1,1,1);
+  const launchParts=new InstancedMesh(launchRailGeometry,railMaterial,12);launchParts.name='isle-glide-launch-frame';
+  let partIndex=0;
+  const launchPart=(along:number,lateral:number,y:number,sx:number,sy:number,sz:number)=>{
+    stepBase.position.set(reachable.east+launchDx*along+launchDn*lateral,y,-reachable.north-launchDn*along+launchDx*lateral);
+    stepBase.rotation.set(0,-launchHeading,0);stepBase.scale.set(sx,sy,sz);stepBase.updateMatrix();launchParts.setMatrixAt(partIndex++,stepBase.matrix);
+  };
+  // Side rails end short of the lip; no invisible obstacle across takeoff.
+  for(const side of [-1,1]){
+    for(const along of [12.2,15.6,18.8])launchPart(along,side*1.58,reachable.top+.47,.12,.94,.12);
+    launchPart(15.5,side*1.58,reachable.top+.90,.10,.12,6.7);
+  }
+  for(const along of [12.3,15.7,19.0,20.75])launchPart(along,0,reachable.top-.15,3.35,.12,.16);
+  launchParts.instanceMatrix.needsUpdate=true;launchParts.computeBoundingSphere();group.add(launchParts);
+  const launch=Object.freeze({east:reachable.east+launchDx*(launchEnd-.06),north:reachable.north+launchDn*(launchEnd-.06),
+    height:reachable.top,heading:launchHeading});
+  function launchLocal(east:number,north:number){
+    const dx=east-reachable.east,dn=north-reachable.north;
+    return {along:dx*launchDx+dn*launchDn,lateral:dx*launchDn-dn*launchDx};
+  }
+  function landingLocal(east:number,north:number){
+    const dx=east-stairEnd.east,dn=north-stairEnd.north;
+    return {along:(dx*(landingEnd.east-stairEnd.east)+dn*(landingEnd.north-stairEnd.north))/bridgeLength,
+      lateral:dx*sideEast+dn*sideNorth};
+  }
+  function landingSupportAt(east:number,north:number):GardenSupport|undefined{
+    const p=landingLocal(east,north);
+    return p.along>=-.06&&p.along<=bridgeLength+.06&&Math.abs(p.lateral)<=treadWidth/2-.28?{height:reachable.top,kind:'landing'}:undefined;
+  }
+  function launchSupportAt(east:number,north:number):GardenSupport|undefined{
+    const p=launchLocal(east,north);
+    return p.along>=launchStart&&p.along<=launchEnd&&Math.abs(p.lateral)<=launchHalf-.28?{height:reachable.top,kind:'launch-platform'}:undefined;
+  }
 
-  const farIsles = islands.slice(1);
   let disposed = false;
   function stairSupportAt(east: number, north: number): GardenSupport | undefined {
     const dx = stairEnd.east - stairStart.east;
     const dn = stairEnd.north - stairStart.north;
     const lengthSquared = dx * dx + dn * dn;
-    const t = Math.max(0, Math.min(1, ((east - stairStart.east) * dx + (north - stairStart.north) * dn) / lengthSquared));
+    const rawT=((east-stairStart.east)*dx+(north-stairStart.north)*dn)/lengthSquared;
+    if(rawT < -.025/routeLength || rawT > 1+.025/routeLength)return undefined;
+    const t=Math.max(0,Math.min(1,rawT));
     const nearestEast = stairStart.east + dx * t;
     const nearestNorth = stairStart.north + dn * t;
     if (Math.hypot(east - nearestEast, north - nearestNorth) > treadWidth / 2 - .12) return undefined;
@@ -292,7 +379,7 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   function supportAt(east: number, north: number): GardenSupport | undefined {
     if (![east, north].every(Number.isFinite)) return undefined;
     if (inTopDisk(reachable, east, north, .32)) return { height: reachable.top, kind: 'island-top' };
-    return stairSupportAt(east, north);
+    return landingSupportAt(east,north)??launchSupportAt(east,north)??stairSupportAt(east, north);
   }
 
   function surfaceAt(east: number, north: number, feet: number): GardenSupport | undefined {
@@ -300,7 +387,7 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
     let support = supportAt(east, north);
     if (support?.kind === 'island-top') {
       if (feet >= reachable.top - .05 && Math.abs(feet - reachable.top) <= .55) return support;
-      support = stairSupportAt(east, north);
+      support = landingSupportAt(east,north)??stairSupportAt(east, north);
     }
     if (!support || Math.abs(feet - support.height) > (support.kind === 'stair' ? .18 : .55)) return undefined;
     return support;
@@ -308,7 +395,19 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
 
   function blocked(east: number, north: number, feet: number, bodyHeight = 1.8, radius = .28) {
     if (![east, north, feet, bodyHeight, radius].every(Number.isFinite) || bodyHeight <= 0 || radius < 0) return true;
-    if (surfaceAt(east, north, feet)?.kind === 'stair') return false;
+    const departure=launchLocal(east,north),landing=landingLocal(east,north);
+    // Rails have tangible shoulder bounds. Central approach remains clear.
+    if(feet<reachable.top+1.04&&feet+bodyHeight>reachable.top &&
+      ((departure.along>=12&&departure.along<=18.95&&Math.abs(Math.abs(departure.lateral)-1.58)<=radius+.06) ||
+      (landing.along>=0&&landing.along<=bridgeLength&&Math.abs(Math.abs(landing.lateral)-1.50)<=radius+.06)))return true;
+    if(feet<reachable.top-.12&&feet+bodyHeight>reachable.top-.24&&
+      departure.along>=launchStart-radius&&departure.along<=launchEnd+radius&&Math.abs(departure.lateral)<=launchHalf+radius)return true;
+    const support=surfaceAt(east,north,feet);
+    if(support?.kind==='stair'){
+      const dx=east-stairStart.east,dn=north-stairStart.north,lateral=dx*sideEast+dn*sideNorth;
+      if(Math.abs(Math.abs(lateral)-1.50)<=radius+.06)return true;
+      // Stairs now finish before the rock; no blanket collision exemption.
+    }
     const overlapsRock = (island: Island) => {
       if (feet >= island.top || feet + bodyHeight <= island.underside) return false;
       const vertical = Math.max(0, Math.min(1, (Math.max(feet, island.underside) - island.underside) /
@@ -316,12 +415,13 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
       const rockRadius = island.radius * (.24 + .76 * vertical);
       return Math.hypot(east - island.east, north - island.north) <= rockRadius + radius;
     };
-    return islands.some(overlapsRock) || farIsles.some(overlapsRock);
+    return islands.some(overlapsRock);
   }
 
   return {
     group,
     stair: { start: stairStart, end: stairEnd, treadCount, rise, treadDepth: stepRun + .05 },
+    landing: {start:stairEnd,end:landingEnd,height:reachable.top},launch,
     supportAt,
     surfaceAt,
     blocked,
@@ -333,6 +433,7 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
       group.traverse((object: Object3D) => {
         const mesh = object as Mesh;
         if (!mesh.isMesh && !(mesh as InstancedMesh).isInstancedMesh) return;
+        if(mesh instanceof InstancedMesh)mesh.dispose();
         const geometry = (mesh as Mesh).geometry;
         if (geometry) geometries.add(geometry);
         const material = (mesh as Mesh).material;
