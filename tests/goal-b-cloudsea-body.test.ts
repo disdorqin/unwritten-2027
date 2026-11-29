@@ -38,6 +38,9 @@ test('Goal-B cloud body builds three deterministic, bounded visual strata and a 
       assert.equal(layer.mesh.userData.support, false);
       assert.equal(layer.mesh.userData.collision, false);
       assert.equal(layer.mesh.userData.raycast, false);
+      assert.ok(layer.mesh.instanceColor, 'instanced per-puff tints are present');
+      assert.equal(layer.mesh.material.vertexColors, false,
+        'do not enable missing per-vertex colors; instanceColor supplies the tint and geometry has no color attribute');
       const heights = instancePositions(layer.mesh).map(position => position[1]!);
       assert.ok(heights.every(height => height >= goalBCloudSeaBodySpec.bandMin && height <= goalBCloudSeaBodySpec.bandMax));
     }

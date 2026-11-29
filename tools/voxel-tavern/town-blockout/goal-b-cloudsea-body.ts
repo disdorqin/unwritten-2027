@@ -157,7 +157,7 @@ function meshForPuffs(
 ) {
   const material = new MeshStandardMaterial({
     color: 0xffffff, roughness: 1, metalness: 0, flatShading: true,
-    transparent: true, opacity, depthWrite: false, vertexColors: true,
+    transparent: true, opacity, depthWrite: false,
   });
   const mesh = new InstancedMesh(geometry, material, puffs.length);
   mesh.name = `goal-b-cloudsea-${id}`;
