@@ -91,6 +91,15 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
     assert.equal(find(band, 'life-dining-bread')?.geometry.type, 'DodecahedronGeometry', 'bread is a faceted loaf rather than a box');
     assert.equal(find(band, 'life-dining-cup')?.geometry.type, 'CylinderGeometry');
     assert.equal(find(band, 'life-dining-cup-handle')?.geometry.type, 'TorusGeometry');
+    for (let index = 1; index <= 3; index++) {
+      const cargoDetail = find(band, `life-cargo-crate-detail-${index}`) as Object3D & {
+        userData: Record<string, unknown>; children: Object3D[];
+      };
+      assert.ok(cargoDetail, `cargo crate ${index} has a physical blank ID plate and corner caps`);
+      assert.deepEqual(cargoDetail.userData, { visualOnly: true, interactive: false, cargoAuthority: false });
+      assert.ok(cargoDetail.children.some(child => child.name === 'cargo-crate-blank-stencil-plate'));
+      assert.equal(cargoDetail.children.filter(child => child.name.startsWith('cargo-crate-corner-cap')).length, 4);
+    }
   } finally {
     band.dispose();
   }

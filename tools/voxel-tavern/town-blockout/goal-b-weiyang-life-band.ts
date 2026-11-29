@@ -244,9 +244,24 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         }
         break;
       case 'cargo':
-        for (const [x, z] of [[-1.72, -1.45], [-.65, 1.05], [1.35, 1.85]] as const) {
+        for (const [crateIndex, [x, z]] of [[-1.72, -1.45], [-.65, 1.05], [1.35, 1.85]].entries()) {
           add('cargo-crate', warm, x, .58, z, 1.0, 1.16, 1.0);
           add('crate-band', trim, x, .58, z, 1.02, .12, 1.02, false);
+          const detail = new Group();
+          detail.name = `life-cargo-crate-detail-${crateIndex + 1}`;
+          detail.userData = { visualOnly: true, interactive: false, cargoAuthority: false };
+          detail.position.set(x, .58, z);
+          room.add(detail);
+          for (const cornerX of [-.45, .45]) for (const cornerZ of [-.45, .45]) {
+            box(detail, `cargo-crate-corner-cap-${cornerX}-${cornerZ}`, trim,
+              cornerX, 0, cornerZ, .075, .98, .075);
+          }
+          box(detail, 'cargo-crate-blank-stencil-plate', dark, 0, .10, -.525, .42, .24, .035);
+          const bars = crateIndex + 1;
+          for (let bar = 0; bar < bars; bar++) {
+            box(detail, `cargo-crate-identification-bar-${bar + 1}`, trim,
+              (bar - (bars - 1) / 2) * .075, .10, -.548, .025, .15, .012);
+          }
         }
         break;
       case 'engine':
