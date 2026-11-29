@@ -40,7 +40,23 @@ try{
  await page.addInitScript(()=>{HTMLCanvasElement.prototype.requestPointerLock=undefined;document.addEventListener('goal-b-weiyang-frame',e=>window.lastWeiyangFrame=e.detail);});
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-weiyang-review.html');
  await page.waitForFunction(()=>window.lastWeiyangFrame?.draws>0,null,{timeout:45000});
- if(process.argv.includes('--canon')){
+ const expedition=async()=>{
+  result.step='expedition';
+  await walk(256,211.4);await walk(254,210.4);
+  const targets=['alien-red-landing','alien-red-quarry','alien-garden-dome','alien-garden-isles','alien-signal-relay','alien-signal-observatory'];
+  for(const target of targets){
+    await page.keyboard.press('e');
+    await page.waitForFunction(target=>window.lastWeiyangFrame.selectedTarget===target,target);
+    assert.deepEqual((await snap()).gateStates,['locked','locked','locked']);
+  }
+  await shot('six-route-selector');
+  for(const p of [[254,207.4],[251.5,205],[256,205],[260.5,205]]){
+    await walk(...p);if(p[1]===205){await turn(Math.PI);await shot('expedition-'+p[0]);}
+  }
+ };
+ if(process.argv.includes('--expedition-only')){
+  await walk(260,256);await walk(260,253);await walk(256,253);await walk(256,218);await expedition();
+ }else if(process.argv.includes('--canon')){
   // All route points are fixed local room coordinates; movement is only
   // native mouse drag, WASD, and elevator selection.
   const cabin=async(id,pe,pn,yaw,points)=>{
@@ -65,18 +81,7 @@ try{
   await walk(256,259);await walk(252,259);await walk(252,256);await walk(218,256);
   await cabin('broadcast',218,256,Math.PI/2,[[0,.8],[1.7,.8],[1.7,3.3],[0,5.5]]);
   await walk(252,256);await walk(252,253);await walk(256,253);await walk(256,218);
-  result.step='expedition';
-  await walk(256,211.4);await walk(254,210.4);
-  const targets=['alien-red-landing','alien-red-quarry','alien-garden-dome','alien-garden-isles','alien-signal-relay','alien-signal-observatory'];
-  for(const target of targets){
-    await page.keyboard.press('e');
-    await page.waitForFunction(target=>window.lastWeiyangFrame.selectedTarget===target,target);
-    assert.deepEqual((await snap()).gateStates,['locked','locked','locked']);
-  }
-  await shot('six-route-selector');
-  for(const p of [[254,207.4],[251.5,205],[256,205],[260.5,205]]){
-    await walk(...p);if(p[1]===205){await turn(Math.PI);await shot('expedition-'+p[0]);}
-  }
+  await expedition();
   for(const p of [[254,207.4],[254,210.4],[256,211.4],[256,218]])await walk(...p);
   await lift('lower');
   await walk(256,218);
