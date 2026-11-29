@@ -177,6 +177,8 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   support(m, 'basalt-foundation', 0, -2, 0.8, 35, 21);
   box(m, 'west-apron', [8, 0.18, 5], [-13, 0.09, 10.5], p.dark, false);
   box(m, 'east-apron', [8, 0.18, 5], [13, 0.09, 10.5], p.dark, false);
+  support(m, 'west-apron', -13, 10.5, 0.18, 8, 5);
+  support(m, 'east-apron', 13, 10.5, 0.18, 8, 5);
   for (const x of [-16, -8, 0, 8, 16]) box(m, `apron-stripe-${x}`, [0.22, 0.03, 4.2], [x, 0.2, 10.5], p.ochre, false);
   // Main 25×17m operations hall, with a 4m clear front opening and a lintel above it.
   const wallY = 4.0, wallH = 6.0;
@@ -218,6 +220,8 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   }
   box(m, 'roof-cage-rail', [2.8, 0.12, 0.14], [8.8, 9.25, -1.5], p.ochre, false);
   // A short stair and handrails connect the apron to the unobstructed 4m door.
+  box(m, 'entry-outer-walk', [4, 0.16, 1.6], [0, 0.08, 12.8], p.rock, false);
+  support(m, 'entry-outer-walk', 0, 12.8, 0.16, 4, 1.6);
   for (let step = 0; step < 4; step++) {
     const top = 0.2 + step * 0.2;
     const z = 12 - step * 0.8;
