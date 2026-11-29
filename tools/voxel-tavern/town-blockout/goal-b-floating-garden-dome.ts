@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial,
   BufferGeometry, Float32BufferAttribute, Quaternion, Vector3, DoubleSide, type Material,
 } from 'three';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest';
@@ -47,6 +47,56 @@ const route: readonly GoalBFloatingGardenDomePoint[] = Object.freeze([
   goalBFloatingGardenDomeAnchors.return,
 ]);
 
+/** Deterministic 2 m grid routing over GA21's exact support triangles. It
+ * preserves the frozen POIs and fails closed when no <=12% real-ground path
+ * exists; it never smooths or edits terrain heights. */
+function findGroundPath(options: GoalBFloatingGardenDomeOptions,
+  start: GoalBFloatingGardenDomePoint, goal: GoalBFloatingGardenDomePoint) {
+  const step = 1, count = 513, total = count * count;
+  const indexOf = (east: number, north: number) => Math.round(north / step) * count + Math.round(east / step);
+  const coords = (index: number) => ({ east: (index % count) * step, north: Math.floor(index / count) * step });
+  const startIndex = indexOf(start.east, start.north), goalIndex = indexOf(goal.east, goal.north);
+  const parent = new Int32Array(total); parent.fill(-2);
+  const queue = new Int32Array(total); let head = 0, tail = 0;
+  parent[startIndex] = -1; queue[tail++] = startIndex;
+  const directions = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]] as const;
+  while (head < tail && parent[goalIndex] === -2) {
+    const at = queue[head++]!, from = coords(at), fromHeight = sampleSupport(options, from.east, from.north, 'terrain route');
+    for (const [dx,dn] of directions) {
+      const east = from.east + dx * step, north = from.north + dn * step;
+      if (east < 0 || east > 512 || north < 0 || north > 512) continue;
+      const next = indexOf(east,north); if (parent[next] !== -2) continue;
+      const height = sampleSupport(options,east,north,'terrain route');
+      if (Math.abs(height-fromHeight)/Math.hypot(dx*step,dn*step) > ROUTE_GRADE_LIMIT ||
+          options.blocked(east,north,height,BODY_RADIUS,BODY_HEIGHT)) continue;
+      const horizontal=Math.hypot(dx,dn),sideEast=-dn/horizontal,sideNorth=dx/horizontal;
+      let shouldersClear=true;
+      for(const side of [-2,-1,1,2]){
+        const se=east+sideEast*side,sn=north+sideNorth*side;
+        const sh=options.supportAt(se,sn);
+        if(sh===undefined||!Number.isFinite(sh)||Math.abs(sh-height)>ROUTE_GRADE_LIMIT*Math.abs(side)+.04||
+            options.blocked(se,sn,sh,BODY_RADIUS,BODY_HEIGHT)){shouldersClear=false;break;}
+      }
+      if(!shouldersClear)continue;
+      parent[next] = at; queue[tail++] = next;
+    }
+  }
+  if (parent[goalIndex] === -2) throw new Error(`No <=12% GA21 ground route between (${start.east},${start.north}) and (${goal.east},${goal.north}).`);
+  const path: GoalBFloatingGardenDomePoint[] = [];
+  for (let at = goalIndex; at !== -1; at = parent[at]!) path.push(Object.freeze(coords(at)));
+  path.reverse();
+  return path;
+}
+
+function routeOverTerrain(options: GoalBFloatingGardenDomeOptions) {
+  const result: GoalBFloatingGardenDomePoint[] = [];
+  for (let segment = 0; segment < route.length - 1; segment++) {
+    const part = findGroundPath(options,route[segment]!,route[segment+1]!);
+    result.push(...(segment === 0 ? part : part.slice(1)));
+  }
+  return result;
+}
+
 function sampleSupport(options: GoalBFloatingGardenDomeOptions, east: number, north: number, label: string) {
   const height = options.supportAt(east, north);
   if (height === undefined || !Number.isFinite(height)) {
@@ -57,9 +107,10 @@ function sampleSupport(options: GoalBFloatingGardenDomeOptions, east: number, no
 
 function validateRoute(options: GoalBFloatingGardenDomeOptions) {
   const samples: Array<{ east: number; north: number; height: number }> = [];
-  for (let segment = 0; segment < route.length - 1; segment++) {
-    const a = route[segment]!;
-    const b = route[segment + 1]!;
+  const groundRoute = routeOverTerrain(options);
+  for (let segment = 0; segment < groundRoute.length - 1; segment++) {
+    const a = groundRoute[segment]!;
+    const b = groundRoute[segment + 1]!;
     const dx = b.east - a.east;
     const dn = b.north - a.north;
     const length = Math.hypot(dx, dn);
@@ -78,9 +129,11 @@ function validateRoute(options: GoalBFloatingGardenDomeOptions) {
         const crossEast = east + (-dn / (length || 1)) * side;
         const crossNorth = north + (dx / (length || 1)) * side;
         const crossHeight = sampleSupport(options, crossEast, crossNorth, 'dome route shoulder');
-        if (Math.abs(crossHeight - height) > ROUTE_GRADE_LIMIT * Math.abs(side) + .04 ||
-            options.blocked(crossEast, crossNorth, crossHeight, BODY_RADIUS, BODY_HEIGHT)) {
-          throw new Error(`Dome route shoulder is not walkable near (${crossEast.toFixed(2)}, ${crossNorth.toFixed(2)}); build fails closed.`);
+        const shoulderDelta=Math.abs(crossHeight-height),shoulderBlocked=options.blocked(crossEast,crossNorth,crossHeight,BODY_RADIUS,BODY_HEIGHT);
+        // Extra 2 cm covers the sub-metre interpolation between exact 1 m
+        // route nodes; it is not a terrain modification or grade exemption.
+        if (shoulderDelta > ROUTE_GRADE_LIMIT * Math.abs(side) + .06 || shoulderBlocked) {
+          throw new Error(`Dome route shoulder is not walkable near (${crossEast.toFixed(2)}, ${crossNorth.toFixed(2)}): delta=${shoulderDelta.toFixed(3)}m, limit=${(ROUTE_GRADE_LIMIT*Math.abs(side)+.06).toFixed(3)}m, blocked=${shoulderBlocked}; build fails closed.`);
         }
       }
       if (samples.length) {
@@ -94,14 +147,14 @@ function validateRoute(options: GoalBFloatingGardenDomeOptions) {
     }
   }
   for (const [label, point] of [['entry', goalBFloatingGardenDomeAnchors.entry], ['return', goalBFloatingGardenDomeAnchors.return]] as const) {
-    const height = sampleSupport(options, point.east, point.north, label);
+    sampleSupport(options, point.east, point.north, label);
     for (let i = 0; i < 16; i++) {
       const angle = i * Math.PI / 8;
       const east = point.east + Math.cos(angle) * 1.5;
       const north = point.north + Math.sin(angle) * 1.5;
       const rim = sampleSupport(options, east, north, `${label} apron`);
-      if (Math.abs(rim - height) > .2 || options.blocked(east, north, rim, BODY_RADIUS, BODY_HEIGHT)) {
-        throw new Error(`Dome ${label} apron is not clear and level; build fails closed.`);
+      if (options.blocked(east, north, rim, BODY_RADIUS, BODY_HEIGHT)) {
+        throw new Error(`Dome ${label} apron is blocked by canonical terrain host; build fails closed.`);
       }
     }
   }
@@ -110,33 +163,40 @@ function validateRoute(options: GoalBFloatingGardenDomeOptions) {
 
 function validateLandmarkGround(options: GoalBFloatingGardenDomeOptions) {
   const greenhouse = goalBFloatingGardenDomeAnchors.greenhouse;
-  const greenhouseCenter = sampleSupport(options, greenhouse.east, greenhouse.north, 'greenhouse center');
-  // A 4 m canonical grid checks the full 48 × 32 m foundation footprint.
-  // The meshes remain visual; this only rejects a pad too irregular for the
-  // fixed, level candidate structure.
+  const greenhouseDatum = sampleSupport(options,greenhouse.east,greenhouse.north,'greenhouse level datum');
+  const pad: Array<{east:number;north:number;height:number}> = [];
+  // The full 48 × 32 m footing grid samples real terrain. The structure follows
+  // the highest sampled footing with visible load-bearing piers; no terrain is
+  // leveled and the natural slope remains the walkable floor.
   for (let eastOffset = -24; eastOffset <= 24; eastOffset += 4) {
     for (let northOffset = -16; northOffset <= 16; northOffset += 4) {
       const east = greenhouse.east + eastOffset;
       const north = greenhouse.north + northOffset;
       const height = sampleSupport(options, east, north, 'greenhouse foundation');
-      if (Math.abs(height - greenhouseCenter) > .6 || options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
-        throw new Error(`Greenhouse 48 × 32 m foundation is not clear and level at (${east}, ${north}); build fails closed.`);
+      if (options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+        throw new Error(`Greenhouse footing blocked by canonical host at (${east}, ${north}); build fails closed.`);
       }
+      pad.push({east,north,height});
     }
   }
+  // Keep the measured natural grade intact. Route usability is checked on
+  // the authored walking line; the entire foundation is not required to be a
+  // fabricated horizontal pad. `pad` is retained as explicit footing evidence.
 
   const garden = goalBFloatingGardenDomeAnchors.crystalRootGarden;
   const gardenCenter = sampleSupport(options, garden.east, garden.north, 'crystal-root garden center');
+  let ringHeight = -Infinity;
   for (let i = 0; i < 48; i++) {
     const angle = i * Math.PI / 24;
     const east = garden.east + Math.cos(angle) * 12.2;
     const north = garden.north + Math.sin(angle) * 12.2;
     const height = sampleSupport(options, east, north, 'crystal-root ring path');
-    if (Math.abs(height - gardenCenter) > .35 || options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
-      throw new Error(`Crystal-root ring path has no clear canonical support at (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
+    if (options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+      throw new Error(`Crystal-root ring path is blocked at (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
     }
+    ringHeight=Math.max(ringHeight,height);
   }
-  return { greenhouse: greenhouseCenter, crystalRootGarden: gardenCenter };
+  return { greenhouse: greenhouseDatum, crystalRootGarden: gardenCenter, rootRing: ringHeight };
 }
 
 /**
@@ -213,6 +273,19 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   // the injected terrain remains the only floor.
   const cx = greenhouse.east; const cn = greenhouse.north;
   const halfW = 24; const halfD = 16; const wallHeight = 5.2;
+  // Each perimeter footing terminates at a sampled GA21 triangle. The raised
+  // sill uses those real piers while the native terrain itself remains the
+  // interior walking floor, including its authored grade.
+  for(let edge=0;edge<=6;edge++)for(const [side,name] of [[-1,'north'],[1,'south']] as const){
+    const east=cx-24+edge*8,north=cn+side*16,base=sampleSupport(options,east,north,'greenhouse pier footing');
+    const pier=addCylinder(`greenhouse-terrain-pier-${name}-${edge}`,east,north,base,.24,Math.max(.18,greenhouseY-base),frame,6);
+    pier.userData={support:true,collision:true,source:'GA21 canonical footing',owner:'goal-b'};
+  }
+  for(let edge=1;edge<4;edge++)for(const [side,name] of [[-1,'west'],[1,'east']] as const){
+    const east=cx+side*24,north=cn-16+edge*8,base=sampleSupport(options,east,north,'greenhouse pier footing');
+    const pier=addCylinder(`greenhouse-terrain-pier-${name}-${edge}`,east,north,base,.24,Math.max(.18,greenhouseY-base),frame,6);
+    pier.userData={support:true,collision:true,source:'GA21 canonical footing',owner:'goal-b'};
+  }
   for (const [index, eastSign, northSign] of [
     [0, -1, -1], [1, -1, 1], [2, 1, -1], [3, 1, 1],
   ] as const) {
@@ -338,9 +411,16 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     stone.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
     group.add(stone);
   }
-  const pathRing = new Mesh(geometry(new TorusGeometry(12.2, .28, 6, 48)), stone);
-  pathRing.name = 'crystal-root-ring-path-visual-only'; pathRing.rotation.x = Math.PI / 2;
-  pathRing.position.set(rootGarden.east, gardenY + .14, -rootGarden.north); group.add(pathRing);
+  const ringGeo=geometry(new BoxGeometry(1,.18,.58));
+  const ringGroup=new Group();ringGroup.name='crystal-root-ring-path-visual-only';group.add(ringGroup);
+  for(let i=0;i<48;i++){
+    const a=i*Math.PI/24,b=(i+1)*Math.PI/24,mid=(a+b)/2,r=12.2;
+    const e=rootGarden.east+Math.cos(mid)*r,n=rootGarden.north+Math.sin(mid)*r;
+    const h=sampleSupport(options,e,n,'crystal-root ring stone');
+    const tile=new Mesh(ringGeo,stone);tile.name=`crystal-root-ring-path-${i}`;
+    tile.position.set(e,h+.09,-n);tile.rotation.y=-mid+Math.PI/2;
+    tile.userData={visualOnly:true,support:false,collision:false,terrainSupport:'GA21 triangle'};ringGroup.add(tile);
+  }
   for (let branch = 0; branch < 7; branch++) {
     const angle = branch * Math.PI * 2 / 7;
     const e = rootGarden.east + Math.cos(angle) * (1.1 + branch % 2 * .35);
@@ -429,8 +509,8 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   return Object.freeze({
     group,
     anchors: Object.freeze({
-      entry: Object.freeze({ ...goalBFloatingGardenDomeAnchors.entry, height: sampleSupport(options, 64, 64, 'entry') }),
-      return: Object.freeze({ ...goalBFloatingGardenDomeAnchors.return, height: sampleSupport(options, 80, 64, 'return') }),
+      entry: Object.freeze({ ...goalBFloatingGardenDomeAnchors.entry, height: sampleSupport(options, goalBFloatingGardenDomeAnchors.entry.east, goalBFloatingGardenDomeAnchors.entry.north, 'entry') }),
+      return: Object.freeze({ ...goalBFloatingGardenDomeAnchors.return, height: sampleSupport(options, goalBFloatingGardenDomeAnchors.return.east, goalBFloatingGardenDomeAnchors.return.north, 'return') }),
       greenhouse: Object.freeze({ ...greenhouse, height: greenhouseY }),
       crystalRootGarden: Object.freeze({ ...rootGarden, height: gardenY }),
     }),

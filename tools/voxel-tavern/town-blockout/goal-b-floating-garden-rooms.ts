@@ -3,6 +3,7 @@ import type { GardenTerrainSupport } from './alien-world/geometry/floating-garde
 import { buildGoalBFloatingGardenDome } from './goal-b-floating-garden-dome.js';
 import { buildGoalBFloatingGardenScene } from './goal-b-floating-garden-scene.js';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest.js';
+import { buildGoalBFloatingGardenTerrain } from './goal-b-floating-garden-terrain.js';
 
 export type GoalBFloatingGardenRoomInput = Readonly<{
   /** Room-local canonical support. The owner supplies one sampler per domain. */
@@ -74,5 +75,38 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
   } catch (error) {
     dome.dispose();
     throw error;
+  }
+}
+
+/** Production-shaped B candidate using only the exact accepted GA21 leaf.
+ * Kept separate from explicit flat unit fixtures so tests cannot be mistaken
+ * for terrain acceptance. Both rendered ground and support query share the
+ * same 2 m canonical triangles and fixed per-domain origin. */
+export async function buildGoalBFloatingGardenSharedTerrainRooms(options: Omit<GoalBFloatingGardenRoomsOptions,'dome'|'isles'> = {}) {
+  const domeTerrain=buildGoalBFloatingGardenTerrain('alien-garden-dome');
+  let islesTerrain:ReturnType<typeof buildGoalBFloatingGardenTerrain>|undefined;
+  let rooms:Awaited<ReturnType<typeof buildGoalBFloatingGardenRooms>>|undefined;
+  try{
+    islesTerrain=buildGoalBFloatingGardenTerrain('alien-garden-isles');
+    rooms=await buildGoalBFloatingGardenRooms({
+      dome:{supportAt:domeTerrain.supportAt,blocked:domeTerrain.blocked},
+      isles:{supportAt:islesTerrain.supportAt,blocked:islesTerrain.blocked},
+      treeBaseUrl:options.treeBaseUrl,loader:options.loader,
+    });
+    const dome=rooms.getRoom('alien-garden-dome')!;
+    const isles=rooms.getRoom('alien-garden-isles')!;
+    dome.group.add(domeTerrain.group);
+    isles.group.add(islesTerrain.group);
+    let disposed=false;
+    return Object.freeze({
+      ...rooms,
+      terrain:Object.freeze({'alien-garden-dome':domeTerrain,'alien-garden-isles':islesTerrain}),
+      dispose(){
+        if(disposed)return;disposed=true;
+        rooms!.dispose();domeTerrain.dispose();islesTerrain!.dispose();
+      },
+    });
+  }catch(error){
+    rooms?.dispose();domeTerrain.dispose();islesTerrain?.dispose();throw error;
   }
 }

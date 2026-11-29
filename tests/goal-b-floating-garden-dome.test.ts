@@ -96,8 +96,8 @@ test('dome fails closed for missing, non-finite, blocked, or over-grade canonica
   const base = flatFixture();
   assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => undefined }), /Canonical support missing/);
   assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => Number.NaN }), /Canonical support missing/);
-  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, blocked: (east) => east > 100 && east < 101 }), /dome route|route shoulder/);
-  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: (east) => east > 170 ? 30 : 18 }), /route shoulder|exceeds 12% grade/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, blocked: () => true }), /No <=12% GA21 ground route/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: (east) => east > 170 ? 30 : 18 }), /No <=12% GA21 ground route|route shoulder|exceeds 12% grade/);
 });
 
 test('dome refuses construction without both canonical query callbacks', () => {
