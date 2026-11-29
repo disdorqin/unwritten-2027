@@ -124,6 +124,23 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
       -.67 + i * .27, 1.17, 1.82, .12, .045, .09);
   }
   box(broadcast, 'broadcast-detail-coiled-lead', darkMetal, .8, .98, 2.12, .035, .035, .32);
+  const callIndicator = new Group();
+  callIndicator.name = 'broadcast-detail-call-indicator';
+  callIndicator.userData = { visualOnly: true, callAuthority: false };
+  callIndicator.position.set(.88, 1.72, -1.82);
+  broadcast.add(callIndicator);
+  box(callIndicator, 'broadcast-detail-call-indicator-housing', darkMetal, 0, 0, 0, .22, .14, .16);
+  box(callIndicator, 'broadcast-detail-call-indicator-lens', glass, 0, .076, 0, .12, .025, .09);
+  const commsArray = new Group();
+  commsArray.name = 'broadcast-detail-communications-array';
+  commsArray.userData = { visualOnly: true, communicationsAuthority: false };
+  commsArray.position.set(0, 2.88, -4.95);
+  broadcast.add(commsArray);
+  for (let element = 0; element < 3; element++) {
+    const x = (element - 1) * .68;
+    box(commsArray, `broadcast-detail-communications-array-upright-${element}`, brass, x, .04, 0, .035, .34, .035);
+    box(commsArray, `broadcast-detail-communications-array-crossbar-${element}`, warm, x, .10, 0, .24, .025, .035);
+  }
 
   // A blank-labeled reel cartridge marks the archived call without inventing
   // its text or audio; the NPC/dialogue and playback event remain host-owned.

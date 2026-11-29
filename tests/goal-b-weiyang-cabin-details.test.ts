@@ -35,6 +35,17 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.equal(chartLeaf.getObjectByName('bridge-detail-chart-transcript'), undefined,
       'the bridge clue remains an empty page until the text owner supplies it');
     assert.ok(findByName(details.get('broadcast')!, 'broadcast-detail-headset'));
+    const callIndicator = findByName(details.get('broadcast')!, 'broadcast-detail-call-indicator') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown; position: { y: number };
+    };
+    assert.deepEqual(callIndicator.userData, { visualOnly: true, callAuthority: false });
+    assert.ok(callIndicator.getObjectByName('broadcast-detail-call-indicator-lens'));
+    const commsArray = findByName(details.get('broadcast')!, 'broadcast-detail-communications-array') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown; position: { y: number };
+    };
+    assert.deepEqual(commsArray.userData, { visualOnly: true, communicationsAuthority: false });
+    assert.ok(commsArray.getObjectByName('broadcast-detail-communications-array-crossbar-0'));
+    assert.ok(commsArray.getObjectByName('broadcast-detail-communications-array-crossbar-2'));
     const recording = findByName(details.get('broadcast')!, 'broadcast-detail-archived-recording-cartridge') as {
       userData: Record<string, unknown>; getObjectByName(name: string): unknown;
     };
