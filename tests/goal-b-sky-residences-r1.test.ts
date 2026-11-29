@@ -130,12 +130,36 @@ test('GB11 clinic and seed-store interiors have supported two-way center aisles'
       const outward = walkLine(district.blocked, { x: plot.x, z: entry }, { x: plot.x, z: back });
       const returnPath = walkLine(district.blocked, { x: plot.x, z: back }, { x: plot.x, z: entry });
       assert.ok(outward.length > 100 && returnPath.length > 100, `${plot.name} traversal covers the full room depth`);
-      for (const [index, point] of outward.entries()) {
-        if (index % 4 === 0 || index === outward.length - 1) {
-          assert.equal(island.supports(point.x, point.z, .28), true,
-            `${plot.name} has real island support at ${point.x.toFixed(2)},${point.z.toFixed(2)}`);
+
+      // Flood-fill a 20 cm player-center grid from outside the front portal.
+      // Every accepted node must have both collision clearance and true island
+      // support; targets on both sides and at the rear prove rooms are not just
+      // passable corridors with unreachable furniture zones.
+      const step = .2;
+      const start = { x: plot.x, z: plot.z + plot.d / 2 + .5 };
+      const key = (x: number, z: number) => `${Math.round(x / step)},${Math.round(z / step)}`;
+      const queue: Array<[number, number]> = [[start.x, start.z]];
+      const reachable = new Set([key(start.x, start.z)]);
+      const directions = [[step, 0], [-step, 0], [0, step], [0, -step]] as const;
+      for (let index = 0; index < queue.length; index++) {
+        const [x, z] = queue[index]!;
+        for (const [dx, dz] of directions) {
+          const nextX = x + dx;
+          const nextZ = z + dz;
+          const id = key(nextX, nextZ);
+          if (reachable.has(id) || nextX < plot.x - plot.w / 2 + .35 || nextX > plot.x + plot.w / 2 - .35 ||
+            nextZ < plot.z - plot.d / 2 + .35 || nextZ > plot.z + plot.d / 2 + .6) continue;
+          if (district.blocked(nextX, nextZ, 0, .28) || !island.supports(nextX, nextZ, .28)) continue;
+          reachable.add(id);
+          queue.push([nextX, nextZ]);
         }
       }
+      assert.ok(reachable.size > 500, `${plot.name} has a substantial connected walkable interior`);
+      for (const [label, targetX, targetZ] of [
+        ['left furnishing aisle', plot.x - 2, plot.z],
+        ['right furnishing aisle', plot.x + 2, plot.z],
+        ['rear interior', plot.x, plot.z - plot.d / 2 + .6],
+      ] as const) assert.ok(reachable.has(key(targetX, targetZ)), `${plot.name} reaches ${label}`);
     }
   } finally {
     island.group.clear();
