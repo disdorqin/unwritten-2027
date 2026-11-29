@@ -5,6 +5,16 @@ export interface StaticPoiCollider {
   readonly halfExtents: THREE.Vector3;
 }
 
+export interface StaticPoiSupportSurface {
+  readonly sourceMeshName: string;
+  /** Walkable rectangle in the same local metres and ground-centred pivot as the mesh. */
+  readonly centerEast: number;
+  readonly centerNorth: number;
+  readonly height: number;
+  readonly halfWidth: number;
+  readonly halfDepth: number;
+}
+
 export interface RedGravelPoiModel {
   readonly id: 'landing-station' | 'quarry-power-station' | 'quarry-conveyor';
   readonly group: THREE.Group;
@@ -13,6 +23,8 @@ export interface RedGravelPoiModel {
   readonly footprint: Readonly<{ width: number; depth: number }>;
   readonly nominalHeight: number;
   readonly colliders: readonly StaticPoiCollider[];
+  readonly supportSurfaces: readonly StaticPoiSupportSurface[];
+  supportAt(east: number, north: number): number | undefined;
   isDisposed(): boolean;
   dispose(): void;
 }
@@ -33,17 +45,35 @@ function createPalette() {
 
 function createModel(
   id: RedGravelPoiModel['id'], width: number, depth: number, nominalHeight: number,
-): RedGravelPoiModel & { group: THREE.Group; palette: Palette; mutableColliders: StaticPoiCollider[] } {
+): RedGravelPoiModel & {
+  group: THREE.Group;
+  palette: Palette;
+  mutableColliders: StaticPoiCollider[];
+  mutableSupports: StaticPoiSupportSurface[];
+} {
   const group = new THREE.Group();
   group.name = id;
   const palette = createPalette();
   const mutableColliders: StaticPoiCollider[] = [];
+  const mutableSupports: StaticPoiSupportSurface[] = [];
   let disposed = false;
   const model = {
     id, group, pivot: 'footprint-center-ground' as const,
     footprint: Object.freeze({ width, depth }), nominalHeight,
     colliders: mutableColliders,
+    supportSurfaces: mutableSupports,
     palette, mutableColliders,
+    mutableSupports,
+    supportAt: (east: number, north: number) => {
+      if (!Number.isFinite(east) || !Number.isFinite(north) || disposed) return undefined;
+      let support: number | undefined;
+      for (const surface of mutableSupports) {
+        if (Math.abs(east - surface.centerEast) <= surface.halfWidth &&
+          Math.abs(north - surface.centerNorth) <= surface.halfDepth)
+          support = Math.max(support ?? Number.NEGATIVE_INFINITY, surface.height);
+      }
+      return support;
+    },
     isDisposed: () => disposed,
     dispose: () => {
       if (disposed) return;
@@ -78,6 +108,16 @@ function box(
     halfExtents: new THREE.Vector3(size[0] / 2, size[1] / 2, size[2] / 2),
   }));
   return mesh;
+}
+
+function support(
+  model: ReturnType<typeof createModel>, sourceMeshName: string,
+  east: number, north: number, height: number, width: number, depth: number,
+): void {
+  model.mutableSupports.push(Object.freeze({
+    sourceMeshName,
+    centerEast: east, centerNorth: north, height, halfWidth: width / 2, halfDepth: depth / 2,
+  }));
 }
 
 function beam(
@@ -121,7 +161,11 @@ function cylinder(
 }
 
 function finish(model: ReturnType<typeof createModel>): RedGravelPoiModel {
-  return Object.freeze({ ...model, colliders: Object.freeze(model.mutableColliders.slice()) });
+  return Object.freeze({
+    ...model,
+    colliders: Object.freeze(model.mutableColliders.slice()),
+    supportSurfaces: Object.freeze(model.mutableSupports.slice()),
+  });
 }
 
 /** 36×28m landing/return station. +Z is the entrance side; pivot is its ground-plane center. */
@@ -129,10 +173,11 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   const m = createModel('landing-station', 36, 28, 14.3);
   const p = m.palette;
   // Split basalt pad and inset service tracks; the foundation is visible but not a wall collider.
-  box(m, 'basalt-foundation', [35, 0.8, 27], [0, 0.4, 0], p.rock, false);
-  box(m, 'west-apron', [8, 0.18, 5], [-13, 0.89, 10.5], p.dark, false);
-  box(m, 'east-apron', [8, 0.18, 5], [13, 0.89, 10.5], p.dark, false);
-  for (const x of [-16, -8, 0, 8, 16]) box(m, `apron-stripe-${x}`, [0.22, 0.03, 4.2], [x, 1.0, 10.5], p.ochre, false);
+  box(m, 'basalt-foundation', [35, 0.8, 21], [0, 0.4, -2], p.rock, false);
+  support(m, 'basalt-foundation', 0, -2, 0.8, 35, 21);
+  box(m, 'west-apron', [8, 0.18, 5], [-13, 0.09, 10.5], p.dark, false);
+  box(m, 'east-apron', [8, 0.18, 5], [13, 0.09, 10.5], p.dark, false);
+  for (const x of [-16, -8, 0, 8, 16]) box(m, `apron-stripe-${x}`, [0.22, 0.03, 4.2], [x, 0.2, 10.5], p.ochre, false);
   // Main 25×17m operations hall, with a 4m clear front opening and a lintel above it.
   const wallY = 4.0, wallH = 6.0;
   box(m, 'hall-west-wall', [0.8, wallH, 17], [-12.2, wallY, 0], p.rusty);
@@ -142,6 +187,10 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   box(m, 'hall-front-right', [10.2, wallH, 0.8], [7.1, wallY, 8.2], p.rusty);
   box(m, 'hall-door-lintel', [4, 1.2, 1], [0, 7.4, 8.2], p.dark);
   box(m, 'hall-flat-roof', [25.8, 1.0, 18.6], [0, 7.5, 0], p.dark);
+  box(m, 'operations-hall-floor', [24, 0.25, 16.5], [0, 0.875, 0], p.dark, false);
+  support(m, 'operations-hall-floor', 0, 0, 1.0, 24, 16.5);
+  box(m, 'entry-threshold', [4, 0.25, 1.8], [0, 0.875, 8.9], p.rock, false);
+  support(m, 'entry-threshold', 0, 8.9, 1.0, 4, 1.8);
   for (const x of [-11.5, -6, 6, 11.5]) {
     box(m, `corner-pillar-${x}`, [0.75, 6.8, 0.75], [x, 4.5, -8.6], p.metal);
     box(m, `roof-rib-${x}`, [0.35, 0.35, 17], [x, 8.2, 0], p.oxide, false);
@@ -169,11 +218,39 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   }
   box(m, 'roof-cage-rail', [2.8, 0.12, 0.14], [8.8, 9.25, -1.5], p.ochre, false);
   // A short stair and handrails connect the apron to the unobstructed 4m door.
-  for (let step = 0; step < 5; step++) box(m, `entry-step-${step}`, [4, 0.22, 0.65], [0, 1.05 + step * 0.23, 12.2 - step * 0.65], p.rock);
-  for (const x of [-2.3, 2.3]) {
-    beam(m, `entry-handrail-${x}`, new THREE.Vector3(x, 1.15, 13.8), new THREE.Vector3(x, 2.55, 10.7), 0.14, p.ochre);
-    for (let i = 1; i <= 3; i++) box(m, `entry-baluster-${x}-${i}`, [0.12, 0.9, 0.12], [x, 1.7 + i * 0.16, 13.6 - i * 0.65], p.metal, false);
+  for (let step = 0; step < 4; step++) {
+    const top = 0.2 + step * 0.2;
+    const z = 12 - step * 0.8;
+    box(m, `entry-step-${step}`, [4, 0.2, 0.9], [0, top - 0.1, z], p.rock, false);
+    support(m, `entry-step-${step}`, 0, z, top, 4, 0.9);
   }
+  for (const x of [-2.3, 2.3]) {
+    beam(m, `entry-handrail-${x}`, new THREE.Vector3(x, 0.35, 13.2), new THREE.Vector3(x, 1.15, 9.8), 0.14, p.ochre);
+    for (let i = 1; i <= 3; i++) box(m, `entry-baluster-${x}-${i}`, [0.12, 0.9, 0.12], [x, 0.55 + i * 0.16, 12.9 - i * 0.8], p.metal, false);
+  }
+  // Interior map/controls and service racks leave a continuous 4m central walk lane from the door.
+  box(m, 'survey-map-table-base', [3.6, 1.25, 1.8], [-7.8, 1.65, 2.2], p.dark);
+  box(m, 'survey-map-tabletop', [4.1, 0.22, 2.3], [-7.8, 2.38, 2.2], p.ochre, false);
+  box(m, 'survey-map-slate', [3.3, 0.08, 1.6], [-7.8, 2.53, 2.2], p.glass, false);
+  for (let i = 0; i < 4; i++) {
+    box(m, `survey-board-frame-${i}`, [1.35, 2.1, 0.2], [-10.2 + i * 1.6, 3.25, -6.2], p.ochre);
+    box(m, `survey-board-face-${i}`, [1.05, 1.68, 0.12], [-10.2 + i * 1.6, 3.3, -6.0], i === 1 ? p.light : p.dark, false);
+  }
+  box(m, 'communications-console', [3.7, 1.6, 1.4], [7.8, 1.8, 1.2], p.dark);
+  for (let screen = 0; screen < 3; screen++) {
+    box(m, `console-screen-${screen}`, [0.9, 0.7, 0.12], [6.8 + screen * 1.0, 2.9, 1.8], p.glass, false);
+    box(m, `console-status-${screen}`, [0.2, 0.12, 0.08], [6.9 + screen * 1.0, 2.35, 1.92], p.light, false);
+  }
+  for (const side of [-1, 1]) {
+    for (let bay = 0; bay < 3; bay++) {
+      const x = side * 10.6;
+      const z = -4 + bay * 3.4;
+      box(m, `interior-stowage-${side}-${bay}`, [2.2, 2.4, 2.6], [x, 2.2, z], bay % 2 ? p.oxide : p.rusty);
+      box(m, `stowage-label-${side}-${bay}`, [1.5, 0.38, 0.08], [x, 3.0, z + 1.34], p.ochre, false);
+    }
+  }
+  box(m, 'interior-emergency-panel', [2.4, 2.4, 0.45], [-9.5, 2.2, 7.35], p.dark);
+  for (let lamp = 0; lamp < 5; lamp++) box(m, `interior-led-${lamp}`, [0.24, 0.16, 0.08], [-10.3 + lamp * 0.42, 2.5, 7.6], p.light, false);
   // Service lockers and bolted crates sell scale without turning the apron into a blockage.
   for (const [i, x, z] of [[0, -15, 7], [1, 15, 7], [2, -15, -12], [3, 15, -12]] as const) {
     box(m, `sealed-cargo-crate-${i}`, [2.6, 1.8, 2.2], [x, 1.8, z], i % 2 ? p.oxide : p.ochre);
