@@ -1,0 +1,257 @@
+import * as THREE from 'three';
+
+export interface StaticPoiCollider {
+  readonly center: THREE.Vector3;
+  readonly halfExtents: THREE.Vector3;
+}
+
+export interface RedGravelPoiModel {
+  readonly id: 'landing-station' | 'quarry-power-station' | 'quarry-conveyor';
+  readonly group: THREE.Group;
+  /** Model origin is the footprint center on the local ground plane; units are metres. */
+  readonly pivot: 'footprint-center-ground';
+  readonly footprint: Readonly<{ width: number; depth: number }>;
+  readonly nominalHeight: number;
+  readonly colliders: readonly StaticPoiCollider[];
+  isDisposed(): boolean;
+  dispose(): void;
+}
+
+type Palette = ReturnType<typeof createPalette>;
+function createPalette() {
+  return {
+    rock: new THREE.MeshStandardMaterial({ color: '#4b4138', roughness: 0.96, flatShading: true }),
+    dark: new THREE.MeshStandardMaterial({ color: '#272a2a', roughness: 0.86, flatShading: true }),
+    rusty: new THREE.MeshStandardMaterial({ color: '#714132', roughness: 0.82, flatShading: true }),
+    oxide: new THREE.MeshStandardMaterial({ color: '#a65c38', roughness: 0.8, flatShading: true }),
+    ochre: new THREE.MeshStandardMaterial({ color: '#c4854d', roughness: 0.8, flatShading: true }),
+    metal: new THREE.MeshStandardMaterial({ color: '#555957', metalness: 0.56, roughness: 0.52, flatShading: true }),
+    light: new THREE.MeshStandardMaterial({ color: '#e0a65b', emissive: '#4a2510', roughness: 0.45 }),
+    glass: new THREE.MeshStandardMaterial({ color: '#90a8a4', emissive: '#172725', roughness: 0.28, metalness: 0.28 }),
+  };
+}
+
+function createModel(
+  id: RedGravelPoiModel['id'], width: number, depth: number, nominalHeight: number,
+): RedGravelPoiModel & { group: THREE.Group; palette: Palette; mutableColliders: StaticPoiCollider[] } {
+  const group = new THREE.Group();
+  group.name = id;
+  const palette = createPalette();
+  const mutableColliders: StaticPoiCollider[] = [];
+  let disposed = false;
+  const model = {
+    id, group, pivot: 'footprint-center-ground' as const,
+    footprint: Object.freeze({ width, depth }), nominalHeight,
+    colliders: mutableColliders,
+    palette, mutableColliders,
+    isDisposed: () => disposed,
+    dispose: () => {
+      if (disposed) return;
+      group.traverse((node) => {
+        if (node instanceof THREE.Mesh) {
+          node.geometry.dispose();
+          if (Array.isArray(node.material)) node.material.forEach((material) => material.dispose());
+          else node.material.dispose();
+        }
+      });
+      Object.values(palette).forEach((material) => material.dispose());
+      group.clear();
+      disposed = true;
+    },
+  };
+  return model;
+}
+
+function box(
+  model: ReturnType<typeof createModel>, name: string, size: readonly [number, number, number],
+  position: readonly [number, number, number], material: THREE.Material, blocks = true,
+): THREE.Mesh {
+  const geometry = new THREE.BoxGeometry(...size);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.position.set(...position);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  model.group.add(mesh);
+  if (blocks) model.mutableColliders.push(Object.freeze({
+    center: new THREE.Vector3(...position),
+    halfExtents: new THREE.Vector3(size[0] / 2, size[1] / 2, size[2] / 2),
+  }));
+  return mesh;
+}
+
+function beam(
+  model: ReturnType<typeof createModel>, name: string,
+  start: THREE.Vector3, end: THREE.Vector3, thickness: number, material: THREE.Material,
+): THREE.Mesh {
+  const delta = end.clone().sub(start);
+  const mesh = box(model, name, [thickness, delta.length(), thickness], [0, 0, 0], material);
+  mesh.position.copy(start).add(end).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+  // Replace the helper's axis-aligned approximation with a conservative world-aligned envelope
+  // around the same beam segment. The collision data remains derived from actual structural bars.
+  model.mutableColliders.pop();
+  const half = thickness / 2;
+  model.mutableColliders.push(Object.freeze({
+    center: mesh.position.clone(),
+    halfExtents: new THREE.Vector3(
+      Math.abs(end.x - start.x) / 2 + half,
+      Math.abs(end.y - start.y) / 2 + half,
+      Math.abs(end.z - start.z) / 2 + half,
+    ),
+  }));
+  return mesh;
+}
+
+function cylinder(
+  model: ReturnType<typeof createModel>, name: string, radiusTop: number, radiusBottom: number,
+  height: number, position: readonly [number, number, number], material: THREE.Material, radialSegments = 8,
+): THREE.Mesh {
+  const geometry = new THREE.CylinderGeometry(radiusTop, radiusBottom, height, radialSegments, 1, false);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.position.set(...position);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  model.group.add(mesh);
+  model.mutableColliders.push(Object.freeze({
+    center: new THREE.Vector3(...position), halfExtents: new THREE.Vector3(radiusBottom, height / 2, radiusBottom),
+  }));
+  return mesh;
+}
+
+function finish(model: ReturnType<typeof createModel>): RedGravelPoiModel {
+  return Object.freeze({ ...model, colliders: Object.freeze(model.mutableColliders.slice()) });
+}
+
+/** 36×28m landing/return station. +Z is the entrance side; pivot is its ground-plane center. */
+export function createRedGravelLandingStation(): RedGravelPoiModel {
+  const m = createModel('landing-station', 36, 28, 14.3);
+  const p = m.palette;
+  // Split basalt pad and inset service tracks; the foundation is visible but not a wall collider.
+  box(m, 'basalt-foundation', [35, 0.8, 27], [0, 0.4, 0], p.rock, false);
+  box(m, 'west-apron', [8, 0.18, 5], [-13, 0.89, 10.5], p.dark, false);
+  box(m, 'east-apron', [8, 0.18, 5], [13, 0.89, 10.5], p.dark, false);
+  for (const x of [-16, -8, 0, 8, 16]) box(m, `apron-stripe-${x}`, [0.22, 0.03, 4.2], [x, 1.0, 10.5], p.ochre, false);
+  // Main 25×17m operations hall, with a 4m clear front opening and a lintel above it.
+  const wallY = 4.0, wallH = 6.0;
+  box(m, 'hall-west-wall', [0.8, wallH, 17], [-12.2, wallY, 0], p.rusty);
+  box(m, 'hall-east-wall', [0.8, wallH, 17], [12.2, wallY, 0], p.rusty);
+  box(m, 'hall-back-wall', [24.4, wallH, 0.8], [0, wallY, -8.2], p.rusty);
+  box(m, 'hall-front-left', [10.2, wallH, 0.8], [-7.1, wallY, 8.2], p.rusty);
+  box(m, 'hall-front-right', [10.2, wallH, 0.8], [7.1, wallY, 8.2], p.rusty);
+  box(m, 'hall-door-lintel', [4, 1.2, 1], [0, 7.4, 8.2], p.dark);
+  box(m, 'hall-flat-roof', [25.8, 1.0, 18.6], [0, 7.5, 0], p.dark);
+  for (const x of [-11.5, -6, 6, 11.5]) {
+    box(m, `corner-pillar-${x}`, [0.75, 6.8, 0.75], [x, 4.5, -8.6], p.metal);
+    box(m, `roof-rib-${x}`, [0.35, 0.35, 17], [x, 8.2, 0], p.oxide, false);
+  }
+  // Three recessed oxidized window bays, each protected by a sill and an angled sun hood.
+  for (const x of [-8, 0, 8]) {
+    box(m, `hall-window-${x}`, [3.4, 1.55, 0.16], [x, 5.2, 8.66], p.glass, false);
+    box(m, `window-sill-${x}`, [3.8, 0.22, 0.45], [x, 4.3, 8.75], p.ochre, false);
+    box(m, `window-hood-${x}`, [4, 0.18, 0.9], [x, 6.25, 8.98], p.dark, false);
+  }
+  // Side workshop and instrument tower; non-uniform roof heights break the silhouette.
+  box(m, 'west-workshop', [8, 4.2, 7], [-13.2, 2.9, -8], p.oxide);
+  box(m, 'west-workshop-roof', [8.5, 0.55, 7.5], [-13.2, 5.25, -8], p.dark);
+  box(m, 'east-instrument-room', [7, 5.1, 8], [13.1, 3.35, -7], p.rusty);
+  box(m, 'instrument-room-roof', [7.6, 0.55, 8.6], [13.1, 6.15, -7], p.dark);
+  for (let z = -10; z <= -5; z += 1.25) box(m, `instrument-vent-${z}`, [7.8, 0.16, 0.25], [13.1, 4.35, z], p.metal, false);
+  // Mast, dish, beacon and rooftop maintenance cage.
+  cylinder(m, 'mast-foot', 0.65, 0.9, 0.7, [-8.7, 8.3, -4], p.metal);
+  cylinder(m, 'telemetry-mast', 0.18, 0.25, 4.8, [-8.7, 10.8, -4], p.oxide, 6);
+  const dish = cylinder(m, 'telemetry-dish', 1.8, 0.2, 0.35, [-8.7, 12.5, -4], p.ochre, 10);
+  dish.rotation.x = Math.PI / 2.7;
+  cylinder(m, 'landing-beacon', 0.34, 0.42, 1.2, [8.8, 9.0, -5.6], p.light, 6);
+  for (const x of [7.5, 10.1]) {
+    box(m, `roof-cage-post-${x}`, [0.15, 1.4, 0.15], [x, 8.7, -1.5], p.metal, false);
+  }
+  box(m, 'roof-cage-rail', [2.8, 0.12, 0.14], [8.8, 9.25, -1.5], p.ochre, false);
+  // A short stair and handrails connect the apron to the unobstructed 4m door.
+  for (let step = 0; step < 5; step++) box(m, `entry-step-${step}`, [4, 0.22, 0.65], [0, 1.05 + step * 0.23, 12.2 - step * 0.65], p.rock);
+  for (const x of [-2.3, 2.3]) {
+    beam(m, `entry-handrail-${x}`, new THREE.Vector3(x, 1.15, 13.8), new THREE.Vector3(x, 2.55, 10.7), 0.14, p.ochre);
+    for (let i = 1; i <= 3; i++) box(m, `entry-baluster-${x}-${i}`, [0.12, 0.9, 0.12], [x, 1.7 + i * 0.16, 13.6 - i * 0.65], p.metal, false);
+  }
+  // Service lockers and bolted crates sell scale without turning the apron into a blockage.
+  for (const [i, x, z] of [[0, -15, 7], [1, 15, 7], [2, -15, -12], [3, 15, -12]] as const) {
+    box(m, `sealed-cargo-crate-${i}`, [2.6, 1.8, 2.2], [x, 1.8, z], i % 2 ? p.oxide : p.ochre);
+    for (const y of [1.15, 2.45]) box(m, `crate-band-${i}-${y}`, [2.72, 0.12, 2.3], [x, y, z], p.dark, false);
+  }
+  return finish(m);
+}
+
+/** 40×30m station with a walkable 4m front gap reserved for the future powered door. */
+export function createRedGravelPowerStation(): RedGravelPoiModel {
+  const m = createModel('quarry-power-station', 40, 30, 15.8);
+  const p = m.palette;
+  box(m, 'station-footing', [39, 0.75, 29], [0, 0.38, 0], p.rock, false);
+  const wallY = 4.0, wallH = 6.5;
+  box(m, 'plant-west-wall', [0.8, wallH, 21], [-13.2, wallY, -1], p.rusty);
+  box(m, 'plant-east-wall', [0.8, wallH, 21], [13.2, wallY, -1], p.rusty);
+  box(m, 'plant-back-wall', [27.2, wallH, 0.8], [0, wallY, -11.2], p.rusty);
+  box(m, 'plant-front-west', [10.2, wallH, 0.8], [-7.1, wallY, 9.2], p.oxide);
+  box(m, 'plant-front-east', [10.2, wallH, 0.8], [7.1, wallY, 9.2], p.oxide);
+  box(m, 'plant-door-lintel', [4, 1.0, 1], [0, 7.8, 9.2], p.dark);
+  box(m, 'plant-roof', [28.5, 0.9, 22.5], [0, 7.5, -1], p.dark);
+  for (const x of [-12, -6, 0, 6, 12]) {
+    box(m, `plant-roof-seam-${x}`, [0.28, 0.18, 21], [x, 8.05, -1], p.ochre, false);
+  }
+  // Exterior turbine and asymmetric exhaust stacks.
+  cylinder(m, 'exhaust-flue-west', 1.0, 1.45, 7.5, [-9.8, 11.4, -8.6], p.dark, 8);
+  cylinder(m, 'flue-collar-west', 1.4, 1.05, 0.65, [-9.8, 15.4, -8.6], p.oxide, 8);
+  cylinder(m, 'exhaust-flue-east', 0.8, 1.1, 5.8, [10.5, 10.7, -6.8], p.metal, 8);
+  // Louvred machinery bays and warning ribs around the lower side walls.
+  for (let i = 0; i < 7; i++) {
+    const z = -8 + i * 2.3;
+    box(m, `west-louvre-${i}`, [0.2, 1.6, 1.65], [-13.75, 3.6, z], p.dark, false);
+    box(m, `west-louvre-lip-${i}`, [0.35, 0.12, 1.8], [-13.7, 4.45, z], p.ochre, false);
+  }
+  for (const x of [-10, -7, 7, 10]) box(m, `front-warning-bar-${x}`, [1.2, 0.32, 0.16], [x, 1.25, 9.72], p.ochre, false);
+  // Visible but non-interactive generator cores and buswork for a future R6 repair action.
+  for (const [i, x] of [-8, 0, 8].entries()) {
+    cylinder(m, `generator-core-${i}`, 2.0, 2.4, 3.2, [x, 2.7, 2.2], i === 1 ? p.oxide : p.metal, 10);
+    cylinder(m, `generator-top-cap-${i}`, 2.1, 2.1, 0.35, [x, 4.5, 2.2], p.ochre, 10);
+    for (let fin = 0; fin < 6; fin++) {
+      const angle = fin * Math.PI / 3;
+      const finMesh = box(m, `generator-fin-${i}-${fin}`, [0.22, 2.1, 3.7],
+        [x + Math.cos(angle) * 2.1, 2.7, 2.2 + Math.sin(angle) * 2.1], p.dark, false);
+      finMesh.rotation.y = -angle;
+    }
+    box(m, `generator-plinth-${i}`, [5, 0.5, 5], [x, 0.75, 2.2], p.rock);
+  }
+  box(m, 'control-console', [4.2, 1.6, 1.1], [7.8, 1.7, -5.5], p.dark);
+  for (let lamp = 0; lamp < 4; lamp++) box(m, `console-indicator-${lamp}`, [0.32, 0.25, 0.08], [6.5 + lamp * 0.82, 2.2, -4.9], p.light, false);
+  // Exterior transformers, pipe elbows, handrails, and a fenced service bay.
+  box(m, 'transformer-base', [6, 0.65, 5], [16, 0.6, -7], p.rock, false);
+  for (let i = 0; i < 3; i++) {
+    box(m, `transformer-coil-${i}`, [1.25, 3.2, 1.25], [14.3 + i * 1.7, 2.1, -7], p.oxide);
+    box(m, `transformer-top-${i}`, [1.5, 0.25, 1.5], [14.3 + i * 1.7, 3.85, -7], p.metal, false);
+  }
+  beam(m, 'service-pipe-west', new THREE.Vector3(-15, 2.8, 7), new THREE.Vector3(-15, 6.2, -4), 0.55, p.ochre);
+  beam(m, 'service-pipe-east', new THREE.Vector3(15, 2.5, 7), new THREE.Vector3(15, 6.0, -8), 0.42, p.metal);
+  for (const x of [14.5, 18]) {
+    box(m, `service-fence-post-${x}`, [0.16, 1.5, 0.16], [x, 1.3, -11.5], p.metal, false);
+  }
+  box(m, 'service-fence-rail', [3.7, 0.12, 0.14], [16.25, 1.9, -11.5], p.ochre, false);
+  return finish(m);
+}
+
+/** Compact 24m open conveyor with cross-braced truss and two driven drums. */
+export function createRedGravelQuarryConveyor(): RedGravelPoiModel {
+  const m = createModel('quarry-conveyor', 24, 8, 6.5);
+  const p = m.palette;
+  box(m, 'conveyor-bed', [22, 0.55, 2.4], [0, 2.9, 0], p.dark);
+  box(m, 'conveyor-belt', [20.5, 0.12, 1.55], [0, 3.23, 0], p.oxide, false);
+  for (const x of [-10, 10]) cylinder(m, `belt-drum-${x}`, 0.75, 0.75, 2.8, [x, 3.35, 0], p.metal, 8).rotation.x = Math.PI / 2;
+  for (const x of [-9, -6, -3, 0, 3, 6, 9]) {
+    for (const z of [-0.85, 0.85]) box(m, `truss-post-${x}-${z}`, [0.22, 2.5, 0.22], [x, 1.4, z], p.rusty);
+    beam(m, `truss-cross-a-${x}`, new THREE.Vector3(x, 0.2, -0.85), new THREE.Vector3(x + 3, 2.6, 0.85), 0.12, p.ochre);
+    beam(m, `truss-cross-b-${x}`, new THREE.Vector3(x, 2.6, 0.85), new THREE.Vector3(x + 3, 0.2, -0.85), 0.12, p.ochre);
+  }
+  for (const x of [-8, 0, 8]) cylinder(m, `support-foot-${x}`, 0.62, 0.8, 0.45, [x, 0.2, 0], p.rock, 6);
+  box(m, 'ore-chute', [3.5, 1.4, 3], [7.8, 1.4, 0], p.dark);
+  box(m, 'ore-bin', [4.2, 1.5, 3.5], [8.6, 0.85, 0], p.oxide);
+  return finish(m);
+}
