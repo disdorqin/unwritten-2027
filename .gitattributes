@@ -1,0 +1,2 @@
+# Wiring patches must keep LF so `git apply` works on Windows checkouts (autocrlf would rewrite them to CRLF).
+docs/交流区/现役/*/3.3-Friend1-性能引擎接线补丁/*.patch -text
