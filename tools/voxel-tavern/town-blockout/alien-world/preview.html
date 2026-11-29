@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Goal-A Alien Landing Preview</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Goal-A alien region preview"></canvas>
+    <header class="toolbar">
+      <div class="brand"><span class="mark"></span><div><b>未写镇 / Goal-A</b><small>512m 落区 · 独立本地施工预览</small></div></div>
+      <label>落区<select id="domain">
+        <option value="alien-red-landing">赤砾星 · 降落站 / 干河谷</option>
+        <option value="alien-red-quarry">赤砾星 · 露天矿坑 / 动力站</option>
+        <option value="alien-signal-relay">静默星 · 撞击坑 / 中继站</option>
+        <option value="alien-signal-observatory">静默星 · 观测中心 / 观星坪</option>
+      </select></label>
+      <label>LOD<select id="lod"><option value="2">近景 2m</option><option value="8" selected>中景 8m</option><option value="32">远景 32m</option></select></label>
+      <button id="walk">第一人称行走 <kbd>F</kbd></button>
+      <button id="hud-toggle">隐藏信息</button>
+      <button id="reset">重置视角</button>
+    </header>
+    <aside class="panel">
+      <div class="panel-head"><span class="eyebrow">CONSTRUCTION CANDIDATE</span><span class="live-dot"></span></div>
+      <h1 id="title">赤砾星 · 降落区</h1>
+      <p id="description">局部米制世界；地形、POI、路径与回程锚共用冻结域配置。</p>
+      <div class="metrics">
+        <div><small>区域</small><b>512 × 512 m</b></div>
+        <div><small>地形块</small><b id="chunks">64 / 64</b></div>
+        <div><small>FPS</small><b id="fps">—</b></div>
+        <div><small>Draw / Tri</small><b id="draws">—</b></div>
+        <div><small>位置 E / N / H</small><b id="position">—</b></div>
+        <div><small>支撑</small><b id="support">—</b></div>
+      </div>
+      <div class="anchors"><span>入口 E64 N64</span><span>回门 E80 N64</span></div>
+      <p class="hint">拖动旋转 · 滚轮缩放 · 右上角切第一人称 · WASD 行走 · 点击画面锁定鼠标 · Esc 退出行走</p>
+    </aside>
+    <div class="bottom-note"><span>LOCAL CANDIDATE · NOT THE PUBLIC VIEWER</span><span>几何支持已就绪；尚未接入正式转场权威</span></div>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>
