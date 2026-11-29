@@ -220,8 +220,8 @@ export function buildTerrainChunk(
       const c = a + resolution;
       const d = c + 1;
       // Winding faces up in Three coordinates (X=east, Z=-north).
-      indices[i++] = a; indices[i++] = c; indices[i++] = b;
-      indices[i++] = b; indices[i++] = c; indices[i++] = d;
+      indices[i++] = a; indices[i++] = b; indices[i++] = c;
+      indices[i++] = b; indices[i++] = d; indices[i++] = c;
     }
   }
   let disposed = false;

@@ -45,9 +45,13 @@ test('GA24: crater is an exact visual/support triangulation with frozen ranges',
     assert.equal(crater.collision.length, 0, 'the bowl is not replaced by a false flat support box');
     const geometry = crater.supportGeometry!;
     const positions = geometry.getAttribute('position');
+    const normals = geometry.getAttribute('normal');
     const indices = geometry.getIndex();
     assert.ok(positions.count > 1000);
     assert.ok(indices && indices.count > 6000);
+    for (let i = 0; i < normals.count; i++) {
+      if (Math.abs(normals.getY(i)) > 1e-8) assert.ok(normals.getY(i) > 0, `crater surface normal ${i}`);
+    }
     let low = Infinity, high = -Infinity;
     for (let i = 0; i < positions.count; i++) {
       const y = positions.getY(i);

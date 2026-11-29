@@ -18,6 +18,7 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
       assert.ok(Number.isFinite(support.height));
     }
     assert.equal(supportAtRegion(scene, 512.01, 256), undefined, 'there is no wire/support beyond domain boundary');
+    assert.ok(supportAtRegion(scene, 512, 512), 'last closed domain edge retains support from the final chunk');
     scene.dispose();
     assert.equal(scene.isDisposed(), true);
     assert.equal(scene.root.children.length, 0);

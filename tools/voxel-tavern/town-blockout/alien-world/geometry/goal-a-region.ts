@@ -251,6 +251,10 @@ export function createGoalARegionScene(
 
 export function supportAtRegion(scene: GoalARegionScene, east: number, north: number) {
   if (scene.isDisposed()) return undefined;
-  const chunk = scene.supportChunks.find(({ key }) => key.x === Math.floor(east / 64) && key.z === Math.floor(north / 64));
+  if (east < scene.domain.bounds.minEast || east > scene.domain.bounds.maxEast ||
+    north < scene.domain.bounds.minNorth || north > scene.domain.bounds.maxNorth) return undefined;
+  const chunkX = Math.min(Math.floor(east / 64), scene.domain.bounds.maxEast / 64 - 1);
+  const chunkZ = Math.min(Math.floor(north / 64), scene.domain.bounds.maxNorth / 64 - 1);
+  const chunk = scene.supportChunks.find(({ key }) => key.x === chunkX && key.z === chunkZ);
   return chunk ? supportOnChunk(chunk, east, north) : undefined;
 }

@@ -275,7 +275,7 @@ export function createSilentImpactCrater(radius = 75, depth = 16, rimHeight = 5)
   const row = segments + 1;
   for (let ring = 0; ring < rings; ring++) for (let side = 0; side < segments; side++) {
     const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
-    indices.push(a, c, b, b, c, d);
+    indices.push(a, b, c, b, d, c);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
