@@ -260,6 +260,31 @@ node tools/verify-static-pack-region.mjs --packs station-40m,station-80m,station
 
 - 限制：只做了火车站一个落点；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；fetch 是开发服务器数据，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
 
+### 天空之城（非地表域，独立挂载）
+
+`sky-city` 不在地表 town 场景图里：`tools/voxel-tavern/town-blockout/viewer.ts` 把它挂到独立的 `skyCityScene`（第 568–575 行，`enterSkyCity` 目前没有调用者），36 个 `#jump` 目的地全是地表站点。所以它只能从宿主入口单独取场景图：
+
+```powershell
+node tools/verify-sky-city-region.mjs
+```
+
+页面（`engine-perf-demo/sky-city-region.html`）用 `mountSkyCityHost(scene, skyCityApproachSite)` 建城、`host.update({kind:'city'}, 0)` 一次同步建完（`show('full')` 是同步循环），取 `scene.getObjectByName('sky-city-site')` 为根，`compileStaticWorld({cellSize:32, spaceId:'island'})`，用 `proxyGroupFor(cityRoot)` 承载代理（代理几何烘在根局部空间，普通 Group 会把整批画到原点），`apply()` 后**再渲染一帧**取真实 `renderer.info`，最后 restore/detach/dispose。
+
+| 指标 | 数值 |
+| --- | --- |
+| 场景网格 / 候选部件 | 120 / 106 |
+| chunk（32m，island 空间） | 5 |
+| merge / instance 批次 | 12 / 30 |
+| 遮罩源网格 | 67（另有 single-member 39、transparent 5 保持原路径） |
+| 编译耗时 | 35.3 ms |
+| draw calls | 112 → 87（-22.3%） |
+| 三角形（实测帧） | 111,768 → 111,768（100%，无删除） |
+| 账目 | 代理 79,450 + 未遮罩源 32,886 = 112,336（与 111,768 差 0.5%，来自不可见祖先） |
+
+- 关键修复（真实 bug）：遮罩成员集合此前用「part 的 chunkId 是否出现在 chunks 里」判定，而**被豁免的 part（单件/透明/镜像实例）可能与已编译成员共用同一个 chunk**，于是被一起遮罩，几何凭空消失。天空之城首轮就是这样从 111,768 掉到 97,756 三角（缺 13,444），draw 看似降到 55 其实是删内容。现在成员集合改为 `plan.batches.memberIds` 的并集，并新增回归测试「an exempt mesh sharing a chunk with compiled members is never masked away」（static-compiler 13/13）。
+- 导出 `proxyGroupFor(sourceRoot)`：`updateWorldMatrix` 后建 `matrixAutoUpdate=false`、`matrix.copy(root.matrixWorld)` 的 Group，避免代理漂移到原点（y≈750 的天空城会整批离屏）；配单测。
+- 限制（同样必须引用）：只测 full tier、一个昼夜/天气状态的天空之城；draws 87 仍高于 300 预算（单件 39 + 透明 5 + 大量唯一材质）；未接生产 viewer、无同机位帧时间对照、无真机；天空之城内部还有动态云/瀑布等不属静态编译范围的部分。
+
 
 
 ## PF07 候选配置（一个可校验的统一开关面）

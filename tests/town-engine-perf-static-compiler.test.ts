@@ -9,6 +9,7 @@ import {
   describeGeometryLayout,
   describeMaterialSignature,
   extractGroupGeometry,
+  proxyGroupFor,
 } from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-world-compiler';
 
 function root(): Group {
@@ -320,4 +321,55 @@ test('geometry and material description reject what cannot be merged', () => {
   assert.equal((extracted.index?.count ?? 0) / 3, 6);
   assert.equal(extracted.getAttribute('position').count, 12);
   assert.equal(extracted.groups.length, 0);
+});
+
+test('an exempt mesh sharing a chunk with compiled members is never masked away', () => {
+  const world = root();
+  const material = new MeshStandardMaterial();
+  const first = new Mesh(new BoxGeometry(1, 1, 1), material);
+  first.position.set(0, 0, 0);
+  world.add(first);
+  const second = new Mesh(new BoxGeometry(1, 1, 1), material);
+  second.position.set(1.6, 0, 0);
+  world.add(second);
+  const glass = new Mesh(new BoxGeometry(0.4, 0.4, 0.4), new MeshStandardMaterial({transparent: true, opacity: 0.4}));
+  glass.position.set(0.8, 0, 0);
+  world.add(glass);
+
+  const compile = compileStaticWorld({root: world, owner: 'mask', domainId: 'mask', cellSize: 32, version: 'mask'});
+  // The two opaque boxes merge; the transparent pane is exempt but sits in the
+  // same chunk. Masking it would delete geometry no proxy draws.
+  assert.equal(compile.report.exempt.transparent, 1);
+  assert.equal(compile.report.candidates, 2);
+  compile.apply();
+  assert.equal(first.layers.mask, 0);
+  assert.equal(second.layers.mask, 0);
+  assert.equal(glass.layers.mask & 1, 1);
+  assert.equal(compile.report.hiddenMembers, 2);
+  compile.restore();
+  assert.equal(glass.layers.mask & 1, 1);
+  compile.dispose();
+});
+
+test('proxyGroupFor carries the source root world transform so proxies do not drift to the origin', () => {
+  const world = root();
+  world.position.set(40, 7, -12);
+  const inner = new Group();
+  inner.position.set(3, 0, 4);
+  world.add(inner);
+  const mesh = new Mesh(new BoxGeometry(1, 1, 1), new MeshStandardMaterial());
+  inner.add(mesh);
+  const second = new Mesh(new BoxGeometry(1, 1, 1), new MeshStandardMaterial());
+  second.position.set(1.6, 0, 0);
+  inner.add(second);
+  world.updateMatrixWorld(true);
+
+  const compile = compileStaticWorld({root: world, owner: 'sample', domainId: 'd', cellSize: 32, version: 'test'});
+  assert.ok(compile.chunks.length > 0);
+  const holder = proxyGroupFor(world);
+  assert.equal(holder.matrixAutoUpdate, false);
+  assert.deepEqual(holder.matrix.toArray(), world.matrixWorld.toArray());
+  const point = new Vector3().setFromMatrixPosition(holder.matrix);
+  assert.deepEqual(point.toArray(), [40, 7, -12]);
+  compile.dispose();
 });

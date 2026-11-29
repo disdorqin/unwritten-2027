@@ -796,7 +796,11 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
     if (list) list.push(part);
     else partsByMesh.set(part.mesh, [part]);
   }
-  const compiledIds = new Set(parts.filter((part) => chunks.has(part.candidate.chunkId)).map((part) => part.id));
+  // Membership must come from the emitted batches, not from the chunk set: an
+  // exempted part (single-member, transparent, mirrored instance...) can share
+  // a chunk id with real members, and masking it would delete geometry that no
+  // proxy draws. This is what left the sky city 13k triangles short.
+  const compiledIds = new Set(plan.batches.flatMap((batch) => batch.memberIds));
   const masked: Mesh[] = [];
   for (const [mesh, list] of partsByMesh) {
     if (list.length > 0 && list.every((part) => compiledIds.has(part.id))) masked.push(mesh);
@@ -889,6 +893,21 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
     },
     builder,
   };
+}
+
+/**
+ * Proxies are baked in root-local space, so the object that holds them must
+ * carry the source root's world transform. Attaching them to a plain scene
+ * group draws them at the origin instead of at the region (this bit the sky
+ * city harness). Build the holding group with this helper.
+ */
+export function proxyGroupFor(sourceRoot: Object3D): Group {
+  sourceRoot.updateWorldMatrix(true, true);
+  const group = new Group();
+  group.name = 'engine-perf-static-proxies';
+  group.matrixAutoUpdate = false;
+  group.matrix.copy(sourceRoot.matrixWorld);
+  return group;
 }
 
 /**
