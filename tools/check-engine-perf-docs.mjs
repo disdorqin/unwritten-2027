@@ -181,6 +181,32 @@ if (existsSync(HANDOFF)) {
   }
 }
 
+// 6. Every completed row of the progress card must cite something checkable
+//    (evidence file, test, tool or engine module) that resolves right now.
+let completedRows = 0;
+let completedRowRefs = 0;
+if (existsSync(CARD)) {
+  for (const line of readFileSync(CARD, 'utf8').split('\n')) {
+    if (!line.startsWith('| ')) continue;
+    const cells = line.split('|').map((cell) => cell.trim());
+    if (cells.length < 4 || !cells[2].includes('完成')) continue;
+    completedRows += 1;
+    let rowRefs = 0;
+    for (const match of line.matchAll(/`([^`]+)`/g)) {
+      const resolvedTarget = resolvePackageToken(match[1]);
+      if (!resolvedTarget) continue;
+      rowRefs += 1;
+      completedRowRefs += 1;
+      const present =
+        resolvedTarget.kind === 'evidence'
+          ? existsSync(resolvedTarget.path)
+          : existsSync(resolvedTarget.path) && isTracked(resolvedTarget.path);
+      if (!present) problems.push(`card ${resolvedTarget.kind} missing: ${resolvedTarget.path} (from "${match[1]}")`);
+    }
+    if (rowRefs === 0) problems.push(`card completed row has no checkable reference: ${cells[1].slice(0, 40)}`);
+  }
+}
+
 let resolved = 0;
 for (const sha of [...commits].sort()) {
   try {
@@ -207,6 +233,8 @@ const result = {
   baselineStages: baselineStages.length,
   packageRows,
   packageTargets,
+  completedRows,
+  completedRowRefs,
   problems,
 };
 console.log(JSON.stringify(result, null, 2));
