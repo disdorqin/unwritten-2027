@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Group, Mesh, BoxGeometry, MeshStandardMaterial } from 'three';
+import { createGoalBWeiyangScene } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-scene.ts';
+
+test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed cabin ports', async () => {
+  const requested: string[] = [];
+  const scene = await createGoalBWeiyangScene({
+    kitBaseUrl: '/models/kit/',
+    loader: { loadAsync: async (url: string) => {
+      requested.push(url);
+      const model = new Group();
+      model.add(new Mesh(new BoxGeometry(1, 1, 1), new MeshStandardMaterial({ color: 0xffffff })));
+      return { scene: model };
+    } } as never,
+  });
+  try {
+    assert.deepEqual(requested, [
+      '/models/kit/modular-space-kit/corridor-wide.glb',
+      '/models/kit/modular-space-kit/cables.glb',
+      '/models/kit/modular-space-kit/gate-door.glb',
+      '/models/kit/modular-space-kit/template-floor-detail-a.glb',
+    ]);
+    assert.deepEqual(Object.keys(scene.decks), ['lower', 'middle', 'upper']);
+    assert.equal(scene.ports.length, 5);
+    assert.deepEqual(scene.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
+    for (const deck of ['lower', 'middle', 'upper'] as const) {
+      assert.equal(scene.ringFloorHeightAt(256, 256, deck), scene.decks[deck].height);
+      assert.equal(scene.ringIsWalkable(256, 256, deck), true);
+      assert.ok(scene.group.getObjectByName(`weiyang-${deck}-annular-walkway`));
+    }
+    for (const port of scene.ports) {
+      assert.ok(port.room.getObjectByName(`goal-b-weiyang-cabin-detail-${port.id}`));
+      assert.equal(port.port.clearWidth, 2.28);
+      assert.equal(port.port.clearHeight, 2.53);
+    }
+    assert.equal(scene.ports[1]!.room.getObjectByName('bridge-detail-chart-instrument') !== undefined, true);
+    assert.equal(scene.ports[2]!.room.getObjectByName('broadcast-detail-headset') !== undefined, true);
+    assert.equal(scene.ports[3]!.room.getObjectByName('captain-detail-empty-log-slot-base') !== undefined, true);
+    assert.equal(scene.ports[4]!.room.getObjectByName('reactor-detail-weld-patch') !== undefined, true);
+  } finally {
+    scene.dispose();
+    scene.dispose();
+  }
+  assert.equal(scene.group.parent, null);
+});
+
+test('GB15/21 loader failure rejects the hub candidate without leaving a partial ring', async () => {
+  await assert.rejects(() => createGoalBWeiyangScene({
+    loader: { loadAsync: async () => { throw new Error('fixture load failed'); } } as never,
+  }), /fixture load failed/);
+});
