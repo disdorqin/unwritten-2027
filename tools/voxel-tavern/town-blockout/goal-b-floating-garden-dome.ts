@@ -1,6 +1,6 @@
 import {
   BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
-  type BufferGeometry, type Material,
+  BufferGeometry, Float32BufferAttribute, Quaternion, Vector3, DoubleSide, type Material,
 } from 'three';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest';
 
@@ -169,7 +169,8 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   };
   const stone = material('#858d82');
   const frame = material('#a89a70', { metalness: .28 });
-  const glass = material('#8fd3c7', { transparent: true, opacity: .34, metalness: .12 });
+  const glass = material('#8fd3c7', { transparent: true, opacity: .28, metalness: .12 });
+  glass.side=DoubleSide;glass.depthWrite=false;
   const leaf = material('#567b55');
   const bloom = material('#b8d1a0', { emissive: '#152b13' });
   const crystal = material('#68c9c4', { metalness: .34, emissive: '#103c3b' });
@@ -217,20 +218,53 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     const north = cn - 12 + bay * 8;
     addBox(`greenhouse-glass-side-${side}-${bay}`, cx + side * halfW, north, greenhouseY + .46, .16, wallHeight, 7.6, glass);
   }
-  // Ribs and shallow segmented roof read as a glass conservatory, not a solid
-  // collision lid; the route/controller remains host-owned.
-  for (let rib = -2; rib <= 2; rib++) {
-    const east = cx + rib * 8;
-    const mesh = addBox(`greenhouse-roof-rib-${rib}`, east, cn, greenhouseY + wallHeight + .46, .22, .22, 32, frame);
-    mesh.rotation.z = .08 * Math.sign(rib || 1);
+  // Two true pitched roof surfaces and repeated trusses, rather than flat
+  // transparent plates. Structural details remain above headroom or on the
+  // existing exterior collider envelopes; the canonical floor is unchanged.
+  const eave=greenhouseY+wallHeight+.46,rise=3.2,slope=Math.atan2(rise,halfD),slopeLen=Math.hypot(halfD,rise);
+  addBox('greenhouse-ridge-beam',cx,cn,eave+rise-.10,48.5,.23,.28,frame);
+  for(const side of [-1,1]){
+    addBox('greenhouse-eave-beam-'+side,cx,cn+side*halfD,eave-.10,48.4,.24,.26,frame);
+    for(let bay=0;bay<6;bay++){
+      const roof=addBox('greenhouse-roof-glass-'+(side<0?bay:bay+6),cx-20+bay*8,cn+side*halfD/2,eave+rise/2-.05,7.7,.10,slopeLen,glass);
+      roof.rotation.x=-side*slope;
+    }
+    for(let rib=-3;rib<=3;rib++){
+      const east=cx+rib*8;
+      const beam=addBox('greenhouse-roof-rafter-'+side+'-'+rib,east,cn+side*halfD/2,eave+rise/2-.14,.22,.28,slopeLen,frame);
+      beam.rotation.x=-side*slope;
+      if(Math.abs(rib)===3){
+        // Gable glazing uses true triangular geometry bounded by the end wall.
+        const x=east, z=-cn;
+        const g=geometry(new BufferGeometry());
+        g.setAttribute('position',new Float32BufferAttribute([x,eave,z,x,eave,z-side*halfD,x,eave+rise,z],3));
+        g.setIndex([0,1,2]);g.computeVertexNormals();
+        const mesh=new Mesh(g,glass);mesh.name='greenhouse-gable-glass-'+side+'-'+rib;group.add(mesh);
+      }
+    }
+    for(let rib=-2;rib<=2;rib++){
+      const east=cx+rib*8;
+      // Keep the large center entry bays clear at player height.
+      if(Math.abs(rib)>=2)addBox('greenhouse-wall-mullion-'+side+'-'+rib,east,cn+side*halfD,greenhouseY,.20,wallHeight+.46,.22,frame);
+    }
   }
-  for (let bay = 0; bay < 6; bay++) {
-    addBox(`greenhouse-roof-glass-${bay}`, cx - 20 + bay * 8, cn, greenhouseY + wallHeight + .36,
-      7.7, .1, 31.6, glass);
+  for(let rib=-3;rib<=3;rib++){
+    const east=cx+rib*8;
+    addBox('greenhouse-truss-tie-'+rib,east,cn,eave-.20,.18,.20,32,frame);
+    addBox('greenhouse-king-post-'+rib,east,cn,eave,.16,rise,.17,frame);
   }
+  for(const side of [-1,1])for(let bay=-1;bay<=1;bay++)
+    addBox('greenhouse-side-mullion-'+side+'-'+bay,cx+side*halfW,cn+bay*8,greenhouseY,.22,wallHeight+.46,.20,frame);
   for (let bed = 0; bed < 6; bed++) {
     const east = cx - 17 + bed * 6.8;
     addBox(`greenhouse-raised-bed-${bed}`, east, cn - 2, greenhouseY + .55, 2.5, .38, 10.5, stone);
+    // Raised growing trays gain actual support legs and segmented soil beds.
+    for(const offset of [-4.7,0,4.7]){
+      for(const side of [-1,1])addBox('greenhouse-bed-leg-'+bed+'-'+offset+'-'+side,east+side*.95,cn-2+offset,greenhouseY,.19,.55,.19,warmTimber);
+      addBox('greenhouse-bed-crossbrace-'+bed+'-'+offset,east,cn-2+offset,greenhouseY+.24,2.1,.12,.18,frame);
+    }
+    for(const side of [-1,1])addBox('greenhouse-bed-rim-'+bed+'-'+side,east+side*1.17,cn-2,greenhouseY+.91,.12,.13,10.45,warmTimber);
+    for(let i=0;i<5;i++)addBox('greenhouse-soil-cell-'+bed+'-'+i,east,cn-6+i*2,greenhouseY+.92,2.15,.06,1.75,warmTimber);
     for (let plant = 0; plant < 5; plant++) {
       const north = cn - 6 + plant * 2;
       addCylinder(`greenhouse-specimen-${bed}-${plant}`, east, north, greenhouseY + .93, .25, .55, leaf, 6);
@@ -302,6 +336,33 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     canopy.scale.set(1.45, .62, 1.2);
     canopy.rotation.y = angle; group.add(canopy);
   }
+  // Organic radial limbs extend from the existing trunk cluster. Their roots
+  // stay within the pool, while the 12.2m pedestrian ring remains untouched.
+  const limbGeo=geometry(new CylinderGeometry(.10,.32,1,6));
+  const canopyGeo=geometry(new DodecahedronGeometry(1,0));
+  const up=new Vector3(0,1,0);
+  const limb=(name:string,from:Vector3,to:Vector3,mat:Material,thickness=1)=>{
+    const axis=to.clone().sub(from),mesh=new Mesh(limbGeo,mat);mesh.name=name;
+    mesh.position.copy(from).addScaledVector(axis,.5);mesh.quaternion.copy(new Quaternion().setFromUnitVectors(up,axis.clone().normalize()));
+    mesh.scale.set(thickness,axis.length(),thickness);group.add(mesh);
+  };
+  const base=new Vector3(rootGarden.east,gardenY,-rootGarden.north);
+  for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9+.12,c=Math.cos(a),s=Math.sin(a);
+    const start=base.clone().add(new Vector3(c*.8,.35,s*.8));
+    const elbow=base.clone().add(new Vector3(c*2.8,2.25+i%3*.36,s*2.8));
+    const tip=base.clone().add(new Vector3(c*4.9,4.5+i%3*.65,s*4.9));
+    limb('crystal-root-main-limb-'+i,start,elbow,frame,1.2);
+    limb('crystal-root-outer-limb-'+i,elbow,tip,i%3?frame:crystal,.72);
+    for(let j=0;j<3;j++){
+      const angle=a+(j-1)*.45,end=tip.clone().add(new Vector3(Math.cos(angle)*1.0,.48+j*.23,Math.sin(angle)*1.0));
+      limb('crystal-root-fine-limb-'+i+'-'+j,tip,end,frame,.28);
+      const tuft=new Mesh(canopyGeo,(i+j)%4===0?crystal:(j%2?bloom:leaf));tuft.name='crystal-root-foliage-'+i+'-'+j;
+      tuft.position.copy(end);tuft.scale.set(1.08,.66,1.16);tuft.rotation.y=angle;group.add(tuft);
+    }
+    const groundTip=base.clone().add(new Vector3(c*5.7,.22,s*5.7));
+    limb('crystal-root-pool-root-'+i,start,groundTip,i%2?frame:crystal,.95);
+  }
   addCylinder('crystal-root-heart', rootGarden.east, rootGarden.north, gardenY + .1, .65, 5.6, crystal, 6);
   for (let marker = 0; marker < 4; marker++) {
     const angle = marker * Math.PI / 2 + Math.PI / 4;
@@ -335,6 +396,11 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   // Central root structure is collidable; the surrounding 24 m diameter ring
   // remains open for the route and viewing.
   bound(rootGarden.east, rootGarden.north, 1.1, 1.1, gardenY, gardenY + 6.5);
+  // The branching root mass is tangible inside the pool, not across its path.
+  for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9+.12;
+    for(const r of [1.5,2.6,3.7,4.8,5.5])bound(rootGarden.east+Math.cos(a)*r,rootGarden.north-Math.sin(a)*r,.62,.62,gardenY,gardenY+(.65+(r<3?1.7:0)));
+  }
   let disposed = false;
   return Object.freeze({
     group,

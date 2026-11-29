@@ -30,6 +30,14 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
     assert.ok(queried.some(([east, north]) => east === 208 && north === 192));
     assert.equal(dome.group.name, 'goal-b-floating-garden-dome-r1');
     assert.ok(dome.group.getObjectByName('greenhouse-roof-glass-5'));
+    for(const [id,sign] of [[0,1],[6,-1]] as const){
+      const roof=dome.group.getObjectByName('greenhouse-roof-glass-'+id) as Mesh;
+      assert.ok(roof && Math.sign(roof.rotation.x)===sign,'both roof planes slope outward toward their eaves');
+    }
+    assert.ok(dome.group.getObjectByName('greenhouse-ridge-beam'));
+    assert.ok(dome.group.getObjectByName('crystal-root-main-limb-8'));
+    assert.ok(dome.group.getObjectByName('crystal-root-foliage-8-2'));
+    assert.equal(dome.blocked(356+4*Math.cos(.12),340-4*Math.sin(.12),18),true,'radial pool roots are tangible');
     assert.ok(dome.group.getObjectByName('greenhouse-raised-bed-5'));
     const sampleStationDetails = [
       'greenhouse-sample-workbench-leg-0', 'greenhouse-sample-workbench-leg-1',
