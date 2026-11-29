@@ -31,6 +31,14 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
     assert.equal(dome.group.name, 'goal-b-floating-garden-dome-r1');
     assert.ok(dome.group.getObjectByName('greenhouse-roof-glass-5'));
     assert.ok(dome.group.getObjectByName('greenhouse-raised-bed-5'));
+    const sampleStationDetails = [
+      'greenhouse-sample-workbench-leg-0', 'greenhouse-sample-workbench-leg-1',
+      'greenhouse-sample-workbench-lower-shelf', 'greenhouse-sample-workbench-drawer-0',
+      'greenhouse-sample-workbench-drawer-1',
+    ].map(name => dome.group.getObjectByName(name));
+    assert.ok(sampleStationDetails.every(part => part?.type === 'Mesh'), 'warm timber field-sample storage is present');
+    assert.ok(sampleStationDetails.every(part => part!.userData.visualOnly && part!.userData.support === false && part!.userData.collision === false),
+      'the added furniture stays visual-only inside the pre-existing workbench bounds');
     assert.ok(dome.group.getObjectByName('crystal-root-shallow-pool-visual-only'));
     assert.ok(dome.group.getObjectByName('crystal-root-ring-path-visual-only'));
     assert.ok(dome.group.getObjectByName('crystal-root-branch-6'));
@@ -41,6 +49,8 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
     assert.equal(dome.blocked(208, 176, 18), false, 'north doorway remains physically open');
     assert.equal(dome.blocked(208, 208, 18), false, 'south doorway remains physically open');
     assert.equal(dome.blocked(184, 192, 18), true, 'greenhouse side wall is collidable');
+    assert.equal(dome.blocked(223, 195, 18), true, 'sample station retains its existing prop collision');
+    assert.equal(dome.blocked(224.5, 196, 18), false, 'timber details do not expand the workbench collision bounds');
     assert.equal(dome.blocked(356, 340, 18), true, 'central root sculpture is collidable');
     assert.equal(dome.blocked(356, 354.4, 18), false, 'outer garden path remains traversable');
     assert.ok(dome.route.some(point => point.east === 208 && point.north === 192));

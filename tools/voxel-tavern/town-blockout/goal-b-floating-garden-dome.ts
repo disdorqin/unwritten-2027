@@ -174,6 +174,7 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   const bloom = material('#b8d1a0', { emissive: '#152b13' });
   const crystal = material('#68c9c4', { metalness: .34, emissive: '#103c3b' });
   const water = material('#4aaeb1', { transparent: true, opacity: .68, metalness: .15 });
+  const warmTimber = material('#936747');
   const addBox = (name: string, east: number, north: number, y: number, width: number, height: number, depth: number,
     mat: Material, rotationY = 0) => {
     const mesh = new Mesh(geometry(new BoxGeometry(width, height, depth)), mat);
@@ -238,6 +239,22 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     }
   }
   addBox('greenhouse-sample-workbench', cx + 15, cn + 3, greenhouseY + .6, 2.1, .9, .8, frame);
+  // Warm timber subframe and a divided specimen shelf make the sample station
+  // read as usable field furniture. All pieces stay inside the existing
+  // workbench prop bound; they add no new support or collision footprint.
+  for (const [index, offset] of [-.82, .82].entries()) {
+    const leg = addBox(`greenhouse-sample-workbench-leg-${index}`, cx + 15 + offset, cn + 3,
+      greenhouseY + .08, .16, .52, .18, warmTimber);
+    leg.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+  }
+  const shelf = addBox('greenhouse-sample-workbench-lower-shelf', cx + 15, cn + 3,
+    greenhouseY + .13, 1.55, .1, .42, warmTimber);
+  shelf.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+  for (let drawer = 0; drawer < 2; drawer++) {
+    const front = addBox(`greenhouse-sample-workbench-drawer-${drawer}`, cx + 14.58 + drawer * .84,
+      cn + 3.36, greenhouseY + .31, .68, .2, .06, warmTimber);
+    front.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+  }
   addBox('greenhouse-open-entry-marker', cx - 8.1, cn + halfD, greenhouseY, .45, 2.1, .45, frame);
   addBox('greenhouse-open-entry-marker-east', cx + 8.1, cn + halfD, greenhouseY, .45, 2.1, .45, frame);
   addBox('greenhouse-north-entry-marker', cx - 8.1, cn - halfD, greenhouseY, .45, 2.1, .45, frame);
