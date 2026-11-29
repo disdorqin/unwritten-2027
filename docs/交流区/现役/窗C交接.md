@@ -252,6 +252,6 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 
 ## 2026-11-29 CA01 勇士城石构拱样件
 - `underground-warrior-ca01-arch-sample.ts` 在已有 −165m勇士城主路东43m段加一组本地像素石拱雏形；复用KayKit Dungeon Pack Free 1.1的拱门轮廓做比例研究，原低模atlas与既有灰石/赭石16px像素材质不匹配，因此按冻结规程R-C回退，全部重制为原生Three.js分块拱石/柱脚/接缝，不拷贝第三方mesh、纹理、源码或demo。来源缓存仅存`.evidence/goal-assets/goal-a/os30-kaykit-dungeon`，ZIP SHA-256=`6ACB859D1AEFAE074F937D1E6F13656A7312B2BDB6D9F1232EBDADE8D93D6A1C`；官方来源与CC0版本说明：[KayKit Dungeon Pack](https://kaylousberg.itch.io/kaykit-dungeon-pack)。资产描述符标`goal-a / underground/warrior-city / main-route/east-43 / CA01-R1 / S0`，固定静态视觉原型；不扩地、不改原街墙门洞或权限。
-- 实挂`underground-warrior-city-candidate.ts`既有评审候选场景；Arch只有三组共享像素材质的实例网格，不提供collider/support注册。两个CA01测试核查资产owner/domain/state、实例与释放、主路/3.4m既有合同开口可通及没有碰撞注册；连同原C2 deep assembly/host/layer contract定向回归6/6，`npx tsc --noEmit`与`git diff --check`通过。未做同位姿浏览器像素审图、全构建/真机/生产接线；不宣称CA01整包完成。当前文件实际变更为本模块、勇士城候选挂载及对应测试、本卡；提交SHA待回填。
+- 实挂`underground-warrior-city-candidate.ts`既有评审候选场景；Arch只有三组共享像素材质的实例网格，不提供collider/support注册。两个CA01测试核查资产owner/domain/state、实例与释放、主路/3.4m既有合同开口可通及没有碰撞注册；连同原C2 deep assembly/host/layer contract定向回归6/6，`npx tsc --noEmit`与`git diff --check`通过。未做同位姿浏览器像素审图、全构建/真机/生产接线；不宣称CA01整包完成。`d6c6788d`已提交并推送`origin/lane-c`：本模块、勇士城候选挂载、对应测试及本卡记录一并交付。
 - 下一件继续GA02–20实际地下闭环与CA02空白边带小件；CA01下一步需要同位姿核原勇士城/地宫图片、修包络与实际玩家净空后才批量。当前正式统一冻结入口/资源库不在lane-c跟踪树，已从项目根读取；原lane-c未切枝或整枝合入freeze提交。
 
