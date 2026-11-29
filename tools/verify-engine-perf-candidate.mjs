@@ -37,6 +37,7 @@ const staticStages = () => [
     args: ['node_modules/typescript/bin/tsc', '-p', 'tools/voxel-tavern/engine-perf-tsconfig.json', '--noEmit'],
   },
   {name: 'boundary', command: NODE, args: ['tools/check-engine-perf-boundary.mjs']},
+  {name: 'docs-audit', command: NODE, args: ['tools/check-engine-perf-docs.mjs']},
   {name: 'unit-suite', command: NODE, args: ['--import', 'tsx', '--test', ...tsxTests()]},
 ];
 
