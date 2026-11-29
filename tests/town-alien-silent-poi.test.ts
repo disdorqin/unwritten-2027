@@ -23,8 +23,11 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
     assert.deepEqual(assets.map(({ id }) => id), [
       'signal-relay-station', 'observation-center-array', 'silent-stargazing-platform',
     ]);
-    assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 24], [40, 32], [48, 32]]);
+    assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 24], [40, 32], [60.6, 32]],
+      'the viewing deck remains 48×32m with a separate west stair apron');
     assert.ok(assets[0].collision.some(({ yaw }) => yaw !== undefined), 'hex wall collision retains its wall rotation');
+    assert.equal(assets[2].collision.filter(({ role }) => role === 'support').length, 13,
+      'the raised 48×32m deck has twelve real stair treads along its west approach');
     assert.equal(hitsBlocker(assets[0], [0, 1.3, -4.42]), false, 'relay doorway remains a real clear capsule corridor');
     assert.equal(hitsBlocker(assets[0], [0, 1.8, 4.42]), true, 'relay shell blocks the rear wall');
     const dishCounts: number[] = [];

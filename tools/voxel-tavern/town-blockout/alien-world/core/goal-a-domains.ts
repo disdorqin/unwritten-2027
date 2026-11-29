@@ -119,8 +119,8 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       point(64, 64), point(160, 150),
       // Enter the central aisle, approach the chart from the south, and leave by the same aisle.
       point(240, 220), point(240, 236), point(240, 220), point(263, 220),
-      // Stop west of the platform chart and telescopes rather than ending inside a blocker.
-      point(380, 352), point(400, 120), point(80, 64),
+      // Enter the raised platform by its west stair, then retrace that same stair to the return loop.
+      point(360, 352), point(380, 352), point(360, 352), point(360, 330), point(400, 320), point(400, 120), point(80, 64),
     ]),
     boundaryMargin: 20,
   }),

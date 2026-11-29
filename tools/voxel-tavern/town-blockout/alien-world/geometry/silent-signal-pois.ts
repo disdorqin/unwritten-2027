@@ -297,7 +297,9 @@ export function createSilentObservationCenter(): SilentPoiAsset {
 }
 
 /** 48×32m open-air star platform: real pad, tripod instruments, safe low rails. */
-export function createSilentStargazingPlatform(): SilentPoiAsset {
+export function createSilentStargazingPlatform(
+  terrainHeightAt: (localEast: number, localNorth: number) => number = () => 0,
+): SilentPoiAsset {
   const group = new Group();
   group.name = 'goal-a:silent-signal:stargazing-platform';
   // Octagonal pad, central star chart, four arc railings with intentional 4m openings.
@@ -340,7 +342,14 @@ export function createSilentStargazingPlatform(): SilentPoiAsset {
   // Low, segmented information kiosk.
   box(group, MAT.shadow, [8.3, 0.88, 3.4], [2.4, 1.5, 1.6], -0.1);
   box(group, MAT.cold, [8.3, 1.28, 2.56], [1.2, 0.28, 0.07], -0.1);
-  const collision = [
+  const centerTerrainHeight = terrainHeightAt(0, 0);
+  const stairStartHeight = terrainHeightAt(-30, 0);
+  if (![centerTerrainHeight, stairStartHeight].every(Number.isFinite))
+    throw new RangeError('stargazing platform terrain samples must be finite');
+  const platformTop = 0.36;
+  const stairStartEast = -30, stairEndEast = -23.4, stairCount = 12;
+  const stairWidth = (stairEndEast - stairStartEast) / stairCount;
+  const collision: SilentCollisionBox[] = [
     collider([0, 0.18, 0], [46.8, 0.36, 31.2], 'support'),
     collider([0, 0.49, 0], [7.36, 0.12, 7.36], 'blocker'),
     collider([8.3, 0.88, 3.4], [2.4, 1.5, 1.6], 'blocker'),
@@ -348,7 +357,20 @@ export function createSilentStargazingPlatform(): SilentPoiAsset {
     collider([0, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
     collider([7, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
   ];
-  return asset('silent-stargazing-platform', group, { east: 48, height: 5, north: 32 }, collision);
+  // The west approach crosses a 3m terrain-to-deck rise. Twelve real stone treads
+  // keep every support increment below an ordinary first-person step while preserving
+  // the platform's surveyed footprint and deck elevation.
+  for (let step = 0; step < stairCount; step++) {
+    const t = (step + 1) / stairCount;
+    const east = stairStartEast + (step + 0.5) * stairWidth;
+    const topWorld = stairStartHeight + (centerTerrainHeight + platformTop - stairStartHeight) * t;
+    const topLocal = topWorld - centerTerrainHeight;
+    const width = stairWidth + 0.1;
+    box(group, step % 2 === 0 ? MAT.basalt : MAT.shadow,
+      [east, topLocal - 0.06, 0], [width, 0.12, 3.2]);
+    collision.push(collider([east, topLocal - 0.04, 0], [width, 0.08, 3.2], 'support'));
+  }
+  return asset('silent-stargazing-platform', group, { east: 60.6, height: 5, north: 32 }, collision);
 }
 
 /** Crater bowl/rim mesh for the frozen 60–90m impact-crater ring POI. */

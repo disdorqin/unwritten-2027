@@ -169,7 +169,7 @@ function addAsset(
   }
 }
 
-function makePoiAssets(domain: GoalADomainManifest): Array<{ point: LocalPoint; asset: PoiAsset; yaw?: number }> {
+function makePoiAssets(domain: GoalADomainManifest, sampler: GoalARegionScene['sampler']): Array<{ point: LocalPoint; asset: PoiAsset; yaw?: number }> {
   if (domain.planetId === 'red-gravel' && domain.id === 'alien-red-landing') {
     const pieces: Array<{ point: LocalPoint; asset: PoiAsset; yaw?: number }> = [
       { point: domain.pois[0], asset: createRedGravelLandingStation() },
@@ -209,7 +209,8 @@ function makePoiAssets(domain: GoalADomainManifest): Array<{ point: LocalPoint; 
   const platform = domain.pois.find(({ id }) => id === 'silent-stargazing-platform')!;
   return [
     { point: array, asset: createSilentObservationCenter() },
-    { point: platform, asset: createSilentStargazingPlatform() },
+    { point: platform, asset: createSilentStargazingPlatform((east, north) =>
+      sampler.sample(platform.east + east, platform.north + north).height) },
   ];
 }
 
@@ -269,7 +270,7 @@ export function createGoalARegionScene(
         group.traverse((object) => { if (object instanceof THREE.Mesh) found.push(object); });
         return found;
       }));
-    for (const item of makePoiAssets(manifest)) {
+    for (const item of makePoiAssets(manifest, sampler)) {
       assets.push(item.asset);
       const point = item.asset.id === 'impact-crater-ring'
         ? { east: item.point.east, north: item.point.north }
