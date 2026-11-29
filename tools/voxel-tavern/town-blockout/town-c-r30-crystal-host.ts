@@ -7,6 +7,7 @@ import {mountR30CrystalMonkeySeat,type R30MonkeySeatBridge} from './town-c-r30-c
 import {mountUndergroundCrystalCavern,crystalCavernPlan,crystalCavernToWorld,type CrystalCavernFrame,type CrystalCavernPoint} from './underground-crystal-cavern.js';
 import {createUndergroundCrystalReturnSwitch} from './underground-crystal-gate.js';
 import {crystalRoutePassage,crystalLocal,crystalThreshold,mountR30CrystalSupport,r30CrystalReturnSwitch,r30CrystalDomain} from './town-c-r30-crystal-support.js';
+import {mountR30CrystalObservation} from './town-c-r30-crystal-observation.js';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate.js';
 type Foot=CrystalCavernPoint&Readonly<{domainId:string}>;
 export type CrystalRoom=Readonly<{origin:CrystalCavernPoint;bounds:Readonly<{width:number;depth:number;height:number}>}>;
@@ -45,6 +46,7 @@ export function createR30CrystalHost(options:Readonly<{
  let support:ReturnType<typeof mountR30CrystalSupport>|undefined,handle:ReturnType<typeof createUndergroundCrystalReturnSwitch>|undefined;
  let vestibule:ReturnType<typeof mountR30CrystalVestibule>|undefined,grove:ReturnType<typeof mountR30CrystalGrove>|undefined;
  let endcaps:ReturnType<typeof mountR30CrystalEndcaps>|undefined,sideArt:ReturnType<typeof mountR30CrystalSideArt>|undefined;
+ let observation:ReturnType<typeof mountR30CrystalObservation>|undefined;
  let monkey:Extract<ReturnType<typeof mountR30CrystalMonkeySeat>,{kind:'ready'}>|undefined;
  let budget=0,lightFocus:CrystalCavernPoint|undefined;
  function supportsWorld(p:CrystalCavernPoint){
@@ -53,7 +55,7 @@ export function createR30CrystalHost(options:Readonly<{
   return !!q&&Math.abs(q.floor-l.height)<.02&&!vestibule?.blocks(l.east,l.north,q.floor,.27,1.8)&&!grove?.blocks(l.east,l.north,q.floor,.27,1.8)&&!endcaps?.blocks(l.east,l.north,q.floor,.27,1.8)&&!monkey?.blocks(l.east,l.north,q.floor,.27,1.8)&&!sideArt?.blocks(l.east,l.north,q.floor,.27,1.8);
  }
  function frameAcceptedNow(){return !disposed&&certified&&!!frame&&!!room&&options.bridge?.acceptsFrame(frame,room)===true}
- function clear(){stage='closed';budget=0;lightFocus=undefined;active=false;certified=false;if(cavern){cavern.group.visible=false;cavern.sync()}handle?.update('closed');monkey?.sync()}
+ function clear(){stage='closed';budget=0;lightFocus=undefined;active=false;certified=false;observation?.reset();if(cavern){cavern.group.visible=false;cavern.sync()}handle?.update('closed');monkey?.sync()}
  function sync(){
   if(disposed)return false;
   if(!frame||!room||!crystal||!options.bridge||!options.bridge.acceptsFrame(frame,room)||!options.supportsMineThreshold()||!supportsWorld(crystal)){clear();return false}
@@ -62,6 +64,7 @@ export function createR30CrystalHost(options:Readonly<{
     supportsFoot:supportsWorld,acceptsCollider:b=>[...b.min,...b.max].every(Number.isFinite),
     readLightBudget:()=>budget,readLocalLightFocus:()=>lightFocus,r30Art:true});
    if(result.kind!=='ready'){clear();return false}
+   observation=mountR30CrystalObservation(result.group,frame);
    support=mountR30CrystalSupport(result.group);
    vestibule=mountR30CrystalVestibule(result.group);
    grove=mountR30CrystalGrove(result.group,vestibule.blocks);
@@ -120,13 +123,14 @@ export function createR30CrystalHost(options:Readonly<{
   if(!p||p.id!==expectedId)return false;
   options.bridge!.interaction!.dispatch(p.playerId,p.action);return true;
  }
- return {sync,stage:()=>frameAcceptedNow()?stage:'closed' as const,contract,prompt,press,get mounted(){return cavern},get vestibule(){return vestibule},get grove(){return grove},get endcaps(){return endcaps},get monkey(){return monkey},get sideArt(){return sideArt},
+ return {sync,stage:()=>frameAcceptedNow()?stage:'closed' as const,contract,prompt,press,get mounted(){return cavern},get vestibule(){return vestibule},get grove(){return grove},get endcaps(){return endcaps},get monkey(){return monkey},get sideArt(){return sideArt},get observation(){return observation},
+  observeCrystal(clusterId:string){const foot=options.readAcceptedFoot?.();if(!frameAcceptedNow()||!active||!foot||!supportsWorld(foot))return 'unavailable' as const;return observation?.observe(clusterId,foot,p=>options.bridge?.interaction?.isAimingAt(p)===true)??'unavailable' as const;},
   passageAt(domainId:string,east:number,north:number,posture:'standing'|'crouching'='standing'){
    if(!frameAcceptedNow()||!active||!frame||domainId!==r30CrystalDomain||options.readAcceptedFoot?.()?.domainId!==domainId)return;
    const l=crystalLocal(frame,{east,north,height:frame.height});
    const q=crystalRoutePassage(l.east,l.north,.27,posture==='crouching'?1.1:1.8);
    if(q&&!vestibule?.blocks(l.east,l.north,q.floor,.27,posture==='crouching'?1.1:1.8)&&!grove?.blocks(l.east,l.north,q.floor,.27,posture==='crouching'?1.1:1.8)&&!endcaps?.blocks(l.east,l.north,q.floor,.27,posture==='crouching'?1.1:1.8)&&!monkey?.blocks(l.east,l.north,q.floor,.27,posture==='crouching'?1.1:1.8)&&!sideArt?.blocks(l.east,l.north,q.floor,.27,posture==='crouching'?1.1:1.8))return {...q,floor:q.floor+frame.height};
   },
-  dispose(){if(disposed)return;disposed=true;clear();handle?.dispose();sideArt?.dispose();monkey?.dispose();endcaps?.dispose();grove?.dispose();vestibule?.dispose();support?.dispose();cavern?.dispose();cavern=undefined},
+  dispose(){if(disposed)return;disposed=true;clear();handle?.dispose();observation?.dispose();observation=undefined;sideArt?.dispose();monkey?.dispose();endcaps?.dispose();grove?.dispose();vestibule?.dispose();support?.dispose();cavern?.dispose();cavern=undefined},
  } as const;
 }

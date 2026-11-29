@@ -305,3 +305,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - `town-c-r30-miner-prep.ts`依既有U19矿车营地route起点，在`mountR30MainlineHost`同一A-owned候选scene中选择最近的受支撑侧位挂矿工准备台、工具架、靴具/头灯/探矿镐及三个状态灯。模型有稳定asset/prototype/state/owner/resourceOwner，不加静态碰撞、采矿点、库存或奖励权威；支撑点找不到时返回blocked，不凭空悬空。
 - 本地活动可开始、依序检查boots→lamp→pick、顺序错复位、取消/复位并重复；对应道具及槽灯即时变色。既有矿车、U-19 dispatch和路由不变。测试覆盖可支撑挂点、全部显式模型、错序/全序/重置/取消、无支撑失败与dispose。定向AX01+mainline host+一矿完整现有 journey 3/3通过（旅程打印681步/347.54m，战斗清除仍标fixture）；`node tools/run.mjs check`、`git diff --check`通过。
 - 本件是候选本地活动接口，不表示公共viewer已经给它键鼠输入绑定；全层实玩家路线和真实多人仍未验。下一轮继续GA07/09与晶洞AX02，不用此准备站替代真实采集权威。
+
+## 2026-11-29 AX02 晶洞真实晶簇观察台
+- 在A-owned `town-c-r30-crystal-host`挂接新的局部观察台，锚定现有洞内观景点；从现有`crystalCavernR30Pieces`取晶簇15/16/17的实际几何中心作为视线目标，三盏离散指示灯和观察镜随操作显示。必须具当前被接受的晶洞脚点、脚点支撑有效、位于观景台5.2m内并由现有`isAimingAt()`确认瞄准；远处、未知簇、遮挡/未瞄准均不记录。域失活/clear时立即重置，dispose释放材质几何。视觉模型有稳定A owner/domain/space/prototype/state/resourceOwner，无图鉴/持久化/采矿或奖励权威。
+- `tests/town-c-r30-crystal-observation.test.ts`验证观测位置、未知目标、实际瞄准、两簇本地记忆/复位与释放；同晶洞host+原西支路真实低步距双向回归3/3（侧道2451步/124.06m双向、原240装饰件/228实体包络检查通过）；`node tools/run.mjs check`、`git diff --check`通过。此为A候选操作接口，尚无公共viewer按键/触屏UI适配；不是玩家R6实玩闭环。
+- 保留GA07侧支路净空和真实墙面路线既有几何，不改C2 gate/晶洞/Presence授权；仍需做第一人称正常键鼠/触控实走、全部矿道与地下回程，不能以本活动测试替代GA07/09完工。
