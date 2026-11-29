@@ -5,6 +5,7 @@ import {
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createGoalBWeiyangCanonCabins } from './goal-b-weiyang-canon-cabins.js';
 import { createGoalBWeiyangExpeditionPort } from './goal-b-weiyang-expedition-port.js';
+import { createGoalBWeiyangLifeBand } from './goal-b-weiyang-life-band.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
@@ -29,12 +30,22 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       north: ring.center.north - ring.outerRadius + 2,
       height: ring.decks.middle.height,
     });
+    const lifeBand = createGoalBWeiyangLifeBand({
+      attach: {
+        east: ring.center.east + ring.outerRadius,
+        north: ring.center.north,
+        height: ring.decks.middle.height,
+      },
+      yaw: Math.PI / 2,
+    });
     ring.group.add(expeditionPort.group);
+    ring.group.add(lifeBand.group);
     let disposed = false;
     function dispose() {
       if (disposed) return;
       disposed = true;
       expeditionPort.dispose();
+      lifeBand.dispose();
       cabins.dispose();
       ring.dispose();
     }
@@ -43,6 +54,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       ring,
       cabins,
       expeditionPort,
+      lifeBand,
       decks: ring.decks,
       ports: cabins.cabins,
       ringFloorHeightAt: ring.floorHeightAt,
@@ -53,6 +65,9 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       expeditionIsWalkable: expeditionPort.isWalkable,
       expeditionBlockedAt: expeditionPort.blockedAt,
       setExpeditionGatePresentation: expeditionPort.setGatePresentation,
+      lifeBandFloorHeightAt: lifeBand.floorHeightAt,
+      lifeBandIsWalkable: lifeBand.isWalkable,
+      lifeBandBlockedAt: lifeBand.blockedAt,
       dispose,
     });
   } catch (error) {

@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Object3D } from 'three';
+import { createGoalBWeiyangLifeBand } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band.ts';
+
+function find(band: ReturnType<typeof createGoalBWeiyangLifeBand>, name: string) {
+  let found: Object3D | undefined;
+  band.group.traverse(object => { if (object.name === name) found = object; });
+  return found;
+}
+
+test('life band connects the 80 m ring east mouth through a 4 m spine to a real far return', () => {
+  const band = createGoalBWeiyangLifeBand();
+  try {
+    assert.equal(band.group.position.x, 296);
+    assert.equal(band.group.position.z, -256);
+    assert.equal(band.dimensions.corridorWidth, 4);
+    assert.equal(band.dimensions.roomHeight, 3.6);
+    for (let step = 0; step <= 104; step++) {
+      const east = 296 + step * .5;
+      assert.equal(band.floorHeightAt(east, 256), 0, `corridor support at ${east}`);
+      assert.equal(band.isWalkable(east, 256), true, `continuous corridor at ${east}`);
+      assert.equal(band.blockedAt(east, 256), false, `1.8 m capsule clearance at ${east}`);
+    }
+    assert.deepEqual(band.entry, { east: 296, north: 256, height: 0 });
+    assert.deepEqual(band.farReturn, { east: 348, north: 256, height: 0 });
+    assert.equal(band.isWalkable(296 + 25, 256 + 1.72), true, '4 m spine admits a capsule near its side');
+    assert.equal(band.isWalkable(296 + 28, 256 + 1.8), false, 'spine rejects a capsule wider than its clear width away from a room door');
+  } finally {
+    band.dispose();
+  }
+});
+
+test('all thirteen life-band spaces have distinct walk-in openings and visible authored fixtures', () => {
+  const band = createGoalBWeiyangLifeBand();
+  try {
+    assert.equal(band.rooms.length, 13);
+    assert.deepEqual(band.rooms.map(room => room.id), [
+      'observation', 'berth', 'dining', 'medical', 'hydroponics', 'cargo', 'engine',
+      'airlock', 'escape', 'cold-storage', 'corridor', 'memorial', 'antenna-watch',
+    ]);
+    for (const room of band.rooms) {
+      assert.ok(find(band, `weiyang-life-room-${room.id}`), `${room.id} room shell`);
+      assert.ok(find(band, `life-${room.id}-${fixtureFor(room.id)}`) ||
+        find(band, `life-${room.id}-floor`), `${room.id} has authored content`);
+      assert.ok(find(band, `life-${room.id}-door-header`), `${room.id} has a visible doorway header`);
+      assert.equal(band.floorHeightAt(room.center.east, room.center.north), room.center.height, `${room.id} support`);
+      assert.equal(band.isWalkable(room.center.east, room.center.north), true, `${room.id} interior route`);
+      assert.equal(band.isWalkable(room.approach.east, room.approach.north), true, `${room.id} corridor approach`);
+      assert.equal(band.isWalkable(room.entry.east, room.entry.north), true, `${room.id} door threshold`);
+      assert.equal(band.blockedAt(room.center.east, room.center.north), false, `${room.id} 1.8 m clear volume`);
+      for (let step = 0; step <= 12; step++) {
+        const t = step / 12;
+        const east = room.approach.east + (room.center.east - room.approach.east) * t;
+        const north = room.approach.north + (room.center.north - room.approach.north) * t;
+        assert.equal(band.isWalkable(east, north), true, `${room.id} door-to-room continuous path at t=${t}`);
+        assert.equal(band.blockedAt(east, north), false, `${room.id} path keeps 1.8 m clearance at t=${t}`);
+      }
+    }
+    assert.equal(band.dimensions.doorWidth, 2.2);
+    assert.equal(band.dimensions.doorHeight, 2.4);
+    assert.ok(find(band, 'life-antenna-watch-port-ring'));
+    assert.ok(find(band, 'life-antenna-watch-antenna-distant-array-silhouette'));
+  } finally {
+    band.dispose();
+  }
+});
+
+test('life-band attachment yaw is configurable and disposal releases its standalone group', () => {
+  const band = createGoalBWeiyangLifeBand({ attach: { east: 80, north: 96, height: 12 }, yaw: 0 });
+  try {
+    assert.equal(band.entry.east, 80);
+    assert.equal(band.entry.north, 96, 'entry remains at the supplied world anchor');
+    assert.ok(band.farReturn.north < 96, 'local +Z follows the supplied yaw in E/N coordinates');
+    assert.equal(band.floorHeightAt(80, band.entry.north), 12);
+    assert.equal(band.isWalkable(80, band.entry.north), true);
+  } finally {
+    band.dispose();
+    assert.equal(band.group.parent, null);
+    assert.equal(band.group.children.length, 0);
+  }
+});
+
+function fixtureFor(id: string) {
+  const fixtures: Record<string, string> = {
+    observation: 'star-chart-console', berth: 'bunk-frame', dining: 'mess-table', medical: 'medical-cot',
+    hydroponics: 'grow-tray', cargo: 'cargo-crate', engine: 'engine-service-console', airlock: 'inner-door',
+    escape: 'pod-shell', 'cold-storage': 'capsule', corridor: 'cross-aisle-light',
+    memorial: 'display-base', 'antenna-watch': 'tracking-console',
+  };
+  return fixtures[id]!;
+}

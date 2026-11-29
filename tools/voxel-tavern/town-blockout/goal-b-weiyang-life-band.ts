@@ -1,0 +1,329 @@
+import {
+  BoxGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Material,
+} from 'three';
+
+export type GoalBWeiyangLifeBandAnchor = Readonly<{ east: number; north: number; height: number }>;
+export type GoalBWeiyangLifeBandOptions = Readonly<{
+  /** World/map point at the life-band mouth; defaults to the 80 m ring's east outer edge. */
+  attach?: GoalBWeiyangLifeBandAnchor;
+  /** Y rotation from local +Z into the connecting corridor direction. */
+  yaw?: number;
+}>;
+export type GoalBWeiyangLifeBandRoomId =
+  | 'observation' | 'berth' | 'dining' | 'medical' | 'hydroponics' | 'cargo' | 'engine'
+  | 'airlock' | 'escape' | 'cold-storage' | 'corridor' | 'memorial' | 'antenna-watch';
+
+const corridorWidth = 4;
+const corridorLength = 52;
+const portalOverlap = 2;
+const corridorHalf = corridorWidth / 2;
+const roomWidth = 6.2;
+const roomDepth = 6.2;
+const roomInnerX = corridorHalf;
+const roomOuterX = roomInnerX + roomWidth;
+const roomDoorWidth = 2.2;
+const roomHeight = 3.6;
+const wallThickness = .16;
+const roomStep = 7;
+const roomCenters = Array.from({ length: 7 }, (_, index) => 3.5 + index * roomStep);
+const palette = Object.freeze({ hull: 0x374553, brass: 0xb39a72, cool: 0x9bcdd9, dark: 0x202a31, warm: 0x796b59 });
+const roomSpec: readonly Readonly<{ id: GoalBWeiyangLifeBandRoomId; label: string; side: -1 | 1; index: number }>[] = [
+  { id: 'observation', label: '观测', side: 1, index: 0 },
+  { id: 'berth', label: '铺位', side: -1, index: 0 },
+  { id: 'dining', label: '餐舱', side: 1, index: 1 },
+  { id: 'medical', label: '医疗', side: -1, index: 1 },
+  { id: 'hydroponics', label: '水培', side: 1, index: 2 },
+  { id: 'cargo', label: '货舱', side: -1, index: 2 },
+  { id: 'engine', label: '轮机层', side: 1, index: 3 },
+  { id: 'airlock', label: '气闸', side: -1, index: 3 },
+  { id: 'escape', label: '逃生排', side: 1, index: 4 },
+  { id: 'cold-storage', label: '冷冻', side: -1, index: 4 },
+  { id: 'corridor', label: '走廊', side: 1, index: 5 },
+  { id: 'memorial', label: '纪念', side: -1, index: 5 },
+  { id: 'antenna-watch', label: '外天线远观', side: 1, index: 6 },
+];
+
+type LocalBox = Readonly<{ x: number; z: number; halfX: number; halfZ: number; bottom: number; top: number }>;
+
+function circleHitsBox(x: number, z: number, radius: number, box: LocalBox) {
+  const dx = Math.max(Math.abs(x - box.x) - box.halfX, 0);
+  const dz = Math.max(Math.abs(z - box.z) - box.halfZ, 0);
+  return dx * dx + dz * dz <= radius * radius;
+}
+
+/**
+ * R2 life-band geometry candidate. The 4 m spine starts at the east mouth of
+ * the 80 m ring and ends at a real return/continuation portal; all thirteen
+ * named spaces branch from it. It owns only local geometry and support queries.
+ */
+export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions = {}) {
+  const attach = options.attach ?? { east: 296, north: 256, height: 0 };
+  const yaw = options.yaw ?? Math.PI / 2;
+  if (![attach.east, attach.north, attach.height, yaw].every(Number.isFinite)) {
+    throw new RangeError('Life-band attachment and yaw must be finite');
+  }
+
+  const group = new Group();
+  group.name = 'goal-b-weiyang-life-band';
+  group.position.set(attach.east, attach.height, -attach.north);
+  group.rotation.y = yaw;
+
+  const hull = new MeshStandardMaterial({ color: palette.hull, roughness: .84, metalness: .2 });
+  const trim = new MeshStandardMaterial({ color: palette.brass, roughness: .68, metalness: .35 });
+  const cool = new MeshStandardMaterial({ color: palette.cool, emissive: 0x24404a, roughness: .62 });
+  const dark = new MeshStandardMaterial({ color: palette.dark, roughness: .9, metalness: .12 });
+  const warm = new MeshStandardMaterial({ color: palette.warm, roughness: .94 });
+  const materials = new Set<Material>([hull, trim, cool, dark, warm]);
+  const boxGeometry = new BoxGeometry(1, 1, 1);
+  const portholeGeometry = new TorusGeometry(.6, .08, 6, 16);
+  const geometries = new Set<BufferGeometry>([boxGeometry, portholeGeometry]);
+  const collisions: LocalBox[] = [];
+  let disposed = false;
+
+  const box = (parent: Group, name: string, material: Material, x: number, y: number, z: number,
+    sx: number, sy: number, sz: number, collision = false) => {
+    const mesh = new Mesh(boxGeometry, material);
+    mesh.name = name;
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
+    parent.add(mesh);
+    if (collision) collisions.push({
+      x: x + (parent === group ? 0 : parent.position.x),
+      z: z + (parent === group ? 0 : parent.position.z),
+      halfX: sx / 2, halfZ: sz / 2, bottom: y - sy / 2, top: y + sy / 2,
+    });
+    return mesh;
+  };
+
+  function wall(parent: Group, name: string, x: number, z: number, sx: number, sz: number) {
+    box(parent, name, hull, x, roomHeight / 2, z, sx, roomHeight, sz, true);
+  }
+
+  // One continuous 4 m spine; the east-facing terminal portal is reserved as a
+  // real host connection/return, not a painted arrow or a teleport surface.
+  box(group, 'life-band-main-corridor-floor', dark, 0, -.08, corridorLength / 2,
+    corridorWidth, .16, corridorLength + portalOverlap * 2);
+  box(group, 'life-band-main-corridor-ceiling', hull, 0, roomHeight + .08, corridorLength / 2,
+    corridorWidth + wallThickness * 2, .16, corridorLength + portalOverlap * 2);
+  const doorHalf = 1.5;
+  for (const side of [-1, 1] as const) {
+    const x = side * (corridorHalf + wallThickness / 2);
+    // Room doors interrupt this wall; all remaining lengths stay solid and collidable.
+    const openings = roomSpec.filter(room => room.side === side).map(room => {
+      const center = roomCenters[room.index]!;
+      return [center - roomDoorWidth / 2, center + roomDoorWidth / 2] as const;
+    }).sort((left, right) => left[0] - right[0]);
+    let start = -portalOverlap;
+    for (const [openingStart, openingEnd] of openings) {
+      if (openingStart > start) wall(group, 'life-band-corridor-side-bulkhead', x,
+        (start + openingStart) / 2, wallThickness, openingStart - start);
+      box(group, 'life-band-corridor-door-header', trim, x, (roomHeight + 2.4) / 2,
+        (openingStart + openingEnd) / 2, wallThickness, roomHeight - 2.4, roomDoorWidth, true);
+      start = openingEnd;
+    }
+    if (start < corridorLength + portalOverlap) wall(group, 'life-band-corridor-side-bulkhead', x,
+      (start + corridorLength + portalOverlap) / 2, wallThickness, corridorLength + portalOverlap - start);
+  }
+  // The terminal door stays open for an adjoining room/return path.
+  for (const [x, sx] of [[-(corridorHalf + wallThickness / 2), .9], [corridorHalf + wallThickness / 2, .9]] as const) {
+    box(group, 'life-band-entry-return-jamb', trim, x, roomHeight / 2, -portalOverlap, sx, roomHeight, wallThickness, true);
+    box(group, 'life-band-far-return-jamb', trim, x, roomHeight / 2, corridorLength + portalOverlap, sx, roomHeight, wallThickness, true);
+  }
+  for (const z of [-portalOverlap, corridorLength + portalOverlap]) {
+    box(group, 'life-band-portal-header', trim, 0, (roomHeight + 2.4) / 2, z,
+      corridorWidth, roomHeight - 2.4, wallThickness, true);
+  }
+
+  for (const spec of roomSpec) {
+    const room = new Group();
+    room.name = `weiyang-life-room-${spec.id}`;
+    const cx = spec.side * (roomInnerX + roomWidth / 2);
+    const cz = roomCenters[spec.index]!;
+    room.position.set(cx, 0, cz);
+    group.add(room);
+    box(room, `life-${spec.id}-floor`, dark, 0, -.08, 0, roomWidth, .16, roomDepth);
+    box(room, `life-${spec.id}-ceiling`, hull, 0, roomHeight + .08, 0, roomWidth, .16, roomDepth);
+    // Inner side includes a 2.2 m door to the 4 m spine; outer and end walls close the room.
+    const innerX = -spec.side * roomWidth / 2;
+    const half = roomDepth / 2;
+    const sideSegmentLength = half - roomDoorWidth / 2;
+    for (const [z, length] of [[-(half + roomDoorWidth / 2) / 2, sideSegmentLength],
+      [(half + roomDoorWidth / 2) / 2, sideSegmentLength]] as const) {
+      wall(room, `life-${spec.id}-inner-wall`, innerX, z, wallThickness, length);
+    }
+    box(room, `life-${spec.id}-door-header`, trim, innerX, (roomHeight + 2.4) / 2, 0,
+      wallThickness, roomHeight - 2.4, roomDoorWidth, true);
+    wall(room, `life-${spec.id}-outer-wall`, -innerX, 0, wallThickness, roomDepth);
+    wall(room, `life-${spec.id}-end-wall`, 0, -half, roomWidth, wallThickness);
+    wall(room, `life-${spec.id}-end-wall`, 0, half, roomWidth, wallThickness);
+    box(room, `life-${spec.id}-nameplate`, trim, 0, 2.63, innerX + spec.side * .14,
+      1.12, .18, .08);
+    box(room, `life-${spec.id}-label-light`, cool, 0, 2.43, innerX + spec.side * .14,
+      .72, .045, .045);
+
+    const add = (name: string, material: Material, x: number, y: number, z: number,
+      sx: number, sy: number, sz: number, solid = true) =>
+      box(room, `life-${spec.id}-${name}`, material, x, y, z, sx, sy, sz, solid);
+    // Each compartment gets at least one distinct, visible functional fixture.
+    switch (spec.id) {
+      case 'observation': {
+        const porthole = new Mesh(portholeGeometry, trim);
+        porthole.name = 'life-observation-view-port-ring';
+        porthole.position.set(spec.side * 2.96, 2.05, 0);
+        porthole.rotation.y = Math.PI / 2;
+        room.add(porthole);
+        add('star-chart-console', hull, 0, .62, 1.45, 2.1, 1.22, .7);
+        add('horizon-window-glass', cool, spec.side * 2.86, 2.04, 0, .035, 1.08, 1.08, false);
+        break;
+      }
+      case 'berth':
+        add('bunk-frame', trim, spec.side * 1.05, .82, .05, 1.25, 1.45, 2.6);
+        add('bunk-mattress', warm, spec.side * 1.05, 1.55, .05, 1.18, .18, 2.45);
+        add('personal-locker', hull, -spec.side * 1.7, 1.02, 1.75, .78, 1.9, .82);
+        break;
+      case 'dining':
+        add('mess-table', warm, 0, .78, 1.55, 2.35, .14, 1.35);
+        for (const x of [-1.35, 1.35]) add('mess-seat', trim, x, .48, 1.55, .48, .82, .48);
+        add('meal-cabinet', hull, -spec.side * 2.1, 1.05, 1.82, .72, 2.0, .72);
+        break;
+      case 'medical':
+        add('medical-cot', warm, spec.side * 1.15, .62, .18, 1.2, .82, 2.55);
+        add('medical-supply-cabinet', hull, -spec.side * 1.8, 1.1, 1.8, .82, 2.0, .72);
+        add('medical-monitor', cool, -spec.side * 1.8, 2.38, 1.8, .74, .5, .12, false);
+        break;
+      case 'hydroponics':
+        for (const z of [-1.65, 0, 1.65]) {
+          add('hydroponic-grow-tray', hull, spec.side * 1.7, .46, z, 1.0, .7, 1.35);
+          add('hydroponic-canopy', cool, spec.side * 1.7, 1.92, z, .9, .08, 1.15, false);
+          add('hydroponic-stem', trim, spec.side * 1.7, 1.15, z, .12, 1.15, .12, false);
+        }
+        break;
+      case 'cargo':
+        for (const [x, z] of [[-1.72, -1.45], [-.65, 1.05], [1.35, 1.85]] as const) {
+          add('cargo-crate', warm, x, .58, z, 1.0, 1.16, 1.0);
+          add('crate-band', trim, x, .58, z, 1.02, .12, 1.02, false);
+        }
+        break;
+      case 'engine':
+        add('engine-service-console', hull, 0, .72, 1.55, 2.0, 1.4, .72);
+        add('engine-pressure-gauge', cool, 0, 1.85, 1.16, .72, .42, .12, false);
+        for (const x of [-1.95, 1.95]) add('engine-pipe', trim, x, 2.4, .65, .16, .14, 3.7, false);
+        break;
+      case 'airlock':
+        add('airlock-inner-door', dark, 0, 1.18, 2.72, 2.05, 2.36, .14);
+        add('airlock-wheel', trim, 0, 1.26, 2.59, .48, .48, .12);
+        add('airlock-pressure-gauge', cool, 1.75, 2.6, 2.62, .34, .16, .08, false);
+        break;
+      case 'escape':
+        add('escape-pod-shell', hull, spec.side * 1.75, 1.2, 1.7, 1.1, 2.35, 2.35);
+        add('escape-pod-hatch', trim, spec.side * 1.75, 1.18, .48, .82, 2.1, .12);
+        add('escape-pod-status-light', cool, spec.side * .9, 2.55, .55, .13, .13, .1, false);
+        break;
+      case 'cold-storage':
+        for (const z of [-1.55, 0, 1.55]) {
+          const x = spec.side * 2.0;
+          add('cryo-capsule', hull, x, 1.35, z, 1.1, 2.65, 1.15);
+          add('cryo-view-panel', cool, x, 1.56, z - .58, .62, .72, .08, false);
+        }
+        break;
+      case 'corridor':
+        // This practical cross-passage maintains a second clear path back to the spine.
+        add('cross-aisle-guide-left', trim, -2.5, .08, 0, .12, .16, 4.6, false);
+        add('cross-aisle-guide-right', trim, 2.5, .08, 0, .12, .16, 4.6, false);
+        add('cross-aisle-light', cool, 0, 3.15, 0, 2.2, .045, .15, false);
+        break;
+      case 'memorial':
+        add('memorial-display-base', warm, 0, .54, 1.35, 2.2, 1.0, 1.2);
+        add('memorial-frame', trim, 0, 2.1, 1.75, 2.2, 1.8, .16);
+        add('memorial-unwritten-panel', dark, 0, 2.1, 1.64, 1.82, 1.42, .08);
+        break;
+      case 'antenna-watch':
+        const antennaPort = new Mesh(portholeGeometry, trim);
+        antennaPort.name = 'life-antenna-watch-port-ring';
+        antennaPort.position.set(spec.side * 2.96, 2.05, 0);
+        antennaPort.rotation.y = Math.PI / 2;
+        room.add(antennaPort);
+        add('antenna-view-glass', cool, spec.side * 2.86, 2.04, 0, .035, 1.08, 1.08, false);
+        add('antenna-distant-array-silhouette', dark, 0, 1.02, 1.95, 2.0, 1.6, .14, false);
+        add('antenna-tracking-console', hull, 0, .62, .95, 1.9, 1.15, .65);
+        break;
+    }
+  }
+
+  function toLocal(east: number, north: number) {
+    const dx = east - attach.east;
+    const dz = -(north - attach.north);
+    return { x: dx * Math.cos(yaw) - dz * Math.sin(yaw), z: dx * Math.sin(yaw) + dz * Math.cos(yaw) };
+  }
+
+  function supportsPoint(x: number, z: number) {
+    if (Math.abs(x) <= corridorHalf && z >= -portalOverlap && z <= corridorLength + portalOverlap) return true;
+    return roomSpec.some(({ side, index }) => {
+      const centerX = side * (roomInnerX + roomWidth / 2);
+      const centerZ = roomCenters[index]!;
+      return Math.abs(x - centerX) <= roomWidth / 2 && Math.abs(z - centerZ) <= roomDepth / 2;
+    });
+  }
+
+  function floorHeightAt(east: number, north: number) {
+    if (disposed || !Number.isFinite(east) || !Number.isFinite(north)) return undefined;
+    const point = toLocal(east, north);
+    return supportsPoint(point.x, point.z) ? attach.height : undefined;
+  }
+
+  function isWalkable(east: number, north: number, radius = .28) {
+    if (![east, north, radius].every(Number.isFinite) || radius < 0 || disposed) return false;
+    const point = toLocal(east, north);
+    // Eight perimeter samples ensure the capsule stays on the corridor/room union.
+    for (let step = 0; step < 16; step++) {
+      const angle = Math.PI * 2 * step / 16;
+      if (!supportsPoint(point.x + Math.cos(angle) * radius, point.z + Math.sin(angle) * radius)) return false;
+    }
+    return !collisions.some(item => circleHitsBox(point.x, point.z, radius, item) && item.bottom < 1.8 && item.top > 0);
+  }
+
+  function blockedAt(east: number, north: number, feet = attach.height, radius = .28, bodyHeight = 1.8) {
+    if (disposed || ![east, north, feet, radius, bodyHeight].every(Number.isFinite) || radius < 0 || bodyHeight < 1.8) return true;
+    const point = toLocal(east, north);
+    const localFeet = feet - attach.height;
+    if (!supportsPoint(point.x, point.z)) return true;
+    for (let step = 0; step < 16; step++) {
+      const angle = Math.PI * 2 * step / 16;
+      if (!supportsPoint(point.x + Math.cos(angle) * radius, point.z + Math.sin(angle) * radius)) return true;
+    }
+    if (localFeet < 0 || localFeet + bodyHeight > roomHeight) return true;
+    return collisions.some(item => circleHitsBox(point.x, point.z, radius, item) &&
+      localFeet < item.top && localFeet + bodyHeight > item.bottom);
+  }
+
+  const mapPoint = (x: number, z: number) => {
+    const east = attach.east + x * Math.cos(yaw) + z * Math.sin(yaw);
+    const worldZ = -attach.north - x * Math.sin(yaw) + z * Math.cos(yaw);
+    return Object.freeze({ east, north: -worldZ, height: attach.height });
+  };
+  const rooms = Object.freeze(roomSpec.map(spec => Object.freeze({
+    ...spec,
+    label: spec.label,
+    approach: mapPoint(spec.side * .45, roomCenters[spec.index]!),
+    entry: mapPoint(spec.side * (roomInnerX + .45), roomCenters[spec.index]!),
+    center: mapPoint(spec.side * (roomInnerX + roomWidth / 2), roomCenters[spec.index]!),
+  })));
+  const entry = mapPoint(0, 0);
+  const farReturn = mapPoint(0, corridorLength);
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    group.removeFromParent();
+    group.clear();
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) material.dispose();
+    collisions.length = 0;
+  }
+
+  return Object.freeze({
+    group, rooms, entry, farReturn,
+    dimensions: Object.freeze({ corridorWidth, corridorLength, portalOverlap, roomWidth, roomDepth, roomHeight, doorWidth: roomDoorWidth, doorHeight: 2.4 }),
+    floorHeightAt, isWalkable, blockedAt, dispose,
+  });
+}
