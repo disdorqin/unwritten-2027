@@ -242,7 +242,10 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
     }
     if(use==='home'){
-      part('wood',x,1.35,z+d/2,2.1,2.7,.22,true);
+      // The doors are permanently held open in the empty-city presentation.
+      // Keep the leaf geometry folded against the jambs and out of the solid
+      // list so the nominal 2.1 m aperture is an actual traversable opening.
+      for(const side of [-1,1])part('wood',x+side*.99,1.35,z+d/2+.46,.82,2.55,.10,false,Math.PI/2);
       // Four homes use a common ship-plate language but different silhouettes.
       const variant=skyCityDistrictPlots.indexOf(p)%4;
       for(let i=0;i<8;i++)part(i%3?'wood':'sandstone',x-.91+i*.26,1.35,z+d/2+.14,.23,2.57,.05);
