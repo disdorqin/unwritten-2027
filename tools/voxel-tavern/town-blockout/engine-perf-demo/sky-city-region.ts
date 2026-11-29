@@ -53,7 +53,14 @@ interface RegionStats {
 
 declare global {
   interface Window {
-    __skyCityRegion?: {ready: boolean; stats: RegionStats | null; error: string | null};
+    __skyCityRegion?: {
+      ready: boolean;
+      stats: RegionStats | null;
+      error: string | null;
+      dreamSupported?: boolean;
+      setDream?: (active: boolean) => boolean;
+      frameCost?: () => {calls: number; triangles: number};
+    };
   }
 }
 window.__skyCityRegion = {ready: false, stats: null, error: null};
@@ -170,7 +177,30 @@ async function main(): Promise<void> {
   status.textContent =
     `sky-city tier=${stats.tier} meshes=${stats.sceneMeshes} calls ${stats.callsBefore}->${stats.callsAfter} ` +
     `tris ${stats.trianglesBefore}->${stats.trianglesAfter} chunks=${stats.chunks} compile=${stats.compileMs.toFixed(1)}ms`;
-  window.__skyCityRegion = {ready: true, stats, error: null};
+  const frameCost = (): {calls: number; triangles: number} => {
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    return {calls: renderer.info.render.calls, triangles: renderer.info.render.triangles};
+  };
+  // The dream/empty presentation switch only exists once the candidate host
+  // patch is applied; this harness degrades to `dreamSupported: false` instead
+  // of crashing so the same page still measures the compile result.
+  const dreamHost = host as unknown as {setDreamPresentation?: (active: boolean) => void};
+  const setDream = (active: boolean): boolean => {
+    if (typeof dreamHost.setDreamPresentation !== 'function') return false;
+    dreamHost.setDreamPresentation(active);
+    host.update({kind: 'city'}, 0);
+    frameCost();
+    return true;
+  };
+  window.__skyCityRegion = {
+    ready: true,
+    stats,
+    error: null,
+    dreamSupported: typeof dreamHost.setDreamPresentation === 'function',
+    setDream,
+    frameCost,
+  };
 }
 
 try {

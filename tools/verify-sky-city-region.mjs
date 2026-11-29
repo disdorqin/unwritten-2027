@@ -74,6 +74,21 @@ try {
   const shot = `${OUT.replace(/\.json$/i, '')}.png`;
   await mkdirSync(dirname(shot), {recursive: true});
   await page.screenshot({path: shot});
+  // Dream/empty is the sky-city host's discrete presentation state. The switch
+  // only exists once the candidate host patch is applied; without it the page
+  // still measures the compile result and the bridge check is skipped.
+  const dream = await page.evaluate(() => {
+    const bridge = window.__skyCityRegion;
+    const supported = bridge?.dreamSupported === true && typeof bridge.setDream === 'function';
+    if (!supported) return {supported: false, before: null, after: null};
+    const before = typeof bridge.frameCost === 'function' ? bridge.frameCost() : null;
+    const toggled = bridge.setDream(true) === true;
+    const after = typeof bridge.frameCost === 'function' ? bridge.frameCost() : null;
+    bridge.setDream(false);
+    return {supported: toggled, before, after};
+  });
+  const dreamShot = `${OUT.replace(/\.json$/i, '')}-dream.png`;
+  if (dream.supported) await page.screenshot({path: dreamShot});
   await page.close();
 
   const stats = loaded.stats;
@@ -87,9 +102,12 @@ try {
     trianglesPreserved: stats ? stats.trianglesAfter >= stats.trianglesBefore * 0.98 : false,
     maskedSources: stats ? stats.masked > 0 : false,
     noGlError: stats ? stats.glError === 0 : false,
+    dreamBridge: flag('--require-dream') ? dream.supported : true,
   };
   const ok = Object.values(checks).every(Boolean);
   result.stats = stats;
+  result.dream = dream;
+  result.dreamScreenshot = dream.supported ? dreamShot : null;
   result.checks = checks;
   result.pageErrors = pageErrors;
   result.consoleErrors = consoleErrors;
