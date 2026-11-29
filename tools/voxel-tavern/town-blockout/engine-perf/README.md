@@ -220,7 +220,16 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
 
 ## PF05 首轮站点证据（六个真实场景图）
-### ### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
+### ### 喂流之后的「预热」到底做什么
+
+`streaming/warmup-feed.ts` 决定何时、哪些流需要预热，`streaming/retention-warmup.ts` 决定每帧多少预算，`streaming/warmup-driver.ts` 负责单飞与取消；真正“预热一个 seam”的实现是 `adapters/warmup-prime.ts`：
+
+- `collectSeamTextures(object)`：遍历材质槽（map/normalMap/roughnessMap/…/transmissionMap），按纹理对象去重——共享材质与共享图集只上传一次；
+- `primeSeam(renderer, {id, object, camera}, {budgetMs, now, maxTextures})`：`renderer.compile(object, camera)` 编译程序，再对每张未上传纹理调 `renderer.initTexture`；预算在 seam 内逐张检查，超限立即停、剩余项留在队列；输出 `compiledPrograms / textures / uploadedTextures / skippedTextures / milliseconds / budgetExceeded`；
+- 语义边界：**顶点/索引缓冲仍会在第一次真实绘制时上传**（three 没有公开的“只上传顶点缓冲”API）。这个模块只消除着色器编译与纹理上传，不能声称消除全部首显长帧；
+- 6 个单测（`tests/town-engine-perf-warmup-prime.test.ts`）覆盖共享纹理去重、材质数组、maxTextures 截断、程序数增量、预算中途停止、缺失 info 的 renderer。
+
+### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
 
 命令（三条臂各起一次浏览器，冷启动隔离）：
 
