@@ -54,6 +54,11 @@ try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args});
  const first=await open(1,true);
  await first.p.screenshot({path:join(output,'ordinary-entry.png')});
+ // Native player escape releases captured mouse before opening the real menu.
+ if(await first.p.evaluate(()=>!!document.pointerLockElement)){
+  await first.p.keyboard.press('Escape');
+  await first.p.waitForFunction(()=>!document.pointerLockElement,null,{timeout:5000});
+ }
  await first.p.locator('#town-panel-toggle').click();
  await first.p.locator('#jump').selectOption({label:'山口站'});
  if(await first.p.locator('#town-settings').evaluate(d=>d.open))await first.p.locator('#town-settings-close').click();
