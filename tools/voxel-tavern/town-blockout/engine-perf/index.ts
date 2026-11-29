@@ -13,6 +13,7 @@ export * from './streaming/budget-queue';
 export * from './streaming/build-coordinator';
 export * from './streaming/retention-warmup';
 export * from './streaming/warmup-feed';
+export * from './streaming/warmup-driver';
 export * from './rendering/visibility';
 export * from './rendering/batching';
 export * from './rendering/batch-planner';

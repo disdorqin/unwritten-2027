@@ -200,6 +200,10 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 `streaming/retention-warmup.ts` 是这一步的宿主无关调度器：宿主把「进入保留带会创建的流」按 id、估算字节、新程序数、距离喂进来，静止 `minIdleMs` 之后每帧 `next()` 取一批（默认 2 MiB / 2 个程序 / 6 条），创建完成后 `complete()`，失败 `fail()`，取消 `release()`；排序确定性（距离 → 优先级 → id），超大单条允许独占一帧并停止本帧，已可见的流跳过。它不建 buffer、不 import three，宿主仍是唯一所有者。
 
 `streaming/warmup-feed.ts` 提供从驻留变化到调度器输入的纯函数契约：`deriveWarmupFeed({previous, next, streams, options, changedRevisions?})` 只在层级真正变化（或宿主显式标记 revision 变化）时产出 `RetentionSeam`，因此**纯转头不产生任何预热任务**；靠近视锥前方 `imminentDistance` 内的块获得 +1 优先级，near 层再加 `nearBonus`；输出按距离→id 排序，跨会话可复现（7 个用例覆盖转头零任务、层级变化、revision 强制、无估算跳过、距离排序、前向锥加成）。
+
+宿主驱动：`streaming/warmup-driver.ts` 的 `RetentionWarmupDriver` 负责异步部分——同一时刻最多一个构建、`cancel()` 在玩家移动时把批次放回待办而不是显示半成品、失败批次不重试，并记录 ticks/busyTicks/warmedSeams/failedSeams/cancelledBatches/bytesWarmed/programsWarmed/msWarming 遥测；`tests/town-engine-perf-warmup-driver.test.ts` 8 用例覆盖空队列、静止门槛、成功/失败、重入阻塞、取消后重试、feed 去重与排序、可见跳过。
+
+端到端生命周期：`tests/town-engine-perf-warmup-lifecycle.test.ts` 把“转头零任务 → 进入新带 → 静止期取一批 → 移动取消回池 → 重试/可见跳过/预算分帧”串成一条无 GPU 的完整循环（6 用例）。
 宿主接线义务（未完成，属公共 viewer 候选）：在 `town-view-batches.ts` 的保留带构建处把流喂给调度器；玩家按下移动时 `release()` 未完成批次，避免在移动帧强行创建。
 
 限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
