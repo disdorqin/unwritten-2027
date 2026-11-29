@@ -77,6 +77,8 @@ function parseArgs(argv) {
     else if (arg === '--swiftshader') options.swiftshader = true;
     else if (arg === '--cold') options.cold = true;
     else if (arg === '--audit') options.audit = true;
+  else if (arg === '--compile') options.compile = true;
+  else if (arg === '--cell-size') options.cellSize = Number(next());
     else if (arg === '--isolated') options.isolated = true;
     else if (arg === '--browser') options.browser = next();
     else if (arg === '--no-server') options.server = false;
@@ -134,6 +136,7 @@ import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe
 import { ShaderDigest as __epShaderDigest } from './engine-perf/adapters/shader-digest.ts';
 import { ShaderWarmup as __epShaderWarmup, warmBySweep as __epSweepWarm } from './engine-perf/adapters/shader-warmup.ts';
 import { auditScene as __epAuditScene } from './engine-perf/adapters/scene-audit.ts';
+import { compileStaticWorld as __epCompileStaticWorld } from './engine-perf/adapters/static-world-compiler.ts';
 const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
 const __epDigest = __epShaderDigest.install(WebGL2RenderingContext.prototype);
 const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
@@ -248,6 +251,66 @@ __ep.audit = (options = {}) => __epAuditScene(scene, {
   skipInvisible: options.skipInvisible !== false,
   topGroups: Number.isFinite(options.topGroups) ? options.topGroups : 24,
 });
+__ep.compileWorld = (options = {}) => {
+  // Runs the real static-world compiler against the live town scene graph. It is
+  // deliberately NOT applied: nothing is masked, no frame is rendered from the
+  // proxies and the caller's picture must stay byte-identical. The report is a
+  // planning number (draws before/after, triangles, exemptions), never a frame
+  // rate claim. dispose() releases the merged geometries the compiler created.
+  const memoryOf = () => ({
+    geometries: renderer.info.memory.geometries,
+    textures: renderer.info.memory.textures,
+    programs: renderer.info.programs ? renderer.info.programs.length : null,
+  });
+  const objectCount = () => {
+    let objects = 0;
+    let meshes = 0;
+    scene.traverse((object) => {
+      objects += 1;
+      if (object.isMesh) meshes += 1;
+    });
+    return { objects, meshes };
+  };
+  const memoryBefore = memoryOf();
+  const sceneBefore = objectCount();
+  const startedAt = performance.now();
+  const compile = __epCompileStaticWorld({
+    root: scene,
+    owner: 'town',
+    domainId: options.domainId ?? 'town',
+    cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+    version: options.version ?? 'region-candidate',
+  });
+  const compileMs = performance.now() - startedAt;
+  const memoryCompiled = memoryOf();
+  const exemptionCounts = {};
+  for (const entry of compile.exemptions) {
+    exemptionCounts[entry.reason] = (exemptionCounts[entry.reason] ?? 0) + 1;
+  }
+  const chunks = compile.chunks.map((chunk) => ({
+    chunkId: chunk.chunkId,
+    members: chunk.members,
+    draws: chunk.draws,
+    triangles: chunk.triangles,
+    bytes: chunk.bytes,
+  }));
+  compile.detach();
+  compile.dispose();
+  const memoryAfterDispose = memoryOf();
+  const sceneAfter = objectCount();
+  return {
+    ms: compileMs,
+    sceneBefore,
+    sceneAfter,
+    memoryBefore,
+    memoryCompiled,
+    memoryAfterDispose,
+    report: compile.report,
+    chunks,
+    exemptionCounts,
+    exemptionSamples: compile.exemptions.slice(0, 40),
+  };
+};
 __ep.memory = () => ({
   geometries: renderer.info.memory.geometries,
   textures: renderer.info.memory.textures,
@@ -665,6 +728,42 @@ async function runAudit(browser, options) {
   return { sites, injected: injected(), elapsedMs: Date.now() - startedAt, url };
 }
 
+async function runCompile(browser, options) {
+  const context = await browser.newContext({
+    viewport: { width: options.width, height: options.height },
+    deviceScaleFactor: 1,
+  });
+  const { page, injected } = await preparePage(context);
+  const url = `${options.url}${options.url.includes('?') ? '&' : '?'}profile`;
+  const startedAt = Date.now();
+  await waitReady(page, options, url);
+  const keys = options.sites ?? SITES.map((site) => site.key);
+  const sites = [];
+  for (const key of keys) {
+    const site = SITES.find((candidate) => candidate.key === key);
+    if (!site) throw new Error(`unknown site ${key}; use --list-sites to print keys`);
+    const state = await goToSite(page, site);
+    await waitFrames(page, 6);
+    const sample = await page.evaluate((cellSize) => {
+      const ep = globalThis.__enginePerf;
+      return { compile: ep.compileWorld({ cellSize }), render: ep.memory(), frame: ep.frames.length };
+    }, Number.isFinite(options.cellSize) ? options.cellSize : 64);
+    const compiled = sample.compile;
+    const report = compiled.report;
+    sites.push({
+      site: key,
+      label: site.label,
+      landed: state,
+      frame: sample.frame,
+      render: sample.render,
+      compile: compiled,
+    });
+    console.log(`[compile] ${site.key}: meshes ${report.candidates} chunks ${compiled.chunks.length} draws ${report.sourceDraws}->${report.drawsAfter} tris ${report.triangles} merge ${report.mergeBatches} inst ${report.instanceBatches} exempt ${report.exempt} ms ${Math.round(compiled.ms)} geometries ${compiled.memoryBefore.geometries}->${compiled.memoryCompiled.geometries}->${compiled.memoryAfterDispose.geometries}`);
+  }
+  await context.close();
+  return { sites, injected: injected(), elapsedMs: Date.now() - startedAt, url };
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.listSites) {
@@ -708,6 +807,37 @@ async function main() {
       await mkdir(path.dirname(options.out), { recursive: true });
       await writeFile(options.out, JSON.stringify(evidence, null, 2));
       console.log(`[audit] evidence -> ${options.out}`);
+    } finally {
+      await browser.close();
+      if (server) server.kill();
+    }
+    return;
+  }
+  if (options.compile) {
+    try {
+      const compiled = await runCompile(browser, options);
+      const evidence = {
+        schema: 'town-engine-perf/region-compile@1',
+        generatedAt: new Date().toISOString(),
+        browser: 'chromium ' + browserVersion,
+        options: {
+          sites: options.sites ?? SITES.map((site) => site.key),
+          cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+          width: options.width,
+          height: options.height,
+        },
+        notes: [
+          'compileStaticWorld runs on the live town scene graph at each site, with apply() never called: sources stay visible and no frame is rendered from proxies.',
+          'drawsBefore->drawsAfter, triangles and bytes are compiler plan counts; they are not measured renderer.info values.',
+          'exempt meshes and unsupported candidates stay on their original path and are counted in drawsAfter.',
+          'memoryBefore/memoryCompiled/memoryAfterDispose come from renderer.info.memory and show whether the compiler released its derived geometries.',
+          'A same-quality frame comparison requires the viewer story integration; these numbers are planning evidence only.',
+        ],
+        ...compiled,
+      };
+      await mkdir(path.dirname(options.out), { recursive: true });
+      await writeFile(options.out, JSON.stringify(evidence, null, 2));
+      console.log(`[compile] evidence -> ${options.out}`);
     } finally {
       await browser.close();
       if (server) server.kill();

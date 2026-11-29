@@ -138,6 +138,28 @@ GitHub Actions verify-engine-perf.yml 鍙礋璐ｆ灦鏋?鍔熻兘纭畾�
 - 妗嗘灦淇锛氱紪璇戞潗璐ㄧ鍚嶆柊澧?`color/emissive/emissiveIntensity/roughness/metalness`鈥斺€旀鍓嶄粎鎸夊嚑浣?璐村浘/鐘舵€佺鍚嶏紝棰滆壊涓嶅悓浣嗗叾浣欑浉鍚岀殑鏉愯川浼氳鍚堝苟鎴愪竴涓?draw 骞跺叡鐢ㄩ涓潗璐ㄥ瑙傦紙鏈?demo 澧欓潰琚煋鎴愬湴鏉胯壊鐨勭湡瀹炵己闄凤級銆俙planCompile` 鏂板鐢ㄤ緥閿佸畾璇ヨ鍒欍€?
 - 楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 鐢ㄤ緥锛涘叏閲?`tests/town-engine-perf-*.test.ts` 192 椤广€?
 
+## PF05 首区证据（广场 / 陨石坑口，真实场景图）
+
+`tools/verify-engine-perf-profile.mjs` 新增 `--compile` 模式（同样注入 viewer 模块作用域）：
+
+```powershell
+node tools/verify-engine-perf-profile.mjs --compile --sites plaza,craterRim --out .evidence/engine-perf/pf05-region-compile.json
+```
+
+| 站点 | 候选网格 | 计划前 draw | 计划后 draw | 三角面 | merge / inst 批次 | 豁免 | 编译 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 广场 | 2022 | 2125 | 1045（-50.8%） | 1,785,268 | 38 / 358 | 649 | 357 |
+| 坑口 | 2024 | 2114 | 1047（-50.5%） | 1,697,988 | 40 / 363 | 648 | 298 |
+
+广场豁免构成：single-member 545、transparent 24、custom-shader 78、negative-determinant 1、zero-instances 1；透明云与火山蒸汽按规则原样保留。实例批次合计 114,189 个放置，合并批次只收 94 个成员。
+
+结论与限制（必须同时引用）：
+
+1. 静态编译把真实场景的绘制提交砍半，但 1045 draws / 1.78M 三角仍高于 300 draws / 1.5M 三角预算；剩余大头是 545 个无法再合并的单件与 78 个自定义着色器网格，必须继续做 HLOD/impostor/区域拆分与材质族收敛，不能宣称达标。
+2. 表内是编译器的**规划计数**（`drawsAfter`），不是 `renderer.info` 实测帧，也不是同画质帧时间对照；`apply()` 接线、同机位 A/B、真机都仍需总控联合。
+3. `renderer.info.memory.geometries` 在编译前后不变，是因为派生几何从未上传/渲染；它**不能**证明「释放正确」，释放正确性只由 `dispose()` 路径的单测覆盖。
+4. 编译约 300ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
+
 ## 鐮旂┒渚濇嵁
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 鍙?ChunkBuilder銆丱cclusionCuller锛屽弬鑰冮槦鍒?鍖哄潡鏋勫缓涓庡紓姝ラ伄鎸★紝涓嶅鍒朵笂娓镐唬鐮併€傜幇鏈変笓椤筆32-1..5涓哄敮涓€浠诲姟婧愶紱鍙﹁鐜板焦鏋舵瀯楠屾敹缁嗗垯銆?
 

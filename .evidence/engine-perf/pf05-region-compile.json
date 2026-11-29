@@ -1,0 +1,1303 @@
+{
+  "schema": "town-engine-perf/region-compile@1",
+  "generatedAt": "2026-11-29T13:23:16.269Z",
+  "browser": "chromium 158.0.8127.37",
+  "options": {
+    "sites": [
+      "plaza",
+      "craterRim"
+    ],
+    "cellSize": 64,
+    "width": 1280,
+    "height": 720
+  },
+  "notes": [
+    "compileStaticWorld runs on the live town scene graph at each site, with apply() never called: sources stay visible and no frame is rendered from proxies.",
+    "drawsBefore->drawsAfter, triangles and bytes are compiler plan counts; they are not measured renderer.info values.",
+    "exempt meshes and unsupported candidates stay on their original path and are counted in drawsAfter.",
+    "memoryBefore/memoryCompiled/memoryAfterDispose come from renderer.info.memory and show whether the compiler released its derived geometries.",
+    "A same-quality frame comparison requires the viewer story integration; these numbers are planning evidence only."
+  ],
+  "sites": [
+    {
+      "site": "plaza",
+      "label": "广场",
+      "landed": {
+        "east": 223,
+        "north": 180,
+        "ground": 12,
+        "yaw": -1.664689832474439,
+        "pitch": -0.05,
+        "walking": true,
+        "lookAllowed": true,
+        "moveAllowed": true,
+        "requestedJump": "广场南侧",
+        "jumpOk": true,
+        "driftFromCurated": null
+      },
+      "frame": 85,
+      "render": {
+        "geometries": 670,
+        "textures": 229,
+        "programs": 42,
+        "calls": 549,
+        "triangles": 1298592,
+        "points": 976
+      },
+      "compile": {
+        "ms": 356.59999999403954,
+        "sceneBefore": {
+          "objects": 5035,
+          "meshes": 4417
+        },
+        "sceneAfter": {
+          "objects": 5035,
+          "meshes": 4417
+        },
+        "memoryBefore": {
+          "geometries": 670,
+          "textures": 229,
+          "programs": 42
+        },
+        "memoryCompiled": {
+          "geometries": 670,
+          "textures": 229,
+          "programs": 42
+        },
+        "memoryAfterDispose": {
+          "geometries": 670,
+          "textures": 229,
+          "programs": 42
+        },
+        "report": {
+          "candidates": 2022,
+          "sourceDraws": 2125,
+          "drawsAfter": 1045,
+          "savedDraws": 1080,
+          "triangles": 1785268,
+          "bytes": 42546024,
+          "mergeBatches": 38,
+          "instanceBatches": 358,
+          "mergedMembers": 94,
+          "instancedPlacements": 114189,
+          "hiddenMembers": 1794,
+          "untouchedObjects": 617,
+          "exempt": {
+            "single-member": 545,
+            "transparent": 24,
+            "custom-shader": 78,
+            "negative-determinant": 1,
+            "zero-instances": 1
+          },
+          "chunks": 49,
+          "cellSize": 64,
+          "ao": {
+            "bakedGeometries": 0,
+            "bakedVertices": 0,
+            "skippedVertices": 0,
+            "unsupportedMaterials": 0,
+            "instancedSkipped": 0
+          }
+        },
+        "chunks": [
+          {
+            "chunkId": "town/surface/surface/-1/-3",
+            "members": 28,
+            "draws": 12,
+            "triangles": 1224,
+            "bytes": 71168
+          },
+          {
+            "chunkId": "town/surface/surface/-1/-9",
+            "members": 2,
+            "draws": 1,
+            "triangles": 6656,
+            "bytes": 234312
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-2",
+            "members": 2,
+            "draws": 1,
+            "triangles": 144,
+            "bytes": 19136
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-3",
+            "members": 31,
+            "draws": 15,
+            "triangles": 3464,
+            "bytes": 140752
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-5",
+            "members": 2,
+            "draws": 1,
+            "triangles": 24,
+            "bytes": 1824
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-2",
+            "members": 46,
+            "draws": 13,
+            "triangles": 1476,
+            "bytes": 98336
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-3",
+            "members": 10,
+            "draws": 5,
+            "triangles": 2500,
+            "bytes": 280960
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-4",
+            "members": 4,
+            "draws": 1,
+            "triangles": 48,
+            "bytes": 3648
+          },
+          {
+            "chunkId": "town/surface/surface/0/-1",
+            "members": 40,
+            "draws": 2,
+            "triangles": 305564,
+            "bytes": 1225600
+          },
+          {
+            "chunkId": "town/surface/surface/0/-2",
+            "members": 56,
+            "draws": 2,
+            "triangles": 672,
+            "bytes": 51072
+          },
+          {
+            "chunkId": "town/surface/surface/0/-3",
+            "members": 32,
+            "draws": 10,
+            "triangles": 4368,
+            "bytes": 50880
+          },
+          {
+            "chunkId": "town/surface/surface/0/-4",
+            "members": 96,
+            "draws": 5,
+            "triangles": 1152,
+            "bytes": 87552
+          },
+          {
+            "chunkId": "town/surface/surface/0/-6",
+            "members": 8,
+            "draws": 2,
+            "triangles": 96,
+            "bytes": 7296
+          },
+          {
+            "chunkId": "town/surface/surface/0/-7",
+            "members": 60,
+            "draws": 9,
+            "triangles": 720,
+            "bytes": 54720
+          },
+          {
+            "chunkId": "town/surface/surface/0/-8",
+            "members": 18,
+            "draws": 5,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/0/0",
+            "members": 315,
+            "draws": 98,
+            "triangles": 633852,
+            "bytes": 6454440
+          },
+          {
+            "chunkId": "town/surface/surface/1/-2",
+            "members": 45,
+            "draws": 14,
+            "triangles": 33224,
+            "bytes": 208592
+          },
+          {
+            "chunkId": "town/surface/surface/1/-3",
+            "members": 25,
+            "draws": 6,
+            "triangles": 300,
+            "bytes": 22800
+          },
+          {
+            "chunkId": "town/surface/surface/1/-5",
+            "members": 4,
+            "draws": 4,
+            "triangles": 3912,
+            "bytes": 24512
+          },
+          {
+            "chunkId": "town/surface/surface/2/-2",
+            "members": 32,
+            "draws": 10,
+            "triangles": 97292,
+            "bytes": 214560
+          },
+          {
+            "chunkId": "town/surface/surface/2/-4",
+            "members": 20,
+            "draws": 20,
+            "triangles": 29484,
+            "bytes": 185248
+          },
+          {
+            "chunkId": "town/surface/surface/3/-2",
+            "members": 39,
+            "draws": 8,
+            "triangles": 468,
+            "bytes": 35568
+          },
+          {
+            "chunkId": "town/surface/surface/3/-3",
+            "members": 6,
+            "draws": 6,
+            "triangles": 11044,
+            "bytes": 527656
+          },
+          {
+            "chunkId": "town/surface/surface/3/-4",
+            "members": 28,
+            "draws": 10,
+            "triangles": 172644,
+            "bytes": 1835328
+          },
+          {
+            "chunkId": "town/surface/surface/4/-1",
+            "members": 50,
+            "draws": 10,
+            "triangles": 600,
+            "bytes": 45600
+          },
+          {
+            "chunkId": "town/surface/surface/4/-11",
+            "members": 2,
+            "draws": 2,
+            "triangles": 15924,
+            "bytes": 86752
+          },
+          {
+            "chunkId": "town/surface/surface/4/-3",
+            "members": 27,
+            "draws": 6,
+            "triangles": 324,
+            "bytes": 24624
+          },
+          {
+            "chunkId": "town/surface/surface/4/-4",
+            "members": 33,
+            "draws": 21,
+            "triangles": 73956,
+            "bytes": 833728
+          },
+          {
+            "chunkId": "town/surface/surface/4/-9",
+            "members": 2,
+            "draws": 1,
+            "triangles": 240,
+            "bytes": 18240
+          },
+          {
+            "chunkId": "town/surface/surface/5/-1",
+            "members": 37,
+            "draws": 6,
+            "triangles": 444,
+            "bytes": 33744
+          },
+          {
+            "chunkId": "town/surface/surface/5/-10",
+            "members": 1,
+            "draws": 1,
+            "triangles": 252,
+            "bytes": 2256
+          },
+          {
+            "chunkId": "town/surface/surface/5/-11",
+            "members": 10,
+            "draws": 4,
+            "triangles": 594,
+            "bytes": 9560
+          },
+          {
+            "chunkId": "town/surface/surface/5/-2",
+            "members": 26,
+            "draws": 17,
+            "triangles": 4576,
+            "bytes": 340048
+          },
+          {
+            "chunkId": "town/surface/surface/5/-4",
+            "members": 9,
+            "draws": 3,
+            "triangles": 108,
+            "bytes": 8208
+          },
+          {
+            "chunkId": "town/surface/surface/5/-5",
+            "members": 10,
+            "draws": 7,
+            "triangles": 369810,
+            "bytes": 28718584
+          },
+          {
+            "chunkId": "town/surface/surface/5/-7",
+            "members": 2,
+            "draws": 1,
+            "triangles": 2796,
+            "bytes": 212496
+          },
+          {
+            "chunkId": "town/surface/surface/6/-1",
+            "members": 38,
+            "draws": 8,
+            "triangles": 456,
+            "bytes": 34656
+          },
+          {
+            "chunkId": "town/surface/surface/6/-2",
+            "members": 38,
+            "draws": 8,
+            "triangles": 540,
+            "bytes": 35168
+          },
+          {
+            "chunkId": "town/surface/surface/6/-6",
+            "members": 1,
+            "draws": 1,
+            "triangles": 84,
+            "bytes": 1360
+          },
+          {
+            "chunkId": "town/surface/surface/7/-1",
+            "members": 7,
+            "draws": 2,
+            "triangles": 84,
+            "bytes": 6384
+          },
+          {
+            "chunkId": "town/surface/surface/7/-2",
+            "members": 18,
+            "draws": 3,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/7/-3",
+            "members": 18,
+            "draws": 4,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/8/-1",
+            "members": 36,
+            "draws": 4,
+            "triangles": 432,
+            "bytes": 32832
+          },
+          {
+            "chunkId": "town/surface/surface/8/-2",
+            "members": 35,
+            "draws": 7,
+            "triangles": 420,
+            "bytes": 31920
+          },
+          {
+            "chunkId": "town/surface/surface/8/-5",
+            "members": 4,
+            "draws": 2,
+            "triangles": 768,
+            "bytes": 58368
+          },
+          {
+            "chunkId": "town/surface/surface/8/-6",
+            "members": 3,
+            "draws": 2,
+            "triangles": 432,
+            "bytes": 15936
+          },
+          {
+            "chunkId": "town/surface/surface/9/-1",
+            "members": 8,
+            "draws": 3,
+            "triangles": 96,
+            "bytes": 7296
+          },
+          {
+            "chunkId": "town/surface/surface/9/-2",
+            "members": 18,
+            "draws": 4,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/9/-3",
+            "members": 95,
+            "draws": 9,
+            "triangles": 1140,
+            "bytes": 86640
+          }
+        ],
+        "exemptionCounts": {
+          "transparent": 24,
+          "custom-shader": 78,
+          "negative-determinant": 1,
+          "zero-instances": 1
+        },
+        "exemptionSamples": [
+          {
+            "id": "852741c6-bf03-4b37-9905-a62e7df07f96",
+            "name": "town-sky-drift-clouds",
+            "reason": "transparent"
+          },
+          {
+            "id": "b1b961cf-a6e5-413f-9a0e-ce940d45465a",
+            "name": "town-crater-smoke-clouds",
+            "reason": "transparent"
+          },
+          {
+            "id": "12be6ea1-5ad6-400d-acc5-355edcedd362",
+            "name": "cloud-band-core-puffs",
+            "reason": "transparent"
+          },
+          {
+            "id": "9245365e-adcf-4c2f-99d1-3f869a6cdb2d",
+            "name": "cloud-band-skirt-puffs",
+            "reason": "transparent"
+          },
+          {
+            "id": "4a46cccb-34a4-4cce-bec8-f3681e3d99bd",
+            "name": "mountain-high-cloud-clusters",
+            "reason": "transparent"
+          },
+          {
+            "id": "e98b751b-21bf-4b6c-98bc-42219e555327",
+            "name": "meteor-crater-walk-mesh",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "f1c6d5eb-5cf8-4f5c-8e2a-15ee8ba823bf",
+            "name": "Mesh",
+            "reason": "transparent"
+          },
+          {
+            "id": "b651d75c-b918-48b3-a37a-b5237cf62d9b",
+            "name": "Mesh",
+            "reason": "transparent"
+          },
+          {
+            "id": "b65c98fd-f12d-4473-a8f6-0e528f426895",
+            "name": "crater-mouth-ab299c-all",
+            "reason": "transparent"
+          },
+          {
+            "id": "0d626c65-1adb-462b-a121-b4cf0bcfbe35",
+            "name": "crater-mouth-699f70-all",
+            "reason": "transparent"
+          },
+          {
+            "id": "9cdd0421-6ab6-47c0-bb22-e94fc828f7b9",
+            "name": "cloud-stone-ring-runes",
+            "reason": "transparent"
+          },
+          {
+            "id": "9c33ed3a-2b1a-4edd-b637-fdd050f34189",
+            "name": "Resident terrain 448,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "f8b73d9f-bef9-4d97-95cb-b5fd703c65c6",
+            "name": "Resident terrain 512,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4a2fb88c-bfd8-491c-a06e-89666f5edaa9",
+            "name": "Resident terrain 576,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "25f824c9-1ea2-4c23-837b-fc8cf1596f5a",
+            "name": "Resident terrain 448,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "9504fd97-6caa-4d37-89e9-f4648171a67a",
+            "name": "Resident terrain 512,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "e7548c78-650b-4f03-aae9-ca1e4b91e366",
+            "name": "Resident terrain 576,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "9aa312cf-adb5-43cc-bcb7-5bd4892978d8",
+            "name": "Resident terrain 448,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "c962c107-bf30-4b39-813c-a95aada10a01",
+            "name": "Resident terrain 512,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "eb5a2db6-2753-41d5-b632-ff540ec9f013",
+            "name": "Resident terrain 576,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "51add71c-32d8-477b-a721-1baef3ae6b4d",
+            "name": "Resident terrain 448,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4ea58e64-8241-49fa-b636-aeeecd7baa2d",
+            "name": "Resident terrain 512,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4415dfc2-ab1a-4294-bf6d-fe6ecdabed85",
+            "name": "Resident terrain 576,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "340f6595-9f0c-4465-bb46-5b7e2093c4e8",
+            "name": "Resident terrain 448,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3bfb87fd-c970-49a9-8d1b-5c4be89c1a1b",
+            "name": "Resident terrain 512,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "7db6a73d-a3e0-4f06-a57b-6c887324ee4e",
+            "name": "Resident terrain 576,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "5c38ee0e-8eaf-49fd-90b9-dcc4a1f9da6d",
+            "name": "Resident terrain 448,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3ad84bca-e17f-4084-9003-0995440f1b01",
+            "name": "Resident terrain 512,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "d842f080-2143-4bf5-b4e1-2022d07e319c",
+            "name": "Resident terrain 576,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "19e2f07a-52da-4d0c-9fab-889cf616d2a7",
+            "name": "Resident terrain 0,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "8c9cb935-d286-4c33-91f4-cc578d4c1c4b",
+            "name": "Resident terrain 64,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "7d6d5c88-29ea-4039-9437-8d7360e5c606",
+            "name": "Resident terrain 128,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "b7d686e9-6914-4f05-b0c9-2780ecd27947",
+            "name": "Resident terrain 192,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "6d907fdc-980e-4521-bd87-d5f9382fb583",
+            "name": "Resident terrain 256,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "b2edef7d-7502-4f92-9d21-e65d9bb178d4",
+            "name": "Resident terrain 320,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "d9397779-44f6-4886-b0b0-bf1e333cb1b2",
+            "name": "Resident terrain 384,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "33410c1a-6e8f-4f39-86f7-e3f4a790b3f6",
+            "name": "Resident terrain 448,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "2dab1f55-e1e2-49a1-a700-5cf76e2924c7",
+            "name": "Resident terrain 512,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3832b2ed-b026-45d1-92de-2a0047951bd6",
+            "name": "Resident terrain 576,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "c3181c44-79b8-4a52-9bd3-e988d7cfebfa",
+            "name": "Resident terrain 128,448",
+            "reason": "custom-shader"
+          }
+        ]
+      }
+    },
+    {
+      "site": "craterRim",
+      "label": "坑口朝镇",
+      "landed": {
+        "east": 2,
+        "north": 159,
+        "ground": 10.855027198791504,
+        "yaw": -3.1272051572008674,
+        "pitch": -0.05,
+        "walking": true,
+        "lookAllowed": true,
+        "moveAllowed": true,
+        "requestedJump": "陨石坑口",
+        "jumpOk": true,
+        "driftFromCurated": 0
+      },
+      "frame": 131,
+      "render": {
+        "geometries": 800,
+        "textures": 247,
+        "programs": 83,
+        "calls": 88,
+        "triangles": 331840,
+        "points": 799
+      },
+      "compile": {
+        "ms": 297.59999999403954,
+        "sceneBefore": {
+          "objects": 5080,
+          "meshes": 4460
+        },
+        "sceneAfter": {
+          "objects": 5080,
+          "meshes": 4460
+        },
+        "memoryBefore": {
+          "geometries": 800,
+          "textures": 247,
+          "programs": 83
+        },
+        "memoryCompiled": {
+          "geometries": 800,
+          "textures": 247,
+          "programs": 83
+        },
+        "memoryAfterDispose": {
+          "geometries": 800,
+          "textures": 247,
+          "programs": 83
+        },
+        "report": {
+          "candidates": 2024,
+          "sourceDraws": 2114,
+          "drawsAfter": 1047,
+          "savedDraws": 1067,
+          "triangles": 1697988,
+          "bytes": 43478576,
+          "mergeBatches": 40,
+          "instanceBatches": 363,
+          "mergedMembers": 99,
+          "instancedPlacements": 106410,
+          "hiddenMembers": 1817,
+          "untouchedObjects": 619,
+          "exempt": {
+            "single-member": 553,
+            "transparent": 24,
+            "custom-shader": 65,
+            "negative-determinant": 1,
+            "zero-instances": 1
+          },
+          "chunks": 50,
+          "cellSize": 64,
+          "ao": {
+            "bakedGeometries": 0,
+            "bakedVertices": 0,
+            "skippedVertices": 0,
+            "unsupportedMaterials": 0,
+            "instancedSkipped": 0
+          }
+        },
+        "chunks": [
+          {
+            "chunkId": "town/surface/surface/-1/-3",
+            "members": 31,
+            "draws": 13,
+            "triangles": 1964,
+            "bytes": 139864
+          },
+          {
+            "chunkId": "town/surface/surface/-1/-9",
+            "members": 2,
+            "draws": 1,
+            "triangles": 6656,
+            "bytes": 234312
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-2",
+            "members": 2,
+            "draws": 1,
+            "triangles": 144,
+            "bytes": 19136
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-3",
+            "members": 34,
+            "draws": 16,
+            "triangles": 3908,
+            "bytes": 148928
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-4",
+            "members": 2,
+            "draws": 1,
+            "triangles": 144,
+            "bytes": 15872
+          },
+          {
+            "chunkId": "town/surface/surface/-2/-5",
+            "members": 2,
+            "draws": 1,
+            "triangles": 24,
+            "bytes": 1824
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-2",
+            "members": 46,
+            "draws": 13,
+            "triangles": 1476,
+            "bytes": 98336
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-3",
+            "members": 10,
+            "draws": 5,
+            "triangles": 2500,
+            "bytes": 280960
+          },
+          {
+            "chunkId": "town/surface/surface/-3/-4",
+            "members": 4,
+            "draws": 1,
+            "triangles": 48,
+            "bytes": 3648
+          },
+          {
+            "chunkId": "town/surface/surface/0/-1",
+            "members": 40,
+            "draws": 2,
+            "triangles": 305564,
+            "bytes": 1225600
+          },
+          {
+            "chunkId": "town/surface/surface/0/-2",
+            "members": 56,
+            "draws": 2,
+            "triangles": 672,
+            "bytes": 51072
+          },
+          {
+            "chunkId": "town/surface/surface/0/-3",
+            "members": 32,
+            "draws": 10,
+            "triangles": 4368,
+            "bytes": 50880
+          },
+          {
+            "chunkId": "town/surface/surface/0/-4",
+            "members": 96,
+            "draws": 5,
+            "triangles": 1152,
+            "bytes": 87552
+          },
+          {
+            "chunkId": "town/surface/surface/0/-6",
+            "members": 8,
+            "draws": 2,
+            "triangles": 96,
+            "bytes": 7296
+          },
+          {
+            "chunkId": "town/surface/surface/0/-7",
+            "members": 60,
+            "draws": 9,
+            "triangles": 720,
+            "bytes": 54720
+          },
+          {
+            "chunkId": "town/surface/surface/0/-8",
+            "members": 18,
+            "draws": 5,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/0/0",
+            "members": 320,
+            "draws": 103,
+            "triangles": 644772,
+            "bytes": 6497048
+          },
+          {
+            "chunkId": "town/surface/surface/1/-2",
+            "members": 45,
+            "draws": 14,
+            "triangles": 33224,
+            "bytes": 208592
+          },
+          {
+            "chunkId": "town/surface/surface/1/-3",
+            "members": 25,
+            "draws": 6,
+            "triangles": 300,
+            "bytes": 22800
+          },
+          {
+            "chunkId": "town/surface/surface/1/-5",
+            "members": 4,
+            "draws": 4,
+            "triangles": 3912,
+            "bytes": 45568
+          },
+          {
+            "chunkId": "town/surface/surface/2/-2",
+            "members": 32,
+            "draws": 10,
+            "triangles": 97292,
+            "bytes": 214560
+          },
+          {
+            "chunkId": "town/surface/surface/2/-4",
+            "members": 20,
+            "draws": 20,
+            "triangles": 29484,
+            "bytes": 185248
+          },
+          {
+            "chunkId": "town/surface/surface/3/-2",
+            "members": 39,
+            "draws": 8,
+            "triangles": 468,
+            "bytes": 35568
+          },
+          {
+            "chunkId": "town/surface/surface/3/-3",
+            "members": 6,
+            "draws": 6,
+            "triangles": 11044,
+            "bytes": 527656
+          },
+          {
+            "chunkId": "town/surface/surface/3/-4",
+            "members": 9,
+            "draws": 9,
+            "triangles": 73116,
+            "bytes": 766928
+          },
+          {
+            "chunkId": "town/surface/surface/4/-1",
+            "members": 50,
+            "draws": 10,
+            "triangles": 600,
+            "bytes": 45600
+          },
+          {
+            "chunkId": "town/surface/surface/4/-11",
+            "members": 2,
+            "draws": 2,
+            "triangles": 15924,
+            "bytes": 86752
+          },
+          {
+            "chunkId": "town/surface/surface/4/-3",
+            "members": 27,
+            "draws": 6,
+            "triangles": 324,
+            "bytes": 24624
+          },
+          {
+            "chunkId": "town/surface/surface/4/-4",
+            "members": 33,
+            "draws": 21,
+            "triangles": 73956,
+            "bytes": 833728
+          },
+          {
+            "chunkId": "town/surface/surface/4/-9",
+            "members": 2,
+            "draws": 1,
+            "triangles": 240,
+            "bytes": 18240
+          },
+          {
+            "chunkId": "town/surface/surface/5/-1",
+            "members": 37,
+            "draws": 6,
+            "triangles": 444,
+            "bytes": 33744
+          },
+          {
+            "chunkId": "town/surface/surface/5/-10",
+            "members": 1,
+            "draws": 1,
+            "triangles": 252,
+            "bytes": 2256
+          },
+          {
+            "chunkId": "town/surface/surface/5/-11",
+            "members": 10,
+            "draws": 4,
+            "triangles": 594,
+            "bytes": 9560
+          },
+          {
+            "chunkId": "town/surface/surface/5/-2",
+            "members": 26,
+            "draws": 17,
+            "triangles": 4576,
+            "bytes": 340048
+          },
+          {
+            "chunkId": "town/surface/surface/5/-4",
+            "members": 9,
+            "draws": 3,
+            "triangles": 108,
+            "bytes": 8208
+          },
+          {
+            "chunkId": "town/surface/surface/5/-5",
+            "members": 10,
+            "draws": 7,
+            "triangles": 369810,
+            "bytes": 30563128
+          },
+          {
+            "chunkId": "town/surface/surface/5/-7",
+            "members": 2,
+            "draws": 1,
+            "triangles": 2796,
+            "bytes": 212496
+          },
+          {
+            "chunkId": "town/surface/surface/6/-1",
+            "members": 38,
+            "draws": 8,
+            "triangles": 456,
+            "bytes": 34656
+          },
+          {
+            "chunkId": "town/surface/surface/6/-2",
+            "members": 38,
+            "draws": 8,
+            "triangles": 540,
+            "bytes": 35168
+          },
+          {
+            "chunkId": "town/surface/surface/6/-6",
+            "members": 1,
+            "draws": 1,
+            "triangles": 84,
+            "bytes": 1360
+          },
+          {
+            "chunkId": "town/surface/surface/7/-1",
+            "members": 7,
+            "draws": 2,
+            "triangles": 84,
+            "bytes": 6384
+          },
+          {
+            "chunkId": "town/surface/surface/7/-2",
+            "members": 18,
+            "draws": 3,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/7/-3",
+            "members": 18,
+            "draws": 4,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/8/-1",
+            "members": 36,
+            "draws": 4,
+            "triangles": 432,
+            "bytes": 32832
+          },
+          {
+            "chunkId": "town/surface/surface/8/-2",
+            "members": 35,
+            "draws": 7,
+            "triangles": 420,
+            "bytes": 31920
+          },
+          {
+            "chunkId": "town/surface/surface/8/-5",
+            "members": 4,
+            "draws": 2,
+            "triangles": 768,
+            "bytes": 58368
+          },
+          {
+            "chunkId": "town/surface/surface/8/-6",
+            "members": 3,
+            "draws": 2,
+            "triangles": 432,
+            "bytes": 15936
+          },
+          {
+            "chunkId": "town/surface/surface/9/-1",
+            "members": 8,
+            "draws": 3,
+            "triangles": 96,
+            "bytes": 7296
+          },
+          {
+            "chunkId": "town/surface/surface/9/-2",
+            "members": 18,
+            "draws": 4,
+            "triangles": 216,
+            "bytes": 16416
+          },
+          {
+            "chunkId": "town/surface/surface/9/-3",
+            "members": 95,
+            "draws": 9,
+            "triangles": 1140,
+            "bytes": 86640
+          }
+        ],
+        "exemptionCounts": {
+          "transparent": 24,
+          "custom-shader": 65,
+          "negative-determinant": 1,
+          "zero-instances": 1
+        },
+        "exemptionSamples": [
+          {
+            "id": "852741c6-bf03-4b37-9905-a62e7df07f96",
+            "name": "town-sky-drift-clouds",
+            "reason": "transparent"
+          },
+          {
+            "id": "b1b961cf-a6e5-413f-9a0e-ce940d45465a",
+            "name": "town-crater-smoke-clouds",
+            "reason": "transparent"
+          },
+          {
+            "id": "12be6ea1-5ad6-400d-acc5-355edcedd362",
+            "name": "cloud-band-core-puffs",
+            "reason": "transparent"
+          },
+          {
+            "id": "9245365e-adcf-4c2f-99d1-3f869a6cdb2d",
+            "name": "cloud-band-skirt-puffs",
+            "reason": "transparent"
+          },
+          {
+            "id": "4a46cccb-34a4-4cce-bec8-f3681e3d99bd",
+            "name": "mountain-high-cloud-clusters",
+            "reason": "transparent"
+          },
+          {
+            "id": "e98b751b-21bf-4b6c-98bc-42219e555327",
+            "name": "meteor-crater-walk-mesh",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "f1c6d5eb-5cf8-4f5c-8e2a-15ee8ba823bf",
+            "name": "Mesh",
+            "reason": "transparent"
+          },
+          {
+            "id": "b651d75c-b918-48b3-a37a-b5237cf62d9b",
+            "name": "Mesh",
+            "reason": "transparent"
+          },
+          {
+            "id": "b65c98fd-f12d-4473-a8f6-0e528f426895",
+            "name": "crater-mouth-ab299c-all",
+            "reason": "transparent"
+          },
+          {
+            "id": "0d626c65-1adb-462b-a121-b4cf0bcfbe35",
+            "name": "crater-mouth-699f70-all",
+            "reason": "transparent"
+          },
+          {
+            "id": "9cdd0421-6ab6-47c0-bb22-e94fc828f7b9",
+            "name": "cloud-stone-ring-runes",
+            "reason": "transparent"
+          },
+          {
+            "id": "9c33ed3a-2b1a-4edd-b637-fdd050f34189",
+            "name": "Resident terrain 448,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "f8b73d9f-bef9-4d97-95cb-b5fd703c65c6",
+            "name": "Resident terrain 512,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4a2fb88c-bfd8-491c-a06e-89666f5edaa9",
+            "name": "Resident terrain 576,0",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "25f824c9-1ea2-4c23-837b-fc8cf1596f5a",
+            "name": "Resident terrain 448,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "9504fd97-6caa-4d37-89e9-f4648171a67a",
+            "name": "Resident terrain 512,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "e7548c78-650b-4f03-aae9-ca1e4b91e366",
+            "name": "Resident terrain 576,64",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "9aa312cf-adb5-43cc-bcb7-5bd4892978d8",
+            "name": "Resident terrain 448,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "c962c107-bf30-4b39-813c-a95aada10a01",
+            "name": "Resident terrain 512,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "eb5a2db6-2753-41d5-b632-ff540ec9f013",
+            "name": "Resident terrain 576,128",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "51add71c-32d8-477b-a721-1baef3ae6b4d",
+            "name": "Resident terrain 448,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4ea58e64-8241-49fa-b636-aeeecd7baa2d",
+            "name": "Resident terrain 512,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "4415dfc2-ab1a-4294-bf6d-fe6ecdabed85",
+            "name": "Resident terrain 576,192",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "340f6595-9f0c-4465-bb46-5b7e2093c4e8",
+            "name": "Resident terrain 448,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3bfb87fd-c970-49a9-8d1b-5c4be89c1a1b",
+            "name": "Resident terrain 512,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "7db6a73d-a3e0-4f06-a57b-6c887324ee4e",
+            "name": "Resident terrain 576,256",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "5c38ee0e-8eaf-49fd-90b9-dcc4a1f9da6d",
+            "name": "Resident terrain 448,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3ad84bca-e17f-4084-9003-0995440f1b01",
+            "name": "Resident terrain 512,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "d842f080-2143-4bf5-b4e1-2022d07e319c",
+            "name": "Resident terrain 576,320",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "19e2f07a-52da-4d0c-9fab-889cf616d2a7",
+            "name": "Resident terrain 0,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "8c9cb935-d286-4c33-91f4-cc578d4c1c4b",
+            "name": "Resident terrain 64,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "7d6d5c88-29ea-4039-9437-8d7360e5c606",
+            "name": "Resident terrain 128,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "b7d686e9-6914-4f05-b0c9-2780ecd27947",
+            "name": "Resident terrain 192,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "6d907fdc-980e-4521-bd87-d5f9382fb583",
+            "name": "Resident terrain 256,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "b2edef7d-7502-4f92-9d21-e65d9bb178d4",
+            "name": "Resident terrain 320,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "d9397779-44f6-4886-b0b0-bf1e333cb1b2",
+            "name": "Resident terrain 384,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "33410c1a-6e8f-4f39-86f7-e3f4a790b3f6",
+            "name": "Resident terrain 448,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "2dab1f55-e1e2-49a1-a700-5cf76e2924c7",
+            "name": "Resident terrain 512,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "3832b2ed-b026-45d1-92de-2a0047951bd6",
+            "name": "Resident terrain 576,384",
+            "reason": "custom-shader"
+          },
+          {
+            "id": "c3181c44-79b8-4a52-9bd3-e988d7cfebfa",
+            "name": "Resident terrain 128,448",
+            "reason": "custom-shader"
+          }
+        ]
+      }
+    }
+  ],
+  "injected": 1,
+  "elapsedMs": 25082,
+  "url": "http://127.0.0.1:5200/town-blockout.html?profile"
+}
