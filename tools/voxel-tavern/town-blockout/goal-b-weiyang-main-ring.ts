@@ -222,6 +222,21 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     addBox(frame, boxGeometry, hull, 'port-header', 0, 3.02, 0, 4.48, .28, .34);
     addBox(frame, boxGeometry, lamp, 'port-identification-light', 0, 2.76, 0, 1.08, .055, .06);
     addBox(frame, boxGeometry, pipe, 'port-kick-plate', 0, .09, 0, 3.98, .18, .20);
+    // A compact, nonverbal port glyph distinguishes otherwise identical
+    // cabin thresholds. It is fixed decoration only: no route selection,
+    // access state, text, or gameplay authority is encoded here.
+    const portIndex = (Object.keys(portAngles) as WeiyangPortId[]).indexOf(id);
+    const glyph = new Group();
+    glyph.name = `port-${id}-visual-wayfinding-glyph`;
+    glyph.userData = { visualOnly: true, text: false, authority: false, code: portIndex + 1 };
+    glyph.position.set(1.48, 2.73, .19);
+    frame.add(glyph);
+    addBox(glyph, boxGeometry, hullPatch, 'glyph-recessed-backplate', 0, 0, 0, .42, .34, .045);
+    const bars = portIndex + 1;
+    for (let bar = 0; bar < bars; bar++) {
+      const x = (bar - (bars - 1) / 2) * .065;
+      addBox(glyph, boxGeometry, brass, `glyph-bar-${bar}`, x, 0, .027, .032, .20, .025);
+    }
     parent.add(frame);
     portalFrames.set(`${y}:${id}`, frame);
     return frame;

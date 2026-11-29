@@ -43,6 +43,16 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
     const expectedDecks = { docking: 'middle', bridge: 'upper', broadcast: 'middle', captain: 'upper', reactor: 'lower' } as const;
     assert.ok(hub.ports.every(port => port.deck === expectedDecks[port.id] && port.clearWidth >= 1.8 && port.clearHeight >= 2.4));
     assert.ok(hub.ports.every(port => port.clearWidth === 2.28 && port.clearHeight === 2.53), 'door anchors report their real clear aperture');
+    for (const [index, port] of hub.ports.entries()) {
+      const glyph = hub.group.getObjectByName(`port-${port.id}-visual-wayfinding-glyph`) as Group & {
+        userData: Record<string, unknown>;
+      } | undefined;
+      assert.ok(glyph, `${port.id} portal has a nonverbal wayfinding glyph`);
+      assert.deepEqual(glyph.userData, { visualOnly: true, text: false, authority: false, code: index + 1 });
+      assert.equal(glyph.children.filter(child => child.name.startsWith('glyph-bar-')).length, index + 1,
+        `${port.id} glyph is distinguishable without introducing text`);
+      assert.ok(glyph.getObjectByName('glyph-recessed-backplate'));
+    }
     assert.deepEqual(hub.ports.find(port => port.id === 'captain') && {
       east: hub.ports.find(port => port.id === 'captain')!.east,
       north: hub.ports.find(port => port.id === 'captain')!.north,
