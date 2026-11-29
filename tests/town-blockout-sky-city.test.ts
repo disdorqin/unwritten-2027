@@ -78,6 +78,7 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
   const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
   const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
+  const guardianFlower = full.group.getObjectByName('sky-city-guardian-flower-hand')!;
   const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
   const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
   const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
@@ -90,6 +91,9 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   assert.equal(windows.visible, false);
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
+  assert.ok(guardianFlower);
+  const flowerHome = guardianFlower.position.clone();
+  const flowerHomeRotation = guardianFlower.rotation.clone();
 
   const geometrySignature = () => {
     const result: string[] = [];
@@ -123,12 +127,16 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
       assert.notDeepEqual(petalTransform(), petalBefore, 'the dream canopy has actual falling petal instances');
+      assert.notDeepEqual(guardianFlower.position.toArray(), flowerHome.toArray(),
+        'the stone guardian offers the flower during the dream');
       assert.ok(Math.abs(dish.rotation.y - elapsed * .12) < 1e-12, 'dream instruments rotate slowly');
       assert.ok(Math.abs(indicatorMaterial.emissiveIntensity - (.45 + .2 * Math.sin(elapsed * 2))) < 1e-12,
         'dream instrument lamps pulse');
       assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
       assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
       full.dreamPresentation(false);
+      assert.deepEqual(guardianFlower.position.toArray(), flowerHome.toArray(), 'the empty-city statue returns to its still pose');
+      assert.deepEqual(guardianFlower.rotation.toArray(), flowerHomeRotation.toArray());
       assert.equal(dish.rotation.y, 0);
       assert.equal(indicatorMaterial.emissiveIntensity, 0);
       assert.equal(windows.visible, false);

@@ -321,7 +321,7 @@ function buildGuardian(owner: Group) {
   }
   guardian.add(flower); owner.add(guardian);
   guardian.userData.patrolRoute=[[10,0,8],[13,0,8],[15,0,1],[10,0,-4]];
-  return guardian;
+  return { guardian, flower };
 }
 
 /** Standalone tree, suspended crystal and guardian for the modelled sky city. */
@@ -332,7 +332,8 @@ export function buildSkyCityTree() {
   buildCourtThresholds(group);
   const inscription=skyCityInscribedPlate('T-03',1.12,.38);inscription.position.set(0,.74,railRadius+.19);group.add(inscription);
   const tree = buildTree(group);
-  const guardian = buildGuardian(group);
+  const { guardian, flower } = buildGuardian(group);
+  const flowerHome = flower.position.clone();
   for(const [i,point]of watchPoints.entries()){
     const watcher=guardian.clone(true);watcher.name=i===2?'sky-city-arrival-sentinel':'sky-city-star-terrace-guard-'+i;
     watcher.position.set(...point);watcher.rotation.y=i===2?0:Math.PI;
@@ -348,7 +349,7 @@ export function buildSkyCityTree() {
     tree.crown.scale.set(active?1:.69,active?1:.78,active?1:.69);
     tree.petals.visible=active;tree.warm.visible=active;
     crystalMaterials.forEach(m=>m.emissiveIntensity=active?.60:.14);
-    if(!active){crystal.rotation.y=0;crystal.position.y=.18;
+    if(!active){crystal.rotation.y=0;crystal.position.y=.18;flower.position.copy(flowerHome);flower.rotation.set(0,0,0);
       tree.rootGlow.traverse(object=>{if(object instanceof Mesh&&object.material instanceof MeshLambertMaterial)object.material.emissiveIntensity=.05});}
   }
   setDreamPresentation(false);
@@ -397,6 +398,14 @@ export function buildSkyCityTree() {
       crystal.rotation.y = seconds * .36;
       crystal.position.y = .18 + Math.sin(seconds * 1.07) * .15;
       tree.updatePetals(seconds);
+      // In the dream, the stone guardian offers the single existing flower
+      // forward and returns it to its hand. This is presentation-only: the
+      // statue, collision footprint and flower geometry never change.
+      const offerPhase = ((seconds * .22) % 1 + 1) % 1;
+      const offer = offerPhase < .5 ? offerPhase * 2 : (1 - offerPhase) * 2;
+      const easedOffer = offer * offer * (3 - 2 * offer);
+      flower.position.set(flowerHome.x, flowerHome.y + .22 * easedOffer, flowerHome.z + .58 * easedOffer);
+      flower.rotation.x = -.18 * easedOffer;
       crystalMaterials.forEach(m=>m.emissiveIntensity=.46+Math.sin(seconds*1.5)*.14);
       tree.rootGlow.traverse(object=>{if(object instanceof Mesh&&object.material instanceof MeshLambertMaterial)
         object.material.emissiveIntensity=.30+Math.sin(seconds*1.5)*.15});
