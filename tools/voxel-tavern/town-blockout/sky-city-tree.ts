@@ -1,6 +1,6 @@
 import {
-  BoxGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, Float32BufferAttribute, Group, IcosahedronGeometry,
-  Mesh, MeshLambertMaterial, MeshStandardMaterial, OctahedronGeometry, PointLight, Quaternion, Vector3,
+  BoxGeometry, Color, CylinderGeometry, DodecahedronGeometry, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, Group, IcosahedronGeometry,
+  InstancedMesh, Mesh, MeshLambertMaterial, MeshStandardMaterial, Object3D, OctahedronGeometry, PointLight, Quaternion, Vector3,
   type BufferGeometry,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -200,9 +200,28 @@ function buildTree(owner: Group) {
     object.material.emissive.set('#94dac3'); object.material.emissiveIntensity=.05;
   }}); owner.add(rootGlow);
   const petals = new Group(); petals.name='sky-city-falling-petals-reserved'; owner.add(petals);
+  const petalCount=18;
+  const petalBatch=new InstancedMesh(new IcosahedronGeometry(.12,0),new MeshLambertMaterial({color:'#e0a6ad'}),petalCount);
+  petalBatch.name='sky-city-dream-falling-petals';petalBatch.instanceMatrix.setUsage(DynamicDrawUsage);
+  petals.add(petalBatch);
+  const petalTransform=new Object3D();
+  function updatePetals(seconds:number){
+    for(let i=0;i<petalCount;i++){
+      const phase=((seconds*(.18+(i%5)*.012)+i/petalCount)%1+1)%1;
+      const angle=i*2.399963229728653+seconds*(.18+(i%4)*.015);
+      const radius=1.2+phase*5.4;
+      petalTransform.position.set(Math.cos(angle)*radius,17.4-phase*7.4,Math.sin(angle)*radius);
+      petalTransform.rotation.set(angle*.31,angle,seconds*.16+i*.23);
+      const size=.65+(i%4)*.12;
+      petalTransform.scale.set(size,1,size*.72);
+      petalTransform.updateMatrix();petalBatch.setMatrixAt(i,petalTransform.matrix);
+    }
+    petalBatch.instanceMatrix.needsUpdate=true;petalBatch.computeBoundingSphere();
+  }
+  updatePetals(0);
   const warm = new PointLight('#efb578',9,15,2); warm.position.set(0,8,0); owner.add(warm);
   crown.scale.set(.69,.78,.69); petals.visible=false; warm.visible=false;
-  return {crown,rootGlow,petals,warm};
+  return {crown,rootGlow,petals,warm,updatePetals};
 }
 
 function buildCrystal(owner: Group) {
@@ -377,6 +396,7 @@ export function buildSkyCityTree() {
       if(!dream)return;
       crystal.rotation.y = seconds * .36;
       crystal.position.y = .18 + Math.sin(seconds * 1.07) * .15;
+      tree.updatePetals(seconds);
       crystalMaterials.forEach(m=>m.emissiveIntensity=.46+Math.sin(seconds*1.5)*.14);
       tree.rootGlow.traverse(object=>{if(object instanceof Mesh&&object.material instanceof MeshLambertMaterial)
         object.material.emissiveIntensity=.30+Math.sin(seconds*1.5)*.15});

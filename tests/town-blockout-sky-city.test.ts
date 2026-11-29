@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
+import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
   type Mesh, type MeshLambertMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
 import { mountSkyCityHost } from '../tools/voxel-tavern/town-blockout/sky-city-host';
@@ -77,7 +77,10 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const windows = full.group.getObjectByName('sky-city-dormitory-dream-windows')!;
   const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
   const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
+  const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
   assert.ok(windows && lanterns && petals);
+  assert.equal(petalBatch?.isInstancedMesh, true);
+  assert.equal(petalBatch.count, 18);
   assert.equal(windows.visible, false);
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
@@ -101,6 +104,10 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   };
   const geometryBefore = geometrySignature();
   const collisionBefore = collisionSignature();
+  const petalTransform = () => {
+    const matrix=new Matrix4();petalBatch.getMatrixAt(0,matrix);return matrix.toArray();
+  };
+  const petalBefore = petalTransform();
   try {
     for (let cycle = 0; cycle < 4; cycle++) {
       full.dreamPresentation(true);
@@ -108,6 +115,7 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.equal(windows.visible, true);
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
+      assert.notDeepEqual(petalTransform(), petalBefore, 'the dream canopy has actual falling petal instances');
       assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
       assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
       full.dreamPresentation(false);
