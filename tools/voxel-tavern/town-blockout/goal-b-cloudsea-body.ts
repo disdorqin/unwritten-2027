@@ -200,8 +200,35 @@ export function createGoalBCloudSeaBody(options: GoalBCloudSeaBodyOptions = {}) 
   });
   const cascadePuffs = createCloudFall(east, north, seed);
   const cascade = meshForPuffs('southern-cloud-fall', cascadePuffs, geometry, .46, group);
+  // Keep immutable cascade transforms so the scene can animate the cloud fall
+  // without rebuilding its shared mesh/materials or affecting collision.
+  const cascadeBase = cascadePuffs.map((puff, index) => Object.freeze({
+      east: puff.east, height: puff.height, north: puff.north,
+      radius: puff.radius, verticalRadius: puff.verticalRadius,
+      phase: (index * 2.399963 + seed * .0001) % (Math.PI * 2),
+      drift: .55 + (index % 5) * .17,
+    }));
   const meshes = Object.freeze([...strata.map(layer => layer.mesh), cascade]);
   let disposed = false;
+
+  function update(timeSeconds: number) {
+    if (disposed || !Number.isFinite(timeSeconds)) return;
+    const transform = new Object3D();
+    cascadeBase.forEach((puff, index) => {
+      const phase = timeSeconds * .19 + puff.phase;
+      transform.position.set(
+        puff.east + Math.sin(phase) * puff.drift,
+        puff.height - ((timeSeconds * .72 + puff.phase) % 7.5) * .08,
+        -puff.north + Math.cos(phase * .67) * puff.drift * .38,
+      );
+      transform.rotation.set(0, phase * .08, Math.sin(phase * .5) * .012);
+      transform.scale.set(puff.radius, puff.verticalRadius, puff.radius);
+      transform.updateMatrix();
+      cascade.setMatrixAt(index, transform.matrix);
+    });
+    cascade.instanceMatrix.needsUpdate = true;
+    cascade.computeBoundingSphere();
+  }
 
   function dispose() {
     if (disposed) return;
@@ -220,6 +247,7 @@ export function createGoalBCloudSeaBody(options: GoalBCloudSeaBodyOptions = {}) 
     supportAt: (_east: number, _north: number) => undefined,
     isWalkable: (_east: number, _north: number) => false,
     blocked: (_from: unknown, _to: unknown) => false,
+    update,
     dispose,
   });
 }

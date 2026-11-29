@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Matrix4, Scene } from 'three';
+import { Scene } from 'three';
 import { createGoalBCloudSeaBody, goalBCloudSeaBodySpec } from '../tools/voxel-tavern/town-blockout/goal-b-cloudsea-body.js';
 
 function instancePositions(mesh: ReturnType<typeof createGoalBCloudSeaBody>['cascade']) {
-  const matrix = new Matrix4();
   const positions: number[][] = [];
   for (let index = 0; index < mesh.count; index++) {
-    mesh.getMatrixAt(index, matrix);
-    positions.push([matrix.elements[12]!, matrix.elements[13]!, matrix.elements[14]!]);
+    const offset = index * 16;
+    positions.push([
+      mesh.instanceMatrix.array[offset + 12]!,
+      mesh.instanceMatrix.array[offset + 13]!,
+      mesh.instanceMatrix.array[offset + 14]!,
+    ]);
   }
   return positions;
 }
@@ -82,6 +85,32 @@ test('cloud instances never supply support/collision, stay outside the gameplay 
   assert.equal(body.group.parent, null);
   assert.equal(body.group.children.length, 0);
   for (const count of resourceDisposeCounts.values()) assert.equal(count, 1);
+});
+
+test('southern cloud fall rolls deterministically without rebuilding static strata or touching support', () => {
+  const body = createGoalBCloudSeaBody({ center: { east: 18, north: -42 }, seed: 913 });
+  const replica = createGoalBCloudSeaBody({ center: { east: 18, north: -42 }, seed: 913 });
+  try {
+    const baseCascade = Array.from(body.cascade.instanceMatrix.array);
+    const baseStrata = body.strata.map(layer => Array.from(layer.mesh.instanceMatrix.array));
+    body.update(0);
+    replica.update(0);
+    assert.deepEqual(Array.from(body.cascade.instanceMatrix.array), Array.from(replica.cascade.instanceMatrix.array),
+      'same seed and time produce identical animated cascade transforms');
+    body.update(8.25);
+    assert.notDeepEqual(Array.from(body.cascade.instanceMatrix.array), baseCascade,
+      'cloud puffs drift and roll over time');
+    assert.deepEqual(body.strata.map(layer => Array.from(layer.mesh.instanceMatrix.array)), baseStrata,
+      'the three cloud strata remain static while only the cascade animates');
+    assert.equal(body.supportAt(18, -42), undefined);
+    assert.equal(body.isWalkable(18, -42), false);
+    assert.equal(body.blocked({ east: 18, north: -42 }, { east: 25, north: -30 }), false);
+    body.update(Number.NaN);
+    assert.notDeepEqual(Array.from(body.cascade.instanceMatrix.array), baseCascade,
+      'invalid time input is ignored without resetting the current animation');
+  } finally {
+    body.dispose(); replica.dispose();
+  }
 });
 
 test('invalid cloud body bounds and seeds fail closed', () => {
