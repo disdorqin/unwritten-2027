@@ -242,6 +242,11 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 
 ## 2026-11-29 外星落区 POI 后第一人称回程复核
 - 扩展 `tests/browser/goal-a-alien-field-interaction.spec.ts`：红砾采石场、静默中继站从任务点回退维修支线，再依已登记道路逐段走至本域回门锚；静默观测中心在原站内任务和观星坪阶梯往返后沿剩余登记路返回。延续真实 pointer-lock 鼠标转向与 W 行走，不传送玩家。红砾降落站原有南门退出回门段不变。以宽虚拟光标视口避免长流程鼠标角度在窄宽度被裁；按步距预测W按压时间以完成真实长距离候选路线。
-- 已通过红砾采石场 `npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-red-quarry"` 1/1，约6.6分钟：维修任务成功，逆走入口支路并沿回程路抵达E80/N64；未发生页面错误。其余中继与观测中心完整回门尚待串行实走验证；该测试只验证候选本地几何/键鼠，不代表生产viewer、回门交互、跨域transfer或多人权威。原四个候选回门目前仍是视觉标记，需要总控接线与权限裁定。
-- 本包SHA待推送回填；GA21–26采样/资产单测与 `npx tsc --noEmit`、`git diff --check`后续复验。继续剩余两个落区回程，再走原生−90到深层链路；此项只是R6局部候选闭环，不能当作R7/GA25/26完成。
+- 已通过串行真实键鼠浏览器回归：红砾采石场1/1（6.6m）、静默中继站1/1、静默观测中心1/1（后两者串行合计13.8m）；三处均完成原有E任务、实际行走返回到E80/N64，测试无失败。降落站的既有南门回程段保留。该测试只验证候选本地几何/键鼠，不代表生产viewer、回门交互、跨域transfer或多人权威；原四个候选回门目前仍是视觉标记，需要总控接线与权限裁定。
+- 本包 `639a4d63` 已推送lane-c。此项只是R6局部候选闭环，不能当作R7/GA25/26完成。
+
+## 2026-11-29 CA03 静默中继站维护地坪样件
+- 在现有24×24m中继站的校准层增加入口导向嵌条、中心天线对准环与三组注册记号；完全复用原站结构/门洞/锚点、支撑与阻挡。新增仅为贴地静态视觉，不加碰撞、光源、交互、任务或材料权威。整组归A/`alien-signal-relay`/`relay-station/service-floor`，21件共享BoxGeometry及两种原生像素色系材质，资源由现有站点asset.dispose统一拥有和释放；不加外部包，不改共享性能引擎。
+- 实挂点：`geometry/goal-a-region.ts` 的现有 `createSilentRelayStation()` 资产组；模块 `geometry/silent-relay-service-dressing.ts`。测试确认标记仍在底座尺寸范围内、视觉件贴合既有平台高度、station.collision逐项不变、组件本身不新增碰撞/互动且随原站资源生命周期释放；完整512m host scene dispose仍清空。验证：`node --import tsx --test tests/town-alien-silent-relay-service-dressing.test.ts tests/town-alien-region-scene.test.ts` 4/4，`npx tsc --noEmit`、`git diff --check`通过；此前中继真实键鼠E任务及回门候选路线7.0m浏览器回归也实际通过。
+- 此为CA03一个视觉小样，不等于OS16/OS17导入、整站CA03完成或R4/R5图对审；未实测目标真机画面/FPS，仍需同位姿参考图精修。独立包SHA待提交回填。
 

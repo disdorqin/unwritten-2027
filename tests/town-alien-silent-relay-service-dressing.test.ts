@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Box3, Mesh, MeshStandardMaterial } from 'three';
+import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
+import { createGoalARegionScene } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import { addSilentRelayServiceDressing } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/silent-relay-service-dressing';
+import { createSilentRelayStation } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/silent-signal-pois';
+
+test('CA03 relay service-floor visual is grounded, owned, flush and keeps host collision untouched', () => {
+  const station = createSilentRelayStation();
+  const before = station.collision.map((box) => JSON.stringify(box));
+  const dressing = addSilentRelayServiceDressing(station.group);
+  assert.equal(dressing.parent, station.group);
+  assert.equal(dressing.userData.owner, 'goal-a');
+  assert.equal(dressing.userData.domainId, 'alien-signal-relay');
+  assert.equal(dressing.userData.spaceId, 'relay-station/service-floor');
+  assert.equal(dressing.userData.assetId, 'ga-ca03-silent-relay-service-dressing');
+  assert.equal(dressing.userData.kind, 'static-visual');
+  assert.equal(dressing.userData.collision, false);
+  assert.equal(dressing.userData.interaction, false);
+  const meshes: Mesh[] = [];
+  dressing.traverse((object) => { if (object instanceof Mesh) meshes.push(object); });
+  assert.equal(meshes.length, 21);
+  assert.ok(meshes.every((mesh) => mesh.userData.collision === false && mesh.userData.interaction === false));
+  const bounds = new Box3().setFromObject(dressing);
+  assert.ok(bounds.min.x >= -2.6 && bounds.max.x <= 2.6);
+  assert.ok(bounds.min.z >= -4.2 && bounds.max.z <= 2.6);
+  assert.ok(bounds.min.y >= 0.35 && bounds.max.y < 0.39, 'inlays sit flush on the existing station deck');
+  assert.deepEqual(station.collision.map((box) => JSON.stringify(box)), before,
+    'render dressing does not append, move or replace station support/blocker records');
+
+  const geometryDisposed = new Set<Mesh['geometry']>();
+  const materialsDisposed = new Set<MeshStandardMaterial>();
+  for (const mesh of meshes) {
+    let geometryDisposedEvent = false;
+    mesh.geometry.addEventListener('dispose', () => { geometryDisposedEvent = true; });
+    geometryDisposed.add(mesh.geometry);
+    const material = mesh.material as MeshStandardMaterial;
+    materialsDisposed.add(material);
+    assert.equal(material.isMeshStandardMaterial, true);
+  }
+  let disposedGeometries = 0;
+  let disposedMaterials = 0;
+  for (const geometry of geometryDisposed) geometry.addEventListener('dispose', () => disposedGeometries++);
+  for (const material of materialsDisposed) material.addEventListener('dispose', () => disposedMaterials++);
+  station.dispose();
+  assert.equal(disposedGeometries, geometryDisposed.size, 'station owner releases shared inlay geometry once');
+  assert.equal(disposedMaterials, materialsDisposed.size, 'station owner releases owned materials once');
+});
+
+test('CA03 service inlay is mounted only in the existing relay POI and scene disposal stays complete', () => {
+  const domain = GOAL_A_DOMAINS.find(({ id }) => id === 'alien-signal-relay')!;
+  const scene = createGoalARegionScene(domain, 8);
+  const relay = scene.root.getObjectByName('goal-a:silent-signal:relay-station');
+  assert.ok(relay);
+  const dressing = relay!.getObjectByName('goal-a:silent-signal:relay-service-dressing');
+  assert.ok(dressing);
+  assert.equal(dressing!.userData.kind, 'static-visual');
+  scene.dispose();
+  assert.equal(scene.root.children.length, 0);
+  assert.equal(scene.isDisposed(), true);
+});

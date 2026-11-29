@@ -16,6 +16,7 @@ import {
   createSilentImpactCrater, createSilentObservationCenter, createSilentRelayStation,
   createSilentStargazingPlatform, type SilentPoiAsset,
 } from './silent-signal-pois';
+import { addSilentRelayServiceDressing } from './silent-relay-service-dressing';
 
 export interface DomainCollider {
   readonly center: readonly [number, number, number];
@@ -200,9 +201,11 @@ function makePoiAssets(domain: GoalADomainManifest, sampler: GoalARegionScene['s
   if (domain.id === 'alien-signal-relay') {
     const crater = domain.pois.find(({ id }) => id === 'impact-crater-ring')!;
     const station = domain.pois.find(({ id }) => id === 'signal-relay-station')!;
+    const relay = createSilentRelayStation();
+    addSilentRelayServiceDressing(relay.group);
     return [
       { point: crater, asset: createSilentImpactCrater(crater.radius ?? 75, 16, 5) },
-      { point: station, asset: createSilentRelayStation() },
+      { point: station, asset: relay },
     ];
   }
   const array = domain.pois.find(({ id }) => id === 'observation-center-array')!;
