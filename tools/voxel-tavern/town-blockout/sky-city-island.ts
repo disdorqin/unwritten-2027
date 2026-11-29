@@ -4,6 +4,7 @@ import {
 } from 'three';
 import { insideSkyCityDistrictFootprint } from './sky-city-district';
 import { insideSkyObservatoryHall } from './sky-city-observatory-hall';
+import { skyCityRingLap } from './goal-b-sky-ring-route';
 
 type Point = readonly [x: number, y: number, z: number];
 type PlanPoint = readonly [x: number, z: number];
@@ -109,11 +110,10 @@ function paths() {
   }
   // Inlaid borders are flush with the walking datum. The south runway stays unobstructed.
   strip([[-14, 57], [-14, 45], [-14, 32], [-14, 19], [-13, 12], [-12, 3]], 5.3, 80);
-  const plaza = Array.from({ length: 33 }, (_, index) => {
-    const angle = index * turn / 32;
-    return [Math.cos(angle) * 10.8, Math.sin(angle) * 10.8] as const;
-  });
-  strip(plaza, 2.8, 161);
+  // The original radius-10.8 loop crossed the observatory's solid northeast
+  // wing. Keep its surveyed circle and replace only that obstructed arc with
+  // the north-side bypass, shared with the walking-route acceptance test.
+  strip(skyCityRingLap(), 2.8, 161);
   strip([[10.8, 0], [16, -1], [21, -5], [26, -11], [32, -16]], 3.4, 272);
   strip([[-11, -1], [-16, -5], [-23, -10], [-31, -18]], 3.6, 307);
   strip([[0, -10.8], [0, -17], [1, -25], [1, -33]], 3.7, 420);
