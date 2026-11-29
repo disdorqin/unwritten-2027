@@ -4,6 +4,7 @@
   "units": "metres",
   "upAxis": "Y",
   "pivot": "trunk base at origin",
+  "licenseFile": "public/licenses/goal-world/ez-tree-MIT.txt",
   "lods": [
     {
       "seed": 4101,
@@ -197,6 +198,5 @@
       "commit": "dcf309bd86bd521083d9c70f01f2de45fdc7c457",
       "license": "MIT"
     }
-  ],
-  "licenseFile": "public/licenses/goal-world/ez-tree-MIT.txt"
+  ]
 }

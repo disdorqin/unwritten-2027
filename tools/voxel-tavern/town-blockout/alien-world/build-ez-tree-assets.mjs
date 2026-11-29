@@ -78,5 +78,5 @@ for (const spec of specs) {
   }
   tree.traverse(obj=>{if(obj.geometry)obj.geometry.dispose(); if(obj.material) for(const m of Array.isArray(obj.material)?obj.material:[obj.material]) m.dispose();});
 }
-await writeFile(path.join(source,'asset-manifest.json'),JSON.stringify({sourceArchiveSha256:'6E7D5CAF103A00CFCADDF801CE0448F3879E00C2582FBD017E6E3238F0ECD109',generatedAt:'2026-11-29',units:'metres',upAxis:'Y',pivot:'trunk base at origin',lods:manifest},null,2)+'\n');
+await writeFile(path.join(source,'asset-manifest.json'),JSON.stringify({sourceArchiveSha256:'6E7D5CAF103A00CFCADDF801CE0448F3879E00C2582FBD017E6E3238F0ECD109',generatedAt:'2026-11-29',units:'metres',upAxis:'Y',pivot:'trunk base at origin',licenseFile:'public/licenses/goal-world/ez-tree-MIT.txt',lods:manifest},null,2)+'\n');
 console.log(`generated ${manifest.length} EZ-Tree GLBs`);
