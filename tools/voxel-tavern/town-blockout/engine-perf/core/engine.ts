@@ -57,6 +57,12 @@ export type PerfEngineOptions<T, G> = Readonly<{
   retryDelayMs?: number;
   /** Upper bound for a tier's make-draw-ready step; expiry shows the tier anyway. */
   warmTimeoutMs?: number;
+  /**
+   * Keep the previous tier's GPU resource after a swap. Dual buffering costs
+   * memory but avoids a re-upload when the player crosses the hysteresis band
+   * again; hosts turn it on only where memory headroom is known.
+   */
+  keepTiers?: boolean;
   onError?: (error: PerfEngineError) => void;
   now?: () => number;
 }>;
@@ -478,7 +484,7 @@ export class PerfEngine<T, G> {
             this.fail(this.errorOf('hide', state, oldKey, error));
           }
           this.counters.hideCount += 1;
-          this.dropEntry(entry);
+          if (!this.options.keepTiers) this.dropEntry(entry);
         }
         state.shown = undefined;
       }
@@ -501,6 +507,7 @@ export class PerfEngine<T, G> {
 
   /** Keep only the visible tier resident; hysteresis (32 m) damps oscillation. */
   private evictOtherTiers(state: ChunkState, keep: RenderTier): void {
+    if (this.options.keepTiers) return;
     for (const ks of [...state.keys]) {
       const entry = this.gpu.get(ks);
       if (!entry || entry.key.revision !== state.descriptor.revision || entry.key.tier === keep) continue;

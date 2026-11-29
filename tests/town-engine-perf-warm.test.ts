@@ -62,7 +62,7 @@ type Harness = {
   frame: () => {east: number; north: number; frameMs: number; nowMs: number; camera: unknown};
 };
 
-function harness(options: {blockWarm?: boolean; warmError?: Error} = {}): Harness {
+function harness(options: {blockWarm?: boolean; warmError?: Error; keepTiers?: boolean} = {}): Harness {
   let clock = 0;
   const port = new WarmPort();
   port.blockWarm = options.blockWarm === true;
@@ -73,6 +73,7 @@ function harness(options: {blockWarm?: boolean; warmError?: Error} = {}): Harnes
     port,
     cacheBytes: 4 * 1024 * 1024,
     warmTimeoutMs: 3000,
+    keepTiers: options.keepTiers === true,
     now: () => clock,
     onError: (error) => errors.push(error),
   });
@@ -156,6 +157,27 @@ test('warm: a stuck warm step times out fail-open instead of hiding the tier for
   assert.equal(late.warmTimeouts, 1);
   assert.equal(h.engine.visibleTier(OWNER, 'a'), 'near');
   assert.equal(h.engine.stats().warming, 0);
+});
+
+test('warm: keepTiers retains the previous tier resource across a swap', async () => {
+  const h = harness({keepTiers: true});
+  h.engine.register(chunk('a'));
+  h.engine.prepareFrame(h.frame());
+  await flush();
+  h.engine.commitReady({ms: 16, bytes: 1024 * 1024});
+  await flush();
+  h.engine.commitReady({ms: 16, bytes: 1024 * 1024});
+  assert.equal(h.engine.visibleTier(OWNER, 'a'), 'near');
+  assert.equal(h.engine.stats().gpuBytes, 1024);
+
+  h.engine.prepareFrame({east: 205, north: 0, frameMs: 16.7, nowMs: 16, camera: {id: 'camera'}});
+  await flush();
+  h.engine.commitReady({ms: 16, bytes: 1024 * 1024});
+  await flush();
+  h.engine.commitReady({ms: 16, bytes: 1024 * 1024});
+  assert.equal(h.engine.visibleTier(OWNER, 'a'), 'middle');
+  assert.equal(h.port.shown.size, 1, 'only the visible tier is shown');
+  assert.equal(h.engine.stats().gpuBytes, 2048, 'the hidden near tier stays resident');
 });
 
 test('warm: three render port delegates makeDrawReady and stays inert without a hook', async () => {
