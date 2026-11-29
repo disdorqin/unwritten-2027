@@ -464,6 +464,7 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     if (disposed) return;
     disposed = true;
     group.removeFromParent();
+    group.traverse(object => { if (object instanceof InstancedMesh) object.dispose(); });
     group.clear();
     for (const geometry of geometries) geometry.dispose();
     for (const material of materials) material.dispose();
