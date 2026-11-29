@@ -77,6 +77,21 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.ok(Math.abs(recordingBounds.min.y - consoleBounds.max.y) < .01,
       'recording cartridge rests on the console rather than floating above it');
     assert.ok(findByName(details.get('captain')!, 'captain-detail-empty-log-slot-base'));
+    const berthLights = findByName(details.get('captain')!, 'captain-detail-berth-task-lights') as {
+      userData: Record<string, unknown>; position: { z: number };
+      children: readonly { position: { x: number; y: number; z: number };
+        getObjectByName(name: string): unknown }[];
+    };
+    assert.deepEqual(berthLights.userData, { visualOnly: true, interactive: false, lightingAuthority: false });
+    assert.equal(berthLights.children.length, 3, 'one static reading fixture sits above each existing starboard bunk');
+    for (const [index, north] of [2.08, 4.64, 7.20].entries()) {
+      const lamp = berthLights.children[index]!;
+      assert.equal(lamp.position.x, 4.55);
+      assert.equal(lamp.position.y - .11 > 1.8, true, 'the lamp remains above player headroom');
+      assert.equal(berthLights.position.z + lamp.position.z, -north);
+      assert.ok(lamp.getObjectByName(`captain-detail-berth-task-light-${index}-lens`));
+      assert.ok(lamp.getObjectByName(`captain-detail-berth-task-light-${index}-switch`));
+    }
     const commandChair = findByName(details.get('captain')!, 'captain-detail-command-chair') as {
       getObjectByName(name: string): unknown;
     };

@@ -27,7 +27,10 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   const coatSleeves = new MeshStandardMaterial({ color: 0x53636a, roughness: .98 });
   const coatCollar = new MeshStandardMaterial({ color: 0xb4a18b, roughness: 1 });
   const coatSeam = new MeshStandardMaterial({ color: 0x655746, roughness: 1 });
-  for (const material of [brass, darkMetal, warm, glass, weld, paper, cup, coat, coatSleeves, coatCollar, coatSeam]) materials.add(material);
+  const berthLamp = new MeshStandardMaterial({
+    color: 0x6c9195, emissive: 0x3b7c82, emissiveIntensity: .48, metalness: .12, roughness: .52,
+  });
+  for (const material of [brass, darkMetal, warm, glass, weld, paper, cup, coat, coatSleeves, coatCollar, coatSeam, berthLamp]) materials.add(material);
   geometries.add(sharedBox);
   const ringGeometry = new TorusGeometry(.31, .035, 6, 20);
   geometries.add(ringGeometry);
@@ -199,6 +202,28 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
     box(captainChair, 'captain-detail-command-chair-arm-post', darkMetal, x, .60, .13, .045, .20, .045);
   }
   detailCollisionFootprints.push({ id: 'captain', minX: -1.40, maxX: -.90, minNorth: 6.40, maxNorth: 6.90 });
+
+  // Three compact reading lamps are fixed above the existing starboard bunks.
+  // Their lowest point stays above a standing player's head; no new blocker,
+  // switch interaction, or powered-light state is implied by the fixture.
+  const berthLights = new Group();
+  berthLights.name = 'captain-detail-berth-task-lights';
+  berthLights.userData = { visualOnly: true, interactive: false, lightingAuthority: false };
+  berthLights.position.z = -.80;
+  captain.add(berthLights);
+  for (const [index, north] of [2.08, 4.64, 7.20].entries()) {
+    const lamp = new Group();
+    lamp.name = `captain-detail-berth-task-light-${index}`;
+    lamp.position.set(4.55, 2.36, -(north - .80));
+    berthLights.add(lamp);
+    box(lamp, `captain-detail-berth-task-light-${index}-housing`, darkMetal, 0, 0, 0, .16, .22, .38);
+    box(lamp, `captain-detail-berth-task-light-${index}-lens`, berthLamp, -.09, -.015, 0, .045, .12, .25);
+    for (const side of [-1, 1]) {
+      box(lamp, `captain-detail-berth-task-light-${index}-trim`, brass,
+        -.095, side * .082, 0, .035, .018, .29);
+    }
+    box(lamp, `captain-detail-berth-task-light-${index}-switch`, warm, -.10, -.08, .15, .035, .035, .04);
+  }
 
   const uniform = new Group();
   uniform.name = 'captain-detail-hung-command-uniform';
