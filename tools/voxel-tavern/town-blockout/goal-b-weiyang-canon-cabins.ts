@@ -4,6 +4,7 @@ import {
 import { createGoalBWeiyangMainRing } from './goal-b-weiyang-main-ring.js';
 import { createOrbitalLivingCabin } from './orbital-living-cabin.js';
 import { createOrbitalObservationCabin } from './orbital-observation-cabin.js';
+import { attachGoalBWeiyangCabinDetails } from './goal-b-weiyang-cabin-details.js';
 
 export type GoalBWeiyangCabinId = 'docking' | 'bridge' | 'broadcast' | 'captain' | 'reactor';
 type Ring = ReturnType<typeof createGoalBWeiyangMainRing>;
@@ -69,6 +70,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
     }
     return Object.freeze({ id, label: labels[id], source: sources[id], port, room });
   });
+  const cabinDetails = attachGoalBWeiyangCabinDetails({ cabins: slots });
 
   function toCabinLocal(id: GoalBWeiyangCabinId, east: number, north: number) {
     const port = doors.get(id)!;
@@ -101,6 +103,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
     if (disposed) return;
     disposed = true;
     group.removeFromParent();
+    cabinDetails.dispose();
     for (const item of imported.values()) item.dispose();
     for (const geometry of ownedGeometry) geometry.dispose();
     for (const material of ownedMaterial) material.dispose();
@@ -108,7 +111,12 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
     if (ownsRing) ring.dispose();
   }
 
-  return { group: ring.group, cabins: slots, floorHeightAt, isWalkable, dispose };
+  return {
+    group: ring.group, cabins: slots,
+    cabinDetails: cabinDetails.details,
+    disposeCabinDetails: cabinDetails.dispose,
+    floorHeightAt, isWalkable, dispose,
+  };
 }
 
 function buildLocalCabinFixture(

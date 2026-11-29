@@ -1,0 +1,150 @@
+import {
+  BoxGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  type BufferGeometry, type Material,
+} from 'three';
+import type { GoalBWeiyangCabinId } from './goal-b-weiyang-canon-cabins.js';
+
+type CabinAnchor = Readonly<{ id: GoalBWeiyangCabinId; room: Group }>;
+type CabinHost = Readonly<{ cabins: readonly CabinAnchor[] }>;
+
+/**
+ * Adds a small, visual-only detail pass to the existing five cabin room groups.
+ * Uses the frozen room-local axes (X east, Y up, -Z north); it never changes
+ * anchors, collision, access, inventory, communications, or persistence state.
+ */
+export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
+  const geometries = new Set<BufferGeometry>();
+  const materials = new Set<Material>();
+  const sharedBox = new BoxGeometry(1, 1, 1);
+  const brass = new MeshStandardMaterial({ color: 0x9b8055, metalness: .52, roughness: .58 });
+  const darkMetal = new MeshStandardMaterial({ color: 0x29343a, metalness: .48, roughness: .72 });
+  const warm = new MeshStandardMaterial({ color: 0xb6a17c, roughness: .92 });
+  const glass = new MeshStandardMaterial({ color: 0x405d68, emissive: 0x10252c, roughness: .3, metalness: .12 });
+  const weld = new MeshStandardMaterial({ color: 0xb27c47, metalness: .34, roughness: .8 });
+  const paper = new MeshStandardMaterial({ color: 0xc4b99e, roughness: 1 });
+  const cup = new MeshStandardMaterial({ color: 0x66747a, roughness: .73, metalness: .2 });
+  for (const material of [brass, darkMetal, warm, glass, weld, paper, cup]) materials.add(material);
+  geometries.add(sharedBox);
+  const ringGeometry = new TorusGeometry(.31, .035, 6, 20);
+  geometries.add(ringGeometry);
+
+  const detailGroups = new Map<GoalBWeiyangCabinId, Group>();
+  let disposed = false;
+
+  function box(parent: Group, name: string, material: Material, x: number, y: number, north: number,
+    width: number, height: number, depth: number) {
+    const mesh = new Mesh(sharedBox, material);
+    mesh.name = name;
+    mesh.position.set(x, y, -north);
+    mesh.scale.set(width, height, depth);
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function addPorthole(parent: Group, id: GoalBWeiyangCabinId, x: number, north: number) {
+    const assembly = new Group();
+    assembly.name = `${id}-detail-porthole`;
+    assembly.position.set(x, 2.05, -north);
+    assembly.rotation.y = Math.PI / 2;
+    parent.add(assembly);
+    const rim = new Mesh(ringGeometry, brass);
+    rim.name = `${id}-detail-porthole-rim`;
+    assembly.add(rim);
+    const pane = box(assembly, `${id}-detail-porthole-glass`, glass, 0, 0, 0, .52, .52, .045);
+    pane.position.z = -.035;
+    for (const offset of [-.2, .2]) {
+      box(assembly, `${id}-detail-porthole-retainer`, darkMetal, offset, 0, 0, .035, .42, .06);
+      box(assembly, `${id}-detail-porthole-retainer`, darkMetal, 0, offset, 0, .42, .035, .06);
+    }
+  }
+
+  const cabins = new Map(host.cabins.map(cabin => [cabin.id, cabin]));
+  const required: readonly GoalBWeiyangCabinId[] = ['docking', 'bridge', 'broadcast', 'captain', 'reactor'];
+  for (const id of required) {
+    const cabin = cabins.get(id);
+    if (!cabin) throw new Error(`Missing frozen cabin anchor: ${id}`);
+    const detail = new Group();
+    detail.name = `goal-b-weiyang-cabin-detail-${id}`;
+    cabin.room.add(detail);
+    detailGroups.set(id, detail);
+  }
+
+  // Side-wall placements keep the entire central entrance/runway clear.
+  addPorthole(detailGroups.get('docking')!, 'docking', -2.47, 3.1);
+  addPorthole(detailGroups.get('bridge')!, 'bridge', -5.13, 1.45);
+  addPorthole(detailGroups.get('broadcast')!, 'broadcast', -2.47, 3.1);
+  addPorthole(detailGroups.get('captain')!, 'captain', -4.48, 3.55);
+  addPorthole(detailGroups.get('reactor')!, 'reactor', -2.47, 3.2);
+
+  // A quiet chart instrument beside (not on top of) the existing bridge chart table.
+  const bridge = detailGroups.get('bridge')!;
+  const astrolabe = new Group();
+  astrolabe.name = 'bridge-detail-chart-instrument';
+  astrolabe.position.set(-3.55, 1.02, -3.0);
+  bridge.add(astrolabe);
+  const dial = new Mesh(ringGeometry, brass);
+  dial.name = 'bridge-detail-chart-instrument-ring';
+  dial.rotation.x = -Math.PI / 2;
+  dial.scale.setScalar(.46);
+  astrolabe.add(dial);
+  box(astrolabe, 'bridge-detail-chart-instrument-center', warm, 0, .035, 0, .08, .035, .08);
+  for (let i = 0; i < 8; i++) {
+    const tick = box(astrolabe, 'bridge-detail-chart-tick', brass, 0, .025, 0, .025, .025, .12);
+    tick.position.set(0, .025, -.26);
+    tick.rotation.y = i * Math.PI / 4;
+  }
+
+  // Broadcast-room service wear: headset, coiled lead, and tactile console keys.
+  const broadcast = detailGroups.get('broadcast')!;
+  const headset = new Group();
+  headset.name = 'broadcast-detail-headset';
+  headset.position.set(.78, 1.22, -2.12);
+  broadcast.add(headset);
+  const headband = new Mesh(new TorusGeometry(.16, .025, 6, 16, Math.PI), darkMetal);
+  geometries.add((headband.geometry as BufferGeometry));
+  headband.name = 'broadcast-detail-headband';
+  headband.rotation.z = Math.PI;
+  headset.add(headband);
+  for (const side of [-1, 1]) box(headset, 'broadcast-detail-earcup', warm, side * .15, -.03, 0, .09, .16, .11);
+  for (let i = 0; i < 6; i++) {
+    box(broadcast, 'broadcast-detail-console-key', i % 2 ? brass : darkMetal,
+      -.67 + i * .27, 1.17, 1.82, .12, .045, .09);
+  }
+  box(broadcast, 'broadcast-detail-coiled-lead', darkMetal, .8, .98, 2.12, .035, .035, .32);
+
+  // Captain's desk has an intentionally empty log cradle: blank leaves, cup, no text.
+  const captain = detailGroups.get('captain')!;
+  const deskProps = new Group();
+  deskProps.name = 'captain-detail-lived-in-desk-props';
+  deskProps.position.set(-1.55, .82, -4.35);
+  captain.add(deskProps);
+  box(deskProps, 'captain-detail-empty-log-slot-base', darkMetal, 0, .025, 0, .72, .055, .48);
+  box(deskProps, 'captain-detail-empty-log-slot-left-rail', brass, -.34, .09, 0, .035, .12, .48);
+  box(deskProps, 'captain-detail-empty-log-slot-right-rail', brass, .34, .09, 0, .035, .12, .48);
+  box(deskProps, 'captain-detail-blank-log-leaf', paper, 0, .075, -.03, .53, .018, .38);
+  box(deskProps, 'captain-detail-folded-cloth', warm, -.57, .035, .18, .24, .055, .2);
+  const mug = box(deskProps, 'captain-detail-cup', cup, .55, .12, -.12, .13, .23, .13);
+  mug.rotation.z = .04;
+
+  // Small copper-colored weld doublers sit on the existing reactor shell face.
+  const reactor = detailGroups.get('reactor')!;
+  for (const [x, north, yaw] of [[-.72, 6.62, -.18], [.72, 6.62, .18], [-.72, 7.03, .12], [.72, 7.03, -.12]] as const) {
+    const patch = box(reactor, 'reactor-detail-weld-patch', weld, x, 1.72, north, .38, .25, .055);
+    patch.rotation.y = yaw;
+    for (const dx of [-.11, .11]) {
+      const bead = box(reactor, 'reactor-detail-weld-bead', brass, x + dx, 1.72, north - .035, .035, .29, .025);
+      bead.rotation.y = yaw;
+    }
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    for (const detail of detailGroups.values()) detail.removeFromParent();
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) material.dispose();
+    detailGroups.clear();
+  }
+
+  return { details: detailGroups, dispose };
+}
