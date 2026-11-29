@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import {
-  buildTerrainChunk, createTerrainSampler, supportOnChunk,
+  buildTerrainChunk,
   type TerrainChunk, type TerrainLod,
 } from '../core/index';
+import {supportAt,supportSurfacesAt,type TerrainCollider,type SurfaceQuery} from '../core/terrain-handoff';
 import {
   createGoalADomainSampler, GOAL_A_DOMAINS,
   type GoalADomainManifest, type LocalPoint,
@@ -18,13 +19,7 @@ import {
 } from './silent-signal-pois';
 import { addSilentRelayServiceDressing } from './silent-relay-service-dressing';
 
-export interface DomainCollider {
-  readonly center: readonly [number, number, number];
-  readonly halfExtents: readonly [number, number, number];
-  /** Local Y rotation for a true oriented box, where applicable. */
-  readonly yaw?: number;
-  readonly role: 'support' | 'blocker';
-}
+export type DomainCollider = TerrainCollider;
 
 export interface GoalARegionScene {
   readonly domain: GoalADomainManifest;
@@ -105,6 +100,7 @@ function addAsset(
 ): void {
   const originHeight = sampler.sample(poi.east, poi.north).height;
   const sin = Math.sin(yaw), cos = Math.cos(yaw);
+  const sx=asset.group.scale.x,sz=asset.group.scale.z;
   const craterGeometry = asset.id === 'impact-crater-ring' && 'supportGeometry' in asset
     ? asset.supportGeometry : undefined;
   const terrainOffsetAtLocal = craterGeometry ? (localEast: number, localZ: number): number => {
@@ -128,26 +124,24 @@ function addAsset(
   root.add(asset.group);
   if ('colliders' in asset) {
     for (const box of asset.colliders) {
-      const x = cos * box.center.x + sin * box.center.z;
-      const z = cos * box.center.z - sin * box.center.x;
-      const hx = Math.abs(cos) * box.halfExtents.x + Math.abs(sin) * box.halfExtents.z;
-      const hz = Math.abs(sin) * box.halfExtents.x + Math.abs(cos) * box.halfExtents.z;
+      const x = cos * box.center.x*sx + sin * box.center.z*sz;
+      const z = cos * box.center.z*sz - sin * box.center.x*sx;
+      const hx=box.halfExtents.x*sx,hz=box.halfExtents.z*sz;
       colliders.push(Object.freeze({
         center: Object.freeze([poi.east + x, originHeight + box.center.y + (terrainOffsetAtLocal?.(box.center.x, box.center.z) ?? 0), -poi.north + z]) as readonly [number, number, number],
         halfExtents: Object.freeze([hx, box.halfExtents.y, hz]) as readonly [number, number, number],
-        role: 'blocker',
+        role: 'blocker', yaw,
       }));
     }
     if ('supportSurfaces' in asset) {
       for (const surface of asset.supportSurfaces) {
-        const x = cos * surface.centerEast + sin * surface.centerNorth;
-        const z = cos * surface.centerNorth - sin * surface.centerEast;
-        const hx = Math.abs(cos) * surface.halfWidth + Math.abs(sin) * surface.halfDepth;
-        const hz = Math.abs(sin) * surface.halfWidth + Math.abs(cos) * surface.halfDepth;
+        const x = cos * surface.centerEast*sx + sin * surface.centerNorth*sz;
+        const z = cos * surface.centerNorth*sz - sin * surface.centerEast*sx;
+        const hx=surface.halfWidth*sx,hz=surface.halfDepth*sz;
         colliders.push(Object.freeze({
           center: Object.freeze([poi.east + x, originHeight + surface.height, -poi.north + z]) as readonly [number, number, number],
           halfExtents: Object.freeze([hx, 0, hz]) as readonly [number, number, number],
-          role: 'support',
+          role: 'support', yaw, id:asset.id+'/'+surface.sourceMeshName,
         }));
       }
     }
@@ -157,9 +151,7 @@ function addAsset(
       const worldX = cos * x + sin * z;
       const worldZ = cos * z - sin * x;
       const boxYaw = yaw + (box.yaw ?? 0);
-      const boxCos = Math.cos(boxYaw), boxSin = Math.sin(boxYaw);
-      const hx = Math.abs(boxCos) * sx / 2 + Math.abs(boxSin) * sz / 2;
-      const hz = Math.abs(boxSin) * sx / 2 + Math.abs(boxCos) * sz / 2;
+      const hx=sx/2,hz=sz/2;
       colliders.push(Object.freeze({
         center: Object.freeze([poi.east + worldX, originHeight + y, -poi.north + worldZ]) as readonly [number, number, number],
         halfExtents: Object.freeze([hx, sy / 2, hz]) as readonly [number, number, number],
@@ -315,26 +307,10 @@ export function createGoalARegionScene(
   });
 }
 
-export function supportAtRegion(scene: GoalARegionScene, east: number, north: number) {
-  if (scene.isDisposed()) return undefined;
-  if (east < scene.domain.bounds.minEast || east > scene.domain.bounds.maxEast ||
-    north < scene.domain.bounds.minNorth || north > scene.domain.bounds.maxNorth) return undefined;
-  const chunkX = Math.min(Math.floor(east / 64), scene.domain.bounds.maxEast / 64 - 1);
-  const chunkZ = Math.min(Math.floor(north / 64), scene.domain.bounds.maxNorth / 64 - 1);
-  const chunk = scene.supportChunks.find(({ key }) => key.x === chunkX && key.z === chunkZ);
-  if (!chunk) return undefined;
-  const terrainSupport = supportOnChunk(chunk, east, north);
-  if (!terrainSupport) return undefined;
-  let height = terrainSupport.height;
-  const worldZ = -north;
-  for (const box of scene.colliders) {
-    if (box.role !== 'support') continue;
-    const [cx, cy, cz] = box.center, [hx, , hz] = box.halfExtents;
-    const angle = -(box.yaw ?? 0), cos = Math.cos(angle), sin = Math.sin(angle);
-    const dx = east - cx, dz = worldZ - cz;
-    const localEast = cos * dx - sin * dz, localZ = sin * dx + cos * dz;
-    if (Math.abs(localEast) <= hx && Math.abs(localZ) <= hz)
-      height = Math.max(height, cy + box.halfExtents[1]);
-  }
-  return Object.freeze({ height, normalEast: 0, normalUp: 1, normalNorth: 0 });
+export function supportAtRegion(scene:GoalARegionScene,east:number,north:number,query?:SurfaceQuery){
+  if(scene.isDisposed()||![east,north].every(Number.isFinite))return undefined;
+  // Explicitly preserve the legacy survey/topmost view for map readers.
+  // Player movement must pass a foot-relative range.
+  return query?supportAt(scene.supportChunks,scene.colliders,east,north,query):
+    supportSurfacesAt(scene.supportChunks,scene.colliders,east,north)[0];
 }

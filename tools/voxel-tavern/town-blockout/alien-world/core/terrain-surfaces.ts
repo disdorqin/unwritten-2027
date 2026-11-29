@@ -16,15 +16,19 @@ export function sampleMaterial(sampler:TerrainSampler,east:number,north:number,h
  const h=height??sampler.sample(east,north).height;
  if(![east,north,h].every(Number.isFinite)||east<sampler.bounds.minEast||east>sampler.bounds.maxEast||
     north<sampler.bounds.minNorth||north>sampler.bounds.maxNorth)throw new RangeError('material sample outside terrain bounds');
+ return materialForTerrainVertex(sampler.planetId,sampler.seed,east,north,h);
+}
+export function materialForTerrainVertex(planetId:string,seed:number,east:number,north:number,h:number):TerrainMaterialSample{
+ if(![seed,east,north,h].every(Number.isFinite))throw new RangeError('nonfinite terrain material input');
  let family:string,srgb:string;
- if(sampler.planetId==='red-gravel'){
+ if(planetId==='red-gravel'){
   family=h>82?'basalt':h>65?'ironstone':'ochre';srgb=h>82?'#403b38':h>65?'#9a5f49':'#bd8060';
- }else if(sampler.planetId==='silent-signal'){
+ }else if(planetId==='silent-signal'){
   family=h>55?'silver-rim':h>42?'slate':'dark-regolith';srgb=h>55?'#68747a':h>42?'#3f4b53':'#252d35';
  }else{
   family=h>58?'garden-rock':'garden-soil';srgb=h>58?'#728d86':'#9ab29d';
  }
- return Object.freeze({family,srgb,multiplier:1+valueNoise2D((sampler.seed^0x6d2b79f5)>>>0,east/72,north/72)*.08,tileMetres:16});
+ return Object.freeze({family,srgb,multiplier:1+valueNoise2D((seed^0x6d2b79f5)>>>0,east/72,north/72)*.08,tileMetres:16});
 }
 type Point=Readonly<{east:number;north:number;height:number}>;
 export type SurfaceSupport=TerrainSupport&Readonly<{source:'terrain'|'platform';surfaceId?:string}>;

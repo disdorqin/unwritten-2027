@@ -20,7 +20,7 @@ export {
   supportOnChunk,
   valueNoise2D,
 } from './index';
-export {sampleMaterial,supportAt,supportSurfacesAt,blocked,validateTerrainCollider} from './terrain-surfaces';
+export {sampleMaterial,materialForTerrainVertex,supportAt,supportSurfacesAt,blocked,validateTerrainCollider} from './terrain-surfaces';
 export type {TerrainCollider,TerrainMaterialSample,SurfaceSupport,SurfaceQuery} from './terrain-surfaces';
 
 export type {

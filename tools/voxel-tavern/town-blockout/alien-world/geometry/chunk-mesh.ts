@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { valueNoise2D, type TerrainChunk, type TerrainSampler } from '../core/index';
+import { type TerrainChunk, type TerrainSampler } from '../core/index';
+import {materialForTerrainVertex} from '../core/terrain-surfaces';
 
 export interface TerrainCollisionMesh {
   readonly ownerId: string;
@@ -40,23 +41,8 @@ function sharedTerrainNormals(chunk: TerrainChunk, sampler: TerrainSampler, posi
 }
 
 function terrainColor(planetId: string, height: number, east: number, north: number, seed: number): THREE.Color {
-  // The palette is deliberately low-saturation and shared by chunk, not per-vertex materials.
-  let color: THREE.Color;
-  if (planetId === 'red-gravel') {
-    if (height > 82) color = new THREE.Color('#403b38');
-    else if (height > 65) color = new THREE.Color('#9a5f49');
-    else color = new THREE.Color('#bd8060');
-  } else if (planetId === 'silent-signal') {
-    if (height > 55) color = new THREE.Color('#68747a');
-    else if (height > 42) color = new THREE.Color('#3f4b53');
-    else color = new THREE.Color('#252d35');
-  } else {
-    color = height > 58 ? new THREE.Color('#728d86') : new THREE.Color('#9ab29d');
-  }
-  // Break the visible 16m texture repetition with a subtle, world-anchored macro tint.
-  // The 72m field is deterministic and shared across 64m chunk edges; height/support stay untouched.
-  const macroTint = valueNoise2D((seed ^ 0x6d2b79f5) >>> 0, east / 72, north / 72);
-  return color.multiplyScalar(1 + macroTint * 0.08);
+  const m=materialForTerrainVertex(planetId,seed,east,north,height);
+  return new THREE.Color(m.srgb).multiplyScalar(m.multiplier);
 }
 
 /** Convert the canonical fixed triangulation to a Three.js render mesh and expose those exact

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GOAL_A_DOMAINS } from './core/goal-a-domains';
-import { isBodyBlocked } from './geometry/collision';
+import { blocked } from './core/terrain-handoff';
 import { createGoalARegionScene, supportAtRegion, type GoalARegionScene } from './geometry/goal-a-region';
 import {
   createGoalAInteractionState, goalAInteractionFor, performGoalAInteraction,
@@ -308,19 +308,22 @@ function walk(delta: number): void {
   const sx = Math.cos(yaw), sz = -Math.sin(yaw);
   const dx = (fx * forward + sx * side) / length * speed;
   const dz = (fz * forward + sz * side) / length * speed;
-  const oldFoot = camera.position.y - 1.65;
-  const candidates = [
-    [camera.position.x + dx, camera.position.z + dz],
-    [camera.position.x + dx, camera.position.z],
-    [camera.position.x, camera.position.z + dz],
-  ];
-  for (const [x, z] of candidates) {
-    const support = supportAtRegion(active, x, -z);
-    if (!support || Math.abs(support.height - oldFoot) > 0.82 || isBodyBlocked(active.colliders, x, oldFoot, z)) continue;
-    camera.position.set(x, support.height + 1.65, z);
-    syncEye();
-    break;
+  const count=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.08));
+  for(let step=0;step<count;step++){
+    const oldFoot=camera.position.y-1.65;
+    const candidates=[
+      [camera.position.x+dx/count,camera.position.z+dz/count],
+      [camera.position.x+dx/count,camera.position.z],
+      [camera.position.x,camera.position.z+dz/count],
+    ];
+    for(const [x,z] of candidates){
+      const support=supportAtRegion(active,x,-z,{footHeight:oldFoot,maxRise:.82,maxDrop:.82});
+      if(!support||blocked(active.colliders,{east:x,north:-z,height:support.height}))continue;
+      camera.position.set(x,support.height+1.65,z);
+      break;
+    }
   }
+  syncEye();
 }
 
 domainSelect.addEventListener('change', () => loadDomain(domainSelect.value, Number(lodSelect.value) as 2 | 8 | 32));
