@@ -71,6 +71,51 @@ test('five canonical cabins mount on frozen ports with clear walk-in entries', (
   ring.dispose();
 });
 
+test('closed docking door and local heavy fixtures keep sampled side-access routes', () => {
+  const cabins = createGoalBWeiyangCanonCabins();
+  const routes = [
+    { id: 'docking' as const, depth: 8, goal: { east: 0, north: 1.15 } },
+    { id: 'broadcast' as const, depth: 9, goal: { east: 1.5, north: 2.15 } },
+    { id: 'reactor' as const, depth: 12, goal: { east: 2, north: 6.72 } },
+  ];
+  const step = .1;
+  function reachable(id: typeof routes[number]['id'], depth: number, goal: { east: number; north: number }) {
+    const port = cabins.cabins.find(cabin => cabin.id === id)!.port;
+    const queue: [number, number][] = [[0, 9]];
+    const visited = new Set(['0,9']);
+    const directions: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const isClear = (ix: number, inorth: number) => {
+      const world = worldAtLocal(port, ix * step, inorth * step);
+      return cabins.isWalkable(world.east, world.north, id, .27);
+    };
+    for (let cursor = 0; cursor < queue.length; cursor++) {
+      const [ix, inorth] = queue[cursor]!;
+      const east = ix * step;
+      const north = inorth * step;
+      if (Math.abs(east - goal.east) <= step && Math.abs(north - goal.north) <= step) return true;
+      for (const [dx, dn] of directions) {
+        const nextX = ix + dx;
+        const nextNorth = inorth + dn;
+        const key = `${nextX},${nextNorth}`;
+        if (visited.has(key) || Math.abs(nextX * step) > 2.25 || nextNorth < 5 || nextNorth * step > depth - .25) continue;
+        if (isClear(nextX, nextNorth)) {
+          visited.add(key);
+          queue.push([nextX, nextNorth]);
+        }
+      }
+    }
+    return false;
+  }
+  try {
+    for (const route of routes) {
+      assert.equal(reachable(route.id, route.depth, route.goal), true,
+        `${route.id} retains a 10 cm sampled route from its entrance to its usable fixture area`);
+    }
+  } finally {
+    cabins.dispose();
+  }
+});
+
 test('local fixture cabins keep their visual status separate from authority and dispose safely', () => {
   const cabins = createGoalBWeiyangCanonCabins();
   const ring = cabins.group;
