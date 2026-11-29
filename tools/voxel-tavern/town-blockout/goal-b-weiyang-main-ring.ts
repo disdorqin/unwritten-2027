@@ -247,7 +247,11 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     return frame;
   }
 
-  function addSurface(y: number, name: string) {
+  // The frozen eight outer attachments cover all but two cardinal mouths.
+  // These are deliberate closed bulkheads, not walkable space past the hull.
+  const sealedOuterAngles:Partial<Record<WeiyangDeckId,number>>={lower:-Math.PI/2,upper:Math.PI/2};
+  const consoleCenter={x:2.6,z:-4.9};
+  function addSurface(y: number, name: WeiyangDeckId) {
     const layer = new Group();
     layer.name = `weiyang-${name}-deck-level`;
     const floor = new Mesh(new RingGeometry(innerRadius, outerRadius, 192), deck);
@@ -275,6 +279,16 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
       addWallPanels(layer, y, radius);
     }
 
+    const sealed=sealedOuterAngles[name];
+    if(sealed!==undefined){
+      const x=outerRadius*Math.cos(sealed),z=outerRadius*Math.sin(sealed);
+      const yaw=Math.PI/2-sealed;
+      addBox(layer,boxGeometry,hullPatch,'weiyang-'+name+'-sealed-outer-bulkhead',x,y+1.60,z,4.35,3.2,.22,yaw);
+      for(const s of [-1,1]){
+        const tx=Math.sin(sealed)*s*1.68,tz=-Math.cos(sealed)*s*1.68;
+        addBox(layer,boxGeometry,brass,'weiyang-'+name+'-sealed-bulkhead-stile',x+tx,y+1.60,z+tz,.16,3.20,.28,yaw);
+      }
+    }
     // Four open spokes let ordinary walking reach the central lift lobby from the ring.
     // Overlap both adjoining floors so the capsule can cross the seams.
     const spokeStart = 6.95, spokeEnd = innerRadius + .35;
@@ -336,9 +350,9 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
       0, y + .015, -5.45, 1.4, .03, 1.05, .18);
     hatch.userData.openableByHost = true;
     addBox(layer, boxGeometry, hullPatch, `weiyang-${name}-maintenance-console`,
-      0, y + .64, -6.6, 1.35, 1.18, .48, .12);
+      consoleCenter.x, y + .64, consoleCenter.z, 1.35, 1.18, .48);
     addBox(layer, boxGeometry, lamp, `weiyang-${name}-console-status`,
-      0, y + .92, -6.36, .48, .08, .025, .12);
+      consoleCenter.x, y + .92, consoleCenter.z+.25, .48, .08, .025);
     group.add(layer);
   }
 
@@ -572,6 +586,8 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     if (disposed || ![east, north, feet, radius, bodyHeight].every(Number.isFinite) || radius < 0 || bodyHeight < 1.8) return true;
     const local = localPoint(east, north);
     const radial = Math.hypot(local.x, local.z);
+    // Keep the actual maintenance console solid without blocking a cardinal spoke.
+    if(Math.hypot(Math.max(0,Math.abs(local.x-consoleCenter.x)-.675),Math.max(0,Math.abs(local.z-consoleCenter.z)-.24))<=radius && deckIds.some(id=>feet<deckHeights[id]+1.23&&feet+bodyHeight>deckHeights[id]+.05))return true;
     const ridesCar = passengerBoarded && Math.abs(local.x - passengerOffsetEast) <= .08 &&
       Math.abs(-local.z - passengerOffsetNorth) <= .08 && Math.abs(feet - elevatorCarHeight) < .08;
     if (radial < elevatorHoleRadius + radius) {
@@ -599,7 +615,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
       radialPassages.some(angle => {
         const along = x * Math.cos(angle) + z * Math.sin(angle);
         const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));
-        return along >= 6.95 && along <= innerRadius + .35 && across <= 1.8;
+        return along >= 6.95 && along <= innerRadius + .35 && across <= 2;
       });
     const inLobby = radius <= 7.1 && radius >= elevatorHoleRadius;
     const onCar = isOnElevatorPlatform(x, z) && elevatorPhase === 'open' && elevatorDeck === deckId;

@@ -3,6 +3,8 @@ import {
   type BufferGeometry, type Material,
 } from 'three';
 
+import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+
 export type GoalBWeiyangLifeBandAnchor = Readonly<{ east: number; north: number; height: number }>;
 export type GoalBWeiyangLifeBandOptions = Readonly<{
   /** World/map point at the life-band mouth; defaults to the 80 m ring's east outer edge. */
@@ -79,6 +81,10 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
   const panel = new MeshStandardMaterial({color:0x62747f,roughness:.86,metalness:.12});
   const panelInset = new MeshStandardMaterial({color:0x485b65,roughness:.92,metalness:.08});
   const foliage = new MeshStandardMaterial({ color: palette.foliage, roughness: 1, flatShading: true });
+  // Reuse the existing neutral pixel-grain generator from the sky district;
+  // material colours remain ship-specific. One owned texture per life band.
+  const grain=createSkyCitySurfaceGrain();grain.name='weiyang-shared-pixel-grain';
+  for(const mat of [trim,warm,panel,panelInset])mat.map=grain;
   const materials = new Set<Material>([hull, trim, cool, dark, warm, foliage, panel, panelInset]);
   const boxGeometry = new BoxGeometry(1, 1, 1);
   const portholeGeometry = new TorusGeometry(.6, .08, 6, 16);
@@ -149,7 +155,8 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     if (start < corridorLength + portalOverlap) wall(group, 'life-band-corridor-side-bulkhead', x,
       (start + corridorLength + portalOverlap) / 2, wallThickness, corridorLength + portalOverlap - start);
   }
-  // The terminal door stays open for an adjoining room/return path.
+  // Until a real adjoining module is authorized, the far connector is a
+  // visible pressure bulkhead. Its return anchor remains on this side.
   for (const [x, sx] of [[-(corridorHalf + wallThickness / 2), .9], [corridorHalf + wallThickness / 2, .9]] as const) {
     box(group, 'life-band-entry-return-jamb', trim, x, roomHeight / 2, -portalOverlap, sx, roomHeight, wallThickness, true);
     box(group, 'life-band-far-return-jamb', trim, x, roomHeight / 2, corridorLength + portalOverlap, sx, roomHeight, wallThickness, true);
@@ -158,6 +165,22 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     box(group, 'life-band-portal-header', trim, 0, (roomHeight + 2.4) / 2, z,
       corridorWidth, roomHeight - 2.4, wallThickness, true);
   }
+
+  box(group,'life-band-far-locked-pressure-leaf',hull,0,1.2,corridorLength+portalOverlap-.12,3.8,2.4,.18,true);
+  box(group,'life-band-far-pressure-door-seam',dark,0,1.2,corridorLength+portalOverlap-.225,.05,2.37,.04);
+  for(const s of [-1,1]){
+    box(group,'life-band-far-pressure-door-reinforcement',trim,s*1.22,1.17,corridorLength+portalOverlap-.23,.11,2.14,.075);
+    box(group,'life-band-far-pressure-door-status',cool,s*.23,1.42,corridorLength+portalOverlap-.25,.12,.10,.05);
+  }
+  // Modular recessed deck strips communicate scale and navigation.
+  const deckInsets=new InstancedMesh(boxGeometry,panelInset,26),deckMarkers=new InstancedMesh(boxGeometry,trim,52);
+  deckInsets.name='life-band-static-floor-insets';deckMarkers.name='life-band-static-floor-markers';
+  for(let i=0;i<26;i++){
+    const z=1+i*2;
+    deckInsets.setMatrixAt(i,new Matrix4().makeScale(1.18,.018,1.94).setPosition(0,.009,z));
+    for(const [j,s] of [-1,1].entries())deckMarkers.setMatrixAt(i*2+j,new Matrix4().makeScale(.065,.018,.38).setPosition(s*1.63,.009,z));
+  }
+  for(const batch of [deckInsets,deckMarkers]){batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.userData={visualOnly:true,interactive:false,collisionAuthority:false};group.add(batch);}
 
   for (const spec of roomSpec) {
     const room = new Group();
@@ -468,6 +491,7 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     group.clear();
     for (const geometry of geometries) geometry.dispose();
     for (const material of materials) material.dispose();
+    grain.dispose();
     collisions.length = 0;
   }
 

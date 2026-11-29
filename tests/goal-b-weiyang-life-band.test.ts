@@ -24,6 +24,10 @@ test('life band connects the 80 m ring east mouth through a 4 m spine to a real 
     }
     assert.deepEqual(band.entry, { east: 296, north: 256, height: 0 });
     assert.deepEqual(band.farReturn, { east: 348, north: 256, height: 0 });
+    assert.ok(find(band,'life-band-far-locked-pressure-leaf'));
+    assert.equal(band.blockedAt(349.88,256),true,'unconnected pressure bulkhead has real collision');
+    assert.ok(find(band,'life-band-static-floor-insets'));
+    assert.ok(find(band,'life-band-static-floor-markers'));
     assert.equal(band.isWalkable(296 + 25, 256 + 1.72), true, '4 m spine admits a capsule near its side');
     assert.equal(band.isWalkable(296 + 28, 256 + 1.8), false, 'spine rejects a capsule wider than its clear width away from a room door');
   } finally {

@@ -39,6 +39,10 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
       assert.equal(hub.floorHeightAt(256, 210, deck), undefined, 'space outside the ring is unsupported');
     }
 
+    assert.ok(hub.group.getObjectByName('weiyang-lower-sealed-outer-bulkhead'));
+    assert.ok(hub.group.getObjectByName('weiyang-upper-sealed-outer-bulkhead'));
+    assert.equal(hub.blockedAt(258.6,260.9,0),true,'the maintenance console owns actual collision');
+    assert.equal(hub.blockedAt(256,260.9,0),false,'north approach no longer walks through the console');
     assert.deepEqual(hub.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
     const expectedDecks = { docking: 'middle', bridge: 'upper', broadcast: 'middle', captain: 'upper', reactor: 'lower' } as const;
     assert.ok(hub.ports.every(port => port.deck === expectedDecks[port.id] && port.clearWidth >= 1.8 && port.clearHeight >= 2.4));
