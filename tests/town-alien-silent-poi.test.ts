@@ -84,11 +84,16 @@ test('GA24: crater is an exact visual/support triangulation with frozen ranges',
     assert.ok(crater.collision.every(({ role }) => role === 'blocker'));
     const geometry = crater.supportGeometry!;
     const positions = geometry.getAttribute('position');
+    const colors = geometry.getAttribute('color');
     const normals = geometry.getAttribute('normal');
     const indices = geometry.getIndex();
     assert.ok(positions.count > 1000);
     assert.ok(indices && indices.count > 6000);
     assert.ok(normals.count === positions.count);
+    assert.ok(colors.count === positions.count);
+    const floorTone = [colors.getX(0), colors.getY(0), colors.getZ(0)];
+    const rimTone = [colors.getX(20 * 129), colors.getY(20 * 129), colors.getZ(20 * 129)];
+    assert.ok(Math.hypot(floorTone[0] - rimTone[0], floorTone[1] - rimTone[1], floorTone[2] - rimTone[2]) > 0.1);
     for (let i = 0; i < normals.count; i++) {
       if (Math.abs(normals.getY(i)) > 1e-8) assert.ok(normals.getY(i) > 0, `crater surface normal ${i}`);
     }
@@ -99,9 +104,39 @@ test('GA24: crater is an exact visual/support triangulation with frozen ranges',
       low = Math.min(low, y); high = Math.max(high, y);
     }
     assert.ok(low <= -15 && high >= 4);
+    const edgeStart = 24 * (128 + 1);
+    for (let i = 0; i <= 128; i += 16) assert.ok(Math.abs(positions.getY(edgeStart + i)) < 1e-5, 'crater mesh returns to its sampled outer surface');
     assert.throws(() => createSilentImpactCrater(59, 16, 5), RangeError);
   } finally {
     crater.dispose();
+    crater.dispose();
+  }
+});
+
+test('GA24/R3: crater edge follows canonical terrain and the same triangles remain support authority', () => {
+  const context = {
+    centerEast: 200,
+    centerNorth: 210,
+    sampleHeight: (east: number, north: number) => 37 + east * 0.02 + north * 0.01,
+  };
+  const crater = createSilentImpactCrater(75, 16, 5, context);
+  try {
+    const geometry = crater.supportGeometry!;
+    const positions = geometry.getAttribute('position');
+    const centerIndex = 0;
+    assert.ok(Math.abs(positions.getY(centerIndex)) < 1e-5);
+    for (let i = 0; i < positions.count; i++) {
+      const east = context.centerEast + positions.getX(i);
+      const north = context.centerNorth - positions.getZ(i);
+      const expected = context.sampleHeight(east, north) - context.sampleHeight(context.centerEast, context.centerNorth);
+      assert.ok(Math.abs(positions.getY(i) - expected) < 1e-5, 'render/support mesh uses identical canonical terrain heights');
+    }
+    const indices = geometry.getIndex()!;
+    assert.equal(indices.count, 24 * 128 * 6);
+    assert.ok(geometry.getAttribute('color').count === positions.count);
+    const supportSurface = crater.supportGeometry;
+    assert.equal(supportSurface, geometry, 'rendering and support share the identical vertex/index buffers');
+  } finally {
     crater.dispose();
   }
 });

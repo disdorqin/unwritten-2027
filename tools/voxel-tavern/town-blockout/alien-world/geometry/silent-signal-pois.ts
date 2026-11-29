@@ -25,6 +25,12 @@ export interface SilentPoiAsset {
   dispose(): void;
 }
 
+export interface CraterTerrainContext {
+  readonly centerEast: number;
+  readonly centerNorth: number;
+  readonly sampleHeight: (east: number, north: number) => number;
+}
+
 const MAT = {
   basalt: new MeshStandardMaterial({ color: '#252a32', roughness: 0.94, flatShading: true }),
   shadow: new MeshStandardMaterial({ color: '#141920', roughness: 0.91, flatShading: true }),
@@ -77,6 +83,7 @@ function radioDish(
   const row = segments + 1;
   for (let ring = 0; ring < radialSteps; ring++) for (let side = 0; side < segments; side++) {
     const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
+    // Reflector points along local +Z; keep the front-face winding toward the feed arms.
     indices.push(a, b, c, b, d, c);
   }
   const geometry = new BufferGeometry();
@@ -345,36 +352,67 @@ export function createSilentStargazingPlatform(): SilentPoiAsset {
 }
 
 /** Crater bowl/rim mesh for the frozen 60–90m impact-crater ring POI. */
-export function createSilentImpactCrater(radius = 75, depth = 16, rimHeight = 5): SilentPoiAsset {
+export function createSilentImpactCrater(
+  radius = 75, depth = 16, rimHeight = 5, terrain?: CraterTerrainContext,
+): SilentPoiAsset {
   if (![radius, depth, rimHeight].every(Number.isFinite) || radius < 60 || radius > 90 || depth < 8 || depth > 20 || rimHeight < 3 || rimHeight > 8)
     throw new RangeError('crater dimensions must stay inside the frozen domain range');
+  if (terrain && (![terrain.centerEast, terrain.centerNorth].every(Number.isFinite) || typeof terrain.sampleHeight !== 'function'))
+    throw new RangeError('crater terrain context must include finite center coordinates and a height sampler');
   const group = new Group();
   group.name = 'goal-a:silent-signal:impact-crater';
-  const segments = 96, rings = 12;
+  const segments = 128, rings = 24;
   const positions: number[] = [], colors: number[] = [], indices: number[] = [];
-  const baseColor = new Color('#313640'), innerColor = new Color('#171b22'), rimColor = new Color('#59616d');
+  const floorColor = new Color('#151d26'), wallColor = new Color('#303943');
+  const rimColor = new Color('#69727d'), edgeColor = new Color('#514c45');
+  const centerHeight = terrain?.sampleHeight(terrain.centerEast, terrain.centerNorth) ?? 0;
+  if (!Number.isFinite(centerHeight)) throw new RangeError('crater center terrain height must be finite');
   for (let ring = 0; ring <= rings; ring++) {
     const t = ring / rings;
     const radial = radius * t;
-    const wall = t < 0.72 ? -depth * (1 - smooth(t / 0.72)) : rimHeight * smooth((t - 0.72) / 0.28);
-    const color = t < 0.68 ? innerColor.clone().lerp(baseColor, t / 0.68) : baseColor.clone().lerp(rimColor, (t - 0.68) / 0.32);
+    const bowl = t <= 0.72 ? -depth * (1 - smooth(t / 0.72)) : 0;
+    const lip = t <= 0.72 ? 0 : t <= 0.82
+      ? rimHeight * smooth((t - 0.72) / 0.10)
+      : rimHeight * (1 - smooth((t - 0.82) / 0.18));
+    const color = t < 0.34 ? floorColor.clone().lerp(wallColor, smooth(t / 0.34))
+      : t < 0.72 ? wallColor.clone().lerp(rimColor, smooth((t - 0.34) / 0.38))
+      : t < 0.88 ? rimColor.clone().lerp(edgeColor, smooth((t - 0.72) / 0.16))
+      : edgeColor.clone().lerp(edgeColor, smooth((t - 0.88) / 0.12));
     for (let side = 0; side <= segments; side++) {
       const angle = side / segments * Math.PI * 2;
       const roughness = 1 + 0.012 * Math.sin(angle * 11) + 0.007 * Math.sin(angle * 23 + 0.6);
-      positions.push(Math.cos(angle) * radial * roughness, wall, Math.sin(angle) * radial * roughness);
-      colors.push(color.r, color.g, color.b);
+      const eastOffset = Math.cos(angle) * radial * roughness;
+      const northOffset = Math.sin(angle) * radial * roughness;
+      const terrainDelta = terrain
+        ? terrain.sampleHeight(terrain.centerEast + eastOffset, terrain.centerNorth + northOffset) - centerHeight
+        : 0;
+      if (!Number.isFinite(terrainDelta)) throw new RangeError('crater terrain sampler returned a non-finite height');
+      const angularRelief = (0.42 * Math.sin(angle * 7 + t * 5) + 0.18 * Math.sin(angle * 19 - t * 8)) * Math.sin(Math.PI * t);
+      const tone = (0.5 * Math.sin(angle * 9 + t * 3) + 0.5 * Math.sin(angle * 17 - t * 7)) * 0.045;
+      // With a terrain context the landform has already been sampled into the canonical surface:
+      // use those exact vertices (no second crater displacement). Without one, retain the standalone sculpted sample.
+      const localHeight = terrain ? terrainDelta : bowl + lip + angularRelief;
+      positions.push(eastOffset, localHeight, -northOffset);
+      colors.push(
+        Math.max(0, Math.min(1, color.r + tone)),
+        Math.max(0, Math.min(1, color.g + tone)),
+        Math.max(0, Math.min(1, color.b + tone)),
+      );
     }
   }
   const row = segments + 1;
   for (let ring = 0; ring < rings; ring++) for (let side = 0; side < segments; side++) {
     const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
-    indices.push(a, b, c, b, d, c);
+    // Local Z is -north; reverse the radial winding so computed geometric normals face +Y.
+    indices.push(a, c, b, b, c, d);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
   const surfaceMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.98, flatShading: true });
   const bowl = mesh(geometry, surfaceMaterial, [0, 0, 0]);
   group.add(bowl);
