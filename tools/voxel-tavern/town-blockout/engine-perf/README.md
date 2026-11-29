@@ -131,6 +131,13 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - 结果确定且可缓存：`impostorTierMemory(plan)` 产出下一帧的 `previous`，阈值抖动带内同一棵树不会反复切 3D/图片。
 - 7 个单测覆盖阈值、双向滞回、背向剔除、缩放、方位列、确定性分组与记忆；该层不触 three，字段渲染/上传适配是下一步。
 
+### 真实 WebGL 同机位 A/B（264 棵树，`?mode=baseline|hybrid`）
+
+- `engine-perf-demo/impostor-lod.html/.ts`：同一相机/光照/画布，264 棵树（60 棵近景 25–135m、200 棵远景 152–260m、4 棵在相机背后），`baseline` 全部用简化 3D 树替身（约 72 三角/棵），`hybrid` 近景 3D、远景交给真实 `ImpostorField`。
+- 实测（`node tools/verify-impostor-lod.mjs` → `.evidence/engine-perf/pf02c-impostor-lod.json`）：baseline **1 draw / 19,008 三角**；hybrid **2 draws / 3,294 三角（17.3%）**，near 42 / impostor 135 / culled 87（视野外与相机背后），滞回带内 11 棵保持原表示。
+- LOD 接缝：图集按中性光烘焙、不带实时光照，harness 用 `field.setTint(2.5, 2.6, 2.3)` 对齐现场半球光强度；生产宿主需把昼夜/天气亮度作为 tint 传入（接线项，不是把太阳烘死）。
+- 画质限制：13–22px 投影下 8 方位 128px 图集的树冠只有约 5px 宽，比 3D 更细、更容易闪；提高图集分辨率/角度数、或带 alpha 的过滤是后续步骤，当前**不声称与 3D 视觉等质**。
+
 ## PF04-A 体素 AO 与光照（静态烘焙）
 
 三层，均可独立运行：
