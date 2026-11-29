@@ -6,6 +6,7 @@ import { createGoalBCloudSeaStarport } from '../tools/voxel-tavern/town-blockout
 import { createGoalBStarportFlight } from '../tools/voxel-tavern/town-blockout/goal-b-cloudsea-flight.ts';
 
 const support = (east: number, north: number) => 500 + east * .015 + north * .01;
+const frozenTestCenter = { east: 320, north: 670 };
 const snow = (height: number) => ({ height, kind: 'snow' as const, slopeDegrees: 0, obstacleAhead: 0 });
 
 function makeWorld(overrides: Partial<AircraftWorld> = {}): AircraftWorld {
@@ -19,7 +20,7 @@ function makeWorld(overrides: Partial<AircraftWorld> = {}): AircraftWorld {
 }
 
 test('GB04 consumes sampled apron runway, requires assembled craft and reaches airborne flight', () => {
-  const apron = createGoalBCloudSeaStarport({ supportAt: support });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flight = createGoalBStarportFlight(apron, { world: makeWorld(), thrust: createFlightThrust(600) });
   try {
     assert.equal(flight.runway.start.height, support(flight.runway.start.east, flight.runway.start.north));
@@ -47,7 +48,7 @@ test('GB04 consumes sampled apron runway, requires assembled craft and reaches a
 
 test('GB04 runway survey rejects host sweeps and post-launch rollout recovers safely', () => {
   let blocked = false;
-  const apron = createGoalBCloudSeaStarport({ supportAt: support });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flight = createGoalBStarportFlight(apron, {
     world: makeWorld({ sweep: () => blocked ? 'wall' : undefined }),
     thrust: createFlightThrust(60),
@@ -71,7 +72,7 @@ test('GB04 runway survey rejects host sweeps and post-launch rollout recovers sa
 });
 
 test('GB04 aircraft reverses at the host airspace boundary instead of leaving the accepted world', () => {
-  const apron = createGoalBCloudSeaStarport({ supportAt: support });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flightBoundary = apron.runway.end.east;
   const flight = createGoalBStarportFlight(apron, {
     world: makeWorld({ contains: point => point.east <= flightBoundary }),
@@ -95,7 +96,7 @@ test('GB04 aircraft reverses at the host airspace boundary instead of leaving th
 });
 
 test('GB04 uses host water surfaces and reaches the standard safe recovery state', () => {
-  const apron = createGoalBCloudSeaStarport({ supportAt: support });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flight = createGoalBStarportFlight(apron, {
     world: makeWorld({
       surfaceAt: (east, north) => east > 32 ? { height: 500.05, kind: 'water', slopeDegrees: 0, obstacleAhead: 0 }

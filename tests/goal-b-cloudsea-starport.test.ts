@@ -4,6 +4,7 @@ import { Mesh } from 'three';
 import { createGoalBCloudSeaStarport, goalBStarportSpec } from '../tools/voxel-tavern/town-blockout/goal-b-cloudsea-starport.ts';
 
 const ground = (east: number, north: number) => 502 + east * .025 + north * .012;
+const frozenTestCenter = { east: 320, north: 670 };
 
 test('64×64 m starport samples only canonical terrain and exposes a supported 40×4 m runway', () => {
   const observed: Array<[number, number]> = [];
@@ -35,7 +36,7 @@ test('64×64 m starport samples only canonical terrain and exposes a supported 4
 });
 
 test('GB03 apron contains the requested stations, assembly slots, and visual-only return point', () => {
-  const apron = createGoalBCloudSeaStarport({ supportAt: ground });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: ground });
   try {
     const names = new Set<string>();
     apron.group.traverse(object => names.add(object.name));
@@ -54,19 +55,22 @@ test('GB03 apron contains the requested stations, assembly slots, and visual-onl
 });
 
 test('missing canonical support or excessive sampled grade fails closed', () => {
+  assert.throws(() => createGoalBCloudSeaStarport({ supportAt: ground } as never), /frozen Goal-B starport center/);
   assert.throws(() => createGoalBCloudSeaStarport({
+    center: frozenTestCenter,
     supportAt: (east, north) => east <= 30 ? ground(east, north) : undefined,
   }), /Canonical terrain support missing/);
   assert.throws(() => createGoalBCloudSeaStarport({
+    center: frozenTestCenter,
     supportAt: (east, north) => 500 + east * .3,
   }), /grade exceeds/);
-  assert.throws(() => createGoalBCloudSeaStarport({ supportAt: ground, maxSlopeDegrees: 0 }), /maxSlopeDegrees/);
+  assert.throws(() => createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: ground, maxSlopeDegrees: 0 }), /maxSlopeDegrees/);
   assert.equal(goalBStarportSpec.width, 64);
   assert.equal(goalBStarportSpec.depth, 64);
 });
 
 test('runway and safety markers fit within the sampled footprint and release owned resources', () => {
-  const apron = createGoalBCloudSeaStarport({ supportAt: ground });
+  const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: ground });
   try {
     for (const marker of apron.markers) {
       assert.ok(Math.abs(marker.east - apron.center.east) < 32);

@@ -5,7 +5,8 @@ import {
 
 export type GoalBStarportSupportSampler = (east: number, north: number) => number | undefined;
 export type GoalBStarportOptions = Readonly<{
-  center?: Readonly<{ east: number; north: number }>;
+  /** Exact existing cloud-sea station anchor supplied by the host; never guessed by this module. */
+  center: Readonly<{ east: number; north: number }>;
   supportAt: GoalBStarportSupportSampler;
   maxSlopeDegrees?: number;
 }>;
@@ -49,7 +50,8 @@ function slopeAt(sampler: GoalBStarportSupportSampler, east: number, north: numb
  */
 export function createGoalBCloudSeaStarport(options: GoalBStarportOptions) {
   if (!options || typeof options.supportAt !== 'function') throw new TypeError('Goal-A supportAt sampler is required.');
-  const center = options.center ?? { east: 0, north: 0 };
+  const center = options.center;
+  if (!center) throw new TypeError('The frozen Goal-B starport center must be supplied by the host.');
   finite(center.east, 'center.east'); finite(center.north, 'center.north');
   const maxSlope = options.maxSlopeDegrees ?? goalBStarportSpec.defaultMaxSlopeDegrees;
   if (!Number.isFinite(maxSlope) || maxSlope <= 0 || maxSlope > 20) throw new RangeError('maxSlopeDegrees must be in (0, 20].');
