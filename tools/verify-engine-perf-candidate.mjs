@@ -21,6 +21,7 @@ import {dirname, join, resolve} from 'node:path';
 
 const ROOT = process.cwd();
 const EVIDENCE = resolve(ROOT, '.evidence/engine-perf/candidate-verification.json');
+const BASELINE = resolve(ROOT, 'tools/voxel-tavern/town-blockout/engine-perf/evidence-baseline.json');
 const NODE = process.execPath;
 
 const tsxTests = () =>
@@ -52,12 +53,54 @@ const browserStages = () => [
   {name: 'underground', command: NODE, args: ['tools/verify-underground-region.mjs'], evidence: '.evidence/engine-perf/pf05-underground-region.json'},
 ];
 
+const readBaseline = () => {
+  if (!existsSync(BASELINE)) return null;
+  try {
+    return JSON.parse(readFileSync(BASELINE, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+
+const valueAt = (object, path) => path.split('.').reduce((value, key) => (value == null ? undefined : value[key]), object);
+
+const captureBaseline = (baseline, evidence) => {
+  const next = structuredClone(baseline);
+  for (const [stage, contract] of Object.entries(next.stages)) {
+    if (!evidence[stage]) continue;
+    for (const [path, entry] of Object.entries(contract.expect)) {
+      const actual = valueAt(evidence[stage].data, path);
+      if (typeof actual === 'number' || typeof actual === 'boolean' || typeof actual === 'string') {
+        entry.value = actual;
+      }
+    }
+  }
+  return next;
+};
+
+const compareBaseline = (contract, data) => {
+  const mismatches = [];
+  for (const [path, entry] of Object.entries(contract.expect)) {
+    const actual = valueAt(data, path);
+    const tolerance = typeof entry.tolerance === 'number' ? entry.tolerance : 0;
+    let ok;
+    if (typeof entry.value === 'number') ok = typeof actual === 'number' && Math.abs(actual - entry.value) <= tolerance;
+    else ok = actual === entry.value;
+    if (!ok) mismatches.push({path, expected: entry.value, actual: actual ?? null, tolerance});
+  }
+  return mismatches;
+};
+
 const parseArgs = (argv) => {
   const only = [];
   let quick = false;
+  let updateBaseline = false;
+  let noBaseline = false;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '--quick') quick = true;
+    else if (arg === '--update-baseline') updateBaseline = true;
+    else if (arg === '--no-baseline') noBaseline = true;
     else if (arg === '--only') {
       const value = argv[++index] ?? '';
       only.push(...value.split(',').map((item) => item.trim()).filter(Boolean));
@@ -67,7 +110,7 @@ const parseArgs = (argv) => {
       throw new Error(`unknown argument: ${arg}`);
     }
   }
-  return {quick, only};
+  return {quick, only, updateBaseline, noBaseline};
 };
 
 const tail = (text, limit = 2400) => (text.length <= limit ? text : `…${text.slice(-limit)}`);
@@ -92,6 +135,7 @@ const main = () => {
   const selected = options.only.length > 0 ? stages.filter((stage) => options.only.includes(stage.name)) : stages;
   if (selected.length === 0) throw new Error('no stage matched --only');
 
+  const baseline = readBaseline();
   const results = [];
   const startedAll = Date.now();
   for (const stage of selected) {
@@ -105,8 +149,12 @@ const main = () => {
     });
     const ms = Date.now() - started;
     const exitCode = run.status ?? (run.error ? 1 : 0);
-    const evidence = stage.evidence ? readEvidence(stage.evidence) : null;
-    const passed = exitCode === 0 && (!evidence || evidence.ok !== false);
+    const evidenceRaw = stage.evidence ? readEvidence(stage.evidence) : null;
+    const evidence = evidenceRaw;
+    const evidenceData = stage.evidence && existsSync(resolve(ROOT, stage.evidence)) ? JSON.parse(readFileSync(resolve(ROOT, stage.evidence), 'utf8')) : null;
+    const baselineContract = !options.noBaseline && baseline ? baseline.stages[stage.name] : null;
+    const mismatches = baselineContract && evidenceData ? compareBaseline(baselineContract, evidenceData) : [];
+    const passed = exitCode === 0 && (!evidence || evidence.ok !== false) && mismatches.length === 0;
     const result = {
       name: stage.name,
       command: [stage.command, ...stage.args].join(' '),
@@ -114,6 +162,7 @@ const main = () => {
       exitCode,
       ms,
       evidence,
+      baseline: baselineContract ? {checked: mismatches.length === 0, mismatches} : null,
       outputTail: passed ? undefined : tail(`${run.stdout ?? ''}\n${run.stderr ?? ''}`),
     };
     results.push(result);
@@ -122,6 +171,17 @@ const main = () => {
   }
 
   const failed = results.filter((result) => result.status !== 'pass');
+  if (options.updateBaseline && baseline) {
+    const evidenceByStage = {};
+    for (const result of results) {
+      if (!result.name || !baseline.stages[result.name]) continue;
+      const contract = baseline.stages[result.name];
+      const file = resolve(ROOT, contract.evidence);
+      if (existsSync(file)) evidenceByStage[result.name] = {data: JSON.parse(readFileSync(file, 'utf8'))};
+    }
+    writeFileSync(BASELINE, `${JSON.stringify({...captureBaseline(baseline, evidenceByStage), recordedAt: new Date().toISOString()}, null, 2)}\n`, 'utf8');
+    console.log(`baseline updated → ${BASELINE}`);
+  }
   const report = {
     schema: 'town-engine-perf/candidate-verification@1',
     generatedAt: new Date().toISOString(),
