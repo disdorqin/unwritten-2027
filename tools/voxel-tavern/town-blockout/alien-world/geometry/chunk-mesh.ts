@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { TerrainChunk, TerrainSampler } from '../core/index';
+import { valueNoise2D, type TerrainChunk, type TerrainSampler } from '../core/index';
 
 export interface TerrainCollisionMesh {
   readonly ownerId: string;
@@ -39,19 +39,24 @@ function sharedTerrainNormals(chunk: TerrainChunk, sampler: TerrainSampler, posi
   return normals;
 }
 
-function terrainColor(planetId: string, height: number): THREE.Color {
+function terrainColor(planetId: string, height: number, east: number, north: number, seed: number): THREE.Color {
   // The palette is deliberately low-saturation and shared by chunk, not per-vertex materials.
+  let color: THREE.Color;
   if (planetId === 'red-gravel') {
-    if (height > 82) return new THREE.Color('#403b38');
-    if (height > 65) return new THREE.Color('#9a5f49');
-    return new THREE.Color('#bd8060');
+    if (height > 82) color = new THREE.Color('#403b38');
+    else if (height > 65) color = new THREE.Color('#9a5f49');
+    else color = new THREE.Color('#bd8060');
+  } else if (planetId === 'silent-signal') {
+    if (height > 55) color = new THREE.Color('#68747a');
+    else if (height > 42) color = new THREE.Color('#3f4b53');
+    else color = new THREE.Color('#252d35');
+  } else {
+    color = height > 58 ? new THREE.Color('#728d86') : new THREE.Color('#9ab29d');
   }
-  if (planetId === 'silent-signal') {
-    if (height > 55) return new THREE.Color('#68747a');
-    if (height > 42) return new THREE.Color('#3f4b53');
-    return new THREE.Color('#252d35');
-  }
-  return height > 58 ? new THREE.Color('#728d86') : new THREE.Color('#9ab29d');
+  // Break the visible 16m texture repetition with a subtle, world-anchored macro tint.
+  // The 72m field is deterministic and shared across 64m chunk edges; height/support stay untouched.
+  const macroTint = valueNoise2D((seed ^ 0x6d2b79f5) >>> 0, east / 72, north / 72);
+  return color.multiplyScalar(1 + macroTint * 0.08);
 }
 
 /** Convert the canonical fixed triangulation to a Three.js render mesh and expose those exact
@@ -69,7 +74,7 @@ export function createTerrainRenderMesh(chunk: TerrainChunk, sampler?: TerrainSa
     const east = positions[offset];
     const height = positions[offset + 1];
     const north = -positions[offset + 2];
-    const color = terrainColor(chunk.ownerId, height);
+    const color = terrainColor(chunk.ownerId, height, east, north, sampler?.seed ?? 0);
     colors[offset] = color.r;
     colors[offset + 1] = color.g;
     colors[offset + 2] = color.b;

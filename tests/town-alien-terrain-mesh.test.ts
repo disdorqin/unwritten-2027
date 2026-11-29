@@ -45,6 +45,8 @@ test('terrain render normals remain bit-identical across shared chunk edges', ()
     const eastPosition = eastMesh.geometry.getAttribute('position');
     const westNormal = westMesh.geometry.getAttribute('normal');
     const eastNormal = eastMesh.geometry.getAttribute('normal');
+    const westColor = westMesh.geometry.getAttribute('color');
+    const eastColor = eastMesh.geometry.getAttribute('color');
     for (let row = 0; row <= 32; row++) {
       const a = row * 33 + 32, b = row * 33;
       assert.equal(westPosition.getX(a), eastPosition.getX(b));
@@ -54,6 +56,11 @@ test('terrain render normals remain bit-identical across shared chunk edges', ()
         [westNormal.getX(a), westNormal.getY(a), westNormal.getZ(a)],
         [eastNormal.getX(b), eastNormal.getY(b), eastNormal.getZ(b)],
         `normal continuity at shared edge sample ${row}`,
+      );
+      assert.deepEqual(
+        [westColor.getX(a), westColor.getY(a), westColor.getZ(a)],
+        [eastColor.getX(b), eastColor.getY(b), eastColor.getZ(b)],
+        `macro surface tint continuity at shared edge sample ${row}`,
       );
     }
   } finally {
