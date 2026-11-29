@@ -1,7 +1,7 @@
 /**
  * Walkable replacement segment for the east/north-east sweep of the central
  * spring-road ring. That sweep intersects the observatory hall's solid east
- * wing; this route skirts its southern footprint and rejoins the existing
+ * wing; this route skirts its northern footprint and rejoins the existing
  * ring. Geometry ownership stays with sky-city-island.ts / observatory-hall.
  */
 export const skyCityRingHallBypass = Object.freeze([
