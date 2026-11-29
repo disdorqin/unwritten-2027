@@ -229,8 +229,14 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - R4候选地表材质修正重复16m纹理的规则感：复用已冻结seed与全局E/N坐标生成72m低幅宏观色场，只调视觉顶点色，不动高度、support、碰撞或材质数；相邻64m块边颜色严格一致。实浏览器静默星轨道截图已查看，页面错误0。Goal-A专项30/30、`npx tsc --noEmit`、`git diff --check`及生产构建通过；draw/tri仍是预览观测，不作为性能验收。
 - 当前候选尖端 `4c218f3c49033673e20596d98baca57e1c59696d`，已推 `origin/lane-c`；最新3.3规则基线65db9333尚未与lane-c整枝合并。该地表材质包待独立复审/总控择包接纳；工作树跟踪文件干净，仅原`.evidence/`、`.npm-cache/`未跟踪物。下一件按GA06–12继续现有地下实体与闭环缺口，不宣称Goal完工。
 # 3.3 Goal-A 接续记录（2026-11-29，设计冻结基线 8cb5dfa6）
-- 当前工作树仍为 `D:\computer learning\game_exe\kuanian\.worktrees\window-c` / `lane-c`；开工同步后 HEAD=`4d4b917f683bc65292d1207e4c19ac390fac998b`，与 `origin/lane-c` 一致；本地未提交仅新增文件 `tools/voxel-tavern/town-blockout/alien-world/core/terrain-handoff.ts`、`tests/town-alien-terrain-handoff.test.ts`；既存 `.evidence/`、`.npm-cache/` 保留。
+- 当前工作树仍为 `D:\computer learning\game_exe\kuanian\.worktrees\window-c` / `lane-c`；开工同步后 HEAD=`4d4b917f683bc65292d1207e4c19ac390fac998b`，与 `origin/lane-c` 一致；GA21窄入口叶件已于`0adaa299`提交推送。续建期间保留既存`.evidence/`、`.npm-cache/`。
 - 第一批独立叶件：GA21 提供 `core/terrain-handoff.ts` 稳定窄入口，纯 TS 重导出现有确定性核心：`PLANET_SPECS`、`createTerrainSampler`、`sampleFixture`、`buildTerrainChunk`、`build256mTerrainSample`、同三角面支撑查询及其类型。浮庭 seed=`20270102`，revision=`ga21-terrain-v1`，512m bounds、256m fixture bounds 与 7 个 golden sample 已由消费者入口测试锁定。根仓 MIT；未新增第三方依赖。Goal-B 可从 `tools/voxel-tavern/town-blockout/alien-world/core/terrain-handoff.ts` 直接导入；验证：`node --import tsx --test tests/town-alien-terrain.test.ts tests/town-alien-terrain-handoff.test.ts`。
 - 实际验证：上述定向测试 12/12；`npx tsc --noEmit`、`git diff --check` 通过。未声称 Goal-B 已消费、integration 已接纳、生产host/材质/`blocked`/正式碰撞或多人权限已验收；当前契约只覆盖确定性高度、chunk 三角与同源地表支撑，`sampleMaterial`、通用多表面 `supportAt`、`blocked` 仍是明确未交字段。
-- 遵照3.3冻结令：不整枝合入 `8cb5dfa6`，公共viewer/presence/权威仍总控单写；GA06–10 已存在大量旧候选，GA12船/水位属C2领地，不能在A线重复造船或权威。下一件继续检查 GA11–12 以外无依赖欠账，优先推进A自有 GA21/22地形接口或两颗星现存区域精修，并核实际CA01/02/03缺口；本接续SHA待本工包提交后回填。
+- 遵照3.3冻结令：不整枝合入 `8cb5dfa6`，公共viewer/presence/权威仍总控单写；GA06–10 已存在大量旧候选，GA12船/水位属C2领地，不能在A线重复造船或权威。后续按依赖继续施工，并核CA01–04缺口；逐包提交，不以候选冒充生产完成。
+
+## 2026-11-29 GA06 矿面静态工位候选
+- `town-c-r30-workface-dressing.ts`在既有一矿宿主西侧空置矿面增加木铁支护、封闭补给箱、空矿盘及墙挂工具等静态陈设；图形复用本线`makeCampGrain`，无新增第三方资源。宿主以现有地表support查询决定能否挂载（高差/无支撑即关闭），静态件由同一`queryMineClearance`提供胶囊阻挡；不注册矿点、采集、掉落、库存、奖励、互动或权限，不改变矿道/公共协议。
+- 资产标记含owner/domain/space/asset/revision与静态种类；模块自有纹理、材质、几何在dispose时释放。此为A线可独立预审的局部静态补景，不是已接纳生产内容或GA06全项完成；不替代现存采矿面，也不占C2矿车/水面权限。
+- 验证：`node --import tsx --test tests/town-c-r30-workface-dressing.test.ts tests/town-c-r30-workbay.test.ts tests/town-c-r30-mainline-host.test.ts tests/town-c-r30-shallow-gallery.test.ts` 4/4；`npx tsc --noEmit`、`git diff --check`通过。Chrome/D3D11实挂既有地下host预览，`node tools/verify-town-c-r30-camp.mjs workface`无页面错误；工作面机位实看`.evidence/c-r30-workface/workface.jpg`，入口可信W走行2.7m、rejected=0。此测量属于桌面review fixture，不代表正式Presence/生产玩家/手机性能或地下整体可玩验收。
+- 本包文件为`town-c-r30-workface-dressing.ts`、`underground-domain-host.ts`、对应测试、既有矿井review fixture与运行器、本交接卡。已用同一host clearance查询阻止正常站立胶囊穿过箱体/支护；SHA待提交回填。GA02–20、GA25–26、CA01–04、四层真实authority/生产阶段门仍有未结项。
 

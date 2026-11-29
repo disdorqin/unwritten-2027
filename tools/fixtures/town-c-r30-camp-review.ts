@@ -73,6 +73,7 @@ const eyes:Record<string,{eye:readonly [number,number,number];look:readonly [num
  baycart:{eye:[-11.2,-91,76],look:[-10.1,-90.5,73.45]},
  baywreck:{eye:[-16.1,-91,76],look:[-16.1,-90.6,73.45]},
  baydesk:{eye:[-16.1,-91,77],look:[-16.2,-89.85,80.1]},
+ workface:{eye:[-26.45,-91,78.45],look:[-28.15,-89.95,80.05]},
  pocketclosed:{eye:[4.7,-91,59.6],look:[6.1,-89.8,59.6]},
  pocketopen:{eye:[9.1,-91,59.6],look:[18.2,-89.6,59.6]},
  shortcutclosed:{eye:[-50,-91,67.7],look:[-50,-89.8,70.05]},
