@@ -136,6 +136,25 @@ export function buildSkyObservatoryHall(){
  add('oak',x+3.75,1.30,z-2.95,1.30,2.60,.85,true);
  for(const side of [-1,1])add('bronze',x+3.75+side*.58,1.30,z-2.46,.08,2.54,.10);
  add('shadow',x+3.75,2.65,z-2.95,1.50,.13,.98);
+ // A blank, unfinished alignment board marks the upper-dome work left behind
+ // without authoring story text or making it a collectible/interactive clue.
+ const upperClue=new Group();upperClue.name='observatory-upper-gallery-unfinished-alignment-board';
+ upperClue.userData={visualOnly:true,interactive:false,blankText:true,storyAuthority:false};
+ upperClue.position.set(x+4.52,5.12,z-2.42);
+ const clueFrame=new Mesh(new BoxGeometry(1.02,.88,.09),new MeshStandardMaterial({color:palette.oak,roughness:.9}));
+ clueFrame.name='observatory-upper-gallery-alignment-board-frame';upperClue.add(clueFrame);
+ const cluePaper=new Mesh(new BoxGeometry(.82,.68,.025),new MeshStandardMaterial({color:palette.paper,roughness:1}));
+ cluePaper.name='observatory-upper-gallery-alignment-board-blank-sheet';cluePaper.position.z=.057;upperClue.add(cluePaper);
+ for(const side of [-1,1]){
+  const clip=new Mesh(new BoxGeometry(.08,.10,.04),new MeshStandardMaterial({color:palette.gold,metalness:.42,roughness:.62}));
+  clip.name='observatory-upper-gallery-alignment-board-clip';clip.position.set(side*.34,.31,.08);upperClue.add(clip);
+ }
+ for(let index=0;index<3;index++){
+  const guide=new Mesh(new BoxGeometry(.47,.012,.008),new MeshLambertMaterial({color:palette.ink}));
+  guide.name=`observatory-upper-gallery-alignment-board-empty-guide-${index}`;
+  guide.position.set(0,.12-index*.13,.075);upperClue.add(guide);
+ }
+ group.add(upperClue);
  // A wall-mounted instrument rack avoids adding floor obstacles.
  for(let j=0;j<4;j++){
   const pz=z+1.2+j*.48;add('oak',x+4.72,1.81,pz,.12,.54,.35);

@@ -52,6 +52,18 @@ test('the observatory keeps the original hall floor, a real stair landing and a 
   assert.equal(hall.group.getObjectByName('observatory-upper-dome-gallery-east-deck') !== null, true);
   assert.equal(hall.group.getObjectByName('observatory-spiral-stair-intermediate-landing') !== null, true);
   assert.equal(hall.group.children.filter(child => child.name.startsWith('observatory-spiral-stair-tread-')).length, 25);
+  const upperClue = hall.group.getObjectByName('observatory-upper-gallery-unfinished-alignment-board') as {
+    position: { x: number; y: number; z: number }; userData: Record<string, unknown>;
+    getObjectByName(name: string): unknown;
+  };
+  assert.ok(upperClue);
+  assert.deepEqual(upperClue.userData, { visualOnly: true, interactive: false, blankText: true, storyAuthority: false });
+  assert.ok(upperClue.getObjectByName('observatory-upper-gallery-alignment-board-blank-sheet'));
+  assert.ok(upperClue.getObjectByName('observatory-upper-gallery-alignment-board-clip'));
+  assert.ok(upperClue.getObjectByName('observatory-upper-gallery-alignment-board-empty-guide-2'));
+  assert.ok(upperClue.position.x > x + 3.5 && upperClue.position.x < x + 5.0
+    && upperClue.position.z > z - 3.5 && upperClue.position.z < z - 1.5,
+  'the blank clue is mounted on the upper gallery perimeter, away from the central stairwell');
   assert.equal(hall.group.getObjectByName('observatory-gallery-west-deck'), undefined,
     'the false 3.2m intermediate floor must not return below the roof beams');
   near(hall.supportAt(x, z, 0)!, 0);
