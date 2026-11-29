@@ -78,7 +78,6 @@ test('Goal-B visual-only assembly has three fitted slots and canonical mounted a
   preview.dispose();
   assert.equal(apron.group.children.length, baselineChildren);
 });
-
 test('preview state changes are deterministic, resource-neutral, and dispose exactly once', () => {
   const baselineChildren = apron.group.children.length;
   const preview = createGoalBStarportAssemblyVisual(apron);
