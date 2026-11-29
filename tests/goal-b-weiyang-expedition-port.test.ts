@@ -36,7 +36,10 @@ test('GB22 mounts three independent south-end expedition gates with a continuous
         `${target.domainId} has a distinct nonverbal local star-chart mark`);
       assert.ok(glyph.getObjectByName('route-glyph-recessed-plate'));
     }
-    assert.equal(port.selectTargetDomain('alien-garden-isles'), true);
+    assert.equal(port.selectTargetAt({east:256,north:256,height:0},'alien-garden-isles'),false,'remote selection rejected');
+    assert.equal(port.selectTargetAt({east:254,north:210.4,height:6},'alien-garden-isles'),false,'wrong deck rejected');
+    assert.equal(port.selectTargetAt({east:254,north:210.4,height:0},'alien-garden-isles'),true);
+    assert.ok(port.gates.every(id=>port.getGatePresentation(id)==='locked'),'selection never grants transfer authority');
     assert.equal(port.getSelectedTargetDomain(), 'alien-garden-isles');
     assert.equal((selectedControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x9bcdd9);
     assert.equal((otherControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x202a31);

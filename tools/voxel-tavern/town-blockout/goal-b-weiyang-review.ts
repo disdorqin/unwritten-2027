@@ -14,6 +14,7 @@ const light=new DirectionalLight('#f5e0ba',1.4);light.position.set(20,60,30);sce
 const renderer=new WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.domElement.tabIndex=0;document.body.append(renderer.domElement);
 const camera=new PerspectiveCamera(63,1,.04,180);
 const status=document.querySelector<HTMLOutputElement>('#status')!;
+const destinations=ship.expeditionPort.directory.flatMap(gate=>gate.targets.map(t=>({...t,planetLabel:gate.label,gateId:gate.id})));
 let deck:WeiyangDeckId='middle', foot:WeiyangPassengerFoot={east:294,north:256,height:0}, yaw=Math.PI/2,pitch=0;
 const keys=new Set<string>();
 const look=createDesktopLook(renderer.domElement,()=>true,(dx,dy)=>{yaw+=dx;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy));});
@@ -22,6 +23,10 @@ addEventListener('resize',resize);resize();
 addEventListener('blur',()=>keys.clear());
 addEventListener('keydown',e=>{
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
+  if(e.code==='KeyE'&&!e.repeat&&deck==='middle'){
+    const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
+    ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
+  }
   const target=({Digit1:'lower',Digit2:'middle',Digit3:'upper'} as Record<string,WeiyangDeckId>)[e.code];
   if(target&&!e.repeat&&target!==deck&&ship.ring.boardPassenger(foot))ship.ring.requestElevatorDeck(target);
 });
@@ -43,8 +48,9 @@ function frame(now:number){
   camera.position.set(foot.east,foot.height+1.65,-foot.north);
   camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
   renderer.render(scene,camera);
-  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m';
-  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
+  const selected=destinations.find(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
+  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'');
+  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

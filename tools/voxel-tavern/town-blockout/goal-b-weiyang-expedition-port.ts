@@ -162,6 +162,15 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
     return true;
   }
 
+  // Input-facing candidate: physical proximity and the correct deck are
+  // required even for visual selection. This never changes gate states.
+  function selectTargetAt(foot:Readonly<{east:number;north:number;height:number}>,domainId:string){
+    if(disposed||![foot.east,foot.north,foot.height].every(Number.isFinite)||Math.abs(foot.height-height)>.08)return false;
+    const p=localPoint(foot.east,foot.north);
+    if(Math.hypot(p.x,p.z-8.9)>2.65||!isWalkable(foot.east,foot.north,.28)||blockedAt(foot.east,foot.north,foot.height))return false;
+    return selectTargetDomain(domainId);
+  }
+  function getGatePresentation(id:GoalBExpeditionGateId){return states.get(id);}
   function clearTargetSelection() {
     if (disposed) throw new Error('Cannot clear selection on a disposed expedition port');
     selectedTargetDomain = undefined;
@@ -231,6 +240,6 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
   }
 
   return { group, anchor: { east, north, height, yaw }, gates: goalBExpeditionGateIds, directory,
-    selectTargetDomain, clearTargetSelection, getSelectedTargetDomain,
+    selectTargetDomain, selectTargetAt, clearTargetSelection, getSelectedTargetDomain,getGatePresentation,
     floorHeightAt, isWalkable, blockedAt, setGatePresentation, dispose } as const;
 }

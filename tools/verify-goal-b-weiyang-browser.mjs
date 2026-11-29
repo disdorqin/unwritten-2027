@@ -66,7 +66,15 @@ try{
   await cabin('broadcast',218,256,Math.PI/2,[[0,.8],[1.7,.8],[1.7,3.3],[0,5.5]]);
   await walk(252,256);await walk(252,253);await walk(256,253);await walk(256,218);
   result.step='expedition';
-  for(const p of [[256,211.4],[254,210.4],[254,207.4],[251.5,205],[256,205],[260.5,205]]){
+  await walk(256,211.4);await walk(254,210.4);
+  const targets=['alien-red-landing','alien-red-quarry','alien-garden-dome','alien-garden-isles','alien-signal-relay','alien-signal-observatory'];
+  for(const target of targets){
+    await page.keyboard.press('e');
+    await page.waitForFunction(target=>window.lastWeiyangFrame.selectedTarget===target,target);
+    assert.deepEqual((await snap()).gateStates,['locked','locked','locked']);
+  }
+  await shot('six-route-selector');
+  for(const p of [[254,207.4],[251.5,205],[256,205],[260.5,205]]){
     await walk(...p);if(p[1]===205){await turn(Math.PI);await shot('expedition-'+p[0]);}
   }
   for(const p of [[254,207.4],[254,210.4],[256,211.4],[256,218]])await walk(...p);
