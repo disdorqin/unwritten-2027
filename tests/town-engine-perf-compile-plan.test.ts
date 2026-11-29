@@ -27,6 +27,11 @@ function material(overrides: Partial<Omit<MaterialSignature, 'key'>> = {}): Mate
     flatShading: false,
     toneMapped: true,
     blending: 1,
+    color: 0xffffff,
+    emissive: 0,
+    emissiveIntensity: 1,
+    roughness: 1,
+    metalness: 0,
     map: null,
     normalMap: null,
     emissiveMap: null,
@@ -206,6 +211,18 @@ test('the plan is order independent and byte/triangle totals stay exact', () => 
   assert.equal(forward.bytes, 200);
   assert.equal(forward.stats.candidates, 4);
   assert.equal(forward.stats.merged, 4);
+});
+
+test('materials that differ only by base color never share a batch', () => {
+  const red = material({color: 0xff0000});
+  const green = material({color: 0x00ff00});
+  assert.notEqual(red.key, green.key);
+  const plan = planCompile([
+    candidate({id: 'a', geometryId: 'g-a', material: red}),
+    candidate({id: 'b', geometryId: 'g-b', material: green}),
+  ]);
+  assert.equal(plan.batches.length, 0);
+  assert.deepEqual(plan.exemptions.map((entry) => entry.reason).sort(), ['single-member', 'single-member']);
 });
 
 test('every skip reason has a human-readable label', () => {

@@ -128,5 +128,15 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 - 证据：`node tools/verify-mesh-ao.mjs`（Vite 5215 + Playwright 真实 WebGL，两间相同非体素房，左房 5 个网格/2544 顶点全部烘焙、1161ms）→ `.evidence/engine-perf/pf04b-mesh-ao.json`：墙面接触暗部 `118.13` vs 墙顶 `140.33`（约 16% 变暗），地板近墙 `90.6` vs 开阔 `102.67`（约 12%），平坦对照房 `215.33/215.33` 与 `173.33/173.33`（完全一致），`glError=0`；截图 `.evidence/engine-perf/pf04b-mesh-ao.png`。这是功能证据，不是帧率证据。
 - 验证：`node --import tsx --test tests/town-engine-perf-mesh-ao.test.ts` 5 用例；全量 `tests/town-engine-perf-*.test.ts` 185 项。
 
+## PF06 离线静态资产包（`static-pack@1`）
+
+- 纯核心 `assets/static-pack.ts`：魔数 `TWPK`、版本 1、u32 manifest JSON 长度、4 字节对齐后的逐 chunk 数据（positions f32×3n、normals f32×3n、可选 `color` f32×3n、indices u32）；`validateStaticPack` 校验 schema/材质与 chunk id 唯一/数组长度/索引越界（循环检查，避免大数组 `Math.max(...)` 爆栈）/`byteOffset` 连续/`byteLength`/`totalBytes`/stats 一致；`encodeStaticPack`/`decodeStaticPack`（越界、magic、version 全部抛 `StaticPackError`）；`staticPackRevision` 为 FNV-1a，任何字节变化都改变 revision。
+- 适配器 `adapters/static-pack-export.ts`：`exportStaticPack({compile, packId, domainId, scene, compiler, notes})` 消费已编译的 `StaticWorldCompile`，把每个 merge batch 写成一个 chunk，**跳过 InstancedMesh**（实例批次留在实时路径，计入 `skippedInstanced`），材质表按 `serializePackMaterial` 稳定键去重；先编码占位 revision，再用字节算出最终 revision 重编码。`adapters/static-pack-loader.ts`：`loadStaticPack(bytes, {materialFor})` 只解码建几何/材质，不运行静态编译器；`dispose()` 释放自建几何与未被 override 的材质。
+- 规则边界：pack 只含开发期已确认稳定的静态合批几何（S0/S1），不含高精源；动态、透明、交互、自定义着色器、实例批次、带状态变体继续走原路径；碰撞/拾取/支撑使用编译前的 authoring 对象，pack 不改变权威数据；数据带 `source.scene/compiler/notes` 与 revision，宿主必须比对 revision 后才能替换。
+- 构建：`node --import tsx tools/build-static-pack.mjs` → `assets-source/static-packs/town-demo.pack`、`town-demo.manifest.json`、`town-demo.source.json`（演示房间落在单个 64m 格：floor/wall 两个材质批次进 pack，三个共享几何箱走 1 个 InstancedMesh，透明窗豁免；`sourceDraws=24 → drawsAfter=4`，其中 pack 2 draw + 实例 1 + 豁免 1）。
+- 证据：`node tools/verify-static-pack.mjs`（Vite 5216 + Playwright 真实 WebGL）→ `.evidence/engine-perf/pf06-static-pack.json`：`ok=true`、`loadedChunks=2`、`draws=2`、`triangles=240`、`vertices=720`、`revision=be120c85` 与 manifest 一致、`vertexColorChunks=2`（AO 顶点色随 pack 保留）、`loadMs≈60`（从 30KB 字节搭建，不再重新生成方块）、`glError=0`；截图 `.evidence/engine-perf/pf06-static-pack.png`（米色墙 + 棕色地板两种材质，证明材质签名含基色后不再被错误合并）。这是功能证据，不是帧率证据；只代表一个演示房间，未接入生产 viewer。
+- 框架修正：编译材质签名新增 `color/emissive/emissiveIntensity/roughness/metalness`——此前仅按几何/贴图/状态签名，颜色不同但其余相同的材质会被合并成一个 draw 并共用首个材质外观（本 demo 墙面被染成地板色的真实缺陷）。`planCompile` 新增用例锁定该规则。
+- 验证：`node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 用例；全量 `tests/town-engine-perf-*.test.ts` 192 项。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。

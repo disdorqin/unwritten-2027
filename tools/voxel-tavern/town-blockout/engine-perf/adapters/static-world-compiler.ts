@@ -217,6 +217,11 @@ function textureKey(material: Record<string, unknown>, field: string): string | 
   return value?.isTexture === true && typeof value.uuid === 'string' ? value.uuid : null;
 }
 
+function colorOf(value: unknown): number | undefined {
+  const color = value as {getHex?: () => number} | undefined;
+  return typeof color?.getHex === 'function' ? color.getHex() : undefined;
+}
+
 /** Canonical signature of everything that decides whether two parts can share
  * one draw. Unknown/custom material behaviour fails safe (custom=true). */
 export function describeMaterialSignature(material: Material): MaterialSignature {
@@ -234,6 +239,11 @@ export function describeMaterialSignature(material: Material): MaterialSignature
     flatShading: record.flatShading === true,
     toneMapped: material.toneMapped !== false,
     blending: material.blending,
+    color: colorOf(record.color) ?? 0xffffff,
+    emissive: colorOf(record.emissive) ?? 0,
+    emissiveIntensity: typeof record.emissiveIntensity === 'number' ? record.emissiveIntensity : 1,
+    roughness: typeof record.roughness === 'number' ? record.roughness : 1,
+    metalness: typeof record.metalness === 'number' ? record.metalness : 0,
     map: textureKey(record, 'map'),
     normalMap: textureKey(record, 'normalMap'),
     emissiveMap: textureKey(record, 'emissiveMap'),

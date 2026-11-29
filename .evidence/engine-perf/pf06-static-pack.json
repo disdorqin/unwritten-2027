@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:5216/town-blockout/engine-perf-demo/static-pack.html",
+  "software": false,
+  "stats": {
+    "loadedChunks": 2,
+    "draws": 2,
+    "triangles": 240,
+    "vertices": 720,
+    "bytes": 28800,
+    "revision": "be120c85",
+    "materialKeys": 2,
+    "vertexColorChunks": 2,
+    "loadMs": 74.79999999701977,
+    "glError": 0
+  },
+  "expected": {
+    "revision": "be120c85",
+    "chunks": 2
+  },
+  "checks": {
+    "noPageErrors": true,
+    "loadedChunks": true,
+    "drawsMatchChunks": true,
+    "trianglesMatchManifest": true,
+    "revisionMatchesManifest": true,
+    "vertexColorsBaked": true,
+    "noGlError": true,
+    "loadedFromBytesFast": true
+  },
+  "pageErrors": [],
+  "errors": []
+}

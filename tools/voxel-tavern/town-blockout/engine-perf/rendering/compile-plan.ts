@@ -33,6 +33,12 @@ export type MaterialSignature = Readonly<{
   flatShading: boolean;
   toneMapped: boolean;
   blending: number;
+  /** Base look: two materials that differ only by color must not share a draw. */
+  color: number;
+  emissive: number;
+  emissiveIntensity: number;
+  roughness: number;
+  metalness: number;
   map: string | null;
   normalMap: string | null;
   emissiveMap: string | null;
@@ -187,6 +193,11 @@ export function materialSignatureKey(material: Omit<MaterialSignature, 'key'>): 
     material.flatShading,
     material.toneMapped,
     material.blending,
+    number(material.color, 0xffffff),
+    number(material.emissive, 0),
+    number(material.emissiveIntensity, 1),
+    number(material.roughness, 1),
+    number(material.metalness, 0),
     material.map,
     material.normalMap,
     material.emissiveMap,

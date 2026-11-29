@@ -1,7 +1,8 @@
-export * from './residency';
+﻿export * from './residency';
 export * from './assets/asset-descriptor';
 export * from './assets/variant-set';
 export * from './assets/impostor-manifest';
+export * from './assets/static-pack';
 export * from './core/contracts';
 export * from './core/registry';
 export * from './core/planner';
@@ -22,3 +23,4 @@ export * from './simulation/visual-scheduler';
 export * from './simulation/update-budget';
 export * from './physics/collision-index';
 export * from './metrics/frame-profiler';
+
