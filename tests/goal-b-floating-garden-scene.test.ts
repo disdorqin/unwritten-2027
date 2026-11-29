@@ -18,8 +18,11 @@ test('GB23 composes the frozen island route, POIs and four licensed tree LODs ov
   parent.add(scene.group);
   try {
     assert.deepEqual(scene.group.children.map(child => child.name), [
-      'goal-b-floating-garden-isles-r1', 'goal-b-floating-garden-pois-r1',
+      'goal-b-floating-garden-sky-r1', 'goal-b-floating-garden-isles-r1', 'goal-b-floating-garden-pois-r1',
     ]);
+    assert.equal(scene.sky.shell.renderOrder, -1000);
+    assert.equal(scene.sky.group.userData.visualOnly, true);
+    assert.equal(scene.sky.group.userData.collision, false);
     assert.equal(scene.trees.length, 4);
     assert.deepEqual(scene.trees.map(tree => tree.levels.length), [3, 3, 3, 3]);
     assert.equal(requested.length, 12);
@@ -27,6 +30,7 @@ test('GB23 composes the frozen island route, POIs and four licensed tree LODs ov
     assert.deepEqual(scene.surfaceAt(250, 280, 72), { height: 72, kind: 'island-top' });
     assert.deepEqual(scene.surfaceAt(64, 64, 48), { height: 48, kind: 'canonical-ground' });
     assert.equal(scene.surfaceAt(250, 280, 60), undefined, 'the gap between ground and island top stays unsupported');
+    assert.equal(scene.surfaceAt(64, 64, 400), undefined, 'the sky visual never grants a support surface');
     assert.equal(scene.blocked(80, 64, 48), false, 'the return frame leaves its center walkable');
     assert.equal(scene.blocked(78.45, 64, 48), true, 'the return frame posts remain solid');
     assert.ok(scene.pois.group.getObjectByName('glide-ring-visual-only'));

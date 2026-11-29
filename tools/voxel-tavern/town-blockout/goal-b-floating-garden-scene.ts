@@ -5,6 +5,7 @@ import {
 } from './alien-world/geometry/floating-garden-isles.js';
 import type { GardenTerrainSupport } from './alien-world/geometry/floating-garden-isles.js';
 import { buildGoalBFloatingGardenPois } from './goal-b-floating-garden-pois.js';
+import { buildGoalBFloatingGardenSky } from './goal-b-floating-garden-sky.js';
 
 export type GoalBFloatingGardenSceneOptions = Readonly<{
   /** Injected canonical Goal-A support and collision; this module owns no terrain. */
@@ -24,10 +25,12 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
     throw new TypeError('Canonical supportAt and blocked callbacks are required for the floating-garden scene.');
   }
   const islands = buildFloatingGardenIsles({ terrainSupport: options.supportAt });
+  const sky = buildGoalBFloatingGardenSky();
   let pois: ReturnType<typeof buildGoalBFloatingGardenPois> | undefined;
   const group = new Group();
   group.name = 'goal-b-floating-garden-scene-r1';
   group.userData = { roomCandidate: 'alien-garden-isles', terrainOwner: 'goal-a', authority: false };
+  group.add(sky.group);
   group.add(islands.group);
 
   try {
@@ -46,6 +49,7 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
       if (disposed) return;
       disposed = true;
       pois?.dispose();
+      sky.dispose();
       islands.dispose();
       group.removeFromParent();
       group.clear();
@@ -53,6 +57,7 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
 
     return Object.freeze({
       group,
+      sky,
       islands,
       pois,
       trees,
@@ -72,6 +77,7 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
     });
   } catch (error) {
     pois?.dispose();
+    sky.dispose();
     islands.dispose();
     group.removeFromParent();
     group.clear();
