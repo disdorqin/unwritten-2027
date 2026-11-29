@@ -184,3 +184,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - GA23/24四枚已许可纹理从 `assets-source/goal-world/alien-world/polyhaven-ground-textures/` 逐字节发布到 `public/images/goal-world/alien-world/polyhaven-ground-textures/`；64px tile纹理按米制UV(16m重复)接入本地候选terrain与route材质。Diffuse使用sRGB、RepeatWrapping、Nearest近采样及Mipmap远采样；红砾地面/砂路、静默岩地/远景植被岩面分别使用指定资产。只在Goal-A本地候选，不改正式viewer。
 - Playwright+Edge切换红砾与静默中继共确认4个纹理响应均HTTP 200、控制台错误0；实际查看512m环景和红砾第一人称截图。截图确认素材已加载、颜色与轮廓可辨；也暴露静默坑模型与chunk边界视觉接缝需后续R3/R4返修，不能把本次素材接入当作最终美术验收。预览桌面约98–145FPS/12–14k triangles仅作本地观察，不是R7性能门证据。
 - 新增`tests/town-alien-texture-assets.test.ts`校验清单、CC0、64×64 PNG、manifest衍生hash和public字节一致；当前地形/碰撞/模型/资源专项23/23，`npx tsc --noEmit`、`git diff --check`通过。
+
+## 2026-11-29 R3候选路线净空与POI入口修正
+- `09e5805c`：逐0.5m采样四个512m Goal-A候选域的路线支撑与静态POI胶囊阻挡，实测旧路线有冲入输送机支撑、矿坑输送机、六边形中继墙、观测中心房体及观星坪中心装置的点。更新路线：赤砾输送带旁侧行进；矿坑绕过输送机并以南侧门槛接动力站；中继站走北门进出；观测中心走中轴廊并绕开星图/望远镜阻挡。冻结入口/回门坐标、域尺寸及POI锚点未改。
+- 新回归对每段按0.5m插值，要求每点有地形支撑且胶囊不撞POI blocker；Goal-A聚焦41/41、TS检查、diff check、Vite生产构建均通过。Playwright 实切四落区，均完成64/64块构造，控台0 error/0 warning；此为候选host浏览器检查，不代替完整第一人称任务路线/正式入口验收。
+- 分支 `lane-c` 候选 SHA `09e5805c` 已推 `origin/lane-c`。下一步按新增线路实走四域，特别复核坑站门槛、观测中心净高/交互点；之后继续R1/R2实体与地下GA02–20，不报R3或全目标完成。
