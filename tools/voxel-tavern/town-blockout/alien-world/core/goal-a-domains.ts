@@ -1,6 +1,6 @@
 import {
   createTerrainSampler, PLANET_BOUNDS, PLANET_SPECS,
-  type PlanetSpec, type TerrainBounds, type TerrainSampler,
+  type PlanetSpec, type TerrainBounds, type TerrainSample, type TerrainSampler,
 } from './index';
 
 export interface LocalPoint {
@@ -89,12 +89,73 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
 ]);
 
 export function createGoalADomainSampler(domain: GoalADomainManifest): TerrainSampler {
-  const base = PLANET_SPECS[domain.planetId];
+  const planetSpec = PLANET_SPECS[domain.planetId];
   const spec: PlanetSpec = Object.freeze({
-    ...base,
+    ...planetSpec,
     bounds: domain.bounds,
     originEast: domain.sampleOrigin.east,
     originNorth: domain.sampleOrigin.north,
   });
-  return createTerrainSampler(spec);
+  const baseSampler = createTerrainSampler(spec);
+  const foundationHeights = domain.pois.filter(({ kind }) => kind === 'building').map((building) => ({
+    building,
+    height: baseSampler.sample(building.east, building.north).height,
+  }));
+  const foundation = (east: number, north: number, sample: TerrainSample): number => {
+    let height = sample.height;
+    for (const { building, height: padHeight } of foundationHeights) {
+      const [width, depth] = building.footprint;
+      const dx = Math.max(0, Math.abs(east - building.east) - width / 2);
+      const dz = Math.max(0, Math.abs(north - building.north) - depth / 2);
+      const distance = Math.hypot(dx, dz);
+      const blend = 1 - smoothstep(clamp01(distance / 8));
+      height += (padHeight - height) * blend;
+    }
+    return height;
+  };
+  const routeHeights = domain.route.map((point) => baseSampler.sample(point.east, point.north).height);
+  for (let i = 1; i < routeHeights.length; i++) {
+    const previous = domain.route[i - 1], current = domain.route[i];
+    const maxGrade = Math.hypot(current.east - previous.east, current.north - previous.north) * 0.12;
+    routeHeights[i] = Math.min(routeHeights[i - 1] + maxGrade, Math.max(routeHeights[i - 1] - maxGrade, routeHeights[i]));
+  }
+  const routeHeightAt = (east: number, north: number): number => {
+    let closestDistance = Number.POSITIVE_INFINITY, closestHeight = 0;
+    for (let i = 0; i + 1 < domain.route.length; i++) {
+      const a = domain.route[i], b = domain.route[i + 1];
+      const dx = b.east - a.east, dz = b.north - a.north;
+      const length2 = dx * dx + dz * dz;
+      const t = length2 === 0 ? 0 : clamp01(((east - a.east) * dx + (north - a.north) * dz) / length2);
+      const pe = a.east + dx * t, pn = a.north + dz * t;
+      const distance = Math.hypot(east - pe, north - pn);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestHeight = routeHeights[i] + (routeHeights[i + 1] - routeHeights[i]) * t;
+      }
+    }
+    return closestHeight;
+  };
+  return Object.freeze({
+    ...baseSampler,
+    sample(east: number, north: number): TerrainSample {
+      const natural = baseSampler.sample(east, north);
+      let height = foundation(east, north, natural);
+      // POI/path protection produces a 3.5m clear road bed with eased, finite shoulders.
+      const distance = Math.min(...domain.route.slice(0, -1).map((a, i) => {
+        const b = domain.route[i + 1];
+        const dx = b.east - a.east, dz = b.north - a.north;
+        const length2 = dx * dx + dz * dz;
+        const t = length2 === 0 ? 0 : clamp01(((east - a.east) * dx + (north - a.north) * dz) / length2);
+        return Math.hypot(east - (a.east + dx * t), north - (a.north + dz * t));
+      }));
+      if (distance < 8) {
+        const routeBlend = 1 - smoothstep(clamp01(Math.max(0, distance - 1.75) / 6.25));
+        height += (routeHeightAt(east, north) - height) * routeBlend;
+      }
+      return Object.freeze({ east, north, height });
+    },
+  });
 }
+
+const smoothstep = (t: number): number => t * t * (3 - 2 * t);
+const clamp01 = (t: number): number => Math.max(0, Math.min(1, t));

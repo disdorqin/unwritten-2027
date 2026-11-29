@@ -38,6 +38,28 @@ test('GA23/24: frozen Goal-A 512m domains expose two POIs, ingress, return, and 
     createGoalADomainSampler(quarry).sample(128, 128).height, 'global sample origins select distinct deterministic terrain');
 });
 
+test('GA21/22: domain sampler protects station foundations and eases route grades into terrain', () => {
+  const domain = GOAL_A_DOMAINS[0];
+  const sampler = createGoalADomainSampler(domain);
+  const station = domain.pois.find(({ id }) => id === 'landing-station');
+  assert.ok(station);
+  const padA = sampler.sample(station.east - 10, station.north - 8).height;
+  const padB = sampler.sample(station.east + 10, station.north + 8).height;
+  assert.ok(Math.abs(padA - padB) < 1e-6, 'station footprint is flattened to a shared support height');
+  for (let i = 0; i + 1 < domain.route.length; i++) {
+    const a = domain.route[i], b = domain.route[i + 1];
+    const length = Math.hypot(b.east - a.east, b.north - a.north);
+    const steps = Math.ceil(length / 2);
+    let previous = sampler.sample(a.east, a.north).height;
+    for (let step = 1; step <= steps; step++) {
+      const t = step / steps;
+      const current = sampler.sample(a.east + (b.east - a.east) * t, a.north + (b.north - a.north) * t).height;
+      assert.ok(Math.abs(current - previous) / (length / steps) <= 0.1201, `${domain.id} route ${i} grade`);
+      previous = current;
+    }
+  }
+});
+
 test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', () => {
   const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
   const west = buildTerrainChunk(sampler, { x: 0, z: 0 });
