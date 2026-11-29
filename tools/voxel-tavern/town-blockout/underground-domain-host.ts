@@ -15,6 +15,7 @@ import type { UndergroundWater90OreVisual } from './town-c2-underground-water-mi
 import { resolveR30ShaftContract } from './town-c-r30-shaft-contract.js';
 import {r30DeepFrames,r30DeepLocalFeet,r30DeepWorldFeet,r30DepthLinks,r30DeepRoomProposals} from './town-c-r30-deep-layer-contract.js';
 import {createR30DeepHost} from './town-c-r30-deep-host.js';
+import type {R30PumpHouseBridge} from './town-c-r30-pump-port.js';
 import {mountR30InterlayerLift,r30InterlayerLiftSite,splitR30LiftAperture,type R30InterlayerRide} from './town-c-r30-interlayer-lift.js';
 import {createR30C2Consumer,type R30DeepRoomPort} from './town-c-r30-c2-consumer.js';
 import {createR30OreActions} from './town-c-r30-ore-actions.js';
@@ -219,6 +220,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
    * which validates the snapshot via the certified port (single
    * validation point). Absent bridge (or no snapshot yet) leaves
    * the scene's baseline untouched. */
+  pumpHouseBridge?:R30PumpHouseBridge;
   waterBridge?: Readonly<{
     readWaterSnapshot?: () => AcceptedUndergroundWaterSnapshot | undefined;
     highWaterOffsetM?: number;
@@ -594,7 +596,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     supportsMineInteractionFoot:p=>{const q=passageAt(p.east,p.north);return !!q&&Math.abs(q.floor-p.height)<.025}});
   let lowerApertureOpen=false;
   const site=r30InterlayerLiftSite.aperture.lower;
-  const deepHost=createR30DeepHost({parent,seamRegistered:registeredSeam,
+  const deepHost=createR30DeepHost({parent,seamRegistered:registeredSeam,pumpBridge:options.pumpHouseBridge,
     liftAperture:options.interlayerRide?{site:{lower:site,height:0,ceiling:site.ceiling},readOpen:()=>lowerApertureOpen,
       split:(rect,hole)=>splitR30LiftAperture({minX:rect.minE,maxX:rect.maxE,minZ:rect.minN,maxZ:rect.maxN},{minX:hole.minE,maxX:hole.maxE,minZ:hole.minN,maxZ:hole.maxN})
         .map(r=>({minE:r.minX,maxE:r.maxX,minN:r.minZ,maxN:r.maxZ}))}:undefined,
