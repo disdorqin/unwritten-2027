@@ -83,7 +83,7 @@ try{
   await shot('06-glide-landed');
   result.step='return';
   // Route avoids the main isle's rocky underside and the approach piers.
-  await walk(400,340);await walk(400,64);await walk(80,64);
+  await walk(400,340);await walk(400,70);await walk(80,70);await walk(80,64);
  }
  await turn(Math.PI);await shot('07-return');assert.deepEqual(result.errors,[]);result.status='passed';
 }catch(error){result.failure=String(error);if(page){try{await shot('failed')}catch{}}process.exitCode=1;}
