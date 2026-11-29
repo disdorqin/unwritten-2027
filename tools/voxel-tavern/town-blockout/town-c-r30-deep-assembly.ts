@@ -194,6 +194,7 @@ export function createR30DeepAssembly(options:Readonly<{
  }
  return {sync,contracts:r30DeepTransitContracts,activeDomain:()=>activeDomain,
   availableLayers:()=>[...available],openLinks:()=>[...openLinks],
+  mountedLayerRoot:(layer:Layer)=>!disposed&&layerCurrent(layer)?scenes.get(layer)?.group:undefined,
   supportsArrival:preflight,blocksLayerBoundary,
   passageAt(domain:string,east:number,north:number,radius=.27,height=1.8){
    const foot=options.readAcceptedFoot?.();

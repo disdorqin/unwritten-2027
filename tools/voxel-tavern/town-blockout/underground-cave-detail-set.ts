@@ -1,7 +1,8 @@
 import {
-  BufferGeometry, Float32BufferAttribute, Group, InstancedMesh, Matrix4,
+  Box3, BufferGeometry, Float32BufferAttribute, Group, InstancedMesh, Matrix4, MeshLambertMaterial,
   Mesh, MeshStandardMaterial, Object3D, OctahedronGeometry, Vector3,
 } from 'three';
+import {makeCampGrain} from './town-c-r30-camp-art.js';
 
 /** Goal-A's four existing underground layers; this set only adds visual dressing. */
 export const GOAL_A_CAVE_DETAIL_LAYERS = Object.freeze([
@@ -18,6 +19,9 @@ export type CaveDetailPose = Readonly<{
   yaw?: number;
   /** A uniform factor applied to the supplied Kenney source models. */
   scale?: number;
+  wallRelief?:true;
+  reliefId?:string;
+  additional?:readonly CaveDetailPose[];
 }>;
 export type GoalACaveDetailMount = Readonly<{
   layer: GoalACaveDetailLayer;
@@ -117,9 +121,43 @@ export function mountGoalACaveDetailLayers(
   const mountedLayers: GoalACaveDetailLayer[] = [];
   const scaleMatrix = new Matrix4();
   let visualMeshCount = 0;
+  const reliefMap=makeCampGrain('rock');
+  const reliefStone=new MeshLambertMaterial({map:reliefMap,color:0x77736b});
+  const reliefShadow=new MeshLambertMaterial({map:reliefMap,color:0x535b5d});
+  // Bake neither a new cave nor collision. Fit the actual CC0 mesh silhouette
+  // into a thin wall-face inset, using original geometry, local asset IDs
+  // and the same nearest-sampled stone palette as existing underground art.
+  function relief(root:Group,template:Object3D,id:string,x:number,material:MeshLambertMaterial){
+    const clone=template.clone(true),carrier=new Group();carrier.add(clone);
+    carrier.updateMatrixWorld(true);
+    const bounds=new Box3().setFromObject(carrier),size=bounds.getSize(new Vector3()),center=bounds.getCenter(new Vector3());
+    if(bounds.isEmpty()||Math.min(size.x,size.y,size.z)<=0)return;
+    clone.position.sub(center); // carrier's unscaled local bounding centre
+    carrier.scale.set(.17/size.x,.32/size.y,.045/size.z);
+    carrier.position.set(x,0,-.015);
+    clone.traverse(node=>{if(node instanceof Mesh){node.material=material;node.userData={owner:'goal-a',assetId:'ga-cave-relief/'+id,prototypeId:template===templates.corner?'kenney-template-detail':'kenney-template-wall-detail-a',resourceOwner:'goal-a-cave-detail-host',kind:'static',revision:'r2',visualOnly:true,collision:false};visualMeshCount++}});
+    root.add(carrier);
+  }
 
   for (const mount of mounts) {
     const { target, layer, pose } = mount;
+    if(pose.wallRelief){
+      for(const point of [pose,...(pose.additional??[])]){
+        if(!point.wallRelief||!point.reliefId||!point.position.every(Number.isFinite)||!Number.isFinite(point.yaw))continue;
+        const root=new Group();root.name='goal-a/underground/'+layer+'/wall-relief/'+point.reliefId;
+        root.position.set(...point.position);root.rotation.y=point.yaw!;
+        root.userData={owner:'goal-a',assetId:'ga-cave-wall-relief/'+layer+'/'+point.reliefId,domainId:({'crystal-cavern':'underground/crystal','deep-mine':'underground/mine-2','warrior-city':'underground/warrior-city','vault':'underground/palace'})[layer],spaceId:layer+'/'+point.reliefId,kind:'static',revision:'r2',resourceOwner:'goal-a-cave-detail-host',supportId:'surveyed-wall-face',bounds:{min:[-.19,-.19,-.04],max:[.19,.19,.02]},visualOnly:true,collision:false,interaction:false,assetLicense:'CC0'};
+        relief(root,templates.corner,layer+'/'+point.reliefId+'/corner',-.095,reliefStone);
+        relief(root,templates.wall,layer+'/'+point.reliefId+'/wall',.095,reliefShadow);
+        // Small inset seam and mineral flecks share the same rock face.
+        const crack=new Mesh(fissure,fissureMaterial);crack.scale.set(.42,.42,1);crack.position.set(0,-.015,.009);root.add(crack);visualMeshCount++;
+        const ore=new InstancedMesh(oreGeometry,oreMaterial,3);
+        for(let i=0;i<3;i++){scaleMatrix.makeScale(.27,.35,.12);scaleMatrix.setPosition(-.12+i*.105,-.11+i*.025,.009);ore.setMatrixAt(i,scaleMatrix)}
+        ore.computeBoundingBox();ore.computeBoundingSphere();root.add(ore);visualMeshCount++;
+        target.add(root);ownedRoots.push(root);
+      }
+      mountedLayers.push(layer);continue;
+    }
     const [east, height, north] = pose.position;
     const scale = pose.scale ?? .18;
     const root = new Group();
@@ -198,6 +236,7 @@ export function mountGoalACaveDetailLayers(
         root.removeFromParent();
         root.clear();
       }
+      reliefStone.dispose();reliefShadow.dispose();reliefMap.dispose();
       fissure.dispose();
       fissureMaterial.dispose();
       oreGeometry.dispose();

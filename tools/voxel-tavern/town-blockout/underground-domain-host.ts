@@ -1,4 +1,5 @@
-import { Box3, Group, Vector3 } from 'three';
+import { Group, Vector3 } from 'three';
+import {surveyGoalACaveWallSites} from './goal-a-cave-wall-sites.js';
 import { resolveUndergroundShaftRegistration } from '../../../src/presence/underground-shaft-registration.js';
 import { undergroundCampPickaxe,resolveUndergroundCampPickaxeSite,type UndergroundCampPickaxeResult } from '../../../src/shared/underground-camp-pickaxe.js';
 import { createUndergroundMineLayout, type UndergroundMineSpec } from './underground-mine-layout';
@@ -449,19 +450,14 @@ export function mountUndergroundDomainHost(options: Readonly<{
   const caveDetails=createGoalACaveDetailHost();
   const caveUnregister=new Map<GoalACaveDetailLayer,Readonly<{target:Group;unregister:()=>void}>>();
   let caveAssets:LoadedGoalACaveDetails|undefined,caveDisposed=false;
-  function cavePose(target:Group){
-    target.updateWorldMatrix(true,true);
-    const bounds=new Box3().setFromObject(target);
-    const point=bounds.isEmpty()?new Vector3():new Vector3(bounds.min.x+.8,bounds.min.y+.025,(bounds.min.z+bounds.max.z)*.5);
-    target.worldToLocal(point);
-    return {position:[point.x,point.y,point.z] as const,scale:.18};
-  }
+  // Wall sites are surveyed once per mounted root, never per frame.
   function registerCaveLayer(layer:GoalACaveDetailLayer,target:Group|undefined){
     const current=caveUnregister.get(layer);
     if(!target){current?.unregister();caveUnregister.delete(layer);return}
     if(current?.target===target)return;
     current?.unregister();
-    const unregister=caveDetails.register(layer,target,cavePose(target));
+    const [pose,...additional]=surveyGoalACaveWallSites(layer,target);
+    const unregister=pose?caveDetails.register(layer,target,{...pose,additional}):()=>undefined;
     caveUnregister.set(layer,{target,unregister});
   }
   // The -90 crystal pocket is a separate mounted domain, not the mine root.
@@ -607,17 +603,8 @@ export function mountUndergroundDomainHost(options: Readonly<{
     blocks:(domain,point,radius)=>interlayerLift?.blocks(domain,point,radius)===true||deepAssembly.blocksLayerBoundary(domain,point,radius)});
   const c2Consumer=options.deepRooms&&!options.deepAssemblyBridge?createR30C2Consumer(options.deepRooms,deepHost):undefined;
   const deepBridge=c2Consumer?.bridge??options.deepAssemblyBridge;
-  const caveAwareDeepBridge=deepBridge?{
-    ...deepBridge,
-    mountLayer(layer:'minus165'|'minus190',frame:typeof r30DeepFrames['minus165']){
-      const scene=deepBridge.mountLayer(layer,frame);
-      if(!scene)return scene;
-      const unregister=caveDetails.register(layer==='minus165'?'warrior-city':'vault',scene.group,cavePose(scene.group));
-      return {...scene,dispose(){unregister();scene.dispose()}};
-    },
-  }:undefined;
   const deepAssembly=createR30DeepAssembly({parent,seamRegistered:registeredSeam,
-    bridge:caveAwareDeepBridge,readAcceptedFoot:options.readAcceptedDomainFoot,
+    bridge:deepBridge,readAcceptedFoot:options.readAcceptedDomainFoot,
     supportsSecondMine:p=>deepHost.supportsArrival('underground/mine-2',p),secondMineMouthReady:mouth=>deepHost.acceptsMouth(mouth)});
   // Existing viewer already invokes mounted.sync()/dispose(). Preserve its
   // entry point and lifecycle, even before A supplies accepted domain feet.
@@ -683,7 +670,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
   }
-  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();registerCaveLayer('crystal-cavern',crystalHost?.mounted?.group);mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();
+  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();registerCaveLayer('crystal-cavern',crystalHost?.mounted?.group);mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();registerCaveLayer('warrior-city',deepAssembly.mountedLayerRoot('minus165'));registerCaveLayer('vault',deepAssembly.mountedLayerRoot('minus190'));
     // When the physically connected passage is active, retain the adjacent
     // second-mine geometry without enabling its movement domain.
     if(deepHost.mounted&&deepAssembly.activeDomain()===r30LinkDomain(r30DepthLinks[0])&&deepAssembly.openLinks().includes(r30DepthLinks[0].id))
