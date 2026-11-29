@@ -105,6 +105,18 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     corridorWidth, .16, corridorLength + portalOverlap * 2);
   box(group, 'life-band-main-corridor-ceiling', hull, 0, roomHeight + .08, corridorLength / 2,
     corridorWidth + wallThickness * 2, .16, corridorLength + portalOverlap * 2);
+  // Two service raceways and a repeated shallow cross-rib break up the long
+  // ceiling plane without lowering the 3.6 m clear interior or changing physics.
+  for (const side of [-1, 1] as const) {
+    box(group, `life-band-ceiling-raceway-${side < 0 ? 'port' : 'starboard'}`, trim,
+      side * 1.58, 3.38, corridorLength / 2, .14, .13, corridorLength);
+  }
+  roomCenters.forEach((center, index) => {
+    box(group, `life-band-ceiling-cross-rib-${index + 1}`, hull, 0, 3.32, center,
+      corridorWidth, .12, .16);
+    box(group, `life-band-ceiling-cross-rib-light-${index + 1}`, cool, 0, 3.23, center,
+      .72, .035, .07);
+  });
   const doorHalf = 1.5;
   for (const side of [-1, 1] as const) {
     const x = side * (corridorHalf + wallThickness / 2);

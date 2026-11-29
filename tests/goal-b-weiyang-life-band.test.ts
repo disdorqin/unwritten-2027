@@ -59,6 +59,15 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
     }
     assert.equal(band.dimensions.doorWidth, 2.2);
     assert.equal(band.dimensions.doorHeight, 2.4);
+    assert.ok(find(band, 'life-band-ceiling-raceway-port'));
+    assert.ok(find(band, 'life-band-ceiling-raceway-starboard'));
+    for (let index = 1; index <= 7; index++) {
+      assert.ok(find(band, `life-band-ceiling-cross-rib-${index}`));
+      assert.ok(find(band, `life-band-ceiling-cross-rib-light-${index}`));
+      const aisle = band.rooms[0]!.approach;
+      assert.equal(band.blockedAt(aisle.east + (index - 1) * 7, aisle.north), false,
+        'ceiling-only detail leaves the full 4 m aisle walkable');
+    }
     for (const room of band.rooms) {
       assert.ok(find(band, `life-${room.id}-door-frame-left`), `${room.id} has a visible inner threshold rail`);
       assert.ok(find(band, `life-${room.id}-door-frame-right`), `${room.id} has a visible outer threshold rail`);
