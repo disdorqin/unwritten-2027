@@ -110,11 +110,16 @@ function setWalking(next: boolean): void {
   if (next) {
     const support = supportAtRegion(active, activeDomain.entry.east, activeDomain.entry.north);
     if (!support) { walking = false; orbit.enabled = true; return; }
-    const focus = activeDomain.pois[0];
+    const focus = activeDomain.route[1] ?? activeDomain.pois[0];
     yaw = -Math.atan2(focus.east - activeDomain.entry.east, focus.north - activeDomain.entry.north);
     pitch = -0.05;
-    const spawnEast = activeDomain.entry.east - 4;
-    const spawnNorth = activeDomain.entry.north - 4;
+    syncEye();
+    const next = activeDomain.route[1] ?? activeDomain.pois[0];
+    const routeEast = next.east - activeDomain.entry.east;
+    const routeNorth = next.north - activeDomain.entry.north;
+    const routeLength = Math.hypot(routeEast, routeNorth) || 1;
+    const spawnEast = activeDomain.entry.east + routeEast / routeLength * 6;
+    const spawnNorth = activeDomain.entry.north + routeNorth / routeLength * 6;
     const spawnSupport = supportAtRegion(active, spawnEast, spawnNorth) ?? support;
     camera.position.set(spawnEast, spawnSupport.height + 1.65, -spawnNorth);
     canvas.requestPointerLock?.();
@@ -155,11 +160,17 @@ function walk(delta: number): void {
   const dx = (fx * forward + sx * side) / length * speed;
   const dz = (fz * forward + sz * side) / length * speed;
   const oldFoot = camera.position.y - 1.65;
-  for (const [x, z] of [[camera.position.x + dx, camera.position.z], [camera.position.x + dx, camera.position.z + dz], [camera.position.x, camera.position.z + dz]]) {
+  const candidates = [
+    [camera.position.x + dx, camera.position.z + dz],
+    [camera.position.x + dx, camera.position.z],
+    [camera.position.x, camera.position.z + dz],
+  ];
+  for (const [x, z] of candidates) {
     const support = supportAtRegion(active, x, -z);
     if (!support || Math.abs(support.height - oldFoot) > 0.82 || isBlocked(x, oldFoot, z)) continue;
     camera.position.set(x, support.height + 1.65, z);
     syncEye();
+    break;
   }
 }
 

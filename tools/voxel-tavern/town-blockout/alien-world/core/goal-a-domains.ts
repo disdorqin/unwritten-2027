@@ -53,7 +53,7 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       poi('landing-station', 'building', 80, 96, [36, 28]),
       poi('dry-river-transport', 'landform', 352, 336, [180, 24]),
     ]),
-    route: Object.freeze([point(64, 64), point(160, 140), point(240, 240), point(352, 336), point(320, 120), point(120, 100), point(80, 64)]),
+    route: Object.freeze([point(64, 64), point(80, 82), point(160, 140), point(240, 240), point(352, 336), point(320, 120), point(120, 100), point(80, 64)]),
     boundaryMargin: 20,
   }),
   Object.freeze({

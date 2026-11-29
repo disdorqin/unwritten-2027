@@ -167,3 +167,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - `130f028d` 增加只在 `/tools/voxel-tavern/town-blockout/alien-world/preview.html` 的本地候选预览，四域可切、可看2/8/32m LOD、相机环视及第一人称候选移动/支撑提示；Playwright切域检查通过，浏览器0 error/0 warning，预览测得构建约128–156ms、静态约169–188 draw和11k tris（桌面单次预览数据，不能算R7性能证据）。没有改正式viewer/主协议。
 - 资源：`b02deed3` 依总控规程重试获取Kenney Modular Cave Kit，保留原包在本地 `.evidence/goal-assets/goal-a/kenney-modular-cave-kit/`（SHA256已核）；登记两枚未修改detail GLB及CC0原license到 `assets-source/goal-world/`、`public/licenses/goal-world/`。当前仅作为地下/赤砾矿坑细节候选来源，尚未由运行时加载；指定Poly Haven纹理包仍未入库。没有增加依赖、修改公共viewer、presence协议或Friend1。
 - 当前施工阶段：R1进行中，已出现256m地形样板、四域mesh/route/POI场景构成与本地视觉环视，但还没完成四落区对照图库精修、真实host锚接线、正式入口/回程或连续第一人称全路线验收；R2余项、R3物理修补、R4/R5参考图精修、R6玩法、R7真实性能与全程验收均未完成。地下生产开孔、迁站、总控接线继续保持门槛；继续推进授权内的地下候选和域内实体，不等这些外部阶段门。
+
+## 2026-11-29 R1候选预览第一人称路线碰撞修正
+- 在本地 Goal-A 预览实走时确认 `walk()` 逐个尝试斜向/横向/纵向候选却不停止，后续旧坐标候选覆盖前一步，使斜向路由实际退化为直行；第一人称起步同时未立即同步镜头 yaw。已改为优先斜向、碰撞时横向/纵向滑步，首个可行位置即采纳，并在进入步行时同步相机朝向。
+- 保留降落入口至首个POI的缓坡引导点 E80/N82。Playwright + Edge 对本地 `preview.html` 实际按住W 7.5秒，位置从 E68/N68.5 移至约 E86.6/N87.1；地面支撑Δ0.00m，控制台错误0。该候选证明移动状态不再被覆盖，但还未证明陌生玩家可从门外精确进入4m门洞/完整建筑游走，后续需继续R3物理与路线修补。
+- `tests/town-alien-terrain.test.ts`、`tests/town-alien-terrain-mesh.test.ts`、`tests/town-alien-region-scene.test.ts` 共14/14；`npx tsc --noEmit`及`git diff --check`通过。测试截图只留在未跟踪`.evidence/`，不纳入提交。当前仅修本地候选预览移动与路线，不表示正式入口接线或R1–R7完成。
