@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  buildTerrainChunk, createTerrainSampler, PLANET_BOUNDS, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportOnChunk,
+  build256mTerrainSample, buildTerrainChunk, createTerrainSampler, PLANET_BOUNDS, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportInSample, supportOnChunk,
   sampleFixture, TERRAIN_REVISION, valueNoise2D,
 } from '../tools/voxel-tavern/town-blockout/alien-world/core/index';
 
@@ -29,6 +29,28 @@ test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', (
     assert.deepEqual(Array.from(west.positions.slice(westOffset, westOffset + 3)),
       Array.from(east.positions.slice(eastOffset, eastOffset + 3)));
   }
+});
+
+test('GA21: shared 256m sample covers sixteen stable chunks with near-only support', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
+  const sample = build256mTerrainSample(sampler);
+  assert.equal(sample.ownerId, 'red-gravel');
+  assert.equal(sample.revision, TERRAIN_REVISION);
+  assert.deepEqual(sample.bounds, SAMPLE_BOUNDS);
+  assert.equal(sample.chunks.length, 16);
+  assert.deepEqual(sample.chunks.map(({ key }) => [key.x, key.z]),
+    Array.from({ length: 16 }, (_, i) => [i % 4, Math.floor(i / 4)]));
+  for (const [east, north] of [[0, 0], [64, 64], [128, 128], [256, 256]]) {
+    const support = supportInSample(sample, east, north);
+    assert.ok(support);
+    assert.ok(Math.abs(support.height - sampler.sample(east, north).height) < 1e-5);
+  }
+  const coarse = build256mTerrainSample(sampler, 8);
+  assert.equal(supportInSample(coarse, 128, 128), undefined);
+  sample.dispose();
+  assert.equal(sample.isDisposed(), true);
+  assert.equal(supportInSample(sample, 128, 128), undefined);
+  coarse.dispose();
 });
 
 test('GA22: LOD chunks retain owner/revision, fixed outer samples, abort, and dispose lifecycle', () => {

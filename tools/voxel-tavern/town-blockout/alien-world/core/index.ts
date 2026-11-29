@@ -52,6 +52,16 @@ export interface TerrainSupport {
   readonly normalNorth: number;
 }
 
+export interface TerrainSampleRegion {
+  readonly ownerId: string;
+  readonly revision: string;
+  readonly bounds: TerrainBounds;
+  readonly lod: 2 | 8 | 32;
+  readonly chunks: readonly TerrainChunk[];
+  isDisposed(): boolean;
+  dispose(): void;
+}
+
 export interface PlanetSpec {
   readonly id: 'red-gravel' | 'floating-garden' | 'silent-signal';
   readonly seed: number;
@@ -248,6 +258,50 @@ export function supportOnChunk(chunk: TerrainChunk, east: number, north: number)
   const dn = firstTriangle ? (c[1] - a[1]) / chunk.spacing : (d[1] - b[1]) / chunk.spacing;
   const inv = 1 / Math.hypot(de, 1, dn);
   return Object.freeze({ height, normalEast: -de * inv, normalUp: inv, normalNorth: -dn * inv });
+}
+
+/** Build the required 256x256m first hand-off from sixteen stable 64m chunks. */
+export function build256mTerrainSample(
+  sampler: TerrainSampler, lod: 2 | 8 | 32 = 2, signal?: AbortSignal,
+): TerrainSampleRegion {
+  const chunks: TerrainChunk[] = [];
+  try {
+    for (let z = 0; z < 4; z++) {
+      for (let x = 0; x < 4; x++) {
+        if (signal?.aborted) throw signal.reason ?? new DOMException('terrain sample build aborted', 'AbortError');
+        chunks.push(buildTerrainChunk(sampler, { x, z }, lod, signal));
+      }
+    }
+  } catch (error) {
+    for (const chunk of chunks) chunk.dispose();
+    throw error;
+  }
+  let disposed = false;
+  return Object.freeze({
+    ownerId: sampler.planetId, revision: sampler.revision, bounds: SAMPLE_BOUNDS, lod,
+    chunks: Object.freeze(chunks),
+    isDisposed: () => disposed,
+    dispose: () => {
+      if (disposed) return;
+      for (const chunk of chunks) chunk.dispose();
+      disposed = true;
+    },
+  });
+}
+
+/** Find the ready near-LOD support mesh for a point; coarse visual chunks are never accepted. */
+export function supportInSample(region: TerrainSampleRegion, east: number, north: number): TerrainSupport | undefined {
+  if (region.isDisposed() || region.lod !== 2 ||
+    east < region.bounds.minEast || east > region.bounds.maxEast ||
+    north < region.bounds.minNorth || north > region.bounds.maxNorth) return undefined;
+  const chunk = region.chunks.find(({ bounds }) =>
+    east >= bounds.minEast && east <= bounds.maxEast && north >= bounds.minNorth && north <= bounds.maxNorth);
+  if (!chunk) return undefined;
+  // Prefer east/south chunk at exact seams except the outer boundary for stable selection.
+  const preferred = region.chunks.find(({ bounds }) =>
+    east >= bounds.minEast && (east < bounds.maxEast || bounds.maxEast === region.bounds.maxEast) &&
+    north >= bounds.minNorth && (north < bounds.maxNorth || bounds.maxNorth === region.bounds.maxNorth));
+  return supportOnChunk(preferred ?? chunk, east, north);
 }
 
 /** Stable golden fixture: 256m square bounds and fixed sample locations for cross-runtime checks. */
