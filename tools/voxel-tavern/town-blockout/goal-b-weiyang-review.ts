@@ -27,6 +27,14 @@ addEventListener('keydown',e=>{
     const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
     ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
   }
+  if(e.code==='KeyE'&&!e.repeat&&deck==='upper'){
+    const focused=ship.navigationActivity.focus(foot);
+    if(focused.accepted&&ship.navigationActivity.snapshot().state!=='active')ship.navigationActivity.start('keyboard',performance.now());
+  }
+  const dial=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];
+  if(dial!==undefined&&deck==='upper'&&ship.navigationActivity.snapshot().state==='active'){
+    ship.navigationActivity.rotateDial(dial,1,'keyboard',performance.now());e.preventDefault();return;
+  }
   const target=({Digit1:'lower',Digit2:'middle',Digit3:'upper'} as Record<string,WeiyangDeckId>)[e.code];
   if(target&&!e.repeat&&target!==deck&&ship.ring.boardPassenger(foot))ship.ring.requestElevatorDeck(target);
 });
@@ -49,8 +57,10 @@ function frame(now:number){
   camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
   renderer.render(scene,camera);
   const selected=destinations.find(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
-  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'');
-  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
+  const nav=ship.navigationActivity.snapshot();
+  if(deck==='upper')ship.navigationActivity.focus(foot);
+  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'');
+  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

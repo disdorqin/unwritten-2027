@@ -52,7 +52,7 @@ export function createGoalBWeiyangNavigationActivity(cabins:WeiyangNavigationCab
   bridge.room.add(group);
   let state:WeiyangNavigationState='idle',startedAt=0,input:WeiyangNavigationInput|undefined,disposed=false;
   let bearings=[0,0,0];
-  const progress=()=>bearings.filter((value,index)=>value===TARGETS[index]).length;
+  const progress=()=>state==='active'||state==='success'?bearings.filter((value,index)=>value===TARGETS[index]).length:0;
   const result=(accepted:boolean,reason?:WeiyangNavigationResult['reason']):WeiyangNavigationResult=>Object.freeze({
     accepted,activityId:'weiyang.navigation-simulation',domainId:'weiyang-orbital-station',partId:'bridge-chart-console',
     state,progress:progress(),total:3,bearings:Object.freeze([...bearings]),input,reason,localOnly:true,
