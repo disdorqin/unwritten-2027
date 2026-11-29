@@ -1,46 +1,46 @@
-# 鐙珛鎬ц兘寮曟搸 v0.1锝淔riend1 / lane-friend
-## 瀹氫綅涓庣姝簨椤?
-鍚屼竴娓告垙鍐呭彲绉绘鐨勫鎴风鎬ц兘瀛愮郴缁燂紝涓嶆槸鍙︿竴濂楀湴鍥炬垨鐜╂硶寮曟搸銆傜函鏍稿績鍙鎻忚堪绗?typed arrays锛岄€氳繃adapter娑堣垂Three鍦烘櫙锛涙ā鍨嬨€佹敮鎾戙€佺鎾炪€佽仈鏈虹敱鍘無wner淇濇寔鏉冨▉銆傛柊澧炰换浣曟ā鍨嬪彲娉ㄥ唽owner/id/revision/bounds/staticGeometry/coverageRequired锛屾棤闇€閲嶅啓鏍稿績銆佹棤闇€鍦ㄦ牳蹇冨垪鍑洪晣鍚嶃€佸北鍚嶆垨璧勪骇鍚嶃€傛棫妯″瀷鏈€傞厤鏃朵繚鐣欏師娓叉煋璺緞銆傛€ц兘寮曟搸涓嶄細浣夸换鎰忓鏉傛ā鍨嬭嚜鍔ㄩ浂鎴愭湰锛氬姩鎬併€侀€忔槑銆佷氦浜掋€侀楠肩瓑涓嶅畨鍏ㄥ悎鎵归』鍘熸牱鍥為€€銆傜幇闃舵涓嶆帴鐢熶骇viewer銆?
-## 宸插缓妯″潡涓庢墿灞曚换鍔?
-|璺緞|褰撳墠瀹炵幇|Friend1鍚庣画|
+# 独立性能引擎 v0.1｜Friend1 / lane-friend
+## 定位与禁止事项
+同一游戏内可移植的客户端性能子系统，不是另一套地图或玩法引擎。纯核心只读描述符/typed arrays，通过adapter消费Three场景；模型、支撑、碰撞、联机由原owner保持权威。新增任何模型可注册owner/id/revision/bounds/staticGeometry/coverageRequired，无需重写核心、无需在核心列出镇名、山名或资产名。旧模型未适配时保留原渲染路径。性能引擎不会使任意复杂模型自动零成本：动态、透明、交互、骨骼等不安全合批须原样回退。现阶段不接生产viewer。
+## 已建模块与扩展任务
+|路径|当前实现|Friend1后续|
 |---|---|---|
-|index.ts|鍗曚竴鍏紑鍏ュ彛|鐗堟湰鍖朅PI锛屼笉鏆撮湶鍐呴儴鍙彉瀵硅薄|
-|residency.ts/core/planner.ts|璺濈/婊炲洖/蹇呬繚瑕嗙洊瑙勫垝|绉诲姩棰勬祴銆佸鐜╁鏈湴瑙嗚銆佸姩鎬侀绠梶
-|core/contracts.ts/core/registry.ts/core/engine.ts|閫氱敤鎻忚堪绗︺€佺鍙ｃ€佺櫥璁般€侀€愬抚椹荤暀瑙勫垝|澧為噺绱㈠紩/鍙樻洿璁㈤槄銆佸揩鐓с€佺湡姝ｆ祦閫佹墽琛屽櫒|
-|cache/resource-cache.ts|瀛楄妭棰勭畻銆丩RU銆佸紩鐢ㄧ绾︺€侀噴鏀緗CPU/GPU鍒嗘睜銆佸叡浜潗璐ㄧ汗鐞嗗紩鐢ㄣ€丟PU涓婁笅鏂囦涪澶便€佸唴瀛橀珮姘翠綅|
-|streaming/build-coordinator.ts|寮傛浠诲姟鍘婚噸銆佸彇娑堛€佽繃鏈熺粨鏋滈噴鏀緗鐪熸Worker姹犮€佷紭鍏堢骇鏇存柊銆侀檺骞跺彂銆侀噸璇曘€佷紶杈撴墍鏈夋潈|
-|streaming/budget-queue.ts|鍒嗙墖浼樺厛闃熷垪銆佸瓧鑺?棰勮鏃堕棿棰勭畻銆佸疄娴嬭秴棰勭畻|涓婁紶鍒囩墖銆侀ゥ楗块槻鎶ゃ€侀€傚簲甯ф椂銆佷换鍔″け璐ユ仮澶峾
-|rendering/visibility.ts|淇濆畧鍙鎬у喅瀹殀鍥哄畾chunk bounds銆佽閿?淇濆畧閬尅锛宲roof key鍚玸cene revision+camera epoch锛岃浆鍚戝悗杩囨湡璇佹嵁澶辨晥|
-|rendering/batching.ts|瀹夊叏鍚堟壒鍒濈瓫|鍒嗗潡鍑犱綍鍚堝苟銆佸疄渚嬪寲銆侀€忔槑/浜や簰/闃村奖绛夊洖閫€銆丠LOD鍙婃帴缂潀
-|simulation/visual-scheduler.ts|绾瑙変换鍔″垎棰戯紝涓嶈拷璧剁垎鍙憒杩滃绮掑瓙/鍔ㄧ敾/闊虫晥棰勭畻锛涙潈濞佷豢鐪熶笉鎺ユ璋冨害|
-|metrics/frame-profiler.ts|瀹屾暣甯у垎浣嶆暟鍜岄暱甯CPU鍚勯樁娈点€佺湡瀹炲紓姝PU璁℃椂銆佷笂浼犮€佺紦瀛樺懡涓€佸唴瀛樸€佸喎/鐑惎鍔▅
-|adapters/|閫氱敤Three涓栫晫鍖呭洿鐩掔櫥璁版牱渚媩Three GPU绔彛/Worker/瀹夸富妗
-## 鍐荤粨鎺ュ彛涓庢暟鎹祦
-鐧昏鈫掓寜浣嶇疆瑙勫垝鈫掓煡CPU/GPU缂撳瓨鈫掑紓姝ユ瀯寤衡啋棰勭畻涓婁紶鈫掓浛鎹㈡椂淇濈暀鍘熺綉鏍尖啋鍙敼鍙樺彲瑙侀泦鍚堚啋鎸夊紩鐢ㄩ噴鏀俱€傛覆鏌搆ey=(owner,id,revision,tier)锛寉aw缁濅笉鍙備笌椹荤暀/缃戞牸鐢熸垚key锛涢伄鎸roof渚嬪锛岄渶鍖呭惈鐩告満鐗堟湰銆侭uildCoordinator鍏变韩涓€涓狿romise锛岃皟鐢ㄦ柟鍙兘鐢卞崟涓€鍗忚皟鑰呮帴鏀剁粨鏋滃苟杞Щ鎵€鏈夋潈锛屼笉鑳藉涓秷璐硅€呭悇鑷猟ispose锛涘彇娑堟棫revision锛岃繃鏈?閿欒涓嶆浛鎹㈠綋鍓嶅彲鐢ㄨ祫婧愩€傜紦瀛榩ut鎴愬姛鍚庤幏寰楄祫婧愭墍鏈夋潈锛涘け璐ョ敱璋冪敤鑰呴噴鏀撅紱鏄剧ず鏈熼棿鎸乴ease锛宧ide鍚庨噴鏀俱€傚抚闃熷垪浠呭鍙垏鍓插悓姝ュ伐浣滅粰杞椂闄愶紝璁板綍涓嶅彲鎶㈠崰瓒呴绠楋紱bytes鏄浼版彁浜ゅ瓧鑺傝€岄潪瀹為檯GPU甯﹀銆俢overageRequired浠嶉渶鍘熷鍙鍏滃簳锛岃鍒掑櫒涓嶈兘鍑┖鐢熸垚鍦板舰锛涗换浣曟病鏈塺eady璧勬簮鐨勬儏鍐靛洖閫€鏃у涓汇€傛ā鍨嬭嫢鏀瑰彉revision锛屽厛鍑嗗鏂拌祫婧愶紝鍐嶅師瀛愪氦鎹㈡樉绀猴紱鍗歌浇姘歌繙涓嶅奖鍝嶅湴褰upport/blocked銆?
-### 閫傞厤鍣ㄧず渚?
-鏂拌祫浜х敱瀹夸富娉ㄥ唽濡?owner=expansion, id=bridge-01, revision=git-or-content-rev, bounds=瀹為檯涓栫晫绫冲埗鍖呭洿鐩? staticGeometry=true, coverageRequired=false銆傛牳蹇冩棤闇€鐭ラ亾bridge绫诲瀷銆俆hree adapter妫€鏌orld matrix锛堢缉鏀?鏃嬭浆/骞崇Щ锛夈€佹潗璐ㄧ姸鎬佸強浜や簰鏍囩锛屾媶绌洪棿鍧楋紝鑳藉畨鍏ㄤ紭鍖栨墠浣跨敤鏂拌矾寰勶紱鏃ц祫浜т篃鍙€愭壒杩佺Щ銆傚疄闄呭嚑浣曘€丩OD绠€鍖栥€乄orker鍜孏PU绔彛椤籉riend1瀹炵幇锛屼笉鎶婂綋鍓嶇函閫昏緫绉颁綔宸茶繍琛屽紩鎿庛€?
-## 瀹炴柦椤哄簭涓庢敹宸ラ棬
-F0 濂戠害鍐荤粨鍜孋I锛堟€绘帶宸插垵濮嬪寲锛夛紱F1 鐢熶骇娴忚鍣ㄧ湡瀹炴祴缁樹笌褰掑洜锛汧2 Worker/缂撳瓨/棰勭畻鍙婃柊澧炴湭鐭ヨ祫浜ixture锛汧3 Three adapter/闈欐€佸悎鎵广€丠LOD銆侀伄鎸★紱F4 瑙嗚鍒嗛/鐗╃悊鏌ヨ寤鸿锛堜笉鏀规潈濞侊級锛汧5 鎺ョ嚎鍊欓€夈€侀暱甯т笓椤广€佸喎鐑?鎵嬫満/鍏ㄥ浘澶嶆祴銆傛瘡涓€闃舵浜ゅ彲杩愯瀹為檯妯″潡鍙婃柊澧炴柇瑷€锛屼笉鍑嗕互TODO銆佺┖鍑芥暟銆佸崟鍏冩祴璇曠豢鍐掔О鐢熶骇瀹屾垚銆侫/D2/鎬绘帶鍗曞啓鍏叡瀹夸富锛汧鎻愪氦绮剧‘鎺ョ嚎琛ヤ竵锛屼笉鐩存帴淇敼鍏舵枃浠躲€?
-## 鑷姩鍖栨鏌?
-浠庝粨搴撴牴鎵ц锛?
+|index.ts|单一公开入口|版本化API，不暴露内部可变对象|
+|residency.ts/core/planner.ts|距离/滞回/必保覆盖规划|移动预测、多玩家本地视角、动态预算|
+|core/contracts.ts/core/registry.ts/core/engine.ts|通用描述符、端口、登记、逐帧驻留规划|增量索引/变更订阅、快照、真正流送执行器|
+|cache/resource-cache.ts|字节预算、LRU、引用租约、释放|CPU/GPU分池、共享材质纹理引用、GPU上下文丢失、内存高水位|
+|streaming/build-coordinator.ts|异步任务去重、取消、过期结果释放|真正Worker池、优先级更新、限并发、重试、传输所有权|
+|streaming/budget-queue.ts|分片优先队列、字节/预计时间预算、实测超预算|上传切片、饥饿防护、适应帧时、任务失败恢复|
+|rendering/visibility.ts|保守可见性决定|固定chunk bounds、视锥/保守遮挡，proof key含scene revision+camera epoch，转向后过期证据失效|
+|rendering/batching.ts|安全合批初筛|分块几何合并、实例化、透明/交互/阴影等回退、HLOD及接缝|
+|simulation/visual-scheduler.ts|纯视觉任务分频，不追赶爆发|远处粒子/动画/音效预算；权威仿真不接此调度|
+|metrics/frame-profiler.ts|完整帧分位数和长帧|CPU各阶段、真实异步GPU计时、上传、缓存命中、内存、冷/热启动|
+|adapters/|通用Three世界包围盒登记样例|Three GPU端口/Worker/宿主桥|
+## 冻结接口与数据流
+登记→按位置规划→查CPU/GPU缓存→异步构建→预算上传→替换时保留原网格→只改变可见集合→按引用释放。渲染key=(owner,id,revision,tier)，yaw绝不参与驻留/网格生成key；遮挡proof例外，需包含相机版本。BuildCoordinator共享一个Promise，调用方只能由单一协调者接收结果并转移所有权，不能多个消费者各自dispose；取消旧revision，过期/错误不替换当前可用资源。缓存put成功后获得资源所有权；失败由调用者释放；显示期间持lease，hide后释放。帧队列仅对可切割同步工作给软时限，记录不可抢占超预算；bytes是预估提交字节而非实际GPU带宽。coverageRequired仍需原始可见兜底，规划器不能凭空生成地形；任何没有ready资源的情况回退旧宿主。模型若改变revision，先准备新资源，再原子交换显示；卸载永远不影响地形support/blocked。
+### 适配器示例
+新资产由宿主注册如 owner=expansion, id=bridge-01, revision=git-or-content-rev, bounds=实际世界米制包围盒, staticGeometry=true, coverageRequired=false。核心无需知道bridge类型。Three adapter检查world matrix（缩放/旋转/平移）、材质状态及交互标签，拆空间块，能安全优化才使用新路径；旧资产也可逐批迁移。实际几何、LOD简化、Worker和GPU端口须Friend1实现，不把当前纯逻辑称作已运行引擎。
+## 实施顺序与收工门
+F0 契约冻结和CI（总控已初始化）；F1 生产浏览器真实测绘与归因；F2 Worker/缓存/预算及新增未知资产fixture；F3 Three adapter/静态合批、HLOD、遮挡；F4 视觉分频/物理查询建议（不改权威）；F5 接线候选、长帧专项、冷热/手机/全图复测。每一阶段交可运行实际模块及新增断言，不准以TODO、空函数、单元测试绿冒称生产完成。A/D2/总控单写公共宿主；F提交精确接线补丁，不直接修改其文件。
+## 自动化检查
+从仓库根执行：
 - node tools/check-engine-perf-boundary.mjs
 - node node_modules/typescript/bin/tsc -p tools/voxel-tavern/engine-perf-tsconfig.json --noEmit
 - node --import tsx --test tests/town-engine-perf-*.test.ts
-GitHub Actions verify-engine-perf.yml 鍙礋璐ｆ灦鏋?鍔熻兘纭畾鎬ф鏌ワ紱鍏变韩CI runner涓嶈兘璇佹槑鐜╁鐢佃剳FPS銆傛牳蹇冪姝㈠閮?adapter渚濊禆锛宎dapter鍏佽three鍙婂唴閮ㄦ帴鍙ｏ紱璺ㄥ涓昏闂彧鑳界敱鎬绘帶妗ヤ紶鍏ャ€傞潤鎬佹鏌ヤ笉鏄伓鎰忎唬鐮佹矙绠便€?
-鍙戝竷璇佹嵁闂細node --import tsx tools/check-engine-perf-release.mjs <evidence.json>銆傜己鐪熷疄鍘熷鎶ュ憡鐩存帴澶辫触锛汮SON鏍煎紡瑙佷笅銆傚彂甯冮棬鍙鏌ュ０鏄庡拰闃堝€硷紝涓嶈兘鏇夸唬鎬绘帶瀹炴満/瑙嗚/纰版挒鍙奡HA瀹℃牳銆傛瘡涓狿C/鐪熷疄鎵嬫満銆?涓満鏅嚦灏?涓厤瀵癸紝>=120杩炵画甯?arm锛屽浐瀹氭潯浠躲€佷氦閿欓『搴忋€佸畬鏁撮暱甯э紱涓嶅垹闄ゅ紓甯告暟鎹€?0/30FPS鐩爣绾?6.7/33.3ms锛岃剼鏈寜17/34ms瀹瑰樊妫€娴嬶紝骞跺垪鐩爣杈炬垚锛涜浆鍚戞湭杈惧埌鐩爣鏃惰嚦灏慞95涓嬮檷30%鎵嶉€氳繃鏆傚畾鍊欓€夐棬锛屼笉鑳芥爣浣滅粷瀵硅揪鏍囥€傚疄闄呭叏灞€鍙戝竷闂ㄤ粛鐢辨€绘帶鍐冲畾锛屼笉鑷姩閮ㄧ讲銆?
-璇佹嵁schema锛堝瓧娈佃鏄庯紝闈炲疄闄呮暟鎹級锛歴cope=production-browser; baselineSha/candidateSha瀹屾暣40浣? checks={sameContent,sameQuality,coverage,collision,interaction,multiplayer,rollback}鍏ㄤ负true涓斿彲鏍革紱runs=[{runId,deviceClass:'pc'|'mobile-real',case:'plaza-turn'|'crater-turn'|'front-turn'|'rear-turn'|'walk-stream'|'sled'|'cable'|'cold-entry',sameConditions,hardware,viewport,dpr,quality,rawEvidence,errorCount,baseline:FrameCounters[],candidate:FrameCounters[]}]; gpuMs涓嶆敮鎸佹椂null銆傚師濮嬭瘉鎹暀.evidence/鎴栧鏍搁檮浠讹紝涓嶆彁浜ゅ法閲忕紦瀛?绉佸瘑鏁版嵁銆侰I涓嶈嚜鍔ㄨ繍琛屼吉閫犺瘉鎹紝涓嶅緱涓轰簡閫氳繃闃堝€奸殣钘忔ā鍨嬨€佹敼鐢昏川銆佺缉鐭矾绾裤€?
-## PF01 瀹¤ v2锛堢湡瀹炶瘖鏂級
-`adapters/scene-audit.ts` 鐜板湪涓庣紪璇戝櫒鍏辩敤鍒ゅ畾璋撹瘝锛屽苟瑙ｅ喅鏃х粺璁″洓绫荤己鍙ｏ細
+GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；共享CI runner不能证明玩家电脑FPS。核心禁止外部/adapter依赖，adapter允许three及内部接口；跨宿主访问只能由总控桥传入。静态检查不是恶意代码沙箱。
+发布证据门：node --import tsx tools/check-engine-perf-release.mjs <evidence.json>。缺真实原始报告直接失败；JSON格式见下。发布门只检查声明和阈值，不能替代总控实机/视觉/碰撞及SHA审核。每个PC/真实手机、8个场景至少3个配对，>=120连续帧/arm，固定条件、交错顺序、完整长帧；不删除异常数据。60/30FPS目标约16.7/33.3ms，脚本按17/34ms容差检测，并列目标达成；转向未达到目标时至少P95下降30%才通过暂定候选门，不能标作绝对达标。实际全局发布门仍由总控决定，不自动部署。
+证据schema（字段说明，非实际数据）：scope=production-browser; baselineSha/candidateSha完整40位; checks={sameContent,sameQuality,coverage,collision,interaction,multiplayer,rollback}全为true且可核；runs=[{runId,deviceClass:'pc'|'mobile-real',case:'plaza-turn'|'crater-turn'|'front-turn'|'rear-turn'|'walk-stream'|'sled'|'cable'|'cold-entry',sameConditions,hardware,viewport,dpr,quality,rawEvidence,errorCount,baseline:FrameCounters[],candidate:FrameCounters[]}]; gpuMs不支持时null。原始证据留.evidence/或审核附件，不提交巨量缓存/私密数据。CI不自动运行伪造证据，不得为了通过阈值隐藏模型、改画质、缩短路线。
+## PF01 审计 v2（真实诊断）
+`adapters/scene-audit.ts` 现在与编译器共用判定谓词，并解决旧统计四类缺口：
 
-- 闅愯棌绁栧厛锛氬惈涓嶅彲瑙佺鍏堢殑鏁存５瀛愭爲鍗曠嫭璁板叆 `hidden.{objects,meshes,triangles}`锛屼笉鍐嶆妸鍏朵腑瀛愪欢绠楁垚鍙寮€閿€锛堟棫鍋氭硶浼氶亣鍒?`visible=false` 鍙烦鑷韩銆佺鍏堥殣钘忎粛缁熻锛夈€俙skipInvisible:false` 鎵嶈鍏ュ彲瑙併€?
-- 澶氭潗璐細涓夎褰㈡寜 `geometry.groups` + `drawRange` 绮剧‘鍒嗛厤鍒板悇鏉愯川锛涘崟鏉愯川鏃跺拷鐣?groups锛坮enderer 鍗曟潗璐ㄦ暣鎵圭粯鍒讹級銆備笉鍐嶇敤骞冲潎鍊兼帺鐩栫儹鏉愯川銆?
-- 鍔ㄦ€佺埗绾э細`perfDynamic` 娌跨埗閾句紶閫掞紝鍒嗙被涓?`classification.dynamicMeshes`锛屽苟鍖哄垎 `selfDynamicMeshes`銆?
-- 闆跺疄渚嬶細`InstancedMesh.count===0` 璁?`zeroInstanceMeshes`銆? 涓夎褰€佷笉杩涘悎鎵瑰€欓€夈€?
-- 鍙﹀垎绫?skinned/transparent/interactive/multi-material/morph/custom-shader锛涙瘡涓笉鍚堟牸鍊欓€夋妸棣栦釜鍘熷洜缁?`BatchSkip.detail` 甯﹀埌瑙勫垝鎶ュ憡锛屽璁′笌缂栬瘧鍣ㄥ `custom-shader` 浣跨敤鍚屼竴涓皳璇嶏紙`adapters/three-material-rules.ts`锛夈€?
+- 隐藏祖先：含不可见祖先的整棵子树单独记入 `hidden.{objects,meshes,triangles}`，不再把其中子件算成可见开销（旧做法会遇到 `visible=false` 只跳自身、祖先隐藏仍统计）。`skipInvisible:false` 才计入可见。
+- 多材质：三角形按 `geometry.groups` + `drawRange` 精确分配到各材质；单材质时忽略 groups（renderer 单材质整批绘制）。不再用平均值掩盖热材质。
+- 动态父级：`perfDynamic` 沿父链传递，分类为 `classification.dynamicMeshes`，并区分 `selfDynamicMeshes`。
+- 零实例：`InstancedMesh.count===0` 记 `zeroInstanceMeshes`、0 三角形、不进合批候选。
+- 另分类 skinned/transparent/interactive/multi-material/morph/custom-shader；每个不合格候选把首个原因经 `BatchSkip.detail` 带到规划报告，审计与编译器对 `custom-shader` 使用同一个谓词（`adapters/three-material-rules.ts`）。
 
-鐪熷疄鍦烘櫙璇佹嵁锛圥C 鏃犲ご Chrome锛屽叚绔欑偣锛宍.evidence/engine-perf/pf01-scene-audit.json`锛夛細
+真实场景证据（PC 无头 Chrome，六站点，`.evidence/engine-perf/pf01-scene-audit.json`）：
 
-| 绔欑偣 | 鍙缃戞牸 | 鍙涓夎 | 瀹炵粯 draws | 闅愯棌瀛愭爲缃戞牸/涓夎 | 闈欐€?| Instanced | 閫忔槑 | 鑷畾涔夌潃鑹插櫒 | 闆跺疄渚?| 鏉愯川 | 瑙勫垝鐪?draws |
+| 站点 | 可见网格 | 可见三角 | 实绘 draws | 隐藏子树网格/三角 | 静态 | Instanced | 透明 | 自定义着色器 | 零实例 | 材质 | 规划省 draws |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | plaza | 2126 | 2850426 | 542 | 2290 / 2811234 | 2023 | 511 | 24 | 81 | 1 | 703 | 1035 |
 | craterRim | 2115 | 2682640 | 87 | 2396 / 3701330 | 2025 | 500 | 24 | 68 | 1 | 699 | 1038 |
@@ -49,94 +49,106 @@ GitHub Actions verify-engine-perf.yml 鍙礋璐ｆ灦鏋?鍔熻兘纭畾�
 | iceRink | 2256 | 2926508 | 553 | 3055 / 3863060 | 2150 | 588 | 27 | 81 | 0 | 712 | 1069 |
 | station | 2306 | 3229486 | 990 | 3135 / 3805322 | 2183 | 615 | 27 | 98 | 1 | 721 | 1071 |
 
-缁撹锛氶殣钘忓瓙鏍戠害鍗犲叏鏍戜竴鍗婏紙鏃х殑鍙缁熻浼氭妸瀹冨綋寮€閿€锛屾柊鐨勬寜鏈粯鍒跺崟鍒楋級锛涘彲瑙佸唴瀹归噷闆跺鏉愯川銆侀浂鍔ㄦ€佺埗绾э紝浣?68鈥?8 涓嚜瀹氫箟鐫€鑹插櫒缃戞牸鏃犳硶鍚堟壒锛涚珯鐐?draws 87鈥?90銆佸疄缁樹笁瑙?1.16鈥?.58M锛岀珯鍙拌秴鍘?300 draws 棰勭畻锛屾槸鍚庣画 PF04/PF05 鐨勭湡瀹炵摱棰堛€俙dynamicMeshes===0` 璇存槑鐜板瓨闂?鍔ㄧ敾涓嶉潬 `perfDynamic` 鏍囪椹卞姩锛屾帴绾挎椂蹇呴』琛ュ涓绘爣璁版垨鏀圭敤鍙彉瀹炰緥璺緞銆?
+结论：隐藏子树约占全树一半（旧的可见统计会把它当开销，新的按未绘制单列）；可见内容里零多材质、零动态父级，但 68–98 个自定义着色器网格无法合批；站点 draws 87–990、实绘三角 1.16–2.58M，站台超原 300 draws 预算，是后续 PF04/PF05 的真实瓶颈。`dynamicMeshes===0` 说明现存门/动画不靠 `perfDynamic` 标记驱动，接线时必须补宿主标记或改用可变实例路径。
 
-閲囬泦鍛戒护锛堢湡 WebGL锛屽嬁涓庡叾瀹?GPU 浠诲姟骞惰锛夛細
+采集命令（真 WebGL，勿与其它 GPU 任务并行）：
 `node --import tsx tools/verify-engine-perf-profile.mjs --audit --sites plaza,craterRim,ridgePass,northForest,iceRink,station --out .evidence/engine-perf/pf01-scene-audit.json`
 
-## PF02-A 闈欐€佷笘鐣岀紪璇戝櫒
-涓夊眰锛歚assets/asset-descriptor.ts`锛堢函鏍稿績璧勪骇濂戠害锛夆啋`rendering/compile-plan.ts`锛堢函鏍稿績 CPU 瑙勫垝锛夆啋`adapters/static-world-compiler.ts`锛圱hree 鐪熷疄瀹炵幇锛夈€?
+## PF02-A 静态世界编译器
+三层：`assets/asset-descriptor.ts`（纯核心资产契约）→`rendering/compile-plan.ts`（纯核心 CPU 规划）→`adapters/static-world-compiler.ts`（Three 真实实现）。
 
-- 璧勪骇濂戠害锛歚AssetPartDescriptor` 鍚?owner/domainId/spaceId/floorId/assetId/partId/geometryRev/materialRev/transformRev/涓夌淮 bounds/kind/coverageRequired/prototypeId/stateGroup/variantId/pickId/supportId/shadow 鏍囧織銆俙assetResourceKey` 涓嶅惈鐩告満/鏄煎/鐘舵€?epoch锛沗assetBaseResourceKey` 涓嶅惈 variant锛屼緵澶氭€佸叡浜簳搴э紱`AssetRegistry` 缁存姢 dirty 搴忓垪锛宍VariantStateTracker` 鎷掔粷鏃?sequence銆?
-- 缂栬瘧瑙勫垝锛氬悓绌洪棿鍧?鍚屾潗璐ㄧ鍚?鍚屽睘鎬у竷灞€+鍚?shadow/layers/renderOrder 鎵嶆垚缁勶紱鍚?geometryId 涓旀斁缃暟鈮? 璧?InstancedMesh锛屽惁鍒欏悓缁勫浠跺悎骞讹紱鍗曚欢/涓嶅畨鍏ㄥ師鏍?passthrough 骞惰璞佸厤鍘熷洜銆傞绠?`minMergeMembers=2, maxTrianglesPerBatch=60000, maxMembersPerBatch=4096, maxInstancesPerBatch=8192`銆?
-- Three 缂栬瘧鍣細`compileStaticWorld({root,...})` 閬嶅巻鐪熷疄鍦烘櫙锛岀儤鐒?root-local 涓栫晫鐭╅樀锛屾寜 cell/妤煎眰/绌洪棿鍒?chunk锛涘鏉愯川鎸?groups 鎷嗗垎锛涢暅鍍忓浐瀹氫欢鍦ㄥ悎骞惰矾寰勭炕杞紶缁曘€佸疄渚嬭矾寰勮眮鍏嶏紱姣忔缂栬瘧杈撳嚭 `StaticCompileReport`锛坈andidates/sourceDraws/drawsAfter/savedDraws/涓夎/瀛楄妭/璞佸厤鍙拌处/chunks锛変笌 `CompiledChunk`锛堝惈 `ChunkDescriptor` 鍙洿鎺ヨ繘 `PerfEngine`锛夈€?
-- 瀹夊叏杈圭晫锛氱粷涓嶅姩 `root.visible`銆佷笉鍒犻櫎 authoring 瀵硅薄銆佷笉鏀圭鎾?pick锛沗apply()` 鍙妸琚畬鍏ㄤ唬鐞嗙殑鍘?mesh `layers.mask` 缃?0 骞惰褰曞師鍊硷紝`restore()` 杩樺師锛沗dispose()` 鍙噴鏀捐嚜寤哄嚑浣曪紱`builder()` 杩斿洖鐨?payload `owned:false`锛屾窐姹板彧浠庣埗绾хЩ闄わ紝鍏变韩鍑犱綍涓嶉噴鏀俱€?
-- 褰撳墠闄愬埗锛氱紪璇戝櫒涓€娆℃€у悓姝ョ紪璇戯紱Worker/鍒嗗抚涓婁紶灞炰簬 PF03锛涘皻鏈帴鍏ョ敓浜?viewer锛團 鍙氦鐙珛寮€鍏宠ˉ涓侊級銆?
+- 资产契约：`AssetPartDescriptor` 含 owner/domainId/spaceId/floorId/assetId/partId/geometryRev/materialRev/transformRev/三维 bounds/kind/coverageRequired/prototypeId/stateGroup/variantId/pickId/supportId/shadow 标志。`assetResourceKey` 不含相机/昼夜/状态 epoch；`assetBaseResourceKey` 不含 variant，供多态共享底座；`AssetRegistry` 维护 dirty 序列，`VariantStateTracker` 拒绝旧 sequence。
+- 编译规划：同空间块+同材质签名+同属性布局+同 shadow/layers/renderOrder 才成组；同 geometryId 且放置数≥2 走 InstancedMesh，否则同组多件合并；单件/不安全原样 passthrough 并记豁免原因。预算 `minMergeMembers=2, maxTrianglesPerBatch=60000, maxMembersPerBatch=4096, maxInstancesPerBatch=8192`。
+- Three 编译器：`compileStaticWorld({root,...})` 遍历真实场景，烘焙 root-local 世界矩阵，按 cell/楼层/空间分 chunk；多材质按 groups 拆分；镜像固定件在合并路径翻转缠绕、实例路径豁免；每次编译输出 `StaticCompileReport`（candidates/sourceDraws/drawsAfter/savedDraws/三角/字节/豁免台账/chunks）与 `CompiledChunk`（含 `ChunkDescriptor` 可直接进 `PerfEngine`）。
+- 安全边界：绝不动 `root.visible`、不删除 authoring 对象、不改碰撞/pick；`apply()` 只把被完全代理的原 mesh `layers.mask` 置 0 并记录原值，`restore()` 还原；`dispose()` 只释放自建几何；`builder()` 返回的 payload `owned:false`，淘汰只从父级移除，共享几何不释放。
+- 当前限制：编译器一次性同步编译；Worker/分帧上传属于 PF03；尚未接入生产 viewer（F 只交独立开关补丁）。
 
-楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`锛堝彟鏈夊叏閲?`tests/town-engine-perf-*.test.ts` 141 椤癸級銆?
+验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（另有全量 `tests/town-engine-perf-*.test.ts` 141 项）。
 
-## PF02-B 澶氭€佷笌鐘舵€佸樊寮傚眰
+## PF02-A 联合样板（一栋建筑 + 树 + 路灯 + 动态门）
 
-涓ゅ眰锛歚assets/variant-set.ts`锛堢函鏍稿績鐘舵€?宸紓锛夆啋`adapters/variant-switch.ts`锛圱hree 瀹為檯鍒囨崲锛夈€?
+`engine-perf-demo/compiler-sample.html` + `compiler-sample.ts`：真实 three 场景（4 面墙、2 块地板、1 扇透明窗、1 组动态门、2 棵树、3 盏路灯，全部对齐 0.5m 体素格），一次性 `compileStaticWorld({ao:{occupancy,grid,minBrightness:0.45}})` 后 `apply()`。
 
-- `VariantSlot` 鎶娿€屽叕鍏遍潤鎬佸簳搴с€嶄笌銆岀鏁ｇ姸鎬併€嶅垎寮€锛歚basePartIds/baseRevision` 姘镐笉灞炰簬浠讳綍鍙樹綋璧勬簮锛沗variants[variantId]` 鍙垪璇ョ姸鎬佺嫭鏈夌殑閮ㄤ欢涓?revision銆傚洜姝ょ姸鎬佺炕杞椂閲嶅缓閿噷鏍规湰娌℃湁搴曞骇閮ㄤ欢銆?
-- `VariantSet.apply()` 澶勭悊鏉冨▉娑堟伅 `{domainId,assetId,stateGroup,stateId,sequence}`锛氭瘡 slot 涓ユ牸閫掑銆佹棫 sequence/鏈煡 slot/鏈煡 variant 鐩存帴鎷掔粷锛涘悓涓€鐘舵€佽鏉冨▉閲嶇敵鏃惰繑鍥?`changed:false` 涓庣┖宸紓锛岃皟鐢ㄦ柟鍙浂宸ヤ綔璺宠繃銆?
-- `VariantSwitchController`锛氱敤 `ResourceCache`锛堢绾?瀛楄妭棰勭畻锛夈€乣BuildCoordinator`锛堝悓涓€鍙樹綋骞跺彂鍘婚噸锛変笌 `ThreeRenderPort` 瀹屾垚銆屾瀯寤衡啋涓婁紶鈫抴arm鈫掓樉绀衡啋閲婃斁鏃с€嶃€傚彉浣撲笂浼犲悗鍏堥殣钘忥紝warm 閫氳繃涓旀湭琚洿鏂扮殑 sequence 鍙栦唬鎵嶆樉绀猴紱琚彇浠ｇ殑寮傛缁撴灉姘歌繙涓嶄細闂幇锛屾瀯寤哄け璐?鍙栨秷淇濈暀鏃х姸鎬佸彲瑙併€傞噸澶嶅垏鎹㈠凡缂撳瓨涓?revision 鏈彉鐨勫彉浣撴槸 cache hit锛? build銆? upload銆?
-- 鍥?fixture锛堢湡瀹?Three 瀵硅薄涓庣鍙ｏ紝瑙?`tests/town-engine-perf-variant.test.ts`锛夛細鍚屾埧鐏紑鍏筹紙鍙缓 bulb锛沷ff/on 寰幆鍛戒腑缂撳瓨锛夈€佸ぉ绌轰箣鍩庢ⅵ/绌猴紙鍏变韩 `sky-wall` 搴曞骇姘镐笉鍑虹幇鍦?build 閿級銆佺熆鐐归噰闆嗭紙鍙崲 crystal/rubble锛宲ick target 涓庣鎾炰唬鐞嗚妭鐐规暟銆佺埗绾с€佸彲瑙佹€т笉鍙橈級銆佹湭澶彿鑸遍棬锛堜簲杞紑鍏冲彧涓婁紶涓や釜鍙剁墖鍚勪竴娆★級銆?
-- 鐪熷疄鐜╁璺緞鐨勮竟鐣岋細F 鍙彁渚涙帶鍒跺櫒涓庣姸鎬侀泦锛屼笉鎺ョ鏉冨▉鐘舵€併€佹嬀鍙栥€佺鎾炪€佽仈鏈猴紱瀹夸富鎶婃棦鏈夌姸鎬佹秷鎭浆鎴?`VariantStateMessage`锛岀敱瀹夸富鍐冲畾鍝簺鐘舵€佺粍璧版璺緞锛堟湭鐭ユā鍨嬩粛璧板師璺緞锛夈€?
+- 结果（本机取证时数值，随驱动/可见集合有 ±1 波动）：`sourceDraws 18 → 8`（`renderer.info.render.calls` 同帧实测 18→8），合并批次 2（6 成员）、实例批次 4（10 个放置）、豁免 `pick-owner` 1 + `dynamic-ancestor` 1；被遮罩 16 个源网格；AO 烘进 2 个合并几何（1032 顶点）。
+- 动态门：编译不改层级，`doorHinge.rotation.y` 在 260ms 内由 0.67 转到 0.99（动画仍在驱动），门不属于任何合并缓冲。
+- 拾取窗：透明面不进批次，`userData.pickId` 保留在原 mesh 上；`restore()` 后 `layers.mask` 全恢复、代理组 detach 为空。
+- AO 证据：合并几何顶点色落在 `[0.45, 1.0]`，墙角（两面墙相邻）平均 0.85，而开阔墙面顶点为 1.0（约 15% 压暗）；截图见 `.evidence/engine-perf/pf02a-compiler-sample.png`。
+- 限制：本机 headless ANGLE/D3D11 下 `gl.readPixels`/`readRenderTargetPixels`/`drawImage(WebGL canvas)` 都返回全 0（Playwright 截图走合成器正常），因此 AO 用「写进 GPU 的顶点色」+ 截图作证据，不声称像素级对照；未接生产 viewer、未做 A/B 帧时间、未上真机。
 
-楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-variant.test.ts`锛? 鐢ㄤ緥锛夛紱鍏ㄩ噺 149 鐢ㄤ緥瑙佷笂銆?
+验证：`node tools/verify-compiler-sample.mjs`（证据 `.evidence/engine-perf/pf02a-compiler-sample.json`）。
 
-## PF03-A 椹荤暀闆堕噸寤轰笌鎸佷箙瀹炰緥缂撳啿
+## PF02-B 多态与状态差异层
 
-涓や釜浜や粯鐗╋細
+两层：`assets/variant-set.ts`（纯核心状态/差异）→`adapters/variant-switch.ts`（Three 实际切换）。
 
-- 寮曟搸灞傦細`PerfEngine` 瀵瑰凡椹荤暀銆乺evision 鏈彉鐨勯潤鎬?chunk 鍙仛鏄剧ず/闅愯棌锛沗tests/town-engine-perf-resident-turns.test.ts` 鐢ㄧ湡瀹炲抚寰幆璇佹槑銆屽師鍦?240 甯ц浆韬?+ 甯﹀唴鎶栧姩銆嶆湡闂?`buildsCompleted/uploadsCompleted/showCount/hideCount` 鍏ㄩ儴涓嶅彉锛坆uilder 1 娆°€乸ort upload 1 娆★級锛岃法甯﹁璧板彧閲嶅缓 1 娆★紝杩斿洖鏃舵渶澶氬啀 1 娆°€?
-- 瀹夸富璺緞锛歚adapters/aerial-instance-batches.ts` 鏄?`tools/voxel-tavern/town-blockout/town-view-batches.ts` 鐨勬寔涔呭寲鏇挎崲鍊欓€夛紝鍏紑褰㈢姸鍚屼负 `{group, update, warm}`锛屽彟鏈?`stats()/resetStats()/dispose()/restore()`銆傚涓绘瘡娆＄浉鏈哄彉鍖栭兘浼氶噸鍐欏叏閮ㄥ彲瑙佸疄渚嬫Ы骞舵妸鏁存 `instanceMatrix` 鏍囪剰锛涙湰妯″潡淇濈暀鍚屾牱鐨勫彲瑙佹€?闈㈠墧闄?瀹炰緥璧勬牸瑙勫垯锛屼絾锛?
-  - 瀹归噺鍗曡皟澧為暱锛坄MIN_CAPACITY=64`锛岀炕鍊嶏級锛岀缉灏忎笉閲婃斁锛屾潵鍥炶浆韬笉鍐嶅洜瀹归噺杈圭晫閲嶅缓 `InstancedMesh`锛?
-  - `instanceMatrix.version` 鍙樺寲鏃舵寜鐭╅樀閫愰」姣旇緝锛屾湭鍙樼殑瀹炰緥瀵硅薄澶嶇敤韬唤锛屽洜姝ょЩ鍔ㄤ竴涓疄渚嬪彧鑴忎竴涓Ы锛?
-  - 鍙啓鍙樺寲妲斤紝鍙笂浼?`[minChanged,maxChanged]` 杩欎竴娈电殑瀛楄妭鑼冨洿锛坄addUpdateRange`锛夛紝鍚岃瑙掗噸澶嶅抚鐩存帴璺宠繃銆侀浂鍐欏叆闆朵笂浼狅紱
-  - 婧愬璞′粎鍦ㄦ湰甯у唴鎶戝埗鍥惧眰锛宍restore()/dispose()` 鎭㈠銆?
-- 瀹炴祴锛坄tests/town-engine-perf-aerial-batches.test.ts`锛? 鐢ㄤ緥锛屽悓鍦烘櫙鍚?360掳 璺緞锛夛細8 鏂瑰悜涓よ疆杞韩閲屽涓?batcher 鐨?`setMatrixAt` 鍐欏叆娆℃暟鏄湰妯″潡鐨?2 鍊嶄互涓婏紙鏂█ `< host/2`锛夛紝鏈ā鍧楅涓柟鍚戝悗 `reallocations=0/builds=0`锛涘崟瀹炰緥绉诲姩鍙啓 2 涓Ы锛堣瀹炰緥鐨?2 涓彲瑙侀潰锛夛紝`uploadedInstances=2`銆傝繖浜涙槸 CPU 渚фЫ浣?涓婁紶鑼冨洿璁℃暟锛屼笉鏄?GPU 姣鏁般€?
-- 鎺ョ嚎鏂瑰紡锛團 涓嶇洿鎺ユ敼 viewer锛夛細瀹夸富鎶?`createTownViewBatches()` 鎹㈡垚 `createAerialInstanceBatches()`锛屾妸 `group` 鎸傚埌鍚屼竴鐖剁骇銆佸湪娓叉煋鍓嶈皟鐢?`update(enabled, camera, roots)`銆佸惎鍔ㄦ椂璋冪敤 `warm(roots)`锛涗笉婊¤冻璧勬牸鐨勫璞★紙閫忔槑/澶氭潗璐?鑷畾涔夌潃鑹插櫒/鍔ㄦ€佸疄渚嬬煩闃?闀滃儚锛夌収鏃х敱鍘熻矾寰勭粯鍒躲€?
-- 鍧戝彛闀垮抚瀹氫綅缁撹锛堟壙鎺?P32 璇佹嵁锛屾湭澹扮О宸蹭慨锛夛細P32 杞ㄨ抗閲屽潙鍙ｉ暱甯т富浣撴槸棣栨樉鏃剁殑鍙樹綋鐫€鑹插櫒缂栬瘧锛坄getProgramInfoLog`锛変笌鏂?buffer 涓婁紶锛坄bufferData`锛夛紝涓嶆槸瑙嗚鍒囨崲鐨勫疄渚嬪啓鍏ワ紱鍥犳鏈ā鍧楀彧娑堟帀杞韩閲嶅啓/閲嶄紶锛岄鏄剧紪璇戜粛椤荤敱棰勭紪璇?棰勭儹璺緞锛圥F03-B/PF04锛夎鐩栥€?
+- `VariantSlot` 把「公共静态底座」与「离散状态」分开：`basePartIds/baseRevision` 永不属于任何变体资源；`variants[variantId]` 只列该状态独有的部件与 revision。因此状态翻转时重建键里根本没有底座部件。
+- `VariantSet.apply()` 处理权威消息 `{domainId,assetId,stateGroup,stateId,sequence}`：每 slot 严格递增、旧 sequence/未知 slot/未知 variant 直接拒绝；同一状态被权威重申时返回 `changed:false` 与空差异，调用方可零工作跳过。
+- `VariantSwitchController`：用 `ResourceCache`（租约+字节预算）、`BuildCoordinator`（同一变体并发去重）与 `ThreeRenderPort` 完成「构建→上传→warm→显示→释放旧」。变体上传后先隐藏，warm 通过且未被更新的 sequence 取代才显示；被取代的异步结果永远不会闪现，构建失败/取消保留旧状态可见。重复切换已缓存且 revision 未变的变体是 cache hit：0 build、0 upload。
+- 四 fixture（真实 Three 对象与端口，见 `tests/town-engine-perf-variant.test.ts`）：同房灯开关（只建 bulb；off/on 循环命中缓存）、天空之城梦/空（共享 `sky-wall` 底座永不出现在 build 键）、矿点采集（只换 crystal/rubble，pick target 与碰撞代理节点数、父级、可见性不变）、未央号舱门（五轮开关只上传两个叶片各一次）。
+- 真实玩家路径的边界：F 只提供控制器与状态集，不接管权威状态、拾取、碰撞、联机；宿主把既有状态消息转成 `VariantStateMessage`，由宿主决定哪些状态组走此路径（未知模型仍走原路径）。
 
-楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-aerial-batches.test.ts tests/town-engine-perf-resident-turns.test.ts`锛涘叏閲?158 鐢ㄤ緥瑙佷笂銆?
+验证：`node --import tsx --test tests/town-engine-perf-variant.test.ts`（8 用例）；全量 149 用例见上。
 
-## PF02-C 杩滄櫙澶氳瑙掑浘闆嗘浛韬紙R3锛?
+## PF03-A 驻留零重建与持久实例缓冲
 
-涓夊眰锛屽潎鍙嫭绔嬭繍琛岋細
+两个交付物：
 
-- 绂荤嚎鐑樼剻锛歚tools/build-impostor-atlas.mjs`锛圥laywright + 鐜版湁 Vite bake 椤?`engine-perf-demo/impostor.html`/`impostor-bake.ts`锛夌洿鎺ヨ鍙?`front-ridge-vegetation.ts` 鐨勭湡瀹?pine/flagpine/shrub 鍘熷瀷鍑犱綍锛屼笉閲嶅仛妯″瀷銆傛瘡涓師鍨嬮粯璁ゆ覆鏌?8 涓柟浣嶏紙浠拌 `[0]`锛屽彲浼?`--elevations=-30,0,30`锛夛紝鐢?*璺熼殢鐩告満鐨勮瑙掑榻愪腑鎬у厜**锛堜笉鐑樺お闃虫柟鍚戯級锛?px 鍐呯缉鐣欓€忔槑淇濇姢杈癸紝鎵撳寘鎴?`1024脳128` PNG 骞跺啓鍑?manifest銆傜儤鐒欎骇鐗╁湪 `assets-source/impostor/front-ridge/`锛坄manifest.json` + 3 寮犲浘闆嗭級锛屽甫婧愭枃浠?revision銆佸浘闆?revision銆乥ounds銆乸ivot銆侀€愬潡瑕嗙洊鐜囥€乤lphaCutoff銆丼RGB銆佸唴瀛樹及绠椾笌鎵€鏈夋潈瀛楁銆?
-- 绾牳蹇冿細`assets/impostor-manifest.ts` 瀹氫箟 schema锛坄town-engine-perf/impostor-manifest@1`锛夈€佹牎楠屻€佸浘闆嗗唴瀛樿处銆乣projectedHeightPx`锛堟姇褰遍珮搴﹀畾涔?LOD锛屼笉鐢ㄨ窛绂伙級銆乣chooseImpostorRepresentation`锛?2px 杩涘叆銆?8.4px 閫€鍑猴紝20% 婊炲洖锛夈€佹柟浣?浠拌鏈€杩戝潡銆乣planImpostorInstances`锛堣眮鍏嶄氦浜?鍦版爣銆佹湭鐭ュ師鍨嬨€佽繎鏅€佸疄渚嬮绠椼€佹寜璺濈瑁佸壀锛変笌 `planImpostorMemory`锛堣澶囩汗鐞嗗昂瀵?鍐呭瓨棰勭畻鎷掔粷锛夈€?
-- Three 閫傞厤锛歚adapters/impostor-render.ts` 鐨?`ImpostorField` 鍙敤 `InstancedMesh` 骞抽潰 + 鑷畾涔夌潃鑹插櫒锛氱粫 Y 杞?billboard锛堟爲淇濇寔绔栫洿锛夛紝鎸夌浉鏈烘柟浣嶉€夊垪銆佹寜鐩告満淇话閫夎锛宍alphaTest` 瑁佸壀锛宍uTint` 鎺ュ彈瀹夸富鏄煎浜害锛堝浘鍍忔湰韬笉鍚お闃虫柟鍚戯級銆俙update(camera,candidates)` 杩斿洖 `showImpostor/showMesh` 渚涘涓婚殣钘?鎭㈠鐪熷疄缃戞牸锛涘凡鍐欏叆鐨勫疄渚嬫Ы鍙湪浣嶇疆/缂╂斁/鍥惧潡鍙樺寲鏃堕噸鍐欏苟鎸?`[min,max]` 娈典笂浼狅紝鍚岃瑙掗噸澶嶅抚闆跺啓鍏ラ浂涓婁紶銆備换涓€鍘熷瀷鍔犺浇澶辫触銆佽秴绾圭悊涓婇檺鎴栬秴鍐呭瓨棰勭畻鍗虫暣绫诲洖閫€绠€鍖?3D锛坄failedPrototypes` 鍙锛夈€?
-- 瀹夊叏杈圭晫锛歨ost 浠嶆嫢鏈夌湡瀹炵綉鏍笺€佹嬀鍙栥€佺鎾炪€佸ぉ姘斾笌鑱旀満锛涘彲璧板湴褰?寤虹瓚鍐呴儴/妗ユ/閲嶈浜や簰涓嶅緱鏇挎崲涓哄浘鐗囷紙manifest 涓?planner 鐨?`exempt` 瀛楁鏄涓荤櫧鍚嶅崟鍏ュ彛锛夛紱F 涓嶆敼 viewer锛屽彧缁欑嫭绔嬪紑鍏充笌鏇挎崲鐐癸紙杩滄爲鎸夊師鍨嬬瓫閫夊悗浼?`candidates`锛宍showImpostor` 鏃舵妸瀵瑰簲婧愬璞′粠 3D 璺緞闅愯棌锛夈€?
-- 褰撳墠闄愬埗锛氭湰杞彧鐑樼剻鍓嶅北 pine/flagpine/shrub锛堟诞搴?4 鏍戠涓庡叾浣欒惤鍖烘湭鍋氾級锛涘浘闆嗗彧鏈夊崟浠拌锛岀紗杞?婊戠繑鏈轰刊瑙嗚搴﹀皻鏈獙璇侊紱灏氭湭鎺ュ叆鐢熶骇 viewer锛屼篃娌℃湁鐪熸満/鍚岀敾璐?A/B 甯ф椂闂磋瘉鎹€傚浘闆?`lighting` 鍥哄畾 `view-aligned-neutral`锛屼笉鍏佽鐑樻樇澶滃お闃炽€?
-- 閲囨牱瀹炴祴锛圥C 鏃犲ご Chrome锛岀湡瀹?WebGL锛夛細鍥鹃泦鐑樼剻鏃跺姣忎釜杞粨鍋?2px alpha 鑶ㄨ儉 + 棰滆壊娓楄壊銆傚師鍥犳槸杩滄爲鍦?128px 鍧楀唴鍙湁绾?40px 瀹斤紝mip 骞冲潎浼氭妸 32px 鍧楃殑瑕嗙洊闄嶅埌 0.3 浠ヤ笅骞舵暣浣撹 `alphaTest` 瑁佹帀锛堝疄娴嬩笁妫垫爲鍦?300m 澶?0 鍍忕礌锛夛紱鑶ㄨ儉鍚庢寜鍩虹灞傚弻绾挎€ч噰鏍峰彲淇濈暀杞粨銆備唬浠锋槸鏋佽繙璺濈杞诲井闂儊锛屽睘宸茶褰曢檺鍒躲€?
-- 杩愯鏃惰瘉鎹細`node tools/verify-impostor-runtime.mjs`锛圴ite 5213 + Playwright 鐪熷疄 WebGL锛? 妫?120m 杩滄爲锛岀嫭绔?`perspective` 鐩告満锛夎緭鍑?`.evidence/engine-perf/pf02c-impostor-runtime.json`锛歚loadedPrototypes=3`銆乣instances=3`銆乣draws=1`銆乣renderTriangles=6`銆乣programs=1`銆乣glError=0`銆乣alphaPixels=85`銆佺浜屽抚 `uploads/writes` 澧為噺 0锛涙埅鍥?`.evidence/engine-perf/impostor-runtime-debug.png` 鍙涓変釜鐙珛鏍戝舰杞粨銆傝繖鏄姛鑳借瘉鎹紝涓嶆槸甯х巼璇佹嵁銆?
-- 鐑樼剻鍛戒护锛歚node tools/build-impostor-atlas.mjs --out assets-source/impostor/front-ridge`锛堝け璐?exit 1锛岃繍琛屾椂鍥為€€ 3D锛夈€傞獙璇侊細`node --import tsx --test tests/town-engine-perf-impostor.test.ts`锛?3 鐢ㄤ緥锛屽惈鐪熷疄 manifest/PNG 澶存牎楠屼笌鈥滃熀纭€灞傞噰鏍封€濇柇瑷€锛夛紱鍏ㄩ噺 `tests/town-engine-perf-*.test.ts` 171 椤广€?
+- 引擎层：`PerfEngine` 对已驻留、revision 未变的静态 chunk 只做显示/隐藏；`tests/town-engine-perf-resident-turns.test.ts` 用真实帧循环证明「原地 240 帧转身 + 带内抖动」期间 `buildsCompleted/uploadsCompleted/showCount/hideCount` 全部不变（builder 1 次、port upload 1 次），跨带行走只重建 1 次，返回时最多再 1 次。
+- 宿主路径：`adapters/aerial-instance-batches.ts` 是 `tools/voxel-tavern/town-blockout/town-view-batches.ts` 的持久化替换候选，公开形状同为 `{group, update, warm}`，另有 `stats()/resetStats()/dispose()/restore()`。宿主每次相机变化都会重写全部可见实例槽并把整段 `instanceMatrix` 标脏；本模块保留同样的可见性/面剔除/实例资格规则，但：
+  - 容量单调增长（`MIN_CAPACITY=64`，翻倍），缩小不释放，来回转身不再因容量边界重建 `InstancedMesh`；
+  - `instanceMatrix.version` 变化时按矩阵逐项比较，未变的实例对象复用身份，因此移动一个实例只脏一个槽；
+  - 只写变化槽，只上传 `[minChanged,maxChanged]` 这一段的字节范围（`addUpdateRange`），同视角重复帧直接跳过、零写入零上传；
+  - 源对象仅在本帧内抑制图层，`restore()/dispose()` 恢复。
+- 实测（`tests/town-engine-perf-aerial-batches.test.ts`，7 用例，同场景同 360° 路径）：8 方向两轮转身里宿主 batcher 的 `setMatrixAt` 写入次数是本模块的 2 倍以上（断言 `< host/2`），本模块首个方向后 `reallocations=0/builds=0`；单实例移动只写 2 个槽（该实例的 2 个可见面），`uploadedInstances=2`。这些是 CPU 侧槽位/上传范围计数，不是 GPU 毫秒数。
+- 接线方式（F 不直接改 viewer）：宿主把 `createTownViewBatches()` 换成 `createAerialInstanceBatches()`，把 `group` 挂到同一父级、在渲染前调用 `update(enabled, camera, roots)`、启动时调用 `warm(roots)`；不满足资格的对象（透明/多材质/自定义着色器/动态实例矩阵/镜像）照旧由原路径绘制。
+- 坑口长帧定位结论（承接 P32 证据，未声称已修）：P32 轨迹里坑口长帧主体是首显时的变体着色器编译（`getProgramInfoLog`）与新 buffer 上传（`bufferData`），不是视角切换的实例写入；因此本模块只消掉转身重写/重传，首显编译仍须由预编译/预热路径（PF03-B/PF04）覆盖。
 
-## PF04-A 浣撶礌 AO 涓庡厜鐓э紙闈欐€佺儤鐒欙級
+验证：`node --import tsx --test tests/town-engine-perf-aerial-batches.test.ts tests/town-engine-perf-resident-turns.test.ts`；全量 158 用例见上。
 
-涓夊眰锛屽潎鍙嫭绔嬭繍琛岋細
+## PF02-C 远景多视角图集替身（R3）
 
-- 绾牳蹇?`rendering/voxel-ao.ts`锛氬崰鎹煡璇紙`VoxelOccupancy`/`createSetOccupancy`/`addBox`锛夈€侀€愰潰鍥涜 AO锛堜袱涓晶闈㈤兘閬尅鈫?锛屽惁鍒?`3-閬尅鏁癭锛涗寒搴︾嚎鎬ф槧灏勫埌鏈€浣?0.45锛夈€?*鎶?AO 绾冲叆璐績鍚堝苟閿?*锛坄voxelQuadKey`/`mergeFaceMask`锛孉O 涓嶅悓鐨勯潰涓嶅緱鍚堝苟锛夈€乣assertStaticBake({dynamicSun})` 鍦ㄤ紶鍏ュ姩鎬佸お闃虫椂鐩存帴鎶涢敊锛堢姝㈡妸鍔ㄦ€佷富鐏儤杩涢潤鎬侊級锛屼互鍙?`worldToCell`/`sideNormal`/`sideTangents`銆備笉渚濊禆 three銆?
-- Three 閫傞厤 `adapters/voxel-ao-bake.ts`锛歚bakeVertexAo(geometry, matrixWorld, {occupancy, grid, minBrightness, guards, allowPartial})` 鍏堟妸鍑犱綍 de-index锛堝叡浜珛鏂逛綋瑙掑繀椤绘寜闈㈡媶寮€锛屽惁鍒欒竟鐣屽鍥涜浜掔浉姹℃煋锛夛紝閫愪笁瑙掑舰鐢ㄤ腑蹇冪偣娌挎硶绾垮弽鎺?solid 鏍硷紝鍐嶉€愰《鐐规寜鍒囧悜 du/dv 鍙栬 AO 涔樺埌鏃㈡湁椤剁偣鑹诧紱`enableBakedVertexColors` 鍙厠闅嗘湭寮€椤剁偣鑹茬殑 `MeshStandardMaterial`锛屽叾浠栨潗璐ㄥ師鏍疯繑鍥炲苟鐢辫皟鐢ㄦ柟璁″叆涓嶆敮鎸併€?
-- 缂栬瘧鍣?`compileStaticWorld({ ao })`锛氬彧瀵?merge 鎵圭儤鐒欏苟鎶婂悎骞跺嚑浣曟浛鎹负甯﹂《鐐硅壊鐨勭増鏈紝瀹炰緥鎵逛繚鎸佸疄鏃惰矾寰勫苟璁″叆 `report.ao.instancedSkipped`锛屼笉鏀寔鏉愯川璁″叆 `unsupportedMaterials`锛沗root.matrixWorld` 鍙備笌鐑樼剻锛屾潗璐ㄥ厠闅嗗湪 `dispose()` 缁熶竴閲婃斁銆?
+三层，均可独立运行：
 
-杈圭晫锛氬彧澶勭悊浣撶礌鍗犳嵁锛堥潪浣撶礌/骞虫粦 AO 涓嶅湪鏈寘鍐掑厖锛夛紱涓嶇儤澶槼鏂瑰悜锛涗笉淇敼纰版挒銆佹嬀鍙栥€佽仈鏈烘潈濞佷笌瀹夸富 viewer锛汚O 鏄《鐐硅壊涔樼畻锛屼笉鍔ㄦ樇澶?澶╂皵/瀹炴椂闃村奖銆?
+- 离线烘焙：`tools/build-impostor-atlas.mjs`（Playwright + 现有 Vite bake 页 `engine-perf-demo/impostor.html`/`impostor-bake.ts`）直接读取 `front-ridge-vegetation.ts` 的真实 pine/flagpine/shrub 原型几何，不重做模型。每个原型默认渲染 8 个方位（仰角 `[0]`，可传 `--elevations=-30,0,30`），用**跟随相机的视角对齐中性光**（不烘太阳方向），2px 内缩留透明保护边，打包成 `1024×128` PNG 并写出 manifest。烘焙产物在 `assets-source/impostor/front-ridge/`（`manifest.json` + 3 张图集），带源文件 revision、图集 revision、bounds、pivot、逐块覆盖率、alphaCutoff、SRGB、内存估算与所有权字段。
+- 纯核心：`assets/impostor-manifest.ts` 定义 schema（`town-engine-perf/impostor-manifest@1`）、校验、图集内存账、`projectedHeightPx`（投影高度定义 LOD，不用距离）、`chooseImpostorRepresentation`（32px 进入、38.4px 退出，20% 滞回）、方位/仰角最近块、`planImpostorInstances`（豁免交互/地标、未知原型、近景、实例预算、按距离裁剪）与 `planImpostorMemory`（设备纹理尺寸/内存预算拒绝）。
+- Three 适配：`adapters/impostor-render.ts` 的 `ImpostorField` 只用 `InstancedMesh` 平面 + 自定义着色器：绕 Y 轴 billboard（树保持竖直），按相机方位选列、按相机俯仰选行，`alphaTest` 裁剪，`uTint` 接受宿主昼夜亮度（图像本身不含太阳方向）。`update(camera,candidates)` 返回 `showImpostor/showMesh` 供宿主隐藏/恢复真实网格；已写入的实例槽只在位置/缩放/图块变化时重写并按 `[min,max]` 段上传，同视角重复帧零写入零上传。任一原型加载失败、超纹理上限或超内存预算即整类回退简化 3D（`failedPrototypes` 可见）。
+- 安全边界：host 仍拥有真实网格、拾取、碰撞、天气与联机；可走地形/建筑内部/桥梁/重要交互不得替换为图片（manifest 与 planner 的 `exempt` 字段是宿主白名单入口）；F 不改 viewer，只给独立开关与替换点（远树按原型筛选后传 `candidates`，`showImpostor` 时把对应源对象从 3D 路径隐藏）。
+- 当前限制：本轮只烘焙前山 pine/flagpine/shrub（浮庭 4 树种与其余落区未做）；图集只有单仰角，缆车/滑翔机俯视角度尚未验证；尚未接入生产 viewer，也没有真机/同画质 A/B 帧时间证据。图集 `lighting` 固定 `view-aligned-neutral`，不允许烘昼夜太阳。
+- 采样实测（PC 无头 Chrome，真实 WebGL）：图集烘焙时对每个轮廓做 2px alpha 膨胀 + 颜色渗色。原因是远树在 128px 块内只有约 40px 宽，mip 平均会把 32px 块的覆盖降到 0.3 以下并整体被 `alphaTest` 裁掉（实测三棵树在 300m 处 0 像素）；膨胀后按基础层双线性采样可保留轮廓。代价是极远距离轻微闪烁，属已记录限制。
+- 运行时证据：`node tools/verify-impostor-runtime.mjs`（Vite 5213 + Playwright 真实 WebGL，3 棵 120m 远树，独立 `perspective` 相机）输出 `.evidence/engine-perf/pf02c-impostor-runtime.json`：`loadedPrototypes=3`、`instances=3`、`draws=1`、`renderTriangles=6`、`programs=1`、`glError=0`、`alphaPixels=85`、第二帧 `uploads/writes` 增量 0；截图 `.evidence/engine-perf/impostor-runtime-debug.png` 可见三个独立树形轮廓。这是功能证据，不是帧率证据。
+- 烘焙命令：`node tools/build-impostor-atlas.mjs --out assets-source/impostor/front-ridge`（失败 exit 1，运行时回退 3D）。验证：`node --import tsx --test tests/town-engine-perf-impostor.test.ts`（13 用例，含真实 manifest/PNG 头校验与“基础层采样”断言）；全量 `tests/town-engine-perf-*.test.ts` 171 项。
 
-璇佹嵁锛歚node tools/verify-voxel-ao.mjs`锛圴ite 5214 + Playwright 鐪熷疄 WebGL锛屼袱闂寸浉鍚屼綋绱犳埧锛屽乏鎴跨儤鐒?AO銆佸彸鎴垮钩鍧︼級鈫?`.evidence/engine-perf/pf04a-voxel-ao.json`锛歚ok=true`銆乣quads=680`銆乣draws=2`銆乣triangles=1360`銆乣bakeMs=4.7`銆丄O 鎴胯创澧欏湴鏉夸寒搴?`188.1` vs 寮€闃斿湴鏉?`218.84`锛堢害 14% 鍙樻殫锛夛紝骞冲潶瀵圭収鎴?`219.33`/`219.33`锛堝畬鍏ㄤ竴鑷达級銆乣glError=0`锛涙埅鍥?`.evidence/engine-perf/pf04a-voxel-ao.png`銆傝繖鏄姛鑳借瘉鎹紝涓嶆槸甯х巼璇佹嵁銆?
+## PF04-A 体素 AO 与光照（静态烘焙）
 
-楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-voxel-ao.test.ts` 9 鐢ㄤ緥锛涘叏閲?`tests/town-engine-perf-*.test.ts` 180 椤广€?
+三层，均可独立运行：
 
-## PF04-B 闈炰綋绱犲鍐呮帴瑙︽殫閮紙mesh AO锛?
+- 纯核心 `rendering/voxel-ao.ts`：占据查询（`VoxelOccupancy`/`createSetOccupancy`/`addBox`）、逐面四角 AO（两个侧面都遮挡→0，否则 `3-遮挡数`；亮度线性映射到最低 0.45）、**把 AO 纳入贪心合并键**（`voxelQuadKey`/`mergeFaceMask`，AO 不同的面不得合并）、`assertStaticBake({dynamicSun})` 在传入动态太阳时直接抛错（禁止把动态主灯烘进静态），以及 `worldToCell`/`sideNormal`/`sideTangents`。不依赖 three。
+- Three 适配 `adapters/voxel-ao-bake.ts`：`bakeVertexAo(geometry, matrixWorld, {occupancy, grid, minBrightness, guards, allowPartial})` 先把几何 de-index（共享立方体角必须按面拆开，否则边界处四角互相污染），逐三角形用中心点沿法线反推 solid 格，再逐顶点按切向 du/dv 取角 AO 乘到既有顶点色；`enableBakedVertexColors` 只克隆未开顶点色的 `MeshStandardMaterial`，其他材质原样返回并由调用方计入不支持。
+- 编译器 `compileStaticWorld({ ao })`：只对 merge 批烘焙并把合并几何替换为带顶点色的版本，实例批保持实时路径并计入 `report.ao.instancedSkipped`，不支持材质计入 `unsupportedMaterials`；`root.matrixWorld` 参与烘焙，材质克隆在 `dispose()` 统一释放。
 
-- 绾牳蹇?`rendering/hemisphere-samples.ts`锛氱‘瀹氭€?Hammersley 浣欏鸡鍔犳潈鍗婄悆閲囨牱锛坄hemisphereSamples`锛夈€佷换鎰忔硶绾跨殑姝ｅ垏鍩猴紙`orthonormalBasis`锛夈€佹牱鏈棆杞紙`rotateSample`锛夛紝鏃?three 渚濊禆銆?
-- Three 閫傞厤 `adapters/mesh-ao-bake.ts`锛歚bakeMeshAmbientOcclusion(mesh, {occluders, samples, radius, minBrightness, bias, multiplyExisting, maxRays})`銆俤e-index 鍚庡湪涓栫晫绌洪棿浠庢瘡涓《鐐规姇 `samples` 鏉?`radius` 浠ュ唴鐨勭煭灏勭嚎锛屾妸閬尅姣斾緥涔樿繘椤剁偣鑹诧紙淇濈暀鍘熻壊鏃跺彲 `multiplyExisting`锛夛紱杈撳叆鍑犱綍涓嶈淇敼锛沗maxRays` 鍦ㄥ紑绠楀墠棰勬锛岄伩鍏嶅紑鍙戞湡鐑樼剻澶辨帶銆?*鎺ュ彛瑕佹眰锛氶伄鎸′綋鏉愯川闇€ `side=DoubleSide`锛堟垨鍦ㄥ皠绾挎柟鍚戞湞鍐呯殑灏侀棴澹充綋鍐咃級锛屽惁鍒欒儗闈笁瑙掑舰浼氳 raycast 璺宠繃鑰屾紡閬尅**锛岃瑕佹眰宸插啓鍏ユ枃妗ｄ笌娴嬭瘯澶瑰叿銆?
-- 閫傜敤杈圭晫锛氬皝闂潤鎬佸唴鏅紙閰掗銆佽埍瀹ゃ€佸鍏凤級鐨勬帴瑙︽殫閮紱涓嶅鐞嗕綋绱狅紙PF04-A 宸茶鐩栵級銆佷笉鐑樺お闃虫柟鍚戙€佷笉鐢熸垚 lightMap 璐村浘銆佷笉鍙備笌鍔ㄦ€佺墿浣?浜や簰鐗?纰版挒/鎷惧彇锛涘彧鎻愪緵寮€鍙戞湡绂荤嚎鐑樼剻銆?
-- 璇佹嵁锛歚node tools/verify-mesh-ao.mjs`锛圴ite 5215 + Playwright 鐪熷疄 WebGL锛屼袱闂寸浉鍚岄潪浣撶礌鎴匡紝宸︽埧 5 涓綉鏍?2544 椤剁偣鍏ㄩ儴鐑樼剻銆?161ms锛夆啋 `.evidence/engine-perf/pf04b-mesh-ao.json`锛氬闈㈡帴瑙︽殫閮?`118.13` vs 澧欓《 `140.33`锛堢害 16% 鍙樻殫锛夛紝鍦版澘杩戝 `90.6` vs 寮€闃?`102.67`锛堢害 12%锛夛紝骞冲潶瀵圭収鎴?`215.33/215.33` 涓?`173.33/173.33`锛堝畬鍏ㄤ竴鑷达級锛宍glError=0`锛涙埅鍥?`.evidence/engine-perf/pf04b-mesh-ao.png`銆傝繖鏄姛鑳借瘉鎹紝涓嶆槸甯х巼璇佹嵁銆?
-- 楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-mesh-ao.test.ts` 5 鐢ㄤ緥锛涘叏閲?`tests/town-engine-perf-*.test.ts` 185 椤广€?
+边界：只处理体素占据（非体素/平滑 AO 不在本包冒充）；不烘太阳方向；不修改碰撞、拾取、联机权威与宿主 viewer；AO 是顶点色乘算，不动昼夜/天气/实时阴影。
 
-## PF06 绂荤嚎闈欐€佽祫浜у寘锛坄static-pack@1`锛?
+证据：`node tools/verify-voxel-ao.mjs`（Vite 5214 + Playwright 真实 WebGL，两间相同体素房，左房烘焙 AO、右房平坦）→ `.evidence/engine-perf/pf04a-voxel-ao.json`：`ok=true`、`quads=680`、`draws=2`、`triangles=1360`、`bakeMs=4.7`、AO 房贴墙地板亮度 `188.1` vs 开阔地板 `218.84`（约 14% 变暗），平坦对照房 `219.33`/`219.33`（完全一致）、`glError=0`；截图 `.evidence/engine-perf/pf04a-voxel-ao.png`。这是功能证据，不是帧率证据。
 
-- 绾牳蹇?`assets/static-pack.ts`锛氶瓟鏁?`TWPK`銆佺増鏈?1銆乽32 manifest JSON 闀垮害銆? 瀛楄妭瀵归綈鍚庣殑閫?chunk 鏁版嵁锛坧ositions f32脳3n銆乶ormals f32脳3n銆佸彲閫?`color` f32脳3n銆乮ndices u32锛夛紱`validateStaticPack` 鏍￠獙 schema/鏉愯川涓?chunk id 鍞竴/鏁扮粍闀垮害/绱㈠紩瓒婄晫锛堝惊鐜鏌ワ紝閬垮厤澶ф暟缁?`Math.max(...)` 鐖嗘爤锛?`byteOffset` 杩炵画/`byteLength`/`totalBytes`/stats 涓€鑷达紱`encodeStaticPack`/`decodeStaticPack`锛堣秺鐣屻€乵agic銆乿ersion 鍏ㄩ儴鎶?`StaticPackError`锛夛紱`staticPackRevision` 涓?FNV-1a锛屼换浣曞瓧鑺傚彉鍖栭兘鏀瑰彉 revision銆?
-- 閫傞厤鍣?`adapters/static-pack-export.ts`锛歚exportStaticPack({compile, packId, domainId, scene, compiler, notes})` 娑堣垂宸茬紪璇戠殑 `StaticWorldCompile`锛屾妸姣忎釜 merge batch 鍐欐垚涓€涓?chunk锛?*璺宠繃 InstancedMesh**锛堝疄渚嬫壒娆＄暀鍦ㄥ疄鏃惰矾寰勶紝璁″叆 `skippedInstanced`锛夛紝鏉愯川琛ㄦ寜 `serializePackMaterial` 绋冲畾閿幓閲嶏紱鍏堢紪鐮佸崰浣?revision锛屽啀鐢ㄥ瓧鑺傜畻鍑烘渶缁?revision 閲嶇紪鐮併€俙adapters/static-pack-loader.ts`锛歚loadStaticPack(bytes, {materialFor})` 鍙В鐮佸缓鍑犱綍/鏉愯川锛屼笉杩愯闈欐€佺紪璇戝櫒锛沗dispose()` 閲婃斁鑷缓鍑犱綍涓庢湭琚?override 鐨勬潗璐ㄣ€?
-- 瑙勫垯杈圭晫锛歱ack 鍙惈寮€鍙戞湡宸茬‘璁ょǔ瀹氱殑闈欐€佸悎鎵瑰嚑浣曪紙S0/S1锛夛紝涓嶅惈楂樼簿婧愶紱鍔ㄦ€併€侀€忔槑銆佷氦浜掋€佽嚜瀹氫箟鐫€鑹插櫒銆佸疄渚嬫壒娆°€佸甫鐘舵€佸彉浣撶户缁蛋鍘熻矾寰勶紱纰版挒/鎷惧彇/鏀拺浣跨敤缂栬瘧鍓嶇殑 authoring 瀵硅薄锛宲ack 涓嶆敼鍙樻潈濞佹暟鎹紱鏁版嵁甯?`source.scene/compiler/notes` 涓?revision锛屽涓诲繀椤绘瘮瀵?revision 鍚庢墠鑳芥浛鎹€?
-- 鏋勫缓锛歚node --import tsx tools/build-static-pack.mjs` 鈫?`assets-source/static-packs/town-demo.pack`銆乣town-demo.manifest.json`銆乣town-demo.source.json`锛堟紨绀烘埧闂磋惤鍦ㄥ崟涓?64m 鏍硷細floor/wall 涓や釜鏉愯川鎵规杩?pack锛屼笁涓叡浜嚑浣曠璧?1 涓?InstancedMesh锛岄€忔槑绐楄眮鍏嶏紱`sourceDraws=24 鈫?drawsAfter=4`锛屽叾涓?pack 2 draw + 瀹炰緥 1 + 璞佸厤 1锛夈€?
-- 璇佹嵁锛歚node tools/verify-static-pack.mjs`锛圴ite 5216 + Playwright 鐪熷疄 WebGL锛夆啋 `.evidence/engine-perf/pf06-static-pack.json`锛歚ok=true`銆乣loadedChunks=2`銆乣draws=2`銆乣triangles=240`銆乣vertices=720`銆乣revision=be120c85` 涓?manifest 涓€鑷淬€乣vertexColorChunks=2`锛圓O 椤剁偣鑹查殢 pack 淇濈暀锛夈€乣loadMs鈮?0`锛堜粠 30KB 瀛楄妭鎼缓锛屼笉鍐嶉噸鏂扮敓鎴愭柟鍧楋級銆乣glError=0`锛涙埅鍥?`.evidence/engine-perf/pf06-static-pack.png`锛堢背鑹插 + 妫曡壊鍦版澘涓ょ鏉愯川锛岃瘉鏄庢潗璐ㄧ鍚嶅惈鍩鸿壊鍚庝笉鍐嶈閿欒鍚堝苟锛夈€傝繖鏄姛鑳借瘉鎹紝涓嶆槸甯х巼璇佹嵁锛涘彧浠ｈ〃涓€涓紨绀烘埧闂达紝鏈帴鍏ョ敓浜?viewer銆?
-- 妗嗘灦淇锛氱紪璇戞潗璐ㄧ鍚嶆柊澧?`color/emissive/emissiveIntensity/roughness/metalness`鈥斺€旀鍓嶄粎鎸夊嚑浣?璐村浘/鐘舵€佺鍚嶏紝棰滆壊涓嶅悓浣嗗叾浣欑浉鍚岀殑鏉愯川浼氳鍚堝苟鎴愪竴涓?draw 骞跺叡鐢ㄩ涓潗璐ㄥ瑙傦紙鏈?demo 澧欓潰琚煋鎴愬湴鏉胯壊鐨勭湡瀹炵己闄凤級銆俙planCompile` 鏂板鐢ㄤ緥閿佸畾璇ヨ鍒欍€?
-- 楠岃瘉锛歚node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 鐢ㄤ緥锛涘叏閲?`tests/town-engine-perf-*.test.ts` 192 椤广€?
+验证：`node --import tsx --test tests/town-engine-perf-voxel-ao.test.ts` 9 用例；全量 `tests/town-engine-perf-*.test.ts` 180 项。
+
+## PF04-B 非体素室内接触暗部（mesh AO）
+
+- 纯核心 `rendering/hemisphere-samples.ts`：确定性 Hammersley 余弦加权半球采样（`hemisphereSamples`）、任意法线的正切基（`orthonormalBasis`）、样本旋转（`rotateSample`），无 three 依赖。
+- Three 适配 `adapters/mesh-ao-bake.ts`：`bakeMeshAmbientOcclusion(mesh, {occluders, samples, radius, minBrightness, bias, multiplyExisting, maxRays})`。de-index 后在世界空间从每个顶点投 `samples` 条 `radius` 以内的短射线，把遮挡比例乘进顶点色（保留原色时可 `multiplyExisting`）；输入几何不被修改；`maxRays` 在开算前预检，避免开发期烘焙失控。**接口要求：遮挡体材质需 `side=DoubleSide`（或在射线方向朝内的封闭壳体内），否则背面三角形会被 raycast 跳过而漏遮挡**，该要求已写入文档与测试夹具。
+- 适用边界：封闭静态内景（酒馆、舱室、家具）的接触暗部；不处理体素（PF04-A 已覆盖）、不烘太阳方向、不生成 lightMap 贴图、不参与动态物体/交互物/碰撞/拾取；只提供开发期离线烘焙。
+- 证据：`node tools/verify-mesh-ao.mjs`（Vite 5215 + Playwright 真实 WebGL，两间相同非体素房，左房 5 个网格/2544 顶点全部烘焙、1161ms）→ `.evidence/engine-perf/pf04b-mesh-ao.json`：墙面接触暗部 `118.13` vs 墙顶 `140.33`（约 16% 变暗），地板近墙 `90.6` vs 开阔 `102.67`（约 12%），平坦对照房 `215.33/215.33` 与 `173.33/173.33`（完全一致），`glError=0`；截图 `.evidence/engine-perf/pf04b-mesh-ao.png`。这是功能证据，不是帧率证据。
+- 验证：`node --import tsx --test tests/town-engine-perf-mesh-ao.test.ts` 5 用例；全量 `tests/town-engine-perf-*.test.ts` 185 项。
+
+## PF06 离线静态资产包（`static-pack@1`）
+
+- 纯核心 `assets/static-pack.ts`：魔数 `TWPK`、版本 1、u32 manifest JSON 长度、4 字节对齐后的逐 chunk 数据（positions f32×3n、normals f32×3n、可选 `color` f32×3n、indices u32）；`validateStaticPack` 校验 schema/材质与 chunk id 唯一/数组长度/索引越界（循环检查，避免大数组 `Math.max(...)` 爆栈）/`byteOffset` 连续/`byteLength`/`totalBytes`/stats 一致；`encodeStaticPack`/`decodeStaticPack`（越界、magic、version 全部抛 `StaticPackError`）；`staticPackRevision` 为 FNV-1a，任何字节变化都改变 revision。
+- 适配器 `adapters/static-pack-export.ts`：`exportStaticPack({compile, packId, domainId, scene, compiler, notes})` 消费已编译的 `StaticWorldCompile`，把每个 merge batch 写成一个 chunk，**跳过 InstancedMesh**（实例批次留在实时路径，计入 `skippedInstanced`），材质表按 `serializePackMaterial` 稳定键去重；先编码占位 revision，再用字节算出最终 revision 重编码。`adapters/static-pack-loader.ts`：`loadStaticPack(bytes, {materialFor})` 只解码建几何/材质，不运行静态编译器；`dispose()` 释放自建几何与未被 override 的材质。
+- 规则边界：pack 只含开发期已确认稳定的静态合批几何（S0/S1），不含高精源；动态、透明、交互、自定义着色器、实例批次、带状态变体继续走原路径；碰撞/拾取/支撑使用编译前的 authoring 对象，pack 不改变权威数据；数据带 `source.scene/compiler/notes` 与 revision，宿主必须比对 revision 后才能替换。
+- 构建：`node --import tsx tools/build-static-pack.mjs` → `assets-source/static-packs/town-demo.pack`、`town-demo.manifest.json`、`town-demo.source.json`（演示房间落在单个 64m 格：floor/wall 两个材质批次进 pack，三个共享几何箱走 1 个 InstancedMesh，透明窗豁免；`sourceDraws=24 → drawsAfter=4`，其中 pack 2 draw + 实例 1 + 豁免 1）。
+- 证据：`node tools/verify-static-pack.mjs`（Vite 5216 + Playwright 真实 WebGL）→ `.evidence/engine-perf/pf06-static-pack.json`：`ok=true`、`loadedChunks=2`、`draws=2`、`triangles=240`、`vertices=720`、`revision=be120c85` 与 manifest 一致、`vertexColorChunks=2`（AO 顶点色随 pack 保留）、`loadMs≈60`（从 30KB 字节搭建，不再重新生成方块）、`glError=0`；截图 `.evidence/engine-perf/pf06-static-pack.png`（米色墙 + 棕色地板两种材质，证明材质签名含基色后不再被错误合并）。这是功能证据，不是帧率证据；只代表一个演示房间，未接入生产 viewer。
+- 框架修正：编译材质签名新增 `color/emissive/emissiveIntensity/roughness/metalness`——此前仅按几何/贴图/状态签名，颜色不同但其余相同的材质会被合并成一个 draw 并共用首个材质外观（本 demo 墙面被染成地板色的真实缺陷）。`planCompile` 新增用例锁定该规则。
+- 验证：`node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 用例；全量 `tests/town-engine-perf-*.test.ts` 192 项。
 
 ## PF05 首区证据（广场 / 陨石坑口，真实场景图）
 
@@ -162,6 +174,6 @@ node tools/verify-engine-perf-profile.mjs --compile --sites plaza,craterRim --ou
 3. `renderer.info.memory.geometries` 在编译前后不变，是因为派生几何从未上传/渲染；它**不能**证明「释放正确」，释放正确性只由 `dispose()` 路径的单测覆盖。
 4. 编译约 300ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
 
-## 鐮旂┒渚濇嵁
-Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 鍙?ChunkBuilder銆丱cclusionCuller锛屽弬鑰冮槦鍒?鍖哄潡鏋勫缓涓庡紓姝ラ伄鎸★紝涓嶅鍒朵笂娓镐唬鐮併€傜幇鏈変笓椤筆32-1..5涓哄敮涓€浠诲姟婧愶紱鍙﹁鐜板焦鏋舵瀯楠屾敹缁嗗垯銆?
 
+## 研究依据
+Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。

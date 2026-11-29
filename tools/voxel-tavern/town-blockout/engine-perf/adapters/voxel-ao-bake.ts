@@ -114,6 +114,17 @@ export function bakeVertexAo(
   const existingColor = source.getAttribute('color');
   const levels: [number, number, number, number] = [0, 0, 0, 0];
   const colors = new Float32Array(position.count * 3);
+  // 不在体素面上的顶点保持原色（没有遮挡证据，不能涂黑）。否则合并批次里
+  // 绝大多数非体素对齐顶点会变成 0，整面墙直接被画黑。
+  if (existingColor) {
+    for (let index = 0; index < position.count; index += 1) {
+      colors[index * 3] = existingColor.getX(index);
+      colors[index * 3 + 1] = existingColor.getY(index);
+      colors[index * 3 + 2] = existingColor.getZ(index);
+    }
+  } else {
+    colors.fill(1);
+  }
   let baked = 0;
   let skipped = 0;
   const size = grid.cellSize;
