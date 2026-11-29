@@ -53,6 +53,7 @@ test('GA23/24/R6: every local field task has a supported, collision-free approac
     { domainId: 'alien-signal-relay', taskId: 'silent-relay-calibration', path: [[376, 350], [376, 344], [376, 340], [376.75, 342.75]] },
     { domainId: 'alien-signal-observatory', taskId: 'silent-observatory-chart', path: [[240, 220], [240, 236]] },
   ] as const;
+  const focusRay = new THREE.Raycaster();
   for (const approach of approaches) {
     const domain = GOAL_A_DOMAINS.find(({ id }) => id === approach.domainId)!;
     const spec = goalAInteractionFor(approach.domainId);
@@ -91,8 +92,15 @@ test('GA23/24/R6: every local field task has a supported, collision-free approac
     assert.ok(support);
     const focusWorld = focus.localToWorld(new THREE.Vector3(...spec.localFocus));
     const eye = new THREE.Vector3(east, support.height + 1.65, -north);
-    assert.ok(eye.distanceTo(focusWorld) <= spec.range,
+    const toFocus = focusWorld.clone().sub(eye);
+    const distance = toFocus.length();
+    assert.ok(distance <= spec.range,
       `${domain.id} field task is within its ${spec.range}m use radius from the verified approach`);
+    focusRay.set(eye, toFocus.normalize());
+    focusRay.far = distance + 0.6;
+    const firstHit = focusRay.intersectObject(scene.root, true)[0];
+    assert.ok(firstHit && firstHit.distance >= Math.max(0, distance - 3.5),
+      `${domain.id} field task focus must not be hidden behind a distant POI blocker`);
     scene.dispose();
   }
 });
