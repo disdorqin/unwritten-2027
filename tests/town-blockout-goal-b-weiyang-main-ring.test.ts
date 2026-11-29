@@ -99,7 +99,7 @@ test('Kenney kit adapter recolors reusable source meshes and keeps all five port
   }
 });
 
-test('ready-to-mount builder actually loads each published Kenney GLB and attaches the scenes', async () => {
+test('ready-to-mount builder requests each published Kenney GLB and attaches loader scenes', async () => {
   const geometry = new BoxGeometry(1, 1, 1);
   const material = new MeshStandardMaterial();
   const make = () => new Group().add(new Mesh(geometry, material));
