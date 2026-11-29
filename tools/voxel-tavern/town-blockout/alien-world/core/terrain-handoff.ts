@@ -1,9 +1,9 @@
 /**
  * Stable, dependency-free terrain leaf shared with Goal-B.
  *
- * This surface intentionally exposes deterministic height samples and canonical
- * chunk/support data only. It does not own material selection, multi-surface
- * collision, blocked-path queries, domain transfer, or production permissions.
+ * Deterministic height, canonical triangles, material samples, explicit
+ * multi-surface support and oriented body clearance. No scene/transfer or
+ * production authority is granted by these pure queries.
  * Coordinates are local metres (east, north); mesh positions use X=east, Z=-north.
  */
 export {
@@ -20,6 +20,8 @@ export {
   supportOnChunk,
   valueNoise2D,
 } from './index';
+export {sampleMaterial,supportAt,supportSurfacesAt,blocked,validateTerrainCollider} from './terrain-surfaces';
+export type {TerrainCollider,TerrainMaterialSample,SurfaceSupport,SurfaceQuery} from './terrain-surfaces';
 
 export type {
   PlanetSpec,
