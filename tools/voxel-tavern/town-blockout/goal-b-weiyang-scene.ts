@@ -11,6 +11,7 @@ import { createGoalBWeiyangExpeditionPort } from './goal-b-weiyang-expedition-po
 import { createGoalBWeiyangLifeBand } from './goal-b-weiyang-life-band.js';
 import { createGoalBWeiyangDeckZones } from './goal-b-weiyang-deck-zones.js';
 import { createGoalBWeiyangLifeBandActivities } from './goal-b-weiyang-life-band-activities.js';
+import { createGoalBWeiyangNavigationActivity } from './goal-b-weiyang-navigation-activity.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
@@ -31,8 +32,10 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
     options.ring, options.kitBaseUrl, options.loader,
   );
   let lifeBandActivities:ReturnType<typeof createGoalBWeiyangLifeBandActivities>|undefined;
+  let navigationActivity:ReturnType<typeof createGoalBWeiyangNavigationActivity>|undefined;
   try {
     const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture);
+    navigationActivity=createGoalBWeiyangNavigationActivity(cabins);
     const expeditionPort = createGoalBWeiyangExpeditionPort({
       east: ring.center.east,
       north: ring.center.north - ring.outerRadius + 2,
@@ -89,6 +92,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       disposed = true;
       expeditionPort.dispose();
       lifeBandActivities?.dispose();
+      navigationActivity?.dispose();
       lifeBand.dispose();
       deckZones.dispose();
       cabins.dispose();
@@ -101,6 +105,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       expeditionPort,
       lifeBand,
       lifeBandActivities,
+      navigationActivity,
       deckZones,
       decks: ring.decks,
       ports: cabins.cabins,
@@ -127,6 +132,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
     });
   } catch (error) {
     lifeBandActivities?.dispose();
+    navigationActivity?.dispose();
     ring.dispose();
     throw error;
   }
