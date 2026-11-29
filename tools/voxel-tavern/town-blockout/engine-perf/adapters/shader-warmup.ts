@@ -1,138 +1,303 @@
 /**
- * Shader/program warm-up for Three.js hosts.
+ * Shader and program warming for the town renderer.
  *
- * Measured root cause of the worst first-view frames in the town: each program
- * a camera meets for the first time costs a synchronous driver round trip
- * (link, `getProgramInfoLog`, `getShaderInfoLog`, uniform/attribute reflection)
- * inside `renderer.render`. turning the camera over ~500 unseen programs turns
- * a 60 fps walk into a chain of multi-second frames.
+ * Measured problem (cold GPU process, Chrome/ANGLE-D3D11, plaza 360° turn):
+ * three.js compiles and links a program the first time an object using it is
+ * actually rendered. Objects outside the frustum therefore leave their programs
+ * unbuilt, and the first 360° turn builds ~150 of them inside the visible
+ * frames: 4.6 s of total stall, single frames of 0.9–2.3 s, each long frame
+ * carrying 28–58 shader compiles and 13–29 new programs.
  *
- * This adapter moves that work into an explicit, cancellable preparation step
- * that a host performs while its loading gate is still up:
+ * `renderer.compile` alone does not fix this: it creates the program and issues
+ * `gl.linkProgram`, but three.js defers the blocking part (uniform/attribute
+ * enumeration) to the program's first real use, and on ANGLE the link itself
+ * only finishes when the driver is asked for its result. Disabling
+ * `debug.checkShaderErrors` removes the info-log round trips but the driver
+ * still blocks on link completion. Both were measured (see
+ * `.evidence/engine-perf/ab-shader-cold.json`).
  *
- *  - `prepare()` uses `renderer.compileAsync`, which relies on
- *    `KHR_parallel_shader_compile`; it never busy-polls on the GL thread.
- *  - program diagnostics can be turned off for production builds
- *    (`configureShaderDiagnostics`) so first use does not read info logs back.
- *  - every call is idempotent per in-flight promise, reports honest stats and
- *    never throws into the render loop.
+ * This warmup therefore does the three steps a real first use does, but in
+ * time-sliced, off-visible-frame phases:
+ *   1. `renderer.compile(object, camera)` for every renderable object, in slices;
+ *   2. wait for `program.isReady()` (KHR_parallel_shader_compile, non-blocking)
+ *      across host frames instead of inside a render call;
+ *   3. force the link and populate uniforms/attributes with `getAttributes()`,
+ *      one program per slice.
  *
- * The adapter touches no game state: it only asks the renderer to create the
- * programs the host's scene already owns.
+ * With `KHR_parallel_shader_compile` unavailable the driver links synchronously
+ * inside `gl.linkProgram`, so the same work still moves out of the visible frame
+ * as long as the warmup itself runs before the player can turn.
+ *
+ * Everything is injectable (`now`, `yieldSlice`, `budgetMs`) so the scheduler is
+ * deterministic under test. Warming is idempotent and safe to call again: three
+ * caches both programs and their uniforms, so later calls only cover new content.
  */
-import type {Camera, Scene, WebGLRenderer} from 'three';
 
-export type ShaderWarmupStats = Readonly<{
+type AnyFunction = (...args: any[]) => any;
+
+export type RendererLike = {
+  compile?: (object: unknown, camera: unknown, targetScene?: unknown) => void;
+  compileAsync?: (object: unknown, camera: unknown, targetScene?: unknown) => Promise<unknown>;
+  info?: {programs?: ProgramLike[]};
+  debug?: {checkShaderErrors?: boolean; onShaderError?: unknown};
+  extensions?: {has?: (name: string) => boolean};
+};
+
+export type ProgramLike = {
+  id?: number;
+  name?: string;
+  cacheKey?: string;
+  usedTimes?: number;
+  isReady?: () => boolean;
+  getAttributes?: () => unknown;
+  getUniforms?: () => unknown;
+};
+
+export type ObjectLike = {
+  material?: unknown;
+  visible?: boolean;
+  children?: readonly ObjectLike[];
+  traverse?: (callback: (object: ObjectLike) => void) => void;
+};
+
+export type ShaderWarmupStats = {
   ok: boolean;
   durationMs: number;
   programsBefore: number;
   programsAfter: number;
   addedPrograms: number;
+  /** Renderable objects whose material was handed to the compiler. */
+  compiledObjects: number;
+  /** Distinct materials the compiler was asked to prepare. */
+  materials: number;
+  /** Programs force-linked in phase 3. */
+  linkedPrograms: number;
+  /** Programs that were already linked (or cached) before this call. */
+  alreadyReady: number;
+  /** Longest single phase-3 link, useful to prove it moved off the frame. */
+  maxLinkMs: number;
   parallelShaderCompile: boolean;
   timedOut: boolean;
   error?: string;
-}>;
-
-export type ShaderWarmupOptions = Readonly<{
-  /** Keep `renderer.debug.checkShaderErrors` untouched when true (debug hosts). */
-  keepErrorReflection?: boolean;
-  /** Upper bound for one prepare; the compile keeps running after a timeout. */
-  timeoutMs?: number;
-}>;
-
-type RendererLike = Pick<WebGLRenderer, 'compileAsync' | 'info' | 'debug'> & {
-  extensions?: {has(name: string): boolean};
-  compile?: WebGLRenderer['compile'];
 };
 
-const DEFAULT_TIMEOUT_MS = 30_000;
+export type ShaderWarmupOptions = {
+  /** Millisecond slice, checked between objects/programs. Default 8. */
+  budgetMs?: number;
+  /** Hard cap for the whole warmup. Default 30000. */
+  timeoutMs?: number;
+  /** How long to wait for driver link completion before slicing anyway. Default 1000. */
+  readyTimeoutMs?: number;
+  /** Poll interval for `program.isReady()`. Default 16. */
+  pollIntervalMs?: number;
+  /** Force link/uniform enumeration. Default true; false measures phase 1 only. */
+  forceLink?: boolean;
+  /** Keep three.js shader error reflection enabled. Default false (production). */
+  keepErrorReflection?: boolean;
+  /** Clock injection for tests. */
+  now?: () => number;
+  /** Slice yield injection for tests. */
+  yieldSlice?: () => Promise<void>;
+};
 
-function programCount(renderer: RendererLike): number {
-  const programs = (renderer.info as {programs?: unknown[]}).programs;
-  return Array.isArray(programs) ? programs.length : 0;
+const defaultYield = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
+export function configureShaderDiagnostics(renderer: RendererLike, checkShaderErrors: boolean): boolean {
+  if (!renderer || !renderer.debug) return false;
+  const previous = renderer.debug.checkShaderErrors;
+  renderer.debug.checkShaderErrors = checkShaderErrors;
+  return previous !== checkShaderErrors;
 }
 
-/**
- * Production builds should not pay a synchronous info-log read per program.
- * Debug hosts can keep the default reflection by never calling this helper.
- */
-export function configureShaderDiagnostics(renderer: RendererLike, checkShaderErrors: boolean): boolean {
-  if (!renderer.debug) return false;
-  renderer.debug.checkShaderErrors = Boolean(checkShaderErrors);
-  return renderer.debug.checkShaderErrors;
+function renderableObjects(root: ObjectLike | readonly ObjectLike[]): ObjectLike[] {
+  const out: ObjectLike[] = [];
+  const visit = (object: ObjectLike | undefined): void => {
+    if (!object) return;
+    if (object.material !== undefined && object.material !== null) out.push(object);
+    const children = object.children;
+    if (!children) return;
+    for (const child of children) visit(child);
+  };
+  if (Array.isArray(root)) for (const item of root as readonly ObjectLike[]) visit(item);
+  else visit(root as ObjectLike);
+  return out;
+}
+
+function isParallelShaderCompile(renderer: RendererLike): boolean {
+  return typeof renderer.extensions?.has === 'function' && renderer.extensions.has('KHR_parallel_shader_compile') === true;
 }
 
 export class ShaderWarmup {
-  private readonly options: Required<ShaderWarmupOptions>;
-  private inFlight: Promise<ShaderWarmupStats> | undefined;
-  private lastStats: ShaderWarmupStats | undefined;
+  private readonly budgetMs: number;
+  private readonly timeoutMs: number;
+  private readonly readyTimeoutMs: number;
+  private readonly pollIntervalMs: number;
+  private readonly forceLink: boolean;
+  private readonly keepErrorReflection: boolean;
+  private readonly now: () => number;
+  private readonly yieldSlice: () => Promise<void>;
+  private running = false;
 
   constructor(options: ShaderWarmupOptions = {}) {
-    this.options = {
-      keepErrorReflection: options.keepErrorReflection ?? false,
-      timeoutMs: Math.max(0, options.timeoutMs ?? DEFAULT_TIMEOUT_MS),
-    };
-  }
-
-  /** Latest completed preparation, or undefined before the first one. */
-  get stats(): ShaderWarmupStats | undefined {
-    return this.lastStats;
+    this.budgetMs = Math.max(0, options.budgetMs ?? 8);
+    this.timeoutMs = Math.max(1, options.timeoutMs ?? 30_000);
+    this.readyTimeoutMs = Math.max(0, options.readyTimeoutMs ?? 1_000);
+    this.pollIntervalMs = Math.max(1, options.pollIntervalMs ?? 16);
+    this.forceLink = options.forceLink ?? true;
+    this.keepErrorReflection = options.keepErrorReflection ?? false;
+    this.now = options.now ?? (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+    this.yieldSlice = options.yieldSlice ?? defaultYield;
   }
 
   get busy(): boolean {
-    return this.inFlight !== undefined;
+    return this.running;
   }
 
   /**
-   * Compiles every reachable program once. Repeated calls share the running
-   * promise; a cancelled/timed-out call is not retried automatically.
+   * Warm everything renderable under `root` (a scene or an array of roots).
+   * Safe to call repeatedly; concurrent calls share the same run.
    */
-  prepare(renderer: RendererLike, scene: Scene, camera: Camera): Promise<ShaderWarmupStats> {
-    if (this.inFlight) return this.inFlight;
-    this.inFlight = this.run(renderer, scene, camera).finally(() => {
-      this.inFlight = undefined;
-    });
-    return this.inFlight;
-  }
-
-  private async run(renderer: RendererLike, scene: Scene, camera: Camera): Promise<ShaderWarmupStats> {
-    const before = programCount(renderer);
-    const parallelShaderCompile = renderer.extensions?.has?.('KHR_parallel_shader_compile') === true;
-    if (!this.options.keepErrorReflection) configureShaderDiagnostics(renderer, false);
-    const startedAt = performance.now();
+  async prepare(renderer: RendererLike, root: ObjectLike | readonly ObjectLike[], camera: unknown): Promise<ShaderWarmupStats> {
+    if (this.running) return this.stats('already running');
+    this.running = true;
+    const startedAt = this.now();
+    if (!this.keepErrorReflection) configureShaderDiagnostics(renderer, false);
+    const programsBefore = renderer.info?.programs?.length ?? 0;
+    let compiledObjects = 0;
+    const materials = new Set<unknown>();
     let timedOut = false;
     let error: string | undefined;
+
     try {
-      const compile = renderer.compileAsync?.(scene, camera) ??
-        Promise.resolve(renderer.compile?.(scene, camera));
-      if (this.options.timeoutMs > 0) {
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const timeout = new Promise<void>((resolve) => {
-          timer = setTimeout(() => { timedOut = true; resolve(); }, this.options.timeoutMs);
-        });
-        try {
-          await Promise.race([compile, timeout]);
-        } finally {
-          if (timer !== undefined) clearTimeout(timer);
+      const objects = renderableObjects(root);
+      let sliceStart = this.now();
+      for (const object of objects) {
+        if (this.now() - startedAt > this.timeoutMs) {
+          timedOut = true;
+          break;
         }
-      } else {
-        await compile;
+        const material = object.material;
+        if (material && typeof renderer.compile === 'function') {
+          renderer.compile(object, camera);
+          compiledObjects += 1;
+          if (Array.isArray(material)) for (const item of material) materials.add(item);
+          else materials.add(material);
+        }
+        if (this.now() - sliceStart >= this.budgetMs) {
+          await this.yieldSlice();
+          sliceStart = this.now();
+        }
       }
+
+      const programs = renderer.info?.programs ?? [];
+      const parallelShaderCompile = isParallelShaderCompile(renderer);
+      let linkedPrograms = 0;
+      let alreadyReady = 0;
+      let maxLinkMs = 0;
+
+      if (this.forceLink) {
+        // Phase 2: let the driver finish linking without blocking the frame.
+        if (parallelShaderCompile) await this.awaitReady(renderer, startedAt);
+
+        // Phase 3: enumerate uniforms/attributes (this is what a first render does).
+        sliceStart = this.now();
+        for (const program of renderer.info?.programs ?? []) {
+          if (this.now() - startedAt > this.timeoutMs) {
+            timedOut = true;
+            break;
+          }
+          if (typeof program.getAttributes !== 'function') continue;
+          const began = this.now();
+          try {
+            program.getAttributes();
+            linkedPrograms += 1;
+          } catch (caught) {
+            error ??= caught instanceof Error ? caught.message : String(caught);
+            break;
+          }
+          maxLinkMs = Math.max(maxLinkMs, this.now() - began);
+          if (this.now() - sliceStart >= this.budgetMs) {
+            await this.yieldSlice();
+            sliceStart = this.now();
+          }
+        }
+        alreadyReady = Math.max(0, programs.length - linkedPrograms);
+      }
+
+      const programsAfter = renderer.info?.programs?.length ?? 0;
+      return {
+        ok: error === undefined,
+        durationMs: Math.round(this.now() - startedAt),
+        programsBefore,
+        programsAfter,
+        addedPrograms: Math.max(0, programsAfter - programsBefore),
+        compiledObjects,
+        materials: materials.size,
+        linkedPrograms,
+        alreadyReady,
+        maxLinkMs: Math.round(maxLinkMs * 10) / 10,
+        parallelShaderCompile,
+        timedOut,
+        ...(error === undefined ? {} : {error}),
+      };
     } catch (caught) {
       error = caught instanceof Error ? caught.message : String(caught);
+      return this.stats(error, {startedAt, programsBefore, compiledObjects, materials: materials.size});
+    } finally {
+      this.running = false;
     }
-    const after = programCount(renderer);
-    const stats: ShaderWarmupStats = Object.freeze({
-      ok: error === undefined && !timedOut,
-      durationMs: performance.now() - startedAt,
-      programsBefore: before,
-      programsAfter: after,
-      addedPrograms: Math.max(0, after - before),
-      parallelShaderCompile,
-      timedOut,
-      ...(error === undefined ? {} : {error}),
-    });
-    this.lastStats = stats;
-    return stats;
+  }
+
+  /** Poll `program.isReady()` across host slices, non-blocking. */
+  private async awaitReady(renderer: RendererLike, startedAt: number): Promise<void> {
+    const deadline = Math.min(startedAt + this.timeoutMs, startedAt + this.readyTimeoutMs);
+    for (;;) {
+      const programs = renderer.info?.programs ?? [];
+      const pending = programs.filter((program) => typeof program.isReady === 'function' && !program.isReady());
+      if (pending.length === 0) return;
+      if (this.now() >= deadline) return;
+      await new Promise((resolve) => setTimeout(resolve, this.pollIntervalMs));
+    }
+  }
+
+  private stats(reason: string, extra: {startedAt?: number; programsBefore?: number; compiledObjects?: number; materials?: number} = {}): ShaderWarmupStats {
+    return {
+      ok: false,
+      durationMs: extra.startedAt === undefined ? 0 : Math.round(this.now() - extra.startedAt),
+      programsBefore: extra.programsBefore ?? 0,
+      programsAfter: extra.programsBefore ?? 0,
+      addedPrograms: 0,
+      compiledObjects: extra.compiledObjects ?? 0,
+      materials: extra.materials ?? 0,
+      linkedPrograms: 0,
+      alreadyReady: 0,
+      maxLinkMs: 0,
+      parallelShaderCompile: false,
+      timedOut: false,
+      error: reason,
+    };
+  }
+}
+
+/** Convenience: warm a scene and report; never throws. */
+export async function warmScene(renderer: RendererLike, scene: ObjectLike, camera: unknown, options: ShaderWarmupOptions = {}): Promise<ShaderWarmupStats> {
+  try {
+    return await new ShaderWarmup(options).prepare(renderer, scene, camera);
+  } catch (caught) {
+    return {
+      ok: false,
+      durationMs: 0,
+      programsBefore: 0,
+      programsAfter: 0,
+      addedPrograms: 0,
+      compiledObjects: 0,
+      materials: 0,
+      linkedPrograms: 0,
+      alreadyReady: 0,
+      maxLinkMs: 0,
+      parallelShaderCompile: false,
+      timedOut: false,
+      error: caught instanceof Error ? caught.message : String(caught),
+    };
   }
 }

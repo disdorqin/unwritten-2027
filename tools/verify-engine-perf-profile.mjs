@@ -21,6 +21,8 @@
  *   --configs default,cullOff,wideCache
  *   --width 1280 --height 720
  *   --swiftshader          render without a real GPU (functional only, never perf evidence)
+ *   --cold                 disable the GPU shader/program caches so each arm starts cold
+ *   --isolated             one browser (fresh GPU process) per arm; required for honest cold A/B
  *   --browser chrome|msedge
  *   --no-server            do not start the dev server
  *   --settle 2             frames to wait after each pose/yaw step
@@ -48,6 +50,8 @@ function parseArgs(argv) {
     width: 1280,
     height: 720,
     swiftshader: false,
+    cold: false,
+    isolated: false,
     browser: 'chrome',
     server: true,
     settleFrames: 2,
@@ -71,6 +75,8 @@ function parseArgs(argv) {
     else if (arg === '--width') options.width = Math.max(320, Number(next()) | 0);
     else if (arg === '--height') options.height = Math.max(240, Number(next()) | 0);
     else if (arg === '--swiftshader') options.swiftshader = true;
+    else if (arg === '--cold') options.cold = true;
+    else if (arg === '--isolated') options.isolated = true;
     else if (arg === '--browser') options.browser = next();
     else if (arg === '--no-server') options.server = false;
     else if (arg === '--settle') options.settleFrames = Math.max(1, Number(next()) | 0);
@@ -113,6 +119,7 @@ const CONFIGS = {
   warmupNoCheck: { label: '预热+关闭错误回读', query: 'profile', setup: ['warmup', 'noCheck'] },
   siteWarm: { label: '到位后预热当前视野', query: 'profile', siteSetup: ['warmup'] },
   siteWarmNoCheck: { label: '到位后预热+关闭错误回读', query: 'profile', setup: ['noCheck'], siteSetup: ['warmup'] },
+  noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
 };
 
 /** Appended to the viewer module. Runs inside the real page module scope. */
@@ -120,7 +127,10 @@ const MEASUREMENT_TAIL = `
 ;/* === engine-perf measurement tail (injected by tools/verify-engine-perf-profile.mjs) === */
 import { GpuTimer as __epGpuTimer } from './engine-perf/adapters/gpu-timer.ts';
 import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe.ts';
+import { ShaderDigest as __epShaderDigest } from './engine-perf/adapters/shader-digest.ts';
+import { ShaderWarmup as __epShaderWarmup } from './engine-perf/adapters/shader-warmup.ts';
 const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
+const __epDigest = __epShaderDigest.install(WebGL2RenderingContext.prototype);
 const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
 const __ep = {
   frames: [],
@@ -129,6 +139,7 @@ const __ep = {
   profile: null,
   lastRenderMs: 0,
   probeInstalled: Boolean(__epProbe && __epProbe.installed),
+  digestInstalled: Boolean(__epDigest && __epDigest.installed),
   gpuTimer: Boolean(__epGpu),
   maxFrames: 40000,
 };
@@ -159,6 +170,20 @@ __ep.jump = (label) => {
 __ep.programs = () => (renderer.info.programs ?? []).map((program) => ({
   id: program.id, key: program.cacheKey, used: program.usedTimes,
 }));
+__ep.programDigest = () => {
+  const programs = renderer.info.programs ?? [];
+  const counts = new Map();
+  for (const program of programs) {
+    const key = String(program.cacheKey);
+    const head = key.slice(0, 10);
+    counts.set(head, (counts.get(head) ?? 0) + 1);
+  }
+  return {
+    total: programs.length,
+    usedTimesTotal: programs.reduce((sum, program) => sum + (program.usedTimes ?? 0), 0),
+    groups: [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([key, count]) => ({ key, count })),
+  };
+};
 __ep.setCheckShaderErrors = (value) => {
   renderer.debug.checkShaderErrors = Boolean(value);
   return renderer.debug.checkShaderErrors;
@@ -168,31 +193,33 @@ __ep.probeRead = () => {
   if (__epProbe) __epProbe.beginFrame();
   return frame;
 };
-__ep.warmup = async () => {
+__ep.warmup = async (options = {}) => {
   if (__epProbe) __epProbe.beginFrame();
   const before = (renderer.info.programs ?? []).length;
   const started = performance.now();
-  try {
-    await renderer.compileAsync(scene, camera);
-  } catch (error) {
-    return { ok: false, error: String(error), ms: performance.now() - started, programsBefore: before, programsAfter: (renderer.info.programs ?? []).length };
-  }
+  const warmup = new __epShaderWarmup({
+    budgetMs: Number.isFinite(options.budgetMs) ? options.budgetMs : 8,
+    forceLink: options.forceLink !== false,
+    timeoutMs: Number.isFinite(options.timeoutMs) ? options.timeoutMs : 60000,
+    readyTimeoutMs: Number.isFinite(options.readyTimeoutMs) ? options.readyTimeoutMs : 1500,
+  });
+  const stats = await warmup.prepare(renderer, scene, camera);
   const probe = __ep.probeRead();
   return {
-    ok: true,
-    ms: performance.now() - started,
+    ...stats,
+    ms: Math.round(performance.now() - started),
     programsBefore: before,
     programsAfter: (renderer.info.programs ?? []).length,
     compiles: probe ? probe.shaderCompiles : null,
     links: probe ? probe.shaderLinks : null,
-    parallelShaderCompile: renderer.extensions.has('KHR_parallel_shader_compile'),
   };
 };
 __ep.mark = (name) => {
-  __ep.marks.push({ name, at: performance.now(), frame: __ep.frames.length });
+  __ep.marks.push({ name, at: performance.now(), frame: __ep.frames.length, digest: __epDigest ? __epDigest.read() : null });
   return __ep.marks.length;
 };
 __ep.clear = () => { __ep.frames.length = 0; __ep.marks.length = 0; __ep.steps.length = 0; };
+__ep.shaderDigest = () => (__epDigest ? __epDigest.read() : null);
 __ep.memory = () => ({
   geometries: renderer.info.memory.geometries,
   textures: renderer.info.memory.textures,
@@ -230,6 +257,10 @@ const __epSample = (now) => {
       shaderCompiles: probe ? probe.shaderCompiles : 0,
       shaderLinks: probe ? probe.shaderLinks : 0,
       textureUploads: probe ? probe.textureUploads : 0,
+      programsTotal: renderer.info.programs ? renderer.info.programs.length : null,
+      sceneChildren: scene.children.length,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
       detailMs: profile ? profile.detailMs : null,
       movementMs: profile ? profile.movementMs : null,
       weatherMs: profile ? profile.weatherMs : null,
@@ -284,6 +315,13 @@ function launchArgs(options) {
     args.push('--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   } else {
     args.push('--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu-rasterization');
+  }
+  if (options.cold) {
+    // The GPU process keeps shader binaries and linked programs between pages,
+    // so an arm measured in a long-lived browser is warm even in a fresh
+    // context. These switches restore a cold start per arm; combine with
+    // --isolated so every arm gets a fresh GPU process as well.
+    args.push('--disable-gpu-shader-disk-cache', '--disable-gpu-program-cache');
   }
   return args;
 }
@@ -515,6 +553,7 @@ async function runConfig(browser, options, configName) {
   }
   const memoryEnd = await page.evaluate(() => globalThis.__enginePerf.memory());
   const programs = await page.evaluate(() => globalThis.__enginePerf.programs());
+  const shaderDigest = await page.evaluate(() => (globalThis.__enginePerf.shaderDigest ? globalThis.__enginePerf.shaderDigest() : null));
   const programKeys = new Set(programs.map((program) => program.key));
   const result = {
     config: configName,
@@ -522,6 +561,7 @@ async function runConfig(browser, options, configName) {
     url,
     armSetup,
     programs: { count: programs.length, uniqueKeys: programKeys.size, compilesTotal: programs.reduce((sum, program) => sum + (program.used ?? 0), 0) },
+    shaderDigest,
     viewport: { width: options.width, height: options.height },
     injectedViewer: injected(),
     probeInstalled: await page.evaluate(() => globalThis.__enginePerf.probeInstalled),
@@ -558,29 +598,50 @@ async function main() {
   });
   const browserVersion = browser.version();
   const runs = [];
+  let browserClosed = false;
   try {
     for (let round = 0; round < options.rounds; round += 1) {
       const order = round % 2 === 0 ? options.configs : [...options.configs].reverse();
       for (const configName of order) {
         console.log(`[perf-profile] round ${round + 1}/${options.rounds} config ${configName}`);
-        runs.push({ round: round + 1, ...(await runConfig(browser, options, configName)) });
+        if (options.isolated) {
+          // A persistent browser lets the GPU process cache linked programs, so
+          // the first arm eats every cold-start stall. One browser per arm keeps
+          // the paired comparison honest.
+          const scoped = await chromium.launch({
+            channel: options.browser === 'msedge' ? 'msedge' : 'chrome',
+            headless: true,
+            args: launchArgs(options),
+          });
+          try {
+            runs.push({ round: round + 1, browser: 'chromium ' + scoped.version(), ...(await runConfig(scoped, options, configName)) });
+          } finally {
+            await scoped.close();
+          }
+        } else {
+          runs.push({ round: round + 1, ...(await runConfig(browser, options, configName)) });
+        }
       }
     }
   } finally {
-    await browser.close();
+    if (!browserClosed) {
+      await browser.close();
+      browserClosed = true;
+    }
     if (server) server.kill();
   }
   const evidence = {
     schema: 'town-engine-perf/profile@1',
     generatedAt: new Date().toISOString(),
     browser: 'chromium ' + browserVersion,
-    options: { sites: options.sites ?? SITES.map((site) => site.key), steps: options.steps, settleFrames: options.settleFrames, rounds: options.rounds, configs: options.configs },
+    options: { sites: options.sites ?? SITES.map((site) => site.key), steps: options.steps, settleFrames: options.settleFrames, rounds: options.rounds, configs: options.configs, cold: options.cold, isolated: options.isolated },
     notes: [
       'gapMs is the wall-clock frame interval between animation frames (vsync capped).',
       'renderMs is the JS time spent inside renderer.render (command submission, not GPU execution).',
       'gpuMs comes only from EXT_disjoint_timer_query_webgl2 and is null when unavailable.',
       'bufferBytes counts bufferData/bufferSubData payloads: index rebuilds and attribute uploads.',
       'swiftShader runs are functional evidence only and must not be used as performance proof.',
+      'cold+isolated arms each get a fresh GPU process with shader/program caches disabled, so the first arm does not warm the driver for the rest.',
     ],
     runs,
   };
