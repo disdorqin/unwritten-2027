@@ -1,8 +1,22 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
+import { goalBExpeditionManifests, type GoalBExpeditionManifest } from './goal-b-expedition-manifest.js';
 
 export const goalBExpeditionGateIds = ['red-gravel', 'floating-garden', 'silent-signal'] as const;
 export type GoalBExpeditionGateId = typeof goalBExpeditionGateIds[number];
 export type GoalBExpeditionGateState = 'locked' | 'open';
+export type GoalBExpeditionTarget = Readonly<{
+  domainId: string;
+  planetId: GoalBExpeditionManifest['planetId'];
+  label: string;
+  entry: GoalBExpeditionManifest['entry'];
+  return: GoalBExpeditionManifest['return'];
+}>;
+export type GoalBExpeditionGateDirectoryEntry = Readonly<{
+  id: GoalBExpeditionGateId;
+  label: string;
+  approach: Readonly<{ east: number; north: number; height: number }>;
+  targets: readonly GoalBExpeditionTarget[];
+}>;
 
 export type GoalBExpeditionPortOptions = Readonly<{
   /** Map-local anchor at the middle-ring south throat. */
@@ -33,12 +47,15 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
   const hull = new MeshStandardMaterial({ color: 0x374553, roughness: .84, metalness: .22 });
   const brass = new MeshStandardMaterial({ color: 0xb39a72, roughness: .7, metalness: .38 });
   const cool = new MeshStandardMaterial({ color: 0x9bcdd9, emissive: 0x24434b, roughness: .6 });
-  const materials = new Set([hull, brass, cool]);
+  const dark = new MeshStandardMaterial({ color: 0x202a31, roughness: .9, metalness: .12 });
+  const materials = new Set([hull, brass, cool, dark]);
   const gateLeaves = new Map<GoalBExpeditionGateId, Mesh>();
+  const routeControls = new Map<string, Mesh>();
   const states = new Map<GoalBExpeditionGateId, GoalBExpeditionGateState>(
     goalBExpeditionGateIds.map(id => [id, 'locked']),
   );
   let disposed = false;
+  let selectedTargetDomain: string | undefined;
 
   const box = (name: string, material: MeshStandardMaterial, x: number, y: number, z: number,
     sx: number, sy: number, sz: number) => {
@@ -62,10 +79,18 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
   for (const x of [-7.08, 7.08]) box('expedition-gate-hall-sidewall', hull, x, 1.7, 10.2, .16, 3.4, 7.6);
   box('expedition-navigation-console-base', brass, 0, .52, 8.9, 2.8, 1.04, 1.35);
   box('expedition-navigation-console-screen', cool, 0, 1.45, 8.55, 2.24, .56, .08);
-  for (let index = 0; index < 3; index++) box('expedition-navigation-route-control', brass,
-    -.72 + index * .72, 1.18, 9.12, .34, .08, .20);
+  for (const [index, manifest] of goalBExpeditionManifests.entries()) {
+    const control = box(`expedition-target-control-${manifest.domainId}`, dark,
+      -.90 + index * .36, 1.18, 9.12, .26, .08, .20);
+    control.userData.targetDomainId = manifest.domainId;
+    control.userData.label = manifest.pois[0]?.label ?? manifest.domainId;
+    routeControls.set(manifest.domainId, control);
+  }
   box('expedition-gate-hall-backwall-left', hull, -5.25, 1.7, 14.0, 3.5, 3.4, .16);
   box('expedition-gate-hall-backwall-right', hull, 5.25, 1.7, 14.0, 3.5, 3.4, .16);
+  const gateLabels: Readonly<Record<GoalBExpeditionGateId, string>> = {
+    'red-gravel': '赤砾星', 'floating-garden': '浮庭星', 'silent-signal': '静默星',
+  };
   for (const [index, id] of goalBExpeditionGateIds.entries()) {
     const x = (index - 1) * 4.5;
     box(`expedition-${id}-jamb-left`, brass, x - 1.04, 1.38, 14, .18, 2.76, .20);
@@ -73,9 +98,58 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
     box(`expedition-${id}-header`, brass, x, 2.82, 14, 2.26, .16, .20);
     const leaf = box(`expedition-${id}-gate-leaf`, hull, x, 1.32, 14.08, 1.82, 2.64, .12);
     gateLeaves.set(id, leaf);
-    box(`expedition-${id}-route-nameplate`, cool, x, 2.48, 13.84, 1.18, .14, .05);
+    const nameplate = box(`expedition-${id}-route-nameplate`, cool, x, 2.48, 13.84, 1.18, .14, .05);
+    nameplate.userData.label = gateLabels[id];
     box(`expedition-${id}-threshold`, brass, x, .05, 14, 2.12, .10, .48);
     box(`expedition-${id}-status-lamp`, cool, x + 1.32, 2.52, 13.84, .16, .16, .06);
+  }
+
+  const domainLabels: Readonly<Record<string, string>> = {
+    'alien-red-landing': '降落站', 'alien-red-quarry': '露天矿坑',
+    'alien-garden-dome': '生态温室', 'alien-garden-isles': '浮岛群',
+    'alien-signal-relay': '撞击坑中继站', 'alien-signal-observatory': '静默观测中心',
+  };
+  const gateForPlanet: Readonly<Record<GoalBExpeditionManifest['planetId'], GoalBExpeditionGateId>> = {
+    'alien-red': 'red-gravel', 'alien-garden': 'floating-garden', 'alien-signal': 'silent-signal',
+  };
+  const gateIndices = new Map(goalBExpeditionGateIds.map((id, index) => [id, index]));
+  const directory = Object.freeze(goalBExpeditionGateIds.map(id => {
+    const index = gateIndices.get(id)!;
+    const localX = (index - 1) * 4.5;
+    const localZ = 13;
+    const approach = Object.freeze({
+      east: east + localX * Math.cos(yaw) + localZ * Math.sin(yaw),
+      north: north + localX * Math.sin(yaw) - localZ * Math.cos(yaw),
+      height,
+    });
+    const targets = goalBExpeditionManifests
+      .filter(manifest => gateForPlanet[manifest.planetId] === id)
+      .map(manifest => Object.freeze({
+        domainId: manifest.domainId,
+        planetId: manifest.planetId,
+        label: domainLabels[manifest.domainId] ?? manifest.pois[0]?.label ?? manifest.domainId,
+        entry: manifest.entry,
+        return: manifest.return,
+      }));
+    return Object.freeze({ id, label: gateLabels[id], approach, targets: Object.freeze(targets) });
+  }));
+
+  function selectTargetDomain(domainId: string) {
+    if (disposed) throw new Error('Cannot select a target on a disposed expedition port');
+    if (!directory.some(gate => gate.targets.some(target => target.domainId === domainId))) return false;
+    selectedTargetDomain = domainId;
+    for (const [targetId, control] of routeControls) control.material = targetId === domainId ? cool : dark;
+    return true;
+  }
+
+  function clearTargetSelection() {
+    if (disposed) throw new Error('Cannot clear selection on a disposed expedition port');
+    selectedTargetDomain = undefined;
+    for (const control of routeControls.values()) control.material = dark;
+  }
+
+  function getSelectedTargetDomain() {
+    return selectedTargetDomain;
   }
 
   function setGatePresentation(id: GoalBExpeditionGateId, state: GoalBExpeditionGateState) {
@@ -136,6 +210,7 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
     for (const material of materials) material.dispose();
   }
 
-  return { group, anchor: { east, north, height, yaw }, gates: goalBExpeditionGateIds, floorHeightAt,
-    isWalkable, blockedAt, setGatePresentation, dispose } as const;
+  return { group, anchor: { east, north, height, yaw }, gates: goalBExpeditionGateIds, directory,
+    selectTargetDomain, clearTargetSelection, getSelectedTargetDomain,
+    floorHeightAt, isWalkable, blockedAt, setGatePresentation, dispose } as const;
 }

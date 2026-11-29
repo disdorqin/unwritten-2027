@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { Mesh } from 'three';
 import {
   createGoalBWeiyangExpeditionPort,
   goalBExpeditionGateIds,
@@ -10,6 +11,28 @@ test('GB22 mounts three independent south-end expedition gates with a continuous
   try {
     assert.deepEqual(port.anchor, { east: 256, north: 218, height: 0, yaw: 0 });
     assert.deepEqual(port.gates, ['red-gravel', 'floating-garden', 'silent-signal']);
+    assert.deepEqual(port.directory.map(gate => ({ id: gate.id, targets: gate.targets.map(target => target.domainId) })), [
+      { id: 'red-gravel', targets: ['alien-red-landing', 'alien-red-quarry'] },
+      { id: 'floating-garden', targets: ['alien-garden-dome', 'alien-garden-isles'] },
+      { id: 'silent-signal', targets: ['alien-signal-relay', 'alien-signal-observatory'] },
+    ]);
+    assert.deepEqual(port.directory[0]!.targets[0]!.entry,
+      { east: 64, north: 64, yaw: Math.PI / 4, heightSource: 'canonical-support' });
+    assert.deepEqual(port.directory[0]!.targets[0]!.return,
+      { east: 80, north: 64, yaw: Math.PI / 4, heightSource: 'canonical-support' });
+    assert.deepEqual(port.directory[0]!.approach, { east: 251.5, north: 205, height: 0 });
+    const selectedControl = port.group.getObjectByName('expedition-target-control-alien-garden-isles')! as Mesh;
+    const otherControl = port.group.getObjectByName('expedition-target-control-alien-garden-dome')! as Mesh;
+    assert.equal(selectedControl.userData.targetDomainId, 'alien-garden-isles');
+    assert.equal(port.selectTargetDomain('alien-garden-isles'), true);
+    assert.equal(port.getSelectedTargetDomain(), 'alien-garden-isles');
+    assert.equal((selectedControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x9bcdd9);
+    assert.equal((otherControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x202a31);
+    assert.equal(port.selectTargetDomain('unknown-domain'), false);
+    assert.equal(port.getSelectedTargetDomain(), 'alien-garden-isles', 'unknown IDs cannot overwrite a valid selection');
+    port.clearTargetSelection();
+    assert.equal(port.getSelectedTargetDomain(), undefined);
+    assert.equal((selectedControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x202a31);
     assert.ok(port.group.getObjectByName('expedition-return-throat-deck'));
     assert.ok(port.group.getObjectByName('expedition-navigation-console-base'));
     assert.ok(port.group.getObjectByName('expedition-red-gravel-gate-leaf'));
