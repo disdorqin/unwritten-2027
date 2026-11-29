@@ -124,6 +124,20 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
   await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
   await page.keyboard.press('e');
   await expect(page.locator('#field-status')).toContainText(task.completedText);
+  if (domain.id === 'alien-red-landing') {
+    // Leave the station through its real south doorway and walk the apron to the return anchor.
+    for (const [toEast, toNorth] of [[80, 87.8], [80, 82], [100, 64], [domain.return.east, domain.return.north]] as const) {
+      const current = await position();
+      const subdivisions = Math.max(1, Math.ceil(Math.hypot(toEast - current.east, toNorth - current.north) / 6));
+      const fromEast = current.east, fromNorth = current.north;
+      for (let step = 1; step <= subdivisions; step++) {
+        const t = step / subdivisions;
+        await walkTo(fromEast + (toEast - fromEast) * t, fromNorth + (toNorth - fromNorth) * t);
+      }
+    }
+    const returned = await position();
+    expect(Math.hypot(returned.east - domain.return.east, returned.north - domain.return.north)).toBeLessThan(1);
+  }
   if (domain.id === 'alien-signal-observatory') {
     // Continue the same first-person traversal over the west stair and back off the raised deck.
     const platformRoute = [[240, 220], [263, 220], [360, 352], [380, 352], [360, 352]] as const;
