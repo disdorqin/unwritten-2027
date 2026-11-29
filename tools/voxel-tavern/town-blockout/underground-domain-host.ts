@@ -464,7 +464,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     const unregister=caveDetails.register(layer,target,cavePose(target));
     caveUnregister.set(layer,{target,unregister});
   }
-  registerCaveLayer('crystal-cavern',mounted.group);
+  // The -90 crystal pocket is a separate mounted domain, not the mine root.
   if(options.enableCaveDetails!==false&&typeof window!=='undefined'){
     void loadGoalACaveDetailTemplates().then((loaded)=>{
       if(caveDisposed){loaded.dispose();return}
@@ -683,7 +683,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
   }
-  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();
+  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();registerCaveLayer('crystal-cavern',crystalHost?.mounted?.group);mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();
     // When the physically connected passage is active, retain the adjacent
     // second-mine geometry without enabling its movement domain.
     if(deepHost.mounted&&deepAssembly.activeDomain()===r30LinkDomain(r30DepthLinks[0])&&deepAssembly.openLinks().includes(r30DepthLinks[0].id))

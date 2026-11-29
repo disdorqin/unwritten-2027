@@ -193,7 +193,11 @@ export function mountGoalACaveDetailLayers(
     dispose() {
       if (disposed) return;
       disposed = true;
-      for (const root of ownedRoots) root.removeFromParent();
+      for (const root of ownedRoots) {
+        root.traverse(node => { if (node instanceof InstancedMesh) node.dispose(); });
+        root.removeFromParent();
+        root.clear();
+      }
       fissure.dispose();
       fissureMaterial.dispose();
       oreGeometry.dispose();
