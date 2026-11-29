@@ -55,8 +55,10 @@ test('GB12/13 expose the three fixed soul stations as walkable anchors without e
     model.soulAnchors.traverse(object => { if ((object as { isMesh?: boolean }).isMesh) anchorMeshes.push(object.name); });
     assert.deepEqual(anchorMeshes, [], 'the persistent empty city has anchors, not resident models');
 
-    const queue = [{ x: -14, y: 0, z: 36 }];
-    const visited = new Set(['-14.0,36.0']);
+    const arrival = model.step({ x: -14, y: 0, z: 36.91666666666652 }, -14, 36);
+    assert.ok(arrival, 'the first swept step from the deterministic glide touchdown reaches the island path');
+    const queue = [arrival];
+    const visited = new Set([`${arrival.x.toFixed(1)},${arrival.z.toFixed(1)}`]);
     const reached = new Set<string>();
     const directions = [[.5, 0], [-.5, 0], [0, .5], [0, -.5]] as const;
     for (let cursor = 0; cursor < queue.length && cursor < 50_000; cursor++) {
