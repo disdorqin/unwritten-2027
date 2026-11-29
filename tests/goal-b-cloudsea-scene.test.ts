@@ -30,7 +30,14 @@ test('GB02–05 compose as one cloudsea visual candidate around the frozen suppo
     assert.equal(scene.assembly.stage, 'staged');
     scene.setAssemblyStage('assembled');
     assert.equal(scene.assembly.stage, 'assembled');
+    const cascadeAtStart = Array.from(scene.body.cascade.instanceMatrix.array);
+    const staticStrataAtStart = scene.body.strata.map(layer => Array.from(layer.mesh.instanceMatrix.array));
+    scene.update(0, { daylight: 0, goldenHour: .5 });
     scene.update(10_000, { daylight: 0, goldenHour: .5 });
+    assert.notDeepEqual(Array.from(scene.body.cascade.instanceMatrix.array), cascadeAtStart,
+      'the composed scene advances the southern cloud fall using its millisecond clock');
+    assert.deepEqual(scene.body.strata.map(layer => Array.from(layer.mesh.instanceMatrix.array)), staticStrataAtStart,
+      'scene animation leaves the three static cloud strata untouched');
   } finally {
     scene.dispose();
     scene.dispose();

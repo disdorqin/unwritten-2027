@@ -67,7 +67,10 @@ export function createGoalBCloudSeaScene(options: GoalBCloudSeaSceneOptions) {
       runway: starport.runway,
       supportAt: starport.supportAt,
       isWalkable: starport.isWalkable,
-      update(nowMs: number, state: GoalBSkyState) { sky.update(nowMs, state); },
+      update(nowMs: number, state: GoalBSkyState) {
+        sky.update(nowMs, state);
+        body!.update(nowMs / 1_000);
+      },
       setAssemblyStage(stage: GoalBAssemblyPreviewStage) { assembly!.setPreviewStage(stage); },
       dispose,
     });
