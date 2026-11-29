@@ -29,6 +29,15 @@ export type ThreeRenderPortOptions = {
   renderer?: {info?: {render?: {calls?: number; triangles?: number}}};
   /** Parent for every managed object. Defaults to the scene itself. */
   parent?: Object3D;
+  /**
+   * Optional make-draw-ready hook. Hosts that own a real warmup routine (for
+   * example a frame-loop prewarm) pass it here; the engine keeps the previous
+   * tier visible until it resolves. Failures are fail-open.
+   */
+  makeDrawReady?: (object: Object3D, camera?: unknown) => Promise<void> | void;
+  /** Fallback used when `makeDrawReady` is absent: typically
+   * `(object, camera) => renderer.compile(object, camera)`. */
+  compileObject?: (object: Object3D, camera?: unknown) => void;
 };
 
 export type ThreeRenderPortStats = {
@@ -181,6 +190,18 @@ export class ThreeRenderPort implements RenderPort<ThreePayload, ThreeHandle> {
     handle.object.visible = false;
     this.live.delete(id);
     this.counters.hides += 1;
+  }
+
+  /**
+   * Bound for this port: the engine only shows a tier after this settles, so a
+   * warming chunk keeps the previous tier on screen. With no hook configured
+   * this is a no-op and the tier is shown immediately.
+   */
+  warm(key: MeshKey, resource: ThreeHandle, camera?: unknown): Promise<void> | void {
+    void key;
+    const hook = this.options.makeDrawReady;
+    if (hook) return hook(resource.object, camera);
+    if (this.options.compileObject && camera !== undefined) this.options.compileObject(resource.object, camera);
   }
 
   stats(): ThreeRenderPortStats {

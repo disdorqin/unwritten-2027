@@ -34,7 +34,7 @@ import type {
  * The engine owns no world truth: it never moves a player, never answers
  * collision and never removes the only ground under the camera.
  */
-export type PerfEngineStage = 'build' | 'upload' | 'show' | 'hide';
+export type PerfEngineStage = 'build' | 'upload' | 'warm' | 'show' | 'hide';
 
 export type PerfEngineError = Readonly<{
   stage: PerfEngineStage;
@@ -55,6 +55,8 @@ export type PerfEngineOptions<T, G> = Readonly<{
   maxBuildsPerFrame?: number;
   maxBuildsInFlight?: number;
   retryDelayMs?: number;
+  /** Upper bound for a tier's make-draw-ready step; expiry shows the tier anyway. */
+  warmTimeoutMs?: number;
   onError?: (error: PerfEngineError) => void;
   now?: () => number;
 }>;
@@ -77,6 +79,10 @@ export type CommitReport = Readonly<{
   shows: number;
   hides: number;
   gpuBytes: number;
+  warmsStarted: number;
+  warmsCompleted: number;
+  warmFailures: number;
+  warmTimeouts: number;
 }>;
 
 export type PerfEngineStats = Readonly<{
@@ -95,6 +101,11 @@ export type PerfEngineStats = Readonly<{
   showCount: number;
   hideCount: number;
   failures: number;
+  warmsStarted: number;
+  warmsCompleted: number;
+  warmFailures: number;
+  warmTimeouts: number;
+  warming: number;
 }>;
 
 type ChunkState = {
@@ -107,6 +118,8 @@ type ChunkState = {
   /** Every mesh key this chunk ever created, so removal can clean all of them. */
   keys: Set<string>;
 };
+
+type WarmEntry = {key: MeshKey; startedAt: number; timedOut: boolean};
 
 type GpuEntry<G> = {key: MeshKey; resource: Resource<G>};
 type CpuLease<T> = {value: T; bytes: number; release: () => void};
@@ -129,12 +142,14 @@ export class PerfEngine<T, G> {
   private readonly budget: FrameBudget;
   private readonly now: () => number;
   private readonly gpu = new Map<string, GpuEntry<G>>();
+  private readonly warm = new Map<string, WarmEntry>();
   private readonly builds = new Map<string, MeshKey>();
   private readonly uploads = new Map<string, MeshKey>();
   private readonly retryAt = new Map<string, number>();
-  private readonly counters = {cacheHits: 0, cacheMisses: 0, buildsCompleted: 0, uploadsCompleted: 0, showCount: 0, hideCount: 0, failures: 0};
+  private readonly counters = {cacheHits: 0, cacheMisses: 0, buildsCompleted: 0, uploadsCompleted: 0, showCount: 0, hideCount: 0, failures: 0, warmsStarted: 0, warmsCompleted: 0, warmFailures: 0, warmTimeouts: 0};
   private gpuBytes = 0;
   private frameUploadBytes = 0;
+  private camera: unknown;
   private disposed = false;
 
   constructor(private readonly options: PerfEngineOptions<T, G>) {
@@ -182,6 +197,7 @@ export class PerfEngine<T, G> {
     this.assertLive();
     if (![input.east, input.north, input.frameMs, input.nowMs].every(Number.isFinite)) throw new RangeError('invalid frame input');
     const started = this.now();
+    this.camera = input.camera;
     const reach = this.policy.far + this.policy.hysteresis;
     const candidates = new Set(this.index.query(input, reach));
     const desired: Record<PerfTier, number> = {near: 0, middle: 0, far: 0, unloaded: 0};
@@ -237,6 +253,7 @@ export class PerfEngine<T, G> {
   /** Spend the upload budget, then swap every chunk whose better tier is ready. */
   commitReady(budget: FrameBudget = this.budget): CommitReport {
     this.assertLive();
+    this.settleExpiredWarms();
     this.frameUploadBytes = 0;
     const drained = this.uploadQueue.drain(budget);
     let shows = 0;
@@ -259,6 +276,10 @@ export class PerfEngine<T, G> {
       shows,
       hides,
       gpuBytes: this.gpuBytes,
+      warmsStarted: this.counters.warmsStarted,
+      warmsCompleted: this.counters.warmsCompleted,
+      warmFailures: this.counters.warmFailures,
+      warmTimeouts: this.counters.warmTimeouts,
     };
   }
 
@@ -278,6 +299,7 @@ export class PerfEngine<T, G> {
       cpuBytes: this.cpu.bytes,
       cpuBudgetBytes: this.options.cacheBytes,
       gpuBytes: this.gpuBytes,
+      warming: this.warm.size,
       ...this.counters,
     };
   }
@@ -298,6 +320,7 @@ export class PerfEngine<T, G> {
     this.index.clear();
     this.cpu.clear();
     this.gpu.clear();
+    this.warm.clear();
     this.builds.clear();
     this.uploads.clear();
     this.retryAt.clear();
@@ -359,6 +382,7 @@ export class PerfEngine<T, G> {
           this.gpuBytes += resource.bytes;
           this.frameUploadBytes += resource.bytes;
           this.counters.uploadsCompleted += 1;
+          this.beginWarm(state, key, resource);
           this.dirty.add(state);
         } catch (error) {
           this.retryAt.set(ks, this.now() + (this.options.retryDelayMs ?? 5000));
@@ -379,11 +403,67 @@ export class PerfEngine<T, G> {
     }
   }
 
+  /**
+   * Make a freshly uploaded tier draw-ready before it becomes visible. The
+   * previous tier keeps rendering until this settles, so a warming chunk never
+   * leaves the ground empty. Failure or timeout is fail-open.
+   */
+  private beginWarm(state: ChunkState, key: MeshKey, resource: Resource<G>): void {
+    const port = this.options.port;
+    if (typeof port.warm !== 'function') return;
+    const ks = meshKey(key);
+    const record: WarmEntry = {key, startedAt: this.now(), timedOut: false};
+    this.warm.set(ks, record);
+    this.counters.warmsStarted += 1;
+    const settle = (error?: unknown): void => {
+      if (this.warm.get(ks) !== record) return;
+      this.warm.delete(ks);
+      if (error === undefined) {
+        this.counters.warmsCompleted += 1;
+      } else {
+        this.counters.warmFailures += 1;
+        if (!this.disposed) this.fail(this.errorOf('warm', state, key, error));
+      }
+      if (!this.disposed && this.states.has(state.id)) this.dirty.add(state);
+    };
+    try {
+      Promise.resolve(port.warm(key, resource.value, this.camera)).then(() => settle(), (error: unknown) => settle(error));
+    } catch (error) {
+      settle(error);
+    }
+  }
+
+  /** True while a tier must stay hidden; an expired warm becomes fail-open. */
+  private stillWarming(ks: string): boolean {
+    const entry = this.warm.get(ks);
+    if (!entry) return false;
+    const timeout = this.options.warmTimeoutMs ?? 3000;
+    if (this.now() - entry.startedAt < timeout) return true;
+    entry.timedOut = true;
+    this.warm.delete(ks);
+    this.counters.warmTimeouts += 1;
+    return false;
+  }
+
+  /** Fail-open sweep so a stuck warm never hides a tier forever. */
+  private settleExpiredWarms(): void {
+    const timeout = this.options.warmTimeoutMs ?? 3000;
+    for (const [ks, entry] of [...this.warm]) {
+      if (this.now() - entry.startedAt < timeout) continue;
+      entry.timedOut = true;
+      this.warm.delete(ks);
+      this.counters.warmTimeouts += 1;
+      const state = this.states.get(chunkIdOf(entry.key.owner, entry.key.id));
+      if (state) this.dirty.add(state);
+    }
+  }
+
   private applyDrawable(state: ChunkState): void {
     const ready = new Set<RenderTier>();
     for (const ks of state.keys) {
       const entry = this.gpu.get(ks);
       if (!entry || entry.key.revision !== state.descriptor.revision) continue;
+      if (this.stillWarming(ks)) continue;
       ready.add(entry.key.tier);
     }
     const target = drawableTier(state.shown ?? 'unloaded', state.desired, ready);
@@ -424,6 +504,7 @@ export class PerfEngine<T, G> {
     for (const ks of [...state.keys]) {
       const entry = this.gpu.get(ks);
       if (!entry || entry.key.revision !== state.descriptor.revision || entry.key.tier === keep) continue;
+      if (this.warm.has(ks)) continue;
       try {
         this.options.port.hide(entry.key);
       } catch (error) {
@@ -470,6 +551,7 @@ export class PerfEngine<T, G> {
       this.uploads.delete(ks);
       this.uploadQueue.cancel(ks);
       this.builds.delete(ks);
+      this.warm.delete(ks);
       const entry = this.gpu.get(ks);
       if (entry) {
         if (state.shown === entry.key.tier) {
