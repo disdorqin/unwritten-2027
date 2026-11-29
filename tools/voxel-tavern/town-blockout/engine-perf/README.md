@@ -118,6 +118,19 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 - 运行时证据：`node tools/verify-impostor-runtime.mjs`（Vite 5213 + Playwright 真实 WebGL，3 棵 120m 远树，独立 `perspective` 相机）输出 `.evidence/engine-perf/pf02c-impostor-runtime.json`：`loadedPrototypes=3`、`instances=3`、`draws=1`、`renderTriangles=6`、`programs=1`、`glError=0`、`alphaPixels=85`、第二帧 `uploads/writes` 增量 0；截图 `.evidence/engine-perf/impostor-runtime-debug.png` 可见三个独立树形轮廓。这是功能证据，不是帧率证据。
 - 烘焙命令：`node tools/build-impostor-atlas.mjs --out assets-source/impostor/front-ridge`（失败 exit 1，运行时回退 3D）。验证：`node --import tsx --test tests/town-engine-perf-impostor.test.ts`（13 用例，含真实 manifest/PNG 头校验与“基础层采样”断言）；全量 `tests/town-engine-perf-*.test.ts` 171 项。
 
+### 多视角 LOD 规划层（PF02-C 第二步）
+
+`rendering/impostor-lod.ts` 把「前山松树/浮庭树」的远近判定做成纯函数，供真实 impostor 字段逐帧调用：
+
+```ts
+planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
+```
+
+- 每棵树只输出 `near`（保留 3D）/`impostor`（图集平面）/`culled`（背向相机）；投影高度用 manifest 冻结公式，阈值沿用 `IMPOSTOR_LOD_RULES`（32px 进入、38.4px 退出，20% 滞回）。
+- 图集列由相机方位 `atan2(camera.x - tree.x, camera.z - tree.z)` 决定，列数按原型配置，未知原型回退 8 列；`byPrototype` 只含 impostor 层，可直接作为实例分组提示。
+- 结果确定且可缓存：`impostorTierMemory(plan)` 产出下一帧的 `previous`，阈值抖动带内同一棵树不会反复切 3D/图片。
+- 7 个单测覆盖阈值、双向滞回、背向剔除、缩放、方位列、确定性分组与记忆；该层不触 three，字段渲染/上传适配是下一步。
+
 ## PF04-A 体素 AO 与光照（静态烘焙）
 
 三层，均可独立运行：
