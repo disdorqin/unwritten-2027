@@ -109,8 +109,10 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
   function isWalkable(east: number, north: number, id: GoalBWeiyangCabinId, radius = .27) {
     if (![east, north, radius].every(Number.isFinite) || radius < 0) return false;
     const local = toCabinLocal(id, east, north);
-    if (id === 'bridge' || id === 'captain') return imported.get(id)?.isWalkable(local.east, local.north, radius) ?? false;
-    return Math.abs(local.east) <= 2.6 - radius && local.north >= radius && local.north <= extents[id] - radius;
+    const cabinClear = id === 'bridge' || id === 'captain'
+      ? imported.get(id)?.isWalkable(local.east, local.north, radius) ?? false
+      : Math.abs(local.east) <= 2.6 - radius && local.north >= radius && local.north <= extents[id] - radius;
+    return cabinClear && cabinDetails.isWalkable(id, local.east, local.north, radius);
   }
 
   let disposed = false;

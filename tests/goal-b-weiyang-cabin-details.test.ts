@@ -77,6 +77,17 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.ok(Math.abs(recordingBounds.min.y - consoleBounds.max.y) < .01,
       'recording cartridge rests on the console rather than floating above it');
     assert.ok(findByName(details.get('captain')!, 'captain-detail-empty-log-slot-base'));
+    const commandChair = findByName(details.get('captain')!, 'captain-detail-command-chair') as {
+      getObjectByName(name: string): unknown;
+    };
+    assert.ok(commandChair);
+    assert.ok(commandChair.getObjectByName('captain-detail-command-chair-back-pad'));
+    const uniform = findByName(details.get('captain')!, 'captain-detail-hung-command-uniform') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown;
+    };
+    assert.deepEqual(uniform.userData, { visualOnly: true, textileAuthority: false });
+    assert.ok(uniform.getObjectByName('captain-detail-uniform-coat-body'));
+    assert.ok(uniform.getObjectByName('captain-detail-uniform-collar'));
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf'));
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf-second'),
       'the captain-room evidence cradle holds two blank leaves without authored text');
@@ -106,6 +117,17 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
       'log slot stays blank and adds no authored text');
     assert.equal(cabins.floorHeightAt(captainPort.east, captainPort.north, 'captain'), beforeSupport);
     assert.equal(cabins.isWalkable(captainPort.east, captainPort.north, 'captain'), beforeWalkable);
+    const theta = captainPort.yaw + Math.PI;
+    const localToPort = (localEast: number, localNorth: number) => ({
+      east: captainPort.east + Math.cos(theta) * localEast - Math.sin(theta) * localNorth,
+      north: captainPort.north + Math.sin(theta) * localEast + Math.cos(theta) * localNorth,
+    });
+    const chairCenter = localToPort(-1.15, 6.65);
+    const chairApproach = localToPort(-1.8, 6.65);
+    assert.equal(cabins.isWalkable(chairCenter.east, chairCenter.north, 'captain'), false,
+      'the captain chair now participates in cabin-foot collision queries');
+    assert.equal(cabins.isWalkable(chairApproach.east, chairApproach.north, 'captain'), true,
+      'the chair remains reachable from the preserved side aisle');
     assert.equal(cabins.floorHeightAt(dockingPort.east, dockingPort.north, 'docking'), dockingSupport);
     assert.equal(cabins.isWalkable(dockingPort.east, dockingPort.north, 'docking'), dockingWalkable);
   } finally {

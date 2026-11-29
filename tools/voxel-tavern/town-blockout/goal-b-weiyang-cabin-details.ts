@@ -23,7 +23,11 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   const weld = new MeshStandardMaterial({ color: 0xb27c47, metalness: .34, roughness: .8 });
   const paper = new MeshStandardMaterial({ color: 0xc4b99e, roughness: 1 });
   const cup = new MeshStandardMaterial({ color: 0x66747a, roughness: .73, metalness: .2 });
-  for (const material of [brass, darkMetal, warm, glass, weld, paper, cup]) materials.add(material);
+  const coat = new MeshStandardMaterial({ color: 0x806b60, roughness: .96 });
+  const coatSleeves = new MeshStandardMaterial({ color: 0x53636a, roughness: .98 });
+  const coatCollar = new MeshStandardMaterial({ color: 0xb4a18b, roughness: 1 });
+  const coatSeam = new MeshStandardMaterial({ color: 0x655746, roughness: 1 });
+  for (const material of [brass, darkMetal, warm, glass, weld, paper, cup, coat, coatSleeves, coatCollar, coatSeam]) materials.add(material);
   geometries.add(sharedBox);
   const ringGeometry = new TorusGeometry(.31, .035, 6, 20);
   geometries.add(ringGeometry);
@@ -33,6 +37,7 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   geometries.add(recordingHubGeometry);
 
   const detailGroups = new Map<GoalBWeiyangCabinId, Group>();
+  const detailCollisionFootprints: { id: GoalBWeiyangCabinId; minX: number; maxX: number; minNorth: number; maxNorth: number }[] = [];
   let disposed = false;
 
   function box(parent: Group, name: string, material: Material, x: number, y: number, north: number,
@@ -178,6 +183,36 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
 
   // Captain's desk has an intentionally empty log cradle: blank leaves, cup, no text.
   const captain = detailGroups.get('captain')!;
+  const captainChair = new Group();
+  captainChair.name = 'captain-detail-command-chair';
+  captainChair.position.set(-1.15, 0, -6.65);
+  captain.add(captainChair);
+  box(captainChair, 'captain-detail-command-chair-seat', darkMetal, 0, .49, 0, .48, .10, .46);
+  box(captainChair, 'captain-detail-command-chair-cushion', warm, 0, .56, .015, .39, .06, .37);
+  box(captainChair, 'captain-detail-command-chair-back-frame', darkMetal, 0, .88, -.19, .48, .58, .08);
+  box(captainChair, 'captain-detail-command-chair-back-pad', coat, 0, .89, -.235, .38, .42, .035);
+  for (const x of [-.19, .19]) for (const z of [-.18, .18]) {
+    box(captainChair, 'captain-detail-command-chair-leg', darkMetal, x, .24, z, .055, .48, .055);
+  }
+  for (const x of [-.25, .25]) {
+    box(captainChair, 'captain-detail-command-chair-arm', brass, x, .70, -.015, .055, .055, .39);
+    box(captainChair, 'captain-detail-command-chair-arm-post', darkMetal, x, .60, .13, .045, .20, .045);
+  }
+  detailCollisionFootprints.push({ id: 'captain', minX: -1.40, maxX: -.90, minNorth: 6.40, maxNorth: 6.90 });
+
+  const uniform = new Group();
+  uniform.name = 'captain-detail-hung-command-uniform';
+  uniform.userData = { visualOnly: true, textileAuthority: false };
+  uniform.position.set(-4.24, 0, -7.15);
+  captain.add(uniform);
+  box(uniform, 'captain-detail-uniform-hanger-bar', brass, 0, 2.03, 0, .74, .035, .045);
+  box(uniform, 'captain-detail-uniform-hanger-hook', brass, 0, 2.12, -.015, .035, .15, .035);
+  box(uniform, 'captain-detail-uniform-coat-body', coat, 0, 1.34, 0, .48, .68, .10);
+  box(uniform, 'captain-detail-uniform-left-sleeve', coatSleeves, -.29, 1.43, 0, .16, .48, .11);
+  box(uniform, 'captain-detail-uniform-right-sleeve', coatSleeves, .29, 1.43, 0, .16, .48, .11);
+  box(uniform, 'captain-detail-uniform-collar', coatCollar, 0, 1.73, -.006, .19, .13, .11);
+  box(uniform, 'captain-detail-uniform-seam', coatSeam, 0, 1.36, -.056, .018, .49, .008);
+
   const deskProps = new Group();
   deskProps.name = 'captain-detail-lived-in-desk-props';
   // The canonical living-cabin table is centered at (0, .84, -5.95). Keep
@@ -225,5 +260,15 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
     detailGroups.clear();
   }
 
-  return { details: detailGroups, dispose };
+  function isWalkable(id: GoalBWeiyangCabinId, east: number, north: number, radius = .27) {
+    if (![east, north, radius].every(Number.isFinite) || radius < 0) return false;
+    return !detailCollisionFootprints.some(footprint => {
+      if (footprint.id !== id) return false;
+      const dx = Math.max(footprint.minX - east, east - footprint.maxX, 0);
+      const dn = Math.max(footprint.minNorth - north, north - footprint.maxNorth, 0);
+      return Math.hypot(dx, dn) <= radius;
+    });
+  }
+
+  return { details: detailGroups, isWalkable, dispose };
 }
