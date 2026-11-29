@@ -456,6 +456,9 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   function localPoint(east: number, north: number) {
     return { x: east - center.east, z: -(north - center.north) };
   }
+  function isOnElevatorPlatform(x: number, z: number, margin = 0) {
+    return Math.abs(x) <= elevatorPlatformHalf - margin && Math.abs(z) <= elevatorPlatformHalf - margin;
+  }
   function elevatorSnapshot(): WeiyangElevatorSnapshot {
     return { deck: elevatorDeck, target: elevatorTarget, phase: elevatorPhase, carHeight: elevatorCarHeight,
       doorsOpen: elevatorPhase === 'open', passengerBoarded };
@@ -567,7 +570,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
         return along >= 7.1 && along <= innerRadius + .05 && across <= 1.8;
       });
     const inLobby = radius <= 7.1 && radius >= elevatorHoleRadius;
-    const onCar = radius < elevatorPlatformHalf && elevatorPhase === 'open' && elevatorDeck === deckId;
+    const onCar = isOnElevatorPlatform(x, z) && elevatorPhase === 'open' && elevatorDeck === deckId;
     if (onRing || inSpoke || inLobby || onCar) return deckHeights[deckId];
   }
   function isWalkable(east: number, north: number, deckId: WeiyangDeckId, radius = .27) {
@@ -576,7 +579,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     const radial = Math.hypot(x, z);
     if (radial >= innerRadius + radius && radial <= outerRadius - radius) return true;
     if (radial <= 7.1 - radius && radial >= elevatorHoleRadius + radius) return true;
-    if (radial < elevatorPlatformHalf - radius && elevatorPhase === 'open' && elevatorDeck === deckId) return true;
+    if (isOnElevatorPlatform(x, z, radius) && elevatorPhase === 'open' && elevatorDeck === deckId) return true;
     return radialPassages.some(angle => {
       const along = x * Math.cos(angle) + z * Math.sin(angle);
       const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));

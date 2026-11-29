@@ -71,6 +71,8 @@ test('Weiyang elevator carries a boarded passenger continuously with visible fai
   try {
     assert.deepEqual(hub.elevatorSnapshot(), { deck: 'middle', target: undefined, phase: 'open', carHeight: 0, doorsOpen: true, passengerBoarded: false });
     assert.equal(hub.floorHeightAt(256, 256, 'middle'), 0);
+    assert.equal(hub.floorHeightAt(257.2, 257.2, 'middle'), 0, 'square car platform supports its walkable corner');
+    assert.equal(hub.isWalkable(257.2, 257.2, 'middle'), true, 'capsule can stand near the square platform corner');
     assert.equal(hub.floorHeightAt(256, 256, 'lower'), undefined);
     assert.equal(hub.floorHeightAt(256, 256, 'upper'), undefined);
     assert.equal(hub.floorHeightAt(259, 256, 'lower'), -6, 'lobby apron remains supported outside the shaft');
