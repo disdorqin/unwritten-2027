@@ -25,6 +25,18 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.deepEqual(wakeMarker.userData, { visualOnly: true, wakeAuthority: false });
     assert.ok(wakeMarker.getObjectByName('docking-detail-awakening-marker-ring'));
     assert.ok(wakeMarker.position.z <= -.75, 'wake marker stays beyond the cabin doorway approach');
+    const echoBaffle = findByName(details.get('docking')!, 'docking-detail-acoustic-echo-baffle') as {
+      userData: Record<string, unknown>; position: { x: number; y: number; z: number };
+      rotation: { y: number }; getObjectByName(name: string): unknown; children: readonly { name: string }[];
+    };
+    assert.deepEqual(echoBaffle.userData, { visualOnly: true, soundAuthority: false, interactionAuthority: false });
+    assert.equal(echoBaffle.position.x, 2.6, 'the baffle sits flush on the docking cabin starboard wall');
+    assert.equal(echoBaffle.position.y, 2.62, 'the baffle remains above standing capsule height');
+    assert.equal(echoBaffle.position.z, -6.48, 'the baffle stays aft of the doorway approach');
+    assert.equal(echoBaffle.rotation.y, Math.PI / 2, 'the rings face inward from the sidewall');
+    assert.equal(echoBaffle.children.filter(child => child.name.startsWith('docking-detail-echo-baffle-ring-')).length, 3);
+    assert.ok(echoBaffle.getObjectByName('docking-detail-echo-baffle-center-grille'));
+    assert.equal(echoBaffle.children.filter(child => child.name === 'docking-detail-echo-baffle-grille-slat').length, 4);
     for (const { id, room, port } of anchorRooms) {
       const group = details.get(id)!;
       assert.equal(group.parent, room, `${id} detail is attached to its frozen room`);

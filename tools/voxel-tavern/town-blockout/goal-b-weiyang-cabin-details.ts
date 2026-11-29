@@ -102,6 +102,28 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   wakePad.add(wakeRing);
   box(wakePad, 'docking-detail-awakening-marker-center', warm, 0, -.004, 0, .12, .008, .12);
 
+  // A static concentric acoustic baffle gives the otherwise sparse docking
+  // chamber a close-range airlock detail and hints at its hard metal echo.
+  // It is flush-mounted high on the starboard wall and owns no sound behavior.
+  const echoBaffle = new Group();
+  echoBaffle.name = 'docking-detail-acoustic-echo-baffle';
+  echoBaffle.userData = { visualOnly: true, soundAuthority: false, interactionAuthority: false };
+  echoBaffle.position.set(2.60, 2.62, -6.48);
+  echoBaffle.rotation.y = Math.PI / 2;
+  detailGroups.get('docking')!.add(echoBaffle);
+  box(echoBaffle, 'docking-detail-echo-baffle-backplate', darkMetal, 0, 0, -.045, .76, .76, .09);
+  for (const [index, scale] of [1.18, .82, .48].entries()) {
+    const ring = new Mesh(ringGeometry, index === 1 ? warm : brass);
+    ring.name = `docking-detail-echo-baffle-ring-${index}`;
+    ring.scale.setScalar(scale);
+    ring.position.z = .012;
+    echoBaffle.add(ring);
+  }
+  box(echoBaffle, 'docking-detail-echo-baffle-center-grille', glass, 0, 0, -.008, .18, .18, .035);
+  for (const offset of [-.06, -.02, .02, .06]) {
+    box(echoBaffle, 'docking-detail-echo-baffle-grille-slat', brass, offset, 0, -.03, .012, .15, .012);
+  }
+
   // A quiet chart instrument beside (not on top of) the existing bridge chart table.
   const bridge = detailGroups.get('bridge')!;
   const astrolabe = new Group();
