@@ -138,9 +138,15 @@ const waitFrames = (page, count) => page.evaluate((n) => new Promise((resolve) =
   requestAnimationFrame(step);
 }), count);
 
-async function functionTable(profile) {
+async function functionTable(profile, clock) {
   const byId = new Map(profile.nodes.map((node) => [node.id, node]));
   const selfMicros = new Map();
+  // CDP timestamps are monotonic microseconds relative to the browser process,
+  // not to performance.now(); map them linearly onto the page timeline that the
+  // frame records use. Both clocks advance at the same rate, so the relative
+  // position inside the profile window is exact.
+  const span = Math.max(1, profile.endTime - profile.startTime);
+  const scale = (clock.stopPageMs - clock.startPageMs) / span;
   let current = profile.startTime;
   for (let index = 0; index < profile.samples.length; index += 1) {
     current = index === 0 ? profile.startTime : current + profile.timeDeltas[index];
@@ -151,7 +157,7 @@ async function functionTable(profile) {
     const item = selfMicros.get(key) ?? { key, micros: 0, hits: 0, samples: [] };
     item.micros += index === 0 ? 0 : profile.timeDeltas[index];
     item.hits += 1;
-    item.samples.push(current / 1000);
+    item.samples.push(clock.startPageMs + (current - profile.startTime) * scale);
     selfMicros.set(key, item);
   }
   return [...selfMicros.values()].sort((a, b) => b.micros - a.micros);
@@ -196,6 +202,7 @@ async function main() {
     await cdp.send('Profiler.enable');
     await cdp.send('Profiler.setSamplingInterval', { interval: options.interval });
     await cdp.send('Profiler.start');
+    const profStartMs = await page.evaluate(() => performance.now());
 
     const startState = await page.evaluate((label) => globalThis.__enginePerf.jump(label), site.jump);
     await waitFrames(page, 4);
@@ -210,6 +217,7 @@ async function main() {
     }
     await page.evaluate(() => globalThis.__enginePerf.mark('turnEnd'));
     const { profile } = await cdp.send('Profiler.stop');
+    const profStopMs = await page.evaluate(() => performance.now());
     const framesData = await page.evaluate(() => ({
       frames: globalThis.__enginePerf.frames,
       marks: globalThis.__enginePerf.marks,
@@ -218,13 +226,15 @@ async function main() {
       state: globalThis.__enginePerf.state(),
     }));
 
-    const selfTimes = await functionTable(profile);
+    const selfTimes = await functionTable(profile, { startPageMs: profStartMs, stopPageMs: profStopMs });
     const sampleTimes = selfTimes.flatMap((item) => item.samples);
     result.profileSpan = {
       startTime: profile.startTime,
       endTime: profile.endTime,
       sampleCount: profile.samples.length,
       epochOffsetMs,
+      startPageMs: profStartMs,
+      stopPageMs: profStopMs,
       firstSampleMs: sampleTimes.length ? Math.min(...sampleTimes) : null,
       lastSampleMs: sampleTimes.length ? Math.max(...sampleTimes) : null,
     };
