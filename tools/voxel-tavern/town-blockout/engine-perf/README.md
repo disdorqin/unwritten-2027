@@ -205,6 +205,20 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
 
 ## PF05 首轮站点证据（六个真实场景图）
+### PF05 逐区证据索引（先看这张表）
+
+| 区域 / 形态 | 证据文件 | 采集方式 | 性质 |
+| --- | --- | --- | --- |
+| 六个地表站点（广场/坑口/山口/北侧森林/冰湖/火车站） | `pf05-region-compile-six.json` | 整场景 `--compile` | 规划计数，不 apply |
+| 区域切片（广场 60m、车站 60m、前山 90m） | `pf05-slice-*.json` | `--center/--radius` | 规划计数，不 apply |
+| 火车站离线包 40/80/120m | `pf05-region-pack*.json`、`verify-static-pack-region.mjs` | 真实场景导出 → 独立页加载 | 真实 `renderer.info` 帧 |
+| 四机位就地应用抽样 | `pf05-region-apply.json` | `--apply-region` 单帧 | 真实帧，结论：无收益 |
+| 天空之城（full tier） | `pf05-sky-city-region.json` | 真实 `sky-city-host` 挂载 | 真实帧，calls 112→87 |
+| 天空之城梦境/空城桥接 | `pf05-sky-city-region.json`（`dream` 字段）、`-dream.png` | 临时应用候选补丁 0002 | 桥接验证（非帧成本） |
+| 地下矿区（第一矿） | `pf05-underground-region.json` | 真实 `underground-domain-host` 挂载 | 真实帧，calls 185→163、三角 +28.4% |
+
+索引边界：这些都还不是 PF07 发布证据（无真机、无生产 viewer、无同画质 ABBA）；每行只能按“性质”列解读，不能把规划计数当实测帧。
+
 
 `tools/verify-engine-perf-profile.mjs` 新增 `--compile` 模式（同样注入 viewer 模块作用域）：在实时 town 场景图上跑 `compileStaticWorld`，从不 `apply()`、不遮源、不渲染代理帧，统计后 `detach()+dispose()`；页面对象数编译前后不变。
 
