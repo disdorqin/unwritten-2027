@@ -6,6 +6,7 @@ on:
       - 'tools/voxel-tavern/town-blockout/engine-perf/**'
       - 'tools/voxel-tavern/engine-perf-tsconfig.json'
       - 'tests/town-engine-perf-*.test.ts'
+      - 'tests/fixtures/engine-perf-*'
       - 'tools/check-engine-perf-*.mjs'
       - '.github/workflows/verify-engine-perf.yml'
   pull_request:
