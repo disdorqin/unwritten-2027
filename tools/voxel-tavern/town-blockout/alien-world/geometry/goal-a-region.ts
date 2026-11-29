@@ -63,7 +63,7 @@ function addGateMarker(root: THREE.Group, sampler: GoalARegionScene['sampler'], 
 }
 
 function addRoad(root: THREE.Group, sampler: GoalARegionScene['sampler'], route: readonly LocalPoint[], color: string): THREE.Mesh {
-  const positions: number[] = [], indices: number[] = [];
+  const positions: number[] = [], uvs: number[] = [], indices: number[] = [];
   const halfWidth = 1.75, step = 2;
   for (let segment = 0; segment + 1 < route.length; segment++) {
     const a = route[segment], b = route[segment + 1];
@@ -77,6 +77,7 @@ function addRoad(root: THREE.Group, sampler: GoalARegionScene['sampler'], route:
         const e = east + normalEast * halfWidth * side;
         const n = north + normalNorth * halfWidth * side;
         positions.push(e, sampler.sample(e, n).height + 0.035, -n);
+        uvs.push(e / 16, n / 16);
       }
     }
     for (let i = 0; i < count; i++) {
@@ -86,6 +87,7 @@ function addRoad(root: THREE.Group, sampler: GoalARegionScene['sampler'], route:
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   const material = new THREE.MeshStandardMaterial({ color, roughness: 0.95, metalness: 0.06, side: THREE.DoubleSide });

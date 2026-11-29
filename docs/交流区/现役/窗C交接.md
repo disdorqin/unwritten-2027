@@ -179,3 +179,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 本窗增加GA22 `geometry/collision.ts`：胶囊水平圆截面到阻挡矩形的最近点测试、真实垂直交叠，以及带yaw墙体；region host把红砾可走表面和静默模型支撑/旋转墙体转换到域坐标。首人称步进选择逻辑已改为首个可接受斜向/侧滑位置，不会被后续候选回写覆盖。`tests/town-alien-collision.test.ts`新增旋转墙/圆角/支撑忽略/上下穿越及非法数据测试；场景测试校验降落站室内地板/门洞与六边形中继实际入口。
 - 验证：Goal-A碰撞/场景/红砾/静默四组测试10/10；同组`npx tsc --noEmit`与`git diff --check`通过。另已完成本地Playwright+Edge第一人称实走，控台无错，行走支撑Δ0m；此结果是候选预览，不是正式宿主验收或完整门洞/房间全路线验收。
 - 下一步仍是R1/R2实体施工：接入四域材质纹理并实看光照/拼缝，继续其余POI/地貌；地下GA02–20及四域全连通、门权威、R3–R7仍大幅未完，禁止以本包收工。
+
+## 2026-11-29 R1素材运行时接入与第一人称复核
+- GA23/24四枚已许可纹理从 `assets-source/goal-world/alien-world/polyhaven-ground-textures/` 逐字节发布到 `public/images/goal-world/alien-world/polyhaven-ground-textures/`；64px tile纹理按米制UV(16m重复)接入本地候选terrain与route材质。Diffuse使用sRGB、RepeatWrapping、Nearest近采样及Mipmap远采样；红砾地面/砂路、静默岩地/远景植被岩面分别使用指定资产。只在Goal-A本地候选，不改正式viewer。
+- Playwright+Edge切换红砾与静默中继共确认4个纹理响应均HTTP 200、控制台错误0；实际查看512m环景和红砾第一人称截图。截图确认素材已加载、颜色与轮廓可辨；也暴露静默坑模型与chunk边界视觉接缝需后续R3/R4返修，不能把本次素材接入当作最终美术验收。预览桌面约98–145FPS/12–14k triangles仅作本地观察，不是R7性能门证据。
+- 新增`tests/town-alien-texture-assets.test.ts`校验清单、CC0、64×64 PNG、manifest衍生hash和public字节一致；当前地形/碰撞/模型/资源专项23/23，`npx tsc --noEmit`、`git diff --check`通过。

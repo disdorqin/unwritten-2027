@@ -61,6 +61,7 @@ let frameCount = 0;
 let fps = 0;
 let buildMs = 0;
 const keys = new Set<string>();
+const terrainTextureByPath = new Map<string, Promise<THREE.Texture>>();
 
 const titleMap: Record<string, [string, string]> = {
   'alien-red-landing': ['赤砾星 · 降落区', '暖赭岩层、降落站、分段运输线与安全回程门。'],
@@ -68,6 +69,55 @@ const titleMap: Record<string, [string, string]> = {
   'alien-signal-relay': ['静默星 · 撞击坑中继区', '低频月壤、环坑支撑、六角岩柱和中继设备。'],
   'alien-signal-observatory': ['静默星 · 观测区', '玄武岩地貌、观测阵列、仪器坪与星图平台。'],
 };
+
+const terrainTexturePath: Record<string, { ground: string; route: string }> = {
+  'red-gravel': {
+    ground: '/images/goal-world/alien-world/polyhaven-ground-textures/rock_ground_diff_64.png',
+    route: '/images/goal-world/alien-world/polyhaven-ground-textures/sand_01_diff_64.png',
+  },
+  'silent-signal': {
+    ground: '/images/goal-world/alien-world/polyhaven-ground-textures/rocks_ground_06_diff_64.png',
+    route: '/images/goal-world/alien-world/polyhaven-ground-textures/aerial_grass_rock_diff_64.png',
+  },
+};
+
+function loadTerrainTexture(path: string): Promise<THREE.Texture> {
+  const cached = terrainTextureByPath.get(path);
+  if (cached) return cached;
+  const loaded = new Promise<THREE.Texture>((resolve, reject) => {
+    new THREE.TextureLoader().load(path, resolve, undefined, reject);
+  }).then((texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.magFilter = THREE.NearestFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    texture.needsUpdate = true;
+    return texture;
+  });
+  terrainTextureByPath.set(path, loaded);
+  return loaded;
+}
+
+function applyTerrainTexture(region: GoalARegionScene): void {
+  const paths = terrainTexturePath[region.domain.planetId];
+  if (!paths) return;
+  void loadTerrainTexture(paths.ground).then((texture) => {
+    if (active !== region || region.isDisposed()) return;
+    const firstTerrain = region.root.children.find(({ name }) => name.includes(':terrain:'));
+    if (!(firstTerrain instanceof THREE.Mesh) || !(firstTerrain.material instanceof THREE.MeshStandardMaterial)) return;
+    firstTerrain.material.map = texture;
+    firstTerrain.material.needsUpdate = true;
+  }).catch((error: unknown) => console.error('Goal-A terrain texture failed to load', error));
+  void loadTerrainTexture(paths.route).then((texture) => {
+    if (active !== region || region.isDisposed()) return;
+    const route = region.root.children.find(({ name }) => name === 'protected-walkable-route');
+    if (!(route instanceof THREE.Mesh) || !(route.material instanceof THREE.MeshStandardMaterial)) return;
+    route.material.map = texture;
+    route.material.needsUpdate = true;
+  }).catch((error: unknown) => console.error('Goal-A route texture failed to load', error));
+}
 
 function loadDomain(id: string, lod: 2 | 8 | 32): void {
   const domain = GOAL_A_DOMAINS.find((item) => item.id === id);
@@ -84,6 +134,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   buildMs = performance.now() - started;
   activeDomain = domain;
   scene.add(active.root);
+  applyTerrainTexture(active);
   orbit.target.set(256, 24, -256);
   camera.position.set(430, 255, 150);
   orbit.update();
@@ -207,6 +258,7 @@ requestAnimationFrame(animate);
 
 window.addEventListener('beforeunload', () => {
   active?.dispose();
+  for (const texture of terrainTextureByPath.values()) void texture.then((item) => item.dispose()).catch(() => undefined);
   orbit.dispose();
   renderer.dispose();
 });
