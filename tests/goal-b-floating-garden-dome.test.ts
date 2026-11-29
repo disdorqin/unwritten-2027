@@ -34,6 +34,7 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
     assert.ok(dome.group.getObjectByName('crystal-root-shallow-pool-visual-only'));
     assert.ok(dome.group.getObjectByName('crystal-root-ring-path-visual-only'));
     assert.ok(dome.group.getObjectByName('crystal-root-branch-6'));
+    assert.ok(dome.group.getObjectByName('crystal-root-canopy-6'));
     assert.deepEqual(dome.surfaceAt(208, 192, 18), { height: 18, kind: 'canonical-ground' });
     assert.equal(dome.surfaceAt(208, 192, 20), undefined);
     assert.equal(dome.surfaceAt(Number.NaN, 192, 18), undefined);

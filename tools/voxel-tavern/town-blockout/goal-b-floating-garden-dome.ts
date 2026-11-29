@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
   type BufferGeometry, type Material,
 } from 'three';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest';
@@ -261,6 +261,12 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     const tip = addCylinder(`crystal-root-tip-${branch}`, e + Math.cos(angle) * .7, n + Math.sin(angle) * .7,
       gardenY + 4.7 + branch % 3 * .7, .21, .65, crystal, 5);
     tip.rotation.z = Math.cos(angle) * .4;
+    const canopy = new Mesh(geometry(new DodecahedronGeometry(1.15 + branch % 3 * .18, 0)), branch % 3 ? leaf : crystal);
+    canopy.name = `crystal-root-canopy-${branch}`;
+    canopy.position.set(e + Math.cos(angle) * 1.35, gardenY + 5.7 + branch % 3 * .45,
+      -(n + Math.sin(angle) * 1.35));
+    canopy.scale.set(1.45, .62, 1.2);
+    canopy.rotation.y = angle; group.add(canopy);
   }
   addCylinder('crystal-root-heart', rootGarden.east, rootGarden.north, gardenY + .1, .65, 5.6, crystal, 6);
   for (let marker = 0; marker < 4; marker++) {
