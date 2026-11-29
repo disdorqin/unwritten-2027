@@ -80,11 +80,31 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
   box('expedition-navigation-console-base', brass, 0, .52, 8.9, 2.8, 1.04, 1.35);
   box('expedition-navigation-console-screen', cool, 0, 1.45, 8.55, 2.24, .56, .08);
   for (const [index, manifest] of goalBExpeditionManifests.entries()) {
+    const localX = -.90 + index * .36;
     const control = box(`expedition-target-control-${manifest.domainId}`, dark,
-      -.90 + index * .36, 1.18, 9.12, .26, .08, .20);
+      localX, 1.18, 9.12, .26, .08, .20);
     control.userData.targetDomainId = manifest.domainId;
     control.userData.label = manifest.pois[0]?.label ?? manifest.domainId;
     routeControls.set(manifest.domainId, control);
+    const glyph = new Group();
+    glyph.name = `expedition-target-glyph-${manifest.domainId}`;
+    glyph.userData = { visualOnly: true, text: false, authority: false, targetDomainId: manifest.domainId };
+    glyph.position.set(localX, 1.53, 8.60);
+    group.add(glyph);
+    const addGlyphBox = (name: string, material: MeshStandardMaterial, x: number, y: number,
+      sx: number, sy: number, sz: number) => {
+      const mesh = new Mesh(unit, material);
+      mesh.name = name;
+      mesh.position.set(x, y, name === 'route-glyph-recessed-plate' ? 0 : .022);
+      mesh.scale.set(sx, sy, sz);
+      glyph.add(mesh);
+    };
+    addGlyphBox('route-glyph-recessed-plate', dark, 0, 0, .28, .28, .025);
+    const glyphTint = manifest.planetId === 'alien-red' ? brass : manifest.planetId === 'alien-garden' ? cool : hull;
+    for (let bar = 0; bar <= index; bar++) {
+      addGlyphBox(`route-glyph-bar-${bar + 1}`, glyphTint, (bar - index / 2) * .034, 0,
+        .018, .10 + (bar % 2) * .035, .018);
+    }
   }
   box('expedition-gate-hall-backwall-left', hull, -5.25, 1.7, 14.0, 3.5, 3.4, .16);
   box('expedition-gate-hall-backwall-right', hull, 5.25, 1.7, 14.0, 3.5, 3.4, .16);

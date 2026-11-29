@@ -75,8 +75,9 @@ export function createGoalBWeiyangDeckZones(options: GoalBWeiyangDeckZoneOptions
   const warm = new MeshStandardMaterial({ color: colors.warm, roughness: .95 });
   const geometryBox = new BoxGeometry(1, 1, 1);
   const geometryPorthole = new TorusGeometry(.62, .085, 6, 18);
+  const geometryTelescopeBearing = new TorusGeometry(.17, .024, 6, 16);
   const materials = new Set<Material>([hull, brass, cool, dark, warm]);
-  const geometries = new Set<BufferGeometry>([geometryBox, geometryPorthole]);
+  const geometries = new Set<BufferGeometry>([geometryBox, geometryPorthole, geometryTelescopeBearing]);
   const zones: ZoneState[] = [];
   let disposed = false;
 
@@ -157,6 +158,42 @@ export function createGoalBWeiyangDeckZones(options: GoalBWeiyangDeckZoneOptions
       prop('star-chart-panel', cool, -2.55, 1.3, roomCenterZ + .82, 1.4, .48, .08, false);
       prop('telescope-tripod', brass, 2.72, 1.02, roomCenterZ + .6, .18, 1.8, .18);
       prop('telescope-tube', hull, 2.72, 2.05, roomCenterZ + .6, .24, .24, 1.45);
+      const telescopeMount = new Group();
+      telescopeMount.name = 'weiyang-zone-upper-west-observatory-fixture-telescope-mount-details';
+      telescopeMount.userData = { visualOnly: true, collisionAuthority: false };
+      telescopeMount.position.set(2.72, 2.05, roomCenterZ + .6);
+      zoneGroup.add(telescopeMount);
+      const mountBox = (name: string, material: Material, x: number, y: number, z: number,
+        sx: number, sy: number, sz: number) => {
+        const mesh = new Mesh(geometryBox, material);
+        mesh.name = name;
+        mesh.position.set(x, y, z);
+        mesh.scale.set(sx, sy, sz);
+        telescopeMount.add(mesh);
+        return mesh;
+      };
+      for (const side of [-1, 1]) {
+        mountBox(`observatory-telescope-yoke-arm-${side < 0 ? 'port' : 'starboard'}`,
+          brass, side * .22, .20, 0, .065, .50, .13);
+        const bearing = new Mesh(geometryTelescopeBearing, brass);
+        bearing.name = `observatory-telescope-altitude-bearing-${side < 0 ? 'port' : 'starboard'}`;
+        bearing.position.set(side * .255, .18, 0);
+        bearing.rotation.y = Math.PI / 2;
+        telescopeMount.add(bearing);
+      }
+      for (const z of [-.48, .48]) {
+        const collar = new Mesh(geometryTelescopeBearing, hull);
+        collar.name = `observatory-telescope-tube-collar-${z < 0 ? 'objective' : 'eyepiece'}`;
+        collar.position.z = z;
+        telescopeMount.add(collar);
+      }
+      mountBox('observatory-telescope-finder-scope', cool, -.23, .17, 0, .075, .075, .54);
+      const focusWheel = new Mesh(geometryTelescopeBearing, warm);
+      focusWheel.name = 'observatory-telescope-focus-wheel';
+      focusWheel.rotation.x = Math.PI / 2;
+      focusWheel.scale.setScalar(.62);
+      focusWheel.position.set(.30, -.04, .27);
+      telescopeMount.add(focusWheel);
       prop('observation-chair', warm, 1.25, .52, roomCenterZ - .2, .62, .86, .62);
     } else if (definition.id === 'lower-west-cargo') {
       for (const [x, z] of [[-2.85, 8.7], [2.85, 9.6], [-2.85, 11.6], [2.85, 12.8]] as const) {

@@ -88,6 +88,15 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       part('wood',x+w/2-1.0,.57,z+.85,1.15,.98,1.4,true);
       part('paper',x+w/2-1.0,1.10,z+.85,.68,.045,.82);
       part('bronze',x+w/2-1.0,1.23,z+.40,.34,.12,.22);
+      if(use==='clinic'){
+        // A small enamel wash station and folded linen finish the clinic
+        // counter as a working room. All additions are visual-only; the
+        // original counter remains the only collision owner at this spot.
+        part('copper',x+w/2-1.0,1.14,z+1.05,.56,.14,.50,false,0,column);
+        part('clearGlass',x+w/2-1.0,1.218,z+1.05,.38,.018,.34,false,0,column);
+        part('cloth',x+w/2-1.28,1.12,z+1.22,.34,.07,.28);
+        part('ivory',x+w/2-1.30,1.17,z+.83,.12,.08,.10);
+      }
     }else if(use==='seed'||use==='gallery'){
       for(const a of [-1,1]){
         part('wood',x+a*(w/2-1),1.15,z-.4,.65,2.3,d-2,true);

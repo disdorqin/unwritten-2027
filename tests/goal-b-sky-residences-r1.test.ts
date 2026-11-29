@@ -217,6 +217,41 @@ test('GB11 clinic and seed-store interiors have supported two-way center aisles'
   }
 });
 
+test('GB11 clinic wash station is visual-only and preserves the supported doorway route', () => {
+  const island = buildSkyCityIsland();
+  const district = buildSkyCityDistrict((x, z, radius) => island.supports(x, z, radius));
+  try {
+    const transforms = (meshName: string) => {
+      const mesh = district.group.getObjectByName(meshName) as InstancedMesh;
+      assert.ok(mesh?.isInstancedMesh, `${meshName} is present as a batched clinic detail`);
+      return Array.from({ length: mesh.count }, (_, index) => {
+        const matrix = new Matrix4(); mesh.getMatrixAt(index, matrix);
+        return [matrix.elements[12]!, matrix.elements[13]!, matrix.elements[14]!];
+      });
+    };
+    const hasPosition = (meshName: string, expected: readonly [number, number, number]) =>
+      transforms(meshName).some(([x, y, z]) => Math.abs(x! - expected[0]) < 1e-4 &&
+        Math.abs(y! - expected[1]) < 1e-4 && Math.abs(z! - expected[2]) < 1e-4);
+    assert.ok(hasPosition('sky-district-opaque-CylinderGeometry', [25, 1.14, 14.05]), 'the enamel basin sits on the existing clinic counter');
+    assert.ok(hasPosition('sky-district-translucent-CylinderGeometry', [25, 1.218, 14.05]), 'a shallow water surface reads inside the basin');
+    assert.ok(hasPosition('sky-district-opaque-BoxGeometry', [24.72, 1.12, 14.22]), 'folded linen sits beside the basin');
+    assert.ok(hasPosition('sky-district-opaque-BoxGeometry', [24.7, 1.17, 13.83]), 'a small soap block completes the wash station');
+
+    // The service-room center aisle remains supported and clear in both
+    // directions; the counter is still the only collision envelope below the
+    // newly detailed visual station.
+    const entry = { x: 22, z: 17.5 }, back = { x: 22, z: 10 };
+    for (const path of [walkLine(district.blocked, entry, back), walkLine(district.blocked, back, entry)]) {
+      for (const point of path) assert.equal(island.supports(point.x, point.z, .28), true,
+        `clinic route support remains beneath ${point.x.toFixed(2)},${point.z.toFixed(2)}`);
+    }
+    assert.equal(district.blocked(25, 13.85, 0, .28), true, 'the existing counter remains solid under the visual items');
+    assert.equal(district.blocked(22, 13, 0, .28), false, 'the center aisle remains unobstructed');
+  } finally {
+    island.group.clear();
+  }
+});
+
 test('GB11 greenhouse potting bench is a real detail with a supported bypass aisle', () => {
   const district = buildSkyCityDistrict(() => true);
   const greenhouse = skyCityDistrictPlots.find(plot => plot.use === 'glasshouse')!;

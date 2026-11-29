@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group } from 'three';
+import { Group, Mesh } from 'three';
 import { buildGoalBFloatingGardenDome, goalBFloatingGardenDomeAnchors } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-dome.ts';
 
 // Explicit local fixture: canonical ground is flat only for deterministic
@@ -43,6 +43,20 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
     assert.ok(dome.group.getObjectByName('crystal-root-ring-path-visual-only'));
     assert.ok(dome.group.getObjectByName('crystal-root-branch-6'));
     assert.ok(dome.group.getObjectByName('crystal-root-canopy-6'));
+    const poolEdgeStones = Array.from({ length: 8 }, (_, index) =>
+      dome.group.getObjectByName(`crystal-root-pool-edge-stone-${index}`));
+    assert.ok(poolEdgeStones.every((object): object is Mesh => object?.type === 'Mesh'),
+      'the shallow pool gets a complete low-poly stone edging');
+    assert.equal(new Set(poolEdgeStones.map(object => object.geometry)).size, 1, 'pool stones share one low-poly geometry');
+    for (const stone of poolEdgeStones) {
+      const radius = Math.hypot(stone.position.x - 356, -stone.position.z - 340);
+      assert.ok(radius >= 9.1 && radius <= 9.7, 'stone sits between the shallow-pool rim and 12.2 m path ring');
+      assert.ok(stone.userData.visualOnly && stone.userData.support === false && stone.userData.collision === false);
+      assert.deepEqual(dome.surfaceAt(stone.position.x, -stone.position.z, 18),
+        { height: 18, kind: 'canonical-ground' }, 'stones do not replace the injected ground support');
+      assert.equal(dome.blocked(stone.position.x, -stone.position.z, 18), false,
+        'stone dressing does not add a collider or close the garden route');
+    }
     assert.deepEqual(dome.surfaceAt(208, 192, 18), { height: 18, kind: 'canonical-ground' });
     assert.equal(dome.surfaceAt(208, 192, 20), undefined);
     assert.equal(dome.surfaceAt(Number.NaN, 192, 18), undefined);

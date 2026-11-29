@@ -265,6 +265,23 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   const pool = new Mesh(geometry(new CylinderGeometry(7.8, 8.2, .14, 16)), water);
   pool.name = 'crystal-root-shallow-pool-visual-only';
   pool.position.set(rootGarden.east, gardenY + .12, -rootGarden.north); group.add(pool);
+  // Low, moss-toned stones form a quiet transition from the water rim to the
+  // outer path. They sit on injected ground, inside the sampled garden pad,
+  // and remain visual only so no new support/collision boundary is implied.
+  const poolEdgeStoneGeometry = geometry(new DodecahedronGeometry(.7, 0));
+  const poolEdgeStoneMaterial = material('#74877b');
+  for (let index = 0; index < 8; index++) {
+    const angle = index * Math.PI / 4 + Math.PI / 8;
+    const radius = index % 2 === 0 ? 9.15 : 9.65;
+    const stone = new Mesh(poolEdgeStoneGeometry, poolEdgeStoneMaterial);
+    stone.name = `crystal-root-pool-edge-stone-${index}`;
+    stone.position.set(rootGarden.east + Math.cos(angle) * radius, gardenY + .3,
+      -(rootGarden.north + Math.sin(angle) * radius));
+    stone.scale.set(index % 2 === 0 ? .9 : .72, .42, index % 2 === 0 ? .62 : .82);
+    stone.rotation.set(.04 * (index % 3), -angle, .025 * (index % 2));
+    stone.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+    group.add(stone);
+  }
   const pathRing = new Mesh(geometry(new TorusGeometry(12.2, .28, 6, 48)), stone);
   pathRing.name = 'crystal-root-ring-path-visual-only'; pathRing.rotation.x = Math.PI / 2;
   pathRing.position.set(rootGarden.east, gardenY + .14, -rootGarden.north); group.add(pathRing);

@@ -83,6 +83,25 @@ test('each radial connector overlaps the annular floor and reaches its room thro
   }
 });
 
+test('observatory telescope mount details remain attached to the actual tube in room-local coordinates', () => {
+  const zones = createGoalBWeiyangDeckZones();
+  try {
+    const prefix = 'weiyang-zone-upper-west-observatory-fixture-';
+    const tube = objectNamed(zones.group, prefix + 'telescope-tube')!;
+    const mount = objectNamed(zones.group, prefix + 'telescope-mount-details')!;
+    assert.ok(tube && mount);
+    assert.equal(mount.parent, tube.parent);
+    assert.deepEqual(mount.position.toArray(), tube.position.toArray());
+    assert.equal(mount.userData.collisionAuthority, false);
+    for (const name of ['observatory-telescope-altitude-bearing-port',
+      'observatory-telescope-altitude-bearing-starboard', 'observatory-telescope-tube-collar-objective',
+      'observatory-telescope-tube-collar-eyepiece', 'observatory-telescope-finder-scope',
+      'observatory-telescope-focus-wheel']) {
+      assert.ok(mount.getObjectByName(name), name);
+    }
+  } finally { zones.dispose(); }
+});
+
 test('fixed coordinates adapt only through supplied ring center, radius and deck heights; disposal is idempotent', () => {
   const zones = createGoalBWeiyangDeckZones({
     center: { east: 700, north: 900 }, outerRadius: 43,

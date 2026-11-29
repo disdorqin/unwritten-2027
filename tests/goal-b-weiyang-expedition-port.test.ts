@@ -24,6 +24,18 @@ test('GB22 mounts three independent south-end expedition gates with a continuous
     const selectedControl = port.group.getObjectByName('expedition-target-control-alien-garden-isles')! as Mesh;
     const otherControl = port.group.getObjectByName('expedition-target-control-alien-garden-dome')! as Mesh;
     assert.equal(selectedControl.userData.targetDomainId, 'alien-garden-isles');
+    for (const [index, target] of port.directory.flatMap(gate => gate.targets).entries()) {
+      const glyph = port.group.getObjectByName(`expedition-target-glyph-${target.domainId}`)! as {
+        userData: Record<string, unknown>; children: readonly { name: string }[];
+        getObjectByName(name: string): unknown;
+      };
+      assert.deepEqual(glyph.userData, {
+        visualOnly: true, text: false, authority: false, targetDomainId: target.domainId,
+      });
+      assert.equal(glyph.children.filter(child => child.name.startsWith('route-glyph-bar-')).length, index + 1,
+        `${target.domainId} has a distinct nonverbal local star-chart mark`);
+      assert.ok(glyph.getObjectByName('route-glyph-recessed-plate'));
+    }
     assert.equal(port.selectTargetDomain('alien-garden-isles'), true);
     assert.equal(port.getSelectedTargetDomain(), 'alien-garden-isles');
     assert.equal((selectedControl.material as import('three').MeshStandardMaterial).color.getHex(), 0x9bcdd9);
