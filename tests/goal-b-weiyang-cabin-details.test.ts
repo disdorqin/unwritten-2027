@@ -50,6 +50,8 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
       'recording cartridge rests on the console rather than floating above it');
     assert.ok(findByName(details.get('captain')!, 'captain-detail-empty-log-slot-base'));
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf'));
+    assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf-second'),
+      'the captain-room evidence cradle holds two blank leaves without authored text');
     assert.ok(findByName(details.get('reactor')!, 'reactor-detail-weld-patch'));
     assert.equal(findByName(details.get('captain')!, 'captain-detail-log-text'), undefined,
       'log slot stays blank and adds no authored text');

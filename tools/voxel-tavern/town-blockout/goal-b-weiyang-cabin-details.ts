@@ -146,6 +146,7 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   box(deskProps, 'captain-detail-empty-log-slot-left-rail', brass, -.34, .09, 0, .035, .12, .48);
   box(deskProps, 'captain-detail-empty-log-slot-right-rail', brass, .34, .09, 0, .035, .12, .48);
   box(deskProps, 'captain-detail-blank-log-leaf', paper, 0, .075, -.03, .53, .018, .38);
+  box(deskProps, 'captain-detail-blank-log-leaf-second', paper, .025, .094, .015, .53, .018, .38);
   box(deskProps, 'captain-detail-folded-cloth', warm, -.57, .035, .18, .24, .055, .2);
   const mug = box(deskProps, 'captain-detail-cup', cup, .55, .12, -.12, .13, .23, .13);
   mug.rotation.z = .04;
