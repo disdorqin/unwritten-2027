@@ -13,6 +13,8 @@ export const skyCityDistrictPlots: readonly Plot[] = [
   {name:'东二民居',x:43,z:18,w:7,d:6,use:'home'},
   {name:'东三民居',x:44,z:-6,w:7,d:6,use:'home'},
   {name:'北一民居',x:23,z:-30,w:7,d:6,use:'home'},
+  {name:'西一民居',x:-42,z:-12,w:7,d:6,use:'home'},
+  {name:'南一民居',x:5,z:43,w:7,d:6,use:'home'},
   {name:'船件陈列室',x:-32,z:-24,w:10,d:8,use:'gallery'},
   {name:'温室',x:39,z:-27,w:10,d:8,use:'glasshouse'},
 ];
@@ -242,12 +244,12 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
     }
     if(use==='home'){
-      // The doors are permanently held open in the empty-city presentation.
-      // Keep the leaf geometry folded against the jambs and out of the solid
-      // list so the nominal 2.1 m aperture is an actual traversable opening.
-      for(const side of [-1,1])part('wood',x+side*.99,1.35,z+d/2+.46,.82,2.55,.10,false,Math.PI/2);
-      // Four homes use a common ship-plate language but different silhouettes.
-      const variant=skyCityDistrictPlots.indexOf(p)%4;
+      // Ordinary residences are closed in the empty-city state. The
+      // observatory dormitory, clinic, and seed store are the three interiors
+      // designated for entry; keep this visible panel and collision aligned.
+      const doorZ=z+d/2+.14;
+      part('wood',x,1.36,doorZ,2.02,2.58,.12);
+      solids.push({x,z:doorZ,y:1.325,w:2.02,d:.16,h:2.65});
       for(let i=0;i<8;i++)part(i%3?'wood':'sandstone',x-.91+i*.26,1.35,z+d/2+.14,.23,2.57,.05);
       for(const yy of [.48,2.18])part('bronze',x,yy,z+d/2+.18,1.96,.11,.07);
       part('brass',x+.61,1.28,z+d/2+.20,.15,.12,.10);
@@ -257,6 +259,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
       part('copper',x,3.11,z+d/2+.62,2.8,.16,1.27);
       for(let i=0;i<5;i++)part(i%2?'bronze':'copper',x-1.04+i*.52,3.24,z+d/2+.62,.45,.14,1.22);
+      const variant=skyCityDistrictPlots.filter(candidate=>candidate.use==='home').indexOf(p);
       if(variant===0){
         for(let k=0;k<4;k++)part('sandstone',x,4.42+k*.17,z,3.0-k*.5,.17,2.4-k*.35);
         part('brass',x,5.13,z,.23,.48,.23);
@@ -265,9 +268,19 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
         for(let k=0;k<5;k++)part('bronze',x-2.22+k*.33,4.78,z,.10,.08,2.61);
       }else if(variant===2){
         for(let i=0;i<3;i++)part('copper',x+w*.28,4.55+i*.16,z+1.45,.9-i*.18,.16,.85-i*.13);
-      }else{
+      }else if(variant===3){
         part('bronze',x-1.4,4.64,z,.35,.75,.35);
         part('slate',x-1.4,5.02,z,.59,.16,.59);
+      }else if(variant===4){
+        for(const side of [-1,1]){
+          part('sandstone',x+side*.83,4.36,z,1.12,.20,2.8);
+          part('bronze',x+side*.83,4.55,z,1.20,.12,2.92);
+        }
+        part('slate',x,4.43,z,1.15,.18,2.92);
+      }else{
+        for(let k=0;k<3;k++)part(k===1?'slate':'sandstone',x,4.35+k*.22,z,
+          3.1-k*.55,.20,2.75-k*.45);
+        part('brass',x,5.04,z,.24,.34,.24);
       }
       // Occupied-looking but empty doorstep: varied crates, ceramic and
       // folded linen, outside the established entrance and circulation lane.

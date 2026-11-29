@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildSkyCityDistrict, skyCityDistrictPlots } from '../tools/voxel-tavern/town-blockout/sky-city-district';
+import { buildSkyCityIsland } from '../tools/voxel-tavern/town-blockout/sky-city-island';
 
 type Foot = { x: number; z: number };
 
@@ -37,23 +38,37 @@ test('GB11 keeps canon clinic and seed-store plots bound to the supplied island 
   assert.deepEqual(skyCityDistrictPlots.map(plot => plot.name).filter(name => noSupport.accepted.includes(name)), []);
 });
 
-test('GB11 ordinary residence doors are visually open and no longer register a full-width solid panel', () => {
+test('GB11 ordinary residences complete the seven-unit cluster on actual island support', () => {
+  const island = buildSkyCityIsland();
+  const homes = skyCityDistrictPlots.filter(plot => plot.use === 'home');
+  assert.equal(homes.length, 6);
+  for (const home of homes) {
+    for (let x = home.x - home.w / 2; x <= home.x + home.w / 2; x += .5) {
+      for (let z = home.z - home.d / 2; z <= home.z + home.d / 2; z += .5) {
+        assert.equal(island.supports(x, z, .28), true, `${home.name} footprint at ${x},${z}`);
+      }
+    }
+  }
+  island.group.clear();
+});
+
+test('GB11 ordinary residences stay shut while the three designated service interiors remain open', () => {
   const district = buildSkyCityDistrict(() => true);
-  const residence = skyCityDistrictPlots.find(plot => plot.use === 'home');
-  assert.ok(residence);
+  const residences = skyCityDistrictPlots.filter(plot => plot.use === 'home');
+  assert.equal(residences.length, 6, 'six houses plus the existing observatory dormitory make seven residential units');
+  assert.ok(district.accepted.includes('西一民居'));
+  assert.ok(district.accepted.includes('南一民居'));
 
-  const entryZ = residence.z + residence.d / 2;
-  // The exterior approach and interior aisle share the existing plot axis.
-  walkLine(district.blocked,
-    { x: residence.x, z: entryZ + 2.4 },
-    { x: residence.x, z: residence.z + .15 });
-  walkLine(district.blocked,
-    { x: residence.x, z: residence.z + .15 },
-    { x: residence.x, z: entryZ + 2.4 });
-
-  // Adjacent masonry and a nearby furniture footprint must still block; this is
-  // an opening fix, not a global weakening of residence collision.
-  assert.equal(district.blocked(residence.x + residence.w / 2, residence.z, 0, .28), true);
-  assert.equal(district.blocked(residence.x - 1.93, residence.z - 1.27, 0, .28), true,
-    'the bed remains a real interior obstacle');
+  for (const residence of residences) {
+    const doorZ = residence.z + residence.d / 2 + .14;
+    // Ordinary houses are present as real structures but remain shut; only the
+    // observatory dormitory, clinic, and seed store are chapter interiors.
+    walkLine(district.blocked,
+      { x: residence.x, z: doorZ + .70 },
+      { x: residence.x, z: doorZ + .44 });
+    assert.equal(district.blocked(residence.x, doorZ, 0, .28), true,
+      `${residence.name} has a visible, collision-backed closed door`);
+    assert.equal(district.blocked(residence.x + residence.w / 2, residence.z, 0, .28), true,
+      `${residence.name} keeps its masonry boundary solid`);
+  }
 });
