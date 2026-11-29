@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, Group, InstancedMesh, Mesh,
+  BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, InstancedMesh, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, Object3D, RingGeometry, Texture, TorusGeometry, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -18,6 +18,16 @@ export type WeiyangPort = Readonly<{
   yaw: number;
   clearWidth: number;
   clearHeight: number;
+}>;
+export type WeiyangElevatorPhase = 'open' | 'closing' | 'traveling' | 'opening';
+export type WeiyangPassengerFoot = Readonly<{ east: number; north: number; height: number }>;
+export type WeiyangElevatorSnapshot = Readonly<{
+  deck: WeiyangDeckId | undefined;
+  target: WeiyangDeckId | undefined;
+  phase: WeiyangElevatorPhase;
+  carHeight: number;
+  doorsOpen: boolean;
+  passengerBoarded: boolean;
 }>;
 
 export type WeiyangRingOptions = Readonly<{
@@ -117,6 +127,25 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   const group = new Group();
   group.name = 'goal-b-weiyang-main-ring';
   group.position.set(center.east, 0, -center.north);
+  const elevatorHoleRadius = 2.15;
+  const elevatorPlatformHalf = 1.5;
+  const elevatorDoorWidth = 1.2;
+  const elevatorDoorPlane = 1.62;
+  const elevatorDoorDuration = .75;
+  const elevatorTravelSpeed = 1.5;
+  let elevatorDeck: WeiyangDeckId | undefined = 'middle';
+  let elevatorTarget: WeiyangDeckId | undefined;
+  let elevatorFromHeight = deckHeights.middle;
+  let elevatorPhase: WeiyangElevatorPhase = 'open';
+  let elevatorPhaseElapsed = 0;
+  let elevatorCarHeight = deckHeights.middle;
+  let elevatorTravelDuration = 0;
+  let elevatorPreviousReportedHeight = deckHeights.middle;
+  let passengerBoarded = false;
+  let passengerOffsetEast = 0;
+  let passengerOffsetNorth = 0;
+  const landingDoorFraction = new Map<WeiyangDeckId, number>(deckIds.map(id => [id, id === 'middle' ? 1 : 0]));
+  const landingDoorMeshes = new Map<WeiyangDeckId, { left: Mesh; right: Mesh }>();
   const hull = new MeshStandardMaterial({ color: 0x374553, roughness: .83, metalness: .24 });
   const hullPatch = new MeshStandardMaterial({ color: 0x56616a, roughness: .9, metalness: .12 });
   const deck = new MeshStandardMaterial({ color: 0x313c44, roughness: .94, metalness: .08 });
@@ -234,13 +263,15 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
         Math.cos(angle) * (innerRadius + 7.4) / 2, y + 3.42, Math.sin(angle) * (innerRadius + 7.4) / 2,
         spokeLength, .14, 4.1, -angle);
     }
-    const coreFloor = new Mesh(new CylinderGeometry(7.4, 7.4, .12, 48), deck);
+    const coreFloor = new Mesh(new RingGeometry(elevatorHoleRadius, 7.4, 48), deck);
     coreFloor.name = `weiyang-${name}-lift-lobby-floor`;
+    coreFloor.rotation.x = -Math.PI / 2;
     coreFloor.position.y = y - .06;
     layer.add(coreFloor);
     geometries.add(coreFloor.geometry);
-    const coreCeiling = new Mesh(new CylinderGeometry(7.4, 7.4, .12, 48), hull);
+    const coreCeiling = new Mesh(new RingGeometry(elevatorHoleRadius, 7.4, 48), hull);
     coreCeiling.name = `weiyang-${name}-lift-lobby-ceiling`;
+    coreCeiling.rotation.x = Math.PI / 2;
     coreCeiling.position.y = y + 3.42;
     layer.add(coreCeiling);
     geometries.add(coreCeiling.geometry);
@@ -290,23 +321,37 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   // Shared central elevator trunk, car frame, and three genuinely aligned landing portals.
   const lift = new Group();
   lift.name = 'weiyang-central-elevator-core';
-  const shaft = new Mesh(new BoxGeometry(2.6, deckHeights.upper - deckHeights.lower + 3.4, 2.6), hull);
-  shaft.name = 'weiyang-elevator-shaft-frame';
-  shaft.position.set(0, (deckHeights.lower + deckHeights.upper) / 2 + 1.62, 0);
-  lift.add(shaft);
-  geometries.add(shaft.geometry);
-  const car = new Mesh(new BoxGeometry(1.8, 2.55, 1.8), hullPatch);
-  car.name = 'weiyang-elevator-car-shell';
-  car.position.set(0, deckHeights.middle + 1.275, 0);
+  const shaftHeight = deckHeights.upper - deckHeights.lower + 3.4;
+  for (const [x, z] of [[-2.15, 0], [2.15, 0], [0, -2.15], [0, 2.15]]) {
+    addBox(lift, boxGeometry, hull, 'weiyang-elevator-open-shaft-guide', x, (deckHeights.upper + deckHeights.lower) / 2 + 1.62, z, .12, shaftHeight, .12);
+  }
+  const car = new Group();
+  car.name = 'weiyang-elevator-open-car';
+  const carFloor = addBox(car, boxGeometry, deck, 'weiyang-elevator-car-platform', 0, -.06, 0, 3, .12, 3);
+  carFloor.userData.headroomMeters = 2.35;
+  addBox(car, boxGeometry, hullPatch, 'weiyang-elevator-car-back-wall', 0, 1.15, -1.46, 2.9, 2.3, .08);
+  addBox(car, boxGeometry, hullPatch, 'weiyang-elevator-car-left-wall', -1.46, 1.15, 0, .08, 2.3, 2.9);
+  addBox(car, boxGeometry, hullPatch, 'weiyang-elevator-car-right-wall', 1.46, 1.15, 0, .08, 2.3, 2.9);
   lift.add(car);
-  geometries.add(car.geometry);
   for (const id of deckIds) {
     const y = deckHeights[id];
     addBox(lift, boxGeometry, brass, `weiyang-${id}-elevator-jamb-left`, -1.02, y + 1.35, 1.33, .18, 2.7, .18);
     addBox(lift, boxGeometry, brass, `weiyang-${id}-elevator-jamb-right`, 1.02, y + 1.35, 1.33, .18, 2.7, .18);
-    addBox(lift, boxGeometry, hullPatch, `weiyang-${id}-elevator-door`, 0, y + 1.35, 1.33, 1.86, 2.7, .12);
+    const left = addBox(lift, boxGeometry, hullPatch, `weiyang-${id}-elevator-door-left`, -.6, y + 1.35, elevatorDoorPlane, elevatorDoorWidth, 2.7, .12);
+    const right = addBox(lift, boxGeometry, hullPatch, `weiyang-${id}-elevator-door-right`, .6, y + 1.35, elevatorDoorPlane, elevatorDoorWidth, 2.7, .12);
+    landingDoorMeshes.set(id, { left, right });
     addBox(lift, boxGeometry, lamp, `weiyang-${id}-elevator-call-light`, 1.22, y + 1.6, 1.33, .08, .3, .08);
   }
+  function syncElevatorVisuals() {
+    car.position.y = elevatorCarHeight;
+    for (const id of deckIds) {
+      const fraction = landingDoorFraction.get(id) ?? 0;
+      const leaves = landingDoorMeshes.get(id)!;
+      leaves.left.position.x = -elevatorDoorWidth / 2 - fraction * 1.2;
+      leaves.right.position.x = elevatorDoorWidth / 2 + fraction * 1.2;
+    }
+  }
+  syncElevatorVisuals();
   group.add(lift);
 
   const ports = doors.filter(port => port.deck === 'middle');
@@ -411,6 +456,105 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   function localPoint(east: number, north: number) {
     return { x: east - center.east, z: -(north - center.north) };
   }
+  function elevatorSnapshot(): WeiyangElevatorSnapshot {
+    return { deck: elevatorDeck, target: elevatorTarget, phase: elevatorPhase, carHeight: elevatorCarHeight,
+      doorsOpen: elevatorPhase === 'open', passengerBoarded };
+  }
+  function boardPassenger(foot: WeiyangPassengerFoot) {
+    if (disposed || elevatorPhase !== 'open' || !elevatorDeck || passengerBoarded ||
+        ![foot.east, foot.north, foot.height].every(Number.isFinite) || Math.abs(foot.height - deckHeights[elevatorDeck]) > .08) return false;
+    const local = localPoint(foot.east, foot.north);
+    if (Math.abs(local.x) > elevatorPlatformHalf - .28 || Math.abs(local.z) > elevatorPlatformHalf - .28) return false;
+    passengerOffsetEast = foot.east - center.east;
+    passengerOffsetNorth = foot.north - center.north;
+    passengerBoarded = true;
+    return true;
+  }
+  function requestElevatorDeck(target: WeiyangDeckId) {
+    if (disposed || !passengerBoarded || elevatorPhase !== 'open' || !deckIds.includes(target) || !elevatorDeck) return false;
+    if (target === elevatorDeck) return true;
+    elevatorTarget = target;
+    elevatorFromHeight = elevatorCarHeight;
+    elevatorPhase = 'closing';
+    elevatorPhaseElapsed = 0;
+    return true;
+  }
+  function advanceElevator(seconds: number) {
+    if (disposed) throw new Error('Cannot advance a disposed Weiyang ring elevator');
+    if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Elevator delta time must be finite and >= 0');
+    // Bound one host tick to 0.25 s so a long frame hitch cannot teleport a boarded player.
+    let remaining = Math.min(seconds, .25);
+    let guard = 0;
+    while (remaining > 0 && elevatorPhase !== 'open' && guard++ < 8) {
+      const duration = elevatorPhase === 'traveling' ? elevatorTravelDuration : elevatorDoorDuration;
+      const step = Math.min(remaining, duration - elevatorPhaseElapsed);
+      elevatorPhaseElapsed += step;
+      remaining -= step;
+      if (elevatorPhase === 'traveling') {
+        const t = Math.min(1, elevatorPhaseElapsed / elevatorTravelDuration);
+        elevatorCarHeight = elevatorFromHeight + (deckHeights[elevatorTarget!] - elevatorFromHeight) * t;
+      }
+      if (elevatorPhaseElapsed + 1e-9 >= duration) {
+        if (elevatorPhase === 'closing') {
+          for (const id of deckIds) landingDoorFraction.set(id, 0);
+          elevatorPhase = 'traveling';
+          elevatorPhaseElapsed = 0;
+          elevatorTravelDuration = Math.abs(deckHeights[elevatorTarget!] - elevatorFromHeight) / elevatorTravelSpeed;
+        } else if (elevatorPhase === 'traveling') {
+          elevatorCarHeight = deckHeights[elevatorTarget!];
+          elevatorDeck = elevatorTarget;
+          elevatorPhase = 'opening';
+          elevatorPhaseElapsed = 0;
+        } else {
+          elevatorPhase = 'open';
+          elevatorPhaseElapsed = 0;
+          elevatorDeck = elevatorTarget;
+          elevatorTarget = undefined;
+          for (const id of deckIds) landingDoorFraction.set(id, id === elevatorDeck ? 1 : 0);
+        }
+      }
+    }
+    if (elevatorPhase === 'closing') for (const id of deckIds) landingDoorFraction.set(id, Math.max(0, 1 - elevatorPhaseElapsed / elevatorDoorDuration));
+    else if (elevatorPhase === 'opening') {
+      for (const id of deckIds) landingDoorFraction.set(id, id === elevatorDeck ? Math.min(1, elevatorPhaseElapsed / elevatorDoorDuration) : 0);
+    }
+    syncElevatorVisuals();
+    const deltaY = passengerBoarded ? elevatorCarHeight - elevatorPreviousReportedHeight : 0;
+    elevatorPreviousReportedHeight = elevatorCarHeight;
+    return { snapshot: elevatorSnapshot(), passengerDelta: { east: 0, north: 0, height: deltaY },
+      passengerFoot: passengerBoarded ? { east: center.east + passengerOffsetEast,
+        north: center.north + passengerOffsetNorth, height: elevatorCarHeight } : undefined };
+  }
+  function exitPassenger(foot: WeiyangPassengerFoot) {
+    if (disposed || !passengerBoarded || elevatorPhase !== 'open' || !elevatorDeck ||
+        Math.abs(foot.east - center.east - passengerOffsetEast) > .08 ||
+        Math.abs(foot.north - center.north - passengerOffsetNorth) > .08 ||
+        Math.abs(foot.height - elevatorCarHeight) > .08) return false;
+    passengerBoarded = false;
+    return true;
+  }
+  function blockedAt(east: number, north: number, feet: number, radius = .28, bodyHeight = 1.8) {
+    if (disposed || ![east, north, feet, radius, bodyHeight].every(Number.isFinite) || radius < 0 || bodyHeight < 1.8) return true;
+    const local = localPoint(east, north);
+    const radial = Math.hypot(local.x, local.z);
+    const ridesCar = passengerBoarded && Math.abs(local.x - passengerOffsetEast) <= .08 &&
+      Math.abs(-local.z - passengerOffsetNorth) <= .08 && Math.abs(feet - elevatorCarHeight) < .08;
+    if (radial < elevatorHoleRadius + radius) {
+      for (const id of deckIds) {
+        const landingHeight = deckHeights[id];
+        const capsuleOverlapsLanding = feet < landingHeight + bodyHeight && feet + bodyHeight > landingHeight;
+        const carDockedOpen = elevatorPhase === 'open' && elevatorDeck === id && Math.abs(feet - landingHeight) < .08;
+        if (capsuleOverlapsLanding && !carDockedOpen && !ridesCar) return true;
+      }
+    }
+    if (Math.abs(local.z - elevatorDoorPlane) < radius + .06 && Math.abs(local.x) < 1.5) {
+      for (const id of deckIds) {
+        const landingHeight = deckHeights[id];
+        if ((landingDoorFraction.get(id) ?? 0) < .999 && feet < landingHeight + 2.7 && feet + bodyHeight > landingHeight) return true;
+      }
+    }
+    return false;
+  }
   function supportedAt(east: number, north: number, deckId: WeiyangDeckId) {
     if (![east, north].every(Number.isFinite) || !deckIds.includes(deckId)) return;
     const { x, z } = localPoint(east, north);
@@ -422,15 +566,17 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
         const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));
         return along >= 7.1 && along <= innerRadius + .05 && across <= 1.8;
       });
-    const inLobby = radius <= 7.1;
-    if (onRing || inSpoke || inLobby) return deckHeights[deckId];
+    const inLobby = radius <= 7.1 && radius >= elevatorHoleRadius;
+    const onCar = radius < elevatorPlatformHalf && elevatorPhase === 'open' && elevatorDeck === deckId;
+    if (onRing || inSpoke || inLobby || onCar) return deckHeights[deckId];
   }
   function isWalkable(east: number, north: number, deckId: WeiyangDeckId, radius = .27) {
     if (!Number.isFinite(radius) || radius < 0) return false;
     const { x, z } = localPoint(east, north);
     const radial = Math.hypot(x, z);
     if (radial >= innerRadius + radius && radial <= outerRadius - radius) return true;
-    if (radial <= 7.1 - radius) return true;
+    if (radial <= 7.1 - radius && radial >= elevatorHoleRadius + radius) return true;
+    if (radial < elevatorPlatformHalf - radius && elevatorPhase === 'open' && elevatorDeck === deckId) return true;
     return radialPassages.some(angle => {
       const along = x * Math.cos(angle) + z * Math.sin(angle);
       const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));
@@ -481,6 +627,12 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     ports,
     floorHeightAt: supportedAt,
     isWalkable,
+    elevatorSnapshot,
+    boardPassenger,
+    requestElevatorDeck,
+    advanceElevator,
+    exitPassenger,
+    blockedAt,
     mountKitAssets,
     dispose,
   };

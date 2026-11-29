@@ -25,8 +25,8 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
     assert.equal(scene.ports.length, 5);
     assert.deepEqual(scene.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
     for (const deck of ['lower', 'middle', 'upper'] as const) {
-      assert.equal(scene.ringFloorHeightAt(256, 256, deck), scene.decks[deck].height);
-      assert.equal(scene.ringIsWalkable(256, 256, deck), true);
+      assert.equal(scene.ringFloorHeightAt(259, 256, deck), scene.decks[deck].height);
+      assert.equal(scene.ringIsWalkable(259, 256, deck), true);
       assert.ok(scene.group.getObjectByName(`weiyang-${deck}-annular-walkway`));
     }
     for (const port of scene.ports) {

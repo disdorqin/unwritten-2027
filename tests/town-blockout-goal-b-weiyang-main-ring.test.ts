@@ -34,7 +34,8 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
       }
       assert.equal(hub.floorHeightAt(256, 231, deck), hub.decks[deck].height, 'north spoke has support');
       assert.ok(hub.isWalkable(256, 231, deck), 'north spoke accepts a capsule');
-      assert.equal(hub.floorHeightAt(256, 256, deck), hub.decks[deck].height, 'lift lobby landing has support');
+      assert.equal(hub.floorHeightAt(256, 256, deck), deck === 'middle' ? hub.decks[deck].height : undefined,
+        'only the currently docked car provides support across the open shaft');
       assert.equal(hub.floorHeightAt(256, 210, deck), undefined, 'space outside the ring is unsupported');
     }
 
@@ -63,6 +64,69 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
   assert.deepEqual(parent.children, []);
   assert.equal(hub.isWalkable(294, 256, 'middle'), true, 'disposing render resources does not mutate immutable support queries');
   hub.dispose();
+});
+
+test('Weiyang elevator carries a boarded passenger continuously with visible fail-safe doors', () => {
+  const hub = createGoalBWeiyangMainRing();
+  try {
+    assert.deepEqual(hub.elevatorSnapshot(), { deck: 'middle', target: undefined, phase: 'open', carHeight: 0, doorsOpen: true, passengerBoarded: false });
+    assert.equal(hub.floorHeightAt(256, 256, 'middle'), 0);
+    assert.equal(hub.floorHeightAt(256, 256, 'lower'), undefined);
+    assert.equal(hub.floorHeightAt(256, 256, 'upper'), undefined);
+    assert.equal(hub.floorHeightAt(259, 256, 'lower'), -6, 'lobby apron remains supported outside the shaft');
+    const left = hub.group.getObjectByName('weiyang-middle-elevator-door-left')!;
+    assert.ok(left.position.x < -1.7, 'docked doors render physically open');
+    const carWall = hub.group.getObjectByName('weiyang-elevator-car-back-wall')!;
+    assert.equal(new Box3().setFromObject(carWall).getSize(new Vector3()).y, 2.3, 'open car gives at least 1.8 m standing headroom');
+    assert.equal(hub.boardPassenger({ east: 256, north: 256, height: 0 }), true);
+    assert.equal(hub.requestElevatorDeck('lower'), true);
+    assert.equal(hub.exitPassenger({ east: 256, north: 256, height: 0 }), false, 'cannot exit through closing doors');
+    assert.equal(hub.blockedAt(256, 254.38, 0, .28, 1.8), true, 'closed landing plane blocks a 1.8 m capsule');
+    let total = 0;
+    let maxStep = 0;
+    for (let i = 0; i < 300; i++) {
+      const result = hub.advanceElevator(.1);
+      if (i === 0) {
+        assert.equal(result.snapshot.phase, 'closing');
+        assert.ok(left.position.x > -1.8 && left.position.x < -.6, 'door leaf animates smoothly during close');
+      }
+      const dy = result.passengerDelta.height;
+      assert.equal(result.passengerFoot?.east, 256);
+      assert.equal(result.passengerFoot?.north, 256);
+      assert.equal(result.passengerFoot?.height, result.snapshot.carHeight, 'host receives the passenger platform position each tick');
+      total += dy;
+      maxStep = Math.max(maxStep, Math.abs(dy));
+      if (result.snapshot.phase === 'open' && result.snapshot.deck === 'lower') break;
+    }
+    assert.equal(hub.elevatorSnapshot().deck, 'lower');
+    assert.ok(hub.group.getObjectByName('weiyang-lower-elevator-door-left')!.position.x < -1.7, 'destination doors open after docking');
+    assert.equal(hub.blockedAt(256, 254.38, -6, .28, 1.8), false, 'fully open docked landing admits the capsule');
+    assert.equal(total, -6);
+    assert.ok(maxStep <= .375 + 1e-9, 'host-facing delta is bounded despite a long tick');
+    assert.ok(Math.abs(left.position.x + .6) < 1e-9, 'old landing door is physically closed while elsewhere');
+    assert.equal(hub.floorHeightAt(256, 256, 'lower'), -6, 'platform docks flush at target deck');
+    assert.equal(hub.exitPassenger({ east: 256, north: 256, height: -6 }), true);
+    assert.equal(hub.boardPassenger({ east: 256, north: 256, height: -6 }), true);
+    assert.equal(hub.requestElevatorDeck('upper'), true);
+    total = 0;
+    for (let i = 0; i < 400; i++) {
+      const result = hub.advanceElevator(.1);
+      total += result.passengerDelta.height;
+      if (result.snapshot.phase === 'open' && result.snapshot.deck === 'upper') break;
+    }
+    assert.equal(total, 12, 'lower-to-upper ride follows the continuous platform path');
+    assert.equal(hub.floorHeightAt(256, 256, 'upper'), 6);
+    assert.equal(hub.blockedAt(256, 254.38, -6, .28, 1.8), true, 'closed lower landing remains blocked while car is upstairs');
+    assert.equal(hub.blockedAt(256, 256, -6, .28, 1.8), true, 'open shaft center fails closed at the unoccupied lower floor');
+    assert.equal(hub.blockedAt(256, 256, 6, .28, 1.8), false, 'boarded passenger remains carried through the shaft');
+    assert.equal(hub.blockedAt(256, 254.38, 6, .28, 1.8), false, 'open upper landing admits the capsule');
+    assert.equal(hub.exitPassenger({ east: 256, north: 256, height: 6 }), true);
+    hub.dispose();
+    assert.throws(() => hub.advanceElevator(.1), /disposed/);
+    assert.equal(hub.boardPassenger({ east: 256, north: 256, height: -6 }), false);
+  } finally {
+    hub.dispose();
+  }
 });
 
 test('Goal-B Weiyang ring validates its authored dimensions and deck ordering', () => {
