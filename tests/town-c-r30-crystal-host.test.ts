@@ -20,7 +20,8 @@ test('registered crystal spine uses existing gate authority, actual wall opening
   const getCavern=()=>ch.mounted;
   h.mounted.sync();assert.equal(getCavern(),undefined);assert.equal(h.mounted.hasCrystalMouth(),false);
   assert.equal(h.passageAt(gateFoot.east,gateFoot.north),undefined);
-  accepted=true;h.mounted.sync();const cavern=getCavern();assert.ok(cavern);assert.equal(h.mounted.hasCrystalMouth(),true);assert.ok(h.mounted.hasUpperLiftAperture());
+  accepted=true;h.mounted.sync();const cavern=getCavern();assert.ok(cavern);assert.equal(h.mounted.hasCrystalMouth(),true);
+  assert.equal(h.mounted.hasUpperLiftAperture(),false,'a lower-opening boolean without a mounted certified C2 ceiling must leave the upper floor sealed');
   assert.equal(cavern.group.visible,false);
   gate=createUndergroundMineGate({winch:c.winch,crystalSwitch:c.returnSwitch,readAcceptedFoot:()=>foot,
     passage:{mine:c.mine,crystal:c.crystal,isAtThreshold:c.isAtThreshold,supportsLanding:c.supportsLanding},
