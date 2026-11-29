@@ -70,6 +70,58 @@ test('the locked gate keeps its original dimensions and releases the pixel finis
   assert.equal(mapDisposals, 1);
 });
 
+test('GB12 dream presentation reuses the same city geometry and never changes walking or locked-gate collision', () => {
+  const city = mountSkyCity(new Group());
+  city.show('full');
+  const full = city.footModel()!;
+  const windows = full.group.getObjectByName('sky-city-dormitory-dream-windows')!;
+  const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
+  const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
+  assert.ok(windows && lanterns && petals);
+  assert.equal(windows.visible, false);
+  assert.equal(lanterns.visible, false);
+  assert.equal(petals.visible, false);
+
+  const geometrySignature = () => {
+    const result: string[] = [];
+    full.group.traverse(object => {
+      const mesh = object as Mesh;
+      if (mesh.isMesh) result.push(`${mesh.name}:${mesh.geometry.uuid}`);
+    });
+    return result.sort();
+  };
+  const collisionSignature = () => {
+    const result: Array<string | number | boolean | undefined> = [];
+    for (let x = -36; x <= 48; x += 3) for (let z = -36; z <= 48; z += 3) {
+      result.push(full.floorAt(x, z), full.obstructs(x, z, 0, .28));
+    }
+    const [gateX, gateY, gateZ] = full.gate;
+    result.push(full.obstructs(gateX, gateZ, gateY, .28));
+    return result;
+  };
+  const geometryBefore = geometrySignature();
+  const collisionBefore = collisionSignature();
+  try {
+    for (let cycle = 0; cycle < 4; cycle++) {
+      full.dreamPresentation(true);
+      full.update(2.5 + cycle);
+      assert.equal(windows.visible, true);
+      assert.equal(lanterns.visible, true);
+      assert.equal(petals.visible, true);
+      assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
+      assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
+      full.dreamPresentation(false);
+      assert.equal(windows.visible, false);
+      assert.equal(lanterns.visible, false);
+      assert.equal(petals.visible, false);
+      assert.deepEqual(geometrySignature(), geometryBefore);
+      assert.deepEqual(collisionSignature(), collisionBefore);
+    }
+  } finally {
+    city.dispose();
+  }
+});
+
 test('the distant profile and full observatory share an identifiable roof signal dish', () => {
   const layer = new Group();
   const city = mountSkyCity(layer);
