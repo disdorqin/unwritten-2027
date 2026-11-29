@@ -283,10 +283,10 @@ __ep.compileWorld = (options = {}) => {
   });
   const compileMs = performance.now() - startedAt;
   const memoryCompiled = memoryOf();
-  const exemptionCounts = {};
-  for (const entry of compile.exemptions) {
-    exemptionCounts[entry.reason] = (exemptionCounts[entry.reason] ?? 0) + 1;
-  }
+  // report.exempt is the full ledger (planner single-member/over-budget plus
+  // mesh-level transparent/custom/zero-instance); compile.exemptions only
+  // carries the mesh-level entries, so it must not be used for totals.
+  const exemptionCounts = {...compile.report.exempt};
   const chunks = compile.chunks.map((chunk) => ({
     chunkId: chunk.chunkId,
     members: chunk.members,
@@ -738,6 +738,10 @@ async function runCompile(browser, options) {
   const startedAt = Date.now();
   await waitReady(page, options, url);
   const keys = options.sites ?? SITES.map((site) => site.key);
+  const destinations = await page.evaluate(() => [...document.querySelectorAll('select')].map((select) => ({
+    id: select.id || null,
+    options: [...select.options].map((option) => ({ value: option.value, label: option.textContent.trim() })),
+  })));
   const sites = [];
   for (const key of keys) {
     const site = SITES.find((candidate) => candidate.key === key);
@@ -758,10 +762,10 @@ async function runCompile(browser, options) {
       render: sample.render,
       compile: compiled,
     });
-    console.log(`[compile] ${site.key}: meshes ${report.candidates} chunks ${compiled.chunks.length} draws ${report.sourceDraws}->${report.drawsAfter} tris ${report.triangles} merge ${report.mergeBatches} inst ${report.instanceBatches} exempt ${report.exempt} ms ${Math.round(compiled.ms)} geometries ${compiled.memoryBefore.geometries}->${compiled.memoryCompiled.geometries}->${compiled.memoryAfterDispose.geometries}`);
+    console.log(`[compile] ${site.key}: meshes ${report.candidates} chunks ${compiled.chunks.length} draws ${report.sourceDraws}->${report.drawsAfter} saved ${report.savedDraws} tris ${report.triangles} merge ${report.mergeBatches} inst ${report.instanceBatches} exempt ${Object.values(report.exempt).reduce((sum, count) => sum + count, 0)} ms ${Math.round(compiled.ms)} geometries ${compiled.memoryBefore.geometries}->${compiled.memoryCompiled.geometries}->${compiled.memoryAfterDispose.geometries}`);
   }
   await context.close();
-  return { sites, injected: injected(), elapsedMs: Date.now() - startedAt, url };
+  return { sites, destinations, injected: injected(), elapsedMs: Date.now() - startedAt, url };
 }
 
 async function main() {

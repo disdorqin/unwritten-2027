@@ -1,6 +1,6 @@
 {
   "schema": "town-engine-perf/region-compile@1",
-  "generatedAt": "2026-11-29T13:23:16.269Z",
+  "generatedAt": "2026-11-29T13:29:46.239Z",
   "browser": "chromium 158.0.8127.37",
   "options": {
     "sites": [
@@ -35,17 +35,17 @@
         "jumpOk": true,
         "driftFromCurated": null
       },
-      "frame": 85,
+      "frame": 84,
       "render": {
         "geometries": 670,
         "textures": 229,
-        "programs": 42,
+        "programs": 54,
         "calls": 549,
         "triangles": 1298592,
         "points": 976
       },
       "compile": {
-        "ms": 356.59999999403954,
+        "ms": 422.29999999701977,
         "sceneBefore": {
           "objects": 5035,
           "meshes": 4417
@@ -57,34 +57,34 @@
         "memoryBefore": {
           "geometries": 670,
           "textures": 229,
-          "programs": 42
+          "programs": 54
         },
         "memoryCompiled": {
           "geometries": 670,
           "textures": 229,
-          "programs": 42
+          "programs": 54
         },
         "memoryAfterDispose": {
           "geometries": 670,
           "textures": 229,
-          "programs": 42
+          "programs": 54
         },
         "report": {
-          "candidates": 2022,
-          "sourceDraws": 2125,
-          "drawsAfter": 1045,
+          "candidates": 2023,
+          "sourceDraws": 2128,
+          "drawsAfter": 1048,
           "savedDraws": 1080,
-          "triangles": 1785268,
-          "bytes": 42546024,
+          "triangles": 1785700,
+          "bytes": 42549240,
           "mergeBatches": 38,
-          "instanceBatches": 358,
+          "instanceBatches": 359,
           "mergedMembers": 94,
-          "instancedPlacements": 114189,
-          "hiddenMembers": 1794,
+          "instancedPlacements": 114225,
+          "hiddenMembers": 1795,
           "untouchedObjects": 617,
           "exempt": {
             "single-member": 545,
-            "transparent": 24,
+            "transparent": 26,
             "custom-shader": 78,
             "negative-determinant": 1,
             "zero-instances": 1
@@ -207,10 +207,10 @@
           },
           {
             "chunkId": "town/surface/surface/0/0",
-            "members": 315,
-            "draws": 98,
-            "triangles": 633852,
-            "bytes": 6454440
+            "members": 316,
+            "draws": 99,
+            "triangles": 634284,
+            "bytes": 6457656
           },
           {
             "chunkId": "town/surface/surface/1/-2",
@@ -445,210 +445,211 @@
           }
         ],
         "exemptionCounts": {
-          "transparent": 24,
+          "single-member": 545,
+          "transparent": 26,
           "custom-shader": 78,
           "negative-determinant": 1,
           "zero-instances": 1
         },
         "exemptionSamples": [
           {
-            "id": "852741c6-bf03-4b37-9905-a62e7df07f96",
+            "id": "d5d092ab-3d0d-4414-a303-29c78a285b11",
             "name": "town-sky-drift-clouds",
             "reason": "transparent"
           },
           {
-            "id": "b1b961cf-a6e5-413f-9a0e-ce940d45465a",
+            "id": "9445577d-94e1-42fd-8857-97a892eaf275",
             "name": "town-crater-smoke-clouds",
             "reason": "transparent"
           },
           {
-            "id": "12be6ea1-5ad6-400d-acc5-355edcedd362",
+            "id": "7ba4bd7f-7640-43de-ac8d-0025b5885782",
             "name": "cloud-band-core-puffs",
             "reason": "transparent"
           },
           {
-            "id": "9245365e-adcf-4c2f-99d1-3f869a6cdb2d",
+            "id": "da612c9e-8900-4fea-a461-731d454611f6",
             "name": "cloud-band-skirt-puffs",
             "reason": "transparent"
           },
           {
-            "id": "4a46cccb-34a4-4cce-bec8-f3681e3d99bd",
+            "id": "4b38c76e-617b-4dfd-b0ab-de33756e1de5",
             "name": "mountain-high-cloud-clusters",
             "reason": "transparent"
           },
           {
-            "id": "e98b751b-21bf-4b6c-98bc-42219e555327",
+            "id": "d8c25fd8-2e16-4cbe-945e-6ffba164c125",
+            "name": "cloud-band-glow-surface",
+            "reason": "transparent"
+          },
+          {
+            "id": "cf6e1b94-7e54-4ded-ad07-33b3cf997504",
             "name": "meteor-crater-walk-mesh",
             "reason": "custom-shader"
           },
           {
-            "id": "f1c6d5eb-5cf8-4f5c-8e2a-15ee8ba823bf",
+            "id": "0df8fa79-1fe8-46d0-abc8-0b4f0df1e50e",
             "name": "Mesh",
             "reason": "transparent"
           },
           {
-            "id": "b651d75c-b918-48b3-a37a-b5237cf62d9b",
+            "id": "74265f46-5fe9-4f0c-836a-28f143c85b14",
             "name": "Mesh",
             "reason": "transparent"
           },
           {
-            "id": "b65c98fd-f12d-4473-a8f6-0e528f426895",
-            "name": "crater-mouth-ab299c-all",
+            "id": "d0046ae7-2774-48a6-8b8a-dd18cd20ea6d",
+            "name": "crater-mouth-922576-all",
             "reason": "transparent"
           },
           {
-            "id": "0d626c65-1adb-462b-a121-b4cf0bcfbe35",
-            "name": "crater-mouth-699f70-all",
+            "id": "a50a4f2c-b070-4c58-8219-86fa2d5b1d4a",
+            "name": "crater-mouth-543629-all",
             "reason": "transparent"
           },
           {
-            "id": "9cdd0421-6ab6-47c0-bb22-e94fc828f7b9",
+            "id": "b5041a92-7e27-4aae-ab7a-62bd86cf67ce",
             "name": "cloud-stone-ring-runes",
             "reason": "transparent"
           },
           {
-            "id": "9c33ed3a-2b1a-4edd-b637-fdd050f34189",
+            "id": "1ea904cc-1cb4-4321-9cba-74c5375fa292",
             "name": "Resident terrain 448,0",
             "reason": "custom-shader"
           },
           {
-            "id": "f8b73d9f-bef9-4d97-95cb-b5fd703c65c6",
+            "id": "94fd73dd-c5d6-4294-b2de-eef4600b7545",
             "name": "Resident terrain 512,0",
             "reason": "custom-shader"
           },
           {
-            "id": "4a2fb88c-bfd8-491c-a06e-89666f5edaa9",
+            "id": "bdf3bacc-ff20-4b85-b0b4-21164a943210",
             "name": "Resident terrain 576,0",
             "reason": "custom-shader"
           },
           {
-            "id": "25f824c9-1ea2-4c23-837b-fc8cf1596f5a",
+            "id": "845d39e8-e99b-40de-a767-0236676c1bf2",
             "name": "Resident terrain 448,64",
             "reason": "custom-shader"
           },
           {
-            "id": "9504fd97-6caa-4d37-89e9-f4648171a67a",
+            "id": "796a7e22-8be5-4de9-bc50-880b2389476d",
             "name": "Resident terrain 512,64",
             "reason": "custom-shader"
           },
           {
-            "id": "e7548c78-650b-4f03-aae9-ca1e4b91e366",
+            "id": "1f8d7bad-4955-437b-8158-925eeac5828a",
             "name": "Resident terrain 576,64",
             "reason": "custom-shader"
           },
           {
-            "id": "9aa312cf-adb5-43cc-bcb7-5bd4892978d8",
+            "id": "055f5c04-6f83-4da1-a22d-50164b6040ac",
             "name": "Resident terrain 448,128",
             "reason": "custom-shader"
           },
           {
-            "id": "c962c107-bf30-4b39-813c-a95aada10a01",
+            "id": "8827a109-f4c8-4959-84a3-bf971cf411c4",
             "name": "Resident terrain 512,128",
             "reason": "custom-shader"
           },
           {
-            "id": "eb5a2db6-2753-41d5-b632-ff540ec9f013",
+            "id": "74d404d3-d337-444f-8dbd-10235511227c",
             "name": "Resident terrain 576,128",
             "reason": "custom-shader"
           },
           {
-            "id": "51add71c-32d8-477b-a721-1baef3ae6b4d",
+            "id": "6716256b-1da9-49bf-a3b3-13a028abef51",
             "name": "Resident terrain 448,192",
             "reason": "custom-shader"
           },
           {
-            "id": "4ea58e64-8241-49fa-b636-aeeecd7baa2d",
+            "id": "eb6e47fd-560b-425d-9622-abaa83799130",
             "name": "Resident terrain 512,192",
             "reason": "custom-shader"
           },
           {
-            "id": "4415dfc2-ab1a-4294-bf6d-fe6ecdabed85",
+            "id": "92102edd-c20b-401a-bf1e-5eb352dcae76",
             "name": "Resident terrain 576,192",
             "reason": "custom-shader"
           },
           {
-            "id": "340f6595-9f0c-4465-bb46-5b7e2093c4e8",
+            "id": "caedcbdb-be2c-4729-a75d-d983af063efb",
             "name": "Resident terrain 448,256",
             "reason": "custom-shader"
           },
           {
-            "id": "3bfb87fd-c970-49a9-8d1b-5c4be89c1a1b",
+            "id": "6b8c6108-8ed4-4cef-822d-2991a4fc8e59",
             "name": "Resident terrain 512,256",
             "reason": "custom-shader"
           },
           {
-            "id": "7db6a73d-a3e0-4f06-a57b-6c887324ee4e",
+            "id": "a51a825e-b26e-42b6-b846-84a492191f64",
             "name": "Resident terrain 576,256",
             "reason": "custom-shader"
           },
           {
-            "id": "5c38ee0e-8eaf-49fd-90b9-dcc4a1f9da6d",
+            "id": "a81e9ca6-e970-4363-b52d-21202ace8647",
             "name": "Resident terrain 448,320",
             "reason": "custom-shader"
           },
           {
-            "id": "3ad84bca-e17f-4084-9003-0995440f1b01",
+            "id": "5f3aaa2b-60d7-4d88-a1f2-de2d65e8a958",
             "name": "Resident terrain 512,320",
             "reason": "custom-shader"
           },
           {
-            "id": "d842f080-2143-4bf5-b4e1-2022d07e319c",
+            "id": "55bda173-2643-4571-82c4-2731a592328c",
             "name": "Resident terrain 576,320",
             "reason": "custom-shader"
           },
           {
-            "id": "19e2f07a-52da-4d0c-9fab-889cf616d2a7",
+            "id": "12427269-db66-4358-b079-53f5747efc86",
             "name": "Resident terrain 0,384",
             "reason": "custom-shader"
           },
           {
-            "id": "8c9cb935-d286-4c33-91f4-cc578d4c1c4b",
+            "id": "fbd93150-5c0a-43c2-bf57-f26f94bf599f",
             "name": "Resident terrain 64,384",
             "reason": "custom-shader"
           },
           {
-            "id": "7d6d5c88-29ea-4039-9437-8d7360e5c606",
+            "id": "b7f79d97-f089-497e-b051-17c3c181624c",
             "name": "Resident terrain 128,384",
             "reason": "custom-shader"
           },
           {
-            "id": "b7d686e9-6914-4f05-b0c9-2780ecd27947",
+            "id": "a76f6cad-48d3-45b2-ba65-8e89e8406a7d",
             "name": "Resident terrain 192,384",
             "reason": "custom-shader"
           },
           {
-            "id": "6d907fdc-980e-4521-bd87-d5f9382fb583",
+            "id": "681cd399-ad9e-4ba0-813b-92115a4ef2b8",
             "name": "Resident terrain 256,384",
             "reason": "custom-shader"
           },
           {
-            "id": "b2edef7d-7502-4f92-9d21-e65d9bb178d4",
+            "id": "30a0d4b6-434f-45b0-8609-95036801b2ac",
             "name": "Resident terrain 320,384",
             "reason": "custom-shader"
           },
           {
-            "id": "d9397779-44f6-4886-b0b0-bf1e333cb1b2",
+            "id": "4f060abf-857b-4137-b5c8-32507333b955",
             "name": "Resident terrain 384,384",
             "reason": "custom-shader"
           },
           {
-            "id": "33410c1a-6e8f-4f39-86f7-e3f4a790b3f6",
+            "id": "e34ec20c-ce90-4dc2-a426-af4be6e6c5b1",
             "name": "Resident terrain 448,384",
             "reason": "custom-shader"
           },
           {
-            "id": "2dab1f55-e1e2-49a1-a700-5cf76e2924c7",
+            "id": "ec69f84f-f6ef-427d-809e-ee3bd19669ba",
             "name": "Resident terrain 512,384",
             "reason": "custom-shader"
           },
           {
-            "id": "3832b2ed-b026-45d1-92de-2a0047951bd6",
+            "id": "344f3f28-3dc8-4647-baba-4195e3123f2d",
             "name": "Resident terrain 576,384",
-            "reason": "custom-shader"
-          },
-          {
-            "id": "c3181c44-79b8-4a52-9bd3-e988d7cfebfa",
-            "name": "Resident terrain 128,448",
             "reason": "custom-shader"
           }
         ]
@@ -670,56 +671,56 @@
         "jumpOk": true,
         "driftFromCurated": 0
       },
-      "frame": 131,
+      "frame": 130,
       "render": {
-        "geometries": 800,
-        "textures": 247,
-        "programs": 83,
-        "calls": 88,
-        "triangles": 331840,
+        "geometries": 803,
+        "textures": 248,
+        "programs": 98,
+        "calls": 90,
+        "triangles": 332140,
         "points": 799
       },
       "compile": {
-        "ms": 297.59999999403954,
+        "ms": 302.80000000447035,
         "sceneBefore": {
-          "objects": 5080,
-          "meshes": 4460
+          "objects": 5068,
+          "meshes": 4448
         },
         "sceneAfter": {
-          "objects": 5080,
-          "meshes": 4460
+          "objects": 5068,
+          "meshes": 4448
         },
         "memoryBefore": {
-          "geometries": 800,
-          "textures": 247,
-          "programs": 83
+          "geometries": 803,
+          "textures": 248,
+          "programs": 98
         },
         "memoryCompiled": {
-          "geometries": 800,
-          "textures": 247,
-          "programs": 83
+          "geometries": 803,
+          "textures": 248,
+          "programs": 98
         },
         "memoryAfterDispose": {
-          "geometries": 800,
-          "textures": 247,
-          "programs": 83
+          "geometries": 803,
+          "textures": 248,
+          "programs": 98
         },
         "report": {
-          "candidates": 2024,
-          "sourceDraws": 2114,
-          "drawsAfter": 1047,
+          "candidates": 2025,
+          "sourceDraws": 2117,
+          "drawsAfter": 1050,
           "savedDraws": 1067,
-          "triangles": 1697988,
-          "bytes": 43478576,
+          "triangles": 1698420,
+          "bytes": 43222080,
           "mergeBatches": 40,
-          "instanceBatches": 363,
+          "instanceBatches": 364,
           "mergedMembers": 99,
-          "instancedPlacements": 106410,
-          "hiddenMembers": 1817,
+          "instancedPlacements": 106446,
+          "hiddenMembers": 1818,
           "untouchedObjects": 619,
           "exempt": {
             "single-member": 553,
-            "transparent": 24,
+            "transparent": 26,
             "custom-shader": 65,
             "negative-determinant": 1,
             "zero-instances": 1
@@ -849,10 +850,10 @@
           },
           {
             "chunkId": "town/surface/surface/0/0",
-            "members": 320,
-            "draws": 103,
-            "triangles": 644772,
-            "bytes": 6497048
+            "members": 321,
+            "draws": 104,
+            "triangles": 645204,
+            "bytes": 6500264
           },
           {
             "chunkId": "town/surface/surface/1/-2",
@@ -873,7 +874,7 @@
             "members": 4,
             "draws": 4,
             "triangles": 3912,
-            "bytes": 45568
+            "bytes": 24512
           },
           {
             "chunkId": "town/surface/surface/2/-2",
@@ -985,7 +986,7 @@
             "members": 10,
             "draws": 7,
             "triangles": 369810,
-            "bytes": 30563128
+            "bytes": 30324472
           },
           {
             "chunkId": "town/surface/surface/5/-7",
@@ -1087,217 +1088,399 @@
           }
         ],
         "exemptionCounts": {
-          "transparent": 24,
+          "single-member": 553,
+          "transparent": 26,
           "custom-shader": 65,
           "negative-determinant": 1,
           "zero-instances": 1
         },
         "exemptionSamples": [
           {
-            "id": "852741c6-bf03-4b37-9905-a62e7df07f96",
+            "id": "d5d092ab-3d0d-4414-a303-29c78a285b11",
             "name": "town-sky-drift-clouds",
             "reason": "transparent"
           },
           {
-            "id": "b1b961cf-a6e5-413f-9a0e-ce940d45465a",
+            "id": "9445577d-94e1-42fd-8857-97a892eaf275",
             "name": "town-crater-smoke-clouds",
             "reason": "transparent"
           },
           {
-            "id": "12be6ea1-5ad6-400d-acc5-355edcedd362",
+            "id": "7ba4bd7f-7640-43de-ac8d-0025b5885782",
             "name": "cloud-band-core-puffs",
             "reason": "transparent"
           },
           {
-            "id": "9245365e-adcf-4c2f-99d1-3f869a6cdb2d",
+            "id": "da612c9e-8900-4fea-a461-731d454611f6",
             "name": "cloud-band-skirt-puffs",
             "reason": "transparent"
           },
           {
-            "id": "4a46cccb-34a4-4cce-bec8-f3681e3d99bd",
+            "id": "4b38c76e-617b-4dfd-b0ab-de33756e1de5",
             "name": "mountain-high-cloud-clusters",
             "reason": "transparent"
           },
           {
-            "id": "e98b751b-21bf-4b6c-98bc-42219e555327",
+            "id": "d8c25fd8-2e16-4cbe-945e-6ffba164c125",
+            "name": "cloud-band-glow-surface",
+            "reason": "transparent"
+          },
+          {
+            "id": "cf6e1b94-7e54-4ded-ad07-33b3cf997504",
             "name": "meteor-crater-walk-mesh",
             "reason": "custom-shader"
           },
           {
-            "id": "f1c6d5eb-5cf8-4f5c-8e2a-15ee8ba823bf",
+            "id": "0df8fa79-1fe8-46d0-abc8-0b4f0df1e50e",
             "name": "Mesh",
             "reason": "transparent"
           },
           {
-            "id": "b651d75c-b918-48b3-a37a-b5237cf62d9b",
+            "id": "74265f46-5fe9-4f0c-836a-28f143c85b14",
             "name": "Mesh",
             "reason": "transparent"
           },
           {
-            "id": "b65c98fd-f12d-4473-a8f6-0e528f426895",
-            "name": "crater-mouth-ab299c-all",
+            "id": "d0046ae7-2774-48a6-8b8a-dd18cd20ea6d",
+            "name": "crater-mouth-922576-all",
             "reason": "transparent"
           },
           {
-            "id": "0d626c65-1adb-462b-a121-b4cf0bcfbe35",
-            "name": "crater-mouth-699f70-all",
+            "id": "a50a4f2c-b070-4c58-8219-86fa2d5b1d4a",
+            "name": "crater-mouth-543629-all",
             "reason": "transparent"
           },
           {
-            "id": "9cdd0421-6ab6-47c0-bb22-e94fc828f7b9",
+            "id": "b5041a92-7e27-4aae-ab7a-62bd86cf67ce",
             "name": "cloud-stone-ring-runes",
             "reason": "transparent"
           },
           {
-            "id": "9c33ed3a-2b1a-4edd-b637-fdd050f34189",
+            "id": "1ea904cc-1cb4-4321-9cba-74c5375fa292",
             "name": "Resident terrain 448,0",
             "reason": "custom-shader"
           },
           {
-            "id": "f8b73d9f-bef9-4d97-95cb-b5fd703c65c6",
+            "id": "94fd73dd-c5d6-4294-b2de-eef4600b7545",
             "name": "Resident terrain 512,0",
             "reason": "custom-shader"
           },
           {
-            "id": "4a2fb88c-bfd8-491c-a06e-89666f5edaa9",
+            "id": "bdf3bacc-ff20-4b85-b0b4-21164a943210",
             "name": "Resident terrain 576,0",
             "reason": "custom-shader"
           },
           {
-            "id": "25f824c9-1ea2-4c23-837b-fc8cf1596f5a",
+            "id": "845d39e8-e99b-40de-a767-0236676c1bf2",
             "name": "Resident terrain 448,64",
             "reason": "custom-shader"
           },
           {
-            "id": "9504fd97-6caa-4d37-89e9-f4648171a67a",
+            "id": "796a7e22-8be5-4de9-bc50-880b2389476d",
             "name": "Resident terrain 512,64",
             "reason": "custom-shader"
           },
           {
-            "id": "e7548c78-650b-4f03-aae9-ca1e4b91e366",
+            "id": "1f8d7bad-4955-437b-8158-925eeac5828a",
             "name": "Resident terrain 576,64",
             "reason": "custom-shader"
           },
           {
-            "id": "9aa312cf-adb5-43cc-bcb7-5bd4892978d8",
+            "id": "055f5c04-6f83-4da1-a22d-50164b6040ac",
             "name": "Resident terrain 448,128",
             "reason": "custom-shader"
           },
           {
-            "id": "c962c107-bf30-4b39-813c-a95aada10a01",
+            "id": "8827a109-f4c8-4959-84a3-bf971cf411c4",
             "name": "Resident terrain 512,128",
             "reason": "custom-shader"
           },
           {
-            "id": "eb5a2db6-2753-41d5-b632-ff540ec9f013",
+            "id": "74d404d3-d337-444f-8dbd-10235511227c",
             "name": "Resident terrain 576,128",
             "reason": "custom-shader"
           },
           {
-            "id": "51add71c-32d8-477b-a721-1baef3ae6b4d",
+            "id": "6716256b-1da9-49bf-a3b3-13a028abef51",
             "name": "Resident terrain 448,192",
             "reason": "custom-shader"
           },
           {
-            "id": "4ea58e64-8241-49fa-b636-aeeecd7baa2d",
+            "id": "eb6e47fd-560b-425d-9622-abaa83799130",
             "name": "Resident terrain 512,192",
             "reason": "custom-shader"
           },
           {
-            "id": "4415dfc2-ab1a-4294-bf6d-fe6ecdabed85",
+            "id": "92102edd-c20b-401a-bf1e-5eb352dcae76",
             "name": "Resident terrain 576,192",
             "reason": "custom-shader"
           },
           {
-            "id": "340f6595-9f0c-4465-bb46-5b7e2093c4e8",
+            "id": "caedcbdb-be2c-4729-a75d-d983af063efb",
             "name": "Resident terrain 448,256",
             "reason": "custom-shader"
           },
           {
-            "id": "3bfb87fd-c970-49a9-8d1b-5c4be89c1a1b",
+            "id": "6b8c6108-8ed4-4cef-822d-2991a4fc8e59",
             "name": "Resident terrain 512,256",
             "reason": "custom-shader"
           },
           {
-            "id": "7db6a73d-a3e0-4f06-a57b-6c887324ee4e",
+            "id": "a51a825e-b26e-42b6-b846-84a492191f64",
             "name": "Resident terrain 576,256",
             "reason": "custom-shader"
           },
           {
-            "id": "5c38ee0e-8eaf-49fd-90b9-dcc4a1f9da6d",
+            "id": "a81e9ca6-e970-4363-b52d-21202ace8647",
             "name": "Resident terrain 448,320",
             "reason": "custom-shader"
           },
           {
-            "id": "3ad84bca-e17f-4084-9003-0995440f1b01",
+            "id": "5f3aaa2b-60d7-4d88-a1f2-de2d65e8a958",
             "name": "Resident terrain 512,320",
             "reason": "custom-shader"
           },
           {
-            "id": "d842f080-2143-4bf5-b4e1-2022d07e319c",
+            "id": "55bda173-2643-4571-82c4-2731a592328c",
             "name": "Resident terrain 576,320",
             "reason": "custom-shader"
           },
           {
-            "id": "19e2f07a-52da-4d0c-9fab-889cf616d2a7",
+            "id": "12427269-db66-4358-b079-53f5747efc86",
             "name": "Resident terrain 0,384",
             "reason": "custom-shader"
           },
           {
-            "id": "8c9cb935-d286-4c33-91f4-cc578d4c1c4b",
+            "id": "fbd93150-5c0a-43c2-bf57-f26f94bf599f",
             "name": "Resident terrain 64,384",
             "reason": "custom-shader"
           },
           {
-            "id": "7d6d5c88-29ea-4039-9437-8d7360e5c606",
+            "id": "b7f79d97-f089-497e-b051-17c3c181624c",
             "name": "Resident terrain 128,384",
             "reason": "custom-shader"
           },
           {
-            "id": "b7d686e9-6914-4f05-b0c9-2780ecd27947",
+            "id": "a76f6cad-48d3-45b2-ba65-8e89e8406a7d",
             "name": "Resident terrain 192,384",
             "reason": "custom-shader"
           },
           {
-            "id": "6d907fdc-980e-4521-bd87-d5f9382fb583",
+            "id": "681cd399-ad9e-4ba0-813b-92115a4ef2b8",
             "name": "Resident terrain 256,384",
             "reason": "custom-shader"
           },
           {
-            "id": "b2edef7d-7502-4f92-9d21-e65d9bb178d4",
+            "id": "30a0d4b6-434f-45b0-8609-95036801b2ac",
             "name": "Resident terrain 320,384",
             "reason": "custom-shader"
           },
           {
-            "id": "d9397779-44f6-4886-b0b0-bf1e333cb1b2",
+            "id": "4f060abf-857b-4137-b5c8-32507333b955",
             "name": "Resident terrain 384,384",
             "reason": "custom-shader"
           },
           {
-            "id": "33410c1a-6e8f-4f39-86f7-e3f4a790b3f6",
+            "id": "e34ec20c-ce90-4dc2-a426-af4be6e6c5b1",
             "name": "Resident terrain 448,384",
             "reason": "custom-shader"
           },
           {
-            "id": "2dab1f55-e1e2-49a1-a700-5cf76e2924c7",
+            "id": "ec69f84f-f6ef-427d-809e-ee3bd19669ba",
             "name": "Resident terrain 512,384",
             "reason": "custom-shader"
           },
           {
-            "id": "3832b2ed-b026-45d1-92de-2a0047951bd6",
+            "id": "344f3f28-3dc8-4647-baba-4195e3123f2d",
             "name": "Resident terrain 576,384",
-            "reason": "custom-shader"
-          },
-          {
-            "id": "c3181c44-79b8-4a52-9bd3-e988d7cfebfa",
-            "name": "Resident terrain 128,448",
             "reason": "custom-shader"
           }
         ]
       }
     }
   ],
+  "destinations": [
+    {
+      "id": "jump",
+      "options": [
+        {
+          "value": "广场南侧",
+          "label": "广场南侧"
+        },
+        {
+          "value": "西北木屋",
+          "label": "西北木屋"
+        },
+        {
+          "value": "东北纪念馆",
+          "label": "东北纪念馆"
+        },
+        {
+          "value": "西南年集",
+          "label": "西南年集"
+        },
+        {
+          "value": "东南游乐区",
+          "label": "东南游乐区"
+        },
+        {
+          "value": "西南河畔街巷",
+          "label": "西南河畔街巷"
+        },
+        {
+          "value": "东北坡地街巷",
+          "label": "东北坡地街巷"
+        },
+        {
+          "value": "冰湖雪球场",
+          "label": "冰湖雪球场"
+        },
+        {
+          "value": "冰湖滑冰",
+          "label": "冰湖滑冰"
+        },
+        {
+          "value": "冰湖冰钓",
+          "label": "冰湖冰钓"
+        },
+        {
+          "value": "爆竹摊",
+          "label": "爆竹摊"
+        },
+        {
+          "value": "东侧扩建步道",
+          "label": "东侧扩建步道"
+        },
+        {
+          "value": "北侧森林街区",
+          "label": "北侧森林街区"
+        },
+        {
+          "value": "火车站",
+          "label": "火车站"
+        },
+        {
+          "value": "环镇列车站",
+          "label": "环镇列车站"
+        },
+        {
+          "value": "温泉浴场",
+          "label": "温泉浴场"
+        },
+        {
+          "value": "冰雪城堡",
+          "label": "冰雪城堡"
+        },
+        {
+          "value": "雪团练习场",
+          "label": "雪团练习场"
+        },
+        {
+          "value": "南河岸",
+          "label": "南河岸"
+        },
+        {
+          "value": "北河岸",
+          "label": "北河岸"
+        },
+        {
+          "value": "羊圈",
+          "label": "羊圈"
+        },
+        {
+          "value": "陨石坑口",
+          "label": "陨石坑口"
+        },
+        {
+          "value": "山口",
+          "label": "山口"
+        },
+        {
+          "value": "山口站",
+          "label": "山口站"
+        },
+        {
+          "value": "钟楼",
+          "label": "钟楼"
+        },
+        {
+          "value": "酒馆",
+          "label": "酒馆"
+        },
+        {
+          "value": "邮局",
+          "label": "邮局"
+        },
+        {
+          "value": "纪念馆入口",
+          "label": "纪念馆入口"
+        },
+        {
+          "value": "长殿",
+          "label": "长殿"
+        },
+        {
+          "value": "木屋入口",
+          "label": "木屋入口"
+        },
+        {
+          "value": "灯坊",
+          "label": "灯坊"
+        },
+        {
+          "value": "集市摊位",
+          "label": "集市摊位"
+        },
+        {
+          "value": "暖房",
+          "label": "暖房"
+        },
+        {
+          "value": "灯塔",
+          "label": "灯塔"
+        },
+        {
+          "value": "舞台",
+          "label": "舞台"
+        },
+        {
+          "value": "镇公所",
+          "label": "镇公所"
+        }
+      ]
+    },
+    {
+      "id": "quality-tier",
+      "options": [
+        {
+          "value": "smooth",
+          "label": "流畅"
+        },
+        {
+          "value": "balanced",
+          "label": "均衡"
+        },
+        {
+          "value": "fine",
+          "label": "精美"
+        }
+      ]
+    },
+    {
+      "id": null,
+      "options": [
+        {
+          "value": "stage",
+          "label": "戏台景"
+        },
+        {
+          "value": "clocktower",
+          "label": "钟楼景"
+        }
+      ]
+    }
+  ],
   "injected": 1,
-  "elapsedMs": 25082,
+  "elapsedMs": 28818,
   "url": "http://127.0.0.1:5200/town-blockout.html?profile"
 }
