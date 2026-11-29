@@ -284,3 +284,9 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - c4ed03976123829427886be651cae7d90168652b：GA12实际地下host增加可选pumpHouseBridge，复用C2既有773件泵房与502碰撞，世界坐标/原层认证/真实脚点/原U17 revision一体接线。真实host fixture七个角色站位均有地面支撑；日志和手摇泵用原createUndergroundPumpHouse，断水/跨层/撤销认证立即拒绝，4/4 host回归和TS检查通过。仅在上游明确认证时挂载泵房，未改变现役公共viewer/Presence。未实测完整泵房室内连续路径、维修链及生产玩家渡河。GA12仍有联合验证欠账。
 - 下一件：优先GA07/09矿道及门禁真实输入欠账、GA13–20勇士城/酒馆/地宫、CA02–03；GA25/26四落区最终真实长路径和CA04仍未闭环。保持GA21共享接口待总控接纳、井口真实开孔与旧站退休待批准。无Codex、无新工作树、无独立子智能体，继续本人直接施工。
 
+
+## 2026-11-29 AX07 静默星中继频段校准候选
+- 在现有 `alien-signal-relay` 校准控制台上加了三枚实体旋钮、独立状态灯和状态条；复用原控制台尺寸/阻挡包络，无新增地形碰撞、实体门权威或持久化。静态护圈、离散旋钮/灯分别带 Goal-A 稳定资产ID、prototype、state、owner、domain/space及resourceOwner，仍由既有中继站asset.dispose释放。
+- 新增 `geometry/relay-calibration.ts` 本地三频段活动状态机：idle→active→success，可A/D选段、E锁定、错误序列清空重试、R复位、Esc取消；sequence为高/低/中。预览层在真实聚焦中继操作点时接键盘与HUD按钮，灯色/旋钮姿态实际随选择、锁定反馈。仅是无奖励、无背包、无协议/正式剧情/多人状态的探索候选，不替换原四域正式互动接口。
+- 验证：`tests/town-alien-relay-calibration.test.ts`覆盖错序重试、完整三频成功、不可变/复位/取消、真实站点装配和复用原碰撞包络；与`town-alien-field-interactions`合计6/6；`node tools/run.mjs check`、`git diff --check`通过。补充到四域真实键鼠browser spec的AX07脚本已开跑，但在等待/行走阶段长时间无输出，手动停止以免长测占住桌面；因此未记录为浏览器实玩通过，需后续分离成只走中继短路线的专用playwright验收。
+- 未触碰GA21共享核心、C2泵房/暗河/地宫权威、正式viewer或联机协议。当前依然有GA07/09及GA13–20未结、AX01–06/08未结、CA批次及R7收工门；本包不构成落区/Goal-A收工。

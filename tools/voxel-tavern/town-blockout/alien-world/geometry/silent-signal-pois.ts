@@ -227,6 +227,32 @@ export function createSilentRelayStation(): SilentPoiAsset {
   // Calibration console / tactile service box and illuminated status bar.
   box(group, MAT.basalt, [4.9, 0.85, -2.2], [2.4, 1.5, 1.4], -0.2);
   box(group, MAT.cold, [4.9, 1.22, -2.94], [1.2, 0.24, 0.06], -0.2);
+  // AX07 tactile frequency controls: three guarded rotary knobs and independently
+  // addressable lamps. They are visual-only parts of the existing console envelope.
+  const tuneGroup = new Group();
+  tuneGroup.name = 'goal-a:silent-signal:relay-calibration-controls';
+  const knobMaterial = new MeshStandardMaterial({ color: '#8997a0', metalness: 0.62, roughness: 0.36, flatShading: true });
+  const lampMaterials = ['#61727b', '#61727b', '#61727b'].map((color) => new MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.12, metalness: 0.12, roughness: 0.34,
+  }));
+  for (let i = 0; i < 3; i++) {
+    const x = 4.25 + i * 0.65;
+    const guard = mesh(new CylinderGeometry(0.19, 0.22, 0.14, 8), MAT.silver, [x, 1.47, -2.56]);
+    guard.userData.assetDescriptor = Object.freeze({ id: `goal-a/silent-relay/ax07-guard-${i}`, owner: 'goal-a', domainId: 'alien-signal-relay', spaceId: 'relay-station/service-console', state: 'S0', prototypeId: 'silent-relay/guarded-frequency-control', kind: 'static', resourceOwner: 'goal-a/silent-relay-station' });
+    tuneGroup.add(guard);
+    const knob = mesh(new CylinderGeometry(0.115, 0.14, 0.19, 6), knobMaterial, [x, 1.63, -2.56]);
+    knob.name = `relay-frequency-knob-${i}`;
+    knob.userData.assetDescriptor = Object.freeze({ id: `goal-a/silent-relay/ax07-knob-${i}`, owner: 'goal-a', domainId: 'alien-signal-relay', spaceId: 'relay-station/service-console', state: 'S0-SX', prototypeId: 'silent-relay/rotary-frequency-knob', kind: 'discrete-visual', states: ['idle', 'selected', 'locked'], resourceOwner: 'goal-a/silent-relay-station' });
+    tuneGroup.add(knob);
+    const lamp = mesh(new BoxGeometry(0.28, 0.16, 0.07), lampMaterials[i]!, [x, 1.25, -2.94]);
+    lamp.name = `relay-frequency-lamp-${i}`;
+    lamp.userData.assetDescriptor = Object.freeze({ id: `goal-a/silent-relay/ax07-lamp-${i}`, owner: 'goal-a', domainId: 'alien-signal-relay', spaceId: 'relay-station/service-console', state: 'S0-SX', prototypeId: 'silent-relay/frequency-status-lamp', kind: 'discrete-visual', states: ['off', 'selected', 'locked'], resourceOwner: 'goal-a/silent-relay-station' });
+    tuneGroup.add(lamp);
+  }
+  const sequence = mesh(new BoxGeometry(1.9, 0.08, 0.055), MAT.cold, [4.9, 1.03, -2.94]);
+  sequence.name = 'relay-calibration-status-strip';
+  tuneGroup.add(sequence);
+  group.add(tuneGroup);
   for (let i = 0; i < 4; i++) cylinder(group, MAT.silver, [-5 + i * 3.3, 0.72, 5.7], 0.19, 0.25, 0.9, 6);
   const collision = [
     collider([0, 0.14, 0], [13.92, 0.28, 13.92], 'support'),

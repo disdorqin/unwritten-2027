@@ -131,9 +131,28 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
   scene.dispose();
   await turn(targetYaw, targetPitch);
   await expect(page.locator('#interaction-prompt')).toBeVisible();
-  await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
-  await page.keyboard.press('e');
-  await expect(page.locator('#field-status')).toContainText(task.completedText);
+  if (domain.id === 'alien-signal-relay') {
+    await expect(page.locator('#interaction-prompt')).toContainText('AX07');
+    await page.keyboard.press('e');
+    await expect(page.locator('#interaction-prompt')).toContainText('A / ◀');
+    // The console starts at mid-band. Tune and lock the physical controls through
+    // normal first-person key input; a wrong lock must reset the three-step loop.
+    await page.keyboard.press('e');
+    await expect(page.locator('#field-status')).toContainText('相位不匹配');
+    for (const key of ['d', 'e', 'a', 'a', 'e', 'd', 'e']) await page.keyboard.press(key);
+    await expect(page.locator('#field-status')).toContainText('三段信号已稳定锁定');
+    await expect(page.locator('#interaction-prompt')).toContainText('重复练习');
+    await page.keyboard.press('r');
+    await expect(page.locator('#field-status')).toContainText('待机');
+    await page.keyboard.press('e');
+    await expect(page.locator('#interaction-prompt')).toContainText('A / ◀');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#field-status')).toContainText('已取消');
+  } else {
+    await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
+    await page.keyboard.press('e');
+    await expect(page.locator('#field-status')).toContainText(task.completedText);
+  }
   if (domain.id === 'alien-red-landing') {
     // Leave the station through its real south doorway and walk the apron to the return anchor.
     for (const [toEast, toNorth] of [[80, 87.8], [80, 82], [100, 64], [domain.return.east, domain.return.north]] as const) {

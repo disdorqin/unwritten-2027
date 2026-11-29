@@ -7,6 +7,7 @@ import {
   createGoalAInteractionState, goalAInteractionFor, performGoalAInteraction,
   type GoalAInteractionSpec, type GoalAInteractionState,
 } from './geometry/goal-a-interactions';
+import { createRelayCalibrationState, RELAY_FREQUENCIES, stepRelayCalibration, type RelayCalibrationAction, type RelayCalibrationState } from './geometry/relay-calibration';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const node = document.getElementById(id);
@@ -68,6 +69,7 @@ const keys = new Set<string>();
 const terrainTextureByPath = new Map<string, Promise<THREE.Texture>>();
 const interactionRaycaster = new THREE.Raycaster();
 let interactionState: GoalAInteractionState | undefined;
+let relayCalibration: RelayCalibrationState = createRelayCalibrationState();
 let interactionSpec: GoalAInteractionSpec | undefined;
 let focusedInteraction: { readonly point: THREE.Vector3; readonly distance: number } | undefined;
 let interactionMarker: THREE.Mesh | undefined;
@@ -153,6 +155,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   active.root.updateMatrixWorld(true);
   interactionSpec = goalAInteractionFor(domain.id);
   interactionState = createGoalAInteractionState(domain.id);
+  relayCalibration = createRelayCalibrationState();
   focusedInteraction = undefined;
   $('field-status').textContent = `现场任务：${interactionSpec.label} · 未完成`;
   $('interaction-prompt').hidden = true;
@@ -228,7 +231,7 @@ function updateInteractionHud(now: number): void {
   if (now - lastInteractionHudUpdate < 120) return;
   lastInteractionHudUpdate = now;
   const prompt = $('interaction-prompt');
-  if (!interactionSpec || !interactionState || interactionState.completed) {
+  if (!interactionSpec || !interactionState || (interactionState.completed && interactionSpec.id !== 'silent-relay-calibration')) {
     focusedInteraction = undefined;
     prompt.hidden = true;
     return;
@@ -241,9 +244,51 @@ function updateInteractionHud(now: number): void {
   const inspectMode = !walking;
   const inRange = focusedInteraction.distance <= interactionSpec.range;
   prompt.hidden = false;
+  const isRelay = interactionSpec.id === 'silent-relay-calibration';
+  if (isRelay && relayCalibration.status === 'success') {
+    prompt.innerHTML = `<strong>✓ 静默星 · 信号校准</strong>${relayCalibration.message}<br><button data-relay-action="reset">R / 重复练习</button><small> · 本地候选，不写入正式进度</small>`;
+    return;
+  }
+  if (isRelay) {
+    const current = RELAY_FREQUENCIES[relayCalibration.selected];
+    const controls = relayCalibration.status === 'active'
+      ? '<button data-relay-action="left">A / ◀</button> <button data-relay-action="lock">E / 锁定</button> <button data-relay-action="right">D / ▶</button> <button data-relay-action="cancel">Esc / 取消</button>'
+      : '<button data-relay-action="start">E / 开始</button>';
+    prompt.innerHTML = `<strong>AX07 · 三频段中继校准</strong>${relayCalibration.message}<br>当前：${current} · 已锁定 ${relayCalibration.locked.length}/3<br>${controls}<br><small> · 独立本地练习，不写入正式进度</small>`;
+    return;
+  }
   prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inspectMode
     ? '<kbd>E</kbd>检视模式模拟操作'
     : inRange ? '<kbd>E</kbd>操作设备' : '继续靠近设备后按 E'}${inspectMode ? '<small> · 本地候选，不写入正式进度</small>' : ''}`;
+}
+
+function relayCanOperate(): boolean {
+  if (!active || activeDomain.id !== 'alien-signal-relay' || !interactionSpec) return false;
+  const candidate = focusedInteraction ?? findFocusedInteraction();
+  return !!candidate && (!walking || candidate.distance <= interactionSpec.range);
+}
+
+function operateRelay(action: RelayCalibrationAction): void {
+  if (!relayCanOperate()) return;
+  const result = stepRelayCalibration(relayCalibration, action);
+  relayCalibration = result.state;
+  $('field-status').textContent = `现场练习：${result.state.message}`;
+  if (active) {
+    for (let i = 0; i < 3; i++) {
+      const lamp = active.root.getObjectByName(`relay-frequency-lamp-${i}`);
+      if (lamp instanceof THREE.Mesh && lamp.material instanceof THREE.MeshStandardMaterial) {
+        const locked = result.state.locked[i] !== undefined;
+        const selected = result.state.status === 'active' && result.state.selected === i;
+        const color = locked ? '#8af0bf' : selected ? '#f2c66d' : '#61727b';
+        lamp.material.color.set(color);
+        lamp.material.emissive.set(color);
+        lamp.material.emissiveIntensity = locked ? 1.4 : selected ? 0.75 : 0.12;
+      }
+      const knob = active.root.getObjectByName(`relay-frequency-knob-${i}`);
+      if (knob) knob.rotation.y = i === result.state.selected ? 0.42 : 0;
+    }
+  }
+  updateInteractionHud(performance.now() + 200);
 }
 
 function completeFocusedInteraction(): void {
@@ -282,6 +327,14 @@ function completeFocusedInteraction(): void {
 
 window.addEventListener('keydown', (event) => {
   if (event.code === 'KeyF') { setWalking(!walking); return; }
+  if (activeDomain.id === 'alien-signal-relay' && relayCanOperate()) {
+    const actions: Partial<Record<string, RelayCalibrationAction>> = {
+      KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
+      KeyE: relayCalibration.status === 'idle' ? 'start' : 'lock', KeyR: 'reset', Escape: 'cancel',
+    };
+    const action = actions[event.code];
+    if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateRelay(action); return; }
+  }
   if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); completeFocusedInteraction(); return; }
   keys.add(event.code);
 });
@@ -334,6 +387,11 @@ $('hud-toggle').addEventListener('click', () => {
   $('hud-toggle').textContent = document.body.classList.contains('hud-hidden') ? '显示信息' : '隐藏信息';
 });
 $('reset').addEventListener('click', () => loadDomain(domainSelect.value, Number(lodSelect.value) as 2 | 8 | 32));
+$('interaction-prompt').addEventListener('click', (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-relay-action]');
+  const action = button?.dataset.relayAction as RelayCalibrationAction | undefined;
+  if (action) operateRelay(action);
+});
 loadDomain(domainSelect.value, Number(lodSelect.value) as 2 | 8 | 32);
 
 function resize(): void {
