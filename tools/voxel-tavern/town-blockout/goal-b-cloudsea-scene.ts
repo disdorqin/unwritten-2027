@@ -5,6 +5,7 @@ import {
 } from './goal-b-cloudsea-sky.js';
 import { createGoalBCloudSeaStarport, type GoalBStarportOptions } from './goal-b-cloudsea-starport.js';
 import { createGoalBStarportAssemblyVisual, type GoalBAssemblyPreviewStage } from './goal-b-starport-assembly-visual.js';
+import { createGoalBCloudSeaAssemblyActivity } from './goal-b-cloudsea-assembly-activity.js';
 
 export type GoalBCloudSeaSceneOptions = Readonly<{
   /** Frozen 320/670 survey anchor remains host-supplied, never guessed here. */
@@ -37,6 +38,7 @@ export function createGoalBCloudSeaScene(options: GoalBCloudSeaSceneOptions) {
   let body: ReturnType<typeof createGoalBCloudSeaBody> | undefined;
   let starport: ReturnType<typeof createGoalBCloudSeaStarport> | undefined;
   let assembly: ReturnType<typeof createGoalBStarportAssemblyVisual> | undefined;
+  let assemblyActivity: ReturnType<typeof createGoalBCloudSeaAssemblyActivity> | undefined;
   const group = new Group();
   group.name = 'goal-b-cloudsea-scene-r1';
   group.userData = { roomCandidate: 'cloudsea-starport', authority: false, terrainOwner: 'goal-a' };
@@ -45,11 +47,13 @@ export function createGoalBCloudSeaScene(options: GoalBCloudSeaSceneOptions) {
     body = createGoalBCloudSeaBody(bodyOptions);
     starport = createGoalBCloudSeaStarport({ center: options.center, supportAt: options.supportAt });
     assembly = createGoalBStarportAssemblyVisual(starport, options.initialAssemblyStage ?? 'staged');
+    assemblyActivity=createGoalBCloudSeaAssemblyActivity(starport,stage=>assembly!.setPreviewStage(stage));
     group.add(body.group, starport.group);
     let disposed = false;
     function dispose() {
       if (disposed) return;
       disposed = true;
+      assemblyActivity?.dispose();
       assembly?.dispose();
       starport?.dispose();
       body?.dispose();
@@ -64,6 +68,7 @@ export function createGoalBCloudSeaScene(options: GoalBCloudSeaSceneOptions) {
       body,
       starport,
       assembly,
+      assemblyActivity,
       runway: starport.runway,
       supportAt: starport.supportAt,
       isWalkable: starport.isWalkable,
@@ -75,6 +80,7 @@ export function createGoalBCloudSeaScene(options: GoalBCloudSeaSceneOptions) {
       dispose,
     });
   } catch (error) {
+    assemblyActivity?.dispose();
     assembly?.dispose();
     starport?.dispose();
     body?.dispose();
