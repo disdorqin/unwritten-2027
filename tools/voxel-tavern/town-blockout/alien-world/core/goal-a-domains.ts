@@ -31,14 +31,22 @@ export interface GoalADomainManifest {
   readonly entry: DomainAnchor;
   readonly return: DomainAnchor;
   readonly pois: readonly GoalAPoi[];
-  readonly route: readonly LocalPoint[];
+  readonly route: readonly ProtectedRoutePoint[];
   readonly boundaryMargin: 20;
+}
+
+/** Optional route-height control pinned to an actual POI support datum (not a second terrain oracle). */
+export interface ProtectedRoutePoint extends LocalPoint {
+  readonly supportReference?: Readonly<{ poiId: string; heightOffset: number }>;
 }
 
 const bounds = PLANET_BOUNDS;
 const anchorYaw = Math.PI / 4; // Existing E/N yaw convention: east*sin(yaw), north*cos(yaw).
 const anchor = (id: string, east: number, north: number): DomainAnchor => Object.freeze({ id, east, north, yaw: anchorYaw });
 const point = (east: number, north: number): LocalPoint => Object.freeze({ east, north });
+const routePoint = (
+  east: number, north: number, supportReference?: ProtectedRoutePoint['supportReference'],
+): ProtectedRoutePoint => Object.freeze({ east, north, ...(supportReference ? { supportReference: Object.freeze(supportReference) } : {}) });
 const poi = (
   id: string, kind: GoalAPoi['kind'], east: number, north: number,
   footprint: readonly [number, number], radius?: number,
@@ -53,7 +61,17 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       poi('landing-station', 'building', 80, 96, [36, 28]),
       poi('dry-river-transport', 'landform', 352, 336, [180, 24]),
     ]),
-    route: Object.freeze([point(64, 64), point(80, 82), point(160, 140), point(240, 240), point(352, 336), point(320, 120), point(120, 100), point(80, 64)]),
+    // The station faces south. Reach the 4m doorway from the south, turn away along
+    // the south apron, and keep the return leg south of the building footprint.
+    // Pin the two approach elevations to the station's actual support datum so the
+    // road cannot raise the terrain through the hall or bury its threshold.
+    route: Object.freeze([
+      routePoint(64, 64, { poiId: 'landing-station', heightOffset: 3.04 }),
+      routePoint(80, 82, { poiId: 'landing-station', heightOffset: 0.16 }),
+      point(100, 64), point(160, 140), point(240, 240), point(352, 336),
+      point(320, 120), point(120, 80),
+      routePoint(80, 64, { poiId: 'landing-station', heightOffset: 3.04 }),
+    ]),
     boundaryMargin: 20,
   }),
   Object.freeze({
@@ -149,7 +167,14 @@ export function createGoalADomainSampler(domain: GoalADomainManifest): TerrainSa
     }
     return offset;
   };
-  const routeHeights = domain.route.map((point) => baseSampler.sample(point.east, point.north).height);
+  const routeHeights = domain.route.map((routePoint) => {
+    const reference = routePoint.supportReference
+      ? foundationHeights.find(({ building }) => building.id === routePoint.supportReference!.poiId)
+      : undefined;
+    return reference
+      ? reference.height + routePoint.supportReference!.heightOffset
+      : baseSampler.sample(routePoint.east, routePoint.north).height;
+  });
   for (let i = 1; i < routeHeights.length; i++) {
     const previous = domain.route[i - 1], current = domain.route[i];
     const maxGrade = Math.hypot(current.east - previous.east, current.north - previous.north) * 0.12;

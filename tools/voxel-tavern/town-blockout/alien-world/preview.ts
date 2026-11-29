@@ -3,6 +3,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GOAL_A_DOMAINS } from './core/goal-a-domains';
 import { isBodyBlocked } from './geometry/collision';
 import { createGoalARegionScene, supportAtRegion, type GoalARegionScene } from './geometry/goal-a-region';
+import {
+  createGoalAInteractionState, goalAInteractionFor, performGoalAInteraction,
+  type GoalAInteractionSpec, type GoalAInteractionState,
+} from './geometry/goal-a-interactions';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const node = document.getElementById(id);
@@ -62,6 +66,12 @@ let fps = 0;
 let buildMs = 0;
 const keys = new Set<string>();
 const terrainTextureByPath = new Map<string, Promise<THREE.Texture>>();
+const interactionRaycaster = new THREE.Raycaster();
+let interactionState: GoalAInteractionState | undefined;
+let interactionSpec: GoalAInteractionSpec | undefined;
+let focusedInteraction: { readonly point: THREE.Vector3; readonly distance: number } | undefined;
+let interactionMarker: THREE.Mesh | undefined;
+let lastInteractionHudUpdate = 0;
 
 const titleMap: Record<string, [string, string]> = {
   'alien-red-landing': ['赤砾星 · 降落区', '暖赭岩层、降落站、分段运输线与安全回程门。'],
@@ -129,11 +139,23 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
     scene.remove(active.root);
     active.dispose();
   }
+  if (interactionMarker) {
+    scene.remove(interactionMarker);
+    interactionMarker.geometry.dispose();
+    (interactionMarker.material as THREE.Material).dispose();
+    interactionMarker = undefined;
+  }
   const started = performance.now();
   active = createGoalARegionScene(domain, lod);
   buildMs = performance.now() - started;
   activeDomain = domain;
   scene.add(active.root);
+  active.root.updateMatrixWorld(true);
+  interactionSpec = goalAInteractionFor(domain.id);
+  interactionState = createGoalAInteractionState(domain.id);
+  focusedInteraction = undefined;
+  $('field-status').textContent = `现场任务：${interactionSpec.label} · 未完成`;
+  $('interaction-prompt').hidden = true;
   applyTerrainTexture(active);
   orbit.target.set(256, 24, -256);
   camera.position.set(430, 255, 150);
@@ -174,8 +196,93 @@ function syncEye(): void {
   camera.rotation.x = pitch;
 }
 
+function interactionPoint(spec: GoalAInteractionSpec): THREE.Vector3 | undefined {
+  if (!active) return undefined;
+  const object = active.root.getObjectByName(spec.focusObject);
+  if (!object) return undefined;
+  return object.localToWorld(new THREE.Vector3(...spec.localFocus));
+}
+
+function findFocusedInteraction(): { readonly point: THREE.Vector3; readonly distance: number } | undefined {
+  if (!active || !interactionSpec || interactionState?.completed) return undefined;
+  const point = interactionPoint(interactionSpec);
+  if (!point) return undefined;
+  const toTarget = point.clone().sub(camera.position);
+  const distance = toTarget.length();
+  if (distance < 0.001) return undefined;
+  const inspectMode = !walking;
+  if (distance > (inspectMode ? 180 : interactionSpec.range + 1)) return undefined;
+  const direction = toTarget.multiplyScalar(1 / distance);
+  const forward = camera.getWorldDirection(new THREE.Vector3());
+  if (forward.dot(direction) < (inspectMode ? 0.97 : 0.90)) return undefined;
+
+  // Reject a target hidden behind terrain/structures; the designated terminal itself may be the first hit.
+  interactionRaycaster.set(camera.position, direction);
+  interactionRaycaster.far = distance + 0.6;
+  const firstHit = interactionRaycaster.intersectObject(active.root, true)[0];
+  if (!firstHit || firstHit.distance < Math.max(0, distance - 3.5)) return undefined;
+  return Object.freeze({ point, distance });
+}
+
+function updateInteractionHud(now: number): void {
+  if (now - lastInteractionHudUpdate < 120) return;
+  lastInteractionHudUpdate = now;
+  const prompt = $('interaction-prompt');
+  if (!interactionSpec || !interactionState || interactionState.completed) {
+    focusedInteraction = undefined;
+    prompt.hidden = true;
+    return;
+  }
+  focusedInteraction = findFocusedInteraction();
+  if (!focusedInteraction) {
+    prompt.hidden = true;
+    return;
+  }
+  const inspectMode = !walking;
+  const inRange = focusedInteraction.distance <= interactionSpec.range;
+  prompt.hidden = false;
+  prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inspectMode
+    ? '<kbd>E</kbd>检视模式模拟操作'
+    : inRange ? '<kbd>E</kbd>操作设备' : '继续靠近设备后按 E'}${inspectMode ? '<small> · 本地候选，不写入正式进度</small>' : ''}`;
+}
+
+function completeFocusedInteraction(): void {
+  if (!active || !interactionSpec || !interactionState) return;
+  const candidate = focusedInteraction ?? findFocusedInteraction();
+  if (!candidate) return;
+  const inspectMode = !walking;
+  const result = performGoalAInteraction(
+    interactionState, interactionSpec.id,
+    inspectMode ? 0 : candidate.distance,
+  );
+  if (result.status !== 'completed') {
+    $('field-status').textContent = `现场任务：${result.message}`;
+    return;
+  }
+  interactionState = result.state;
+  $('field-status').textContent = result.message;
+  const markerGeometry = new THREE.TorusGeometry(1.35, 0.12, 6, 20);
+  const markerMaterial = new THREE.MeshBasicMaterial({ color: '#91f0cf', transparent: true, opacity: 0.92 });
+  interactionMarker = new THREE.Mesh(markerGeometry, markerMaterial);
+  interactionMarker.rotation.x = Math.PI / 2;
+  interactionMarker.position.copy(candidate.point);
+  interactionMarker.position.y += 0.3;
+  interactionMarker.name = `goal-a:completed:${interactionSpec.id}`;
+  scene.add(interactionMarker);
+  const target = active.root.getObjectByName(interactionSpec.id === 'red-landing-survey'
+    ? 'survey-map-slate' : interactionSpec.id === 'red-quarry-power' ? 'control-console' : '');
+  if (target instanceof THREE.Mesh && target.material instanceof THREE.MeshStandardMaterial) {
+    target.material.emissive.set('#3c9278');
+    target.material.emissiveIntensity = 1.1;
+    target.material.needsUpdate = true;
+  }
+  $('interaction-prompt').hidden = false;
+  $('interaction-prompt').innerHTML = `<strong>✓ ${interactionSpec.label}</strong>${result.message}`;
+}
+
 window.addEventListener('keydown', (event) => {
   if (event.code === 'KeyF') { setWalking(!walking); return; }
+  if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); completeFocusedInteraction(); return; }
   keys.add(event.code);
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
@@ -238,6 +345,7 @@ function animate(now: number): void {
   lastTime = now;
   walk(delta);
   if (!walking) orbit.update();
+  updateInteractionHud(now);
   renderer.render(scene, camera);
   frameCount++;
   if (now - lastStats > 500) {

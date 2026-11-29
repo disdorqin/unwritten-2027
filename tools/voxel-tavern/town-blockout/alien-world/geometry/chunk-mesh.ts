@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { TerrainChunk } from '../core/index';
+import type { TerrainChunk, TerrainSampler } from '../core/index';
 
 export interface TerrainCollisionMesh {
   readonly ownerId: string;
@@ -20,6 +20,25 @@ export interface TerrainRenderMesh {
   dispose(): void;
 }
 
+function sharedTerrainNormals(chunk: TerrainChunk, sampler: TerrainSampler, positions: Float32Array): Float32Array {
+  const normals = new Float32Array(positions.length);
+  const step = chunk.spacing;
+  const clampEast = (east: number) => Math.max(sampler.bounds.minEast, Math.min(sampler.bounds.maxEast, east));
+  const clampNorth = (north: number) => Math.max(sampler.bounds.minNorth, Math.min(sampler.bounds.maxNorth, north));
+  for (let i = 0; i < positions.length; i += 3) {
+    const east = positions[i], north = -positions[i + 2];
+    const west = clampEast(east - step), right = clampEast(east + step);
+    const south = clampNorth(north - step), northward = clampNorth(north + step);
+    const riseEast = right === west ? 0 : (sampler.sample(right, north).height - sampler.sample(west, north).height) / (right - west);
+    const riseNorth = northward === south ? 0 : (sampler.sample(east, northward).height - sampler.sample(east, south).height) / (northward - south);
+    const inv = 1 / Math.hypot(riseEast, 1, riseNorth);
+    normals[i] = -riseEast * inv;
+    normals[i + 1] = inv;
+    normals[i + 2] = riseNorth * inv;
+  }
+  return normals;
+}
+
 function terrainColor(planetId: string, height: number): THREE.Color {
   // The palette is deliberately low-saturation and shared by chunk, not per-vertex materials.
   if (planetId === 'red-gravel') {
@@ -37,7 +56,7 @@ function terrainColor(planetId: string, height: number): THREE.Color {
 
 /** Convert the canonical fixed triangulation to a Three.js render mesh and expose those exact
  * typed arrays to the physics adapter. Neither LOD nor render smoothing may rewrite collision. */
-export function createTerrainRenderMesh(chunk: TerrainChunk): TerrainRenderMesh {
+export function createTerrainRenderMesh(chunk: TerrainChunk, sampler?: TerrainSampler): TerrainRenderMesh {
   if (chunk.isDisposed()) throw new Error('cannot render a disposed terrain chunk');
   const positions = chunk.positions.slice();
   const indices = chunk.indices.slice();
@@ -63,7 +82,8 @@ export function createTerrainRenderMesh(chunk: TerrainChunk): TerrainRenderMesh 
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   geometry.setIndex(new THREE.BufferAttribute(indices, 1));
-  geometry.computeVertexNormals();
+  if (sampler) geometry.setAttribute('normal', new THREE.BufferAttribute(sharedTerrainNormals(chunk, sampler, positions), 3));
+  else geometry.computeVertexNormals();
   geometry.computeBoundingBox();
   geometry.computeBoundingSphere();
 

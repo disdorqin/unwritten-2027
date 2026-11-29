@@ -103,10 +103,28 @@ function addAsset(
   colliders: DomainCollider[], yaw = 0,
 ): void {
   const originHeight = sampler.sample(poi.east, poi.north).height;
+  const sin = Math.sin(yaw), cos = Math.cos(yaw);
+  const craterGeometry = asset.id === 'impact-crater-ring' && 'supportGeometry' in asset
+    ? asset.supportGeometry : undefined;
+  const terrainOffsetAtLocal = craterGeometry ? (localEast: number, localZ: number): number => {
+    const worldEast = poi.east + cos * localEast + sin * localZ;
+    const worldZ = cos * localZ - sin * localEast;
+    return sampler.sample(worldEast, poi.north - worldZ).height - originHeight;
+  } : undefined;
+  if (craterGeometry && terrainOffsetAtLocal) {
+    asset.group.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return;
+      // The crater bowl is already authored into the canonical terrain mesh. Do not
+      // draw a second, differently triangulated coincident surface over the same
+      // heightfield: it z-fights at every visual LOD. Keep it as a local model/support
+      // reference, but render only the rim debris and use the terrain triangles for feet.
+      if (object.geometry === craterGeometry) { object.visible = false; return; }
+      object.position.y += terrainOffsetAtLocal(object.position.x, object.position.z);
+    });
+  }
   asset.group.position.set(poi.east, originHeight, -poi.north);
   asset.group.rotation.y = yaw;
   root.add(asset.group);
-  const sin = Math.sin(yaw), cos = Math.cos(yaw);
   if ('colliders' in asset) {
     for (const box of asset.colliders) {
       const x = cos * box.center.x + sin * box.center.z;
@@ -114,7 +132,7 @@ function addAsset(
       const hx = Math.abs(cos) * box.halfExtents.x + Math.abs(sin) * box.halfExtents.z;
       const hz = Math.abs(sin) * box.halfExtents.x + Math.abs(cos) * box.halfExtents.z;
       colliders.push(Object.freeze({
-        center: Object.freeze([poi.east + x, originHeight + box.center.y, -poi.north + z]) as readonly [number, number, number],
+        center: Object.freeze([poi.east + x, originHeight + box.center.y + (terrainOffsetAtLocal?.(box.center.x, box.center.z) ?? 0), -poi.north + z]) as readonly [number, number, number],
         halfExtents: Object.freeze([hx, box.halfExtents.y, hz]) as readonly [number, number, number],
         role: 'blocker',
       }));
@@ -207,7 +225,7 @@ export function createGoalARegionScene(
   const meshes: TerrainRenderMesh[] = [], terrainChunks: TerrainChunk[] = [], supportChunks: TerrainChunk[] = [], assets: PoiAsset[] = [];
   const auxiliaryMeshes: THREE.Mesh[] = [];
   const colliders: DomainCollider[] = [];
-  const terrainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, flatShading: true });
+  const terrainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, flatShading: false });
   try {
     for (let z = 0; z < 8; z++) {
       for (let x = 0; x < 8; x++) {
@@ -215,7 +233,28 @@ export function createGoalARegionScene(
         const chunk = buildTerrainChunk(sampler, { x, z }, lod, signal);
         terrainChunks.push(chunk);
         supportChunks.push(lod === 2 ? chunk : buildTerrainChunk(sampler, { x, z }, 2, signal));
-        const rendered = createTerrainRenderMesh(chunk);
+        const rendered = createTerrainRenderMesh(chunk, sampler);
+        if (manifest.id === 'alien-signal-relay') {
+          const position = rendered.geometry.getAttribute('position');
+          const colors = rendered.geometry.getAttribute('color');
+          const floor = new THREE.Color('#18232c'), wall = new THREE.Color('#34414b');
+          const rim = new THREE.Color('#80878a');
+          for (let i = 0; i < position.count; i++) {
+            const east = position.getX(i), north = -position.getZ(i);
+            const radius = Math.hypot(east - 230, north - 240) / 90;
+            if (radius > 1.04) continue;
+            const base = new THREE.Color(colors.getX(i), colors.getY(i), colors.getZ(i));
+            const target = radius < 0.62
+              ? floor.clone().lerp(wall, Math.max(0, radius / 0.62))
+              : radius < 0.82
+                ? wall.clone().lerp(rim, (radius - 0.62) / 0.2)
+                : rim.clone().lerp(base, (radius - 0.82) / 0.22);
+            const blend = radius < 0.98 ? 0.72 : Math.max(0, 0.72 * (1.04 - radius) / 0.06);
+            base.lerp(target, blend);
+            colors.setXYZ(i, base.r, base.g, base.b);
+          }
+          colors.needsUpdate = true;
+        }
         meshes.push(rendered);
         const mesh = new THREE.Mesh(rendered.geometry, terrainMaterial);
         mesh.name = `${manifest.id}:terrain:${x}:${z}:lod${lod}`;
@@ -236,7 +275,6 @@ export function createGoalARegionScene(
         ? { east: item.point.east, north: item.point.north }
         : item.point;
       addAsset(root, sampler, point, item.asset, colliders, item.yaw);
-      if (item.asset.id === 'impact-crater-ring') item.asset.group.position.y += 16;
     }
   } catch (error) {
     for (const asset of assets) asset.dispose();

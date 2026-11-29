@@ -8,6 +8,7 @@ import {
   mountGoalACaveDetailSet,
   type GoalACaveDetailMount,
 } from '../tools/voxel-tavern/town-blockout/underground-cave-detail-set.js';
+import { createGoalACaveDetailHost } from '../tools/voxel-tavern/town-blockout/goal-a-cave-detail-host.js';
 
 const root = process.cwd();
 const assetDir = `${root}/assets-source/goal-world/underground/kenney-modular-cave-kit`;
@@ -124,4 +125,35 @@ test('invalid or incomplete four-layer registrations do not mutate any existing 
   assert.deepEqual(mountGoalACaveDetailSet(duplicate, { corner, wall }), { kind: 'unavailable' });
   assert.deepEqual(mountGoalACaveDetailSet(mounts.slice(0, 3), { corner, wall }), { kind: 'unavailable' });
   assert.ok(mounts.every(mount => mount.target.children.length === 0));
+});
+
+test('incremental cave host remounts replaced roots and leaves shared templates owned by the loader', () => {
+  const corner = new Group().add(new Mesh(new BoxGeometry(2, 3, 2), new MeshStandardMaterial()));
+  const wall = new Group().add(new Mesh(new BoxGeometry(3, 3, 1), new MeshStandardMaterial()));
+  const bridge = createGoalACaveDetailHost();
+  const first = new Group();
+  const staleUnregister = bridge.register('crystal-cavern', first, { position: [1, 2, 3] });
+  assert.equal(bridge.status().kind, 'awaiting-layers');
+  assert.equal(first.children.length, 0, 'must not synthesize a layer before assets arrive');
+  assert.equal(bridge.setTemplates({ corner, wall }), true);
+  assert.deepEqual(bridge.status().mountedLayers, ['crystal-cavern']);
+  assert.equal(first.children.length, 1);
+
+  const replacement = new Group();
+  const unregisterReplacement = bridge.register('crystal-cavern', replacement, { position: [4, 5, 6] });
+  assert.equal(first.children.length, 0, 'replacement detaches its old visual root');
+  assert.equal(replacement.children.length, 1);
+  staleUnregister();
+  assert.equal(replacement.children.length, 1, 'stale unregister cannot detach a newer registration');
+  unregisterReplacement();
+  assert.deepEqual(bridge.status().mountedLayers, []);
+  assert.equal(replacement.children.length, 0);
+
+  const last = new Group();
+  bridge.register('vault', last, { position: [0, 0, 0] });
+  bridge.dispose();
+  assert.equal(last.children.length, 0);
+  assert.equal(bridge.status().kind, 'disposed');
+  assert.equal(corner.children.length, 1, 'mount/dispose never takes ownership of loader templates');
+  assert.equal(wall.children.length, 1, 'mount/dispose never takes ownership of loader templates');
 });

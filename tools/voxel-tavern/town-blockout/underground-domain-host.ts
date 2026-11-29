@@ -1,4 +1,4 @@
-import { Group, Vector3 } from 'three';
+import { Box3, Group, Vector3 } from 'three';
 import { resolveUndergroundShaftRegistration } from '../../../src/presence/underground-shaft-registration.js';
 import { undergroundCampPickaxe,resolveUndergroundCampPickaxeSite,type UndergroundCampPickaxeResult } from '../../../src/shared/underground-camp-pickaxe.js';
 import { createUndergroundMineLayout, type UndergroundMineSpec } from './underground-mine-layout';
@@ -41,6 +41,9 @@ import {mountR30ShallowWayfinding} from './town-c-r30-shallow-wayfinding.js';
 import {surveyR30Encounters} from './town-c-r30-encounter-survey.js';
 import {mountR30EncounterArt,type R30EncounterBridge} from './town-c-r30-encounter-art.js';
 import {mountR30OreArt,type R30OreBridge} from './town-c-r30-ore-art.js';
+import { createGoalACaveDetailHost } from './goal-a-cave-detail-host.js';
+import { loadGoalACaveDetailTemplates, type LoadedGoalACaveDetails } from './goal-a-cave-detail-loader.js';
+import type { GoalACaveDetailLayer } from './underground-cave-detail-set.js';
 
 type Road = ReturnType<typeof mountWestCraterRoad>;
 type Mine = ReturnType<typeof createUndergroundMineLayout>;
@@ -202,6 +205,8 @@ export function mountUndergroundDomainHost(options: Readonly<{
   deepAssemblyBridge?:R30DeepAssemblyBridge;
   /** Actual pinned C2 source; room/route acceptance comes from A. */
   deepRooms?:R30DeepRoomPort;
+  /** Browser visual adapter; defaults on in a browser, remains inert in headless tests. */
+  enableCaveDetails?:boolean;
   /** C2 certifies its actual roof opening; C certifies the upper mesh cut.
    * The existing transport authority supplies the accepted trip and clock. */
   interlayerRide?:Readonly<{read:()=>R30InterlayerRide|undefined;now:()=>number;lowerOpeningCertified:()=>boolean}>;
@@ -440,6 +445,31 @@ export function mountUndergroundDomainHost(options: Readonly<{
     ...(waterRuntime ? { waterRuntime } : {}),
   });
   if (mounted.kind !== 'ready') return { kind: 'unregistered', reason: mounted.kind } as const;
+  const caveDetails=createGoalACaveDetailHost();
+  const caveUnregister=new Map<GoalACaveDetailLayer,Readonly<{target:Group;unregister:()=>void}>>();
+  let caveAssets:LoadedGoalACaveDetails|undefined,caveDisposed=false;
+  function cavePose(target:Group){
+    target.updateWorldMatrix(true,true);
+    const bounds=new Box3().setFromObject(target);
+    const point=bounds.isEmpty()?new Vector3():new Vector3(bounds.min.x+.8,bounds.min.y+.025,(bounds.min.z+bounds.max.z)*.5);
+    target.worldToLocal(point);
+    return {position:[point.x,point.y,point.z] as const,scale:.18};
+  }
+  function registerCaveLayer(layer:GoalACaveDetailLayer,target:Group|undefined){
+    const current=caveUnregister.get(layer);
+    if(!target){current?.unregister();caveUnregister.delete(layer);return}
+    if(current?.target===target)return;
+    current?.unregister();
+    const unregister=caveDetails.register(layer,target,cavePose(target));
+    caveUnregister.set(layer,{target,unregister});
+  }
+  registerCaveLayer('crystal-cavern',mounted.group);
+  if(options.enableCaveDetails!==false&&typeof window!=='undefined'){
+    void loadGoalACaveDetailTemplates().then((loaded)=>{
+      if(caveDisposed){loaded.dispose();return}
+      caveAssets=loaded;caveDetails.setTemplates(loaded.templates);
+    }).catch(()=>undefined); // Missing static asset leaves the existing scene unchanged.
+  }
   // World -> mine-local passage query, for the movement host: the layout's own
   // queryPassage decides floor, clearance and crouch, never a guessed height.
   const originW = mounted.toWorld([0, 0, 0]);
@@ -572,8 +602,18 @@ export function mountUndergroundDomainHost(options: Readonly<{
     readAcceptedFoot:options.readAcceptedDomainFoot,
     blocks:(domain,point,radius)=>interlayerLift?.blocks(domain,point,radius)===true||deepAssembly.blocksLayerBoundary(domain,point,radius)});
   const c2Consumer=options.deepRooms&&!options.deepAssemblyBridge?createR30C2Consumer(options.deepRooms,deepHost):undefined;
+  const deepBridge=c2Consumer?.bridge??options.deepAssemblyBridge;
+  const caveAwareDeepBridge=deepBridge?{
+    ...deepBridge,
+    mountLayer(layer:'minus165'|'minus190',frame:typeof r30DeepFrames['minus165']){
+      const scene=deepBridge.mountLayer(layer,frame);
+      if(!scene)return scene;
+      const unregister=caveDetails.register(layer==='minus165'?'warrior-city':'vault',scene.group,cavePose(scene.group));
+      return {...scene,dispose(){unregister();scene.dispose()}};
+    },
+  }:undefined;
   const deepAssembly=createR30DeepAssembly({parent,seamRegistered:registeredSeam,
-    bridge:c2Consumer?.bridge??options.deepAssemblyBridge,readAcceptedFoot:options.readAcceptedDomainFoot,
+    bridge:caveAwareDeepBridge,readAcceptedFoot:options.readAcceptedDomainFoot,
     supportsSecondMine:p=>deepHost.supportsArrival('underground/mine-2',p),secondMineMouthReady:mouth=>deepHost.acceptsMouth(mouth)});
   // Existing viewer already invokes mounted.sync()/dispose(). Preserve its
   // entry point and lifecycle, even before A supplies accepted domain feet.
@@ -639,7 +679,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
   }
-  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();deepAssembly.sync();
+  const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();
     // When the physically connected passage is active, retain the adjacent
     // second-mine geometry without enabling its movement domain.
     if(deepHost.mounted&&deepAssembly.activeDomain()===r30LinkDomain(r30DepthLinks[0])&&deepAssembly.openLinks().includes(r30DepthLinks[0].id))
@@ -652,9 +692,9 @@ export function mountUndergroundDomainHost(options: Readonly<{
       lowerApertureOpen=!!cue&&!cue.arrived;
       deepHost.mounted?.syncLiftAperture();
     }
-  },dispose(){horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
+  },dispose(){caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
   return {
-    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,
+    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,caveDetails:caveDetails.status,
     crouchGuidance(){const foot=options.readAcceptedDomainFoot?.();if(foot?.domainId!==undergroundMineLanding.domainId)return;const local=toLocal?.(foot);if(!local)return;const q=passageAt(foot.east,foot.north,'crouching');if(!q||Math.abs(q.floor-foot.height)>.25)return;return crouchRoute.guidance(local[0],local[2])},
     // Layout contract only. The actual city/palace receiving shells and
     // movement/presence host must approve before mounting or allowing travel.

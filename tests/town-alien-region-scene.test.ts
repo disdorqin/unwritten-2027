@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import * as THREE from 'three';
 import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
 import { isBodyBlocked } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/collision';
 import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
@@ -31,6 +32,19 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
         'world-space player body can pass through the actual open station threshold');
     }
     if (domain.id === 'alien-signal-relay') {
+      scene.root.updateMatrixWorld(true);
+      const crater = scene.root.getObjectByName('goal-a:silent-signal:impact-crater');
+      assert.ok(crater);
+      const bowl = crater.children.find((child): child is THREE.Mesh => child instanceof THREE.Mesh);
+      assert.ok(bowl);
+      assert.equal(bowl.visible, false,
+        'the canonical terrain already contains this crater; a differently triangulated overlay would z-fight');
+      for (const [east, north] of [[200, 210], [230, 240], [160, 210], [300, 240]] as const) {
+        const support = supportAtRegion(scene, east, north);
+        assert.ok(support);
+        assert.ok(Math.abs(support.height - scene.sampler.sample(east, north).height) < 1e-5,
+          `canonical support at ${east}/${north} matches the crater terrain sampler`);
+      }
       const station = domain.pois.find(({ id }) => id === 'signal-relay-station')!;
       const doorwayNorth = station.north + 5.2;
       const doorway = supportAtRegion(scene, station.east, doorwayNorth);

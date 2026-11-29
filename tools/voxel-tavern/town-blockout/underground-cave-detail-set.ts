@@ -79,8 +79,8 @@ function templateHasVisibleMesh(template: Object3D) {
   return found;
 }
 
-function validateMounts(mounts: readonly GoalACaveDetailMount[]) {
-  if (mounts.length !== GOAL_A_CAVE_DETAIL_LAYERS.length) return false;
+function validateMounts(mounts: readonly GoalACaveDetailMount[], requireAllLayers: boolean) {
+  if (mounts.length < 1 || mounts.length > GOAL_A_CAVE_DETAIL_LAYERS.length) return false;
   const seen = new Set<string>();
   const targets = new Set<Group>();
   for (const mount of mounts) {
@@ -93,7 +93,7 @@ function validateMounts(mounts: readonly GoalACaveDetailMount[]) {
     seen.add(mount.layer);
     targets.add(mount.target);
   }
-  return seen.size === layerIds.size;
+  return seen.size === mounts.length && (!requireAllLayers || seen.size === layerIds.size);
 }
 
 /**
@@ -102,11 +102,11 @@ function validateMounts(mounts: readonly GoalACaveDetailMount[]) {
  * this function's crack/ore geometry and materials are disposed here.
  * Nothing in this module registers physics, collision, mining, or interaction.
  */
-export function mountGoalACaveDetailSet(
+export function mountGoalACaveDetailLayers(
   mounts: readonly GoalACaveDetailMount[],
   templates: GoalACaveDetailTemplates,
 ): GoalACaveDetailResult | { kind: 'unavailable' } {
-  if (!validateMounts(mounts) || !templateHasVisibleMesh(templates.corner) || !templateHasVisibleMesh(templates.wall))
+  if (!validateMounts(mounts, false) || !templateHasVisibleMesh(templates.corner) || !templateHasVisibleMesh(templates.wall))
     return { kind: 'unavailable' };
 
   const fissure = crackGeometry();
@@ -200,4 +200,13 @@ export function mountGoalACaveDetailSet(
       oreMaterial.dispose();
     },
   });
+}
+
+/** Atomic registration helper for a complete four-layer Goal-A dressing set. */
+export function mountGoalACaveDetailSet(
+  mounts: readonly GoalACaveDetailMount[],
+  templates: GoalACaveDetailTemplates,
+): GoalACaveDetailResult | { kind: 'unavailable' } {
+  if (!validateMounts(mounts, true)) return { kind: 'unavailable' };
+  return mountGoalACaveDetailLayers(mounts, templates);
 }

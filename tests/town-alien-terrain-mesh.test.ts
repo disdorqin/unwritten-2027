@@ -33,3 +33,31 @@ test('terrain render mesh uses fixed positions/indices for collision and dispose
   render.dispose();
   assert.deepEqual(Array.from(position.array.slice(0, 3)), [0, 0, 0]);
 });
+
+test('terrain render normals remain bit-identical across shared chunk edges', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['silent-signal']);
+  const west = buildTerrainChunk(sampler, { x: 0, z: 1 });
+  const east = buildTerrainChunk(sampler, { x: 1, z: 1 });
+  const westMesh = createTerrainRenderMesh(west, sampler);
+  const eastMesh = createTerrainRenderMesh(east, sampler);
+  try {
+    const westPosition = westMesh.geometry.getAttribute('position');
+    const eastPosition = eastMesh.geometry.getAttribute('position');
+    const westNormal = westMesh.geometry.getAttribute('normal');
+    const eastNormal = eastMesh.geometry.getAttribute('normal');
+    for (let row = 0; row <= 32; row++) {
+      const a = row * 33 + 32, b = row * 33;
+      assert.equal(westPosition.getX(a), eastPosition.getX(b));
+      assert.equal(westPosition.getY(a), eastPosition.getY(b));
+      assert.equal(westPosition.getZ(a), eastPosition.getZ(b));
+      assert.deepEqual(
+        [westNormal.getX(a), westNormal.getY(a), westNormal.getZ(a)],
+        [eastNormal.getX(b), eastNormal.getY(b), eastNormal.getZ(b)],
+        `normal continuity at shared edge sample ${row}`,
+      );
+    }
+  } finally {
+    westMesh.dispose(); eastMesh.dispose();
+    west.dispose(); east.dispose();
+  }
+});
