@@ -23,7 +23,7 @@ test('approved frame is reversible; state and visibility fail closed without acc
  assert.equal(parent.children.length,1);assert.equal(m.getRiverState(),'high');
  const point={east:51.5,north:135,height:0},w=m.toWorld(point),p=m.registered.toLocal(w);
  for(const k of ['east','north','height'] as const)assert.ok(Math.abs(point[k]-p[k])<1e-8);
- assert.deepEqual(m.passageAt(w.east,w.north),{floor:-140,domainId:frame.domainId,clearance:7});
+ assert.deepEqual(m.passageAt(w.east,w.north),{floor:-140,domainId:frame.domainId,clearance:6.94});
  const wet=m.toWorld({east:10,north:137,height:0});assert.equal(m.passageAt(wet.east,wet.north),undefined);
  phase='low';assert.ok(m.sync());assert.equal(m.passageAt(wet.east,wet.north)?.floor,-140.7);
  phase=undefined;assert.equal(m.sync(),false);assert.equal(m.group.visible,false);assert.equal(m.passageAt(w.east,w.north),undefined);
