@@ -54,7 +54,7 @@ export function mountSkyCityHost(scene: Object3D, site: SkyCitySite) {
     if (valid) return site.toWorld(valid);
   }
 
-  return { update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
+  return { frame, update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
     dispose() {
       city.dispose();
       frame.removeFromParent();
