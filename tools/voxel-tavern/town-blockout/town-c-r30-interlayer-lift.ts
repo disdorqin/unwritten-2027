@@ -48,7 +48,12 @@ export function sampleR30InterlayerRide(ride:R30InterlayerRide,now:number){
  if(ride.linkId!==r30InterlayerLiftSite.id||!ride.riderId||!Number.isSafeInteger(ride.id)||ride.id<=0||
  ![ride.departedAt,ride.travelMs,now].every(Number.isFinite)||ride.travelMs<20000||ride.travelMs>30000||
  now<ride.departedAt||(!down&&!up))return;
- const progress=Math.min(1,(now-ride.departedAt)/ride.travelMs),smooth=progress*progress*(3-2*progress);
+ const progress=Math.min(1,(now-ride.departedAt)/ride.travelMs);
+ // Door motion is restricted to a stationary dock. Preserve the accepted
+ // travel clock, arrival time and both endpoint anchors.
+ const dwell=650;
+ const moving=Math.max(0,Math.min(1,(now-ride.departedAt-dwell)/(ride.travelMs-2*dwell)));
+ const smooth=moving*moving*(3-2*moving);
  const h=down?top.height+(bottom.height-top.height)*smooth:bottom.height+(top.height-bottom.height)*smooth;
  return {progress,height:h,eye:{east:top.east,north:top.north,height:h+1.6},arrived:progress===1};
 }

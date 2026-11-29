@@ -143,8 +143,13 @@ export function mountR30LiftPresentation(parent:Group,shaft:Point,landing:Point,
  function sample(trip:DreamChainTrip,now:number){
   if(disposed||![now,trip.departedAt,trip.travelMs].every(Number.isFinite)||trip.travelMs<=0)return;
   const t=Math.max(0,Math.min(1,(now-trip.departedAt)/trip.travelMs));
-  const u=trip.direction==='down'?t:1-t;
   const route=trip.ridePath;
+  // Only the surveyed relocated route has physical boarding docks at
+  // both endpoints. During its 650ms door stroke, keep the cabin at dock.
+  // This changes no trip duration or accepted arrival timestamp.
+  const dwell=Math.min(650,trip.travelMs*.1);
+  const moving=route&&!trip.first?Math.max(0,Math.min(1,((now-trip.departedAt)-dwell)/(trip.travelMs-2*dwell))):t;
+  const u=trip.direction==='down'?moving:1-moving;
   // The replacement bore is supplied by the actual A/B/C mount. Reuse
   // this original cage, never render the old slanted lining on the new axis.
   if(route&&(trip.first||![route.shaft.east,route.shaft.north,route.shaft.height,route.landing.east,route.landing.north,route.landing.height].every(Number.isFinite)||
@@ -154,7 +159,7 @@ export function mountR30LiftPresentation(parent:Group,shaft:Point,landing:Point,
   cage.position.copy(p);cage.rotation.z=sway;
   // First fall retains its intact opening shot then snaps. Regular
   // rides show an inward closing/opening door at the two dock ends.
-  const open=trip.first?0:Math.max(0,1-Math.min(t,1-t)*trip.travelMs/650);
+  const open=route&&!trip.first?Math.max(0,1-Math.min(t,1-t)*trip.travelMs/dwell):0;
   setDoor(open);setRope(p,route?.shaft??shaft);
   if(trip.first&&t>=.68)rope.visible=false;
   lamp.intensity=trip.first&&t>.66?9*(.35+.65*Math.abs(Math.sin(t*145))):9;

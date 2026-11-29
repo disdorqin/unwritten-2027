@@ -63,7 +63,9 @@ test('same original lift serves certified new axis; first fall remains original 
   // Measure actual moving mesh corners in the certified bore frame,
   // including sway, door and guide shoes. No bounding-box shortcut.
   for(const elapsed of [0,325,650,12500,24350,24675,24999]){
-   shaft.sample(up,now+elapsed);parent.updateMatrixWorld(true);
+   const cue=shaft.sample(up,now+elapsed)!;parent.updateMatrixWorld(true);
+   if(elapsed<650)assert.ok(Math.abs(cue.eye.height-lower.world.height-1.59)<1e-6);
+   if(elapsed>24350)assert.ok(Math.abs(cue.eye.height-axis.height-1.59)<1e-6);
    const center=shaft.cage.getWorldPosition(new Vector3());
    const matrix=new Matrix4();
    shaft.cabinFrame.traverse(node=>{

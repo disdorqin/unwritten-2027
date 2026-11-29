@@ -46,7 +46,9 @@ test('49m shaft station models align to the registered feet and preserve a real 
    }
   });
   for(const elapsed of [0,325,650,12500,24350,24675,24999]){
-   lift.present(ride,ride.departedAt+elapsed,true);parent.updateMatrixWorld(true);
+   const cue=lift.present(ride,ride.departedAt+elapsed,true)!;parent.updateMatrixWorld(true);
+   if(elapsed<650)assert.equal(cue.height,site.upper.foot.height);
+   if(elapsed>24350)assert.equal(cue.height,site.lower.foot.height);
    const frame=lift.cage.matrixWorld.clone().invert();
    lift.cage.traverse(node=>{
     if(!(node instanceof InstancedMesh))return;
