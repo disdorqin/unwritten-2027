@@ -11,7 +11,7 @@ export const warriorCa01ArchSample = Object.freeze({
   source: 'KayKit Dungeon Pack Free 1.1 (CC0) silhouette study; source cache in .evidence/goal-assets/goal-a/os30-kaykit-dungeon',
   derived: 'original Three.js voxel masonry geometry; no third-party mesh/texture copied',
   owner: 'goal-a', domain: 'underground/warrior-city', space: 'main-route/east-43', revision: 'ca01-arch-r1',
-  state: 'S0', prototype: 'warrior-stone-arch-voxel-v1', bounds: Object.freeze({ minEast: 42.5, maxEast: 43.5, minNorth: -4.25, maxNorth: 4.25, minY: 0, maxY: 7.2 }),
+  state: 'S0', prototype: 'warrior-stone-arch-voxel-v1', bounds: Object.freeze({ minEast: 42.5, maxEast: 43.5, minNorth: -4.25, maxNorth: 4.25, minY: 0, maxY: 7.5 }),
 });
 
 type Block = Readonly<{ family: 'stone' | 'shade' | 'tan'; e: number; y: number; n: number; w: number; h: number; d: number; yaw: number }>;
@@ -24,12 +24,12 @@ function add(family: Block['family'], e: number, y: number, n: number, w: number
 
 // Two squat segmented piers sit outside the 3.4m contract opening.
 for (const side of [-1, 1]) {
-  for (let course = 0; course < 7; course++) {
+  for (let course = 0; course < 8; course++) {
     const y = .36 + course * .42;
     add((course + (side > 0 ? 1 : 0)) % 5 ? 'stone' : 'shade', 43, y, side * 3.73, .98, .39, .72);
     add(course % 3 === 0 ? 'tan' : 'shade', 43, y, side * 3.73, 1.04, .055, .79);
   }
-  add('tan', 43, 3.13, side * 3.73, 1.18, .23, .91);
+  add('tan', 43, 3.62, side * 3.73, 1.18, .23, .91);
 }
 
 // A shallow, individually jointed arch. The central walk lane remains 6.2m
