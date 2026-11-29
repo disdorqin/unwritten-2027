@@ -316,6 +316,9 @@ node tools/verify-sky-city-region.mjs
 
 
 
+梦境/空城桥接（需候选宿主补丁 `0002-sky-city-dream-presentation.patch`）：临时应用补丁后运行 `node tools/verify-sky-city-region.mjs --require-dream` 得到 `dreamBridge: true`，同一相机下梦境态 `calls 112→121 / triangles 111,768→112,344`，截图 `pf05-sky-city-region-dream.png`；还原补丁后再次运行为 `dream.supported=false` 且 `ok:true`，页面不会因缺少宿主 API 而失败。
+
+边界：这只证明“真实宿主能把离散梦境态暴露给独立页面、且页面在两种宿主形态下都能工作”；**不是**状态切换的帧成本与画质对照，也**不是** viewer 已接线。宿主侧仍需总控把 `setDreamPresentation` 收入公共接口并按权威状态调用。
 ### 地下矿区（非地表域，认证第一矿）
 
 地下域由 `mountUndergroundDomainHost({parent, road})` 挂载，注册依赖实时西侧坑道（`mountWestCraterRoad`）。独立 harness（`engine-perf-demo/underground-region.html`）用平坦西侧高度、`northLimit=400` 建出可注册的坑道（200 时 C2 暖光链在 rim-05 报「lacks surveyed ground」，因为坑缘环超出 north 边界），取 `host.mounted.group` 为根，并在测量前 `road.group.visible=false`，只测矿区本身：
