@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ShaderMaterial } from 'three';
 import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
-  type Mesh, type MeshLambertMaterial, type MeshStandardMaterial } from 'three';
+  type Mesh, type MeshLambertMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
 import { mountSkyCityHost } from '../tools/voxel-tavern/town-blockout/sky-city-host';
 import { createSkyCitySite } from '../tools/voxel-tavern/town-blockout/sky-city-site';
@@ -79,6 +79,14 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
   const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
   const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
+  const crown = full.group.getObjectByName('sky-city-crown-opening-axis')!;
+  const crystal = full.group.getObjectByName('sky-city-stardust-crystal')!;
+  const rootPulse = full.group.getObjectByName('sky-city-root-pulse')!;
+  const crystalMaterials: Array<{ emissiveIntensity: number }> = [];
+  crystal.traverse(object => { const mesh = object as Mesh; const material = mesh.material as { emissiveIntensity?: number };
+    if (mesh.isMesh && typeof material.emissiveIntensity === 'number') crystalMaterials.push(material as { emissiveIntensity: number }); });
+  const rootPulseMaterial = rootPulse.children.find(object => (object as Mesh).isMesh) as Mesh;
+  const rootPulseEmissive = rootPulseMaterial.material as { emissiveIntensity: number };
   const guardianFlower = full.group.getObjectByName('sky-city-guardian-flower-hand')!;
   const waterfall = full.group.getObjectByName('four-water-curtains') as Mesh;
   const waterfallMaterial = waterfall.material as ShaderMaterial;
@@ -90,6 +98,11 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   assert.ok(windows && lanterns && petals);
   assert.equal(petalBatch?.isInstancedMesh, true);
   assert.equal(petalBatch.count, 18);
+  assert.deepEqual(crown.scale.toArray(), [.69, .78, .69]);
+  assert.equal(crystal.position.y, .18);
+  assert.ok(crystalMaterials.length > 0);
+  assert.equal(crystalMaterials[0]!.emissiveIntensity, .14);
+  assert.ok(rootPulseMaterial?.isMesh && typeof rootPulseEmissive.emissiveIntensity === 'number');
   assert.equal(indicators.children.length, 5);
   assert.equal(indicatorMaterial.emissiveIntensity, 0, 'empty-city instruments start stopped and dark');
   assert.equal(dish.rotation.y, 0);
@@ -146,6 +159,11 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.equal(windows.visible, true);
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
+      assert.deepEqual(crown.scale.toArray(), [1, 1, 1], 'the dream opens the existing tree canopy');
+      assert.ok(Math.abs(crystal.rotation.y - elapsed * .36) < 1e-12);
+      assert.ok(Math.abs(crystal.position.y - (.18 + Math.sin(elapsed * 1.07) * .15)) < 1e-12);
+      assert.ok(Math.abs(crystalMaterials[0]!.emissiveIntensity - (.46 + Math.sin(elapsed * 1.5) * .14)) < 1e-12);
+      assert.ok(Math.abs(rootPulseEmissive.emissiveIntensity - (.30 + Math.sin(elapsed * 1.5) * .15)) < 1e-12);
       assert.equal(residentEchoes.visible, true);
       assert.ok(residentEchoes.children.some((echo, index) =>
         echo.position.y !== echoHomes[index]![1]), 'the three named soul stations become present as dream-only echoes');
@@ -172,6 +190,11 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.equal(windows.visible, false);
       assert.equal(lanterns.visible, false);
       assert.equal(petals.visible, false);
+      assert.deepEqual(crown.scale.toArray(), [.69, .78, .69]);
+      assert.equal(crystal.rotation.y, 0);
+      assert.equal(crystal.position.y, .18);
+      assert.equal(crystalMaterials[0]!.emissiveIntensity, .14);
+      assert.equal(rootPulseEmissive.emissiveIntensity, .05);
       assert.deepEqual(geometrySignature(), geometryBefore);
       assert.deepEqual(collisionSignature(), collisionBefore);
     }
