@@ -278,6 +278,34 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
   treadMesh.computeBoundingSphere();
   riserMesh.computeBoundingSphere();
   group.add(treadMesh, riserMesh);
+  // The staircase is a physical engineered viaduct, not a ribbon floating
+  // over the ground. Sample each pier's foundation from the same owner.
+  const pierMaterial=new MeshLambertMaterial({color:'#8b9285',flatShading:true});
+  const pierGeometry=new BoxGeometry(1,1,1);
+  const pierBounds:Array<{east:number;north:number;bottom:number;top:number}>=[];
+  const pierCount=12;
+  const piers=new InstancedMesh(pierGeometry,pierMaterial,pierCount);piers.name='isle-stair-structural-piers';
+  let usedPiers=0;
+  for(let i=1;i<=pierCount;i++){
+    const t=i/(pierCount+1);
+    const e=stairStart.east+(stairEnd.east-stairStart.east)*t,n=stairStart.north+(stairEnd.north-stairStart.north)*t;
+    const floor=options.terrainSupport(e,n)!;
+    const lowT=Math.max(0,t-.90/routeLength);
+    const top=supportedStartHeight+rise*(Math.floor(lowT*treadCount)+1)-.20;
+    if(!Number.isFinite(floor))throw new Error('Stair pier requires canonical foundation support');
+    if(top-floor<.3)continue;
+    stepBase.position.set(e,(floor+top)/2,-n);stepBase.rotation.set(0,yaw,0);stepBase.scale.set(.82,top-floor,.82);stepBase.updateMatrix();
+    piers.setMatrixAt(usedPiers++,stepBase.matrix);pierBounds.push({east:e,north:n,bottom:floor,top});
+  }
+  piers.count=usedPiers;piers.instanceMatrix.needsUpdate=true;piers.computeBoundingSphere();group.add(piers);
+  const stringers=new InstancedMesh(pierGeometry,pierMaterial,2);stringers.name='isle-stair-load-bearing-stringers';
+  for(const [i,s]of [-1,1].entries()){
+    const start=new Vector3(stairStart.east+sideEast*.99*s,supportedStartHeight-.1,-stairStart.north-sideNorth*.99*s);
+    const end=new Vector3(stairEnd.east+sideEast*.99*s,reachable.top-.34,-stairEnd.north-sideNorth*.99*s);
+    const axis=end.clone().sub(start);stepBase.position.copy(start).addScaledVector(axis,.5);
+    stepBase.quaternion.setFromUnitVectors(new Vector3(1,0,0),axis.clone().normalize());stepBase.scale.set(axis.length(),.27,.25);stepBase.updateMatrix();stringers.setMatrixAt(i,stepBase.matrix);
+  }
+  stringers.instanceMatrix.needsUpdate=true;stringers.computeBoundingSphere();group.add(stringers);
   const bridgeLength=Math.hypot(landingEnd.east-stairEnd.east,landingEnd.north-stairEnd.north);
   const landingGeo=new BoxGeometry(1,1,1);
   const landingDeck=new Mesh(landingGeo,materials[0]!);
@@ -389,12 +417,13 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
       if (feet >= reachable.top - .05 && Math.abs(feet - reachable.top) <= .55) return support;
       support = landingSupportAt(east,north)??stairSupportAt(east, north);
     }
-    if (!support || Math.abs(feet - support.height) > (support.kind === 'stair' ? .18 : .55)) return undefined;
+    if (!support || Math.abs(feet - support.height) > (support.kind === 'stair' ? .18+1e-6 : .55)) return undefined;
     return support;
   }
 
   function blocked(east: number, north: number, feet: number, bodyHeight = 1.8, radius = .28) {
     if (![east, north, feet, bodyHeight, radius].every(Number.isFinite) || bodyHeight <= 0 || radius < 0) return true;
+    if(pierBounds.some(p=>feet<p.top&&feet+bodyHeight>p.bottom&&Math.hypot(east-p.east,north-p.north)<=.58+radius))return true;
     const departure=launchLocal(east,north),landing=landingLocal(east,north);
     // Rails have tangible shoulder bounds. Central approach remains clear.
     if(feet<reachable.top+1.04&&feet+bodyHeight>reachable.top &&
