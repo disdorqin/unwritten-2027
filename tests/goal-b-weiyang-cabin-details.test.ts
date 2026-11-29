@@ -27,6 +27,13 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
       assert.ok(group.children.every(child => child.position.z <= -.75), `${id} details stay beyond the doorway approach`);
     }
     assert.ok(findByName(details.get('bridge')!, 'bridge-detail-chart-instrument'));
+    const chartLeaf = findByName(details.get('bridge')!, 'bridge-detail-missing-chart-page') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown;
+    };
+    assert.deepEqual(chartLeaf.userData, { visualOnly: true, blankText: true });
+    assert.ok(chartLeaf.getObjectByName('bridge-detail-missing-chart-page-blank-leaf'));
+    assert.equal(chartLeaf.getObjectByName('bridge-detail-chart-transcript'), undefined,
+      'the bridge clue remains an empty page until the text owner supplies it');
     assert.ok(findByName(details.get('broadcast')!, 'broadcast-detail-headset'));
     const recording = findByName(details.get('broadcast')!, 'broadcast-detail-archived-recording-cartridge') as {
       userData: Record<string, unknown>; getObjectByName(name: string): unknown;

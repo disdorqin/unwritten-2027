@@ -97,6 +97,15 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
     tick.position.set(0, .025, -.26);
     tick.rotation.y = i * Math.PI / 4;
   }
+  const chartLeaf = new Group();
+  chartLeaf.name = 'bridge-detail-missing-chart-page';
+  chartLeaf.userData = { visualOnly: true, blankText: true };
+  chartLeaf.position.set(-3.02, 1.02, -3.0);
+  bridge.add(chartLeaf);
+  box(chartLeaf, 'bridge-detail-missing-chart-page-blank-leaf', paper, 0, .015, 0, .42, .018, .30);
+  for (const [side, edge] of [[-1, 'left'], [1, 'right']] as const) {
+    box(chartLeaf, `bridge-detail-missing-chart-page-${edge}-clip`, brass, side * .187, .03, 0, .045, .025, .06);
+  }
 
   // Broadcast-room service wear: headset, coiled lead, and tactile console keys.
   const broadcast = detailGroups.get('broadcast')!;
