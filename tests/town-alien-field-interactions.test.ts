@@ -57,6 +57,17 @@ test('GA23/24/R6: every local field task has a supported, collision-free approac
     const domain = GOAL_A_DOMAINS.find(({ id }) => id === approach.domainId)!;
     const spec = goalAInteractionFor(approach.domainId);
     assert.equal(spec.id, approach.taskId);
+    const [joinEast, joinNorth] = approach.path[0]!;
+    const routeJoinDistance = Math.min(...domain.route.slice(0, -1).map((a, index) => {
+      const b = domain.route[index + 1]!;
+      const dx = b.east - a.east, dn = b.north - a.north;
+      const length2 = dx * dx + dn * dn;
+      const t = length2 === 0 ? 0 : Math.max(0, Math.min(1,
+        ((joinEast - a.east) * dx + (joinNorth - a.north) * dn) / length2));
+      return Math.hypot(joinEast - (a.east + dx * t), joinNorth - (a.north + dn * t));
+    }));
+    assert.ok(routeJoinDistance <= 0.25,
+      `${domain.id} task approach must join the registered domain route (gap ${routeJoinDistance.toFixed(2)}m)`);
     const scene = createGoalARegionScene(domain, 8);
     scene.root.updateMatrixWorld(true);
     for (let segment = 0; segment + 1 < approach.path.length; segment++) {
