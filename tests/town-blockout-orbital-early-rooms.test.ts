@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, Mesh, Scene, Vector3 } from 'three';
+import { Scene, Vector3 } from 'three';
 import { createOrbitalEarlyRooms } from '../tools/voxel-tavern/town-blockout/orbital-early-rooms';
 
 test('the two arrivals and door approaches are distinct, walkable and face into the airlock', () => {
@@ -9,8 +9,8 @@ test('the two arrivals and door approaches are distinct, walkable and face into 
   scene.add(group);
   assert.equal(group.parent, scene);
   assert.equal(group.name, 'orbital-early-rooms');
-  assert.ok(group.getObjectByName('orbital-airlock') instanceof Group);
-  assert.ok(group.getObjectByName('orbital-cockpit') instanceof Group);
+  assert.equal(group.getObjectByName('orbital-airlock')?.type, 'Group');
+  assert.equal(group.getObjectByName('orbital-cockpit')?.type, 'Group');
   for (const { frame, approach, arrival } of Object.values(ports)) {
     assert.equal(arrival.ground, 0);
     assert.ok(isWalkable(approach.x, approach.n));
@@ -28,7 +28,7 @@ test('the two destinations use town-chronicle rings and the status wall has just
     const frame = group.getObjectByName(name);
     assert.ok(frame);
     assert.ok(frame.children.some(child => child.name === 'town-chronicle-ring'));
-    assert.ok(frame.getObjectByName('closed-door-surface') instanceof Mesh);
+    assert.equal(frame.getObjectByName('closed-door-surface')?.type, 'Mesh');
   }
   const names: string[] = [];
   group.traverse(object => { if (object.name.startsWith('status-')) names.push(object.name); });
