@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GOAL_A_DOMAINS } from './core/goal-a-domains';
+import { isBodyBlocked } from './geometry/collision';
 import { createGoalARegionScene, supportAtRegion, type GoalARegionScene } from './geometry/goal-a-region';
 
 const $ = <T extends HTMLElement>(id: string): T => {
@@ -92,17 +93,6 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   $('chunks').textContent = `${active.terrain.length} / 64`;
 }
 
-function isBlocked(x: number, footY: number, z: number): boolean {
-  if (!active) return true;
-  for (const box of active.colliders) {
-    if (box.role !== 'blocker') continue;
-    const [cx, cy, cz] = box.center, [hx, hy, hz] = box.halfExtents;
-    if (x >= cx - hx - 0.32 && x <= cx + hx + 0.32 && z >= cz - hz - 0.32 && z <= cz + hz + 0.32 &&
-      footY < cy + hy && footY + 1.7 > cy - hy) return true;
-  }
-  return false;
-}
-
 function setWalking(next: boolean): void {
   if (!active) return;
   walking = next;
@@ -167,7 +157,7 @@ function walk(delta: number): void {
   ];
   for (const [x, z] of candidates) {
     const support = supportAtRegion(active, x, -z);
-    if (!support || Math.abs(support.height - oldFoot) > 0.82 || isBlocked(x, oldFoot, z)) continue;
+    if (!support || Math.abs(support.height - oldFoot) > 0.82 || isBodyBlocked(active.colliders, x, oldFoot, z)) continue;
     camera.position.set(x, support.height + 1.65, z);
     syncEye();
     break;

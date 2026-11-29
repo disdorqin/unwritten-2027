@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
+import { isBodyBlocked } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/collision';
 import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
 
 test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and returns cleanly', () => {
@@ -16,6 +17,28 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
       const support = supportAtRegion(scene, anchor.east, anchor.north);
       assert.ok(support, `${domain.id}/${anchor.id} has real near support`);
       assert.ok(Number.isFinite(support.height));
+    }
+    if (domain.id === 'alien-red-landing') {
+      const station = domain.pois.find(({ id }) => id === 'landing-station')!;
+      const floor = supportAtRegion(scene, station.east, station.north);
+      assert.ok(floor);
+      assert.equal(floor.height, scene.sampler.sample(station.east, station.north).height + 1,
+        'world support follows the raised, real interior floor mesh');
+      const doorwayNorth = 96 - 8.9;
+      const doorway = supportAtRegion(scene, 80, doorwayNorth);
+      assert.ok(doorway);
+      assert.equal(isBodyBlocked(scene.colliders, 80, doorway.height, -doorwayNorth), false,
+        'world-space player body can pass through the actual open station threshold');
+    }
+    if (domain.id === 'alien-signal-relay') {
+      const station = domain.pois.find(({ id }) => id === 'signal-relay-station')!;
+      const doorwayNorth = station.north + 5.2;
+      const doorway = supportAtRegion(scene, station.east, doorwayNorth);
+      assert.ok(doorway);
+      assert.equal(isBodyBlocked(scene.colliders, station.east, doorway.height, -doorwayNorth), false,
+        'oriented hex walls leave the actual relay doorway clear');
+      assert.equal(isBodyBlocked(scene.colliders, station.east + 1.5, doorway.height, -(station.north + 4.42)), true,
+        'the adjacent oriented wall blocks the body');
     }
     assert.equal(supportAtRegion(scene, 512.01, 256), undefined, 'there is no wire/support beyond domain boundary');
     assert.ok(supportAtRegion(scene, 512, 512), 'last closed domain edge retains support from the final chunk');

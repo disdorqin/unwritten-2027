@@ -20,6 +20,8 @@ import {
 export interface DomainCollider {
   readonly center: readonly [number, number, number];
   readonly halfExtents: readonly [number, number, number];
+  /** Local Y rotation for a true oriented box, where applicable. */
+  readonly yaw?: number;
   readonly role: 'support' | 'blocker';
 }
 
@@ -102,8 +104,8 @@ function addAsset(
   asset.group.position.set(poi.east, originHeight, -poi.north);
   asset.group.rotation.y = yaw;
   root.add(asset.group);
+  const sin = Math.sin(yaw), cos = Math.cos(yaw);
   if ('colliders' in asset) {
-    const sin = Math.sin(yaw), cos = Math.cos(yaw);
     for (const box of asset.colliders) {
       const x = cos * box.center.x + sin * box.center.z;
       const z = cos * box.center.z - sin * box.center.x;
@@ -115,12 +117,32 @@ function addAsset(
         role: 'blocker',
       }));
     }
+    if ('supportSurfaces' in asset) {
+      for (const surface of asset.supportSurfaces) {
+        const x = cos * surface.centerEast + sin * surface.centerNorth;
+        const z = cos * surface.centerNorth - sin * surface.centerEast;
+        const hx = Math.abs(cos) * surface.halfWidth + Math.abs(sin) * surface.halfDepth;
+        const hz = Math.abs(sin) * surface.halfWidth + Math.abs(cos) * surface.halfDepth;
+        colliders.push(Object.freeze({
+          center: Object.freeze([poi.east + x, originHeight + surface.height, -poi.north + z]) as readonly [number, number, number],
+          halfExtents: Object.freeze([hx, 0, hz]) as readonly [number, number, number],
+          role: 'support',
+        }));
+      }
+    }
   } else {
     for (const box of asset.collision) {
       const [x, y, z] = box.center, [sx, sy, sz] = box.size;
+      const worldX = cos * x + sin * z;
+      const worldZ = cos * z - sin * x;
+      const boxYaw = yaw + (box.yaw ?? 0);
+      const boxCos = Math.cos(boxYaw), boxSin = Math.sin(boxYaw);
+      const hx = Math.abs(boxCos) * sx / 2 + Math.abs(boxSin) * sz / 2;
+      const hz = Math.abs(boxSin) * sx / 2 + Math.abs(boxCos) * sz / 2;
       colliders.push(Object.freeze({
-        center: Object.freeze([poi.east + x, originHeight + y, -poi.north + z]) as readonly [number, number, number],
-        halfExtents: Object.freeze([sx / 2, sy / 2, sz / 2]) as readonly [number, number, number],
+        center: Object.freeze([poi.east + worldX, originHeight + y, -poi.north + worldZ]) as readonly [number, number, number],
+        halfExtents: Object.freeze([hx, sy / 2, hz]) as readonly [number, number, number],
+        yaw: boxYaw,
         role: box.role,
       }));
     }
@@ -256,5 +278,19 @@ export function supportAtRegion(scene: GoalARegionScene, east: number, north: nu
   const chunkX = Math.min(Math.floor(east / 64), scene.domain.bounds.maxEast / 64 - 1);
   const chunkZ = Math.min(Math.floor(north / 64), scene.domain.bounds.maxNorth / 64 - 1);
   const chunk = scene.supportChunks.find(({ key }) => key.x === chunkX && key.z === chunkZ);
-  return chunk ? supportOnChunk(chunk, east, north) : undefined;
+  if (!chunk) return undefined;
+  const terrainSupport = supportOnChunk(chunk, east, north);
+  if (!terrainSupport) return undefined;
+  let height = terrainSupport.height;
+  const worldZ = -north;
+  for (const box of scene.colliders) {
+    if (box.role !== 'support') continue;
+    const [cx, cy, cz] = box.center, [hx, , hz] = box.halfExtents;
+    const angle = -(box.yaw ?? 0), cos = Math.cos(angle), sin = Math.sin(angle);
+    const dx = east - cx, dz = worldZ - cz;
+    const localEast = cos * dx - sin * dz, localZ = sin * dx + cos * dz;
+    if (Math.abs(localEast) <= hx && Math.abs(localZ) <= hz)
+      height = Math.max(height, cy + box.halfExtents[1]);
+  }
+  return Object.freeze({ height, normalEast: 0, normalUp: 1, normalNorth: 0 });
 }
