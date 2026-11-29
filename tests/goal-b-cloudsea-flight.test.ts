@@ -75,7 +75,7 @@ test('GB04 aircraft reverses at the host airspace boundary instead of leaving th
   const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flightBoundary = apron.runway.end.east;
   const flight = createGoalBStarportFlight(apron, {
-    world: makeWorld({ contains: point => point.east <= flightBoundary }),
+    world: makeWorld({ contains: point => point.east >= flightBoundary }),
     thrust: createFlightThrust(600),
   });
   try {
@@ -85,10 +85,10 @@ test('GB04 aircraft reverses at the host airspace boundary instead of leaving th
       state = flight.advance(.1, { throttle: 'full' })!;
     }
     assert.equal(state.phase, 'airborne');
-    assert.ok(state.heading > 1, 'runway points east before reaching boundary');
+    assert.ok(state.heading < -1, 'runway points west before reaching boundary');
     state = flight.advance(.1, { throttle: 'off' })!;
-    assert.ok(Math.abs(state.heading) > 1.5, 'the host boundary reflects the heading back into the world');
-    assert.ok(state.point.east <= flightBoundary);
+    assert.ok(state.heading > 1, 'the host boundary reflects the heading back into the world');
+    assert.ok(state.point.east >= flightBoundary);
   } finally {
     flight.dispose();
     apron.dispose();
@@ -99,8 +99,9 @@ test('GB04 uses host water surfaces and reaches the standard safe recovery state
   const apron = createGoalBCloudSeaStarport({ center: frozenTestCenter, supportAt: support });
   const flight = createGoalBStarportFlight(apron, {
     world: makeWorld({
-      surfaceAt: (east, north) => east > 32 ? { height: 500.05, kind: 'water', slopeDegrees: 0, obstacleAhead: 0 }
+      surfaceAt: (east, north) => east < 270 ? { height: 500.05, kind: 'water', slopeDegrees: 0, obstacleAhead: 0 }
         : snow(support(east, north)),
+      recoveryAt: () => ({ ...frozenTestCenter, height: support(frozenTestCenter.east, frozenTestCenter.north) }),
     }),
     thrust: createFlightThrust(600),
   });
@@ -112,7 +113,7 @@ test('GB04 uses host water surfaces and reaches the standard safe recovery state
     }
     assert.equal(state.phase, 'recovering');
     assert.equal(state.recovery, 'water');
-    assert.equal(state.point.east, 0, 'the host recovery point returns the player to sampled support');
+    assert.equal(state.point.east, frozenTestCenter.east, 'the host recovery point returns the player to sampled support');
     assert.ok(flight.skipRecovery());
     assert.equal(flight.snapshot()?.phase, 'landed');
   } finally {

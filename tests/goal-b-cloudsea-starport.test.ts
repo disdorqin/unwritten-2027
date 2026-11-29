@@ -9,30 +9,35 @@ const frozenTestCenter = { east: 320, north: 670 };
 test('64×64 m starport samples only canonical terrain and exposes a supported 40×4 m runway', () => {
   const observed: Array<[number, number]> = [];
   const apron = createGoalBCloudSeaStarport({
-    center: { east: 128, north: -64 },
+    center: frozenTestCenter,
     supportAt: (east, north) => { observed.push([east, north]); return ground(east, north); },
   });
   try {
     assert.equal(apron.group.name, 'goal-b-cloudsea-starport-apron');
     assert.equal(apron.runway.length, 40);
     assert.equal(apron.runway.width, 4);
-    assert.equal(apron.runway.start.east, 108);
-    assert.equal(apron.runway.end.east, 148);
+    assert.equal(apron.runway.start.east, 330, 'runway begins adjacent to the existing 331/662 start');
+    assert.equal(apron.runway.start.north, 662);
+    assert.equal(apron.runway.end.east, 290, '40 m runway preserves the old westward axis toward 288.5/662');
+    assert.equal(apron.runway.end.north, 662);
     assert.ok(observed.length > 4_200, 'the complete footprint was sampled before authoring the candidate');
     assert.ok(apron.group.getObjectByName('goal-b-starport-sampled-ground'));
     assert.ok(apron.group.getObjectByName('goal-b-starport-runway-40x4'));
     const runwayMesh = apron.group.getObjectByName('goal-b-starport-runway-40x4') as Mesh | undefined;
     assert.equal(runwayMesh?.geometry.getAttribute('position').count, 82, 'runway ribbon samples both edges each metre');
-    assert.equal(apron.supportAt(128, -64), ground(128, -64), 'runtime support delegates to the canonical sampler');
-    assert.equal(apron.supportAt(160.01, -64), undefined, 'support ends exactly at the 64 m apron boundary');
-    assert.equal(apron.isWalkable(128, -64), true);
-    assert.equal(apron.isWalkable(160, -64), false, 'capsule radius cannot cross the apron boundary');
+    assert.equal(apron.supportAt(frozenTestCenter.east, frozenTestCenter.north),
+      ground(frozenTestCenter.east, frozenTestCenter.north), 'runtime support delegates to the canonical sampler');
+    assert.equal(apron.supportAt(frozenTestCenter.east + 32.01, frozenTestCenter.north), undefined,
+      'support ends exactly at the 64 m apron boundary');
+    assert.equal(apron.isWalkable(frozenTestCenter.east, frozenTestCenter.north), true);
+    assert.equal(apron.isWalkable(frozenTestCenter.east + 32, frozenTestCenter.north), false,
+      'capsule radius cannot cross the apron boundary');
     assert.ok(apron.maxTerrainSlopeDegrees < 6);
   } finally {
     apron.dispose();
     apron.dispose();
   }
-  assert.equal(apron.supportAt(128, -64), undefined, 'disposed apron exposes no stale support');
+  assert.equal(apron.supportAt(frozenTestCenter.east, frozenTestCenter.north), undefined, 'disposed apron exposes no stale support');
 });
 
 test('GB03 apron contains the requested stations, assembly slots, and visual-only return point', () => {

@@ -16,6 +16,10 @@ export const goalBStarportSpec = Object.freeze({
   depth: 64,
   runwayLength: 40,
   runwayWidth: 4,
+  /** Preserve the surveyed north-terrace flight axis relative to the 320/670 apron anchor. */
+  runwayStartEastOffset: 10,
+  runwayEndEastOffset: -30,
+  runwayNorthOffset: -8,
   supportSampleSpacing: 1,
   defaultMaxSlopeDegrees: 6,
   parts: Object.freeze(['snow-wing', 'booster', 'navigation-core'] as const),
@@ -25,7 +29,6 @@ export type GoalBStarportAssemblyPart = typeof goalBStarportSpec.parts[number];
 export type GoalBStarportMarkerId = 'wind-sock' | 'rest-point' | 'wing-rack' | 'assembly' | 'viewing' | 'return';
 
 const half = goalBStarportSpec.width / 2;
-const runwayHalf = goalBStarportSpec.runwayLength / 2;
 const runwayHalfWidth = goalBStarportSpec.runwayWidth / 2;
 
 function finite(value: number, name: string) {
@@ -130,15 +133,19 @@ export function createGoalBCloudSeaStarport(options: GoalBStarportOptions) {
   geometries.add(runway.geometry);
   const runwayPositions = new Float32Array(41 * 2 * 3);
   const runwayIndices: number[] = [];
+  const runwayStartEast = goalBStarportSpec.runwayStartEastOffset;
+  const runwayEndEast = goalBStarportSpec.runwayEndEastOffset;
+  const runwayNorth = goalBStarportSpec.runwayNorthOffset;
   for (let i = 0; i <= 40; i++) {
-    const east = -runwayHalf + i;
-    const left = localSample(east, -runwayHalfWidth);
-    const right = localSample(east, runwayHalfWidth);
+    const east = runwayStartEast + (runwayEndEast - runwayStartEast) * i / 40;
+    const north = runwayNorth;
+    const left = localSample(east, north - runwayHalfWidth);
+    const right = localSample(east, north + runwayHalfWidth);
     if (left === undefined || right === undefined) throw new Error(`Canonical support missing across runway at east=${east}.`);
     // Surface matches the same 1 m sampled mesh edge; slight offset avoids z-fighting.
     const index = i * 6;
-    runwayPositions[index] = east; runwayPositions[index + 1] = left + .015; runwayPositions[index + 2] = runwayHalfWidth;
-    runwayPositions[index + 3] = east; runwayPositions[index + 4] = right + .015; runwayPositions[index + 5] = -runwayHalfWidth;
+    runwayPositions[index] = east; runwayPositions[index + 1] = left + .015; runwayPositions[index + 2] = -(north - runwayHalfWidth);
+    runwayPositions[index + 3] = east; runwayPositions[index + 4] = right + .015; runwayPositions[index + 5] = -(north + runwayHalfWidth);
     if (i < 40) runwayIndices.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
   }
   runway.geometry.setAttribute('position', new Float32BufferAttribute(runwayPositions, 3));
@@ -154,10 +161,11 @@ export function createGoalBCloudSeaStarport(options: GoalBStarportOptions) {
   dashes.name = 'goal-b-starport-runway-center-dashes';
   const transform = new Object3D();
   for (let i = 0; i < 16; i++) {
-    const east = -18.75 + i * 2.5;
-    const y = localSample(east, 0);
+    const fraction = (i + 1) / 17;
+    const east = runwayStartEast + (runwayEndEast - runwayStartEast) * fraction;
+    const y = localSample(east, runwayNorth);
     if (y === undefined) throw new Error(`Canonical runway support missing below dash ${i}.`);
-    transform.position.set(east, y + .035, 0);
+    transform.position.set(east, y + .035, -runwayNorth);
     transform.scale.set(1, 1, 1);
     transform.updateMatrix();
     dashes.setMatrixAt(i, transform.matrix);
@@ -253,8 +261,10 @@ export function createGoalBCloudSeaStarport(options: GoalBStarportOptions) {
     center: Object.freeze({ ...center }),
     markers,
     runway: Object.freeze({ length: goalBStarportSpec.runwayLength, width: goalBStarportSpec.runwayWidth,
-      start: Object.freeze({ east: center.east - runwayHalf, north: center.north }),
-      end: Object.freeze({ east: center.east + runwayHalf, north: center.north }) }),
+      start: Object.freeze({ east: center.east + goalBStarportSpec.runwayStartEastOffset,
+        north: center.north + goalBStarportSpec.runwayNorthOffset }),
+      end: Object.freeze({ east: center.east + goalBStarportSpec.runwayEndEastOffset,
+        north: center.north + goalBStarportSpec.runwayNorthOffset }) }),
     parts: goalBStarportSpec.parts,
     supportAt,
     isWalkable,
