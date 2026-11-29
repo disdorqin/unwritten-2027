@@ -103,9 +103,6 @@ async function main(): Promise<void> {
   scene.add(proxyParent);
   compile.attach(proxyParent);
   compile.apply();
-  proxyParent.traverse((object) => {
-    (object as {frustumCulled?: boolean}).frustumCulled = false;
-  });
 
   renderer.info.reset();
   renderer.render(scene, camera);

@@ -287,6 +287,27 @@ node tools/verify-sky-city-region.mjs
 
 
 
+### 地下矿区（非地表域，认证第一矿）
+
+地下域由 `mountUndergroundDomainHost({parent, road})` 挂载，注册依赖实时西侧坑道（`mountWestCraterRoad`）。独立 harness（`engine-perf-demo/underground-region.html`）用平坦西侧高度、`northLimit=400` 建出可注册的坑道（200 时 C2 暖光链在 rim-05 报「lacks surveyed ground」，因为坑缘环超出 north 边界），取 `host.mounted.group` 为根，并在测量前 `road.group.visible=false`，只测矿区本身：
+
+```powershell
+node tools/verify-underground-region.mjs
+```
+
+| 指标 | 数值 |
+| --- | --- |
+| 场景网格 / 候选部件 | 357 / 200 |
+| chunk（8m，mine 空间） | 22（merge 2 / instance 97） |
+| 遮罩源网格 | 169（single-member 24、transparent 5 保留原路径） |
+| 编译耗时 | 55.6 ms |
+| draw calls | 185 → 163（-11.9%） |
+| 三角形（实测帧） | 167,536 → 215,220（**+28.4%**） |
+
+- **这不是三角形面的胜利**：chunk 级合批把「每个网格各自视锥剔除」换成了「整块可见即整块绘制」，矿区又高度依赖共享几何实例，代理批次一旦进入视锥就画出整批实例，所以同一机位下三角面反而上升；draw 下降是真的，但必须继续做 per-cell 预算/LOD/距离裁剪才能同时压三角面。此结论与截图一起归档，不据此声称地下域达标。
+- 实测踩坑：`InstancedMesh.frustumCulled=false` 会让实例批次无条件全画，矿区现场多 +61k 三角；已改回 `true`（three 会按实例矩阵算包围球）。天空之城/地下两个 harness 都不再手工关代理剔除。
+- 限制：只测认证第一矿的单层单状态；西侧高度是平坦夹具、不是真实 town 地形；road/地形在测量中隐藏；截图只作几何目检（内部很暗）；未接生产 viewer、无同机位帧时间对照、无真机。
+
 ## PF07 候选配置（一个可校验的统一开关面）
 
 `candidate-profile.ts`（纯核心）把 3.3 的十项能力收进一个可检查的候选描述：`staticCompiler / variantDiff / persistentInstances / residency / voxelAo / meshAo / impostorLod / offlinePacks / retentionWarmup / lightmap`，并冻结 3.3 预算（draws ≤ 300、visible tris ≤ 1.5M、PC p95 ≤ 17ms、手机 p95 ≤ 34ms）、驻留带（128/384/1536m、滞回 32m、模拟 96m）、远景 LOD（<32px 图集、≥38.4px 回 3D，20% 滞回带）与空闲预算（8ms/片、30s 上限、每帧 2MiB/2 程序/静止 600ms）。

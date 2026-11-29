@@ -708,7 +708,11 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
         instanced.layers.mask = first.candidate.layers ?? 1;
         instanced.renderOrder = first.candidate.renderOrder ?? 0;
         instanced.name = `compiled-instance:${batchKey}`;
-        instanced.frustumCulled = false;
+        // Keep frustum culling: three computes an InstancedMesh bounding sphere
+        // from its instance matrices, so a batch that leaves the view is skipped
+        // instead of drawing every instance. (Disabling it made an underground
+        // measurement draw +61k triangles versus the frame it replaced.)
+        instanced.frustumCulled = true;
         instanced.matrixAutoUpdate = false;
         instanced.updateMatrix();
         group.add(instanced);
