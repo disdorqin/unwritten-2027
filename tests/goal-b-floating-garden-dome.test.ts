@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Group } from 'three';
+import { buildGoalBFloatingGardenDome, goalBFloatingGardenDomeAnchors } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-dome.ts';
+
+// Explicit local fixture: canonical ground is flat only for deterministic
+// module tests. It is not a production terrain implementation or owner.
+const flatFixture = () => ({
+  supportAt: (_east: number, _north: number) => 18,
+  blocked: (_east: number, _north: number, _feet: number, _radius: number, _bodyHeight: number) => false,
+});
+
+test('GB23 dome consumes frozen anchors, validates a canonical route and builds both landmarks', () => {
+  const parent = new Group();
+  const queried: Array<[number, number]> = [];
+  const fixture = flatFixture();
+  const dome = buildGoalBFloatingGardenDome({
+    supportAt: (east, north) => { queried.push([east, north]); return fixture.supportAt(east, north); },
+    blocked: fixture.blocked,
+  });
+  parent.add(dome.group);
+  try {
+    assert.deepEqual(goalBFloatingGardenDomeAnchors, {
+      entry: { east: 64, north: 64 }, return: { east: 80, north: 64 },
+      greenhouse: { east: 208, north: 192 }, crystalRootGarden: { east: 356, north: 340 },
+    });
+    assert.equal(dome.anchors.greenhouse.height, 18);
+    assert.equal(dome.anchors.crystalRootGarden.height, 18);
+    assert.ok(dome.route.length > 500, 'canonical support is sampled along the complete route and its shoulders');
+    assert.ok(queried.some(([east, north]) => east === 208 && north === 192));
+    assert.equal(dome.group.name, 'goal-b-floating-garden-dome-r1');
+    assert.ok(dome.group.getObjectByName('greenhouse-roof-glass-5'));
+    assert.ok(dome.group.getObjectByName('greenhouse-raised-bed-5'));
+    assert.ok(dome.group.getObjectByName('crystal-root-shallow-pool-visual-only'));
+    assert.ok(dome.group.getObjectByName('crystal-root-ring-path-visual-only'));
+    assert.ok(dome.group.getObjectByName('crystal-root-branch-6'));
+    assert.deepEqual(dome.surfaceAt(208, 192, 18), { height: 18, kind: 'canonical-ground' });
+    assert.equal(dome.surfaceAt(208, 192, 20), undefined);
+    assert.equal(dome.surfaceAt(Number.NaN, 192, 18), undefined);
+    assert.equal(dome.blocked(208, 176, 18), false, 'north doorway remains physically open');
+    assert.equal(dome.blocked(208, 208, 18), false, 'south doorway remains physically open');
+    assert.equal(dome.blocked(184, 192, 18), true, 'greenhouse side wall is collidable');
+    assert.equal(dome.blocked(356, 340, 18), true, 'central root sculpture is collidable');
+    assert.equal(dome.blocked(356, 354.4, 18), false, 'outer garden path remains traversable');
+    assert.ok(dome.route.some(point => point.east === 208 && point.north === 192));
+    assert.ok(dome.route.every(point => !dome.blocked(point.east, point.north, point.height)),
+      'the locally assembled route does not clip its own walls, props, or root sculpture');
+  } finally {
+    dome.dispose(); dome.dispose();
+  }
+  assert.equal(parent.children.length, 0);
+  assert.equal(dome.group.children.length, 0);
+  assert.equal(dome.surfaceAt(208, 192, 18), undefined);
+  assert.equal(dome.blocked(208, 192, 18), true);
+});
+
+test('dome fails closed for missing, non-finite, blocked, or over-grade canonical ground', () => {
+  const base = flatFixture();
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => undefined }), /Canonical support missing/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => Number.NaN }), /Canonical support missing/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, blocked: (east) => east > 100 && east < 101 }), /dome route|route shoulder/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: (east) => east > 170 ? 30 : 18 }), /route shoulder|exceeds 12% grade/);
+});
+
+test('dome refuses construction without both canonical query callbacks', () => {
+  assert.throws(() => buildGoalBFloatingGardenDome({ supportAt: () => 0 } as never), /supportAt and blocked callbacks/);
+  assert.throws(() => buildGoalBFloatingGardenDome(undefined as never), /supportAt and blocked callbacks/);
+});

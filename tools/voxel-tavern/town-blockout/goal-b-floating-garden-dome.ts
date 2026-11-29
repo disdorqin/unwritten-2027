@@ -1,0 +1,331 @@
+import {
+  BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  type BufferGeometry, type Material,
+} from 'three';
+import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest';
+
+export type GoalBFloatingGardenDomePoint = Readonly<{ east: number; north: number }>;
+export type GoalBFloatingGardenDomeOptions = Readonly<{
+  /** Canonical Goal-A terrain support in this room's local E/N frame. */
+  supportAt: (east: number, north: number) => number | undefined;
+  /** Canonical terrain/host collision; this visual module adds only local prop bounds. */
+  blocked: (east: number, north: number, feet: number, radius: number, bodyHeight: number) => boolean;
+}>;
+
+const BODY_RADIUS = .28;
+const BODY_HEIGHT = 1.8;
+const ROUTE_GRADE_LIMIT = .12;
+const manifest = getGoalBExpeditionManifest('alien-garden-dome')!;
+const frozenPoi = (id: string): GoalBFloatingGardenDomePoint => {
+  const poi = manifest.pois.find(item => item.id === id);
+  if (!poi) throw new Error(`Frozen floating-garden dome POI ${id} is missing.`);
+  return Object.freeze({ east: poi.anchor.east, north: poi.anchor.north });
+};
+
+/** Frozen local coordinates; Y is always resolved from the canonical sampler. */
+export const goalBFloatingGardenDomeAnchors = Object.freeze({
+  entry: Object.freeze({ east: manifest.entry.east, north: manifest.entry.north }),
+  return: Object.freeze({ east: manifest.return.east, north: manifest.return.north }),
+  greenhouse: frozenPoi('ecology-greenhouse'),
+  crystalRootGarden: frozenPoi('crystal-root-garden'),
+});
+
+const route: readonly GoalBFloatingGardenDomePoint[] = Object.freeze([
+  goalBFloatingGardenDomeAnchors.entry,
+  Object.freeze({ east: 140, north: 140 }),
+  Object.freeze({ east: 208, north: 140 }),
+  goalBFloatingGardenDomeAnchors.greenhouse,
+  Object.freeze({ east: 208, north: 230 }),
+  Object.freeze({ east: 280, north: 240 }),
+  // Approach the outer ring path rather than walking through the central roots.
+  Object.freeze({ east: 342, north: 340 }),
+  Object.freeze({ east: 280, north: 240 }),
+  Object.freeze({ east: 208, north: 230 }),
+  goalBFloatingGardenDomeAnchors.greenhouse,
+  Object.freeze({ east: 208, north: 140 }),
+  Object.freeze({ east: 140, north: 140 }),
+  goalBFloatingGardenDomeAnchors.return,
+]);
+
+function sampleSupport(options: GoalBFloatingGardenDomeOptions, east: number, north: number, label: string) {
+  const height = options.supportAt(east, north);
+  if (height === undefined || !Number.isFinite(height)) {
+    throw new Error(`Canonical support missing at ${label} (${east.toFixed(2)}, ${north.toFixed(2)}); dome build fails closed.`);
+  }
+  return height;
+}
+
+function validateRoute(options: GoalBFloatingGardenDomeOptions) {
+  const samples: Array<{ east: number; north: number; height: number }> = [];
+  for (let segment = 0; segment < route.length - 1; segment++) {
+    const a = route[segment]!;
+    const b = route[segment + 1]!;
+    const dx = b.east - a.east;
+    const dn = b.north - a.north;
+    const length = Math.hypot(dx, dn);
+    const steps = Math.max(1, Math.ceil(length));
+    for (let step = segment === 0 ? 0 : 1; step <= steps; step++) {
+      const t = step / steps;
+      const east = a.east + dx * t;
+      const north = a.north + dn * t;
+      const height = sampleSupport(options, east, north, 'dome route');
+      if (options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+        throw new Error(`Canonical host blocks dome route at (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
+      }
+      // Check a 4 m clear route corridor. Cross-section samples are terrain
+      // validation only; no visual path mesh becomes walkable support.
+      for (const side of [-2, -1, 1, 2]) {
+        const crossEast = east + (-dn / (length || 1)) * side;
+        const crossNorth = north + (dx / (length || 1)) * side;
+        const crossHeight = sampleSupport(options, crossEast, crossNorth, 'dome route shoulder');
+        if (Math.abs(crossHeight - height) > ROUTE_GRADE_LIMIT * Math.abs(side) + .04 ||
+            options.blocked(crossEast, crossNorth, crossHeight, BODY_RADIUS, BODY_HEIGHT)) {
+          throw new Error(`Dome route shoulder is not walkable near (${crossEast.toFixed(2)}, ${crossNorth.toFixed(2)}); build fails closed.`);
+        }
+      }
+      if (samples.length) {
+        const previous = samples[samples.length - 1]!;
+        const horizontal = Math.hypot(east - previous.east, north - previous.north);
+        if (horizontal > 0 && Math.abs(height - previous.height) / horizontal > ROUTE_GRADE_LIMIT + .015) {
+          throw new Error(`Dome route exceeds ${Math.round(ROUTE_GRADE_LIMIT * 100)}% grade near (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
+        }
+      }
+      samples.push({ east, north, height });
+    }
+  }
+  for (const [label, point] of [['entry', goalBFloatingGardenDomeAnchors.entry], ['return', goalBFloatingGardenDomeAnchors.return]] as const) {
+    const height = sampleSupport(options, point.east, point.north, label);
+    for (let i = 0; i < 16; i++) {
+      const angle = i * Math.PI / 8;
+      const east = point.east + Math.cos(angle) * 1.5;
+      const north = point.north + Math.sin(angle) * 1.5;
+      const rim = sampleSupport(options, east, north, `${label} apron`);
+      if (Math.abs(rim - height) > .2 || options.blocked(east, north, rim, BODY_RADIUS, BODY_HEIGHT)) {
+        throw new Error(`Dome ${label} apron is not clear and level; build fails closed.`);
+      }
+    }
+  }
+  return samples;
+}
+
+function validateLandmarkGround(options: GoalBFloatingGardenDomeOptions) {
+  const greenhouse = goalBFloatingGardenDomeAnchors.greenhouse;
+  const greenhouseCenter = sampleSupport(options, greenhouse.east, greenhouse.north, 'greenhouse center');
+  // A 4 m canonical grid checks the full 48 × 32 m foundation footprint.
+  // The meshes remain visual; this only rejects a pad too irregular for the
+  // fixed, level candidate structure.
+  for (let eastOffset = -24; eastOffset <= 24; eastOffset += 4) {
+    for (let northOffset = -16; northOffset <= 16; northOffset += 4) {
+      const east = greenhouse.east + eastOffset;
+      const north = greenhouse.north + northOffset;
+      const height = sampleSupport(options, east, north, 'greenhouse foundation');
+      if (Math.abs(height - greenhouseCenter) > .6 || options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+        throw new Error(`Greenhouse 48 × 32 m foundation is not clear and level at (${east}, ${north}); build fails closed.`);
+      }
+    }
+  }
+
+  const garden = goalBFloatingGardenDomeAnchors.crystalRootGarden;
+  const gardenCenter = sampleSupport(options, garden.east, garden.north, 'crystal-root garden center');
+  for (let i = 0; i < 48; i++) {
+    const angle = i * Math.PI / 24;
+    const east = garden.east + Math.cos(angle) * 12.2;
+    const north = garden.north + Math.sin(angle) * 12.2;
+    const height = sampleSupport(options, east, north, 'crystal-root ring path');
+    if (Math.abs(height - gardenCenter) > .35 || options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+      throw new Error(`Crystal-root ring path has no clear canonical support at (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
+    }
+  }
+  return { greenhouse: greenhouseCenter, crystalRootGarden: gardenCenter };
+}
+
+/**
+ * Build the B-owned ecology dome and crystal-root garden over injected
+ * canonical ground. This is a local candidate: it owns no terrain, authority,
+ * destination routing, or player-support mesh.
+ */
+export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOptions) {
+  if (!options || typeof options.supportAt !== 'function' || typeof options.blocked !== 'function') {
+    throw new TypeError('Canonical supportAt and blocked callbacks are required for the floating-garden dome.');
+  }
+  const routeSamples = validateRoute(options);
+  const ground = validateLandmarkGround(options);
+  const greenhouse = goalBFloatingGardenDomeAnchors.greenhouse;
+  const rootGarden = goalBFloatingGardenDomeAnchors.crystalRootGarden;
+  const greenhouseY = ground.greenhouse;
+  const gardenY = ground.crystalRootGarden;
+
+  const group = new Group();
+  group.name = 'goal-b-floating-garden-dome-r1';
+  group.userData = { roomCandidate: 'alien-garden-dome', terrainOwner: 'goal-a', authority: false,
+    supportOwner: 'canonical-injected', frozenManifest: manifest.domainId };
+  const geometries = new Set<BufferGeometry>();
+  const materials = new Set<Material>();
+  const geometry = <T extends BufferGeometry>(value: T): T => { geometries.add(value); return value; };
+  const material = (color: string, options: { transparent?: boolean; opacity?: number; metalness?: number; emissive?: string } = {}) => {
+    const value = new MeshStandardMaterial({ color, roughness: .78, metalness: options.metalness ?? .08,
+      transparent: options.transparent ?? false, opacity: options.opacity ?? 1, emissive: options.emissive ?? '#000000' });
+    materials.add(value); return value;
+  };
+  const stone = material('#858d82');
+  const frame = material('#a89a70', { metalness: .28 });
+  const glass = material('#8fd3c7', { transparent: true, opacity: .34, metalness: .12 });
+  const leaf = material('#567b55');
+  const bloom = material('#b8d1a0', { emissive: '#152b13' });
+  const crystal = material('#68c9c4', { metalness: .34, emissive: '#103c3b' });
+  const water = material('#4aaeb1', { transparent: true, opacity: .68, metalness: .15 });
+  const addBox = (name: string, east: number, north: number, y: number, width: number, height: number, depth: number,
+    mat: Material, rotationY = 0) => {
+    const mesh = new Mesh(geometry(new BoxGeometry(width, height, depth)), mat);
+    mesh.name = name; mesh.position.set(east, y + height / 2, -north); mesh.rotation.y = rotationY; group.add(mesh); return mesh;
+  };
+  const addCylinder = (name: string, east: number, north: number, y: number, radius: number, height: number,
+    mat: Material, radialSegments = 8) => {
+    const mesh = new Mesh(geometry(new CylinderGeometry(radius, radius * 1.08, height, radialSegments)), mat);
+    mesh.name = name; mesh.position.set(east, y + height / 2, -north); group.add(mesh); return mesh;
+  };
+
+  // 48 × 32 m conservatory. Walls are visual enclosure panels; the east
+  // entrance stays open and the injected terrain remains the only floor.
+  const cx = greenhouse.east; const cn = greenhouse.north;
+  const halfW = 24; const halfD = 16; const wallHeight = 5.2;
+  for (const [index, eastSign, northSign] of [
+    [0, -1, -1], [1, -1, 1], [2, 1, -1], [3, 1, 1],
+  ] as const) {
+    const e = cx + eastSign * halfW; const n = cn + northSign * halfD;
+    addCylinder(`greenhouse-frame-pylon-${index}`, e, n, greenhouseY, .28, wallHeight + 1.1, frame, 6);
+  }
+  // Low stone plinth sides. Both north/south center bays are open so the
+  // canonical route can cross the greenhouse without clipping its frame.
+  addBox('greenhouse-plinth-north-west', cx - 16, cn - halfD, greenhouseY, 16, .46, .45, stone);
+  addBox('greenhouse-plinth-north-east', cx + 16, cn - halfD, greenhouseY, 16, .46, .45, stone);
+  addBox('greenhouse-plinth-west', cx - halfW, cn, greenhouseY, .45, .46, 32, stone);
+  addBox('greenhouse-plinth-east-north', cx + halfW, cn - 8.5, greenhouseY, .45, .46, 15, stone);
+  addBox('greenhouse-plinth-east-south', cx + halfW, cn + 8.5, greenhouseY, .45, .46, 15, stone);
+  // Transparent glazing panels. North/south divide into bays; the south center
+  // bay is omitted to keep the entry physically open.
+  for (const side of [-1, 1]) {
+    for (let bay = 0; bay < 6; bay++) {
+      if (bay === 2 || bay === 3) continue;
+      const east = cx - 20 + bay * 8;
+      addBox(`greenhouse-glass-south-${bay}`, east, cn + halfD, greenhouseY + .46, 7.6, wallHeight, .16, glass);
+      addBox(`greenhouse-glass-north-${bay}`, east, cn - halfD, greenhouseY + .46, 7.6, wallHeight, .16, glass);
+    }
+  }
+  for (const side of [-1, 1]) for (let bay = 0; bay < 4; bay++) {
+    const north = cn - 12 + bay * 8;
+    addBox(`greenhouse-glass-side-${side}-${bay}`, cx + side * halfW, north, greenhouseY + .46, .16, wallHeight, 7.6, glass);
+  }
+  // Ribs and shallow segmented roof read as a glass conservatory, not a solid
+  // collision lid; the route/controller remains host-owned.
+  for (let rib = -2; rib <= 2; rib++) {
+    const east = cx + rib * 8;
+    const mesh = addBox(`greenhouse-roof-rib-${rib}`, east, cn, greenhouseY + wallHeight + .46, .22, .22, 32, frame);
+    mesh.rotation.z = .08 * Math.sign(rib || 1);
+  }
+  for (let bay = 0; bay < 6; bay++) {
+    addBox(`greenhouse-roof-glass-${bay}`, cx - 20 + bay * 8, cn, greenhouseY + wallHeight + .36,
+      7.7, .1, 31.6, glass);
+  }
+  for (let bed = 0; bed < 6; bed++) {
+    const east = cx - 17 + bed * 6.8;
+    addBox(`greenhouse-raised-bed-${bed}`, east, cn - 2, greenhouseY + .55, 2.5, .38, 10.5, stone);
+    for (let plant = 0; plant < 5; plant++) {
+      const north = cn - 6 + plant * 2;
+      addCylinder(`greenhouse-specimen-${bed}-${plant}`, east, north, greenhouseY + .93, .25, .55, leaf, 6);
+      const bud = addCylinder(`greenhouse-bloom-${bed}-${plant}`, east, north, greenhouseY + 1.42, .13, .28, bloom, 5);
+      bud.rotation.z = .35;
+    }
+  }
+  addBox('greenhouse-sample-workbench', cx + 15, cn + 3, greenhouseY + .6, 2.1, .9, .8, frame);
+  addBox('greenhouse-open-entry-marker', cx - 8.1, cn + halfD, greenhouseY, .45, 2.1, .45, frame);
+  addBox('greenhouse-open-entry-marker-east', cx + 8.1, cn + halfD, greenhouseY, .45, 2.1, .45, frame);
+  addBox('greenhouse-north-entry-marker', cx - 8.1, cn - halfD, greenhouseY, .45, 2.1, .45, frame);
+  addBox('greenhouse-north-entry-marker-east', cx + 8.1, cn - halfD, greenhouseY, .45, 2.1, .45, frame);
+
+  // Crystal-root garden: shallow visual pool and low ring path surround a
+  // branching sculpture. Ground and route are still sampled from Goal-A.
+  const pool = new Mesh(geometry(new CylinderGeometry(7.8, 8.2, .14, 16)), water);
+  pool.name = 'crystal-root-shallow-pool-visual-only';
+  pool.position.set(rootGarden.east, gardenY + .12, -rootGarden.north); group.add(pool);
+  const pathRing = new Mesh(geometry(new TorusGeometry(12.2, .28, 6, 48)), stone);
+  pathRing.name = 'crystal-root-ring-path-visual-only'; pathRing.rotation.x = Math.PI / 2;
+  pathRing.position.set(rootGarden.east, gardenY + .14, -rootGarden.north); group.add(pathRing);
+  for (let branch = 0; branch < 7; branch++) {
+    const angle = branch * Math.PI * 2 / 7;
+    const e = rootGarden.east + Math.cos(angle) * (1.1 + branch % 2 * .35);
+    const n = rootGarden.north + Math.sin(angle) * (1.1 + branch % 2 * .35);
+    const root = addCylinder(`crystal-root-branch-${branch}`, e, n, gardenY + .12, .34, 4.8 + branch % 3 * .7, branch % 2 ? frame : crystal, 6);
+    root.rotation.z = Math.cos(angle) * .22;
+    root.rotation.x = Math.sin(angle) * .22;
+    const tip = addCylinder(`crystal-root-tip-${branch}`, e + Math.cos(angle) * .7, n + Math.sin(angle) * .7,
+      gardenY + 4.7 + branch % 3 * .7, .21, .65, crystal, 5);
+    tip.rotation.z = Math.cos(angle) * .4;
+  }
+  addCylinder('crystal-root-heart', rootGarden.east, rootGarden.north, gardenY + .1, .65, 5.6, crystal, 6);
+  for (let marker = 0; marker < 4; marker++) {
+    const angle = marker * Math.PI / 2 + Math.PI / 4;
+    const e = rootGarden.east + Math.cos(angle) * 14.4;
+    const n = rootGarden.north + Math.sin(angle) * 14.4;
+    addCylinder(`crystal-root-path-marker-${marker}`, e, n, sampleSupport(options, e, n, 'root-garden path marker'), .18, .8, frame, 6);
+  }
+
+  const propBounds: Array<{ east: number; north: number; halfEast: number; halfNorth: number; minY: number; maxY: number }> = [];
+  const bound = (east: number, north: number, halfEast: number, halfNorth: number, minY: number, maxY: number) => {
+    propBounds.push({ east, north, halfEast, halfNorth, minY, maxY });
+  };
+  // Corner pylons and panel runs mirror the visible greenhouse walls. South
+  // doorway is centered at E208/N208 and remains a clear 8 m opening.
+  for (const eastSign of [-1, 1]) for (const northSign of [-1, 1]) {
+    bound(cx + eastSign * halfW, cn + northSign * halfD, .32, .32, greenhouseY, greenhouseY + wallHeight + 1.1);
+  }
+  bound(cx - 16, cn - halfD, 8, .24, greenhouseY, greenhouseY + wallHeight + .46);
+  bound(cx + 16, cn - halfD, 8, .24, greenhouseY, greenhouseY + wallHeight + .46);
+  bound(cx - halfW, cn, .24, halfD, greenhouseY, greenhouseY + wallHeight + .46);
+  bound(cx + halfW, cn, .24, halfD, greenhouseY, greenhouseY + wallHeight + .46);
+  bound(cx - 16, cn + halfD, 8, .24, greenhouseY, greenhouseY + wallHeight + .46);
+  bound(cx + 16, cn + halfD, 8, .24, greenhouseY, greenhouseY + wallHeight + .46);
+  // Raised beds and specimen clusters are tangible, but their 4 m aisles stay clear.
+  for (let bed = 0; bed < 6; bed++) bound(cx - 17 + bed * 6.8, cn - 2, 1.35, 5.4, greenhouseY, greenhouseY + 1.5);
+  bound(cx + 15, cn + 3, 1.1, .5, greenhouseY, greenhouseY + 1.5);
+  bound(cx - 8.1, cn + halfD, .3, .3, greenhouseY, greenhouseY + 2.1);
+  bound(cx + 8.1, cn + halfD, .3, .3, greenhouseY, greenhouseY + 2.1);
+  bound(cx - 8.1, cn - halfD, .3, .3, greenhouseY, greenhouseY + 2.1);
+  bound(cx + 8.1, cn - halfD, .3, .3, greenhouseY, greenhouseY + 2.1);
+  // Central root structure is collidable; the surrounding 24 m diameter ring
+  // remains open for the route and viewing.
+  bound(rootGarden.east, rootGarden.north, 1.1, 1.1, gardenY, gardenY + 6.5);
+  let disposed = false;
+  return Object.freeze({
+    group,
+    anchors: Object.freeze({
+      entry: Object.freeze({ ...goalBFloatingGardenDomeAnchors.entry, height: sampleSupport(options, 64, 64, 'entry') }),
+      return: Object.freeze({ ...goalBFloatingGardenDomeAnchors.return, height: sampleSupport(options, 80, 64, 'return') }),
+      greenhouse: Object.freeze({ ...greenhouse, height: greenhouseY }),
+      crystalRootGarden: Object.freeze({ ...rootGarden, height: gardenY }),
+    }),
+    route: Object.freeze(routeSamples.map(sample => Object.freeze({ ...sample }))),
+    surfaceAt(east: number, north: number, feet: number) {
+      if (disposed || ![east, north, feet].every(Number.isFinite)) return undefined;
+      const height = options.supportAt(east, north);
+      if (height === undefined || !Number.isFinite(height) || Math.abs(height - feet) > .55) return undefined;
+      return Object.freeze({ height, kind: 'canonical-ground' as const });
+    },
+    blocked(east: number, north: number, feet: number, radius = BODY_RADIUS, bodyHeight = BODY_HEIGHT) {
+      if (disposed || ![east, north, feet, radius, bodyHeight].every(Number.isFinite) || radius < 0 || bodyHeight <= 0) return true;
+      if (options.blocked(east, north, feet, radius, bodyHeight)) return true;
+      return propBounds.some(bounds => {
+        const withinPlan = Math.abs(east - bounds.east) <= bounds.halfEast + radius &&
+          Math.abs(north - bounds.north) <= bounds.halfNorth + radius;
+        return withinPlan && feet < bounds.maxY && feet + bodyHeight > bounds.minY;
+      });
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      geometries.forEach(value => value.dispose());
+      materials.forEach(value => value.dispose());
+      group.removeFromParent(); group.clear();
+    },
+  });
+}
