@@ -100,6 +100,14 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
       assert.ok(cargoDetail.children.some(child => child.name === 'cargo-crate-blank-stencil-plate'));
       assert.equal(cargoDetail.children.filter(child => child.name.startsWith('cargo-crate-corner-cap')).length, 4);
     }
+    const hydroponicLeaves = band.group.children.flatMap(child => {
+      const matches: Object3D[] = [];
+      child.traverse(object => { if (object.name.startsWith('life-hydroponics-leaf-')) matches.push(object); });
+      return matches;
+    });
+    assert.equal(hydroponicLeaves.length, 9, 'three hydroponic trays carry low-poly crop clusters beneath their canopies');
+    assert.ok(hydroponicLeaves.every(leaf => leaf.geometry.type === 'DodecahedronGeometry' &&
+      leaf.userData.visualOnly && leaf.userData.support === false && leaf.userData.collision === false));
   } finally {
     band.dispose();
   }

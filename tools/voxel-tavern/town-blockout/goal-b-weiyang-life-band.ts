@@ -27,7 +27,9 @@ const roomHeight = 3.6;
 const wallThickness = .16;
 const roomStep = 7;
 const roomCenters = Array.from({ length: 7 }, (_, index) => 3.5 + index * roomStep);
-const palette = Object.freeze({ hull: 0x374553, brass: 0xb39a72, cool: 0x9bcdd9, dark: 0x202a31, warm: 0x796b59 });
+const palette = Object.freeze({
+  hull: 0x374553, brass: 0xb39a72, cool: 0x9bcdd9, dark: 0x202a31, warm: 0x796b59, foliage: 0x718b64,
+});
 const roomSpec: readonly Readonly<{ id: GoalBWeiyangLifeBandRoomId; label: string; side: -1 | 1; index: number }>[] = [
   { id: 'observation', label: '观测', side: 1, index: 0 },
   { id: 'berth', label: '铺位', side: -1, index: 0 },
@@ -74,15 +76,17 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
   const cool = new MeshStandardMaterial({ color: palette.cool, emissive: 0x24404a, roughness: .62 });
   const dark = new MeshStandardMaterial({ color: palette.dark, roughness: .9, metalness: .12 });
   const warm = new MeshStandardMaterial({ color: palette.warm, roughness: .94 });
-  const materials = new Set<Material>([hull, trim, cool, dark, warm]);
+  const foliage = new MeshStandardMaterial({ color: palette.foliage, roughness: 1, flatShading: true });
+  const materials = new Set<Material>([hull, trim, cool, dark, warm, foliage]);
   const boxGeometry = new BoxGeometry(1, 1, 1);
   const portholeGeometry = new TorusGeometry(.6, .08, 6, 16);
   const plateGeometry = new CylinderGeometry(.18, .18, .035, 10);
   const breadGeometry = new DodecahedronGeometry(.1, 0);
+  const leafGeometry = new DodecahedronGeometry(.18, 0);
   const cupGeometry = new CylinderGeometry(.07, .064, .18, 10);
   const cupHandleGeometry = new TorusGeometry(.055, .014, 6, 10);
   const geometries = new Set<BufferGeometry>([
-    boxGeometry, portholeGeometry, plateGeometry, breadGeometry, cupGeometry, cupHandleGeometry,
+    boxGeometry, portholeGeometry, plateGeometry, breadGeometry, leafGeometry, cupGeometry, cupHandleGeometry,
   ]);
   const collisions: LocalBox[] = [];
   let disposed = false;
@@ -241,6 +245,15 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
           add('hydroponic-grow-tray', hull, spec.side * 1.7, .46, z, 1.0, .7, 1.35);
           add('hydroponic-canopy', cool, spec.side * 1.7, 1.92, z, .9, .08, 1.15, false);
           add('hydroponic-stem', trim, spec.side * 1.7, 1.15, z, .12, 1.15, .12, false);
+          for (let leaf = 0; leaf < 3; leaf++) {
+            const sprig = new Mesh(leafGeometry, foliage);
+            sprig.name = `life-hydroponics-leaf-${Math.round(z * 10)}-${leaf}`;
+            sprig.position.set(spec.side * 1.7 + (leaf - 1) * .19,
+              1.48 + (leaf === 1 ? .13 : 0), z + (leaf % 2 ? .16 : -.16));
+            sprig.scale.set(.82, .68, .78);
+            sprig.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-weiyang-life-band' };
+            room.add(sprig);
+          }
         }
         break;
       case 'cargo':
