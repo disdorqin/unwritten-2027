@@ -79,6 +79,11 @@ function parseArgs(argv) {
     else if (arg === '--audit') options.audit = true;
   else if (arg === '--compile') options.compile = true;
   else if (arg === '--cell-size') options.cellSize = Number(next());
+  else if (arg === '--export-pack') options.exportPack = next();
+  else if (arg === '--radius') options.radius = Number(next());
+  else if (arg === '--center') options.center = next().split(',').map((value) => Number(value.trim()));
+  else if (arg === '--min-merge-members') options.minMergeMembers = Math.max(1, Number(next()) | 0);
+  else if (arg === '--max-triangles-per-mesh') options.maxTrianglesPerMesh = Math.max(1, Number(next()) | 0);
     else if (arg === '--isolated') options.isolated = true;
     else if (arg === '--browser') options.browser = next();
     else if (arg === '--no-server') options.server = false;
@@ -309,6 +314,138 @@ __ep.compileWorld = (options = {}) => {
     chunks,
     exemptionCounts,
     exemptionSamples: compile.exemptions.slice(0, 40),
+  };
+};
+__ep.exportStaticRegion = async (options = {}) => {
+  // Compiles only the meshes around the current landing point into merged
+  // static batches and serialises them as a PF06 pack. apply() is never called,
+  // so the visible picture and the scene graph are left untouched; the merged
+  // geometries are released with dispose() after the bytes are copied out.
+  // The exporter is imported lazily so the measurement tail itself stays as
+  // small as before for the perf modes.
+  const {exportStaticPack: exportPack} = await import('./engine-perf/adapters/static-pack-export.ts');
+  const anchor = Array.isArray(options.center)
+    ? options.center
+    : [__ep.state().east, __ep.state().north];
+  const radius = Number.isFinite(options.radius) ? options.radius : 18;
+  const maxTrianglesPerMesh = Number.isFinite(options.maxTrianglesPerMesh) ? options.maxTrianglesPerMesh : 30000;
+  const ax = anchor[0];
+  const az = -anchor[1];
+  const include = (mesh) => {
+    const geometry = mesh.geometry;
+    if (!geometry) return false;
+    // Terrain and other region-sized meshes stay on their original path: this
+    // pack is for the props/buildings around the landing point, not the ground.
+    const indexCount = geometry.index ? geometry.index.count : 0;
+    const vertexCount = geometry.attributes.position ? geometry.attributes.position.count : 0;
+    const triangles = (indexCount || vertexCount) / 3;
+    if (triangles > maxTrianglesPerMesh) return false;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    const bounds = geometry.boundingBox;
+    const cx = (bounds.min.x + bounds.max.x) / 2;
+    const cy = (bounds.min.y + bounds.max.y) / 2;
+    const cz = (bounds.min.z + bounds.max.z) / 2;
+    const element = mesh.matrixWorld.elements;
+    const wx = element[0] * cx + element[4] * cy + element[8] * cz + element[12];
+    const wz = element[2] * cx + element[6] * cy + element[10] * cz + element[14];
+    const dx = wx - ax;
+    const dz = wz - az;
+    return dx * dx + dz * dz <= radius * radius;
+  };
+  const domainId = options.domainId ?? 'town-plaza';
+  // Diagnostics: how much of the live scene is actually inside the requested
+  // radius. Without this a "0 chunks" pack reads like a compiler bug when the
+  // landing point simply has no releasable props around it.
+  const scan = {meshes: 0, instanced: 0, inRadius: 0, tooBig: 0, noMatrixWorld: 0};
+  scene.traverse((object) => {
+    if (!object.isMesh) return;
+    scan.meshes += 1;
+    if (object.isInstancedMesh) scan.instanced += 1;
+    if (!object.parent) return;
+    const element = object.matrixWorld.elements;
+    if (!element.every(Number.isFinite)) {
+      scan.noMatrixWorld += 1;
+      return;
+    }
+    const geometry = object.geometry;
+    if (!geometry) return;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    const bounds = geometry.boundingBox;
+    const cx = (bounds.min.x + bounds.max.x) / 2;
+    const cy = (bounds.min.y + bounds.max.y) / 2;
+    const cz = (bounds.min.z + bounds.max.z) / 2;
+    const wx = element[0] * cx + element[4] * cy + element[8] * cz + element[12];
+    const wz = element[2] * cx + element[6] * cy + element[10] * cz + element[14];
+    const dx = wx - ax;
+    const dz = wz - az;
+    if (dx * dx + dz * dz > radius * radius) return;
+    scan.inRadius += 1;
+    const indexCount = geometry.index ? geometry.index.count : 0;
+    const vertexCount = geometry.attributes.position ? geometry.attributes.position.count : 0;
+    if ((indexCount || vertexCount) / 3 > maxTrianglesPerMesh) scan.tooBig += 1;
+  });
+  const startedAt = performance.now();
+  const compile = __epCompileStaticWorld({
+    root: scene,
+    owner: 'town-region',
+    domainId,
+    cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+    version: 'pf05-region-pack',
+    include,
+    // A region pack exists to freeze one-off prop meshes too, so a lone mesh
+    // is still worth baking: without this the planner sends every unique
+    // geometry/material pair down the original path as single-member.
+    compile: {
+      minMergeMembers: Number.isFinite(options.minMergeMembers) ? options.minMergeMembers : 1,
+      maxTrianglesPerBatch: 60000,
+    },
+  });
+  const compileMs = performance.now() - startedAt;
+  const packId = options.packId ?? ('plaza-' + Math.round(radius) + 'm');
+  const exported = exportPack({
+    compile,
+    packId,
+    domainId,
+    scene: 'town:' + packId,
+    compiler: 'engine-perf/static-world-compiler@pf05',
+    notes: 'radius ' + radius + 'm around ' + anchor[0].toFixed(1) + ',' + anchor[1].toFixed(1),
+  });
+  const bytes = new Uint8Array(exported.buffer);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + chunk));
+  }
+  const base64 = btoa(binary);
+  compile.detach();
+  compile.dispose();
+  const manifest = exported.manifest;
+  return {
+    anchor,
+    radius,
+    compileMs,
+    summary: {
+      packId: manifest.packId,
+      domainId: manifest.domainId,
+      revision: manifest.revision,
+      sizeBytes: bytes.byteLength,
+      stats: manifest.stats,
+      scan,
+      candidates: compile.report.candidates,
+      exempt: compile.report.exempt,
+      materialKeys: manifest.materials.length,
+      chunkCount: manifest.chunks.length,
+      chunks: manifest.chunks.map((info) => ({
+        chunkId: info.chunkId,
+        vertices: info.vertexCount,
+        triangles: info.triangleCount,
+        hasColors: info.hasColors,
+        bytes: info.byteLength,
+      })),
+      source: manifest.source,
+    },
+    manifest,
+    base64,
   };
 };
 __ep.memory = () => ({
@@ -728,6 +865,33 @@ async function runAudit(browser, options) {
   return { sites, injected: injected(), elapsedMs: Date.now() - startedAt, url };
 }
 
+async function runExport(browser, options) {
+  const context = await browser.newContext({
+    viewport: { width: options.width, height: options.height },
+    deviceScaleFactor: 1,
+  });
+  const { page, injected } = await preparePage(context);
+  const url = `${options.url}${options.url.includes('?') ? '&' : '?'}profile`;
+  await waitReady(page, options, url);
+  const key = (options.sites ?? ['plaza'])[0];
+  const site = SITES.find((candidate) => candidate.key === key);
+  if (!site) throw new Error(`unknown site ${key}; use --list-sites to print keys`);
+  const state = await goToSite(page, site);
+  await waitFrames(page, 6);
+  const exported = await page.evaluate((spec) => {
+    const ep = globalThis.__enginePerf;
+    return ep.exportStaticRegion(spec);
+  }, {
+    radius: Number.isFinite(options.radius) ? options.radius : 18,
+    center: Array.isArray(options.center) && options.center.length === 2 ? options.center : undefined,
+    cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+    minMergeMembers: Number.isFinite(options.minMergeMembers) ? options.minMergeMembers : 1,
+    maxTrianglesPerMesh: Number.isFinite(options.maxTrianglesPerMesh) ? options.maxTrianglesPerMesh : 30000,
+  });
+  await context.close();
+  return { site: key, label: site.label, landed: state, injected: injected(), exported, url };
+}
+
 async function runCompile(browser, options) {
   const context = await browser.newContext({
     viewport: { width: options.width, height: options.height },
@@ -811,6 +975,53 @@ async function main() {
       await mkdir(path.dirname(options.out), { recursive: true });
       await writeFile(options.out, JSON.stringify(evidence, null, 2));
       console.log(`[audit] evidence -> ${options.out}`);
+    } finally {
+      await browser.close();
+      if (server) server.kill();
+    }
+    return;
+  }
+  if (options.exportPack) {
+    try {
+      const result = await runExport(browser, options);
+      const {base64, manifest, ...summary} = result.exported;
+      const packPath = path.resolve(options.exportPack);
+      const manifestPath = packPath.replace(/\.pack$/i, '') + '.manifest.json';
+      await mkdir(path.dirname(packPath), {recursive: true});
+      await writeFile(packPath, Buffer.from(base64, 'base64'));
+      await writeFile(manifestPath, JSON.stringify(manifest, null, 2));
+      const evidence = {
+        schema: 'town-engine-perf/region-pack@1',
+        generatedAt: new Date().toISOString(),
+        browser: 'chromium ' + browserVersion,
+        options: {
+          url: options.url,
+          site: result.site,
+          radius: result.exported.radius,
+          center: result.exported.anchor,
+          cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+          width: options.width,
+          height: options.height,
+        },
+        notes: [
+          'This pack was compiled from the live town scene graph for the meshes around the landing point; apply() was never called and no frame was rendered from the compiler output.',
+          'Region-sized meshes (terrain) and meshes over 30k triangles are deliberately kept on their original path: the pack carries nearby props/buildings only.',
+          'Pack stats are compiler counts, not measured renderer.info values; runtime load evidence comes from tools/verify-static-pack.mjs --page region.',
+        ],
+        site: result.site,
+        label: result.label,
+        landed: result.landed,
+        packPath,
+        manifestPath,
+        ...summary,
+      };
+      await mkdir(path.dirname(options.out), {recursive: true});
+      await writeFile(options.out, JSON.stringify(evidence, null, 2));
+      const stats = summary.summary.stats;
+      console.log(
+        `[export] ${result.site}: ${summary.summary.chunkCount} chunks, ${stats.triangles} tris, ${(summary.summary.sizeBytes / 1048576).toFixed(2)} MiB -> ${packPath}`,
+      );
+      console.log(`[export] evidence -> ${options.out}`);
     } finally {
       await browser.close();
       if (server) server.kill();

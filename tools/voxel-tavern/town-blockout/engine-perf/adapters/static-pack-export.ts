@@ -117,6 +117,13 @@ export function exportStaticPack(options: StaticPackExportOptions): StaticPackEx
       materials.set(serialized.key, serialized);
       const positions = readAttribute(mesh.geometry, 'position');
       if (!positions) throw new Error(`exportStaticPack: ${compiled.chunkId} batch has no positions`);
+      if (!mesh.geometry.getAttribute('normal')) {
+        // Derived batches inherit whatever the source authored; some props ship
+        // without normals and used an unlit material. The pack format stores
+        // normals for every chunk, so derive them on the throwaway merge
+        // geometry instead of pretending the source had them.
+        mesh.geometry.computeVertexNormals();
+      }
       const normals = readAttribute(mesh.geometry, 'normal');
       if (!normals) throw new Error(`exportStaticPack: ${compiled.chunkId} batch has no normals`);
       const colors = readAttribute(mesh.geometry, 'color');

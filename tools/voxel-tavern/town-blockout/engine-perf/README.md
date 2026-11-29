@@ -168,6 +168,7 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - 构建：`node --import tsx tools/build-static-pack.mjs` → `assets-source/static-packs/town-demo.pack`、`town-demo.manifest.json`、`town-demo.source.json`（演示房间落在单个 64m 格：floor/wall 两个材质批次进 pack，三个共享几何箱走 1 个 InstancedMesh，透明窗豁免；`sourceDraws=24 → drawsAfter=4`，其中 pack 2 draw + 实例 1 + 豁免 1）。
 - 证据：`node tools/verify-static-pack.mjs`（Vite 5216 + Playwright 真实 WebGL）→ `.evidence/engine-perf/pf06-static-pack.json`：`ok=true`、`loadedChunks=2`、`draws=2`、`triangles=240`、`vertices=720`、`revision=be120c85` 与 manifest 一致、`vertexColorChunks=2`（AO 顶点色随 pack 保留）、`loadMs≈60`（从 30KB 字节搭建，不再重新生成方块）、`glError=0`；截图 `.evidence/engine-perf/pf06-static-pack.png`（米色墙 + 棕色地板两种材质，证明材质签名含基色后不再被错误合并）。这是功能证据，不是帧率证据；只代表一个演示房间，未接入生产 viewer。
 - 框架修正：编译材质签名新增 `color/emissive/emissiveIntensity/roughness/metalness`——此前仅按几何/贴图/状态签名，颜色不同但其余相同的材质会被合并成一个 draw 并共用首个材质外观（本 demo 墙面被染成地板色的真实缺陷）。`planCompile` 新增用例锁定该规则。
+- 导出健壮性：merge 批次若源几何没有 `normal`，导出器先在**派生几何**上 `computeVertexNormals()` 再入包；区域包曾因某个合并批缺 normals 直接抛错。包格式仍要求每个 chunk 带 normals。
 - 验证：`node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 用例；全量 `tests/town-engine-perf-*.test.ts` 192 项。
 
 ## PF03-B 空闲期驻留预热（坑口长帧归因）
@@ -214,6 +215,24 @@ node tools/verify-engine-perf-profile.mjs --compile --sites plaza,craterRim --ou
 2. 表内是编译器的**规划计数**（`drawsAfter`），不是 `renderer.info` 实测帧，也不是同画质帧时间对照；`apply()` 接线、同机位 A/B、真机都仍需总控联合。
 3. `renderer.info.memory.geometries` 在编译前后不变，是因为派生几何从未上传/渲染；它**不能**证明「释放正确」，释放正确性只由 `dispose()` 路径的单测覆盖。
 4. 编译约 300ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
+
+### 区域 pack 闭环（真实场景 → 字节 → 冷加载）
+
+`--export-pack` 把某个落点周围半径内的真实静态道具从**实时 town 场景**编译并直接写成 PF06 包（`apply()` 从不调用，代理帧从不渲染，地形与超大网格按 `maxTrianglesPerMesh=30000` 故意保留原路径）：
+
+```powershell
+node --import tsx tools/verify-engine-perf-profile.mjs --sites station --export-pack assets-source/static-packs/station-40m.pack --radius 40 --out .evidence/engine-perf/pf05-station-pack.json
+node tools/verify-static-pack-region.mjs
+```
+
+| 区域（落点） | 半径内网格 | pack chunk | 三角面 | 包大小 | 运行时 draw | 三角面 | 冷加载 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 火车站 (526,305) | 19 | 13 | 4,638 | 382,100 B | 13 | 4,638 | 119.6 ms（含 fetch） |
+| 广场 (0,159) / 坑口 (2,159) | 123 | 14 | 812 | ~52 KB | 未接 | — | — |
+
+- 区域包把 `minMergeMembers` 降到 1：区域里大量道具几何/材质各自唯一，若仍按 ≥2 才合并，它们会全部走 single-member 豁免、pack 为空（这是首轮 0 chunk 的真实原因，证据里 `exempt:{"single-member":6}`）。
+- `static-pack-region.html` 只从字节搭几何/材质，不导入静态编译器；`window.__regionPack` 报告 revision `d889a693` 与 manifest 一致、`draws=13`、`triangles=4638`、`glError=0`，截图 `.evidence/engine-perf/pf05-region-pack-runtime.png`（车站屋顶/站台/长椅等真实道具，地形不在包内所以悬空）。
+- 限制：只做了火车站 40m 一个区域；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；119.6 ms 含开发服务器 fetch，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
 
 
 ## 研究依据
