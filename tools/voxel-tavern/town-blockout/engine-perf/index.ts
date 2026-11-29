@@ -9,5 +9,8 @@ export * from './streaming/budget-queue';
 export * from './streaming/build-coordinator';
 export * from './rendering/visibility';
 export * from './rendering/batching';
+export * from './rendering/batch-planner';
+export * from './rendering/face-culling';
+export * from './rendering/occlusion';
 export * from './simulation/visual-scheduler';
 export * from './metrics/frame-profiler';
