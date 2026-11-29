@@ -120,5 +120,13 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 
 验证：`node --import tsx --test tests/town-engine-perf-voxel-ao.test.ts` 9 用例；全量 `tests/town-engine-perf-*.test.ts` 180 项。
 
+## PF04-B 非体素室内接触暗部（mesh AO）
+
+- 纯核心 `rendering/hemisphere-samples.ts`：确定性 Hammersley 余弦加权半球采样（`hemisphereSamples`）、任意法线的正切基（`orthonormalBasis`）、样本旋转（`rotateSample`），无 three 依赖。
+- Three 适配 `adapters/mesh-ao-bake.ts`：`bakeMeshAmbientOcclusion(mesh, {occluders, samples, radius, minBrightness, bias, multiplyExisting, maxRays})`。de-index 后在世界空间从每个顶点投 `samples` 条 `radius` 以内的短射线，把遮挡比例乘进顶点色（保留原色时可 `multiplyExisting`）；输入几何不被修改；`maxRays` 在开算前预检，避免开发期烘焙失控。**接口要求：遮挡体材质需 `side=DoubleSide`（或在射线方向朝内的封闭壳体内），否则背面三角形会被 raycast 跳过而漏遮挡**，该要求已写入文档与测试夹具。
+- 适用边界：封闭静态内景（酒馆、舱室、家具）的接触暗部；不处理体素（PF04-A 已覆盖）、不烘太阳方向、不生成 lightMap 贴图、不参与动态物体/交互物/碰撞/拾取；只提供开发期离线烘焙。
+- 证据：`node tools/verify-mesh-ao.mjs`（Vite 5215 + Playwright 真实 WebGL，两间相同非体素房，左房 5 个网格/2544 顶点全部烘焙、1161ms）→ `.evidence/engine-perf/pf04b-mesh-ao.json`：墙面接触暗部 `118.13` vs 墙顶 `140.33`（约 16% 变暗），地板近墙 `90.6` vs 开阔 `102.67`（约 12%），平坦对照房 `215.33/215.33` 与 `173.33/173.33`（完全一致），`glError=0`；截图 `.evidence/engine-perf/pf04b-mesh-ao.png`。这是功能证据，不是帧率证据。
+- 验证：`node --import tsx --test tests/town-engine-perf-mesh-ao.test.ts` 5 用例；全量 `tests/town-engine-perf-*.test.ts` 185 项。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
