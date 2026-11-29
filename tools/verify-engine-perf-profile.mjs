@@ -119,6 +119,9 @@ const CONFIGS = {
   warmupNoCheck: { label: '预热+关闭错误回读', query: 'profile', setup: ['warmup', 'noCheck'] },
   siteWarm: { label: '到位后预热当前视野', query: 'profile', siteSetup: ['warmup'] },
   siteWarmNoCheck: { label: '到位后预热+关闭错误回读', query: 'profile', setup: ['noCheck'], siteSetup: ['warmup'] },
+  sweepNoCheck: { label: '离屏扫掠预热+关闭错误回读', query: 'profile', setup: ['noCheck'], siteSetup: ['sweep'] },
+  sweep: { label: '离屏扫掠预热', query: 'profile', siteSetup: ['sweep'] },
+  spinWarm: { label: '到达后驱动真实帧循环转满一周', query: 'profile', siteSetup: ['spin'] },
   noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
 };
 
@@ -128,7 +131,7 @@ const MEASUREMENT_TAIL = `
 import { GpuTimer as __epGpuTimer } from './engine-perf/adapters/gpu-timer.ts';
 import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe.ts';
 import { ShaderDigest as __epShaderDigest } from './engine-perf/adapters/shader-digest.ts';
-import { ShaderWarmup as __epShaderWarmup } from './engine-perf/adapters/shader-warmup.ts';
+import { ShaderWarmup as __epShaderWarmup, warmBySweep as __epSweepWarm } from './engine-perf/adapters/shader-warmup.ts';
 const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
 const __epDigest = __epShaderDigest.install(WebGL2RenderingContext.prototype);
 const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
@@ -208,6 +211,25 @@ __ep.warmup = async (options = {}) => {
   return {
     ...stats,
     ms: Math.round(performance.now() - started),
+    programsBefore: before,
+    programsAfter: (renderer.info.programs ?? []).length,
+    compiles: probe ? probe.shaderCompiles : null,
+    links: probe ? probe.shaderLinks : null,
+  };
+};
+__ep.sweepWarm = async (options = {}) => {
+  if (__epProbe) __epProbe.beginFrame();
+  const before = (renderer.info.programs ?? []).length;
+  const stats = await __epSweepWarm(renderer, scene, camera, {
+    steps: Number.isFinite(options.steps) ? options.steps : 8,
+    pitches: Array.isArray(options.pitches) ? options.pitches : [0.18, -0.18],
+    resolution: Number.isFinite(options.resolution) ? options.resolution : 48,
+    budgetMs: Number.isFinite(options.budgetMs) ? options.budgetMs : 8,
+    timeoutMs: Number.isFinite(options.timeoutMs) ? options.timeoutMs : 60000,
+  });
+  const probe = __ep.probeRead();
+  return {
+    ...stats,
     programsBefore: before,
     programsAfter: (renderer.info.programs ?? []).length,
     compiles: probe ? probe.shaderCompiles : null,
@@ -429,6 +451,31 @@ async function runScenario(page, site, options, config = {}) {
       const result = await page.evaluate(() => globalThis.__enginePerf.warmup());
       siteSetup.push({ step, result });
       await waitFrames(page, 4);
+    } else if (step === 'sweep') {
+      const result = await page.evaluate(() => globalThis.__enginePerf.sweepWarm());
+      siteSetup.push({ step, result });
+      console.log(`[perf-profile] ${site.key} sweepWarm renders=${result.renders} ms=${result.durationMs} added=${result.addedPrograms} timedOut=${result.timedOut}`);
+      await waitFrames(page, 4);
+    } else if (step === 'spin') {
+      const result = await page.evaluate(async () => {
+        const ep = globalThis.__enginePerf;
+        const before = ep.programs().length;
+        const start = ep.state();
+        const started = performance.now();
+        const framesPerDirection = 2;
+        const directions = 24;
+        for (let i = 0; i < directions; i += 1) {
+          ep.setYaw(start.yaw + (i / directions) * Math.PI * 2 + 0.013);
+          for (let f = 0; f < framesPerDirection; f += 1) {
+            await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+          }
+        }
+        ep.setYaw(start.yaw);
+        await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+        return { directions, framesPerDirection, ms: Math.round(performance.now() - started), programsBefore: before, programsAfter: ep.programs().length };
+      });
+      siteSetup.push({ step, result });
+      console.log(`[perf-profile] ${site.key} spinWarm ${JSON.stringify(result)}`);
     }
   }
   if (!state.walking) console.warn(`[perf-profile] ${site.key}: player is not walking; turn culling would be inactive`);

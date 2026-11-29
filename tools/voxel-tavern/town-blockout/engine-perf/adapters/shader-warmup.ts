@@ -33,6 +33,8 @@
  * caches both programs and their uniforms, so later calls only cover new content.
  */
 
+import {WebGLRenderTarget} from 'three';
+
 type AnyFunction = (...args: any[]) => any;
 
 export type RendererLike = {
@@ -300,4 +302,147 @@ export async function warmScene(renderer: RendererLike, scene: ObjectLike, camer
       error: caught instanceof Error ? caught.message : String(caught),
     };
   }
+}
+
+/**
+ * Sweep warmup: render the scene once from several directions into a tiny
+ * offscreen target, during the loading gate, so every program that the first
+ * turn will need is compiled *and linked* before the player can move.
+ *
+ * Why a render and not `compile()`: measured on a cold ANGLE/D3D11 process, the
+ * expensive part is the driver link (30–60 ms per program), which three.js only
+ * completes when a program is actually used for a draw. `compile()` creates the
+ * program but leaves the link blocking at the first real draw, which is why the
+ * cold AB run showed no improvement from `compileAsync` (`.evidence/engine-perf/
+ * ab-linkwarm.json`: first-turn max 5.5 s default vs 6.5 s warmed). A 64×36
+ * render per direction performs the real draws — including the shadow pass —
+ * so linking happens here instead of inside a gameplay frame.
+ *
+ * The camera rotation and render target are saved and restored; nothing in the
+ * scene is mutated. `steps` × `pitches.length` renders are sliced at `budgetMs`
+ * so the loading gate stays responsive and can report progress.
+ */
+
+export type SweepCameraLike = {
+  rotation?: {
+    order?: string;
+    x?: number;
+    y?: number;
+    z?: number;
+    set: (x: number, y: number, z: number, order?: string) => void;
+  };
+  updateMatrixWorld?: (force?: boolean) => void;
+};
+
+export type SweepTargetLike = {dispose?: () => void};
+
+export type SweepRendererLike = RendererLike & {
+  getRenderTarget?: () => unknown;
+  setRenderTarget?: (target: unknown) => void;
+  render?: (scene: unknown, camera: unknown) => void;
+};
+
+export type WarmSweepOptions = {
+  /** Horizontal directions around the camera. Default 8. */
+  steps?: number;
+  /** Vertical angles in radians. Default [0.18, -0.18]. */
+  pitches?: readonly number[];
+  /** Offscreen target edge in pixels. Default 48. */
+  resolution?: number;
+  /** Slice budget between renders. Default 8. */
+  budgetMs?: number;
+  /** Stop after this many milliseconds. Default 30000. */
+  timeoutMs?: number;
+  createTarget?: (size: number) => SweepTargetLike;
+  now?: () => number;
+  yieldSlice?: () => Promise<void>;
+};
+
+export type WarmSweepStats = {
+  ok: boolean;
+  directions: number;
+  renders: number;
+  durationMs: number;
+  programsBefore: number;
+  programsAfter: number;
+  addedPrograms: number;
+  /** Per-render wall time in ms; the max is the cost of one direction. */
+  renderMs: number[];
+  timedOut: boolean;
+  error?: string;
+};
+
+export async function warmBySweep(
+  renderer: SweepRendererLike,
+  scene: unknown,
+  camera: SweepCameraLike,
+  options: WarmSweepOptions = {},
+): Promise<WarmSweepStats> {
+  const steps = Math.max(1, Math.floor(options.steps ?? 8));
+  const pitches = options.pitches ?? [0.18, -0.18];
+  const budgetMs = Math.max(0, options.budgetMs ?? 8);
+  const timeoutMs = Math.max(1, options.timeoutMs ?? 30_000);
+  const now = options.now ?? (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+  const yieldSlice = options.yieldSlice ?? defaultYield;
+  const startedAt = now();
+  const programsBefore = renderer.info?.programs?.length ?? 0;
+  const renderMs: number[] = [];
+  const rotation = camera?.rotation;
+  const saved = rotation ? {x: rotation.x ?? 0, y: rotation.y ?? 0, z: rotation.z ?? 0, order: rotation.order ?? 'XYZ'} : undefined;
+  const target = (options.createTarget ?? ((size: number) => new WebGLRenderTarget(size, size)))(Math.max(4, Math.floor(options.resolution ?? 48)));
+  const previousTarget = renderer.getRenderTarget ? renderer.getRenderTarget() : undefined;
+  let renders = 0;
+  let timedOut = false;
+  let error: string | undefined;
+
+  try {
+    if (typeof renderer.render !== 'function' || !rotation) return {ok: false, directions: steps * pitches.length, renders: 0, durationMs: 0, programsBefore, programsAfter: programsBefore, addedPrograms: 0, renderMs, timedOut: false, error: 'renderer.render or camera.rotation unavailable'};
+    renderer.setRenderTarget?.(target);
+    let sliceStart = now();
+    outer: for (const pitch of pitches) {
+      for (let i = 0; i < steps; i += 1) {
+        if (now() - startedAt > timeoutMs) {
+          timedOut = true;
+          break outer;
+        }
+        const began = now();
+        rotation.set(pitch, (Math.PI * 2 * i) / steps, 0, 'YXZ');
+        camera.updateMatrixWorld?.(true);
+        renderer.render(scene, camera);
+        renderMs.push(Math.round((now() - began) * 10) / 10);
+        renders += 1;
+        if (now() - sliceStart >= budgetMs) {
+          await yieldSlice();
+          sliceStart = now();
+        }
+      }
+    }
+  } catch (caught) {
+    error = caught instanceof Error ? caught.message : String(caught);
+  } finally {
+    if (saved && rotation) {
+      rotation.set(saved.x, saved.y, saved.z, saved.order);
+      camera?.updateMatrixWorld?.(true);
+    }
+    renderer.setRenderTarget?.(previousTarget ?? null);
+    try {
+      target.dispose?.();
+    } catch {
+      /* ignore */
+    }
+  }
+
+  const programsAfter = renderer.info?.programs?.length ?? 0;
+  return {
+    ok: error === undefined,
+    directions: steps * pitches.length,
+    renders,
+    durationMs: Math.round(now() - startedAt),
+    programsBefore,
+    programsAfter,
+    addedPrograms: Math.max(0, programsAfter - programsBefore),
+    renderMs,
+    timedOut,
+    ...(error === undefined ? {} : {error}),
+  };
 }
