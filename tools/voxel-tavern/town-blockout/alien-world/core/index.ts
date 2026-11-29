@@ -30,13 +30,19 @@ export interface TerrainChunkKey {
 }
 
 export interface TerrainChunk {
+  readonly ownerId: string;
+  readonly revision: string;
   readonly key: TerrainChunkKey;
+  readonly lod: 2 | 8 | 32;
   readonly spacing: number;
   readonly resolution: number;
+  readonly bounds: TerrainBounds;
   /** Row-major east/north/height triples; adjacent chunks share bit-identical edge samples. */
   readonly positions: Float32Array;
   /** Consistent diagonal (top-left to bottom-right), shared by rendering and support queries. */
   readonly indices: Uint32Array;
+  isDisposed(): boolean;
+  dispose(): void;
 }
 
 export interface TerrainSupport {
@@ -55,26 +61,38 @@ export interface PlanetSpec {
   readonly macroScale: number;
   readonly octaves: number;
   readonly amplitude: number;
+  readonly ridgeScale?: number;
+  readonly ridgeAmplitude?: number;
+  readonly terraceStep?: number;
+  readonly terraceMix?: number;
+  readonly riverValleyDepth?: number;
+  readonly impactCraterCount?: number;
 }
 
 export const TERRAIN_REVISION = 'ga21-terrain-v1';
+/** First interoperable sample extent; production landing regions use the 512m planet bounds. */
 export const SAMPLE_BOUNDS: TerrainBounds = Object.freeze({
   minEast: 0, minNorth: 0, maxEast: 256, maxNorth: 256,
+});
+export const PLANET_BOUNDS: TerrainBounds = Object.freeze({
+  minEast: 0, minNorth: 0, maxEast: 512, maxNorth: 512,
 });
 
 /** GA21 hand-off specs. These parameters are the frozen macro envelopes, not final art. */
 export const PLANET_SPECS: Readonly<Record<PlanetSpec['id'], PlanetSpec>> = Object.freeze({
   'red-gravel': Object.freeze({
     id: 'red-gravel', seed: 20270101, revision: TERRAIN_REVISION,
-    bounds: SAMPLE_BOUNDS, baseline: 60, macroScale: 320, octaves: 5, amplitude: 40,
+    bounds: PLANET_BOUNDS, baseline: 60, macroScale: 320, octaves: 5, amplitude: 40,
+    ridgeScale: 110, ridgeAmplitude: 18, terraceStep: 4, terraceMix: 0.3, riverValleyDepth: 12,
   }),
   'floating-garden': Object.freeze({
     id: 'floating-garden', seed: 20270102, revision: TERRAIN_REVISION,
-    bounds: SAMPLE_BOUNDS, baseline: 48, macroScale: 260, octaves: 4, amplitude: 25,
+    bounds: PLANET_BOUNDS, baseline: 48, macroScale: 260, octaves: 4, amplitude: 25,
   }),
   'silent-signal': Object.freeze({
     id: 'silent-signal', seed: 20270103, revision: TERRAIN_REVISION,
-    bounds: SAMPLE_BOUNDS, baseline: 45, macroScale: 300, octaves: 4, amplitude: 18,
+    bounds: PLANET_BOUNDS, baseline: 45, macroScale: 300, octaves: 4, amplitude: 18,
+    impactCraterCount: 9,
   }),
 });
 
@@ -83,10 +101,29 @@ function hashCell(seed: number, x: number, y: number): number {
   h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
   h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
   h = (h ^ (h >>> 16)) >>> 0;
-  return h / 0xffffffff * 2 - 1;
+  return (h / 0x100000000) * 2 - 1;
 }
 
 const smoothstep = (t: number): number => t * t * (3 - 2 * t);
+const clamp01 = (t: number): number => Math.max(0, Math.min(1, t));
+
+function craterField(spec: PlanetSpec, east: number, north: number): number {
+  let height = 0;
+  const count = spec.impactCraterCount ?? 0;
+  for (let i = 0; i < count; i++) {
+    const seed = (spec.seed + Math.imul(i + 1, 0x9e3779b9)) >>> 0;
+    const cx = 32 + ((hashCell(seed, i, 17) + 1) * 0.5) * 448;
+    const cz = 32 + ((hashCell(seed, 31, i) + 1) * 0.5) * 448;
+    const radius = 30 + ((hashCell(seed, 7, i + 11) + 1) * 0.5) * 70;
+    const depth = 8 + ((hashCell(seed, 13, i + 5) + 1) * 0.5) * 12;
+    const rim = 3 + ((hashCell(seed, 19, i + 23) + 1) * 0.5) * 5;
+    const r = Math.hypot(east - cx, north - cz) / radius;
+    const basin = 1 - smoothstep(clamp01(r / 0.92));
+    const rimBand = smoothstep(clamp01((r - 0.78) / 0.18)) * (1 - smoothstep(clamp01((r - 1) / 0.38)));
+    height += -depth * basin + rim * rimBand;
+  }
+  return height;
+}
 
 /** Deterministic value noise on integer lattice coordinates, interpolated smoothly. */
 export function valueNoise2D(seed: number, x: number, y: number): number {
@@ -114,21 +151,41 @@ export function createTerrainSampler(spec: PlanetSpec): TerrainSampler {
         scale /= 2;
         amplitude /= 2;
       }
-      return Object.freeze({ east, north, height: spec.baseline + sum / weight * spec.amplitude });
+      let height = spec.baseline + sum / weight * spec.amplitude;
+      if (spec.ridgeScale && spec.ridgeAmplitude) {
+        const ridgeNoise = valueNoise2D(spec.seed ^ 0xa511e9b3, east / spec.ridgeScale, north / spec.ridgeScale);
+        height += (1 - Math.abs(ridgeNoise)) * spec.ridgeAmplitude;
+      }
+      if (spec.terraceStep && spec.terraceMix) {
+        const stepped = Math.round(height / spec.terraceStep) * spec.terraceStep;
+        height += (stepped - height) * spec.terraceMix;
+      }
+      if (spec.riverValleyDepth) {
+        const channel = 128 + valueNoise2D(spec.seed ^ 0x63d83595, east / 120, 0.5) * 60;
+        const shore = 1 - smoothstep(clamp01(Math.abs(north - channel) / 24));
+        height -= shore * spec.riverValleyDepth;
+      }
+      height += craterField(spec, east, north);
+      return Object.freeze({ east, north, height });
     },
   });
 }
 
 /** Build a 64m chunk at the canonical 2m near LOD. This is the geometry authority for the
  * 256m hand-off sample and is intentionally plain data so client and server use identical input. */
-export function buildTerrainChunk(sampler: TerrainSampler, key: TerrainChunkKey): TerrainChunk {
+export function buildTerrainChunk(
+  sampler: TerrainSampler, key: TerrainChunkKey, lod: 2 | 8 | 32 = 2, signal?: AbortSignal,
+): TerrainChunk {
   if (!Number.isInteger(key.x) || !Number.isInteger(key.z)) throw new RangeError('chunk key must be integral');
-  const size = 64, spacing = 2, cells = size / spacing, resolution = cells + 1;
+  if (lod !== 2 && lod !== 8 && lod !== 32) throw new RangeError('unsupported terrain LOD');
+  const size = 64, spacing = lod, cells = size / spacing, resolution = cells + 1;
   const east0 = key.x * size, north0 = key.z * size;
+  const bounds = Object.freeze({ minEast: east0, minNorth: north0, maxEast: east0 + size, maxNorth: north0 + size });
   const positions = new Float32Array(resolution * resolution * 3);
   const indices = new Uint32Array(cells * cells * 6);
   let p = 0;
   for (let row = 0; row < resolution; row++) {
+    if (signal?.aborted) throw signal.reason ?? new DOMException('terrain build aborted', 'AbortError');
     for (let col = 0; col < resolution; col++) {
       const sample = sampler.sample(east0 + col * spacing, north0 + row * spacing);
       positions[p++] = sample.east;
@@ -148,11 +205,24 @@ export function buildTerrainChunk(sampler: TerrainSampler, key: TerrainChunkKey)
       indices[i++] = b; indices[i++] = c; indices[i++] = d;
     }
   }
-  return Object.freeze({ key: Object.freeze({ ...key }), spacing, resolution, positions, indices });
+  let disposed = false;
+  const chunk: TerrainChunk = {
+    ownerId: sampler.planetId, revision: sampler.revision, key: Object.freeze({ ...key }), lod, spacing, resolution,
+    bounds, positions, indices,
+    isDisposed: () => disposed,
+    dispose: () => {
+      if (disposed) return;
+      positions.fill(0);
+      indices.fill(0);
+      disposed = true;
+    },
+  };
+  return Object.freeze(chunk);
 }
 
 /** Sample support from the exact chunk triangles rather than bilinear interpolation. */
 export function supportOnChunk(chunk: TerrainChunk, east: number, north: number): TerrainSupport | undefined {
+  if (chunk.isDisposed() || chunk.lod !== 2) return undefined;
   const { x, z } = chunk.key;
   const size = chunk.spacing * (chunk.resolution - 1);
   const east0 = x * size, north0 = z * size;

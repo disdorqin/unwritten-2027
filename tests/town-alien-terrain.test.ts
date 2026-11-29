@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  buildTerrainChunk, createTerrainSampler, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportOnChunk,
+  buildTerrainChunk, createTerrainSampler, PLANET_BOUNDS, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportOnChunk,
   sampleFixture, TERRAIN_REVISION, valueNoise2D,
 } from '../tools/voxel-tavern/town-blockout/alien-world/core/index';
 
@@ -11,6 +11,7 @@ test('GA21: planet specs freeze the shared IDs, seeds, revision, and 256m bounds
     ['red-gravel', 20270101], ['floating-garden', 20270102], ['silent-signal', 20270103],
   ]);
   assert.deepEqual(SAMPLE_BOUNDS, { minEast: 0, minNorth: 0, maxEast: 256, maxNorth: 256 });
+  assert.deepEqual(PLANET_BOUNDS, { minEast: 0, minNorth: 0, maxEast: 512, maxNorth: 512 });
   assert.equal(SAMPLE_FIXTURE_POINTS.length, 7);
 });
 
@@ -30,6 +31,27 @@ test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', (
   }
 });
 
+test('GA22: LOD chunks retain owner/revision, fixed outer samples, abort, and dispose lifecycle', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
+  const near = buildTerrainChunk(sampler, { x: 3, z: 2 }, 2);
+  const medium = buildTerrainChunk(sampler, { x: 3, z: 2 }, 8);
+  const far = buildTerrainChunk(sampler, { x: 3, z: 2 }, 32);
+  assert.equal(near.ownerId, 'red-gravel');
+  assert.equal(near.revision, TERRAIN_REVISION);
+  assert.equal(near.bounds.maxEast, medium.bounds.maxEast);
+  assert.equal(medium.bounds.maxNorth, far.bounds.maxNorth);
+  assert.deepEqual(Array.from(near.positions.slice(0, 3)), Array.from(far.positions.slice(0, 3)));
+  assert.deepEqual(Array.from(near.positions.slice(-3)), Array.from(far.positions.slice(-3)));
+  assert.equal(supportOnChunk(medium, 200, 160), undefined, 'coarse visual LOD is never collision authority');
+  const abort = new AbortController();
+  abort.abort(new Error('test abort'));
+  assert.throws(() => buildTerrainChunk(sampler, { x: 3, z: 2 }, 2, abort.signal), /test abort/);
+  near.dispose();
+  assert.equal(near.isDisposed(), true);
+  assert.deepEqual(Array.from(near.positions.slice(0, 3)), [0, 0, 0]);
+  near.dispose();
+});
+
 test('GA21: collision support interpolates the same fixed mesh triangles', () => {
   const sampler = createTerrainSampler(PLANET_SPECS['silent-signal']);
   const chunk = buildTerrainChunk(sampler, { x: 2, z: 1 });
@@ -47,14 +69,14 @@ test('GA21: seeded value noise and terrain samples are repeatable', () => {
   const a = createTerrainSampler(spec), b = createTerrainSampler(spec);
   for (const [east, north] of SAMPLE_FIXTURE_POINTS)
     assert.deepEqual(a.sample(east, north), b.sample(east, north));
-  assert.equal(a.sample(128, 128).height, 68.65723645569602);
+  assert.equal(a.sample(128, 128).height, 71.88441846031334);
 });
 
 test('GA21: 256m fixture matches canonical fixed-seed samples for each planet', () => {
   const expected: Record<keyof typeof PLANET_SPECS, number[]> = {
-    'red-gravel': [62.82068001382354, 72.31175651336868, 68.65723645569602, 66.57268304442745, 57.38253590622915, 66.9262733520411, 66.51448245695848],
-    'floating-garden': [32.699530798561455, 42.52898528978446, 49.79956269053021, 50.34826955777622, 48.56655897875429, 44.727884142076505, 52.47106503650985],
-    'silent-signal': [36.960513158412766, 42.08064605934959, 45.00672723717631, 46.45075095037177, 48.547492192952454, 55.948232247818716, 36.170600242556404],
+    'red-gravel': [64.5401778772293, 90.66345255031268, 71.88441846031334, 82.7953586803396, 73.1372530036817, 80.27154996781186, 81.33625921039253],
+    'floating-garden': [32.69953079630311, 42.52898528523752, 49.79956268429044, 50.348269551408706, 48.56655897280161, 44.72788413701758, 52.47106502964808],
+    'silent-signal': [36.960513156093654, 42.08064605583836, 47.258439892665166, 43.15136644040449, 48.54749218793554, 54.66248612569874, 39.31237559093727],
   };
   for (const id of Object.keys(expected) as (keyof typeof PLANET_SPECS)[]) {
     const fixture = sampleFixture(PLANET_SPECS[id]);
@@ -66,6 +88,6 @@ test('GA21: 256m fixture matches canonical fixed-seed samples for each planet', 
 test('GA21: sampler rejects non-finite and out-of-bounds coordinates', () => {
   const sampler = createTerrainSampler(PLANET_SPECS['silent-signal']);
   assert.throws(() => sampler.sample(-0.01, 0), RangeError);
-  assert.throws(() => sampler.sample(257, 128), RangeError);
+  assert.throws(() => sampler.sample(513, 128), RangeError);
   assert.throws(() => sampler.sample(Number.NaN, 10), RangeError);
 });
