@@ -113,6 +113,19 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.equal(frequencyBoard.getObjectByName('captain-detail-frequency-transcript'), undefined,
       'frequency comparison remains a blank physical clue without authored dialogue/text');
     assert.ok(findByName(details.get('reactor')!, 'reactor-detail-weld-patch'));
+    const maintenanceRack = findByName(details.get('reactor')!, 'reactor-detail-maintenance-tool-rack') as {
+      userData: Record<string, unknown>; position: { x: number; y: number; z: number };
+      getObjectByName(name: string): unknown;
+    };
+    assert.deepEqual(maintenanceRack.userData, { visualOnly: true, interactionAuthority: false, blankText: true });
+    assert.ok(maintenanceRack.getObjectByName('reactor-detail-tool-rack-backplate'));
+    assert.ok(maintenanceRack.getObjectByName('reactor-detail-insulated-tool-0-handle'));
+    assert.ok(maintenanceRack.getObjectByName('reactor-detail-insulated-tool-1-head'));
+    assert.ok(maintenanceRack.getObjectByName('reactor-detail-insulated-tool-2-grip'));
+    assert.ok(maintenanceRack.position.x > 2.2 && maintenanceRack.position.x < 2.5,
+      'the service tools sit on the starboard wall, clear of the central reactor aisle');
+    assert.ok(maintenanceRack.position.y === 0 && maintenanceRack.position.z < -.75,
+      'the mounted rack is fixed to the room wall beyond the entrance approach');
     assert.equal(findByName(details.get('captain')!, 'captain-detail-log-text'), undefined,
       'log slot stays blank and adds no authored text');
     assert.equal(cabins.floorHeightAt(captainPort.east, captainPort.north, 'captain'), beforeSupport);

@@ -251,6 +251,28 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
     }
   }
 
+  // A compact wall-side service rack completes the reactor's frozen repair
+  // station silhouette while leaving its centerline and side-access catwalk
+  // clear. It is visual-only: no tool pickup, repair state, or authority.
+  const toolRack = new Group();
+  toolRack.name = 'reactor-detail-maintenance-tool-rack';
+  toolRack.userData = { visualOnly: true, interactionAuthority: false, blankText: true };
+  toolRack.position.set(2.37, 0, -2.35);
+  reactor.add(toolRack);
+  box(toolRack, 'reactor-detail-tool-rack-backplate', darkMetal, 0, 1.62, 0, .12, 1.48, 1.74);
+  for (const north of [-.62, -.18, .26, .62]) {
+    box(toolRack, 'reactor-detail-tool-rack-retainer', brass, -.075, 2.25, north, .10, .07, .13);
+  }
+  for (const [index, north] of [-.5, -.08, .36].entries()) {
+    const handle = box(toolRack, `reactor-detail-insulated-tool-${index}-handle`, weld,
+      -.15, 1.58, north, .12, .88, .12);
+    handle.rotation.z = index === 1 ? -.12 : .08;
+    box(toolRack, `reactor-detail-insulated-tool-${index}-grip`, darkMetal,
+      -.15, 1.36, north, .17, .28, .16);
+    box(toolRack, `reactor-detail-insulated-tool-${index}-head`, brass,
+      -.15, 2.08, north, index === 0 ? .32 : .24, .12, .16);
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
