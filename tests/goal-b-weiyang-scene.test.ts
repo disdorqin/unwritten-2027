@@ -25,6 +25,11 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
     assert.equal(scene.ports.length, 5);
     assert.deepEqual(scene.expeditionPort.gates, ['red-gravel', 'floating-garden', 'silent-signal']);
     assert.equal(scene.lifeBand.rooms.length, 13);
+    assert.deepEqual(scene.deckZones.anchors.map(({ id, deck }) => ({ id, deck })), [
+      { id: 'upper-west-observatory', deck: 'upper' },
+      { id: 'lower-west-cargo', deck: 'lower' },
+      { id: 'lower-east-maintenance', deck: 'lower' },
+    ]);
     assert.ok(scene.group.getObjectByName('expedition-navigation-console-base'));
     assert.deepEqual(scene.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
     for (const deck of ['lower', 'middle', 'upper'] as const) {
@@ -37,6 +42,12 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
     assert.equal(scene.ringIsWalkable(295.5, 256, 'middle'), true);
     assert.equal(scene.lifeBandFloorHeightAt(295.5, 256), 0);
     assert.equal(scene.lifeBandIsWalkable(295.5, 256), true, 'life-band overlap joins the east ring mouth');
+    for (const anchor of scene.deckZones.anchors) {
+      const inwardEast = anchor.east + (anchor.id.endsWith('east-maintenance') ? -.5 : .5);
+      assert.equal(scene.ringIsWalkable(inwardEast, anchor.north, anchor.deck), true, `${anchor.id} ring overlap`);
+      assert.equal(scene.deckZoneFloorHeightAt(inwardEast, anchor.north, anchor.deck), anchor.height);
+      assert.equal(scene.deckZoneIsWalkable(inwardEast, anchor.north, anchor.deck), true, `${anchor.id} radial throat join`);
+    }
     for (const port of scene.ports) {
       assert.ok(port.room.getObjectByName(`goal-b-weiyang-cabin-detail-${port.id}`));
       assert.equal(port.port.clearWidth, 2.28);
