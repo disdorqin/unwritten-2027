@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Group } from 'three';
 import { buildGoalBSkyCityScene } from '../tools/voxel-tavern/town-blockout/goal-b-sky-city-scene.ts';
+import { mountSkyCity } from '../tools/voxel-tavern/town-blockout/sky-city.ts';
 
 test('GB06/07 candidate composes the surveyed Y750 host without changing production routing', () => {
   const candidate = buildGoalBSkyCityScene();
@@ -31,4 +33,28 @@ test('GB06/07 candidate composes the surveyed Y750 host without changing product
   assert.equal(candidate.scene.children.length, 0);
   candidate.update({ kind: 'city' }, 1);
   assert.equal(candidate.scene.children.length, 0, 'disposed candidate cannot remount assets');
+});
+
+test('GB12/13 expose the three fixed soul stations as walkable anchors without empty-city residents', () => {
+  const city = mountSkyCity(new Group());
+  try {
+    city.show('full');
+    const model = city.footModel()!;
+    const anchors = model.soulAnchors.children;
+    assert.deepEqual(anchors.map(anchor => [anchor.name, anchor.position.x, anchor.position.y, anchor.position.z]), [
+      ['sky-soul-anchor-陈星垣', -31, 0, -19],
+      ['sky-soul-anchor-罗望舒', -20, 0, 12],
+      ['sky-soul-anchor-沈望云', 18, 0, -17],
+    ]);
+    for (const anchor of anchors) {
+      assert.equal(model.floorAt(anchor.position.x, anchor.position.z), 0, `${anchor.name} has real island support`);
+      assert.equal(model.obstructs(anchor.position.x, anchor.position.z, 0, .28), false,
+        `${anchor.name} remains reachable in the shared physical city`);
+    }
+    const anchorMeshes: string[] = [];
+    model.soulAnchors.traverse(object => { if ((object as { isMesh?: boolean }).isMesh) anchorMeshes.push(object.name); });
+    assert.deepEqual(anchorMeshes, [], 'the persistent empty city has anchors, not resident models');
+  } finally {
+    city.dispose();
+  }
 });
