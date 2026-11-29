@@ -11,10 +11,20 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
   const anchorRooms = cabins.cabins.map(({ id, room, port }) => ({
     id, room, port, children: room.children.filter(child => child !== details.get(id)),
   }));
-  const beforeSupport = cabins.floorHeightAt(256, 256, 'captain');
-  const beforeWalkable = cabins.isWalkable(256, 256, 'captain');
+  const captainPort = cabins.cabins.find(cabin => cabin.id === 'captain')!.port;
+  const beforeSupport = cabins.floorHeightAt(captainPort.east, captainPort.north, 'captain');
+  const beforeWalkable = cabins.isWalkable(captainPort.east, captainPort.north, 'captain');
+  const dockingPort = cabins.cabins.find(cabin => cabin.id === 'docking')!.port;
+  const dockingSupport = cabins.floorHeightAt(dockingPort.east, dockingPort.north, 'docking');
+  const dockingWalkable = cabins.isWalkable(dockingPort.east, dockingPort.north, 'docking');
   try {
     assert.deepEqual([...details.keys()], ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
+    const wakeMarker = findByName(details.get('docking')!, 'docking-detail-awakening-marker') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown; position: { z: number };
+    };
+    assert.deepEqual(wakeMarker.userData, { visualOnly: true, wakeAuthority: false });
+    assert.ok(wakeMarker.getObjectByName('docking-detail-awakening-marker-ring'));
+    assert.ok(wakeMarker.position.z <= -.75, 'wake marker stays beyond the cabin doorway approach');
     for (const { id, room, port } of anchorRooms) {
       const group = details.get(id)!;
       assert.equal(group.parent, room, `${id} detail is attached to its frozen room`);
@@ -94,8 +104,10 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.ok(findByName(details.get('reactor')!, 'reactor-detail-weld-patch'));
     assert.equal(findByName(details.get('captain')!, 'captain-detail-log-text'), undefined,
       'log slot stays blank and adds no authored text');
-    assert.equal(cabins.floorHeightAt(256, 256, 'captain'), beforeSupport);
-    assert.equal(cabins.isWalkable(256, 256, 'captain'), beforeWalkable);
+    assert.equal(cabins.floorHeightAt(captainPort.east, captainPort.north, 'captain'), beforeSupport);
+    assert.equal(cabins.isWalkable(captainPort.east, captainPort.north, 'captain'), beforeWalkable);
+    assert.equal(cabins.floorHeightAt(dockingPort.east, dockingPort.north, 'docking'), dockingSupport);
+    assert.equal(cabins.isWalkable(dockingPort.east, dockingPort.north, 'docking'), dockingWalkable);
   } finally {
     cabins.disposeCabinDetails();
   }

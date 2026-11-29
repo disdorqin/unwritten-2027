@@ -80,6 +80,20 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   addPorthole(detailGroups.get('captain')!, 'captain', -4.48, 3.55);
   addPorthole(detailGroups.get('reactor')!, 'reactor', -2.47, 3.2);
 
+  // A flush floor inlay marks the existing docking-cabin wake-up area; it is
+  // deliberately a visual cue, not a spawn/transfer or room-access authority.
+  const wakePad = new Group();
+  wakePad.name = 'docking-detail-awakening-marker';
+  wakePad.userData = { visualOnly: true, wakeAuthority: false };
+  wakePad.position.set(0, .018, -1.15);
+  detailGroups.get('docking')!.add(wakePad);
+  const wakeRing = new Mesh(ringGeometry, brass);
+  wakeRing.name = 'docking-detail-awakening-marker-ring';
+  wakeRing.rotation.x = -Math.PI / 2;
+  wakeRing.scale.set(1.22, 1, 1.5);
+  wakePad.add(wakeRing);
+  box(wakePad, 'docking-detail-awakening-marker-center', warm, 0, -.004, 0, .12, .008, .12);
+
   // A quiet chart instrument beside (not on top of) the existing bridge chart table.
   const bridge = detailGroups.get('bridge')!;
   const astrolabe = new Group();
