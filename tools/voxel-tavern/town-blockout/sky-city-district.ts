@@ -37,7 +37,7 @@ type Finish = keyof typeof colors;
 export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean) {
   const group = new Group(); group.name='sky-city-residential-and-service-quarter';
   const solids:Solid[]=[];
-  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8);
+  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8), sprout=new OctahedronGeometry(1,0);
   const tmp=new Object3D();
   const batches=new Map<string,{geometry:BufferGeometry;material:MeshLambertMaterial; matrices:typeof tmp.matrix[];tints:Color[]}>();
   const opaque=new MeshLambertMaterial({color:'#ffffff',map:createSkyCitySurfaceGrain()});
@@ -144,9 +144,13 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
       part('paper',benchX-.46,1.01,benchZ-.08,.48,.035,.36);
       part('clay',benchX+.49,1.12,benchZ-.12,.27,.22,.27,false,0,column);
-      part('leaf',benchX+.49,1.31,benchZ-.12,.31,.24,.31,false,.3,column);
       part('copper',benchX-.45,1.10,benchZ+.19,.23,.18,.23,false,0,column);
-      part('leaf',benchX-.45,1.25,benchZ+.19,.25,.18,.25,false,.5,column);
+      for(const [dx,dz,rotation] of [[-.11,0,-.24],[0,.025,.18],[.10,-.015,.42]] as const){
+        part('leaf',benchX+.49+dx,1.31+Math.abs(dx)*.05,benchZ-.12+dz,
+          .095,.15,.095,false,rotation,sprout);
+        part('leaf',benchX-.45+dx,1.27+Math.abs(dx)*.05,benchZ+.19+dz,
+          .09,.14,.09,false,rotation+.16,sprout);
+      }
     }else{
       part('wood',west+.85,.45,north+1.05,1.45,.8,2.2,true);
       part('cloth',west+.85,.9,north+1.05,1.32,.13,2);
