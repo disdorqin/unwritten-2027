@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { InstancedMesh, Matrix4 } from 'three';
 import { buildSkyCityDistrict, skyCityDistrictPlots } from '../tools/voxel-tavern/town-blockout/sky-city-district';
 import { buildSkyCityIsland } from '../tools/voxel-tavern/town-blockout/sky-city-island';
 import { buildGoalBSkyCityScene } from '../tools/voxel-tavern/town-blockout/goal-b-sky-city-scene';
@@ -164,4 +165,42 @@ test('GB11 clinic and seed-store interiors have supported two-way center aisles'
   } finally {
     island.group.clear();
   }
+});
+
+test('GB11 greenhouse potting bench is a real detail with a supported bypass aisle', () => {
+  const district = buildSkyCityDistrict(() => true);
+  const greenhouse = skyCityDistrictPlots.find(plot => plot.use === 'glasshouse')!;
+  const benchX = greenhouse.x;
+  const benchZ = greenhouse.z - greenhouse.d / 2 + .82;
+
+  // The bench body blocks its actual footprint; its blank seed-drawer pull
+  // and two pots are represented by transformed instances, not sign text.
+  assert.equal(district.blocked(benchX, benchZ, 0, .28), true);
+  assert.equal(district.blocked(benchX - 1.2, benchZ, 0, .28), false);
+  const instancePositions: number[][] = [];
+  district.group.traverse(object => {
+    if (!('isInstancedMesh' in object) || !object.isInstancedMesh) return;
+    const mesh = object as unknown as InstancedMesh;
+    for (let index = 0; index < mesh.count; index++) {
+      const matrix = new Matrix4();
+      mesh.getMatrixAt(index, matrix);
+      instancePositions.push([matrix.elements[12]!, matrix.elements[13]!, matrix.elements[14]!]);
+    }
+  });
+  for (const [x, y, z] of [
+    [benchX, .45, benchZ], [benchX - .46, 1.01, benchZ - .08],
+    [benchX + .49, 1.12, benchZ - .12],
+  ]) {
+    assert.ok(instancePositions.some(([px, py, pz]) =>
+      Math.abs(px! - x!) < 1e-4 && Math.abs(py! - y!) < 1e-4 && Math.abs(pz! - z!) < 1e-4),
+    `greenhouse work detail at ${x}, ${y}, ${z} exists`);
+  }
+
+  // A 5 cm normal-walk trace stays between the side planting beds and the
+  // bench, reaching its rear service corner without cutting through props.
+  const threshold = greenhouse.z + greenhouse.d / 2 + .8;
+  walkLine(district.blocked, { x: benchX, z: threshold }, { x: benchX, z: greenhouse.z + 2.9 });
+  walkLine(district.blocked, { x: benchX, z: greenhouse.z + 2.9 }, { x: benchX - 1.2, z: greenhouse.z + 2.9 });
+  walkLine(district.blocked,
+    { x: benchX - 1.2, z: greenhouse.z + 2.9 }, { x: benchX - 1.2, z: benchZ });
 });

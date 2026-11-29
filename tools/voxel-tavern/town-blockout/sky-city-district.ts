@@ -131,6 +131,22 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
           if(i%2===0)part('copper',px,1.80,pz,.07,2.3,.07);
         }
       }
+      // A small working potting bench belongs against the windowless rear
+      // wall. Its true footprint is also the only new blocker; the center
+      // aisle remains passable around either side. Blank seed drawers and
+      // unmarked pots provide lived-in detail without inventing story text.
+      const benchX=x,benchZ=z-d/2+.82;
+      part('wood',benchX,.45,benchZ,1.72,.82,.70,true);
+      part('bronze',benchX,.91,benchZ,1.92,.12,.88);
+      for(const side of [-1,1]){
+        part('wood',benchX+side*.57,.48,benchZ+.365,.46,.36,.035);
+        part('brass',benchX+side*.57,.48,benchZ+.395,.08,.07,.035);
+      }
+      part('paper',benchX-.46,1.01,benchZ-.08,.48,.035,.36);
+      part('clay',benchX+.49,1.12,benchZ-.12,.27,.22,.27,false,0,column);
+      part('leaf',benchX+.49,1.31,benchZ-.12,.31,.24,.31,false,.3,column);
+      part('copper',benchX-.45,1.10,benchZ+.19,.23,.18,.23,false,0,column);
+      part('leaf',benchX-.45,1.25,benchZ+.19,.25,.18,.25,false,.5,column);
     }else{
       part('wood',west+.85,.45,north+1.05,1.45,.8,2.2,true);
       part('cloth',west+.85,.9,north+1.05,1.32,.13,2);
