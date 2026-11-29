@@ -26,7 +26,10 @@ async function turn(yaw){
  throw Error('turn did not converge');
 }
 async function walk(east,north,epsilon=.18,run=true){
- const from=(await snap()).foot;if(Math.hypot(east-from.east,north-from.north)<=epsilon)return;
+ const from=(await snap()).foot;const distance=Math.hypot(east-from.east,north-from.north);if(distance<=epsilon)return;
+ // Native pointer quantization cannot hold sub-decimetre accuracy over hundreds
+ // of metres. Retarget short segments while preserving real input/physics.
+ if(distance>40){const segments=Math.ceil(distance/35);for(let i=1;i<=segments;i++)await walk(from.east+(east-from.east)*i/segments,from.north+(north-from.north)*i/segments,epsilon,run);return;}
  await turn(Math.atan2(east-from.east,north-from.north));
  try{
   if(run)await page.keyboard.down('Shift');await page.keyboard.down('w');
