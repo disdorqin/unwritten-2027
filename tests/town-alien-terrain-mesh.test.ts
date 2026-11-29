@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { buildTerrainChunk, createTerrainSampler, PLANET_SPECS } from '../tools/voxel-tavern/town-blockout/alien-world/core/index';
+import { createTerrainRenderMesh } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/chunk-mesh';
+
+test('terrain render mesh uses fixed positions/indices for collision and disposes its owned buffers', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
+  const chunk = buildTerrainChunk(sampler, { x: 0, z: 0 });
+  const render = createTerrainRenderMesh(chunk);
+  const position = render.geometry.getAttribute('position');
+  const color = render.geometry.getAttribute('color');
+  const uv = render.geometry.getAttribute('uv');
+  const index = render.geometry.getIndex();
+  assert.ok(index);
+  assert.equal(position.count, 33 * 33);
+  assert.equal(color.count, position.count);
+  assert.equal(uv.count, position.count);
+  assert.equal(index.count, chunk.indices.length);
+  assert.equal(render.collision.positions, position.array);
+  assert.equal(render.collision.indices, index.array);
+  assert.equal(render.collision.coverageRequired, true);
+  assert.ok(render.geometry.boundingBox);
+  for (let i = 0; i < color.array.length; i++) assert.ok(Number.isFinite(color.array[i]));
+  for (let i = 0; i < position.array.length; i++) assert.ok(Number.isFinite(position.array[i]));
+  const renderFirstHeight = position.array[1];
+  chunk.dispose();
+  assert.equal(position.array[1], renderFirstHeight, 'render resource is not aliased to the sampler chunk lifecycle');
+  assert.equal(chunk.positions[1], 0);
+  render.dispose();
+  render.dispose();
+  assert.deepEqual(Array.from(position.array.slice(0, 3)), [0, 0, 0]);
+});
