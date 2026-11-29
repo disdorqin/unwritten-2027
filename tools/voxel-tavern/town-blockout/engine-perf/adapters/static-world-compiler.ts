@@ -16,6 +16,8 @@ import type {AssetPartDescriptor} from '../assets/asset-descriptor';
 import type {AssetKind, Bounds3} from '../assets/asset-descriptor';
 import {COMPILE_SKIP_LABELS, geometryLayoutKey, materialSignatureKey, planCompile} from '../rendering/compile-plan';
 import type {CompileCandidate, CompileExemption, CompilePlan, CompileSkipReason, GeometryLayout, MaterialSignature} from '../rendering/compile-plan';
+import {bakeVertexAo, enableBakedVertexColors} from './voxel-ao-bake';
+import type {VoxelAoBakeOptions} from './voxel-ao-bake';
 import {isCustomShaderMaterial} from './three-material-rules';
 import {estimateThreeBytes} from './three-render-port';
 import type {ThreePayload} from './three-render-port';
@@ -63,6 +65,12 @@ export type StaticCompilerOptions = Readonly<{
   isExempt?(mesh: Mesh, material: Material): string | undefined;
   compile?: Readonly<{minMergeMembers?: number; maxTrianglesPerBatch?: number; maxMembersPerBatch?: number; maxInstancesPerBatch?: number}>;
   onExemption?(entry: CompileExemptionEntry): void;
+  /**
+   * PF04-A: bake voxel contact AO into merged static batches. Instanced and
+   * non-voxel-aligned batches keep the live lighting path and are counted in
+   * the report instead of being silently changed.
+   */
+  ao?: VoxelAoBakeOptions;
 }>;
 
 export type CompileExemptionEntry = Readonly<{
@@ -101,6 +109,14 @@ export type StaticCompileReport = Readonly<{
   exempt: Readonly<Record<string, number>>;
   chunks: number;
   cellSize: number;
+  /** PF04-A AO bake accounting; zeros when no occupancy grid was supplied. */
+  ao: Readonly<{
+    bakedGeometries: number;
+    bakedVertices: number;
+    skippedVertices: number;
+    unsupportedMaterials: number;
+    instancedSkipped: number;
+  }>;
 }>;
 
 export type StaticWorldCompile = Readonly<{
@@ -640,6 +656,8 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
   const compiled: CompiledChunk[] = [];
   const disposables: BufferGeometry[] = [];
   const instanceGeometries = new Map<BufferGeometry, BufferGeometry>();
+  const aoMaterials = new Map<Material, Material>();
+  const aoReport = {bakedGeometries: 0, bakedVertices: 0, skippedVertices: 0, unsupportedMaterials: 0, instancedSkipped: 0};
   for (const chunk of [...chunks.values()].sort((left, right) => (left.chunkId < right.chunkId ? -1 : 1))) {
     const group = new Group();
     group.name = `compiled:${chunk.chunkId}`;
@@ -684,19 +702,36 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
         instanced.matrixAutoUpdate = false;
         instanced.updateMatrix();
         group.add(instanced);
+        if (options.ao) aoReport.instancedSkipped += 1;
       } else {
         const baked: BufferGeometry[] = [];
         for (const member of members) {
           const geometry = bakePart(member, member.placements?.[0]);
           if (geometry) baked.push(geometry);
         }
-        const merged = baked.length > 0 ? mergeGeometries(baked) : null;
+        let merged = baked.length > 0 ? mergeGeometries(baked) : null;
         for (const geometry of baked) geometry.dispose();
         if (!merged) continue;
         merged.computeBoundingSphere();
         merged.computeBoundingBox();
+        let batchMaterial: Material = first.material;
+        if (options.ao) {
+          const aoMaterial = aoMaterials.get(first.material) ?? enableBakedVertexColors(first.material);
+          if (aoMaterial) {
+            aoMaterials.set(first.material, aoMaterial);
+            const result = bakeVertexAo(merged, root.matrixWorld, options.ao);
+            aoReport.bakedGeometries += 1;
+            aoReport.bakedVertices += result.bakedVertices;
+            aoReport.skippedVertices += result.skippedVertices;
+            merged.dispose();
+            merged = result.geometry;
+            batchMaterial = aoMaterial;
+          } else {
+            aoReport.unsupportedMaterials += 1;
+          }
+        }
         disposables.push(merged);
-        const mesh = new Mesh(merged, first.material);
+        const mesh = new Mesh(merged, batchMaterial);
         mesh.castShadow = first.candidate.castsShadow;
         mesh.receiveShadow = first.candidate.receivesShadow;
         mesh.layers.mask = first.candidate.layers ?? 1;
@@ -793,6 +828,7 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
     exempt: exemptionCounts,
     chunks: compiled.length,
     cellSize,
+    ao: aoReport,
   };
 
   const byChunk = new Map(compiled.map((chunk) => [chunk.chunkId, chunk]));
@@ -834,6 +870,8 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
       for (const geometry of disposables) geometry.dispose();
       disposables.length = 0;
       instanceGeometries.clear();
+      for (const material of aoMaterials.values()) material.dispose();
+      aoMaterials.clear();
       for (const part of parts) {
         if (part.geometry !== part.mesh.geometry && !instanceGeometries.has(part.geometry)) part.geometry.dispose();
       }

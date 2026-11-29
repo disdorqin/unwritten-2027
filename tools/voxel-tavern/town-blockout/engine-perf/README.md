@@ -106,5 +106,19 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 - 运行时证据：`node tools/verify-impostor-runtime.mjs`（Vite 5213 + Playwright 真实 WebGL，3 棵 120m 远树，独立 `perspective` 相机）输出 `.evidence/engine-perf/pf02c-impostor-runtime.json`：`loadedPrototypes=3`、`instances=3`、`draws=1`、`renderTriangles=6`、`programs=1`、`glError=0`、`alphaPixels=85`、第二帧 `uploads/writes` 增量 0；截图 `.evidence/engine-perf/impostor-runtime-debug.png` 可见三个独立树形轮廓。这是功能证据，不是帧率证据。
 - 烘焙命令：`node tools/build-impostor-atlas.mjs --out assets-source/impostor/front-ridge`（失败 exit 1，运行时回退 3D）。验证：`node --import tsx --test tests/town-engine-perf-impostor.test.ts`（13 用例，含真实 manifest/PNG 头校验与“基础层采样”断言）；全量 `tests/town-engine-perf-*.test.ts` 171 项。
 
+## PF04-A 体素 AO 与光照（静态烘焙）
+
+三层，均可独立运行：
+
+- 纯核心 `rendering/voxel-ao.ts`：占据查询（`VoxelOccupancy`/`createSetOccupancy`/`addBox`）、逐面四角 AO（两个侧面都遮挡→0，否则 `3-遮挡数`；亮度线性映射到最低 0.45）、**把 AO 纳入贪心合并键**（`voxelQuadKey`/`mergeFaceMask`，AO 不同的面不得合并）、`assertStaticBake({dynamicSun})` 在传入动态太阳时直接抛错（禁止把动态主灯烘进静态），以及 `worldToCell`/`sideNormal`/`sideTangents`。不依赖 three。
+- Three 适配 `adapters/voxel-ao-bake.ts`：`bakeVertexAo(geometry, matrixWorld, {occupancy, grid, minBrightness, guards, allowPartial})` 先把几何 de-index（共享立方体角必须按面拆开，否则边界处四角互相污染），逐三角形用中心点沿法线反推 solid 格，再逐顶点按切向 du/dv 取角 AO 乘到既有顶点色；`enableBakedVertexColors` 只克隆未开顶点色的 `MeshStandardMaterial`，其他材质原样返回并由调用方计入不支持。
+- 编译器 `compileStaticWorld({ ao })`：只对 merge 批烘焙并把合并几何替换为带顶点色的版本，实例批保持实时路径并计入 `report.ao.instancedSkipped`，不支持材质计入 `unsupportedMaterials`；`root.matrixWorld` 参与烘焙，材质克隆在 `dispose()` 统一释放。
+
+边界：只处理体素占据（非体素/平滑 AO 不在本包冒充）；不烘太阳方向；不修改碰撞、拾取、联机权威与宿主 viewer；AO 是顶点色乘算，不动昼夜/天气/实时阴影。
+
+证据：`node tools/verify-voxel-ao.mjs`（Vite 5214 + Playwright 真实 WebGL，两间相同体素房，左房烘焙 AO、右房平坦）→ `.evidence/engine-perf/pf04a-voxel-ao.json`：`ok=true`、`quads=680`、`draws=2`、`triangles=1360`、`bakeMs=4.7`、AO 房贴墙地板亮度 `188.1` vs 开阔地板 `218.84`（约 14% 变暗），平坦对照房 `219.33`/`219.33`（完全一致）、`glError=0`；截图 `.evidence/engine-perf/pf04a-voxel-ao.png`。这是功能证据，不是帧率证据。
+
+验证：`node --import tsx --test tests/town-engine-perf-voxel-ao.test.ts` 9 用例；全量 `tests/town-engine-perf-*.test.ts` 180 项。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
