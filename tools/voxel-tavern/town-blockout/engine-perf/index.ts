@@ -19,6 +19,7 @@ export * from './rendering/compile-plan';
 export * from './rendering/voxel-ao';
 export * from './rendering/hemisphere-samples';
 export * from './rendering/impostor-lod';
+export * from './candidate-profile';
 export * from './rendering/face-culling';
 export * from './rendering/occlusion';
 export * from './simulation/visual-scheduler';

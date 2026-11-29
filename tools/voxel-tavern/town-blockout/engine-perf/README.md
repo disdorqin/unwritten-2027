@@ -235,5 +235,15 @@ node tools/verify-static-pack-region.mjs
 - 限制：只做了火车站 40m 一个区域；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；119.6 ms 含开发服务器 fetch，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
 
 
+## PF07 候选配置（一个可校验的统一开关面）
+
+`candidate-profile.ts`（纯核心）把 3.3 的十项能力收进一个可检查的候选描述：`staticCompiler / variantDiff / persistentInstances / residency / voxelAo / meshAo / impostorLod / offlinePacks / retentionWarmup / lightmap`，并冻结 3.3 预算（draws ≤ 300、visible tris ≤ 1.5M、PC p95 ≤ 17ms、手机 p95 ≤ 34ms）、驻留带（128/384/1536m、滞回 32m、模拟 96m）、远景 LOD（<32px 图集、≥38.4px 回 3D，20% 滞回带）与空闲预算（8ms/片、30s 上限、每帧 2MiB/2 程序/静止 600ms）。
+
+- `createCandidateProfile(overrides)` 只做浅合并，未覆盖的字段保持冻结默认；`validateCandidateProfile` 返回问题清单（预算非正、驻留带乱序、滞回带不足 5%、启用 impostor 却没标 `atlasRevision`、启用特性缺回退路径、证据缺 `mobile-30fps` 声明等），**问题非空即不得当作发布候选**。
+- `CANDIDATE_ROLLBACKS` 为每个特性写明回退动作（图集→全 3D、区域包→进区现编、驻留预热→首入触发、AO→实时光照、实例→历史 batcher 等）；`candidateRollbackPaths` 给宿主逐条打印。
+- `candidateProfileFingerprint`（FNV-1a）用于把候选配置写进证据，防止「换了配置却沿用旧证据」；`describeCandidateProfile` 输出 README/进度卡可用摘要。
+- 默认档案已启用除 `meshAo/lightmap` 外的全部能力（这两项仍是独立原型），`atlasRevision` 固定为前山图集的实际源修订 `front-ridge-vegetation.ts@9527ef41593d`，重烘图集必须同步改这个字符串。
+- 验证：`node --import tsx --test tests/town-engine-perf-candidate-profile.test.ts` 8 用例；全量 216/216；tsc 0；boundary PASS。限制：只是配置与校验，**没有任何真机或同机位 A/B 证据**；`PF07` 的发布门仍需 PC/手机各站点的真实证据与回退演练，`mobile-30fps` 在本机只能标未验。
+
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
