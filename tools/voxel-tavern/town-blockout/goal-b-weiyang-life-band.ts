@@ -1,5 +1,6 @@
 import {
-  BoxGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Material,
+  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  type BufferGeometry, type Material,
 } from 'three';
 
 export type GoalBWeiyangLifeBandAnchor = Readonly<{ east: number; north: number; height: number }>;
@@ -76,7 +77,13 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
   const materials = new Set<Material>([hull, trim, cool, dark, warm]);
   const boxGeometry = new BoxGeometry(1, 1, 1);
   const portholeGeometry = new TorusGeometry(.6, .08, 6, 16);
-  const geometries = new Set<BufferGeometry>([boxGeometry, portholeGeometry]);
+  const plateGeometry = new CylinderGeometry(.18, .18, .035, 10);
+  const breadGeometry = new DodecahedronGeometry(.1, 0);
+  const cupGeometry = new CylinderGeometry(.07, .064, .18, 10);
+  const cupHandleGeometry = new TorusGeometry(.055, .014, 6, 10);
+  const geometries = new Set<BufferGeometry>([
+    boxGeometry, portholeGeometry, plateGeometry, breadGeometry, cupGeometry, cupHandleGeometry,
+  ]);
   const collisions: LocalBox[] = [];
   let disposed = false;
 
@@ -208,10 +215,19 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         tableSetting.position.set(0, .85, 1.55);
         room.add(tableSetting);
         box(tableSetting, 'life-dining-serving-tray', dark, 0, .025, 0, .86, .04, .56);
-        box(tableSetting, 'life-dining-plate', warm, -.19, .052, -.025, .34, .024, .30);
-        box(tableSetting, 'life-dining-bread', warm, -.19, .087, -.025, .16, .045, .15);
-        box(tableSetting, 'life-dining-cup', trim, .22, .12, -.035, .14, .18, .14);
-        box(tableSetting, 'life-dining-cup-handle', trim, .32, .13, -.035, .055, .09, .055);
+        const prop = (name: string, geometry: BufferGeometry, material: Material,
+          x: number, y: number, z: number, sx = 1, sy = 1, sz = 1) => {
+          const mesh = new Mesh(geometry, material);
+          mesh.name = name;
+          mesh.position.set(x, y, z);
+          mesh.scale.set(sx, sy, sz);
+          tableSetting.add(mesh);
+          return mesh;
+        };
+        prop('life-dining-plate', plateGeometry, warm, -.19, .052, -.025);
+        prop('life-dining-bread', breadGeometry, warm, -.19, .102, -.025, 1.15, .58, .82);
+        prop('life-dining-cup', cupGeometry, trim, .22, .125, -.035);
+        prop('life-dining-cup-handle', cupHandleGeometry, trim, .303, .13, -.035);
         box(tableSetting, 'life-dining-cutlery', trim, .22, .052, .19, .30, .012, .035);
         break;
       }

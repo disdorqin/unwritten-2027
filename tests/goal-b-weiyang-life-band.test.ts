@@ -86,6 +86,11 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
       'life-dining-serving-tray', 'life-dining-plate', 'life-dining-bread',
       'life-dining-cup', 'life-dining-cup-handle', 'life-dining-cutlery',
     ]) assert.ok(find(band, item), `${item} is a separate real table prop`);
+    assert.equal(find(band, 'life-dining-plate')?.type, 'Mesh');
+    assert.equal(find(band, 'life-dining-plate')?.geometry.type, 'CylinderGeometry', 'plate has a shallow low-poly dish profile');
+    assert.equal(find(band, 'life-dining-bread')?.geometry.type, 'DodecahedronGeometry', 'bread is a faceted loaf rather than a box');
+    assert.equal(find(band, 'life-dining-cup')?.geometry.type, 'CylinderGeometry');
+    assert.equal(find(band, 'life-dining-cup-handle')?.geometry.type, 'TorusGeometry');
   } finally {
     band.dispose();
   }
