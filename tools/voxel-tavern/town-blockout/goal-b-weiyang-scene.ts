@@ -10,6 +10,7 @@ import { createGoalBWeiyangCanonCabins } from './goal-b-weiyang-canon-cabins.js'
 import { createGoalBWeiyangExpeditionPort } from './goal-b-weiyang-expedition-port.js';
 import { createGoalBWeiyangLifeBand } from './goal-b-weiyang-life-band.js';
 import { createGoalBWeiyangDeckZones } from './goal-b-weiyang-deck-zones.js';
+import { createGoalBWeiyangLifeBandActivities } from './goal-b-weiyang-life-band-activities.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
@@ -29,6 +30,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
   const ring = await createGoalBWeiyangMainRingWithKenneyAssets(
     options.ring, options.kitBaseUrl, options.loader,
   );
+  let lifeBandActivities:ReturnType<typeof createGoalBWeiyangLifeBandActivities>|undefined;
   try {
     const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture);
     const expeditionPort = createGoalBWeiyangExpeditionPort({
@@ -44,6 +46,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       },
       yaw: Math.PI / 2,
     });
+    lifeBandActivities=createGoalBWeiyangLifeBandActivities(lifeBand);
     const deckZones = createGoalBWeiyangDeckZones({
       center: ring.center,
       outerRadius: ring.outerRadius,
@@ -85,6 +88,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       if (disposed) return;
       disposed = true;
       expeditionPort.dispose();
+      lifeBandActivities?.dispose();
       lifeBand.dispose();
       deckZones.dispose();
       cabins.dispose();
@@ -96,6 +100,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       cabins,
       expeditionPort,
       lifeBand,
+      lifeBandActivities,
       deckZones,
       decks: ring.decks,
       ports: cabins.cabins,
@@ -121,6 +126,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       dispose,
     });
   } catch (error) {
+    lifeBandActivities?.dispose();
     ring.dispose();
     throw error;
   }

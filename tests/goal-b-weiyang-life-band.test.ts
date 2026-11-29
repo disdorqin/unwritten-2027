@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Object3D } from 'three';
 import { createGoalBWeiyangLifeBand } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band.ts';
+import { createGoalBWeiyangLifeBandActivities } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band-activities.ts';
 
 function find(band: ReturnType<typeof createGoalBWeiyangLifeBand>, name: string) {
   let found: Object3D | undefined;
@@ -115,6 +116,33 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
   } finally {
     band.dispose();
   }
+});
+
+test('BX04 hydroponics and cargo room games are local, reachable, replayable, and release on exit',()=>{
+  const band=createGoalBWeiyangLifeBand(),games=createGoalBWeiyangLifeBandActivities(band);
+  const hydro=band.rooms.find(room=>room.id==='hydroponics')!,cargo=band.rooms.find(room=>room.id==='cargo')!;
+  try{
+    assert.ok(find(band,'weiyang-hydroponics-adjustment-panel'));
+    assert.ok(find(band,'weiyang-cargo-stowage-console'));
+    const water='weiyang.hydroponics-flow';
+    assert.equal((games.focus(water,{...hydro.center, east:hydro.center.east+12},true) as {reason?:string}).reason,'out-of-reach');
+    assert.equal((games.focus(water,hydro.center,false) as {reason?:string}).reason,'occluded');
+    games.focus(water,hydro.center);assert.equal((games.start(water,'keyboard',100) as {state?:string}).state,'active');
+    for(const [valve,count] of [[0,1],[1,3],[2,2]] as const)
+      for(let step=0;step<count;step++)games.turnValve(valve,1,step%2?'keyboard':'touch',110+step);
+    assert.equal(games.snapshot()[water]?.state,'success');
+    assert.equal(games.release(water)?.state,'success');
+    assert.equal(games.snapshot()[water]?.state,'idle');
+    const storage='weiyang.cargo-stowage';games.focus(storage,cargo.center);games.start(storage,'touch',200);
+    ['field-kit','nutrient-pack','spare-filter'].forEach((item,slot)=>games.stow(item,slot,slot%2?'touch':'keyboard',210+slot));
+    assert.equal(games.snapshot()[storage]?.state,'success');
+    games.release(storage);assert.equal(games.snapshot()[storage]?.state,'idle');
+    games.focus(water,hydro.center);games.start(water,'keyboard',300);
+    assert.equal(games.turnValve(0,1,'keyboard',120_301).reason,'expired');
+    assert.equal(games.snapshot()[water]?.state,'idle');
+    assert.equal(games.snapshot()[storage]?.total,3);
+    assert.equal('persistent' in games.snapshot()[storage]!,false);
+  }finally{games.dispose();band.dispose();}
 });
 
 test('life-band attachment yaw is configurable and disposal releases its standalone group', () => {
