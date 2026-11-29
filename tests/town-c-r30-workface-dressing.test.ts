@@ -19,7 +19,7 @@ test('GA06 workface dressing is grounded, physically blocks its props, preserves
     assert.ok(art.parts.length>=110&&art.solids.length>=70);
     for(const bay of art.bays){
       const [x,z]=bay.center;
-      const p=host.mounted.toWorld([x,-91,z])!;
+      const p:{east:number;north:number;height:number}=host.mounted.toWorld([x,-91,z])!;
       assert.equal(host.passageAt(p.east,p.north),undefined,bay.id+' has real solid obstruction');
       const approach=host.mounted.toWorld([x,-91,77])!;
       assert.ok(host.passageAt(approach.east,approach.north),bay.id+' has actual clear approach');
