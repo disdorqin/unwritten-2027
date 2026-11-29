@@ -78,6 +78,7 @@ function parseArgs(argv) {
     else if (arg === '--cold') options.cold = true;
     else if (arg === '--audit') options.audit = true;
   else if (arg === '--compile') options.compile = true;
+  else if (arg === '--apply-region') options.applyRegion = true;
   else if (arg === '--cell-size') options.cellSize = Number(next());
   else if (arg === '--export-pack') options.exportPack = next();
   else if (arg === '--radius') options.radius = Number(next());
@@ -141,7 +142,7 @@ import { WebGLProbe as __epWebGLProbe } from './engine-perf/adapters/webgl-probe
 import { ShaderDigest as __epShaderDigest } from './engine-perf/adapters/shader-digest.ts';
 import { ShaderWarmup as __epShaderWarmup, warmBySweep as __epSweepWarm } from './engine-perf/adapters/shader-warmup.ts';
 import { auditScene as __epAuditScene } from './engine-perf/adapters/scene-audit.ts';
-import { compileStaticWorld as __epCompileStaticWorld } from './engine-perf/adapters/static-world-compiler.ts';
+import { compileStaticWorld as __epCompileStaticWorld, proxyGroupFor as __epProxyGroupFor } from './engine-perf/adapters/static-world-compiler.ts';
 const __epProbe = __epWebGLProbe.install(WebGL2RenderingContext.prototype);
 const __epDigest = __epShaderDigest.install(WebGL2RenderingContext.prototype);
 const __epGpu = __epGpuTimer.tryCreate(renderer.getContext());
@@ -447,6 +448,108 @@ __ep.exportStaticRegion = async (options = {}) => {
     manifest,
     base64,
   };
+};
+// Applies the region compiler to the live town scene and measures the next
+// rendered frame. This is a single-pair engineering check, not the release
+// ABBA evidence: it proves the proxies draw the same buildings from the same
+// camera and reports the frame's real renderer.info counts.
+__ep.applyRegion = (options = {}) => {
+  const state = __ep.state();
+  const anchor = Array.isArray(options.center) ? options.center : [state.east, state.north];
+  const radius = Number.isFinite(options.radius) ? options.radius : 30;
+  const ax = anchor[0];
+  const az = -anchor[1];
+  const maxTrianglesPerMesh = Number.isFinite(options.maxTrianglesPerMesh) ? options.maxTrianglesPerMesh : 30000;
+  const include = (mesh) => {
+    const geometry = mesh.geometry;
+    if (!geometry || !mesh.parent) return false;
+    const indexCount = geometry.index ? geometry.index.count : 0;
+    const vertexCount = geometry.attributes.position ? geometry.attributes.position.count : 0;
+    if ((indexCount || vertexCount) / 3 > maxTrianglesPerMesh) return false;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    const bounds = geometry.boundingBox;
+    const cx = (bounds.min.x + bounds.max.x) / 2;
+    const cy = (bounds.min.y + bounds.max.y) / 2;
+    const cz = (bounds.min.z + bounds.max.z) / 2;
+    const element = mesh.matrixWorld.elements;
+    if (!element.every(Number.isFinite)) return false;
+    const wx = element[0] * cx + element[4] * cy + element[8] * cz + element[12];
+    const wz = element[2] * cx + element[6] * cy + element[10] * cz + element[14];
+    const dx = wx - ax;
+    const dz = wz - az;
+    return dx * dx + dz * dz <= radius * radius;
+  };
+  const measure = () => {
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  };
+  const before = measure();
+  const startedAt = performance.now();
+  const compile = __epCompileStaticWorld({
+    root: scene,
+    owner: 'town-region',
+    domainId: options.domainId ?? 'town-region',
+    cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 32,
+    version: 'pf05-region-apply',
+    include,
+    compile: { minMergeMembers: 1, maxTrianglesPerBatch: 60000 },
+  });
+  const compileMs = performance.now() - startedAt;
+  const holder = __epProxyGroupFor(scene);
+  scene.add(holder);
+  compile.attach(holder);
+  compile.apply();
+  const after = measure();
+  const report = compile.report;
+  const result = {
+    anchor,
+    radius,
+    compileMs,
+    before,
+    after,
+    report: {
+      candidates: report.candidates,
+      sourceDraws: report.sourceDraws,
+      drawsAfter: report.drawsAfter,
+      savedDraws: report.savedDraws,
+      triangles: report.triangles,
+      mergeBatches: report.mergeBatches,
+      instanceBatches: report.instanceBatches,
+      exempt: report.exempt,
+    },
+    chunks: compile.chunks.map((chunk) => ({
+      chunkId: chunk.chunkId,
+      members: chunk.members,
+      draws: chunk.draws,
+      triangles: chunk.triangles,
+    })),
+    masked: compile.masked.length,
+    memory: {
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+      programs: renderer.info.programs ? renderer.info.programs.length : null,
+    },
+  };
+  if (options.keep) {
+    __ep.__applied = { compile, holder };
+  } else {
+    compile.restore();
+    compile.detach();
+    scene.remove(holder);
+    compile.dispose();
+  }
+  return result;
+};
+__ep.clearApplied = () => {
+  const applied = __ep.__applied;
+  if (!applied) return false;
+  applied.compile.restore();
+  applied.compile.detach();
+  scene.remove(applied.holder);
+  applied.compile.dispose();
+  __ep.__applied = null;
+  return true;
 };
 __ep.memory = () => ({
   geometries: renderer.info.memory.geometries,
@@ -932,6 +1035,56 @@ async function runCompile(browser, options) {
   return { sites, destinations, injected: injected(), elapsedMs: Date.now() - startedAt, url };
 }
 
+async function runApply(browser, options) {
+  const context = await browser.newContext({
+    viewport: { width: options.width, height: options.height },
+    deviceScaleFactor: 1,
+  });
+  const { page, injected } = await preparePage(context);
+  const url = `${options.url}${options.url.includes('?') ? '&' : '?'}profile`;
+  const startedAt = Date.now();
+  await waitReady(page, options, url);
+  const keys = options.sites ?? ['plaza'];
+  const evidenceDir = path.resolve('.evidence/engine-perf');
+  await mkdir(evidenceDir, { recursive: true });
+  const sites = [];
+  for (const key of keys) {
+    const site = SITES.find((candidate) => candidate.key === key);
+    if (!site) throw new Error(`unknown site ${key}; use --list-sites to print keys`);
+    const state = await goToSite(page, site);
+    await waitFrames(page, 8);
+    const beforeShot = path.join(evidenceDir, `pf05-region-apply-${key}-before.png`);
+    await page.screenshot({ path: beforeShot });
+    const applied = await page.evaluate(({ radius, cellSize }) => globalThis.__enginePerf.applyRegion({
+      radius,
+      cellSize,
+      keep: true,
+    }), {
+      radius: Number.isFinite(options.radius) ? options.radius : 30,
+      cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 32,
+    });
+    await waitFrames(page, 3);
+    const afterShot = path.join(evidenceDir, `pf05-region-apply-${key}-after.png`);
+    await page.screenshot({ path: afterShot });
+    const cleared = await page.evaluate(() => globalThis.__enginePerf.clearApplied());
+    sites.push({
+      site: key,
+      label: site.label,
+      landed: state,
+      applied,
+      cleared,
+      screenshots: { before: beforeShot, after: afterShot },
+    });
+    console.log(
+      `[apply] ${key}: calls ${applied.before.calls}->${applied.after.calls} `
+      + `tris ${applied.before.triangles}->${applied.after.triangles} `
+      + `masked ${applied.masked} chunks ${applied.chunks.length} ms ${Math.round(applied.compileMs)}`,
+    );
+  }
+  await context.close();
+  return { sites, injected: injected(), url, elapsedMs: Date.now() - startedAt };
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.listSites) {
@@ -1022,6 +1175,38 @@ async function main() {
         `[export] ${result.site}: ${summary.summary.chunkCount} chunks, ${stats.triangles} tris, ${(summary.summary.sizeBytes / 1048576).toFixed(2)} MiB -> ${packPath}`,
       );
       console.log(`[export] evidence -> ${options.out}`);
+    } finally {
+      await browser.close();
+      if (server) server.kill();
+    }
+    return;
+  }
+  if (options.applyRegion) {
+    try {
+      const applied = await runApply(browser, options);
+      const evidence = {
+        schema: 'town-engine-perf/region-apply@1',
+        generatedAt: new Date().toISOString(),
+        browser: 'chromium ' + browserVersion,
+        options: {
+          url: options.url,
+          sites: options.sites ?? ['plaza'],
+          radius: Number.isFinite(options.radius) ? options.radius : 30,
+          cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 32,
+          width: options.width,
+          height: options.height,
+        },
+        notes: [
+          'apply() runs on the live town scene graph for one frame, with the real camera: before/after are renderer.info values for that frame, not plan counts.',
+          'This is a single pair, not the release ABBA evidence: no repeated turns, no second device, no rollback drill yet.',
+          'The radius filter keeps terrain and meshes over 30k triangles on their original path; the numbers describe nearby props/buildings only.',
+          'The compiler is restored and disposed immediately after the screenshots; the scene graph is left as it was.',
+        ],
+        ...applied,
+      };
+      await mkdir(path.dirname(options.out), { recursive: true });
+      await writeFile(options.out, JSON.stringify(evidence, null, 2));
+      console.log(`[apply] evidence -> ${options.out}`);
     } finally {
       await browser.close();
       if (server) server.kill();

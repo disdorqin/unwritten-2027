@@ -308,6 +308,25 @@ node tools/verify-underground-region.mjs
 - 实测踩坑：`InstancedMesh.frustumCulled=false` 会让实例批次无条件全画，矿区现场多 +61k 三角；已改回 `true`（three 会按实例矩阵算包围球）。天空之城/地下两个 harness 都不再手工关代理剔除。
 - 限制：只测认证第一矿的单层单状态；西侧高度是平坦夹具、不是真实 town 地形；road/地形在测量中隐藏；截图只作几何目检（内部很暗）；未接生产 viewer、无同机位帧时间对照、无真机。
 
+### 真实场景就地应用抽样（四个机位）：尚无帧收益
+
+`tools/verify-engine-perf-profile.mjs --apply-region` 会在真实 town 场景图上就地 `apply()` 一次（`proxyGroupFor(scene)` 承载代理、半径 80m、32m 格），同一相机渲染一帧取 `renderer.info`，截「应用前/应用后」两张图，然后 `restore()`/`dispose()` 还原：
+
+```powershell
+node --import tsx tools/verify-engine-perf-profile.mjs --apply-region --sites plaza,craterRim,station,ridgePass --radius 80 --cell-size 32 --out .evidence/engine-perf/pf05-region-apply.json
+```
+
+| 机位 | draw calls | 三角形 | 遮罩源 | chunk | 编译 |
+| --- | --- | --- | --- | --- | --- |
+| plaza | 537 → 541 | 1,294,524 → 1,462,692（+13.0%） | 111 | 12 | 85ms |
+| craterRim | 88 → 91 | 300,102 → 300,318（+0.07%） | 289 | 16 | 24ms |
+| station | 980 → 977 | 2,551,016 → 2,551,016（0%） | 40 | 14 | 28ms |
+| ridgePass | 648 → 649 | 1,519,262 → 1,814,090（+19.4%） | 20 | 6 | 84ms |
+
+- **结论：该形态的就地替换不是帧收益**。draws 只在 station 少 3 个，其余持平或 +1~+4；三角形在 plaza/ridgePass 反而 +13%/+19%，因为 32m 格代理把「逐网格视锥剔除」换成「整格可见即整格绘制」，还把被遮源中本来已剔除的成员重新画了出来。遮罩 289 个只换来 16 个 chunk 却几乎不降 draws，说明该机位主要开销并不在这些可合并网格上。
+- 采用前的必要工作：per-chunk 可见性/LOD/三角形预算、把遮挡剔除与空间流送接进代理批次、以及只在「批量成员本来就都可见」的机位上替换；这些未做之前不得把 PF05 编译器称为运行时帧优化。
+- 证据边界：每机位只有一对单帧（非 ABBA、非 ≥120 帧），`station-*-before/after.png` 目检几乎一致（只差 3 calls）；没有帧时间与真机，不能替代 PF07 发布证据。
+
 ## PF07 候选配置（一个可校验的统一开关面）
 
 `candidate-profile.ts`（纯核心）把 3.3 的十项能力收进一个可检查的候选描述：`staticCompiler / variantDiff / persistentInstances / residency / voxelAo / meshAo / impostorLod / offlinePacks / retentionWarmup / lightmap`，并冻结 3.3 预算（draws ≤ 300、visible tris ≤ 1.5M、PC p95 ≤ 17ms、手机 p95 ≤ 34ms）、驻留带（128/384/1536m、滞回 32m、模拟 96m）、远景 LOD（<32px 图集、≥38.4px 回 3D，20% 滞回带）与空闲预算（8ms/片、30s 上限、每帧 2MiB/2 程序/静止 600ms）。
