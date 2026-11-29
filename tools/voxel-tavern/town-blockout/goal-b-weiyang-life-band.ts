@@ -153,6 +153,11 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     }
     box(room, `life-${spec.id}-door-header`, trim, innerX, (roomHeight + 2.4) / 2, 0,
       wallThickness, roomHeight - 2.4, roomDoorWidth, true);
+    // Distinct machine-finished threshold rails make each branch readable from
+    // the spine without narrowing its authored 2.2 m opening or adding blockers.
+    box(room, `life-${spec.id}-door-frame-left`, trim, innerX, 1.2, -1.13, .08, 2.4, .12);
+    box(room, `life-${spec.id}-door-frame-right`, trim, innerX, 1.2, 1.13, .08, 2.4, .12);
+    box(room, `life-${spec.id}-door-status-glass`, cool, innerX, 2.52, 0, .06, .10, .62);
     wall(room, `life-${spec.id}-outer-wall`, -innerX, 0, wallThickness, roomDepth);
     wall(room, `life-${spec.id}-end-wall`, 0, -half, roomWidth, wallThickness);
     wall(room, `life-${spec.id}-end-wall`, 0, half, roomWidth, wallThickness);

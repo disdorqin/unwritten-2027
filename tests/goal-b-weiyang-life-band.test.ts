@@ -59,6 +59,13 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
     }
     assert.equal(band.dimensions.doorWidth, 2.2);
     assert.equal(band.dimensions.doorHeight, 2.4);
+    for (const room of band.rooms) {
+      assert.ok(find(band, `life-${room.id}-door-frame-left`), `${room.id} has a visible inner threshold rail`);
+      assert.ok(find(band, `life-${room.id}-door-frame-right`), `${room.id} has a visible outer threshold rail`);
+      assert.ok(find(band, `life-${room.id}-door-status-glass`), `${room.id} has a non-colliding overhead status lamp`);
+      assert.equal(band.isWalkable(room.entry.east, room.entry.north), true,
+        `${room.id} keeps its clear doorway footprint`);
+    }
     assert.ok(find(band, 'life-antenna-watch-port-ring'));
     assert.ok(find(band, 'life-antenna-watch-antenna-distant-array-silhouette'));
     const diningSetting = find(band, 'life-dining-table-setting') as Object3D & {
