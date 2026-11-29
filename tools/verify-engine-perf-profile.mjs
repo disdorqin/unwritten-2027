@@ -257,6 +257,36 @@ __ep.audit = (options = {}) => __epAuditScene(scene, {
   skipInvisible: options.skipInvisible !== false,
   topGroups: Number.isFinite(options.topGroups) ? options.topGroups : 24,
 });
+  // Region slice filter: when a centre/radius is supplied the compiler only
+  // sees meshes whose world-space bounds centre falls inside that disc. This is
+  // how a per-region plan is produced without compiling the whole scene.
+  const compileRegionInclude = (options) => {
+    if (!Array.isArray(options.center) || options.center.length !== 2) return undefined;
+    const [east, north] = options.center;
+    if (!Number.isFinite(east) || !Number.isFinite(north)) return undefined;
+    const radius = Number.isFinite(options.radius) ? options.radius : 40;
+    const maxTrianglesPerMesh = Number.isFinite(options.maxTrianglesPerMesh) ? options.maxTrianglesPerMesh : 30000;
+    const ax = east;
+    const az = -north;
+    return (mesh) => {
+      const geometry = mesh.geometry;
+      if (!geometry) return false;
+      const indexCount = geometry.index ? geometry.index.count : 0;
+      const vertexCount = geometry.attributes.position ? geometry.attributes.position.count : 0;
+      if ((indexCount || vertexCount) / 3 > maxTrianglesPerMesh) return false;
+      if (!geometry.boundingBox) geometry.computeBoundingBox();
+      const bounds = geometry.boundingBox;
+      const cx = (bounds.min.x + bounds.max.x) / 2;
+      const cy = (bounds.min.y + bounds.max.y) / 2;
+      const cz = (bounds.min.z + bounds.max.z) / 2;
+      const element = mesh.matrixWorld.elements;
+      const wx = element[0] * cx + element[4] * cy + element[8] * cz + element[12];
+      const wz = element[2] * cx + element[6] * cy + element[10] * cz + element[14];
+      const dx = wx - ax;
+      const dz = wz - az;
+      return dx * dx + dz * dz <= radius * radius;
+    };
+  };
 __ep.compileWorld = (options = {}) => {
   // Runs the real static-world compiler against the live town scene graph. It is
   // deliberately NOT applied: nothing is masked, no frame is rendered from the
@@ -286,6 +316,8 @@ __ep.compileWorld = (options = {}) => {
     domainId: options.domainId ?? 'town',
     cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
     version: options.version ?? 'region-candidate',
+    include: compileRegionInclude(options),
+    ...(Number.isFinite(options.minMergeMembers) ? {compile: {minMergeMembers: options.minMergeMembers}} : {}),
   });
   const compileMs = performance.now() - startedAt;
   const memoryCompiled = memoryOf();
@@ -1014,11 +1046,21 @@ async function runCompile(browser, options) {
     const site = SITES.find((candidate) => candidate.key === key);
     if (!site) throw new Error(`unknown site ${key}; use --list-sites to print keys`);
     const state = await goToSite(page, site);
+    if (Array.isArray(options.center) && options.center.length === 2) {
+      // Compile a slice around the requested centre instead of the curated site.
+      await page.evaluate(([east, north]) => globalThis.__enginePerf.teleport(east, north), options.center);
+    }
     await waitFrames(page, 6);
-    const sample = await page.evaluate((cellSize) => {
+    const sample = await page.evaluate((settings) => {
       const ep = globalThis.__enginePerf;
-      return { compile: ep.compileWorld({ cellSize }), render: ep.memory(), frame: ep.frames.length };
-    }, Number.isFinite(options.cellSize) ? options.cellSize : 64);
+      return { compile: ep.compileWorld(settings), render: ep.memory(), frame: ep.frames.length };
+    }, {
+      cellSize: Number.isFinite(options.cellSize) ? options.cellSize : 64,
+      center: options.center,
+      radius: options.radius,
+      minMergeMembers: options.minMergeMembers,
+      maxTrianglesPerMesh: options.maxTrianglesPerMesh,
+    });
     const compiled = sample.compile;
     const report = compiled.report;
     sites.push({

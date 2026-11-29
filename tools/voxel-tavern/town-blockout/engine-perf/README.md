@@ -232,6 +232,30 @@ node --import tsx tools/verify-engine-perf-profile.mjs --compile --sites plaza,c
 4. 编译约 265–385ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
 5. 只有这六个地表站点；前山/后山/地下/天空/未央/外星未量测，`--compile` 也不能替代真机与生产 viewer 的同画质对照。
 
+### 区域切片编译（`--center/--radius`）
+
+`--compile` 新增 `--center <east,north> --radius <m>`：编译器只接收“世界包围盒中心落在该圆内、且三角形数不超过 `--max-triangles-per-mesh`（默认 30000）”的网格。它是把整场景计数变成逐区计数的第一层能力，**与整场景计数不可比**。
+
+```powershell
+node --import tsx tools/verify-engine-perf-profile.mjs --compile --sites station --center 526,305 --radius 60 --cell-size 32 --out .evidence/engine-perf/pf05-slice-station-r60.json
+node --import tsx tools/verify-engine-perf-profile.mjs --compile --sites plaza --center 223,180 --radius 60 --cell-size 32 --out .evidence/engine-perf/pf05-slice-plaza.json
+```
+
+| 切片 | 候选网格 | chunk | 计划 draw | 三角面 | merge / inst | 豁免 | 编译 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 火车站 60m | 28 | 1 | 31 → 31（0%） | 252 | 0 / 1 | 30 | 26 |
+| 广场 60m | 95 | 6 | 98 → 68（-30.6%） | 281,464 | 0 / 52 | 16 | 79 |
+
+过滤有效性用同一站点两次往返确认：半径放到 5000m 时回到 2115 候选 / 77 chunk / 2233 → 1164（-47.9%）/ 1,795,656 三角，与整场景同量级；半径 60m 时只有 28 候选。
+
+限制（必须同时引用）：
+
+1. 仍是**规划计数**（`drawsAfter`），不是 `renderer.info` 实测帧，也不是帧时间对照；从未 `apply()`。
+2. “世界包围盒中心在圆内”是粗判据：跨边界的大网格会被整体纳入或整体排除，逐区精度受网格划分影响。
+3. 地形等超大网格按 `--max-triangles-per-mesh` 排除，保留原路径，因此切片三角数不代表该机位实际可见三角。
+4. 目前只有广场（223,180）与车站（526,305）两个已知中心点；其余落点坐标要先实测，不能凭空填。
+5. 切片不是性能收益证明；真实帧收益/回归只有 `--apply-region` 配对或生产接线后才能下结论。
+
 ### 区域 pack 闭环（真实场景 → 字节 → 冷加载）
 
 `--export-pack` 把某个落点周围半径内的真实静态道具从**实时 town 场景**编译并直接写成 PF06 包（`apply()` 从不调用，代理帧从不渲染，地形与超大网格按 `maxTrianglesPerMesh=30000` 故意保留原路径）：
