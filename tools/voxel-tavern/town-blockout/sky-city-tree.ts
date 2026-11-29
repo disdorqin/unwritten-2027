@@ -10,6 +10,12 @@ type Point = readonly [number, number, number];
 const up = new Vector3(0, 1, 0);
 const turn = Math.PI * 2;
 const railRadius = 5.75;
+// The two court entries sit between the eight exposed buttress roots. Their
+// paired openings are intentional; the island sampler still owns the open
+// root-well, so these gates do not invent a floor over the void.
+const courtGateAngles = [turn * 5 / 16, turn * 13 / 16] as const;
+const courtGateSegments = new Set([9, 10, 11, 25, 26, 27]);
+const maintenanceGateSegments = new Set([5, 13]);
 const guardianPoint: Point = [10, 0, 8];
 const watchPoints:readonly Point[]=[[-4.5,0,-24.2],[4.5,0,-24.2],[-8.0,0,43.5]];
 const sandstone = '#c4c8b3';
@@ -80,6 +86,7 @@ function buildRing(owner: Group) {
   const stone = createSculpture();
   const count = 32;
   for (let i = 0; i < count; i++) {
+    if (courtGateSegments.has(i)) continue;
     const angle = i / count * turn;
     const yaw = Math.PI / 2 - angle;
     stone.panel(radial(railRadius, angle, .065), [1.17, .13, .96], i % 4 === 0 ? capstone : sandstone, yaw);
@@ -97,6 +104,7 @@ function buildRing(owner: Group) {
   }
   // The maintenance structure remains inside the existing closed ring.
   for(let i=0;i<16;i++){
+    if (maintenanceGateSegments.has(i)) continue;
     const a=i*turn/16,yaw=Math.PI/2-a;
     stone.panel(radial(5.04,a,.095),[1.81,.16,.64],i%3?shadedStone:'#879c98',yaw);
     stone.panel(radial(4.97,a,.30),[1.74,.25,.50],i%2?copper:'#65756c',yaw);
@@ -111,6 +119,24 @@ function buildRing(owner: Group) {
     stone.panel(radial(5.70,a+.09,.978),[.50,.018,.22],'#d8e5db',yaw);
   }
   stone.finish(owner, 'sky-city-root-vault-rail');
+}
+
+function buildCourtThresholds(owner: Group) {
+  const group = new Group();
+  group.name = 'sky-city-tree-court-entry-thresholds';
+  const geometry = new BoxGeometry(1.66, .08, .72);
+  const material = new MeshLambertMaterial({ color: '#b6b69d' });
+  for (const [gate, angle] of courtGateAngles.entries()) {
+    const yaw = Math.PI / 2 - angle;
+    for (const [index, radius] of [7.8, 7.1, 6.4, 5.85].entries()) {
+      const mesh = new Mesh(geometry, material);
+      mesh.name = `sky-city-tree-court-gate-${gate + 1}-paver-${index + 1}`;
+      mesh.position.set(Math.cos(angle) * radius, .045, Math.sin(angle) * radius);
+      mesh.rotation.y = yaw;
+      group.add(mesh);
+    }
+  }
+  owner.add(group);
 }
 
 const crownBoughs: readonly { shoulder: Point; tip: Point; spread: number }[] = [
@@ -284,6 +310,7 @@ export function buildSkyCityTree() {
   const group = new Group();
   group.name = 'sky-city-tree-court';
   buildRing(group);
+  buildCourtThresholds(group);
   const inscription=skyCityInscribedPlate('T-03',1.12,.38);inscription.position.set(0,.74,railRadius+.19);group.add(inscription);
   const tree = buildTree(group);
   const guardian = buildGuardian(group);
@@ -307,6 +334,43 @@ export function buildSkyCityTree() {
   }
   setDreamPresentation(false);
 
+  const ringWalls = Array.from({ length: 32 }, (_, index) => {
+    const angle = index / 32 * turn;
+    const next = (index + 1) / 32 * turn;
+    return {
+      ax: Math.cos(angle) * railRadius, az: Math.sin(angle) * railRadius,
+      bx: Math.cos(next) * railRadius, bz: Math.sin(next) * railRadius,
+    };
+  }).filter((_, index) => !courtGateSegments.has(index));
+  const maintenanceWalls = Array.from({ length: 16 }, (_, index) => {
+    const angle = index / 16 * turn;
+    const next = (index + 1) / 16 * turn;
+    const radius = 5.04;
+    return {
+      ax: Math.cos(angle) * radius, az: Math.sin(angle) * radius,
+      bx: Math.cos(next) * radius, bz: Math.sin(next) * radius,
+    };
+  // The shelf corners create a half-segment of capsule clearance on either
+  // side of each omitted shelf; include those shoulders in the collision gap.
+  }).filter((_, index) => ![4, 5, 12, 13].includes(index));
+  const buttressRoots = Array.from({ length: 8 }, (_, index) => {
+    const angle = .18 + index * turn / 8;
+    const slopeAngle = angle + .11 * (index % 2 ? 1 : -1);
+    return {
+      ax: Math.cos(angle) * (7.4 - (index % 3) * .32),
+      az: Math.sin(angle) * (7.4 - (index % 3) * .32),
+      bx: Math.cos(slopeAngle) * 5.38,
+      bz: Math.sin(slopeAngle) * 5.38,
+    };
+  });
+
+  function segmentDistance(x: number, z: number, segment: { ax: number; az: number; bx: number; bz: number }) {
+    const dx = segment.bx - segment.ax, dz = segment.bz - segment.az;
+    const lengthSquared = dx * dx + dz * dz;
+    const t = Math.max(0, Math.min(1, ((x - segment.ax) * dx + (z - segment.az) * dz) / lengthSquared));
+    return Math.hypot(x - segment.ax - t * dx, z - segment.az - t * dz);
+  }
+
   return {
     group, guardian, setDreamPresentation,
     update(seconds: number) {
@@ -318,10 +382,16 @@ export function buildSkyCityTree() {
         object.material.emissiveIntensity=.30+Math.sin(seconds*1.5)*.15});
     },
     blocked(x: number, z: number, feet: number, radius: number) {
-      const insideRing = feet < 1.03 && feet > -8 && Math.hypot(x, z) < railRadius + radius;
+      if (![x, z, feet, radius].every(Number.isFinite) || radius < 0) return true;
+      const bodyTop = feet + 1.8;
+      if (feet >= 2.2 || bodyTop <= 0) return false;
+      const againstOuterRing = feet < 1.16 && ringWalls.some(wall => segmentDistance(x, z, wall) < radius + .32);
+      const againstMaintenanceRail = bodyTop > .1 && maintenanceWalls.some(wall => segmentDistance(x, z, wall) < radius + .28);
+      const againstRoot = bodyTop > .02 && buttressRoots.some(root => segmentDistance(x, z, root) < radius + .43);
+      const atTrunk = Math.hypot(x, z) < radius + 1.3;
       const atGuardian = feet < 3.2 && feet > -1.8 &&
         [guardianPoint,...watchPoints].some(point=>Math.hypot(x-point[0],z-point[2]) < .95 + radius);
-      return insideRing || atGuardian;
+      return againstOuterRing || againstMaintenanceRail || againstRoot || atTrunk || atGuardian;
     },
   };
 }
