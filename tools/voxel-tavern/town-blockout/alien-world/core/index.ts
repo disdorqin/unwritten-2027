@@ -23,6 +23,29 @@ export interface TerrainSampler {
   sample(east: number, north: number): TerrainSample;
 }
 
+export interface TerrainChunkKey {
+  /** Global 64m chunk coordinate; negative values are allowed for domains offset from origin. */
+  readonly x: number;
+  readonly z: number;
+}
+
+export interface TerrainChunk {
+  readonly key: TerrainChunkKey;
+  readonly spacing: number;
+  readonly resolution: number;
+  /** Row-major east/north/height triples; adjacent chunks share bit-identical edge samples. */
+  readonly positions: Float32Array;
+  /** Consistent diagonal (top-left to bottom-right), shared by rendering and support queries. */
+  readonly indices: Uint32Array;
+}
+
+export interface TerrainSupport {
+  readonly height: number;
+  readonly normalEast: number;
+  readonly normalUp: number;
+  readonly normalNorth: number;
+}
+
 export interface PlanetSpec {
   readonly id: 'red-gravel' | 'floating-garden' | 'silent-signal';
   readonly seed: number;
@@ -94,6 +117,67 @@ export function createTerrainSampler(spec: PlanetSpec): TerrainSampler {
       return Object.freeze({ east, north, height: spec.baseline + sum / weight * spec.amplitude });
     },
   });
+}
+
+/** Build a 64m chunk at the canonical 2m near LOD. This is the geometry authority for the
+ * 256m hand-off sample and is intentionally plain data so client and server use identical input. */
+export function buildTerrainChunk(sampler: TerrainSampler, key: TerrainChunkKey): TerrainChunk {
+  if (!Number.isInteger(key.x) || !Number.isInteger(key.z)) throw new RangeError('chunk key must be integral');
+  const size = 64, spacing = 2, cells = size / spacing, resolution = cells + 1;
+  const east0 = key.x * size, north0 = key.z * size;
+  const positions = new Float32Array(resolution * resolution * 3);
+  const indices = new Uint32Array(cells * cells * 6);
+  let p = 0;
+  for (let row = 0; row < resolution; row++) {
+    for (let col = 0; col < resolution; col++) {
+      const sample = sampler.sample(east0 + col * spacing, north0 + row * spacing);
+      positions[p++] = sample.east;
+      positions[p++] = sample.height;
+      positions[p++] = -sample.north;
+    }
+  }
+  let i = 0;
+  for (let row = 0; row < cells; row++) {
+    for (let col = 0; col < cells; col++) {
+      const a = row * resolution + col;
+      const b = a + 1;
+      const c = a + resolution;
+      const d = c + 1;
+      // Winding faces up in Three coordinates (X=east, Z=-north).
+      indices[i++] = a; indices[i++] = c; indices[i++] = b;
+      indices[i++] = b; indices[i++] = c; indices[i++] = d;
+    }
+  }
+  return Object.freeze({ key: Object.freeze({ ...key }), spacing, resolution, positions, indices });
+}
+
+/** Sample support from the exact chunk triangles rather than bilinear interpolation. */
+export function supportOnChunk(chunk: TerrainChunk, east: number, north: number): TerrainSupport | undefined {
+  const { x, z } = chunk.key;
+  const size = chunk.spacing * (chunk.resolution - 1);
+  const east0 = x * size, north0 = z * size;
+  const colF = (east - east0) / chunk.spacing, rowF = (north - north0) / chunk.spacing;
+  const cells = chunk.resolution - 1;
+  if (!Number.isFinite(colF) || !Number.isFinite(rowF) || colF < 0 || rowF < 0 || colF > cells || rowF > cells)
+    return undefined;
+  const col = Math.min(Math.floor(colF), cells - 1), row = Math.min(Math.floor(rowF), cells - 1);
+  const u = colF - col, v = rowF - row;
+  const at = (c: number, r: number): [number, number, number] => {
+    const offset = (r * chunk.resolution + c) * 3;
+    return [chunk.positions[offset], chunk.positions[offset + 1], chunk.positions[offset + 2]];
+  };
+  const a = at(col, row), b = at(col + 1, row), c = at(col, row + 1), d = at(col + 1, row + 1);
+  // Same a-c diagonal as the emitted indices.
+  const firstTriangle = u + v <= 1;
+  const tri = firstTriangle
+    ? { p0: a, p1: c, p2: b, w0: 1 - u - v, w1: v, w2: u }
+    : { p0: b, p1: c, p2: d, w0: 1 - v, w1: 1 - u, w2: u + v - 1 };
+  const height = tri.p0[1] * tri.w0 + tri.p1[1] * tri.w1 + tri.p2[1] * tri.w2;
+  // The terrain sampler's triangle slope is local and stable across client/server.
+  const de = firstTriangle ? (b[1] - a[1]) / chunk.spacing : (d[1] - c[1]) / chunk.spacing;
+  const dn = firstTriangle ? (c[1] - a[1]) / chunk.spacing : (d[1] - b[1]) / chunk.spacing;
+  const inv = 1 / Math.hypot(de, 1, dn);
+  return Object.freeze({ height, normalEast: -de * inv, normalUp: inv, normalNorth: -dn * inv });
 }
 
 /** Stable golden fixture: 256m square bounds and fixed sample locations for cross-runtime checks. */

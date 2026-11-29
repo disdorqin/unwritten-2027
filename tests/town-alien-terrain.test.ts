@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  createTerrainSampler, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS,
+  buildTerrainChunk, createTerrainSampler, PLANET_SPECS, SAMPLE_BOUNDS, SAMPLE_FIXTURE_POINTS, supportOnChunk,
   sampleFixture, TERRAIN_REVISION, valueNoise2D,
 } from '../tools/voxel-tavern/town-blockout/alien-world/core/index';
 
@@ -12,6 +12,33 @@ test('GA21: planet specs freeze the shared IDs, seeds, revision, and 256m bounds
   ]);
   assert.deepEqual(SAMPLE_BOUNDS, { minEast: 0, minNorth: 0, maxEast: 256, maxNorth: 256 });
   assert.equal(SAMPLE_FIXTURE_POINTS.length, 7);
+});
+
+test('GA21: 64m chunks share exact edges and emit the canonical 2m near grid', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['red-gravel']);
+  const west = buildTerrainChunk(sampler, { x: 0, z: 0 });
+  const east = buildTerrainChunk(sampler, { x: 1, z: 0 });
+  assert.equal(west.resolution, 33);
+  assert.equal(west.spacing, 2);
+  assert.equal(west.positions.length, 33 * 33 * 3);
+  assert.equal(west.indices.length, 32 * 32 * 6);
+  for (let row = 0; row < 33; row++) {
+    const westOffset = (row * 33 + 32) * 3;
+    const eastOffset = (row * 33) * 3;
+    assert.deepEqual(Array.from(west.positions.slice(westOffset, westOffset + 3)),
+      Array.from(east.positions.slice(eastOffset, eastOffset + 3)));
+  }
+});
+
+test('GA21: collision support interpolates the same fixed mesh triangles', () => {
+  const sampler = createTerrainSampler(PLANET_SPECS['silent-signal']);
+  const chunk = buildTerrainChunk(sampler, { x: 2, z: 1 });
+  const foot = supportOnChunk(chunk, 130, 66);
+  assert.ok(foot);
+  assert.ok(Math.abs(foot.height - sampler.sample(130, 66).height) < 1e-5);
+  assert.ok(Math.abs(Math.hypot(foot.normalEast, foot.normalUp, foot.normalNorth) - 1) < 1e-12);
+  assert.equal(supportOnChunk(chunk, 192.01, 65), undefined);
+  assert.equal(supportOnChunk(chunk, 127.99, 64), undefined);
 });
 
 test('GA21: seeded value noise and terrain samples are repeatable', () => {
