@@ -42,6 +42,27 @@ test('registered deep assembly mounts real local source geometry, joins graded l
   accepted=true;host.mounted.sync();assert.equal(mounts,2);
   assert.deepEqual(a.availableLayers(),['minus165','minus190']);assert.deepEqual(a.openLinks(),[]);
   assert.ok(city&&palace);
+  const pattern=a.palacePatternPractice();
+  assert.ok(pattern,'A-owned palace practice mounts only beside a supported C2 palace');
+  assert.equal(pattern.group.parent,parent);
+  assert.equal(pattern.group.children.some(child=>child.parent===palace!.group),false,'practice remains a sibling; C2 geometry is untouched');
+  assert.equal(pattern.getState().status,'idle');
+  foot={domainId:r30DeepDomains.minus190,...pattern.world};host.mounted.sync();
+  assert.equal(a.activeDomain(),r30DeepDomains.minus190);
+  const pressPattern=(action:'start'|'left'|'right'|'confirm'|'reset')=>{
+   const state=a.pressPalacePattern(action,true);assert.ok(state);return state;
+  };
+  assert.equal(a.pressPalacePattern('start',false),false,'must aim at the visible board');
+  assert.equal(pressPattern('start').status,'active');
+  assert.equal(pressPattern('right').selected,1);
+  assert.equal(pressPattern('confirm').slot,1);
+  assert.equal(pressPattern('right').selected,2);
+  assert.equal(pressPattern('confirm').slot,2);
+  assert.equal(pressPattern('left').selected,1);
+  assert.equal(pressPattern('left').selected,0);
+  assert.equal(pressPattern('confirm').status,'success');
+  assert.equal(pressPattern('reset').status,'idle');
+  foot={domainId:r30DeepDomains.minus140,...r30DeepWorldFeet.minus140.exit};host.mounted.sync();
   for(const [layer,g] of [['minus165',city.group],['minus190',palace.group]] as const){
    parent.updateMatrixWorld(true);
    const q=g.getWorldPosition(new Vector3()),p=r30DeepFrames[layer].worldOffset;

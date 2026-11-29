@@ -316,3 +316,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 新增三样本本地练习状态机，必须先完成原动力站候选互动后才能显示AX06：A/D切换裂隙/色带/密度分析镜，E记录；错误特征清空重试，正确三样本完成后可R复位再玩，Esc取消；候选预览将真实键盘/触屏按钮输入反馈到同站模型灯和提示文本。
 - `tests/town-alien-red-geology-sampling.test.ts`覆盖初始误判回退、三样本序列、重玩、实景挂载/稳定资产描述及灯状态模型；与四域原交互路线测试组合6/6通过，`node tools/run.mjs check`、`git diff --check`通过。当前尚未完成AX06实际第一人称浏览器流程验收，本条不宣称键鼠实玩/回程通过。
 - 不改地形采样接口、正式站点电力权威、任务/背包/奖励或viewer联机协议。待后续同位姿实走调站台高度、视线和触屏按钮；AX06还需R7和真实四域路线串行验收。
+
+## 2026-11-29 AX05 地宫侧廊石纹复位练习
+- 新增 `town-c-r30-palace-pattern-practice.ts`：只在已挂载且真实 `passageLocal` 支撑通过的C2地宫侧廊候选位，以A-owned sibling挂载三枚石纹板与三盏锁定灯；不作为C2场景子节点、不改其几何/碰撞/权限。资产具有稳定A/domain/space/prototype/state/resourceOwner描述，几何与材质由本件释放。练习需当前地宫域、有效受理脚点、2.4m范围及瞄准，按A/D/E重排裂纹/双脊/涡纹，错序复位，支持R重玩/Esc取消。
+- 深层assembly仅在地宫层通过现有支撑/可用门槛后挂载此侧件，并暴露 `palacePatternPractice()` / `pressPalacePattern()` 局部候选接口；不触碰C2授权或正式剧情。测试以测试专用地宫snapshot验证同一assembly集成、拒绝未瞄准、正确序列/复位及 sibling隔离。`node --import tsx --test tests/town-c-r30-palace-pattern-practice.test.ts tests/town-c-r30-deep-assembly.test.ts` 2/2、`node tools/run.mjs check`、`git diff --check`通过。
+- 尚未接正常玩家键鼠/触屏viewer，也未浏览器实走地宫或以C2 production scene做挂点视觉审图；属于AX05本地候选样件和局部接口，不表示R6/R7或GA13–20完成。其余GA07/09、GA13–20、AX08、CA余项及最终实玩收工门继续未结。
