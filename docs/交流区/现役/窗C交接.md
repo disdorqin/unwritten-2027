@@ -158,3 +158,9 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - B eba19280实际eac4b4e0源码独立配审4/4：批准B-S0独立栈道及B-S3封闭井候选送总控，不授生产开孔；B-S4/S5刻石接近线非有限foot/空solids仍被接受（实复现293样点bodyGap Infinity），须B补严格输入验证和真实A三轨联合验收。B树未修改。C2 e7c00e2b/24c56fb1出口两侧Y3.24–5漏墙砖，实际截图和源码证据均在清单，C2需补墙及全高射线；不越权修改C2源。
 ## 下一件
 第三批本线独立施工和精确审合材料已经交付；当前待实际依赖：C2补墙新SHA、B刻石接近线返修、A消费deepRooms/oreActions/waterSettle及既有movement/Presence/lift，B/A总控明确新井开孔与迁站许可。总控串行收C-S0/S1、C2-D、C-S2/S3，联合候选实走与生产浏览器/多人/真机验收。首战/星尘/旧镐正典冲突仍待裁；全图P-OPT后置。未启动独立子智能体、未新建工作树、未推integration或发布线；不发全线收工候选。
+
+## 2026-11-29 Goal-A 3.3 接任与首批共享地形交付
+- 正式执行范围按总控 integration `1c4241c4` 上的《七轮执行令》《资源操作规程》及 Goal-A 详细施工卡；lane-c 原交接/任务看板保留，不 cherry-pick 整枝、不覆盖总控任务看板。GA01只读比较已确认 lane-c `057defaf` 与 integration `1c4241c4` 分歧为 298/363 commits，旧地下资产按精确路径/同 blob/依赖核验，不能整体合并。既有地下包为旧候选，不等同3.3四层生产贯穿或正式入口验收。
+- GA21 `839c81cf`：首版纯TS固定seed terrain sampler、256m采样fixture与跨运行时样点；GA21/22增强 `7d51412e`、`f4ad4cca`：64m块、2/8/32m采样LOD、同三角support、块owner/revision、构建取消与dispose、赤砾ridge/terrace/河谷、静默确定性撞击坑；生产域范围512m、交接样板256m。SHA均已推 `origin/lane-c`。本地 `tests/town-alien-terrain.test.ts` 7/7、`npx tsc --noEmit`、`git diff --check` 通过。当前只完成地形核心/网格数据与支持采样接口，尚未有可视场景挂载和完整落区模型。
+- 资源状态：官方资源/许可证可访问；本工作树未入库Kenney Cave Kit或指定Poly Haven纹理包。遵照规程的原生纯TS回退路径先实施地形核心，仍需为后续具体资产实际下载、留来源/版本/license/hash或执行一次失败重试后采用该回退。未改package依赖、公共viewer、presence协议或Friend1。
+- 当前施工阶段：R1进行中；只验了固定样点、分块边缘、近LOD support、取消/释放、类型检查，未完成R1主体建模、R2余项、R3碰撞修补、R4/R5参考图精修、R6玩法、R7真实性能与全程验收。地下生产开孔、迁站、总控接线继续保持原授权门槛；并行转做独立外星样板与地下候选，不等待这些门槛。
