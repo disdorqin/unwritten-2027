@@ -300,3 +300,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - `town-c-r30-forge-practice.ts`作为A-owned本地候选挂在既有勇士城铁砧面，加入带稳定ID的三态温窗锭、三道锤击标记和独立状态条；静态候选件不加碰撞/占道，不覆盖真实U7温度针、锻炉phase或物品/奖励/核心授权。活动API可开始、A/D选温窗、E检查、错序回退、R复位、Esc取消；正确冷却→锻烧→淬火后锤印与材质/状态条变色，可重复练习。
 - 新增 `tests/town-c-r30-forge-practice.test.ts` 验错序、温窗选择、三击完成、复位/取消、实体显示、资源owner与dispose。连同现有forge geometry/heat tests 3/3，`node tools/run.mjs check`、`git diff --check`通过。候选静态模型无独立碰撞，不改变当前门洞/路由。此是A-owned候选活动接口，不是公共viewer中的键鼠接线或U7正式锻炉状态。
 - 未改C2场景/正式剧情、U7 schema/Presence协议/原温度可视化。AX04主体可见样件与可重复反馈已成，R6仍需与真实正常玩家输入宿主实接并在连续行走中验收。
+
+## 2026-11-29 AX01 一矿营地矿工准备站
+- `town-c-r30-miner-prep.ts`依既有U19矿车营地route起点，在`mountR30MainlineHost`同一A-owned候选scene中选择最近的受支撑侧位挂矿工准备台、工具架、靴具/头灯/探矿镐及三个状态灯。模型有稳定asset/prototype/state/owner/resourceOwner，不加静态碰撞、采矿点、库存或奖励权威；支撑点找不到时返回blocked，不凭空悬空。
+- 本地活动可开始、依序检查boots→lamp→pick、顺序错复位、取消/复位并重复；对应道具及槽灯即时变色。既有矿车、U-19 dispatch和路由不变。测试覆盖可支撑挂点、全部显式模型、错序/全序/重置/取消、无支撑失败与dispose。定向AX01+mainline host+一矿完整现有 journey 3/3通过（旅程打印681步/347.54m，战斗清除仍标fixture）；`node tools/run.mjs check`、`git diff --check`通过。
+- 本件是候选本地活动接口，不表示公共viewer已经给它键鼠输入绑定；全层实玩家路线和真实多人仍未验。下一轮继续GA07/09与晶洞AX02，不用此准备站替代真实采集权威。
