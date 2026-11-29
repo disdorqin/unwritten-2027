@@ -25,6 +25,11 @@ test('GB23 dome consumes frozen anchors, validates a canonical route and builds 
       greenhouse: { east: 208, north: 192 }, crystalRootGarden: { east: 356, north: 340 },
     });
     assert.equal(dome.anchors.greenhouse.height, 18);
+    for(const id of ['dome-return-stone-base-0','dome-return-stone-base-1','dome-return-lintel','dome-arrival-waystone'])
+      assert.ok(dome.group.getObjectByName(id));
+    const post=dome.group.getObjectByName('dome-return-stone-base-0')!;
+    assert.equal(dome.blocked(post.position.x,-post.position.z,18),true);
+    assert.equal(dome.blocked(80,64,18),false,'actual return aperture is clear');
     assert.equal(dome.anchors.crystalRootGarden.height, 18);
     assert.ok(dome.route.length > 500, 'canonical support is sampled along the complete route and its shoulders');
     assert.ok(queried.some(([east, north]) => east === 208 && north === 192));

@@ -187,8 +187,30 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
     mesh.name = name; mesh.position.set(east, y + height / 2, -north); group.add(mesh); return mesh;
   };
 
-  // 48 × 32 m conservatory. Walls are visual enclosure panels; the east
-  // entrance stays open and the injected terrain remains the only floor.
+  // Arrival and return are actual fixtures on canonical support. The return
+  // frame faces the existing route from (140,140), not across its walkway.
+  const entryPoint=goalBFloatingGardenDomeAnchors.entry,returnPoint=goalBFloatingGardenDomeAnchors.return;
+  const arrivalY=sampleSupport(options,entryPoint.east,entryPoint.north,'arrival');
+  const returnY=sampleSupport(options,returnPoint.east,returnPoint.north,'return');
+  const headingLength=Math.hypot(60,76),tx=-76/headingLength,tn=60/headingLength;
+  const posts=[-1,1].map(side=>({east:returnPoint.east+side*1.55*tx,north:returnPoint.north+side*1.55*tn}));
+  const postBases=posts.map(p=>sampleSupport(options,p.east,p.north,'return frame post'));
+  if(postBases.some(y=>Math.abs(y-returnY)>.35))throw new Error('Return frame requires a supported, level apron.');
+  for(const [i,p] of posts.entries()){
+    const base=postBases[i]!;
+    addCylinder('dome-return-stone-base-'+i,p.east,p.north,base,.30,.24,stone);
+    addCylinder('dome-return-brass-column-'+i,p.east,p.north,base+.24,.19,returnY+2.65-base-.24,frame);
+    addCylinder('dome-return-crystal-cap-'+i,p.east,p.north,returnY+2.65,.20,.27,crystal,6);
+  }
+  addBox('dome-return-lintel',returnPoint.east,returnPoint.north,returnY+2.52,3.55,.22,.30,frame,Math.atan2(tn,tx));
+  addBox('dome-return-route-marker',returnPoint.east,returnPoint.north,returnY+2.80,1.12,.20,.22,crystal,Math.atan2(tn,tx));
+  const markerPoint={east:entryPoint.east-1.32,north:entryPoint.north};
+  const markerBase=sampleSupport(options,markerPoint.east,markerPoint.north,'arrival marker');
+  addCylinder('dome-arrival-waystone',markerPoint.east,markerPoint.north,markerBase,.25,1.15,stone);
+  addCylinder('dome-arrival-crystal',markerPoint.east,markerPoint.north,markerBase+1.15,.17,.36,crystal,6);
+
+  // 48 × 32 m conservatory. North and south central bays are open;
+  // the injected terrain remains the only floor.
   const cx = greenhouse.east; const cn = greenhouse.north;
   const halfW = 24; const halfD = 16; const wallHeight = 5.2;
   for (const [index, eastSign, northSign] of [
@@ -375,6 +397,8 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   const bound = (east: number, north: number, halfEast: number, halfNorth: number, minY: number, maxY: number) => {
     propBounds.push({ east, north, halfEast, halfNorth, minY, maxY });
   };
+  for(const [i,p] of posts.entries())bound(p.east,p.north,.30,.30,postBases[i]!,returnY+2.92);
+  bound(markerPoint.east,markerPoint.north,.25,.25,markerBase,markerBase+1.51);
   // Corner pylons and panel runs mirror the visible greenhouse walls. South
   // doorway is centered at E208/N208 and remains a clear 8 m opening.
   for (const eastSign of [-1, 1]) for (const northSign of [-1, 1]) {
