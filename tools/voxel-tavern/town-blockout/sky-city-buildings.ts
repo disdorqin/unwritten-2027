@@ -117,6 +117,29 @@ export function buildSkyCityBuildings() {
       piece(masonry, 'glass', x, 2, z, 2.10, .08, .08);
     }
   }
+  // Timber window boxes and compact herb clusters bring a little lived-in
+  // warmth to the dormitory's otherwise pale stone elevations. They remain
+  // attached to the exterior sill line and presentation-only: no new solids.
+  for (const [z, outward] of [[north, -1], [south, 1]] as const) {
+    for (const [windowIndex, x] of [-34.7, -30.3, -25.7, -21.3].entries()) {
+      const planterZ = z + outward * .48;
+      piece(growth, 'oak', x, 1.05, planterZ, 1.16, .22, .37);
+      piece(growth, 'honey', x, 1.17, planterZ + outward * .17, 1.20, .055, .045);
+      for (const side of [-1, 1]) {
+        piece(growth, 'honey', x + side * .43, .84, planterZ, .09, .23, .12);
+      }
+      for (let sprig = 0; sprig < 3; sprig++) {
+        const offset = (sprig - 1) * .31;
+        const finish: Finish = (windowIndex + sprig) % 3 === 0 ? 'spring' : sprig === 1 ? 'leaves' : 'shadeLeaf';
+        piece(growth, finish, x + offset, 1.28 + (sprig === 1 ? .035 : 0),
+          planterZ + outward * (sprig % 2 ? .06 : -.035), .25, .22, .23,
+          (windowIndex - sprig) * .21, leaf);
+        if ((windowIndex + sprig) % 4 === 0) {
+          piece(growth, 'petal', x + offset, 1.34, planterZ + outward * .02, .10, .08, .10, 0, leaf);
+        }
+      }
+    }
+  }
   stone(masonry, 'ashlar', west, 2.74, 13, .59, 5.48, 14.04);
   stone(masonry, 'ashlar', east, 2.74, 8.24, .59, 5.48, 4.50);
   stone(masonry, 'ashlar', east, 2.74, 16.77, .59, 5.48, 6.54);

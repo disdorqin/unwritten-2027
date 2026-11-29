@@ -3,6 +3,7 @@ import test from 'node:test';
 import { InstancedMesh, Matrix4 } from 'three';
 import { buildSkyCityDistrict, skyCityDistrictPlots } from '../tools/voxel-tavern/town-blockout/sky-city-district';
 import { buildSkyCityIsland } from '../tools/voxel-tavern/town-blockout/sky-city-island';
+import { buildSkyCityBuildings } from '../tools/voxel-tavern/town-blockout/sky-city-buildings';
 import { buildGoalBSkyCityScene } from '../tools/voxel-tavern/town-blockout/goal-b-sky-city-scene';
 import { skyCityRingLap } from '../tools/voxel-tavern/town-blockout/goal-b-sky-ring-route';
 
@@ -53,6 +54,55 @@ test('GB11 ordinary residences complete the seven-unit cluster on actual island 
     }
   }
   island.group.clear();
+});
+
+test('GB11 observatory dormitory adds warm herb window boxes without changing its open approach', () => {
+  const dormitory = buildSkyCityBuildings();
+  try {
+    const growth = dormitory.group.getObjectByName('Spring ivy and planter growth')!;
+    const positions = (meshName: string) => {
+      const mesh = growth.getObjectByName(meshName) as InstancedMesh;
+      assert.ok(mesh?.isInstancedMesh, `${meshName} is batched living trim`);
+      return Array.from({ length: mesh.count }, (_, index) => {
+        const matrix = new Matrix4(); mesh.getMatrixAt(index, matrix);
+        return [matrix.elements[12]!, matrix.elements[13]!, matrix.elements[14]!];
+      });
+    };
+    const timberBoxes = positions('oakBoxGeometry');
+    const greenSprigs = positions('leavesIcosahedronGeometry');
+    const meadowSprigs = positions('springIcosahedronGeometry');
+    for (const [z, outward] of [[6, -1], [20, 1]] as const) {
+      for (const x of [-34.7, -30.3, -25.7, -21.3]) {
+        assert.ok(timberBoxes.some(([px, py, pz]) => Math.abs(px! - x) < 1e-4 && Math.abs(py! - 1.05) < 1e-4 &&
+          Math.abs(pz! - (z + outward * .48)) < 1e-4), `a timber herb box sits below the dormitory window at ${x},${z}`);
+      }
+    }
+    assert.ok(greenSprigs.length >= 8 && meadowSprigs.length >= 4,
+      'the eight boxes carry varied low-poly leaves rather than empty timber shells');
+
+    // Preserve the canonical east-side dormitory entry and its existing
+    // collision contract; the new exterior detail adds no blocker volumes.
+    walkLine(dormitory.blocked, { x: -13, z: 12 }, { x: -26, z: 12 });
+    walkLine(dormitory.blocked, { x: -26, z: 12 }, { x: -13, z: 12 });
+    assert.equal(dormitory.blocked(-19.5, 12, 0, .28), false, 'the east doorway remains open');
+    assert.equal(dormitory.blocked(-18.7, 8, 0, .28), true, 'the neighboring east wall remains solid');
+  } finally {
+    const geometries = new Set<object>();
+    const materials = new Set<object>();
+    dormitory.group.traverse(object => {
+      const mesh = object as {
+        geometry?: object & { dispose?: () => void };
+        material?: object & { dispose?: () => void } | Array<object & { dispose?: () => void }>;
+      };
+      if (mesh.geometry && !geometries.has(mesh.geometry)) {
+        geometries.add(mesh.geometry); mesh.geometry.dispose?.();
+      }
+      for (const material of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) {
+        if (materials.has(material)) continue;
+        materials.add(material); material.dispose?.();
+      }
+    });
+  }
 });
 
 test('GB07 every ordinary residence porch is reachable from the spring-road ring', () => {
