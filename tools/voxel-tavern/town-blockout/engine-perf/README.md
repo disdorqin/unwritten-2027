@@ -170,6 +170,27 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - 框架修正：编译材质签名新增 `color/emissive/emissiveIntensity/roughness/metalness`——此前仅按几何/贴图/状态签名，颜色不同但其余相同的材质会被合并成一个 draw 并共用首个材质外观（本 demo 墙面被染成地板色的真实缺陷）。`planCompile` 新增用例锁定该规则。
 - 验证：`node --import tsx --test tests/town-engine-perf-static-pack.test.ts` 7 用例；全量 `tests/town-engine-perf-*.test.ts` 192 项。
 
+## PF03-B 空闲期驻留预热（坑口长帧归因）
+
+`.evidence/engine-perf/pf03-crater-trace.json` 把坑口首转的长帧钉在**创建期**而不是渲染期：单个 gap 1166.4 ms 的帧里 `getProgramInfoLog` 占 298.2 ms，同一次首转还有 58 次 shader 编译、29 次 link、1210 次 upload 调用和约 55 MB buffer；trace 另有一个 2099.5 ms 的帧含 692.4 ms `getProgramInfoLog`。主体是首次创建/编译，不是每帧路由开销。
+
+冷启动 + 隔离 GPU 进程下逐个开关实测（`--sites craterRim --steps 24 --rounds 1 --cold --isolated`）：
+
+| 配置 | firstTurn p95 | firstTurn max | repeatTurn p95 | buffers | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| default | 82.4 ms | 1232.9 ms | 16.8 ms | 19.9 MB | 未预热 |
+| noCheck | 85.1 ms | 1166.4 ms | 16.8 ms | 20.0 MB | 关掉着色器错误回读，只省 info-log，长帧没消失 |
+| sweepNoCheck | 90.8 ms | 1099.7 ms | 16.8 ms | 3.1 MB | 离屏扫掠只预热已创建 buffer，不创建驻留流 |
+| spinWarm | 16.8 ms | 1199.8 ms | 16.8 ms | 0.8 MB | 加载期转满一周：p95 归零但**尖峰仍在**，因为驻留流只在玩家真正移动后建 |
+
+结论：加载期预热只覆盖「当下可见 / 离屏扫得到」的对象；坑口长帧来自**进入保留带时才创建的流**，必须在玩家到达后、真正迈步前的静止期分批创建。
+
+`streaming/retention-warmup.ts` 是这一步的宿主无关调度器：宿主把「进入保留带会创建的流」按 id、估算字节、新程序数、距离喂进来，静止 `minIdleMs` 之后每帧 `next()` 取一批（默认 2 MiB / 2 个程序 / 6 条），创建完成后 `complete()`，失败 `fail()`，取消 `release()`；排序确定性（距离 → 优先级 → id），超大单条允许独占一帧并停止本帧，已可见的流跳过。它不建 buffer、不 import three，宿主仍是唯一所有者。
+
+宿主接线义务（未完成，属公共 viewer 候选）：在 `town-view-batches.ts` 的保留带构建处把流喂给调度器；玩家按下移动时 `release()` 未完成批次，避免在移动帧强行创建。
+
+限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
+
 ## PF05 首区证据（广场 / 陨石坑口，真实场景图）
 
 `tools/verify-engine-perf-profile.mjs` 新增 `--compile` 模式（同样注入 viewer 模块作用域）：
