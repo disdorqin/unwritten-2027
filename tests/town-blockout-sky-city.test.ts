@@ -320,6 +320,11 @@ test('an actual glide lands on the city and its floors lead into the dormitory a
   const city = mountSkyCity(new Group());
   city.show('full');
   const model = city.footModel()!;
+  const unfinishedDrawer = model.group.getObjectByName('sky-city-unfinished-observation-drawer')!;
+  assert.ok(unfinishedDrawer);
+  assert.equal(unfinishedDrawer.children.length, 6, 'the dormitory has one partly drawn, empty chart-desk drawer');
+  assert.deepEqual(unfinishedDrawer.userData, { visualOnly: true, interactive: false, text: '' });
+  assert.equal(model.obstructs(-29.7, 18.36, 0, .28), true, 'the authored table footprint remains the only blocker');
   const aircraft = createSkyCityApproach({ islandFloorAt: model.floorAt, islandBlocked: model.obstructs });
   assert.equal(aircraft.launch(), true);
   let state = aircraft.snapshot();

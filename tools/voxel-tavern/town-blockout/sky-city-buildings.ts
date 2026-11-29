@@ -258,6 +258,28 @@ export function buildSkyCityBuildings() {
     }
   }
 
+  // An unfinished observation drawer is left slightly open under the middle
+  // chart desk. It carries no page, text, pickup or interaction; the desk's
+  // existing solid footprint remains the sole collision owner.
+  const observationDrawer = new Group();
+  observationDrawer.name = 'sky-city-unfinished-observation-drawer';
+  observationDrawer.userData = { visualOnly: true, interactive: false, text: '' };
+  observationDrawer.position.set(-29.7, 0, 18.36);
+  const drawerGeometry = new BoxGeometry(1, 1, 1);
+  const drawerBase = new Mesh(drawerGeometry, material.oak);
+  drawerBase.position.set(-.20, .69, .34); drawerBase.scale.set(.72, .055, .43); observationDrawer.add(drawerBase);
+  for (const side of [-1, 1]) {
+    const rail = new Mesh(drawerGeometry, material.honey);
+    rail.position.set(-.20 + side * .335, .79, .34); rail.scale.set(.05, .18, .43); observationDrawer.add(rail);
+  }
+  const drawerBack = new Mesh(drawerGeometry, material.honey);
+  drawerBack.position.set(-.20, .79, .145); drawerBack.scale.set(.72, .18, .05); observationDrawer.add(drawerBack);
+  const drawerFront = new Mesh(drawerGeometry, material.oak);
+  drawerFront.name = 'empty-drawer-front';drawerFront.position.set(-.20, .79, .695);drawerFront.scale.set(.78, .20, .055);observationDrawer.add(drawerFront);
+  const drawerPull = new Mesh(new SphereGeometry(.045, 6, 4), material.metal);
+  drawerPull.position.set(-.20, .79, .73);observationDrawer.add(drawerPull);
+  furniture.add(observationDrawer);
+
   const windowGlow=new MeshLambertMaterial({color:'#c18d56',emissive:'#f3b874',emissiveIntensity:.75});
   for(const z of [north,south])for(const x of [-34.7,-30.3,-25.7,-21.3]){
     const window=new Mesh(box,windowGlow);window.position.set(x,2.02,z+Math.sign(z-dormZ)*.34);window.scale.set(2.05,.88,.035);warmWindows.add(window);
