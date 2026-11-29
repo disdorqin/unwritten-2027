@@ -38,6 +38,7 @@ const staticStages = () => [
   },
   {name: 'boundary', command: NODE, args: ['tools/check-engine-perf-boundary.mjs']},
   {name: 'docs-audit', command: NODE, args: ['tools/check-engine-perf-docs.mjs']},
+  {name: 'abba-selfcheck', command: NODE, args: ['--import', 'tsx', 'tools/check-engine-perf-abba.mjs']},
   {name: 'unit-suite', command: NODE, args: ['--import', 'tsx', '--test', ...tsxTests()]},
 ];
 

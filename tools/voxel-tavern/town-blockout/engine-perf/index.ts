@@ -28,4 +28,5 @@ export * from './simulation/visual-scheduler';
 export * from './simulation/update-budget';
 export * from './physics/collision-index';
 export * from './metrics/frame-profiler';
+export * from './metrics/comparison';
 

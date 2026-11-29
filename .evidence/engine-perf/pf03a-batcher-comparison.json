@@ -1,0 +1,134 @@
+{
+  "schema": "town-engine-perf/comparison@1",
+  "generatedAt": "2026-11-29T17:34:44.699Z",
+  "metric": "gapMs",
+  "site": "plaza",
+  "thresholdPercent": 5,
+  "driftTolerancePercent": 15,
+  "arms": {
+    "baselines": [
+      {
+        "label": "baseline#1",
+        "path": ".evidence/engine-perf/pf03a-batcher-baseline.json",
+        "frames": 837,
+        "summary": {
+          "count": 837,
+          "mean": 73.76,
+          "p50": 16.7,
+          "p95": 83.3,
+          "p99": 1616.3,
+          "max": 5682,
+          "longFrames": 47,
+          "longFrameShare": 0.0562
+        }
+      },
+      {
+        "label": "baseline#2",
+        "path": ".evidence/engine-perf/pf03a-batcher-baseline2.json",
+        "frames": 834,
+        "summary": {
+          "count": 834,
+          "mean": 37.34,
+          "p50": 16.7,
+          "p95": 33.3,
+          "p99": 733.2,
+          "max": 1766.2,
+          "longFrames": 30,
+          "longFrameShare": 0.036
+        }
+      }
+    ],
+    "candidate": {
+      "label": "candidate",
+      "path": ".evidence/engine-perf/pf03a-batcher-candidate.json",
+      "frames": 825,
+      "summary": {
+        "count": 825,
+        "mean": 37.65,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 766.4,
+        "max": 1816.2,
+        "longFrames": 31,
+        "longFrameShare": 0.0376
+      }
+    }
+  },
+  "verdict": {
+    "kind": "order-confounded",
+    "reasons": [
+      "baseline arms drift 150.15% (tolerance 15%); the order is the experiment"
+    ],
+    "drift": {
+      "p95SpreadPercent": 150.15,
+      "confounded": true,
+      "p95s": [
+        83.3,
+        33.3
+      ]
+    },
+    "firstHalf": {
+      "baseline": {
+        "count": 837,
+        "mean": 73.76,
+        "p50": 16.7,
+        "p95": 83.3,
+        "p99": 1616.3,
+        "max": 5682,
+        "longFrames": 47,
+        "longFrameShare": 0.0562
+      },
+      "candidate": {
+        "count": 825,
+        "mean": 37.65,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 766.4,
+        "max": 1816.2,
+        "longFrames": 31,
+        "longFrameShare": 0.0376
+      },
+      "p95DeltaPercent": -60.02,
+      "meanDeltaPercent": -48.96,
+      "longFrameShareDeltaPercent": -33.1,
+      "verdict": "improved",
+      "reasons": [
+        "p95 dropped 60.02% (dead band 5%)"
+      ]
+    },
+    "lastHalf": {
+      "baseline": {
+        "count": 834,
+        "mean": 37.34,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 733.2,
+        "max": 1766.2,
+        "longFrames": 30,
+        "longFrameShare": 0.036
+      },
+      "candidate": {
+        "count": 825,
+        "mean": 37.65,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 766.4,
+        "max": 1816.2,
+        "longFrames": 31,
+        "longFrameShare": 0.0376
+      },
+      "p95DeltaPercent": 0,
+      "meanDeltaPercent": 0.83,
+      "longFrameShareDeltaPercent": 4.44,
+      "verdict": "unchanged",
+      "reasons": [
+        "p95 moved 0% inside the 5% dead band"
+      ]
+    }
+  },
+  "notes": [
+    "p95 over frame gapMs is a wall-clock interval capped by vsync; it is not GPU time.",
+    "ABBA means two baseline arms around one candidate arm; drift above the tolerance makes the result order-confounded.",
+    "This tool only reads recorded evidence. It cannot prove the browser ran the expected code."
+  ]
+}

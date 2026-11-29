@@ -1,0 +1,225 @@
+{
+  "schema": "town-engine-perf/candidate-verification@1",
+  "generatedAt": "2026-11-29T17:38:29.194Z",
+  "host": "win32",
+  "node": "v24.19.0",
+  "quick": false,
+  "elapsedMs": 64390,
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "stages": [
+    {
+      "name": "typecheck",
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules/typescript/bin/tsc -p tools/voxel-tavern/engine-perf-tsconfig.json --noEmit",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4709,
+      "evidence": null,
+      "baseline": null
+    },
+    {
+      "name": "boundary",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/check-engine-perf-boundary.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 392,
+      "evidence": null,
+      "baseline": null
+    },
+    {
+      "name": "docs-audit",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/check-engine-perf-docs.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 11370,
+      "evidence": null,
+      "baseline": null
+    },
+    {
+      "name": "abba-selfcheck",
+      "command": "C:\\Program Files\\nodejs\\node.exe --import tsx tools/check-engine-perf-abba.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 195,
+      "evidence": null,
+      "baseline": null
+    },
+    {
+      "name": "unit-suite",
+      "command": "C:\\Program Files\\nodejs\\node.exe --import tsx --test D:\\snowtown\\tests\\town-engine-perf-adapter.test.ts D:\\snowtown\\tests\\town-engine-perf-aerial-batches.test.ts D:\\snowtown\\tests\\town-engine-perf-assets.test.ts D:\\snowtown\\tests\\town-engine-perf-candidate-profile.test.ts D:\\snowtown\\tests\\town-engine-perf-comparison.test.ts D:\\snowtown\\tests\\town-engine-perf-compile-plan.test.ts D:\\snowtown\\tests\\town-engine-perf-core.test.ts D:\\snowtown\\tests\\town-engine-perf-executor.test.ts D:\\snowtown\\tests\\town-engine-perf-frame-prewarm.test.ts D:\\snowtown\\tests\\town-engine-perf-gpu-timer.test.ts D:\\snowtown\\tests\\town-engine-perf-handoff-contract.test.ts D:\\snowtown\\tests\\town-engine-perf-impostor-lod.test.ts D:\\snowtown\\tests\\town-engine-perf-impostor.test.ts D:\\snowtown\\tests\\town-engine-perf-lightmap-atlas.test.ts D:\\snowtown\\tests\\town-engine-perf-mesh-ao.test.ts D:\\snowtown\\tests\\town-engine-perf-release-gate.test.ts D:\\snowtown\\tests\\town-engine-perf-rendering.test.ts D:\\snowtown\\tests\\town-engine-perf-residency.test.ts D:\\snowtown\\tests\\town-engine-perf-resident-turns.test.ts D:\\snowtown\\tests\\town-engine-perf-retention-warmup.test.ts D:\\snowtown\\tests\\town-engine-perf-scene-audit.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-digest.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-sweep.test.ts D:\\snowtown\\tests\\town-engine-perf-shader-warmup.test.ts D:\\snowtown\\tests\\town-engine-perf-simulation.test.ts D:\\snowtown\\tests\\town-engine-perf-static-compiler.test.ts D:\\snowtown\\tests\\town-engine-perf-static-pack.test.ts D:\\snowtown\\tests\\town-engine-perf-three-adapters.test.ts D:\\snowtown\\tests\\town-engine-perf-three-visibility.test.ts D:\\snowtown\\tests\\town-engine-perf-variant.test.ts D:\\snowtown\\tests\\town-engine-perf-voxel-ao.test.ts D:\\snowtown\\tests\\town-engine-perf-warm.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-driver.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-feed.test.ts D:\\snowtown\\tests\\town-engine-perf-warmup-lifecycle.test.ts D:\\snowtown\\tests\\town-engine-perf-worker-builder.test.ts D:\\snowtown\\tests\\town-engine-perf-worker-thread.test.ts D:\\snowtown\\tests\\town-engine-perf-world-audit.test.ts",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 3275,
+      "evidence": null,
+      "baseline": null
+    },
+    {
+      "name": "impostor-runtime",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-impostor-runtime.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4135,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "impostor-lod-ab",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-impostor-lod.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 3778,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "compiler-sample",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-compiler-sample.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 3719,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": "town-engine-perf/compiler-sample@1"
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "voxel-ao",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-voxel-ao.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4047,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "mesh-ao",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-mesh-ao.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 5136,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "mesh-lightmap",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-mesh-lightmap.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4632,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "static-pack-town",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-static-pack.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4073,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "static-pack-region",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-static-pack.mjs --page region",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4061,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "sky-city",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-sky-city-region.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 4502,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "underground",
+      "command": "C:\\Program Files\\nodejs\\node.exe tools/verify-underground-region.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "ms": 6326,
+      "evidence": {
+        "exists": true,
+        "ok": true,
+        "schema": null
+      },
+      "baseline": {
+        "checked": true,
+        "mismatches": []
+      }
+    }
+  ],
+  "notes": [
+    "Gates and functional WebGL evidence only: no stage measures frame rate.",
+    "Browser stages run sequentially because this machine must not open two WebGL pages at once.",
+    "A green run means the candidate modules still load and still match their own counters, not that the town holds 60/30 FPS."
+  ]
+}

@@ -2,12 +2,12 @@
 ## 候选交接
 ## 候选一键复核
 
-`node tools/verify-engine-perf-candidate.mjs` 串行跑完候选的全部验收：类型检查、依赖边界、文档-证据审计、全量单测，以及 10 个真实 WebGL 校验器（impostor 运行时/A-B、静态编译样板、体素 AO、mesh AO、lightMap、静态包城镇/区域、天空之城、地下矿区），写 `.evidence/engine-perf/candidate-verification.json`。2026-11-29 实测 **14/14 阶段通过，总耗时 61.1s**（本机无头 Chrome 158，D3D11）。
+`node tools/verify-engine-perf-candidate.mjs` 串行跑完候选的全部验收：类型检查、依赖边界、文档-证据审计、A/B/A 对照自检、全量单测，以及 10 个真实 WebGL 校验器（impostor 运行时/A-B、静态编译样板、体素 AO、mesh AO、lightMap、静态包城镇/区域、天空之城、地下矿区），写 `.evidence/engine-perf/candidate-verification.json`。2026-11-29 实测 **15/15 阶段通过，总耗时约 63s**（本机无头 Chrome 158，D3D11）。
 
 `--quick` 只跑静态四阶段（约 11s）；`--only compiler-sample,sky-city` 只跑指定阶段。它只证明模块仍能在真实 WebGL 下加载并匹配自己的计数器，**不测量帧率，也不是 PF07 发布证据**。
 同内容回归：`engine-perf/evidence-baseline.json` 记录每个浏览器阶段的确定性计数（draws/triangles/chunks/bytes/AO·lightMap texel 数、材质键、revision），一键复核会逐项比对并在漂移时失败。2026-11-29 实测：把 `sky-city.stats.callsBefore` 改成 999 后该阶段报 FAIL，改回 112 后 PASS。改动行为后用 `--update-baseline` 显式重录；`--no-baseline` 只跑功能检查。计时字段（bakeMs/loadMs/fetchMs）刻意不入基线。
 
-`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：41 处证据引用必须存在且非 `ok:false`；基线 10 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 13 行工包表内 42 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡记录的提交必须可解析。实测把 README 改成「11 个真实 WebGL 校验器」立即 FAIL。
+`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：46 处证据引用必须存在且非 `ok:false`；基线 10 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 13 行工包表内 42 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡记录的提交必须可解析。实测把 README 改成「11 个真实 WebGL 校验器」立即 FAIL。
 
 接线契约另有独立单测 `tests/town-engine-perf-handoff-contract.test.ts`（6 用例）：`createAerialInstanceBatches()` 必须提供 `{group,update,warm}` 且相机不变时重复 `update` 零上传/零重建；三个半径包经 `loadStaticPack` 解码后的 revision/统计必须与 manifest 一致，篡改魔数/版本或截断字节必须抛错；宿主 `materialFor` 覆盖的材质不得被 `dispose()` 释放；lightMap 侧车必须保留 `axis` 且轴漂移即报错；impostor manifest 的列数/瓦片/覆盖/图集文件仍满足 field 与 planner 的假设。
 
@@ -411,6 +411,37 @@ node --import tsx tools/verify-engine-perf-profile.mjs --apply-region --sites pl
 - 候选臂每一帧的 `draws/triangles` 必须落在档案预算内；基线臂不受此限（基线是旧构建）。
 - `--require-profile` 把档案变成强制项：生产证据缺档案直接失败。
 - 用例：`tests/town-engine-perf-release-gate.test.ts` 9/9（原有 4 + 新增 5：绑定通过、篡改指纹、缺档案、超预算、非法档案）；真实 PC/手机原始采集、回退演练与生产 SHA 仍由总控审核。
+
+## A/B/A 对照结论（`compare-engine-perf.mjs`）
+
+profile 工具只负责记录每臂的原始帧；判断「候选是否真的更快」由这个工具做，并且会拒绝把顺序当成实验：
+
+```
+node --import tsx tools/compare-engine-perf.mjs \
+  --baseline .evidence/engine-perf/pf03a-batcher-baseline.json \
+  --candidate .evidence/engine-perf/pf03a-batcher-candidate.json \
+  --baseline .evidence/engine-perf/pf03a-batcher-baseline2.json \
+  --site plaza --metric gapMs --out .evidence/engine-perf/pf03a-batcher-comparison.json
+```
+
+规则（全部有单测）：
+
+- p95 变化在 ±5% 死区内不算赢也不算输；长帧占比上升超过 10% 时，即使 p95 变好也只判 `inconclusive`；
+- 至少两个基线臂夹一个候选臂才叫 A/B/A；两个基线臂自身 p95 漂移超过 15% 直接判 `order-confounded`；
+- 只有候选**同时**赢过前后两个基线臂才判 `improved`，同时输给两者才判 `regressed`；
+- 结论写出 `town-engine-perf/comparison@1`，每个臂的 mean/p50/p95/p99/max/长帧数与判定理由都在里面。
+
+首次用它复核 P32 的 batcher 实验（同一台机、同一站点、冷启动顺序 B1→A→B2）：
+
+| 臂 | 帧数 | p95 | 长帧占比 |
+| --- | --- | --- | --- |
+| baseline#1（冷） | 837 | 83.3ms | 5.6% |
+| candidate（补丁） | 825 | 33.3ms | 3.8% |
+| baseline#2（已热） | 834 | 33.3ms | 3.6% |
+
+结论 `order-confounded`：候选对冷基线 -60.0%，对热基线 0%，两个基线臂 p95 漂移 150.2%。这正是当时手工写下的判断，现在由门禁机械复现；`tools/check-engine-perf-abba.mjs` 把这个「必须拒绝」的已知陷阱钉死在一键复核里。
+
+限制：只读已记录证据，不能证明浏览器跑的是期望代码；`gapMs` 受 vsync 封顶，不是 GPU 时间；本工具不做帧率达标判定。
 
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
