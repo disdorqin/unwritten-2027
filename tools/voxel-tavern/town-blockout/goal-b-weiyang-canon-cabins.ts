@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, Group, Mesh, MeshStandardMaterial, type BufferGeometry, type Material,
+  BoxGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, type BufferGeometry, type Material, type Texture,
 } from 'three';
 import { createGoalBWeiyangMainRing } from './goal-b-weiyang-main-ring.js';
 import { createOrbitalLivingCabin } from './orbital-living-cabin.js';
@@ -28,7 +28,7 @@ const extents: Readonly<Record<GoalBWeiyangCabinId, number>> = {
  * broadcast and reactor interiors with local visual fixtures. No host, access,
  * transfer, event or persistence authority is created here.
  */
-export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
+export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyTexture?: Texture) {
   const ownsRing = ringArgument === undefined;
   const ring = ringArgument ?? createGoalBWeiyangMainRing();
   const group = new Group();
@@ -57,6 +57,16 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
     if (id === 'bridge') {
       const legacy = createOrbitalObservationCabin();
       legacy.group.name = `${room.name}-legacy-observation-panoramic-bridge`;
+      if (windowSkyTexture) {
+        const window = legacy.group.getObjectByName('observation-window-night');
+        if (!(window instanceof Mesh) || !(window.material instanceof MeshBasicMaterial)) {
+          legacy.dispose();
+          throw new Error('Weiyang bridge is missing its observation-window-night material target');
+        }
+        window.material.map = windowSkyTexture;
+        window.material.color.set(0xffffff);
+        window.material.needsUpdate = true;
+      }
       room.add(legacy.group);
       imported.set(id, legacy);
     } else if (id === 'captain') {

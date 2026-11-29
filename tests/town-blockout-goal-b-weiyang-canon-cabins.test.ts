@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { DataTexture } from 'three';
 import { createGoalBWeiyangMainRing } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-main-ring.ts';
 import { createGoalBWeiyangCanonCabins } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-canon-cabins.ts';
+import { GOAL_B_WEIYANG_WINDOW_SKY_URL, loadGoalBWeiyangWindowSky } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-window-sky.ts';
 
 function worldAtPort(port: { east: number; north: number; yaw: number }, north: number) {
   const theta = port.yaw + Math.PI;
@@ -50,4 +52,36 @@ test('local fixture cabins keep their visual status separate from authority and 
   cabins.dispose();
   assert.equal(ring.parent, null);
   assert.equal(ring.getObjectByName('goal-b-weiyang-cabin-docking'), undefined);
+});
+
+test('bridge panorama injection is visual-only and leaves the caller texture owned by its loader', () => {
+  const sky = new DataTexture(new Uint8Array([20, 40, 80, 255]), 1, 1);
+  let textureDisposed = false;
+  sky.addEventListener('dispose', () => { textureDisposed = true; });
+  const cabins = createGoalBWeiyangCanonCabins(undefined, sky as never);
+  try {
+    const window = cabins.group.getObjectByName('observation-window-night');
+    const drawable = window as { type?: string; material?: unknown } | undefined;
+    assert.equal(drawable?.type, 'Mesh');
+    const material = Array.isArray(drawable?.material) ? drawable.material[0] : drawable?.material;
+    assert.equal((material as { isMeshBasicMaterial?: boolean } | undefined)?.isMeshBasicMaterial, true);
+    assert.equal((material as { map?: unknown } | undefined)?.map, sky);
+    assert.equal((material as { color?: { getHex(): number } } | undefined)?.color?.getHex(), 0xffffff);
+  } finally {
+    cabins.dispose();
+  }
+  assert.equal(textureDisposed, false, 'scene disposal does not dispose a caller-owned texture');
+  sky.dispose();
+  assert.equal(textureDisposed, true);
+});
+
+test('shared panorama loader uses the published asset URL and sRGB color space', async () => {
+  const requested: string[] = [];
+  const sky = new DataTexture(new Uint8Array([20, 40, 80, 255]), 1, 1);
+  const loaded = await loadGoalBWeiyangWindowSky({
+    loadAsync: async (url: string) => { requested.push(url); return sky; },
+  } as never);
+  assert.deepEqual(requested, [GOAL_B_WEIYANG_WINDOW_SKY_URL]);
+  assert.equal(loaded.colorSpace, 'srgb');
+  loaded.dispose();
 });

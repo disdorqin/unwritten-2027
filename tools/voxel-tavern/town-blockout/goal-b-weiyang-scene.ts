@@ -3,6 +3,7 @@ import {
   type WeiyangRingOptions,
 } from './goal-b-weiyang-main-ring.js';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Texture } from 'three';
 import { createGoalBWeiyangCanonCabins } from './goal-b-weiyang-canon-cabins.js';
 import { createGoalBWeiyangExpeditionPort } from './goal-b-weiyang-expedition-port.js';
 import { createGoalBWeiyangLifeBand } from './goal-b-weiyang-life-band.js';
@@ -12,6 +13,8 @@ export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
   kitBaseUrl?: string;
   loader?: GLTFLoader;
+  /** Caller-owned space panorama for the bridge window; scene disposal leaves it untouched. */
+  windowSkyTexture?: Texture;
 }>;
 
 /**
@@ -25,7 +28,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
     options.ring, options.kitBaseUrl, options.loader,
   );
   try {
-    const cabins = createGoalBWeiyangCanonCabins(ring);
+    const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture);
     const expeditionPort = createGoalBWeiyangExpeditionPort({
       east: ring.center.east,
       north: ring.center.north - ring.outerRadius + 2,
