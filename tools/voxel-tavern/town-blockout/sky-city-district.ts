@@ -110,6 +110,23 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
           }
         }
       }
+      if(use==='seed'){
+        // Rear seed-processing bench sits off the central service aisle,
+        // nested against the existing side shelving. Genuine timber legs,
+        // drawer fronts and trays, with its occupied envelope registered.
+        const bx=x-2.38,bz=z-d/2+1.0;
+        part('wood',bx,.46,bz,.82,.88,1.18,true);
+        part('bronze',bx,.94,bz,.87,.08,1.24);
+        for(const dz of [-.36,.36]){
+          part('wood',bx+.425,.60,bz+dz,.035,.26,.49);
+          part('brass',bx+.46,.62,bz+dz,.035,.065,.18);
+        }
+        part('paper',bx,1.00,bz-.23,.55,.035,.42);
+        for(const dz of [-.33,-.10,.15,.36]){
+          part('clay',bx-.14,1.10,bz+dz,.16,.18,.16,false,0,column);
+          part('pale',bx-.14,1.20,bz+dz,.15,.026,.15,false,0,column);
+        }
+      }
       if(use==='gallery'){
         part('stone',x,.35,z-1.7,2.5,.7,1.2,true);
         part('copper',x,1.15,z-1.7,1.65,.9,.94,false,0,column);
@@ -319,6 +336,34 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       part('wood',px,.29,pz,.80,.58,.63,true);
       for(const a of [-1,1])part('bronze',px+a*.24,.29,pz+.33,.07,.57,.04);
       part('cloth',px,.62,pz,.49,.08,.43);
+      // Retain each household's existing porch and solid closed panel.
+      // Distinct small domestic cues share the district primitive batches.
+      const wx=x-w/2+.88,wz=z+d/2+.19;
+      for(const t of [-1,1]){
+        part('wood',wx+t*.44,2.57,wz,.085,.72,.13);
+        part('bronze',wx+t*.44,2.24,wz+.02,.105,.055,.16);
+      }
+      part('wood',wx,2.19,wz+.05,1.02,.14,.39);
+      part('stone',wx,2.09,wz+.08,.87,.10,.31);
+      for(let j=0;j<3;j++){
+        const ex=wx-.30+j*.30;
+        part(j%2?'clay':'copper',ex,2.35,wz+.09,.23,.24,.23,false,0,column);
+        for(const s of [-1,1])part(variant%2?'leaf':'pale',ex+s*.075,2.55,wz+.09,.14,.18,.13,false,s*.42,sprout);
+      }
+      // Each crate remains the collision owner: layered handles, lid and
+      // different contents give the six thresholds non-identical use.
+      part('dark',px,.34,pz+.327,.30,.13,.045);
+      part('bronze',px,.38,pz+.352,.20,.055,.035);
+      part('wood',px,.60,pz,.82,.045,.65);
+      if(variant%3===0){
+        part('clay',px+.14,.76,pz-.10,.26,.28,.26,false,0,column);
+        part('bronze',px+.14,.92,pz-.10,.20,.05,.20,false,0,column);
+      }else if(variant%3===1){
+        for(let j=0;j<3;j++)part('paper',px-.14,.66+j*.06,pz-.08,.35,.055,.31);
+      }else{
+        part('wood',px,.73,pz,.40,.23,.33);
+        part('bronze',px,.80,pz+.176,.12,.07,.035);
+      }
     }
     furniture(p);
     if(use!=='home'&&typeof document!=='undefined'){
