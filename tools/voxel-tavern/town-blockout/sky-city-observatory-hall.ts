@@ -260,7 +260,18 @@ export function buildSkyObservatoryHall(){
  for(const [geo,b]of batch){const m=new InstancedMesh(geo,opaque,b.matrices.length);m.name='sky-observatory-'+geo.type;b.matrices.forEach((mx,i)=>{m.setMatrixAt(i,mx);m.setColorAt(i,b.colors[i]!)});m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();group.add(m)}
  const plaque=skyCityInscribedPlate('T-01',1.58,.56);plaque.position.set(x,3.4,z+d/2+.30);group.add(plaque);
  const warm=new PointLight('#f5b879',12,11,2);warm.position.set(x,3.1,z);warm.visible=false;group.add(warm);
- return {group,setDreamLighting(active:boolean){warm.visible=active},supportAt,step,
+ // The same telescope pivot and brass housing serve both city states.
+ // Dream motion is bounded to the existing instrument footprint.
+ const indicatorMaterial=new MeshStandardMaterial({color:'#73968a',emissive:'#8cd5b4',emissiveIntensity:0,roughness:.64});
+ const consoleIndicators=new Group();consoleIndicators.name='sky-observatory-console-indicators';group.add(consoleIndicators);
+ const indicatorGeometry=new BoxGeometry(.06,.045,.06);
+ for(let i=0;i<6;i++){
+  const led=new Mesh(indicatorGeometry,indicatorMaterial);led.position.set(x+3.35+i*.15,2.70,z-2.48);consoleIndicators.add(led);
+ }
+ let dream=false;
+ return {group,setDreamLighting(active:boolean){dream=active;warm.visible=active;if(!active){tube.rotation.set(.62,0,0);indicatorMaterial.emissiveIntensity=0;}},
+  updateDream(seconds:number){if(!dream)return;tube.rotation.set(.62+.045*Math.sin(seconds*.21),.13*Math.sin(seconds*.17),0);indicatorMaterial.emissiveIntensity=.32+.18*Math.sin(seconds*1.8);},
+  supportAt,step,
   accessRoute:Object.freeze({stairCenter:Object.freeze({x:stairX,z:stairZ}),galleryY,upperY,stairRadius,stairStartAngle,stairTopAngle,stairTopY,bridgeEnd:Object.freeze({x:bridgeEndX,z:bridgeEndZ})}),
   blocked};
 }

@@ -35,6 +35,26 @@ test('GB06/07 candidate composes the surveyed Y750 host without changing product
   assert.equal(candidate.scene.children.length, 0, 'disposed candidate cannot remount assets');
 });
 
+test('GB08 actual island movement reaches and returns from the observatory dome gallery', () => {
+  const city=mountSkyCity(new Group());
+  try{
+    city.show('full');const model=city.footModel()!;
+    const {stairCenter,stairRadius,stairStartAngle,bridgeEnd,upperY}=model.observatoryAccess;
+    let foot={x:16,y:0,z:1};
+    const walk=(x:number,z:number)=>{const from=foot,n=Math.max(1,Math.ceil(Math.hypot(x-from.x,z-from.z)/.08));for(let i=1;i<=n;i++){const next=model.step(foot,from.x+(x-from.x)*i/n,from.z+(z-from.z)*i/n);assert.ok(next,'blocked at '+JSON.stringify(foot));foot=next!;}};
+    walk(16,-2.75);
+    for(let i=0;i<25;i++){const angle=stairStartAngle+(i+.5)*Math.PI*2/25;walk(stairCenter.x+stairRadius*Math.cos(angle),stairCenter.z+stairRadius*Math.sin(angle));}
+    walk(bridgeEnd.x,bridgeEnd.z);walk(18,-6);
+    assert.ok(Math.abs(foot.y-upperY)<.01);
+    walk(bridgeEnd.x,bridgeEnd.z);
+    for(let i=24;i>=0;i--){const angle=stairStartAngle+(i+.5)*Math.PI*2/25;walk(stairCenter.x+stairRadius*Math.cos(angle),stairCenter.z+stairRadius*Math.sin(angle));}
+    walk(16,-2.75);walk(16,1);assert.equal(foot.y,0);
+    const tube=model.group.getObjectByName('sky-observatory-telescope-axis')!;
+    model.dreamPresentation(true);model.update(4);assert.notEqual(tube.rotation.y,0);
+    model.dreamPresentation(false);assert.equal(tube.rotation.y,0);assert.equal(tube.rotation.x,.62);
+  }finally{city.dispose();}
+});
+
 test('GB12/13 expose the three fixed soul stations as walkable anchors without empty-city residents', () => {
   const city = mountSkyCity(new Group());
   try {

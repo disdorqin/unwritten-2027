@@ -55,7 +55,7 @@ function* buildCity(group:Group) {
       const sampleX = (1 - fraction) * foot.x + fraction * x;
       const sampleZ = (1 - fraction) * foot.z + fraction * z;
       if (!island.supports(sampleX, sampleZ, footRadius)) return;
-      const support = tower.supportAt(sampleX, sampleZ, y) ?? 0;
+      const support = tower.supportAt(sampleX, sampleZ, y) ?? hall.supportAt(sampleX, sampleZ, y) ?? 0;
       if (Math.abs(support - y) > stepHeight || obstructs(sampleX, sampleZ, support, footRadius)) return;
       y = support;
     }
@@ -64,8 +64,8 @@ function* buildCity(group:Group) {
 
   return { group, step, obstructs, floorAt: (x: number, z: number) => island.supports(x, z) ? 0 : undefined,
     dormRoute: buildings.dormRoute, towerRoute: tower.route, gate: tower.gate,
-    districtPlots:district.accepted, soulAnchors:district.anchors, dreamPresentation,
-    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds);district.updateDream(seconds); } };
+    districtPlots:district.accepted, soulAnchors:district.anchors, observatoryAccess:hall.accessRoute, dreamPresentation,
+    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds);district.updateDream(seconds);hall.updateDream(seconds); } };
 }
 
 function disposeModel(root: Group) {

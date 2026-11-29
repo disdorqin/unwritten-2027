@@ -13,6 +13,8 @@ scene.fog = fog;
 const ambient=new AmbientLight('#e3eff2',1.38);
 scene.add(ambient);
 let reviewNight=false;
+// Local visual comparison only, this page is not imported by the public viewer.
+let reviewDream=false;
 const sunlight = new DirectionalLight('#fff1ca', 2.6);
 sunlight.position.set(-42, 130, 65);
 scene.add(sunlight);
@@ -104,7 +106,7 @@ function setView(next: View) {
   } else {
     departure.visible = false;
     status.textContent = '天空之城 · 观测站';
-    controls.textContent = 'WASD 行走，鼠标或方向键转身 · N 切换空城昼夜';
+    controls.textContent = 'WASD 行走，鼠标或方向键转身 · N 昼夜 · M 双态审图（仅候选）';
     city.show('full');
   }
 }
@@ -113,6 +115,7 @@ function reset(next: 'ground' | 'summit') {
   desktopLook.release();
   approach = newApproach();
   foot = undefined;
+  city.footModel()?.dreamPresentation(false);reviewDream=false;
   yaw = pitch = 0;
   throttle = 'off';
   setView(next);
@@ -121,6 +124,7 @@ function reset(next: 'ground' | 'summit') {
 groundButton.onclick = () => reset('ground');
 summitButton.onclick = () => reset('summit');
 addEventListener('keydown', event => {
+  if(event.code==='KeyM'&&!event.repeat&&view==='city'&&!event.altKey&&!event.ctrlKey&&!event.metaKey){reviewDream=!reviewDream;city.footModel()?.dreamPresentation(reviewDream);return;}
   if(event.code==='KeyN'&&!event.repeat&&!event.altKey&&!event.ctrlKey&&!event.metaKey){
     reviewNight=!reviewNight;sky.set(reviewNight?'#243343':'#a6c6ca');fog.color.copy(sky);
     ambient.color.set(reviewNight?'#9dc8ce':'#e3eff2');ambient.intensity=reviewNight?.55:1.38;
@@ -215,7 +219,7 @@ renderer.setAnimationLoop(now => {
   city.update(elapsed);
   renderer.render(scene, camera);
   document.dispatchEvent(new CustomEvent('sky-city-frame', { detail: {
-    view, tier: city.current(), foot, yaw, night:reviewNight, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
+    view, tier: city.current(), foot, yaw, night:reviewNight, dream:reviewDream, observatoryAccess:city.footModel()?.observatoryAccess, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles, flight: approach.snapshot().flight,
   } }));
 });

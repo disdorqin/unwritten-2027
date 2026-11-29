@@ -116,7 +116,23 @@ try {
     await page.keyboard.press('n');await page.waitForFunction(()=>window.lastSkyCityFrame?.night===true);
     await shot('20-telescope-night');await page.keyboard.press('n');
     result.checks.push({observatory:await snapshot()});
-    for(const [x,z]of route.slice(0,-1).reverse())await walk([x,0,z],.22);
+    await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===true);await shot('20-telescope-dream');
+    await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===false);
+    // Enter the same spiral and upper deck through the island's real step.
+    result.step='actual observatory upper floor';
+    await walk([16,0,-2.75],.16);
+    const access=(await snapshot()).observatoryAccess;
+    const stairs=Array.from({length:25},(_,i)=>{const a=access.stairStartAngle+(i+.5)*Math.PI*2/25;return [access.stairCenter.x+access.stairRadius*Math.cos(a),(i+1)*.16,access.stairCenter.z+access.stairRadius*Math.sin(a)];});
+    for(const point of stairs)await walk(point,.08);
+    await walk([access.bridgeEnd.x,access.upperY,access.bridgeEnd.z],.12);
+    await walk([18,access.upperY,-6],.16);await turn(0);await shot('22-upper-observatory-empty');
+    await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===true);await shot('23-upper-observatory-dream');
+    await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===false);
+    result.checks.push({upperObservatory:await snapshot()});
+    await walk([access.bridgeEnd.x,access.upperY,access.bridgeEnd.z],.12);
+    for(const point of [...stairs].reverse())await walk(point,.08);
+    await walk([16,0,-2.75],.16);
+    for(const [x,z]of route.slice(0,-2).reverse())await walk([x,0,z],.22);
     await walk([-14,0,37.4],.25);
     result.checks.push({returnToLanding:await snapshot()});await shot('21-return');
     assert.deepEqual(result.errors,[]);result.status='passed';
