@@ -248,6 +248,16 @@ node tools/verify-static-pack-region.mjs --packs station-40m,station-80m,station
 - 区域包把 `minMergeMembers` 降到 1：区域里大量道具几何/材质各自唯一，若仍按 ≥2 才合并，它们会全部走 single-member 豁免、pack 为空（这是首轮 0 chunk 的真实原因，证据里 `exempt:{"single-member":6}`）。
 - `static-pack-region.html` 只从字节搭几何/材质，不导入静态编译器；`?pack=station-40m|80m|120m` 选半径，页面分别记录 fetch / decode / 首帧耗时；`window.__regionPack` 报告 revision 与 manifest 一致、`glError=0`；截图 `.evidence/engine-perf/pf05-region-pack-runtime-station-*.png`。
 - 结论（实测，不夸大）：**包解决的是「场景图编译」这段成本**——离线 15.5–34ms 的编译被换成 4.7–12.7ms 的解码；但**首帧仍要 30–84ms**，那是着色器编译与几何上传（40m 包 83.8ms 就是冷着色器编译的典型长帧），与 pack 无关，正是 PF03-B 空闲预热要处理的部分。
+- `?warm=1` 用 `renderer.compileAsync(scene, camera)` 在首次可见帧之前把程序编译挪进受控阶段，同一脚本逐包冷/暖各开一页：
+
+| 半径 | 冷首帧 | 预热阶段 | 预热后首帧 | 结论 |
+| --- | --- | --- | --- | --- |
+| 40m | 103.8 ms | 29.2 ms | 7.2 ms | 可见卡顿降 93% |
+| 80m | 29.5 ms | 17.8 ms | 10.9 ms | 已受益于前页着色器缓存 |
+| 120m | 32.8 ms | 18.6 ms | 12.4 ms | 同上 |
+
+- 该表证明「预热能把编译挪出首帧」这一 PF03-B 前提在真实 pack 上成立；但 80m/120m 的冷首帧已被 40m 页留下的驱动着色器缓存压低（与坑口 A/B 的同一漂移问题），**只有 40m 那一对是干净对照**，引用时须写明。未接生产 viewer、未接真实空闲调度。
+
 - 限制：只做了火车站一个落点；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；fetch 是开发服务器数据，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
 
 

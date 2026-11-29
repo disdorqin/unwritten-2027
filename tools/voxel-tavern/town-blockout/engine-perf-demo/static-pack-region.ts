@@ -52,6 +52,8 @@ interface RegionPackStats {
   readonly materialKeys: number;
   readonly fetchMs: number;
   readonly decodeMs: number;
+  readonly warm: boolean;
+  readonly warmMs: number;
   readonly firstFrameMs: number;
   readonly loadMs: number;
   readonly glError: number;
@@ -105,6 +107,12 @@ async function main(): Promise<void> {
   const loaded = loadStaticPack(bytes);
   const decodedAt = performance.now();
   scene.add(loaded.group);
+  // `?warm=1` moves program compilation ahead of the first visible frame, the
+  // way PF03-B plans to do it during idle time. `?warm=0` is the cold control.
+  const warm = new URLSearchParams(location.search).get('warm') === '1';
+  const warmStartedAt = performance.now();
+  if (warm) await renderer.compileAsync(scene, camera);
+  const warmMs = warm ? performance.now() - warmStartedAt : 0;
   // First render is where derived geometries and their programs reach the GPU;
   // separating it is the point of "bytes instead of a compiler run".
   renderer.render(scene, camera);
@@ -125,14 +133,16 @@ async function main(): Promise<void> {
     materialKeys: Object.keys(loaded.materials).length,
     fetchMs: fetchedAt - startedAt,
     decodeMs: decodedAt - fetchedAt,
-    firstFrameMs: firstFrameAt - decodedAt,
+    warm,
+    warmMs,
+    firstFrameMs: firstFrameAt - decodedAt - warmMs,
     loadMs,
     glError,
   };
   status.textContent =
-    `pack=${packKey} chunks=${stats.loadedChunks} draws=${stats.draws} tris=${stats.triangles} ` +
+    `pack=${packKey} warm=${warm ? 'yes' : 'no'} chunks=${stats.loadedChunks} draws=${stats.draws} tris=${stats.triangles} ` +
     `rev=${stats.revision} fetch=${stats.fetchMs.toFixed(1)}ms decode=${stats.decodeMs.toFixed(1)}ms ` +
-    `firstFrame=${stats.firstFrameMs.toFixed(1)}ms`;
+    `warm=${stats.warmMs.toFixed(1)}ms firstFrame=${stats.firstFrameMs.toFixed(1)}ms`;
   window.__regionPack = {
     ready: true,
     stats,
