@@ -122,6 +122,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
           part('brass',bx+.46,.62,bz+dz,.035,.065,.18);
         }
         part('paper',bx,1.00,bz-.23,.55,.035,.42);
+        // Fixed seed classification tray on the previously blank rear wall.
+        // Small tactile relief, no invented scientific text or new quest state.
+        const boardZ=z-d/2+.205;
+        part('wood',x,1.86,boardZ,1.72,1.04,.07);
+        part('paper',x,1.86,boardZ+.043,1.51,.85,.026);
+        for(const xx of [-.77,.77])part('bronze',x+xx,1.86,boardZ+.065,.065,.96,.055);
+        for(const yy of [-.46,.46])part('bronze',x,1.86+yy,boardZ+.065,1.61,.065,.055);
+        for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+          const ex=x-.55+col*.37,ey=1.65+row*.39;
+          part('wood',ex,ey,boardZ+.069,.27,.24,.027);
+          part((col+row)%2?'pale':'leaf',ex,ey+.02,boardZ+.104,.10,.14,.055,false,(col%2)*.5,sprout);
+        }
         for(const dz of [-.33,-.10,.15,.36]){
           part('clay',bx-.14,1.10,bz+dz,.16,.18,.16,false,0,column);
           part('pale',bx-.14,1.20,bz+dz,.15,.026,.15,false,0,column);

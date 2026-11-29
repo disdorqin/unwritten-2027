@@ -162,15 +162,17 @@ try {
   result.checks.push({ dormitory: await snapshot() });
   result.step = 'walk to crystal court';
   for (const stop of [...dorm].reverse()) await walk(stop);
-  for (const stop of [[-13, 0, 7], [-9, 0, 5.8], [-5.7, 0, 4.2]]) await walk(stop);
-  await turn(Math.atan2(5.7, 4.2));
+  // Enter through the surveyed root-court gate (5π/8), not across a buttress root.
+  const court=[[-13,0,7],[-9,0,8],[-5,0,8],[-3.061,0,7.391],[-2.086,0,5.036]];
+  for (const stop of court) await walk(stop,.20);
+  await turn(Math.atan2(2.086,5.036));
   await page.keyboard.down('ArrowDown');
   try { await page.waitForTimeout(320); } finally { await page.keyboard.up('ArrowDown'); }
   await shot('05-crystal-court');
   await page.keyboard.press('n');await page.waitForFunction(()=>window.lastSkyCityFrame?.night===true);
   await shot('11-crystal-court-night');
   result.checks.push({ crystal: await snapshot() });await page.keyboard.press('n');
-  for (const stop of [[-9, 0, 5.8], [-13, 0, 7], [-13, 0, 2], [-14, 0, -11], [-11, 0, -17], [-5, 0, -19]]) await walk(stop);
+  for (const stop of [...court.slice(0,-1).reverse(),[-13,0,2],[-14,0,-11],[-11,0,-17],[-5,0,-19]]) await walk(stop,.20);
   result.step = 'stairs to locked gate';
   const tower = buildSkyCityTower();
   for (const [index, stop] of tower.route.entries()) {
