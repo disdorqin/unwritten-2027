@@ -54,6 +54,29 @@ test('GB12/13 expose the three fixed soul stations as walkable anchors without e
     const anchorMeshes: string[] = [];
     model.soulAnchors.traverse(object => { if ((object as { isMesh?: boolean }).isMesh) anchorMeshes.push(object.name); });
     assert.deepEqual(anchorMeshes, [], 'the persistent empty city has anchors, not resident models');
+
+    const queue = [{ x: -14, y: 0, z: 36 }];
+    const visited = new Set(['-14.0,36.0']);
+    const reached = new Set<string>();
+    const directions = [[.5, 0], [-.5, 0], [0, .5], [0, -.5]] as const;
+    for (let cursor = 0; cursor < queue.length && cursor < 50_000; cursor++) {
+      const foot = queue[cursor]!;
+      for (const anchor of anchors) {
+        if (Math.hypot(foot.x - anchor.position.x, foot.z - anchor.position.z) < .36) reached.add(anchor.name);
+      }
+      if (reached.size === anchors.length) break;
+      for (const [dx, dz] of directions) {
+        const x = foot.x + dx, z = foot.z + dz;
+        const key = `${x.toFixed(1)},${z.toFixed(1)}`;
+        if (visited.has(key)) continue;
+        const next = model.step(foot, x, z);
+        if (!next) continue;
+        visited.add(key);
+        queue.push(next);
+      }
+    }
+    assert.deepEqual([...reached].sort(), anchors.map(anchor => anchor.name).sort(),
+      'each soul station is reachable from the actual city arrival foot via swept collision checks');
   } finally {
     city.dispose();
   }
