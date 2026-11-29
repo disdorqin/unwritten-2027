@@ -8,6 +8,7 @@ import {
   type GoalAInteractionSpec, type GoalAInteractionState,
 } from './geometry/goal-a-interactions';
 import { createRelayCalibrationState, RELAY_FREQUENCIES, stepRelayCalibration, type RelayCalibrationAction, type RelayCalibrationState } from './geometry/relay-calibration';
+import { createRedGeologyState, RED_GEOLOGY_LENSES, RED_GEOLOGY_SAMPLES, stepRedGeology, updateRedGeologyTrayState, type RedGeologyAction, type RedGeologyState } from './geometry/red-geology-sampling';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const node = document.getElementById(id);
@@ -70,6 +71,7 @@ const terrainTextureByPath = new Map<string, Promise<THREE.Texture>>();
 const interactionRaycaster = new THREE.Raycaster();
 let interactionState: GoalAInteractionState | undefined;
 let relayCalibration: RelayCalibrationState = createRelayCalibrationState();
+let geologyState: RedGeologyState = createRedGeologyState();
 let interactionSpec: GoalAInteractionSpec | undefined;
 let focusedInteraction: { readonly point: THREE.Vector3; readonly distance: number } | undefined;
 let interactionMarker: THREE.Mesh | undefined;
@@ -156,6 +158,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   interactionSpec = goalAInteractionFor(domain.id);
   interactionState = createGoalAInteractionState(domain.id);
   relayCalibration = createRelayCalibrationState();
+  geologyState = createRedGeologyState();
   focusedInteraction = undefined;
   $('field-status').textContent = `现场任务：${interactionSpec.label} · 未完成`;
   $('interaction-prompt').hidden = true;
@@ -207,7 +210,7 @@ function interactionPoint(spec: GoalAInteractionSpec): THREE.Vector3 | undefined
 }
 
 function findFocusedInteraction(): { readonly point: THREE.Vector3; readonly distance: number } | undefined {
-  if (!active || !interactionSpec || interactionState?.completed) return undefined;
+  if (!active || !interactionSpec || (interactionState?.completed && activeDomain.id !== 'alien-red-quarry' && activeDomain.id !== 'alien-signal-relay')) return undefined;
   const point = interactionPoint(interactionSpec);
   if (!point) return undefined;
   const toTarget = point.clone().sub(camera.position);
@@ -231,7 +234,7 @@ function updateInteractionHud(now: number): void {
   if (now - lastInteractionHudUpdate < 120) return;
   lastInteractionHudUpdate = now;
   const prompt = $('interaction-prompt');
-  if (!interactionSpec || !interactionState || (interactionState.completed && interactionSpec.id !== 'silent-relay-calibration')) {
+  if (!interactionSpec || !interactionState || (interactionState.completed && !['silent-relay-calibration', 'red-quarry-power'].includes(interactionSpec.id))) {
     focusedInteraction = undefined;
     prompt.hidden = true;
     return;
@@ -257,16 +260,24 @@ function updateInteractionHud(now: number): void {
     prompt.innerHTML = `<strong>AX07 · 三频段中继校准</strong>${relayCalibration.message}<br>当前：${current} · 已锁定 ${relayCalibration.locked.length}/3<br>${controls}<br><small> · 独立本地练习，不写入正式进度</small>`;
     return;
   }
+  if (interactionSpec.id === 'red-quarry-power' && interactionState?.completed) {
+    const controls = geologyState.status === 'active'
+      ? '<button data-geology-action="left">A / ◀</button> <button data-geology-action="analyze">E / 记录</button> <button data-geology-action="right">D / ▶</button> <button data-geology-action="cancel">Esc / 取消</button>'
+      : geologyState.status === 'success' ? '<button data-geology-action="reset">R / 重复练习</button>' : '<button data-geology-action="start">E / 开始</button>';
+    prompt.innerHTML = `<strong>AX06 · 赤砾星地质取样</strong>${geologyState.message}<br>${geologyState.status === 'active' ? `${RED_GEOLOGY_SAMPLES[Math.min(geologyState.sample, 2)]} · ${RED_GEOLOGY_LENSES[geologyState.lens]}镜` : ''}<br>${controls}<br><small> · 本地候选练习，不入背包/奖励/正式进度</small>`;
+    return;
+  }
   prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inspectMode
     ? '<kbd>E</kbd>检视模式模拟操作'
     : inRange ? '<kbd>E</kbd>操作设备' : '继续靠近设备后按 E'}${inspectMode ? '<small> · 本地候选，不写入正式进度</small>' : ''}`;
 }
 
-function relayCanOperate(): boolean {
-  if (!active || activeDomain.id !== 'alien-signal-relay' || !interactionSpec) return false;
+function candidateCanOperate(domainId: string): boolean {
+  if (!active || activeDomain.id !== domainId || !interactionSpec) return false;
   const candidate = focusedInteraction ?? findFocusedInteraction();
   return !!candidate && (!walking || candidate.distance <= interactionSpec.range);
 }
+function relayCanOperate(): boolean { return candidateCanOperate('alien-signal-relay'); }
 
 function operateRelay(action: RelayCalibrationAction): void {
   if (!relayCanOperate()) return;
@@ -291,8 +302,18 @@ function operateRelay(action: RelayCalibrationAction): void {
   updateInteractionHud(performance.now() + 200);
 }
 
+function operateGeology(action: RedGeologyAction): void {
+  if (!active || activeDomain.id !== 'alien-red-quarry' || !candidateCanOperate('alien-red-quarry')) return;
+  geologyState = stepRedGeology(geologyState, action).state;
+  const tray = active.root.getObjectByName('goal-a/red-quarry/ax06-sample-tray');
+  if (tray instanceof THREE.Group) updateRedGeologyTrayState(tray, geologyState);
+  $('field-status').textContent = `现场练习：${geologyState.message}`;
+  updateInteractionHud(performance.now() + 200);
+}
+
 function completeFocusedInteraction(): void {
   if (!active || !interactionSpec || !interactionState) return;
+  if (interactionSpec.id === 'red-quarry-power' && interactionState.completed) { operateGeology(geologyState.status === 'idle' ? 'start' : 'analyze'); return; }
   const candidate = focusedInteraction ?? findFocusedInteraction();
   if (!candidate) return;
   const inspectMode = !walking;
@@ -334,6 +355,11 @@ window.addEventListener('keydown', (event) => {
     };
     const action = actions[event.code];
     if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateRelay(action); return; }
+  }
+  if (activeDomain.id === 'alien-red-quarry' && interactionState?.completed && (geologyState.status !== 'success' || event.code === 'KeyR') && candidateCanOperate('alien-red-quarry')) {
+    const actions: Partial<Record<string, RedGeologyAction>> = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: geologyState.status === 'idle' ? 'start' : 'analyze', KeyR: 'reset', Escape: 'cancel' };
+    const action = actions[event.code];
+    if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateGeology(action); return; }
   }
   if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); completeFocusedInteraction(); return; }
   keys.add(event.code);
@@ -391,6 +417,9 @@ $('interaction-prompt').addEventListener('click', (event) => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-relay-action]');
   const action = button?.dataset.relayAction as RelayCalibrationAction | undefined;
   if (action) operateRelay(action);
+  const geologyButton = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-geology-action]');
+  const geologyAction = geologyButton?.dataset.geologyAction as RedGeologyAction | undefined;
+  if (geologyAction) operateGeology(geologyAction);
 });
 loadDomain(domainSelect.value, Number(lodSelect.value) as 2 | 8 | 32);
 

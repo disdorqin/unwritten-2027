@@ -18,6 +18,7 @@ import {
   createSilentStargazingPlatform, type SilentPoiAsset,
 } from './silent-signal-pois';
 import { addSilentRelayServiceDressing } from './silent-relay-service-dressing';
+import { mountRedGeologySampleTray } from './red-geology-sampling';
 
 export type DomainCollider = TerrainCollider;
 
@@ -185,8 +186,10 @@ function makePoiAssets(domain: GoalADomainManifest, sampler: GoalARegionScene['s
   if (domain.id === 'alien-red-quarry') {
     const pit = domain.pois.find(({ id }) => id === 'open-pit-quarry')!;
     const station = domain.pois.find(({ id }) => id === 'old-power-material-station')!;
+    const powerStation = createRedGravelPowerStation();
+    mountRedGeologySampleTray(powerStation.group);
     return [
-      { point: station, asset: createRedGravelPowerStation() },
+      { point: station, asset: powerStation },
       { point: { east: pit.east + (pit.radius ?? 80), north: pit.north }, asset: createRedGravelQuarryConveyor(), yaw: Math.PI },
     ];
   }

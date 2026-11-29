@@ -310,3 +310,9 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在A-owned `town-c-r30-crystal-host`挂接新的局部观察台，锚定现有洞内观景点；从现有`crystalCavernR30Pieces`取晶簇15/16/17的实际几何中心作为视线目标，三盏离散指示灯和观察镜随操作显示。必须具当前被接受的晶洞脚点、脚点支撑有效、位于观景台5.2m内并由现有`isAimingAt()`确认瞄准；远处、未知簇、遮挡/未瞄准均不记录。域失活/clear时立即重置，dispose释放材质几何。视觉模型有稳定A owner/domain/space/prototype/state/resourceOwner，无图鉴/持久化/采矿或奖励权威。
 - `tests/town-c-r30-crystal-observation.test.ts`验证观测位置、未知目标、实际瞄准、两簇本地记忆/复位与释放；同晶洞host+原西支路真实低步距双向回归3/3（侧道2451步/124.06m双向、原240装饰件/228实体包络检查通过）；`node tools/run.mjs check`、`git diff --check`通过。此为A候选操作接口，尚无公共viewer按键/触屏UI适配；不是玩家R6实玩闭环。
 - 保留GA07侧支路净空和真实墙面路线既有几何，不改C2 gate/晶洞/Presence授权；仍需做第一人称正常键鼠/触控实走、全部矿道与地下回程，不能以本活动测试替代GA07/09完工。
+
+## 2026-11-29 AX06 赤砾星地质样本操作
+- 在露天矿动力材料站现有控制台侧增设三枚可见的原生体素岩样（basalt/oxide/glass-gravel）与独立状态灯，真实挂在红砾矿区站点候选模型内；标A-owned稳定ID/domain/space/prototype/state/resourceOwner。沿用宿主原支持/碰撞资产包络，样本不加碰撞，不创建矿石pickup、背包、奖励或持久化状态。
+- 新增三样本本地练习状态机，必须先完成原动力站候选互动后才能显示AX06：A/D切换裂隙/色带/密度分析镜，E记录；错误特征清空重试，正确三样本完成后可R复位再玩，Esc取消；候选预览将真实键盘/触屏按钮输入反馈到同站模型灯和提示文本。
+- `tests/town-alien-red-geology-sampling.test.ts`覆盖初始误判回退、三样本序列、重玩、实景挂载/稳定资产描述及灯状态模型；与四域原交互路线测试组合6/6通过，`node tools/run.mjs check`、`git diff --check`通过。当前尚未完成AX06实际第一人称浏览器流程验收，本条不宣称键鼠实玩/回程通过。
+- 不改地形采样接口、正式站点电力权威、任务/背包/奖励或viewer联机协议。待后续同位姿实走调站台高度、视线和触屏按钮；AX06还需R7和真实四域路线串行验收。
