@@ -2,7 +2,7 @@
 
 /**
  * PF06 runtime page: loads derived pack bytes and renders them. It never
- * imports the static compiler 鈥?rebuilding on scene entry is what this removes.
+ * imports the static compiler - rebuilding on scene entry is what this removes.
  */
 
 import {DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, WebGLRenderer} from 'three';

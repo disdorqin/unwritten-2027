@@ -5,6 +5,10 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {
+  candidateProfileFingerprint,
+  createCandidateProfile,
+} from '../tools/voxel-tavern/town-blockout/engine-perf/candidate-profile.ts';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CASES = ['plaza-turn', 'crater-turn', 'front-turn', 'rear-turn', 'walk-stream', 'sled', 'cable', 'cold-entry'];
@@ -57,12 +61,12 @@ function evidence(baselineMs: number, candidateMs: number): unknown {
   };
 }
 
-function gate(payload: unknown): {status: number | null; stdout: string; stderr: string} {
+function gate(payload: unknown, args: readonly string[] = []): {status: number | null; stdout: string; stderr: string} {
   const dir = mkdtempSync(join(tmpdir(), 'engine-perf-gate-'));
   try {
     const file = join(dir, 'evidence.json');
     writeFileSync(file, JSON.stringify(payload), 'utf8');
-    const result = spawnSync(process.execPath, ['--import', 'tsx', 'tools/check-engine-perf-release.mjs', file], {cwd: ROOT, encoding: 'utf8', timeout: 120_000});
+    const result = spawnSync(process.execPath, ['--import', 'tsx', 'tools/check-engine-perf-release.mjs', file, ...args], {cwd: ROOT, encoding: 'utf8', timeout: 120_000});
     return {status: result.status, stdout: result.stdout, stderr: result.stderr};
   } finally {
     rmSync(dir, {recursive: true, force: true});
@@ -104,5 +108,56 @@ test('release gate: rejects missing or fixture-only evidence', () => {
   assert.equal(fixture.status, 1);
   assert.match(fixture.stderr, /production-browser evidence required/);
   assert.match(fixture.stderr, /mobile-real\/rear-turn/);
+});
+
+const PROFILE = createCandidateProfile({name: 'gate-test-profile'});
+
+function bound(payload: Record<string, unknown>, fingerprint = candidateProfileFingerprint(PROFILE)): Record<string, unknown> {
+  return {
+    ...payload,
+    candidateProfile: PROFILE,
+    candidateProfileFingerprint: fingerprint,
+    evidenceScopes: [...PROFILE.evidenceScopes],
+  };
+}
+
+test('release gate: binds the evidence to the candidate profile fingerprint', () => {
+  const result = gate(bound(evidence(30, 10) as Record<string, unknown>), ['--require-profile']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /gate-test-profile/);
+});
+
+test('release gate: a tampered profile fingerprint is rejected', () => {
+  const result = gate(bound(evidence(30, 10) as Record<string, unknown>, 'deadbeef'));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /candidate profile fingerprint mismatch/);
+});
+
+test('release gate: --require-profile rejects evidence without a profile', () => {
+  const result = gate(evidence(30, 10), ['--require-profile']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /candidate profile required but missing/);
+});
+
+test('release gate: candidate frames must hold the declared profile budgets', () => {
+  const payload = bound(evidence(30, 10) as Record<string, unknown>);
+  const rows = payload.runs as Array<{candidate: Array<Record<string, number>>}>;
+  for (const frame of rows[0].candidate.slice(0, 5)) frame.draws = 301;
+  const result = gate(payload);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /candidate frame exceeds maxDraws: 301>300/);
+});
+
+test('release gate: an invalid profile is rejected even without the flag', () => {
+  const broken = createCandidateProfile({name: 'broken', budgets: {maxDraws: 0}});
+  const payload = {
+    ...(evidence(30, 10) as Record<string, unknown>),
+    candidateProfile: broken,
+    candidateProfileFingerprint: candidateProfileFingerprint(broken),
+    evidenceScopes: [...broken.evidenceScopes],
+  };
+  const result = gate(payload);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /candidate profile: budgets\.maxDraws must be positive/);
 });
 

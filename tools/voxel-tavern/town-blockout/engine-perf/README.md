@@ -252,7 +252,17 @@ node tools/verify-static-pack-region.mjs
 - `CANDIDATE_ROLLBACKS` 为每个特性写明回退动作（图集→全 3D、区域包→进区现编、驻留预热→首入触发、AO→实时光照、实例→历史 batcher 等）；`candidateRollbackPaths` 给宿主逐条打印。
 - `candidateProfileFingerprint`（FNV-1a）用于把候选配置写进证据，防止「换了配置却沿用旧证据」；`describeCandidateProfile` 输出 README/进度卡可用摘要。
 - 默认档案已启用除 `meshAo/lightmap` 外的全部能力（这两项仍是独立原型），`atlasRevision` 固定为前山图集的实际源修订 `front-ridge-vegetation.ts@9527ef41593d`，重烘图集必须同步改这个字符串。
-- 验证：`node --import tsx --test tests/town-engine-perf-candidate-profile.test.ts` 8 用例；全量 216/216；tsc 0；boundary PASS。限制：只是配置与校验，**没有任何真机或同机位 A/B 证据**；`PF07` 的发布门仍需 PC/手机各站点的真实证据与回退演练，`mobile-30fps` 在本机只能标未验。
+- 验证：`node --import tsx --test tests/town-engine-perf-candidate-profile.test.ts` 8 用例；全量 228/228；tsc 0；boundary PASS。限制：只是配置与校验，**没有任何真机或同机位 A/B 证据**；`PF07` 的发布门仍需 PC/手机各站点的真实证据与回退演练，`mobile-30fps` 在本机只能标未验。
+
+### 发布门绑定候选档案
+
+`tools/check-engine-perf-release.mjs <evidence.json> [--require-profile]` 会把证据与 `candidateProfile` 绑定，防止「换配置沿用旧证据」：
+
+- 证据带 `candidateProfile` 时必须同时给出 `candidateProfileFingerprint`（`candidateProfileFingerprint()` 的 FNV-1a）；篡改指纹即判失败。
+- 证据 `evidenceScopes` 必须覆盖档案声明的全部 scope（`pc-60fps … revision-match`）。
+- 候选臂每一帧的 `draws/triangles` 必须落在档案预算内；基线臂不受此限（基线是旧构建）。
+- `--require-profile` 把档案变成强制项：生产证据缺档案直接失败。
+- 用例：`tests/town-engine-perf-release-gate.test.ts` 9/9（原有 4 + 新增 5：绑定通过、篡改指纹、缺档案、超预算、非法档案）；真实 PC/手机原始采集、回退演练与生产 SHA 仍由总控审核。
 
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
