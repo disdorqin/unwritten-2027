@@ -108,15 +108,38 @@ const treeAssetSpecs = floatingGardenPreset.treePrototypes.map((prototype, index
   angle: index * fullTurn / floatingGardenPreset.treePrototypes.length + .3,
 }));
 
+function disposeObjectTree(root: Object3D) {
+  const geometries = new Set<BufferGeometry>();
+  const materials = new Set<object>();
+  root.traverse((object: Object3D) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh && !(mesh as InstancedMesh).isInstancedMesh) return;
+    if (mesh.geometry) geometries.add(mesh.geometry);
+    const value = mesh.material;
+    if (Array.isArray(value)) value.forEach(material => materials.add(material));
+    else if (value) materials.add(value);
+  });
+  geometries.forEach(geometry => geometry.dispose());
+  materials.forEach(material => (material as { dispose?: () => void }).dispose?.());
+}
+
 /** Attach licensed generated EZ-Tree models to the B-owned floating isle. */
 export async function loadFloatingGardenTreeAssets(owner: Group, baseUrl = '/models/goal-world/alien-world/floating-garden/', loader = new GLTFLoader()): Promise<readonly LOD[]> {
   const lods: LOD[] = [];
   for (const spec of treeAssetSpecs) {
     const lod = new LOD(); lod.name = `ez-tree-${spec.seed}`;
-    for (const [index, distance] of [0, 80, 200].entries()) {
-      const model = await loader.loadAsync(`${baseUrl}tree-${spec.seed}-${spec.name}-lod${index}.glb`);
-      model.scene.name = `ez-tree-${spec.seed}-lod${index}`;
-      lod.addLevel(model.scene, distance);
+    try {
+      for (const [index, distance] of [0, 80, 200].entries()) {
+        const model = await loader.loadAsync(`${baseUrl}tree-${spec.seed}-${spec.name}-lod${index}.glb`);
+        model.scene.name = `ez-tree-${spec.seed}-lod${index}`;
+        lod.addLevel(model.scene, distance);
+      }
+    } catch (error) {
+      // The current species is not parented until all LODs have loaded, so the
+      // caller's owner disposal cannot see its already-loaded partial levels.
+      disposeObjectTree(lod);
+      lod.clear();
+      throw error;
     }
     const radius = 7.4;
     lod.position.set(250 + Math.cos(spec.angle) * radius, 72, -280 + Math.sin(spec.angle) * radius);

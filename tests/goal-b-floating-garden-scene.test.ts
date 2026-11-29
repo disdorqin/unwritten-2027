@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group } from 'three';
+import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three';
 import { buildGoalBFloatingGardenScene } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-scene.ts';
 
 test('GB23 composes the frozen island route, POIs and four licensed tree LODs over injected support', async () => {
@@ -49,4 +49,29 @@ test('GB23 composition fails closed when Goal-A support is absent', async () => 
     blocked: () => false,
     loader: { loadAsync: async () => ({ scene: new Group() }) } as never,
   }), /supported Goal-A base sample/);
+});
+
+test('GB23 releases every loaded tree resource when a later LOD load fails', async () => {
+  const disposed: string[] = [];
+  let loads = 0;
+  await assert.rejects(() => buildGoalBFloatingGardenScene({
+    supportAt: () => 48,
+    blocked: () => false,
+    loader: { loadAsync: async () => {
+      loads++;
+      if (loads === 8) throw new Error('fixture LOD load failure');
+      const id = loads;
+      const geometry = new BoxGeometry(1, 1, 1);
+      const material = new MeshBasicMaterial();
+      geometry.addEventListener('dispose', () => disposed.push(`geometry-${id}`));
+      material.addEventListener('dispose', () => disposed.push(`material-${id}`));
+      const scene = new Group();
+      scene.add(new Mesh(geometry, material));
+      return { scene };
+    } } as never,
+  }), /fixture LOD load failure/);
+
+  assert.equal(loads, 8);
+  assert.equal(disposed.length, 14, 'seven successfully loaded GLBs each own one geometry and material');
+  assert.equal(new Set(disposed).size, disposed.length, 'each owned resource is disposed once');
 });
