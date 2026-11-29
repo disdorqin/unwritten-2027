@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Box3, type Mesh } from 'three';
 import { createGoalBWeiyangCanonCabins } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-canon-cabins.ts';
 
 const findByName = (root: { getObjectByName(name: string): unknown }, name: string) => root.getObjectByName(name);
@@ -27,6 +28,26 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     }
     assert.ok(findByName(details.get('bridge')!, 'bridge-detail-chart-instrument'));
     assert.ok(findByName(details.get('broadcast')!, 'broadcast-detail-headset'));
+    const recording = findByName(details.get('broadcast')!, 'broadcast-detail-archived-recording-cartridge') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown;
+    };
+    assert.deepEqual(recording.userData, { visualOnly: true, audioAuthority: false, blankLabel: true });
+    assert.ok(recording.getObjectByName('broadcast-detail-recording-reel-left'));
+    assert.ok(recording.getObjectByName('broadcast-detail-recording-reel-right'));
+    assert.ok(recording.getObjectByName('broadcast-detail-recording-label-blank'));
+    assert.equal(recording.getObjectByName('broadcast-detail-recording-transcript'), undefined,
+      'the recording marker carries no unapproved written content');
+    const broadcastRoom = cabins.cabins.find(cabin => cabin.id === 'broadcast')!.room;
+    broadcastRoom.updateMatrixWorld(true);
+    const consoleBounds = new Box3().setFromObject(broadcastRoom.getObjectByName('broadcast-radio-console') as Mesh);
+    const recordingBounds = new Box3().setFromObject(details.get('broadcast')!.getObjectByName(
+      'broadcast-detail-archived-recording-cartridge')!);
+    assert.ok(recordingBounds.min.x >= consoleBounds.min.x && recordingBounds.max.x <= consoleBounds.max.x,
+      'recording cartridge sits within the existing console width');
+    assert.ok(recordingBounds.min.z >= consoleBounds.min.z && recordingBounds.max.z <= consoleBounds.max.z,
+      'recording cartridge does not project into the room approach');
+    assert.ok(Math.abs(recordingBounds.min.y - consoleBounds.max.y) < .01,
+      'recording cartridge rests on the console rather than floating above it');
     assert.ok(findByName(details.get('captain')!, 'captain-detail-empty-log-slot-base'));
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf'));
     assert.ok(findByName(details.get('reactor')!, 'reactor-detail-weld-patch'));

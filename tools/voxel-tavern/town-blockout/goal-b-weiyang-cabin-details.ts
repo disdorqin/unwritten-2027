@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
   type BufferGeometry, type Material,
 } from 'three';
 import type { GoalBWeiyangCabinId } from './goal-b-weiyang-canon-cabins.js';
@@ -27,6 +27,10 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   geometries.add(sharedBox);
   const ringGeometry = new TorusGeometry(.31, .035, 6, 20);
   geometries.add(ringGeometry);
+  const recordingReelGeometry = new CylinderGeometry(.068, .068, .018, 12);
+  const recordingHubGeometry = new CylinderGeometry(.021, .021, .026, 8);
+  geometries.add(recordingReelGeometry);
+  geometries.add(recordingHubGeometry);
 
   const detailGroups = new Map<GoalBWeiyangCabinId, Group>();
   let disposed = false;
@@ -111,6 +115,26 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
       -.67 + i * .27, 1.17, 1.82, .12, .045, .09);
   }
   box(broadcast, 'broadcast-detail-coiled-lead', darkMetal, .8, .98, 2.12, .035, .035, .32);
+
+  // A blank-labeled reel cartridge marks the archived call without inventing
+  // its text or audio; the NPC/dialogue and playback event remain host-owned.
+  const recording = new Group();
+  recording.name = 'broadcast-detail-archived-recording-cartridge';
+  recording.userData = { visualOnly: true, audioAuthority: false, blankLabel: true };
+  recording.position.set(-.88, 1.14, -2.15);
+  broadcast.add(recording);
+  box(recording, 'broadcast-detail-recording-cartridge-body', darkMetal, 0, .025, 0, .28, .055, .24);
+  for (const side of [-1, 1]) {
+    const reel = new Mesh(recordingReelGeometry, brass);
+    reel.name = `broadcast-detail-recording-reel-${side < 0 ? 'left' : 'right'}`;
+    reel.position.set(side * .063, .065, 0);
+    recording.add(reel);
+    const hub = new Mesh(recordingHubGeometry, warm);
+    hub.name = `broadcast-detail-recording-reel-hub-${side < 0 ? 'left' : 'right'}`;
+    hub.position.set(side * .063, .083, 0);
+    recording.add(hub);
+  }
+  box(recording, 'broadcast-detail-recording-label-blank', warm, 0, .058, .075, .11, .012, .035);
 
   // Captain's desk has an intentionally empty log cradle: blank leaves, cup, no text.
   const captain = detailGroups.get('captain')!;
