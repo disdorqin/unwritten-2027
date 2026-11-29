@@ -160,6 +160,15 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 - 证据：`node tools/verify-mesh-ao.mjs`（Vite 5215 + Playwright 真实 WebGL，两间相同非体素房，左房 5 个网格/2544 顶点全部烘焙、1161ms）→ `.evidence/engine-perf/pf04b-mesh-ao.json`：墙面接触暗部 `118.13` vs 墙顶 `140.33`（约 16% 变暗），地板近墙 `90.6` vs 开阔 `102.67`（约 12%），平坦对照房 `215.33/215.33` 与 `173.33/173.33`（完全一致），`glError=0`；截图 `.evidence/engine-perf/pf04b-mesh-ao.png`。这是功能证据，不是帧率证据。
 - 验证：`node --import tsx --test tests/town-engine-perf-mesh-ao.test.ts` 5 用例；全量 `tests/town-engine-perf-*.test.ts` 185 项。
 
+## PF04-B 固定室内灯 lightMap（单房间原型）
+
+- 纯核心 `rendering/lightmap-atlas.ts`：shelf 打包（`packLightmapAtlas`，高→id 确定性排序、2px padding、溢出单列）、`lightmapUvBounds`、`planarLightmapFrame`（±x/±y/±z 的保持文字方向的正切基）、`planarLightmapUv`、侧车 `LightmapSidecar` 编解码（FNV-1a revision，房间顺序不影响哈希）与 `validateLightmapSidecar`（轴/翻转/越界/重名）。
+- 适配器 `adapters/lightmap-bake.ts`：`bakeRoomLightmap({meshes, room, revision, lamp, atlasSize=256, texelsPerMetre=24, ambient=0.16, maxRays})` 只接受**单轴向平面网格**（混合轴/退化/超大面进 `unsupportedMeshes`，不进包的记 `overflow`）；逐 texel 反算世界点，灯按 `intensity/max(0.25,d²)·cos` 衰减，被 raycast 遮挡时只留环境项；写入 `uv1` 后 `applyRoomLightmap` 只克隆 `MeshStandardMaterial` 装 `lightMap`，原材质不动。烘焙后把每个矩形的边缘像素向 padding 膨胀 2 texel，避免双线性采样到中性底色形成暗缝。
+- **关键坑**：three 用 `Texture.channel` 选择 UV 集合，lightMap 必须 `texture.channel = 1` 才读 `uv1`；缺省 0 会把整张图集投影到每个平面（表现为墙面出现图集矩形的斑块）。demo 已验证修复前后差异。
+- 证据：`node tools/verify-mesh-lightmap.mjs`（Vite 5220 + Playwright 真实 WebGL，同房间 `?mode=realtime` 与 `?mode=baked`）→ `.evidence/engine-perf/pf04b-mesh-lightmap.json`：7 个平面全部烘焙（`rectangles=7`、`lightmappedMeshes=7`、`uv1Meshes=7`），512² 图集、32 texel/m、`texels≈136k`、`occluded≈13k`、`bakeMs≈204`；baked 模式移除点光（`pointLights=0`）且 `atlasLitTexels≈141k`、`maxChannel=255`；realtime 模式保留 1 个投影点光、无 lightMap；两模式均 `draws=7/triangles=14/glError=0`；截图 `.evidence/engine-perf/pf04b-lightmap-baked.png` 与 `pf04b-lightmap-realtime.png`（烘焙版有灯的柔光与遮挡暗部，实时版有点光高光和实时阴影）。
+- 边界：只烘固定灯的直接光（含一次可见性遮挡）与环境项；太阳/昼夜/移动灯仍实时；不支持斜面/曲面/多材质；512² 图集约 1MB/房间，尚未接生产 viewer，也没有与实时路径的帧时间/同画质 A/B；不得据此声称室内光照已完成。
+- 验证：`node --import tsx --test tests/town-engine-perf-lightmap-atlas.test.ts` 7 用例；全量 `tests/town-engine-perf-*.test.ts` 223 项。
+
 ## PF06 离线静态资产包（`static-pack@1`）
 
 - 纯核心 `assets/static-pack.ts`：魔数 `TWPK`、版本 1、u32 manifest JSON 长度、4 字节对齐后的逐 chunk 数据（positions f32×3n、normals f32×3n、可选 `color` f32×3n、indices u32）；`validateStaticPack` 校验 schema/材质与 chunk id 唯一/数组长度/索引越界（循环检查，避免大数组 `Math.max(...)` 爆栈）/`byteOffset` 连续/`byteLength`/`totalBytes`/stats 一致；`encodeStaticPack`/`decodeStaticPack`（越界、magic、version 全部抛 `StaticPackError`）；`staticPackRevision` 为 FNV-1a，任何字节变化都改变 revision。
