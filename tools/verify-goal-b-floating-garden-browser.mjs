@@ -55,7 +55,11 @@ try{
  }else{
   result.step='stair';
   const {stair,landing,launch}=await snap();
-  await walk(stair.start.east,stair.start.north);
+  const dx=stair.end.east-stair.start.east,dn=stair.end.north-stair.start.north,len=Math.hypot(dx,dn);
+  // Approach from behind the first tread, not through either solid rail.
+  await walk(200,350);
+  await walk(stair.start.east-dx/len*3,stair.start.north-dn/len*3);
+  await walk(stair.start.east,stair.start.north,.12,false);
   await turn(Math.atan2(stair.end.east-stair.start.east,stair.end.north-stair.start.north));await shot('02-stair-foot');
   for(const t of [.25,.5,.75,1]){
    await walk(stair.start.east+(stair.end.east-stair.start.east)*t,stair.start.north+(stair.end.north-stair.start.north)*t,.16);
