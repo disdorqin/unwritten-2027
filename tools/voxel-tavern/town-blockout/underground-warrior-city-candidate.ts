@@ -19,11 +19,16 @@ export function createWarriorCityCandidate(){
  if(district.kind!=='ready'){shell.dispose();throw Error('existing city district '+district.kind)}
  const forge=createWarriorForgeHall({...warriorForgeHallSite,height:0});group.add(forge.group);
  const square=createWarriorSquare();square.group.position.y+=165;group.add(square.group);
- // CA01 reuse sample is strictly visual: preserve the shell's certified
- // floor/collision and all existing C2 doorway dimensions.
- const ca01Arch=mountWarriorCa01ArchSample(group);
  const squareBoxes=square.colliders.map(b=>({min:[b.min[0],b.min[1]+165,b.min[2]],max:[b.max[0],b.max[1]+165,b.max[2]]}));
- const colliders=[...district.colliders,...forge.colliders,...squareBoxes];
+ const existing=[...district.colliders,...forge.colliders,...squareBoxes],baseIndex=createStaticFootIndex(existing);
+ // Actual empty, supported street cells only. Existing city floor and
+ // C2 doorway/house footprints remain the authority; new arch masonry
+ // enters the same collision index as all existing static props.
+ const ca01Arch=mountWarriorCa01ArchSample(group,(e,n,h)=>{
+   const q=shell.passageLocal(e,n,.045,h);
+   return !!q&&Math.abs(q.floor)<.001&&!baseIndex.blocks(e,n,q.floor,.045,h);
+ });
+ const colliders=[...existing,...ca01Arch.colliders];
  const collisionIndex=createStaticFootIndex(colliders);
  function canStand(e:number,n:number,y=0,r=.27){
    if(!shell.canStand(e,n,y,r))return false;
