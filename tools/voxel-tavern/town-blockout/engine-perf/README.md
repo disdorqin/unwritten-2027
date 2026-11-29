@@ -201,29 +201,34 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 
 限制：本模块只有单元测试（8 用例），没有接真实 viewer，**没有证明长帧消失**；它只是把「20 MB / 1210 次上传 / 58 编译」摊到静止帧的机制。真机与生产接线未验。
 
-## PF05 首区证据（广场 / 陨石坑口，真实场景图）
+## PF05 首轮站点证据（六个真实场景图）
 
-`tools/verify-engine-perf-profile.mjs` 新增 `--compile` 模式（同样注入 viewer 模块作用域）：
+`tools/verify-engine-perf-profile.mjs` 新增 `--compile` 模式（同样注入 viewer 模块作用域）：在实时 town 场景图上跑 `compileStaticWorld`，从不 `apply()`、不遮源、不渲染代理帧，统计后 `detach()+dispose()`；页面对象数编译前后不变。
 
 ```powershell
-node tools/verify-engine-perf-profile.mjs --compile --sites plaza,craterRim --out .evidence/engine-perf/pf05-region-compile.json
+node --import tsx tools/verify-engine-perf-profile.mjs --compile --sites plaza,craterRim,ridgePass,northForest,iceRink,station --out .evidence/engine-perf/pf05-region-compile-six.json
 ```
 
 | 站点 | 候选网格 | 计划前 draw | 计划后 draw | 三角面 | merge / inst 批次 | 豁免 | 编译 ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 广场 | 2023 | 2128 | 1048（-50.8%） | 1,785,700 | 38 / 359 | 651 | 422 |
-| 坑口 | 2025 | 2117 | 1050（-50.4%） | 1,698,420 | 40 / 364 | 646 | 303 |
+| 广场 | 2022 | 2125 | 1045（-50.8%） | 1,785,268 | 38 / 358 | 649 | 385 |
+| 陨石坑口 | 2024 | 2114 | 1047（-50.5%） | 1,697,988 | 40 / 363 | 644 | 265 |
+| 山口 | 2103 | 2211 | 1073（-51.5%） | 1,843,790 | 43 / 363 | 667 | 275 |
+| 北侧森林街区 | 2104 | 2218 | 1074（-51.6%） | 1,775,102 | 41 / 360 | 673 | 280 |
+| 冰湖雪球场 | 2149 | 2256 | 1089（-51.7%） | 1,802,966 | 51 / 364 | 674 | 302 |
+| 火车站 | 2182 | 2305 | 1116（-51.6%） | 1,851,902 | 51 / 367 | 698 | 270 |
 
-广场豁免构成：single-member 545、transparent 26、custom-shader 78、negative-determinant 1、zero-instances 1；透明云与火山蒸汽按规则原样保留。实例批次合计 114,225 个放置，合并批次只收 94 个成员（坑口 106,446 / 99）。站点数字随天气与可见集合有 ±3 draw 级波动，引用时以证据 JSON 当次为准。
+豁免构成（广场）：single-member 545、transparent 24、custom-shader 78、negative-determinant 1、zero-instances 1；其他站点同量级（透明 24–27、custom 65–95、single 553–574）。透明云与火山蒸汽按规则原样保留。站点数字随天气与可见集合有 ±3 draw 级波动，引用时以证据 JSON 当次为准。
 
 `--compile` 同时会在证据里输出页面 `#jump` 选择器的全部目的地（当前 36 个，全部是镇内地表站点：广场、木屋、纪念馆、年集、游乐区、河畔/坡地街巷、冰湖、爆竹摊、森林街区、火车站、温泉、城堡、雪场、河岸、羊圈、坑口、山口/山口站、钟楼、酒馆、邮局、长殿、灯坊、集市、暖房、灯塔、舞台、镇公所）。前山/后山/地下四层/天空之城/未央号/外星落区不在这 36 个目的地里，需要各自的进入路线与世界坐标，尚未量测。
 
 结论与限制（必须同时引用）：
 
-1. 静态编译把真实场景的绘制提交砍半，但 1045 draws / 1.78M 三角仍高于 300 draws / 1.5M 三角预算；剩余大头是 545 个无法再合并的单件与 78 个自定义着色器网格，必须继续做 HLOD/impostor/区域拆分与材质族收敛，不能宣称达标。
+1. 静态编译把真实场景的绘制提交砍半（-50.5% 至 -51.7%），但六个站点都在 1045–1116 draws / 1.70–1.85M 三角，仍高于 300 draws / 1.5M 三角预算；剩余大头是 545+ 个无法再合并的单件与 65–95 个自定义着色器网格，必须继续做 HLOD/impostor/区域拆分与材质族收敛，不能宣称达标。
 2. 表内是编译器的**规划计数**（`drawsAfter`），不是 `renderer.info` 实测帧，也不是同画质帧时间对照；`apply()` 接线、同机位 A/B、真机都仍需总控联合。
 3. `renderer.info.memory.geometries` 在编译前后不变，是因为派生几何从未上传/渲染；它**不能**证明「释放正确」，释放正确性只由 `dispose()` 路径的单测覆盖。
-4. 编译约 300ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
+4. 编译约 265–385ms 是开发期装填成本，不是每帧成本；同一稳定内容不应每次进区重编，PF06 的 `static-pack@1` 已能把派生结果固化成文件并校验 revision。
+5. 只有这六个地表站点；前山/后山/地下/天空/未央/外星未量测，`--compile` 也不能替代真机与生产 viewer 的同画质对照。
 
 ### 区域 pack 闭环（真实场景 → 字节 → 冷加载）
 
