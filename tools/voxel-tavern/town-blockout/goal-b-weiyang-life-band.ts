@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  BoxGeometry, CylinderGeometry, DodecahedronGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, TorusGeometry,
   type BufferGeometry, type Material,
 } from 'three';
 
@@ -76,8 +76,10 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
   const cool = new MeshStandardMaterial({ color: palette.cool, emissive: 0x24404a, roughness: .62 });
   const dark = new MeshStandardMaterial({ color: palette.dark, roughness: .9, metalness: .12 });
   const warm = new MeshStandardMaterial({ color: palette.warm, roughness: .94 });
+  const panel = new MeshStandardMaterial({color:0x62747f,roughness:.86,metalness:.12});
+  const panelInset = new MeshStandardMaterial({color:0x485b65,roughness:.92,metalness:.08});
   const foliage = new MeshStandardMaterial({ color: palette.foliage, roughness: 1, flatShading: true });
-  const materials = new Set<Material>([hull, trim, cool, dark, warm, foliage]);
+  const materials = new Set<Material>([hull, trim, cool, dark, warm, foliage, panel, panelInset]);
   const boxGeometry = new BoxGeometry(1, 1, 1);
   const portholeGeometry = new TorusGeometry(.6, .08, 6, 16);
   const plateGeometry = new CylinderGeometry(.18, .18, .035, 10);
@@ -192,6 +194,40 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
     const add = (name: string, material: Material, x: number, y: number, z: number,
       sx: number, sy: number, sz: number, solid = true) =>
       box(room, `life-${spec.id}-${name}`, material, x, y, z, sx, sy, sz, solid);
+    // Fine metal-panel vocabulary shared by the thirteen rooms. Relief is
+    // shallow, attached to existing walls, and stays outside the walkable core.
+    const staticPanels=new Map<Material,Matrix4[]>();
+    const panelPart=(material:Material,x:number,y:number,z:number,sx:number,sy:number,sz:number)=>{
+      const matrix=new Matrix4().makeScale(sx,sy,sz);matrix.setPosition(x,y,z);
+      const batch=staticPanels.get(material)??[];batch.push(matrix);staticPanels.set(material,batch);
+    };
+    const outer=spec.side*(roomWidth/2-wallThickness/2);
+    for(const z of [-2.06,2.06]){
+      panelPart(panelInset,outer-spec.side*.025,1.63,z,.045,1.98,1.56);
+      panelPart(panel,outer-spec.side*.051,1.63,z,.018,1.79,1.39);
+      for(const yy of [.77,2.49])for(const zz of [z-.65,z+.65])
+        panelPart(trim,outer-spec.side*.066,yy,zz,.025,.055,.055);
+    }
+    for(const side of [-1,1]){
+      const z=side*(half-wallThickness/2-.018);
+      for(const xx of [-1.86,0,1.86]){
+        panelPart(panelInset,xx,1.55,z,1.68,1.88,.035);
+        panelPart(panel,xx,1.55,z-side*.025,1.52,1.70,.016);
+        for(const dx of [-.70,.70])for(const yy of [.76,2.34])
+          panelPart(trim,xx+dx,yy,z-side*.040,.045,.045,.020);
+      }
+      panelPart(trim,0,3.20,side*2.65,5.7,.09,.13);
+    }
+    for(const x of [-1.35,1.35])
+      panelPart(cool,x,3.39,0,.28,.055,2.45);
+    const panelGroup=new Group();panelGroup.name='life-'+spec.id+'-static-panel-detail';
+    panelGroup.userData={visualOnly:true,interactive:false,collisionAuthority:false,prototype:'weiyang-life-band-bulkhead-relief'};
+    let batchIndex=0;
+    for(const [material,matrices] of staticPanels){
+      const batch=new InstancedMesh(boxGeometry,material,matrices.length);batch.name='life-'+spec.id+'-panel-batch-'+batchIndex++;
+      matrices.forEach((matrix,i)=>batch.setMatrixAt(i,matrix));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();panelGroup.add(batch);
+    }
+    room.add(panelGroup);
     // Each compartment gets at least one distinct, visible functional fixture.
     switch (spec.id) {
       case 'observation': {

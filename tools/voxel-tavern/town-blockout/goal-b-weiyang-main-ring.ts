@@ -175,14 +175,18 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     const ribMesh = new InstancedMesh(ribGeometry, hullPatch, 48);
     ribMesh.name = 'weiyang-ring-radial-ribs';
     const dummy = new Group();
+    let count = 0;
     for (let index = 0; index < 48; index++) {
       const angle = tau * index / 48;
+      // The physical cardinal openings must also remain clear of decorative ribs.
+      if (radialPassages.some(gap => angleDistance(angle, gap) < .11)) continue;
       const point = new Vector3(radius * Math.cos(angle), y + 1.59, radius * Math.sin(angle));
       dummy.position.copy(point);
       dummy.rotation.set(0, -angle, 0);
       dummy.updateMatrix();
-      ribMesh.setMatrixAt(index, dummy.matrix);
+      ribMesh.setMatrixAt(count++, dummy.matrix);
     }
+    ribMesh.count = count;
     ribMesh.instanceMatrix.needsUpdate = true;
     parent.add(ribMesh);
   }

@@ -44,7 +44,8 @@ try{
  for(const room of rooms){
   result.step=room.id;
   await walk(room.approach.east,256);await walk(room.approach.east,room.approach.north);
-  await walk(room.center.east,room.center.north);await turn(room.center.north>256?0:Math.PI);await shot('room-'+room.id);
+  await turn(room.center.north>256?0:Math.PI);await shot('entry-'+room.id);
+  await walk(room.center.east,room.center.north);await turn(Math.PI/2);await shot('room-'+room.id);
   await walk(room.approach.east,room.approach.north);await walk(room.approach.east,256);
  }
  await walk(294,256);await walk(256+4,256);await walk(256+3,253);await walk(256,253);await walk(256,256,.12);

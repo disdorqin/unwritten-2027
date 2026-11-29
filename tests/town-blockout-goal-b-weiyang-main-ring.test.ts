@@ -69,6 +69,11 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
       assert.ok(hub.group.getObjectByName(name), name);
     }
 
+    // Cardinal openings must be clear of actual instance geometry as well as support queries.
+    const ribs: any[]=[];
+    hub.group.traverse(object=>{if(object.name==='weiyang-ring-radial-ribs')ribs.push(object);});
+    assert.equal(ribs.length,6);
+    for(const rib of ribs) assert.equal(rib.count,44,'four cardinal ribs omitted from each bulkhead');
     // The captain's port is an actual unblocked bulkhead opening, not a portal marker on a solid wall.
     hub.group.updateMatrixWorld(true);
     const from = new Vector3(256 + 34.5, 1.3, -256);
