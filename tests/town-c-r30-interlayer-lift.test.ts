@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Vector3} from 'three';
+import {Group,Vector3,InstancedMesh,Matrix4,Box3} from 'three';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state.js';
@@ -32,6 +32,34 @@ test('49m shaft station models align to the registered feet and preserve a real 
   }
   assert.equal(lift.present(ride,13500,false),undefined);assert.equal(lift.bore.visible,false);
   assert.equal(lift.present(ride,13500,true)?.height,-115.5);assert.ok(lift.bore.visible);
+  const matrix=new Matrix4(),inverse=lift.lower.matrixWorld.clone().invert();
+  // The lower receiving chamber must have no lintel, hoist or other
+  // visible overhead obstacle in the actual travelling cage envelope.
+  lift.lower.traverse(node=>{
+   if(!(node instanceof InstancedMesh))return;
+   for(let i=0;i<node.count;i++){
+    node.getMatrixAt(i,matrix);
+    const bounds=new Box3();
+    for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5])
+     bounds.expandByPoint(new Vector3(x,y,z).applyMatrix4(matrix).applyMatrix4(node.matrixWorld).applyMatrix4(inverse));
+    if(bounds.max.y>2.40)assert.ok(bounds.max.x<=-.94||bounds.min.x>=.94||bounds.max.z<=-.94||bounds.min.z>=.94,'lower station overhead intersects actual cage sweep');
+   }
+  });
+  for(const elapsed of [0,325,650,12500,24350,24675,24999]){
+   lift.present(ride,ride.departedAt+elapsed,true);parent.updateMatrixWorld(true);
+   const frame=lift.cage.matrixWorld.clone().invert();
+   lift.cage.traverse(node=>{
+    if(!(node instanceof InstancedMesh))return;
+    for(let i=0;i<node.count;i++){
+     node.getMatrixAt(i,matrix);
+     for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5]){
+      const p=new Vector3(x,y,z).applyMatrix4(matrix).applyMatrix4(node.matrixWorld).applyMatrix4(frame);
+      assert.ok(Math.abs(p.x)<.95&&Math.abs(p.z)<.95,'cage exceeds original 2.2m aperture');
+     }
+    }
+   });
+   assert.equal(lift.doors.filter(d=>Math.abs(d.rotation.y)>1e-8).length,elapsed<650||elapsed>24350?2:0);
+  }
   assert.equal(lift.present(ride,26000,true)?.arrived,true);assert.equal(lift.cage.visible,false);
  }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
