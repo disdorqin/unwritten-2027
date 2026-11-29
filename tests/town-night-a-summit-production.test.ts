@@ -119,7 +119,9 @@ test('full 833m A assembly replaces actual D2 8m tiles and restores them, not ju
      return {e:p.east-dn/d*t,n:p.north+de/d*t};
     };
     for(const t of [-1,0,1])for(const f of actualB?[.125,.375,.625,.875]:[.5]){
-     const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=south.supportAt(e,n),road=south.sector.road!.supportAt(e,n);
+     const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=south.supportAt(e,n),tread=south.sector.road;
+     assert.ok(tread&&'supportAt'in tread,'production test requires the real earthworks');
+     const road=tread.supportAt(e,n);
      assert.ok(h!==undefined&&road!==undefined&&Math.abs(h-road)<.001,JSON.stringify({i,e,n,h,road}));
      assert.equal(south.blocked(e,n,h),false,JSON.stringify({i,e,n,h}));samples++;
     }

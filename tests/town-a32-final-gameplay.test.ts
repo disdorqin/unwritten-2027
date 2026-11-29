@@ -37,12 +37,13 @@ test('mounted both lines complete real controller repair, round trips, release a
   assert.ok(await front.preparePublicFrontCable(port(1),[rail.group,branch.group,hall],{yieldTask:async()=>{}}));
   assert.ok((await rear.preparePublicCable(port(2),{yieldTask:async()=>{}})).boardable);
   const bindings=readA31FrontCable(front),upper=readA31UpperCable(rear);
-  assert.ok(bindings.front&&bindings.frontRepair&&upper);
+  assert.ok(bindings.front?.ready&&bindings.frontRepair&&upper);
+  const mountedFront=bindings.front;
   const world=(p:Foot)=>({...p,east:p.east+300,north:p.north+676});
   const rearSupport=(e:number,n:number)=>{const h=rear.supportAt(e-300,n-676);return h!==undefined&&!rear.blocked(e-300,n-676,h)?h:undefined;};
   assert.ok(front.certifyPublicSeam(rearSupport));
   const record=()=>{const p=toSummitPresencePose(foot);assert.ok(p);return {east:Math.round(p.east*100),north:Math.round(p.north*100),height:Math.round(p.height*100)};};
-  let frame:CableRideFrame|undefined;
+  let frame:Pick<CableRideFrame,'line'|'feet'|'synchronized'>|undefined;
   const controller=createNightBProductionController({...bindings,upper,upperOrigin:{east:300,north:676},domain:()=>room,inputNow:()=>inputNow,
    acceptLanding:(line,f)=>line===1?bindings.frontRepair!.clear(f)&&!front.blocked(f.east,f.north,f.height):Math.abs((rearSupport(f.east,f.north)??Infinity)-f.height)<=.08,
    presence:{
@@ -80,13 +81,13 @@ test('mounted both lines complete real controller repair, round trips, release a
    assert.equal(authority.snapshot(line).stage,'full-line');
   }
   function boardAndRide(line:1|2,start:string,end:string){
-   const service=line===1?bindings.front!.service:upper!.service;
+   const service=line===1?mountedFront.service:upper!.service;
    let boarded=false;
    for(let i=0;i<1800;i++,now+=1000){
     const states=service.cabinStates();
     for(const cabin of [0,1] as const){
      const s=states?.[cabin];if(s?.station!==start)continue;
-     const p=line===1?bindings.front!.service.exit({cabin}):upper!.service.exit({cabinIndex:cabin});
+     const p=line===1?mountedFront.service.exit({cabin}):upper!.service.exit({cabinIndex:cabin});
      if(!p)continue;foot=line===1?p:world(p);
      if(!controller.actions(foot).some(a=>a.id==='board-'+cabin))continue;
      act('board-'+cabin);boarded=true;break;
