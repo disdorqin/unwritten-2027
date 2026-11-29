@@ -55,18 +55,32 @@ test('local fixture cabins keep their visual status separate from authority and 
 });
 
 test('bridge panorama injection is visual-only and leaves the caller texture owned by its loader', () => {
-  const sky = new DataTexture(new Uint8Array([20, 40, 80, 255]), 1, 1);
+  const sky = new DataTexture(new Uint8Array([20, 40, 80, 255, 20, 40, 80, 255]), 2, 1);
   let textureDisposed = false;
   sky.addEventListener('dispose', () => { textureDisposed = true; });
   const cabins = createGoalBWeiyangCanonCabins(undefined, sky as never);
   try {
     const window = cabins.group.getObjectByName('observation-window-night');
-    const drawable = window as { type?: string; material?: unknown } | undefined;
+    const drawable = window as {
+      type?: string;
+      material?: unknown;
+      geometry?: { boundingBox?: { max: { x: number; y: number }; min: { x: number; y: number } }; getAttribute(name: string): {
+        count: number; getX(index: number): number; getY(index: number): number;
+      } };
+    } | undefined;
     assert.equal(drawable?.type, 'Mesh');
     const material = Array.isArray(drawable?.material) ? drawable.material[0] : drawable?.material;
     assert.equal((material as { isMeshBasicMaterial?: boolean } | undefined)?.isMeshBasicMaterial, true);
     assert.equal((material as { map?: unknown } | undefined)?.map, sky);
     assert.equal((material as { color?: { getHex(): number } } | undefined)?.color?.getHex(), 0xffffff);
+    const uv = drawable?.geometry?.getAttribute('uv');
+    assert.ok(uv);
+    const verticalSpan = Math.max(...Array.from({ length: uv.count }, (_, index) => uv.getY(index))) -
+      Math.min(...Array.from({ length: uv.count }, (_, index) => uv.getY(index)));
+    const bounds = drawable?.geometry?.boundingBox;
+    assert.ok(bounds);
+    const expectedVerticalSpan = 2 / ((bounds.max.x - bounds.min.x) / (bounds.max.y - bounds.min.y));
+    assert.ok(Math.abs(verticalSpan - expectedVerticalSpan) < 1e-6, '2:1 panorama is center-cropped vertically, not stretched');
   } finally {
     cabins.dispose();
   }

@@ -65,6 +65,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
         }
         window.material.map = windowSkyTexture;
         window.material.color.set(0xffffff);
+        fitPanoramaToWindow(window, windowSkyTexture);
         window.material.needsUpdate = true;
       }
       room.add(legacy.group);
@@ -131,6 +132,29 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     disposeCabinDetails: cabinDetails.dispose,
     floorHeightAt, isWalkable, dispose,
   };
+}
+
+/** Crop UVs (not the source texture) so the panorama fills the window without stretching. */
+function fitPanoramaToWindow(window: Mesh, texture: Texture) {
+  const image = texture.image as { width?: number; height?: number } | undefined;
+  const imageWidth = image?.width ?? 0;
+  const imageHeight = image?.height ?? 0;
+  if (!(imageWidth > 0 && imageHeight > 0)) return;
+  window.geometry.computeBoundingBox();
+  const bounds = window.geometry.boundingBox;
+  if (!bounds) return;
+  const planeWidth = bounds.max.x - bounds.min.x;
+  const planeHeight = bounds.max.y - bounds.min.y;
+  if (!(planeWidth > 0 && planeHeight > 0)) return;
+  const imageAspect = imageWidth / imageHeight;
+  const planeAspect = planeWidth / planeHeight;
+  const scaleU = Math.min(1, planeAspect / imageAspect);
+  const scaleV = Math.min(1, imageAspect / planeAspect);
+  const uv = window.geometry.getAttribute('uv');
+  for (let index = 0; index < uv.count; index++) {
+    uv.setXY(index, .5 + (uv.getX(index) - .5) * scaleU, .5 + (uv.getY(index) - .5) * scaleV);
+  }
+  uv.needsUpdate = true;
 }
 
 function buildLocalCabinFixture(
