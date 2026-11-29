@@ -83,6 +83,7 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const waterfall = full.group.getObjectByName('four-water-curtains') as Mesh;
   const waterfallMaterial = waterfall.material as ShaderMaterial;
   const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
+  const gateRing = full.group.getObjectByName('sky-city-door-ring-state-trace') as Mesh;
   const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
   const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
   assert.ok(windows && lanterns && petals);
@@ -91,6 +92,9 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   assert.equal(indicators.children.length, 5);
   assert.equal(indicatorMaterial.emissiveIntensity, 0, 'empty-city instruments start stopped and dark');
   assert.equal(dish.rotation.y, 0);
+  assert.ok(gateRing?.isMesh);
+  assert.equal(gateRing.rotation.z, 0);
+  assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .04);
   assert.equal(windows.visible, false);
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
@@ -141,6 +145,9 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.notDeepEqual(guardianFlower.position.toArray(), flowerHome.toArray(),
         'the stone guardian offers the flower during the dream');
       assert.ok(Math.abs(dish.rotation.y - elapsed * .12) < 1e-12, 'dream instruments rotate slowly');
+      assert.ok(Math.abs(gateRing.rotation.z - elapsed * .14) < 1e-12, 'the locked gate trace rotates only as a presentation pattern');
+      assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .65,
+        'the dream gate pattern brightens without granting access');
       assert.ok(Math.abs(indicatorMaterial.emissiveIntensity - (.45 + .2 * Math.sin(elapsed * 2))) < 1e-12,
         'dream instrument lamps pulse');
       assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
@@ -149,6 +156,8 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.deepEqual(guardianFlower.position.toArray(), flowerHome.toArray(), 'the empty-city statue returns to its still pose');
       assert.deepEqual(guardianFlower.rotation.toArray(), flowerHomeRotation.toArray());
       assert.equal(dish.rotation.y, 0);
+      assert.equal(gateRing.rotation.z, 0);
+      assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .04);
       assert.equal(indicatorMaterial.emissiveIntensity, 0);
       assert.equal(windows.visible, false);
       assert.equal(lanterns.visible, false);
