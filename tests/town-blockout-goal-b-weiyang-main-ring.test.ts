@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Raycaster, Vector3 } from 'three';
+import { Box3, BoxGeometry, DataTexture, Group, LoadingManager, Mesh, MeshStandardMaterial, Raycaster, Vector3 } from 'three';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader as RuntimeGLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
   createGoalBWeiyangMainRing,
   createGoalBWeiyangMainRingWithKenneyAssets,
@@ -127,4 +129,51 @@ test('ready-to-mount builder requests each published Kenney GLB and attaches loa
     geometry.dispose();
     material.dispose();
   }
+});
+
+test('published Kenney GLBs parse through the real GLTFLoader and contain usable meshes', async () => {
+  const imageTextures: DataTexture[] = [];
+  const manager = new LoadingManager();
+  manager.addHandler(/.+/, {
+    load(_url: string, onLoad: (texture: DataTexture) => void) {
+      // GLTFLoader geometry/material path is exercised; use a 1px in-memory texture in Node.
+      const texture = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+      texture.needsUpdate = true;
+      imageTextures.push(texture);
+      onLoad(texture);
+      return texture;
+    },
+  } as never);
+  const loader = new RuntimeGLTFLoader(manager);
+  const globals = globalThis as unknown as { self?: unknown };
+  const previousSelf = globals.self;
+  globals.self = globalThis;
+  const root = 'public/models/goal-world/B/weiyang/modular-space-kit';
+  try {
+    for (const file of ['corridor-wide.glb', 'cables.glb', 'gate-door.glb', 'template-floor-detail-a.glb']) {
+      const bytes = await readFile(`${root}/${file}`);
+      const payload = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      const gltf = await loader.parseAsync(payload, `${root}/`);
+      gltf.scene.updateMatrixWorld(true);
+      const bounds = new Box3().setFromObject(gltf.scene);
+      assert.ok(bounds.getSize(new Vector3()).length() > 0, `${file} has non-empty, usable geometry`);
+      let meshes = 0;
+      gltf.scene.traverse(object => { if ((object as Mesh).isMesh) meshes++; });
+      assert.ok(meshes > 0, `${file} contains renderable meshes`);
+      const geometries = new Set<import('three').BufferGeometry>();
+      const materials = new Set<import('three').Material>();
+      gltf.scene.traverse(object => {
+        const mesh = object as Mesh;
+        if (!mesh.isMesh) return;
+        geometries.add(mesh.geometry);
+        for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(material);
+      });
+      for (const geometry of geometries) geometry.dispose();
+      for (const material of materials) material.dispose();
+    }
+  } finally {
+    if (previousSelf === undefined) delete globals.self;
+    else globals.self = previousSelf;
+  }
+  for (const texture of imageTextures) texture.dispose();
 });
