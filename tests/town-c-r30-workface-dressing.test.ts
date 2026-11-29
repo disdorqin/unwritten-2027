@@ -15,7 +15,21 @@ test('GA06 workface dressing is grounded, physically blocks its props, preserves
     const art = host.workfaceDressing;
     assert.ok(art && art.kind === 'ready');
     if (!art || art.kind !== 'ready') assert.fail('supported workface niche required');
-    assert.ok(art.parts.length >= 25);
+    assert.deepEqual(art.bays.map(b=>b.id),['sorting-table','stacked-timber']);
+    assert.ok(art.parts.length>=110&&art.solids.length>=70);
+    for(const bay of art.bays){
+      const [x,z]=bay.center;
+      const p=host.mounted.toWorld([x,-91,z])!;
+      assert.equal(host.passageAt(p.east,p.north),undefined,bay.id+' has real solid obstruction');
+      const approach=host.mounted.toWorld([x,-91,77])!;
+      assert.ok(host.passageAt(approach.east,approach.north),bay.id+' has actual clear approach');
+    }
+    for(const part of art.parts.filter(p=>p.id.startsWith('tray-foot-')))
+      assert.ok(Math.abs(part.center[1]-part.size[1]/2-art.site.floor)<1e-8,'legs grounded');
+    for(const mesh of art.group.children){
+      assert.equal(mesh.userData.resourceOwner,'ga-workface-repair-niche');
+      assert.ok(mesh.userData.bounds&&mesh.userData.partId&&mesh.userData.supportId);
+    }
     assert.equal(art.parts.some(part => /ore-target|ore-vein|loot|pickup|reward/i.test(part.id)), false);
     assert.equal('targets' in art, false);
     assert.equal('interaction' in art, false);
