@@ -23,12 +23,18 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
       const from = domain.route[segment]!, to = domain.route[segment + 1]!;
       const distance = Math.hypot(to.east - from.east, to.north - from.north);
       const steps = Math.max(1, Math.ceil(distance / 0.5));
+      let previousHeight: number | undefined;
       for (let step = 0; step <= steps; step++) {
         const t = step / steps;
         const east = from.east + (to.east - from.east) * t;
         const north = from.north + (to.north - from.north) * t;
         const support = supportAtRegion(scene, east, north);
         assert.ok(support, `${domain.id}/route ${segment} has continuous support at ${east.toFixed(2)}/${north.toFixed(2)}`);
+        if (domain.id === 'alien-signal-relay' && previousHeight !== undefined) {
+          assert.ok(Math.abs(support.height - previousHeight) <= 0.82,
+            `${domain.id}/route ${segment} must not contain an unwalkable support step at ${east.toFixed(2)}/${north.toFixed(2)}`);
+        }
+        previousHeight = support.height;
         assert.equal(isBodyBlocked(scene.colliders, east, support.height, -north), false,
           `${domain.id}/route ${segment} intersects a POI blocker at ${east.toFixed(2)}/${north.toFixed(2)}`);
       }

@@ -99,8 +99,11 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
     ]),
     route: Object.freeze([
       point(64, 64), point(130, 150), point(230, 150), point(320, 240),
-      // Use the north-facing doorway; the old straight segment crossed the hex wall.
-      point(400, 360), point(376, 350), point(376, 344), point(376, 350), point(400, 360),
+      // Skirt the raised south apron on the east side, then approach the north-facing door.
+      // The direct 320/240→400/360 segment crossed the station platform edge and created
+      // a 1.6m support step that ordinary first-person movement could not climb.
+      point(400, 320), point(400, 360), point(376, 360), point(376, 350),
+      point(376, 344), point(376, 350), point(376, 360), point(400, 360),
       point(400, 120), point(80, 64),
     ]),
     boundaryMargin: 20,

@@ -208,3 +208,9 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 浏览器实走发现本地预览鼠标转向只更新yaw/pitch变量，站立转身时未同步camera.rotation，导致现场设备虽在视野/距离附近却无法稳定对准。`preview.ts`的pointer-lock mousemove现在立即调用`syncEye()`，站立转身和移动中的朝向保持一致。
 - 新增`tests/browser/goal-a-alien-field-interaction.spec.ts`：通过真实pointer-lock鼠标/W键，从E64/N64入口走到降落站南门、室内测绘台，站定转身后按E。Edge浏览器实测走过三段、支撑Δ0.00m、提示可见、最终显示“勘测完成：地形点与回门基准已登记”，页面错误0。仅实际验证赤砾降落站一条候选流程，其他三域、生产权威、多人持久化与正式转场仍未验。
 - Playwright实际输入用例1/1通过；Goal-A地形/模型/交互/地下宿主聚焦42/42、`npx tsc --noEmit`和`git diff --check`通过；`node tools/run.mjs build`通过。构建仍显示既有大chunk与libopus-wasm externalize警告，非本次修改引入。
+
+## 2026-11-29 R3 四域第一人称任务路线复核增量
+- 扩展 `tests/browser/goal-a-alien-field-interaction.spec.ts` 为四落区真实键鼠流程：按正式入口朝向进入、沿登记route到任务approach、转身瞄准模型真实focus、按E并核对任务状态；不是脚本传送。Playwright+Edge累计完成四域闭环4/4（红砾降落站、露天矿动力站、静默中继、静默观测中心）；其中中继修路后单独复验通过。显示支撑及POI来自候选scene，0页面错误。
+- 中继实走曾在E380.8/N328.2附近停住：原E320/N240→E400/N360直线切入中继站抬高的南侧支撑面，沿路线0.5m样点支撑落差最高约1.6m，超过当前普通步进可接受差。未改POI/入口锚，路线改经东侧E400/N320、E400/N360，再到E376/N360沿北门轴进站；为不同高度台面加0.5m路线采样，现最大相邻支撑差0.721m，实走进站并完成校准任务。
+- 回归：`node --import tsx --test tests/town-alien-*.test.ts` 30/30；路线/任务相关浏览器实走累计4/4；`npx tsc --noEmit`、`git diff --check`、`node tools/run.mjs build`通过。构建保留既有libopus-wasm externalize及大chunk提示。
+- 只证明本地候选第一人称路线/任务闭环，不代表正式入口、生产权限/进度或多人同步。下一件继续R3复核观测坪升台与全回程；现有采样显示观测坪路线局部仍有约1.914m支撑台阶，尚未修。GA02–20地下贯穿、其他落区回环及R4–R7仍未完。

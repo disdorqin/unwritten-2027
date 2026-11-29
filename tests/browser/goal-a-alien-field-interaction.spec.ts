@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test';
+import * as THREE from 'three';
+import { GOAL_A_DOMAINS } from '../../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
+import { createGoalARegionScene, supportAtRegion } from '../../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import { goalAInteractionFor } from '../../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-interactions';
 
 const preview = '/tools/voxel-tavern/town-blockout/alien-world/preview.html';
 const wrapAngle = (angle: number): number => {
@@ -7,15 +11,34 @@ const wrapAngle = (angle: number): number => {
   return angle;
 };
 
-test('Goal-A landing: walk from the arrival gate, turn in place, and complete the field task', async ({ page }) => {
+const approaches = [
+  { domainId: 'alien-red-landing', taskId: 'red-landing-survey', path: [[80, 82], [80, 87.8], [72.2, 92]] },
+  { domainId: 'alien-red-quarry', taskId: 'red-quarry-power', path: [[390, 362], [390, 370.8], [386, 375], [386, 381.5], [397.8, 382]] },
+  { domainId: 'alien-signal-relay', taskId: 'silent-relay-calibration', path: [[376, 350], [376, 344], [376, 340], [376.75, 342.75]] },
+  { domainId: 'alien-signal-observatory', taskId: 'silent-observatory-chart', path: [[240, 220], [240, 236]] },
+] as const;
+
+for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, navigate, turn in place, and complete its field task`, async ({ page }) => {
+  test.setTimeout(360_000);
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto(preview);
   await page.locator('#position').waitFor();
   await page.waitForTimeout(1600);
+  await page.locator('#domain').selectOption(approach.domainId);
+  await page.waitForTimeout(500);
+  const domain = GOAL_A_DOMAINS.find(({ id }) => id === approach.domainId)!;
 
-  // Keep real pointer-lock input inside the viewport through the three planned turns.
+  // Keep real pointer-lock input inside the viewport and count actual browser deltas.
   let cursorX = 1200, cursorY = 450;
+  await page.evaluate(() => {
+    (window as Window & { __goalAPointerMoves?: Array<{ x: number; y: number }> }).__goalAPointerMoves = [];
+    document.addEventListener('mousemove', (event) => {
+      (window as Window & { __goalAPointerMoves?: Array<{ x: number; y: number }> }).__goalAPointerMoves?.push({
+        x: event.movementX, y: event.movementY,
+      });
+    });
+  });
   await page.mouse.move(cursorX, cursorY);
   await page.keyboard.press('f');
   await expect.poll(() => page.evaluate(() => document.pointerLockElement?.id ?? '')).toBe('world');
@@ -26,24 +49,27 @@ test('Goal-A landing: walk from the arrival gate, turn in place, and complete th
     if (!match) throw new Error('first-person position is not available yet');
     return { east: Number(match[1]), north: Number(match[2]), height: Number(match[3]) };
   };
-  // The candidate starts facing the first registered route segment from E64/N64 to E80/N82.
-  let yaw = -Math.atan2(16, 18), pitch = -0.05;
+  // Match setWalking()'s route-derived spawn orientation for this selected domain.
+  const firstRoutePoint = domain.route[1]!;
+  let yaw = -Math.atan2(firstRoutePoint.east - domain.entry.east, firstRoutePoint.north - domain.entry.north);
+  let pitch = -0.05;
   const turn = async (nextYaw: number, nextPitch = pitch): Promise<void> => {
     const dx = Math.round(-wrapAngle(nextYaw - yaw) / 0.0022);
     const dy = Math.round((pitch - nextPitch) / 0.0019);
     cursorX += dx;
     cursorY += dy;
-    expect(cursorX).toBeGreaterThan(0);
-    expect(cursorX).toBeLessThan(1440);
-    expect(cursorY).toBeGreaterThan(0);
-    expect(cursorY).toBeLessThan(900);
+    const moveCount = await page.evaluate(() =>
+      (window as Window & { __goalAPointerMoves?: Array<{ x: number; y: number }> }).__goalAPointerMoves?.length ?? 0);
     await page.mouse.move(cursorX, cursorY);
-    yaw = wrapAngle(yaw - dx * 0.0022);
-    pitch = Math.max(-1.25, Math.min(1.25, pitch - dy * 0.0019));
+    const received = await page.evaluate((from) =>
+      (window as Window & { __goalAPointerMoves?: Array<{ x: number; y: number }> }).__goalAPointerMoves?.slice(from) ?? [], moveCount);
+    const actualDelta = received.reduce((sum, move) => ({ x: sum.x + move.x, y: sum.y + move.y }), { x: 0, y: 0 });
+    yaw = wrapAngle(yaw - actualDelta.x * 0.0022);
+    pitch = Math.max(-1.25, Math.min(1.25, pitch - actualDelta.y * 0.0019));
     await page.waitForTimeout(100);
   };
   const walkTo = async (targetEast: number, targetNorth: number): Promise<void> => {
-    for (let attempt = 0; attempt < 24; attempt++) {
+    for (let attempt = 0; attempt < 80; attempt++) {
       const current = await position();
       const eastDelta = targetEast - current.east;
       const northDelta = targetNorth - current.north;
@@ -51,7 +77,7 @@ test('Goal-A landing: walk from the arrival gate, turn in place, and complete th
       if (distance <= 0.35) return;
       await turn(-Math.atan2(eastDelta, northDelta));
       await page.keyboard.down('w');
-      await page.waitForTimeout(Math.min(750, Math.max(250, (distance - 0.15) / 4.1 * 1000)));
+      await page.waitForTimeout(Math.min(550, Math.max(100, (distance - 0.15) / 4.1 * 1000)));
       await page.keyboard.up('w');
       await page.waitForTimeout(550);
     }
@@ -59,21 +85,44 @@ test('Goal-A landing: walk from the arrival gate, turn in place, and complete th
     throw new Error(`could not walk to ${targetEast}/${targetNorth}; stopped at ${finalPosition.east}/${finalPosition.north}`);
   };
 
-  // Route join -> station south door -> map table approach. E/N remain local metres.
-  await walkTo(80, 82);
-  await walkTo(80, 87.8);
-  await walkTo(72.2, 92);
+  const task = goalAInteractionFor(approach.domainId);
+  expect(task.id).toBe(approach.taskId);
+  const [joinEast, joinNorth] = approach.path[0]!;
+  const joinIndex = domain.route.findIndex(({ east, north }) => Math.hypot(east - joinEast, north - joinNorth) < 0.01);
+  expect(joinIndex).toBeGreaterThan(0);
+  const waypoints = [
+    ...domain.route.slice(1, joinIndex + 1).map(({ east, north }) => [east, north] as const),
+    ...approach.path.slice(1),
+  ];
+  const routeWaypointCount = domain.route.slice(1, joinIndex + 1).length;
+  for (let segment = 0; segment + 1 < waypoints.length; segment++) {
+    const [east0, north0] = waypoints[segment]!;
+    const [east1, north1] = waypoints[segment + 1]!;
+    const maxStep = segment < routeWaypointCount - 1 ? 6 : 3;
+    const subdivisions = Math.max(1, Math.ceil(Math.hypot(east1 - east0, north1 - north0) / maxStep));
+    for (let step = 1; step <= subdivisions; step++) {
+      const t = step / subdivisions;
+      await walkTo(east0 + (east1 - east0) * t, north0 + (north1 - north0) * t);
+    }
+  }
 
   const current = await position();
-  const targetEast = 72.2, targetNorth = 93.8;
-  const deltaEast = targetEast - current.east;
-  const deltaNorth = targetNorth - current.north;
-  const distance = Math.hypot(deltaEast, deltaNorth);
-  const targetPitch = Math.atan2(1.57 - 1.65, distance);
-  await turn(-Math.atan2(deltaEast, deltaNorth), targetPitch);
+  const scene = createGoalARegionScene(domain, 8);
+  scene.root.updateMatrixWorld(true);
+  const focus = scene.root.getObjectByName(task.focusObject);
+  expect(focus).toBeDefined();
+  const focusWorld = focus!.localToWorld(new THREE.Vector3(...task.localFocus));
+  const support = supportAtRegion(scene, current.east, current.north);
+  expect(support).toBeDefined();
+  const eye = new THREE.Vector3(current.east, support!.height + 1.65, -current.north);
+  const toFocus = focusWorld.clone().sub(eye);
+  const targetYaw = -Math.atan2(toFocus.x, -toFocus.z);
+  const targetPitch = Math.atan2(toFocus.y, Math.hypot(toFocus.x, toFocus.z));
+  scene.dispose();
+  await turn(targetYaw, targetPitch);
   await expect(page.locator('#interaction-prompt')).toBeVisible();
   await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
   await page.keyboard.press('e');
-  await expect(page.locator('#field-status')).toContainText('勘测完成：地形点与回门基准已登记');
+  await expect(page.locator('#field-status')).toContainText(task.completedText);
   expect(pageErrors).toEqual([]);
 });
