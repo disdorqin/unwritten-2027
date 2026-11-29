@@ -59,6 +59,27 @@ test('R1 visual details mount only under the five existing cabin anchors', () =>
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf'));
     assert.ok(findByName(details.get('captain')!, 'captain-detail-blank-log-leaf-second'),
       'the captain-room evidence cradle holds two blank leaves without authored text');
+    const captainRoom = cabins.cabins.find(cabin => cabin.id === 'captain')!.room;
+    captainRoom.updateMatrixWorld(true);
+    const tableBounds = new Box3().setFromObject(captainRoom.getObjectByName('orbital-cabin-tabletop') as Mesh);
+    const deskProps = details.get('captain')!.getObjectByName('captain-detail-lived-in-desk-props')!;
+    const deskBounds = new Box3().setFromObject(deskProps);
+    assert.ok(deskBounds.min.x >= tableBounds.min.x && deskBounds.max.x <= tableBounds.max.x,
+      'captain-room keeps all desk evidence within the canonical table width');
+    assert.ok(deskBounds.min.z >= tableBounds.min.z && deskBounds.max.z <= tableBounds.max.z,
+      'captain-room keeps all desk evidence on the canonical tabletop depth');
+    const logBase = new Box3().setFromObject(deskProps.getObjectByName('captain-detail-empty-log-slot-base') as Mesh);
+    assert.ok(Math.abs(logBase.min.y - tableBounds.max.y) < .03,
+      'the log cradle rests on the canonical table surface');
+    const frequencyBoard = deskProps.getObjectByName('captain-detail-frequency-comparison-board') as {
+      userData: Record<string, unknown>; getObjectByName(name: string): unknown;
+    };
+    assert.deepEqual(frequencyBoard.userData, { visualOnly: true, blankText: true, frequencyAuthority: false });
+    assert.ok(frequencyBoard.getObjectByName('captain-detail-frequency-board-blank-plate'));
+    assert.ok(frequencyBoard.getObjectByName('captain-detail-frequency-board-track-0'));
+    assert.ok(frequencyBoard.getObjectByName('captain-detail-frequency-board-slider-2'));
+    assert.equal(frequencyBoard.getObjectByName('captain-detail-frequency-transcript'), undefined,
+      'frequency comparison remains a blank physical clue without authored dialogue/text');
     assert.ok(findByName(details.get('reactor')!, 'reactor-detail-weld-patch'));
     assert.equal(findByName(details.get('captain')!, 'captain-detail-log-text'), undefined,
       'log slot stays blank and adds no authored text');

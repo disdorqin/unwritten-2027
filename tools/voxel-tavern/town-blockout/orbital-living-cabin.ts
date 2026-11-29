@@ -126,7 +126,7 @@ export function createOrbitalLivingCabin({ scale = 1 }: { scale?: number } = {})
   if (!privateItem) throw new Error('The third berth needs its authored display point');
 
   block(group, 'rib', 0, .37, 5.95, .18, .74, .56);
-  block(group, 'cloth', 0, .79, 5.95, 1.22, .10, .88);
+  block(group, 'cloth', 0, .79, 5.95, 1.22, .10, .88).name = 'orbital-cabin-tabletop';
   obstruction('table', 0, 5.95, 1.22, .88);
   for (const n of [5.23, 6.67]) {
     block(group, 'rib', 0, .21, n, 1.24, .42, .32);

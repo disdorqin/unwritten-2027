@@ -149,16 +149,30 @@ export function attachGoalBWeiyangCabinDetails(host: CabinHost) {
   const captain = detailGroups.get('captain')!;
   const deskProps = new Group();
   deskProps.name = 'captain-detail-lived-in-desk-props';
-  deskProps.position.set(-1.55, .82, -4.35);
+  // The canonical living-cabin table is centered at (0, .84, -5.95). Keep
+  // the desk evidence on that actual surface rather than floating it beside
+  // the bunks; the comparison board remains a blank, visual-only fixture.
+  deskProps.position.set(0, .82, -5.95);
   captain.add(deskProps);
   box(deskProps, 'captain-detail-empty-log-slot-base', darkMetal, 0, .025, 0, .72, .055, .48);
   box(deskProps, 'captain-detail-empty-log-slot-left-rail', brass, -.34, .09, 0, .035, .12, .48);
   box(deskProps, 'captain-detail-empty-log-slot-right-rail', brass, .34, .09, 0, .035, .12, .48);
   box(deskProps, 'captain-detail-blank-log-leaf', paper, 0, .075, -.03, .53, .018, .38);
   box(deskProps, 'captain-detail-blank-log-leaf-second', paper, .025, .094, .015, .53, .018, .38);
-  box(deskProps, 'captain-detail-folded-cloth', warm, -.57, .035, .18, .24, .055, .2);
-  const mug = box(deskProps, 'captain-detail-cup', cup, .55, .12, -.12, .13, .23, .13);
+  box(deskProps, 'captain-detail-folded-cloth', warm, -.51, .035, .29, .16, .055, .14);
+  const mug = box(deskProps, 'captain-detail-cup', cup, .51, .12, -.29, .13, .23, .13);
   mug.rotation.z = .04;
+  const frequencyBoard = new Group();
+  frequencyBoard.name = 'captain-detail-frequency-comparison-board';
+  frequencyBoard.userData = { visualOnly: true, blankText: true, frequencyAuthority: false };
+  frequencyBoard.position.set(0, 0, -.34);
+  deskProps.add(frequencyBoard);
+  box(frequencyBoard, 'captain-detail-frequency-board-blank-plate', darkMetal, 0, .018, 0, .42, .036, .16);
+  for (let row = 0; row < 3; row++) {
+    box(frequencyBoard, `captain-detail-frequency-board-track-${row}`, brass, 0, .039, -.045 + row * .045, .30, .008, .009);
+    box(frequencyBoard, `captain-detail-frequency-board-slider-${row}`, warm,
+      [-.09, .045, -.025][row]!, .047, -.045 + row * .045, .035, .012, .022);
+  }
 
   // Small copper-colored weld doublers sit on the existing reactor shell face.
   const reactor = detailGroups.get('reactor')!;
