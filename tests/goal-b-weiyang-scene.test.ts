@@ -23,12 +23,16 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
     ]);
     assert.deepEqual(Object.keys(scene.decks), ['lower', 'middle', 'upper']);
     assert.equal(scene.ports.length, 5);
+    assert.deepEqual(scene.expeditionPort.gates, ['red-gravel', 'floating-garden', 'silent-signal']);
+    assert.ok(scene.group.getObjectByName('expedition-navigation-console-base'));
     assert.deepEqual(scene.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
     for (const deck of ['lower', 'middle', 'upper'] as const) {
       assert.equal(scene.ringFloorHeightAt(259, 256, deck), scene.decks[deck].height);
       assert.equal(scene.ringIsWalkable(259, 256, deck), true);
       assert.ok(scene.group.getObjectByName(`weiyang-${deck}-annular-walkway`));
     }
+    assert.equal(scene.expeditionFloorHeightAt(256, 218), 0);
+    assert.equal(scene.expeditionIsWalkable(256, 218), true, 'expedition throat connects to the middle-ring south spoke');
     for (const port of scene.ports) {
       assert.ok(port.room.getObjectByName(`goal-b-weiyang-cabin-detail-${port.id}`));
       assert.equal(port.port.clearWidth, 2.28);
