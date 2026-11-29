@@ -18,13 +18,13 @@ const paired=path.resolve(here,process.argv[4]==='d2'?'../window-d2':process.arg
 const git=(...args)=>execFileSync('git',['-C',paired,...args],{encoding:'utf8'}).trim();
 assert.ok(expected&&git('rev-parse','HEAD')===expected&&git('status','--porcelain','--untracked-files=no')==='','Paired owner must be exact tracked-clean SHA');
 const load=name=>import(pathToFileURL(path.join(paired,'tools','voxel-tavern','town-blockout',name+'.ts')).href);
-if(scope==='rear'||scope==='rear-mount'||scope==='rear-routes'||scope==='rear-public'){
+if(scope==='rear'||scope==='rear-mount'||scope==='rear-routes'||scope==='rear-public'||scope==='joint-public'){
  const [{createTownD2R30ProductionHost},{createSouthSectorInstaller,createWestSectorInstaller,createEastSectorInstaller},{retireA31LegacySectorOverlays}]=await Promise.all([load('town-d2-r30-production-host'),load('town-d2-r30-sector-installers'),import(pathToFileURL(path.resolve(here,'../window-a-a0-a6/tools/voxel-tavern/town-blockout/town-a31-summit-visual-ownership.ts')).href)]);
  const host=createTownD2R30ProductionHost({includeRopeway:false});
  try{
   host.install('A',createSouthSectorInstaller());host.install('B',createWestSectorInstaller());host.install('C2',createEastSectorInstaller());
   const visual=retireA31LegacySectorOverlays(host.group);
-  if(scope==='rear-public'){
+  if(scope==='rear-public'||scope==='joint-public'){
    host.mountDetails();
    assert.equal(host.pendingDetails().length,0);
    assert.equal(host.group.getObjectByName('main-summit-machine-room'),undefined,'Public owner must not contain the legacy machine room');
@@ -33,6 +33,32 @@ if(scope==='rear'||scope==='rear-mount'||scope==='rear-routes'||scope==='rear-pu
    const op=host.cableOperation;
    assert.ok(op?.ready,JSON.stringify(state));
    console.log(JSON.stringify({scope:'direct D2 public preparation after actual sector installation and A visual ownership hook; no live ride or authority claim',paired:expected,state,audit:op.audit,live:host.sectorLiveCheck(),slices:{count:slices.length,max:Math.max(...slices)}}));
+   if(scope==='joint-public'){
+    // Run both actual public installers from the SAME frozen A candidate.
+    // This is the exact logical seam handshake in viewer.ts, without
+    // seeding repairs, moving a player, or granting any production access.
+    assert.equal(process.argv[4],'a','Joint public audit must use the actual A consumer tree');
+    const [{createTerrainGrid,worldBounds},{mountWestCraterRoad},{createTownRailway},{buildCraterRailExtension},{mountProductionRidge},{buildRailwayStation}]=await Promise.all([load('terrain'),load('town-za22-crater-road'),load('town-railway'),load('town-crater-rail-extension'),load('town-d-r30-production-ridge'),load('landmark-station')]);
+    const grid=createTerrainGrid(),root=new Group(),west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n)),rail=createTownRailway(grid,()=>0),branch=buildCraterRailExtension(grid,west,rail.route.points),hall=buildRailwayStation();
+    hall.position.set(526,26,-329);root.add(rail.group,branch.group,hall);
+    const ridge=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples});
+    try{
+     const authority={state:()=>undefined,now:()=>undefined,daylight:()=>undefined,firstRun:{wokeAt:()=>undefined,openedAt:()=>undefined,dawnEpoch:()=>undefined}};
+     const front=await ridge.preparePublicFrontCable(authority,[hall,rail.group,branch.group]);
+     const rear=host.certifySeamCrossing();
+     function surveyed(e,n){
+      const le=e-300,ln=n-676,h=host.supportAt(le,ln,.27);
+      if(h===undefined||!Number.isFinite(h))return;
+      for(const [de,dn] of [[-.27,0],[.27,0],[0,-.27],[0,.27]])if(host.surfaceAt(le+de,ln+dn)===undefined)return;
+      if(host.blocked(le,ln,h,.27,1.8)||host.assembly.northWall?.blocked(le,ln,h,.27,1.8))return;
+      return h;
+     }
+     const accepted=rear.open?ridge.certifyPublicSeam(surveyed):false;
+     const result={scope:'same frozen A tree, actual front and rear production owner handshake with real station/rails; no full viewer, player or live repair claim',paired:expected,front,transportReady:ridge.transportReady,frontReason:ridge.frontCablePrepareResult,frontAudit:ridge.frontOperation?.audit,rear: {open:rear.open,band:rear.band,maxFloorDrift:rear.maxFloorDrift,closedRows:rear.closedRows},frontSeam:accepted,domainReady:ridge.cloudSeam.domainReady,seamFailure:ridge.cloudSeam.failure,ready:front&&state.certified&&rear.open&&accepted&&ridge.cloudSeam.domainReady};
+     console.log(JSON.stringify(result));
+     if(!result.ready)process.exitCode=2;
+    }finally{ridge.dispose();}
+   }
   }else if(scope==='rear-mount'||scope==='rear-routes'){
    const old=host.group.getObjectByName('main-summit-machine-room');assert.ok(old);const oldParent=old.parent;old.removeFromParent();
    const originalPaint=host.group.getObjectByName('main-summit-paint')?.geometry;

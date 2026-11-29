@@ -10,10 +10,20 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const [segment, evidencePath] = process.argv.slice(2);
-assert.ok(['descent','roundtrip','rim-return','descent-camp','perf'].includes(segment)&&evidencePath,'Usage: node tools/verify-b-r30-native-local.mjs <descent|roundtrip|rim-return> <fresh evidence directory>');
+assert.ok(['descent','roundtrip','rim-return','descent-camp','joint-public-entry','perf'].includes(segment)&&evidencePath,'Usage: node tools/verify-b-r30-native-local.mjs <descent|roundtrip|rim-return> <fresh evidence directory>');
 const run = promisify(execFile);
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const viewer = join(repo, 'tools', 'voxel-tavern');
+const pairedClient=segment==='joint-public-entry'?resolve(repo,'../window-a-a0-a6'):repo;
+const pairedSha=process.env.B33_PAIRED_A_SHA;
+async function assertPairedClient(){
+  if(pairedClient===repo)return;
+  assert.ok(pairedSha&&/^[0-9a-f]{40}$/.test(pairedSha),'Exact A source required');
+  const check=async(...args)=>(await run('git',args,{cwd:pairedClient,windowsHide:true})).stdout.trim();
+  assert.equal(await check('rev-parse','HEAD'),pairedSha);
+  assert.equal(await check('status','--porcelain','--untracked-files=no'),'');
+  return {commit:pairedSha,tree:await check('rev-parse','HEAD^{tree}'),scope:'read-only paired A client build; B-owned server build'};
+}
+const viewer = join(pairedClient, 'tools', 'voxel-tavern');
 const output = resolve(evidencePath);
 assert.ok(!existsSync(output),'Use a fresh evidence directory');
 await mkdir(output, { recursive: true });
@@ -73,6 +83,8 @@ function routePresence(url, ports) {
     return { hostname: host, port: ports.mountain, path: url.replace(/^\/presence-mountain/, '/presence') };
   if (pathname === '/presence-west' || pathname.startsWith('/presence-west/'))
     return { hostname: host, port: ports.west, path: url.replace(/^\/presence-west/, '/presence') };
+  if(ports.summit&&(pathname==='/presence-summit'||pathname.startsWith('/presence-summit/')))
+    return {hostname:host,port:ports.summit,path:url.replace(/^\/presence-summit/,'/presence')};
   if (pathname === '/presence-sky' || pathname.startsWith('/presence-sky/'))
     return { hostname: host, port: ports.sky, path: url.replace(/^\/presence-sky/, '/presence') };
   if (pathname === '/presence' || pathname.startsWith('/presence/'))
@@ -98,7 +110,7 @@ function servePreview(ports, commit) {
     const pathname = decodeURIComponent(new URL(incoming.url, 'http://127.0.0.1').pathname);
     if (pathname === '/healthz') { outgoing.end(`town-preview ${commit}`); return; }
     if (pathname === '/favicon.ico' && !existsSync(join(web, 'favicon.ico'))) { outgoing.writeHead(204).end(); return; }
-    const root = pathname.startsWith('/models/') ? join(repo, 'public') : web;
+    const root = pathname.startsWith('/models/') ? join(pairedClient, 'public') : web;
     const file = resolve(root, pathname === '/' ? 'town-blockout.html' : pathname.slice(1));
     if (!file.startsWith(root + sep)) { outgoing.writeHead(404).end(); return; }
     stat(file).then(info => {
@@ -165,11 +177,13 @@ try {
     await writeFile(join(output,'source-overlay.json'),JSON.stringify({base:commit,m,tree:tree.trim(),files},null,2));
   }
   await writeFile(join(output, 'source-tree.txt'), tree);
+  const pair=await assertPairedClient();if(pair)await writeFile(join(output,'paired-client.json'),JSON.stringify(pair,null,2));
   await finish(startNode([vite, 'build', '--mode', 'town-preview', '--outDir', web], {}, { cwd: viewer }));
   // Presence now has a separate start.ts: compile the complete NodeNext graph,
   // not just index.ts, whose JS-suffixed dependency is otherwise left un-emitted.
   await finish(startNode([tsc, '-p', 'tsconfig.server.json', '--outDir', compiled], {}));
   const ports = { town: await freePort(), mountain: await freePort(), west: await freePort(), sky: await freePort() };
+  if(segment==='joint-public-entry')ports.summit=await freePort();
   frontend = servePreview(ports, commit);
   const port = await usePort(frontend);
   const base = `http://${host}:${port}`;
@@ -177,16 +191,18 @@ try {
     NODE_ENV: 'production', PRESENCE_HOST: host, PRESENCE_PORT: String(ports.town),
     PRESENCE_MOUNTAIN_PORT: String(ports.mountain), PRESENCE_WEST_PORT: String(ports.west),
     PRESENCE_SKY_PORT: String(ports.sky),
+    ...(ports.summit?{PRESENCE_SUMMIT_PORT:String(ports.summit),PRESENCE_SUMMIT_RELEASE:'off'}:{}),
     TOWN_NIGHT_SCHEDULE: JSON.stringify({
       dawnEpoch: Date.now() - 390_000, beaconOffsetsAfterDusk: Array(12).fill(60_000), cueFreshnessMs: 2_000,
     }),
     TOWN_NIGHT_BEACON_RECEIPT: join(temporary, 'town-night-beacon-receipt.json'),
   });
   await Promise.all(Object.values(ports).map(assigned => waitForPresence(assigned, presence)));
-  driver = startNode(['--import','tsx',join(repo,'tools',segment==='perf'?'verify-p-r30-performance.mjs':'verify-b-r30-native-walk.mjs'),base,output,segment], {
+  driver = startNode(['--import','tsx',join(repo,'tools',segment==='perf'?'verify-p-r30-performance.mjs':segment==='joint-public-entry'?'verify-b33-joint-public-entry.mjs':'verify-b-r30-native-walk.mjs'),base,output,segment], {
     ...(chrome ? { CHROMIUM_PATH: chrome } : {}), ZA22_HARDWARE: hardware ? '1' : '0',
   });
   await finish(driver);
+  await assertPairedClient();
 } finally {
   for (const child of [driver, presence]) if (child?.exitCode === null) child.kill();
   for (const socket of sockets) socket.destroy();
