@@ -181,11 +181,23 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         add('bunk-mattress', warm, spec.side * 1.05, 1.55, .05, 1.18, .18, 2.45);
         add('personal-locker', hull, -spec.side * 1.7, 1.02, 1.75, .78, 1.9, .82);
         break;
-      case 'dining':
+      case 'dining': {
         add('mess-table', warm, 0, .78, 1.55, 2.35, .14, 1.35);
         for (const x of [-1.35, 1.35]) add('mess-seat', trim, x, .48, 1.55, .48, .82, .48);
         add('meal-cabinet', hull, -spec.side * 2.1, 1.05, 1.82, .72, 2.0, .72);
+        const tableSetting = new Group();
+        tableSetting.name = 'life-dining-table-setting';
+        tableSetting.userData = { visualOnly: true, interactive: false, mealAuthority: false };
+        tableSetting.position.set(0, .85, 1.55);
+        room.add(tableSetting);
+        box(tableSetting, 'life-dining-serving-tray', dark, 0, .025, 0, .86, .04, .56);
+        box(tableSetting, 'life-dining-plate', warm, -.19, .052, -.025, .34, .024, .30);
+        box(tableSetting, 'life-dining-bread', warm, -.19, .087, -.025, .16, .045, .15);
+        box(tableSetting, 'life-dining-cup', trim, .22, .12, -.035, .14, .18, .14);
+        box(tableSetting, 'life-dining-cup-handle', trim, .32, .13, -.035, .055, .09, .055);
+        box(tableSetting, 'life-dining-cutlery', trim, .22, .052, .19, .30, .012, .035);
         break;
+      }
       case 'medical':
         add('medical-cot', warm, spec.side * 1.15, .62, .18, 1.2, .82, 2.55);
         add('medical-supply-cabinet', hull, -spec.side * 1.8, 1.1, 1.8, .82, 2.0, .72);

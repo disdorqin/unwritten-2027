@@ -61,6 +61,15 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
     assert.equal(band.dimensions.doorHeight, 2.4);
     assert.ok(find(band, 'life-antenna-watch-port-ring'));
     assert.ok(find(band, 'life-antenna-watch-antenna-distant-array-silhouette'));
+    const diningSetting = find(band, 'life-dining-table-setting') as Object3D & {
+      userData: Record<string, unknown>; position: { y: number };
+    };
+    assert.deepEqual(diningSetting.userData, { visualOnly: true, interactive: false, mealAuthority: false });
+    assert.equal(diningSetting.position.y, .85, 'meal setting sits at the existing tabletop surface');
+    for (const item of [
+      'life-dining-serving-tray', 'life-dining-plate', 'life-dining-bread',
+      'life-dining-cup', 'life-dining-cup-handle', 'life-dining-cutlery',
+    ]) assert.ok(find(band, item), `${item} is a separate real table prop`);
   } finally {
     band.dispose();
   }
