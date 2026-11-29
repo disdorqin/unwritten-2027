@@ -84,6 +84,7 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const waterfallMaterial = waterfall.material as ShaderMaterial;
   const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
   const gateRing = full.group.getObjectByName('sky-city-door-ring-state-trace') as Mesh;
+  const residentEchoes = full.group.getObjectByName('sky-city-dream-resident-echoes')!;
   const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
   const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
   assert.ok(windows && lanterns && petals);
@@ -98,11 +99,15 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   assert.equal(windows.visible, false);
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
+  assert.ok(residentEchoes);
+  assert.equal(residentEchoes.visible, false);
+  assert.equal(residentEchoes.children.length, 3);
   assert.ok(guardianFlower);
   assert.ok(waterfall?.isMesh && waterfallMaterial?.isShaderMaterial);
   assert.equal(waterfallMaterial.uniforms.time?.value, 0);
   const flowerHome = guardianFlower.position.clone();
   const flowerHomeRotation = guardianFlower.rotation.clone();
+  const echoHomes = residentEchoes.children.map(echo => echo.position.toArray());
 
   const geometrySignature = () => {
     const result: string[] = [];
@@ -141,6 +146,9 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.equal(windows.visible, true);
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
+      assert.equal(residentEchoes.visible, true);
+      assert.ok(residentEchoes.children.some((echo, index) =>
+        echo.position.y !== echoHomes[index]![1]), 'the three named soul stations become present as dream-only echoes');
       assert.notDeepEqual(petalTransform(), petalBefore, 'the dream canopy has actual falling petal instances');
       assert.notDeepEqual(guardianFlower.position.toArray(), flowerHome.toArray(),
         'the stone guardian offers the flower during the dream');
@@ -153,6 +161,8 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
       assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
       assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
       full.dreamPresentation(false);
+      assert.equal(residentEchoes.visible, false);
+      assert.deepEqual(residentEchoes.children.map(echo => echo.position.toArray()), echoHomes);
       assert.deepEqual(guardianFlower.position.toArray(), flowerHome.toArray(), 'the empty-city statue returns to its still pose');
       assert.deepEqual(guardianFlower.rotation.toArray(), flowerHomeRotation.toArray());
       assert.equal(dish.rotation.y, 0);

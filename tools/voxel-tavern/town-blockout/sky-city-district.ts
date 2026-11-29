@@ -1,5 +1,6 @@
 import {
   BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
+  SphereGeometry,
   MeshStandardMaterial, Object3D, PlaneGeometry, PointLight, SRGBColorSpace, type BufferGeometry,
 } from 'three';
 import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
@@ -43,6 +44,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
   const translucent=new MeshLambertMaterial({color:'#ffffff',transparent:true,opacity:.32,depthWrite:false});
   const lanterns=new Group(); lanterns.name='sky-city-dream-street-lanterns'; lanterns.visible=false;
   group.add(lanterns);
+  const residentEchoes=new Group();residentEchoes.name='sky-city-dream-resident-echoes';residentEchoes.visible=false;group.add(residentEchoes);
   const glow = new MeshStandardMaterial({color:'#f2b375',emissive:'#f6a65d',emissiveIntensity:.8,roughness:.7});
   const anchorGroup=new Group(); anchorGroup.name='sky-city-soul-anchors'; group.add(anchorGroup);
   function part(f:Finish,x:number,y:number,z:number,w:number,h:number,d:number,solid=false,yaw=0,geo:BufferGeometry=box) {
@@ -373,8 +375,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     for(let j=0;j<5;j++)part(j%2?'rust':'paper',px-.16-j*.24,3.74-j*.10,pz,.26,.40-j*.055,.32-j*.045,false,-.10);
 
   }
-  for(const [name,x,z] of [['陈星垣',-31,-19],['罗望舒',-20,12],['沈望云',18,-17]] as const){
+  const residentStations=[['陈星垣',-31,-19],['罗望舒',-20,12],['沈望云',18,-17]] as const;
+  for(const [name,x,z] of residentStations){
     const point=new Object3D();point.name='sky-soul-anchor-'+name;point.position.set(x,0,z);anchorGroup.add(point);
+    const echo=new Group();echo.name='sky-city-resident-echo-'+name;echo.position.set(x,0,z);residentEchoes.add(echo);
+    const spectral=new MeshStandardMaterial({color:'#c8eee2',emissive:'#73bbaa',emissiveIntensity:.42,
+      transparent:true,opacity:.27,depthWrite:false,roughness:1,metalness:0});
+    const cloak=new Mesh(new CylinderGeometry(.055,.31,1.18,7,1),spectral);cloak.position.y=.72;echo.add(cloak);
+    const head=new Mesh(new SphereGeometry(.18,8,6),spectral);head.position.y=1.43;echo.add(head);
+    const armGeometry=new CylinderGeometry(.045,.07,.67,5,1);
+    for(const side of [-1,1]){
+      const arm=new Mesh(armGeometry,spectral);arm.position.set(side*.25,1.04,.015);arm.rotation.z=side*.22;echo.add(arm);
+    }
   }
   for(const [key,batch] of batches){
     const mesh=new InstancedMesh(batch.geometry,batch.material,batch.matrices.length);mesh.name='sky-district-'+key;
@@ -387,8 +399,16 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     overlays.forEach((o,i)=>{o.updateMatrix();batch.setMatrixAt(i,o.matrix);lanterns.remove(o)});batch.computeBoundingSphere();lanterns.add(batch);
   }
   const warm=new PointLight('#ffc38b',12,22,2);warm.position.set(18,4,14);lanterns.add(warm);
+  const echoMaterials=new Set<MeshStandardMaterial>();residentEchoes.traverse(object=>{
+    const mesh=object as Mesh;if(mesh.isMesh&&mesh.material instanceof MeshStandardMaterial)echoMaterials.add(mesh.material);
+  });
+  let dream=false;
   return {group,accepted,anchors:anchorGroup,
-    setDreamLighting(active:boolean){lanterns.visible=active},
+    setDreamLighting(active:boolean){dream=active;lanterns.visible=active;residentEchoes.visible=active;
+      if(!active){residentEchoes.children.forEach(echo=>{echo.position.y=0;echo.rotation.y=0});echoMaterials.forEach(material=>material.opacity=.27);}},
+    updateDream(seconds:number){if(!dream)return;residentEchoes.children.forEach((echo,index)=>{
+      echo.position.y=.07+Math.sin(seconds*.72+index*2.1)*.05;echo.rotation.y=Math.sin(seconds*.28+index)*.08;
+    });echoMaterials.forEach(material=>material.opacity=.25+.07*Math.sin(seconds*1.1));},
     blocked(x:number,z:number,feet:number,radius:number){
       return solids.some(s=>feet<s.y+s.h/2&&feet+1.8>s.y-s.h/2&&Math.hypot(
         Math.max(0,Math.abs(x-s.x)-s.w/2),Math.max(0,Math.abs(z-s.z)-s.d/2))<radius);

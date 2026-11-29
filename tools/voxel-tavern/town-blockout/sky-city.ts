@@ -65,7 +65,7 @@ function* buildCity(group:Group) {
   return { group, step, obstructs, floorAt: (x: number, z: number) => island.supports(x, z) ? 0 : undefined,
     dormRoute: buildings.dormRoute, towerRoute: tower.route, gate: tower.gate,
     districtPlots:district.accepted, soulAnchors:district.anchors, dreamPresentation,
-    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds); } };
+    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds);district.updateDream(seconds); } };
 }
 
 function disposeModel(root: Group) {
