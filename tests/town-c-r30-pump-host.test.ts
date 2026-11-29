@@ -20,7 +20,7 @@ test('certified pump site joins actual second mine; accepted world foot and U17 
   waterBridge:{readWaterSnapshot:()=>connected?{nightOrdinal:1,phase:'level',baseLevel:'mid',pumpOffset:0,level:'mid'}:undefined},
   pumpHouseBridge:{supportsSite:s=>certified&&s.domainId===secondMineDomainId&&close(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(r,p)=>close(p,point(r)),
    readPlayerId:()=> 'fixture-player',readPumpSnapshot:owner.snapshot,readPassageOpen:()=>owner.projected()?.passageOpen===true,canSee:(r,p)=>r===role&&close(p,point(r)),
-   dispatch:i=>{requests++;if(i.role==='pump')owner.pump(i.playerId,i.revision);else if(i.role==='journal')owner.interact(i.playerId,i.revision,i.role)}}});
+   dispatch:i=>{requests++;if(i.role==='pump')owner.pump(i.playerId,i.revision);else if(i.role==='journal'||i.role==='open-cover'||i.role==='strike-blockage'||i.role==='reset-lever')owner.interact(i.playerId,i.revision,i.role)}}});
  assert.equal(h.kind,'ready');if(h.kind!=='ready')assert.fail();
  try{
   h.mounted.sync();const mine=h.deepHost.mounted!;
@@ -34,6 +34,31 @@ test('certified pump site joins actual second mine; accepted world foot and U17 
   role='pump';foot={...point(role),domainId:secondMineDomainId};
   assert.equal(mine.pressPump('pump',true),true);now=500;assert.equal(mine.pressPump('pump',true),true);
   assert.ok(owner.snapshot().pumpedMs>0);
+  // AX03: run the real candidate pump until its U-17 jam, perform the visible
+  // cover/three-strike/reset chain, then repeat the full jam-maintenance cycle.
+  const runPumpToJam=()=>{
+   for(let i=0;i<30&&owner.snapshot().stage==='running';i++){now+=500;assert.equal(mine.pressPump('pump',true),true)}
+   assert.equal(owner.snapshot().stage,'jammed');
+  };
+  runPumpToJam();
+  role='open-cover';foot={...point(role),domainId:secondMineDomainId};
+  assert.equal(mine.pumpPrompt()?.role,'open-cover');assert.equal(mine.pressPump('open-cover'),true);
+  assert.equal(owner.snapshot().stage,'cover-open');mine.sync();
+  const cap=mine.group.getObjectByName('pump-removable-maintenance-lid'),debris=mine.group.getObjectByName('pump-blockage-stones');
+  assert.ok(cap&&debris);assert.equal(cap!.visible,false);assert.equal(debris!.visible,true);
+  role='strike-blockage';foot={...point(role),domainId:secondMineDomainId};
+  assert.equal(mine.pressPump('strike-blockage'),true);assert.equal(owner.snapshot().repairHits,1);
+  assert.equal(mine.pressPump('strike-blockage'),true);assert.equal(owner.snapshot().repairHits,2);
+  assert.equal(mine.pressPump('strike-blockage'),true);assert.equal(owner.snapshot().stage,'blockage-cleared');
+  role='reset-lever';foot={...point(role),domainId:secondMineDomainId};
+  assert.equal(mine.pressPump('reset-lever'),true);assert.equal(owner.snapshot().stage,'running');
+  assert.equal(owner.snapshot().repairedJams,1);assert.equal(owner.snapshot().repairHits,0);
+  role='pump';foot={...point(role),domainId:secondMineDomainId};runPumpToJam();
+  role='open-cover';foot={...point(role),domainId:secondMineDomainId};assert.equal(mine.pressPump('open-cover'),true);
+  role='strike-blockage';foot={...point(role),domainId:secondMineDomainId};
+  for(let i=0;i<3;i++)assert.equal(mine.pressPump('strike-blockage'),true);
+  role='reset-lever';foot={...point(role),domainId:secondMineDomainId};assert.equal(mine.pressPump('reset-lever'),true);
+  assert.equal(owner.snapshot().repairedJams,2,'the same maintenance loop can be repeated');
   const before=requests;connected=false;assert.equal(mine.pressPump('pump',true),false);assert.equal(mine.pumpPrompt(),undefined);
   h.mounted.sync();assert.equal(mine.pumpStats()?.runtimeAuthorized,false);
   connected=true;h.mounted.sync();foot={...foot,domainId:'underground/mine'};assert.equal(mine.pressPump('pump',true),false);

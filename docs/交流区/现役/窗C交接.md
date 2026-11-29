@@ -290,3 +290,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 新增 `geometry/relay-calibration.ts` 本地三频段活动状态机：idle→active→success，可A/D选段、E锁定、错误序列清空重试、R复位、Esc取消；sequence为高/低/中。预览层在真实聚焦中继操作点时接键盘与HUD按钮，灯色/旋钮姿态实际随选择、锁定反馈。仅是无奖励、无背包、无协议/正式剧情/多人状态的探索候选，不替换原四域正式互动接口。
 - 验证：`tests/town-alien-relay-calibration.test.ts`覆盖错序重试、完整三频成功、不可变/复位/取消、真实站点装配和复用原碰撞包络；与`town-alien-field-interactions`合计6/6；`node tools/run.mjs check`、`git diff --check`通过。补充到四域真实键鼠browser spec的AX07脚本已开跑，但在等待/行走阶段长时间无输出，手动停止以免长测占住桌面；因此未记录为浏览器实玩通过，需后续分离成只走中继短路线的专用playwright验收。
 - 未触碰GA21共享核心、C2泵房/暗河/地宫权威、正式viewer或联机协议。当前依然有GA07/09及GA13–20未结、AX01–06/08未结、CA批次及R7收工门；本包不构成落区/Goal-A收工。
+
+## 2026-11-29 AX03 泵房维护练习完整闭环复验
+- 在既有C2/U-17泵房与原维修反馈基础上扩展 `town-c-r30-pump-host.test.ts` 的候选宿主验收：真实U-17泵压到jammed→E拆盖→三次命中石屑→拉复位杆回running；再完整重复一次并断言`repairedJams=2`。同步确认盖板/堵塞石屑按snapshot阶段真实显隐；场景仍使用既有773件/502+碰撞泵房与U17 revision/accepted-foot闸口，不新造水/船/奖励/库存权威。
+- 复验中原测试仅驱动pump与journal，未经过维修stage；现在完整链路由原host.dispatch送给原U17 `interact()`，每一步需当前对应角色的受理脚点/可视检查和最新revision。`node --import tsx --test tests/town-c-r30-pump-host.test.ts` 1/1通过；`node tools/run.mjs check`与`git diff --check`通过。是U17本地host candidate回归，不是生产玩家/多人渡河/跨层连续行走证据。
+- GA12仍缺：正常第一人称实际走完整泵房内外路线、断水/不同水位时搬运/渡船等实走验收；公共viewer/Presence仍由owner负责。本包只补AX03维护练习证据，不改owner接口和协议。
