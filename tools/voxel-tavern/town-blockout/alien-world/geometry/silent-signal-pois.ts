@@ -1,6 +1,6 @@
 import {
   BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
-  MeshStandardMaterial, SphereGeometry, Vector3,
+  MeshStandardMaterial, TorusGeometry, Vector3,
 } from 'three';
 
 export interface SilentSize { readonly east: number; readonly height: number; readonly north: number }
@@ -9,6 +9,8 @@ export interface SilentSize { readonly east: number; readonly height: number; re
 export interface SilentCollisionBox {
   readonly center: readonly [number, number, number];
   readonly size: readonly [number, number, number];
+  /** Optional local Y rotation for faceted/rotated structural walls. */
+  readonly yaw?: number;
   readonly role: 'support' | 'blocker';
 }
 
@@ -59,6 +61,49 @@ function cone(group: Group, material: MeshStandardMaterial, at: readonly [number
   group.add(mesh(new ConeGeometry(radius, height, sides), material, at));
 }
 
+/** Small faceted radio dish: visible concave reflector, perimeter rib, feed arms, and receiver. */
+function radioDish(
+  group: Group, at: readonly [number, number, number], radius: number, direction = -Math.PI / 4,
+): void {
+  const radialSteps = 4, segments = 12, depth = radius * 0.26;
+  const positions: number[] = [], indices: number[] = [];
+  for (let ring = 0; ring <= radialSteps; ring++) {
+    const r = ring / radialSteps;
+    for (let side = 0; side <= segments; side++) {
+      const a = side / segments * Math.PI * 2;
+      positions.push(Math.cos(a) * radius * r, Math.sin(a) * radius * r, depth * r * r);
+    }
+  }
+  const row = segments + 1;
+  for (let ring = 0; ring < radialSteps; ring++) for (let side = 0; side < segments; side++) {
+    const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
+    indices.push(a, b, c, b, d, c);
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const reflector = mesh(geometry, MAT.pale, at);
+  reflector.rotation.x = direction;
+  group.add(reflector);
+  const rim = mesh(new TorusGeometry(radius, 0.07, 4, segments), MAT.silver, at);
+  rim.rotation.x = direction;
+  group.add(rim);
+  const origin = new Vector3(...at);
+  const tilt = new Vector3(0, -Math.sin(direction), Math.cos(direction)).normalize();
+  const focal = origin.clone().add(new Vector3(0, 0, depth + radius * 0.32).applyAxisAngle(new Vector3(1, 0, 0), direction));
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3;
+    const edge = origin.clone().add(new Vector3(Math.cos(a) * radius * 0.84, Math.sin(a) * radius * 0.84, 0)
+      .applyAxisAngle(new Vector3(1, 0, 0), direction));
+    segment(group, MAT.silver, edge, focal, 0.045);
+  }
+  const receiver = mesh(new CylinderGeometry(radius * 0.07, radius * 0.09, radius * 0.4, 6), MAT.cold, [0, 0, 0]);
+  receiver.position.copy(focal);
+  receiver.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), tilt);
+  group.add(receiver);
+}
+
 function segment(group: Group, material: MeshStandardMaterial, start: Vector3, end: Vector3, thickness: number): void {
   const delta = end.clone().sub(start);
   const beam = mesh(new CylinderGeometry(thickness, thickness, delta.length(), 6), material, [0, 0, 0]);
@@ -67,8 +112,11 @@ function segment(group: Group, material: MeshStandardMaterial, start: Vector3, e
   group.add(beam);
 }
 
-function collider(center: readonly [number, number, number], size: readonly [number, number, number], role: SilentCollisionBox['role']): SilentCollisionBox {
-  return Object.freeze({ center, size, role });
+function collider(
+  center: readonly [number, number, number], size: readonly [number, number, number],
+  role: SilentCollisionBox['role'], yaw?: number,
+): SilentCollisionBox {
+  return Object.freeze({ center, size, role, ...(yaw === undefined ? {} : { yaw }) });
 }
 
 function asset(
@@ -119,16 +167,49 @@ export function createSilentRelayStation(): SilentPoiAsset {
   const group = new Group();
   group.name = 'goal-a:silent-signal:relay-station';
   createFootPlatform(group, 24, 24);
-  // Hexagonal instrument bunker with a recessed, clearly readable entry bay.
-  cylinder(group, MAT.basalt, [0, 2.1, 0], 5.1, 5.1, 3.5, 6);
+  // Six-piece hex shell. The north-facing door aperture is genuinely open, not a glass panel hidden behind a blocker.
+  const wallCollision: SilentCollisionBox[] = [];
+  const apothem = 4.42, wallWidth = 5.1, wallHeight = 3.5, wallThickness = 0.34;
+  for (let side = 0; side < 6; side++) {
+    const angle = -Math.PI / 2 + side * Math.PI / 3;
+    const cx = Math.cos(angle) * apothem, cz = Math.sin(angle) * apothem;
+    const yaw = angle + Math.PI / 2;
+    if (side === 0) {
+      const opening = 2.4, panelWidth = (wallWidth - opening) / 2;
+      const offset = opening / 2 + panelWidth / 2;
+      for (const direction of [-1, 1]) {
+        const tangent = offset * direction;
+        const center: [number, number, number] = [cx - Math.sin(angle) * tangent, wallHeight / 2, cz + Math.cos(angle) * tangent];
+        box(group, MAT.basalt, center, [panelWidth, wallHeight, wallThickness], yaw);
+        wallCollision.push(collider(center, [panelWidth, wallHeight, wallThickness], 'blocker', yaw));
+      }
+      const headerY = 0.35 + 3.15 + 0.35;
+      const headerCenter: [number, number, number] = [cx, headerY, cz];
+      box(group, MAT.basalt, headerCenter, [opening, 0.7, wallThickness], yaw);
+      wallCollision.push(collider(headerCenter, [opening, 0.7, wallThickness], 'blocker', yaw));
+      // Visible jambs and active status bar frame a person-sized clear ingress.
+      for (const x of [-1.18, 1.18]) {
+        const post: [number, number, number] = [cx - Math.sin(angle) * x, 1.68, cz + Math.cos(angle) * x];
+        box(group, MAT.silver, post, [0.13, 3.1, 0.16], yaw);
+      }
+      const doorSignal: [number, number, number] = [cx, 3.28, cz];
+      box(group, MAT.cold, doorSignal, [2.2, 0.14, 0.18], yaw);
+      const threshold: [number, number, number] = [cx, 0.36, cz];
+      box(group, MAT.pale, threshold, [2.4, 0.12, 0.6], yaw);
+      wallCollision.push(collider(threshold, [2.4, 0.12, 0.6], 'support', yaw));
+    } else {
+      const center: [number, number, number] = [cx, wallHeight / 2, cz];
+      box(group, MAT.basalt, center, [wallWidth, wallHeight, wallThickness], yaw);
+      wallCollision.push(collider(center, [wallWidth, wallHeight, wallThickness], 'blocker', yaw));
+    }
+  }
+  // Shallow segmented roof crown leaves the door clear below its lintel.
   cylinder(group, MAT.shadow, [0, 4.15, 0], 4.9, 5.1, 0.8, 6);
-  box(group, MAT.darkGlass, [0, 1.55, -5.05], [2.4, 2.0, 0.12]);
-  box(group, MAT.pale, [0, 0.45, -5.2], [3.1, 0.12, 1.3]);
   // Tower, ring braces, three radial booms and segmented dish.
   cylinder(group, MAT.silver, [0, 6.7, 0], 0.42, 0.68, 5.6, 8);
   cylinder(group, MAT.cold, [0, 8.6, 0], 1.3, 1.3, 0.22, 12);
   cylinder(group, MAT.silver, [0, 9.45, 0], 1.65, 0.24, 1.35, 12);
-  cone(group, MAT.cold, [0, 10.32, 0], 0.5, 0.9, 8);
+  radioDish(group, [0, 10.1, 0], 1.8, -Math.PI / 3.2);
   for (let i = 0; i < 3; i++) {
     const a = i * (Math.PI * 2 / 3);
     const x = Math.cos(a), z = Math.sin(a);
@@ -147,10 +228,10 @@ export function createSilentRelayStation(): SilentPoiAsset {
     collider([9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
     collider([0, 0.12, -9.12], [13.44, 0.24, 5.28], 'support'),
     collider([0, 0.12, 9.12], [13.44, 0.24, 5.28], 'support'),
-    collider([0, 2.1, 0], [10.2, 3.5, 10.2], 'blocker'),
+    ...wallCollision,
     collider([0, 6.7, 0], [1.2, 5.6, 1.2], 'blocker'),
+    collider([0, 10.2, 0], [4.1, 2.5, 4.1], 'blocker'),
     collider([4.9, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker'),
-    collider([0, 0.45, -5.2], [3.1, 0.12, 1.3], 'support'),
   ];
   return asset('signal-relay-station', group, { east: 24, height: 11, north: 24 }, collision);
 }
@@ -176,12 +257,14 @@ export function createSilentObservationCenter(): SilentPoiAsset {
   // Central map table, three instrument pedestals, and a segmented long-baseline array.
   cylinder(group, MAT.shadow, [0, 0.8, 0], 2.6, 2.9, 1.6, 8);
   cylinder(group, MAT.cold, [0, 1.68, 0], 2.2, 2.2, 0.14, 12);
+  const instrumentCollisions: SilentCollisionBox[] = [];
   for (let i = 0; i < 3; i++) {
     const a = i * Math.PI * 2 / 3 - Math.PI / 2;
     const x = Math.cos(a) * 12.5, z = Math.sin(a) * 9;
     cylinder(group, MAT.silver, [x, 1.25, z], 0.72, 0.95, 2.5, 8);
     cylinder(group, MAT.darkGlass, [x, 2.58, z], 1.05, 0.28, 0.45, 8);
-    cone(group, MAT.cold, [x, 3.08, z], 0.72, 0.65, 8);
+    radioDish(group, [x, 3.05, z], 0.8, -Math.PI / 3.5);
+    instrumentCollisions.push(collider([x, 3.25, z], [1.8, 1.6, 1.8], 'blocker'));
   }
   for (let i = 0; i < 5; i++) {
     const x = -16 + i * 8;
@@ -201,6 +284,7 @@ export function createSilentObservationCenter(): SilentPoiAsset {
     collider([-8, 1.8, 7], [11, 3.2, 8], 'blocker'),
     collider([8, 1.8, 7], [11, 3.2, 8], 'blocker'),
     collider([0, 0.8, 0], [5.8, 1.6, 5.8], 'blocker'),
+    ...instrumentCollisions,
   ];
   return asset('observation-center-array', group, { east: 40, height: 5.6, north: 32 }, collision);
 }
@@ -218,6 +302,15 @@ export function createSilentStargazingPlatform(): SilentPoiAsset {
   group.add(inlay);
   cylinder(group, MAT.darkGlass, [0, 0.49, 0], 5.2, 5.2, 0.12, 12);
   cylinder(group, MAT.cold, [0, 0.58, 0], 4.5, 4.5, 0.08, 12);
+  const chartRing = mesh(new TorusGeometry(3.7, 0.055, 4, 24), MAT.pale, [0, 0.67, 0]);
+  chartRing.rotation.x = Math.PI / 2;
+  group.add(chartRing);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    const x = Math.cos(a), z = Math.sin(a);
+    box(group, i % 2 === 0 ? MAT.pale : MAT.cold, [x * 2.35, 0.68, z * 2.35], [0.65, 0.05, 0.07], -a);
+    cylinder(group, MAT.cold, [x * 4.95, 0.58, z * 4.95], 0.16, 0.16, 0.08, 6);
+  }
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     const x = sx * 13.4, z = sz * 13.4;
     for (let n = 0; n < 4; n++) {
@@ -285,6 +378,7 @@ export function createSilentImpactCrater(radius = 75, depth = 16, rimHeight = 5)
   const surfaceMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.98, flatShading: true });
   const bowl = mesh(geometry, surfaceMaterial, [0, 0, 0]);
   group.add(bowl);
+  const shardCollision: SilentCollisionBox[] = [];
   // Six isolated hexagonal basalt shards on the rim; leave the crater-ring walk line broad.
   for (let i = 0; i < 6; i++) {
     const a = (i + 0.25) * Math.PI / 3;
@@ -292,8 +386,9 @@ export function createSilentImpactCrater(radius = 75, depth = 16, rimHeight = 5)
     const height = 2.4 + (i % 3) * 1.1;
     cylinder(group, MAT.basalt, [x, height / 2, z], 1.25, 1.8, height, 6, [0, a, 0]);
     cone(group, MAT.silver, [x, height + 0.6, z], 1.0, 1.2, 6);
+    shardCollision.push(collider([x, (height + 1.2) / 2, z], [3.6, height + 1.2, 3.6], 'blocker'));
   }
-  return asset('impact-crater-ring', group, { east: radius * 2, height: depth + rimHeight + 4, north: radius * 2 }, [], geometry);
+  return asset('impact-crater-ring', group, { east: radius * 2, height: depth + rimHeight + 4, north: radius * 2 }, shardCollision, geometry);
 }
 
 function smooth(t: number): number {

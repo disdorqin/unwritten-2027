@@ -1,10 +1,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Box3, Mesh, Vector3 } from 'three';
+import { Box3, BufferGeometry, Mesh, MeshStandardMaterial, TorusGeometry, Vector3 } from 'three';
 import {
   createSilentImpactCrater, createSilentObservationCenter,
   createSilentRelayStation, createSilentStargazingPlatform,
 } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/silent-signal-pois';
+
+function hitsBlocker(asset: { collision: readonly { center: readonly [number, number, number]; size: readonly [number, number, number]; yaw?: number; role: string }[] }, point: readonly [number, number, number]): boolean {
+  return asset.collision.some((shape) => {
+    if (shape.role !== 'blocker') return false;
+    const dx = point[0] - shape.center[0], dy = point[1] - shape.center[1], dz = point[2] - shape.center[2];
+    const yaw = shape.yaw ?? 0;
+    const localX = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+    const localZ = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    return Math.abs(localX) <= shape.size[0] / 2 && Math.abs(dy) <= shape.size[1] / 2 && Math.abs(localZ) <= shape.size[2] / 2;
+  });
+}
 
 test('GA24: relay, observation array, and open-air platform are measurable low-poly assets', () => {
   const assets = [createSilentRelayStation(), createSilentObservationCenter(), createSilentStargazingPlatform()];
@@ -13,10 +24,20 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
       'signal-relay-station', 'observation-center-array', 'silent-stargazing-platform',
     ]);
     assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 24], [40, 32], [48, 32]]);
+    assert.ok(assets[0].collision.some(({ yaw }) => yaw !== undefined), 'hex wall collision retains its wall rotation');
+    assert.equal(hitsBlocker(assets[0], [0, 1.3, -4.42]), false, 'relay doorway remains a real clear capsule corridor');
+    assert.equal(hitsBlocker(assets[0], [0, 1.8, 4.42]), true, 'relay shell blocks the rear wall');
+    const dishCounts: number[] = [];
     for (const asset of assets) {
       assert.ok(asset.group.children.length >= 20, `${asset.id} has distinguishable structural/detail pieces`);
       assert.ok(asset.collision.some(({ role }) => role === 'support'));
       assert.ok(asset.collision.some(({ role }) => role === 'blocker'));
+      for (const shape of asset.collision) {
+        assert.ok([...shape.center, ...shape.size].every(Number.isFinite));
+        assert.ok(shape.size.every((dimension) => dimension > 0));
+        assert.ok(Math.abs(shape.center[0]) + shape.size[0] / 2 <= asset.size.east / 2 + 1);
+        assert.ok(Math.abs(shape.center[2]) + shape.size[2] / 2 <= asset.size.north / 2 + 1);
+      }
       const bounds = new Box3().setFromObject(asset.group);
       const dims = bounds.getSize(new Vector3());
       assert.ok(Number.isFinite(dims.x + dims.y + dims.z));
@@ -29,8 +50,25 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
         for (let i = 0; i < positions.count; i++) {
           assert.ok(Number.isFinite(positions.getX(i)) && Number.isFinite(positions.getY(i)) && Number.isFinite(positions.getZ(i)));
         }
+        const normals = obj.geometry.getAttribute('normal');
+        if (normals) for (let i = 0; i < normals.count; i++) {
+          assert.ok(Number.isFinite(normals.getX(i)) && Number.isFinite(normals.getY(i)) && Number.isFinite(normals.getZ(i)));
+        }
+        if (obj.geometry instanceof BufferGeometry && obj.geometry.getAttribute('position').count > 50) dishCounts.push(1);
+        assert.ok(obj.material instanceof MeshStandardMaterial);
       });
     }
+    let geometryDisposed = 0;
+    const probe = assets[0].group.children.find((child) => child instanceof Mesh) as Mesh;
+    probe.geometry.addEventListener('dispose', () => geometryDisposed++);
+    assets[0].dispose();
+    assert.ok(geometryDisposed > 0, 'first disposal releases renderer geometry');
+    const afterDispose = geometryDisposed;
+    assets[0].dispose();
+    assert.equal(geometryDisposed, afterDispose, 'second disposal is idempotent');
+    assert.ok(dishCounts.length >= 4, 'relay and observatory carry independent faceted radio dishes');
+    assert.ok(assets[2].group.children.some((child) => child instanceof Mesh && child.geometry instanceof TorusGeometry),
+      'stargazing chart includes a horizontal instrument ring');
   } finally {
     assets.forEach((asset) => { asset.dispose(); asset.dispose(); });
   }
@@ -42,13 +80,15 @@ test('GA24: crater is an exact visual/support triangulation with frozen ranges',
     assert.equal(crater.id, 'impact-crater-ring');
     assert.deepEqual([crater.size.east, crater.size.north], [150, 150]);
     assert.equal(crater.supportGeometry, crater.group.children[0] instanceof Mesh ? crater.group.children[0].geometry : undefined);
-    assert.equal(crater.collision.length, 0, 'the bowl is not replaced by a false flat support box');
+    assert.equal(crater.collision.length, 6, 'only the six visible basalt shards use blocker boxes');
+    assert.ok(crater.collision.every(({ role }) => role === 'blocker'));
     const geometry = crater.supportGeometry!;
     const positions = geometry.getAttribute('position');
     const normals = geometry.getAttribute('normal');
     const indices = geometry.getIndex();
     assert.ok(positions.count > 1000);
     assert.ok(indices && indices.count > 6000);
+    assert.ok(normals.count === positions.count);
     for (let i = 0; i < normals.count; i++) {
       if (Math.abs(normals.getY(i)) > 1e-8) assert.ok(normals.getY(i) > 0, `crater surface normal ${i}`);
     }
