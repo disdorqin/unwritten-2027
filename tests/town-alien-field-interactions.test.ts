@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import * as THREE from 'three';
+import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
+import { isBodyBlocked } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/collision';
+import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
 import {
   createGoalAInteractionState, goalAInteractionFor, performGoalAInteraction,
 } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-interactions';
@@ -40,4 +44,44 @@ test('field task completion is repeat-safe and new domain state resets on unload
   assert.strictEqual(retry.state, completed.state);
   const reentered = createGoalAInteractionState('alien-signal-relay');
   assert.equal(reentered.completed, false);
+});
+
+test('GA23/24/R6: every local field task has a supported, collision-free approach within interaction range', () => {
+  const approaches = [
+    { domainId: 'alien-red-landing', taskId: 'red-landing-survey', path: [[80, 82], [80, 87.8], [72.2, 92]] },
+    { domainId: 'alien-red-quarry', taskId: 'red-quarry-power', path: [[390, 362], [390, 370.8], [386, 375], [386, 381.5], [397.8, 382]] },
+    { domainId: 'alien-signal-relay', taskId: 'silent-relay-calibration', path: [[376, 350], [376, 344], [376, 340], [376.75, 342.75]] },
+    { domainId: 'alien-signal-observatory', taskId: 'silent-observatory-chart', path: [[240, 220], [240, 236]] },
+  ] as const;
+  for (const approach of approaches) {
+    const domain = GOAL_A_DOMAINS.find(({ id }) => id === approach.domainId)!;
+    const spec = goalAInteractionFor(approach.domainId);
+    assert.equal(spec.id, approach.taskId);
+    const scene = createGoalARegionScene(domain, 8);
+    scene.root.updateMatrixWorld(true);
+    for (let segment = 0; segment + 1 < approach.path.length; segment++) {
+      const [east0, north0] = approach.path[segment]!;
+      const [east1, north1] = approach.path[segment + 1]!;
+      const steps = Math.max(1, Math.ceil(Math.hypot(east1 - east0, north1 - north0) / 0.25));
+      for (let step = 0; step <= steps; step++) {
+        const t = step / steps;
+        const east = east0 + (east1 - east0) * t;
+        const north = north0 + (north1 - north0) * t;
+        const support = supportAtRegion(scene, east, north);
+        assert.ok(support, `${domain.id} approach has support at ${east.toFixed(2)}/${north.toFixed(2)}`);
+        assert.equal(isBodyBlocked(scene.colliders, east, support.height, -north), false,
+          `${domain.id} approach hits a POI blocker at ${east.toFixed(2)}/${north.toFixed(2)}`);
+      }
+    }
+    const focus = scene.root.getObjectByName(spec.focusObject);
+    assert.ok(focus, `${domain.id} interaction focus exists in the real POI model`);
+    const [east, north] = approach.path.at(-1)!;
+    const support = supportAtRegion(scene, east, north);
+    assert.ok(support);
+    const focusWorld = focus.localToWorld(new THREE.Vector3(...spec.localFocus));
+    const eye = new THREE.Vector3(east, support.height + 1.65, -north);
+    assert.ok(eye.distanceTo(focusWorld) <= spec.range,
+      `${domain.id} field task is within its ${spec.range}m use radius from the verified approach`);
+    scene.dispose();
+  }
 });
