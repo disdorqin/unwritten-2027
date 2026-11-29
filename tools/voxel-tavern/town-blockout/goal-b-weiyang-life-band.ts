@@ -208,6 +208,14 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         add('bunk-frame', trim, spec.side * 1.05, .82, .05, 1.25, 1.45, 2.6);
         add('bunk-mattress', warm, spec.side * 1.05, 1.55, .05, 1.18, .18, 2.45);
         add('personal-locker', hull, -spec.side * 1.7, 1.02, 1.75, .78, 1.9, .82);
+        // Shared primitive furniture, restyled as blue-grey hull / aged brass.
+        // Relief stays within the existing furniture footprints.
+        add('bunk-pillow', cool, spec.side * 1.05, 1.69, -.82, .83, .10, .43, false);
+        add('bunk-folded-blanket', warm, spec.side * 1.05, 1.68, .72, 1.09, .07, .86, false);
+        for (const z of [-.98, .98]) add('bunk-frame-stile', hull, spec.side * 1.05, .68, z, 1.26, .14, .12, false);
+        add('locker-door-recess', dark, -spec.side * 1.7, 1.10, 1.325, .66, 1.55, .025, false);
+        add('locker-handle', trim, -spec.side * 1.7 + .21, 1.03, 1.29, .07, .24, .045, false);
+        add('bunk-reading-light', cool, spec.side * 2.68, 2.31, -.82, .10, .18, .42, false);
         break;
       case 'dining': {
         add('mess-table', warm, 0, .78, 1.55, 2.35, .14, 1.35);
@@ -239,6 +247,14 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         add('medical-cot', warm, spec.side * 1.15, .62, .18, 1.2, .82, 2.55);
         add('medical-supply-cabinet', hull, -spec.side * 1.8, 1.1, 1.8, .82, 2.0, .72);
         add('medical-monitor', cool, -spec.side * 1.8, 2.38, 1.8, .74, .5, .12, false);
+        add('medical-mattress', cool, spec.side * 1.15, 1.07, .18, 1.10, .10, 2.40, false);
+        add('medical-pillow', warm, spec.side * 1.15, 1.17, -.64, .86, .12, .46, false);
+        for (const y of [.53, 1.10, 1.67]) {
+          add('medical-cabinet-drawer', dark, -spec.side * 1.8, y, 1.43, .70, .44, .025, false);
+          add('medical-drawer-pull', trim, -spec.side * 1.8, y + .10, 1.405, .27, .055, .035, false);
+        }
+        add('medical-monitor-housing', dark, -spec.side * 1.8, 2.38, 1.89, .82, .59, .12, false);
+        for (let i=0;i<5;i++) add('medical-monitor-trace', trim, -spec.side * 1.8 + (i-2)*.105, 2.35+(i%2)*.08, 1.732, .075, .035, .018, false);
         break;
       case 'hydroponics':
         for (const z of [-1.65, 0, 1.65]) {
@@ -280,6 +296,13 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
       case 'engine':
         add('engine-service-console', hull, 0, .72, 1.55, 2.0, 1.4, .72);
         add('engine-pressure-gauge', cool, 0, 1.85, 1.16, .72, .42, .12, false);
+        add('engine-console-panel', dark, 0, 1.43, 1.55, 1.85, .055, .62, false);
+        for (let i=0;i<5;i++) {
+          add('engine-console-switch', trim, -.64+i*.32, 1.48, 1.52, .11, .055, .16, false);
+          add('engine-console-indicator', cool, -.64+i*.32, 1.475, 1.72, .13, .025, .075, false);
+        }
+        for(const x of [-.76,.76])for(const y of [.42,.67,.92])
+          add('engine-console-vent', dark, x, y, 1.177, .33, .06, .025, false);
         for (const x of [-1.95, 1.95]) add('engine-pipe', trim, x, 2.4, .65, .16, .14, 3.7, false);
         break;
       case 'airlock':
@@ -291,12 +314,23 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         add('escape-pod-shell', hull, spec.side * 1.75, 1.2, 1.7, 1.1, 2.35, 2.35);
         add('escape-pod-hatch', trim, spec.side * 1.75, 1.18, .48, .82, 2.1, .12);
         add('escape-pod-status-light', cool, spec.side * .9, 2.55, .55, .13, .13, .1, false);
+        for(const z of [.72,2.66]) {
+          add('escape-pod-hull-rib', trim, spec.side * 1.75, 1.2, z, 1.12, 2.28, .10, false);
+          add('escape-pod-rib-inset', hull, spec.side * 1.75, 1.20, z-.02, .94, 2.12, .12, false);
+        }
+        add('escape-pod-hatch-recess', dark, spec.side * 1.75, 1.18, .405, .68, 1.85, .04, false);
+        add('escape-pod-hatch-grip', trim, spec.side * 1.75-.22, 1.15, .37, .09, .29, .05, false);
+        add('escape-pod-hatch-indicator', cool, spec.side * 1.75, 2.03, .37, .28, .075, .045, false);
         break;
       case 'cold-storage':
         for (const z of [-1.55, 0, 1.55]) {
           const x = spec.side * 2.0;
           add('cryo-capsule', hull, x, 1.35, z, 1.1, 2.65, 1.15);
           add('cryo-view-panel', cool, x, 1.56, z - .58, .62, .72, .08, false);
+          for(const dx of [-.45,.45]) add('cryo-frame-upright', trim, x+dx, 1.35, z-.575, .09, 2.48, .075, false);
+          add('cryo-status-strip', dark, x, 2.35, z-.585, .64, .18, .065, false);
+          for(let i=0;i<3;i++) add('cryo-status-cell', cool, x+(i-1)*.18, 2.35, z-.63, .08, .075, .025, false);
+          for(const y of [.36,.52,.68]) add('cryo-vent-slot', dark, x, y, z-.585, .64, .065, .035, false);
         }
         break;
       case 'corridor':
@@ -309,6 +343,12 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
         add('memorial-display-base', warm, 0, .54, 1.35, 2.2, 1.0, 1.2);
         add('memorial-frame', trim, 0, 2.1, 1.75, 2.2, 1.8, .16);
         add('memorial-unwritten-panel', dark, 0, 2.1, 1.64, 1.82, 1.42, .08);
+        // Blank, non-authoritative keepsake recesses; no new story text or reward.
+        for(const x of [-.66,0,.66]) {
+          add('memorial-keepsake-plinth', trim, x, 1.08, 1.28, .39, .10, .40, false);
+          add('memorial-keepsake', warm, x, 1.27, 1.28, .21, .28, .18, false);
+          add('memorial-blank-label', trim, x, 1.06, 1.01, .31, .075, .035, false);
+        }
         break;
       case 'antenna-watch':
         const antennaPort = new Mesh(portholeGeometry, trim);
