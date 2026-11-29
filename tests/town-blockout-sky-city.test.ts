@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
-  type Mesh, type MeshLambertMaterial } from 'three';
+  type Mesh, type MeshLambertMaterial, type MeshStandardMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
 import { mountSkyCityHost } from '../tools/voxel-tavern/town-blockout/sky-city-host';
 import { createSkyCitySite } from '../tools/voxel-tavern/town-blockout/sky-city-site';
@@ -78,9 +78,15 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
   const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
   const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
+  const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
+  const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
+  const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
   assert.ok(windows && lanterns && petals);
   assert.equal(petalBatch?.isInstancedMesh, true);
   assert.equal(petalBatch.count, 18);
+  assert.equal(indicators.children.length, 5);
+  assert.equal(indicatorMaterial.emissiveIntensity, 0, 'empty-city instruments start stopped and dark');
+  assert.equal(dish.rotation.y, 0);
   assert.equal(windows.visible, false);
   assert.equal(lanterns.visible, false);
   assert.equal(petals.visible, false);
@@ -111,14 +117,20 @@ test('GB12 dream presentation reuses the same city geometry and never changes wa
   try {
     for (let cycle = 0; cycle < 4; cycle++) {
       full.dreamPresentation(true);
-      full.update(2.5 + cycle);
+      const elapsed = 2.5 + cycle;
+      full.update(elapsed);
       assert.equal(windows.visible, true);
       assert.equal(lanterns.visible, true);
       assert.equal(petals.visible, true);
       assert.notDeepEqual(petalTransform(), petalBefore, 'the dream canopy has actual falling petal instances');
+      assert.ok(Math.abs(dish.rotation.y - elapsed * .12) < 1e-12, 'dream instruments rotate slowly');
+      assert.ok(Math.abs(indicatorMaterial.emissiveIntensity - (.45 + .2 * Math.sin(elapsed * 2))) < 1e-12,
+        'dream instrument lamps pulse');
       assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
       assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
       full.dreamPresentation(false);
+      assert.equal(dish.rotation.y, 0);
+      assert.equal(indicatorMaterial.emissiveIntensity, 0);
       assert.equal(windows.visible, false);
       assert.equal(lanterns.visible, false);
       assert.equal(petals.visible, false);
