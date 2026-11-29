@@ -86,8 +86,12 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring) {
   function floorHeightAt(east: number, north: number, id: GoalBWeiyangCabinId) {
     if (![east, north].every(Number.isFinite)) return undefined;
     const local = toCabinLocal(id, east, north);
-    if (id === 'bridge' || id === 'captain') return imported.get(id)?.floorHeightAt(local.east, local.north);
-    if (Math.abs(local.east) <= 2.6 && local.north >= 0 && local.north <= extents[id]) return 0;
+    const baseHeight = doors.get(id)!.height;
+    if (id === 'bridge' || id === 'captain') {
+      const localHeight = imported.get(id)?.floorHeightAt(local.east, local.north);
+      return localHeight === undefined ? undefined : baseHeight + localHeight;
+    }
+    if (Math.abs(local.east) <= 2.6 && local.north >= 0 && local.north <= extents[id]) return baseHeight;
     return undefined;
   }
 

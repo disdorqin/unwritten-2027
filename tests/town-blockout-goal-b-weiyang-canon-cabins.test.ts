@@ -20,7 +20,8 @@ test('five canonical cabins mount on frozen ports with clear walk-in entries', (
 
     for (const cabin of cabins.cabins) {
       const walkIn = worldAtPort(cabin.port, .9);
-      assert.equal(cabins.floorHeightAt(walkIn.east, walkIn.north, cabin.id), 0, `${cabin.id} has floor support`);
+      assert.equal(cabins.floorHeightAt(walkIn.east, walkIn.north, cabin.id), cabin.port.height,
+        `${cabin.id} has floor support at its assigned deck`);
       assert.equal(cabins.isWalkable(walkIn.east, walkIn.north, cabin.id), true, `${cabin.id} entry is walkable`);
       assert.equal(cabin.port.clearWidth, 2.28);
       assert.equal(cabin.port.clearHeight, 2.53);

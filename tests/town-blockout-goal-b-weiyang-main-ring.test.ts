@@ -40,12 +40,20 @@ test('Goal-B central Weiyang ring builds three walkable 80 m decks and preserves
     }
 
     assert.deepEqual(hub.ports.map(port => port.id), ['docking', 'bridge', 'broadcast', 'captain', 'reactor']);
-    assert.ok(hub.ports.every(port => port.deck === 'middle' && port.clearWidth >= 1.8 && port.clearHeight >= 2.4));
+    const expectedDecks = { docking: 'middle', bridge: 'upper', broadcast: 'middle', captain: 'upper', reactor: 'lower' } as const;
+    assert.ok(hub.ports.every(port => port.deck === expectedDecks[port.id] && port.clearWidth >= 1.8 && port.clearHeight >= 2.4));
     assert.ok(hub.ports.every(port => port.clearWidth === 2.28 && port.clearHeight === 2.53), 'door anchors report their real clear aperture');
     assert.deepEqual(hub.ports.find(port => port.id === 'captain') && {
       east: hub.ports.find(port => port.id === 'captain')!.east,
       north: hub.ports.find(port => port.id === 'captain')!.north,
     }, { east: 294, north: 256 });
+    assert.deepEqual(hub.ports.map(({ id, east, north }) => ({ id, east, north })), [
+      { id: 'docking', east: 256, north: 294 },
+      { id: 'bridge', east: 256, north: 294 },
+      { id: 'broadcast', east: 218, north: 256 },
+      { id: 'captain', east: 294, north: 256 },
+      { id: 'reactor', east: 256, north: 218 },
+    ]);
     for (const name of ['weiyang-lower-annular-walkway', 'weiyang-middle-annular-walkway',
       'weiyang-upper-annular-walkway', 'weiyang-central-elevator-core', 'weiyang-middle-service-hatch']) {
       assert.ok(hub.group.getObjectByName(name), name);
@@ -150,11 +158,11 @@ test('Kenney kit adapter recolors reusable source meshes and keeps all five port
   const assets = { corridorWide: fixture(), cables: fixture(), gateDoor, floorDetailPanel: fixture() };
   const originalColor = sourceMaterial.color.getHex();
   try {
-    assert.equal(hub.mountKitAssets(assets as unknown as Parameters<typeof hub.mountKitAssets>[0]), 147);
+    assert.equal(hub.mountKitAssets(assets as unknown as Parameters<typeof hub.mountKitAssets>[0]), 137);
     assert.equal(hub.mountKitAssets(assets as unknown as Parameters<typeof hub.mountKitAssets>[0]), 0, 'mount is idempotent');
     assert.equal(sourceMaterial.color.getHex(), originalColor, 'source GLTF material remains reusable');
     assert.equal(hub.group.getObjectByName('weiyang-port-captain')?.visible, false, 'licensed doorway frame replaces prototype frame');
-    const licensedPort = hub.group.getObjectByName('kenney-open-port-middle-captain');
+    const licensedPort = hub.group.getObjectByName('kenney-open-port-upper-captain');
     assert.ok(licensedPort);
     assert.equal(licensedPort.getObjectByName('door')?.visible, false, 'door leaf stays out of the 2.28 m clear width');
     assert.ok(hub.group.getObjectByName('kenney-corridor-upper-0-6'));
@@ -189,7 +197,7 @@ test('ready-to-mount builder requests each published Kenney GLB and attaches loa
       '/assets/weiyang/modular-space-kit/template-floor-detail-a.glb',
     ]);
     assert.ok(ring.group.getObjectByName('kenney-corridor-middle-0-0'));
-    assert.ok(ring.group.getObjectByName('kenney-open-port-upper-reactor'));
+    assert.ok(ring.group.getObjectByName('kenney-open-port-lower-reactor'));
   } finally {
     ring.dispose();
     geometry.dispose();

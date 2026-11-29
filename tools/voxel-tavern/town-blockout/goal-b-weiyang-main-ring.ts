@@ -48,11 +48,14 @@ const tau = Math.PI * 2;
 const deckIds: readonly WeiyangDeckId[] = ['lower', 'middle', 'upper'];
 const deckNames: Record<WeiyangDeckId, string> = { lower: '下层', middle: '中层', upper: '上层' };
 const portAngles: Readonly<Record<WeiyangPortId, number>> = {
-  docking: Math.PI,
-  bridge: Math.PI / 2,
-  broadcast: Math.PI * .77,
+  docking: -Math.PI / 2,
+  bridge: -Math.PI / 2,
+  broadcast: Math.PI,
   captain: 0,
-  reactor: -Math.PI / 2,
+  reactor: Math.PI / 2,
+};
+const portDecks: Readonly<Record<WeiyangPortId, WeiyangDeckId>> = {
+  docking: 'middle', bridge: 'upper', broadcast: 'middle', captain: 'upper', reactor: 'lower',
 };
 const radialPassages = [0, Math.PI / 2, Math.PI, -Math.PI / 2] as const;
 const clampAngle = (angle: number) => ((angle % tau) + tau) % tau;
@@ -295,6 +298,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     }
 
     for (const [id, angle] of Object.entries(portAngles) as [WeiyangPortId, number][]) {
+      if (portDecks[id] !== name) continue;
       addPortalFrame(layer, id, angle, y);
       const radius = (innerRadius + outerRadius) / 2;
       const pointEast = center.east + radius * Math.cos(angle);
@@ -354,7 +358,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   syncElevatorVisuals();
   group.add(lift);
 
-  const ports = doors.filter(port => port.deck === 'middle');
+  const ports = (Object.keys(portAngles) as WeiyangPortId[]).map(id => doors.find(port => port.id === id)!);
   const kitRoot = new Group();
   kitRoot.name = 'weiyang-kenney-space-kit-details';
   group.add(kitRoot);

@@ -21,7 +21,7 @@ test('middle ring connects continuously through all five cabin door thresholds',
       // is a distinct support area and is not part of this radial threshold path.
       for (let localNorth = -1.5; localNorth <= maxNorth; localNorth += .1) {
         const point = atPort(cabin.port, localNorth);
-        const ringWalkable = ring.isWalkable(point.east, point.north, 'middle');
+        const ringWalkable = ring.isWalkable(point.east, point.north, cabin.port.deck);
         const cabinWalkable = cabins.isWalkable(point.east, point.north, cabin.id);
         assert.ok(ringWalkable || cabinWalkable,
           `${cabin.id} threshold drops support at local north ${localNorth.toFixed(1)} m`);
@@ -29,7 +29,7 @@ test('middle ring connects continuously through all five cabin door thresholds',
         if (localNorth >= .4) assert.equal(cabinWalkable, true, `${cabin.id} cabin approach`);
       }
       const threshold = atPort(cabin.port, .8);
-      assert.equal(cabins.floorHeightAt(threshold.east, threshold.north, cabin.id), 0);
+      assert.equal(cabins.floorHeightAt(threshold.east, threshold.north, cabin.id), cabin.port.height);
       assert.equal(cabins.isWalkable(threshold.east, threshold.north, cabin.id), true);
     }
   } finally {
