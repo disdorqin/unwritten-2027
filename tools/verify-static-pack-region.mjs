@@ -4,16 +4,18 @@ import {dirname} from 'node:path';
 import {chromium} from 'playwright';
 
 /**
- * PF05 real-WebGL functional check for a *region* pack (not an FPS run).
+ * PF05 real-WebGL functional check for *region* packs (not an FPS run).
  *
- * The pack under test is exported offline from the live town scene by
+ * Each pack is exported offline from the live town scene by
  * `tools/verify-engine-perf-profile.mjs --export-pack …`: real props around one
  * landing point, merged and serialised, with no runtime compiler involved.
  * This check proves the bytes load, the revision matches the manifest, the
- * derived draws actually reach the GPU, and the pack pays for itself in load
- * time (a few ms from bytes against a compiler run measured in hundreds).
+ * derived draws actually reach the GPU, and it records the phase split
+ * (fetch / decode / first render) so "bytes instead of a compiler run" can be
+ * judged from measurements rather than an assumption.
  *
- *   node tools/verify-static-pack-region.mjs [--out .evidence/engine-perf/pf05-region-pack-runtime.json]
+ *   node tools/verify-static-pack-region.mjs [--packs station-40m,station-80m,station-120m]
+ *     [--out .evidence/engine-perf/pf05-region-pack-runtime.json]
  */
 
 const args = process.argv.slice(2);
@@ -26,7 +28,12 @@ const value = (name, fallback) => {
 const PORT = Number(value('--port', '5219'));
 const OUT = value('--out', '.evidence/engine-perf/pf05-region-pack-runtime.json');
 const URL_UNDER_TEST = `http://127.0.0.1:${PORT}/town-blockout/engine-perf-demo/static-pack-region.html`;
-const MANIFEST_PATH = 'assets-source/static-packs/station-40m.manifest.json';
+const PACKS = value('--packs', 'station-40m,station-80m,station-120m')
+  .split(',')
+  .map((entry) => entry.trim())
+  .filter((entry) => entry.length > 0);
+const manifestPath = (pack) => `assets-source/static-packs/${pack}.manifest.json`;
+const packUrl = (pack) => `${URL_UNDER_TEST}?pack=${encodeURIComponent(pack)}`;
 const launchArgs = flag('--software')
   ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   : ['--use-gl=angle', '--use-angle=d3d11'];
@@ -57,13 +64,17 @@ async function startServer() {
   return child;
 }
 
-const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
+const manifests = new Map();
+for (const pack of PACKS) manifests.set(pack, JSON.parse(readFileSync(manifestPath(pack), 'utf8')));
+const first = manifests.get(PACKS[0]);
+
 const result = {
   ok: false,
   url: URL_UNDER_TEST,
   software: flag('--software'),
+  packs: {},
   stats: null,
-  expected: {revision: manifest.revision, chunks: manifest.stats.chunks, triangles: manifest.stats.triangles},
+  expected: first ? {revision: first.revision, chunks: first.stats.chunks, triangles: first.stats.triangles} : null,
   checks: {},
   pageErrors: [],
   errors: [],
@@ -72,44 +83,50 @@ const result = {
 const server = await startServer();
 const browser = await chromium.launch({channel: flag('--software') ? undefined : 'chrome', headless: true, args: launchArgs});
 try {
-  const page = await browser.newPage({viewport: {width: 960, height: 540}, deviceScaleFactor: 1});
-  page.on('pageerror', (error) => result.pageErrors.push(String(error)));
-  page.on('console', (message) => {
-    if (message.type() === 'error') result.errors.push(message.text());
-  });
-  await page.goto(URL_UNDER_TEST, {waitUntil: 'domcontentloaded'});
-  await page.waitForFunction(() => window.__regionPack !== undefined, null, {timeout: 30000});
-  const ready = await page.evaluate(() => {
-    const pack = window.__regionPack;
-    return {ready: pack?.ready === true, stats: pack?.stats ?? null, error: pack?.error ?? null};
-  });
-  const expected = await page.evaluate(() => window.__regionPackExpected ?? null);
-  result.stats = ready.stats;
-  result.expected = {
-    revision: manifest.revision,
-    chunks: manifest.stats.chunks,
-    triangles: manifest.stats.triangles,
-  };
-  if (ready.error) result.errors.push(ready.error);
-
-  await mkdirSync(dirname(OUT), {recursive: true});
-  const shot = OUT.replace(/\.json$/i, '.png');
-  await page.screenshot({path: shot});
-
-  const stats = ready.stats;
-  result.checks = {
-    noPageErrors: result.pageErrors.length === 0,
-    pageReady: ready.ready,
-    loadedChunks: stats ? stats.loadedChunks === manifest.stats.chunks : false,
-    revisionMatchesManifest: stats ? stats.revision === manifest.revision : false,
-    drawsMatchChunks: stats ? stats.draws > 0 && stats.draws <= manifest.stats.chunks : false,
-    trianglesDrawn: stats ? stats.triangles >= manifest.stats.triangles * 0.9 : false,
-    noGlError: stats ? stats.glError === 0 : false,
-    // Derived geometry must arrive ready-made: a compiler run costs hundreds of
-    // milliseconds, a byte load should stay in the low tens.
-    loadedFromBytesFast: stats ? stats.loadMs < 250 : false,
-  };
-  result.ok = Object.values(result.checks).every(Boolean) && result.errors.length === 0;
+  for (const pack of PACKS) {
+    const manifest = manifests.get(pack);
+    const packErrors = [];
+    const pageErrors = [];
+    const consoleErrors = [];
+    const page = await browser.newPage({viewport: {width: 960, height: 540}, deviceScaleFactor: 1});
+    page.on('pageerror', (error) => pageErrors.push(String(error)));
+    page.on('console', (message) => {
+      if (message.type() === 'error' && !/favicon/i.test(message.text())) consoleErrors.push(message.text());
+    });
+    await page.goto(packUrl(pack), {waitUntil: 'domcontentloaded'});
+    await page.waitForFunction(() => window.__regionPack !== undefined, null, {timeout: 30000});
+    const ready = await page.evaluate(() => {
+      const loaded = window.__regionPack;
+      return {ready: loaded?.ready === true, stats: loaded?.stats ?? null, expected: loaded?.expected ?? null, error: loaded?.error ?? null};
+    });
+    const shot = `${OUT.replace(/\.json$/i, '')}-${pack}.png`;
+    await mkdirSync(dirname(shot), {recursive: true});
+    await page.screenshot({path: shot});
+    await page.close();
+    if (ready.error) packErrors.push(ready.error);
+    const stats = ready.stats;
+    const checks = {
+      pageReady: ready.ready,
+      noPageErrors: pageErrors.length === 0 && consoleErrors.length === 0,
+      loadedChunks: stats ? stats.loadedChunks === manifest.stats.chunks : false,
+      revisionMatchesManifest: stats ? stats.revision === manifest.revision : false,
+      drawsMatchChunks: stats ? stats.draws > 0 && stats.draws <= manifest.stats.chunks : false,
+      trianglesDrawn: stats ? stats.triangles >= manifest.stats.triangles * 0.9 : false,
+      noGlError: stats ? stats.glError === 0 : false,
+      // Derived geometry must arrive ready-made: the offline compile is tens of
+      // ms, so decoding bytes should stay well below a compiler run.
+      decodedFromBytesFast: stats ? stats.decodeMs < 30 : false,
+      phasesRecorded: stats ? [stats.fetchMs, stats.decodeMs, stats.firstFrameMs, stats.loadMs].every((ms) => Number.isFinite(ms) && ms >= 0) : false,
+    };
+    const ok = Object.values(checks).every(Boolean) && packErrors.length === 0;
+    result.packs[pack] = {ok, expected: {revision: manifest.revision, chunks: manifest.stats.chunks, triangles: manifest.stats.triangles}, stats, checks, pageErrors, consoleErrors, errors: packErrors, screenshot: shot};
+    for (const [name, pass] of Object.entries(checks)) if (!pass) result.errors.push(`${pack}: check failed: ${name}`);
+    result.errors.push(...packErrors.map((entry) => `${pack}: ${entry}`));
+    result.pageErrors.push(...pageErrors.map((entry) => `${pack}: ${entry}`));
+  }
+  result.stats = result.packs[PACKS[0]]?.stats ?? null;
+  result.checks = result.packs[PACKS[0]]?.checks ?? {};
+  result.ok = PACKS.every((pack) => result.packs[pack]?.ok === true);
 } catch (error) {
   result.errors.push(error instanceof Error ? error.stack ?? error.message : String(error));
 } finally {
@@ -120,12 +137,16 @@ try {
 writeFileSync(OUT, JSON.stringify(result, null, 2));
 if (!result.ok) {
   console.error('STATIC PACK REGION CHECK FAIL');
-  for (const [name, pass] of Object.entries(result.checks)) if (!pass) console.error(`  check failed: ${name}`);
   console.error(JSON.stringify({errors: result.errors, pageErrors: result.pageErrors}, null, 2));
   process.exitCode = 1;
 } else {
-  console.log(
-    `STATIC PACK REGION CHECK PASS chunks=${result.stats.loadedChunks} draws=${result.stats.draws} ` +
-      `tris=${result.stats.triangles} load=${result.stats.loadMs.toFixed(1)}ms rev=${result.stats.revision} -> ${OUT}`,
-  );
+  for (const pack of PACKS) {
+    const row = result.packs[pack];
+    console.log(
+      `STATIC PACK REGION PASS ${pack} chunks=${row.stats.loadedChunks} draws=${row.stats.draws} ` +
+        `tris=${row.stats.triangles} bytes=${row.stats.bytes} fetch=${row.stats.fetchMs.toFixed(1)}ms ` +
+        `decode=${row.stats.decodeMs.toFixed(1)}ms firstFrame=${row.stats.firstFrameMs.toFixed(1)}ms rev=${row.stats.revision}`,
+    );
+  }
+  console.log(`-> ${OUT}`);
 }

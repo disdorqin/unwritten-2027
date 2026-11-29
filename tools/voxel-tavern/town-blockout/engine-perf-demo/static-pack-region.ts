@@ -5,14 +5,44 @@
  * around one landing point and draws it with no static compiler and no scene
  * graph rebuild. The pack was produced offline by
  * `tools/verify-engine-perf-profile.mjs --export-pack` and is served as bytes.
+ *
+ * `?pack=station-40m|station-80m|station-120m` selects the radius the offline
+ * export used. The page records fetch / decode / first-render phases so the
+ * evidence can answer "pack load vs compiler run" with measured numbers instead
+ * of an assumption.
  */
 
 import {DirectionalLight, HemisphereLight, PerspectiveCamera, Scene, WebGLRenderer} from 'three';
 import {loadStaticPack} from '../engine-perf/adapters/static-pack-loader.ts';
-import packUrl from '../../../../assets-source/static-packs/station-40m.pack?url';
-import manifest from '../../../../assets-source/static-packs/station-40m.manifest.json';
+import station40Manifest from '../../../../assets-source/static-packs/station-40m.manifest.json';
+import station40Url from '../../../../assets-source/static-packs/station-40m.pack?url';
+import station80Url from '../../../../assets-source/static-packs/station-80m.pack?url';
+import station120Url from '../../../../assets-source/static-packs/station-120m.pack?url';
+import station80Manifest from '../../../../assets-source/static-packs/station-80m.manifest.json';
+import station120Manifest from '../../../../assets-source/static-packs/station-120m.manifest.json';
+
+type PackKey = 'station-40m' | 'station-80m' | 'station-120m';
+
+const PACKS: Record<PackKey, {url: () => Promise<string>; revision: string; chunks: number}> = {
+  'station-40m': {
+    url: () => Promise.resolve(station40Url),
+    revision: station40Manifest.revision,
+    chunks: station40Manifest.stats.chunks,
+  },
+  'station-80m': {
+    url: () => Promise.resolve(station80Url),
+    revision: station80Manifest.revision,
+    chunks: station80Manifest.stats.chunks,
+  },
+  'station-120m': {
+    url: () => Promise.resolve(station120Url),
+    revision: station120Manifest.revision,
+    chunks: station120Manifest.stats.chunks,
+  },
+};
 
 interface RegionPackStats {
+  readonly pack: string;
   readonly loadedChunks: number;
   readonly draws: number;
   readonly triangles: number;
@@ -20,14 +50,27 @@ interface RegionPackStats {
   readonly bytes: number;
   readonly revision: string;
   readonly materialKeys: number;
+  readonly fetchMs: number;
+  readonly decodeMs: number;
+  readonly firstFrameMs: number;
   readonly loadMs: number;
   readonly glError: number;
-  readonly anchor: [number, number];
 }
 
-const ANCHOR: [number, number] = [526, 305];
-const WORLD_X = ANCHOR[0];
-const WORLD_Z = -ANCHOR[1];
+declare global {
+  interface Window {
+    __regionPack?: {
+      ready: boolean;
+      stats: RegionPackStats | null;
+      expected?: {pack: string; revision: string; chunks: number};
+      error?: string | null;
+    };
+  }
+}
+
+const requested = new URLSearchParams(location.search).get('pack');
+const packKey: PackKey = requested !== null && requested in PACKS ? (requested as PackKey) : 'station-40m';
+const pack = PACKS[packKey];
 
 const status = document.querySelector<HTMLElement>('#status')!;
 const renderer = new WebGLRenderer({antialias: true});
@@ -35,6 +78,12 @@ renderer.setPixelRatio(1);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = 'srgb';
 document.body.appendChild(renderer.domElement);
+
+// The station anchors the export; all three radii share this camera so the
+// screenshots can be compared without moving the viewer.
+const ANCHOR: [number, number] = [526, 305];
+const WORLD_X = ANCHOR[0];
+const WORLD_Z = -ANCHOR[1];
 
 const scene = new Scene();
 scene.background = null;
@@ -48,43 +97,52 @@ scene.add(sun);
 
 async function main(): Promise<void> {
   const startedAt = performance.now();
-  const response = await fetch(packUrl);
+  const response = await fetch(await pack.url());
   if (!response.ok) throw new Error(`pack fetch failed: ${response.status}`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
+  const buffer = await response.arrayBuffer();
+  const fetchedAt = performance.now();
+  const bytes = new Uint8Array(buffer);
   const loaded = loadStaticPack(bytes);
+  const decodedAt = performance.now();
   scene.add(loaded.group);
+  // First render is where derived geometries and their programs reach the GPU;
+  // separating it is the point of "bytes instead of a compiler run".
   renderer.render(scene, camera);
+  const firstFrameAt = performance.now();
   renderer.render(scene, camera);
   renderer.info.reset();
   renderer.render(scene, camera);
   const loadMs = performance.now() - startedAt;
   const glError = renderer.getContext().getError();
   const stats: RegionPackStats = {
+    pack: packKey,
     loadedChunks: loaded.meshes.length,
     draws: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
     vertices: loaded.stats.vertices,
     bytes: loaded.stats.bytes,
     revision: loaded.stats.revision,
-    materialKeys: loaded.materials.length,
+    materialKeys: Object.keys(loaded.materials).length,
+    fetchMs: fetchedAt - startedAt,
+    decodeMs: decodedAt - fetchedAt,
+    firstFrameMs: firstFrameAt - decodedAt,
     loadMs,
     glError,
-    anchor: ANCHOR,
   };
-  status.textContent = `region chunks=${stats.loadedChunks} draws=${stats.draws} tris=${stats.triangles} load=${loadMs.toFixed(1)}ms`;
-  window.__regionPack = {ready: true, stats, error: null};
-  window.__regionPackExpected = {revision: manifest.revision, chunks: manifest.stats.chunks};
+  status.textContent =
+    `pack=${packKey} chunks=${stats.loadedChunks} draws=${stats.draws} tris=${stats.triangles} ` +
+    `rev=${stats.revision} fetch=${stats.fetchMs.toFixed(1)}ms decode=${stats.decodeMs.toFixed(1)}ms ` +
+    `firstFrame=${stats.firstFrameMs.toFixed(1)}ms`;
+  window.__regionPack = {
+    ready: true,
+    stats,
+    expected: {pack: packKey, revision: pack.revision, chunks: pack.chunks},
+  };
 }
 
+window.__regionPack = {ready: false, stats: null, error: null};
 main().catch((error: unknown) => {
-  const message = error instanceof Error ? error.stack ?? error.message : String(error);
-  status.textContent = `error: ${message}`;
+  const message = error instanceof Error ? error.message : String(error);
+  status.textContent = `pack load failed: ${message}`;
   window.__regionPack = {ready: false, stats: null, error: message};
 });
-
-declare global {
-  interface Window {
-    __regionPack?: {ready: boolean; stats: RegionPackStats | null; error: string | null};
-    __regionPackExpected?: {revision: string; chunks: number};
-  }
-}

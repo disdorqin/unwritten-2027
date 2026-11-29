@@ -235,18 +235,21 @@ node --import tsx tools/verify-engine-perf-profile.mjs --compile --sites plaza,c
 `--export-pack` 把某个落点周围半径内的真实静态道具从**实时 town 场景**编译并直接写成 PF06 包（`apply()` 从不调用，代理帧从不渲染，地形与超大网格按 `maxTrianglesPerMesh=30000` 故意保留原路径）：
 
 ```powershell
-node --import tsx tools/verify-engine-perf-profile.mjs --sites station --export-pack assets-source/static-packs/station-40m.pack --radius 40 --out .evidence/engine-perf/pf05-station-pack.json
-node tools/verify-static-pack-region.mjs
+node --import tsx tools/verify-engine-perf-profile.mjs --sites station --export-pack assets-source/static-packs/station-120m.pack --radius 120 --center 526,305 --out .evidence/engine-perf/pf05-station-pack-120m.json
+node tools/verify-static-pack-region.mjs --packs station-40m,station-80m,station-120m
 ```
 
-| 区域（落点） | 半径内网格 | pack chunk | 三角面 | 包大小 | 运行时 draw | 三角面 | 冷加载 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 火车站 (526,305) | 19 | 13 | 4,638 | 382,100 B | 13 | 4,638 | 119.6 ms（含 fetch） |
-| 广场 (0,159) / 坑口 (2,159) | 123 | 14 | 812 | ~52 KB | 未接 | — | — |
+| 半径 | 导出编译 | pack chunk | 三角面 | 包大小 | 运行时 draw | 三角面 | fetch | decode | 首帧（含编译/上传） |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 40m | 15.5 ms | 13 | 4,638 | 374,880 B | 13 | 4,638 | 17.7 ms | 4.7 ms | 83.8 ms |
+| 80m | 26 ms | 36 | 22,704 | 1,588,788 B | 36 | 22,704 | 19.6 ms | 10.2 ms | 30.3 ms |
+| 120m | 34 ms | 53 | 28,624 | 2,214,148 B | 47（视锥剔除） | 28,624 | 21.5 ms | 12.7 ms | 32.5 ms |
 
 - 区域包把 `minMergeMembers` 降到 1：区域里大量道具几何/材质各自唯一，若仍按 ≥2 才合并，它们会全部走 single-member 豁免、pack 为空（这是首轮 0 chunk 的真实原因，证据里 `exempt:{"single-member":6}`）。
-- `static-pack-region.html` 只从字节搭几何/材质，不导入静态编译器；`window.__regionPack` 报告 revision `d889a693` 与 manifest 一致、`draws=13`、`triangles=4638`、`glError=0`，截图 `.evidence/engine-perf/pf05-region-pack-runtime.png`（车站屋顶/站台/长椅等真实道具，地形不在包内所以悬空）。
-- 限制：只做了火车站 40m 一个区域；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；119.6 ms 含开发服务器 fetch，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
+- `static-pack-region.html` 只从字节搭几何/材质，不导入静态编译器；`?pack=station-40m|80m|120m` 选半径，页面分别记录 fetch / decode / 首帧耗时；`window.__regionPack` 报告 revision 与 manifest 一致、`glError=0`；截图 `.evidence/engine-perf/pf05-region-pack-runtime-station-*.png`。
+- 结论（实测，不夸大）：**包解决的是「场景图编译」这段成本**——离线 15.5–34ms 的编译被换成 4.7–12.7ms 的解码；但**首帧仍要 30–84ms**，那是着色器编译与几何上传（40m 包 83.8ms 就是冷着色器编译的典型长帧），与 pack 无关，正是 PF03-B 空闲预热要处理的部分。
+- 限制：只做了火车站一个落点；这些包没有 AO 顶点色（导出时未提供占据网格），运行时也不应用；实例批次不进 pack；fetch 是开发服务器数据，生产应改为本地/受检资源并比对 revision 后再替换；未接生产 viewer、无同机位帧时间对照。
+
 
 
 ## PF07 候选配置（一个可校验的统一开关面）
