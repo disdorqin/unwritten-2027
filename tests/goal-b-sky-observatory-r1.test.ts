@@ -64,6 +64,13 @@ test('the observatory keeps the original hall floor, a real stair landing and a 
   assert.ok(upperClue.position.x > x + 3.5 && upperClue.position.x < x + 5.0
     && upperClue.position.z > z - 3.5 && upperClue.position.z < z - 1.5,
   'the blank clue is mounted on the upper gallery perimeter, away from the central stairwell');
+  const telescope = hall.group.getObjectByName('sky-observatory-telescope-axis')!;
+  const focuser = telescope.getObjectByName('observatory-telescope-focuser');
+  assert.ok(focuser, 'the close-range telescope has a distinct focusing assembly');
+  assert.ok(focuser.getObjectByName('observatory-telescope-focuser-wheel'));
+  assert.ok(focuser.getObjectByName('observatory-telescope-focuser-spoke-vertical'));
+  assert.ok(focuser.getObjectByName('observatory-telescope-focuser-spoke-horizontal'));
+  assert.ok(focuser.getObjectByName('observatory-telescope-focuser-grip'));
   assert.equal(hall.group.getObjectByName('observatory-gallery-west-deck'), undefined,
     'the false 3.2m intermediate floor must not return below the roof beams');
   near(hall.supportAt(x, z, 0)!, 0);

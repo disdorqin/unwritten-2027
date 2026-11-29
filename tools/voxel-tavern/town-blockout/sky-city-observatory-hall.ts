@@ -179,6 +179,19 @@ export function buildSkyObservatoryHall(){
   const m=new Mesh(new CylinderGeometry(rad,rad,len,12),mat);m.position.y=yy;tube.add(m);
  }
  for(const yy of [-.58,.25,.55]){const rim=new Mesh(new TorusGeometry(.248,.025,5,16),new MeshLambertMaterial({color:palette.gold}));rim.rotation.x=Math.PI/2;rim.position.y=yy;tube.add(rim)}
+ // A close-range focusing handwheel makes the otherwise smooth instrument
+ // read as a maintained observatory tool. It is presentation-only and stays
+ // inside the telescope's existing collision envelope.
+ const focuser=new Group();focuser.name='observatory-telescope-focuser';
+ const focusWheel=new Mesh(new TorusGeometry(.105,.014,5,16),new MeshStandardMaterial({color:palette.gold,metalness:.48,roughness:.55}));
+ focusWheel.name='observatory-telescope-focuser-wheel';focusWheel.rotation.y=Math.PI/2;focusWheel.position.set(.30,-.40,0);focuser.add(focusWheel);
+ const focusSpokeVertical=new Mesh(new BoxGeometry(.018,.18,.018),new MeshLambertMaterial({color:palette.bronze}));
+ focusSpokeVertical.name='observatory-telescope-focuser-spoke-vertical';focusSpokeVertical.position.set(.30,-.40,0);focuser.add(focusSpokeVertical);
+ const focusSpokeHorizontal=new Mesh(new BoxGeometry(.018,.018,.18),new MeshLambertMaterial({color:palette.bronze}));
+ focusSpokeHorizontal.name='observatory-telescope-focuser-spoke-horizontal';focusSpokeHorizontal.position.set(.30,-.40,0);focuser.add(focusSpokeHorizontal);
+ const focusGrip=new Mesh(new SphereGeometry(.027,6,5),new MeshStandardMaterial({color:palette.gold,metalness:.38,roughness:.58}));
+ focusGrip.name='observatory-telescope-focuser-grip';focusGrip.position.set(.30,-.40,.105);focuser.add(focusGrip);
+ tube.add(focuser);
  group.add(tube);solids.push({x:tx,z:tz,y:.84,w:1.50,h:1.68,d:1.50});
  // One continuous stair shaft reaches the upper dome gallery. The former 3.2 m
  // intermediate deck sat inside the original roof-beam volume, so it is removed;
