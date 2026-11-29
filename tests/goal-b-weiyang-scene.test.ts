@@ -61,6 +61,29 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
       assert.equal(scene.deckZoneFloorHeightAt(inwardEast, anchor.north, anchor.deck), anchor.height);
       assert.equal(scene.deckZoneIsWalkable(inwardEast, anchor.north, anchor.deck), true, `${anchor.id} radial throat join`);
     }
+    // Same world-coordinate movement for every independent component.
+    const walk = (start: {east:number;north:number;height:number}, end: {east:number;north:number}, deck: 'lower'|'middle'|'upper') => {
+      let foot = start;
+      const count = Math.ceil(Math.hypot(end.east-start.east,end.north-start.north)/.05);
+      for (let i=1;i<=count;i++) {
+        const next = scene.step(foot,start.east+(end.east-start.east)*i/count,start.north+(end.north-start.north)*i/count,deck);
+        assert.ok(next,`continuous ${deck} walk at ${JSON.stringify(foot)}`);
+        foot=next!;
+      }
+      return foot;
+    };
+    const start={east:294,north:256,height:0};
+    for(const room of scene.lifeBand.rooms){
+      let f=walk(start,{east:room.approach.east,north:256},'middle');
+      f=walk(f,room.approach,'middle');
+      f=walk(f,room.center,'middle');
+      f=walk(f,room.approach,'middle');
+      f=walk(f,{east:room.approach.east,north:256},'middle');
+      walk(f,start,'middle');
+    }
+    walk({east:256,north:218,height:0},{east:256,north:211.4},'middle');
+    assert.equal(scene.step(start,310,256,'middle'),undefined,'no teleport through a long step');
+    assert.equal(scene.step(start,294.05,256,'upper'),undefined,'no unearned deck transition');
     for (const port of scene.ports) {
       assert.ok(port.room.getObjectByName(`goal-b-weiyang-cabin-detail-${port.id}`));
       assert.equal(port.port.clearWidth, 2.28);

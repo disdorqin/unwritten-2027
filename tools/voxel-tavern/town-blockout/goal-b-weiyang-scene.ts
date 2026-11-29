@@ -1,6 +1,8 @@
 import {
   createGoalBWeiyangMainRingWithKenneyAssets,
   type WeiyangRingOptions,
+  type WeiyangDeckId,
+  type WeiyangPassengerFoot,
 } from './goal-b-weiyang-main-ring.js';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Texture } from 'three';
@@ -59,6 +61,26 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       ring.group.add(component.group);
     }
     let disposed = false;
+    // Candidate movement consumes the authored components in their common
+    // world frame. It cannot switch decks, open gates, or create a domain.
+    function walkableAt(east: number, north: number, deck: WeiyangDeckId, radius = .28) {
+      if (disposed || ![east, north, radius].every(Number.isFinite) || radius < 0 || !ring.decks[deck]) return false;
+      const height = ring.decks[deck].height;
+      if (ring.blockedAt(east, north, height, radius)) return false;
+      if (ring.floorHeightAt(east, north, deck) === height && ring.isWalkable(east, north, deck, radius)) return true;
+      if (cabins.cabins.some(c => c.port.deck === deck && cabins.floorHeightAt(east, north, c.id) === height && cabins.isWalkable(east, north, c.id, radius))) return true;
+      if (deck === 'middle' && lifeBand.floorHeightAt(east, north) === height && lifeBand.isWalkable(east, north, radius) && !lifeBand.blockedAt(east, north, height, radius)) return true;
+      if (deck === 'middle' && expeditionPort.floorHeightAt(east, north) === height && expeditionPort.isWalkable(east, north, radius) && !expeditionPort.blockedAt(east, north, height, radius)) return true;
+      return deckZones.floorHeightAt(east, north, deck) === height && deckZones.isWalkable(east, north, deck, radius) && !deckZones.blockedAt(east, north, height, deck, radius);
+    }
+    function step(foot: WeiyangPassengerFoot, east: number, north: number, deck: WeiyangDeckId, radius = .28): WeiyangPassengerFoot | undefined {
+      if (disposed || !ring.decks[deck] || ![foot.east, foot.north, foot.height, east, north, radius].every(Number.isFinite) || radius < 0 || Math.abs(foot.height-ring.decks[deck].height) > .08 || ring.elevatorSnapshot().passengerBoarded) return undefined;
+      const distance = Math.hypot(east-foot.east, north-foot.north);
+      if (distance > .35 || !walkableAt(foot.east, foot.north, deck, radius)) return undefined;
+      const count = Math.max(1, Math.ceil(distance/.04));
+      for (let i=1; i<=count; i++) if (!walkableAt(foot.east+(east-foot.east)*i/count, foot.north+(north-foot.north)*i/count, deck, radius)) return undefined;
+      return {east, north, height:ring.decks[deck].height};
+    }
     function dispose() {
       if (disposed) return;
       disposed = true;
@@ -77,6 +99,8 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       deckZones,
       decks: ring.decks,
       ports: cabins.cabins,
+      walkableAt,
+      step,
       ringFloorHeightAt: ring.floorHeightAt,
       ringIsWalkable: ring.isWalkable,
       cabinFloorHeightAt: cabins.floorHeightAt,
