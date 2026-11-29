@@ -94,6 +94,12 @@ test('Weiyang elevator carries a boarded passenger continuously with visible fai
     assert.equal(hub.floorHeightAt(256, 256, 'lower'), undefined);
     assert.equal(hub.floorHeightAt(256, 256, 'upper'), undefined);
     assert.equal(hub.floorHeightAt(259, 256, 'lower'), -6, 'lobby apron remains supported outside the shaft');
+    for (let d = 38; d >= 0; d -= .05) {
+      assert.equal(hub.isWalkable(256, 256-d, 'middle'), true, `real annulus/spoke/lobby/car joint at ${d}`);
+      assert.equal(hub.blockedAt(256, 256-d, 0), false);
+    }
+    assert.equal(hub.group.getObjectByName('weiyang-middle-elevator-threshold')!.visible, true);
+    assert.equal(hub.group.getObjectByName('weiyang-lower-elevator-threshold')!.visible, false);
     const left = hub.group.getObjectByName('weiyang-middle-elevator-door-left')!;
     assert.ok(left.position.x < -1.7, 'docked doors render physically open');
     const carWall = hub.group.getObjectByName('weiyang-elevator-car-back-wall')!;
@@ -119,6 +125,9 @@ test('Weiyang elevator carries a boarded passenger continuously with visible fai
       if (result.snapshot.phase === 'open' && result.snapshot.deck === 'lower') break;
     }
     assert.equal(hub.elevatorSnapshot().deck, 'lower');
+    assert.equal(hub.group.getObjectByName('weiyang-middle-elevator-threshold')!.visible, false);
+    assert.equal(hub.group.getObjectByName('weiyang-lower-elevator-threshold')!.visible, true);
+    for (let d = 0; d <= 38; d += .05) assert.ok(hub.isWalkable(256, 256-d, 'lower'), `lower landing exit at ${d}`);
     assert.ok(hub.group.getObjectByName('weiyang-lower-elevator-door-left')!.position.x < -1.7, 'destination doors open after docking');
     assert.equal(hub.blockedAt(256, 254.38, -6, .28, 1.8), false, 'fully open docked landing admits the capsule');
     assert.equal(total, -6);

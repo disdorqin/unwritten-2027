@@ -149,6 +149,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   let passengerOffsetNorth = 0;
   const landingDoorFraction = new Map<WeiyangDeckId, number>(deckIds.map(id => [id, id === 'middle' ? 1 : 0]));
   const landingDoorMeshes = new Map<WeiyangDeckId, { left: Mesh; right: Mesh }>();
+  const landingThresholds = new Map<WeiyangDeckId, Mesh>();
   const hull = new MeshStandardMaterial({ color: 0x374553, roughness: .83, metalness: .24 });
   const hullPatch = new MeshStandardMaterial({ color: 0x56616a, roughness: .9, metalness: .12 });
   const deck = new MeshStandardMaterial({ color: 0x313c44, roughness: .94, metalness: .08 });
@@ -271,14 +272,16 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     }
 
     // Four open spokes let ordinary walking reach the central lift lobby from the ring.
-    const spokeLength = innerRadius - 7.4;
+    // Overlap both adjoining floors so the capsule can cross the seams.
+    const spokeStart = 6.95, spokeEnd = innerRadius + .35;
+    const spokeLength = spokeEnd - spokeStart;
     for (const angle of radialPassages) {
       const spoke = addBox(layer, boxGeometry, deck, `weiyang-${name}-radial-connector`,
-        Math.cos(angle) * (innerRadius + 7.4) / 2, y - .055, Math.sin(angle) * (innerRadius + 7.4) / 2,
+        Math.cos(angle) * (spokeEnd + spokeStart) / 2, y - .055, Math.sin(angle) * (spokeEnd + spokeStart) / 2,
         spokeLength, .11, 4, -angle);
       spoke.userData.clearWidth = 4;
       addBox(layer, boxGeometry, hull, `weiyang-${name}-spoke-ceiling`,
-        Math.cos(angle) * (innerRadius + 7.4) / 2, y + 3.42, Math.sin(angle) * (innerRadius + 7.4) / 2,
+        Math.cos(angle) * (spokeEnd + spokeStart) / 2, y + 3.42, Math.sin(angle) * (spokeEnd + spokeStart) / 2,
         spokeLength, .14, 4.1, -angle);
     }
     const coreFloor = new Mesh(new RingGeometry(elevatorHoleRadius, 7.4, 48), deck);
@@ -341,7 +344,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   const lift = new Group();
   lift.name = 'weiyang-central-elevator-core';
   const shaftHeight = deckHeights.upper - deckHeights.lower + 3.4;
-  for (const [x, z] of [[-2.15, 0], [2.15, 0], [0, -2.15], [0, 2.15]]) {
+  for (const [x, z] of [[-2.15, 0], [2.15, 0], [0, -2.15], [-1.25, 2.15], [1.25, 2.15]]) {
     addBox(lift, boxGeometry, hull, 'weiyang-elevator-open-shaft-guide', x, (deckHeights.upper + deckHeights.lower) / 2 + 1.62, z, .12, shaftHeight, .12);
   }
   const car = new Group();
@@ -359,6 +362,11 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     const left = addBox(lift, boxGeometry, hullPatch, `weiyang-${id}-elevator-door-left`, -.6, y + 1.35, elevatorDoorPlane, elevatorDoorWidth, 2.7, .12);
     const right = addBox(lift, boxGeometry, hullPatch, `weiyang-${id}-elevator-door-right`, .6, y + 1.35, elevatorDoorPlane, elevatorDoorWidth, 2.7, .12);
     landingDoorMeshes.set(id, { left, right });
+    // Retractable sill spans the real .65 m opening between the square car
+    // and annular lobby only after docking; never bridges an empty shaft.
+    const threshold = addBox(lift, boxGeometry, brass, `weiyang-${id}-elevator-threshold`, 0, y - .06, 1.95, 1.8, .12, .94);
+    threshold.userData.dynamicLanding = true;
+    landingThresholds.set(id, threshold);
     addBox(lift, boxGeometry, lamp, `weiyang-${id}-elevator-call-light`, 1.22, y + 1.6, 1.33, .08, .3, .08);
   }
   function syncElevatorVisuals() {
@@ -368,6 +376,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
       const leaves = landingDoorMeshes.get(id)!;
       leaves.left.position.x = -elevatorDoorWidth / 2 - fraction * 1.2;
       leaves.right.position.x = elevatorDoorWidth / 2 + fraction * 1.2;
+      landingThresholds.get(id)!.visible = elevatorPhase === 'open' && elevatorDeck === id;
     }
   }
   syncElevatorVisuals();
@@ -582,15 +591,16 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     const { x, z } = localPoint(east, north);
     const radius = Math.hypot(x, z);
     const onRing = radius >= innerRadius + .16 && radius <= outerRadius - .16;
-    const inSpoke = radius >= 7.1 && radius <= innerRadius + .05 &&
+    const inSpoke = radius >= 6.95 && radius <= innerRadius + .45 &&
       radialPassages.some(angle => {
         const along = x * Math.cos(angle) + z * Math.sin(angle);
         const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));
-        return along >= 7.1 && along <= innerRadius + .05 && across <= 1.8;
+        return along >= 6.95 && along <= innerRadius + .35 && across <= 1.8;
       });
     const inLobby = radius <= 7.1 && radius >= elevatorHoleRadius;
     const onCar = isOnElevatorPlatform(x, z) && elevatorPhase === 'open' && elevatorDeck === deckId;
-    if (onRing || inSpoke || inLobby || onCar) return deckHeights[deckId];
+    const onThreshold = elevatorPhase === 'open' && elevatorDeck === deckId && Math.abs(x) <= .9 && z >= 1.48 && z <= 2.42;
+    if (onRing || inSpoke || inLobby || onCar || onThreshold) return deckHeights[deckId];
   }
   function isWalkable(east: number, north: number, deckId: WeiyangDeckId, radius = .27) {
     if (!Number.isFinite(radius) || radius < 0) return false;
@@ -599,11 +609,16 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     if (radial >= innerRadius + radius && radial <= outerRadius - radius) return true;
     if (radial <= 7.1 - radius && radial >= elevatorHoleRadius + radius) return true;
     if (isOnElevatorPlatform(x, z, radius) && elevatorPhase === 'open' && elevatorDeck === deckId) return true;
-    return radialPassages.some(angle => {
-      const along = x * Math.cos(angle) + z * Math.sin(angle);
-      const across = Math.abs(-x * Math.sin(angle) + z * Math.cos(angle));
-      return along >= 7.1 - radius && along <= innerRadius + radius && across <= 2 - radius;
-    }) && supportedAt(east, north, deckId) !== undefined;
+    // Validate the whole footprint against the UNION of the real floors,
+    // rather than demanding that it fit wholly on either side of a joint.
+    if (supportedAt(east, north, deckId) === undefined) return false;
+    for (let i = 0; i < 16; i++) {
+      const a = i * tau / 16;
+      if (supportedAt(east + radius * Math.cos(a), north + radius * Math.sin(a), deckId) === undefined) return false;
+    }
+    // The sill is front-facing only. Keep the car's side/back walls solid.
+    if (radial < elevatorHoleRadius + radius && !(elevatorPhase === 'open' && elevatorDeck === deckId && Math.abs(x) <= .9 - radius && z >= 0)) return false;
+    return true;
   }
   function dispose() {
     if (disposed) return;
