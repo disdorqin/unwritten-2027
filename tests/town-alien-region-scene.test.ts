@@ -19,6 +19,20 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
       assert.ok(support, `${domain.id}/${anchor.id} has real near support`);
       assert.ok(Number.isFinite(support.height));
     }
+    for (let segment = 0; segment + 1 < domain.route.length; segment++) {
+      const from = domain.route[segment]!, to = domain.route[segment + 1]!;
+      const distance = Math.hypot(to.east - from.east, to.north - from.north);
+      const steps = Math.max(1, Math.ceil(distance / 0.5));
+      for (let step = 0; step <= steps; step++) {
+        const t = step / steps;
+        const east = from.east + (to.east - from.east) * t;
+        const north = from.north + (to.north - from.north) * t;
+        const support = supportAtRegion(scene, east, north);
+        assert.ok(support, `${domain.id}/route ${segment} has continuous support at ${east.toFixed(2)}/${north.toFixed(2)}`);
+        assert.equal(isBodyBlocked(scene.colliders, east, support.height, -north), false,
+          `${domain.id}/route ${segment} intersects a POI blocker at ${east.toFixed(2)}/${north.toFixed(2)}`);
+      }
+    }
     if (domain.id === 'alien-red-landing') {
       const station = domain.pois.find(({ id }) => id === 'landing-station')!;
       const floor = supportAtRegion(scene, station.east, station.north);

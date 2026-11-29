@@ -68,7 +68,9 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
     route: Object.freeze([
       routePoint(64, 64, { poiId: 'landing-station', heightOffset: 3.04 }),
       routePoint(80, 82, { poiId: 'landing-station', heightOffset: 0.16 }),
-      point(100, 64), point(160, 140), point(240, 240), point(352, 336),
+      point(100, 64), point(160, 140),
+      // Service track runs alongside (not through) the seven conveyor support frames.
+      point(217.5, 246.6), point(349.5, 350.6), point(378, 356),
       point(320, 120), point(120, 80),
       routePoint(80, 64, { poiId: 'landing-station', heightOffset: 3.04 }),
     ]),
@@ -81,7 +83,11 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       poi('open-pit-quarry', 'landform', 224, 256, [160, 160], 80),
       poi('old-power-material-station', 'building', 390, 380, [40, 30]),
     ]),
-    route: Object.freeze([point(64, 64), point(120, 160), point(224, 176), point(304, 256), point(390, 380), point(400, 140), point(80, 64)]),
+    route: Object.freeze([
+      point(64, 64), point(120, 160), point(224, 176),
+      // Skirt the conveyor's east support frame, then enter through the south door.
+      point(316, 260), point(390, 362), point(390, 370.8), point(400, 140), point(80, 64),
+    ]),
     boundaryMargin: 20,
   }),
   Object.freeze({
@@ -91,7 +97,12 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       poi('impact-crater-ring', 'landform', 230, 240, [180, 180], 90),
       poi('signal-relay-station', 'building', 376, 340, [24, 24]),
     ]),
-    route: Object.freeze([point(64, 64), point(130, 150), point(230, 150), point(320, 240), point(376, 340), point(400, 120), point(80, 64)]),
+    route: Object.freeze([
+      point(64, 64), point(130, 150), point(230, 150), point(320, 240),
+      // Use the north-facing doorway; the old straight segment crossed the hex wall.
+      point(400, 360), point(376, 350), point(376, 344), point(376, 350), point(400, 360),
+      point(400, 120), point(80, 64),
+    ]),
     boundaryMargin: 20,
   }),
   Object.freeze({
@@ -101,7 +112,13 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
       poi('observation-center-array', 'building', 240, 240, [40, 32]),
       poi('silent-stargazing-platform', 'landform', 390, 352, [48, 32]),
     ]),
-    route: Object.freeze([point(64, 64), point(160, 150), point(240, 240), point(390, 352), point(400, 120), point(80, 64)]),
+    route: Object.freeze([
+      point(64, 64), point(160, 150),
+      // Enter the central aisle, approach the chart from the south, and leave by the same aisle.
+      point(240, 220), point(240, 236), point(240, 220), point(263, 220),
+      // Stop west of the platform chart and telescopes rather than ending inside a blocker.
+      point(380, 352), point(400, 120), point(80, 64),
+    ]),
     boundaryMargin: 20,
   }),
 ]);
