@@ -255,3 +255,16 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 实挂`underground-warrior-city-candidate.ts`既有评审候选场景；Arch只有三组共享像素材质的实例网格，不提供collider/support注册。两个CA01测试核查资产owner/domain/state、实例与释放、主路/3.4m既有合同开口可通及没有碰撞注册；连同原C2 deep assembly/host/layer contract定向回归6/6，`npx tsc --noEmit`与`git diff --check`通过。未做同位姿浏览器像素审图、全构建/真机/生产接线；不宣称CA01整包完成。`d6c6788d`已推送初包，`20e8fa1f`记录SHA，`d06c29d3eea5f83b092bbc3ba719dec5a29b70d8`推送拱脚/包络校准。当前lane-c主线SHA以实际fetch为准。
 - 下一件继续GA02–20实际地下闭环与CA02空白边带小件；CA01下一步需要同位姿核原勇士城/地宫图片、修包络与实际玩家净空后才批量。当前正式统一冻结入口/资源库不在lane-c跟踪树，已从项目根读取；原lane-c未切枝或整枝合入freeze提交。
 
+## 2026-11-29 21时后｜GPT C 正式接任 Goal-A，第一批施工中
+- 按总控81a0f10f及Codex中断接续令恢复，原注册树 D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-c，原分支lane-c，起点dba5018e。未新建工作树、未调用Codex、未整枝merge、未改Friend1引擎或公共viewer/Presence/其他owner。原GA21、四落区、原回门、材质、CA01/03样件全部保留。
+- **优先给总控/Goal-B的可移植GA21包：8ee0895967e567db680e83e5e4657f5f3a9ffb87。** 精确从该SHA取得下面四文件，不能只取handoff入口（集成81a0f10f缺alien-world/core目录）。前三个源码无Three、DOM或新增npm依赖，最后一个可独立运行：
+  - tools/voxel-tavern/town-blockout/alien-world/core/index.ts（74fc9ffd9ceb701b4627de3b2f5b21f7ab13a964，原Codex正典）
+  - tools/voxel-tavern/town-blockout/alien-world/core/terrain-handoff.ts（c31611d53f036a985fe8fb8a98e3ef226f293d85）
+  - tools/voxel-tavern/town-blockout/alien-world/core/terrain-surfaces.ts（5211c9c9b8fc8d7004182e3d8ad4549f41fc4c4c）
+  - tests/town-alien-terrain-handoff.test.ts（81a24d4b2864603f5129cb347cabdc3f9084f9dc）
+  保持浮庭seed20270102、revision ga21-terrain-v1、原7个golden samples；新增sampleMaterial/materialForTerrainVertex、supportSurfacesAt、按当前footHeight/maxRise/maxDrop选层的supportAt、blocked(实际脚点/胶囊/局部OBB/yaw/实体板厚)。坐标局部E/N米，碰撞盒Three X=E,Y=H,Z=-N，半尺寸未旋转；仅近2m三角网格提供地形支撑，不在无正典覆盖区伪造平台。B可复用纯接口，不重写地形。通用斜坡/任意三角平台及连续扫掠并非已实现的共享接口；现A候选移动以0.08m子步使用此点查询。总控审合前B不自行假称接入生产。
+- 652039cf提交基础接口；8ee08959实际四域候选统一材质色场/足高选层及旋转/缩放真实碰撞，避免最高面吸附和重复旋转AABB；原区域原型、512m边界、任务点和路线保留。地形/消费者13/13，四域实体/任务接近/材质/旋转碰撞等定向13/13；root TSC通过。改动后未重新完成四域数分钟长程真实键鼠回门；原Codex长程证据不替代新版本回归。
+- GA06 7de4cee3：原西矿面修理工位延伸实际分拣台(-33.1,79.15)和木料堆(-30.9,80.04)，九点实地支撑、矿面空带及原遭遇区避让；补接地托盘腿、工具背板挂钩、铁鞋和接缝。沿用原木/石/铁像素材质、共享三批实例，稳定asset/part/prototype ID与local bounds、supportId及资源所有权字段。两新工位具真实固体阻挡而不增加物品/采矿/奖励权威。五矿点、16组/28个原遭遇、347.54m一矿往返回归保留；原战斗清除为fixture。50cb5768新增真实宿主三个近景机位，node tools/verify-town-c-r30-camp.mjs workface实际通过，证据.evidence/c-r30-workface，三机位0运行异常，最高118 draws/151574 tris，另真实W 2.7m/0拒绝。仅独立评审场景，不是生产或真实手机性能；截图尚需与原参考图逐帧审查。985bc745修TSC回归点类型。
+- GA08 4be4b20c：原Kenney晶洞装饰错误注册在一矿根节点，已改实际晶洞挂载后才注册；两原CC0 GLB保留。补部分加载失败清理、共享纹理释放和实例释放。晶洞/四层原模型与资源生命周期7/7，新增实际注册断言通过；root TSC/diff-check通过。原AABB装饰挂点仍待按真实实体支撑面逐一校准、重映射材质和实际视图核验，未将四层美术报完工。
+- 本批仍未结束：GA02–05井口/首坠/回程优先复核现有正常输入及受理接线；GA07–12继续实做矿洞、晶门、换层、暗河真实闭环；C2船和水位仅消费原权威。随后GA13–20、CA01–03扩建及GA25/26/CA04终验按冻结令推进。公共转场、联机、正式入干、真机与完整R7仍待联合；不以测试数代替实物，不因待审停独立施工。当前没有实际独立子智能体，不虚报并发。
+
