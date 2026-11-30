@@ -161,10 +161,11 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
         for(let i=0;i<6;i++){
           const px=x+a*2.7,pz=z-d/2+1.4+i*.83;
           part('mortar',px,.67,pz,.64,.14,.68);
-          part('leaf',px,.91,pz,.54,.7,.54,false,.4);
+          part('leaf',px,.91,pz,.34,.50,.34,false,.4,sprout);
           for(let j=0;j<3;j++){
-            part('leaf',px+(j-1)*.19,1.11+j*.14,pz+.12,.30,.22,.28,false,j*.52);
-            part('pale',px+(j-1)*.19,1.26+j*.14,pz+.12,.17,.14,.18);
+            const xOffset=(j-1)*.19,yaw=j*.52;
+            part('leaf',px+xOffset,1.11+j*.14,pz+.12,.21,.20,.18,false,yaw,sprout);
+            part('pale',px+xOffset,1.26+j*.14,pz+.12,.095,.105,.09,false,yaw+.18,sprout);
           }
           if(i%2===0)part('copper',px,1.80,pz,.07,2.3,.07);
         }

@@ -309,3 +309,22 @@ test('GB11 greenhouse potting bench is a real detail with a supported bypass ais
   walkLine(district.blocked,
     { x: benchX - 1.2, z: greenhouse.z + 2.9 }, { x: benchX - 1.2, z: benchZ });
 });
+
+test('GB11 greenhouse crop beds use layered leaf geometry rather than solid hedge blocks',()=>{
+  const district=buildSkyCityDistrict(()=>true);
+  try{
+    const leafBatch=district.group.getObjectByName('sky-district-opaque-OctahedronGeometry') as InstancedMesh;
+    assert.ok(leafBatch?.isInstancedMesh,'greenhouse plants join the shared low-poly leaf batch');
+    const plants=Array.from({length:leafBatch.count},(_,index)=>{
+      const matrix=new Matrix4();leafBatch.getMatrixAt(index,matrix);
+      return [matrix.elements[12]!,matrix.elements[13]!,matrix.elements[14]!];
+    });
+    const root={x:39-2.7,z:-27-8/2+1.4};
+    for(const [x,y,z] of [[root.x,.91,root.z],[root.x-.19,1.11,root.z+.12],
+      [root.x,1.25,root.z+.12],[root.x+.19,1.39,root.z+.12]] as const){
+      assert.ok(plants.some(([px,py,pz])=>Math.abs(px!-x)<1e-4&&Math.abs(py!-y)<1e-4&&Math.abs(pz!-z)<1e-4),
+        `the living bed has a faceted crown at ${x},${y},${z}`);
+    }
+    assert.equal(district.blocked(39,-24.1,0,.28),false,'the greenhouse center aisle stays clear between the planted beds');
+  }finally{district.group.clear();}
+});
