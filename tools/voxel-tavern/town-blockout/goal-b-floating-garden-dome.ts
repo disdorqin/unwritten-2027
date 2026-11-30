@@ -34,6 +34,10 @@ const route: readonly GoalBFloatingGardenDomePoint[] = Object.freeze([
   goalBFloatingGardenDomeAnchors.entry,
   Object.freeze({ east: 140, north: 140 }),
   Object.freeze({ east: 208, north: 140 }),
+  // Approach through the centered south service bay instead of allowing the
+  // terrain-only route search to cut across the greenhouse's west plinth.
+  Object.freeze({ east: 208, north: 224 }),
+  Object.freeze({ east: 208, north: 208 }),
   goalBFloatingGardenDomeAnchors.greenhouse,
   Object.freeze({ east: 208, north: 230 }),
   Object.freeze({ east: 280, north: 240 }),
@@ -41,6 +45,7 @@ const route: readonly GoalBFloatingGardenDomePoint[] = Object.freeze([
   Object.freeze({ east: 342, north: 340 }),
   Object.freeze({ east: 280, north: 240 }),
   Object.freeze({ east: 208, north: 230 }),
+  Object.freeze({ east: 208, north: 208 }),
   goalBFloatingGardenDomeAnchors.greenhouse,
   Object.freeze({ east: 208, north: 140 }),
   Object.freeze({ east: 140, north: 140 }),
@@ -51,7 +56,8 @@ const route: readonly GoalBFloatingGardenDomePoint[] = Object.freeze([
  * preserves the frozen POIs and fails closed when no <=12% real-ground path
  * exists; it never smooths or edits terrain heights. */
 function findGroundPath(options: GoalBFloatingGardenDomeOptions,
-  start: GoalBFloatingGardenDomePoint, goal: GoalBFloatingGardenDomePoint) {
+  start: GoalBFloatingGardenDomePoint, goal: GoalBFloatingGardenDomePoint,
+  sceneBlocked: (east:number,north:number,height:number)=>boolean) {
   const step = 1, count = 513, total = count * count;
   const indexOf = (east: number, north: number) => Math.round(north / step) * count + Math.round(east / step);
   const coords = (index: number) => ({ east: (index % count) * step, north: Math.floor(index / count) * step });
@@ -68,14 +74,14 @@ function findGroundPath(options: GoalBFloatingGardenDomeOptions,
       const next = indexOf(east,north); if (parent[next] !== -2) continue;
       const height = sampleSupport(options,east,north,'terrain route');
       if (Math.abs(height-fromHeight)/Math.hypot(dx*step,dn*step) > ROUTE_GRADE_LIMIT ||
-          options.blocked(east,north,height,BODY_RADIUS,BODY_HEIGHT)) continue;
+          options.blocked(east,north,height,BODY_RADIUS,BODY_HEIGHT) || sceneBlocked(east,north,height)) continue;
       const horizontal=Math.hypot(dx,dn),sideEast=-dn/horizontal,sideNorth=dx/horizontal;
       let shouldersClear=true;
       for(const side of [-2,-1,1,2]){
         const se=east+sideEast*side,sn=north+sideNorth*side;
         const sh=options.supportAt(se,sn);
         if(sh===undefined||!Number.isFinite(sh)||Math.abs(sh-height)>ROUTE_GRADE_LIMIT*Math.abs(side)+.04||
-            options.blocked(se,sn,sh,BODY_RADIUS,BODY_HEIGHT)){shouldersClear=false;break;}
+            options.blocked(se,sn,sh,BODY_RADIUS,BODY_HEIGHT)||sceneBlocked(se,sn,sh)){shouldersClear=false;break;}
       }
       if(!shouldersClear)continue;
       parent[next] = at; queue[tail++] = next;
@@ -88,10 +94,11 @@ function findGroundPath(options: GoalBFloatingGardenDomeOptions,
   return path;
 }
 
-function routeOverTerrain(options: GoalBFloatingGardenDomeOptions) {
+function routeOverTerrain(options: GoalBFloatingGardenDomeOptions,
+  sceneBlocked: (east:number,north:number,height:number)=>boolean) {
   const result: GoalBFloatingGardenDomePoint[] = [];
   for (let segment = 0; segment < route.length - 1; segment++) {
-    const part = findGroundPath(options,route[segment]!,route[segment+1]!);
+    const part = findGroundPath(options,route[segment]!,route[segment+1]!,sceneBlocked);
     result.push(...(segment === 0 ? part : part.slice(1)));
   }
   return result;
@@ -105,9 +112,27 @@ function sampleSupport(options: GoalBFloatingGardenDomeOptions, east: number, no
   return height;
 }
 
-function validateRoute(options: GoalBFloatingGardenDomeOptions) {
+function validateRoute(options: GoalBFloatingGardenDomeOptions, greenhouseY:number) {
   const samples: Array<{ east: number; north: number; height: number }> = [];
-  const groundRoute = routeOverTerrain(options);
+  const sceneBlocked=(east:number,north:number,height:number)=>{
+    const overlaps=(minY:number,maxY:number)=>height<maxY&&height+BODY_HEIGHT>minY;
+    const radius=BODY_RADIUS;
+    if(overlaps(greenhouseY,greenhouseY+6.76)){
+      const northWall=Math.abs(north-176)<=.24+radius||Math.abs(north-208)<=.24+radius;
+      if(northWall&&Math.abs(east-208)>7.62+radius&&Math.abs(east-208)<24.6)return true;
+      const sideWall=Math.abs(east-184)<=.24+radius||Math.abs(east-232)<=.24+radius;
+      if(sideWall&&north>=175.5-radius&&north<=208.5+radius)return true;
+      // Canonical greenhouse planting trays and the west sample bench have
+      // matching physical bounds; keep the route in the existing 4 m aisle.
+      for(let bed=0;bed<6;bed++){
+        const center=208-17+bed*6.8;
+        if(Math.abs(east-center)<=1.35+radius&&Math.abs(north-190)<=5.4+radius)return true;
+      }
+      if(Math.abs(east-223)<=1.1+radius&&Math.abs(north-195)<=.5+radius)return true;
+    }
+    return false;
+  };
+  const groundRoute = routeOverTerrain(options,sceneBlocked);
   for (let segment = 0; segment < groundRoute.length - 1; segment++) {
     const a = groundRoute[segment]!;
     const b = groundRoute[segment + 1]!;
@@ -120,7 +145,7 @@ function validateRoute(options: GoalBFloatingGardenDomeOptions) {
       const east = a.east + dx * t;
       const north = a.north + dn * t;
       const height = sampleSupport(options, east, north, 'dome route');
-      if (options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)) {
+      if (options.blocked(east, north, height, BODY_RADIUS, BODY_HEIGHT)||sceneBlocked(east,north,height)) {
         throw new Error(`Canonical host blocks dome route at (${east.toFixed(2)}, ${north.toFixed(2)}); build fails closed.`);
       }
       // Check a 4 m clear route corridor. Cross-section samples are terrain
@@ -208,8 +233,8 @@ export function buildGoalBFloatingGardenDome(options: GoalBFloatingGardenDomeOpt
   if (!options || typeof options.supportAt !== 'function' || typeof options.blocked !== 'function') {
     throw new TypeError('Canonical supportAt and blocked callbacks are required for the floating-garden dome.');
   }
-  const routeSamples = validateRoute(options);
   const ground = validateLandmarkGround(options);
+  const routeSamples = validateRoute(options,ground.greenhouse);
   const greenhouse = goalBFloatingGardenDomeAnchors.greenhouse;
   const rootGarden = goalBFloatingGardenDomeAnchors.crystalRootGarden;
   const greenhouseY = ground.greenhouse;

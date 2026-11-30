@@ -184,12 +184,15 @@ function buildLocalCabinFixture(
   });
   const trim = new MeshStandardMaterial({ color: 0x9b8660, emissive: 0x241b0e, emissiveIntensity: .16, roughness: .68, metalness: .45 });
   const dark = new MeshStandardMaterial({ color: 0x202a31, emissive: 0x0d151a, emissiveIntensity: .24, roughness: .9, metalness: .15 });
+  const reactorCore = new MeshStandardMaterial({
+    color: 0x52696b, emissive: 0x46a6a3, emissiveIntensity: .92, roughness: .72, metalness: .34,
+  });
   const light = new MeshStandardMaterial({
     color: id === 'reactor' ? 0x806b42 : 0x9b7757,
     emissive: id === 'reactor' ? 0x30210a : 0x2e1508,
     roughness: .6,
   });
-  for (const material of [hull, trim, dark, light]) materials.add(material);
+  for (const material of [hull, trim, dark, light, reactorCore]) materials.add(material);
   const halfWidth = 2.6;
   const wallH = 3.45;
   const wallT = .18;
@@ -229,7 +232,23 @@ function buildLocalCabinFixture(
     add('broadcast-antenna-waveguide', trim, 0, 2.84, depth * .55, 2.2, .08, .08);
   } else {
     add('reactor-core-shell', hull, 0, 1.7, depth * .56, 1.8, 2.75, 1.8);
-    add('reactor-disabled-core', dark, 0, 1.7, depth * .56, 1.18, 2.1, 1.18);
+    add('reactor-disabled-core', reactorCore, 0, 1.7, depth * .56, 1.18, 2.1, 1.18);
+    // Subtle face hardware breaks the large plain core slab in the real
+    // first-person view. These flush, visual-only ribs add no support,
+    // collision, power-state, or interaction authority.
+    const coreFace = depth * .56 - .91;
+    const facePart = (name:string, material:Material, x:number, y:number, width:number, height:number) => {
+      const mesh = new Mesh(box, material);
+      mesh.name = name;
+      mesh.position.set(x, y, -coreFace);
+      mesh.scale.set(width, height, .035);
+      mesh.userData = { visualOnly:true, interactionAuthority:false, powerAuthority:false };
+      room.add(mesh);
+    };
+    facePart('reactor-core-face-glow',reactorCore,0,1.7,.72,1.54);
+    for(const x of [-.42,.42])facePart('reactor-core-face-rail',trim,x,1.7,.045,1.72);
+    for(const y of [1.08,1.40,1.72,2.04,2.36])facePart('reactor-core-service-groove',dark,0,y,.70,.035);
+    for(let i=0;i<4;i++)facePart('reactor-core-status-lens',light,-.27+i*.18,2.60,.07,.055);
     for (let i = 0; i < 4; i++) {
       const x = i < 2 ? -1.42 : 1.42;
       const n = depth * .43 + (i % 2) * depth * .26;

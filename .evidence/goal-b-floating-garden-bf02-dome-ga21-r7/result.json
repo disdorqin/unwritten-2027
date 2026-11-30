@@ -1,0 +1,129 @@
+{
+  "source": "603866fe0ad9988ef19d0579ef4b2a96551f586b",
+  "room": "dome",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 493,
+      "triangles": 139756,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "02-greenhouse-entry-ga21",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": -3.6247818366024953,
+      "airborne": false,
+      "walked": 347.9600000000004,
+      "rejected": 0,
+      "draws": 101,
+      "triangles": 132442,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "03-greenhouse-interior-ga21",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": -4.674721836602499,
+      "airborne": false,
+      "walked": 347.9600000000004,
+      "rejected": 0,
+      "draws": 180,
+      "triangles": 133604,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-greenhouse-aisle-ga21",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": -6.234421836602493,
+      "airborne": false,
+      "walked": 347.9600000000004,
+      "rejected": 0,
+      "draws": 212,
+      "triangles": 135548,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-crystal-root-garden-ga21",
+      "foot": {
+        "east": 341.7552632556784,
+        "north": 339.7172245218885,
+        "height": 53.68314839974278
+      },
+      "yaw": -5.515321836602461,
+      "airborne": false,
+      "walked": 603.9359999999996,
+      "rejected": 0,
+      "draws": 100,
+      "triangles": 133472,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-return-ga21",
+      "foot": {
+        "east": 80.30932073520673,
+        "north": 64.20541444931142,
+        "height": 42.356866756369065
+      },
+      "yaw": -2.426521836602178,
+      "airborne": false,
+      "walked": 1128.55300000001,
+      "rejected": 0,
+      "draws": 4,
+      "triangles": 131148,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "07-return",
+      "foot": {
+        "east": 80.30932073520673,
+        "north": 64.20541444931142,
+        "height": 42.356866756369065
+      },
+      "yaw": -3.1168218366021803,
+      "airborne": false,
+      "walked": 1128.55300000001,
+      "rejected": 0,
+      "draws": 3,
+      "triangles": 131116,
+      "fixture": false,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "canonical-dome-route"
+}

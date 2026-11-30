@@ -1,0 +1,511 @@
+{
+  "source": "603866fe0ad9988ef19d0579ef4b2a96551f586b",
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "summit": {
+        "view": "summit",
+        "tier": "silhouette",
+        "yaw": 0,
+        "night": false,
+        "dream": false,
+        "prepared": false,
+        "fps": 8,
+        "drawCalls": 27,
+        "triangles": 3408
+      }
+    },
+    {
+      "valley": {
+        "view": "ground",
+        "tier": "hidden",
+        "yaw": 0,
+        "night": false,
+        "dream": false,
+        "prepared": false,
+        "fps": 60,
+        "drawCalls": 1,
+        "triangles": 4
+      }
+    },
+    {
+      "approach": {
+        "view": "aircraft",
+        "tier": "full",
+        "yaw": 0,
+        "night": false,
+        "dream": false,
+        "observatoryAccess": {
+          "stairCenter": {
+            "x": 13.95,
+            "z": -4.7
+          },
+          "galleryY": 1.28,
+          "upperY": 4.055,
+          "stairRadius": 0.98,
+          "stairStartAngle": 0.6347396636349363,
+          "stairTopAngle": 6.792261264670931,
+          "stairTopY": 4,
+          "bridgeEnd": {
+            "x": 16.132988078777558,
+            "z": -3.4815735361068896
+          }
+        },
+        "prepared": true,
+        "fps": 3,
+        "drawCalls": 250,
+        "triangles": 125796,
+        "flight": {
+          "point": {
+            "east": -14,
+            "north": -142.97267480000056,
+            "height": 767.2495749362049
+          },
+          "heading": 0,
+          "speed": 15,
+          "bank": 0,
+          "phase": "airborne",
+          "elapsed": 7.679600000000005,
+          "metres": 107.02732520000063,
+          "rollMetres": 0,
+          "slideLeft": 0,
+          "recoverLeft": 0,
+          "glideShare": 1,
+          "recovery": null,
+          "touchdown": null,
+          "waterSkims": 0,
+          "ceilingReached": false,
+          "throttle": "off",
+          "fuelSeconds": 600,
+          "thrust": 0,
+          "airspace": "above-clouds",
+          "usesBothHands": true,
+          "damage": 0
+        }
+      }
+    },
+    {
+      "landed": {
+        "view": "city",
+        "tier": "full",
+        "foot": {
+          "x": -14,
+          "y": 0,
+          "z": 37.23767480000004
+        },
+        "yaw": 0,
+        "night": false,
+        "dream": false,
+        "observatoryAccess": {
+          "stairCenter": {
+            "x": 13.95,
+            "z": -4.7
+          },
+          "galleryY": 1.28,
+          "upperY": 4.055,
+          "stairRadius": 0.98,
+          "stairStartAngle": 0.6347396636349363,
+          "stairTopAngle": 6.792261264670931,
+          "stairTopY": 4,
+          "bridgeEnd": {
+            "x": 16.132988078777558,
+            "z": -3.4815735361068896
+          }
+        },
+        "prepared": true,
+        "fps": 60,
+        "drawCalls": 244,
+        "triangles": 124216,
+        "flight": {
+          "point": {
+            "east": -14,
+            "north": -37.23767480000004,
+            "height": 750
+          },
+          "heading": 0,
+          "speed": 0,
+          "bank": 0,
+          "phase": "landed",
+          "elapsed": 14.87856666666693,
+          "metres": 212.76232520000028,
+          "rollMetres": 0,
+          "slideLeft": 0,
+          "recoverLeft": 0,
+          "glideShare": 1,
+          "recovery": null,
+          "touchdown": "roof",
+          "waterSkims": 0,
+          "ceilingReached": false,
+          "throttle": "off",
+          "fuelSeconds": 600,
+          "thrust": 0,
+          "airspace": "above-clouds",
+          "usesBothHands": false,
+          "damage": 0
+        }
+      }
+    },
+    {
+      "name": "13-wing-rack",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": 11.838126464831731,
+        "y": 0,
+        "z": 29.398585320508165
+      },
+      "yaw": 3.1069499999999968,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 61,
+      "drawCalls": 24,
+      "triangles": 66148,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    },
+    {
+      "name": "14-residences",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": 29.90830278839983,
+        "y": 0,
+        "z": 18.909068053766568
+      },
+      "yaw": 3.10695000000001,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 60,
+      "drawCalls": 24,
+      "triangles": 66148,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    },
+    {
+      "name": "14b-residence-front",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": 30.141520869848733,
+        "y": 0,
+        "z": 35.0308996702927
+      },
+      "yaw": 6.241620000000016,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 60,
+      "drawCalls": 216,
+      "triangles": 98484,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    },
+    {
+      "name": "15-greenhouse",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": 38.98869945087646,
+        "y": 0,
+        "z": -24.338518191301173
+      },
+      "yaw": 6.2693399999999695,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 60,
+      "drawCalls": 24,
+      "triangles": 66724,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    },
+    {
+      "name": "16-ship-gallery",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": -32.04109486722126,
+        "y": 0,
+        "z": -21.340357997600762
+      },
+      "yaw": 6.241949999999952,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 60,
+      "drawCalls": 23,
+      "triangles": 65996,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    },
+    {
+      "name": "17-beacon",
+      "view": "city",
+      "tier": "full",
+      "foot": {
+        "x": -16.01390296772639,
+        "y": 0,
+        "z": -24.85765774553206
+      },
+      "yaw": 0.028379999999957304,
+      "night": true,
+      "dream": false,
+      "observatoryAccess": {
+        "stairCenter": {
+          "x": 13.95,
+          "z": -4.7
+        },
+        "galleryY": 1.28,
+        "upperY": 4.055,
+        "stairRadius": 0.98,
+        "stairStartAngle": 0.6347396636349363,
+        "stairTopAngle": 6.792261264670931,
+        "stairTopY": 4,
+        "bridgeEnd": {
+          "x": 16.132988078777558,
+          "z": -3.4815735361068896
+        }
+      },
+      "prepared": true,
+      "fps": 60,
+      "drawCalls": 29,
+      "triangles": 74876,
+      "flight": {
+        "point": {
+          "east": -14,
+          "north": -37.23767480000004,
+          "height": 750
+        },
+        "heading": 0,
+        "speed": 0,
+        "bank": 0,
+        "phase": "landed",
+        "elapsed": 14.87856666666693,
+        "metres": 212.76232520000028,
+        "rollMetres": 0,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 1,
+        "recovery": null,
+        "touchdown": "roof",
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "off",
+        "fuelSeconds": 600,
+        "thrust": 0,
+        "airspace": "above-clouds",
+        "usesBothHands": false,
+        "damage": 0
+      }
+    }
+  ],
+  "step": "new district first-person circuit"
+}

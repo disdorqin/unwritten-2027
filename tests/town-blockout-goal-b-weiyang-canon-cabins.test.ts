@@ -39,6 +39,10 @@ test('five canonical cabins mount on frozen ports with clear walk-in entries', (
     }
     assert.ok(ring.group.getObjectByName('broadcast-frequency-display'));
     assert.ok(ring.group.getObjectByName('reactor-disabled-core'));
+    assert.ok(ring.group.getObjectByName('reactor-core-face-glow'));
+    const coreFaceRail=ring.group.getObjectByName('reactor-core-face-rail');
+    assert.ok(coreFaceRail);
+    assert.deepEqual(coreFaceRail.userData,{visualOnly:true,interactionAuthority:false,powerAuthority:false});
     assert.equal(cabins.isWalkable(cabins.cabins[0]!.port.east, cabins.cabins[0]!.port.north, 'docking'), false,
       'the seam exactly at the door plane is not reported as a supported capsule center');
 
@@ -145,6 +149,10 @@ test('canon cabin plate materials keep a subtle readable emissive lift without d
     assert.equal(trim?.emissiveIntensity, .16);
     assert.equal(dark?.emissive?.getHex(), 0x0d151a);
     assert.equal(dark?.emissiveIntensity, .24);
+    const core = materialOf('reactor-disabled-core');
+    assert.equal(core?.emissive?.getHex(), 0x46a6a3,
+      'localized core self-emission makes the reactor readable without global cabin lighting');
+    assert.equal(core?.emissiveIntensity, .92);
     assert.equal(cabins.group.children.some(child => child.type.includes('Light')), false,
       'readability uses static material energy rather than per-room runtime lights');
   } finally {

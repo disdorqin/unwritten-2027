@@ -127,7 +127,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-look]').forEach(button=>{
 });
 document.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach(button=>button.onclick=()=>chooseDeck(button.dataset.deck as WeiyangDeckId));
 addEventListener('keydown',e=>{
-  if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
+  if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
   if(e.code==='KeyE'&&!e.repeat){interact('keyboard');renderActivityPanel();}
   if(activeLifeActivity&&lifeActivities.snapshot()[activeLifeActivity]?.state==='active'){
     if(activeLifeActivity==='weiyang.hydroponics-flow'){
@@ -154,7 +154,9 @@ addEventListener('keyup',e=>keys.delete(e.code));
 let last=performance.now(),walked=0,blocked=0,elapsed=0;
 function frame(now:number){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
-  yaw+=(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*dt*1.8;
+  // Cap per-frame keyboard turn increments so low-FPS first-person review
+  // stays aimable and narrow cabin approaches do not accumulate lateral drift.
+  yaw+=(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*Math.min(dt,.025)*1.8;
   const ride=ship.ring.advanceElevator(dt);
   if(ride.passengerFoot){
     foot=ride.passengerFoot;

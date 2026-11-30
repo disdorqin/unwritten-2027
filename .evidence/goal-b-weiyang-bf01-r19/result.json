@@ -1,0 +1,3771 @@
+{
+  "source": "603866fe0ad9988ef19d0579ef4b2a96551f586b",
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "docking",
+      "foot": {
+        "east": 255.9058273950394,
+        "north": 295.5181066938032,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": -0.034263673205112755,
+      "walked": 99.28679999999987,
+      "blocked": 0,
+      "elapsed": 28.22949999999984,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 61,
+      "triangles": 15608,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "broadcast",
+      "foot": {
+        "east": 215.05439190154704,
+        "north": 257.88767485525955,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": -1.53402367320512,
+      "walked": 193.27559999999943,
+      "blocked": 0,
+      "elapsed": 53.426200000000755,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 75,
+      "triangles": 7008,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "six-route-selector",
+      "foot": {
+        "east": 254.2985807422937,
+        "north": 210.49631404656395,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": 4.076756326794924,
+      "walked": 280.76520000000227,
+      "blocked": 0,
+      "elapsed": 74.9568000000028,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 41,
+      "triangles": 6396,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "expedition-251.5",
+      "foot": {
+        "east": 251.73911008800445,
+        "north": 205.1930239511631,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": 3.1767563267949237,
+      "walked": 287.16540000000225,
+      "blocked": 0,
+      "elapsed": 77.60640000000322,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 27,
+      "triangles": 6228,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "expedition-256",
+      "foot": {
+        "east": 255.63041598056145,
+        "north": 204.95973371724844,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": 3.1168163267949183,
+      "walked": 291.066000000002,
+      "blocked": 0,
+      "elapsed": 80.08950000000365,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 27,
+      "triangles": 6228,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "expedition-260.5",
+      "foot": {
+        "east": 260.12927132986886,
+        "north": 204.9259471744834,
+        "height": 0
+      },
+      "deck": "middle",
+      "yaw": 3.116636326794934,
+      "walked": 295.56540000000206,
+      "blocked": 0,
+      "elapsed": 82.65570000000402,
+      "elevator": {
+        "deck": "middle",
+        "phase": "open",
+        "carHeight": 0,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 27,
+      "triangles": 6228,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "lift-lower",
+      "foot": {
+        "east": 255.92307984314027,
+        "north": 253.3049277895678,
+        "height": -6
+      },
+      "deck": "lower",
+      "yaw": 3.1169963267949248,
+      "walked": 357.15360000000186,
+      "blocked": 0,
+      "elapsed": 103.26980000000718,
+      "elevator": {
+        "deck": "lower",
+        "phase": "open",
+        "carHeight": -6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 256,
+      "triangles": 76628,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "reactor",
+      "foot": {
+        "east": 255.99327214832,
+        "north": 216.5273211076899,
+        "height": -6
+      },
+      "deck": "lower",
+      "yaw": 3.1767563267949144,
+      "walked": 394.34999999999934,
+      "blocked": 0,
+      "elapsed": 112.96860000000886,
+      "elevator": {
+        "deck": "lower",
+        "phase": "open",
+        "carHeight": -6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 110,
+      "triangles": 18380,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "lower-cargo",
+      "foot": {
+        "east": 206.3581796641758,
+        "north": 256.09710502904534,
+        "height": -6
+      },
+      "deck": "lower",
+      "yaw": 4.676336326794922,
+      "walked": 482.7383999999963,
+      "blocked": 0,
+      "elapsed": 132.23280000001222,
+      "elevator": {
+        "deck": "lower",
+        "phase": "open",
+        "carHeight": -6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 27,
+      "triangles": 6228,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "lower-maintenance",
+      "foot": {
+        "east": 305.65793929666177,
+        "north": 256.08744762396117,
+        "height": -6
+      },
+      "deck": "lower",
+      "yaw": 1.6172363267949168,
+      "walked": 586.724399999994,
+      "blocked": 0,
+      "elapsed": 154.91310000001747,
+      "elevator": {
+        "deck": "lower",
+        "phase": "open",
+        "carHeight": -6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 355,
+      "triangles": 18228,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "lift-upper",
+      "foot": {
+        "east": 255.91585545295825,
+        "north": 253.32961062855475,
+        "height": 6
+      },
+      "deck": "upper",
+      "yaw": 3.1459763267949987,
+      "walked": 643.420199999995,
+      "blocked": 0,
+      "elapsed": 179.94320000002318,
+      "elevator": {
+        "deck": "upper",
+        "phase": "open",
+        "carHeight": 6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 254,
+      "triangles": 76604,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "foot": {
+        "east": 256.01398199557644,
+        "north": 295.71939856405777,
+        "height": 6
+      },
+      "deck": "upper",
+      "yaw": -1.113363673205038,
+      "walked": 693.4169999999925,
+      "blocked": 0,
+      "elapsed": 192.59160000002612,
+      "elevator": {
+        "deck": "upper",
+        "phase": "open",
+        "carHeight": 6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 109,
+      "triangles": 20164,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "bridge-side",
+      "foot": {
+        "east": 257.79170333536615,
+        "north": 295.7317383838137,
+        "height": 6
+      },
+      "deck": "upper",
+      "yaw": -7.413003673204959,
+      "walked": 697.1153999999927,
+      "blocked": 0,
+      "elapsed": 196.77450000002705,
+      "elevator": {
+        "deck": "upper",
+        "phase": "open",
+        "carHeight": 6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 120,
+      "triangles": 20380,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "captain",
+      "foot": {
+        "east": 295.51511821558626,
+        "north": 255.952039015873,
+        "height": 6
+      },
+      "deck": "upper",
+      "yaw": -11.04126367320472,
+      "walked": 790.9037999999921,
+      "blocked": 0,
+      "elapsed": 220.9379000000326,
+      "elevator": {
+        "deck": "upper",
+        "phase": "open",
+        "carHeight": 6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 602,
+      "triangles": 33928,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "upper-observatory",
+      "foot": {
+        "east": 206.2877864332977,
+        "north": 256.0778688264957,
+        "height": 6
+      },
+      "deck": "upper",
+      "yaw": -7.890363673204617,
+      "walked": 899.1887999999874,
+      "blocked": 0,
+      "elapsed": 245.7514000000383,
+      "elevator": {
+        "deck": "upper",
+        "phase": "open",
+        "carHeight": 6,
+        "doorsOpen": true,
+        "passengerBoarded": false
+      },
+      "draws": 25,
+      "triangles": 6408,
+      "navigation": {
+        "accepted": true,
+        "activityId": "weiyang.navigation-simulation",
+        "domainId": "weiyang-orbital-station",
+        "partId": "bridge-chart-console",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "bearings": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "navigationAnchor": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "diagnostic": {
+        "accepted": true,
+        "activityId": "weiyang.equipment-diagnostic",
+        "domainId": "weiyang-orbital-station",
+        "partId": "engine-three-channel-panel",
+        "state": "idle",
+        "progress": 0,
+        "total": 3,
+        "levels": [
+          0,
+          0,
+          0
+        ],
+        "localOnly": true
+      },
+      "diagnosticAnchor": {
+        "east": 320.5,
+        "north": 261.1,
+        "height": 0
+      },
+      "lifeActivities": {
+        "weiyang.hydroponics-flow": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        },
+        "weiyang.cargo-stowage": {
+          "state": "idle",
+          "progress": 0,
+          "total": 3
+        }
+      },
+      "selectedTarget": "alien-signal-observatory",
+      "gateStates": [
+        "locked",
+        "locked",
+        "locked"
+      ],
+      "rooms": [
+        {
+          "id": "observation",
+          "approach": {
+            "east": 299.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "berth",
+          "approach": {
+            "east": 299.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 299.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "dining",
+          "approach": {
+            "east": 306.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "medical",
+          "approach": {
+            "east": 306.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 306.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "hydroponics",
+          "approach": {
+            "east": 313.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cargo",
+          "approach": {
+            "east": 313.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 313.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "engine",
+          "approach": {
+            "east": 320.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "airlock",
+          "approach": {
+            "east": 320.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 320.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "escape",
+          "approach": {
+            "east": 327.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "cold-storage",
+          "approach": {
+            "east": 327.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 327.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "corridor",
+          "approach": {
+            "east": 334.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 261.1,
+            "height": 0
+          }
+        },
+        {
+          "id": "memorial",
+          "approach": {
+            "east": 334.5,
+            "north": 255.55,
+            "height": 0
+          },
+          "center": {
+            "east": 334.5,
+            "north": 250.9,
+            "height": 0
+          }
+        },
+        {
+          "id": "antenna-watch",
+          "approach": {
+            "east": 341.5,
+            "north": 256.45,
+            "height": 0
+          },
+          "center": {
+            "east": 341.5,
+            "north": 261.1,
+            "height": 0
+          }
+        }
+      ]
+    }
+  ],
+  "step": "captain"
+}

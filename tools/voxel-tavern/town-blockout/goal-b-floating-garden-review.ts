@@ -23,6 +23,7 @@ const groundBlocked=(e:number,n:number,y:number,r:number,h:number)=>terrain
 const dome=islesMode?undefined:buildGoalBFloatingGardenDome({supportAt,blocked:groundBlocked});
 const isles=islesMode?await buildGoalBFloatingGardenScene({supportAt,blocked:groundBlocked}):undefined;
 const world=dome??isles!;
+if(dome)Object.assign(window,{goalBGardenCanonicalRoute:dome.route,goalBGardenAnchors:dome.anchors});
 const scene=new Scene();scene.background=new Color('#acd3cb');scene.fog=new Fog('#acd3cb',210,620);scene.add(world.group);if(terrain)scene.add(terrain.group);
 const floor=canonicalMode?undefined:new Mesh(new PlaneGeometry(512,512),new MeshLambertMaterial({color:'#899c75'}));
 if(floor){floor.rotation.x=-Math.PI/2;floor.position.set(256,height,-256);floor.name='explicit-review-flat-fixture';scene.add(floor);}
@@ -43,7 +44,7 @@ const flight=isles?createGoalBFloatingGardenFlight({supportHeightAt:isles.suppor
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
 addEventListener('blur',()=>keys.clear());
 addEventListener('keydown',event=>{
- if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(event.code)){keys.add(event.code);event.preventDefault();}
+ if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight'].includes(event.code)){keys.add(event.code);event.preventDefault();}
  if(event.code==='KeyE'&&!event.repeat&&!airborne&&isles&&flight){
   const launch=isles.islands.launch;
   if(Math.hypot(foot.east-launch.east,foot.north-launch.north)>.23||Math.abs(foot.height-launch.height)>.08)return;
@@ -67,6 +68,7 @@ function walk(east:number,north:number){
 }
 function frame(now:number){
  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+ if(!airborne)yaw+=(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*dt*1.8;
  if(airborne&&flight){
   const state=flight.advance(dt,{pitch:keys.has('KeyS')?-.45:keys.has('KeyW')?.35:0,turn:Number(keys.has('KeyD'))-Number(keys.has('KeyA'))});
   if(state){foot={east:state.east,north:state.north,height:state.height};yaw=state.heading;airborne=state.phase!=='landed';}

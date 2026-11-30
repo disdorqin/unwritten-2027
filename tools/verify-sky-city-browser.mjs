@@ -34,21 +34,20 @@ const snapshot = () => page.evaluate(() => window.lastSkyCityFrame);
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 async function turn(heading) {
-  for (let attempt = 0; attempt < 14; attempt++) {
-    const delta = wrap(heading - (await snapshot()).yaw);
-    if (Math.abs(delta) < .005) return;
-    await page.mouse.move(410, 264);
-    await page.mouse.down();
-    await page.mouse.move(410 + Math.round(Math.max(-220, Math.min(220, delta / .003))), 264);
-    await page.mouse.up();
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-  }
-  throw new Error('Mouse drag did not reach desired heading');
+  const delta=wrap(heading-(await snapshot()).yaw);if(Math.abs(delta)<.05)return;
+  const key=delta>0?'ArrowRight':'ArrowLeft';await page.keyboard.down(key);
+  try{await page.waitForFunction(target=>Math.abs(Math.atan2(Math.sin(target-window.lastSkyCityFrame.yaw),Math.cos(target-window.lastSkyCityFrame.yaw)))<.05,heading,{timeout:Math.ceil(Math.abs(delta)/1.65*1000+4500)});}
+  finally{await page.keyboard.up(key);}
 }
 
 async function walk([x, y, z], epsilon = .30) {
   const previous = (await snapshot()).foot;
-  if (Math.hypot(previous.x - x, previous.z - z) < epsilon) return previous;
+  const distance=Math.hypot(previous.x-x,previous.z-z);
+  if (distance < epsilon) return previous;
+  // Keyboard-only yaw updates are quantized to rendered frames; re-aim every
+  // three metres so small angular error cannot drift a corridor route into a wall.
+  if(distance>3){const segments=Math.ceil(distance/3);let foot=previous;for(let i=1;i<=segments;i++)foot=await walk([
+    previous.x+(x-previous.x)*i/segments,y,previous.z+(z-previous.z)*i/segments],epsilon);return foot;}
   await turn(Math.atan2(x - previous.x, previous.z - z));
   try {
     await page.keyboard.down('w');
@@ -84,10 +83,10 @@ try {
   await page.waitForFunction(() => window.lastSkyCityFrame?.tier === 'silhouette');
   result.checks.push({ summit: await snapshot() });
   await shot('01-summit');
-  await page.getByRole('button', { name: '地面', exact: true }).click();
+  await page.getByRole('button', { name: '地面', exact: true }).focus();await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.lastSkyCityFrame?.tier === 'hidden');
   result.checks.push({ valley: await snapshot() });
-  await page.getByRole('button', { name: '绝顶', exact: true }).click();
+  await page.getByRole('button', { name: '绝顶', exact: true }).focus();await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.lastSkyCityFrame?.tier === 'silhouette');
   result.step = 'flight and touchdown';
   await page.keyboard.press('e');
@@ -141,6 +140,12 @@ try {
     async function visit(name,points,heading){
       for(const [x,z] of points)await walk([x,0,z],.22);
       await turn(heading);await shot(name+'-day');
+      if(name==='15-greenhouse'){
+        await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===true);
+        await shot('15-greenhouse-dream-same-camera');
+        await page.keyboard.press('m');await page.waitForFunction(()=>window.lastSkyCityFrame?.dream===false);
+        await shot('15-greenhouse-empty-same-camera');
+      }
       await page.keyboard.press('n');await page.waitForFunction(()=>window.lastSkyCityFrame?.night===true);
       await shot(name+'-night');result.checks.push({name,...await snapshot()});
       await page.keyboard.press('n');await page.waitForFunction(()=>window.lastSkyCityFrame?.night===false);

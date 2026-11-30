@@ -96,7 +96,8 @@ test('dome fails closed for missing, non-finite, blocked, or over-grade canonica
   const base = flatFixture();
   assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => undefined }), /Canonical support missing/);
   assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: () => Number.NaN }), /Canonical support missing/);
-  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, blocked: () => true }), /No <=12% GA21 ground route/);
+  assert.throws(() => buildGoalBFloatingGardenDome({ ...base, blocked: () => true }),
+    /Greenhouse footing blocked|No <=12% GA21 ground route/);
   assert.throws(() => buildGoalBFloatingGardenDome({ ...base, supportAt: (east) => east > 170 ? 30 : 18 }), /No <=12% GA21 ground route|route shoulder|exceeds 12% grade/);
 });
 

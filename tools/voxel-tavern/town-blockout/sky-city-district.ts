@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
+  BoxGeometry, CanvasTexture, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
   SphereGeometry,
   MeshStandardMaterial, Object3D, PlaneGeometry, PointLight, SRGBColorSpace, type BufferGeometry,
 } from 'three';
@@ -24,7 +24,7 @@ export function insideSkyCityDistrictFootprint(x:number,z:number,margin=.55){
 }
 const colors = {
   ivory:'#e4dfc7', stone:'#aaa992', dark:'#52645d', bronze:'#99835e',
-  wood:'#886e52', copper:'#6c8e85', glass:'#b3cbb4', leaf:'#779e58',
+  wood:'#886e52', copper:'#6c8e85', glass:'#b3cbb4', leaf:'#779e58', moss:'#63854a',
   pale:'#d7d9a4', cloth:'#647d72', clay:'#b27c57', paper:'#ddd2ac', clearGlass:'#b3d5c9',
   sandstone:'#b9a78c', mortar:'#837b6a', brass:'#b89963', slate:'#566c73', rust:'#956d4c',
 } as const;
@@ -37,7 +37,8 @@ type Finish = keyof typeof colors;
 export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean) {
   const group = new Group(); group.name='sky-city-residential-and-service-quarter';
   const solids:Solid[]=[];
-  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8), sprout=new OctahedronGeometry(1,0);
+  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8), sprout=new OctahedronGeometry(1,0),
+    greenhouseBlade=new ConeGeometry(.5,1,5,1), greenhouseBloom=new SphereGeometry(1,6,4);
   const tmp=new Object3D();
   const batches=new Map<string,{geometry:BufferGeometry;material:MeshLambertMaterial; matrices:typeof tmp.matrix[];tints:Color[]}>();
   const opaque=new MeshLambertMaterial({color:'#ffffff',map:createSkyCitySurfaceGrain()});
@@ -161,11 +162,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
         for(let i=0;i<6;i++){
           const px=x+a*2.7,pz=z-d/2+1.4+i*.83;
           part('mortar',px,.67,pz,.64,.14,.68);
-          part('leaf',px,.91,pz,.34,.50,.34,false,.4,sprout);
+          // Break the mirrored seedling row into three low-poly silhouettes
+          // and a restrained height rhythm while preserving each raised bed,
+          // its support, and the clear central aisle.
+          const height=[.58,1.02,.72,1.18,.64,.90][i]!;
+          const main=i%3===0?greenhouseBlade:i%3===1?sprout:greenhouseBloom;
+          part(i%3===1?'leaf':'moss',px,.91+height/2,pz,.32,height,.32,false,.4+(i%2)*.24,main);
           for(let j=0;j<3;j++){
-            const xOffset=(j-1)*.19,yaw=j*.52;
-            part('leaf',px+xOffset,1.11+j*.14,pz+.12,.21,.20,.18,false,yaw,sprout);
-            part('pale',px+xOffset,1.26+j*.14,pz+.12,.095,.105,.09,false,yaw+.18,sprout);
+            const xOffset=(j-1)*.19+((i+j)%2)*.045,yaw=j*.52+((i%2)*.18);
+            const crown=(i+j)%3===0?greenhouseBlade:(i+j)%3===1?sprout:greenhouseBloom;
+            const crownHeight=.20+((i+j)%3)*.035;
+            part((i+j)%3===2?'pale':'leaf',px+xOffset,.91+height*.68+j*.035,pz+.12,
+              .17,crownHeight,.16,false,yaw,crown);
           }
           if(i%2===0)part('copper',px,1.80,pz,.07,2.3,.07);
         }
