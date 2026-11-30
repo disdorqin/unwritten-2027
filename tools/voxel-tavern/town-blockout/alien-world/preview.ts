@@ -60,6 +60,7 @@ orbit.update();
 let active: GoalARegionScene | undefined;
 let activeDomain = GOAL_A_DOMAINS[0];
 let walking = false;
+let savedWalk: {position:THREE.Vector3;yaw:number;pitch:number}|undefined;
 let yaw = 0, pitch = -0.1;
 let lastTime = performance.now();
 let lastStats = lastTime;
@@ -137,7 +138,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   const domain = GOAL_A_DOMAINS.find((item) => item.id === id);
   if (!domain) return;
   if (document.pointerLockElement) document.exitPointerLock();
-  walking = false;
+  walking = false;savedWalk=undefined;keys.clear();
   orbit.enabled = true;
   if (active) {
     scene.remove(active.root);
@@ -174,26 +175,32 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
 
 function setWalking(next: boolean): void {
   if (!active) return;
-  walking = next;
-  orbit.enabled = !next;
-  if (next) {
-    const support = supportAtRegion(active, activeDomain.entry.east, activeDomain.entry.north);
-    if (!support) { walking = false; orbit.enabled = true; return; }
-    const focus = activeDomain.route[1] ?? activeDomain.pois[0];
-    yaw = -Math.atan2(focus.east - activeDomain.entry.east, focus.north - activeDomain.entry.north);
-    pitch = -0.05;
+  if(next===walking)return;
+  keys.clear();focusedInteraction=undefined;
+  if(!next){
+    // Escape may be consumed by the browser. Retain the exact foot and view.
+    savedWalk={position:camera.position.clone(),yaw,pitch};
+    $('position').textContent=`${camera.position.x.toFixed(1)} / ${(-camera.position.z).toFixed(1)} / ${(camera.position.y-1.65).toFixed(1)}`;
+    if(relayCalibration.status==='active')operateRelay('cancel');
+    if(geologyState.status==='active')operateGeology('cancel');
+    walking=false;orbit.enabled=true;
+    if(document.pointerLockElement===canvas)document.exitPointerLock();
+  }else{
+    const support=supportAtRegion(active,activeDomain.entry.east,activeDomain.entry.north);
+    if(!support)return;
+    walking=true;orbit.enabled=false;
+    if(savedWalk){
+      camera.position.copy(savedWalk.position);yaw=savedWalk.yaw;pitch=savedWalk.pitch;
+    }else{
+      const focus=activeDomain.route[1]??activeDomain.pois[0];
+      yaw=-Math.atan2(focus.east-activeDomain.entry.east,focus.north-activeDomain.entry.north);pitch=-.05;
+      camera.position.set(activeDomain.entry.east,support.height+1.65,-activeDomain.entry.north);
+    }
     syncEye();
-    const next = activeDomain.route[1] ?? activeDomain.pois[0];
-    const routeEast = next.east - activeDomain.entry.east;
-    const routeNorth = next.north - activeDomain.entry.north;
-    const routeLength = Math.hypot(routeEast, routeNorth) || 1;
-    const spawnEast = activeDomain.entry.east + routeEast / routeLength * 6;
-    const spawnNorth = activeDomain.entry.north + routeNorth / routeLength * 6;
-    const spawnSupport = supportAtRegion(active, spawnEast, spawnNorth) ?? support;
-    camera.position.set(spawnEast, spawnSupport.height + 1.65, -spawnNorth);
+    $('position').textContent=`${camera.position.x.toFixed(1)} / ${(-camera.position.z).toFixed(1)} / ${(camera.position.y-1.65).toFixed(1)}`;
     canvas.requestPointerLock?.();
   }
-  $('walk').classList.toggle('active', walking);
+  $('walk').classList.toggle('active',walking);
 }
 
 function syncEye(): void {
@@ -211,6 +218,7 @@ function interactionPoint(spec: GoalAInteractionSpec): THREE.Vector3 | undefined
 
 function findFocusedInteraction(): { readonly point: THREE.Vector3; readonly distance: number } | undefined {
   if (!active || !interactionSpec || (interactionState?.completed && activeDomain.id !== 'alien-red-quarry' && activeDomain.id !== 'alien-signal-relay')) return undefined;
+  if(!walking&&savedWalk)return undefined;
   const point = interactionPoint(interactionSpec);
   if (!point) return undefined;
   const toTarget = point.clone().sub(camera.position);
@@ -240,9 +248,10 @@ function updateInteractionHud(now: number): void {
     return;
   }
   focusedInteraction = findFocusedInteraction();
-  if (!focusedInteraction) {
-    prompt.hidden = true;
-    return;
+  if (!focusedInteraction || walking&&focusedInteraction.distance>interactionSpec.range) {
+    if(relayCalibration.status==='active')operateRelay('cancel');
+    if(geologyState.status==='active')operateGeology('cancel');
+    if(!focusedInteraction){prompt.hidden=true;return;}
   }
   const inspectMode = !walking;
   const inRange = focusedInteraction.distance <= interactionSpec.range;
@@ -274,13 +283,14 @@ function updateInteractionHud(now: number): void {
 
 function candidateCanOperate(domainId: string): boolean {
   if (!active || activeDomain.id !== domainId || !interactionSpec) return false;
-  const candidate = focusedInteraction ?? findFocusedInteraction();
+  const candidate = findFocusedInteraction();
   return !!candidate && (!walking || candidate.distance <= interactionSpec.range);
 }
 function relayCanOperate(): boolean { return candidateCanOperate('alien-signal-relay'); }
 
 function operateRelay(action: RelayCalibrationAction): void {
-  if (!relayCanOperate()) return;
+  if(action!=='cancel'&&!relayCanOperate())return;
+  if(action==='cancel'&&relayCalibration.status!=='active')return;
   const result = stepRelayCalibration(relayCalibration, action);
   relayCalibration = result.state;
   $('field-status').textContent = `现场练习：${result.state.message}`;
@@ -303,7 +313,9 @@ function operateRelay(action: RelayCalibrationAction): void {
 }
 
 function operateGeology(action: RedGeologyAction): void {
-  if (!active || activeDomain.id !== 'alien-red-quarry' || !candidateCanOperate('alien-red-quarry')) return;
+  if(!active||activeDomain.id!=='alien-red-quarry')return;
+  if(action!=='cancel'&&!candidateCanOperate('alien-red-quarry'))return;
+  if(action==='cancel'&&geologyState.status!=='active')return;
   geologyState = stepRedGeology(geologyState, action).state;
   const tray = active.root.getObjectByName('goal-a/red-quarry/ax06-sample-tray');
   if (tray instanceof THREE.Group) updateRedGeologyTrayState(tray, geologyState);
@@ -314,7 +326,7 @@ function operateGeology(action: RedGeologyAction): void {
 function completeFocusedInteraction(): void {
   if (!active || !interactionSpec || !interactionState) return;
   if (interactionSpec.id === 'red-quarry-power' && interactionState.completed) { operateGeology(geologyState.status === 'idle' ? 'start' : 'analyze'); return; }
-  const candidate = focusedInteraction ?? findFocusedInteraction();
+  const candidate = findFocusedInteraction();
   if (!candidate) return;
   const inspectMode = !walking;
   const result = performGoalAInteraction(
@@ -347,7 +359,7 @@ function completeFocusedInteraction(): void {
 }
 
 window.addEventListener('keydown', (event) => {
-  if (event.code === 'KeyF') { setWalking(!walking); return; }
+  if (event.code === 'KeyF') { if(!event.repeat)setWalking(!walking); return; }
   if (activeDomain.id === 'alien-signal-relay' && relayCanOperate()) {
     const actions: Partial<Record<string, RelayCalibrationAction>> = {
       KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
@@ -365,6 +377,7 @@ window.addEventListener('keydown', (event) => {
   keys.add(event.code);
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
+window.addEventListener('blur',()=>keys.clear());
 document.addEventListener('pointerlockchange', () => {
   if (!document.pointerLockElement && walking) setWalking(false);
 });
