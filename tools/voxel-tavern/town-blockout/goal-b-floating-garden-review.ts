@@ -6,6 +6,7 @@ import {buildGoalBFloatingGardenTerrain} from './goal-b-floating-garden-terrain'
 import {createGoalBFloatingGardenFlight,type GoalBFloatingGardenFlightPoint} from './goal-b-floating-garden-flight';
 import {GARDEN_GLIDE_APPROACH_DISTANCE,GARDEN_GLIDE_LANDING_RADIUS} from './goal-b-floating-garden-pois';
 import {buildGardenGroundGroves} from './goal-b-garden-ground-groves';
+import {buildGoalBFloatingGardenSky} from './goal-b-floating-garden-sky';
 
 // Independent review fixture ONLY: no terrain generator, registry, live
 // transfer, inventory or server authority. Production must inject GA21.
@@ -31,6 +32,8 @@ const groves=canonicalMode&&new URL(location.href).searchParams.get('groves')!==
 const worldBlocked=(e:number,n:number,y:number,r:number,h:number)=>world.blocked(e,n,y,r,h)||(groves?.blocked(e,n,y,r,h)??false);
 if(dome)Object.assign(window,{goalBGardenCanonicalRoute:dome.route,goalBGardenAnchors:dome.anchors});
 const scene=new Scene();scene.background=new Color('#acd3cb');scene.fog=new Fog('#acd3cb',210,620);scene.add(world.group);if(terrain)scene.add(terrain.group);if(groves)scene.add(groves.group);
+const domeSky=canonicalMode&&dome?buildGoalBFloatingGardenSky(true):undefined;if(domeSky)scene.add(domeSky.group);
+const sky=domeSky??isles?.sky;
 const floor=canonicalMode?undefined:new Mesh(new PlaneGeometry(512,512),new MeshLambertMaterial({color:'#899c75'}));
 if(floor){floor.rotation.x=-Math.PI/2;floor.position.set(256,height,-256);floor.name='explicit-review-flat-fixture';scene.add(floor);}
 document.querySelector<HTMLElement>('#terrain-label')!.textContent=canonicalMode?'GA21真实三角支撑（seed 20270102，512m域，非平地）':'平地测试样例（不代表正式地形）';
@@ -94,6 +97,7 @@ function frame(now:number){
  }
  camera.position.set(foot.east,foot.height+1.65,-foot.north);
  camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
+ sky?.fitCamera(camera);
  renderer.render(scene,camera);status.value=(islesMode?'浮岛区':'生态温室区')+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' / '+foot.height.toFixed(1);
  const guide=document.querySelector<HTMLElement>('#glide-guide')!;
  const target=isles?.pois.anchors.glideRing,remaining=target?Math.hypot(foot.east-target.east,foot.north-target.north):undefined;
@@ -108,4 +112,4 @@ function frame(now:number){
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();flight?.dispose();groves?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});
+addEventListener('pagehide',()=>{look.release();flight?.dispose();groves?.dispose();domeSky?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});

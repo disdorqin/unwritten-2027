@@ -25,7 +25,7 @@ export async function buildGoalBFloatingGardenScene(options: GoalBFloatingGarden
     throw new TypeError('Canonical supportAt and blocked callbacks are required for the floating-garden scene.');
   }
   const islands = buildFloatingGardenIsles({ terrainSupport: options.supportAt });
-  const sky = buildGoalBFloatingGardenSky();
+  const sky = buildGoalBFloatingGardenSky(true);
   let pois: ReturnType<typeof buildGoalBFloatingGardenPois> | undefined;
   const group = new Group();
   group.name = 'goal-b-floating-garden-scene-r1';
