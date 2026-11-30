@@ -278,11 +278,12 @@ function makeCavern() {
       const radius = .4 + Math.sqrt(t + 1) * .42;
       const cx = e + Math.cos(angle) * radius;
       const cn = n + Math.sin(angle) * radius;
-      const height = .8 + stable(cluster * 11 + t, 5) * 5.3;
-      // Three landmark growths (entry, low forest, far wall) use broad
-      // spear facets as focal clusters; the smaller surrounding growths keep
-      // the established silhouette and all gameplay/collision coordinates.
-      const landmark = cluster === 6 || cluster === 26 || cluster === 50;
+      // Three sightline regions (low forest, mid-hall, far wall) receive one
+      // broad/taller leading shard; secondary members retain the original
+      // silhouette to create readable crystal size hierarchy without adding
+      // meshes or changing the established +20 degree growth motif.
+      const landmark = (cluster === 6 || cluster === 37 || cluster === 13 || cluster === 44 || cluster === 21 || cluster === 52) && t === 0;
+      const height = (.8 + stable(cluster * 11 + t, 5) * 5.3) * (landmark ? 1.22 : 1);
       add('shadow', base + '/socket-' + t, cx, h + .10, cn,
         .65, .22, .61);
       // The first visual review showed solid rectangular glowing sticks.
@@ -298,8 +299,8 @@ function makeCavern() {
           // three tier ends float apart despite identical 20° rotations.
           cx - Math.sin(CRYSTAL_CAVERN_CANT_RAD) * height * frac,
           h + Math.cos(CRYSTAL_CAVERN_CANT_RAD) * height * frac + .23, cn,
-          (.4 + (t % 3) * .12) * scale * (landmark && t === 0 ? 1.55 : 1), segmentHeight,
-          (.42 + (t % 2) * .17) * scale * (landmark && t === 0 ? 1.55 : 1),
+          (.4 + (t % 3) * .12) * scale * (landmark ? 2.05 : 1), segmentHeight,
+          (.42 + (t % 2) * .17) * scale * (landmark ? 2.05 : 1),
           false, CRYSTAL_CAVERN_CANT_RAD);
       }
       add('moss', base + '/growth-moss-' + t,
