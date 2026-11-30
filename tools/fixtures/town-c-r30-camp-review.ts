@@ -19,7 +19,22 @@ let mainlineReview:U19MineCartSnapshot|undefined,mainlineRevision=0;
 import type {MineCartSnapshot} from '../../src/shared/underground-mine-cart-track.js';
 let tutorialCartReview:MineCartSnapshot|undefined,tutorialCartRevision=0;
 let reviewCampFoot:{east:number;north:number;height:number}|undefined=interlayerSite.upper.foot,reviewPickaxeClaimed=false;
+import {createUndergroundPumpHouse} from '../../src/presence/underground-pump-house.js';
+import {secondMineDomainId,secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain.js';
+import type {C2PumpHouseActionRole} from '../voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.js';
+const pumpLocalFeet={journal:[-35.25,120.9],pump:[-29.75,119.45],'open-cover':[-31.6,116.75],'strike-blockage':[-31.6,116.75],'reset-lever':[-31.55,118.25],cross:[-32,101.2],ore:[-33.75,105.8]} as const;
+const pumpPoint=(role:C2PumpHouseActionRole)=>secondMineToWorld({east:pumpLocalFeet[role][0],north:pumpLocalFeet[role][1],height:0});
+const closePumpPoint=(a:{east:number;north:number;height:number},b:{east:number;north:number;height:number})=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<.03;
+let reviewCamera:PerspectiveCamera|undefined,pumpClock=performance.now(),pumpHeld=false,pumpLastAt=0,lastPumpFeedback='待机',lastPumpSight:{role:string;dot:number;distance:number}|undefined;
+const createPumpOwner=()=>createUndergroundPumpHouse({domainId:secondMineDomainId,now:()=>pumpClock,readAcceptedFoot:id=>({...reviewCampFoot!,domainId:secondMineDomainId,playerId:id}),
+ canUse:(_id,action,p)=>closePumpPoint(p,pumpPoint(action)),canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
+ config:{drainPerSecond:.2,refillPerSecond:.01,passageWaterLimit:.2,jamEveryPumpMs:10000,pumpHeartbeatMaxMs:1500,staminaPerSecond:1,blockageStrikes:3}});
+let pumpOwner=createPumpOwner();
 const hostResult=mountUndergroundDomainHost({parent:root,road,waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
+ pumpHouseBridge:{supportsSite:s=>s.domainId===secondMineDomainId&&closePumpPoint(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(role,p)=>closePumpPoint(p,pumpPoint(role)),
+  readPlayerId:()=> 'review-pump-player',readPumpSnapshot:()=>pumpOwner.snapshot(),readPassageOpen:()=>pumpOwner.projected()?.passageOpen===true,
+  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.999;},
+  dispatch:intent=>{if(intent.role==='pump')lastPumpFeedback=pumpOwner.pump(intent.playerId,intent.revision);else if(intent.role==='journal'||intent.role==='open-cover'||intent.role==='strike-blockage'||intent.role==='reset-lever')lastPumpFeedback=pumpOwner.interact(intent.playerId,intent.revision,intent.role);}},
  readAcceptedMiningTargets:()=>reviewTargets,
  oreBridge:{acceptsSite:()=>oreReview.length>0,readTargets:()=>oreReview,readCores:()=>oreCores},
  encounterBridge:{acceptGroup:g=>creatureReview.length?'review-room/'+g.id:undefined,readActors:()=>creatureReview},
@@ -39,6 +54,19 @@ const camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,65);
 const torch=new PointLight(0xffd1a0,35,16,2);camera.add(torch);scene.add(camera);
 const render=new WebGLRenderer({antialias:false,powerPreference:'low-power'});render.setSize(innerWidth,innerHeight);document.body.append(render.domElement);
 const prepHud=document.createElement('div');prepHud.id='miner-prep-review-hud';prepHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:560px;padding:12px 16px;background:#18201ee8;border:1px solid #8db49a;color:#eef5eb;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;pointer-events:none;display:none';document.body.append(prepHud);
+const pumpHud=document.createElement('div');pumpHud.id='pump-house-review-hud';pumpHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:620px;padding:12px 16px;background:#18201ee8;border:1px solid #8db49a;color:#eef5eb;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;pointer-events:none;display:none';document.body.append(pumpHud);
+function updatePumpHud(){
+ if(!view.startsWith('pump-')){pumpHud.style.display='none';return}
+ pumpHud.style.display='block';const s=pumpOwner.projected();
+ pumpHud.textContent=`U-17 ${s?.stage??'离线'} · 水位 ${Math.round((s?.water??1)*100)}% · 维护 ${s?.repairedJams??0} 次\n${lastPumpFeedback}\nE 执行当前提示 · Space 持续摇泵 · 松开 Space 停止\n1 日志 · 2 泵机 · 3 拆盖 · 4 清堵 · 5 复位 · R 重置候选`;
+}
+function pumpAction(role:C2PumpHouseActionRole){
+ if(!reviewCamera||!closePumpPoint(reviewCampFoot!,pumpPoint(role)))return false;
+ const delta=new Vector3(pumpPoint(role).east,pumpPoint(role).height,-pumpPoint(role).north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
+ lastPumpSight={role,dot,distance};if(distance>3||dot<.999)return false;
+ pumpClock=performance.now();lastPumpFeedback=role==='pump'?pumpOwner.pump('review-pump-player',pumpOwner.snapshot().revision):pumpOwner.interact('review-pump-player',pumpOwner.snapshot().revision,role);
+ host.mounted.sync();updatePumpHud();return lastPumpFeedback!=='rejected';
+}
 const prepActivity=host.mainline?.kind==='ready'?host.mainline.prep:undefined;
 function updatePrepHud(){
  if(view!=='miner-prep'||prepActivity?.kind!=='ready'){prepHud.style.display='none';return}
@@ -100,7 +128,7 @@ const eyes:Record<string,{eye:readonly [number,number,number];look:readonly [num
 let frames=0,walked=0,rejected=0,trustedW=0,view='entry',stamp=performance.now();
 const keys=new Set<string>(),direction=new Vector3();
 function setView(name:string){
- root.visible=true;relocationRoot.visible=false;prepHud.style.display='none';
+ root.visible=true;relocationRoot.visible=false;prepHud.style.display='none';pumpHud.style.display='none';pumpHeld=false;
  if(name.startsWith('returnreloc-')){
   relocation??=mountR30ReturnRelocationCandidate(relocationRoot);
   root.visible=false;relocationRoot.visible=true;
@@ -140,6 +168,16 @@ function setView(name:string){
   const at=vec([5.1,-91.12,r.face.z+.39]),p=host.passageAt(at.x,-at.z);
   if(!p)return false;
   camera.position.set(at.x,p.floor+1.67,at.z);camera.lookAt(vec([r.face.x,r.baseline+.99,r.face.z+.39]));torch.intensity=15;view=name;return true;
+ }
+ if(name.startsWith('pump-')){
+  const role=({ 'pump-journal':'journal','pump-machine':'pump','pump-cover':'open-cover','pump-debris':'strike-blockage','pump-reset':'reset-lever'} as const)[name as 'pump-journal'|'pump-machine'|'pump-cover'|'pump-debris'|'pump-reset'];
+  if(!role)return false;
+  pumpClock=performance.now();pumpLastAt=0;
+  domain=secondMineDomainId;reviewCampFoot=pumpPoint(role);mainlineReview=undefined;reviewCamera=camera;host.mounted.sync();
+  const p=pumpPoint(role),passage=host.deepHost.passageAt(secondMineDomainId,p.east,p.north);
+  if(!passage)return false;
+  camera.position.set(p.east,p.height+1.67,-p.north);
+  camera.lookAt(p.east,p.height,-p.north);camera.updateMatrixWorld(true);reviewCamera=camera;torch.intensity=26;view=name;host.mounted.sync();updatePumpHud();return true;
  }
  waterConnected=true;
  if(name.startsWith('creature-')){
@@ -260,6 +298,17 @@ function step(seconds:number){
 addEventListener('keydown',e=>{
  const key=e.key.toLowerCase();
  if(key==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault();return}
+ if(view.startsWith('pump-')){
+  if(key==='e'){
+   const role=({'pump-journal':'journal','pump-machine':'pump','pump-cover':'open-cover','pump-debris':'strike-blockage','pump-reset':'reset-lever'} as const)[view as 'pump-journal'|'pump-machine'|'pump-cover'|'pump-debris'|'pump-reset'];
+   if(role)pumpAction(role);
+  }else if(key===' '&&view==='pump-machine'){pumpHeld=true;pumpClock=performance.now();pumpLastAt=pumpClock;pumpAction('pump')}
+  else if(key==='1')setView('pump-journal');else if(key==='2')setView('pump-machine');else if(key==='3')setView('pump-cover');else if(key==='4')setView('pump-debris');else if(key==='5')setView('pump-reset');
+  else if(key==='r'){pumpOwner=createPumpOwner();pumpClock=performance.now();pumpHeld=false;lastPumpFeedback='候选状态已重置';host.mounted.sync()}
+  else if(key==='escape'){pumpHeld=false;lastPumpFeedback='练习已取消';setView('entry')}
+  else return;
+  updatePumpHud();e.preventDefault();return;
+ }
  if(view!=='miner-prep'||prepActivity?.kind!=='ready')return;
  if(key==='e'&&prepActivity.getState().status==='idle')prepActivity.press('start');
  else if(key==='1'||key==='2'||key==='3')prepActivity.press('place',({1:'boots',2:'lamp',3:'pick'} as const)[key as '1'|'2'|'3']);
@@ -268,7 +317,7 @@ addEventListener('keydown',e=>{
  else return;
  updatePrepHud();e.preventDefault();
 });
-addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+addEventListener('keyup',e=>{const key=e.key.toLowerCase();keys.delete(key);if(key===' '&&pumpHeld){pumpHeld=false;pumpClock=performance.now();pumpOwner.release('review-pump-player',pumpOwner.snapshot().revision);host.mounted.sync();lastPumpFeedback='已松手';updatePumpHud()}});
 if(!setView('entry'))throw Error('camp entry blocked');
-function frame(){host.mounted.sync();render.render(scene,camera);frames++;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,minerPrep:prepActivity?.kind==='ready'?prepActivity.getState():undefined,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});
+function frame(){host.mounted.sync();if(pumpHeld&&performance.now()-pumpLastAt>=350){pumpAction('pump');pumpLastAt=performance.now()}render.render(scene,camera);frames++;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,minerPrep:prepActivity?.kind==='ready'?prepActivity.getState():undefined,pump:pumpOwner.projected(),pumpStats:host.deepHost.mounted?.pumpStats(),pumpFeedback:lastPumpFeedback,pumpPrompt:host.deepHost.mounted?.pumpPrompt(),pumpSight:lastPumpSight,acceptedFoot:reviewCampFoot,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});

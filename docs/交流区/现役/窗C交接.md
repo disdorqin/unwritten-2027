@@ -391,3 +391,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 AX05 正确纹样保留已锁定朝向
 - 观察完成截图发现旧状态逻辑虽点亮锁槽，却在进入下一枚时把前一枚转角归零，视觉上未锁定实际解。现在以本地lockedRotations记录每枚确认角度：未完成当前纹样可A/D旋转，E确认后保留几何朝向；错序、R和Esc清空所有锁定朝向，完成态三枚同时呈现解法。
 - 定向测试断言第一/二枚成功后分别保持60°/120°、第三枚0°及复位归零；review browser整体通过。重拍`.evidence/goal-a-ca02-palace/ax05-pattern-complete.jpg`，观察到两枚已锁方向与第三枚正确纹样形状清楚可辨。`node tools/run.mjs check`通过。保持A-owned练习候选边界。
+
+## 2026-11-30 C-R03 AX03 泵房维护候选键盘实玩闭环
+- 在既有 `town-c-r30-pump-house` review fixture 中增加独立第一人称键盘机位与候选练习输入：1日志、2手摇泵、3拆盖、4击石屑、5复位；E提交当前动作，Space按住持续泵、松开释放，R重置本地候选U-17状态，Esc退出。每个动作同时要求当前accepted foot精确落在该动作点、镜头命中对应泵房点，并由既有 `createUndergroundPumpHouse` 再校验domain/action foot/revision/stage；动画、水位和维修状态仍来自同一U-17 snapshot，未创建第二套泵房/水位/奖励权威。
+- `node tools/verify-town-c-r30-camp.mjs pump` 浏览器实走通过：日志登记、未jam先拆盖被拒；真实按住摇泵触发jam，完成拆盖→三击→复位；完整复修循环重复两次；R reset、Esc退出；主矿host正常W走2.70m/拒绝0，页面错误0。截图在 `.evidence/c-r30-pump-house/`。此前 `town-c-r30-pump-host.test.ts` 已验证同一U17与C2-mounted scene权限/修复循环。当前浏览器入口将review键盘直连原U17候选owner并保持同样的脚点/视线/阶段/revision校验；正式viewer的生产提示/输入仍是owner接线事项，且不代表多人/手机或完整地下回程验收。
