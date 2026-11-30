@@ -87,3 +87,52 @@ test('GA21-25: aborted region construction cleans partial scene inputs', () => {
   abort.abort(new Error('cancel scene build'));
   assert.throws(() => createGoalARegionScene(GOAL_A_DOMAINS[0], 2, abort.signal), /cancel scene build/);
 });
+
+test('GA26 repeated domain/LOD stress fixture preserves local terrain under rotation and releases each scene', () => {
+  const sequence = [0, 1, 2, 3, 1, 0] as const;
+  const lods = [2, 8, 32, 2, 8, 32] as const;
+  let previousDomain = '';
+  let switches = 0;
+  let peakObjects = 0;
+  for (let cycle = 0; cycle < sequence.length; cycle++) {
+    const domain = GOAL_A_DOMAINS[sequence[cycle]!]!;
+    if (previousDomain && previousDomain !== domain.id) switches++;
+    previousDomain = domain.id;
+    const scene = createGoalARegionScene(domain, lods[cycle]!);
+    try {
+      assert.equal(scene.terrain.length, 64);
+      assert.equal(scene.supportChunks.length, 64);
+      const mounted = [...scene.root.children];
+      const points = [
+        [63.9, 63.9], [64, 64], [64.1, 64.1], [255.9, 256],
+        [256.1, 255.9], [511.9, 511.9],
+      ] as const;
+      const canonical = points.map(([east, north]) => scene.sampler.sample(east, north).height);
+      for (const yaw of [0, Math.PI / 2, Math.PI, Math.PI * 1.5, Math.PI * 2]) {
+        scene.root.rotation.y = yaw;
+        scene.root.updateMatrixWorld(true);
+        assert.deepEqual(scene.root.children, mounted, 'rotation changes transforms only; it does not rebuild terrain/POI assets');
+        assert.deepEqual(points.map(([east, north]) => scene.sampler.sample(east, north).height), canonical,
+          'terrain sampling remains in stable domain-local coordinates under presentation rotation');
+      }
+      for (const anchor of [domain.entry, domain.return]) assert.ok(supportAtRegion(scene, anchor.east, anchor.north));
+      let objects = 0, vertices = 0;
+      scene.root.traverse((object) => {
+        objects++;
+        const mesh = object as THREE.Mesh;
+        if (mesh.geometry?.attributes?.position) vertices += mesh.geometry.attributes.position.count;
+      });
+      assert.ok(objects > 0 && vertices > 0);
+      peakObjects = Math.max(peakObjects, objects);
+    } finally {
+      scene.dispose();
+      scene.dispose();
+    }
+    assert.equal(scene.isDisposed(), true);
+    assert.equal(scene.root.children.length, 0, 'domain teardown releases all mounted scene children');
+    assert.equal(supportAtRegion(scene, domain.entry.east, domain.entry.north), undefined,
+      'disposed terrain cannot leak stale movement support into the next domain');
+  }
+  assert.ok(switches >= 4, 'fixture crosses domain ownership repeatedly in both directions');
+  assert.ok(Number.isFinite(peakObjects) && peakObjects > 0, 'recorded mounted-object high-water mark is finite');
+});

@@ -427,3 +427,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 AX01 补充支撑式休息桌
 - 在已受支撑的右侧补给箱原脚印内加一块休息桌面、铁边、茶杯和班次卡；桌面仅在右侧矿体支撑接受时挂载，并扩大对应原箱阻挡高度，保持可见桌件/足碰撞一致。未增加地面占用，不挤压中轴或矿轨。
 - AX01/主线host/首坠路线定向4/4；另断言仅左侧支撑时桌件不挂载、所有对象名唯一、桌面区域受阻且站台中轴通畅。项目check与`git diff --check`通过。
+
+## 2026-11-30 GA26 双星域切换/旋转/LOD/释放压力fixture
+- 在 `tests/town-alien-region-scene.test.ts` 增加六次串行512m候选域生命周期回放，跨四域反复切换并使用LOD2/8/32；每次对根组执行0/90/180/270/360度旋转，断言本地采样不变、根子树不重建；采样64m/256m/512m边界，核entry/return支撑。每轮双dispose后检查root无子对象、`isDisposed`为真、旧域support不泄漏到下一域。
+- 定向测试3/3通过，`node tools/run.mjs check`和`git diff --check`通过。该fixture仅证明CPU候选对象生命周期和静态资源数量存在，不伪称GPU/真机高水位、生产viewer跨域transfer或GA26整体收工。
