@@ -2,20 +2,31 @@ import {AmbientLight,Color,DirectionalLight,Fog,Group,HemisphereLight,Mesh,MeshL
 import {createDesktopLook} from './desktop-look';
 import {buildGoalBFloatingGardenDome} from './goal-b-floating-garden-dome';
 import {buildGoalBFloatingGardenScene} from './goal-b-floating-garden-scene';
+import {buildGoalBFloatingGardenTerrain} from './goal-b-floating-garden-terrain';
 import {createGoalBFloatingGardenFlight,type GoalBFloatingGardenFlightPoint} from './goal-b-floating-garden-flight';
 
 // Independent review fixture ONLY: no terrain generator, registry, live
 // transfer, inventory or server authority. Production must inject GA21.
 const islesMode=new URL(location.href).searchParams.get('room')==='isles';
-const height=islesMode?45:18;
+const canonicalMode=new URL(location.href).searchParams.get('terrain')==='ga21';
+const terrain=canonicalMode?buildGoalBFloatingGardenTerrain(islesMode?'alien-garden-isles':'alien-garden-dome'):undefined;
+const startHeight=terrain?.supportAt(64,64);
+if(canonicalMode&&startHeight===undefined)throw new Error('GA21 canonical ground has no support at the review spawn.');
+const height=startHeight??(islesMode?45:18);
 const contains=({east,north}:GoalBFloatingGardenFlightPoint)=>east>=.3&&east<=511.7&&north>=.3&&north<=511.7;
-const supportAt=(e:number,n:number)=>e>=0&&e<=512&&n>=0&&n<=512?height:undefined;
-const groundBlocked=(e:number,n:number,y:number)=>supportAt(e,n)===undefined||y<height-.18;
+const supportAt=(e:number,n:number)=>terrain
+ ? terrain.supportAt(e,n)
+ : e>=0&&e<=512&&n>=0&&n<=512?height:undefined;
+const groundBlocked=(e:number,n:number,y:number,r:number,h:number)=>terrain
+ ? terrain.blocked(e,n,y,r,h)
+ : supportAt(e,n)===undefined||y<height-.18;
 const dome=islesMode?undefined:buildGoalBFloatingGardenDome({supportAt,blocked:groundBlocked});
 const isles=islesMode?await buildGoalBFloatingGardenScene({supportAt,blocked:groundBlocked}):undefined;
 const world=dome??isles!;
-const scene=new Scene();scene.background=new Color('#acd3cb');scene.fog=new Fog('#acd3cb',210,620);scene.add(world.group);
-const floor=new Mesh(new PlaneGeometry(512,512),new MeshLambertMaterial({color:'#899c75'}));floor.rotation.x=-Math.PI/2;floor.position.set(256,height,-256);floor.name='explicit-review-flat-fixture';scene.add(floor);
+const scene=new Scene();scene.background=new Color('#acd3cb');scene.fog=new Fog('#acd3cb',210,620);scene.add(world.group);if(terrain)scene.add(terrain.group);
+const floor=canonicalMode?undefined:new Mesh(new PlaneGeometry(512,512),new MeshLambertMaterial({color:'#899c75'}));
+if(floor){floor.rotation.x=-Math.PI/2;floor.position.set(256,height,-256);floor.name='explicit-review-flat-fixture';scene.add(floor);}
+document.querySelector<HTMLElement>('#terrain-label')!.textContent=canonicalMode?'GA21真实三角支撑（seed 20270102，512m域，非平地）':'平地测试样例（不代表正式地形）';
 scene.add(new AmbientLight('#e0f2df',1.1),new HemisphereLight('#d6e7e2','#74734a',1.0));
 const sunlight=new DirectionalLight('#ffebbd',2.0);sunlight.position.set(-90,180,60);scene.add(sunlight);
 const renderer=new WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.domElement.tabIndex=0;document.body.append(renderer.domElement);
@@ -68,8 +79,8 @@ function frame(now:number){
  camera.position.set(foot.east,foot.height+1.65,-foot.north);
  camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
  renderer.render(scene,camera);status.value=(islesMode?'浮岛区':'生态温室区')+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' / '+foot.height.toFixed(1);
- document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:true}}));
+ document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();flight?.dispose();world.dispose();floor.geometry.dispose();floor.material.dispose();renderer.dispose();});
+addEventListener('pagehide',()=>{look.release();flight?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});
