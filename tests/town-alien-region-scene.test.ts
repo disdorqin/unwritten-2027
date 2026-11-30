@@ -178,6 +178,8 @@ test('GA25 local domain host prepares, reports legal return anchors, recovers fa
   if (accepted.status === 'candidate-return') assert.equal(accepted.anchorId, 'return');
   assert.equal(host.returnAt(landing.east + 20, landing.north, landing.height).status, 'not-at-return');
   assert.equal(host.returnAt(landing.east, landing.north, landing.height + 8).status, 'not-at-return');
+  assert.equal(host.returnAt(landing.east,landing.north,landing.height+.4).status,'not-at-return');
+  assert.equal(host.returnAt(landing.east+5,landing.north,landing.height,100).status,'not-at-return');
 
   const badSwitch = host.prepare('unknown-domain');
   assert.equal(badSwitch.status, 'failed');

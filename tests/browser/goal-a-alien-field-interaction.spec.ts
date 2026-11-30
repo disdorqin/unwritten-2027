@@ -161,6 +161,10 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     await expect(page.locator('#interaction-prompt')).toContainText('A / ◀');
     await page.keyboard.press('Escape');
     await expect(page.locator('#field-status')).toContainText('已取消');
+    if(await page.evaluate(()=>document.pointerLockElement?.id!=='world')){
+      await page.keyboard.press('f');
+      await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id??'')).toBe('world');
+    }
   } else if (domain.id === 'alien-red-quarry') {
     await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
     await page.keyboard.press('e');
@@ -178,6 +182,10 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     await page.keyboard.press('e');
     await page.keyboard.press('Escape');
     await expect(page.locator('#field-status')).toContainText('练习已取消');
+    if(await page.evaluate(()=>document.pointerLockElement?.id!=='world')){
+      await page.keyboard.press('f');
+      await expect.poll(()=>page.evaluate(()=>document.pointerLockElement?.id??'')).toBe('world');
+    }
     // Leave the repair console, walk to the newly-dressed maintenance bay
     // through ordinary first-person input, and record the real visible model.
     await walkTo(380, 382.5);
@@ -282,5 +290,7 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     const returned = await position();
     expect(Math.hypot(returned.east - domain.return.east, returned.north - domain.return.north)).toBeLessThan(1);
   }
+  await page.keyboard.press('e');
+  await expect(page.locator('#return-status')).toContainText('候选回门已受理');
   expect(pageErrors).toEqual([]);
 });

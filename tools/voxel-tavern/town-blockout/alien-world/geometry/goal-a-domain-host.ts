@@ -1,6 +1,7 @@
 import { GOAL_A_DOMAINS, type GoalADomainManifest } from '../core/goal-a-domains.js';
 import { createGoalARegionScene, supportAtRegion, type GoalARegionScene } from './goal-a-region.js';
 import type { TerrainLod } from '../core/index.js';
+import {blocked} from '../core/terrain-handoff.js';
 
 export type GoalADomainHostReady = Readonly<{
   domainId: GoalADomainManifest['id'];
@@ -79,8 +80,9 @@ export function createGoalADomainHost(defaultLod: TerrainLod = 8) {
     if (![east, north, height, radius].every(Number.isFinite) || radius <= 0)
       return Object.freeze({ status: 'not-at-return', domainId: descriptor.domainId, distance: Number.POSITIVE_INFINITY });
     const distance = Math.hypot(east - descriptor.return.east, north - descriptor.return.north);
-    const support = supportAtRegion(mounted, east, north, { footHeight: height, maxRise: 0.82, maxDrop: 0.82 });
-    if (distance > radius || !support || Math.abs(support.height - height) > 0.82)
+    // A return needs an actually grounded foot, not a floating coordinate.
+    const support = supportAtRegion(mounted,east,north,{footHeight:height,maxRise:.1,maxDrop:.1});
+    if(distance>Math.min(radius,1.25)||!support||Math.abs(support.height-height)>.1||blocked(mounted.colliders,{east,north,height:support.height},.32,1.7,true,.32))
       return Object.freeze({ status: 'not-at-return', domainId: descriptor.domainId, distance });
     return Object.freeze({ status: 'candidate-return', domainId: descriptor.domainId, anchorId: descriptor.return.id,
       terrainRevision: descriptor.terrainRevision, east, north, height: support.height });

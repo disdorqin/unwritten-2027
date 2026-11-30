@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GOAL_A_DOMAINS } from './core/goal-a-domains';
 import { blocked } from './core/terrain-handoff';
-import { createGoalARegionScene, supportAtRegion, type GoalARegionScene } from './geometry/goal-a-region';
+import { supportAtRegion, type GoalARegionScene } from './geometry/goal-a-region';
+import {createGoalADomainHost} from './geometry/goal-a-domain-host';
 import {
   createGoalAInteractionState, goalAInteractionFor, performGoalAInteraction,
   type GoalAInteractionSpec, type GoalAInteractionState,
@@ -57,6 +58,7 @@ orbit.maxPolarAngle = Math.PI * 0.49;
 camera.position.set(430, 255, 150);
 orbit.update();
 
+const domainHost=createGoalADomainHost();
 let active: GoalARegionScene | undefined;
 let activeDomain = GOAL_A_DOMAINS[0];
 let walking = false;
@@ -137,12 +139,18 @@ function applyTerrainTexture(region: GoalARegionScene): void {
 function loadDomain(id: string, lod: 2 | 8 | 32): void {
   const domain = GOAL_A_DOMAINS.find((item) => item.id === id);
   if (!domain) return;
+  const started=performance.now();
+  const prepared=domainHost.prepare(id,lod);
+  if(prepared.status!=='ready'){
+    $('field-status').textContent='落区未切换：'+(prepared.status==='failed'?prepared.reason:prepared.status);
+    if(active)domainSelect.value=active.domain.id;
+    return;
+  }
   if (document.pointerLockElement) document.exitPointerLock();
   walking = false;savedWalk=undefined;keys.clear();
   orbit.enabled = true;
   if (active) {
-    scene.remove(active.root);
-    active.dispose();
+    scene.remove(active.root); // prepare owns the old scene teardown
   }
   if (interactionMarker) {
     scene.remove(interactionMarker);
@@ -150,8 +158,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
     (interactionMarker.material as THREE.Material).dispose();
     interactionMarker = undefined;
   }
-  const started = performance.now();
-  active = createGoalARegionScene(domain, lod);
+  active=domainHost.currentScene()!;
   buildMs = performance.now() - started;
   activeDomain = domain;
   scene.add(active.root);
@@ -162,6 +169,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   geologyState = createRedGeologyState();
   focusedInteraction = undefined;
   $('field-status').textContent = `现场任务：${interactionSpec.label} · 未完成`;
+  $('return-status').textContent='回门未受理 · 需实际走到 E80/N64';
   $('interaction-prompt').hidden = true;
   applyTerrainTexture(active);
   orbit.target.set(256, 24, -256);
@@ -323,6 +331,16 @@ function operateGeology(action: RedGeologyAction): void {
   updateInteractionHud(performance.now() + 200);
 }
 
+function acceptLocalReturn():boolean{
+ if(!walking||!active)return false;
+ const ready=domainHost.ready();
+ if(!ready||Math.hypot(camera.position.x-ready.return.east,-camera.position.z-ready.return.north)>1.25)return false;
+ const result=domainHost.returnAt(camera.position.x,-camera.position.z,camera.position.y-1.65);
+ $('return-status').textContent=result.status==='candidate-return'
+  ? '候选回门已受理 · 正式跨域等待总控权威'
+  : '回门拒绝 · 脚点或碰撞不满足';
+ return true;
+}
 function completeFocusedInteraction(): void {
   if (!active || !interactionSpec || !interactionState) return;
   if (interactionSpec.id === 'red-quarry-power' && interactionState.completed) { operateGeology(geologyState.status === 'idle' ? 'start' : 'analyze'); return; }
@@ -373,7 +391,7 @@ window.addEventListener('keydown', (event) => {
     const action = actions[event.code];
     if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateGeology(action); return; }
   }
-  if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); completeFocusedInteraction(); return; }
+  if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); if(!acceptLocalReturn())completeFocusedInteraction(); return; }
   keys.add(event.code);
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
@@ -469,7 +487,7 @@ function animate(now: number): void {
 requestAnimationFrame(animate);
 
 window.addEventListener('beforeunload', () => {
-  active?.dispose();
+  domainHost.dispose();
   for (const texture of terrainTextureByPath.values()) void texture.then((item) => item.dispose()).catch(() => undefined);
   orbit.dispose();
   renderer.dispose();
