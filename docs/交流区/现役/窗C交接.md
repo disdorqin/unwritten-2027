@@ -408,5 +408,5 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 仍未完成整洞室R4/R5逐区审图、生产viewer/Presence接线、真实玩家全程及R7；此为独立材料色彩包，不报GA07/09或C-R03收工。
 
 ## 2026-11-30 本轮增量与当前候选状态
-- 本轮代码候选已推 `origin/lane-c`：`82129147`（低层晶林紫/冰蓝配色与测试）、`384111d0`（R30主晶簇稳定instanceColor色谱与8批次约束）；现交接记录提交为`c2af9663`，交接更新后另行提交。当前HEAD以`git rev-parse HEAD`为准。最新复验：全部`tests/town-c-r30-*.test.ts`及`tests/town-blockout-underground-crystal-cavern.test.ts`共71/71；`node tools/run.mjs check`与`git diff --check`通过；晶洞review浏览器8机位、0页面错误、W2.70m、拒绝0。仅本地candidate/review，不等于正式生产或目标设备验收。
+- 本轮代码候选已推 `origin/lane-c`：`82129147`（低层晶林紫/冰蓝配色与测试）、`384111d0`（R30主晶簇稳定instanceColor色谱与8批次约束）；现交接记录提交为`c2af9663`，交接更新后另行提交。当前HEAD=`075dbb23`。最新复验：全部`tests/town-c-r30-*.test.ts`及`tests/town-blockout-underground-crystal-cavern.test.ts`共71/71；`node tools/run.mjs check`与`git diff --check`通过；晶洞review浏览器8机位、0页面错误、W2.70m、拒绝0。仅本地candidate/review，不等于正式生产或目标设备验收。
 - active C-R01–R04尚不能签收：R01新B坑边界/支撑联合验收未到；R02仍需A/总控真实viewer下降、入坑与回程receiver/受理接线；R03缺GA07/09完整正常玩家矿道—晶洞—返程连续实走及全域参考图精修；R04缺C2生产场景接缝/地宫审核接纳与A/总控跨层viewer/Presence生产接线。配对审、总控串行入干、R7真实玩家/多人/手机验收均未完成。
