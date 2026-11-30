@@ -21,6 +21,27 @@ try{
   report.views[id]=await page.evaluate(()=>window.palaceCa02Review.inspect());
   const shot=await page.screenshot({path:resolve(out,id+'.jpg'),type:'jpeg',quality:86});assert.ok(shot.byteLength>10000);
  }
+ assert.ok(await page.evaluate(()=>window.palaceCa02Review.setView('pattern-practice')),'AX05 practice view unsupported');
+ const hud=page.locator('#palace-pattern-review-hud');await hud.waitFor({state:'visible'});
+ await page.locator('canvas').click({position:{x:640,y:360}});
+ await page.keyboard.press('e');
+ let initial=await page.evaluate(()=>window.palaceCa02Review.inspect());assert.equal(initial.pattern.status,'active',`E starts the local pattern exercise: ${JSON.stringify(initial)} errors=${JSON.stringify(report.errors)}`);
+ await page.keyboard.press('e');
+ let state=(await page.evaluate(()=>window.palaceCa02Review.inspect())).pattern;
+ assert.equal(state.slot,0,'wrong first motif is rejected and resets the sequence');assert.match(state.message,/纹样不合/);
+ await page.keyboard.press('e');await page.keyboard.press('d');await page.keyboard.press('e');
+ await page.keyboard.press('d');await page.keyboard.press('e');await page.keyboard.press('d');await page.keyboard.press('e');
+ state=(await page.evaluate(()=>window.palaceCa02Review.inspect())).pattern;
+ assert.equal(state.status,'success','keyboard A/D/E completes the three physical pattern slots');
+ assert.match(await hud.innerText(),/复位完成/);
+ await page.screenshot({path:resolve(out,'ax05-pattern-complete.jpg'),type:'jpeg',quality:88});
+ await page.keyboard.press('r');assert.equal((await page.evaluate(()=>window.palaceCa02Review.inspect())).pattern.status,'idle','R makes the practice repeatable');
+ await page.keyboard.press('e');await page.keyboard.press('Escape');
+ assert.match((await page.evaluate(()=>window.palaceCa02Review.inspect())).pattern.message,/已取消/);
+ assert.ok(await page.evaluate(()=>window.palaceCa02Review.setView('pattern-off-axis')),'off-axis validation view unsupported');
+ await page.keyboard.press('e');state=(await page.evaluate(()=>window.palaceCa02Review.inspect())).pattern;
+ assert.equal(state.status,'idle','the practice rejects an off-axis start');
+ report.patternPractice={wrongMotifRejected:true,sequence:'double-ridge/whorl/crack',repeat:true,cancel:true,offAxisRejected:true,status:state.message};
  assert.deepEqual(report.errors,[]);report.passed=true;
 }finally{await browser?.close().catch(()=>{});await server.close();await rm(cache,{recursive:true,force:true});await writeFile(resolve(out,'review.json'),JSON.stringify(report,null,2));}
 console.log(JSON.stringify(report,null,2));

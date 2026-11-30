@@ -375,3 +375,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 C-R03 AX02 晶洞观察台候选键盘/视线闭环
 - 晶洞review fixture新增AX02独立观察机位与键盘操作提示：实际受理脚点由host通行查询核验，镜头朝向对 `mountR30CrystalObservation` 中原晶簇15/16/17目标中心计算视线余弦，`E`提交观察、`1/2/3`选择目标、`R`清空本地记录；未瞄准返回`not-aimed`，操作HUD仅在本地观察视点显示，离开即隐藏。不改C2晶体/门禁几何、故事、图鉴存档、公共viewer、Presence或采矿奖励权限。
 - `node tools/verify-town-c-r30-camp.mjs crystal`通过：原晶洞5机位均受理；第一人称候选键盘成功记入15/16，切17但未对准时拒绝，复位后观察集为空；镜头视线经真实世界坐标指向原晶簇中心。首人称图`.evidence/c-r30-crystal-host/observation-15-16-complete.jpg`已抽看，可辨中轴、两侧晶簇及2/3 HUD；既有W走行2.70m、拒绝0。证据仍为离线review fixture，不等于公共输入接入、生产玩家转场或真机验收。
+
+## 2026-11-30 C-R04 AX05 地宫侧廊石纹练习候选输入闭环
+- 在仅供评审的原D地宫shell快照上装配既有A-owned `mountR30PalacePatternPractice` 同级活动件，加入第一人称review输入映射（E开始/确认，A/D转纹样，R重玩，Esc取消）和状态提示。活动端通过candidate foot与实际camera朝向验证2.4m/瞄准；错纹样清序、正确“双脊→涡纹→裂纹”成功点亮三个实体槽灯。未修改C2生产层、C2场景/碰撞/剧情权限或公共输入协议。
+- `node tools/verify-goal-a-palace-ca02.mjs .evidence/goal-a-ca02-palace`完成六个既有候选机位及AX05键盘路径：错误首纹拒绝、正确序列成功、R复位、Esc取消、偏轴启动拒绝；页错0。完成画面`.evidence/goal-a-ca02-palace/ax05-pattern-complete.jpg`已查看，评审确认棋盘/纹样/槽灯及反馈可见。仍为review snapshot候选，不等于C2 production shell、玩家生产键鼠/触屏接线或多人/正式剧情验收。
