@@ -75,7 +75,9 @@ export function createGoalBWeiyangLifeBand(options: GoalBWeiyangLifeBandOptions 
 
   const hull = new MeshStandardMaterial({ color: palette.hull, roughness: .84, metalness: .2 });
   const trim = new MeshStandardMaterial({ color: palette.brass, roughness: .68, metalness: .35 });
-  const cool = new MeshStandardMaterial({ color: palette.cool, emissive: 0x24404a, roughness: .62 });
+  // The cyan strips are emissive mesh batches rather than dozens of point
+  // lights: lift room readability without adding a per-fixture lighting cost.
+  const cool = new MeshStandardMaterial({ color: palette.cool, emissive: 0x34717b, emissiveIntensity: .78, roughness: .62 });
   const dark = new MeshStandardMaterial({ color: palette.dark, roughness: .9, metalness: .12 });
   const warm = new MeshStandardMaterial({ color: palette.warm, roughness: .94 });
   const panel = new MeshStandardMaterial({color:0x62747f,roughness:.86,metalness:.12});
