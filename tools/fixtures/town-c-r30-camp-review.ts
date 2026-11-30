@@ -21,21 +21,24 @@ import type {MineCartSnapshot} from '../../src/shared/underground-mine-cart-trac
 let tutorialCartReview:MineCartSnapshot|undefined,tutorialCartRevision=0;
 let reviewCampFoot:{east:number;north:number;height:number}|undefined=interlayerSite.upper.foot,reviewPickaxeClaimed=false;
 import {createUndergroundPumpHouse} from '../../src/presence/underground-pump-house.js';
-import {secondMineDomainId,secondMineToWorld} from '../../src/shared/underground-second-mine-presence-domain.js';
+import {secondMineDomainId,secondMineToWorld,secondMineToLocal,secondMineWorldFrame} from '../../src/shared/underground-second-mine-presence-domain.js';
 import type {C2PumpHouseActionRole} from '../voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.js';
 const pumpLocalFeet={journal:[-35.25,120.9],pump:[-29.75,119.45],'open-cover':[-31.6,116.75],'strike-blockage':[-31.6,116.75],'reset-lever':[-31.55,118.25],cross:[-32,101.2],ore:[-33.75,105.8]} as const;
 const pumpPoint=(role:C2PumpHouseActionRole)=>secondMineToWorld({east:pumpLocalFeet[role][0],north:pumpLocalFeet[role][1],height:0});
+import {pumpHouseAimAt} from '../voxel-tavern/town-blockout/underground-pump-house-scene.js';
 const pumpStand=(role:C2PumpHouseActionRole)=>pumpPoint(role);
+const pumpAim=(role:C2PumpHouseActionRole)=>pumpHouseAimAt({...secondMineToWorld({east:-32,north:123,height:0}),domainId:secondMineDomainId,yaw:secondMineWorldFrame.yaw+Math.PI},role);
 const closePumpPoint=(a:{east:number;north:number;height:number},b:{east:number;north:number;height:number})=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<.03;
+let pumpWalkMode=false,pumpWalkStarted=false,pumpWalkSteps=0;
 let reviewCamera:PerspectiveCamera|undefined,pumpClock=performance.now(),pumpHeld=false,pumpLastAt=0,lastPumpFeedback='待机',lastPumpSight:{role:string;dot:number;distance:number}|undefined;
 const createPumpOwner=()=>createUndergroundPumpHouse({domainId:secondMineDomainId,now:()=>pumpClock,readAcceptedFoot:id=>({...reviewCampFoot!,domainId:secondMineDomainId,playerId:id}),
- canUse:(_id,action,p)=>closePumpPoint(p,pumpStand(action)),canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
+ canUse:(_id,action,p)=>Math.hypot(p.east-pumpStand(action).east,p.north-pumpStand(action).north,p.height-pumpStand(action).height)<=1.45,canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
  config:{drainPerSecond:.2,refillPerSecond:.01,passageWaterLimit:.2,jamEveryPumpMs:10000,pumpHeartbeatMaxMs:1500,staminaPerSecond:1,blockageStrikes:3}});
 let pumpOwner=createPumpOwner();
 const hostResult=mountUndergroundDomainHost({parent:root,road,interlayerRide:{read:()=>reviewInterlayerRide,now:()=>reviewInterlayerNow,lowerOpeningCertified:()=>reviewInterlayerCertified},waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
  pumpHouseBridge:{supportsSite:s=>s.domainId===secondMineDomainId&&closePumpPoint(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(role,p)=>closePumpPoint(p,pumpPoint(role)),
   readPlayerId:()=> 'review-pump-player',readPumpSnapshot:()=>pumpOwner.snapshot(),readPassageOpen:()=>pumpOwner.projected()?.passageOpen===true,
-  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height+1.2,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9&&distance<=3;},
+  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9&&distance<=3;},
   dispatch:intent=>{if(intent.role==='pump')lastPumpFeedback=pumpOwner.pump(intent.playerId,intent.revision);else if(intent.role==='journal'||intent.role==='open-cover'||intent.role==='strike-blockage'||intent.role==='reset-lever')lastPumpFeedback=pumpOwner.interact(intent.playerId,intent.revision,intent.role);}},
  readAcceptedMiningTargets:()=>reviewTargets,
  oreBridge:{acceptsSite:()=>oreReview.length>0,readTargets:()=>oreReview,readCores:()=>oreCores},
@@ -60,11 +63,11 @@ const pumpHud=document.createElement('div');pumpHud.id='pump-house-review-hud';p
 function updatePumpHud(){
  if(!view.startsWith('pump-')){pumpHud.style.display='none';return}
  pumpHud.style.display='block';const s=pumpOwner.projected();
- pumpHud.textContent=`U-17 ${s?.stage??'离线'} · 水位 ${Math.round((s?.water??1)*100)}% · 维护 ${s?.repairedJams??0} 次\n${lastPumpFeedback}\nE 执行当前提示 · Space 持续摇泵 · 松开 Space 停止\n1 日志 · 2 泵机 · 3 拆盖 · 4 清堵 · 5 复位 · R 重置候选`;
+ pumpHud.textContent=`U-17 ${s?.stage??'离线'} · 水位 ${Math.round((s?.water??1)*100)}% · 维护 ${s?.repairedJams??0} 次\n${lastPumpFeedback}\nE 执行当前提示 · Space 持续摇泵 · 松开 Space 停止\n${pumpWalkMode?'实际走到设备 · E / Space 操作 · R 重置候选':'1 日志 · 2 泵机 · 3 拆盖 · 4 清堵 · 5 复位 · R 重置候选'}`;
 }
 function pumpAction(role:C2PumpHouseActionRole){
- if(!reviewCamera||!closePumpPoint(reviewCampFoot!,pumpStand(role)))return false;
- const delta=new Vector3(pumpPoint(role).east,pumpPoint(role).height+1.2,-pumpPoint(role).north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
+ if(!reviewCamera||!reviewCampFoot||Math.hypot(reviewCampFoot.east-pumpStand(role).east,reviewCampFoot.north-pumpStand(role).north,reviewCampFoot.height-pumpStand(role).height)>1.45)return false;
+ const aim=pumpAim(role),delta=new Vector3(aim.east,aim.height,-aim.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
  lastPumpSight={role,dot,distance};if(distance>3||dot<.9)return false;
  pumpClock=performance.now();host.mounted.sync();
  const accepted=host.deepHost.mounted?.pressPump(role,role==='pump')===true;
@@ -186,7 +189,7 @@ function setView(name:string){
   // Keep the authoritative accepted foot at the certified action marker while
   // placing the eye just behind it so the local voxel model is not viewed from inside.
   camera.position.set(p.east+.35,p.height+1.67,-p.north+.8);
-  camera.lookAt(target.east,target.height+1.2,-target.north);camera.updateMatrixWorld(true);reviewCamera=camera;torch.intensity=10;view=name;host.mounted.sync();updatePumpHud();return true;
+  const aim=pumpAim(role);camera.lookAt(aim.east,aim.height,-aim.north);camera.updateMatrixWorld(true);reviewCamera=camera;torch.intensity=10;view=name;host.mounted.sync();updatePumpHud();return true;
  }
  waterConnected=true;
  if(name.startsWith('creature-')){
@@ -301,6 +304,64 @@ function setView(name:string){
  if(!host.passageAt(p.x,-p.z,posture))return false;
  camera.position.copy(p).add(new Vector3(0,posture==='crouching'?1:1.67,0));camera.lookAt(vec(v.look));view=name;return true;
 }
+// Continuous, supported local review. Only the initial registered entry
+// is placed. Movement thereafter consumes the existing accepted-foot API;
+// aim changes only camera rotation. No named camera jump inside this mode.
+function startPumpWalk(){
+ if(pumpWalkStarted)return false;
+ pumpWalkStarted=true;pumpWalkMode=true;domain=secondMineDomainId;
+ reviewCampFoot={...interlayerSite.lower.foot};reviewCamera=camera;view='pump-walk';
+ host.mounted.sync();
+ camera.position.set(reviewCampFoot.east,reviewCampFoot.height+1.67,-reviewCampFoot.north);
+ torch.intensity=25;updatePumpHud();return true;
+}
+function aimPumpWalk(east:number,north:number,height:number){
+ if(!pumpWalkMode||![east,north,height].every(Number.isFinite))return false;
+ camera.lookAt(east,height,-north);camera.updateMatrixWorld(true);return true;
+}
+// Read-only route planner in actual local collision. It does not change the
+// accepted foot; the browser must replay each segment through W movement.
+function planPumpWalk(role:C2PumpHouseActionRole|'entry'){
+ if(!pumpWalkMode||!reviewCampFoot)return;
+ const target=role==='entry'?interlayerSite.lower.foot:pumpPoint(role);
+ const a=secondMineToLocal(reviewCampFoot),b=secondMineToLocal(target);
+ const grid=.5,from={x:a.east,z:a.north},to={x:b.east,z:b.north};
+ const world=(x:number,z:number)=>secondMineToWorld({east:x,north:z,height:0});
+ type N={x:number;z:number;cost:number;priority:number;prev?:N};
+ const fits=(x:number,z:number)=>!!host.domainPassageAt(domain,world(x,z).east,world(x,z).north);
+ const edge=(u:N,x:number,z:number)=>{
+  const len=Math.hypot(x-u.x,z-u.z),count=Math.max(1,Math.ceil(len/.08));
+  for(let i=1;i<=count;i++)if(!fits(u.x+(x-u.x)*i/count,u.z+(z-u.z)*i/count))return false;
+  return true;
+ };
+ const queue:N[]=[{...from,cost:0,priority:0}],seen=new Map<string,number>();let goal:N|undefined;
+ for(let i=0;queue.length&&i<24000;i++){
+  queue.sort((x,y)=>y.priority-x.priority);const u=queue.pop()!;
+  if(Math.hypot(u.x-to.x,u.z-to.z)<.8&&edge(u,to.x,to.z)){goal={...to,cost:0,priority:0,prev:u};break}
+  for(const dx of [-1,0,1])for(const dz of [-1,0,1]){
+   const x=(Math.round(u.x/grid)+dx)*grid,z=(Math.round(u.z/grid)+dz)*grid,len=Math.hypot(x-u.x,z-u.z),cost=u.cost+len,key=x+'/'+z;
+   if(len<1e-7||len>.86||cost>=(seen.get(key)??Infinity)||!edge(u,x,z))continue;
+   seen.set(key,cost);queue.push({x,z,cost,priority:cost+Math.hypot(x-to.x,z-to.z),prev:u});
+  }
+ }
+ if(!goal)return;
+ const nodes:N[]=[];for(let n:N|undefined=goal;n?.prev;n=n.prev)nodes.push(n);
+ nodes.reverse();const points:{east:number;north:number;height:number}[]=[];
+ // Merge collinear segments only if the actual capsule route is supported.
+ let u:N={...from,cost:0,priority:0};
+ for(let i=0;i<nodes.length;){let j=i;while(j+1<nodes.length&&Math.hypot(nodes[j+1]!.x-u.x,nodes[j+1]!.z-u.z)<=2&&edge(u,nodes[j+1]!.x,nodes[j+1]!.z))j++;
+  u=nodes[j]!;points.push(world(u.x,u.z));i=j+1;}
+ return {points,target,aim:role==='entry'?secondMineToWorld({east:0,north:10,height:1.67}):pumpAim(role)};
+}
+function pumpWalkAdvance(distance:number){
+ if(!pumpWalkMode||!reviewCampFoot||!keys.has('w')||!Number.isFinite(distance)||distance<=0||distance>2+1e-8)return false;
+ camera.getWorldDirection(direction);direction.y=0;direction.normalize();
+ const from={...reviewCampFoot,domainId:domain};
+ const next=host.resolveUndergroundStep(from,{east:from.east+direction.x*distance,north:from.north-direction.z*distance},'standing');
+ if(!next){rejected++;return false;}
+ reviewCampFoot=next.foot;camera.position.set(next.foot.east,next.foot.height+1.67,-next.foot.north);
+ pumpWalkSteps++;walked+=distance;host.mounted.sync();updatePumpHud();return true;
+}
 function step(seconds:number){
  if(!keys.has('w')||seconds<=0||seconds>2)return false;
  camera.getWorldDirection(direction);direction.y=0;direction.normalize();
@@ -314,6 +375,14 @@ function step(seconds:number){
 addEventListener('keydown',e=>{
  const key=e.key.toLowerCase();
  if(key==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault();return}
+ if(pumpWalkMode){
+  if(key==='e'){const prompt=host.deepHost.mounted?.pumpPrompt();if(prompt)pumpAction(prompt.role)}
+  else if(key===' '){if(host.deepHost.mounted?.pumpPrompt()?.role==='pump'){pumpHeld=true;pumpClock=performance.now();pumpLastAt=pumpClock;pumpAction('pump')}}
+  else if(key==='r'){pumpOwner=createPumpOwner();pumpClock=performance.now();pumpHeld=false;lastPumpFeedback='候选状态已重置';host.mounted.sync()}
+  else if(key==='escape'){pumpHeld=false;lastPumpFeedback='练习已取消';pumpClock=performance.now();pumpOwner.release('review-pump-player',pumpOwner.snapshot().revision);host.mounted.sync()}
+  else return;
+  updatePumpHud();e.preventDefault();return;
+ }
  if(view.startsWith('pump-')){
   if(key==='e'){
    const role=({'pump-journal':'journal','pump-machine':'pump','pump-cover':'open-cover','pump-debris':'strike-blockage','pump-reset':'reset-lever'} as const)[view as 'pump-journal'|'pump-machine'|'pump-cover'|'pump-debris'|'pump-reset'];
@@ -336,4 +405,4 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const key=e.key.toLowerCase();keys.delete(key);if(key===' '&&pumpHeld){pumpHeld=false;pumpClock=performance.now();pumpOwner.release('review-pump-player',pumpOwner.snapshot().revision);host.mounted.sync();lastPumpFeedback='已松手';updatePumpHud()}});
 if(!setView('entry'))throw Error('camp entry blocked');
 function frame(){host.mounted.sync();if(pumpHeld&&performance.now()-pumpLastAt>=350){pumpAction('pump');pumpLastAt=performance.now()}render.render(scene,camera);frames++;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,minerPrep:prepActivity?.kind==='ready'?prepActivity.getState():undefined,pump:pumpOwner.projected(),pumpStats:host.deepHost.mounted?.pumpStats(),pumpFeedback:lastPumpFeedback,pumpPrompt:host.deepHost.mounted?.pumpPrompt(),pumpSight:lastPumpSight,acceptedFoot:reviewCampFoot,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});
+Object.assign(window,{campR30:{setView,step,startPumpWalk,aimPumpWalk,planPumpWalk,pumpWalkAdvance,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,pumpWalkSteps,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,minerPrep:prepActivity?.kind==='ready'?prepActivity.getState():undefined,pump:pumpOwner.projected(),pumpStats:host.deepHost.mounted?.pumpStats(),pumpFeedback:lastPumpFeedback,pumpPrompt:host.deepHost.mounted?.pumpPrompt(),pumpSight:lastPumpSight,acceptedFoot:reviewCampFoot,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});

@@ -21,6 +21,7 @@ type Host = Readonly<{
   readLightBudget(): number;
   /** Player input is forwarded to a host handler which must recheck accepted foot and revision. */
   readViewer(): Readonly<{ id: string; domainId: string; foot: Point }> | undefined;
+  /** Equipment sight anchor, separate from the surveyed action foot. */
   canSee(role: Role, point: Point): boolean;
   dispatch(intent: Readonly<{ playerId: string; revision: number; role: Role; hold?: boolean }>): void;
   onAcceptedSound?(event: 'pump' | 'jam' | 'clear' | 'reset'): void;
@@ -87,6 +88,17 @@ const roleFeet: Readonly<Record<Role, readonly [number, number, number]>> = {
   'reset-lever': [-.45, 0, -4.75], cross: [0, 0, -21.8],
   ore: [1.75, 0, -17.2],
 };
+/** Visible mechanical targets, independent from the surveyed action feet.
+ * Preserve the existing cross/ore owner markers. */
+const roleAim:Readonly<Record<Role,readonly [number,number,number]>>={
+ journal:[3.12,.97,-3.68],pump:[-2.15,1.19,-4.18],
+ 'open-cover':[-1,.99,-6.18],'strike-blockage':[-1,.8,-6.17],
+ 'reset-lever':[-1.25,1.25,-5.3],cross:roleFeet.cross,ore:roleFeet.ore,
+};
+export function pumpHouseAimAt(site:PumpHouseSceneSite,role:Role):Point{
+ const p=new Vector3(...roleAim[role]).applyAxisAngle(new Vector3(0,1,0),site.yaw);
+ return {east:site.east+p.x,north:site.north-p.z,height:site.height+p.y};
+}
 export const pumpHouseStoryText = Object.freeze({
   header: '沉水泵房 · 第六班',
   gate: '晶洞水道 / 漫水止步',
@@ -482,7 +494,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
       (role !== 'cross' && role !== 'ore' || host.readPassageOpen() === true) &&
       Math.hypot(viewer.foot.east - feet[role].east,
         viewer.foot.north - feet[role].north, viewer.foot.height - feet[role].height) <= 1.45 &&
-      host.canSee(role, feet[role]) === true);
+      host.canSee(role, pumpHouseAimAt(installedSite,role)) === true);
     const role = available[0];
     return role ? { id: 'u17/' + role, label: roleNames[role], role,
       revision: snapshot.revision } : undefined;

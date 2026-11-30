@@ -4,7 +4,8 @@ import {Group} from 'three';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundPumpHouse} from '../src/presence/underground-pump-house.js';
-import {secondMineDomainId,secondMineToWorld} from '../src/shared/underground-second-mine-presence-domain.js';
+import {secondMineDomainId,secondMineToWorld,secondMineWorldFrame} from '../src/shared/underground-second-mine-presence-domain.js';
+import {pumpHouseAimAt} from '../tools/voxel-tavern/town-blockout/underground-pump-house-scene.js';
 import type {C2PumpHouseActionRole} from '../tools/voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.js';
 test('certified pump site joins actual second mine; accepted world foot and U17 revision gate all requests',()=>{
  const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773);
@@ -19,7 +20,7 @@ test('certified pump site joins actual second mine; accepted world foot and U17 
  const h=mountUndergroundDomainHost({parent,road,readAcceptedDomainFoot:()=>foot,
   waterBridge:{readWaterSnapshot:()=>connected?{nightOrdinal:1,phase:'level',baseLevel:'mid',pumpOffset:0,level:'mid'}:undefined},
   pumpHouseBridge:{supportsSite:s=>certified&&s.domainId===secondMineDomainId&&close(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(r,p)=>close(p,point(r)),
-   readPlayerId:()=> 'fixture-player',readPumpSnapshot:owner.snapshot,readPassageOpen:()=>owner.projected()?.passageOpen===true,canSee:(r,p)=>r===role&&close(p,point(r)),
+   readPlayerId:()=> 'fixture-player',readPumpSnapshot:owner.snapshot,readPassageOpen:()=>owner.projected()?.passageOpen===true,canSee:(r,p)=>r===role&&close(p,pumpHouseAimAt({...secondMineToWorld({east:-32,north:123,height:0}),domainId:secondMineDomainId,yaw:secondMineWorldFrame.yaw+Math.PI},r)),
    dispatch:i=>{requests++;if(i.role==='pump')owner.pump(i.playerId,i.revision);else if(i.role==='journal'||i.role==='open-cover'||i.role==='strike-blockage'||i.role==='reset-lever')owner.interact(i.playerId,i.revision,i.role)}}});
  assert.equal(h.kind,'ready');if(h.kind!=='ready')assert.fail();
  try{
