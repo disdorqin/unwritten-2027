@@ -8,13 +8,15 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const output=path.resolve(process.argv[2]??'.evidence/goal-b-garden-browser');
 const room=process.argv.includes('--isles')?'isles':'dome';
 const canonical=process.argv.includes('--ga21');
+const glideOnly=process.argv.includes('--glide-only');
+if(glideOnly&&(!canonical||room!=='isles'))throw Error('--glide-only requires --isles --ga21');
 await mkdir(output,{recursive:true});
 const require=createRequire(path.join(root,'package.json'));
 const voxelRequire=createRequire(path.join(root,'tools/voxel-tavern/package.json'));
 const {createServer}=await import(pathToFileURL(path.join(path.dirname(voxelRequire.resolve('vite/package.json')),'dist/node/index.js')));
 const {chromium}=require('playwright');
 let server,browser,page;
-const result={source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),room,fixture:!canonical,status:'failed',errors:[],checks:[]};
+const result={glideOnly,source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),room,fixture:!canonical,status:'failed',errors:[],checks:[]};
 const snap=()=>page.evaluate(()=>window.lastGardenFrame);
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 async function turn(yaw){
@@ -48,7 +50,7 @@ try{
  page.on('pageerror',e=>result.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text()+' @ '+m.location().url)});
  page.on('response',r=>{if(r.status()>=400)result.errors.push(r.status()+' '+r.url())});
  await page.addInitScript(()=>{HTMLCanvasElement.prototype.requestPointerLock=undefined;document.addEventListener('goal-b-garden-frame',e=>window.lastGardenFrame=e.detail);});
- await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-floating-garden-review.html?room='+room+(canonical?'&terrain=ga21':''));
+ await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-floating-garden-review.html?room='+room+(canonical?'&terrain=ga21':'')+(glideOnly?'&inspect=glide':''),{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>window.lastGardenFrame?.draws>0,null,{timeout:45000});await shot('01-entry');
  if(canonical){assert.equal((await snap()).fixture,false);assert.equal((await snap()).terrainRevision,'ga21-terrain-v1');assert.equal((await snap()).terrainSeed,20270102);}
  if(process.argv.includes('--movement-smoke')){
@@ -102,6 +104,7 @@ try{
  }else{
   result.step='stair';
   const {stair,landing,launch}=await snap();
+  if(!glideOnly){
   const dx=stair.end.east-stair.start.east,dn=stair.end.north-stair.start.north,len=Math.hypot(dx,dn);
   // Approach from behind the first tread, not through either solid rail.
   await walk(200,350);
@@ -114,24 +117,32 @@ try{
   }
   assert.ok(Math.abs((await snap()).foot.height-72)<.18);
   await walk(landing.end.east,landing.end.north,.15);await walk(250,280,.15);await turn(Math.PI/2);await shot('03-island-top');
+  }else{assert.equal((await snap()).launchInspect,true);}
   result.step='glide';
   await walk(launch.east,launch.north,.10,false);await turn(launch.heading);await shot('04-glide-lip');
   await page.keyboard.press('e');await page.waitForFunction(()=>window.lastGardenFrame.airborne===true,null,{timeout:5000});
   try{
-   await page.keyboard.down('s');
+   if(!canonical)await page.keyboard.down('s');
    await page.waitForFunction(()=>window.lastGardenFrame.flight?.phase==='glide',null,{timeout:5000});await shot('05-gliding');
+   if(canonical){
+    // Read the actual player's distance; no position injection or artificial
+    // aim correction. Use the existing S input only at the guided approach.
+    await page.waitForFunction(()=>Math.hypot(window.lastGardenFrame.foot.east-380,window.lastGardenFrame.foot.north-360)<=11,null,{timeout:20000});
+    result.brakeInputAt=await snap();
+    await page.keyboard.down('s');
+   }
    await page.waitForFunction(()=>window.lastGardenFrame.flight?.phase==='landed',null,{timeout:20000});
   }finally{await page.keyboard.up('s');}
   const landed=await snap();assert.equal(landed.flight.recovered,false);
-  // The frozen physics lands on real GA21 ground about 10.6 m from the
-  // 3.5 m visual ring. Preserve its physics and validate the approved open
-  // landing apron rather than forcing an artificial mid-air snap.
-  assert.ok(Math.hypot(landed.foot.east-380,landed.foot.north-360)<15,'actual input reaches the safe glide-ring apron');
+  result.landingErrorMetres=Math.hypot(landed.foot.east-380,landed.foot.north-360);
+  assert.equal(landed.flight.touchdown,'soft');
   await shot('06-glide-landed');
-  result.step='return';
-  // Route avoids the main isle's rocky underside and the approach piers.
-  await walk(400,340);await walk(400,70);await walk(80,70);await walk(80,64);
+  assert.ok(result.landingErrorMetres<=(canonical?3.5:15),'actual input reaches the frozen landing disk (GA21) or legacy flat apron (fixture)');
+  if(!glideOnly){
+    result.step='return';
+    await walk(400,340);await walk(400,70);await walk(80,70);await walk(80,64);
+  }
  }
- await turn(Math.PI);await shot('07-return');assert.deepEqual(result.errors,[]);result.status='passed';
+ if(!glideOnly){await turn(Math.PI);await shot('07-return');}assert.deepEqual(result.errors,[]);result.status='passed';
 }catch(error){result.failure=String(error);if(page){try{await shot('failed')}catch{}}process.exitCode=1;}
 finally{if(browser)await browser.close();if(server)await server.close();await writeFile(path.join(output,'result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({source:result.source,room,result:result.status,step:result.step,checks:result.checks.map(({name,foot,walked,rejected,flight})=>({name,foot,walked,rejected,flight:flight&&{phase:flight.phase,recovered:flight.recovered,horizontalMetres:flight.horizontalMetres}})),errors:result.errors,failure:result.failure}));}

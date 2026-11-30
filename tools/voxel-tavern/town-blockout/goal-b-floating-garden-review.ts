@@ -4,6 +4,7 @@ import {buildGoalBFloatingGardenDome} from './goal-b-floating-garden-dome';
 import {buildGoalBFloatingGardenScene} from './goal-b-floating-garden-scene';
 import {buildGoalBFloatingGardenTerrain} from './goal-b-floating-garden-terrain';
 import {createGoalBFloatingGardenFlight,type GoalBFloatingGardenFlightPoint} from './goal-b-floating-garden-flight';
+import {GARDEN_GLIDE_APPROACH_DISTANCE,GARDEN_GLIDE_LANDING_RADIUS} from './goal-b-floating-garden-pois';
 
 // Independent review fixture ONLY: no terrain generator, registry, live
 // transfer, inventory or server authority. Production must inject GA21.
@@ -33,6 +34,14 @@ const sunlight=new DirectionalLight('#ffebbd',2.0);sunlight.position.set(-90,180
 const renderer=new WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.domElement.tabIndex=0;document.body.append(renderer.domElement);
 const camera=new PerspectiveCamera(66,1,.06,850);const status=document.querySelector<HTMLOutputElement>('#status')!;
 let foot:GoalBFloatingGardenFlightPoint={east:64,north:64,height},yaw=Math.PI/4,pitch=0,airborne=false;
+// Review-only localized launch approach, never a production spawn/transfer.
+const launchInspect=isles&&canonicalMode&&new URL(location.href).searchParams.get('inspect')==='glide';
+if(launchInspect&&isles){
+ const p=isles.islands.launch,e=p.east-Math.sin(p.heading)*3,n=p.north-Math.cos(p.heading)*3;
+ const s=isles.surfaceAt(e,n,p.height);
+ if(!s||isles.blocked(e,n,s.height,.28,1.8))throw new Error('No physical glide inspection approach');
+ foot={east:e,north:n,height:s.height};yaw=p.heading;
+}
 let walked=0,rejected=0,last=performance.now();
 const keys=new Set<string>();const look=createDesktopLook(renderer.domElement,()=>!airborne,(dx,dy)=>{yaw+=dx;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy));});
 const sweep=(a:GoalBFloatingGardenFlightPoint,b:GoalBFloatingGardenFlightPoint,r:number,h:number)=>{
@@ -81,7 +90,16 @@ function frame(now:number){
  camera.position.set(foot.east,foot.height+1.65,-foot.north);
  camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
  renderer.render(scene,camera);status.value=(islesMode?'浮岛区':'生态温室区')+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' / '+foot.height.toFixed(1);
- document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
+ const guide=document.querySelector<HTMLElement>('#glide-guide')!;
+ const target=isles?.pois.anchors.glideRing,remaining=target?Math.hypot(foot.east-target.east,foot.north-target.north):undefined;
+ const fs=flight?.snapshot();
+ if(airborne&&remaining!==undefined){
+   guide.hidden=false;
+   guide.textContent='距落环 '+remaining.toFixed(1)+' m · '+(remaining<=GARDEN_GLIDE_APPROACH_DISTANCE?'现在按住 S 浅俯冲':'保持平飞，接近11米时按 S');
+ }else if(fs?.phase==='landed'&&remaining!==undefined){
+   guide.hidden=false;guide.textContent=fs.recovered?'已安全回收，未命中落环':remaining<=GARDEN_GLIDE_LANDING_RADIUS?'已落入原3.5m目标圆盘':'落地，距环 '+remaining.toFixed(1)+' m';
+ }else{guide.hidden=true;}
+ document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

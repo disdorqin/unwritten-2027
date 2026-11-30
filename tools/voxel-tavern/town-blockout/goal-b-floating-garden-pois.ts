@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry,
+  BufferGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, TorusGeometry,
   type Material,
 } from 'three';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest';
@@ -17,6 +17,8 @@ export type GoalBFloatingGardenPoiOptions = Readonly<{
 
 const BODY_HEIGHT = 1.8;
 const BODY_RADIUS = .28;
+export const GARDEN_GLIDE_LANDING_RADIUS = 3.5;
+export const GARDEN_GLIDE_APPROACH_DISTANCE = 11;
 const manifest = getGoalBExpeditionManifest('alien-garden-isles')!;
 const anchor = (id: string): GoalBFloatingGardenPoint => {
   const poi = manifest.pois.find(item => item.id === id);
@@ -83,7 +85,7 @@ export function buildGoalBFloatingGardenPois(options: GoalBFloatingGardenPoiOpti
   // scenery only; the real support under it remains the canonical sampled ground.
   requireClearDisk(options, points.entry, entryY, 1.2, 'Entry apron');
   requireClearDisk(options, points.return, returnY, 2.1, 'Return-gate approach');
-  requireClearDisk(options, points.glideRing, glideY, 3.5, 'Glide-ring safe landing');
+  requireClearDisk(options, points.glideRing, glideY, GARDEN_GLIDE_LANDING_RADIUS, 'Glide-ring safe landing');
 
   const group = new Group();
   group.name = 'goal-b-floating-garden-pois-r1';
@@ -120,6 +122,33 @@ export function buildGoalBFloatingGardenPois(options: GoalBFloatingGardenPoiOpti
   const ring = new Mesh(geometryOf(new TorusGeometry(3.1, .14, 8, 32)), crystal);
   ring.name = 'glide-ring-visual-only'; ring.position.set(points.glideRing.east, glideY + 2.2, -points.glideRing.north);
   ring.rotation.x = Math.PI / 2; group.add(ring);
+  // A terrain-conforming painted landing annulus makes the existing 3.5m
+  // target visible from the air. It is never a platform or a collider.
+  const paint=makeMaterial('#c0e0d0','#205e54');
+  const positions:number[]=[],indices:number[]=[];
+  for(let i=0;i<=64;i++){
+    const a=i*Math.PI/32;
+    for(const r of [3.18,GARDEN_GLIDE_LANDING_RADIUS]){
+      const e=points.glideRing.east+Math.cos(a)*r,n=points.glideRing.north+Math.sin(a)*r;
+      const y=options.supportAt(e,n);
+      if(y===undefined||!Number.isFinite(y))throw new Error('Landing paint requires real ground');
+      positions.push(e,y+.045,-n);
+    }
+    if(i<64){const j=i*2;indices.push(j,j+1,j+2,j+1,j+3,j+2);}
+  }
+  const markingGeometry=geometryOf(new BufferGeometry());
+  markingGeometry.setAttribute('position',new Float32BufferAttribute(positions,3));
+  markingGeometry.setIndex(indices);markingGeometry.computeVertexNormals();
+  const marking=new Mesh(markingGeometry,paint);marking.name='glide-ground-painted-annulus';
+  marking.userData={visualOnly:true,landingRadius:GARDEN_GLIDE_LANDING_RADIUS,support:false,collision:false};
+  group.add(marking);
+  // Four flush inset alignment dashes inside the existing disk.
+  for(const angle of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+    const e=points.glideRing.east+Math.sin(angle)*1.6,n=points.glideRing.north+Math.cos(angle)*1.6;
+    const y=options.supportAt(e,n)!;
+    const dash=addCylinder('glide-ground-alignment-mark',{east:e,north:n},y+.025,.16,.035,brass);
+    dash.userData={visualOnly:true,support:false,collision:false};
+  }
   addCylinder('glide-safe-landing-beacon', { east: points.glideRing.east + 4.5, north: points.glideRing.north }, glideY, .24, 1.6, brass);
 
   let disposed = false;

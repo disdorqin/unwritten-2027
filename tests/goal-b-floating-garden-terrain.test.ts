@@ -4,6 +4,7 @@ import { Group, Mesh } from 'three';
 import { createGoalBFloatingGardenFlight } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-flight.ts';
 import { buildGoalBFloatingGardenScene } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-scene.ts';
 import { buildGoalBFloatingGardenTerrain } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-terrain.ts';
+import { GARDEN_GLIDE_APPROACH_DISTANCE, GARDEN_GLIDE_LANDING_RADIUS } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-pois.ts';
 
 test('Goal-B floating-garden candidate renders and supports from the accepted GA21 triangle mesh', () => {
   const terrain = buildGoalBFloatingGardenTerrain('alien-garden-dome');
@@ -70,10 +71,15 @@ test('GA21-isles candidate flight lands on the same real triangle support used b
     assert.ok(flight.launch({ ...launch, claimed: true, speed: 15,
       drop: launch.height - departureGround, pathClear: true }));
 
-    let state = flight.snapshot()!;
+    let state = flight.snapshot()!,dive=false;
+    const target=scene.pois.anchors.glideRing;
     for (let tick = 0; tick < 1200 && state.phase !== 'landed'; tick++) {
-      state = flight.advance(1 / 60, { pitch: tick > 500 ? -.45 : 0 })!;
+      dive ||= Math.hypot(state.east-target.east,state.north-target.north)<=GARDEN_GLIDE_APPROACH_DISTANCE;
+      state = flight.advance(1 / 60, { pitch: dive ? -.45 : 0 })!;
     }
+    assert.equal(GARDEN_GLIDE_LANDING_RADIUS,3.5,'unchanged frozen target');
+    assert.ok(dive,'uses the normal approach input');
+    assert.ok(Math.hypot(state.east-target.east,state.north-target.north)<=GARDEN_GLIDE_LANDING_RADIUS,'soft landing inside actual frozen ring');
     assert.equal(state.phase, 'landed');
     assert.equal(state.touchdown, 'soft');
     assert.equal(state.recovered, false);
