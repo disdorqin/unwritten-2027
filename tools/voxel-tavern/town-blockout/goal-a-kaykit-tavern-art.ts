@@ -5,9 +5,13 @@ import bottleB from '../../../assets-source/goal-world/underground/kaykit-tavern
 import bottleC from '../../../assets-source/goal-world/underground/kaykit-tavern/bottle_C_green.json';
 import plates from '../../../assets-source/goal-world/underground/kaykit-tavern/plate_stack.json';
 import atlas from '../../../assets-source/goal-world/underground/kaykit-tavern/atlas.json';
+import stool from '../../../assets-source/goal-world/underground/kaykit-tavern/stool.json';
+import plate from '../../../assets-source/goal-world/underground/kaykit-tavern/plate.json';
+import food from '../../../assets-source/goal-world/underground/kaykit-tavern/plate_food_A.json';
+import candle from '../../../assets-source/goal-world/underground/kaykit-tavern/candle_lit.json';
 import type {C2R30TavernPiece} from './town-c2-r30-tavern.js';
 
-const sources={barrel,bottleA,bottleB,bottleC,plates};
+const sources={barrel,bottleA,bottleB,bottleC,plates,stool,plate,food,candle};
 type Model=keyof typeof sources;
 type MeshSource=typeof barrel;
 const unpack=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -43,7 +47,6 @@ export function kaykitTavernReplaces(p:C2R30TavernPiece){
 }
 type Placement={model:Model;e:number;n:number;y:number;w:number;h:number;d:number;yaw:number;tint:number};
 export function mountGoalAKaykitTavern(parent:Group,pieces:readonly C2R30TavernPiece[]){
- const group=new Group();group.name='goal-a/kaykit-tavern-props';
  const rows:Placement[]=[];
  let i=0;
  for(const p of pieces){
@@ -56,6 +59,32 @@ export function mountGoalAKaykitTavern(parent:Group,pieces:readonly C2R30TavernP
    rows.push({model:'bottleB',e:p.e,n:p.n,y:1.67,w:p.w,h:.30,d:p.d,yaw:i++*.9,tint:0xd8c9af});
   }
  }
+ return mountPlacements(parent,rows,'props');
+}
+type ShellPiece={id:string;e:number;n:number;y:number;w:number;h:number;d:number;solid:boolean};
+/** Replace only the old stool visuals and tableware. Keep original shell
+ * collision boxes and table surfaces; food/candles are not loot or lights. */
+export function kaykitShellReplaces(p:ShellPiece){
+ return /^tavern\/(stool(?:-seat)?|plate)\//.test(p.id);
+}
+export function mountGoalAKaykitFurniture(parent:Group,pieces:readonly ShellPiece[]){
+ const rows:Placement[]=[];
+ for(const p of pieces){
+  if(p.id.startsWith('tavern/stool/')){
+   const seat=pieces.find(q=>q.id==='tavern/stool-seat/'+p.id.split('/').at(-1));
+   if(seat)rows.push({model:'stool',e:p.e,n:p.n,y:0,w:seat.w,h:seat.y+seat.h/2,d:seat.d,yaw:0,tint:0x9d8e78});
+  }
+  if(p.id.startsWith('tavern/table/')){
+   const top=p.y+p.h/2;
+   rows.push({model:p.n<18?'food':'plate',e:p.e-.28,n:p.n,y:top,w:.43,h:.28,d:.43,yaw:0,tint:0xffdfbc});
+   rows.push({model:'candle',e:p.e+.39,n:p.n+.26,y:top,w:.12,h:.30,d:.12,yaw:0,tint:0xffe4c7});
+   rows.push({model:'bottleB',e:p.e+.31,n:p.n-.24,y:top,w:.16,h:.28,d:.16,yaw:.5,tint:0xdfcaaf});
+  }
+ }
+ return mountPlacements(parent,rows,'furniture');
+}
+function mountPlacements(parent:Group,rows:Placement[],space:string){
+ const group=new Group();group.name='goal-a/kaykit-tavern-'+space;
  const map=texture(),mat=new MeshLambertMaterial({map,color:0xffffff});
  const owned:InstancedMesh[]=[];
  for(const model of Object.keys(sources) as Model[]){
@@ -65,12 +94,12 @@ export function mountGoalAKaykitTavern(parent:Group,pieces:readonly C2R30TavernP
   const batch=new InstancedMesh(g,mat,items.length);batch.name=group.name+'/'+model;
   const pose=new Matrix4(),scale=new Matrix4(),rot=new Matrix4(),color=new Color();
   items.forEach((p,index)=>{
-   const factor=Math.min(p.w/size.x,p.h/size.y,p.d/size.z);
-   pose.makeTranslation(p.e,p.y,-p.n).multiply(rot.makeRotationY(p.yaw)).multiply(scale.makeScale(p.model==='barrel'?p.w/size.x:factor,p.model==='barrel'?p.h/size.y:factor,p.model==='barrel'?p.d/size.z:factor));
+   const factor=Math.min(p.w/size.x,p.h/size.y,p.d/size.z),fit=p.model==='barrel'||p.model==='stool';
+   pose.makeTranslation(p.e,p.y,-p.n).multiply(rot.makeRotationY(p.yaw)).multiply(scale.makeScale(fit?p.w/size.x:factor,fit?p.h/size.y:factor,fit?p.d/size.z:factor));
    batch.setMatrixAt(index,pose);batch.setColorAt(index,color.setHex(p.tint));
   });
   batch.computeBoundingBox();batch.computeBoundingSphere();
-  batch.userData={owner:'goal-a',domainId:'underground/warrior-city',spaceId:'tavern',assetId:'kaykit-tavern/'+model,partId:'mesh',prototypeId:'kaykit-dungeon-1.1/'+model,revision:'r1',state:'S1',kind:'instance',resourceOwner:'goal-a/kaykit-tavern',supportId:'c2-tavern-original-solid',bounds:{min:batch.boundingBox!.min.toArray(),max:batch.boundingBox!.max.toArray()},license:'CC0',source:'KayKit Dungeon 1.1 FREE by Kay Lousberg'};
+  batch.userData={owner:'goal-a',domainId:'underground/warrior-city',spaceId:'tavern',assetId:'kaykit-tavern/'+space+'/'+model,partId:'mesh',prototypeId:'kaykit-dungeon-1.1/'+model,revision:'r1',state:'S1',kind:'instance',resourceOwner:'goal-a/kaykit-tavern',supportId:'c2-tavern-original-solid',bounds:{min:batch.boundingBox!.min.toArray(),max:batch.boundingBox!.max.toArray()},license:'CC0',source:'KayKit Dungeon 1.1 FREE by Kay Lousberg'};
   group.add(batch);owned.push(batch);
  }
  parent.add(group);let disposed=false;

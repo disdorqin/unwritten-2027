@@ -397,7 +397,7 @@ export function mountTownC2R30Tavern(options: Readonly<{
   const matureProps=mountGoalAKaykitTavern(group,pieces);
   const surfaces=mountGoalATavernSurfaces(group);
   for (const piece of pieces) {
-    if(kaykitTavernReplaces(piece))continue; // original solid footprints remain authoritative
+    if(kaykitTavernReplaces(piece)||(!piece.solid&&piece.zone==='hearth'&&piece.role==='hearth'))continue; // original solid footprints remain authoritative
     pose.position.set(piece.e, piece.y + piece.h / 2, -piece.n);
     pose.rotation.set(0, 0, 0);
     pose.scale.set(piece.w, piece.h, piece.d);

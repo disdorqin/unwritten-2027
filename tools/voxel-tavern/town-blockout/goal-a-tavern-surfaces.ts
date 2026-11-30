@@ -1,4 +1,4 @@
-import {BoxGeometry,Color,DataTexture,ExtrudeGeometry,Group,Mesh,MeshLambertMaterial,NearestFilter,PlaneGeometry,RepeatWrapping,Shape,SRGBColorSpace,Vector3} from 'three';
+import {BoxGeometry,Color,DataTexture,ExtrudeGeometry,Group,Mesh,MeshLambertMaterial,MeshBasicMaterial,NearestFilter,PlaneGeometry,RepeatWrapping,Shape,SRGBColorSpace,Vector3,BufferGeometry,Float32BufferAttribute,CylinderGeometry} from 'three';
 type Surface='wood'|'darkWood'|'stone'|'floor';
 /** Consistent, broad wood grain and stone faces: no brick pattern inside
  * every actual brick, no high-frequency black noise. Pixel edges stay crisp. */
@@ -53,5 +53,36 @@ export function mountGoalATavernSurfaces(parent:Group){
   const g=new ExtrudeGeometry(shape,{depth:d.length(),bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.025,bevelThickness:.025});
   const m=add('timber-brace-'+n+'-'+side,g,wood,a);m.quaternion.setFromUnitVectors(new Vector3(0,0,1),d.normalize());
  }
- return {root,dispose(){root.removeFromParent();for(const m of owned)m.geometry.dispose();for(const m of [floorMat,wood,dark])m.dispose();for(const t of [floorMap,woodMap,darkMap])t.dispose();root.clear()}};
+ // The masonry surround follows the existing firebox, with carved radial
+ // voussoirs. The old physical hearth is untouched and no light is created.
+ const hearthStone=tavernSurfaceTexture('stone'),stone=new MeshLambertMaterial({map:hearthStone,color:0x96938a});
+ const soot=new MeshLambertMaterial({color:0x201d1b});
+ const flameMat=new MeshBasicMaterial({vertexColors:true});
+ const logMat=new MeshLambertMaterial({map:darkMap,color:0x87705a});
+ const centre=121.2,z=-22.03,spring=1.04,inner=.69,outer=.92;
+ for(let i=0;i<9;i++){
+  const a=i*Math.PI/9+.016,b=(i+1)*Math.PI/9-.016;
+  const s=new Shape();s.moveTo(Math.cos(a)*inner,Math.sin(a)*inner);
+  s.lineTo(Math.cos(a)*outer,Math.sin(a)*outer);s.lineTo(Math.cos(b)*outer,Math.sin(b)*outer);s.lineTo(Math.cos(b)*inner,Math.sin(b)*inner);s.closePath();
+  add('hearth-arch-'+i,new ExtrudeGeometry(s,{depth:.19,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.025,bevelThickness:.018}),stone,new Vector3(centre,spring,z));
+ }
+ add('hearth-recess',new BoxGeometry(1.28,.89,.05),soot,new Vector3(centre,.83,-22.97));
+ // Three charred split logs and a single sculpted faceted ember/flame mesh.
+ // These sit entirely on the existing stone bed.
+ for(let j=0;j<3;j++){
+  const log=new Mesh(new CylinderGeometry(.095,.13,.93,6),logMat);log.name='hearth-charred-log-'+j;
+  log.position.set(centre+(j-1)*.07,.49+j*.035,-22.48+(j-1)*.14);log.rotation.set(.15*j,0,Math.PI/2+(j-1)*.17);
+  root.add(log);owned.push(log);
+ }
+ const verts:number[]=[],tones:number[]=[];
+ const tri=(a:number[],b:number[],c:number[],tone:number)=>{const color=new Color(tone);for(const v of [a,b,c]){verts.push(...v);tones.push(color.r,color.g,color.b)}};
+ for(let j=0;j<5;j++){
+  const x=centre+(j-2)*.19,y=.55,z=-22.50+(j%2)*.14,h=.29+(j%3)*.16,r=.14;
+  const base=[ [x-r,y,z-r],[x+r,y,z-r],[x+r,y,z+r],[x-r,y,z+r] ];
+  const tip=[x+(j%2?.065:-.055),y+h,z+.02];
+  for(let k=0;k<4;k++)tri(base[k]!,base[(k+1)%4]!,tip,k%2?0xdd6328:0xf5b647);
+ }
+ const fg=new BufferGeometry();fg.setAttribute('position',new Float32BufferAttribute(verts,3));fg.setAttribute('color',new Float32BufferAttribute(tones,3));fg.computeVertexNormals();
+ const fire=new Mesh(fg,flameMat);fire.name='hearth-faceted-embers';root.add(fire);owned.push(fire);
+ return {root,dispose(){root.removeFromParent();for(const m of owned)m.geometry.dispose();for(const m of [floorMat,wood,dark,stone,soot,flameMat,logMat])m.dispose();for(const t of [floorMap,woodMap,darkMap,hearthStone])t.dispose();root.clear()}};
 }
