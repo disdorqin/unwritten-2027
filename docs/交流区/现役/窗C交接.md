@@ -396,3 +396,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在既有 `town-c-r30-pump-house` review fixture 中增加独立第一人称键盘机位与候选练习输入：1日志、2手摇泵、3拆盖、4击石屑、5复位；E提交当前动作，Space按住持续泵、松开释放，R重置本地候选U-17状态，Esc退出。每个动作同时要求当前accepted foot精确落在该动作点、镜头命中对应泵房点，并由既有 `createUndergroundPumpHouse` 再校验domain/action foot/revision/stage；动画、水位和维修状态仍来自同一U-17 snapshot，未创建第二套泵房/水位/奖励权威。
 - `node tools/verify-town-c-r30-camp.mjs pump` 浏览器实走通过：日志登记、未jam先拆盖被拒；真实按住摇泵触发jam，完成拆盖→三击→复位；完整复修循环重复两次；R reset、Esc退出；主矿host正常W走2.70m/拒绝0，页面错误0。截图在 `.evidence/c-r30-pump-house/`。此前 `town-c-r30-pump-host.test.ts` 已验证同一U17与C2-mounted scene权限/修复循环。当前浏览器入口将review键盘直连原U17候选owner并保持同样的脚点/视线/阶段/revision校验；正式viewer的生产提示/输入仍是owner接线事项，且不代表多人/手机或完整地下回程验收。
 - 2026-11-30 后续复核：`node --import tsx --test tests/town-c-r30-*.test.ts` 全组 61/61 通过（含C-R01实际shaft/host、真实矿线、晶洞双向路、AX01/02/04/05、U17泵房及C-R04层口等）。`node tools/run.mjs check`和`git diff --check`通过；泵房候选浏览器复测完成后取样图已复看。全组结果仍是lane-c本地候选/host fixtures，不替代A公共入口、C2生产场景、正式玩家多人或真机验收。
+
+## 2026-11-30 C-R03 晶洞低层晶林参考配色精修
+- 对照冻结参考图 `docs/交流区/GPT/地下概念首轮-2026-11-20/04-水晶洞低顶甬道-模型截帧.png` 复核 `.evidence/c-r30-crystal-detail/entry.jpg` 与 `forest.jpg`：原低层晶林全簇重复青绿色，缺参考图中的冷蓝/紫晶对比。仅修改A-owned低层晶林晶体实例色，新增确定性紫晶与冰蓝两组及对应高光/刻面；几何、倾角、支撑、碰撞、路径、光源预算和世界权威均不变。
+- `tests/town-c-r30-crystal-grove.test.ts` 断言两种新色系可见于真实晶体部件；`node --import tsx --test tests/town-c-r30-crystal-grove.test.ts tests/town-c-r30-crystal-host.test.ts tests/town-c-r30-crystal-observation.test.ts` 3/3。`node tools/verify-town-c-r30-camp.mjs crystal-detail` 本地mounted-host review 通过：8视点0页面错误，晶洞既有W步行2.70m/拒绝0；复拍图在 `.evidence/c-r30-crystal-detail/` 并抽查。报告的SwiftShader帧率不是目标设备性能证据，review host不替代生产viewer/C2审核/全路线R7。
+- 仍需对参考图做全洞室逐区精修与实走；当前只补低层晶林配色，不表示GA07/09或C-R03整体完成。

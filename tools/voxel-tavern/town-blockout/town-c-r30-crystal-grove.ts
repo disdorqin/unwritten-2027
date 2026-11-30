@@ -34,13 +34,20 @@ export function mountR30CrystalGrove(parent:Group,existingBlocks:Block){
   for(let k=0;k<count;k++){
    const a=k*2.399963+i*.17,baseE=e+Math.cos(a)*.27,baseN=n+Math.sin(a)*.24,baseY=crystalCavernTrailHeight(baseN)+.055;
    const tall=maxH*(k===0?1:.45+((k*3+i*2)%5)*.09),width=.16+((k+i)%4)*.046;
+   // Match the approved cavern palette's cyan/ice/amethyst variation instead
+   // of repeating one teal swatch across every visible cluster. Color only:
+   // the established crystal silhouettes, footprints and collision stay put.
+   const amethyst=i%5===2,ice=i%5===4;
+   const body=amethyst?0x8f70bc:ice?0x7598c2:i%4===0?0x7bb1ba:0x70a8aa;
+   const highlight=amethyst?0xc5a7ec:ice?0xb3d1e7:0x9ac9c5;
+   const facet=amethyst?0xe0c8ff:ice?0xd5eafa:0xa3d4d1;
    // Three nested taper segments have contiguous ends along the same
    // canonical 20 degree spine, and a subtle brighter inner facet.
    for(const [j,start,end,scale] of [[0,0,.42,1],[1,.42,.77,.75],[2,.77,1,.43]] as const){
     const mid=(start+end)*.5*tall,h=(end-start)*tall+.008;
-    const p:Part={family:'crystal',e:baseE-sn*mid,n:baseN,y:baseY+cs*mid,w:width*scale,h,d:width*.83*scale,angle,color:i%4===0?0x7bb1ba:j===2?0x9ac9c5:0x70a8aa};
+    const p:Part={family:'crystal',e:baseE-sn*mid,n:baseN,y:baseY+cs*mid,w:width*scale,h,d:width*.83*scale,angle,color:j===2?highlight:body};
     push(p,true);
-    push({...p,family:'facet',n:p.n-p.d/2-.002,w:p.w*.24,h:p.h*.77,d:.012,color:0xa3d4d1},false);
+    push({...p,family:'facet',n:p.n-p.d/2-.002,w:p.w*.24,h:p.h*.77,d:.012,color:facet},false);
    }
   }
  }
