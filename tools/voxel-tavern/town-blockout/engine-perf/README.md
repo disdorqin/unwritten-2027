@@ -71,12 +71,13 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 三层：`assets/asset-descriptor.ts`（纯核心资产契约）→`rendering/compile-plan.ts`（纯核心 CPU 规划）→`adapters/static-world-compiler.ts`（Three 真实实现）。
 
 - 资产契约：`AssetPartDescriptor` 含 owner/domainId/spaceId/floorId/assetId/partId/geometryRev/materialRev/transformRev/三维 bounds/kind/coverageRequired/prototypeId/stateGroup/variantId/pickId/supportId/shadow 标志。`assetResourceKey` 不含相机/昼夜/状态 epoch；`assetBaseResourceKey` 不含 variant，供多态共享底座；`AssetRegistry` 维护 dirty 序列，`VariantStateTracker` 拒绝旧 sequence。
+- 注册表接入：`compileStaticWorld({..., assetRegistry})` 时为每个编译 part 注册一条 `AssetPartDescriptor`（assetId = 稳定 authored path、partId = `g<groupIndex>`、geometryRev/materialRev 就是规划用的布局/材质键、transformRev = root-local 矩阵哈希、bounds = 含全部实例放置的世界包围；instance 部件补 `prototypeId`，variant 部件缺 `stateGroup` 时不注册），chunk id 改由 `assetChunk(part, cell)` 生成，`StaticCompileReport.assetsRegistered` 报注册数量。同一场景两次编译得到的 `assetResourceKey` 序列完全一致。限制：注册表只记录会进入批处理的 part；动态、拾取、交互、透明等直接走原路径的对象不注册。
 - 编译规划：同空间块+同材质签名+同属性布局+同 shadow/layers/renderOrder 才成组；同 geometryId 且放置数≥2 走 InstancedMesh，否则同组多件合并；单件/不安全原样 passthrough 并记豁免原因。预算 `minMergeMembers=2, maxTrianglesPerBatch=60000, maxMembersPerBatch=4096, maxInstancesPerBatch=8192`。
 - Three 编译器：`compileStaticWorld({root,...})` 遍历真实场景，烘焙 root-local 世界矩阵，按 cell/楼层/空间分 chunk；多材质按 groups 拆分；镜像固定件在合并路径翻转缠绕、实例路径豁免；每次编译输出 `StaticCompileReport`（candidates/sourceDraws/drawsAfter/savedDraws/三角/字节/豁免台账/chunks）与 `CompiledChunk`（含 `ChunkDescriptor` 可直接进 `PerfEngine`）。
 - 安全边界：绝不动 `root.visible`、不删除 authoring 对象、不改碰撞/pick；`apply()` 只把被完全代理的原 mesh `layers.mask` 置 0 并记录原值，`restore()` 还原；`dispose()` 只释放自建几何；`builder()` 返回的 payload `owned:false`，淘汰只从父级移除，共享几何不释放。
 - 当前限制：编译器一次性同步编译；Worker/分帧上传属于 PF03；尚未接入生产 viewer（F 只交独立开关补丁）。
 
-验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（另有全量 `tests/town-engine-perf-*.test.ts` 141 项）。
+验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（这三个文件 36 项；全量 `tests/town-engine-perf-*.test.ts` 现为 285 项）。
 
 ## PF02-A 联合样板（一栋建筑 + 树 + 路灯 + 动态门）
 

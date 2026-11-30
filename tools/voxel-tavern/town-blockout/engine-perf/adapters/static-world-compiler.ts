@@ -12,7 +12,8 @@ import {
 import type {Material} from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type {ChunkDescriptor, MeshBuilder, Resource} from '../core/contracts';
-import type {AssetPartDescriptor} from '../assets/asset-descriptor';
+import {assetChunk} from '../assets/asset-descriptor';
+import type {AssetPartDescriptor, AssetRegistry} from '../assets/asset-descriptor';
 import type {AssetKind, Bounds3} from '../assets/asset-descriptor';
 import {COMPILE_SKIP_LABELS, geometryLayoutKey, materialSignatureKey, planCompile} from '../rendering/compile-plan';
 import type {CompileCandidate, CompileExemption, CompilePlan, CompileSkipReason, GeometryLayout, MaterialSignature} from '../rendering/compile-plan';
@@ -71,6 +72,13 @@ export type StaticCompilerOptions = Readonly<{
    * the report instead of being silently changed.
    */
   ao?: VoxelAoBakeOptions;
+  /**
+   * PF02-A: when a registry is supplied, every compiled part is also recorded
+   * as an `AssetPartDescriptor` and its chunk id is derived through
+   * `assetChunk(...)` instead of being formatted inline. The registry is the
+   * host's asset contract; the compiler never owns it and never disposes it.
+   */
+  assetRegistry?: AssetRegistry;
 }>;
 
 export type CompileExemptionEntry = Readonly<{
@@ -109,6 +117,8 @@ export type StaticCompileReport = Readonly<{
   exempt: Readonly<Record<string, number>>;
   chunks: number;
   cellSize: number;
+  /** PF02-A: parts registered into the host asset registry. */
+  assetsRegistered: number;
   /** PF04-A AO bake accounting; zeros when no occupancy grid was supplied. */
   ao: Readonly<{
     bakedGeometries: number;
@@ -296,6 +306,76 @@ function boundsOf(mesh: Mesh, geometry: BufferGeometry): Bounds3 | undefined {
   return {minX: TEMP_BOX.min.x, minY: TEMP_BOX.min.y, minZ: TEMP_BOX.min.z, maxX: TEMP_BOX.max.x, maxY: TEMP_BOX.max.y, maxZ: TEMP_BOX.max.z};
 }
 
+/** World-space bounds of one compiled part, including every instance placement. */
+function assetPartBounds(
+  mesh: Mesh,
+  geometry: BufferGeometry,
+  placements: readonly number[][] | undefined,
+  rootWorld: Matrix4,
+): Bounds3 | undefined {
+  if (!geometry.boundingBox) geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  if (!box) return undefined;
+  if (!placements || placements.length === 0) return boundsOf(mesh, geometry);
+  const union = new Box3();
+  for (const placement of placements) {
+    TEMP_BOX.copy(box).applyMatrix4(TEMP_MATRIX.fromArray(placement as number[]).premultiply(rootWorld));
+    union.union(TEMP_BOX);
+  }
+  if (union.isEmpty()) return undefined;
+  const values = [union.min.x, union.min.y, union.min.z, union.max.x, union.max.y, union.max.z];
+  if (!values.every((value) => Number.isFinite(value))) return undefined;
+  return {minX: union.min.x, minY: union.min.y, minZ: union.min.z, maxX: union.max.x, maxY: union.max.y, maxZ: union.max.z};
+}
+
+/**
+ * PF02-A contract record for one compiled part. Revisions are the same layout
+ * and material keys the planner uses, so an unchanged scene produces identical
+ * resource keys across compiles; the transform revision hashes the local matrix.
+ */
+function assetPartFor(args: Readonly<{
+  mesh: Mesh;
+  geometry: BufferGeometry;
+  owner: string;
+  domainId: string;
+  floorId: string;
+  spaceId: string;
+  assetId: string;
+  partId: string;
+  kind: AssetKind;
+  layoutKey: string;
+  materialKey: string;
+  localWorld: Matrix4;
+  castsShadow: boolean;
+  receivesShadow: boolean;
+  placements: readonly number[][] | undefined;
+  rootWorld: Matrix4;
+  prototypeId?: string;
+  stateGroup?: string;
+}>): AssetPartDescriptor | undefined {
+  const bounds = assetPartBounds(args.mesh, args.geometry, args.placements, args.rootWorld);
+  if (!bounds) return undefined;
+  const transformRev = fnv1a(args.localWorld.elements.map((value) => (Object.is(value, -0) ? 0 : value).toFixed(6)).join(','));
+  return {
+    owner: args.owner,
+    domainId: args.domainId,
+    spaceId: args.spaceId,
+    floorId: args.floorId,
+    assetId: args.assetId,
+    partId: args.partId,
+    geometryRev: args.layoutKey,
+    materialRev: args.materialKey,
+    transformRev,
+    bounds,
+    kind: args.kind,
+    coverageRequired: false,
+    castsShadow: args.castsShadow,
+    receivesShadow: args.receivesShadow,
+    ...(args.prototypeId === undefined ? {} : {prototypeId: args.prototypeId}),
+    ...(args.stateGroup === undefined ? {} : {stateGroup: args.stateGroup}),
+  };
+}
+
 /**
  * Extracts one material group as its own indexed geometry with remapped
  * attributes. Multi-material source meshes therefore lose no triangle and each
@@ -421,6 +501,7 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
   let objects = 0;
   let untouchedObjects = 0;
   let sourceDraws = 0;
+  let registeredParts = 0;
 
   root.traverse((node) => {
     objects += 1;
@@ -575,9 +656,41 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
         ? Math.max(0, Math.floor(group.count / 3))
         : triangleCount(partGeometry);
       const id = `${meshPath}#${groupIndex}`;
+      let partChunkId = chunkId;
+      if (options.assetRegistry) {
+        const descriptor = assetPartFor({
+          mesh,
+          geometry: partGeometry,
+          owner: options.owner,
+          domainId: options.domainId,
+          floorId,
+          spaceId,
+          assetId: meshPath,
+          partId: `g${groupIndex}`,
+          kind: isInstanced ? 'instance' : kind,
+          layoutKey: partLayout.key,
+          materialKey: signatureKey,
+          localWorld,
+          castsShadow: mesh.castShadow === true,
+          receivesShadow: mesh.receiveShadow === true,
+          placements,
+          rootWorld: root.matrixWorld,
+          prototypeId: isInstanced ? `${partLayout.key}|${signatureKey}` : undefined,
+          stateGroup: (mesh.userData as Record<string, unknown> | undefined)?.perfStateGroup as string | undefined,
+        });
+        // A variant part without a state group cannot satisfy the asset
+        // contract; leave it out of the registry instead of inventing a group.
+        if (descriptor && !(descriptor.kind === 'variant' && descriptor.stateGroup === undefined)) {
+          options.assetRegistry.register(descriptor);
+          registeredParts += 1;
+          // Registry-derived id: same string today, but the host's asset
+          // contract, not this adapter, owns the identity format.
+          partChunkId = assetChunk(descriptor, `${cellX}/${cellZ}`).id;
+        }
+      }
       const candidate: CompileCandidate = {
         id,
-        chunkId,
+        chunkId: partChunkId,
         domainId: options.domainId,
         floorId,
         spaceId,
@@ -847,6 +960,7 @@ export function compileStaticWorld(options: StaticCompilerOptions): StaticWorldC
     chunks: compiled.length,
     cellSize,
     ao: aoReport,
+    assetsRegistered: registeredParts,
   };
 
   const byChunk = new Map(compiled.map((chunk) => [chunk.chunkId, chunk]));
