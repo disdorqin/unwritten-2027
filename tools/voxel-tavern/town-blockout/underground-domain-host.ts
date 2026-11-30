@@ -686,13 +686,16 @@ export function mountUndergroundDomainHost(options: Readonly<{
     const [a,b]=pair;
     const live=port.read(),cue=live&&sampleR30InterlayerRide(live,port.now());
     if(live&&(!cue||!cue.arrived))return;
-    if(!(Math.hypot(from.east-a.foot.east,from.north-a.foot.north,from.height-a.foot.height)<=.025))return;
+    // A normal player need not hit a 2.5cm horizontal pin. Remain within
+    // the real cage floor and validate their actual accepted foot, without
+    // snapping it to the centre. Vertical mismatch stays strict.
+    if(![from.east,from.north,from.height].every(Number.isFinite)||Math.hypot(from.east-a.foot.east,from.north-a.foot.north)>.4||Math.abs(from.height-a.foot.height)>.025)return;
     const local=domainPassageAt(a.domainId,from.east,from.north);
     if(!local||Math.abs(local.floor-from.height)>.025)return;
     const destination=b.domainId===lower.domainId?deepHost.supportsArrival(b.domainId,b.foot):
       Math.abs((passageAt(b.foot.east,b.foot.north)?.floor??Infinity)-b.foot.height)<.025;
     if(!destination)return;
-    return {linkId:r30InterlayerLiftSite.id,from:{domainId:a.domainId,...a.foot},to:{domainId:b.domainId,...b.foot}};
+    return {linkId:r30InterlayerLiftSite.id,from:{domainId:a.domainId,east:from.east,north:from.north,height:from.height},to:{domainId:b.domainId,...b.foot}};
   }
   function interlayerArrival(riderId:string,tripId:number){
     const port=options.interlayerRide,live=port?.read();

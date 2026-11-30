@@ -35,6 +35,9 @@ test('real mesh aperture and closed hatch only open for certified accepted ride,
   assert.equal(h.mounted.hasUpperLiftAperture(),true);assert.equal(floorHit(),undefined);
   assert.ok(lift.hatch.visible&&!lift.guard.visible);assert.equal(h.passageAt(p.east,p.north)?.floor,-91);
   assert.deepEqual(h.interlayerDeparture(site.lower.domainId)?.to,{domainId:site.lower.domainId,...site.lower.foot});
+  foot={domainId:site.upper.domainId,...site.upper.foot,east:site.upper.foot.east+.3};
+  assert.deepEqual(h.interlayerDeparture(site.lower.domainId)?.from,foot,'use actual nearby grounded departure foot without snapping');
+  foot={...foot,height:foot.height+.1};assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
   foot={domainId:site.upper.domainId,...site.approach.upper};assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
   foot={domainId:site.upper.domainId,...site.upper.foot};
   ride={id:1,linkId:'mine1-mine2-lift',riderId:'accepted-rider',fromDomain:site.upper.domainId,toDomain:site.lower.domainId,departedAt:1000,travelMs:25000};
