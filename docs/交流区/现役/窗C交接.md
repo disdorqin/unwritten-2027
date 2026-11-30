@@ -356,3 +356,9 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在原市场包上补四个地下酒馆后角收纳件（两只箍桶、两只角铁木箱），挂入同一Goal-A离线勇士城候选，但子部件分别标明 `tavern/rear-corners`；不改C2酒馆源场景、台面/座位、交互或空间权威。全部16处挂点逐点由原勇士城shell支撑与旧碰撞索引筛选，新增实心foot blocker参与candidate查询；对象投影按Three `Z=-north`修正，消除了初验发现的North/scene-Z符号错位。
 - 集市后沿与酒馆中心通路测试均通过；补评审机位 `.evidence/goal-a-ca02/tavernStorage.png`，镜头位置本身已走行验证可站，浏览器统计全九视点站立、整页无异常、原门廊W实走9m零拒绝。9视点为离线SwiftShader评审图，不是正式玩家或性能/FPS验收。扩展后复跑CA02/CA01/城市碰撞索引/deep assembly 5/5，`node tools/run.mjs check`和`git diff --check`通过。
 - 当前新增CA02样件覆盖市场后沿与酒馆两侧后角，共六类prototype、16个实例；仍缺camp与palace的空白边带逐区扫描/复用安装、全部变体与路线/参考图审查，故CA02继续记为部分施工。
+
+## 2026-11-30 CA02 一矿营地AX01准备台边带与碰撞闭环
+- 继续CA02营地空白边带：精修A-owned `town-c-r30-miner-prep.ts` 原准备台为像素grain木工作台面、四腿/三组横撑、带铁托架的后层工具架；新增两只同源木铁补给箱。木/铁/中性色贴图直接复用 `town-c-r30-camp-art.ts`，所有S0固定件和原S2准备状态件分别记录稳定assetId/prototype/state/resourceOwner，保留boots/lamp/pick原AX01可重复三步交互，不改领取/库存/采矿或车权威。
+- 补给箱仅在两个实际矿体支持回调都接受箱体footprint/radius与高度时出现（允许单侧拒绝时仅挂受支撑一侧）；箱体离开主桌面，静态阻挡盒与mesh共享本地尺寸/`E,N,H`及`Three Z=-N`转换，由`prep.blocks()`挂进地下host `passageAt()`。第一轮走行实测暴露旧箱点占U19弯头，于是从轨道侧迁至支持的北侧2m边带；复验整段123m轨道步点不再被堵，route test全程通过。通路中轴和准备台入口保持畅通。
+- `town-c-r30-miner-prep.test.ts`补S0/S2、grain texture、箱体精确foot blocker、站台中轴、全部/单侧/无支持回退；与`town-c-r30-mainline-host.test.ts`、`town-c-r30-deep-host.test.ts`定向4/4，`node tools/run.mjs check`、`git diff --check`通过。扩展真实矿host浏览器评审新视点 `miner-prep`，`node tools/verify-town-c-r30-camp.mjs mainline` 成功：八机位可立、页面异常0、入口可信W实走2.7m/拒绝0；图片`.evidence/c-r30-mainline/miner-prep.jpg`。图及测试仍属本地真实矿host候选评审，不是生产Presence、多人或手机验收，SwiftShader/预览帧率不作设备性能数据。
+- CA02目前有勇士集市/酒馆与一矿营地样件，但未覆盖地宫palace实际C2 `passageLocal`挂点与同位姿图审，故CA02仍部分未完。

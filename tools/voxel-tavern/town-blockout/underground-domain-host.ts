@@ -531,7 +531,8 @@ export function mountUndergroundDomainHost(options: Readonly<{
     const h=posture==='crouching'?undergroundMineSpec.walker.crouchingHeight:undergroundMineSpec.walker.standingHeight;
     const q=queryMineClearance(east,north,undergroundMineSpec.walker.radius,h);
     if(q&&tutorialCart?.kind==='ready'&&tutorialCart.blocks(east,north,q.floor,undergroundMineSpec.walker.radius,h))return;
-    if(q&&mainline?.kind==='ready'&&(mainline.scene.blocks(east,north,q.floor,undergroundMineSpec.walker.radius,h)||mainline.motion.blocked(east,north,q.floor,undergroundMineSpec.walker.radius,h)))return;
+    if(q&&mainline?.kind==='ready'&&(mainline.scene.blocks(east,north,q.floor,undergroundMineSpec.walker.radius,h)||mainline.motion.blocked(east,north,q.floor,undergroundMineSpec.walker.radius,h)||
+      (mainline.prep.kind==='ready'&&mainline.prep.blocks(east,north,q.floor,undergroundMineSpec.walker.radius,h))))return;
     return q;
   }
   if(mounted.camp&&mine.expansion?.deepWorks){

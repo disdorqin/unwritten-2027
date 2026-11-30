@@ -1,17 +1,29 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group } from 'three';
+import { Group, Mesh, MeshStandardMaterial } from 'three';
 import { mountR30MinerPrep } from '../tools/voxel-tavern/town-blockout/town-c-r30-miner-prep';
 
 test('AX01 supported mine camp preparation station is visible, repeatable, and authority-free', () => {
   const parent = new Group();
   const camp = { east: 12, north: 48, height: -91 };
-  const bay = mountR30MinerPrep(parent, camp, (point) => point.east === 16);
+  const bay = mountR30MinerPrep(parent, camp, (point) =>
+    (Math.abs(point.east-16)<.001&&Math.abs(point.north-48)<.001)||
+    ([14.25,17.75].some(east=>Math.abs(point.east-east)<.001)&&Math.abs(point.north-50)<.001));
   assert.equal(bay.kind, 'ready');
   if (bay.kind !== 'ready') return;
   try {
     assert.deepEqual(bay.site, { east: 16, north: 48, height: -91 });
     assert.ok(bay.group.getObjectByName('ax01-prep-bench'));
+    assert.ok(bay.group.getObjectByName('ax01-bench-leg--1.16--0.39'));
+    assert.ok(bay.group.getObjectByName('ax01-supply-crate-left'));
+    assert.ok(bay.group.getObjectByName('ax01-supply-crate-right'));
+    assert.equal(bay.colliders.length,2);
+    assert.equal(bay.blocks(14.25,50,-91,.27,1.8),true,'supply crates block the same foot area as their visual bounds');
+    assert.equal(bay.blocks(16,48,-91,.27,1.8),false,'the station center approach remains clear between the crates');
+    const bench=bay.group.getObjectByName('ax01-prep-bench');
+    assert.ok(bench instanceof Mesh&&bench.material instanceof MeshStandardMaterial&&bench.material.map,'prep wood uses the shared pixel-grain map');
+    assert.equal(bench?.userData.assetDescriptor.state,'S0');
+    assert.equal(bay.group.getObjectByName('ax01-item-boots')?.userData.assetDescriptor.state,'S2');
     for (const item of ['boots', 'lamp', 'pick']) assert.ok(bay.group.getObjectByName(`ax01-item-${item}`));
     assert.equal(bay.press('place', 'boots').status, 'idle');
     assert.equal(bay.press('start').status, 'active');
@@ -26,4 +38,16 @@ test('AX01 supported mine camp preparation station is visible, repeatable, and a
   } finally { bay.dispose(); }
   assert.equal(parent.children.length, 0);
   assert.equal(mountR30MinerPrep(parent, camp, () => false).kind, 'blocked');
+});
+
+test('AX01 supply props are independently omitted when either camp-side footing is unsupported',()=>{
+  const parent=new Group(),camp={east:12,north:48,height:-91};
+  const bay=mountR30MinerPrep(parent,camp,p=>(Math.abs(p.east-16)<.001&&Math.abs(p.north-48)<.001)||
+    (Math.abs(p.east-14.25)<.001&&Math.abs(p.north-50)<.001));
+  assert.equal(bay.kind,'ready');if(bay.kind!=='ready')return;
+  try{
+    assert.equal(bay.colliders.length,1);
+    assert.ok(bay.group.getObjectByName('ax01-supply-crate-left'));
+    assert.equal(bay.group.getObjectByName('ax01-supply-crate-right'),undefined);
+  }finally{bay.dispose()}
 });

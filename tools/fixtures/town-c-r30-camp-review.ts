@@ -175,6 +175,17 @@ function setView(name:string){
   const eye=eyes.find(v=>host.passageAt(v.x,-v.z));if(!eye)return false;
   camera.position.set(eye.x,host.passageAt(eye.x,-eye.z)!.floor+1.67,eye.z);camera.lookAt(target);torch.intensity=18;view=name;return true;
  }
+ if(name==='miner-prep'){
+  const prep=host.mainline?.kind==='ready'?host.mainline.prep:undefined;
+  if(prep?.kind!=='ready')return false;
+  mainlineReview=undefined;host.mounted.sync();
+  const eye=[[0,3.2],[0,4],[-2.6,3.2],[2.6,3.2]].map(([east,north])=>({east:prep.site.east+east,north:prep.site.north+north}))
+   .find(p=>host.passageAt(p.east,p.north));
+  if(!eye)return false;
+  const q=host.passageAt(eye.east,eye.north)!;
+  camera.position.set(eye.east,q.floor+1.67,-eye.north);
+  camera.lookAt(prep.site.east,prep.site.height+.86,-prep.site.north);torch.intensity=25;view=name;return true;
+ }
  if(name.startsWith('rail-')){
   const m=host.mainline;if(m?.kind!=='ready')return false;
   const damaged=name.startsWith('rail-damage-'),loaded=name.startsWith('rail-cargo-'),role=name.slice(damaged?12:loaded?11:5),route=m.route,work=route.work;
