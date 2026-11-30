@@ -265,8 +265,12 @@ function findFocusedInteraction(): { readonly point: THREE.Vector3; readonly dis
   return Object.freeze({ point, distance });
 }
 
-function updateInteractionHud(now: number): void {
-  if (now - lastInteractionHudUpdate < 120) return;
+// Preserve the actual button node across idle HUD refreshes, including a
+// touch held across two refresh ticks. Replace only when state changes.
+let lastPromptContent='';
+function setPromptContent(html:string){if(lastPromptContent!==html){$('interaction-prompt').innerHTML=html;lastPromptContent=html;}}
+function updateInteractionHud(now: number,force=false): void {
+  if (!force&&now - lastInteractionHudUpdate < 120) return;
   lastInteractionHudUpdate = now;
   const prompt = $('interaction-prompt');
   if (!interactionSpec || !interactionState || (interactionState.completed && !['silent-relay-calibration', 'red-quarry-power'].includes(interactionSpec.id))) {
@@ -284,7 +288,7 @@ function updateInteractionHud(now: number): void {
   prompt.hidden = false;
   const isRelay = interactionSpec.id === 'silent-relay-calibration';
   if (isRelay && relayCalibration.status === 'success') {
-    prompt.innerHTML = `<strong>✓ 静默星 · 信号校准</strong>${relayCalibration.message}<br><button data-relay-action="reset">R / 重复练习</button><small> · 本地候选，不写入正式进度</small>`;
+    setPromptContent(`<strong>✓ 静默星 · 信号校准</strong>${relayCalibration.message}<br><button data-relay-action="reset">R / 重复练习</button><small> · 本地候选，不写入正式进度</small>`);
     return;
   }
   if (isRelay) {
@@ -292,17 +296,17 @@ function updateInteractionHud(now: number): void {
     const controls = relayCalibration.status === 'active'
       ? '<button data-relay-action="left">A / ◀</button> <button data-relay-action="lock">E / 锁定</button> <button data-relay-action="right">D / ▶</button> <button data-relay-action="cancel">Esc / 取消</button>'
       : '<button data-relay-action="start">E / 开始</button>';
-    prompt.innerHTML = `<strong>AX07 · 三频段中继校准</strong>${relayCalibration.message}<br>当前：${current} · 已锁定 ${relayCalibration.locked.length}/3<br>${controls}<br><small> · 独立本地练习，不写入正式进度</small>`;
+    setPromptContent(`<strong>AX07 · 三频段中继校准</strong>${relayCalibration.message}<br>当前：${current} · 已锁定 ${relayCalibration.locked.length}/3<br>${controls}<br><small> · 独立本地练习，不写入正式进度</small>`);
     return;
   }
   if (interactionSpec.id === 'red-quarry-power' && interactionState?.completed) {
     const controls = geologyState.status === 'active'
       ? '<button data-geology-action="left">A / ◀</button> <button data-geology-action="analyze">E / 记录</button> <button data-geology-action="right">D / ▶</button> <button data-geology-action="cancel">Esc / 取消</button>'
       : geologyState.status === 'success' ? '<button data-geology-action="reset">R / 重复练习</button>' : '<button data-geology-action="start">E / 开始</button>';
-    prompt.innerHTML = `<strong>AX06 · 赤砾星地质取样</strong>${geologyState.message}<br>${geologyState.status === 'active' ? `${RED_GEOLOGY_SAMPLES[Math.min(geologyState.sample, 2)]} · ${RED_GEOLOGY_LENSES[geologyState.lens]}镜` : ''}<br>${controls}<br><small> · 本地候选练习，不入背包/奖励/正式进度</small>`;
+    setPromptContent(`<strong>AX06 · 赤砾星地质取样</strong>${geologyState.message}<br>${geologyState.status === 'active' ? `${RED_GEOLOGY_SAMPLES[Math.min(geologyState.sample, 2)]} · ${RED_GEOLOGY_LENSES[geologyState.lens]}镜` : ''}<br>${controls}<br><small> · 本地候选练习，不入背包/奖励/正式进度</small>`);
     return;
   }
-  prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inRange?'<kbd>E</kbd>操作设备':'继续靠近设备后按 E'}`;
+  setPromptContent(`<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inRange?'<kbd>E</kbd>操作设备':'继续靠近设备后按 E'}`);
 }
 
 function candidateCanOperate(domainId: string): boolean {
@@ -333,7 +337,7 @@ function operateRelay(action: RelayCalibrationAction): void {
       if (knob) knob.rotation.y = i === result.state.selected ? 0.42 : 0;
     }
   }
-  updateInteractionHud(performance.now() + 200);
+  updateInteractionHud(performance.now(),true);
 }
 
 function operateGeology(action: RedGeologyAction): void {
@@ -344,7 +348,7 @@ function operateGeology(action: RedGeologyAction): void {
   const tray = active.root.getObjectByName('goal-a/red-quarry/ax06-sample-tray');
   if (tray instanceof THREE.Group) updateRedGeologyTrayState(tray, geologyState);
   $('field-status').textContent = `现场练习：${geologyState.message}`;
-  updateInteractionHud(performance.now() + 200);
+  updateInteractionHud(performance.now(),true);
 }
 
 function acceptLocalReturn():boolean{
@@ -387,7 +391,7 @@ function completeFocusedInteraction(): void {
     target.material.needsUpdate = true;
   }
   $('interaction-prompt').hidden = false;
-  $('interaction-prompt').innerHTML = `<strong>✓ ${interactionSpec.label}</strong>${result.message}`;
+  setPromptContent(`<strong>✓ ${interactionSpec.label}</strong>${result.message}`);
 }
 
 function controlAction(code:string,repeat=false):boolean {
@@ -399,12 +403,12 @@ function controlAction(code:string,repeat=false):boolean {
       KeyE: relayCalibration.status === 'idle' ? 'start' : 'lock', KeyR: 'reset', Escape: 'cancel',
     };
     const action = actions[code];
-    if(action&&!repeat){operateRelay(action);return true;}
+    if(action){if(!repeat)operateRelay(action);return true;}
   }
   if(activeDomain.id==='alien-red-quarry'&&interactionState?.completed&&(geologyState.status!=='success'||code==='KeyR')&&candidateCanOperate('alien-red-quarry')&&(geologyState.status==='active'||['KeyE','KeyR','Escape'].includes(code))){
     const actions: Partial<Record<string, RedGeologyAction>> = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: geologyState.status === 'idle' ? 'start' : 'analyze', KeyR: 'reset', Escape: 'cancel' };
     const action = actions[code];
-    if(action&&!repeat){operateGeology(action);return true;}
+    if(action){if(!repeat)operateGeology(action);return true;}
   }
   if(code==='KeyE'&&!repeat){if(!acceptLocalReturn())completeFocusedInteraction();return true;}
   return false;
