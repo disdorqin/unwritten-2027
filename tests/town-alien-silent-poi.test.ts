@@ -23,11 +23,21 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
     assert.deepEqual(assets.map(({ id }) => id), [
       'signal-relay-station', 'observation-center-array', 'silent-stargazing-platform',
     ]);
-    assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 24], [40, 32], [60.6, 32]],
-      'the viewing deck remains 48×32m with a separate west stair apron');
+    assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 28], [40, 32], [60.6, 32]],
+      'relay retains the six-step north apron; viewing deck remains 48×32m plus west stair apron');
     assert.ok(assets[0].collision.some(({ yaw }) => yaw !== undefined), 'hex wall collision retains its wall rotation');
     assert.equal(assets[2].collision.filter(({ role }) => role === 'support').length, 13,
       'the raised 48×32m deck has twelve real stair treads along its west approach');
+    const reflector=assets[0].group.getObjectByName('goal-a/silent-radio/concave-reflector') as Mesh;
+    assert.ok(reflector?.isMesh);
+    const geometry=reflector.geometry,p=geometry.getAttribute('position'),index=geometry.getIndex()!;
+    for(let i=0;i<index.count;i+=3){
+      const a=new Vector3().fromBufferAttribute(p,index.getX(i));
+      const b=new Vector3().fromBufferAttribute(p,index.getX(i+1));
+      const c=new Vector3().fromBufferAttribute(p,index.getX(i+2));
+      assert.ok(b.sub(a).cross(c.sub(a)).z>1e-8,'reflector fronts face its receivers without degenerate triangles');
+    }
+    assert.equal(assets[0].group.children.filter(n=>n.name.startsWith('goal-a/silent-relay/solar-panel-')).length,3);
     assert.equal(hitsBlocker(assets[0], [0, 1.3, -4.42]), false, 'relay doorway remains a real clear capsule corridor');
     assert.equal(hitsBlocker(assets[0], [0, 1.8, 4.42]), true, 'relay shell blocks the rear wall');
     const observatoryMarks = assets[1].group.getObjectByName('goal-a:silent-signal:ca03-observatory-chart-marks');

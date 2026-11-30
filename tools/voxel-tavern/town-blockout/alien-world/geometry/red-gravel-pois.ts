@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {industrialSurface} from './industrial-surface.js';
 
 export interface StaticPoiCollider {
   readonly center: THREE.Vector3;
@@ -31,13 +32,14 @@ export interface RedGravelPoiModel {
 
 type Palette = ReturnType<typeof createPalette>;
 function createPalette() {
+  const stone=industrialSurface('stone'),paint=industrialSurface('paint'),metal=industrialSurface('metal');
   return {
-    rock: new THREE.MeshStandardMaterial({ color: '#4b4138', roughness: 0.96, flatShading: true }),
-    dark: new THREE.MeshStandardMaterial({ color: '#272a2a', roughness: 0.86, flatShading: true }),
-    rusty: new THREE.MeshStandardMaterial({ color: '#714132', roughness: 0.82, flatShading: true }),
-    oxide: new THREE.MeshStandardMaterial({ color: '#a65c38', roughness: 0.8, flatShading: true }),
-    ochre: new THREE.MeshStandardMaterial({ color: '#c4854d', roughness: 0.8, flatShading: true }),
-    metal: new THREE.MeshStandardMaterial({ color: '#555957', metalness: 0.56, roughness: 0.52, flatShading: true }),
+    rock: new THREE.MeshStandardMaterial({ color: '#4b4138', map:stone, roughness: 0.96, flatShading: true }),
+    dark: new THREE.MeshStandardMaterial({ color: '#272a2a', map:metal, roughness: 0.86, flatShading: true }),
+    rusty: new THREE.MeshStandardMaterial({ color: '#714132', map:paint, roughness: 0.82, flatShading: true }),
+    oxide: new THREE.MeshStandardMaterial({ color: '#a65c38', map:paint, roughness: 0.8, flatShading: true }),
+    ochre: new THREE.MeshStandardMaterial({ color: '#c4854d', map:paint, roughness: 0.8, flatShading: true }),
+    metal: new THREE.MeshStandardMaterial({ color: '#555957', map:metal, metalness: 0.56, roughness: 0.52, flatShading: true }),
     light: new THREE.MeshStandardMaterial({ color: '#e0a65b', emissive: '#4a2510', roughness: 0.45 }),
     glass: new THREE.MeshStandardMaterial({ color: '#90a8a4', emissive: '#172725', roughness: 0.28, metalness: 0.28 }),
   };
@@ -77,14 +79,13 @@ function createModel(
     isDisposed: () => disposed,
     dispose: () => {
       if (disposed) return;
-      group.traverse((node) => {
-        if (node instanceof THREE.Mesh) {
-          node.geometry.dispose();
-          if (Array.isArray(node.material)) node.material.forEach((material) => material.dispose());
-          else node.material.dispose();
-        }
+      const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(Object.values(palette)),maps=new Set<THREE.Texture>();
+      group.traverse(node=>{
+        if(node instanceof THREE.Mesh){geometries.add(node.geometry);for(const material of Array.isArray(node.material)?node.material:[node.material])materials.add(material)}
       });
-      Object.values(palette).forEach((material) => material.dispose());
+      for(const geometry of geometries)geometry.dispose();
+      for(const material of materials){if(material instanceof THREE.MeshStandardMaterial&&material.map)maps.add(material.map);material.dispose()}
+      for(const map of maps)map.dispose();
       group.clear();
       disposed = true;
     },
@@ -322,7 +323,7 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
       const angle = fin * Math.PI / 3;
       const finMesh = box(m, `generator-fin-${i}-${fin}`, [0.22, 2.1, 3.7],
         [x + Math.cos(angle) * 2.1, 2.7, 2.2 + Math.sin(angle) * 2.1], p.dark, false);
-      finMesh.rotation.y = -angle;
+      finMesh.rotation.y = -angle+Math.PI/2;
     }
     box(m, `generator-plinth-${i}`, [5, 0.5, 5], [x, 0.75, 2.2], p.rock);
   }
@@ -361,12 +362,23 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
   for (let i = 0; i < 4; i++) {
     const z = -10.2 + i * 1.1;
     box(m, `ca03-service-pipe-bracket-${i}`, [0.24, 0.18, 0.18], [-11.9, 2.95, z], p.metal, false);
-    box(m, `ca03-service-conduit-${i}`, [0.2, 0.14, 1.08], [-11.9, 3.12, z + 0.55], p.oxide, false);
+    const conduit=box(m, `ca03-service-conduit-${i}`, [0.2, 0.14, 1.08], [-11.9, 3.12, z + 0.55], p.oxide, false);
+    conduit.geometry.dispose();conduit.geometry=new THREE.CylinderGeometry(.093,.093,1.1,12);
+    conduit.rotation.x=Math.PI/2;
   }
   // Exterior transformers, pipe elbows, handrails, and a fenced service bay.
   box(m, 'transformer-base', [6, 0.65, 5], [16, 0.6, -7], p.rock, false);
   for (let i = 0; i < 3; i++) {
-    box(m, `transformer-coil-${i}`, [1.25, 3.2, 1.25], [14.3 + i * 1.7, 2.1, -7], p.oxide);
+    const coil=box(m, `transformer-coil-${i}`, [1.25, 3.2, 1.25], [14.3 + i * 1.7, 2.1, -7], p.oxide);
+    // Continuous ceramic insulator profile with moulded concentric ribs.
+    const profile=[new THREE.Vector2(.51,-1.6)];
+    for(let rib=0;rib<8;rib++){
+      const y=-1.53+rib*.4;
+      profile.push(new THREE.Vector2(.46,y),new THREE.Vector2(.62,y+.08),new THREE.Vector2(.62,y+.17),new THREE.Vector2(.46,y+.25));
+    }
+    profile.push(new THREE.Vector2(.51,1.6));
+    coil.geometry.dispose();coil.geometry=new THREE.LatheGeometry(profile,12);
+    coil.userData.assetDescriptor={owner:'goal-a',assetId:'goal-a/red-quarry/transformer-coil-'+i,domainId:'alien-red-quarry',spaceId:'power-station',prototypeId:'red-industrial/ceramic-insulator',renderClass:'S0',collisionOwner:'original-transformer-envelope',resourceOwner:'quarry-power-station'};
     box(m, `transformer-top-${i}`, [1.5, 0.25, 1.5], [14.3 + i * 1.7, 3.85, -7], p.metal, false);
   }
   beam(m, 'service-pipe-west', new THREE.Vector3(-15, 2.8, 7), new THREE.Vector3(-15, 6.2, -4), 0.55, p.ochre);

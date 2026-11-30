@@ -2,6 +2,7 @@ import {
   Box3, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
   MeshStandardMaterial, TorusGeometry, Vector3,
 } from 'three';
+import {industrialSurface} from './industrial-surface.js';
 
 export interface SilentSize { readonly east: number; readonly height: number; readonly north: number }
 
@@ -72,25 +73,30 @@ function radioDish(
   group: Group, at: readonly [number, number, number], radius: number, direction = -Math.PI / 4,
 ): void {
   const radialSteps = 4, segments = 12, depth = radius * 0.26;
-  const positions: number[] = [], indices: number[] = [];
+  const positions: number[] = [], indices: number[] = [],uv:number[]=[];
   for (let ring = 0; ring <= radialSteps; ring++) {
     const r = ring / radialSteps;
     for (let side = 0; side <= segments; side++) {
       const a = side / segments * Math.PI * 2;
       positions.push(Math.cos(a) * radius * r, Math.sin(a) * radius * r, depth * r * r);
+      uv.push(.5+.5*Math.cos(a)*r,.5+.5*Math.sin(a)*r);
     }
   }
   const row = segments + 1;
   for (let ring = 0; ring < radialSteps; ring++) for (let side = 0; side < segments; side++) {
     const a = ring * row + side, b = a + 1, c = a + row, d = c + 1;
     // Reflector points along local +Z; keep the front-face winding toward the feed arms.
-    indices.push(a, b, c, b, d, c);
+    // Omit zero-radius degenerate centre triangles; face the feed arms.
+    if(ring>0)indices.push(a,c,b);
+    indices.push(b,c,d);
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   const reflector = mesh(geometry, MAT.pale, at);
+  reflector.name='goal-a/silent-radio/concave-reflector';
   reflector.rotation.x = direction;
   group.add(reflector);
   const rim = mesh(new TorusGeometry(radius, 0.07, 4, segments), MAT.silver, at);
@@ -146,7 +152,7 @@ function asset(
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => {
         if (Object.values(MAT).includes(material)) return;
-        material.dispose();
+        material.map?.dispose();material.dispose();
       });
       disposed = true;
     },
@@ -236,11 +242,15 @@ export function createSilentRelayStation(): SilentPoiAsset {
   cylinder(group, MAT.cold, [0, 8.6, 0], 1.3, 1.3, 0.22, 12);
   cylinder(group, MAT.silver, [0, 9.45, 0], 1.65, 0.24, 1.35, 12);
   radioDish(group, [0, 10.1, 0], 1.8, -Math.PI / 3.2);
+  const solarMaterial=new MeshStandardMaterial({map:industrialSurface('solar'),color:0xe0e6f0,roughness:.55,metalness:.25});
   for (let i = 0; i < 3; i++) {
     const a = i * (Math.PI * 2 / 3);
     const x = Math.cos(a), z = Math.sin(a);
     segment(group, MAT.pale, new Vector3(x * 0.5, 4.9, z * 0.5), new Vector3(x * 4.6, 7.1, z * 4.6), 0.12);
-    box(group, MAT.darkGlass, [x * 5.3, 5.7, z * 5.3], [3.4, 0.16, 2.0], -a);
+    box(group, solarMaterial, [x * 5.3, 5.7, z * 5.3], [3.4, 0.16, 2.0], -a);
+    const panel=group.children.at(-1)!;
+    panel.name='goal-a/silent-relay/solar-panel-'+i;
+    panel.userData.assetDescriptor={owner:'goal-a',assetId:panel.name,domainId:'alien-signal-relay',spaceId:'relay-station/array',prototypeId:'goal-a/solar-cell-panel',renderClass:'S0',geometryRev:'solar-panel-r1',materialRev:'solar-cell-atlas-r1',collisionOwner:'existing-signal-relay-station',resourceOwner:'goal-a/silent-relay-station'};
     box(group, MAT.silver, [x * 5.3, 5.85, z * 5.3], [3.4, 0.08, 0.12], -a);
   }
   // Calibration console / tactile service box and illuminated status bar.
