@@ -4,6 +4,7 @@ import {
 } from 'three';
 import {isGoalACrystalGeology,mountGoalACrystalGeology} from './goal-a-crystal-geology.js';
 import {goalAVaultReplaces,mountGoalACrystalVault} from './goal-a-crystal-vault.js';
+import {goalACrystalFloorReplaces,mountGoalACrystalFloor} from './goal-a-crystal-floor.js';
 
 /**
  * U-3/second underground chapter, full environmental geometry only.
@@ -581,9 +582,10 @@ export function mountUndergroundCrystalCavern(host: Options) {
   const instanceTints=new Map<Family,number[]>();
   const temp=new Object3D();
   const vault=host.r30Art?mountGoalACrystalVault(root):undefined;
+  const floor=host.r30Art?mountGoalACrystalFloor(root,crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
   const geology=host.r30Art?mountGoalACrystalGeology(root,pieces.filter(p=>!goalAVaultReplaces(p)),crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
   for(const b of pieces) {
-    if(vault&&goalAVaultReplaces(b)||geology&&isGoalACrystalGeology(b))continue;
+    if(vault&&goalAVaultReplaces(b)||geology&&isGoalACrystalGeology(b)||floor&&goalACrystalFloorReplaces(b))continue;
     temp.position.set(b.center[0],b.center[1],-b.center[2]);
     temp.scale.set(...b.size);
     temp.rotation.set(0,0,b.rotationZ);
@@ -665,7 +667,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   return {
     kind:'ready',group:root,
     plan:crystalCavernPlan,architecture:crystalCavernArchitecture.numbers,
-    meshes:[...meshes,...(geology?.meshes??[])],vault:vault?.meshes??[],lights,colliders,toWorld:getWorld,isClearLocal,sync,
+    meshes:[...meshes,...(geology?.meshes??[])],vault:vault?.meshes??[],floor:floor?.meshes??[],lights,colliders,toWorld:getWorld,isClearLocal,sync,
     dispose(){
       if(disposed)return;
       disposed=true;
@@ -674,7 +676,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
       mats.forEach(m=>m.dispose());
       maps.forEach(m=>m.dispose());
       geo.dispose();
-      geology?.dispose();vault?.dispose();
+      geology?.dispose();vault?.dispose();floor?.dispose();
       root.clear();
     },
   } as const;

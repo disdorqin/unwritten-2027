@@ -80,7 +80,17 @@ test('R30 continuous crystal geology uses shared faceted prototypes and determin
   assert.ok(palette.has(0x679fd0),'at least one complete cluster uses the ice-blue tint');
   assert.equal(scene.meshes.length,10,'all original crystal cubes now replaced by shared faceted batches');
   assert.ok(scene.vault.length>0);
+  assert.equal(scene.floor.length,6);
+  assert.ok(scene.floor.every(m=>m.geometry.getAttribute('position').count===5400));
+  assert.ok(scene.floor.every(m=>m.material===scene.floor[0]!.material));
+  assert.equal(scene.lights.length,6);
   scene.group.updateMatrixWorld(true);
+  for(const e of [-60,-30.01,-30,-29.99,0,29.99,30,30.01,60])for(const n of [12,49.49,49.5,49.51,80]){
+    const p=crystalCavernToWorld(frame,[e,5,n]);
+    const hits=new Raycaster(new Vector3(p.east,p.height,-p.north),new Vector3(0,-1,0)).intersectObjects([...scene.floor],false);
+    assert.ok(hits.length,`rock bed is continuous at ${e}/${n}`);
+    assert.ok(hits[0]!.point.y<frame.height+crystalCavernTrailHeight(n));
+  }
   for(let n=0;n<=110;n+=2.7){
     const p=crystalCavernToWorld(frame,[crystalCavernTrailEast(n),5,n]);
     const hits=new Raycaster(new Vector3(p.east,p.height,-p.north),new Vector3(0,1,0)).intersectObjects([...scene.vault],false);
