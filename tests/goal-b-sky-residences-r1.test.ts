@@ -313,17 +313,21 @@ test('GB11 greenhouse potting bench is a real detail with a supported bypass ais
 test('GB11 greenhouse crop beds use layered leaf geometry rather than solid hedge blocks',()=>{
   const district=buildSkyCityDistrict(()=>true);
   try{
-    const leafBatch=district.group.getObjectByName('sky-district-opaque-OctahedronGeometry') as InstancedMesh;
-    assert.ok(leafBatch?.isInstancedMesh,'greenhouse plants join the shared low-poly leaf batch');
-    const plants=Array.from({length:leafBatch.count},(_,index)=>{
-      const matrix=new Matrix4();leafBatch.getMatrixAt(index,matrix);
-      return [matrix.elements[12]!,matrix.elements[13]!,matrix.elements[14]!];
+    const types=['ConeGeometry','OctahedronGeometry','SphereGeometry'] as const;
+    const plants=types.flatMap(type=>{
+      const batch=district.group.getObjectByName('sky-district-opaque-'+type) as InstancedMesh;
+      assert.ok(batch?.isInstancedMesh,'greenhouse plants share the '+type+' batch');
+      return Array.from({length:batch.count},(_,index)=>{
+        const matrix=new Matrix4();batch.getMatrixAt(index,matrix);
+        return {type,x:matrix.elements[12]!,y:matrix.elements[13]!,z:matrix.elements[14]!};
+      });
     });
-    const root={x:39-2.7,z:-27-8/2+1.4};
-    for(const [x,y,z] of [[root.x,.91,root.z],[root.x-.19,1.11,root.z+.12],
-      [root.x,1.25,root.z+.12],[root.x+.19,1.39,root.z+.12]] as const){
-      assert.ok(plants.some(([px,py,pz])=>Math.abs(px!-x)<1e-4&&Math.abs(py!-y)<1e-4&&Math.abs(pz!-z)<1e-4),
-        `the living bed has a faceted crown at ${x},${y},${z}`);
+    for(const side of [-1,1])for(let i=0;i<6;i++){
+      const x=39+side*2.7,z=-27-8/2+1.4+i*.83,height=[.58,1.02,.72,1.18,.64,.90][i]!;
+      const expected=[{type:types[i%3],x,y:.91+height/2,z},
+        ...Array.from({length:3},(_,j)=>({type:types[(i+j)%3],x:x+(j-1)*.19+((i+j)%2)*.045,y:.91+height*.68+j*.035,z:z+.12}))];
+      for(const point of expected)assert.ok(plants.some(p=>p.type===point.type&&Math.abs(p.x-point.x)<1e-4&&Math.abs(p.y-point.y)<1e-4&&Math.abs(p.z-point.z)<1e-4),
+        'correct shared plant geometry and position: '+JSON.stringify(point));
     }
     assert.equal(district.blocked(39,-24.1,0,.28),false,'the greenhouse center aisle stays clear between the planted beds');
   }finally{district.group.clear();}
