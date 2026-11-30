@@ -86,6 +86,9 @@ try {
     drawsDropped: stats ? stats.callsAfter < stats.callsBefore : false,
     trianglesPreserved: stats ? stats.trianglesAfter >= stats.trianglesBefore * 0.98 : false,
     maskedSources: stats ? stats.masked > 0 : false,
+    assetsDescribed: stats ? stats.assetParts >= 150 : false,
+    assetsRegistered: stats ? stats.assetRegistered === stats.assetParts : false,
+    assetKindsCovered: stats ? (stats.assetKinds.static ?? 0) > 0 && (stats.assetKinds.instance ?? 0) > 0 : false,
     noGlError: stats ? stats.glError === 0 : false,
   };
   const ok = Object.values(checks).every(Boolean);

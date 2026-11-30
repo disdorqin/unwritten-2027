@@ -1159,6 +1159,7 @@ export function describeSceneAssetParts(options: SceneAssetPartOptions): SceneAs
         kind,
         layoutKey: layout.key,
         materialKey: materialSignatureKey(signature),
+        ...(instanced ? {prototypeId: `${layout.key}|${materialSignatureKey(signature)}`} : {}),
         localWorld: localMatrix.copy(rootInverse).multiply(mesh.matrixWorld),
         castsShadow: mesh.castShadow,
         receivesShadow: mesh.receiveShadow,

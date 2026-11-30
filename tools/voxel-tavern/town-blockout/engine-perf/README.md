@@ -413,6 +413,7 @@ node tools/verify-sky-city-region.mjs
 
 - 关键修复（真实 bug）：遮罩成员集合此前用「part 的 chunkId 是否出现在 chunks 里」判定，而**被豁免的 part（单件/透明/镜像实例）可能与已编译成员共用同一个 chunk**，于是被一起遮罩，几何凭空消失。天空之城首轮就是这样从 111,768 掉到 97,756 三角（缺 13,444），draw 看似降到 55 其实是删内容。现在成员集合改为 `plan.batches.memberIds` 的并集，并新增回归测试「an exempt mesh sharing a chunk with compiled members is never masked away」（static-compiler 13/13）。
 - 导出 `proxyGroupFor(sourceRoot)`：`updateWorldMatrix` 后建 `matrixAutoUpdate=false`、`matrix.copy(root.matrixWorld)` 的 Group，避免代理漂移到原点（y≈750 的天空城会整批离屏）；配单测。
+- 资产契约：编译前用 `describeSceneAssetParts` 把留在原路径的部件登记进同一个 registry；本场景 **111 part（static 71 / instance 40）全部注册**（`assetParts=111`、`assetRegistered=111`），验证器断言 `assetsDescribed`、`assetsRegistered`、`assetKindsCovered`（本轮新增）。
 - 限制（同样必须引用）：只测 full tier、一个昼夜/天气状态的天空之城；draws 87 仍高于 300 预算（单件 39 + 透明 5 + 大量唯一材质）；未接生产 viewer、无同机位帧时间对照、无真机；天空之城内部还有动态云/瀑布等不属静态编译范围的部分。
 
 
@@ -439,6 +440,7 @@ node tools/verify-underground-region.mjs
 
 - **这不是三角形面的胜利**：chunk 级合批把「每个网格各自视锥剔除」换成了「整块可见即整块绘制」，矿区又高度依赖共享几何实例，代理批次一旦进入视锥就画出整批实例，所以同一机位下三角面反而上升；draw 下降是真的，但必须继续做 per-cell 预算/LOD/距离裁剪才能同时压三角面。此结论与截图一起归档，不据此声称地下域达标。
 - 实测踩坑：`InstancedMesh.frustumCulled=false` 会让实例批次无条件全画，矿区现场多 +61k 三角；已改回 `true`（three 会按实例矩阵算包围球）。天空之城/地下两个 harness 都不再手工关代理剔除。
+- 资产契约：编译前 `describeSceneAssetParts` 登记留在原路径的部件；本场景 **205 part（static 82 / instance 123）全部注册**（`assetParts=205`、`assetRegistered=205`），验证器断言 `assetsDescribed ≥150`、`assetsRegistered`、`assetKindsCovered`。
 - 限制：只测认证第一矿的单层单状态；西侧高度是平坦夹具、不是真实 town 地形；road/地形在测量中隐藏；截图只作几何目检（内部很暗）；未接生产 viewer、无同机位帧时间对照、无真机。
 
 ### 真实场景就地应用抽样（四个机位）：尚无帧收益

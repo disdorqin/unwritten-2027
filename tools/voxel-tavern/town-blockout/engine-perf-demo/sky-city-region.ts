@@ -1,7 +1,8 @@
 import {Color, DirectionalLight, Group, HemisphereLight, PerspectiveCamera, Scene, WebGLRenderer} from 'three';
 import {mountSkyCityHost} from '../sky-city-host';
 import {skyCityApproachSite} from '../sky-city-approach';
-import {compileStaticWorld, proxyGroupFor} from '../engine-perf/adapters/static-world-compiler';
+import {compileStaticWorld, describeSceneAssetParts, proxyGroupFor} from '../engine-perf/adapters/static-world-compiler';
+import {AssetRegistry} from '../engine-perf/assets/asset-descriptor';
 
 /**
  * PF05 evidence for a non-surface landing zone: the sky city is a separate
@@ -47,6 +48,9 @@ interface RegionStats {
   readonly proxyTriangles: number;
   readonly remainingSourceTriangles: number;
   readonly exemptions: Record<string, number>;
+  readonly assetParts: number;
+  readonly assetKinds: Record<string, number>;
+  readonly assetRegistered: number;
   readonly compileMs: number;
   readonly glError: number;
 }
@@ -93,6 +97,22 @@ async function main(): Promise<void> {
   const callsBefore = renderer.info.render.calls;
   const trianglesBefore = renderer.info.render.triangles;
 
+  // Register every part the compiler is not allowed to batch (animated
+  // doors, lifts, interactive props) under the same asset contract as the
+  // compiled batches. Run before compiling so proxies never enter the list.
+  const registry = new AssetRegistry();
+  const assets = describeSceneAssetParts({
+    root: cityRoot,
+    owner: 'sky-city',
+    domainId: 'sky-city',
+    spaceId: 'island',
+    registry,
+  });
+  const assetKinds: Record<string, number> = {};
+  for (const part of assets.parts) {
+    assetKinds[part.kind] = (assetKinds[part.kind] ?? 0) + 1;
+  }
+
   const startedAt = performance.now();
   const compile = compileStaticWorld({
     root: cityRoot,
@@ -115,15 +135,6 @@ async function main(): Promise<void> {
   renderer.render(scene, camera);
   const callsAfter = renderer.info.render.calls;
   const trianglesAfter = renderer.info.render.triangles;
-  const boundsDebug = compile.chunks
-    .flatMap((chunk) => chunk.object.children.map((child) => {
-      const mesh = child as {isMesh?: boolean; geometry?: {boundingSphere?: {radius: number} | null}};
-      const radius = mesh.geometry?.boundingSphere?.radius;
-      return mesh.isMesh === true ? `${Number.isFinite(radius) ? radius!.toFixed(1) : 'nan'}` : 'none';
-    }))
-    .join(',');
-  // eslint-disable-next-line no-console
-  console.log('[skycity-debug] bounds', boundsDebug);
   const trianglesOf = (geometry: {index?: {count: number} | null; getAttribute(name: string): {count: number}}): number =>
     geometry.index ? geometry.index.count / 3 : geometry.getAttribute('position').count / 3;
   let compiledTriangles = 0;
@@ -171,6 +182,9 @@ async function main(): Promise<void> {
     proxyTriangles: compiledTriangles,
     remainingSourceTriangles,
     exemptions: {...compile.report.exempt},
+    assetParts: assets.parts.length,
+    assetKinds,
+    assetRegistered: assets.registeredKeys.length,
     compileMs,
     glError: renderer.getContext().getError(),
   };

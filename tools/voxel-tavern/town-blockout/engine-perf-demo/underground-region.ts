@@ -24,7 +24,8 @@ import {
 } from 'three';
 import {mountWestCraterRoad} from '../town-za22-crater-road';
 import {mountUndergroundDomainHost} from '../underground-domain-host';
-import {compileStaticWorld, proxyGroupFor} from '../engine-perf/adapters/static-world-compiler';
+import {compileStaticWorld, describeSceneAssetParts, proxyGroupFor} from '../engine-perf/adapters/static-world-compiler';
+import {AssetRegistry} from '../engine-perf/assets/asset-descriptor';
 
 const status = document.getElementById('status') as HTMLDivElement;
 const renderer = new WebGLRenderer({antialias: false});
@@ -64,6 +65,9 @@ interface RegionStats {
   readonly proxyTriangles: number;
   readonly remainingSourceTriangles: number;
   readonly exemptions: Record<string, number>;
+  readonly assetParts: number;
+  readonly assetKinds: Record<string, number>;
+  readonly assetRegistered: number;
   readonly compileMs: number;
   readonly glError: number;
 }
@@ -127,6 +131,22 @@ async function main(): Promise<void> {
   renderer.render(scene, camera);
   const callsBefore = renderer.info.render.calls;
   const trianglesBefore = renderer.info.render.triangles;
+
+  // Mine carts, lamps and doors kept on the live path still belong to the
+  // asset contract; register them before compiling so proxies stay out.
+  const registry = new AssetRegistry();
+  const assets = describeSceneAssetParts({
+    root,
+    owner: 'underground',
+    domainId: 'underground/mine',
+    floorId: 'mine',
+    spaceId: 'mine',
+    registry,
+  });
+  const assetKinds: Record<string, number> = {};
+  for (const part of assets.parts) {
+    assetKinds[part.kind] = (assetKinds[part.kind] ?? 0) + 1;
+  }
 
   const startedAt = performance.now();
   const compile = compileStaticWorld({
@@ -199,6 +219,9 @@ async function main(): Promise<void> {
     proxyTriangles,
     remainingSourceTriangles,
     exemptions: {...compile.report.exempt},
+    assetParts: assets.parts.length,
+    assetKinds,
+    assetRegistered: assets.registeredKeys.length,
     compileMs,
     glError: renderer.getContext().getError(),
   };
