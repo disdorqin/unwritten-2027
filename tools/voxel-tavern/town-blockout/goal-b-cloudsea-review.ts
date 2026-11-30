@@ -37,14 +37,13 @@ const look = createDesktopLook(renderer.domElement, () => true, (dyaw, dpitch) =
   yaw += dyaw; pitch = Math.max(-1.2, Math.min(1.2, pitch + dpitch));
 });
 const parts = ['snow-wing', 'booster', 'navigation-core'] as const;
-let partIndex = 0;
+let partIndex = 0,launchArmed=false;
+const atRunway=()=>Math.hypot(foot.east-flight.runway.start.east,foot.north-flight.runway.start.north)<.7&&Math.abs(foot.height-flight.runway.start.height)<.08;
 let lastAction = 'idle';
 function handleKey(code: string, input: 'keyboard' | 'touch' = 'keyboard') {
   if (code === 'KeyE' && !airborne) {
-    if (assembled && Math.hypot(foot.east - flight.runway.start.east, foot.north - flight.runway.start.north) < .7 &&
-      Math.abs(foot.height - flight.runway.start.height) < .08) {
-      if (flight.launchRunway(true, flight.runway.start)) {airborne = true;practice.start(foot);}
-      return;
+    if (assembled && atRunway()) {
+      launchArmed=true;lastAction='已就位，按住 Shift/加力启动滑跑';return;
     }
     const focused = candidate.assemblyActivity.focus(foot);
     lastAction = `E:${focused.accepted ? 'focused' : focused.reason}`;
@@ -62,6 +61,7 @@ function handleKey(code: string, input: 'keyboard' | 'touch' = 'keyboard') {
       lastAction = `${code}:${result.accepted ? result.stage : result.reason}`;
     }
   }
+  if(code==='KeyR'&&launchArmed){launchArmed=false;lastAction='取消起飞预备';return;}
   if (code === 'KeyR' && flight.snapshot()?.phase === 'recovering') { flight.skipRecovery(); airborne = false;practice.reset(); }
 }
 addEventListener('keydown', event => {
@@ -95,6 +95,11 @@ function frame(now: number) {
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
   const flightInput = { throttle: keys.has('ShiftLeft') || keys.has('ShiftRight') ? 'full' as const : 'off' as const,
     turn: Number(keys.has('KeyD')) - Number(keys.has('KeyA')), pitch: Number(keys.has('KeyW')) - Number(keys.has('KeyS')) };
+  if(launchArmed&&!atRunway())launchArmed=false;
+  if(launchArmed&&flightInput.throttle==='full'){
+    launchArmed=false;
+    if(flight.launchRunway(true,flight.runway.start)){airborne=true;practice.start(flight.runway.start);lastAction='主动加力起飞';}
+  }
   if (airborne) {
     const state = flight.advance(dt, flightInput);
     if (state) { foot = { east: state.point.east, north: state.point.north, height: state.point.height }; yaw = state.heading; airborne = state.phase !== 'landed';practice.update(foot,dt,airborne,state.phase==='recovering'); }
@@ -113,7 +118,7 @@ function frame(now: number) {
   renderer.render(scene, camera);
   const status = flight.snapshot();
   output.value = `${airborne ? '飞行' : '步行'} · ${foot.east.toFixed(1)}, ${foot.north.toFixed(1)}, ${foot.height.toFixed(1)}m · 装配${partIndex}/3(${candidate.assemblyActivity.snapshot().state}) · ${status?.phase ?? 'idle'} · 飞行${(status?.metres ?? 0).toFixed(0)}m · 拒步${rejected} · ${lastAction} · 观景飞行环 ${practice.snapshot().count}/3`;
-  document.dispatchEvent(new CustomEvent('goal-b-cloudsea-frame', { detail: { foot, yaw, pitch, airborne, assembled, walked, rejected, flight: status,
+  document.dispatchEvent(new CustomEvent('goal-b-cloudsea-frame', { detail: { foot, yaw, pitch, airborne, assembled,launchArmed, walked, rejected, flight: status,
     practice:practice.snapshot(),runway: flight.runway, survey: runwaySurvey, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fixture: true } }));
   requestAnimationFrame(frame);
 }

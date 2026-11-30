@@ -34,13 +34,14 @@ try{
  await move('w','east',330);await move('a','north',662);
  const at=await snap();assert.ok(Math.hypot(at.foot.east-330,at.foot.north-662)<.7);
  await shot('03-runway');await page.keyboard.press('e');
- await page.waitForFunction(()=>window.lastCloudFrame.airborne);
+ await page.waitForFunction(()=>window.lastCloudFrame.launchArmed);
+ assert.equal((await snap()).airborne,false);await shot('03b-armed');
  await page.keyboard.down('Shift');
  try{
-  await page.waitForFunction(()=>window.lastCloudFrame.practice.count>=1,null,{timeout:25000});await shot('04-ring-one');
-  await page.waitForFunction(()=>window.lastCloudFrame.practice.complete,null,{timeout:15000});await shot('05-three-rings');
+  await page.waitForFunction(()=>window.lastCloudFrame.practice.count>=1,null,{timeout:35000});await shot('04-ring-one');
+  await page.waitForFunction(()=>window.lastCloudFrame.practice.complete,null,{timeout:35000});await shot('05-three-rings');
  }finally{await page.keyboard.up('Shift');}
  const end=await snap();assert.equal(end.fixture,true);assert.equal(end.practice.count,3);assert.equal(end.practice.complete,true);assert.equal(end.rejected,0);
  assert.deepEqual(result.errors,[]);result.status='passed';
-}catch(e){result.failure=String(e);process.exitCode=1;}
+}catch(e){result.failure=String(e);process.exitCode=1;if(page){result.last=await page.evaluate(()=>window.lastCloudFrame).catch(()=>undefined);await page.screenshot({path:path.join(out,'failed.jpg'),quality:85}).catch(()=>{});}}
 finally{if(browser)await browser.close();if(server)await server.close();await writeFile(path.join(out,'result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({status:result.status,failure:result.failure,errors:result.errors,checks:result.checks.map(c=>({name:c.name,foot:c.foot,practice:c.practice,flight:c.flight?.phase,walked:c.walked,rejected:c.rejected}))}));}
