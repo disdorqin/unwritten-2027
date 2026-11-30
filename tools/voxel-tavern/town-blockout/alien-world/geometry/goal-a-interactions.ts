@@ -45,7 +45,7 @@ const SPECS: readonly GoalAInteractionSpec[] = Object.freeze([
   Object.freeze({
     id: 'silent-relay-calibration', domainId: 'alien-signal-relay', label: '中继校准',
     prompt: '对齐中继天线并锁定信号', completedText: '校准完成：中继状态灯已稳定。',
-    range: 4.5, focusObject: 'goal-a:silent-signal:relay-station', localFocus: [4.9, 1.34, -2.94] as const,
+    range: 4.5, focusObject: 'goal-a:silent-signal:relay-station', localFocus: [2.3, 1.34, -2.94] as const,
   }),
   Object.freeze({
     id: 'silent-observatory-chart', domainId: 'alien-signal-observatory', label: '星图记录',

@@ -59,6 +59,9 @@ camera.position.set(430, 255, 150);
 orbit.update();
 
 const domainHost=createGoalADomainHost();
+// Explicit dev-only local review start. Never changes the registered entry
+// or creates a transfer receipt. All later motion uses the normal controls.
+const localReview=import.meta.env.DEV&&new URLSearchParams(location.search).get('review')==='relay-north-entry';
 let active: GoalARegionScene | undefined;
 let activeDomain = GOAL_A_DOMAINS[0];
 let walking = false;
@@ -186,7 +189,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   orbit.update();
   const [title, description] = titleMap[id];
   $('title').textContent = title;
-  $('description').textContent = description;
+  $('description').textContent = localReview&&domain.id==='alien-signal-relay'?'局部审查起点 E376/N360（不是正式落区入口） · '+description:description;
   $('chunks').textContent = `${active.terrain.length} / 64`;
 }
 
@@ -203,15 +206,17 @@ function setWalking(next: boolean): void {
     walking=false;orbit.enabled=true;
     if(document.pointerLockElement===canvas)document.exitPointerLock();
   }else{
-    const support=supportAtRegion(active,activeDomain.entry.east,activeDomain.entry.north);
-    if(!support)return;
+    const reviewStart=localReview&&activeDomain.id==='alien-signal-relay';
+    const entry=reviewStart?{east:376,north:360}:activeDomain.entry;
+    const support=supportAtRegion(active,entry.east,entry.north);
+    if(!support||blocked(active.colliders,{...entry,height:support.height},.32,1.7,true,.32))return;
     walking=true;orbit.enabled=false;
     if(savedWalk){
       camera.position.copy(savedWalk.position);yaw=savedWalk.yaw;pitch=savedWalk.pitch;
     }else{
       const focus=activeDomain.route[1]??activeDomain.pois[0];
-      yaw=-Math.atan2(focus.east-activeDomain.entry.east,focus.north-activeDomain.entry.north);pitch=-.05;
-      camera.position.set(activeDomain.entry.east,support.height+1.65,-activeDomain.entry.north);
+      yaw=reviewStart?Math.PI:-Math.atan2(focus.east-entry.east,focus.north-entry.north);pitch=-.05;
+      camera.position.set(entry.east,support.height+1.65,-entry.north);
     }
     syncEye();
     $('position').textContent=`${camera.position.x.toFixed(1)} / ${(-camera.position.z).toFixed(1)} / ${(camera.position.y-1.65).toFixed(1)}`;
@@ -235,17 +240,16 @@ function interactionPoint(spec: GoalAInteractionSpec): THREE.Vector3 | undefined
 
 function findFocusedInteraction(): { readonly point: THREE.Vector3; readonly distance: number } | undefined {
   if (!active || !interactionSpec || (interactionState?.completed && activeDomain.id !== 'alien-red-quarry' && activeDomain.id !== 'alien-signal-relay')) return undefined;
-  if(!walking&&savedWalk)return undefined;
+  if(!walking)return undefined;
   const point = interactionPoint(interactionSpec);
   if (!point) return undefined;
   const toTarget = point.clone().sub(camera.position);
   const distance = toTarget.length();
   if (distance < 0.001) return undefined;
-  const inspectMode = !walking;
-  if (distance > (inspectMode ? 180 : interactionSpec.range + 1)) return undefined;
+  if(distance>interactionSpec.range+1)return undefined;
   const direction = toTarget.multiplyScalar(1 / distance);
   const forward = camera.getWorldDirection(new THREE.Vector3());
-  if (forward.dot(direction) < (inspectMode ? 0.97 : 0.90)) return undefined;
+  if(forward.dot(direction)<.90)return undefined;
 
   // Reject a target hidden behind terrain/structures; the designated terminal itself may be the first hit.
   interactionRaycaster.set(camera.position, direction);
@@ -270,7 +274,6 @@ function updateInteractionHud(now: number): void {
     if(geologyState.status==='active')operateGeology('cancel');
     if(!focusedInteraction){prompt.hidden=true;return;}
   }
-  const inspectMode = !walking;
   const inRange = focusedInteraction.distance <= interactionSpec.range;
   prompt.hidden = false;
   const isRelay = interactionSpec.id === 'silent-relay-calibration';
@@ -293,15 +296,13 @@ function updateInteractionHud(now: number): void {
     prompt.innerHTML = `<strong>AX06 · 赤砾星地质取样</strong>${geologyState.message}<br>${geologyState.status === 'active' ? `${RED_GEOLOGY_SAMPLES[Math.min(geologyState.sample, 2)]} · ${RED_GEOLOGY_LENSES[geologyState.lens]}镜` : ''}<br>${controls}<br><small> · 本地候选练习，不入背包/奖励/正式进度</small>`;
     return;
   }
-  prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inspectMode
-    ? '<kbd>E</kbd>检视模式模拟操作'
-    : inRange ? '<kbd>E</kbd>操作设备' : '继续靠近设备后按 E'}${inspectMode ? '<small> · 本地候选，不写入正式进度</small>' : ''}`;
+  prompt.innerHTML = `<strong>${interactionSpec.label}</strong>${interactionSpec.prompt}<br>${inRange?'<kbd>E</kbd>操作设备':'继续靠近设备后按 E'}`;
 }
 
 function candidateCanOperate(domainId: string): boolean {
-  if (!active || activeDomain.id !== domainId || !interactionSpec) return false;
-  const candidate = findFocusedInteraction();
-  return !!candidate && (!walking || candidate.distance <= interactionSpec.range);
+  if(!walking||!active||activeDomain.id!==domainId||!interactionSpec)return false;
+  const candidate=findFocusedInteraction();
+  return !!candidate&&candidate.distance<=interactionSpec.range;
 }
 function relayCanOperate(): boolean { return candidateCanOperate('alien-signal-relay'); }
 
@@ -355,11 +356,7 @@ function completeFocusedInteraction(): void {
   if (interactionSpec.id === 'red-quarry-power' && interactionState.completed) { operateGeology(geologyState.status === 'idle' ? 'start' : 'analyze'); return; }
   const candidate = findFocusedInteraction();
   if (!candidate) return;
-  const inspectMode = !walking;
-  const result = performGoalAInteraction(
-    interactionState, interactionSpec.id,
-    inspectMode ? 0 : candidate.distance,
-  );
+  const result=performGoalAInteraction(interactionState,interactionSpec.id,candidate.distance);
   if (result.status !== 'completed') {
     $('field-status').textContent = `现场任务：${result.message}`;
     return;
@@ -377,6 +374,8 @@ function completeFocusedInteraction(): void {
   const target = active.root.getObjectByName(interactionSpec.id === 'red-landing-survey'
     ? 'survey-map-slate' : interactionSpec.id === 'red-quarry-power' ? 'control-console' : '');
   if (target instanceof THREE.Mesh && target.material instanceof THREE.MeshStandardMaterial) {
+    // The base uses a shared palette. Only this mesh receives completion tint.
+    if(target.name==='control-console')target.material=target.material.clone();
     target.material.emissive.set('#3c9278');
     target.material.emissiveIntensity = 1.1;
     target.material.needsUpdate = true;
@@ -388,7 +387,7 @@ function completeFocusedInteraction(): void {
 function controlAction(code:string,repeat=false):boolean {
   if(code==='Pause'){setWalking(false);return true;}
   if(code==='KeyF'){if(!repeat)setWalking(!walking);return true;}
-  if (activeDomain.id === 'alien-signal-relay' && relayCanOperate()) {
+  if(activeDomain.id==='alien-signal-relay'&&relayCanOperate()&&(relayCalibration.status==='active'||['KeyE','KeyR','Escape'].includes(code))){
     const actions: Partial<Record<string, RelayCalibrationAction>> = {
       KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
       KeyE: relayCalibration.status === 'idle' ? 'start' : 'lock', KeyR: 'reset', Escape: 'cancel',
@@ -396,7 +395,7 @@ function controlAction(code:string,repeat=false):boolean {
     const action = actions[code];
     if(action&&!repeat){operateRelay(action);return true;}
   }
-  if (activeDomain.id === 'alien-red-quarry' && interactionState?.completed && (geologyState.status !== 'success' || code === 'KeyR') && candidateCanOperate('alien-red-quarry')) {
+  if(activeDomain.id==='alien-red-quarry'&&interactionState?.completed&&(geologyState.status!=='success'||code==='KeyR')&&candidateCanOperate('alien-red-quarry')&&(geologyState.status==='active'||['KeyE','KeyR','Escape'].includes(code))){
     const actions: Partial<Record<string, RedGeologyAction>> = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: geologyState.status === 'idle' ? 'start' : 'analyze', KeyR: 'reset', Escape: 'cancel' };
     const action = actions[code];
     if(action&&!repeat){operateGeology(action);return true;}
@@ -518,7 +517,7 @@ function animate(now: number): void {
     $('draws').textContent = `${renderer.info.render.calls} / ${(renderer.info.render.triangles / 1000).toFixed(0)}k`;
     if (active && walking) {
       const east = camera.position.x, north = -camera.position.z;
-      const support = supportAtRegion(active, east, north);
+      const support=supportAtRegion(active,east,north,{footHeight:camera.position.y-1.65,maxRise:.1,maxDrop:.1});
       $('position').textContent = `${east.toFixed(1)} / ${north.toFixed(1)} / ${(camera.position.y - 1.65).toFixed(1)}`;
       $('support').textContent = support ? `READY · Δ${Math.abs(support.height - (camera.position.y - 1.65)).toFixed(2)}m` : 'NO SUPPORT';
     } else $('support').textContent = 'ORBIT PREVIEW';
@@ -527,6 +526,8 @@ function animate(now: number): void {
 requestAnimationFrame(animate);
 
 window.addEventListener('beforeunload', () => {
+  clearInput();
+  if(interactionMarker){scene.remove(interactionMarker);interactionMarker.geometry.dispose();(interactionMarker.material as THREE.Material).dispose();interactionMarker=undefined;}
   domainHost.dispose();
   for (const texture of terrainTextureByPath.values()) void texture.then((item) => item.dispose()).catch(() => undefined);
   orbit.dispose();

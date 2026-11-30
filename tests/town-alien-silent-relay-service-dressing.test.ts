@@ -22,7 +22,7 @@ test('CA03 relay service-floor visual is grounded, owned, flush and keeps host c
   assert.equal(controls!.userData.renderClass, 'S2');
   assert.equal(controls!.userData.stateGroup, 'alien-signal-relay/ax07-frequency-state');
   assert.deepEqual(controls!.userData.states, ['idle', 'active', 'success']);
-  assert.ok(controls!.userData.bounds.min[0] >= 3.9 && controls!.userData.bounds.max[0] <= 6.1);
+  assert.ok(controls!.userData.bounds.min[0] >= 1.3 && controls!.userData.bounds.max[0] <= 3.5);
   const dressing = addSilentRelayServiceDressing(station.group);
   assert.equal(dressing.parent, station.group);
   assert.equal(dressing.userData.owner, 'goal-a');

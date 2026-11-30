@@ -50,12 +50,20 @@ test('AX07 relay console has three visible controls and feedback lamps within it
     assert.ok(scene.root.getObjectByName('relay-calibration-status-strip'));
     const focus = scene.root.getObjectByName('goal-a:silent-signal:relay-station');
     assert.ok(focus);
-    const local = new THREE.Vector3(4.9, 0.85, -2.2);
+    const local = new THREE.Vector3(2.3, 0.85, -2.2);
     const consoleOrigin = focus.localToWorld(local);
     const enclosing = scene.colliders.find((box) => box.role === 'blocker'
       && Math.abs(box.center[0] - consoleOrigin.x) < 0.01
       && Math.abs(box.center[1] - consoleOrigin.y) < 0.01);
-    assert.ok(enclosing, 'controls reuse the pre-existing console blocker; no new collider is installed');
+    assert.ok(enclosing,'original console blocker moves with the actual interior equipment');
+    const monitor=scene.root.getObjectByName('kenney-relay-spectrum-monitor') as THREE.Mesh;
+    assert.ok(monitor?.isMesh);assert.equal(monitor.geometry.index?.count,522);
+    const focusPoint=focus.localToWorld(new THREE.Vector3(2.3,1.34,-2.94));
+    const eye=new THREE.Vector3(376.4,consoleOrigin.y+.35+1.65-.85,-343.4);
+    const direction=focusPoint.clone().sub(eye),distance=direction.length();
+    const ray=new THREE.Raycaster(eye,direction.normalize(),0,distance+.15);
+    const hits=ray.intersectObject(scene.root,true);
+    assert.ok(hits.length>0&&hits[0]!.distance>distance-.7,'no shell wall between accepted player and console');
   } finally {
     scene.dispose();
     assert.equal(scene.isDisposed(), true);

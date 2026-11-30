@@ -3,6 +3,7 @@ import {
   MeshStandardMaterial, TorusGeometry, Vector3,
 } from 'three';
 import {industrialSurface} from './industrial-surface.js';
+import {createKenneyStationKit} from './kenney-station-kit.js';
 
 export interface SilentSize { readonly east: number; readonly height: number; readonly north: number }
 
@@ -150,10 +151,12 @@ function asset(
         else if (material instanceof MeshStandardMaterial) materials.add(material);
       });
       geometries.forEach((geometry) => geometry.dispose());
+      const maps=new Set<NonNullable<MeshStandardMaterial['map']>>();
       materials.forEach((material) => {
         if (Object.values(MAT).includes(material)) return;
-        material.map?.dispose();material.dispose();
+        if(material.map)maps.add(material.map);material.dispose();
       });
+      maps.forEach(map=>map.dispose());
       disposed = true;
     },
   });
@@ -254,8 +257,13 @@ export function createSilentRelayStation(): SilentPoiAsset {
     box(group, MAT.silver, [x * 5.3, 5.85, z * 5.3], [3.4, 0.08, 0.12], -a);
   }
   // Calibration console / tactile service box and illuminated status bar.
-  box(group, MAT.basalt, [4.9, 0.85, -2.2], [2.4, 1.5, 1.4], -0.2);
-  box(group, MAT.cold, [4.9, 1.22, -2.94], [1.2, 0.24, 0.06], -0.2);
+  // Place the complete original service console inside the hex shell, clear of the north aisle.
+  const consoleEast=2.3;
+  box(group, MAT.basalt, [consoleEast, 0.85, -2.2], [2.4, 1.5, 1.4], -0.2);
+  box(group, MAT.cold, [consoleEast, 1.22, -2.94], [1.2, 0.24, 0.06], -0.2);
+  // On the rear half of the existing console, clear of the three live controls.
+  const kit=createKenneyStationKit(group,'alien-signal-relay',0xb5d2df);
+  kit.place('wide','kenney-relay-spectrum-monitor',[consoleEast,1.6,-1.93],[1.24,.70,.53],Math.PI-.2);
   // AX07 tactile frequency controls: three guarded rotary knobs and independently
   // addressable lamps. They are visual-only parts of the existing console envelope.
   const tuneGroup = new Group();
@@ -272,7 +280,7 @@ export function createSilentRelayStation(): SilentPoiAsset {
     color, emissive: color, emissiveIntensity: 0.12, metalness: 0.12, roughness: 0.34,
   }));
   for (let i = 0; i < 3; i++) {
-    const x = 4.25 + i * 0.65;
+    const x = consoleEast-.65+i*.65;
     const guard = mesh(new CylinderGeometry(0.19, 0.22, 0.14, 8), MAT.silver, [x, 1.47, -2.56]);
     guard.userData.assetDescriptor = Object.freeze({ id: `goal-a/silent-relay/ax07-guard-${i}`, owner: 'goal-a', domainId: 'alien-signal-relay', spaceId: 'relay-station/service-console', state: 'S0', prototypeId: 'silent-relay/guarded-frequency-control', kind: 'static', resourceOwner: 'goal-a/silent-relay-station' });
     tuneGroup.add(guard);
@@ -285,7 +293,7 @@ export function createSilentRelayStation(): SilentPoiAsset {
     lamp.userData.assetDescriptor = Object.freeze({ id: `goal-a/silent-relay/ax07-lamp-${i}`, owner: 'goal-a', domainId: 'alien-signal-relay', spaceId: 'relay-station/service-console', state: 'S0-SX', prototypeId: 'silent-relay/frequency-status-lamp', kind: 'discrete-visual', states: ['off', 'selected', 'locked'], resourceOwner: 'goal-a/silent-relay-station' });
     tuneGroup.add(lamp);
   }
-  const sequence = mesh(new BoxGeometry(1.9, 0.08, 0.055), MAT.cold, [4.9, 1.03, -2.94]);
+  const sequence = mesh(new BoxGeometry(1.9, 0.08, 0.055), MAT.cold, [consoleEast, 1.03, -2.94]);
   sequence.name = 'relay-calibration-status-strip';
   tuneGroup.add(sequence);
   group.add(tuneGroup);
@@ -300,14 +308,14 @@ export function createSilentRelayStation(): SilentPoiAsset {
     ...wallCollision, ...stairCollision,
     collider([0, 6.7, 0], [1.2, 5.6, 1.2], 'blocker'),
     collider([0, 10.2, 0], [4.1, 2.5, 4.1], 'blocker'),
-    collider([4.9, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker'),
+    collider([consoleEast, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker',-.2),
   ];
   group.updateMatrixWorld(true);
   const localBounds = new Box3().setFromObject(group);
   const controlsBounds = new Box3().setFromObject(tuneGroup);
   tuneGroup.userData.bounds = { min: controlsBounds.min.toArray(), max: controlsBounds.max.toArray() };
   group.userData.assetDescriptor = Object.freeze({ owner: 'goal-a', domainId: 'alien-signal-relay',
-    assetId: 'goal-a/silent-relay-station', partId: 'station-root', geometryRev: 'silent-relay-station-r3',
+    assetId: 'goal-a/silent-relay-station', partId: 'station-root', geometryRev: 'silent-relay-station-r4-console-internal',
     materialRev: 'silent-relay-palette-r1', transformRev: 'poi-anchor-fixed-r1',
     bounds: { min: localBounds.min.toArray(), max: localBounds.max.toArray() }, coordinateFrame: 'relay-station-local-E-Y-minusN',
     spaceId: 'relay-station', renderClass: 'S0-container', coverageRequired: true,

@@ -38,17 +38,17 @@ function texture(){
  const t=new THREE.DataTexture(pixels,atlas.size,atlas.size,THREE.RGBAFormat);t.name='Kenney Space Station Kit 1.0 original atlas';t.colorSpace=THREE.SRGBColorSpace;t.magFilter=t.minFilter=THREE.NearestFilter;t.flipY=false;t.needsUpdate=true;return t;
 }
 /** POI-local ownership. All geometries, original atlas and materials are
- * disposed by the owning red POI's deduplicated resource lifecycle.
+ * disposed by the owning POI's deduplicated resource lifecycle.
  * Never change the frozen support, task or collision owner. */
-export function createKenneyStationKit(parent:THREE.Group,domainId:string){
- const map=texture(),material=new THREE.MeshStandardMaterial({map,color:0xe2d9ce,roughness:.82,metalness:.1});
+export function createKenneyStationKit(parent:THREE.Group,domainId:string,tint=0xe2d9ce){
+ const map=texture(),material=new THREE.MeshStandardMaterial({map,color:tint,roughness:.82,metalness:.1});
  const cache=new Map<Kind,THREE.BufferGeometry>();
  function place(kind:Kind,name:string,position:readonly [number,number,number],max:readonly [number,number,number],yaw=0){
   let g=cache.get(kind);if(!g){g=buildGeometry(sources[kind]);cache.set(kind,g)}
   const dim=g.boundingBox!.getSize(new THREE.Vector3()),factor=Math.min(max[0]/dim.x,max[1]/dim.y,max[2]/dim.z);
   const mesh=new THREE.Mesh(g,material);mesh.name=name;mesh.position.set(...position);mesh.scale.setScalar(factor);mesh.rotation.y=yaw;mesh.castShadow=true;mesh.receiveShadow=true;
   mesh.userData={owner:'goal-a',assetId:'goal-a/'+domainId+'/'+name,partId:name,domainId,spaceId:parent.name,prototypeId:'kenney-space-station-1.0/'+kind,geometryRev:'original-gltf-1.0',materialRev:'original-atlas-512',transformRev:'uniform-fit-r1',renderClass:'S1',sourceResource:'https://kenney.nl/assets/space-station-kit',sourceLicense:'CC0',resourceOwner:parent.name,supportOwner:'existing-solid-table',collisionOwner:'existing-POI',coverageRequired:true};
-  parent.add(mesh);return mesh;
+  parent.add(mesh);const b=new THREE.Box3().setFromObject(mesh);mesh.userData.bounds={min:b.min.toArray(),max:b.max.toArray()};return mesh;
  }
  return {place};
 }

@@ -26,7 +26,7 @@ const views={
  quarryTerminal:{id:'alien-red-quarry',foot:[397.8,382],look:[397.8,385.5,2.8]},
  quarryBench:{id:'alien-red-quarry',foot:[380,382.5],look:[380,384.5,2.1]},
  relayOutside:{id:'alien-signal-relay',foot:[376,360],look:[376,340,6]},
- relayConsole:{id:'alien-signal-relay',foot:[376.75,342.75],look:[380.9,342.2,1.3]},
+ relayConsole:{id:'alien-signal-relay',foot:[376.75,342.75],look:[378.3,342.94,1.4]},
  observatoryOutside:{id:'alien-signal-observatory',foot:[240,220],look:[240,240,4]},
  observatoryChart:{id:'alien-signal-observatory',foot:[240,236],look:[240,240,1.65]},
 } as const;
