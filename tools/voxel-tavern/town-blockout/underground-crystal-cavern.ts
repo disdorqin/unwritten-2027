@@ -1,7 +1,10 @@
 import {
-  BoxGeometry, DataTexture, Group, InstancedMesh, Matrix4, MeshStandardMaterial,
+  BoxGeometry, Color, DataTexture, Group, InstancedMesh, Matrix4, MeshStandardMaterial,
   NearestFilter, Object3D, PointLight, SRGBColorSpace,
 } from 'three';
+import {isGoalACrystalGeology,mountGoalACrystalGeology} from './goal-a-crystal-geology.js';
+import {goalAVaultReplaces,mountGoalACrystalVault} from './goal-a-crystal-vault.js';
+import {goalACrystalFloorReplaces,mountGoalACrystalFloor} from './goal-a-crystal-floor.js';
 
 /**
  * U-3/second underground chapter, full environmental geometry only.
@@ -278,7 +281,12 @@ function makeCavern() {
       const radius = .4 + Math.sqrt(t + 1) * .42;
       const cx = e + Math.cos(angle) * radius;
       const cn = n + Math.sin(angle) * radius;
-      const height = .8 + stable(cluster * 11 + t, 5) * 5.3;
+      // Three sightline regions (low forest, mid-hall, far wall) receive one
+      // broad/taller leading shard; secondary members retain the original
+      // silhouette to create readable crystal size hierarchy without adding
+      // meshes or changing the established +20 degree growth motif.
+      const landmark = (cluster === 6 || cluster === 37 || cluster === 13 || cluster === 44 || cluster === 21 || cluster === 52) && t === 0;
+      const height = (.8 + stable(cluster * 11 + t, 5) * 5.3) * (landmark ? 1.22 : 1);
       add('shadow', base + '/socket-' + t, cx, h + .10, cn,
         .65, .22, .61);
       // The first visual review showed solid rectangular glowing sticks.
@@ -294,8 +302,8 @@ function makeCavern() {
           // three tier ends float apart despite identical 20° rotations.
           cx - Math.sin(CRYSTAL_CAVERN_CANT_RAD) * height * frac,
           h + Math.cos(CRYSTAL_CAVERN_CANT_RAD) * height * frac + .23, cn,
-          (.4 + (t % 3) * .12) * scale, segmentHeight,
-          (.42 + (t % 2) * .17) * scale,
+          (.4 + (t % 3) * .12) * scale * (landmark ? 2.05 : 1), segmentHeight,
+          (.42 + (t % 2) * .17) * scale * (landmark ? 2.05 : 1),
           false, CRYSTAL_CAVERN_CANT_RAD);
       }
       add('moss', base + '/growth-moss-' + t,
@@ -571,8 +579,13 @@ export function mountUndergroundCrystalCavern(host: Options) {
   root.position.set(frame.east,frame.height,-frame.north);
   root.rotation.y=frame.yaw;
   const blocks=new Map<Family,Matrix4[]>();
+  const instanceTints=new Map<Family,number[]>();
   const temp=new Object3D();
+  const vault=host.r30Art?mountGoalACrystalVault(root):undefined;
+  const floor=host.r30Art?mountGoalACrystalFloor(root,crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
+  const geology=host.r30Art?mountGoalACrystalGeology(root,pieces.filter(p=>!goalAVaultReplaces(p)),crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
   for(const b of pieces) {
+    if(vault&&goalAVaultReplaces(b)||geology&&isGoalACrystalGeology(b)||floor&&goalACrystalFloorReplaces(b))continue;
     temp.position.set(b.center[0],b.center[1],-b.center[2]);
     temp.scale.set(...b.size);
     temp.rotation.set(0,0,b.rotationZ);
@@ -583,6 +596,14 @@ export function mountUndergroundCrystalCavern(host: Options) {
     const batch=blocks.get(family)??[];
     batch.push(temp.matrix.clone());
     blocks.set(family,batch);
+    const tints=instanceTints.get(family)??[];
+    const crystalCluster=family==='crystal'&&host.r30Art?Number(b.name.match(/^u3\/crystals\/(\d+)\//)?.[1]):-1;
+    // The reference cavern alternates cold blue, cyan and amethyst growth.
+    // Keep one material/one instanced draw; deterministic per-instance tint
+    // gives complete clusters a coherent mineral hue without new lights.
+    const tint=crystalCluster>=0?(crystalCluster%8===0?0x9b77d1:crystalCluster%8===4?0x679fd0:crystalCluster%8===2?0x83a9e6:crystalCluster%8===6?0x59ddc8:0xffffff):0xffffff;
+    tints.push(tint);
+    instanceTints.set(family,tints);
   }
   const geo=new BoxGeometry();
   const meshes:InstancedMesh[]=[];
@@ -596,19 +617,24 @@ export function mountUndergroundCrystalCavern(host: Options) {
       metalness:family==='rust'?.12:0,
       flatShading:true,
       ...(family==='water'?{transparent:true,opacity:.62,depthWrite:false}:{}),
-      ...(luminous?(host.r30Art?{emissive:0x86cfcb,emissiveMap:t,emissiveIntensity:.42}:{emissive:0x7fd4c8,emissiveIntensity:.23}):{}),
+      ...(luminous?(host.r30Art?{emissive:0x86cfcb,emissiveMap:t,emissiveIntensity:.62}:{emissive:0x7fd4c8,emissiveIntensity:.23}):{}),
     });
     const batch=new InstancedMesh(geo,m,matrices.length);
     batch.name='u3-crystal-cavern/'+family;
-    matrices.forEach((matrix,i)=>batch.setMatrixAt(i,matrix));
+    const tints=instanceTints.get(family)??[];
+    matrices.forEach((matrix,i)=>{
+      batch.setMatrixAt(i,matrix);
+      if(tints[i]!==undefined&&tints[i]!==0xffffff)batch.setColorAt(i,new Color(tints[i]!));
+    });
     batch.instanceMatrix.needsUpdate=true;
+    if(batch.instanceColor)batch.instanceColor.needsUpdate=true;
     batch.computeBoundingSphere();
     root.add(batch);
     meshes.push(batch);maps.push(t);mats.push(m);
   }
   const lights:PointLight[]=[];
   for(const [e,n] of [[-21,21],[29,40],[-30,56],[31,74],[-23,90],[23,103]]) {
-    const lamp=new PointLight(0x7fd4c8,1.4,8,2);
+    const lamp=new PointLight(0x7fd4c8,host.r30Art?12:1.4,host.r30Art?15:8,2);
     lamp.name='u3-attached-certified-cold-crystal';
     lamp.position.set(e,crystalCavernTrailHeight(n)+3.6,-n);
     lamp.visible=false;
@@ -641,7 +667,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   return {
     kind:'ready',group:root,
     plan:crystalCavernPlan,architecture:crystalCavernArchitecture.numbers,
-    meshes,lights,colliders,toWorld:getWorld,isClearLocal,sync,
+    meshes:[...meshes,...(geology?.meshes??[])],vault:vault?.meshes??[],floor:floor?.meshes??[],lights,colliders,toWorld:getWorld,isClearLocal,sync,
     dispose(){
       if(disposed)return;
       disposed=true;
@@ -650,6 +676,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
       mats.forEach(m=>m.dispose());
       maps.forEach(m=>m.dispose());
       geo.dispose();
+      geology?.dispose();vault?.dispose();floor?.dispose();
       root.clear();
     },
   } as const;

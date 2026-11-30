@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, NearestFilter, type MeshStandardMaterial } from 'three';
+import { Color, Group, NearestFilter, Raycaster, Vector3, type MeshStandardMaterial } from 'three';
 import {
   CRYSTAL_CAVERN_CANT_RAD,
   crystalCavernArchitecture,
@@ -67,6 +67,40 @@ test('U-3 R1 models the entire 180×120m layer, 97m path, vault, clusters, river
   const materials = new Set(pieces.map(p => p.family));
   assert.deepEqual([...materials].sort(),
     ['crystal','moonstone','moss','rock','rust','shadow','slate','water'].sort());
+});
+
+test('R30 continuous crystal geology uses shared faceted prototypes and deterministic mineral tints',()=>{
+  const f=fixture(),scene=mountUndergroundCrystalCavern({...f.host,r30Art:true});
+  assert.equal(scene.kind,'ready');if(scene.kind!=='ready')assert.fail();
+  const crystal=scene.meshes.find(mesh=>mesh.name==='goal-a/crystal-geology/prism-a');
+  assert.ok(crystal);assert.ok(crystal.instanceColor,'cluster color is carried by the existing instanced batch');
+  const palette=new Set<number>(),color=new Color();
+  for(let i=0;i<crystal.count;i++){crystal.getColorAt(i,color);palette.add(color.getHex())}
+  assert.ok(palette.has(0x9b77d1),'at least one complete cluster uses the amethyst tint');
+  assert.ok(palette.has(0x679fd0),'at least one complete cluster uses the ice-blue tint');
+  assert.equal(scene.meshes.length,10,'all original crystal cubes now replaced by shared faceted batches');
+  assert.ok(scene.vault.length>0);
+  assert.equal(scene.floor.length,6);
+  assert.ok(scene.floor.every(m=>m.geometry.getAttribute('position').count===5400));
+  assert.ok(scene.floor.every(m=>m.material===scene.floor[0]!.material));
+  assert.equal(scene.lights.length,6);
+  scene.group.updateMatrixWorld(true);
+  for(const e of [-60,-30.01,-30,-29.99,0,29.99,30,30.01,60])for(const n of [12,49.49,49.5,49.51,80]){
+    const p=crystalCavernToWorld(frame,[e,5,n]);
+    const hits=new Raycaster(new Vector3(p.east,p.height,-p.north),new Vector3(0,-1,0)).intersectObjects([...scene.floor],false);
+    assert.ok(hits.length,`rock bed is continuous at ${e}/${n}`);
+    assert.ok(hits[0]!.point.y<frame.height+crystalCavernTrailHeight(n));
+  }
+  for(let n=0;n<=110;n+=2.7){
+    const p=crystalCavernToWorld(frame,[crystalCavernTrailEast(n),5,n]);
+    const hits=new Raycaster(new Vector3(p.east,p.height,-p.north),new Vector3(0,1,0)).intersectObjects([...scene.vault],false);
+    assert.ok(hits.length&&hits[0]!.point.y-frame.height>=20,`continuous inward-facing roof over n=${n}`);
+  }
+  assert.ok(crystal.geometry.getAttribute('normal').count>36);
+  assert.ok(crystal.geometry.getAttribute('uv'));
+  assert.ok(crystal.geometry.getAttribute('color'));
+  assert.equal(scene.meshes.filter(m=>m.name.startsWith('goal-a/crystal-geology/')).length,3);
+  scene.dispose();
 });
 
 test('U-3 R2 all crystalline growth is tilted exactly +20° and grouped, 6 cold fixtures have physical crystals', () => {
@@ -218,12 +252,13 @@ test('U-3 R4/R5 eight-or-fewer instanced nearest pixel palettes and six attached
     assert.ok(mesh.material instanceof Object);
     const material = mesh.material as MeshStandardMaterial;
     assert.ok(material.map);
-    assert.equal(material.map.image.width,16);
-    assert.equal(material.map.image.height,16);
+    const image=material.map.image as {width:number;height:number;data:Uint8Array};
+    assert.equal(image.width,16);
+    assert.equal(image.height,16);
     assert.equal(material.map.magFilter, NearestFilter);
     assert.equal(material.map.minFilter, NearestFilter);
     assert.equal(material.map.generateMipmaps,false);
-    assert.equal(material.map.image.data.length,16*16*4);
+    assert.equal(image.data.length,16*16*4);
   }
   const at=scene.toWorld([8.7,-2.960,98]);
   const check=crystalCavernToWorld(frame,[8.7,-2.960,98]);
