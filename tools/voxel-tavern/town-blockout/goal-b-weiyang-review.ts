@@ -14,26 +14,130 @@ const light=new DirectionalLight('#f5e0ba',1.4);light.position.set(20,60,30);sce
 const renderer=new WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.domElement.tabIndex=0;document.body.append(renderer.domElement);
 const camera=new PerspectiveCamera(63,1,.04,180);
 const status=document.querySelector<HTMLOutputElement>('#status')!;
+const activityPanel=document.querySelector<HTMLElement>('#activity-panel')!;
+const activityStatus=document.querySelector<HTMLElement>('#activity-status')!;
+const activityActions=document.querySelector<HTMLElement>('#activity-actions')!;
+const interactButton=document.querySelector<HTMLButtonElement>('#interact')!;
 const destinations=ship.expeditionPort.directory.flatMap(gate=>gate.targets.map(t=>({...t,planetLabel:gate.label,gateId:gate.id})));
 let deck:WeiyangDeckId='middle', foot:WeiyangPassengerFoot={east:294,north:256,height:0}, yaw=Math.PI/2,pitch=0;
 const keys=new Set<string>();
+const lifeActivities=ship.lifeBandActivities!;
+type LifeActivityId='weiyang.hydroponics-flow'|'weiyang.cargo-stowage';
+let activeLifeActivity:LifeActivityId|undefined,selectedValve=0,selectedSlot=0,activityPanelKey='';
 const look=createDesktopLook(renderer.domElement,()=>true,(dx,dy)=>{yaw+=dx;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy));});
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 addEventListener('blur',()=>keys.clear());
+function roomForActivity(id:LifeActivityId){return ship.lifeBand.rooms.find(room=>room.id===(id==='weiyang.hydroponics-flow'?'hydroponics':'cargo'))!;}
+function nearbyLifeActivity():LifeActivityId|undefined{
+  if(deck!=='middle')return;
+  const choices:LifeActivityId[]=['weiyang.hydroponics-flow','weiyang.cargo-stowage'];
+  const found=choices.map(id=>({id,room:roomForActivity(id)})).map(item=>({...item,distance:Math.hypot(foot.east-item.room.center.east,foot.north-item.room.center.north)})).sort((a,b)=>a.distance-b.distance)[0];
+  return found&&found.distance<=2.8?found.id:undefined;
+}
+function startLifeActivity(id:LifeActivityId,input:'keyboard'|'touch'){
+  if(deck!=='middle')return false;
+  const focused=lifeActivities.focus(id,foot,true);if(!focused.accepted)return false;
+  const state=lifeActivities.snapshot()[id]?.state;
+  if(state!=='active'&&!lifeActivities.start(id,input,performance.now()).accepted)return false;
+  activeLifeActivity=id;activityPanelKey='';return true;
+}
+function startNavigation(input:'keyboard'|'touch'){
+  if(deck!=='upper')return false;
+  const focused=ship.navigationActivity.focus(foot);if(!focused.accepted)return false;
+  if(ship.navigationActivity.snapshot().state!=='active')ship.navigationActivity.start(input,performance.now());
+  activityPanelKey='';return true;
+}
+function startDiagnostic(input:'keyboard'|'touch'){
+  if(deck!=='middle')return false;
+  const focused=ship.diagnosticActivity.focus(foot);if(!focused.accepted)return false;
+  if(ship.diagnosticActivity.snapshot().state!=='active')ship.diagnosticActivity.start(input,performance.now());
+  activityPanelKey='';return true;
+}
+function interact(input:'keyboard'|'touch'){
+  if(deck==='upper'&&startNavigation(input))return true;
+  const nearby=nearbyLifeActivity();if(nearby&&startLifeActivity(nearby,input))return true;
+  if(deck==='middle'&&startDiagnostic(input))return true;
+  if(input==='keyboard'&&deck==='middle'){
+    const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
+    ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
+  }
+  return false;
+}
+function chooseDeck(target:WeiyangDeckId){if(target!==deck&&ship.ring.boardPassenger(foot))ship.ring.requestElevatorDeck(target);}
+function performLifeAction(kind:string,value:string){
+  if(!activeLifeActivity)return;const now=performance.now();
+  if(activeLifeActivity==='weiyang.hydroponics-flow'){
+    const delta=kind==='plus'?1:-1;lifeActivities.turnValve(selectedValve,delta,'touch',now);
+  }else if(kind==='slot')selectedSlot=Number(value);
+  else if(kind==='item')lifeActivities.stow(({z:'field-kit',x:'nutrient-pack',c:'spare-filter'} as Record<string,string>)[value]!,selectedSlot,'touch',now);
+  activityPanelKey='';
+}
+function renderActivityPanel(){
+  const nearest=nearbyLifeActivity();
+  const id=activeLifeActivity??nearest;
+  const navNear=deck==='upper'&&Math.hypot(foot.east-ship.navigationActivity.anchor.east,foot.north-ship.navigationActivity.anchor.north)<=2.6;
+  const diagNear=deck==='middle'&&Math.hypot(foot.east-ship.diagnosticActivity.anchor.east,foot.north-ship.diagnosticActivity.anchor.north)<=2.6;
+  if(!id&&!navNear&&!diagNear){activityPanel.hidden=true;activityPanelKey='';return;}
+  activityPanel.hidden=false;
+  if(id){
+    const snapshot=lifeActivities.snapshot()[id]!,title=id==='weiyang.hydroponics-flow'?'水培流量调节':'货舱物品归位';
+    const actions=id==='weiyang.hydroponics-flow'
+      ?`<button data-life="valve" data-value="0">阀门1</button><button data-life="valve" data-value="1">阀门2</button><button data-life="valve" data-value="2">阀门3</button><button data-life="minus">− 调一格</button><button data-life="plus">＋ 调一格</button>`
+      :`<button data-life="slot" data-value="0">槽1</button><button data-life="slot" data-value="1">槽2</button><button data-life="slot" data-value="2">槽3</button><button data-life="item" data-value="z">工具包</button><button data-life="item" data-value="x">营养包</button><button data-life="item" data-value="c">滤芯</button>`;
+    const key=`${id}:${snapshot.state}:${snapshot.progress}:${selectedValve}:${selectedSlot}`;
+    if(key!==activityPanelKey){activityPanelKey=key;const stateLabel=snapshot.state==='active'?'练习进行中':snapshot.state==='success'?'已完成 · 可重玩':'走近后按 E 或触屏开始';activityStatus.textContent=`${title} ${snapshot.progress}/3 · ${stateLabel}`;activityActions.innerHTML=`<button data-start-life="${id}">开始/重玩</button>${actions}`;}
+    return;
+  }
+  if(navNear){
+    const snap=ship.navigationActivity.snapshot(),key=`nav:${snap.state}:${snap.progress}`;
+    if(key!==activityPanelKey){activityPanelKey=key;const stateLabel=snap.state==='active'?'转动三只星盘':snap.state==='success'?'已完成 · 可重玩':'走近后按 E 或触屏开始';activityStatus.textContent=`舰桥模拟导航 ${snap.progress}/3 · ${stateLabel}`;activityActions.innerHTML='<button data-start="navigation">开始/重玩</button><button data-nav="0">星盘1 +1</button><button data-nav="1">星盘2 +1</button><button data-nav="2">星盘3 +1</button>';}
+    return;
+  }
+  const snap=ship.diagnosticActivity.snapshot(),key=`diagnostic:${snap.state}:${snap.progress}`;
+  if(key!==activityPanelKey){activityPanelKey=key;const stateLabel=snap.state==='active'?'校准三条通道':snap.state==='success'?'已完成 · 可重玩':'走近后按 E 或触屏开始';activityStatus.textContent=`机舱设备诊断 ${snap.progress}/3 · ${stateLabel}`;activityActions.innerHTML='<button data-start="diagnostic">开始/重玩</button><button data-diagnostic="0">通道1 +1</button><button data-diagnostic="1">通道2 +1</button><button data-diagnostic="2">通道3 +1</button>';}
+}
+activityActions.addEventListener('click',event=>{
+  const target=(event.target as HTMLElement).closest<HTMLButtonElement>('button');if(!target)return;
+  if(target.dataset.startLife){startLifeActivity(target.dataset.startLife as LifeActivityId,'touch');return;}
+  if(target.dataset.life){const kind=target.dataset.life,value=target.dataset.value??'';
+    if(kind==='valve'){selectedValve=Number(value);activityPanelKey='';}
+    else if(kind==='slot'){selectedSlot=Number(value);activityPanelKey='';}
+    else performLifeAction(kind,value);
+    if(kind==='valve'){lifeActivities.turnValve(selectedValve,1,'touch',performance.now());activityPanelKey='';}
+    renderActivityPanel();return;
+  }
+  if(target.dataset.start==='navigation')startNavigation('touch');
+  if(target.dataset.start==='diagnostic')startDiagnostic('touch');
+  if(target.dataset.nav!==undefined)ship.navigationActivity.rotateDial(Number(target.dataset.nav),1,'touch',performance.now());
+  if(target.dataset.diagnostic!==undefined)ship.diagnosticActivity.adjust(Number(target.dataset.diagnostic),1,'touch',performance.now());
+  activityPanelKey='';renderActivityPanel();
+});
+interactButton.onclick=()=>{interact('touch');renderActivityPanel();};
+document.querySelectorAll<HTMLButtonElement>('[data-hold]').forEach(button=>{
+  const code=button.dataset.hold!;
+  button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);keys.add(code);});
+  const release=(event:PointerEvent)=>{event.preventDefault();keys.delete(code);};
+  button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',()=>keys.delete(code));
+});
+document.querySelectorAll<HTMLButtonElement>('[data-look]').forEach(button=>{
+  const code=button.dataset.look==='left'?'ArrowLeft':'ArrowRight';
+  button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);keys.add(code);});
+  const release=(event:PointerEvent)=>{event.preventDefault();keys.delete(code);};button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',()=>keys.delete(code));
+});
+document.querySelectorAll<HTMLButtonElement>('[data-deck]').forEach(button=>button.onclick=()=>chooseDeck(button.dataset.deck as WeiyangDeckId));
 addEventListener('keydown',e=>{
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
-  if(e.code==='KeyE'&&!e.repeat&&deck==='upper'){
-    const focused=ship.navigationActivity.focus(foot);
-    if(focused.accepted&&ship.navigationActivity.snapshot().state!=='active')ship.navigationActivity.start('keyboard',performance.now());
-  }
-  if(e.code==='KeyE'&&!e.repeat&&deck==='middle'){
-    const focused=ship.diagnosticActivity.focus(foot);
-    if(focused.accepted&&ship.diagnosticActivity.snapshot().state!=='active')ship.diagnosticActivity.start('keyboard',performance.now());
-    else if(!focused.accepted){
-      const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
-      ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
+  if(e.code==='KeyE'&&!e.repeat){interact('keyboard');renderActivityPanel();}
+  if(activeLifeActivity&&lifeActivities.snapshot()[activeLifeActivity]?.state==='active'){
+    if(activeLifeActivity==='weiyang.hydroponics-flow'){
+      const valve=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];if(valve!==undefined){selectedValve=valve;e.preventDefault();}
+      if(e.code==='ArrowUp'||e.code==='ArrowDown'){lifeActivities.turnValve(selectedValve,e.code==='ArrowUp'?1:-1,'keyboard',performance.now());e.preventDefault();}
+    }else{
+      const slot=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];if(slot!==undefined){selectedSlot=slot;e.preventDefault();}
+      const item=({KeyZ:'field-kit',KeyX:'nutrient-pack',KeyC:'spare-filter'} as Record<string,string>)[e.code];if(item)lifeActivities.stow(item,selectedSlot,'keyboard',performance.now());
     }
+    activityPanelKey='';renderActivityPanel();
   }
   const diagnosticChannel=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];
   if(diagnosticChannel!==undefined&&deck==='middle'&&ship.diagnosticActivity.snapshot().state==='active'){
@@ -44,12 +148,13 @@ addEventListener('keydown',e=>{
     ship.navigationActivity.rotateDial(dial,1,'keyboard',performance.now());e.preventDefault();return;
   }
   const target=({Digit1:'lower',Digit2:'middle',Digit3:'upper'} as Record<string,WeiyangDeckId>)[e.code];
-  if(target&&!e.repeat&&target!==deck&&ship.ring.boardPassenger(foot))ship.ring.requestElevatorDeck(target);
+  if(target&&!e.repeat&&target!==deck)chooseDeck(target);
 });
 addEventListener('keyup',e=>keys.delete(e.code));
 let last=performance.now(),walked=0,blocked=0,elapsed=0;
 function frame(now:number){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
+  yaw+=(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*dt*1.8;
   const ride=ship.ring.advanceElevator(dt);
   if(ride.passengerFoot){
     foot=ride.passengerFoot;
@@ -66,10 +171,14 @@ function frame(now:number){
   renderer.render(scene,camera);
   const selected=destinations.find(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
   const nav=ship.navigationActivity.snapshot(),diagnostic=ship.diagnosticActivity.snapshot();
-  if(deck==='upper')ship.navigationActivity.focus(foot);
-  if(deck==='middle')ship.diagnosticActivity.focus(foot);
+  if(deck==='upper'&&nav.state==='active'){const focus=ship.navigationActivity.focus(foot);if(!focus.accepted){activityPanelKey='';}}
+  if(deck==='middle'&&diagnostic.state==='active'){const focus=ship.diagnosticActivity.focus(foot);if(!focus.accepted)activityPanelKey='';}
+  if(activeLifeActivity&&lifeActivities.snapshot()[activeLifeActivity]?.state==='active'){
+    const focus=lifeActivities.focus(activeLifeActivity,foot,true);if(!focus.accepted){activeLifeActivity=undefined;activityPanelKey='';}
+  }
+  renderActivityPanel();
   status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'')+(diagnostic.state!=='idle'?' · 设备诊断 '+diagnostic.progress+'/3':'');
-  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
+  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,lifeActivities:lifeActivities.snapshot(),selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
