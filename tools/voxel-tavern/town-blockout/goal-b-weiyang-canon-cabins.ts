@@ -5,6 +5,7 @@ import { createGoalBWeiyangMainRing } from './goal-b-weiyang-main-ring.js';
 import { createOrbitalLivingCabin } from './orbital-living-cabin.js';
 import { createOrbitalObservationCabin } from './orbital-observation-cabin.js';
 import { attachGoalBWeiyangCabinDetails } from './goal-b-weiyang-cabin-details.js';
+import {mountWeiyangCabinArt,type WeiyangArtKit} from './goal-b-weiyang-art-kit.js';
 
 export type GoalBWeiyangCabinId = 'docking' | 'bridge' | 'broadcast' | 'captain' | 'reactor';
 type Ring = ReturnType<typeof createGoalBWeiyangMainRing>;
@@ -30,9 +31,9 @@ const extents: Readonly<Record<GoalBWeiyangCabinId, number>> = {
  * broadcast and reactor interiors with local visual fixtures. No host, access,
  * transfer, event or persistence authority is created here.
  */
-export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyTexture?: Texture) {
+export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyTexture?: Texture,artKit?:WeiyangArtKit) {
   const ownsRing = ringArgument === undefined;
-  const ring = ringArgument ?? createGoalBWeiyangMainRing();
+  const ring = ringArgument ?? createGoalBWeiyangMainRing({bridgeOuterVisualClearance:!!artKit});
   const group = new Group();
   group.name = 'goal-b-weiyang-canon-cabins';
   ring.group.add(group);
@@ -87,6 +88,11 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     return Object.freeze({ id, label: labels[id], source: sources[id], port, room });
   });
   const cabinDetails = attachGoalBWeiyangCabinDetails({ cabins: slots });
+  const art=artKit?mountWeiyangCabinArt(artKit,slots.find(slot=>slot.id==='bridge')!.room,slots.find(slot=>slot.id==='reactor')!.room,windowSkyTexture):undefined;
+  if(art){
+    fixtureBlockers.set('bridge',art.blockers.bridge);
+    fixtureBlockers.set('reactor',[...(fixtureBlockers.get('reactor')??[]),...art.blockers.reactor]);
+  }
 
   function toCabinLocal(id: GoalBWeiyangCabinId, east: number, north: number) {
     const port = doors.get(id)!;
@@ -128,6 +134,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     if (disposed) return;
     disposed = true;
     group.removeFromParent();
+    art?.dispose();
     cabinDetails.dispose();
     for (const item of imported.values()) item.dispose();
     for (const geometry of ownedGeometry) geometry.dispose();

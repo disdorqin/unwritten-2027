@@ -2,12 +2,15 @@ import {AmbientLight, Color, DirectionalLight, HemisphereLight, PerspectiveCamer
 import {createDesktopLook} from './desktop-look';
 import {createGoalBWeiyangScene} from './goal-b-weiyang-scene';
 import {loadGoalBWeiyangWindowSky} from './goal-b-weiyang-window-sky';
+import {loadWeiyangArtKit} from './goal-b-weiyang-art-kit';
 import type {WeiyangDeckId, WeiyangPassengerFoot} from './goal-b-weiyang-main-ring';
 
 // Independent first-person review of actual authored geometry. No production
 // viewer, transfer authority, inventory, or server state is touched.
 const texture = await loadGoalBWeiyangWindowSky();
-const ship = await createGoalBWeiyangScene({windowSkyTexture:texture});
+const params=new URLSearchParams(location.search);
+const artKit=params.get('art')==='before'?undefined:await loadWeiyangArtKit();
+const ship = await createGoalBWeiyangScene({windowSkyTexture:texture,artKit});
 const scene=new Scene();scene.background=new Color('#15202a');scene.add(ship.group);
 scene.add(new AmbientLight('#dbe6ed',1.1),new HemisphereLight('#d3e6f2','#8e7152',1.0));
 const light=new DirectionalLight('#f5e0ba',1.4);light.position.set(20,60,30);scene.add(light);
@@ -20,6 +23,21 @@ const activityActions=document.querySelector<HTMLElement>('#activity-actions')!;
 const interactButton=document.querySelector<HTMLButtonElement>('#interact')!;
 const destinations=ship.expeditionPort.directory.flatMap(gate=>gate.targets.map(t=>({...t,planetLabel:gate.label,gateId:gate.id})));
 let deck:WeiyangDeckId='middle', foot:WeiyangPassengerFoot={east:294,north:256,height:0}, yaw=Math.PI/2,pitch=0;
+// Explicit isolated art-review start poses. These are not gameplay spawns,
+// teleport authority or proof of a long route. The normal review is unchanged.
+const artInspect=params.get('art-inspect'),pose=params.get('pose')??'entry';
+if(artInspect==='bridge'||artInspect==='reactor'){
+ const port=ship.ports.find(c=>c.id===artInspect)!.port;
+ const points=artInspect==='bridge'
+  ?{entry:[0,-.8,0],main:[0,3.15,0],detail:[0,4.70,0],chart:[-3.55,1.8,.0]}
+  :{entry:[0,-.8,Math.PI],main:[0,3.2,Math.PI],detail:[0,4.65,Math.PI],side:[2,6.72,Math.PI/2]};
+ const selected=points[pose as keyof typeof points]??points.entry;
+ const [x,n,heading]=selected!,theta=port.yaw+Math.PI;
+ const east=port.east+Math.cos(theta)*x-Math.sin(theta)*n;
+ const north=port.north+Math.sin(theta)*x+Math.cos(theta)*n;
+ if(!ship.walkableAt(east,north,port.deck,.28))throw new Error('Art review pose is not walkable: '+artInspect+'/'+pose);
+ deck=port.deck;foot={east,north,height:port.height};yaw=heading!;
+}
 const keys=new Set<string>();
 const lifeActivities=ship.lifeBandActivities!;
 type LifeActivityId='weiyang.hydroponics-flow'|'weiyang.cargo-stowage';
@@ -180,8 +198,8 @@ function frame(now:number){
   }
   renderActivityPanel();
   status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'')+(diagnostic.state!=='idle'?' · 设备诊断 '+diagnostic.progress+'/3':'');
-  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,lifeActivities:lifeActivities.snapshot(),selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
+  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,pitch,art:artKit?'sample':'before',artInspect,pose,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,lifeActivities:lifeActivities.snapshot(),selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();ship.dispose();texture.dispose();renderer.dispose();});
+addEventListener('pagehide',()=>{look.release();ship.dispose();artKit?.dispose();texture.dispose();renderer.dispose();});

@@ -35,6 +35,8 @@ export type WeiyangRingOptions = Readonly<{
   deckHeights?: Readonly<Record<WeiyangDeckId, number>>;
   innerRadius?: number;
   outerRadius?: number;
+  /** Art sample only: trim the upper outer bulkhead where it intersects the existing bridge room. */
+  bridgeOuterVisualClearance?: boolean;
 }>;
 
 export type WeiyangKitAssets = Readonly<{
@@ -68,7 +70,7 @@ function finitePositive(value: number, name: string) {
   if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${name} must be finite and > 0`);
 }
 
-function ringWallGeometry(radius: number, height: number, y: number, gaps: readonly number[], gapHalfAngle: number) {
+function ringWallGeometry(radius: number, height: number, y: number, gaps: readonly number[], gapHalfAngle: number, bridgeGap?: number) {
   const vertices: number[] = [];
   const indices: number[] = [];
   const segments = 192;
@@ -77,14 +79,23 @@ function ringWallGeometry(radius: number, height: number, y: number, gaps: reado
     const a1 = tau * (segment + 1) / segments;
     const mid = (a0 + a1) / 2;
     if (gaps.some(gap => angleDistance(mid, gap) < gapHalfAngle)) continue;
-    const base = vertices.length / 3;
-    vertices.push(
-      radius * Math.cos(a0), y, radius * Math.sin(a0),
-      radius * Math.cos(a1), y, radius * Math.sin(a1),
-      radius * Math.cos(a1), y + height, radius * Math.sin(a1),
-      radius * Math.cos(a0), y + height, radius * Math.sin(a0),
-    );
-    indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    // Exact arc clipping at the actual 10.8m cabin sides, rather than
+    // dropping complete adjacent hull segments or changing support.
+    const begin=1.5*Math.PI-(bridgeGap??0),end=1.5*Math.PI+(bridgeGap??0);
+    const spans=bridgeGap&&a0<end&&a1>begin
+      ? [[a0,Math.min(a1,begin)],[Math.max(a0,end),a1]]
+      : [[a0,a1]];
+    for(const [from,to] of spans){
+      if(to!<=from!+1e-9)continue;
+      const base = vertices.length / 3;
+      vertices.push(
+        radius * Math.cos(from!), y, radius * Math.sin(from!),
+        radius * Math.cos(to!), y, radius * Math.sin(to!),
+        radius * Math.cos(to!), y + height, radius * Math.sin(to!),
+        radius * Math.cos(from!), y + height, radius * Math.sin(from!),
+      );
+      indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
@@ -169,7 +180,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   const doors: WeiyangPort[] = [];
   const portalFrames = new Map<string, Group>();
 
-  function addRibInstances(parent: Group, y: number, radius: number) {
+  function addRibInstances(parent: Group, y: number, radius: number, bridgeGap?:number) {
     const ribGeometry = new BoxGeometry(.29, 3.18, .38);
     geometries.add(ribGeometry);
     const ribMesh = new InstancedMesh(ribGeometry, hullPatch, 48);
@@ -179,7 +190,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     for (let index = 0; index < 48; index++) {
       const angle = tau * index / 48;
       // The physical cardinal openings must also remain clear of decorative ribs.
-      if (radialPassages.some(gap => angleDistance(angle, gap) < .11)) continue;
+      if (radialPassages.some(gap => angleDistance(angle, gap) < .11) || (bridgeGap!==undefined && angleDistance(angle,-Math.PI/2)<bridgeGap+.2/radius)) continue;
       const point = new Vector3(radius * Math.cos(angle), y + 1.59, radius * Math.sin(angle));
       dummy.position.copy(point);
       dummy.rotation.set(0, -angle, 0);
@@ -191,7 +202,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     parent.add(ribMesh);
   }
 
-  function addWallPanels(parent: Group, y: number, radius: number) {
+  function addWallPanels(parent: Group, y: number, radius: number, bridgeGap?:number) {
     const geometry = new BoxGeometry(2.36, 1.82, .075);
     geometries.add(geometry);
     const panels = new InstancedMesh(geometry, hullPatch, 44);
@@ -200,7 +211,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     let count = 0;
     for (let index = 0; index < 48; index++) {
       const angle = tau * (index + .5) / 48;
-      if ([...Object.values(portAngles), ...radialPassages].some(gap => angleDistance(angle, gap) < .11)) continue;
+      if ([...Object.values(portAngles), ...radialPassages].some(gap => angleDistance(angle, gap) < .11) || (bridgeGap!==undefined && angleDistance(angle,-Math.PI/2)<bridgeGap+1.3/radius)) continue;
       dummy.position.set(radius * Math.cos(angle), y + 1.72, radius * Math.sin(angle));
       dummy.rotation.set(0, -angle, 0);
       dummy.updateMatrix();
@@ -270,13 +281,14 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
 
     const gapHalfAngle = 2.05 / ((innerRadius + outerRadius) / 2);
     for (const radius of [innerRadius, outerRadius]) {
-      const wallGeometry = ringWallGeometry(radius, 3.2, y, [...Object.values(portAngles), ...radialPassages], gapHalfAngle);
+      const bridgeGap=options.bridgeOuterVisualClearance&&name==='upper'&&radius===outerRadius?Math.asin(Math.min(.95,5.4/radius)):undefined;
+      const wallGeometry = ringWallGeometry(radius, 3.2, y, [...Object.values(portAngles), ...radialPassages], gapHalfAngle,bridgeGap);
       const wallMesh = new Mesh(wallGeometry, hull);
       wallMesh.name = radius === outerRadius ? `weiyang-${name}-outer-bulkhead` : `weiyang-${name}-inner-bulkhead`;
       layer.add(wallMesh);
       geometries.add(wallGeometry);
-      addRibInstances(layer, y, radius);
-      addWallPanels(layer, y, radius);
+      addRibInstances(layer, y, radius,bridgeGap);
+      addWallPanels(layer, y, radius,bridgeGap);
     }
 
     const sealed=sealedOuterAngles[name];

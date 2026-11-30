@@ -13,6 +13,7 @@ import { createGoalBWeiyangDeckZones } from './goal-b-weiyang-deck-zones.js';
 import { createGoalBWeiyangLifeBandActivities } from './goal-b-weiyang-life-band-activities.js';
 import { createGoalBWeiyangNavigationActivity } from './goal-b-weiyang-navigation-activity.js';
 import { createGoalBWeiyangEquipmentDiagnosticActivity } from './goal-b-weiyang-equipment-diagnostic-activity.js';
+import type {WeiyangArtKit} from './goal-b-weiyang-art-kit.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
@@ -20,6 +21,8 @@ export type GoalBWeiyangSceneOptions = Readonly<{
   loader?: GLTFLoader;
   /** Caller-owned space panorama for the bridge window; scene disposal leaves it untouched. */
   windowSkyTexture?: Texture;
+  /** Caller-owned art assets; opt in only after sample review. */
+  artKit?:WeiyangArtKit;
 }>;
 
 /**
@@ -30,13 +33,13 @@ export type GoalBWeiyangSceneOptions = Readonly<{
  */
 export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions = {}) {
   const ring = await createGoalBWeiyangMainRingWithKenneyAssets(
-    options.ring, options.kitBaseUrl, options.loader,
+    {...options.ring,bridgeOuterVisualClearance:!!options.artKit}, options.kitBaseUrl, options.loader,
   );
   let lifeBandActivities:ReturnType<typeof createGoalBWeiyangLifeBandActivities>|undefined;
   let navigationActivity:ReturnType<typeof createGoalBWeiyangNavigationActivity>|undefined;
   let diagnosticActivity:ReturnType<typeof createGoalBWeiyangEquipmentDiagnosticActivity>|undefined;
   try {
-    const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture);
+    const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture,options.artKit);
     navigationActivity=createGoalBWeiyangNavigationActivity(cabins);
     const expeditionPort = createGoalBWeiyangExpeditionPort({
       east: ring.center.east,
