@@ -445,6 +445,35 @@
           "tolerance": 0
         }
       }
+    },
+    "variant-switch": {
+      "evidence": ".evidence/engine-perf/pf02b-variant-switch.json",
+      "expect": {
+        "stats.builds": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.uploads": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.cacheHits": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.switches": {
+          "value": 4,
+          "tolerance": 0
+        },
+        "stats.active": {
+          "value": "on",
+          "tolerance": 0
+        },
+        "stats.glError": {
+          "value": 0,
+          "tolerance": 0
+        }
+      }
     }
   },
   "candidateProfileFingerprint": "799be123"

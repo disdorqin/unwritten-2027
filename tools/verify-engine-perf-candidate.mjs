@@ -56,6 +56,7 @@ const browserStages = () => [
   {name: 'impostor-runtime', command: NODE, args: ['tools/verify-impostor-runtime.mjs'], evidence: '.evidence/engine-perf/pf02c-impostor-runtime.json'},
   {name: 'impostor-lod-ab', command: NODE, args: ['tools/verify-impostor-lod.mjs'], evidence: '.evidence/engine-perf/pf02c-impostor-lod.json'},
   {name: 'compiler-sample', command: NODE, args: ['tools/verify-compiler-sample.mjs'], evidence: '.evidence/engine-perf/pf02a-compiler-sample.json'},
+  {name: 'variant-switch', command: NODE, args: ['tools/verify-variant-switch.mjs'], evidence: '.evidence/engine-perf/pf02b-variant-switch.json'},
   {name: 'voxel-ao', command: NODE, args: ['tools/verify-voxel-ao.mjs'], evidence: '.evidence/engine-perf/pf04a-voxel-ao.json'},
   {name: 'mesh-ao', command: NODE, args: ['tools/verify-mesh-ao.mjs'], evidence: '.evidence/engine-perf/pf04b-mesh-ao.json'},
   {name: 'mesh-lightmap', command: NODE, args: ['tools/verify-mesh-lightmap.mjs'], evidence: '.evidence/engine-perf/pf04b-mesh-lightmap.json'},
