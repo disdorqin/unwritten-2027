@@ -69,16 +69,20 @@ test('U-3 R1 models the entire 180×120m layer, 97m path, vault, clusters, river
     ['crystal','moonstone','moss','rock','rust','shadow','slate','water'].sort());
 });
 
-test('R30 crystal instances use deterministic cyan, blue and amethyst cluster tints without extra render batches',()=>{
+test('R30 continuous crystal geology uses shared faceted prototypes and deterministic mineral tints',()=>{
   const f=fixture(),scene=mountUndergroundCrystalCavern({...f.host,r30Art:true});
   assert.equal(scene.kind,'ready');if(scene.kind!=='ready')assert.fail();
-  const crystal=scene.meshes.find(mesh=>mesh.name==='u3-crystal-cavern/crystal');
+  const crystal=scene.meshes.find(mesh=>mesh.name==='goal-a/crystal-geology/prism-a');
   assert.ok(crystal);assert.ok(crystal.instanceColor,'cluster color is carried by the existing instanced batch');
   const palette=new Set<number>(),color=new Color();
   for(let i=0;i<crystal.count;i++){crystal.getColorAt(i,color);palette.add(color.getHex())}
   assert.ok(palette.has(0x9b77d1),'at least one complete cluster uses the amethyst tint');
   assert.ok(palette.has(0x679fd0),'at least one complete cluster uses the ice-blue tint');
-  assert.equal(scene.meshes.length,8,'color variation must not add draw batches');
+  assert.equal(scene.meshes.length,11,'three reusable geology batches replace stacked growths');
+  assert.ok(crystal.geometry.getAttribute('normal').count>36);
+  assert.ok(crystal.geometry.getAttribute('uv'));
+  assert.ok(crystal.geometry.getAttribute('color'));
+  assert.equal(scene.meshes.filter(m=>m.name.startsWith('goal-a/crystal-geology/')).length,3);
   scene.dispose();
 });
 

@@ -2,6 +2,7 @@ import {
   BoxGeometry, Color, DataTexture, Group, InstancedMesh, Matrix4, MeshStandardMaterial,
   NearestFilter, Object3D, PointLight, SRGBColorSpace,
 } from 'three';
+import {isGoalACrystalGeology,mountGoalACrystalGeology} from './goal-a-crystal-geology.js';
 
 /**
  * U-3/second underground chapter, full environmental geometry only.
@@ -578,7 +579,9 @@ export function mountUndergroundCrystalCavern(host: Options) {
   const blocks=new Map<Family,Matrix4[]>();
   const instanceTints=new Map<Family,number[]>();
   const temp=new Object3D();
+  const geology=host.r30Art?mountGoalACrystalGeology(root,pieces,crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
   for(const b of pieces) {
+    if(geology&&isGoalACrystalGeology(b))continue;
     temp.position.set(b.center[0],b.center[1],-b.center[2]);
     temp.scale.set(...b.size);
     temp.rotation.set(0,0,b.rotationZ);
@@ -627,7 +630,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   }
   const lights:PointLight[]=[];
   for(const [e,n] of [[-21,21],[29,40],[-30,56],[31,74],[-23,90],[23,103]]) {
-    const lamp=new PointLight(0x7fd4c8,1.4,8,2);
+    const lamp=new PointLight(0x7fd4c8,host.r30Art?12:1.4,host.r30Art?15:8,2);
     lamp.name='u3-attached-certified-cold-crystal';
     lamp.position.set(e,crystalCavernTrailHeight(n)+3.6,-n);
     lamp.visible=false;
@@ -660,7 +663,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   return {
     kind:'ready',group:root,
     plan:crystalCavernPlan,architecture:crystalCavernArchitecture.numbers,
-    meshes,lights,colliders,toWorld:getWorld,isClearLocal,sync,
+    meshes:[...meshes,...(geology?.meshes??[])],lights,colliders,toWorld:getWorld,isClearLocal,sync,
     dispose(){
       if(disposed)return;
       disposed=true;
@@ -669,6 +672,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
       mats.forEach(m=>m.dispose());
       maps.forEach(m=>m.dispose());
       geo.dispose();
+      geology?.dispose();
       root.clear();
     },
   } as const;
