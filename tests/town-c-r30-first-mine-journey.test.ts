@@ -9,6 +9,10 @@ import {createUndergroundMining} from '../src/presence/underground-mining.js';
 import {createUndergroundMineGate} from '../src/presence/underground-mine-gate.js';
 import type {UndergroundMiningCore,UndergroundMiningTargetView} from '../src/shared/underground-mining.js';
 import {crystalCavernToWorld,crystalCavernTrailHeight,crystalCavernTrailEast} from '../tools/voxel-tavern/town-blockout/underground-crystal-cavern.js';
+import {createUndergroundWaterState} from '../src/presence/underground-water-state.js';
+import {r30InterlayerLiftSite as lift,type R30InterlayerRide} from '../tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
+import {secondMineToWorld} from '../src/shared/underground-second-mine-presence-domain.js';
+import {secondMineAnchors} from '../src/shared/underground-second-mine-layout.js';
 type Foot={east:number;north:number;height:number;domainId:string;playerId:string};
 type Posture='standing'|'crouching';
 type Action=NonNullable<ReturnType<Parameters<typeof createUndergroundMining>[0]['accept']>>;
@@ -19,9 +23,11 @@ test('one mounted first-mine journey: original fall, actual foot movement, tool,
  let held:'pickaxe'|null=null,targets:readonly UndergroundMiningTargetView[]=[],cores:readonly UndergroundMiningCore[]=[];
  let claim:ReturnType<typeof createUndergroundCampPickaxeAuthority>|undefined,gate:ReturnType<typeof createUndergroundMineGate>|undefined;
  let mining:ReturnType<typeof createUndergroundMining>|undefined,action:Action|undefined;
- let fragments=0,coreCredits=0;
+ let fragments=0,coreCredits=0,ride:R30InterlayerRide|undefined;
+ const water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
  let gateResult:unknown;
  const h=mountUndergroundDomainHost({parent,road,readAcceptedDomainFoot:()=>foot,
+ waterBridge:{readWaterSnapshot:()=>water.tonight()},interlayerRide:{read:()=>ride,now:()=>now,lowerOpeningCertified:()=>true},
  campBridge:{now:()=>now,readWorldFoot:()=>foot,sit:()=>false,stand:()=>false,onSeatedChange:()=>{},isAimingAt:()=>true,showPickupNotice:()=>{},onRested:()=>{},
  pickaxeReceipt:{read:()=>({playerId,domainId:domain,claimed}),claim:(id,site)=>claim!(id,site)}},
  oreBridge:{acceptsSite:()=>true,readTargets:()=>targets,readCores:()=>cores,interaction:{readPlayerId:()=>playerId,readHeld:()=>held,canSee:()=>true,dispatch:intent=>{
@@ -111,6 +117,30 @@ test('one mounted first-mine journey: original fall, actual foot movement, tool,
   for(let n=19.5;n>=-9.5;n-=.5)advance(local(n),'standing');
   advance(c.crystal,'standing');assert.ok(host.crystalHost.press('crystal-gate/traverse'));
   const back=gateResult as NonNullable<ReturnType<typeof gate.resolveTraversal>>;assert.equal(back.landing.domainId,domain);set(back.landing);
+  // Connect the previously isolated actual crystal journey to the registered
+  // shaft using the new support proposal. Only the review transport owner
+  // creates the two fixture receipts and commits the accepted foot.
+  mineWalk(lift.upper.foot);
+  function transferLift(toDomain:string,id:number){
+   const departure=host.interlayerDeparture(toDomain);assert.ok(departure);
+   ride={id,linkId:lift.id,riderId:playerId,fromDomain:departure.from.domainId,toDomain,departedAt:now,travelMs:25000};
+   sync();assert.equal(host.interlayerArrival(playerId,id),undefined);
+   now+=25000;sync();const accepted=host.interlayerArrival(playerId,id);assert.ok(accepted);
+   set(accepted.to);assert.equal(host.interlayerArrival(playerId,id),undefined);
+  }
+  transferLift(lift.lower.domainId,1);
+  const lowerStartDistance=distance,lowerStartSteps=steps;
+  const lowerRoute=[...secondMineAnchors.bypass,secondMineAnchors.exit];
+  function walkLower(target:{east:number;north:number}){
+   const dest=secondMineToWorld({...target,height:0}),start=foot!,d=Math.hypot(dest.east-start.east,dest.north-start.north),count=Math.ceil(d/.5);
+   for(let i=1;i<=count;i++)advance({east:start.east+(dest.east-start.east)*i/count,north:start.north+(dest.north-start.north)*i/count},'standing');
+   sync();
+  }
+  for(const point of lowerRoute)walkLower(point);
+  for(const point of [...secondMineAnchors.bypass].reverse())walkLower(point);
+  walkLower(secondMineAnchors.entry);
+  transferLift(lift.upper.domainId,2);
+  console.log(JSON.stringify({secondMineDryRouteMetres:distance-lowerStartDistance,secondMineSteps:steps-lowerStartSteps,interlayerTrips:2,water:'fixture-high',authority:'review transport receipts'}));
   mineWalk({...chain.mineLanding,height:host.floorAt(chain.mineLanding.east,chain.mineLanding.north)!});assert.equal(chain.requestCageRide('up'),undefined);assert.equal(chain.pendingRide(),'up');now+=25000;chain.update();
   const up=chain.presentationTrip();assert.ok(up&&up.direction==='up');const wait=chain.requestLanding(up.id);now+=25000;chain.update();const returned=await wait;assert.deepEqual(returned,chain.shaftFoot);
   assert.equal(chain.phase(),'surface');assert.ok(steps>300&&distance>300);assert.equal(events.length,2);
