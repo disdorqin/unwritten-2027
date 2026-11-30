@@ -56,6 +56,7 @@ import { createZa29GuardDuty, za29GuardDutyForPhase } from './town-za29-guard-du
 import { createTownViewBatches } from './town-view-batches';
 import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-instance-batches';
 import { createArrivalCompiler } from './engine-perf/adapters/arrival-compile';
+import { createLightBudget } from './engine-perf/adapters/light-budget';
 import { createStaticRegionHost, staticRegionEnabled } from './engine-perf/adapters/static-region-host';
 import { offlineStaticRegions } from './engine-perf/adapters/static-region-catalog';
 import { createTownViewFaces } from './town-view-faces';
@@ -527,6 +528,14 @@ const arrivalCompiler = previewOptions.has('perfArrival')
   : undefined;
 window.addEventListener('pagehide', event => {
   if (!event.persisted) arrivalCompiler?.dispose();
+});
+// 3.3 F-F06: opt-in '?perfLightCap=1' freezes the point-light count so streamed
+// district lights cannot re-key every material program mid-play.
+const lightBudget = previewOptions.has('perfLightCap')
+  ? createLightBudget(scene, camera, { budget: 34 })
+  : undefined;
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) lightBudget?.dispose();
 });
 // 3.3 F-F02: opt-in '?staticPkg=1' streams the domain's offline region pack under
 // revision + visibility leases. Default off; any fetch, decode or revision failure
@@ -4704,6 +4713,7 @@ renderer.setAnimationLoop(now => {
       if (profileTown) drinkEffectsMs += performance.now() - restoreStartedAt;
     }
     arrivalCompiler?.tick(now);
+    lightBudget?.tick();
     if (profileTown) {
       const skylinePeak = reportSummitSkyline ? summitSkylinePeakNdc.copy(summitSkylinePeak).project(camera) : null;
       renderer.domElement.dispatchEvent(new CustomEvent('town-frame-profile', { detail: {
@@ -4714,6 +4724,7 @@ renderer.setAnimationLoop(now => {
         batcher: aerialBatches ? { mode: 'aerial', ...aerialBatches.stats() } : { mode: 'legacy' },
         programs: renderer.info.programs?.length ?? 0,
         arrival: arrivalCompiler?.stats(),
+    lightCap: lightBudget?.stats(),
         staticPkg: staticRegions?.stats(),
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),

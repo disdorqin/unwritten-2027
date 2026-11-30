@@ -144,6 +144,7 @@ const CONFIGS = {
   
   staticPkg: { label: '离线静态包候选', query: 'profile&staticPkg=1' },
   arrival: { label: '到达即编译候选', query: 'profile&perfArrival=1' },
+  lightCap: { label: '灯数封顶候选', query: 'profile&perfLightCap=1' },
 };
 
 /** Appended to the viewer module. Runs inside the real page module scope. */
@@ -755,6 +756,7 @@ const __epSample = (now) => {
       lights: programChanged ? __ep.lightDigest() : undefined,
       staticPkg: profile && profile.staticPkg,
       arrival: profile && profile.arrival,
+      lightCap: profile && profile.lightCap,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       points: renderer.info.render.points,
