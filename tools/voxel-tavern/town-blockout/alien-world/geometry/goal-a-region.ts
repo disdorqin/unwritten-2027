@@ -19,6 +19,7 @@ import {
 } from './silent-signal-pois';
 import { addSilentRelayServiceDressing } from './silent-relay-service-dressing';
 import { mountRedGeologySampleTray } from './red-geology-sampling';
+import {createSilentStarfield} from './silent-starfield.js';
 
 export type DomainCollider = TerrainCollider;
 
@@ -225,6 +226,8 @@ export function createGoalARegionScene(
   const auxiliaryMeshes: THREE.Mesh[] = [];
   const colliders: DomainCollider[] = [];
   const terrainMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, flatShading: false });
+  const stars=manifest.planetId==='silent-signal'?createSilentStarfield():undefined;
+  if(stars)root.add(stars.group);
   try {
     for (let z = 0; z < 8; z++) {
       for (let x = 0; x < 8; x++) {
@@ -284,7 +287,7 @@ export function createGoalARegionScene(
       if (Array.isArray(mesh.material)) mesh.material.forEach((material) => material.dispose());
       else mesh.material.dispose();
     }
-    terrainMaterial.dispose();
+    terrainMaterial.dispose();stars?.dispose();
     root.clear();
     throw error;
   }
@@ -299,7 +302,7 @@ export function createGoalARegionScene(
       if (Array.isArray(mesh.material)) mesh.material.forEach((material) => material.dispose());
       else mesh.material.dispose();
     }
-    terrainMaterial.dispose();
+    terrainMaterial.dispose();stars?.dispose();
     root.clear();
     disposed = true;
   };
