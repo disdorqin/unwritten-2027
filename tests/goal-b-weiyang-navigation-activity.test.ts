@@ -12,6 +12,9 @@ test('BX05 bridge navigation simulation is footed, repeatable, time-bounded, and
   try {
     assert.equal(activity.group.parent, bridge.room);
     assert.equal(activity.group.userData.authority, false);
+    assert.equal(activity.group.position.z, -3.4, 'the dial prop remains on the existing chart table');
+    assert.ok(Math.abs(Math.hypot(activity.anchor.east-bridge.port.east,activity.anchor.north-bridge.port.north)-Math.hypot(3.55,1.8))<1e-6,
+      'focus anchor is on the clear approach side, not behind the solid chart table');
     assert.equal(cabins.floorHeightAt(activity.anchor.east, activity.anchor.north, 'bridge'), activity.anchor.height);
     const foot = activity.anchor;
     assert.equal(activity.start('keyboard', 0).reason, 'not-focused');

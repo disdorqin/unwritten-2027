@@ -20,19 +20,21 @@ const bearing=(value:number)=>((value%4)+4)%4;
 export function createGoalBWeiyangNavigationActivity(cabins:WeiyangNavigationCabins){
   const bridge=cabins.cabins.find(item=>item.id==='bridge');
   if(!bridge)throw new Error('The canonical Weiyang bridge cabin is required for navigation simulation.');
-  const theta=bridge.port.yaw+Math.PI,localEast=-3.55,localNorth=6;
+  const theta=bridge.port.yaw+Math.PI,localEast=-3.55,localConsoleNorth=3.4,localApproachNorth=1.8;
   const anchor=Object.freeze({
-    east:bridge.port.east+Math.cos(theta)*localEast-Math.sin(theta)*localNorth,
-    north:bridge.port.north-Math.sin(theta)*localEast+Math.cos(theta)*localNorth,
-    height:cabins.floorHeightAt(bridge.port.east+Math.cos(theta)*localEast-Math.sin(theta)*localNorth,
-      bridge.port.north-Math.sin(theta)*localEast+Math.cos(theta)*localNorth,'bridge')??Number.NaN,
+    east:bridge.port.east+Math.cos(theta)*localEast-Math.sin(theta)*localApproachNorth,
+    north:bridge.port.north-Math.sin(theta)*localEast+Math.cos(theta)*localApproachNorth,
+    height:cabins.floorHeightAt(bridge.port.east+Math.cos(theta)*localEast-Math.sin(theta)*localApproachNorth,
+      bridge.port.north-Math.sin(theta)*localEast+Math.cos(theta)*localApproachNorth,'bridge')??Number.NaN,
   });
   const floor=cabins.floorHeightAt(anchor.east,anchor.north,'bridge');
   if(floor===undefined||Math.abs(floor-anchor.height)>.001||!cabins.isWalkable(anchor.east,anchor.north,'bridge',.28))
     throw new Error('The bridge chart console must sit on a real walkable cabin floor.');
 
   const group=new Group();group.name='weiyang-navigation-simulation-console';
-  group.position.set(localEast,0,-localNorth);
+  // Keep the prop on the existing star-chart table, but focus from its clear
+  // approach side. The table itself is a real blocker and must not be stood on.
+  group.position.set(localEast,0,-localConsoleNorth);
   group.userData={activityId:'weiyang.navigation-simulation',domainId:'weiyang-orbital-station',partId:'bridge-chart-console',authority:false,collision:false};
   const bodyGeometry=new BoxGeometry(1.72,.11,.64),pointerGeometry=new BoxGeometry(.025,.025,.14),indicatorGeometry=new BoxGeometry(.1,.025,.06);
   const body=new Mesh(bodyGeometry,new MeshStandardMaterial({color:'#26353e',roughness:.83,metalness:.28}));
