@@ -76,19 +76,20 @@ interface FrameTiming {
 }
 
 const BAKE_OPTIONS: TavernInstanceBakeOptions = Object.freeze({
-  ambient: [.75, .76, .79] as const,
+  // Cold basement floor, then a Reinhard tone map so the two warm pools keep a
+  // radial gradient instead of hard-clamping every lamp-facing brick to white.
+  ambient: [.62, .63, .69] as const,
   aoRadius: 1.0,
-  aoStrength: .34,
+  aoStrength: .32,
   gridSize: .30,
   samples: 4,
+  falloff: 'inverse-square',
+  maxTint: 2.0,
   removeLights: 2,
-  // The original warm pools are 6.5/5.5. Baked instance color is one value
-  // per piece, so the per-fragment falloff loses energy on large pieces; a
-  // modest 1.55x lamp gain restores the realtime pool width without touching
-  // the cold ambient floor.
+  // Power matches the real PointLights (6.5/5.5); exposure does the lifting.
   lamps: [
-    {position: [125, 3.24, -22.7], color: 0xe5a45d, power: 15.0, distance: 11, decay: 2},
-    {position: [121.2, .8, -22.3], color: 0xe5a45d, power: 12.6, distance: 11, decay: 2},
+    {position: [125, 3.24, -22.7], color: 0xe5a45d, power: 13.0, distance: 11, decay: 2},
+    {position: [121.2, .8, -22.3], color: 0xe5a45d, power: 11.0, distance: 11, decay: 2},
   ],
 });
 

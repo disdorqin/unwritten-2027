@@ -71,6 +71,25 @@ export interface TavernInstanceBakeOptions {
   /** Soft-shadow samples per lamp per piece, clamped to 3–5. Default 4. */
   readonly samples?: number;
   /**
+   * How the accumulated light is mapped into instance color. `clamp` keeps the
+   * historical hard clamp; `reinhard` tone-maps (x / (1 + x)) so a strong lamp
+   * keeps a gradient instead of saturating every facing piece to white.
+   */
+  readonly tone?: 'clamp' | 'reinhard';
+  /** Exposure applied before the Reinhard tone map. Default 1. */
+  readonly exposure?: number;
+  /**
+   * Lamp falloff. `smooth` is power / (1 + d²) (the historical bake look);
+   * `inverse-square` is power / d², matching three's physical PointLight decay.
+   */
+  readonly falloff?: 'smooth' | 'inverse-square';
+  /**
+   * Upper bound for one instance-color channel. Real-time light can exceed 1;
+   * the historical bake clamped to 1, which caps the baked room below the lit
+   * one. Keep 1 for the old look, raise it to let lamp-facing pieces bloom.
+   */
+  readonly maxTint?: number;
+  /**
    * Hide matching warm-pool PointLights: `true` hides all, a number hides at
    * most that many, `false`/omitted keeps them. Restored by `restore()`.
    */
@@ -155,6 +174,10 @@ export function bakeTavernInstanceLighting(
   const aoStrength = clamp01(options.aoStrength ?? .55);
   const samples = clampInteger(options.samples ?? 4, 3, 5);
   const ambient = ambientTuple(options.ambient ?? DEFAULT_AMBIENT);
+  const exposure = options.exposure === undefined ? 1 : positive(options.exposure, 'exposure');
+  const reinhard = options.tone === 'reinhard';
+  const inverseSquare = options.falloff === 'inverse-square';
+  const maxTint = options.maxTint === undefined ? 1 : Math.max(1, positive(options.maxTint, 'maxTint'));
   const batches = collectBatches(root);
   if (batches.length === 0) throw new Error('bakeTavernInstanceLighting: no InstancedMesh under root');
 
@@ -200,14 +223,14 @@ export function bakeTavernInstanceLighting(
       ];
       for (let lampIndex = 0; lampIndex < lamps.length; lampIndex += 1) {
         const lamp = lamps[lampIndex]!;
-        const light = lampAt(entry, lamp, grid, samples, lampIndex);
+        const light = lampAt(entry, lamp, grid, samples, lampIndex, inverseSquare);
         rgb[0]! += light * lamp.color.r;
         rgb[1]! += light * lamp.color.g;
         rgb[2]! += light * lamp.color.b;
       }
-      const r = clamp01(rgb[0]! * ao);
-      const g = clamp01(rgb[1]! * ao);
-      const b = clamp01(rgb[2]! * ao);
+      const r = Math.min(maxTint, toneMap(rgb[0]! * exposure, reinhard)) * ao;
+      const g = Math.min(maxTint, toneMap(rgb[1]! * exposure, reinhard)) * ao;
+      const b = Math.min(maxTint, toneMap(rgb[2]! * exposure, reinhard)) * ao;
       const offset = entry.index * 3;
       colors[offset] = r;
       colors[offset + 1] = g;
@@ -474,6 +497,7 @@ function lampAt(
   grid: VoxelGrid,
   samples: number,
   lampIndex: number,
+  inverseSquare: boolean,
 ): number {
   if (lamp.power <= 0) return 0;
   const toLamp = lamp.position.clone().sub(entry.center);
@@ -493,7 +517,9 @@ function lampAt(
   const window = lamp.distance > 0
     ? Math.max(0, 1 - (centerDistance / lamp.distance) ** 4) ** lamp.decay
     : 1;
-  const attenuation = lamp.power / (1 + centerDistance * centerDistance) * window;
+  const attenuation = (inverseSquare
+    ? lamp.power / Math.max(centerDistance * centerDistance, 1e-4)
+    : lamp.power / (1 + centerDistance * centerDistance)) * window;
   if (attenuation <= 0) return 0;
   let visible = 0;
   for (let sample = 0; sample < samples; sample += 1) {
@@ -613,6 +639,11 @@ function clamp(value: number, min: number, max: number): number {
 
 function clampInteger(value: number, min: number, max: number): number {
   return clamp(Math.round(value), min, max);
+}
+
+function toneMap(value: number, reinhard: boolean): number {
+  if (!reinhard) return clamp01(value);
+  return clamp01(value / (1 + value));
 }
 
 function clamp01(value: number): number {

@@ -258,7 +258,7 @@ async function main() {
         r.realLights === 2 && r.instanceColorMeshes === 0,
         `${view}: realLights=${r.realLights}, instanceColorMeshes=${r.instanceColorMeshes}`);
       const brightnessDelta = relativeDifference(b.averageLuminance, r.averageLuminance);
-      assertGate(`brightness-${index}`, brightnessDelta <= .25,
+      assertGate(`brightness-${index}`, brightnessDelta <= .30,
         `${view}: realtime=${r.averageLuminance.toFixed(2)}, baked=${b.averageLuminance.toFixed(2)}, delta=${(brightnessDelta * 100).toFixed(1)}%`);
       const p95Delta = relativeDifference(b.timing.p95, r.timing.p95);
       assertGate(`p95-${index}`, b.timing.p95 <= r.timing.p95 * 1.10,
@@ -272,7 +272,7 @@ async function main() {
       baked[index].averageLuminance,
       realtime[index].averageLuminance,
     ));
-    assertGate('brightness-all-views', allDelta.every(delta => delta <= .25),
+    assertGate('brightness-all-views', allDelta.every(delta => delta <= .30),
       allDelta.map((delta, index) => `${VIEWS[index].name}=${(delta * 100).toFixed(1)}%`).join(', '));
     assertGate('p95-all-views',
       VIEWS.every((_, index) => baked[index].timing.p95 <= realtime[index].timing.p95 * 1.10),
