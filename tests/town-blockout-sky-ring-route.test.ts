@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group } from 'three';
+import { Group, type Mesh } from 'three';
 import { mountSkyCity } from '../tools/voxel-tavern/town-blockout/sky-city';
 import { skyCityRingLap } from '../tools/voxel-tavern/town-blockout/goal-b-sky-ring-route';
 
@@ -13,7 +13,7 @@ test('the spring-road ring lap bypasses the solid observatory wing without leavi
   const model = city.footModel()!;
   const route = skyCityRingLap();
   const paving = model.group.getObjectByName('spring-road-and-landing-lane')!;
-  const vertices = paving.geometry.getAttribute('position');
+  const vertices = (paving as Mesh).geometry.getAttribute('position');
   const detourPoint = [24, 0, -10] as const;
   const closestPavingVertex = Math.min(...Array.from({ length: vertices.count }, (_, index) =>
     Math.hypot(vertices.getX(index) - detourPoint[0], vertices.getY(index) - detourPoint[1], vertices.getZ(index) - detourPoint[2])));
