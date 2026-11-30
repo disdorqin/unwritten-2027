@@ -160,6 +160,42 @@ export function buildSkyObservatoryHall(){
   const pz=z+1.2+j*.48;add('oak',x+4.72,1.81,pz,.12,.54,.35);
   add('gold',x+4.62,1.81,pz,.07,.32,.05);add('gold',x+4.56,1.94,pz,.08,.055,.26);
  }
+ // Four compact, individually authored constellation plates turn the empty
+ // brass rack into observatory dressing. They are abstract star layouts: no
+ // names, story text, interaction, support, collision or activity authority.
+ const starCharts=new Group();starCharts.name='observatory-wall-constellation-plates';
+ starCharts.userData={visualOnly:true,interactive:false,storyAuthority:false,support:false,collision:false};
+ const chartFaceGeometry=new BoxGeometry(.025,.38,.29),chartLineGeometry=new BoxGeometry(.012,.012,1);
+ const chartStarGeometry=new BoxGeometry(.045,.045,.045);
+ const chartPaper=new MeshLambertMaterial({color:palette.paper});
+ const chartInk=new MeshLambertMaterial({color:palette.ink});
+ const chartGold=new MeshStandardMaterial({color:palette.gold,emissive:'#44311b',emissiveIntensity:.12,metalness:.44,roughness:.62});
+ const constellations=[
+  [[-.11,-.09],[-.03,-.02],[.08,-.06],[.12,.07],[.02,.10]] as const,
+  [[-.12,.08],[-.04,.01],[.01,-.09],[.10,-.10],[.12,.08]] as const,
+  [[-.12,-.08],[-.02,-.09],[.04,0],[.12,.03],[.08,.11]] as const,
+  [[-.12,.06],[-.06,-.05],[.02,-.10],[.09,-.01],[.12,.10]] as const,
+ ];
+ const chartOriginX=x+4.69,chartY=1.81;
+ for(let index=0;index<constellations.length;index++){
+  const pz=z+1.2+index*.48,plate=new Group();plate.name=`observatory-wall-constellation-plate-${index+1}`;
+  plate.position.set(chartOriginX,chartY,pz);plate.userData={visualOnly:true,interactive:false,storyAuthority:false,support:false,collision:false};
+  const face=new Mesh(chartFaceGeometry,chartPaper);face.name='observatory-constellation-plate-blank-ground';plate.add(face);
+  const points=constellations[index]!;
+  for(let point=0;point<points.length;point++){
+   const [dy,dz]=points[point]!;
+   const star=new Mesh(chartStarGeometry,chartGold);star.name=`observatory-constellation-star-${point+1}`;star.position.set(-.021,dy,dz);plate.add(star);
+   if(point+1<points.length){
+    const [nextY,nextZ]=points[point+1]!,line=new Mesh(chartLineGeometry,chartInk);
+    line.name=`observatory-constellation-link-${point+1}`;
+    const deltaY=nextY-dy,deltaZ=nextZ-dz,length=Math.hypot(deltaY,deltaZ);
+    line.position.set(-.022,dy+deltaY/2,dz+deltaZ/2);line.scale.set(1,1,length);
+    line.rotation.x=Math.atan2(deltaY,deltaZ);plate.add(line);
+   }
+  }
+  starCharts.add(plate);
+ }
+ group.add(starCharts);
  add('teal',x+4.69,1.04,z+2.0,.14,.12,1.84);
  for(let r=0;r<4;r++){add('bronze',x+3.75,.38+r*.58,z-2.48,1.21,.055,.085);for(let c=0;c<5;c++)add(c%2?'paper':'teal',x+3.27+c*.23,.61+r*.58,z-2.52,.18,.34,.18)}
  // Static telescope on a real tripod with bronze tube, objective and focus knob.

@@ -71,6 +71,19 @@ test('the observatory keeps the original hall floor, a real stair landing and a 
   assert.ok(focuser.getObjectByName('observatory-telescope-focuser-spoke-vertical'));
   assert.ok(focuser.getObjectByName('observatory-telescope-focuser-spoke-horizontal'));
   assert.ok(focuser.getObjectByName('observatory-telescope-focuser-grip'));
+  const charts=hall.group.getObjectByName('observatory-wall-constellation-plates') as {
+    children: Array<{name:string;userData:Record<string,unknown>;children:Array<{name:string}>}>;
+    userData:Record<string,unknown>;
+  };
+  assert.ok(charts,'the former empty wall rack has actual constellation plate meshes');
+  assert.equal(charts.children.length,4);
+  assert.equal(charts.userData.storyAuthority,false);
+  for(const [index,chart] of charts.children.entries()){
+    assert.equal(chart.name,`observatory-wall-constellation-plate-${index+1}`);
+    assert.equal(chart.userData.collision,false);
+    assert.equal(chart.children.filter(part=>part.name.startsWith('observatory-constellation-star-')).length,5);
+    assert.equal(chart.children.filter(part=>part.name.startsWith('observatory-constellation-link-')).length,4);
+  }
   assert.equal(hall.group.getObjectByName('observatory-gallery-west-deck'), undefined,
     'the false 3.2m intermediate floor must not return below the roof beams');
   near(hall.supportAt(x, z, 0)!, 0);
