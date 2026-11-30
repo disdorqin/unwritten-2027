@@ -140,6 +140,7 @@ const CONFIGS = {
   sweep: { label: '离屏扫掠预热', query: 'profile', siteSetup: ['sweep'] },
   spinWarm: { label: '到达后驱动真实帧循环转满一周', query: 'profile', siteSetup: ['spin'] },
   noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
+  aerial: { label: '候选空中实例批次', query: 'profile&perfAerial=1' },
 };
 
 /** Appended to the viewer module. Runs inside the real page module scope. */
@@ -688,6 +689,42 @@ __ep.memory = () => ({
   triangles: renderer.info.render.triangles,
   points: renderer.info.render.points,
 });
+// Light counts are part of three's program cache key (numDir/numPoint/numSpot...),
+// so a changing light census recompiles every material. Snapshot it on demand.
+__ep.lightDigest = () => {
+  const counts = { ambient: 0, hemisphere: 0, directional: 0, point: 0, spot: 0, rectArea: 0 };
+  scene.traverseVisible((object) => {
+    if (object.isAmbientLight) counts.ambient += 1;
+    else if (object.isHemisphereLight) counts.hemisphere += 1;
+    else if (object.isDirectionalLight) counts.directional += 1;
+    else if (object.isPointLight) counts.point += 1;
+    else if (object.isSpotLight) counts.spot += 1;
+    else if (object.isRectAreaLight) counts.rectArea += 1;
+  });
+  return counts;
+};
+// The counts three bakes into a program key come from the render state, not from
+// a naive scene walk: layer tests and WebGLLights filters apply.
+__ep.lightState = () => {
+  const lights = renderer._currentRenderState?.state?.lights;
+  if (!lights) return null;
+  return {
+    directional: lights.directional ? lights.directional.length : null,
+    point: lights.point ? lights.point.length : null,
+    spot: lights.spot ? lights.spot.length : null,
+    hemisphere: lights.hemisphere ? lights.hemisphere.length : null,
+    rectArea: lights.rectArea ? lights.rectArea.length : null,
+  };
+};
+__ep.lightLayers = () => {
+  const layers = {};
+  scene.traverseVisible((object) => {
+    if (!object.isLight) return;
+    const mask = object.layers.mask;
+    layers[mask] = (layers[mask] ?? 0) + 1;
+  });
+  return layers;
+};
 document.addEventListener('town-frame-profile', (event) => { __ep.profile = event.detail; }, true);
 const __epRender = renderer.render.bind(renderer);
 renderer.render = (sceneArg, cameraArg) => {
@@ -699,15 +736,20 @@ renderer.render = (sceneArg, cameraArg) => {
   if (__epGpu) { __epGpu.end(); __epGpu.poll(); }
 };
 let __epLastFrameAt = performance.now();
+let __epLastPrograms = -1;
 const __epSample = (now) => {
   if (__ep.frames.length < __ep.maxFrames) {
     const probe = __epProbe ? __epProbe.read() : null;
     const profile = __ep.profile;
+    const programsTotal = renderer.info.programs ? renderer.info.programs.length : null;
+    const programChanged = programsTotal !== __epLastPrograms;
+    __epLastPrograms = programsTotal;
     __ep.frames.push({
       at: now,
       gapMs: now - __epLastFrameAt,
       renderMs: __ep.lastRenderMs,
       gpuMs: __epGpu ? __epGpu.read() : null,
+      lights: programChanged ? __ep.lightDigest() : undefined,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       points: renderer.info.render.points,
@@ -717,7 +759,7 @@ const __epSample = (now) => {
       shaderCompiles: probe ? probe.shaderCompiles : 0,
       shaderLinks: probe ? probe.shaderLinks : 0,
       textureUploads: probe ? probe.textureUploads : 0,
-      programsTotal: renderer.info.programs ? renderer.info.programs.length : null,
+      programsTotal,
       sceneChildren: scene.children.length,
       geometries: renderer.info.memory.geometries,
       textures: renderer.info.memory.textures,
@@ -1046,6 +1088,9 @@ async function runConfig(browser, options, configName) {
     console.log(`[perf-profile] ${configName} ${site.key}: still p95 ${summary.still.p95.toFixed(1)}ms | firstTurn p95 ${first.p95.toFixed(1)}ms max ${first.max.toFixed(1)}ms | repeatTurn p95 ${summary.repeatTurn.p95.toFixed(1)}ms | buffers ${first.bufferBytes}B compiles ${first.shaderCompiles} | render ${first.stageP95.render.toFixed(1)}ms detail ${first.stageP95.detail.toFixed(1)}ms gpu ${first.gpuMsP95 === null ? 'n/a' : first.gpuMsP95.toFixed(1)}`);
   }
   const memoryEnd = await page.evaluate(() => globalThis.__enginePerf.memory());
+  const lightsEnd = await page.evaluate(() => globalThis.__enginePerf.lightDigest());
+  const lightState = await page.evaluate(() => globalThis.__enginePerf.lightState());
+  const lightLayers = await page.evaluate(() => globalThis.__enginePerf.lightLayers());
   const programs = await page.evaluate(() => globalThis.__enginePerf.programs());
   const shaderDigest = await page.evaluate(() => (globalThis.__enginePerf.shaderDigest ? globalThis.__enginePerf.shaderDigest() : null));
   const programKeys = new Set(programs.map((program) => program.key));
@@ -1055,6 +1100,7 @@ async function runConfig(browser, options, configName) {
     url,
     armSetup,
     programs: { count: programs.length, uniqueKeys: programKeys.size, compilesTotal: programs.reduce((sum, program) => sum + (program.used ?? 0), 0) },
+    programKeys: programs.map((program) => program.key),
     shaderDigest,
     viewport: { width: options.width, height: options.height },
     injectedViewer: injected(),
@@ -1064,6 +1110,9 @@ async function runConfig(browser, options, configName) {
     elapsedMs: Date.now() - startedAt,
     memoryStart,
     memoryEnd,
+    lightsEnd,
+    lightState,
+    lightLayers,
     scenarios,
   };
   await context.close();

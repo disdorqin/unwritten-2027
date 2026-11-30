@@ -54,6 +54,7 @@ import type {CableRideFrame} from './town-night-b-summit-ride-host';
 import { mountZa29GuardPost, type Za29GuardPostKind } from './town-za29-guard-scenes';
 import { createZa29GuardDuty, za29GuardDutyForPhase } from './town-za29-guard-duty';
 import { createTownViewBatches } from './town-view-batches';
+import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-instance-batches';
 import { createTownViewFaces } from './town-view-faces';
 import { addDistrictHousing } from './district-layout';
 import { sharedHomeLayer } from '../../../src/presence/shared-home-space';
@@ -499,9 +500,22 @@ sun.layers.enable(sharedHomeLayer);
 sun.position.set(-90, 150, 60);
 scene.add(sun);
 const landscape = new Group();
-const viewBatches = createTownViewBatches();
+// 3.3 F-F01: the battle-tested batcher stays the default. `?perfAerial=1` opts into the
+// engine-perf candidate for same-scene A/B; dropping the flag (or `viewBatches=off`'s
+// caller path) is the rollback, so no persisted state or migration is involved.
+const aerialBatches = previewOptions.has('perfAerial') ? createAerialInstanceBatches() : undefined;
+const viewBatches = aerialBatches ?? createTownViewBatches();
 const viewFaces = createTownViewFaces();
 scene.add(landscape, viewBatches.group);
+// Candidate owns streamed instance buffers; release them on real navigation. BFCache
+// freezes keep the buffers (pageshow resumes the same canvas), matching the landing
+// screens' persisted handling above.
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) aerialBatches?.dispose();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted && aerialBatches) aerialBatches.restore();
+});
 // Same terrain source as the D2 walkable main summit, sampled at a distant LOD.
 const summitSkylineOrigin = new Vector3(300, 0, -676);
 const summitSkylinePeak = new Vector3(mainSummitLayout.summit.east, mainSummitSpec.summitHeight,
@@ -4666,6 +4680,8 @@ renderer.setAnimationLoop(now => {
         frameMs: frameSeconds * 1000, feedbackMs, drinkEffectsMs,
         movementMs: movementStepMs, snowballMs: snowballPhysicsMs,
         calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, cameraY: camera.position.y, detailMs,
+        batcher: aerialBatches ? { mode: 'aerial', ...aerialBatches.stats() } : { mode: 'legacy' },
+        programs: renderer.info.programs?.length ?? 0,
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,

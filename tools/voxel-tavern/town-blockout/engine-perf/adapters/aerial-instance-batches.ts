@@ -1,4 +1,4 @@
-﻿import {
+import {
   Box3, BoxGeometry, BufferGeometry, Color, CylinderGeometry, DynamicDrawUsage, FrontSide, Frustum,
   Group, InstancedBufferAttribute, InstancedMesh, Material, Matrix4, PlaneGeometry, StaticDrawUsage,
   Vector3, type Camera, type Object3D,
@@ -511,6 +511,12 @@ export function createAerialInstanceBatches() {
     }
     submissions.clear();
     group.clear();
+    // A disposed batcher may be restored by a BFCache/pageshow handshake; the previous
+    // projection/source snapshot must not be treated as a hit or update() would skip
+    // forever after every stream was dropped.
+    previousProjection.set(Number.NaN, 0, 0, 0, 0, Number.NaN, 0, 0, 0, 0, Number.NaN, 0, 0, 0, 0, Number.NaN);
+    previousSources.length = 0;
+    suppressed.clear();
     active = false;
   }
 
