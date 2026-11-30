@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C2 酒馆 · FF03 烘焙光照对照</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2027; color: #d9d4c7; font: 13px/1.55 "Segoe UI", system-ui, sans-serif; }
+    #scene { position: fixed; inset: 0; }
+    #hud { position: fixed; left: 14px; top: 12px; padding: 6px 10px; border: 1px solid #ffffff22; border-radius: 4px; background: #11151acb; font-variant-numeric: tabular-nums; letter-spacing: .02em; pointer-events: none; }
+    aside { position: fixed; right: 14px; top: 14px; width: 286px; padding: 14px 16px; border: 1px solid #ffffff1f; border-radius: 6px; background: #11151ad9; box-shadow: 0 10px 30px #0008; }
+    aside h1 { margin: 0 0 8px; font-size: 14px; font-weight: 650; letter-spacing: .04em; color: #e9c99a; }
+    aside p { margin: 7px 0; color: #b7b3a8; }
+    aside code { color: #e9c99a; }
+    .keys { margin: 10px 0; padding: 8px 10px; border-left: 2px solid #e5a45d99; background: #e5a45d0d; color: #cfc8b9; }
+    #fatal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 70vw; padding: 16px 20px; border: 1px solid #d77; border-radius: 6px; background: #2a1414ee; color: #ffd9d9; white-space: pre-wrap; display: none; }
+    #fatal:not(:empty) { display: block; }
+  </style>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="hud">载入中…</div>
+  <aside>
+    <h1>F-F03 · C2 地下酒馆</h1>
+    <p>同一机位对照两盏 <code>warm-pool</code> 实时点光与逐实例烘焙（接触 AO + 暖池衰减 + 体素软阴影）。</p>
+    <p>默认实时；<code>?bake=1</code> 直接进入烘焙。冷暗环境与暖光焦点保持不变。</p>
+    <div class="keys">1 门口 · 2 吧台 · 3 回望<br>B 切换 实时 / 烘焙<br>WASD 平移 · 方向键转向</div>
+    <p>评审页：只读 A 模块，不改材质、贴图与几何。烘焙失败可随时一键回退实时。</p>
+  </aside>
+  <div id="fatal"></div>
+  <script>
+    addEventListener('error', event => {
+      const fatal = document.querySelector('#fatal');
+      if (fatal) fatal.textContent = '页面错误：' + (event.message || '未知');
+    });
+    addEventListener('unhandledrejection', event => {
+      const fatal = document.querySelector('#fatal');
+      if (fatal) fatal.textContent = '页面错误：' + (event.reason && event.reason.message ? event.reason.message : String(event.reason));
+    });
+  </script>
+  <script type="module" src="./town-blockout/friend1-c2-tavern-bake-review.ts"></script>
+</body>
+</html>
