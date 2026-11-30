@@ -4,6 +4,7 @@ import {mountR30DepthCorridor} from './town-c-r30-depth-corridor.js';
 import {mountR30DepthStop} from './town-c-r30-depth-stop.js';
 import {secondMineDomainId} from '../../../src/shared/underground-second-mine-presence-domain.js';
 import {mountR30PalacePatternPractice} from './town-c-r30-palace-pattern-practice.js';
+import {mountR30PalaceCa02Props} from './town-c-r30-palace-ca02-props.js';
 import type {PalacePatternAction} from './town-c-r30-palace-pattern-practice.js';
 
 type Layer='minus165'|'minus190';
@@ -68,6 +69,7 @@ export const r30DeepTransitContracts=Object.freeze(r30DepthLinks.map(link=>Objec
 })));
 type MountedCorridor=Extract<ReturnType<typeof mountR30DepthCorridor>,{kind:'ready'}>;
 type ReadyPalacePractice=Extract<ReturnType<typeof mountR30PalacePatternPractice>,{kind:'ready'}>;
+type ReadyPalaceCa02Props=Extract<ReturnType<typeof mountR30PalaceCa02Props>,{kind:'ready'}>;
 const layers=['minus165','minus190'] as const;
 function near(a:R30Point,b:R30Point,eps=.02){return Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<=eps}
 /** One lifecycle owner for C2-provided real scene roots and C's own corridors.
@@ -82,6 +84,7 @@ export function createR30DeepAssembly(options:Readonly<{
 }>){
  const scenes=new Map<Layer,ScenePort>(),corridors=new Map<string,MountedCorridor>();
  let palacePatternPractice:ReadyPalacePractice|undefined;
+ let palaceCa02Props:ReadyPalaceCa02Props|undefined;
  const available=new Set<Layer>(),openLinks=new Set<string>();
  const stops=new Map<string,ReturnType<typeof mountR30DepthStop>>();
  const stopKey=(link:R30DepthLink,side:'from'|'to')=>link.id+'/'+side;
@@ -142,6 +145,11 @@ export function createR30DeepAssembly(options:Readonly<{
    const practice=mountR30PalacePatternPractice(options.parent,frame,(east,north,radius=.27,height=1.8)=>scene.passageLocal(east,north,radius,height));
    if(practice.kind==='ready')palacePatternPractice=practice;
   }
+  if(layer==='minus190'&&!palaceCa02Props){
+   const scene=scenes.get(layer)!;
+   const props=mountR30PalaceCa02Props(options.parent,frame,(east,north,radius=.27,height=1.8)=>scene.passageLocal(east,north,radius,height));
+   if(props.kind==='ready')palaceCa02Props=props;
+  }
   return true;
  }
  function sync(){
@@ -193,6 +201,7 @@ export function createR30DeepAssembly(options:Readonly<{
    c.group.visible=openLinks.has(id)&&(activeDomain===r30LinkDomain(l)||current===r30DeepDomains[l.from]||current===r30DeepDomains[l.to]);
   }
   if(palacePatternPractice)palacePatternPractice.group.visible=activeDomain===r30DeepDomains.minus190;
+  if(palaceCa02Props)palaceCa02Props.group.visible=activeDomain===r30DeepDomains.minus190;
  }
  function preflight(domain:string,p:R30Point){
   if(disposed)return false;
@@ -204,6 +213,7 @@ export function createR30DeepAssembly(options:Readonly<{
  }
  return {sync,contracts:r30DeepTransitContracts,activeDomain:()=>activeDomain,
   palacePatternPractice:()=>!disposed&&available.has('minus190')?palacePatternPractice:undefined,
+  palaceCa02Props:()=>!disposed&&available.has('minus190')?palaceCa02Props:undefined,
   pressPalacePattern(action:PalacePatternAction,aimed:boolean){const foot=options.readAcceptedFoot?.();if(disposed||activeDomain!==r30DeepDomains.minus190||!available.has('minus190')||!foot)return false;return palacePatternPractice?.press(action,foot,aimed)??false;},
   availableLayers:()=>[...available],openLinks:()=>[...openLinks],
   mountedLayerRoot:(layer:Layer)=>!disposed&&layerCurrent(layer)?scenes.get(layer)?.group:undefined,
@@ -214,7 +224,9 @@ export function createR30DeepAssembly(options:Readonly<{
    for(const layer of available)if(domain===r30DeepDomains[layer]){
     // The frame height is a room datum, not a floor guess; passageLocal
     // returns the actual support height. Horizontal bounds are sufficient.
-    return localPass(layer,{east,north,height:r30DeepFrames[layer].worldOffset.height},radius,height);
+    const passage=localPass(layer,{east,north,height:r30DeepFrames[layer].worldOffset.height},radius,height);
+    if(passage&&layer==='minus190'&&palaceCa02Props?.blocks(east,north,passage.floor,radius,height))return;
+    return passage;
    }
    for(const link of r30DepthLinks)if(domain===r30LinkDomain(link)&&linkCurrent(link)){
     return corridors.get(link.id)?.passageAt(east,north,radius,height);
@@ -235,7 +247,7 @@ export function createR30DeepAssembly(options:Readonly<{
     }
    }
   },
-  dispose(){if(disposed)return;disposed=true;palacePatternPractice?.dispose();palacePatternPractice=undefined;for(const c of corridors.values())c.dispose();for(const s of scenes.values()){s.group.removeFromParent();s.dispose()}
+  dispose(){if(disposed)return;disposed=true;palacePatternPractice?.dispose();palacePatternPractice=undefined;palaceCa02Props?.dispose();palaceCa02Props=undefined;for(const c of corridors.values())c.dispose();for(const s of scenes.values()){s.group.removeFromParent();s.dispose()}
    for(const stop of stops.values())stop.dispose();stops.clear();
    corridors.clear();scenes.clear();available.clear();openLinks.clear();activeDomain=undefined},
  } as const;

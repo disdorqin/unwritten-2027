@@ -7,7 +7,7 @@ import {createUndergroundWaterState} from '../src/presence/underground-water-sta
 import {createWarriorCityCandidate} from '../tools/voxel-tavern/town-blockout/underground-warrior-city-candidate.js';
 import {createUndergroundPalaceShell} from '../tools/fixtures/underground-palace-d-shell-snapshot.js';
 import {r30DeepDomains,r30LinkDomain,r30DeepMouths,type R30DeepAssemblyBridge} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-assembly.js';
-import {r30DeepFrames,r30DepthLinks,r30LinkPoint,r30DeepWorldFeet} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.js';
+import {r30DeepFrames,r30DepthLinks,r30LinkPoint,r30DeepWorldFeet,r30LayerWorld} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.js';
 /** The old palace is a test-only faithful source snapshot. Mouth and room
  * acceptance below are deliberate test inputs, not actual C2 authorization. */
 test('registered deep assembly mounts real local source geometry, joins graded links, denies absent or revoked acceptance',()=>{
@@ -49,6 +49,18 @@ test('registered deep assembly mounts real local source geometry, joins graded l
   assert.equal(pattern.getState().status,'idle');
   foot={domainId:r30DeepDomains.minus190,...pattern.world};host.mounted.sync();
   assert.equal(a.activeDomain(),r30DeepDomains.minus190);
+  const ca02=a.palaceCa02Props();assert.ok(ca02,'CA02 adds only when the accepted C2 palace layer is mounted');
+  assert.equal(ca02.group.parent,parent);
+  assert.equal(ca02.group.children.some(child=>child.parent===palace!.group),false,'CA02 props are an A-owned sibling, not C2 shell children');
+  assert.equal(ca02.sites.length,8,'six native storage prototypes stay in supported entry and side alcoves');
+  assert.equal(ca02.colliders.length,8);
+  assert.equal(new Set(ca02.sites.map(site=>site.prototypeId)).size,6);
+  for(const site of ca02.sites){
+   const at=r30LayerWorld(r30DeepFrames.minus190,{east:site.east,north:site.north,height:site.floor});
+   assert.equal(a.passageAt(r30DeepDomains.minus190,at.east,at.north,.27,1.8),undefined,site.id+' has its matching solid foot blocker');
+  }
+  const mainRoute=r30LayerWorld(r30DeepFrames.minus190,{east:0,north:34,height:-2.4});
+  assert.ok(a.passageAt(r30DeepDomains.minus190,mainRoute.east,mainRoute.north,.27,1.8),'central palace passage stays open');
   const pressPattern=(action:'start'|'left'|'right'|'confirm'|'reset')=>{
    const state=a.pressPalacePattern(action,true);assert.ok(state);return state;
   };
