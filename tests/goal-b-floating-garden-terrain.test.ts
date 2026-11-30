@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Mesh } from 'three';
+import { Group, Mesh } from 'three';
+import { createGoalBFloatingGardenFlight } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-flight.ts';
+import { buildGoalBFloatingGardenScene } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-scene.ts';
 import { buildGoalBFloatingGardenTerrain } from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-terrain.ts';
 
 test('Goal-B floating-garden candidate renders and supports from the accepted GA21 triangle mesh', () => {
@@ -32,4 +34,55 @@ test('Goal-B floating-garden candidate renders and supports from the accepted GA
   assert.equal(terrain.group.children.length, 0);
   assert.equal(terrain.supportAt(64, 64), undefined, 'disposed support cannot silently fall back to a plane');
   assert.equal(terrain.blocked(64, 64, 40, .28, 1.8), true);
+});
+
+test('GA21-isles candidate flight lands on the same real triangle support used by collision', async () => {
+  const terrain = buildGoalBFloatingGardenTerrain('alien-garden-isles');
+  const scene = await buildGoalBFloatingGardenScene({
+    supportAt: (east, north) => terrain.supportAt(east, north),
+    blocked: (east, north, feet, radius, bodyHeight) => terrain.blocked(east, north, feet, radius, bodyHeight),
+    loader: { loadAsync: async () => ({ scene: new Group(), animations: [] }) } as never,
+  });
+  const contains = (point: { east: number; north: number }) =>
+    point.east >= .3 && point.east <= 511.7 && point.north >= .3 && point.north <= 511.7;
+  const sweep = (from: { east: number; north: number; height: number },
+    to: { east: number; north: number; height: number }, radius: number, bodyHeight: number) => {
+    const steps = Math.max(1, Math.ceil(Math.hypot(to.east - from.east, to.north - from.north, to.height - from.height) / .07));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      if (scene.blocked(from.east + (to.east - from.east) * t, from.north + (to.north - from.north) * t,
+        from.height + (to.height - from.height) * t, radius, bodyHeight)) return 'scene-collision';
+    }
+  };
+  const flight = createGoalBFloatingGardenFlight({
+    supportHeightAt: scene.supportHeightAt,
+    landingHeightAt: scene.landingHeightAt,
+    blocked: scene.blocked,
+    contains,
+    sweep,
+    recoveryAt: () => ({ east: 80, north: 64, height: terrain.supportAt(80, 64)! }),
+  });
+  try {
+    const launch = scene.islands.launch;
+    const departureEast = launch.east + Math.sin(launch.heading) * .7;
+    const departureNorth = launch.north + Math.cos(launch.heading) * .7;
+    const departureGround = terrain.supportAt(departureEast, departureNorth)!;
+    assert.ok(flight.launch({ ...launch, claimed: true, speed: 15,
+      drop: launch.height - departureGround, pathClear: true }));
+
+    let state = flight.snapshot()!;
+    for (let tick = 0; tick < 1200 && state.phase !== 'landed'; tick++) {
+      state = flight.advance(1 / 60, { pitch: tick > 500 ? -.45 : 0 })!;
+    }
+    assert.equal(state.phase, 'landed');
+    assert.equal(state.touchdown, 'soft');
+    assert.equal(state.recovered, false);
+    assert.equal(state.height, terrain.supportAt(state.east, state.north),
+      'touchdown resolves to the rendered GA21 support triangle, not a synthetic floor');
+    assert.equal(scene.blocked(state.east, state.north, state.height, .28, 1.8), false);
+  } finally {
+    flight.dispose();
+    scene.dispose();
+    terrain.dispose();
+  }
 });
