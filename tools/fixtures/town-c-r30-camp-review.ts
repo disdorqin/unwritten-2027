@@ -5,10 +5,11 @@ const scene=new Scene();scene.background=new Color(0x1c232a);scene.fog=new FogEx
 const root=new Group();scene.add(root,new AmbientLight(0xb4c4de,.82));
 const road=mountWestCraterRoad(260,()=>10.7773);
 import {createUndergroundWaterState} from '../../src/presence/underground-water-state.js';
-import {r30InterlayerLiftSite as interlayerSite,type R30InterlayerRide} from '../voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
+import {r30InterlayerLiftSite as interlayerSite,sampleR30InterlayerRide,type R30InterlayerRide} from '../voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
 const water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
 let waterConnected=true;
 let domain=interlayerSite.upper.domainId;
+let reviewInterlayerRide:R30InterlayerRide|undefined,reviewInterlayerNow=0,reviewInterlayerCertified=false;
 import type {UndergroundMiningTargetView,UndergroundMiningCore} from '../../src/shared/underground-mining.js';
 let oreReview:readonly UndergroundMiningTargetView[]=[],oreCores:readonly UndergroundMiningCore[]=[];
 import {createMineBestiaryEncounter} from '../../src/shared/mine-bestiary.js';
@@ -31,7 +32,7 @@ const createPumpOwner=()=>createUndergroundPumpHouse({domainId:secondMineDomainI
  canUse:(_id,action,p)=>closePumpPoint(p,pumpStand(action)),canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
  config:{drainPerSecond:.2,refillPerSecond:.01,passageWaterLimit:.2,jamEveryPumpMs:10000,pumpHeartbeatMaxMs:1500,staminaPerSecond:1,blockageStrikes:3}});
 let pumpOwner=createPumpOwner();
-const hostResult=mountUndergroundDomainHost({parent:root,road,waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
+const hostResult=mountUndergroundDomainHost({parent:root,road,interlayerRide:{read:()=>reviewInterlayerRide,now:()=>reviewInterlayerNow,lowerOpeningCertified:()=>reviewInterlayerCertified},waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
  pumpHouseBridge:{supportsSite:s=>s.domainId===secondMineDomainId&&closePumpPoint(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(role,p)=>closePumpPoint(p,pumpPoint(role)),
   readPlayerId:()=> 'review-pump-player',readPumpSnapshot:()=>pumpOwner.snapshot(),readPassageOpen:()=>pumpOwner.projected()?.passageOpen===true,
   canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height+1.2,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9;},
@@ -129,6 +130,7 @@ const eyes:Record<string,{eye:readonly [number,number,number];look:readonly [num
 let frames=0,walked=0,rejected=0,trustedW=0,view='entry',stamp=performance.now();
 const keys=new Set<string>(),direction=new Vector3();
 function setView(name:string){
+ reviewInterlayerRide=undefined;reviewInterlayerCertified=false;
  root.visible=true;relocationRoot.visible=false;prepHud.style.display='none';pumpHud.style.display='none';pumpHeld=false;
  if(name.startsWith('returnreloc-')){
   relocation??=mountR30ReturnRelocationCandidate(relocationRoot);
@@ -258,14 +260,21 @@ function setView(name:string){
  const lift=host.interlayerLift;
  if(name.startsWith('deep-')){
   ride?.hide();if(!lift)return false;
-  domain=name==='deep-lower'?interlayerSite.lower.domainId:interlayerSite.upper.domainId;
+  domain=name==='deep-lower'||name==='deep-docked'?interlayerSite.lower.domainId:interlayerSite.upper.domainId;
   host.mounted.sync();
-  if(name==='deep-bore'){
+  if(name==='deep-bore'||name==='deep-docked'){
    const receipt:R30InterlayerRide={id:1,linkId:'mine1-mine2-lift',riderId:'review-fixture',fromDomain:interlayerSite.upper.domainId,toDomain:interlayerSite.lower.domainId,departedAt:0,travelMs:25000};
-   const cue=lift.present(receipt,12500,true);if(!cue)return false;
-   camera.position.set(cue.eye.east,cue.eye.height,-cue.eye.north);
-   camera.lookAt(camera.position.clone().add(new Vector3(.2,-.5,-1)));
-   torch.intensity=15;
+   reviewInterlayerRide=receipt;reviewInterlayerCertified=true;reviewInterlayerNow=name==='deep-docked'?25000:12500;
+   host.mounted.sync();
+   const cue=sampleR30InterlayerRide(receipt,reviewInterlayerNow);if(!cue||!lift.cage.visible)return false;
+   if(name==='deep-docked'){
+    const a=interlayerSite.approach.lower,p=interlayerSite.lower.foot;
+    if(!host.deepHost.passageAt(domain,a.east,a.north))return false;
+    camera.position.set(a.east,a.height+1.67,-a.north);camera.lookAt(p.east,p.height+1.2,-p.north);torch.intensity=35;
+   }else{
+    camera.position.set(cue.eye.east,cue.eye.height,-cue.eye.north);
+    camera.lookAt(camera.position.clone().add(new Vector3(.2,-.5,-1)));torch.intensity=15;
+   }
   }else{
    lift.present(undefined,0,false);
    const lower=domain===interlayerSite.lower.domainId,a=lower?interlayerSite.approach.lower:interlayerSite.approach.upper,p=lower?interlayerSite.lower.foot:interlayerSite.upper.foot;

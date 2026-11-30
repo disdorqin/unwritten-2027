@@ -62,7 +62,19 @@ test('49m shaft station models align to the registered feet and preserve a real 
    });
    assert.equal(lift.doors.filter(d=>Math.abs(d.rotation.y)>1e-8).length,elapsed<650||elapsed>24350?2:0);
   }
-  assert.equal(lift.present(ride,26000,true)?.arrived,true);assert.equal(lift.cage.visible,false);
+  assert.equal(lift.present(ride,26000,true)?.arrived,true);assert.equal(lift.cage.visible,true);
+  parent.updateMatrixWorld(true);
+  assert.ok(Math.abs(lift.cage.getWorldPosition(new Vector3()).y+.12-site.lower.foot.height)<1e-6);
+  assert.equal(lift.doors.filter(d=>Math.abs(d.rotation.y)>1e-8).length,2);
+  const dock=site.lower.foot;
+  assert.equal(lift.blocks(site.lower.domainId,dock),false);
+  const edge=new Vector3(.65,.12,0).applyMatrix4(lift.cage.matrixWorld);
+  assert.equal(lift.blocks(site.lower.domainId,{east:edge.x,north:-edge.z,height:edge.y}),true);
+  lift.showDomain(site.upper.domainId);assert.equal(lift.cage.visible,false);
+  lift.showDomain(site.lower.domainId);assert.equal(lift.cage.visible,true);
+  assert.equal(lift.present(undefined,26001,false),undefined);
+  assert.equal(lift.cage.visible,false);
+  assert.equal(lift.blocks(site.lower.domainId,{east:edge.x,north:-edge.z,height:edge.y}),false);
  }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
 });

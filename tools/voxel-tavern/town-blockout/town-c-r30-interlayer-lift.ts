@@ -169,15 +169,22 @@ export function mountR30InterlayerLift(parent:Group){
   parts.push({family:'iron',at:[-side*.755,1.1,0],size:[.07,1.78,.065],color:0x80563d});
   return {face,side,hinge,art:batch(hinge,hinge.name+'/bars',parts)};
  }));
- let disposed=false,hatchOpen=false;
+ let disposed=false,hatchOpen=false,visibleDomain:string=upper,dockedDomain:string|undefined;
  return {root,upper:a.group,lower:b.group,bore:bore.group,cage:cabin.group,hatch:hatch.group,guard:guard.group,doors:doors.map(d=>d.hinge),parts:a.count+b.count+bore.count+cabin.count+hatch.count+guard.count+doors.reduce((n,d)=>n+d.art.count,0),
-  showDomain(domain:string|undefined){if(disposed)return;a.group.visible=domain!==lower;b.group.visible=domain===lower},
+  showDomain(domain:string|undefined){if(disposed)return;visibleDomain=domain===lower?lower:upper;a.group.visible=visibleDomain===upper;b.group.visible=visibleDomain===lower;cabin.group.visible=hatchOpen||dockedDomain===visibleDomain},
   blocks(domain:string,p:R30Point,radius=.27){
    if(disposed||![p.east,p.north,p.height,radius].every(Number.isFinite)||radius<=0)return false;
    if(domain!==upper&&domain!==lower)return false;
    const target=domain===upper?top:bottom;if(Math.abs(p.height-target.height)>.6)return false;
    const {x,z}=localAt(p),closed=domain===upper?-1.12:1.12;
    if(domain===upper&&hatchOpen&&Math.abs(x)<1.1+radius&&Math.abs(z)<1.23+radius)return true;
+   // The parked cage is visible only with a currently accepted arrival
+   // receipt. Its side bars and opposite closed door share the walk query.
+   if(dockedDomain===domain){
+    const back=domain===upper?-.80:.80;
+    if((Math.abs(z)<.88+radius&&Math.abs(Math.abs(x)-.86)<.05+radius)||
+       (Math.abs(x)<.82+radius&&Math.abs(z-back)<.045+radius))return true;
+   }
    return (Math.abs(z)<1.31+radius&&Math.abs(Math.abs(x)-1.2)<.17+radius)||
     (Math.abs(x)<1.14+radius&&Math.abs(z-closed)<.06+radius);
   },
@@ -186,9 +193,12 @@ export function mountR30InterlayerLift(parent:Group){
    const cue=openingsCertified&&ride?sampleR30InterlayerRide(ride,now):undefined;
    hatchOpen=!!cue&&!cue.arrived;
    hatch.group.visible=!hatchOpen;guard.group.visible=hatchOpen;
-   bore.group.visible=cabin.group.visible=hatchOpen;
+   bore.group.visible=hatchOpen;
+   dockedDomain=cue?.arrived?ride!.toDomain:undefined;
+   cabin.group.visible=hatchOpen||dockedDomain===visibleDomain;
    if(cue){
-    cabin.group.position.y=cue.height-top.height;
+    // Deck top (.12m above model origin) matches accepted rider foot.
+    cabin.group.position.y=cue.height-top.height-.12;
     const open=Math.max(0,1-Math.min(cue.progress,1-cue.progress)*ride!.travelMs/650);
     const fromFace=ride!.fromDomain===upper?1:-1;
     const doorFace=cue.progress<.5?fromFace:-fromFace;
