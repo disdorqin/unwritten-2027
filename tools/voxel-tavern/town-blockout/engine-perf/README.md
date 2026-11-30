@@ -267,6 +267,16 @@ node tools/compare-engine-perf.mjs --baseline .evidence/engine-perf/pf03b-crater
 
 `--mark` 依赖 profile 证据的 `runs[].scenarios[].marks[]`（记录窗口首帧）；comparison 现在按窗口边界切帧，未知 mark 直接报错，不再静默退化成整段。
 
+### 驻留长程 soak（CPU 模拟，不是帧率）
+
+`tests/town-engine-perf-residency-soak.test.ts` 用真实 `PerfEngine` + 假 builder/port 跑长程驻留：
+
+- 30 个 32m 区块、200KB 几何、8 格缓存预算，连续 400 帧在近/中环游走：每帧断言 `stats.cpuBytes <= cacheBytes`，结束时一定有淘汰（证明预算真的在生效，不是无限缓存）；
+- 只改一个区块的 revision：目标区块重建一次，邻居的 build 计数不变（缓存键含 revision，不做全量失效）；
+- 200 帧跨区游走后 `dispose()`：`port.live` 归零、每个 decoder 资源都 dispose（`disposals === builds`），live GPU 数量的峰值远小于帧数（不随时间增长）。
+
+边界：这是 CPU 侧生命周期证明，不含 GPU 毫秒、不替代真机或 viewer 接线后的 ABBA。
+
 PF05 逐区证据索引（先看这张表）
 
 | 区域 / 形态 | 证据文件 | 采集方式 | 性质 |
