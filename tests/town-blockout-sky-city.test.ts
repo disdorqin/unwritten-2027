@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
-  type Mesh, type MeshLambertMaterial } from 'three';
+import { ShaderMaterial } from 'three';
+import { Group, InstancedMesh, Matrix4, NearestFilter, SRGBColorSpace, Vector3, type BoxGeometry, type DataTexture,
+  type Mesh, type MeshLambertMaterial, type MeshStandardMaterial } from 'three';
 import { createSkyCityApproach, createSkyCityLanding } from '../tools/voxel-tavern/town-blockout/sky-city-approach';
 import { mountSkyCityHost } from '../tools/voxel-tavern/town-blockout/sky-city-host';
 import { createSkyCitySite } from '../tools/voxel-tavern/town-blockout/sky-city-site';
@@ -68,6 +69,138 @@ test('the locked gate keeps its original dimensions and releases the pixel finis
   city.dispose();
   city.dispose();
   assert.equal(mapDisposals, 1);
+});
+
+test('GB12 dream presentation reuses the same city geometry and never changes walking or locked-gate collision', () => {
+  const city = mountSkyCity(new Group());
+  city.show('full');
+  const full = city.footModel()!;
+  const windows = full.group.getObjectByName('sky-city-dormitory-dream-windows')!;
+  const lanterns = full.group.getObjectByName('sky-city-dream-street-lanterns')!;
+  const petals = full.group.getObjectByName('sky-city-falling-petals-reserved')!;
+  const petalBatch = full.group.getObjectByName('sky-city-dream-falling-petals') as InstancedMesh;
+  const crown = full.group.getObjectByName('sky-city-crown-opening-axis')!;
+  const crystal = full.group.getObjectByName('sky-city-stardust-crystal')!;
+  const rootPulse = full.group.getObjectByName('sky-city-root-pulse')!;
+  const crystalMaterials: Array<{ emissiveIntensity: number }> = [];
+  crystal.traverse(object => { const mesh = object as Mesh; const material = mesh.material as unknown as { emissiveIntensity?: number };
+    if (mesh.isMesh && typeof material.emissiveIntensity === 'number') crystalMaterials.push(material as { emissiveIntensity: number }); });
+  const rootPulseMaterial = rootPulse.children.find(object => (object as Mesh).isMesh) as Mesh;
+  const rootPulseEmissive = rootPulseMaterial.material as unknown as { emissiveIntensity: number };
+  const guardianFlower = full.group.getObjectByName('sky-city-guardian-flower-hand')!;
+  const waterfall = full.group.getObjectByName('four-water-curtains') as Mesh;
+  const waterfallMaterial = waterfall.material as ShaderMaterial;
+  const dish = full.group.getObjectByName('sky-city-dish-motion-axis')!;
+  const gateRing = full.group.getObjectByName('sky-city-door-ring-state-trace') as Mesh;
+  const residentEchoes = full.group.getObjectByName('sky-city-dream-resident-echoes')!;
+  const indicators = full.group.getObjectByName('sky-city-observatory-indicator-row')!;
+  const indicatorMaterial = (indicators.children[0] as Mesh).material as MeshStandardMaterial;
+  assert.ok(windows && lanterns && petals);
+  assert.equal(petalBatch?.isInstancedMesh, true);
+  assert.equal(petalBatch.count, 18);
+  assert.deepEqual(crown.scale.toArray(), [.69, .78, .69]);
+  assert.equal(crystal.position.y, .18);
+  assert.ok(crystalMaterials.length > 0);
+  assert.equal(crystalMaterials[0]!.emissiveIntensity, .14);
+  assert.ok(rootPulseMaterial?.isMesh && typeof rootPulseEmissive.emissiveIntensity === 'number');
+  assert.equal(indicators.children.length, 5);
+  assert.equal(indicatorMaterial.emissiveIntensity, 0, 'empty-city instruments start stopped and dark');
+  assert.equal(dish.rotation.y, 0);
+  assert.ok(gateRing?.isMesh);
+  assert.equal(gateRing.rotation.z, 0);
+  assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .04);
+  assert.equal(windows.visible, false);
+  assert.equal(lanterns.visible, false);
+  assert.equal(petals.visible, false);
+  assert.ok(residentEchoes);
+  assert.equal(residentEchoes.visible, false);
+  assert.equal(residentEchoes.children.length, 3);
+  assert.ok(guardianFlower);
+  assert.ok(waterfall?.isMesh && waterfallMaterial?.isShaderMaterial);
+  assert.equal(waterfallMaterial.uniforms.time?.value, 0);
+  const flowerHome = guardianFlower.position.clone();
+  const flowerHomeRotation = guardianFlower.rotation.clone();
+  const echoHomes = residentEchoes.children.map(echo => echo.position.toArray());
+
+  const geometrySignature = () => {
+    const result: string[] = [];
+    full.group.traverse(object => {
+      const mesh = object as Mesh;
+      if (mesh.isMesh) result.push(`${mesh.name}:${mesh.geometry.uuid}`);
+    });
+    return result.sort();
+  };
+  const collisionSignature = () => {
+    const result: Array<string | number | boolean | undefined> = [];
+    for (let x = -36; x <= 48; x += 3) for (let z = -36; z <= 48; z += 3) {
+      result.push(full.floorAt(x, z), full.obstructs(x, z, 0, .28));
+    }
+    const [gateX, gateY, gateZ] = full.gate;
+    result.push(full.obstructs(gateX, gateZ, gateY, .28));
+    return result;
+  };
+  const geometryBefore = geometrySignature();
+  const collisionBefore = collisionSignature();
+  const petalTransform = () => {
+    const matrix=new Matrix4();petalBatch.getMatrixAt(0,matrix);return matrix.toArray();
+  };
+  const petalBefore = petalTransform();
+  try {
+    for (let cycle = 0; cycle < 4; cycle++) {
+      const emptyCityTime = 31 + cycle;
+      full.update(emptyCityTime);
+      assert.equal(waterfallMaterial.uniforms.time.value, emptyCityTime,
+        'the cloud waterfall flows continuously in the empty city');
+      full.dreamPresentation(true);
+      const elapsed = 2.5 + cycle;
+      full.update(elapsed);
+      assert.equal(waterfallMaterial.uniforms.time.value, elapsed,
+        'the waterfall keeps flowing without a dream-state reset');
+      assert.equal(windows.visible, true);
+      assert.equal(lanterns.visible, true);
+      assert.equal(petals.visible, true);
+      assert.deepEqual(crown.scale.toArray(), [1, 1, 1], 'the dream opens the existing tree canopy');
+      assert.ok(Math.abs(crystal.rotation.y - elapsed * .36) < 1e-12);
+      assert.ok(Math.abs(crystal.position.y - (.18 + Math.sin(elapsed * 1.07) * .15)) < 1e-12);
+      assert.ok(Math.abs(crystalMaterials[0]!.emissiveIntensity - (.46 + Math.sin(elapsed * 1.5) * .14)) < 1e-12);
+      assert.ok(Math.abs(rootPulseEmissive.emissiveIntensity - (.30 + Math.sin(elapsed * 1.5) * .15)) < 1e-12);
+      assert.equal(residentEchoes.visible, true);
+      assert.ok(residentEchoes.children.some((echo, index) =>
+        echo.position.y !== echoHomes[index]![1]), 'the three named soul stations become present as dream-only echoes');
+      assert.notDeepEqual(petalTransform(), petalBefore, 'the dream canopy has actual falling petal instances');
+      assert.notDeepEqual(guardianFlower.position.toArray(), flowerHome.toArray(),
+        'the stone guardian offers the flower during the dream');
+      assert.ok(Math.abs(dish.rotation.y - elapsed * .12) < 1e-12, 'dream instruments rotate slowly');
+      assert.ok(Math.abs(gateRing.rotation.z - elapsed * .14) < 1e-12, 'the locked gate trace rotates only as a presentation pattern');
+      assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .65,
+        'the dream gate pattern brightens without granting access');
+      assert.ok(Math.abs(indicatorMaterial.emissiveIntensity - (.45 + .2 * Math.sin(elapsed * 2))) < 1e-12,
+        'dream instrument lamps pulse');
+      assert.deepEqual(geometrySignature(), geometryBefore, 'presentation must reuse the built meshes');
+      assert.deepEqual(collisionSignature(), collisionBefore, 'presentation must leave support and collision unchanged');
+      full.dreamPresentation(false);
+      assert.equal(residentEchoes.visible, false);
+      assert.deepEqual(residentEchoes.children.map(echo => echo.position.toArray()), echoHomes);
+      assert.deepEqual(guardianFlower.position.toArray(), flowerHome.toArray(), 'the empty-city statue returns to its still pose');
+      assert.deepEqual(guardianFlower.rotation.toArray(), flowerHomeRotation.toArray());
+      assert.equal(dish.rotation.y, 0);
+      assert.equal(gateRing.rotation.z, 0);
+      assert.equal((gateRing.material as MeshStandardMaterial).emissiveIntensity, .04);
+      assert.equal(indicatorMaterial.emissiveIntensity, 0);
+      assert.equal(windows.visible, false);
+      assert.equal(lanterns.visible, false);
+      assert.equal(petals.visible, false);
+      assert.deepEqual(crown.scale.toArray(), [.69, .78, .69]);
+      assert.equal(crystal.rotation.y, 0);
+      assert.equal(crystal.position.y, .18);
+      assert.equal(crystalMaterials[0]!.emissiveIntensity, .14);
+      assert.equal(rootPulseEmissive.emissiveIntensity, .05);
+      assert.deepEqual(geometrySignature(), geometryBefore);
+      assert.deepEqual(collisionSignature(), collisionBefore);
+    }
+  } finally {
+    city.dispose();
+  }
 });
 
 test('the distant profile and full observatory share an identifiable roof signal dish', () => {
@@ -187,6 +320,11 @@ test('an actual glide lands on the city and its floors lead into the dormitory a
   const city = mountSkyCity(new Group());
   city.show('full');
   const model = city.footModel()!;
+  const unfinishedDrawer = model.group.getObjectByName('sky-city-unfinished-observation-drawer')!;
+  assert.ok(unfinishedDrawer);
+  assert.equal(unfinishedDrawer.children.length, 6, 'the dormitory has one partly drawn, empty chart-desk drawer');
+  assert.deepEqual(unfinishedDrawer.userData, { visualOnly: true, interactive: false, text: '' });
+  assert.equal(model.obstructs(-29.7, 18.36, 0, .28), true, 'the authored table footprint remains the only blocker');
   const aircraft = createSkyCityApproach({ islandFloorAt: model.floorAt, islandBlocked: model.obstructs });
   assert.equal(aircraft.launch(), true);
   let state = aircraft.snapshot();

@@ -1,8 +1,12 @@
 import {
-  BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
+  BoxGeometry, CanvasTexture, Color, ConeGeometry, CylinderGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry,
+  SphereGeometry,
   MeshStandardMaterial, Object3D, PlaneGeometry, PointLight, SRGBColorSpace, type BufferGeometry,
 } from 'three';
 import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+import {buildGardenPlantBed,type GardenArtKit} from './goal-b-garden-art-kit';
+import {buildSkyServiceArt} from './sky-city-service-art';
+import {buildSkyResidenceArt} from './goal-b-sky-residence-art';
 
 type Solid = { x:number; z:number; y:number; w:number; d:number; h:number };
 type Plot = { name:string; x:number; z:number; w:number; d:number; use:'home'|'clinic'|'seed'|'gallery'|'glasshouse' };
@@ -13,6 +17,8 @@ export const skyCityDistrictPlots: readonly Plot[] = [
   {name:'东二民居',x:43,z:18,w:7,d:6,use:'home'},
   {name:'东三民居',x:44,z:-6,w:7,d:6,use:'home'},
   {name:'北一民居',x:23,z:-30,w:7,d:6,use:'home'},
+  {name:'西一民居',x:-42,z:-12,w:7,d:6,use:'home'},
+  {name:'南一民居',x:5,z:43,w:7,d:6,use:'home'},
   {name:'船件陈列室',x:-32,z:-24,w:10,d:8,use:'gallery'},
   {name:'温室',x:39,z:-27,w:10,d:8,use:'glasshouse'},
 ];
@@ -21,7 +27,7 @@ export function insideSkyCityDistrictFootprint(x:number,z:number,margin=.55){
 }
 const colors = {
   ivory:'#e4dfc7', stone:'#aaa992', dark:'#52645d', bronze:'#99835e',
-  wood:'#886e52', copper:'#6c8e85', glass:'#b3cbb4', leaf:'#779e58',
+  wood:'#886e52', copper:'#6c8e85', glass:'#b3cbb4', leaf:'#779e58', moss:'#63854a',
   pale:'#d7d9a4', cloth:'#647d72', clay:'#b27c57', paper:'#ddd2ac', clearGlass:'#b3d5c9',
   sandstone:'#b9a78c', mortar:'#837b6a', brass:'#b89963', slate:'#566c73', rust:'#956d4c',
 } as const;
@@ -31,16 +37,20 @@ type Finish = keyof typeof colors;
  * Static geometry and solid envelopes share the same dimensions. Empty city
  * is the sole shipped presentation; dream lighting is reserved to its host.
  */
-export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean) {
+export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean,artKit?:GardenArtKit) {
   const group = new Group(); group.name='sky-city-residential-and-service-quarter';
   const solids:Solid[]=[];
-  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8);
+  const externalArt:{group:Group;dispose():void}[]=[];
+  function disposeArt(){for(const asset of externalArt.splice(0))asset.dispose();}
+  const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8), sprout=new OctahedronGeometry(1,0),
+    greenhouseBlade=new ConeGeometry(.5,1,5,1), greenhouseBloom=new SphereGeometry(1,6,4);
   const tmp=new Object3D();
   const batches=new Map<string,{geometry:BufferGeometry;material:MeshLambertMaterial; matrices:typeof tmp.matrix[];tints:Color[]}>();
   const opaque=new MeshLambertMaterial({color:'#ffffff',map:createSkyCitySurfaceGrain()});
   const translucent=new MeshLambertMaterial({color:'#ffffff',transparent:true,opacity:.32,depthWrite:false});
   const lanterns=new Group(); lanterns.name='sky-city-dream-street-lanterns'; lanterns.visible=false;
   group.add(lanterns);
+  const residentEchoes=new Group();residentEchoes.name='sky-city-dream-resident-echoes';residentEchoes.visible=false;group.add(residentEchoes);
   const glow = new MeshStandardMaterial({color:'#f2b375',emissive:'#f6a65d',emissiveIntensity:.8,roughness:.7});
   const anchorGroup=new Group(); anchorGroup.name='sky-city-soul-anchors'; group.add(anchorGroup);
   function part(f:Finish,x:number,y:number,z:number,w:number,h:number,d:number,solid=false,yaw=0,geo:BufferGeometry=box) {
@@ -63,6 +73,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
   function furniture(p:Plot) {
     const {x,z,w,d,use}=p;
     const west=x-w/2+.72,north=z-d/2+.68;
+    if(artKit&&(use==='clinic'||use==='seed'||use==='gallery')){const props=buildSkyServiceArt(artKit,use);externalArt.push(props);group.add(props.group);}
     if(use==='clinic'){
       for(const a of [-1,1]){
         part('wood',x+a*1.7,.42,north+1.1,1.25,.75,2.1,true);
@@ -84,6 +95,15 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       part('wood',x+w/2-1.0,.57,z+.85,1.15,.98,1.4,true);
       part('paper',x+w/2-1.0,1.10,z+.85,.68,.045,.82);
       part('bronze',x+w/2-1.0,1.23,z+.40,.34,.12,.22);
+      if(use==='clinic'){
+        // A small enamel wash station and folded linen finish the clinic
+        // counter as a working room. All additions are visual-only; the
+        // original counter remains the only collision owner at this spot.
+        part('copper',x+w/2-1.0,1.14,z+1.05,.56,.14,.50,false,0,column);
+        part('clearGlass',x+w/2-1.0,1.218,z+1.05,.38,.018,.34,false,0,column);
+        part('cloth',x+w/2-1.28,1.12,z+1.22,.34,.07,.28);
+        part('ivory',x+w/2-1.30,1.17,z+.83,.12,.08,.10);
+      }
     }else if(use==='seed'||use==='gallery'){
       for(const a of [-1,1]){
         part('wood',x+a*(w/2-1),1.15,z-.4,.65,2.3,d-2,true);
@@ -95,6 +115,35 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
             part('bronze',px,py+.21,pz,.34,.07,.32,false,0,column);
             part('paper',px-a*.168,py,pz,.023,.15,.16);
           }
+        }
+      }
+      if(use==='seed'){
+        // Rear seed-processing bench sits off the central service aisle,
+        // nested against the existing side shelving. Genuine timber legs,
+        // drawer fronts and trays, with its occupied envelope registered.
+        const bx=x-2.38,bz=z-d/2+1.0;
+        part('wood',bx,.46,bz,.82,.88,1.18,true);
+        part('bronze',bx,.94,bz,.87,.08,1.24);
+        for(const dz of [-.36,.36]){
+          part('wood',bx+.425,.60,bz+dz,.035,.26,.49);
+          part('brass',bx+.46,.62,bz+dz,.035,.065,.18);
+        }
+        part('paper',bx,1.00,bz-.23,.55,.035,.42);
+        // Fixed seed classification tray on the previously blank rear wall.
+        // Small tactile relief, no invented scientific text or new quest state.
+        const boardZ=z-d/2+.205;
+        part('wood',x,1.86,boardZ,1.72,1.04,.07);
+        part('paper',x,1.86,boardZ+.043,1.51,.85,.026);
+        for(const xx of [-.77,.77])part('bronze',x+xx,1.86,boardZ+.065,.065,.96,.055);
+        for(const yy of [-.46,.46])part('bronze',x,1.86+yy,boardZ+.065,1.61,.065,.055);
+        for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+          const ex=x-.55+col*.37,ey=1.65+row*.39;
+          part('wood',ex,ey,boardZ+.069,.27,.24,.027);
+          part((col+row)%2?'pale':'leaf',ex,ey+.02,boardZ+.104,.10,.14,.055,false,(col%2)*.5,sprout);
+        }
+        for(const dz of [-.33,-.10,.15,.36]){
+          part('clay',bx-.14,1.10,bz+dz,.16,.18,.16,false,0,column);
+          part('pale',bx-.14,1.20,bz+dz,.15,.026,.15,false,0,column);
         }
       }
       if(use==='gallery'){
@@ -119,13 +168,44 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
         for(let i=0;i<6;i++){
           const px=x+a*2.7,pz=z-d/2+1.4+i*.83;
           part('mortar',px,.67,pz,.64,.14,.68);
-          part('leaf',px,.91,pz,.54,.7,.54,false,.4);
+          // Break the mirrored seedling row into three low-poly silhouettes
+          // and a restrained height rhythm while preserving each raised bed,
+          // its support, and the clear central aisle.
+          if(!artKit){
+          const height=[.58,1.02,.72,1.18,.64,.90][i]!;
+          const main=i%3===0?greenhouseBlade:i%3===1?sprout:greenhouseBloom;
+          part(i%3===1?'leaf':'moss',px,.91+height/2,pz,.32,height,.32,false,.4+(i%2)*.24,main);
           for(let j=0;j<3;j++){
-            part('leaf',px+(j-1)*.19,1.11+j*.14,pz+.12,.30,.22,.28,false,j*.52);
-            part('pale',px+(j-1)*.19,1.26+j*.14,pz+.12,.17,.14,.18);
+            const xOffset=(j-1)*.19+((i+j)%2)*.045,yaw=j*.52+((i%2)*.18);
+            const crown=(i+j)%3===0?greenhouseBlade:(i+j)%3===1?sprout:greenhouseBloom;
+            const crownHeight=.20+((i+j)%3)*.035;
+            part((i+j)%3===2?'pale':'leaf',px+xOffset,.91+height*.68+j*.035,pz+.12,
+              .17,crownHeight,.16,false,yaw,crown);
+          }
           }
           if(i%2===0)part('copper',px,1.80,pz,.07,2.3,.07);
         }
+      }
+      if(artKit)for(const side of [-1,1] as const){const bed=buildGardenPlantBed(artKit,x+side*2.7,z,side);externalArt.push(bed);group.add(bed.group);}
+      // A small working potting bench belongs against the windowless rear
+      // wall. Its true footprint is also the only new blocker; the center
+      // aisle remains passable around either side. Blank seed drawers and
+      // unmarked pots provide lived-in detail without inventing story text.
+      const benchX=x,benchZ=z-d/2+.82;
+      part('wood',benchX,.45,benchZ,1.72,.82,.70,true);
+      part('bronze',benchX,.91,benchZ,1.92,.12,.88);
+      for(const side of [-1,1]){
+        part('wood',benchX+side*.57,.48,benchZ+.365,.46,.36,.035);
+        part('brass',benchX+side*.57,.48,benchZ+.395,.08,.07,.035);
+      }
+      part('paper',benchX-.46,1.01,benchZ-.08,.48,.035,.36);
+      part('clay',benchX+.49,1.12,benchZ-.12,.27,.22,.27,false,0,column);
+      part('copper',benchX-.45,1.10,benchZ+.19,.23,.18,.23,false,0,column);
+      for(const [dx,dz,rotation] of [[-.11,0,-.24],[0,.025,.18],[.10,-.015,.42]] as const){
+        part('leaf',benchX+.49+dx,1.31+Math.abs(dx)*.05,benchZ-.12+dz,
+          .095,.15,.095,false,rotation,sprout);
+        part('leaf',benchX-.45+dx,1.27+Math.abs(dx)*.05,benchZ+.19+dz,
+          .09,.14,.09,false,rotation+.16,sprout);
       }
     }else{
       part('wood',west+.85,.45,north+1.05,1.45,.8,2.2,true);
@@ -242,18 +322,26 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
     }
     if(use==='home'){
-      part('wood',x,1.35,z+d/2,2.1,2.7,.22,true);
-      // Four homes use a common ship-plate language but different silhouettes.
-      const variant=skyCityDistrictPlots.indexOf(p)%4;
+      // Ordinary residences are closed in the empty-city state. The
+      // observatory dormitory, clinic, and seed store are the three interiors
+      // designated for entry; keep this visible panel and collision aligned.
+      const doorZ=z+d/2+.14;
+      solids.push({x,z:doorZ,y:1.325,w:2.02,d:.16,h:2.65});
+      if(artKit&&p.name==='东一民居'){
+        const facade=buildSkyResidenceArt(artKit,x,z);externalArt.push(facade);group.add(facade.group);
+      }else{
+      part('wood',x,1.36,doorZ,2.02,2.58,.12);
       for(let i=0;i<8;i++)part(i%3?'wood':'sandstone',x-.91+i*.26,1.35,z+d/2+.14,.23,2.57,.05);
       for(const yy of [.48,2.18])part('bronze',x,yy,z+d/2+.18,1.96,.11,.07);
       part('brass',x+.61,1.28,z+d/2+.20,.15,.12,.10);
+      }
       for(const s of [-1,1]){
         part('stone',x+s*1.12,.18,z+d/2+.48,.38,.36,.62);
         part('wood',x+s*1.24,1.72,z+d/2+.44,.13,3.0,.15);
       }
       part('copper',x,3.11,z+d/2+.62,2.8,.16,1.27);
       for(let i=0;i<5;i++)part(i%2?'bronze':'copper',x-1.04+i*.52,3.24,z+d/2+.62,.45,.14,1.22);
+      const variant=skyCityDistrictPlots.filter(candidate=>candidate.use==='home').indexOf(p);
       if(variant===0){
         for(let k=0;k<4;k++)part('sandstone',x,4.42+k*.17,z,3.0-k*.5,.17,2.4-k*.35);
         part('brass',x,5.13,z,.23,.48,.23);
@@ -262,9 +350,19 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
         for(let k=0;k<5;k++)part('bronze',x-2.22+k*.33,4.78,z,.10,.08,2.61);
       }else if(variant===2){
         for(let i=0;i<3;i++)part('copper',x+w*.28,4.55+i*.16,z+1.45,.9-i*.18,.16,.85-i*.13);
-      }else{
+      }else if(variant===3){
         part('bronze',x-1.4,4.64,z,.35,.75,.35);
         part('slate',x-1.4,5.02,z,.59,.16,.59);
+      }else if(variant===4){
+        for(const side of [-1,1]){
+          part('sandstone',x+side*.83,4.36,z,1.12,.20,2.8);
+          part('bronze',x+side*.83,4.55,z,1.20,.12,2.92);
+        }
+        part('slate',x,4.43,z,1.15,.18,2.92);
+      }else{
+        for(let k=0;k<3;k++)part(k===1?'slate':'sandstone',x,4.35+k*.22,z,
+          3.1-k*.55,.20,2.75-k*.45);
+        part('brass',x,5.04,z,.24,.34,.24);
       }
       // Occupied-looking but empty doorstep: varied crates, ceramic and
       // folded linen, outside the established entrance and circulation lane.
@@ -272,6 +370,34 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       part('wood',px,.29,pz,.80,.58,.63,true);
       for(const a of [-1,1])part('bronze',px+a*.24,.29,pz+.33,.07,.57,.04);
       part('cloth',px,.62,pz,.49,.08,.43);
+      // Retain each household's existing porch and solid closed panel.
+      // Distinct small domestic cues share the district primitive batches.
+      const wx=x-w/2+.88,wz=z+d/2+.19;
+      for(const t of [-1,1]){
+        part('wood',wx+t*.44,2.57,wz,.085,.72,.13);
+        part('bronze',wx+t*.44,2.24,wz+.02,.105,.055,.16);
+      }
+      part('wood',wx,2.19,wz+.05,1.02,.14,.39);
+      part('stone',wx,2.09,wz+.08,.87,.10,.31);
+      for(let j=0;j<3;j++){
+        const ex=wx-.30+j*.30;
+        part(j%2?'clay':'copper',ex,2.35,wz+.09,.23,.24,.23,false,0,column);
+        for(const s of [-1,1])part(variant%2?'leaf':'pale',ex+s*.075,2.55,wz+.09,.14,.18,.13,false,s*.42,sprout);
+      }
+      // Each crate remains the collision owner: layered handles, lid and
+      // different contents give the six thresholds non-identical use.
+      part('dark',px,.34,pz+.327,.30,.13,.045);
+      part('bronze',px,.38,pz+.352,.20,.055,.035);
+      part('wood',px,.60,pz,.82,.045,.65);
+      if(variant%3===0){
+        part('clay',px+.14,.76,pz-.10,.26,.28,.26,false,0,column);
+        part('bronze',px+.14,.92,pz-.10,.20,.05,.20,false,0,column);
+      }else if(variant%3===1){
+        for(let j=0;j<3;j++)part('paper',px-.14,.66+j*.06,pz-.08,.35,.055,.31);
+      }else{
+        part('wood',px,.73,pz,.40,.23,.33);
+        part('bronze',px,.80,pz+.176,.12,.07,.035);
+      }
     }
     furniture(p);
     if(use!=='home'&&typeof document!=='undefined'){
@@ -285,8 +411,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
     }
     for(const a of [-1,1]){
-      part('clay',x+a*(w/2-.48),.25,z+d/2+1,.62,.5,.62,true,0,column);
-      part('leaf',x+a*(w/2-.48),.68,z+d/2+1,.75,.53,.75,false,.6);
+      const planterX=x+a*(w/2-.48),planterZ=z+d/2+1;
+      part('clay',planterX,.25,planterZ,.62,.5,.62,true,0,column);
+      // Replace the single blocky hedge with a small, readable herb clump:
+      // one upright crown and five lower leaves, varied with spring-green tips.
+      for(const [index,dx,dz,py,sx,sy,sz,yaw] of [
+        [0,0,0,.83,.30,.52,.30,0], [1,-.20,-.08,.72,.31,.37,.28,-.34],
+        [2,.20,-.07,.74,.30,.40,.29,.27], [3,-.10,.14,.72,.29,.36,.28,.18],
+        [4,.12,.13,.73,.30,.39,.29,-.23], [5,0,-.17,.70,.27,.32,.27,.42],
+      ] as const){
+        part(index===0||index===5?'pale':'leaf',planterX+dx,py,planterZ+dz,
+          sx,sy,sz,false,yaw,sprout);
+      }
     }
     // Paving on same island floor; no second collision terrain.
     for(let i=1;i<=3;i++)part('stone',x,.025,z+d/2+i*.85,2.15,.05,.82);
@@ -357,8 +493,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     for(let j=0;j<5;j++)part(j%2?'rust':'paper',px-.16-j*.24,3.74-j*.10,pz,.26,.40-j*.055,.32-j*.045,false,-.10);
 
   }
-  for(const [name,x,z] of [['陈星垣',-31,-19],['罗望舒',-20,12],['沈望云',18,-17]] as const){
+  const residentStations=[['陈星垣',-31,-19],['罗望舒',-20,12],['沈望云',18,-17]] as const;
+  for(const [name,x,z] of residentStations){
     const point=new Object3D();point.name='sky-soul-anchor-'+name;point.position.set(x,0,z);anchorGroup.add(point);
+    const echo=new Group();echo.name='sky-city-resident-echo-'+name;echo.position.set(x,0,z);residentEchoes.add(echo);
+    const spectral=new MeshStandardMaterial({color:'#c8eee2',emissive:'#73bbaa',emissiveIntensity:.42,
+      transparent:true,opacity:.27,depthWrite:false,roughness:1,metalness:0});
+    const cloak=new Mesh(new CylinderGeometry(.055,.31,1.18,7,1),spectral);cloak.position.y=.72;echo.add(cloak);
+    const head=new Mesh(new SphereGeometry(.18,8,6),spectral);head.position.y=1.43;echo.add(head);
+    const armGeometry=new CylinderGeometry(.045,.07,.67,5,1);
+    for(const side of [-1,1]){
+      const arm=new Mesh(armGeometry,spectral);arm.position.set(side*.25,1.04,.015);arm.rotation.z=side*.22;echo.add(arm);
+    }
   }
   for(const [key,batch] of batches){
     const mesh=new InstancedMesh(batch.geometry,batch.material,batch.matrices.length);mesh.name='sky-district-'+key;
@@ -371,8 +517,16 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     overlays.forEach((o,i)=>{o.updateMatrix();batch.setMatrixAt(i,o.matrix);lanterns.remove(o)});batch.computeBoundingSphere();lanterns.add(batch);
   }
   const warm=new PointLight('#ffc38b',12,22,2);warm.position.set(18,4,14);lanterns.add(warm);
-  return {group,accepted,anchors:anchorGroup,
-    setDreamLighting(active:boolean){lanterns.visible=active},
+  const echoMaterials=new Set<MeshStandardMaterial>();residentEchoes.traverse(object=>{
+    const mesh=object as Mesh;if(mesh.isMesh&&mesh.material instanceof MeshStandardMaterial)echoMaterials.add(mesh.material);
+  });
+  let dream=false;
+  return {group,accepted,anchors:anchorGroup,disposeArt,
+    setDreamLighting(active:boolean){dream=active;lanterns.visible=active;residentEchoes.visible=active;
+      if(!active){residentEchoes.children.forEach(echo=>{echo.position.y=0;echo.rotation.y=0});echoMaterials.forEach(material=>material.opacity=.27);}},
+    updateDream(seconds:number){if(!dream)return;residentEchoes.children.forEach((echo,index)=>{
+      echo.position.y=.07+Math.sin(seconds*.72+index*2.1)*.05;echo.rotation.y=Math.sin(seconds*.28+index)*.08;
+    });echoMaterials.forEach(material=>material.opacity=.25+.07*Math.sin(seconds*1.1));},
     blocked(x:number,z:number,feet:number,radius:number){
       return solids.some(s=>feet<s.y+s.h/2&&feet+1.8>s.y-s.h/2&&Math.hypot(
         Math.max(0,Math.abs(x-s.x)-s.w/2),Math.max(0,Math.abs(z-s.z)-s.d/2))<radius);

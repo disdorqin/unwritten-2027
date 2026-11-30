@@ -3,6 +3,7 @@ import type { AircraftPoint, AircraftWorld, createAircraftFlight } from '../../.
 import { createSkyCityLanding } from './sky-city-approach';
 import type { SkyCitySite } from './sky-city-site';
 import { mountSkyCity, skyCityTier, skyCityPrewarmMetres } from './sky-city';
+import type {GardenArtKit} from './goal-b-garden-art-kit';
 
 type SkyCityHostView =
   | { kind: 'ground' | 'summit' | 'city' }
@@ -12,11 +13,11 @@ type AircraftLanding = Pick<NonNullable<ReturnType<Aircraft['snapshot']>>,
   'point' | 'phase' | 'recovery' | 'touchdown'>;
 
 /** The public viewer supplies the surveyed site and the current player domain. */
-export function mountSkyCityHost(scene: Object3D, site: SkyCitySite) {
+export function mountSkyCityHost(scene: Object3D, site: SkyCitySite, gardenArtKit?:GardenArtKit) {
   const frame = new Group();
   frame.name = 'sky-city-site';
   site.place(frame);
-  const city = mountSkyCity(frame);
+  const city = mountSkyCity(frame,true,true,gardenArtKit);
   const landing = createSkyCityLanding(site, {
     islandFloorAt: (x, z) => city.footModel()?.floorAt(x, z),
     islandBlocked: (x, z, y, radius) => city.footModel()?.obstructs(x, z, y, radius) ?? false,
@@ -54,7 +55,7 @@ export function mountSkyCityHost(scene: Object3D, site: SkyCitySite) {
     if (valid) return site.toWorld(valid);
   }
 
-  return { update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
+  return { frame, update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
     dispose() {
       city.dispose();
       frame.removeFromParent();

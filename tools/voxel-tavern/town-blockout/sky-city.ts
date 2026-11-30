@@ -7,6 +7,9 @@ import { buildSkyCitySilhouette, updateSkyCitySilhouette } from './sky-city-silh
 import type { SkyCityFoot } from './sky-city-site';
 import { buildSkyCityTower } from './sky-city-tower';
 import { buildSkyCityTree } from './sky-city-tree';
+import {buildSkyCityCloudscape} from './sky-city-cloudscape';
+import type {GardenArtKit} from './goal-b-garden-art-kit';
+const externalArtCleanup=new WeakMap<Group,()=>void>();
 
 export type SkyCityTier = 'hidden' | 'silhouette' | 'full';
 export type { SkyCityFoot } from './sky-city-site';
@@ -21,15 +24,15 @@ export function skyCityTier(view: 'ground' | 'summit' | 'aircraft' | 'city', dis
   return 'silhouette';
 }
 
-function* buildCity(group:Group) {
+function* buildCity(group:Group,art:boolean,cloudArt:boolean,gardenArtKit?:GardenArtKit) {
   // Build disjoint canonical components one at a time while still on the
   // silhouette. The partially constructed group is never exposed to walking
   // or rendering; near arrival completes any remaining stages synchronously.
-  const island = buildSkyCityIsland();group.add(island.group);yield;
-  const tree = buildSkyCityTree();group.add(tree.group);yield;
-  const buildings = buildSkyCityBuildings();group.add(buildings.group);yield;
+  const island = buildSkyCityIsland(art);group.add(island.group);if(cloudArt)group.add(buildSkyCityCloudscape().group);yield;
+  const tree = buildSkyCityTree(art);group.add(tree.group);yield;
+  const buildings = buildSkyCityBuildings(gardenArtKit);group.add(buildings.group);externalArtCleanup.set(group,buildings.disposeArt);yield;
   const tower = buildSkyCityTower();group.add(tower.group);yield;
-  const district=buildSkyCityDistrict(island.supports);group.add(district.group);yield;
+  const district=buildSkyCityDistrict(island.supports,gardenArtKit);group.add(district.group);externalArtCleanup.set(group,()=>{buildings.disposeArt();district.disposeArt();});yield;
   const hall=buildSkyObservatoryHall();group.add(hall.group);
   if(!island.supports(skyObservatoryHall.x,skyObservatoryHall.z,Math.hypot(skyObservatoryHall.w/2,skyObservatoryHall.d/2)))throw new Error('Observatory hall must be on the surveyed island');
   // The physical empty city is default. These presentation hooks are only
@@ -55,7 +58,7 @@ function* buildCity(group:Group) {
       const sampleX = (1 - fraction) * foot.x + fraction * x;
       const sampleZ = (1 - fraction) * foot.z + fraction * z;
       if (!island.supports(sampleX, sampleZ, footRadius)) return;
-      const support = tower.supportAt(sampleX, sampleZ, y) ?? 0;
+      const support = tower.supportAt(sampleX, sampleZ, y) ?? hall.supportAt(sampleX, sampleZ, y) ?? 0;
       if (Math.abs(support - y) > stepHeight || obstructs(sampleX, sampleZ, support, footRadius)) return;
       y = support;
     }
@@ -64,11 +67,12 @@ function* buildCity(group:Group) {
 
   return { group, step, obstructs, floorAt: (x: number, z: number) => island.supports(x, z) ? 0 : undefined,
     dormRoute: buildings.dormRoute, towerRoute: tower.route, gate: tower.gate,
-    districtPlots:district.accepted, soulAnchors:district.anchors, dreamPresentation,
-    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds); } };
+    districtPlots:district.accepted, soulAnchors:district.anchors, observatoryAccess:hall.accessRoute, dreamPresentation,
+    update(seconds: number) { island.update(seconds); tree.update(seconds); tower.update(seconds);district.updateDream(seconds);hall.updateDream(seconds); } };
 }
 
 function disposeModel(root: Group) {
+  externalArtCleanup.get(root)?.();externalArtCleanup.delete(root);
   const geometries = new Set<BufferGeometry>();
   const materials = new Set<Material>();
   const colorMaps = new Set<Texture>();
@@ -89,7 +93,7 @@ function disposeModel(root: Group) {
   root.removeFromParent();
 }
 
-export function mountSkyCity(parent: Group) {
+export function mountSkyCity(parent: Group,art=true,cloudArt=art,gardenArtKit?:GardenArtKit) {
   let silhouette: Group | undefined;
   type FullModel=ReturnType<typeof buildCity> extends Generator<unknown,infer T,unknown>?T:never;
   let full: FullModel | undefined;
@@ -98,7 +102,7 @@ export function mountSkyCity(parent: Group) {
   let current: SkyCityTier = 'hidden';
   function prepare(){
     if(full)return true;
-    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup)}
+    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup,art,cloudArt,gardenArtKit)}
     const result=pending.next();
     if(result.done){full=result.value;pending=undefined;preparedGroup=undefined;}
     return !!full;

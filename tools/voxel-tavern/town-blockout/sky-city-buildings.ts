@@ -3,6 +3,9 @@ import {
   InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D, Shape, SphereGeometry,
   type BufferGeometry,
 } from 'three';
+import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+import {buildSkyServiceArt} from './sky-city-service-art';
+import type {GardenArtKit} from './goal-b-garden-art-kit';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type FloorPoint = readonly [x: number, y: number, z: number];
@@ -20,7 +23,7 @@ const palette = {
 } as const;
 type Finish = keyof typeof palette;
 
-export function buildSkyCityBuildings() {
+export function buildSkyCityBuildings(artKit?:GardenArtKit) {
   const group = new Group();
   group.name = 'Sky City west observatory and cloister';
   const masonry = new Group();
@@ -38,6 +41,9 @@ export function buildSkyCityBuildings() {
   const material = Object.fromEntries(Object.entries(palette).map(([finish, color]) => [
     finish, new MeshLambertMaterial({ color }),
   ])) as Record<Finish, MeshLambertMaterial>;
+  const grain=artKit?createSkyCitySurfaceGrain():undefined;
+  if(grain)for(const key of ['ashlar','chalk','shade','oak','honey','quilt','linen'] as const)material[key].map=grain;
+  const props=artKit?buildSkyServiceArt(artKit,'dorm'):undefined;if(props)furniture.add(props.group);
   const box = new BoxGeometry();
   const leaf = new IcosahedronGeometry(1, 0);
   const dowel = new CylinderGeometry(1, 1, 1, 12, 1);
@@ -115,6 +121,29 @@ export function buildSkyCityBuildings() {
       piece(masonry, 'shade', x, 1.39, z, 2.57, .16, .83);
       piece(masonry, 'lead', x, 2.22, z, .055, 1.53, .06);
       piece(masonry, 'glass', x, 2, z, 2.10, .08, .08);
+    }
+  }
+  // Timber window boxes and compact herb clusters bring a little lived-in
+  // warmth to the dormitory's otherwise pale stone elevations. They remain
+  // attached to the exterior sill line and presentation-only: no new solids.
+  for (const [z, outward] of [[north, -1], [south, 1]] as const) {
+    for (const [windowIndex, x] of [-34.7, -30.3, -25.7, -21.3].entries()) {
+      const planterZ = z + outward * .48;
+      piece(growth, 'oak', x, 1.05, planterZ, 1.16, .22, .37);
+      piece(growth, 'honey', x, 1.17, planterZ + outward * .17, 1.20, .055, .045);
+      for (const side of [-1, 1]) {
+        piece(growth, 'honey', x + side * .43, .84, planterZ, .09, .23, .12);
+      }
+      for (let sprig = 0; sprig < 3; sprig++) {
+        const offset = (sprig - 1) * .31;
+        const finish: Finish = (windowIndex + sprig) % 3 === 0 ? 'spring' : sprig === 1 ? 'leaves' : 'shadeLeaf';
+        piece(growth, finish, x + offset, 1.28 + (sprig === 1 ? .035 : 0),
+          planterZ + outward * (sprig % 2 ? .06 : -.035), .25, .22, .23,
+          (windowIndex - sprig) * .21, leaf);
+        if ((windowIndex + sprig) % 4 === 0) {
+          piece(growth, 'petal', x + offset, 1.34, planterZ + outward * .02, .10, .08, .10, 0, leaf);
+        }
+      }
     }
   }
   stone(masonry, 'ashlar', west, 2.74, 13, .59, 5.48, 14.04);
@@ -258,6 +287,28 @@ export function buildSkyCityBuildings() {
     }
   }
 
+  // An unfinished observation drawer is left slightly open under the middle
+  // chart desk. It carries no page, text, pickup or interaction; the desk's
+  // existing solid footprint remains the sole collision owner.
+  const observationDrawer = new Group();
+  observationDrawer.name = 'sky-city-unfinished-observation-drawer';
+  observationDrawer.userData = { visualOnly: true, interactive: false, text: '' };
+  observationDrawer.position.set(-29.7, 0, 18.36);
+  const drawerGeometry = new BoxGeometry(1, 1, 1);
+  const drawerBase = new Mesh(drawerGeometry, material.oak);
+  drawerBase.position.set(-.20, .69, .34); drawerBase.scale.set(.72, .055, .43); observationDrawer.add(drawerBase);
+  for (const side of [-1, 1]) {
+    const rail = new Mesh(drawerGeometry, material.honey);
+    rail.position.set(-.20 + side * .335, .79, .34); rail.scale.set(.05, .18, .43); observationDrawer.add(rail);
+  }
+  const drawerBack = new Mesh(drawerGeometry, material.honey);
+  drawerBack.position.set(-.20, .79, .145); drawerBack.scale.set(.72, .18, .05); observationDrawer.add(drawerBack);
+  const drawerFront = new Mesh(drawerGeometry, material.oak);
+  drawerFront.name = 'empty-drawer-front';drawerFront.position.set(-.20, .79, .695);drawerFront.scale.set(.78, .20, .055);observationDrawer.add(drawerFront);
+  const drawerPull = new Mesh(new SphereGeometry(.045, 6, 4), material.metal);
+  drawerPull.position.set(-.20, .79, .73);observationDrawer.add(drawerPull);
+  furniture.add(observationDrawer);
+
   const windowGlow=new MeshLambertMaterial({color:'#c18d56',emissive:'#f3b874',emissiveIntensity:.75});
   for(const z of [north,south])for(const x of [-34.7,-30.3,-25.7,-21.3]){
     const window=new Mesh(box,windowGlow);window.position.set(x,2.02,z+Math.sign(z-dormZ)*.34);window.scale.set(2.05,.88,.035);warmWindows.add(window);
@@ -274,5 +325,5 @@ export function buildSkyCityBuildings() {
       return Math.hypot(dx, dz) < radius;
     });
   }
-  return { group, blocked, dormRoute,setDreamLighting(active:boolean){warmWindows.visible=active} };
+  return { group, blocked, dormRoute,disposeArt(){props?.dispose();},setDreamLighting(active:boolean){warmWindows.visible=active} };
 }
