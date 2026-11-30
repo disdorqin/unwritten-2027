@@ -77,7 +77,7 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 - 安全边界：绝不动 `root.visible`、不删除 authoring 对象、不改碰撞/pick；`apply()` 只把被完全代理的原 mesh `layers.mask` 置 0 并记录原值，`restore()` 还原；`dispose()` 只释放自建几何；`builder()` 返回的 payload `owned:false`，淘汰只从父级移除，共享几何不释放。
 - 当前限制：编译器一次性同步编译；Worker/分帧上传属于 PF03；尚未接入生产 viewer（F 只交独立开关补丁）。
 
-验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（这三个文件 36 项；全量 `tests/town-engine-perf-*.test.ts` 现为 285 项）。
+验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（这三个文件 36 项；全量 `tests/town-engine-perf-*.test.ts` 现为 289 项）。
 
 ## PF02-A 联合样板（一栋建筑 + 树 + 路灯 + 动态门）
 
@@ -97,11 +97,12 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 
 - `VariantSlot` 把「公共静态底座」与「离散状态」分开：`basePartIds/baseRevision` 永不属于任何变体资源；`variants[variantId]` 只列该状态独有的部件与 revision。因此状态翻转时重建键里根本没有底座部件。
 - `VariantSet.apply()` 处理权威消息 `{domainId,assetId,stateGroup,stateId,sequence}`：每 slot 严格递增、旧 sequence/未知 slot/未知 variant 直接拒绝；同一状态被权威重申时返回 `changed:false` 与空差异，调用方可零工作跳过。
+- 跨域与合帧语义（`tests/town-engine-perf-variant.test.ts` 新增 4 例锁定）：sequence 是**逐 slot** 的，A 域用 5 不会让 B 域的 2 变旧；`basePartIds` 永不出现在 activated/deactivated，`baseRevision` 在整条切换链上不变；同帧两次状态变更以最新 variant 为准，重放旧 sequence 被拒；未知 slot 的消息不改动任何既有 slot。
 - `VariantSwitchController`：用 `ResourceCache`（租约+字节预算）、`BuildCoordinator`（同一变体并发去重）与 `ThreeRenderPort` 完成「构建→上传→warm→显示→释放旧」。变体上传后先隐藏，warm 通过且未被更新的 sequence 取代才显示；被取代的异步结果永远不会闪现，构建失败/取消保留旧状态可见。重复切换已缓存且 revision 未变的变体是 cache hit：0 build、0 upload。
 - 四 fixture（真实 Three 对象与端口，见 `tests/town-engine-perf-variant.test.ts`）：同房灯开关（只建 bulb；off/on 循环命中缓存）、天空之城梦/空（共享 `sky-wall` 底座永不出现在 build 键）、矿点采集（只换 crystal/rubble，pick target 与碰撞代理节点数、父级、可见性不变）、未央号舱门（五轮开关只上传两个叶片各一次）。
 - 真实玩家路径的边界：F 只提供控制器与状态集，不接管权威状态、拾取、碰撞、联机；宿主把既有状态消息转成 `VariantStateMessage`，由宿主决定哪些状态组走此路径（未知模型仍走原路径）。
 
-验证：`node --import tsx --test tests/town-engine-perf-variant.test.ts`（8 用例）；全量 149 用例见上。
+验证：`node --import tsx --test tests/town-engine-perf-variant.test.ts`（12 用例：8 个原 fixture + 4 个跨域/底座/合帧/未知 slot）；全量 285 用例见上。
 
 ## PF03-A 驻留零重建与持久实例缓冲
 

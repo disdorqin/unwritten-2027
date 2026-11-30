@@ -18,6 +18,19 @@ import {
   type ThreePayload,
 } from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/three-render-port.ts';
 
+type VariantDecision = ReturnType<VariantSet['apply']>;
+type AppliedDecision = Extract<VariantDecision, {applied: true}>;
+type RejectedDecision = Extract<VariantDecision, {applied: false}>;
+
+function applied(decision: VariantDecision): AppliedDecision {
+  if (!decision.applied) throw new Error(`expected applied, got ${decision.reason}`);
+  return decision;
+}
+
+function rejected(decision: VariantDecision): RejectedDecision {
+  if (decision.applied) throw new Error('expected a rejection');
+  return decision;
+}
 function payload(name: string, bytes = 128): ThreePayload {
   const object = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
   object.name = name;
@@ -198,7 +211,7 @@ test('a lamp switch builds only the on parts and re-visiting is a cache hit', as
   assert.deepEqual(visibleNames(scene), ['lamp-off']);
 
   const on = await controller.apply(stateMessage(lamp, 'on', 1));
-  assert.equal(on.applied, true);
+  assert.ok(on.applied);
   assert.equal(on.changed, true);
   assert.equal(on.rebuilt, true);
   assert.equal(on.cacheHit, false);
@@ -406,4 +419,55 @@ test('aborted builds leave the previous variant visible', async () => {
   assert.equal(result.reason, 'aborted');
   assert.equal(result.switched, false);
   assert.deepEqual(visibleNames(scene), []);
+});
+
+test('cross-domain variant epochs are independent', () => {
+  const set = new VariantSet([lampSlot(), skySlot()]);
+  const lamp = applied(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'on', sequence: 5}));
+  assert.ok(lamp.applied);
+  const sky = applied(set.apply({domainId: 'sky', assetId: 'sky-city', stateGroup: 'dream', stateId: 'empty', sequence: 2}));
+  assert.ok(sky.applied, 'a high lamp sequence must not stale a different domain');
+  const lampAgain = rejected(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'off', sequence: 3}));
+  assert.ok(!lampAgain.applied);
+  assert.equal(lampAgain.reason, 'stale-sequence');
+  assert.equal(set.current(variantSlotKey({domainId: 'sky', assetId: 'sky-city', stateGroup: 'dream'}))?.variantId, 'empty');
+});
+
+test('base parts never appear in a transition and the base revision never moves', () => {
+  const set = new VariantSet([lampSlot()]);
+  const key = variantSlotKey({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp'});
+  const on = applied(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'on', sequence: 1}));
+  assert.deepEqual(on.basePartIds, ['lamp-fixture', 'switch-plate']);
+  assert.equal(on.baseRevision, 'lamp-base-r1');
+  assert.deepEqual(on.activatedPartIds, ['bulb-glowing']);
+  assert.deepEqual(on.deactivatedPartIds, []);
+  const off = applied(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'off', sequence: 2}));
+  assert.deepEqual(off.activatedPartIds, []);
+  assert.deepEqual(off.deactivatedPartIds, ['bulb-glowing']);
+  assert.equal(off.baseRevision, 'lamp-base-r1');
+  assert.equal(set.current(key)?.variantId, 'off');
+  const collected = [...on.activatedPartIds, ...on.deactivatedPartIds, ...off.activatedPartIds, ...off.deactivatedPartIds];
+  assert.ok(collected.every((partId) => !on.basePartIds.includes(partId)), 'base parts must stay out of transitions');
+});
+
+test('two state changes in one frame collapse to the latest variant', () => {
+  const set = new VariantSet([lampSlot()]);
+  set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'on', sequence: 7});
+  const off = applied(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'off', sequence: 8}));
+  assert.ok(off.applied);
+  assert.equal(off.variantId, 'off');
+  assert.deepEqual(off.deactivatedPartIds, ['bulb-glowing']);
+  const replay = rejected(set.apply({domainId: 'town', assetId: 'tavern-lamp-1', stateGroup: 'lamp', stateId: 'on', sequence: 7}));
+  assert.ok(!replay.applied);
+  assert.equal(replay.reason, 'stale-sequence');
+  assert.equal(set.snapshot().find((entry) => entry.slotKey === off.slotKey)?.variantId, 'off');
+});
+
+test('a message for an unknown slot leaves every existing slot untouched', () => {
+  const set = new VariantSet([lampSlot()]);
+  const before = set.snapshot();
+  const decision = rejected(set.apply({domainId: 'void', assetId: 'nothing', stateGroup: 'state', stateId: 'on', sequence: 1}));
+  assert.ok(!decision.applied);
+  assert.equal(decision.reason, 'unknown-slot');
+  assert.deepEqual(set.snapshot(), before);
 });
