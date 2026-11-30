@@ -9,6 +9,8 @@ const output=path.resolve(process.argv[2]??'.evidence/goal-b-garden-browser');
 const room=process.argv.includes('--isles')?'isles':'dome';
 const canonical=process.argv.includes('--ga21');
 const glideOnly=process.argv.includes('--glide-only');
+const observeOnly=process.argv.includes('--observe-only');
+if(observeOnly&&(!canonical||room!=='dome'))throw Error('--observe-only requires canonical dome');
 if(glideOnly&&(!canonical||room!=='isles'))throw Error('--glide-only requires --isles --ga21');
 await mkdir(output,{recursive:true});
 const require=createRequire(path.join(root,'package.json'));
@@ -50,10 +52,29 @@ try{
  page.on('pageerror',e=>result.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text()+' @ '+m.location().url)});
  page.on('response',r=>{if(r.status()>=400)result.errors.push(r.status()+' '+r.url())});
  await page.addInitScript(()=>{HTMLCanvasElement.prototype.requestPointerLock=undefined;document.addEventListener('goal-b-garden-frame',e=>window.lastGardenFrame=e.detail);});
- await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-floating-garden-review.html?room='+room+(canonical?'&terrain=ga21':'')+(glideOnly?'&inspect=glide':''),{waitUntil:'domcontentloaded',timeout:60000});
+ await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-floating-garden-review.html?room='+room+(canonical?'&terrain=ga21':'')+(glideOnly?'&inspect=glide':observeOnly?'&inspect=greenhouse':''),{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>window.lastGardenFrame?.draws>0,null,{timeout:45000});await shot('01-entry');
  if(canonical){assert.equal((await snap()).fixture,false);assert.equal((await snap()).terrainRevision,'ga21-terrain-v1');assert.equal((await snap()).terrainSeed,20270102);}
- if(process.argv.includes('--movement-smoke')){
+ if(observeOnly){
+  result.step='local-ecology';
+  const {route,stations}=await page.evaluate(()=>({route:window.goalBGardenCanonicalRoute,stations:window.lastGardenFrame.observationStations}));
+  const nearest=(p,start=0)=>{let best=start,d=Infinity;for(let i=start;i<route.length;i++){const s=Math.hypot(route[i].east-p.east,route[i].north-p.north);if(s<d){best=i;d=s;}}return best;};
+  for(const s of stations.slice(0,2)){await walk(s.east,s.north,.52,false);await page.keyboard.press('e');await shot('observation-'+s.id);}
+  assert.equal((await snap()).observation.count,2);
+  const start=nearest(stations[1]),end=nearest(stations[2],start);
+  // Follow the original polyline without crossing any skipped turn.
+  let p=route[start];await walk(p.east,p.north);
+  let prev;
+  for(let i=start+1;i<=end;i++){
+   const a=route[i-1],b=route[i],dir=Math.sign(b.east-a.east)+','+Math.sign(b.north-a.north);
+   if(prev!==undefined&&dir!==prev)await walk(a.east,a.north);
+   prev=dir;
+  }
+  await walk(stations[2].east,stations[2].north);await page.keyboard.press('e');await shot('observation-crystal');
+  assert.equal((await snap()).observation.complete,true);
+  await page.keyboard.press('r');await page.waitForFunction(()=>window.lastGardenFrame.observation.count===0);await shot('observation-reset');
+  await page.keyboard.press('e');await page.waitForFunction(()=>window.lastGardenFrame.observation.count===1);await shot('observation-repeat');
+ }else if(process.argv.includes('--movement-smoke')){
   result.step='movement-smoke';
   await walk(70,64, .52, false);await shot('movement-east');
   await walk(70,70, .52, false);await shot('movement-north');
