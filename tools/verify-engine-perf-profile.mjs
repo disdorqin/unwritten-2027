@@ -754,6 +754,7 @@ const __epSample = (now) => {
       gpuMs: __epGpu ? __epGpu.read() : null,
       lights: programChanged ? __ep.lightDigest() : undefined,
       staticPkg: profile && profile.staticPkg,
+      arrival: profile && profile.arrival,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       points: renderer.info.render.points,
