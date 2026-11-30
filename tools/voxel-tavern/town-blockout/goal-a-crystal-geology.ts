@@ -1,4 +1,4 @@
-import {BufferGeometry,Float32BufferAttribute,Color,Group,InstancedMesh,MeshStandardMaterial,MeshBasicMaterial,Object3D} from 'three';
+import {BufferGeometry,Float32BufferAttribute,Color,DataTexture,Group,InstancedMesh,MeshStandardMaterial,MeshBasicMaterial,NearestFilter,Object3D,SRGBColorSpace} from 'three';
 import type {CrystalCavernBlock} from './underground-crystal-cavern.js';
 
 type Growth={id:string;pieces:CrystalCavernBlock[];monolith:boolean};
@@ -16,21 +16,21 @@ function faceted(rings:readonly (readonly [number,number,number])[],sides:number
  const v:number[]=[],uv:number[]=[],colors:number[]=[];
  const point=(r:number,k:number)=>{const [y,radius,twist]=rings[r]!,a=k*Math.PI*2/sides+twist;return [Math.cos(a)*radius,y,Math.sin(a)*radius] as const};
  const tri=(a:readonly number[],b:readonly number[],c:readonly number[],shade:number)=>{
-  for(const p of [a,b,c]){v.push(...p);uv.push(p[0]+.5,p[1]);const root=.63+.37*Math.min(1,Math.max(0,p[1]*3));colors.push(shade*root,shade*root,shade*root)}
+  for(const p of [a,b,c]){v.push(...p);uv.push(p[0]+.5,p[1]);const root=rock?.58+.42*Math.min(1,Math.max(0,p[1]*2.8)):.38+.62*Math.min(1,Math.max(0,p[1]*2.2));colors.push(shade*root,shade*root,shade*root)}
  };
  for(let r=0;r<rings.length-1;r++)for(let k=0;k<sides;k++){
   const next=(k+1)%sides,a=point(r,k),b=point(r,next),c=point(r+1,next),d=point(r+1,k);
-  const tone=rock?.58+((k*11+r*7)%13)*.032:[.54,.9,.72,1,.61,.83][k%6]!;
+  const tone=rock?.58+((k*11+r*7)%13)*.032:[.40,.84,.63,1,.50,.91][k%6]!;
   tri(a,d,c,tone);tri(a,c,b,tone);
  }
  for(let k=1;k<sides-1;k++){tri(point(0,0),point(0,k),point(0,k+1),.45);tri(point(rings.length-1,0),point(rings.length-1,k+1),point(rings.length-1,k),.9)}
  const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(v,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.setAttribute('color',new Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingBox();return g;
 }
 const crystalProfiles=[
- [[0,.39,0],[.12,.5,0],[.69,.38,0],[.86,.23,.10],[1,.025,.18]],
- [[0,.36,.17],[.20,.5,.17],[.76,.35,.17],[.91,.16,.17],[1,.015,.17]],
+ [[0,.40,0],[.10,.5,0],[.59,.48,0],[.83,.31,.03],[1,.025,.12]],
+ [[0,.35,.17],[.22,.5,.17],[.68,.45,.17],[.89,.21,.17],[1,.015,.17]],
 ] as const;
-const rockProfile=[[0,.34,.17],[.22,.5,0],[.62,.43,.17],[.87,.27,.34],[1,.11,.34]] as const;
+const rockProfile=[[0,.44,.17],[.18,.5,0],[.54,.46,.15],[.80,.32,.23],[1,.14,.29]] as const;
 type Row={id:string;x:number;y:number;z:number;w:number;h:number;d:number;rz:number;ry?:number;tint:number;kind:0|1|2};
 export function mountGoalACrystalGeology(parent:Group,pieces:readonly CrystalCavernBlock[],trailEast:(n:number)=>number,trailHeight:(n:number)=>number){
  const group=new Group();group.name='goal-a/crystal-geology';const growth=new Map<string,Growth>(),rows:Row[]=[];
@@ -74,20 +74,30 @@ export function mountGoalACrystalGeology(parent:Group,pieces:readonly CrystalCav
  // side-branch/quay/overlook bands. They are scenery, never support or ore.
  for(const [i,n,side] of [[0,14,-1],[1,28,-1],[2,36,-1],[3,44,1],[4,88,-1],[5,94,1]] as const){
   const e=trailEast(n)+side*10.7,h=trailHeight(n);
-  rows.push({id:'outcrop/'+i+'/base',x:e,y:h-.5,z:-n,w:5.4,h:1.8,d:5.2,rz:0,tint:0x626b70,kind:2});
-  rows.push({id:'outcrop/'+i+'/back',x:e+side*2.1,y:h-.48,z:-n-1.1,w:4.7,h:4.4,d:3.7,rz:0,tint:0x4b535d,kind:2});
+  rows.push({id:'outcrop/'+i+'/base',x:e,y:h-.5,z:-n,w:5.4,h:2.1,d:5.2,rz:0,ry:i*.41,tint:0x657e7a,kind:2});
+  rows.push({id:'outcrop/'+i+'/back',x:e+side*2.1,y:h-.48,z:-n-1.1,w:4.7,h:5.1+(i%3)*.7,d:3.7,rz:side*.12,ry:i*.63,tint:0x586b6b,kind:2});
   // Uneven mineral crust on the two rock lobes, still outside the path.
   for(let j=0;j<11;j++){
    const a=j*2.39996,r=j===0?0:j<7?1.15+(j%3)*.35:2.05;
-   const tall=j===0?5.4:j<7?1.35+(j%4)*.85:.55+(j%3)*.37;
-   const wide=j===0?2.0:j<7?.71+(j%3)*.30:.38+(j%3)*.14;
+   const tall=j===0?4.7+(i%3)*.65:j<7?1.25+(j%4)*.69:.55+(j%3)*.37;
+   const wide=j===0?2.75:j<7?1.12+(j%3)*.37:.48+(j%3)*.16;
    rows.push({id:'outcrop/'+i+'/shard-'+j,x:e+Math.cos(a)*r,y:h+(j<7?.55:.27),z:-n+Math.sin(a)*r,w:wide,h:tall,d:wide*.91,rz:Math.PI/9,ry:a,tint:i%3===1?(j%3===0?0x9b77d1:0x70c6eb):j%3===0?0x7ef9df:0x43b8c8,kind:j%2===0?0:1});
   }
  }
  // Crystals are intrinsically luminous. Bake root/face tonal contrast in
  // vertex colors, not extra lamps or a white emissive wash over all hues.
- const crystalMat=new MeshBasicMaterial({vertexColors:true});
- const rockMat=new MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true});
+ // Shared pixel mineral banding. Contrast follows the crystal axis, with
+ // a narrow inner bright vein, not a uniform flat emissive silhouette.
+ const size=32,texels=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const vein=(x+Math.floor(1.5*Math.sin(y*.27))+size)%size;
+  const band=(y+Math.floor(2*Math.sin(x*.31))+size)%19;
+  const value=Math.round(210+((x*13+y*7)%11)- (band===0?18:0)+(vein<3?28:0));
+  texels.set([value,value,value,255],(y*size+x)*4);
+ }
+ const map=new DataTexture(texels,size,size);map.colorSpace=SRGBColorSpace;map.minFilter=map.magFilter=NearestFilter;map.needsUpdate=true;
+ const crystalMat=new MeshBasicMaterial({map,vertexColors:true});
+ const rockMat=new MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,emissive:0x283d40,emissiveIntensity:.28});
  const meshes:InstancedMesh[]=[],pose=new Object3D(),color=new Color();
  for(const kind of [0,1,2] as const){
   const data=rows.filter(r=>r.kind===kind);if(!data.length)continue;
@@ -95,9 +105,9 @@ export function mountGoalACrystalGeology(parent:Group,pieces:readonly CrystalCav
   const batch=new InstancedMesh(geo,kind===2?rockMat:crystalMat,data.length);batch.name='goal-a/crystal-geology/'+(kind===2?'strata':kind===0?'prism-a':'prism-b');
   data.forEach((r,i)=>{pose.position.set(r.x,r.y,r.z);pose.rotation.set(0,r.ry??0,r.rz,'YXZ');pose.scale.set(r.w,r.h,r.d);pose.updateMatrix();batch.setMatrixAt(i,pose.matrix);batch.setColorAt(i,color.setHex(r.tint))});
   batch.computeBoundingBox();batch.computeBoundingSphere();
-  batch.userData={owner:'goal-a',domainId:'underground/crystal',spaceId:'cavern',assetId:batch.name,partId:'mesh',prototypeId:'goal-a/faceted-geology/'+kind,revision:'r1',kind:'instance',state:'S1',resourceOwner:'goal-a/crystal-geology',supportId:'canonical-cavern-route',bounds:{min:batch.boundingBox!.min.toArray(),max:batch.boundingBox!.max.toArray()}};
+  batch.userData={owner:'goal-a',domainId:'underground/crystal',spaceId:'cavern',assetId:batch.name,partId:'mesh',prototypeId:'goal-a/faceted-geology/'+kind,revision:'r2',kind:'instance',state:'S1',resourceOwner:'goal-a/crystal-geology',supportId:'canonical-cavern-route',bounds:{min:batch.boundingBox!.min.toArray(),max:batch.boundingBox!.max.toArray()}};
   group.add(batch);meshes.push(batch);
  }
  parent.add(group);let disposed=false;
- return {group,meshes,rows,dispose(){if(disposed)return;disposed=true;group.removeFromParent();for(const m of meshes){m.dispose();m.geometry.dispose()}crystalMat.dispose();rockMat.dispose();group.clear()}};
+ return {group,meshes,rows,dispose(){if(disposed)return;disposed=true;group.removeFromParent();for(const m of meshes){m.dispose();m.geometry.dispose()}crystalMat.dispose();map.dispose();rockMat.dispose();group.clear()}};
 }
