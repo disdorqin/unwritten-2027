@@ -7,7 +7,7 @@
 `--quick` 只跑静态四阶段（约 11s）；`--only compiler-sample,sky-city` 只跑指定阶段。它只证明模块仍能在真实 WebGL 下加载并匹配自己的计数器，**不测量帧率，也不是 PF07 发布证据**。
 同内容回归：`engine-perf/evidence-baseline.json` 记录每个浏览器阶段的确定性计数（draws/triangles/chunks/bytes/AO·lightMap texel 数、材质键、revision），一键复核会逐项比对并在漂移时失败。2026-11-29 实测：把 `sky-city.stats.callsBefore` 改成 999 后该阶段报 FAIL，改回 112 后 PASS。改动行为后用 `--update-baseline` 显式重录；`--no-baseline` 只跑功能检查。计时字段（bakeMs/loadMs/fetchMs）刻意不入基线。
 
-`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：59 处证据引用必须存在且非 `ok:false`；基线 11 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 19 行工包表内 61 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡 41 个完成行共 109 处引用必须可解析；31 个记录提交必须能在仓库里解析；README 的「引擎默认值」表 4 行必须与 `assets/option-defaults.ts` 的声明逐字一致。实测两处负例都会立即 FAIL：把 README 改成「12 个真实 WebGL 校验器」、把默认值表的 `maxTriangles 60000` 改成 `50000`。
+`docs-audit` 是独立的文档-证据门禁（`tools/check-engine-perf-docs.mjs`）：60 处证据引用必须存在且非 `ok:false`；基线 11 个浏览器阶段必须与校验器定义、README 的校验器数量三方一致；交接文档 5 处本地路径与 5 个 `file.ts:line` 锚点必须仍在原位；交接文档 §1 的 19 行工包表内 61 处文件/测试/证据引用必须存在（代码路径还必须已被 Git 跟踪）；进度卡 42 个完成行共 111 处引用必须可解析；32 个记录提交必须能在仓库里解析；README 的「引擎默认值」表 4 行必须与 `assets/option-defaults.ts` 的声明逐字一致。实测两处负例都会立即 FAIL：把 README 改成「12 个真实 WebGL 校验器」、把默认值表的 `maxTriangles 60000` 改成 `50000`。
 
 接线契约另有独立单测 `tests/town-engine-perf-handoff-contract.test.ts`（6 用例）：`createAerialInstanceBatches()` 必须提供 `{group,update,warm}` 且相机不变时重复 `update` 零上传/零重建；三个半径包经 `loadStaticPack` 解码后的 revision/统计必须与 manifest 一致，篡改魔数/版本或截断字节必须抛错；宿主 `materialFor` 覆盖的材质不得被 `dispose()` 释放；lightMap 侧车必须保留 `axis` 且轴漂移即报错；impostor manifest 的列数/瓦片/覆盖/图集文件仍满足 field 与 planner 的假设。
 
