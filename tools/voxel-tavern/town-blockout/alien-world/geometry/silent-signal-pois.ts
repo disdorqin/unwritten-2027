@@ -1,5 +1,5 @@
 import {
-  Box3, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
+  Box3, BoxGeometry, BufferGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
   MeshStandardMaterial, TorusGeometry, Vector3,
 } from 'three';
 import {industrialSurface} from './industrial-surface.js';
@@ -33,8 +33,8 @@ export interface CraterTerrainContext {
 }
 
 const MAT = {
-  basalt: new MeshStandardMaterial({ color: '#252a32', roughness: 0.94, flatShading: true }),
-  shadow: new MeshStandardMaterial({ color: '#141920', roughness: 0.91, flatShading: true }),
+  basalt: new MeshStandardMaterial({ color: '#414d59', roughness: 0.94, flatShading: true }),
+  shadow: new MeshStandardMaterial({ color: '#2b3541', roughness: 0.91, flatShading: true }),
   silver: new MeshStandardMaterial({ color: '#929ba7', metalness: 0.48, roughness: 0.57, flatShading: true }),
   pale: new MeshStandardMaterial({ color: '#bdc5ce', metalness: 0.36, roughness: 0.64, flatShading: true }),
   cold: new MeshStandardMaterial({ color: '#69c8d9', emissive: '#174552', emissiveIntensity: 0.42, metalness: 0.2, roughness: 0.38 }),
@@ -338,6 +338,12 @@ export function createSilentObservationCenter(): SilentPoiAsset {
   // Central map table, three instrument pedestals, and a segmented long-baseline array.
   cylinder(group, MAT.shadow, [0, 0.8, 0], 2.6, 2.9, 1.6, 8);
   cylinder(group, MAT.cold, [0, 1.68, 0], 2.2, 2.2, 0.14, 12);
+  // Readable chart on the existing instrument, not a new task surface.
+  const chartMaterial=new MeshStandardMaterial({map:industrialSurface('star-chart'),color:0xe2eef2,emissive:'#153743',emissiveIntensity:.48,roughness:.82});
+  const chart=mesh(new CircleGeometry(2.12,12),chartMaterial,[0,1.753,0]);
+  chart.rotation.x=-Math.PI/2;chart.name='goal-a/silent-observatory/star-chart-surface';
+  chart.userData.assetDescriptor={owner:'goal-a',assetId:chart.name,domainId:'alien-signal-observatory',spaceId:'observation-center/chart-table',renderClass:'S0',geometryRev:'chart-disk-r1',materialRev:'star-chart-pixel-r1',collisionOwner:'original-chart-table',resourceOwner:'observation-center-array'};
+  group.add(chart);
   const instrumentCollisions: SilentCollisionBox[] = [];
   for (let i = 0; i < 3; i++) {
     const a = i * Math.PI * 2 / 3 - Math.PI / 2;

@@ -98,6 +98,17 @@ function box(
   position: readonly [number, number, number], material: THREE.Material, blocks = true,
 ): THREE.Mesh {
   const geometry = new THREE.BoxGeometry(...size);
+  // The six faces repeat at a physical 2.4m panel scale instead of
+  // stretching one 64px plate across a 25m building wall.
+  if(material instanceof THREE.MeshStandardMaterial&&material.map){
+    const uv=geometry.getAttribute('uv');
+    const axes=[[size[2],size[1]],[size[2],size[1]],[size[0],size[2]],[size[0],size[2]],[size[0],size[1]],[size[0],size[1]]];
+    for(let f=0;f<6;f++)for(let j=0;j<4;j++){
+      const i=f*4+j,[w,h]=axes[f]!;
+      uv.setXY(i,uv.getX(i)*Math.max(1,w!/2.4),uv.getY(i)*Math.max(1,h!/2.4));
+    }
+    uv.needsUpdate=true;
+  }
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name;
   mesh.position.set(...position);
@@ -260,7 +271,8 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
   // Interior map/controls and service racks leave a continuous 4m central walk lane from the door.
   box(m, 'survey-map-table-base', [3.6, 1.25, 1.8], [-7.8, 1.65, 2.2], p.dark);
   box(m, 'survey-map-tabletop', [4.1, 0.22, 2.3], [-7.8, 2.38, 2.2], p.ochre, false);
-  box(m, 'survey-map-slate', [3.3, 0.08, 1.6], [-7.8, 2.53, 2.2], p.glass, false);
+  const survey=box(m, 'survey-map-slate', [3.3, 0.08, 1.6], [-7.8, 2.53, 2.2], p.glass, false);
+  survey.material=new THREE.MeshStandardMaterial({map:industrialSurface('survey'),color:0xe1e4c8,emissive:'#183627',emissiveIntensity:.38,roughness:.8});
   for (let i = 0; i < 4; i++) {
     box(m, `survey-board-frame-${i}`, [1.35, 2.1, 0.2], [-10.2 + i * 1.6, 3.25, -6.2], p.ochre);
     box(m, `survey-board-face-${i}`, [1.05, 1.68, 0.12], [-10.2 + i * 1.6, 3.3, -6.0], i === 1 ? p.light : p.dark, false);
@@ -321,7 +333,7 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
     cylinder(m, `generator-top-cap-${i}`, 2.1, 2.1, 0.35, [x, 4.5, 2.2], p.ochre, 10);
     for (let fin = 0; fin < 6; fin++) {
       const angle = fin * Math.PI / 3;
-      const finMesh = box(m, `generator-fin-${i}-${fin}`, [0.22, 2.1, 3.7],
+      const finMesh = box(m, `generator-fin-${i}-${fin}`, [0.22, 2.1, .4],
         [x + Math.cos(angle) * 2.1, 2.7, 2.2 + Math.sin(angle) * 2.1], p.dark, false);
       finMesh.rotation.y = -angle+Math.PI/2;
     }
