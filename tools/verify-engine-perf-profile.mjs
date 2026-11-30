@@ -54,6 +54,7 @@ function parseArgs(argv) {
     primeBeforeJump: false,
     primeRadius: 60,
     primeBudget: 4,
+    primeDraw: false,
     isolated: false,
     browser: 'chrome',
     server: true,
@@ -82,6 +83,7 @@ function parseArgs(argv) {
     else if (arg === '--prime-before-jump') options.primeBeforeJump = true;
     else if (arg === '--prime-radius') options.primeRadius = Math.max(8, Number(next()) | 0);
     else if (arg === '--prime-budget') options.primeBudget = Math.max(1, Number(next()));
+    else if (arg === '--prime-draw') options.primeDraw = true;
     else if (arg === '--audit') options.audit = true;
   else if (arg === '--compile') options.compile = true;
   else if (arg === '--apply-region') options.applyRegion = true;
@@ -530,6 +532,35 @@ __ep.warmRegion = async (options = {}) => {
       renderer.initTexture(texture);
       uploaded += 1;
     }
+    let drawMs = 0;
+    if (options.draw) {
+      const drawStarted = performance.now();
+      const warmCamera = new camera.constructor(camera.fov, 1, 0.1, 6000);
+      warmCamera.position.set(center[0], 900, -center[1]);
+      warmCamera.up.set(0, 0, -1);
+      warmCamera.lookAt(center[0], 0, -center[1]);
+      renderer.setScissorTest(true);
+      renderer.setScissor(0, 0, 1, 1);
+      renderer.setViewport(0, 0, 1, 1);
+      // Only the destination region is drawn: keeping the rest of the town visible
+      // would drag its shadow maps and buffers into the pass (measured at 4.4s),
+      // which tests the whole scene rather than the bytes the jump needs.
+      const masked = [];
+      scene.traverse((object) => {
+        if (!object.isMesh || meshes.indexOf(object) >= 0) return;
+        if (!object.visible) return;
+        masked.push(object);
+        object.visible = false;
+      });
+      try {
+        renderer.render(scene, warmCamera);
+      } finally {
+        for (const object of masked) object.visible = true;
+        renderer.setScissorTest(false);
+        // getViewport needs a Vector4 (it calls target.copy); the page is sized
+      }
+      drawMs = performance.now() - drawStarted;
+    }
     return {
       meshes: meshes.length,
       programsBefore,
@@ -538,6 +569,7 @@ __ep.warmRegion = async (options = {}) => {
       textures: collected.textures.length,
       uploadedTextures: uploaded,
       ms: performance.now() - started,
+      drawMs,
     };
   } catch (error) {
     return {meshes: meshes.length, error: String((error && error.message) || error), ms: performance.now() - started};
@@ -857,7 +889,7 @@ async function runScenario(page, site, options, config = {}) {
   // cold arm with every other condition unchanged.
   if (options.primeBeforeJump) {
     const curated = site.expect ?? [0, 0];
-    const prime = await page.evaluate(({center, radius, budgetMs}) => globalThis.__enginePerf.warmRegion({center, radius, budgetMs}), {center: curated, radius: options.primeRadius, budgetMs: options.primeBudget});
+    const prime = await page.evaluate(({center, radius, budgetMs, draw}) => globalThis.__enginePerf.warmRegion({center, radius, budgetMs, draw}), {center: curated, radius: options.primeRadius, budgetMs: options.primeBudget, draw: options.primeDraw});
     siteSetup.push({step: 'primeBeforeJump', result: prime});
     await waitFrames(page, 3);
   }

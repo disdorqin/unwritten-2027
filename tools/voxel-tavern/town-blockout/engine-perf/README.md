@@ -232,14 +232,17 @@ planImpostorLod(placements, camera, previousTiers, {columnsByPrototype})
 
 ### 进入前预热的真实结果（2026-11-29，单对抽样，不是 A/B/A）
 
-`tools/verify-engine-perf-profile.mjs --prime-before-jump` 在跳转之前，对目标落点半径 60m 内的网格做一次真实预热：逐网格 `renderer.compile`，再经 `collectSeamTextures` + `renderer.initTexture` 上传材质纹理。两支都只跑 `--sites craterRim --steps 16 --rounds 1 --configs default --cold --isolated`，差别只有预跳转预热开关。
+`tools/verify-engine-perf-profile.mjs --prime-before-jump` 在跳转之前，对目标落点半径 60m 内的网格做一次真实预热：逐网格 `renderer.compile`，再经 `collectSeamTextures` + `renderer.initTexture` 上传材质纹理；加 `--prime-draw` 时还会用目的地俯视相机在 1×1 剪裁下真实绘制一次，强制顶点/索引缓冲上传。四支都只跑 `--sites craterRim --steps 16 --rounds 1 --configs default --cold --isolated`，差别只有预跳转预热方式。
 
 | 臂 | still p95 | firstTurn p95 | firstTurn max | 预热统计 |
 | --- | --- | --- | --- | --- |
-| 冷启动（无预热） | 17.5ms | 33.5ms | 1149.7ms | — |
-| 预跳转预热 | 17.3ms | 50.0ms | 1116.4ms | 258 网格、+13 程序、48 纹理、24ms |
+| 冷启动（无预热） | 21.1ms | 45.9ms | 1099.7ms | — |
+| 预跳转 compile+texture | 17.3ms | 50.0ms | 1116.4ms | 258 网格、+13 程序、48 纹理、24ms |
+| 预跳转 + 整场景强制绘制 | 33.3ms | 53.4ms | 1433.0ms | 同上 + drawMs 4447ms |
+| 预跳转 + 仅目标区域强制绘制 | 33.3ms | 52.4ms | 1466.4ms | 258 网格 + drawMs 535ms |
 
-结论（负结果，不夸大）：预跳转预热只多编译 13 个程序、上传 48 张纹理；首转最大帧从 1149.7ms 到 1116.4ms 属噪声级，p95 反而更差。**这证明只靠 `renderer.compile` 提前编译程序与纹理不足以消除坑口首转长帧**：剩余成本在首次真实绘制的顶点/索引缓冲上传，以及 current 光照/雾组合下未被覆盖的程序变体；有效的做法是 PF03-A 的驻留上传预算，或更早地做一次真实绘制把上传摊到移动过程中。两臂是冷启动单对，不是 ABBA，不构成发布证据。
+结论（负结果，不夸大）：预跳转预热只多编译 13 个程序、上传 48 张纹理。整场景强制绘制要 4.4s（把全镇压进一次 1px 绘制，连阴影贴图都算进去）；把绘制限制到目标区域后降到 535ms，但两支的坑口首转最大帧仍在 1.1–1.47s 区间，没有随预热缩小。**这证明问题不只是着色器/纹理/目标区域顶点缓冲的首显上传**——一次真实区域绘制之后长帧依旧存在，剩余成本更可能在宿主侧的区块重建/流送/GC（`gapMs` 不归属任何测量阶段），那不在 `engine-perf` 可触达的路径里。PF03-A 的驻留上传预算仍是生产侧的正确杠杆，但必须由公共 viewer 接线后做 ABBA 才能证明收益；本表是冷启动单对抽样，不是 ABBA，不构成发布证据。
+
 
 ### 坑口首转 A/B/A（PF03-A batcher，2026-11-29）
 
