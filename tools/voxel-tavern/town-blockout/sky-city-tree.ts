@@ -215,6 +215,17 @@ function buildTree(owner: Group,art:boolean) {
   if(art){
     const trunk=owner.getObjectByName('sky-city-ancient-tree') as Mesh<BufferGeometry,MeshLambertMaterial>;
     const grain=createSkyCitySurfaceGrain();grain.repeat.set(1,3);trunk.material.map=grain;
+    const p=trunk.geometry.getAttribute('position'),c=trunk.geometry.getAttribute('color');
+    // Mottled longitudinal bark along the existing surfaces, no new mesh or
+    // collider. Dark lower grooves gradually transition to lighter wood.
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      const a=Math.atan2(z,x),rib=.5+.5*Math.sin(a*31+y*.91+Math.sin(y*.62)*1.8);
+      const weather=.5+.5*Math.sin(x*3.6+z*4.7+y*.73);
+      const tint=.80+.22*rib+.12*weather;
+      c.setXYZ(i,c.getX(i)*tint,c.getY(i)*tint,c.getZ(i)*tint);
+    }
+    c.needsUpdate=true;
   }
   leaves.finish(crown, 'sky-city-crown-leaves'); if(art)crown.add(buildSkyCrownArt(crownBoughs));owner.add(crown);
   const rootGlow = new Group(); rootGlow.name='sky-city-root-pulse'; roots.finish(rootGlow,'sky-city-root-vein');

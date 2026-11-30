@@ -50,9 +50,11 @@ export function buildGardenWetland(o:Options){
  const mat=new MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.24,metalness:.16,transparent:true,opacity:.84,depthWrite:false,side:DoubleSide});
  const water=new Mesh(geo,mat);water.name='canonical-shallow-water-visual';water.userData={visualOnly:true,support:false,collision:false,level,maxDepth};group.add(water);
  const blockers:{minE:number;maxE:number;minN:number;maxN:number;minY:number;maxY:number}[]=[];
- const place=(name:GardenArtName,e:number,n:number,y:number,w:number,h:number,d:number,yaw:number,uniform:boolean)=>{
+ const place=(name:GardenArtName,e:number,n:number,y:number,w:number,h:number,d:number,yaw:number,uniform:boolean,rootInGround=false)=>{
   const src=o.kit.models.get(name);if(!src)throw Error('Missing art '+name);
-  const root=new Group(),fit=new Group(),model=src.clone(true);fit.rotation.y=yaw;fit.add(model);fit.updateMatrixWorld(true);
+  const root=new Group(),fit=new Group(),model=src.clone(true);
+  if(rootInGround&&(name==='Houseplant_6'||name==='Houseplant_3')){model.getObjectByName(name+'_1')?.removeFromParent();model.getObjectByName(name+'_2')?.removeFromParent();}
+  fit.rotation.y=yaw;fit.add(model);fit.updateMatrixWorld(true);
   const box=new Box3().setFromObject(fit),s=box.getSize(new Vector3()),center=box.getCenter(new Vector3());
   const scaled=new Group();const sizes=[w/s.x,h/s.y,d/s.z];if(uniform)scaled.scale.setScalar(Math.min(...sizes));else scaled.scale.set(...sizes as [number,number,number]);
   fit.position.set(-center.x,-box.min.y,-center.z);scaled.add(fit);root.add(scaled);root.position.set(e,y,-n);root.name='wetland-'+name;root.userData={source:'existing Quaternius CC0',visualOnly:uniform};return root;
@@ -81,6 +83,17 @@ export function buildGardenWetland(o:Options){
    if(y<level-.07||y>level+.55||!safe(e,n,1)||o.blocked(e,n,y,.5,1.8))continue;
    const name:GardenArtName=i%5===0?'Flower_4':i%2?'Plant_5':'Lettuce_4';
    group.add(place(name,e,n,Math.max(y-.025,level-.035),.70,.52+(i%3)*.14,.72,a+i*.71,true));groundCover++;
+  }
+  // Three irregular banks of mature broadleaf vegetation. Keep these low,
+  // rooted in actual soil and clear of the existing routes and rock collision.
+  for(const [k,angle] of (o.room==='dome'?[.32,2.65,4.4]:[.4,2.15,5.15]).entries()){
+   for(let j=0;j<10;j++){
+    const a=angle+(j%5-2)*.105,rr=7.2+Math.floor(j/5)*1.12;
+    const e=c.e+Math.cos(a)*rr,n=c.n+Math.sin(a)*rr,y=sample(e,n).y;
+    if(y<level-.025||y>level+.85||!safe(e,n,1.2)||o.blocked(e,n,y,.65,1.8))continue;
+    const name:GardenArtName=(j+k)%3===0?'Houseplant_3':'Houseplant_6';
+    group.add(place(name,e,n,y-.045,1.25,.68+(j%3)*.12,1.2,a+j*1.7,true,true));groundCover++;
+   }
   }
   // Three asymmetrical rock outcrops; choose dry supported sites outside the
   // water and route. Preserve real mesh shape with uniform scale per piece.
