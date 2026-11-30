@@ -346,3 +346,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 CA03 静默观测中心可视星图刻度
 - 在既有中央星图台上增设16个抬高的八向主刻度/副刻度，作业空间固定在`observation-center/chart-table-alignment`；复用站内silver/cold/pale色材及原星图几何，不加点光源、碰撞、互动/交互权限、未知状态或新奖励。S0资产根、revision、domain/space、稳定asset/prototype IDs、resource/collision owner齐全，生命周期仍由现有观测中心处置。
 - 同位第一人称取样图`.evidence/goal-a-ca03/silent-observatory-service-marks.jpg`：在原中心星图任务点从正常路线键鼠瞄准并操作后生成；图为本地candidate preview，不是production viewer或手机真机。原测试焦点位于台面以下遮挡区，已将interaction focus改到可见的星图主刻度；未改变任务含义、范围、奖励/协议/权限。复核`tests/town-alien-silent-poi.test.ts`、`tests/town-alien-field-interactions.test.ts`，均9/9组合定向通过；观测中心完整第一人称进站、操作、星台踏阶往返与路线回门独测1/1（6.4m）通过。CA03其它细节、GA25/26、CA04与R7仍未闭。
+
+## 2026-11-30 CA02 勇士城集市后沿六类静态陈设样件
+- 在原 `underground-warrior-city-candidate` 的市场拱廊后沿新增六类原生盒体素静态原型：箍桶、角铁木箱、残口石柱段、铁壁托架、三层货架、石托静态火炬，各两处，共12件。只选现有勇士城 `shell.canStand` 支撑且避开既有实体/CA01拱门包络的后沿挂点；与市场公共通路保持分离。S0组合根/S1部件描述符包含稳定asset/prototype ID、局部边界、domain/space、render与资源/碰撞owner；原生16px最近邻像素贴图沿用灰石/赭木/冷铁色相，不引用或复制外部几何/贴图。各件碰撞盒与Three坐标 `Z=-north` 对齐，并追加到候选静态足碰撞索引。
+- `tests/town-blockout-underground-warrior-ca02-market-props.test.ts`核六类原型/12个实例、匹配碰撞及公开走道净空；城市实例/碰撞索引回归更新以计入CA01四拱和本CA02实例。CA02+CA01+city-index+deep-assembly 定向5/5；`node tools/run.mjs check`及`git diff --check`通过。`node tools/verify-underground-warrior-city.mjs .evidence/goal-a-ca02`本地离线评审成功：8机位均可站立、页错误0、gate至E9第一人称W步进9m且拒绝0；后沿机位图 `.evidence/goal-a-ca02/marketStorage.png` 可见新增纹理箱件。此为SwiftShader本机candidate fixture，低FPS不作性能证据，不等于production/C2 viewer、多人或手机验收。
+- 这是CA02的集市后沿部分包，不覆盖空白边缘规范要求的全部camp/tavern/palace地点与全部变体，更不宣称CA02完成；GA13–20、GA25/26、CA04与R7仍未收工。

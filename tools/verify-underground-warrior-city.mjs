@@ -12,7 +12,7 @@ let browser;const report={scope:'local unregistered -165 candidate; existing ass
 try{await server.listen();browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:.8});page.on('pageerror',e=>report.errors.push(String(e)));
 await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/city-review',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.cityReview?.inspect().frames>2);
-for(const name of ['gate','street','square','tavern','forge','market','exit']){
+for(const name of ['gate','street','square','tavern','forge','market','marketStorage','exit']){
  assert.ok(await page.evaluate(name=>window.cityReview.setView(name),name),name+' standing point blocked');
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  const stats=await page.evaluate(()=>window.cityReview.inspect());const shot=await page.screenshot({path:resolve(out,name+'.png')});assert.ok(shot.byteLength>10000);report.views[name]=stats;

@@ -5,6 +5,7 @@ import {mountWarriorStoneDistrict} from './underground-warrior-stone-district.js
 import {createWarriorForgeHall,warriorForgeHallSite} from './underground-warrior-forge-hall.js';
 import {createWarriorSquare} from './underground-warrior-square.js';
 import {mountWarriorCa01ArchSample} from './underground-warrior-ca01-arch-sample.js';
+import {mountWarriorCa02MarketProps} from './underground-warrior-ca02-market-props.js';
 import {createWarriorForgePractice} from './town-c-r30-forge-practice.js';
 /** Offline candidate assembly, not a production registration or authority port.
  * Reuses existing canonical assets, at their actual relative ENY positions. */
@@ -30,7 +31,11 @@ export function createWarriorCityCandidate(){
    const q=shell.passageLocal(e,n,.045,h);
    return !!q&&Math.abs(q.floor)<.001&&!baseIndex.blocks(e,n,q.floor,.045,h);
  });
- const colliders=[...existing,...ca01Arch.colliders];
+ const ca01Index=createStaticFootIndex([...existing,...ca01Arch.colliders]);
+ const ca02MarketProps=mountWarriorCa02MarketProps(group,(e,n,r)=>{
+   return shell.canStand(e,n,0,r)&&!ca01Index.blocks(e,n,0,r);
+ });
+ const colliders=[...existing,...ca01Arch.colliders,...(ca02MarketProps.kind==='ready'?ca02MarketProps.colliders:[])];
  const collisionIndex=createStaticFootIndex(colliders);
  function canStand(e:number,n:number,y=0,r=.27){
    if(!shell.canStand(e,n,y,r))return false;
@@ -72,8 +77,8 @@ export function createWarriorCityCandidate(){
    child.visible=false;
  }
  let instancedPieces=0;group.traverse(o=>{if(o instanceof InstancedMesh&&o.visible)instancedPieces+=o.count});
- return {group,shell,district,forge,forgePractice,square,ca01Arch,canStand,colliders,instancedPieces,spatialChunks,
+ return {group,shell,district,forge,forgePractice,square,ca01Arch,ca02MarketProps,canStand,colliders,instancedPieces,spatialChunks,
    dispose(){group.removeFromParent();for(const chunk of spatialChunks){chunk.removeFromParent();chunk.dispose();}
      for(const material of simpleMaterials.values())material.dispose();
-     forgePractice.dispose();ca01Arch.dispose();square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
+     forgePractice.dispose();if(ca02MarketProps.kind==='ready')ca02MarketProps.dispose();ca01Arch.dispose();square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
 }

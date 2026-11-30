@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {InstancedMesh} from 'three';
 import {createWarriorCityCandidate} from '../tools/voxel-tavern/town-blockout/underground-warrior-city-candidate.js';
 import {createStaticFootIndex} from '../tools/voxel-tavern/town-blockout/town-c-static-foot-index.js';
 test('city retains every physical instance and indexed clearance equals exhaustive boxes',()=>{
  const city=createWarriorCityCandidate(),shell=city.shell;
  try{
-  assert.equal(city.instancedPieces,17298);assert.equal(shell.count,7620);
+  const ca02Count=city.ca02MarketProps.kind==='ready'?city.ca02MarketProps.group.children.reduce((count,mesh)=>count+(mesh instanceof InstancedMesh?mesh.count:0),0):0;
+  assert.equal(city.instancedPieces,17298+city.ca01Arch.count+ca02Count);assert.equal(shell.count,7620);
   const boxes=[...city.colliders,...shell.solids.map(p=>({min:[p.e-p.w/2,p.y-p.h/2,-p.n-p.d/2],max:[p.e+p.w/2,p.y+p.h/2,-p.n+p.d/2]}))];
   const index=createStaticFootIndex(boxes);
   let worst=0;
