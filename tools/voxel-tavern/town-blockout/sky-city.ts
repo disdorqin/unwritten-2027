@@ -7,6 +7,7 @@ import { buildSkyCitySilhouette, updateSkyCitySilhouette } from './sky-city-silh
 import type { SkyCityFoot } from './sky-city-site';
 import { buildSkyCityTower } from './sky-city-tower';
 import { buildSkyCityTree } from './sky-city-tree';
+import {buildSkyCityCloudscape} from './sky-city-cloudscape';
 
 export type SkyCityTier = 'hidden' | 'silhouette' | 'full';
 export type { SkyCityFoot } from './sky-city-site';
@@ -21,11 +22,11 @@ export function skyCityTier(view: 'ground' | 'summit' | 'aircraft' | 'city', dis
   return 'silhouette';
 }
 
-function* buildCity(group:Group,art:boolean) {
+function* buildCity(group:Group,art:boolean,cloudArt:boolean) {
   // Build disjoint canonical components one at a time while still on the
   // silhouette. The partially constructed group is never exposed to walking
   // or rendering; near arrival completes any remaining stages synchronously.
-  const island = buildSkyCityIsland(art);group.add(island.group);yield;
+  const island = buildSkyCityIsland(art);group.add(island.group);if(cloudArt)group.add(buildSkyCityCloudscape().group);yield;
   const tree = buildSkyCityTree(art);group.add(tree.group);yield;
   const buildings = buildSkyCityBuildings();group.add(buildings.group);yield;
   const tower = buildSkyCityTower();group.add(tower.group);yield;
@@ -89,7 +90,7 @@ function disposeModel(root: Group) {
   root.removeFromParent();
 }
 
-export function mountSkyCity(parent: Group,art=true) {
+export function mountSkyCity(parent: Group,art=true,cloudArt=art) {
   let silhouette: Group | undefined;
   type FullModel=ReturnType<typeof buildCity> extends Generator<unknown,infer T,unknown>?T:never;
   let full: FullModel | undefined;
@@ -98,7 +99,7 @@ export function mountSkyCity(parent: Group,art=true) {
   let current: SkyCityTier = 'hidden';
   function prepare(){
     if(full)return true;
-    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup,art)}
+    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup,art,cloudArt)}
     const result=pending.next();
     if(result.done){full=result.value;pending=undefined;preparedGroup=undefined;}
     return !!full;

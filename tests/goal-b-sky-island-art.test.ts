@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {Box3,Group,Mesh} from 'three';
+import {Box3,Group,Mesh,InstancedMesh,Matrix4,Vector3} from 'three';
 import {mountSkyCity} from '../tools/voxel-tavern/town-blockout/sky-city';
 
 test('sculpted island and crown preserve surveyed support, original collision and shared dream geometry',()=>{
@@ -17,6 +17,20 @@ test('sculpted island and crown preserve surveyed support, original collision an
   const roots=b.group.getObjectByName('sky-island-hanging-root-network') as Mesh;
   assert.ok(roots?.isMesh);const bounds=new Box3().setFromObject(roots);
   assert.ok(bounds.max.y< -10);assert.equal(roots.userData.support,false);
+  const cloud=b.group.getObjectByName('sky-city-shared-cloudscape')!;
+  assert.equal(cloud.userData.support,false);assert.equal(cloud.userData.collision,false);
+  const matrix=new Matrix4(),point=new Vector3(),scale=new Vector3();
+  let puffs=0;
+  for(const child of cloud.children.filter(o=>o.visible)){
+   const mesh=child as InstancedMesh;assert.ok(mesh.isInstancedMesh);
+   assert.equal(mesh.raycast({} as never,[] as never),undefined);
+   for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,matrix);point.setFromMatrixPosition(matrix);scale.setFromMatrixScale(matrix);
+    assert.ok((point.y+scale.y)*cloud.scale.y+cloud.position.y<=-38+1e-4);
+    puffs++;
+   }
+  }
+  assert.ok(puffs>1000);
   const crown=b.group.getObjectByName('sky-city-broadleaf-crown-surface') as Mesh;
   assert.equal(crown.userData.leafCount,1280);
   const trunk=b.group.getObjectByName('sky-city-ancient-tree') as Mesh;

@@ -26,7 +26,8 @@ scene.add(islandFrame);
 const artParams=new URLSearchParams(location.search);
 const islandArt=artParams.get('islandArt')!=='before';
 const artInspect=artParams.get('artInspect');
-const city = mountSkyCity(islandFrame,islandArt);
+const cloudArt=islandArt&&artParams.get('cloudscape')!=='before';
+const city = mountSkyCity(islandFrame,islandArt,cloudArt);
 const skyActivities=createGoalBSkyExplorationActivities();
 const skyStations=buildGoalBSkyActivityStations();
 islandFrame.add(skyStations.group);
@@ -305,10 +306,11 @@ renderer.setAnimationLoop(now => {
     const focus=skyActivities.focus(activeSkyActivity,foot,activityVisible(activeSkyActivity),now);
     if(!focus.accepted){activeSkyActivity=undefined;activityPanel.hidden=true;}
   }
+  clouds.visible=view!=='ground'&&(!cloudArt||city.current()!=='full');
   city.update(elapsed);
   renderer.render(scene, camera);
   document.dispatchEvent(new CustomEvent('sky-city-frame', { detail: {
-    view, tier: city.current(), foot, yaw, islandArt,artInspect,camera:camera.position.toArray(),night:reviewNight, dream:reviewDream, observatoryAccess:city.footModel()?.observatoryAccess, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
+    view, tier: city.current(), foot, yaw, islandArt,cloudArt,artInspect,camera:camera.position.toArray(),night:reviewNight, dream:reviewDream, observatoryAccess:city.footModel()?.observatoryAccess, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles, flight: approach.snapshot().flight,
   } }));
 });

@@ -9,7 +9,8 @@ await mkdir(out,{recursive:true});
 const require=createRequire(path.join(root,'package.json')),vr=createRequire(path.join(root,'tools/voxel-tavern/package.json'));
 const {createServer}=await import(pathToFileURL(path.join(path.dirname(vr.resolve('vite/package.json')),'dist/node/index.js')));
 const {chromium}=require('playwright');
-const result={source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),status:'failed',scope:'actual full sky city candidate; exterior art cameras and local supported tree pose; not transfer',shots:[],errors:[]};
+const cloudOnly=process.argv.includes('--cloud-only');
+const result={cloudOnly,source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),status:'failed',scope:'actual full sky city candidate; exterior art cameras and local supported tree pose; not transfer',shots:[],errors:[]};
 let server,browser,page;
 try{
  server=await createServer({root,configFile:false,server:{host:'127.0.0.1',port:0},logLevel:'warn'});await server.listen();
@@ -22,8 +23,8 @@ try{
   let prior;
   for(const mode of ['before','sample']){
    result.step=pose+'-'+mode;
-   await page.goto(base+'?artInspect='+pose+(mode==='before'?'&islandArt=before':''),{waitUntil:'domcontentloaded',timeout:60000});
-   await page.waitForFunction(({pose,mode})=>window.lastSkyFrame?.tier==='full'&&window.lastSkyFrame.artInspect===pose&&window.lastSkyFrame.islandArt===(mode==='sample')&&window.lastSkyFrame.drawCalls>0,{pose,mode},{timeout:45000});
+   await page.goto(base+'?artInspect='+pose+(mode==='before'?(cloudOnly?'&cloudscape=before':'&islandArt=before'):''),{waitUntil:'domcontentloaded',timeout:60000});
+   await page.waitForFunction(({pose,mode,cloudOnly})=>window.lastSkyFrame?.tier==='full'&&window.lastSkyFrame.artInspect===pose&&window.lastSkyFrame.islandArt===(cloudOnly||mode==='sample')&&window.lastSkyFrame.cloudArt===(mode==='sample')&&window.lastSkyFrame.drawCalls>0,{pose,mode,cloudOnly},{timeout:45000});
    const state=await page.evaluate(()=>window.lastSkyFrame);
    if(prior){assert.deepEqual(state.camera,prior.camera);assert.deepEqual(state.foot,prior.foot);}
    prior=state;
