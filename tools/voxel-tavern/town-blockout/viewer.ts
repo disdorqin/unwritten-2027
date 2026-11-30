@@ -58,7 +58,7 @@ import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-insta
 import { createArrivalCompiler } from './engine-perf/adapters/arrival-compile';
 import { createLightBudget } from './engine-perf/adapters/light-budget';
 import { createStaticRegionHost, staticRegionEnabled } from './engine-perf/adapters/static-region-host';
-import { offlineStaticRegions } from './engine-perf/adapters/static-region-catalog';
+import { offlineStaticRegions } from './static-region-catalog';
 import { createTownViewFaces } from './town-view-faces';
 import { addDistrictHousing } from './district-layout';
 import { sharedHomeLayer } from '../../../src/presence/shared-home-space';
