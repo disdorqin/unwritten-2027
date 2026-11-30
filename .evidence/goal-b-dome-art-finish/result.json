@@ -1,0 +1,115 @@
+{
+  "source": "84381e0d8cafae36b256bd8db80dcad99f503a20",
+  "status": "passed",
+  "scope": "localized canonical dome art; no production transfer",
+  "shots": [
+    {
+      "pose": "greenhouse",
+      "mode": "before",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 354,
+      "triangles": 393116,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 0,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "pose": "greenhouse",
+      "mode": "sample",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 472,
+      "triangles": 503504,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102,
+      "motion": {
+        "walked": 2.379719999999935,
+        "foot": {
+          "east": 207.74608115884536,
+          "north": 192.5241346200969,
+          "height": 50.86499760360273
+        },
+        "rejected": 0
+      }
+    },
+    {
+      "pose": "roots",
+      "mode": "before",
+      "foot": {
+        "east": 341.7552632556784,
+        "north": 339.7172245218885,
+        "height": 53.68314839974278
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 174,
+      "triangles": 398876,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 0,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "pose": "roots",
+      "mode": "sample",
+      "foot": {
+        "east": 341.7552632556784,
+        "north": 339.7172245218885,
+        "height": 53.68314839974278
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 158,
+      "triangles": 429108,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102,
+      "motion": {
+        "walked": 2.379719999999793,
+        "foot": {
+          "east": 341.7552632556784,
+          "north": 339.8575045218885,
+          "height": 53.68544569451207
+        },
+        "rejected": 0
+      }
+    }
+  ],
+  "errors": [],
+  "step": "roots-sample"
+}
