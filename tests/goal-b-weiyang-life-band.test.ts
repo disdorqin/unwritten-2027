@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Object3D } from 'three';
+import type { Mesh, Object3D } from 'three';
 import { createGoalBWeiyangLifeBand } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band.ts';
 import { createGoalBWeiyangLifeBandActivities } from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band-activities.ts';
 
@@ -92,10 +92,10 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
       'life-dining-cup', 'life-dining-cup-handle', 'life-dining-cutlery',
     ]) assert.ok(find(band, item), `${item} is a separate real table prop`);
     assert.equal(find(band, 'life-dining-plate')?.type, 'Mesh');
-    assert.equal(find(band, 'life-dining-plate')?.geometry.type, 'CylinderGeometry', 'plate has a shallow low-poly dish profile');
-    assert.equal(find(band, 'life-dining-bread')?.geometry.type, 'DodecahedronGeometry', 'bread is a faceted loaf rather than a box');
-    assert.equal(find(band, 'life-dining-cup')?.geometry.type, 'CylinderGeometry');
-    assert.equal(find(band, 'life-dining-cup-handle')?.geometry.type, 'TorusGeometry');
+    assert.equal((find(band, 'life-dining-plate') as Mesh | undefined)?.geometry.type, 'CylinderGeometry', 'plate has a shallow low-poly dish profile');
+    assert.equal((find(band, 'life-dining-bread') as Mesh | undefined)?.geometry.type, 'DodecahedronGeometry', 'bread is a faceted loaf rather than a box');
+    assert.equal((find(band, 'life-dining-cup') as Mesh | undefined)?.geometry.type, 'CylinderGeometry');
+    assert.equal((find(band, 'life-dining-cup-handle') as Mesh | undefined)?.geometry.type, 'TorusGeometry');
     for (let index = 1; index <= 3; index++) {
       const cargoDetail = find(band, `life-cargo-crate-detail-${index}`) as Object3D & {
         userData: Record<string, unknown>; children: Object3D[];
@@ -111,7 +111,7 @@ test('all thirteen life-band spaces have distinct walk-in openings and visible a
       return matches;
     });
     assert.equal(hydroponicLeaves.length, 9, 'three hydroponic trays carry low-poly crop clusters beneath their canopies');
-    assert.ok(hydroponicLeaves.every(leaf => leaf.geometry.type === 'DodecahedronGeometry' &&
+    assert.ok(hydroponicLeaves.every(leaf => (leaf as Mesh).geometry.type === 'DodecahedronGeometry' &&
       leaf.userData.visualOnly && leaf.userData.support === false && leaf.userData.collision === false));
   } finally {
     band.dispose();
