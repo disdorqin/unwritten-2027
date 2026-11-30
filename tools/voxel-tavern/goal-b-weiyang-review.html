@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>未央号 · Goal-B 实景验收</title><link rel="icon" href="data:,">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#15202a;color:#e8dfce;font:15px system-ui}canvas{display:block;outline:none;touch-action:none}
+header,.panel{position:fixed;z-index:2;padding:10px 14px;background:#18252ee8;border:1px solid #8d8067;border-radius:8px;backdrop-filter:blur(5px)}header{top:12px;left:12px;max-width:min(620px,calc(100vw - 40px));pointer-events:none}output{display:block;margin-top:5px;color:#b1ced4}small{display:block;line-height:1.5}
+button{font:inherit;color:inherit;background:#314651;border:1px solid #9eab9d;border-radius:6px;padding:7px 10px;touch-action:none;user-select:none}button:active{background:#b8a77a;color:#17242a}.panel{right:12px;top:12px;width:min(360px,calc(100vw - 48px));max-height:42vh;overflow:auto}.panel[hidden]{display:none}.panel p{margin:0 0 8px}.actions{display:flex;flex-wrap:wrap;gap:6px}.pad{position:fixed;z-index:2;left:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:5px}.pad button{padding:0;font-weight:700;background:#18252ed9}.pad .forward{grid-column:2}.pad .left{grid-column:1}.pad .back{grid-column:2}.pad .right{grid-column:3}.lookpad{position:fixed;z-index:2;right:14px;bottom:14px;display:flex;gap:6px}.decks{position:fixed;z-index:2;left:14px;bottom:135px;display:flex;gap:5px}.decks button{min-width:48px}
+@media(max-width:700px){header{max-width:calc(100vw - 40px);font-size:13px}header small{max-width:48vw}.panel{top:auto;bottom:14px;right:14px;max-height:35vh;width:min(350px,calc(100vw - 175px));font-size:13px}.pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,46px);left:8px;bottom:8px}.lookpad{right:8px;bottom:112px}.decks{left:8px;bottom:115px}}
+</style>
+<header>未央号 · 独立场景候选（不含正式转场权限）<output id="status">正在装配真实舱段</output><small>WASD / 屏幕方向键行走 · 鼠标/拖动或屏幕⟲⟳转向 · 电梯内1/2/3选层。水培：数字选阀、↑/↓调节；货舱：1/2/3选槽、Z/X/C归位。舰桥模拟导航与设备诊断均为可选本地练习；E或触屏按钮开始/交互，不影响正式物资、航线或剧情权限。</small></header>
+<section id="activity-panel" class="panel" hidden aria-live="polite"><p id="activity-status"></p><div id="activity-actions" class="actions"></div></section>
+<nav class="pad" aria-label="触屏移动"><button class="forward" data-hold="KeyW">▲</button><button class="left" data-hold="KeyA">◀</button><button class="back" data-hold="KeyS">▼</button><button class="right" data-hold="KeyD">▶</button></nav>
+<nav class="decks" aria-label="电梯楼层"><button data-deck="lower">下层</button><button data-deck="middle">中层</button><button data-deck="upper">上层</button></nav>
+<nav class="lookpad" aria-label="转向"><button data-look="left">⟲</button><button data-look="right">⟳</button><button id="interact">E</button></nav>
+<script type="module" src="./town-blockout/goal-b-weiyang-review.ts"></script></html>
