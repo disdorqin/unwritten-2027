@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Box3, Mesh, MeshStandardMaterial } from 'three';
 import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
-import { createGoalARegionScene } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import { blocked } from '../tools/voxel-tavern/town-blockout/alien-world/core/terrain-surfaces';
 import { addSilentRelayServiceDressing } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/silent-relay-service-dressing';
 import { createSilentRelayStation } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/silent-signal-pois';
 
@@ -12,10 +13,13 @@ test('CA03 relay service-floor visual is grounded, owned, flush and keeps host c
   const stationDescriptor = station.group.userData.assetDescriptor;
   assert.equal(stationDescriptor.assetId, 'goal-a/silent-relay-station');
   assert.equal(stationDescriptor.renderClass, 'S0-container');
-  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && Math.abs(stationDescriptor.bounds.min[2] + 11.76) < .01);
-  assert.ok(stationDescriptor.bounds.min[1] >= -.001 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
+  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && stationDescriptor.bounds.min[2] <= -13.29);
+  assert.ok(stationDescriptor.bounds.min[1] >= -.53 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
   assert.ok(stationDescriptor.bounds.max[1] > 11 && stationDescriptor.bounds.max[1] < 12);
   assert.equal(stationDescriptor.collisionOwner, 'existing-signal-relay-station');
+  const approachTreads = station.collision.filter((box) => box.role === 'support' && box.center[2] <= -12 && box.center[2] >= -14);
+  assert.equal(approachTreads.length, 3, 'three measured north-entry treads connect the exterior terrain to the raised deck');
+  assert.deepEqual(approachTreads.map((box) => box.center[1]), [-.4, -.16, .08]);
   const controls = station.group.getObjectByName('goal-a:silent-signal:relay-calibration-controls');
   assert.ok(controls);
   assert.equal(controls!.userData.renderClass, 'S2');
@@ -72,4 +76,25 @@ test('CA03 service inlay is mounted only in the existing relay POI and scene dis
   scene.dispose();
   assert.equal(scene.root.children.length, 0);
   assert.equal(scene.isDisposed(), true);
+});
+
+test('AX07 north entry is walkable through the actual raised deck and open relay door', () => {
+  const domain = GOAL_A_DOMAINS.find(({ id }) => id === 'alien-signal-relay')!;
+  const scene = createGoalARegionScene(domain, 8);
+  try {
+    let foot = { east: 376, north: 354, height: scene.sampler.sample(376, 354).height };
+    let accepted = 0;
+    for (let north = 353.92; north >= 342; north -= .08) {
+      const support = supportAtRegion(scene, 376, north, { footHeight: foot.height, maxRise: .82, maxDrop: .82 });
+      assert.ok(support, `no authored support at ${north.toFixed(2)}`);
+      assert.equal(blocked(scene.colliders, { east: 376, north, height: support!.height }, .32, 1.7, true, .82), false,
+        `player capsule must pass at ${north.toFixed(2)}`);
+      foot = { east: 376, north, height: support!.height };
+      accepted++;
+    }
+    assert.ok(accepted > 140);
+    assert.ok(foot.height > scene.sampler.sample(376, 342).height + .3,
+      'route ends on the station deck rather than tunneling under it');
+  } finally { scene.dispose(); }
+  assert.equal(scene.root.children.length, 0);
 });

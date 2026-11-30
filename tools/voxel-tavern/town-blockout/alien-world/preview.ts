@@ -397,7 +397,7 @@ function walk(delta: number): void {
     ];
     for(const [x,z] of candidates){
       const support=supportAtRegion(active,x,-z,{footHeight:oldFoot,maxRise:.82,maxDrop:.82});
-      if(!support||blocked(active.colliders,{east:x,north:-z,height:support.height}))continue;
+      if(!support||blocked(active.colliders,{east:x,north:-z,height:support.height},.32,1.7,true,.82))continue;
       camera.position.set(x,support.height+1.65,z);
       break;
     }

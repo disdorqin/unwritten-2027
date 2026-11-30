@@ -260,9 +260,20 @@ export function createSilentRelayStation(): SilentPoiAsset {
   sequence.name = 'relay-calibration-status-strip';
   tuneGroup.add(sequence);
   group.add(tuneGroup);
+  // A measured three-step walk-up connects the northern terrain to the raised
+  // station deck. The old deck support began within capsule radius, so its side
+  // blocked players before their foot could select the top surface. The three
+  // 0.24m risers are local static geometry and use the station's existing support.
+  const entrySteps = [-14, -13, -12] as const;
+  for (let i = 0; i < entrySteps.length; i++) {
+    const topY = [-0.28, -0.04, 0.20][i]!;
+    box(group, i === 1 ? MAT.silver : MAT.basalt,
+      [0, topY - 0.12, entrySteps[i]!], [3.6, 0.24, 1.3]);
+  }
   for (let i = 0; i < 4; i++) cylinder(group, MAT.silver, [-5 + i * 3.3, 0.72, 5.7], 0.19, 0.25, 0.9, 6);
   const collision = [
     collider([0, 0.14, 0], [13.92, 0.28, 13.92], 'support'),
+    ...entrySteps.map((z, i) => collider([0, [-0.4, -0.16, 0.08][i]!, z], [3.6, 0.24, 1.3], 'support')),
     collider([0, 0.31, 0], [10.08, 0.08, 10.08], 'support'),
     collider([-9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
     collider([9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),

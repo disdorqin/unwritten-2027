@@ -335,3 +335,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 CA03 赤砾动力站维护边带实体补景
 - 在既有赤砾动力站西侧室内服务带增设固定维护工作台、三只备件盘、双立柱三层材料架、绝缘备件及四组管线托架；全部沿用原站点像素色材与本地盒体，工作台/架柱等固体件沿用POI现有静态碰撞适配器。保持原门洞、控制台、道路与区域支撑/碰撞owner不变；陈列件不是pickup、库存、维修权威、奖励或新任务。资产标记S0、稳定part/prototype ID、局部bounds、domain/space、碰撞及资源owner/source描述。
 - 验证：`node --import tsx --test tests/town-alien-red-poi.test.ts tests/town-alien-red-geology-sampling.test.ts tests/town-alien-field-interactions.test.ts tests/town-alien-region-scene.test.ts` 12/12；`node tools/run.mjs check`、`git diff --check`通过。扩展AX06正常键鼠红砾站路线后，第一人称完成原站任务及地质练习，再以键盘行至站内维护台，浏览器测试1/1（6.9m）；截图`.evidence/goal-a-ca03/red-quarry-maintenance-bay.jpg`。不代表生产viewer/手机验收或CA03整站完成；静默星天线/观测仪等CA03余项及R7未结。
+
+## 2026-11-30 AX07 中继站首入实体台阶与胶囊步进复验
+- 本地正常输入复验AX07时发现旧中继站北侧平台支撑片高于自然地面约0.71m，胶囊在踏面可选中之前先撞到支撑板侧缘，旧候选路线卡在E376/N352.1。修复为站外三段实体踏步（每级0.24m、宽3.6m、深1.3m），与现有站台面平顺连接；不改门洞、控制台、交互脚点和回门锚。GA21 `blocked` 新增可选 `maxStepUp` 参数（默认0保持所有旧调用行为），AX预览行走器以已存在的0.82m可达升高限制避开可一步踏上的支撑板侧缘，超出限高仍按实体阻挡；未改公共viewer或多人体权威。
+- 新增站点三踏面局部胶囊步进确定性回放，支持从E376/N354经抬升平台与北门走到N342；普通台阶尺寸与范围检查通过。回归：`node --import tsx --test tests/town-alien-silent-relay-service-dressing.test.ts tests/town-alien-region-scene.test.ts tests/town-alien-terrain-handoff.test.ts` 7/7；`npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-signal-relay" --workers=1` 1/1通过（7.0m），验证沿原域路实际第一人称进入、E/A/D校准、错误锁定回退、重复与复位。此浏览器仍是本地候选preview，不是production host/手机或真实多人验收；GA25/26、AX08和完整R7未完成。

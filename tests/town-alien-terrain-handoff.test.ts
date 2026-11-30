@@ -41,6 +41,13 @@ test('Goal-B pure consumer can sample material and select actual lower or elevat
   assert.equal(blocked(boxes,{east:128,north:128,height:h}),false);
   assert.equal(blocked(boxes,{east:128,north:128,height:h+1.6}),true);
   assert.equal(blocked(boxes,{east:128,north:128,height:h+3}),false);
+  const reachableStep:TerrainCollider={role:'support',center:[132,h+.32,-128],halfExtents:[1,.08,1]};
+  assert.equal(blocked([reachableStep],{east:132,north:128,height:h}),true,
+   'legacy default still blocks the solid riser');
+  assert.equal(blocked([reachableStep],{east:132,north:128,height:h},.32,1.7,true,.5),false,
+   'movement callers may ignore only a support riser inside their declared step-up allowance');
+  assert.equal(blocked([reachableStep],{east:132,north:128,height:h},.32,1.7,true,.3),true,
+   'a taller riser remains blocking');
   assert.equal(supportAt(region.chunks,boxes,-1,128,{footHeight:h,maxRise:100,maxDrop:100}),undefined);
   const material=sampleMaterial(sampler,64,64);
   assert.equal(material.family,'garden-soil');assert.equal(material.tileMetres,16);
