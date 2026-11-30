@@ -387,3 +387,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 AX05 石纹板视觉细节修补
 - 上一轮第一人称验收发现棋盘以纯色方片区分“裂纹/双脊/涡纹”，可辨度不足。复用原camp程序化rock/wood/iron最近邻贴图，增加木边框和嵌面石板，并以13个实际浅浮雕片构成裂纹折线、双脊及方形涡纹；稳定ID/owner/resourceOwner均在A-owned练习件下。碰撞体、侧廊支撑、操作顺序及C2 shell均不改。
 - 单测新增原型/边框/三种浮雕的断言。`node tools/verify-goal-a-palace-ca02.mjs .evidence/goal-a-ca02-palace`已重跑：六位点及AX05全交互仍过、页错0；实图`ax05-pattern-complete.jpg`复看纹样清晰浮于嵌面，浮雕无悬空穿板。依然是D shell review snapshot候选，不代表C2 production审核。
+
+## 2026-11-30 AX05 正确纹样保留已锁定朝向
+- 观察完成截图发现旧状态逻辑虽点亮锁槽，却在进入下一枚时把前一枚转角归零，视觉上未锁定实际解。现在以本地lockedRotations记录每枚确认角度：未完成当前纹样可A/D旋转，E确认后保留几何朝向；错序、R和Esc清空所有锁定朝向，完成态三枚同时呈现解法。
+- 定向测试断言第一/二枚成功后分别保持60°/120°、第三枚0°及复位归零；review browser整体通过。重拍`.evidence/goal-a-ca02-palace/ax05-pattern-complete.jpg`，观察到两枚已锁方向与第三枚正确纹样形状清楚可辨。`node tools/run.mjs check`通过。保持A-owned练习候选边界。

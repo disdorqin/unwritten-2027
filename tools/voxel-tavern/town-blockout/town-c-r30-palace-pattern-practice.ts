@@ -51,21 +51,22 @@ export function mountR30PalacePatternPractice(parent: Group, frame: R30LayerFram
   });
   parent.add(group);
   let state: PalacePatternState = Object.freeze({ status: 'idle', slot: 0, selected: 0, message: '石纹复位台：按开始后依次重排三枚纹样。' });
+  const lockedRotations=[0,0,0];
   let disposed = false;
   function update(action: PalacePatternAction, foot: (R30Point & { domainId: string }) | undefined, aimed: boolean): PalacePatternState | false {
     if (disposed || !foot || foot.domainId !== 'underground/palace' || ![foot.east, foot.north, foot.height].every(Number.isFinite) ||
         Math.hypot(foot.east - world.east, foot.north - world.north, foot.height - world.height) > 2.4 || aimed !== true) return false;
-    if (action === 'reset' || action === 'cancel') state = Object.freeze({ status: 'idle', slot: 0, selected: 0, message: action === 'reset' ? '石纹已复位，可重排。' : '石纹练习已取消。' });
+    if (action === 'reset' || action === 'cancel') {lockedRotations.fill(0);state = Object.freeze({ status: 'idle', slot: 0, selected: 0, message: action === 'reset' ? '石纹已复位，可重排。' : '石纹练习已取消。' });}
     else if (action === 'start' && state.status === 'idle') state = Object.freeze({ status: 'active', slot: 0, selected: 0, message: `第1/3枚：${motifs[0]}，A/D旋转纹样，E确认。` });
     else if ((action === 'left' || action === 'right') && state.status === 'active') {
       const selected = ((state.selected + (action === 'left' ? 2 : 1)) % 3) as 0 | 1 | 2;
       state = Object.freeze({ ...state, selected, message: `第${state.slot + 1}/3枚 ${motifs[state.slot]}：旋至${motifs[selected]}后按E。` });
     } else if (action === 'confirm' && state.status === 'active') {
-      if (state.selected !== expected[state.slot]) state = Object.freeze({ status: 'active', slot: 0, selected: 0, message: '纹样不合：三枚次序复位，请重新对照。' });
-      else { const slot = state.slot + 1; state = Object.freeze({ status: slot === 3 ? 'success' : 'active', slot, selected: state.selected,
+      if (state.selected !== expected[state.slot]) {lockedRotations.fill(0);state = Object.freeze({ status: 'active', slot: 0, selected: 0, message: '纹样不合：三枚次序复位，请重新对照。' });}
+      else { lockedRotations[state.slot]=state.selected;const slot = state.slot + 1; state = Object.freeze({ status: slot === 3 ? 'success' : 'active', slot, selected: state.selected,
         message: slot === 3 ? '石纹复位完成：侧廊三枚纹样已对齐。按R重复。' : `纹样已确认，继续第${slot + 1}/3枚。` }); }
     }
-    tiles.forEach((tile, i) => { tile.rotation.z = state.status === 'active' && i === state.slot ? state.selected * Math.PI / 3 : 0; });
+    tiles.forEach((tile, i) => { tile.rotation.z = i < state.slot || state.status === 'success' ? lockedRotations[i]! * Math.PI / 3 : state.status === 'active' && i === state.slot ? state.selected * Math.PI / 3 : 0; });
     lamps.forEach((lamp, i) => { lamp.material = i < state.slot || state.status === 'success' ? markMaterials[1]! : dark; });
     return state;
   }

@@ -34,7 +34,11 @@ test('AX05 side-alcove stone-pattern board is A-owned, sight-gated, repeatable, 
     assert.equal(press('left').selected, 1);
     assert.equal(press('left').selected, 0);
     assert.equal(press('confirm').status, 'success');
+    assert.ok(Math.abs(practice.group.getObjectByName('ax05-stone-motif-0')!.rotation.z-Math.PI/3)<1e-6,'first solved relief remains visibly rotated into its accepted slot');
+    assert.ok(Math.abs(practice.group.getObjectByName('ax05-stone-motif-1')!.rotation.z-2*Math.PI/3)<1e-6,'second solved relief remains visibly rotated into its accepted slot');
+    assert.equal(practice.group.getObjectByName('ax05-stone-motif-2')!.rotation.z,0);
     assert.equal(press('reset').status, 'idle');
+    for(let i=0;i<3;i++)assert.equal(practice.group.getObjectByName(`ax05-stone-motif-${i}`)!.rotation.z,0,'reset clears every relief orientation');
     assert.equal(press('start').status, 'active');
     assert.equal(press('cancel').status, 'idle');
     assert.equal(practice.group.getObjectByName('ax05-stone-pattern-board')?.userData.assetDescriptor.owner, 'goal-a');
