@@ -56,6 +56,26 @@ test('GB11 ordinary residences complete the seven-unit cluster on actual island 
   island.group.clear();
 });
 
+test('GB11 residential planters carry layered low-poly herb crowns instead of block hedges', () => {
+  const district=buildSkyCityDistrict(()=>true);
+  try{
+    const plants=district.group.getObjectByName('sky-district-opaque-OctahedronGeometry') as InstancedMesh;
+    assert.ok(plants?.isInstancedMesh,'house foliage uses the shared low-poly sprout batch');
+    const positions=Array.from({length:plants.count},(_,index)=>{
+      const matrix=new Matrix4();plants.getMatrixAt(index,matrix);
+      return [matrix.elements[12]!,matrix.elements[13]!,matrix.elements[14]!];
+    });
+    const firstPlanter={x:30-(7/2-.48),z:27+6/2+1};
+    const expected=[[0,.83,0],[ -.20,.72,-.08],[.20,.74,-.07],[-.10,.72,.14],[.12,.73,.13],[0,.70,-.17]] as const;
+    for(const [dx,y,dz] of expected){
+      assert.ok(positions.some(([x,py,z])=>Math.abs(x!-(firstPlanter.x+dx))<1e-4&&
+        Math.abs(py!-y)<1e-4&&Math.abs(z!-(firstPlanter.z+dz))<1e-4),
+      `the herb crown includes its authored leaf at ${dx},${y},${dz}`);
+    }
+    assert.equal(district.blocked(firstPlanter.x,firstPlanter.z,0,.28),true,'only the ceramic pot remains a solid');
+  }finally{district.group.clear();}
+});
+
 test('GB11 observatory dormitory adds warm herb window boxes without changing its open approach', () => {
   const dormitory = buildSkyCityBuildings();
   try {

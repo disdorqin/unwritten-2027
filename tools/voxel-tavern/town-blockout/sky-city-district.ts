@@ -389,8 +389,18 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       }
     }
     for(const a of [-1,1]){
-      part('clay',x+a*(w/2-.48),.25,z+d/2+1,.62,.5,.62,true,0,column);
-      part('leaf',x+a*(w/2-.48),.68,z+d/2+1,.75,.53,.75,false,.6);
+      const planterX=x+a*(w/2-.48),planterZ=z+d/2+1;
+      part('clay',planterX,.25,planterZ,.62,.5,.62,true,0,column);
+      // Replace the single blocky hedge with a small, readable herb clump:
+      // one upright crown and five lower leaves, varied with spring-green tips.
+      for(const [index,dx,dz,py,sx,sy,sz,yaw] of [
+        [0,0,0,.83,.30,.52,.30,0], [1,-.20,-.08,.72,.31,.37,.28,-.34],
+        [2,.20,-.07,.74,.30,.40,.29,.27], [3,-.10,.14,.72,.29,.36,.28,.18],
+        [4,.12,.13,.73,.30,.39,.29,-.23], [5,0,-.17,.70,.27,.32,.27,.42],
+      ] as const){
+        part(index===0||index===5?'pale':'leaf',planterX+dx,py,planterZ+dz,
+          sx,sy,sz,false,yaw,sprout);
+      }
     }
     // Paving on same island floor; no second collision terrain.
     for(let i=1;i<=3;i++)part('stone',x,.025,z+d/2+i*.85,2.15,.05,.82);
