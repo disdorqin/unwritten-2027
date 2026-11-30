@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {createServer} from 'vite';
 const root=fileURLToPath(new URL('../',import.meta.url)),sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const mode=process.argv[2]==='mobile'?'mobile':process.argv[2]==='tavern'?'tavern':'desktop';
+const mode=process.argv[2]==='mobile'?'mobile':process.argv[2]==='tavern'?'tavern':process.argv[2]==='domestic'?'domestic':'desktop';
 const out=resolve(root,'.evidence/c-r30-deep-review-'+sha.slice(0,8)+'-'+mode+(process.argv[3]?'-'+process.argv[3]:'')),cache=resolve(out,'.vite-cache');
 await mkdir(out,{recursive:true});
 const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><style>body{margin:0;overflow:hidden;background:#161e27}button{font:16px sans-serif;background:#403729;color:#fff3dc;border:1px solid #9e8e75;border-radius:5px}</style><script type="module" src="/tools/fixtures/town-c-r30-deep-review.ts"></script>';
@@ -19,7 +19,7 @@ try{
  page.on('pageerror',e=>result.errors.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/deep-r30-review',{waitUntil:'networkidle',timeout:25000});
  await page.waitForFunction(()=>window.deepReview?.inspect().frames>2);
- for(const name of mode==='mobile'?['open','corridor1','palaceArena']:mode==='tavern'?['tavernEntry','tavernBar','tavernHearth']:['sealed','open','corridor1','city','corridor2','palace','palaceArena']){
+ for(const name of mode==='mobile'?['open','corridor1','palaceArena']:mode==='tavern'?['tavernEntry','tavernBar','tavernHearth']:mode==='domestic'?['homeMeal','homeLoom','forgeYard']:['sealed','open','corridor1','city','corridor2','palace','palaceArena']){
   assert.equal(await page.evaluate(n=>window.deepReview.setView(n),name),true,name);
   await page.evaluate(()=>window.deepReview.reset());
   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))));

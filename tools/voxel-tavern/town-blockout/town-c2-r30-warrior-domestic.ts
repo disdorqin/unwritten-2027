@@ -1,8 +1,9 @@
 import {
-  BoxGeometry, DataTexture, FrontSide, Group, InstancedMesh, Matrix4,
+  BoxGeometry, DataTexture, FrontSide, Group, InstancedMesh, Matrix4, LatheGeometry, Mesh, Vector2,
   MeshLambertMaterial, NearestFilter, Object3D, RGBAFormat, SRGBColorSpace,
   StaticDrawUsage, UnsignedByteType,
 } from 'three';
+import {tavernSurfaceTexture} from './goal-a-tavern-surfaces.js';
 import { createStaticFootIndex } from './town-c-static-foot-index.js';
 
 /**
@@ -164,7 +165,7 @@ export function c2R30DomesticPlan(): readonly C2R30DomesticPiece[] {
   const me = meal.e + .4, mn = meal.side * 13.2;
   add('meal', 'table', 'dark-timber', me, .32, mn, 2.4, .12, 1.3, true);
   for (const dx of [-.95, .95]) for (const dn of [-.48, .48]) {
-    add('meal', 'table', 'timber', me + dx, .16, mn + dn, .14, .32, .14, true);
+    add('meal', 'table', 'timber', me + dx, 0, mn + dn, .14, .32, .14, true);
   }
   add('meal', 'dish', 'clay', me - .38, .44, mn, .44, .1, .4);
   add('meal', 'dish', 'old-stone', me - .38, .54, mn, .3, .04, .28);
@@ -175,7 +176,7 @@ export function c2R30DomesticPlan(): readonly C2R30DomesticPiece[] {
   // A pushed-aside stool marks the abandoned second seat.
   add('meal', 'seat', 'timber', me + 1.55, .22, mn + .7, .5, .12, .5);
   for (const side of [-1, 1]) {
-    add('meal', 'seat', 'dark-timber', me + 1.55 + side * .2, .11, mn + .7, .1, .22, .1);
+    add('meal', 'seat', 'dark-timber', me + 1.55 + side * .2, 0, mn + .7, .1, .22, .1);
   }
 
   // Home 05: one small child's shoe beside a cold hearth, the other lost.
@@ -197,9 +198,9 @@ export function c2R30DomesticPlan(): readonly C2R30DomesticPiece[] {
   const loom = c2R30DomesticRooms['unfinished-loom'];
   const le = loom.e + .3, ln = loom.side * 13.6;
   for (const side of [-1, 1]) {
-    add('unfinished-loom', 'loom', 'dark-timber', le + side * 1.05, 1.0, ln, .14, 2.0, .14, true);
-    add('unfinished-loom', 'loom', 'timber', le + side * 1.05, 1.95, ln, 2.24, .14, .14);
+    add('unfinished-loom', 'loom', 'dark-timber', le + side * 1.05, 0, ln, .14, 2.0, .14, true);
   }
+  add('unfinished-loom', 'loom', 'timber', le, 1.95, ln, 2.24, .14, .14);
   for (let i = 0; i < 9; i++) {
     add('unfinished-loom', 'loom', i % 3 ? 'timber' : 'rust',
       le - .9 + i * .23, 1.92, ln, .05, .06, 1.5);
@@ -283,9 +284,9 @@ export function mountTownC2R30Domestic(options: Readonly<{
   const textures: DataTexture[] = [];
   const materials: MeshLambertMaterial[] = [];
   for (const family of familyOrder) {
-    const items = pieces.filter(piece => piece.family === family);
+    const items = pieces.filter(piece => piece.family === family&&piece.role!=='dish');
     if (!items.length) continue;
-    const texture = pixelTexture(family);
+    const texture = family==='timber'||family==='dark-timber'?tavernSurfaceTexture(family==='timber'?'wood':'darkWood',16):pixelTexture(family);
     const material = new MeshLambertMaterial({
       name: `town-c2-r30-domestic/${family}`, map: texture, color: 0xffffff, flatShading: true,
     });
@@ -309,6 +310,18 @@ export function mountTownC2R30Domestic(options: Readonly<{
     materials.push(material);
   }
 
+  // Hollow wheel-thrown bowl fits the original dish footprint and rests
+  // on its table. Preserve the single pair of original chopsticks/story.
+  const bowlPart=pieces.find(p=>p.role==='dish'&&p.family==='clay')!;
+  const bowlGeometry=new LatheGeometry([
+    new Vector2(.001,0),new Vector2(.095,0),new Vector2(.14,.028),
+    new Vector2(.216,.105),new Vector2(.22,.133),new Vector2(.203,.133),
+    new Vector2(.194,.103),new Vector2(.12,.032),new Vector2(.001,.03)
+  ],12);
+  const bowlMaterial=new MeshLambertMaterial({color:0xa77c56,flatShading:true,side:FrontSide});
+  const bowl=new Mesh(bowlGeometry,bowlMaterial);bowl.name='goal-a/domestic/meal-hollow-bowl';
+  bowl.position.set(bowlPart.e,bowlPart.y,-bowlPart.n);group.add(bowl);
+  bowl.userData={owner:'goal-a',assetId:bowl.name,partId:'mesh',spaceId:'stone-home-02',domainId:'underground/warrior-city',kind:'static',state:'S0',revision:'r1',resourceOwner:'goal-a/domestic',supportId:'meal-table-top'};
   const solids = pieces.filter(piece => piece.solid);
   const colliders = solids.map(piece => ({
     min: [piece.e - piece.w / 2, piece.y, -piece.n - piece.d / 2] as const,
@@ -331,7 +344,7 @@ export function mountTownC2R30Domestic(options: Readonly<{
       paletteCounts: Object.freeze(counts(pieces.map(piece => piece.family), familyOrder)),
       roleCounts: Object.freeze(counts(pieces.map(piece => piece.role), roleOrder)),
       homeCounts: Object.freeze(counts(pieces.map(piece => piece.home), homeOrder)),
-      drawBatchCount: disposed ? 0 : meshes.length,
+      drawBatchCount: disposed ? 0 : meshes.length+1,
       pixelTextureCount: disposed ? 0 : textures.length,
       textureSize: 16 as const,
       textureFilter: 'nearest' as const,
@@ -355,7 +368,7 @@ export function mountTownC2R30Domestic(options: Readonly<{
       for (const mesh of meshes) mesh.dispose();
       for (const material of materials) material.dispose();
       for (const texture of textures) texture.dispose();
-      geometry.dispose();
+      bowlGeometry.dispose();bowlMaterial.dispose();geometry.dispose();
       group.clear();
       group.userData.stats = stats();
     },

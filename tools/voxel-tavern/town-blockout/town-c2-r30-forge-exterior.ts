@@ -1,8 +1,9 @@
 import {
-  BoxGeometry, Color, DataTexture, Group, InstancedMesh, Matrix4,
+  BoxGeometry, Color, DataTexture, Group, InstancedMesh, Matrix4, ExtrudeGeometry, Shape, Mesh,
   MeshLambertMaterial, NearestFilter, Object3D, RGBAFormat,
   SRGBColorSpace, StaticDrawUsage, UnsignedByteType,
 } from 'three';
+import {tavernSurfaceTexture} from './goal-a-tavern-surfaces.js';
 import { createStaticFootIndex } from './town-c-static-foot-index.js';
 import { warriorSafetyPocket } from '../../../src/shared/town-c-warrior-safety-pocket.js';
 
@@ -319,6 +320,7 @@ export function mountTownC2R30ForgeExterior(options: Readonly<{
   const matrix = new Matrix4(), pose = new Object3D();
   for (const family of familyOrder) matrices.set(family, []);
   for (const piece of pieces) {
+    if(piece.role==='anvil'&&(piece.family==='moon-metal'||piece.family==='shadow-stone'))continue;
     pose.position.set(piece.e, piece.y + piece.h / 2, -piece.n);
     pose.rotation.set(0, 0, 0);
     pose.scale.set(piece.w, piece.h, piece.d);
@@ -332,7 +334,7 @@ export function mountTownC2R30ForgeExterior(options: Readonly<{
   for (const family of familyOrder) {
     const items = matrices.get(family)!;
     if (!items.length) continue;
-    const texture = pixelTexture(family);
+    const texture = family==='timber'||family==='dark-timber'?tavernSurfaceTexture(family==='timber'?'wood':'darkWood',16):pixelTexture(family);
     const material = new MeshLambertMaterial({
       name: `town-c2-r30-forge-exterior/${family}`,
       map: texture,
@@ -356,6 +358,22 @@ export function mountTownC2R30ForgeExterior(options: Readonly<{
     materials.push(material);
   }
 
+  // Fit a joined cast profile to the old timber stand; preserve canonical
+  // anvil solid envelopes and the original forging authority.
+  const anvilShape=new Shape();
+  anvilShape.moveTo(-.275,.012);anvilShape.lineTo(-.275,.07);anvilShape.lineTo(-.16,.085);
+  anvilShape.lineTo(-.19,.145);anvilShape.lineTo(-.278,.145);anvilShape.lineTo(-.278,.19);
+  anvilShape.lineTo(.275,.19);anvilShape.lineTo(.275,.145);anvilShape.lineTo(.19,.145);
+  anvilShape.lineTo(.17,.078);anvilShape.lineTo(.20,.012);anvilShape.closePath();
+  const anvilGeometry=new ExtrudeGeometry(anvilShape,{depth:.4,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.009,bevelThickness:.009});
+  const hornShape=new Shape();hornShape.moveTo(.20,.092);hornShape.lineTo(.275,.185);
+  hornShape.lineTo(.49,.125);hornShape.lineTo(.49,.103);hornShape.lineTo(.27,.092);hornShape.closePath();
+  const hornGeometry=new ExtrudeGeometry(hornShape,{depth:.18,steps:1,bevelEnabled:true,bevelSegments:1,bevelSize:.009,bevelThickness:.009});
+  const anvilMat=new MeshLambertMaterial({color:0x40484b,flatShading:true});
+  const anvil=new Mesh(anvilGeometry,anvilMat);anvil.name='goal-a/forge/cast-anvil';anvil.position.set(140.35,.88,-2.82);
+  anvil.userData={owner:'goal-a',assetId:anvil.name,domainId:'underground/warrior-city',spaceId:'forge-workyard',kind:'static',state:'S0',partId:'mesh',revision:'r1',resourceOwner:'goal-a/forge',supportId:'original-anvil-stand'};
+  const horn=new Mesh(hornGeometry,anvilMat);horn.name='goal-a/forge/cast-anvil-horn';horn.position.z=.11;anvil.add(horn);
+  group.add(anvil);
   const solidPieces = pieces.filter(piece => piece.solid);
   const colliders = solidPieces.map(piece => ({
     min: [piece.e - piece.w / 2, piece.y, -piece.n - piece.d / 2] as const,
@@ -389,7 +407,7 @@ export function mountTownC2R30ForgeExterior(options: Readonly<{
       paletteCounts: Object.freeze(counts(pieces.map(piece => piece.family), familyOrder)),
       roleCounts: Object.freeze(counts(pieces.map(piece => piece.role), roleOrder)),
       zoneCounts: Object.freeze(counts(pieces.map(piece => piece.zone), zoneOrder)),
-      drawBatchCount: disposed ? 0 : meshes.length,
+      drawBatchCount: disposed ? 0 : meshes.length+2,
       pixelTextureCount: disposed ? 0 : textures.length,
       textureSize: 16 as const,
       textureFilter: 'nearest' as const,
@@ -416,7 +434,7 @@ export function mountTownC2R30ForgeExterior(options: Readonly<{
       for (const mesh of meshes) mesh.dispose();
       for (const material of materials) material.dispose();
       for (const texture of textures) texture.dispose();
-      geometry.dispose();
+      anvilGeometry.dispose();hornGeometry.dispose();anvilMat.dispose();geometry.dispose();
       group.clear();
       group.userData.stats = stats();
     },
