@@ -147,6 +147,21 @@ export function mountR30WorkfaceDressing(parent: Group, supportAt: FootSupport) 
     resources.push({ mesh, material, map });
   }
 
+  // Friend1's first A-owned mine sample: a stable composite sidecar in the
+  // existing mine-local ENH frame. Its children are S1 repeated visuals;
+  // support/collision remain in the existing host query and never compile.
+  root.updateMatrixWorld(true);
+  const bounds = new Box3().setFromObject(root);
+  root.userData = { ...root.userData, geometryRev: 'ga-workface-repair-niche-r2',
+    materialRev: 'camp-grain-v1', transformRev: 'mine-local-fixed-r2', renderClass: 'S0-container',
+    coordinateFrame: 'underground/mine-local-E-N-H;render-z=-north', coverageRequired: true,
+    bounds: { min: bounds.min.toArray(), max: bounds.max.toArray() },
+    components: ['ga-workface-wood', 'ga-workface-iron', 'ga-workface-rock'],
+    prototypeIds: ['unit-cube/wood', 'unit-cube/iron', 'unit-cube/rock'],
+    sourceResource: 'project-authored-three-geometry', sourceLicense: 'project MIT',
+    supportContract: 'underground-domain-host/queryPassage', collisionSource: 'root-local solid Box3 list' };
+  for (const resource of resources) resource.mesh.userData.renderClass = 'S1';
+
   const solids = parts.filter(part => part.solid).map(part =>
     new Box3(new Vector3(...part.size).multiplyScalar(-.5), new Vector3(...part.size).multiplyScalar(.5))
       .applyMatrix4(matrix.compose(new Vector3(...part.center), rotation, new Vector3(...part.size))));

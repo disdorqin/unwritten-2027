@@ -15,6 +15,10 @@ test('GA06 workface dressing is grounded, physically blocks its props, preserves
     const art = host.workfaceDressing;
     assert.ok(art && art.kind === 'ready');
     if (!art || art.kind !== 'ready') assert.fail('supported workface niche required');
+    assert.equal(art.group.userData.assetId, 'ga-workface-repair-niche');
+    assert.equal(art.group.userData.renderClass, 'S0-container');
+    assert.equal(art.group.userData.coordinateFrame, 'underground/mine-local-E-N-H;render-z=-north');
+    assert.ok(art.group.userData.bounds.min[0] < art.site.east && art.group.userData.bounds.max[0] > art.site.east);
     assert.deepEqual(art.bays.map(b=>b.id),['sorting-table','stacked-timber']);
     assert.ok(art.parts.length>=110&&art.solids.length>=70);
     for(const bay of art.bays){
@@ -27,6 +31,7 @@ test('GA06 workface dressing is grounded, physically blocks its props, preserves
     for(const part of art.parts.filter(p=>p.id.startsWith('tray-foot-')))
       assert.ok(Math.abs(part.center[1]-part.size[1]/2-art.site.floor)<1e-8,'legs grounded');
     for(const mesh of art.group.children){
+      assert.equal(mesh.userData.renderClass, 'S1');
       assert.equal(mesh.userData.resourceOwner,'ga-workface-repair-niche');
       assert.ok(mesh.userData.bounds&&mesh.userData.partId&&mesh.userData.supportId);
     }

@@ -317,6 +317,11 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - `tests/town-alien-red-geology-sampling.test.ts`覆盖初始误判回退、三样本序列、重玩、实景挂载/稳定资产描述及灯状态模型；与四域原交互路线测试组合6/6通过。专用真实浏览器回归 `npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-red-quarry" --workers=1` 1/1通过（6.6m）：正常第一人称沿登记路线到动力站、E完成原修复任务、错误样本清单回退、键鼠完成三种岩样序列、R重复、Esc取消，均通过现场提示；通过回程段由既有四域长测覆盖，不以此单例冒充完整四域总验收。`node tools/run.mjs check`、`git diff --check`通过。
 - 实玩发现并修正两处接续问题：browser用例先完成原动力站任务再进入AX06；取消状态现有明确“练习已取消”反馈，而非只静默回到待机。不改地形采样接口、正式站点电力权威、任务/背包/奖励或viewer联机协议；触屏按钮目前有HUD入口但未做真手机触控设备验收，AX06仍欠R7及全四域串行验收。
 
+## 2026-11-30 AX08 Friend1 首批 A 资产描述符样件
+- 按冻结S0–SX分类，在原A-owned一矿西工作面 `ga-workface-repair-niche` 补齐S0组合根、实际本地E/N/H包络、source、geometry/material/transform revision、support与碰撞owner；三个重复木/铁/岩批次明确S1并保留稳定prototype/part ID、各自mesh bounds与owner资源生命周期。支撑和阻挡仍只由现有underground-domain-host负责，不注册合批碰撞副本。
+- 在静默中继站 `goal-a/silent-relay-station` 增加S0站体sidecar（本地包络[-11.76,0,-11.76]–[11.76,11.49,11.76]m，world锚来自冻结E376/N340 POI）及独立S2 `ax07-controls`状态组、状态集合、局部bounds、3个可复用prototype ID与collision/resource owner；不拆站体资源所有权或碰撞表。其实际第一人称入口在现有域route到E376.75/N342.75，经竖直坐标查询得到眼位；AX07完整E/A/D流程已有现役键鼠场景测试路径。本样件源为项目MIT自制几何，不复制外部资产。
+- 核验：一矿existing host/workface视图可见于`.evidence/c-r30-workface/workface.jpg`（该图为review机位，不冒称第一人称）；站体局部精确bounds与S2 controls metadata由测试断言。`node --import tsx --test tests/town-c-r30-workface-dressing.test.ts tests/town-alien-silent-relay-service-dressing.test.ts` 3/3、`node tools/run.mjs check`、`git diff --check`通过。未提供真实移动设备/production viewer图审，亦未接F compiler或核其schema消费；这是供Friend1读取的内容owner样件，不是F接纳证明。AX08其它场景与PC/触屏/生产权限/完整跨域进退仍待续。
+
 ## 2026-11-29 AX05 地宫侧廊石纹复位练习
 - 新增 `town-c-r30-palace-pattern-practice.ts`：只在已挂载且真实 `passageLocal` 支撑通过的C2地宫侧廊候选位，以A-owned sibling挂载三枚石纹板与三盏锁定灯；不作为C2场景子节点、不改其几何/碰撞/权限。资产具有稳定A/domain/space/prototype/state/resourceOwner描述，几何与材质由本件释放。练习需当前地宫域、有效受理脚点、2.4m范围及瞄准，按A/D/E重排裂纹/双脊/涡纹，错序复位，支持R重玩/Esc取消。
 - 深层assembly仅在地宫层通过现有支撑/可用门槛后挂载此侧件，并暴露 `palacePatternPractice()` / `pressPalacePattern()` 局部候选接口；不触碰C2授权或正式剧情。测试以测试专用地宫snapshot验证同一assembly集成、拒绝未瞄准、正确序列/复位及 sibling隔离。`node --import tsx --test tests/town-c-r30-palace-pattern-practice.test.ts tests/town-c-r30-deep-assembly.test.ts` 2/2、`node tools/run.mjs check`、`git diff --check`通过。

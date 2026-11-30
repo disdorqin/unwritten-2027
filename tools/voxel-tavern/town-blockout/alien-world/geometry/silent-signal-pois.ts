@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
+  Box3, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh,
   MeshStandardMaterial, TorusGeometry, Vector3,
 } from 'three';
 
@@ -231,6 +231,13 @@ export function createSilentRelayStation(): SilentPoiAsset {
   // addressable lamps. They are visual-only parts of the existing console envelope.
   const tuneGroup = new Group();
   tuneGroup.name = 'goal-a:silent-signal:relay-calibration-controls';
+  tuneGroup.userData = { owner: 'goal-a', domainId: 'alien-signal-relay', assetId: 'goal-a/silent-relay/ax07-controls',
+    partId: 'calibration-controls', spaceId: 'relay-station/service-console', geometryRev: 'ax07-controls-r1',
+    materialRev: 'silent-relay-palette-r1', transformRev: 'console-local-fixed-r1', renderClass: 'S2',
+    stateGroup: 'alien-signal-relay/ax07-frequency-state', states: ['idle', 'active', 'success'],
+    coordinateFrame: 'relay-station-local-E-Y-minusN', coverageRequired: true,
+    prototypeIds: ['silent-relay/guarded-frequency-control', 'silent-relay/rotary-frequency-knob', 'silent-relay/frequency-status-lamp'],
+    resourceOwner: 'goal-a/silent-relay-station', collisionOwner: 'existing-signal-relay-station' };
   const knobMaterial = new MeshStandardMaterial({ color: '#8997a0', metalness: 0.62, roughness: 0.36, flatShading: true });
   const lampMaterials = ['#61727b', '#61727b', '#61727b'].map((color) => new MeshStandardMaterial({
     color, emissive: color, emissiveIntensity: 0.12, metalness: 0.12, roughness: 0.34,
@@ -266,6 +273,18 @@ export function createSilentRelayStation(): SilentPoiAsset {
     collider([0, 10.2, 0], [4.1, 2.5, 4.1], 'blocker'),
     collider([4.9, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker'),
   ];
+  group.updateMatrixWorld(true);
+  const localBounds = new Box3().setFromObject(group);
+  const controlsBounds = new Box3().setFromObject(tuneGroup);
+  tuneGroup.userData.bounds = { min: controlsBounds.min.toArray(), max: controlsBounds.max.toArray() };
+  group.userData.assetDescriptor = Object.freeze({ owner: 'goal-a', domainId: 'alien-signal-relay',
+    assetId: 'goal-a/silent-relay-station', partId: 'station-root', geometryRev: 'silent-relay-station-r3',
+    materialRev: 'silent-relay-palette-r1', transformRev: 'poi-anchor-fixed-r1',
+    bounds: { min: localBounds.min.toArray(), max: localBounds.max.toArray() }, coordinateFrame: 'relay-station-local-E-Y-minusN',
+    spaceId: 'relay-station', renderClass: 'S0-container', coverageRequired: true,
+    prototypeIds: ['silent-relay/basalt-shell', 'silent-relay/hex-roof', 'silent-relay/dish-array', 'goal-a/silent-relay/ax07-controls'],
+    resourceOwner: 'goal-a/silent-relay-station', collisionOwner: 'existing-signal-relay-station',
+    collisionCount: collision.length, sourceResource: 'project-authored-native-geometry', sourceLicense: 'project MIT' });
   return asset('signal-relay-station', group, { east: 24, height: 11, north: 24 }, collision);
 }
 

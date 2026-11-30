@@ -9,6 +9,19 @@ import { createSilentRelayStation } from '../tools/voxel-tavern/town-blockout/al
 test('CA03 relay service-floor visual is grounded, owned, flush and keeps host collision untouched', () => {
   const station = createSilentRelayStation();
   const before = station.collision.map((box) => JSON.stringify(box));
+  const stationDescriptor = station.group.userData.assetDescriptor;
+  assert.equal(stationDescriptor.assetId, 'goal-a/silent-relay-station');
+  assert.equal(stationDescriptor.renderClass, 'S0-container');
+  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && Math.abs(stationDescriptor.bounds.min[2] + 11.76) < .01);
+  assert.ok(stationDescriptor.bounds.min[1] >= -.001 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
+  assert.ok(stationDescriptor.bounds.max[1] > 11 && stationDescriptor.bounds.max[1] < 12);
+  assert.equal(stationDescriptor.collisionOwner, 'existing-signal-relay-station');
+  const controls = station.group.getObjectByName('goal-a:silent-signal:relay-calibration-controls');
+  assert.ok(controls);
+  assert.equal(controls!.userData.renderClass, 'S2');
+  assert.equal(controls!.userData.stateGroup, 'alien-signal-relay/ax07-frequency-state');
+  assert.deepEqual(controls!.userData.states, ['idle', 'active', 'success']);
+  assert.ok(controls!.userData.bounds.min[0] >= 3.9 && controls!.userData.bounds.max[0] <= 6.1);
   const dressing = addSilentRelayServiceDressing(station.group);
   assert.equal(dressing.parent, station.group);
   assert.equal(dressing.userData.owner, 'goal-a');
