@@ -1,7 +1,8 @@
 import {Box3,BufferGeometry,Group,Mesh,Vector3,type Material,type Texture} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildGardenLeafCanopy} from './goal-b-garden-leaf-canopy';
 
-export const gardenArtNames=['Plant_2','Plant_3','Plant_5','Flower_4','BushBerries_4','Mushroom_3','Lettuce_4','Tomato_4','Carrot_4'] as const;
+export const gardenArtNames=['Plant_2','Plant_3','Plant_5','Flower_4','BushBerries_4','Mushroom_3','Lettuce_4','Tomato_4','Carrot_4','Houseplant_3','Houseplant_6','Houseplant_8','Door_Round','Window_4','Rock_Moss_4'] as const;
 export type GardenArtName=typeof gardenArtNames[number];
 export type GardenArtKit={models:ReadonlyMap<GardenArtName,Group>;dispose():void};
 
@@ -43,6 +44,13 @@ export function buildGardenPlantBed(kit:GardenArtKit,centerX:number,centerZ:numb
  const put=(name:GardenArtName,x:number,z:number,yaw:number,maxW:number,maxH:number,maxD:number)=>{
   const source=kit.models.get(name);if(!source)throw Error('Missing garden model '+name);
   const pivot=new Group(),rotated=new Group(),model=source.clone(true);rotated.rotation.y=yaw;
+  // The existing soil bed replaces the planter. Remove only the separately
+  // named pot and soil meshes from the clone, not the original plant.
+  if(name==='Houseplant_6'||name==='Houseplant_3'){
+   const pot=model.getObjectByName(name+'_1'),soil=model.getObjectByName(name+'_2');
+   if(!pot||!soil)throw Error('Missing separated planter parts '+name);
+   pot.removeFromParent();soil.removeFromParent();
+  }
   rotated.add(model);rotated.updateMatrixWorld(true);
   const bounds=new Box3().setFromObject(rotated),size=bounds.getSize(new Vector3()),center=bounds.getCenter(new Vector3());
   const scale=Math.min(maxW/Math.max(size.x,.0001),maxH/Math.max(size.y,.0001),maxD/Math.max(size.z,.0001));
@@ -54,7 +62,7 @@ export function buildGardenPlantBed(kit:GardenArtKit,centerX:number,centerZ:numb
  };
  // Mature crops replace the rejected bare Plant_2 silhouette. Broad leaves,
  // tall fruiting stems and low foliage provide three real canopy heights.
- const primary:GardenArtName[]=['Plant_5','Tomato_4','Lettuce_4','Plant_5','Tomato_4','Plant_3'];
+ const primary:GardenArtName[]=['Houseplant_6','Tomato_4','Houseplant_6','Plant_5','Tomato_4','Houseplant_3'];
  for(let i=0;i<6;i++){
   const z=centerZ-2.45+i*.83,x=centerX+side*((i%3-1)*.08);
   const main=primary[(i+(side===1?2:0))%6]!;
@@ -65,5 +73,6 @@ export function buildGardenPlantBed(kit:GardenArtKit,centerX:number,centerZ:numb
   put(companion,x-side*.38,z+.14,1.9+i*.91,.48,companion==='Flower_4'?.74:.42,.43);
   put(i%2?'Plant_3':'Flower_4',x+side*.40,z-.23,2.4+i*.5,.39,.62,.40);
  }
- return {group,roots,dispose(){group.removeFromParent();group.clear();}};
+ const canopy=buildGardenLeafCanopy(centerX,centerZ,side);group.add(canopy.group);
+ return {group,roots,canopy,dispose(){canopy.dispose();group.removeFromParent();group.clear();}};
 }

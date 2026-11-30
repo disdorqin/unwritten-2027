@@ -20,15 +20,24 @@ try{
  page.on('pageerror',e=>result.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())});
  page.on('response',r=>{if(r.status()>=400)result.errors.push(r.status()+' '+r.url())});
  const url='http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-garden-art-candidates.html';
- for(const [mode,pose] of [['catalogue',''],['before','entry'],['sample','entry'],['before','near'],['sample','near']]){
-  result.step=mode+'-'+pose;
-  await page.setViewportSize(mode==='catalogue'?{width:900,height:900}:{width:1280,height:800});
-  await page.goto(url+'?mode='+mode+'&pose='+pose,{waitUntil:'domcontentloaded',timeout:60000});
+ const cases=[['catalogue',''],['before','entry'],['sample','entry'],['before','near'],['sample','near'],['before','entry','residence'],['sample','entry','residence'],['before','near','residence'],['sample','near','residence']];
+ for(const [mode,pose,room='greenhouse'] of cases.filter(c=>!process.argv.includes('--residence-only')||c[2]==='residence')){
+  result.step=room+'-'+mode+'-'+pose;
+  await page.setViewportSize(mode==='catalogue'?{width:900,height:1500}:{width:1280,height:800});
+  await page.goto(url+'?mode='+mode+'&pose='+pose+'&room='+room,{waitUntil:'domcontentloaded',timeout:60000});
   await page.waitForFunction(()=>document.body.dataset.ready==='true',null,{timeout:30000});
   const report=await page.evaluate(()=>JSON.parse(document.body.dataset.evidence||'null'));
-  if(report&&mode==='sample'){assert.equal(report.masked,48);assert.equal(report.placements,36);}
-  await page.screenshot({path:path.join(output,mode+(pose?'-'+pose:'')+'.jpg'),quality:90});
-  result.shots.push({mode,pose,report});
+  if(report&&mode==='sample'){assert.equal(report.masked,room==='residence'?12:48);assert.equal(report.placements,room==='residence'?9:36);assert.equal(report.leafCount,room==='residence'?0:108);}
+  await page.screenshot({path:path.join(output,(room==='residence'?'residence-':'')+mode+(pose?'-'+pose:'')+'.jpg'),quality:90});
+  result.shots.push({mode,pose,room,report});
+  if(mode==='sample'&&pose==='entry'){
+   const start=JSON.parse(await page.locator('body').getAttribute('data-motion'));
+   try{await page.keyboard.down('w');await page.waitForFunction(()=>JSON.parse(document.body.dataset.motion).walked>=1.8,null,{timeout:6000});}finally{await page.keyboard.up('w');}
+   const inside=JSON.parse(await page.locator('body').getAttribute('data-motion'));
+   try{await page.keyboard.down('s');await page.waitForFunction(z=>JSON.parse(document.body.dataset.motion).foot.z>=z-.12,start.foot.z,{timeout:6000});}finally{await page.keyboard.up('s');}
+   const returned=JSON.parse(await page.locator('body').getAttribute('data-motion'));
+   assert.equal(returned.rejected,0);result.shots.at(-1).motion={start,inside,returned};
+  }
  }
  assert.deepEqual(result.errors,[]);result.status='passed';
 }catch(error){result.failure=String(error);process.exitCode=1;}
