@@ -9,6 +9,7 @@ import {buildGoalBFloatingGardenTerrain} from '../tools/voxel-tavern/town-blocko
 import {buildGoalBFloatingGardenDome} from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-dome.ts';
 import {buildGoalBFloatingGardenScene} from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-scene.ts';
 import {createGoalBFloatingGardenFlight} from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-flight.ts';
+import {buildGoalBFloatingGardenSharedTerrainRooms} from '../tools/voxel-tavern/town-blockout/goal-b-floating-garden-rooms.ts';
 const gltf=new GLTFLoader();
 const loader={loadAsync:async(url:string)=>{const bytes=await readFile(new URL('../public'+url,import.meta.url));return gltf.parseAsync(Uint8Array.from(bytes).buffer,'');}} as unknown as GLTFLoader;
 
@@ -52,4 +53,22 @@ test('real GA21 isle groves preserve exact normal glide and return corridor',asy
   }
   console.log('isles trees',grove.placements.length,'glide error',Math.hypot(state.east-380,state.north-360));
  }finally{flight.dispose();grove.dispose();scene.dispose();terrain.dispose();}
+});
+
+test('opt-in existing canonical room adapter mounts both ecology layers with shared source and releases them',async()=>{
+ const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({loader,environmentArt:true});
+ try{
+  const dome=rooms.getRoom('alien-garden-dome')!,isles=rooms.getRoom('alien-garden-isles')!;
+  assert.equal(dome.groveCount,68);assert.equal(isles.groveCount,69);
+  assert.equal(rooms.authority,false);assert.equal(rooms.wireEnabled,false);
+  const d=dome.group.getObjectByName('garden-dome-ground-groves')!,i=isles.group.getObjectByName('garden-isles-ground-groves')!;
+  assert.equal(d.children.length,68);assert.equal(i.children.length,69);
+  const sourceGeometry=new Set();isles.group.getObjectByName('ez-tree-4101')!.traverse(o=>{if((o as Mesh).isMesh)sourceGeometry.add((o as Mesh).geometry);});
+  let shared=0;d.traverse(o=>{if((o as Mesh).isMesh&&sourceGeometry.has((o as Mesh).geometry))shared++;});
+  assert.ok(shared>0,'dome consumes same owned source mesh');
+  const p=d.children[0]!.position,y=rooms.terrain['alien-garden-dome'].supportAt(p.x,-p.z)!;
+  assert.equal(dome.scene.blocked(p.x,-p.z,y),true,'new actual room collision sees tree base');
+  assert.equal(dome.scene.blocked(64,64,rooms.terrain['alien-garden-dome'].supportAt(64,64)!),false);
+ }finally{rooms.dispose();rooms.dispose();}
+ assert.equal(rooms.getRoom('alien-garden-isles'),undefined);
 });

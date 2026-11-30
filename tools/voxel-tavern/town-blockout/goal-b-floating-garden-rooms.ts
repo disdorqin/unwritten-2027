@@ -1,3 +1,6 @@
+import type {PerspectiveCamera} from 'three';
+import {buildGardenGroundGroves} from './goal-b-garden-ground-groves';
+import {buildGoalBFloatingGardenSky} from './goal-b-floating-garden-sky';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { GardenTerrainSupport } from './alien-world/geometry/floating-garden-isles.js';
 import { buildGoalBFloatingGardenDome } from './goal-b-floating-garden-dome.js';
@@ -16,6 +19,8 @@ export type GoalBFloatingGardenRoomsOptions = Readonly<{
   isles: GoalBFloatingGardenRoomInput;
   treeBaseUrl?: string;
   loader?: GLTFLoader;
+  /** Opt-in B-side art layer for the total controller's candidate host. */
+  environmentArt?:boolean;
 }>;
 
 /**
@@ -38,22 +43,40 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
   }
 
   const dome = buildGoalBFloatingGardenDome(options.dome);
+  let isles:Awaited<ReturnType<typeof buildGoalBFloatingGardenScene>>|undefined;
+  let domeGrove:Awaited<ReturnType<typeof buildGardenGroundGroves>>|undefined;
+  let islesGrove:Awaited<ReturnType<typeof buildGardenGroundGroves>>|undefined;
+  let domeSky:ReturnType<typeof buildGoalBFloatingGardenSky>|undefined;
   try {
-    const isles = await buildGoalBFloatingGardenScene({
+    isles = await buildGoalBFloatingGardenScene({
       supportAt: options.isles.supportAt,
       blocked: options.isles.blocked,
       treeBaseUrl: options.treeBaseUrl,
       loader: options.loader,
     });
+    const mountedIsles=isles;
+    if(options.environmentArt){
+      // One owner for the four source LOD prototypes. Release both room
+      // instance sets before the original isles tree source.
+      domeGrove=await buildGardenGroundGroves({room:'dome',supportAt:options.dome.supportAt,blocked:dome.blocked,route:dome.route,sources:mountedIsles.trees});
+      islesGrove=await buildGardenGroundGroves({room:'isles',supportAt:options.isles.supportAt,blocked:mountedIsles.blocked,sources:mountedIsles.trees});
+      domeSky=buildGoalBFloatingGardenSky(true);
+      dome.group.add(domeGrove.group,domeSky.group);
+      mountedIsles.group.add(islesGrove.group);
+    }
+    const domeScene={...dome,blocked(e:number,n:number,y:number,r=.28,h=1.8){return dome.blocked(e,n,y,r,h)||(domeGrove?.blocked(e,n,y,r,h)??false);}};
+    const islesScene={...mountedIsles,blocked(e:number,n:number,y:number,r=.28,h=1.8){return mountedIsles.blocked(e,n,y,r,h)||(islesGrove?.blocked(e,n,y,r,h)??false);}};
     let disposed = false;
     const rooms = Object.freeze({
       'alien-garden-dome': Object.freeze({
         domainId: domeManifest.domainId, owner: 'B' as const, origin: domeManifest.origin,
-        bounds: domeManifest.bounds, group: dome.group, scene: dome,
+        bounds: domeManifest.bounds, group: dome.group, scene: options.environmentArt?domeScene:dome,
+        groveCount:domeGrove?.placements.length??0,updateView(camera:PerspectiveCamera){domeSky?.fitCamera(camera);},
       }),
       'alien-garden-isles': Object.freeze({
         domainId: islesManifest.domainId, owner: 'B' as const, origin: islesManifest.origin,
-        bounds: islesManifest.bounds, group: isles.group, scene: isles,
+        bounds: islesManifest.bounds, group: mountedIsles.group, scene: options.environmentArt?islesScene:mountedIsles,
+        groveCount:islesGrove?.placements.length??0,updateView(camera:PerspectiveCamera){mountedIsles.sky.fitCamera(camera);},
       }),
     });
     return Object.freeze({
@@ -68,12 +91,12 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       dispose() {
         if (disposed) return;
         disposed = true;
-        isles.dispose();
+        domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();mountedIsles.dispose();
         dome.dispose();
       },
     });
   } catch (error) {
-    dome.dispose();
+    domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();isles?.dispose();dome.dispose();
     throw error;
   }
 }
@@ -91,7 +114,7 @@ export async function buildGoalBFloatingGardenSharedTerrainRooms(options: Omit<G
     rooms=await buildGoalBFloatingGardenRooms({
       dome:{supportAt:domeTerrain.supportAt,blocked:domeTerrain.blocked},
       isles:{supportAt:islesTerrain.supportAt,blocked:islesTerrain.blocked},
-      treeBaseUrl:options.treeBaseUrl,loader:options.loader,
+      treeBaseUrl:options.treeBaseUrl,loader:options.loader,environmentArt:options.environmentArt,
     });
     const dome=rooms.getRoom('alien-garden-dome')!;
     const isles=rooms.getRoom('alien-garden-isles')!;
