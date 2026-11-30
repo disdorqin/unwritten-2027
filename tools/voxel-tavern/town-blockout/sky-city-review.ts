@@ -1,8 +1,9 @@
-import { AmbientLight, BufferGeometry, Color, DirectionalLight, Float32BufferAttribute, Fog, Group,
+import { AmbientLight, BufferGeometry, Color, DirectionalLight, Float32BufferAttribute, Fog, Group, Raycaster,
   IcosahedronGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
 import { createDesktopLook } from './desktop-look';
 import { mountSkyCity, skyCityTier, skyCityPrewarmMetres, type SkyCityFoot } from './sky-city';
 import { createSkyCityApproach, skyCityApproachSite, skyCityDeparture, skyCityDepartureBounds, skyCityDepartureFloorAt } from './sky-city-approach';
+import { buildGoalBSkyActivityStations, createGoalBSkyExplorationActivities, type SkyActivityId } from './goal-b-sky-exploration-activities';
 import type { AircraftThrottle } from '../../../src/shared/aircraft-flight';
 
 const scene = new Scene();
@@ -23,6 +24,10 @@ const islandFrame = new Group();
 skyCityApproachSite.place(islandFrame);
 scene.add(islandFrame);
 const city = mountSkyCity(islandFrame);
+const skyActivities=createGoalBSkyExplorationActivities();
+const skyStations=buildGoalBSkyActivityStations();
+islandFrame.add(skyStations.group);
+skyStations.group.visible=false;
 const departure = new Group();
 const ledgeTop = skyCityDeparture.height;
 const { xMin, xMax, zMin, zLip, zMax } = skyCityDepartureBounds;
@@ -60,18 +65,28 @@ renderer.domElement.setAttribute('aria-label', '第一人称天空之城');
 document.querySelector('#scene')!.append(renderer.domElement);
 const camera = new PerspectiveCamera(63, 1, .09, 850);
 const aim = new Vector3();
+const activityRay=new Raycaster();
 const status = document.querySelector<HTMLElement>('#status')!;
 const controls = document.querySelector<HTMLElement>('#controls')!;
 const groundButton = document.querySelector<HTMLButtonElement>('#ground')!;
 const summitButton = document.querySelector<HTMLButtonElement>('#summit')!;
+const practiceButton=document.querySelector<HTMLButtonElement>('#practice')!;
+const activityPanel=document.querySelector<HTMLElement>('#activity')!;
+const activityStatus=document.querySelector<HTMLElement>('#activity-status')!;
+const activityActions=document.querySelector<HTMLElement>('#activity-actions')!;
 
 type View = 'ground' | 'summit' | 'aircraft' | 'city';
 let view: View = 'summit';
 let yaw = 0, pitch = 0;
 let foot: SkyCityFoot | undefined;
+// Read-only local review diagnostics: expose state for QA, never a setter or gameplay control.
+Object.defineProperty(window,'__goalBSkyReview',{configurable:true,value:()=>Object.freeze({view,foot:foot&&Object.freeze({...foot}),activities:skyActivities.snapshot()})});
 let throttle: AircraftThrottle = 'off';
 let previous: number | undefined;
 const held = new Set<string>();
+let activeSkyActivity:SkyActivityId|undefined;
+let selectedSeed=0;
+const seedCategories=['grain','herb','flower'] as const;
 const keys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3']);
 
 const newApproach = () => createSkyCityApproach({
@@ -79,6 +94,18 @@ const newApproach = () => createSkyCityApproach({
   islandFloorAt: (x, z) => city.footModel()?.floorAt(x, z),
   islandBlocked: (x, z, y, radius) => city.footModel()?.obstructs(x, z, y, radius) ?? false,
 });
+function activityVisible(id:SkyActivityId){
+  islandFrame.updateMatrixWorld(true);
+  const target=id==='sky-city.seed-classification'
+    ?skyStations.group.getObjectByName('sky-seed-sort-card-2')
+    :skyStations.group.getObjectByName('sky-star-map-dial-1');
+  if(!target)return false;
+  const point=target.getWorldPosition(new Vector3()),direction=point.clone().sub(camera.position),distance=direction.length();
+  if(distance<.01)return true;
+  activityRay.set(camera.position,direction.normalize());
+  const hit=activityRay.intersectObject(scene,true).find(entry=>entry.distance>0.02);
+  return !hit||hit.distance>=distance-.28||hit.object===target||target.getObjectById(hit.object.id)!==undefined;
+}
 let approach = newApproach();
 const desktopLook = createDesktopLook(renderer.domElement, () => view === 'city' || view === 'summit', (horizontal, vertical) => {
   yaw += horizontal;
@@ -106,8 +133,14 @@ function setView(next: View) {
   } else {
     departure.visible = false;
     status.textContent = '天空之城 · 观测站';
-    controls.textContent = 'WASD 行走，鼠标或方向键转身 · N 昼夜 · M 双态审图（仅候选）';
+    controls.textContent = 'WASD 行走，鼠标或方向键转身 · E / 点“附近练习”开始种子/星图 · N 昼夜 · M 双态审图（仅候选）';
     city.show('full');
+    skyStations.group.visible=true;
+  }
+  if(next!=='city'){
+    skyStations.group.visible=false;
+    if(activeSkyActivity)skyActivities.release(activeSkyActivity);
+    activeSkyActivity=undefined;activityPanel.hidden=true;
   }
 }
 
@@ -121,6 +154,19 @@ function reset(next: 'ground' | 'summit') {
   setView(next);
   renderer.domElement.focus();
 }
+function startNearbySkyActivity(input:'keyboard'|'touch'){
+  if(view!=='city'||!foot)return false;
+  const candidates:[SkyActivityId,{x:number;y:number;z:number}][]=[
+    ['sky-city.seed-classification',skyStations.seedStation],['sky-city.star-map-calibration',skyStations.starStation],
+  ];
+  const nearest=candidates.map(([id,p])=>({id,p,d:Math.hypot(foot!.x-p.x,foot!.z-p.z)})).sort((a,b)=>a.d-b.d)[0];
+  if(!nearest||nearest.d>4||Math.abs(foot.y-nearest.p.y)>3.2)return false;
+  activeSkyActivity=nearest.id;skyActivities.focus(nearest.id,foot,activityVisible(nearest.id),performance.now());
+  const result=skyActivities.start(nearest.id,input,performance.now());
+  if(!result.accepted)return false;
+  selectedSeed=0;activityPanel.hidden=false;renderSkyActivity();return true;
+}
+practiceButton.onclick=()=>startNearbySkyActivity('touch');
 groundButton.onclick = () => reset('ground');
 summitButton.onclick = () => reset('summit');
 addEventListener('keydown', event => {
@@ -133,6 +179,18 @@ addEventListener('keydown', event => {
   if (!keys.has(event.code) || event.altKey || event.ctrlKey || event.metaKey) return;
   event.preventDefault();
   held.add(event.code);
+  if(view==='city'&&!event.repeat&&event.code==='KeyE'&&foot)startNearbySkyActivity('keyboard');
+  if(activeSkyActivity&&view==='city'&&!event.repeat){
+    const now=performance.now();skyActivities.focus(activeSkyActivity,foot!,activityVisible(activeSkyActivity),now);
+    if(activeSkyActivity==='sky-city.seed-classification'){
+      if(event.code.startsWith('Digit')){const digit=Number(event.code.slice(5));if(digit>=1&&digit<=6)selectedSeed=digit-1;}
+      const category=event.code==='KeyA'?0:event.code==='KeyS'?1:event.code==='KeyD'?2:-1;
+      if(category>=0)skyActivities.placeSeed(selectedSeed,seedCategories[category]!,'keyboard',now);
+    }else if(event.code==='Digit1'||event.code==='Digit2'||event.code==='Digit3'){
+      const dial=Number(event.code.slice(5))-1;skyActivities.turnDial(dial,1,'keyboard',now);
+    }
+    renderSkyActivity();
+  }
   if (event.code === 'KeyE' && !event.repeat && view === 'summit' && approach.launch()) {
     desktopLook.release();
     throttle = 'off';
@@ -144,6 +202,18 @@ addEventListener('keydown', event => {
     if (event.code === 'Digit3') throttle = 'full';
   }
 });
+function renderSkyActivity(){
+  if(!activeSkyActivity)return;
+  const state=skyActivities.snapshot()[activeSkyActivity];if(!state)return;
+  const done=state.state==='success';
+  if(activeSkyActivity==='sky-city.seed-classification'){
+    activityStatus.textContent=`种子分类 ${state.progress}/6 · 当前槽位 ${selectedSeed+1} · ${done?'完成，可按 E 重新开始':'数字 1–6 选槽，A 谷物 / S 草本 / D 花卉'}`;
+    activityActions.replaceChildren(...Array.from({length:6},(_,i)=>{const button=document.createElement('button');button.type='button';button.textContent=`种子槽 ${i+1}`;button.setAttribute('aria-pressed',String(selectedSeed===i));button.onclick=()=>{selectedSeed=i;renderSkyActivity();};return button;}),...seedCategories.map((category,index)=>{const button=document.createElement('button');button.type='button';button.textContent=['谷物','草本','花卉'][index]!;button.onclick=()=>{skyActivities.placeSeed(selectedSeed,category,'touch',performance.now());renderSkyActivity();};return button;}));
+  }else{
+    activityStatus.textContent=`星图校准 ${state.progress}/3 · ${done?'完成，可按 E 重新开始':'点盘/按 1–3 各旋转一格（目标刻度 3 / 6 / 2）'}`;
+    activityActions.replaceChildren(...[1,2,3].map((dial)=>{const button=document.createElement('button');button.type='button';button.textContent=`星盘 ${dial} +1`;button.onclick=()=>{skyActivities.turnDial(dial-1,1,'touch',performance.now());renderSkyActivity();};return button;}));
+  }
+}
 addEventListener('keyup', event => held.delete(event.code));
 addEventListener('blur', () => held.clear());
 
@@ -216,6 +286,10 @@ renderer.setAnimationLoop(now => {
     } else if (next.stage === 'departure') reset('summit');
   } else walk(dt);
 
+  if(view==='city'&&foot&&activeSkyActivity&&skyActivities.snapshot()[activeSkyActivity]?.state==='active'){
+    const focus=skyActivities.focus(activeSkyActivity,foot,activityVisible(activeSkyActivity),now);
+    if(!focus.accepted){activeSkyActivity=undefined;activityPanel.hidden=true;}
+  }
   city.update(elapsed);
   renderer.render(scene, camera);
   document.dispatchEvent(new CustomEvent('sky-city-frame', { detail: {

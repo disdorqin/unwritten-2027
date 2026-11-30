@@ -54,6 +54,9 @@ test('BX02/BX03 stations mount only with the Goal-B candidate full city and disp
     assert.equal(city.activityStations.group.visible,true);
     assert.ok(city.activityStations.group.getObjectByName('sky-seed-sort-card-5'));
     assert.ok(city.activityStations.group.getObjectByName('sky-star-map-dial-2'));
+    const consoleTop=city.activityStations.group.getObjectByName('sky-star-map-console-top');
+    assert.ok(consoleTop,'the visible dials sit on a real candidate console rather than floating');
+    assert.equal(consoleTop.userData.collision,false);
   }finally{city.dispose();}
   assert.equal(city.activityStations.group.children.length,0);
 });

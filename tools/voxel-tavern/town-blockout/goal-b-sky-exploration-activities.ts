@@ -16,15 +16,21 @@ const SEED_TARGETS = Object.freeze(['grain','herb','flower','grain','herb','flow
 const STAR_TARGETS = Object.freeze([2,5,1] as const);
 const seedPlot=skyCityDistrictPlots.find(plot=>plot.use==='seed')!;
 const seedStation=Object.freeze({x:seedPlot.x-2.38,y:0,z:seedPlot.z-seedPlot.d/2+1});
-const starStation=Object.freeze({x:skyObservatoryHall.x,y:0,z:skyObservatoryHall.z});
+// Place the calibration console beside the hall's clear entrance aisle rather
+// than behind the telescope body; the chart table and stair keep their paths.
+const starStation=Object.freeze({x:skyObservatoryHall.x-1,y:0,z:skyObservatoryHall.z+2.6});
 
 /** Decorative controls are attached to the existing candidate scene only. */
 export function buildGoalBSkyActivityStations(){
   const group=new Group();group.name='goal-b-sky-exploration-stations';
   group.userData={domainId:'sky-city-Y750',activityAuthority:false,network:false,persistence:false};
   const cardGeometry=new BoxGeometry(.18,.12,.12),dialGeometry=new TorusGeometry(.13,.025,5,12);
+  const consoleTopGeometry=new BoxGeometry(1.16,.12,.62),consoleLegGeometry=new BoxGeometry(.09,.72,.09);
   const seedMaterials=['#bd8060','#779e58','#d7d9a4'].map(color=>new MeshStandardMaterial({color,roughness:.82}));
   const brass=new MeshStandardMaterial({color:'#b89963',metalness:.36,roughness:.58});
+  const consoleWood=new MeshStandardMaterial({color:'#80694c',roughness:.88});
+  const consoleTop=new Mesh(consoleTopGeometry,consoleWood);consoleTop.name='sky-star-map-console-top';consoleTop.position.set(starStation.x,.82,starStation.z+1.4);consoleTop.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:'console-top',interactive:false,authority:false,collision:false};group.add(consoleTop);
+  for(const dx of [-.48,.48])for(const dz of [-.22,.22]){const leg=new Mesh(consoleLegGeometry,consoleWood);leg.name='sky-star-map-console-leg';leg.position.set(starStation.x+dx,.40,starStation.z+1.4+dz);leg.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:'console-leg',interactive:false,authority:false,collision:false};group.add(leg);}
   for(let i=0;i<6;i++){
     const token=new Mesh(cardGeometry,seedMaterials[i%3]!);
     token.name=`sky-seed-sort-card-${i}`;
@@ -34,11 +40,11 @@ export function buildGoalBSkyActivityStations(){
   const dials=new Group();dials.name='sky-star-map-calibration-dials';
   for(let i=0;i<3;i++){
     const dial=new Mesh(dialGeometry,brass);dial.name=`sky-star-map-dial-${i}`;
-    dial.position.set(starStation.x-.42+i*.42,1.08,starStation.z-1.4);dial.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:`dial-${i}`,interactive:true,authority:false,collision:false};dials.add(dial);
+    dial.position.set(starStation.x-.42+i*.42,1.08,starStation.z+1.4);dial.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:`dial-${i}`,interactive:true,authority:false,collision:false};dials.add(dial);
   }
   group.add(dials);
   let disposed=false;
-  return Object.freeze({group,seedStation,starStation,dispose(){if(disposed)return;disposed=true;cardGeometry.dispose();dialGeometry.dispose();seedMaterials.forEach(m=>m.dispose());brass.dispose();group.removeFromParent();group.clear();}});
+  return Object.freeze({group,seedStation,starStation,dispose(){if(disposed)return;disposed=true;cardGeometry.dispose();dialGeometry.dispose();consoleTopGeometry.dispose();consoleLegGeometry.dispose();seedMaterials.forEach(m=>m.dispose());brass.dispose();consoleWood.dispose();group.removeFromParent();group.clear();}});
 }
 
 /**
