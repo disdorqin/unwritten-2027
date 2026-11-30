@@ -514,3 +514,65 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 3bc4c07b：新增pump-walk原host连续候选模式，初始仅设置一次二矿正典入口，A*只读实际支持/碰撞规划，浏览器可信W保持后由原resolveUndergroundStep产生每次≤2m提案（内部0.08m扫掠）；每段相机方向由review脚本引导，不是实时自由步行。首次测试因2.000000000000007m浮点上限失败，修极小epsilon后通过；实看r3发现旧canSee传操作脚点而非设备本身，画面错误朝下，不能作为美术验收。实际underground-pump-house-scene.ts新增pumpHouseAimAt(site,role)，值守簿/曲柄/盖板/清堵/复位杆指向真实模型，原action feet、1.45m接近、revision、水位、cross/ore owner标记保持。C2/总控接收canSee(role,point)时point现在是设备目标（原supportsActionFoot不变），需实际视线遮挡校验，不把review点积当生产LOS。既有U17 owner未改。7/7专项、check通过。命令node tools/verify-town-c-r30-camp.mjs pump-walk gpt-real-equipment-r4，二矿入口→日志141.716m→泵→实际持Space卡滞→拆盖→三击清堵→复位→同入口，294.700m/167提案、6次可信W保持、0拒绝/0页面异常、末脚点与入口一致、一次完整维修，离开无prompt；证据.evidence/c-r30-pump-walk-gpt-real-equipment-r4/review.json及6张图，实际打开journal-1/pump-2/reset-lever-5/entry-6，设备可见。仍为review fixture水位/owner、离散引导非生产连续输入；原地下整体还未合成同一次浏览器链。泵体近景材质较粗，未签美术通过。
 - 77ef8554：纠正旧Kenney下载失败原因，官方页面使用download-link临时签名URL；本地实际取到1,835,875字节ZIP（PK头），原包.evidence/goal-assets/goal-a/kenney-space-station/kenney_space-station-kit.zip，原License.txt确认Space Station Kit 1.0 CC0。实际查看computer-screen/wide/system/container官方预览；保留原GLB binary、顶点、法线、UV、索引和原512×512 atlas RGBA无损RLE（无重拓扑，无方块近似）。资产目录assets-source/goal-world/alien-world/kenney-space-station，含许可（仅清理末尾空白）、README、manifest SHA256、四网格、atlas，提取器tools/import-goal-a-kenney-station.py。实际red-gravel-pois.ts消费kenney-station-kit.ts：降落站三终端替换原屏幕方块，动力站增加原控制台上的诊断终端、两个原备件盘位改原成品容器（保留一个原盘），全部等比拟合既有台面，不改任务控制器/焦点、地形、碰撞或支撑。每POI共享原型/材质/atlas，原dispose去重释放，S1/sourceLicense/prototypeId等描述供Friend1。首次导入container的uint8索引未支持，补5121后9/9区域/正典路线回归，四域原4207.512m/52608步仍通过；后补5/5 red专项含原索引数量、等比、台面接触及共享资源仅释放一次。项目check单独通过，前次组合命令超时不计通过。实际浏览器 node tools/verify-goal-a-alien-art.mjs kenney-r1 equipment，3/3合法脚点、零页面异常，.evidence/goal-a-alien-art-3bc4c07b-kenney-r1/{landingComms,quarryTerminal,quarryBench}.jpg 逐张实看，原网格正常显示；截图为提交前相同源码的工作树，后来仅补测试/许可README。控制台底座及站内壳体仍粗/偏暗，静默星尚未使用此kit，不签全部CA03美术通过。
 - 剩余门：AX07实际长路/操作/回门、观星坪16级实走，首坠至晶洞、二矿、地宫及返程生产连续浏览器输入，GA25/26公共viewer/Presence/唯一运输owner接线、CA04/AX08美术与真机多人；不得把294.70m候选或静态3机位等同生产验收。继续施工，非本线收工候选。
+
+## 2026-11-30 GPT-C 集中定向收尾与全账审核
+- 复核现役总控1a1b5616；原工作树/分支保留。源码冻结候选8083e528，实际远端一致。GPT接手基准ebc9f146..8083e528共36提交、71个净差分文件（含本交接卡，1954增/236删）；不把全历史合并，不另建工作树、不调用Codex。总控A-F01..04收工令为验收依据。以下标记“候选通过”仅表示列明范围，不等于生产全包PASS；“外部依赖”并不自动解除未验收的独立部分。
+- bdfe2357：原静默校准台在六边壳外，实图仅见墙；整体迁至内侧local E2.3，原规则/门壳不改，同步碰撞yaw与任务焦点，原Kenney wide屏接入，真实网格射线及资源释放。改preview非步行不能模拟任务，A/D空闲时恢复行走，回执颜色不污染共享材质、实际脚点HUD、退出释放。DEV明确标注的局部北入口E376/N360不影响生产出生锚。真实Playwright键鼠走入至E376/N343.5，错相位拒绝、三段锁定、R重置、离开自动取消，返回E376/N359.8，暂停恢复0.15m内，0页错；两次早期鼠标重锁失败未计通过。命令node node_modules/@playwright/test/cli.js test --config .evidence/goal-a-final-local.config.ts；源码tests/browser/goal-a-relay-local-loop.spec.ts；实看.evidence/goal-a-relay-local-loop/calibrated.jpg，设备可辨、壳体仍偏素。不是512m落区完整回门。
+- 8ce63b5e：真实晶洞新增goal-a-crystal-floor.ts，六个60×60m连续刻面矿床，替换原2501个非solid岩砖（原路面、碰撞、水、晶门不改），六原生焦点岩簇大小分级/矿晶根接岩基，原三共享晶体实例及六冷灯保留。实看.evidence/c-r30-crystal-detail-gpt-final-rockbed-r1/{forest,grove,quay}.jpg，地坪连续性改善，晶林仍偏暗且低墙层次弱，不冒称达到56参考。forest 161092→141424 tris、50→55 draws（同名审图机位，不是性能门）；共享矿床材质，缝边45个射线取样通过。命令node tools/verify-town-c-r30-camp.mjs crystal gpt-final-rockbed-ax02；实际host观察15/16/17、偏轴拒绝、触控、退出取消、重玩、W2.7m，0页错；图证.evidence/c-r30-crystal-host-gpt-final-rockbed-ax02（按实际runner输出目录核对）。观察点由review提供，非生产完整路线。
+- 8083e528：DEV明确西入口E358/N352，真实同一preview第一人称W至E379.6/N352/H49.7，S返回E358.3/N352/H45.7（实际升4m、返差.3m、0页错），正常物理0.32m限高，未放宽。命令node node_modules/@playwright/test/cli.js test --config .evidence/goal-a-final-stair.config.ts；源码tests/browser/goal-a-observatory-stair.spec.ts；图证.evidence/goal-a-observatory-stair/{top,return}.jpg。仅局部实走。独立Vite本地3015，未启动或改公共生产viewer。
+- 最终源码同版定向44/44（18个测试文件），实际一矿958.167m/1897提案、二矿592.412m/1192提案、两层间回执；四落区4207.512m/52608物理扫掠。命令node --import tsx --test --test-concurrency=1 tests/town-c-r30-first-mine-journey.test.ts tests/town-c-r30-deep-assembly.test.ts tests/town-c-r30-deep-host.test.ts tests/town-c-r30-deep-layer-contract.test.ts tests/town-c-r30-interlayer-lift.test.ts tests/town-c-r30-upper-aperture.test.ts tests/town-c-r30-pump-host.test.ts tests/town-c-r30-miner-prep.test.ts tests/town-c-r30-crystal-observation.test.ts tests/town-c-r30-forge-practice.test.ts tests/town-c-r30-palace-pattern-practice.test.ts tests/town-alien-terrain-handoff.test.ts tests/town-alien-region-scene.test.ts tests/town-alien-relay-calibration.test.ts tests/town-alien-red-geology-sampling.test.ts tests/town-alien-red-poi.test.ts tests/town-alien-silent-poi.test.ts tests/town-blockout-underground-crystal-cavern.test.ts。node tools/run.mjs check及git diff --check通过；本轮未跑全仓测试、生产完整构建、真机、真实多人。旧图/失败试验继续保留。
+
+### 全任务收工矩阵（最终源码8083e528；各前置证据SHA见本卡历轮）
+|ID|结论|已有实物/证据|未结及owner|
+|---|---|---|---|
+|GA01|候选通过|旧C/C2依赖比对、GA21单独接纳2eafd99c、精确差分清单|总控择包，不整枝合并|
+|GA02|外部依赖|旧轴与封闭新井实体，GA04/05候选|B/A地表真实开孔、站位接线|
+|GA03|未验|原坑区任务/原权威保留|B/A灯、绞盘协作、夜窗正式会话；未复跑全部|
+|GA04|外部依赖|edbd0846首坠笼体、原首坠回执及acdb7b44候选|总控原真实trip、失败/重连会话|
+|GA05|外部依赖|6ba38867返井、958m候选原井返程|B/A旧站退休与迁站，正式召唤/回源|
+|GA06|候选通过|7de4cee3工位、822f0c34火塘、取镐与营地实体|真实安全点/联机补验；冻结AX01规则|
+|GA07|未验|原真实巷道、需蹲、薄墙支路，958m物理链|全支路/矿车正常浏览器连续往返|
+|GA08|返工|a3671418/29b94e06/8ce63b5e晶簇、洞顶、矿床，AX02复验|美术仍低于参考；正式清敌、猴石、晶门回程|
+|GA09|未验|acdb7b44原矿石3碎片1核心，原敲拾接口|全白名单、再生、实际多人幂等|
+|GA10|外部依赖|201ffe3c井筒、8eef770a泊笼、6b61da99/833ce856受理proposal|C2/总控唯一运输owner真正发车及原子到站、重连|
+|GA11|候选通过|C2现有洞厅及592m高水干路往返计算|各水位实走/生产权威尚未验|
+|GA12|外部依赖|c4ed0397原泵桥、3bc4c07b真实设备瞄准及294.70m连续候选维修|C2/总控真实船、水位、渡河重连；未造第二权威|
+|GA13|候选通过|原134/120m两廊，3542e774 864m可信离散往返8交接|C2/D真实认证/正常自由输入|
+|GA14|返工|1c425aaf四拱、9817c478民居织机落地，原三户可入|市场/城墙材质光照、实际安全袋与全部房屋退出|
+|GA15|外部依赖|873b38cb酒馆、9817c478砧体，AX04练习|原正式扣料/助推器事件与B接线、终图|
+|GA16|未验|原16组28敌与遭遇点保留|真实战斗/撤退/恢复及生产安全袋，不把fixture清场当通关|
+|GA17|外部依赖|de527856地宫柱廊、AX05安全侧廊，锁门保持|D/总控守库、宝库、沉船/真相页、导航芯真实领取|
+|GA18|未验|原生存/矿石/权威不改|实际死亡回床、掉落/重入/四石及跨章事件联合|
+|GA19|未验|958m计算、864m离散浏览器、294.70m泵路均已分段闭合|从真实地表到四层再返的一次正常输入会话尚缺，不能拼证|
+|GA20|返工|酒馆/晶洞/矿营/泵房/城/地宫实景细化|对照参考终审、真实声场、F照明/真机及多人|
+|GA21|候选通过|共享核心2eafd99c已入集成；确定性、同三角消费|后续maxStepUp最小差分单独审，不改B旧默认|
+|GA22|候选通过|四域各64块、2/8/32LOD、支撑不随显示LOD漂移|正式宿主/真机联合|
+|GA23|返工|赤砾两512m域、77ef8554原Kenney三设备类别、原任务|最新同版AX06全返程未复跑；建筑壳体/工业材质终审|
+|GA24|返工|静默两512m域、7026da34星场、bdfe2357中继、8083e528观星台|局部实走通过，星图/环境美术终审|
+|GA25|外部依赖|f3df8c08本地domain host/returnAt，60f6854b触屏回门，正常限高|总控正式挂载、真实域/服务端脚点及回门授权|
+|GA26|未验|最终同版CPU域切换/LOD/释放通过|F正式compiled/legacy A/B，真实GPU/手机、失败恢复及多人长时|
+|CA01|候选通过|四石拱样件、原包络净空/owner|总控独立择包，生产图审|
+|CA02|返工|KayKit酒馆/民居/石柱/矿营原型实际挂载|酒馆未达V3；城宫暗部、墙材、终审|
+|CA03|返工|77ef8554/ bdfe2357工业设备原网格、太阳翼/星图/站房实景|四域整站风格终审，未把成品mesh数量算质量|
+|CA04|外部依赖|已提供稳定ID/原型/源许可/所有权、真实评审机位、实际dispose|F实际编译/AO/灯预算及总控同版R7|
+|AX01|候选通过|原三工具复位练习冻结，最终定向通过|真实玩家步入与地下触控完整未验|
+|AX02|候选通过|8ce63b5e三观察、偏轴拒绝、取消重玩触屏实际复验|真实全地下走入及手机真机未验|
+|AX03|候选通过|3bc4c07b 294.70m往返、原host维修角色/一次完整维修|离散引导，生产船/水/多人及触屏未验|
+|AX04|候选通过|原温窗试锻与真实砧体，最终定向通过|正式配方不变，正常输入与手机联合|
+|AX05|候选通过|原三石纹板冻结、原权威隔离，最终定向通过|实际地宫完整走入、触屏未验|
+|AX06|候选通过|49127f14旧有效键鼠取样回执，最终三取样定向通过|最终同版长路/实际回门未复跑|
+|AX07|候选通过|bdfe2357正常键鼠北门往返、三频锁定/复位/取消；8083e528正常上下阶梯|非全落区回门；触屏校准与生产跨域未验|
+|AX08|未验|描述符、原资源、局部浏览器输入/取消/回门、四域计算|全部同会话、全套触控、F真机/生产联合与图审|
+
+### A-F结论与精确接纳边界
+- A-F01 未通过整项：实际普通输入中继北门/观星坪；矿路958m计算、864m浏览器离散按键、294.70m引导移动不是单次全地下普通输入。GA21接纳版本2eafd99c相较本线只有terrain-surfaces.ts的maxStepUp可选参数（默认0保留原阻挡）与对应tests/town-alien-terrain-handoff.test.ts七行断言有本轮相关差额；实际preview仅.32，原观星12级改16级。不要整体导入共享core；goal-a-domains.ts为独立四域定义。
+- A-F02 返工未终审：旧/新酒馆图本卡列明，晶洞8ce63b5e最终图，矿工台及城/宫保留本卡历史实图；岩层/材质/暗部未达到参考要求，不以draw/tri替代美术。未新增点光。后续美术与F真实接线按总控审图裁定。
+- A-F03 局部候选通过：AX02/03/07最新实际回执；AX01/04/05/06规则冻结。全部地下触屏及生产回门未验，不宣称整项通过。
+- A-F04 已交精确接纳入口、仍待总控独立审合：源代码候选8083e528，GPT接手净差分命令 git -c core.quotepath=false diff --name-only ebc9f146..8083e528（71路径，含交接）；git log --oneline ebc9f146..8083e528（36提交）。该区间仅表示接手后增量，不能代替早期Codex/C2依赖选择。独立最小叶件按下列组审核，路径基准 tools/voxel-tavern/town-blockout/：
+  1. 晶洞：goal-a-crystal-{floor,geology,vault}.ts + underground-crystal-cavern.ts + tests/town-blockout-underground-crystal-cavern.test.ts。依赖原晶洞route/host，保留legacy/r30Art分支。
+  2. 酒馆：goal-a-kaykit-tavern-art.ts、goal-a-tavern-surfaces.ts、town-c2-r30-tavern.ts、underground-warrior-city-shell.ts及assets-source/goal-world/underground/kaykit-tavern/（十个json与README，源许可CC0）；先核C2同源。
+  3. 其他地下美术：goal-a-palace-masonry.ts、town-c-r30-camp-art.ts、town-c2-r30-forge-exterior.ts、town-c2-r30-palace-shell.ts、town-c2-r30-warrior-domestic.ts、underground-warrior-stone-district.ts；C2/D按原owner审，不替换生产shell或权限。
+  4. 层间与泵：town-c-r30-interlayer-lift.ts、underground-domain-host.ts、underground-pump-house-scene.ts，配套tests/town-c-r30-{first-mine-journey,interlayer-lift,pump-host,upper-aperture}.test.ts；原 readAcceptedDomainFoot、interlayerRide、pumpHouseBridge，新增interlayerDeparture/Arrival只提议合法脚点，pumpHouseAimAt只提供设备目标。总控与C2接现有唯一运输/水权威。
+  5. 外星实体：alien-world/geometry/{goal-a-interactions,goal-a-region,industrial-surface,kenney-station-kit,red-gravel-pois,silent-signal-pois,silent-starfield}.ts，assets-source/goal-world/alien-world/kenney-space-station/八文件及tools/import-goal-a-kenney-station.py。与原共享地形及本地任务依赖一起择包，bdfe2357中继位置/焦点/碰撞必须同版。
+  6. 外星本地宿主与输入：alien-world/geometry/goal-a-domain-host.ts、alien-world/preview.{ts,html,css}及tests/browser/goal-a-*.spec.ts本区间改动。prepare/currentScene/ready/returnAt/dispose；正式receiver由总控审核绑定已受理域/脚点/回门事务，DEV局部审查入口不是生产入口。按本区间精确路径取测试、tools/fixtures/goal-a-alien-art-review.ts、town-c-r30-{camp,deep}-review.ts与三个verify脚本，不导入历史viewer/presence。源图及JSON留原.evidence，未跟踪大图不推仓。
+- 收工判定：独立候选包已逐件推送，GA19/A-F01完整普通输入、A-F02美术、AX08触控及生产联合仍未验或需返工，故未满足“所有独立件结束”。不发【本线候选交付-待总控联合】或PASS。建议总控先择包审合当前冻结候选及逐项缺口，生产owner接线不能由本分支越权替代；本轮停止无目标微调，不隐瞒剩余独立欠项。
