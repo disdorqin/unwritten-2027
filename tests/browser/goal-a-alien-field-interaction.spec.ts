@@ -148,6 +148,23 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     await expect(page.locator('#interaction-prompt')).toContainText('A / ◀');
     await page.keyboard.press('Escape');
     await expect(page.locator('#field-status')).toContainText('已取消');
+  } else if (domain.id === 'alien-red-quarry') {
+    await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
+    await page.keyboard.press('e');
+    await expect(page.locator('#field-status')).toContainText(task.completedText);
+    await expect(page.locator('#interaction-prompt')).toContainText('AX06');
+    await page.keyboard.press('e');
+    await expect(page.locator('#interaction-prompt')).toContainText('A / ◀');
+    await page.keyboard.press('e');
+    await expect(page.locator('#field-status')).toContainText('样本清单复位');
+    for (const key of ['d', 'e', 'a', 'a', 'e', 'd', 'e']) await page.keyboard.press(key);
+    await expect(page.locator('#field-status')).toContainText('三枚岩芯特征已对照');
+    await expect(page.locator('#interaction-prompt')).toContainText('重复练习');
+    await page.keyboard.press('r');
+    await expect(page.locator('#field-status')).toContainText('待机');
+    await page.keyboard.press('e');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#field-status')).toContainText('练习已取消');
   } else {
     await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
     await page.keyboard.press('e');

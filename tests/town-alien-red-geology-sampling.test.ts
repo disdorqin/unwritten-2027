@@ -25,6 +25,10 @@ test('AX06 red-gravel geology activity supports wrong-feature retry and repeatab
   assert.equal(state.status, 'success');
   assert.equal(stepRedGeology(state, 'reset').state.status, 'idle');
   assert.equal(stepRedGeology(stepRedGeology(state, 'reset').state, 'start').state.status, 'active');
+  const cancelled = stepRedGeology(state, 'cancel');
+  assert.equal(cancelled.outcome, 'cancelled');
+  assert.match(cancelled.state.message, /练习已取消/);
+  assert.equal(cancelled.state.status, 'idle');
 });
 
 test('AX06 actual sample tray is mounted in quarry station and uses disposable local status models', () => {

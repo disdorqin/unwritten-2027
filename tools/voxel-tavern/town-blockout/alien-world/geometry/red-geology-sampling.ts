@@ -9,7 +9,8 @@ export type RedGeologyAction = 'start' | 'left' | 'right' | 'analyze' | 'reset' 
 /** Pure AX06 local activity state; does not create ore, inventory, rewards or persistent records. */
 export function createRedGeologyState(): RedGeologyState { return Object.freeze({ status: 'idle', sample: 0, lens: 1, message: '地质采样待机：按 E 开始分辨三枚露头样本。' }); }
 export function stepRedGeology(state: RedGeologyState, action: RedGeologyAction) {
-  if (action === 'reset' || action === 'cancel') return Object.freeze({ state: createRedGeologyState(), outcome: action === 'reset' ? 'reset' as const : 'cancelled' as const });
+  if (action === 'reset') return Object.freeze({ state: createRedGeologyState(), outcome: 'reset' as const });
+  if (action === 'cancel') return Object.freeze({ state: Object.freeze({ ...createRedGeologyState(), message: '练习已取消，可重新开始。' }), outcome: 'cancelled' as const });
   if (action === 'start') return state.status === 'idle'
     ? Object.freeze({ state: Object.freeze({ ...state, status: 'active' as const, message: `样本 1/3：${RED_GEOLOGY_SAMPLES[0]}。A/D 选择分析镜，E 记录观察。` }), outcome: 'started' as const })
     : Object.freeze({ state, outcome: 'ignored' as const });

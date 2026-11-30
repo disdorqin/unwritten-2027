@@ -314,8 +314,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-29 AX06 赤砾星地质样本操作
 - 在露天矿动力材料站现有控制台侧增设三枚可见的原生体素岩样（basalt/oxide/glass-gravel）与独立状态灯，真实挂在红砾矿区站点候选模型内；标A-owned稳定ID/domain/space/prototype/state/resourceOwner。沿用宿主原支持/碰撞资产包络，样本不加碰撞，不创建矿石pickup、背包、奖励或持久化状态。
 - 新增三样本本地练习状态机，必须先完成原动力站候选互动后才能显示AX06：A/D切换裂隙/色带/密度分析镜，E记录；错误特征清空重试，正确三样本完成后可R复位再玩，Esc取消；候选预览将真实键盘/触屏按钮输入反馈到同站模型灯和提示文本。
-- `tests/town-alien-red-geology-sampling.test.ts`覆盖初始误判回退、三样本序列、重玩、实景挂载/稳定资产描述及灯状态模型；与四域原交互路线测试组合6/6通过，`node tools/run.mjs check`、`git diff --check`通过。当前尚未完成AX06实际第一人称浏览器流程验收，本条不宣称键鼠实玩/回程通过。
-- 不改地形采样接口、正式站点电力权威、任务/背包/奖励或viewer联机协议。待后续同位姿实走调站台高度、视线和触屏按钮；AX06还需R7和真实四域路线串行验收。
+- `tests/town-alien-red-geology-sampling.test.ts`覆盖初始误判回退、三样本序列、重玩、实景挂载/稳定资产描述及灯状态模型；与四域原交互路线测试组合6/6通过。专用真实浏览器回归 `npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-red-quarry" --workers=1` 1/1通过（6.6m）：正常第一人称沿登记路线到动力站、E完成原修复任务、错误样本清单回退、键鼠完成三种岩样序列、R重复、Esc取消，均通过现场提示；通过回程段由既有四域长测覆盖，不以此单例冒充完整四域总验收。`node tools/run.mjs check`、`git diff --check`通过。
+- 实玩发现并修正两处接续问题：browser用例先完成原动力站任务再进入AX06；取消状态现有明确“练习已取消”反馈，而非只静默回到待机。不改地形采样接口、正式站点电力权威、任务/背包/奖励或viewer联机协议；触屏按钮目前有HUD入口但未做真手机触控设备验收，AX06仍欠R7及全四域串行验收。
 
 ## 2026-11-29 AX05 地宫侧廊石纹复位练习
 - 新增 `town-c-r30-palace-pattern-practice.ts`：只在已挂载且真实 `passageLocal` 支撑通过的C2地宫侧廊候选位，以A-owned sibling挂载三枚石纹板与三盏锁定灯；不作为C2场景子节点、不改其几何/碰撞/权限。资产具有稳定A/domain/space/prototype/state/resourceOwner描述，几何与材质由本件释放。练习需当前地宫域、有效受理脚点、2.4m范围及瞄准，按A/D/E重排裂纹/双脊/涡纹，错序复位，支持R重玩/Esc取消。
