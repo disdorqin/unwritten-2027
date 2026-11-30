@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {Box3,Group,Mesh} from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {gardenArtNames,buildGardenPlantBed,type GardenArtName,type GardenArtKit} from '../tools/voxel-tavern/town-blockout/goal-b-garden-art-kit.ts';
+test('independent garden art uses original GLB meshes within the existing two raised bed footprints',async()=>{
+ const hashes=['b693392dc53c654d80c7b9f11a50264a1e64c1d2','8014c77f46a0533f9a9ae6a2bf2414b68c65ccf3','713258e45d30e51739d4180398dd87774fe82bf1','e377e7d25d9c32d8ff6f92ca993f869ac56ac8ac','b11c169e0495dba3fde7c60feca915aaed71ab1b','ebcb4bc4fc53cbea9e8c9bc450a7a7a5666bd507','fdbeff91de94e22631e68971e468d46ffac0e5f2','7bae5aa1bb89b5d7042e56e8ce052989404a95ca','53ec1171e25f8779f1f06aa945584194ba5578bf'];
+ const loader=new GLTFLoader(),models=new Map<GardenArtName,Group>();
+ for(const [index,name] of gardenArtNames.entries()){
+  const raw=Buffer.from(await readFile(new URL('../public/models/goal-world/B/garden/quaternius/'+name+'.glb.b64',import.meta.url),'utf8'),'base64');
+  assert.equal(createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),hashes[index]);
+  models.set(name,(await loader.parseAsync(Uint8Array.from(raw).buffer,'')).scene);
+ }
+ const kit:GardenArtKit={models,dispose(){}};
+ const geometry=new Set<unknown>();models.forEach(m=>m.traverse(o=>{if((o as Mesh).isMesh)geometry.add((o as Mesh).geometry);}));
+ const beds=[buildGardenPlantBed(kit,36.3,-27,-1),buildGardenPlantBed(kit,41.7,-27,1)];
+ try{
+  for(const [index,bed] of beds.entries()){
+   const center=index===0?36.3:41.7;assert.equal(bed.roots.length,18);
+   const b=new Box3().setFromObject(bed.group);
+   assert.ok(b.min.x>=center-.75-1e-5&&b.max.x<=center+.75+1e-5,'within physical bed width');
+   assert.ok(b.min.z>=-30&&b.max.z<=-24,'within physical bed length');
+   assert.ok(b.min.y>=.74-1e-5&&b.max.y<=2.3,'rooted in soil, below the roof');
+   bed.group.traverse(o=>{if((o as Mesh).isMesh)assert.ok(geometry.has((o as Mesh).geometry),'actual source mesh retained');});
+   assert.ok(bed.roots.every(root=>root.userData.model!=='Plant_2'),'sparse twig candidate rejected as main vegetation');
+  }
+ }finally{
+  beds.forEach(b=>b.dispose());
+  models.forEach(m=>m.traverse(o=>{const p=o as Mesh;if(p.isMesh){p.geometry.dispose();for(const mat of Array.isArray(p.material)?p.material:[p.material])mat.dispose();}}));
+ }
+});
