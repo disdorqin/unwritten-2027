@@ -42,6 +42,17 @@ export function mountR30MinerPrep(parent: Group, camp: UndergroundMainlinePoint,
     add(`ax01-supply-crate-${id}`,wood,[x,.30,z],[.58,.60,.58],`goal-a/mine/ax01/supply-crate-${id}`,'voxel-supply-crate','S0');
     for(const offset of [-.20,.20])add(`ax01-supply-crate-${id}-iron-band-${offset}`,iron,[x+offset,.30,z-.294],[.055,.62,.045],`goal-a/mine/ax01/supply-crate-${id}-band-${offset}`,'voxel-crate-band','S0');
   }
+  // Wall-tied lean-to roof turns the station into a repair shed without
+  // adding ground posts to the narrow supported haulage bay.
+  for(const x of [-1.22,1.22])add(`ax01-shed-upright-${x}`,wood,[x,1.83,-.53],[.12,1.02,.13],`goal-a/mine/ax01/shed-upright-${x}`,'voxel-shed-upright','S0');
+  add('ax01-shed-wall-beam',wood,[0,2.31,-.53],[2.76,.14,.16],'goal-a/mine/ax01/shed-wall-beam','voxel-shed-beam','S0');
+  for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-plank-${x}`,wood,[x,2.25,.10],[.98,.11,1.36],`goal-a/mine/ax01/shed-roof-plank-${x}`,'voxel-shed-roof','S0');
+  for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-iron-cap-${x}`,iron,[x,2.32,-.50],[.09,.04,.18],`goal-a/mine/ax01/shed-roof-iron-cap-${x}`,'voxel-shed-strap','S0');
+  // An open stone-sample tray sits on the work surface; it is dressing, not loot.
+  add('ax01-ore-tray-base',iron,[1.02,1.02,.24],[.52,.08,.40],'goal-a/mine/ax01/ore-tray-base','voxel-ore-tray','S0');
+  for(const [x,z] of [[.77,.24],[1.27,.24],[1.02,.42],[1.02,.06]] as const)
+    add(`ax01-ore-tray-rim-${x}-${z}`,wood,[x,1.10,z],[.035,.12,x===1.02?.40:.035],'goal-a/mine/ax01/ore-tray-rim','voxel-ore-tray-rim','S0');
+  for(const [i,x] of [-.12,0,.12].entries())add(`ax01-ore-sample-${i}`,iron,[1.02+x,1.11,.24],[.085,.06,.09],`goal-a/mine/ax01/ore-sample-${i}`,'voxel-ore-sample','S0');
   const props: Record<MinerPrepItem, Mesh> = {
     boots: add('ax01-item-boots', iron, [-.72, 1.05, -.04], [.42, .24, .55], 'goal-a/mine/ax01/boots', 'work-boots'),
     lamp: add('ax01-item-lamp', inactive, [0, 1.05, -.04], [.34, .34, .34], 'goal-a/mine/ax01/lamp', 'head-lamp'),

@@ -414,3 +414,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 C-R03 GA09 矿脉游戏日再生后的完整重复采集
 - 扩展 `tests/town-c-r30-ore-actions.test.ts`：在首轮真实宿主流程完成碎片、地核拾取后，推进原采矿authority的30分钟regrow deadline，不只断言矿点提示恢复；再次按正常持镐/受理脚点完成三击、领取碎片与第二枚地核，断言第二轮奖励及矿点状态闭环。未另造regrow权威、改矿点坐标/背包/奖励规则或Presence协议。
 - 验证：`node --import tsx --test tests/town-c-r30-ore-actions.test.ts tests/town-c-r30-first-mine-journey.test.ts` 2/2；`node tools/run.mjs check`及`git diff --check`通过。作为本地状态机/真实host可达射线fixture，不代表多人持久化或生产玩家viewer实走；C-R03整体及GA07全路径仍有R7和生产接线差额。
+
+## 2026-11-30 AX01 矿工准备站补修棚与矿样盘
+- 在既有AX01准备台上增补贴墙式木棚（立柱、墙梁、三段顶板及铁箍）与开放式矿样盘/三枚装饰矿样，扩大“矿工准备站”到实际修整工位的可读性；顶棚不增地面支点，不扩大窄轨道工区脚印。矿样仅为S0陈设，不是拾取物、矿点或奖励；沿用A-owned原生体素构件及稳定asset/prototype描述，不改三步靴具/头灯/探矿镐状态机、碰撞、库存、世界权限。
+- `tests/town-c-r30-miner-prep.test.ts`新增棚体与矿样盘实例、S0/原型描述断言。定向矿工准备站/主线host/首坠旅程 4/4，`node tools/run.mjs check`、`git diff --check`通过；`node tools/verify-town-c-r30-camp.mjs mainline`浏览器候选8机位无页面错误，入口W步进2.70m/拒绝0。新棚和台面在`.evidence/c-r30-mainline/miner-prep.jpg`可见；SwiftShader候选预览不代替正式viewer/生产玩家、多人或真机验收。
