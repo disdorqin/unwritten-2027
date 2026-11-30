@@ -40,6 +40,7 @@ function parseArgs(argv) {
     interval: Number(flags.get('interval') ?? 200),
     browser: String(flags.get('browser') ?? 'chrome'),
     swiftshader: Boolean(flags.get('swiftshader')),
+    cold: Boolean(flags.get('cold')),
     noServer: Boolean(flags.get('no-server')),
     out: flags.get('out') ? String(flags.get('out')) : '.evidence/engine-perf/trace.json',
   };
@@ -170,6 +171,8 @@ async function main() {
   const server = options.noServer ? null : await startDevServer();
   const args = ['--use-gl=angle', options.swiftshader ? '--use-angle=swiftshader' : '--use-angle=d3d11', '--ignore-gpu-blocklist'];
   if (options.swiftshader) args.push('--enable-unsafe-swiftshader');
+  // Cold arms: no GPU shader/program cache, matching the profile tool's --cold.
+  if (options.cold) args.push('--disable-gpu-shader-disk-cache', '--disable-gpu-program-cache');
   const browser = await chromium.launch({ channel: options.browser, headless: true, args });
   const context = await browser.newContext({ viewport: { width: options.width, height: options.height } });
   const page = await context.newPage();
