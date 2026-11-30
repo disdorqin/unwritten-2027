@@ -1,0 +1,241 @@
+{
+  "source": "f9b0659e59476ed682d8834fa1876ea11a32c610",
+  "status": "passed",
+  "errors": [],
+  "shots": [
+    {
+      "mode": "catalogue",
+      "pose": "",
+      "room": "greenhouse",
+      "report": null
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "greenhouse",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "greenhouse",
+        "foot": {
+          "x": 39,
+          "z": -22.15,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 18,
+        "triangles": 66244,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "greenhouse",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "greenhouse",
+        "foot": {
+          "x": 39,
+          "z": -22.15,
+          "y": 0
+        },
+        "masked": 48,
+        "placements": 36,
+        "leafCount": 108,
+        "draws": 78,
+        "triangles": 95904,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": 39,
+            "z": -22.15,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": 39,
+            "y": 0,
+            "z": -23.99980000000001
+          },
+          "walked": 1.8498000000000125,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": 39,
+            "y": 0,
+            "z": -22.2505
+          },
+          "walked": 3.599100000000025,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "greenhouse",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "greenhouse",
+        "foot": {
+          "x": 39,
+          "z": -26.1,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 38,
+        "triangles": 78278,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "greenhouse",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "greenhouse",
+        "foot": {
+          "x": 39,
+          "z": -26.1,
+          "y": 0
+        },
+        "masked": 48,
+        "placements": 36,
+        "leafCount": 108,
+        "draws": 63,
+        "triangles": 91268,
+        "authority": false
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "residence",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "residence",
+        "foot": {
+          "x": 30,
+          "z": 36.8,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 186,
+        "triangles": 97256,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "residence",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "residence",
+        "foot": {
+          "x": 30,
+          "z": 36.8,
+          "y": 0
+        },
+        "masked": 12,
+        "placements": 9,
+        "leafCount": 0,
+        "draws": 210,
+        "triangles": 99218,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": 30,
+            "z": 36.8,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": 30,
+            "y": 0,
+            "z": 34.99999999999999
+          },
+          "walked": 1.8000000000000043,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": 30,
+            "y": 0,
+            "z": 36.70009999999999
+          },
+          "walked": 3.5001000000000033,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "residence",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "residence",
+        "foot": {
+          "x": 30.9,
+          "z": 33.25,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 206,
+        "triangles": 119526,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "residence",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "residence",
+        "foot": {
+          "x": 30.9,
+          "z": 33.25,
+          "y": 0
+        },
+        "masked": 12,
+        "placements": 9,
+        "leafCount": 0,
+        "draws": 230,
+        "triangles": 121488,
+        "authority": false
+      }
+    }
+  ],
+  "scope": "independent visual fit on real city model, not a production or traversal certification",
+  "step": "residence-sample-near"
+}

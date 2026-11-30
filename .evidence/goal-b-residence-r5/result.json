@@ -1,0 +1,122 @@
+{
+  "source": "b85d659ede004891aa44c3da9ab0d156d79abec6",
+  "status": "passed",
+  "errors": [],
+  "shots": [
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "residence",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "residence",
+        "foot": {
+          "x": 30,
+          "z": 36.8,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 186,
+        "triangles": 97256,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "residence",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "residence",
+        "foot": {
+          "x": 30,
+          "z": 36.8,
+          "y": 0
+        },
+        "masked": 12,
+        "placements": 9,
+        "leafCount": 0,
+        "draws": 211,
+        "triangles": 99230,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": 30,
+            "z": 36.8,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": 30,
+            "y": 0,
+            "z": 34.999999999999986
+          },
+          "walked": 1.8000000000000114,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": 30,
+            "y": 0,
+            "z": 36.700099999999985
+          },
+          "walked": 3.5001000000000104,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "residence",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "residence",
+        "foot": {
+          "x": 30.9,
+          "z": 33.25,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 206,
+        "triangles": 119526,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "residence",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "residence",
+        "foot": {
+          "x": 30.9,
+          "z": 33.25,
+          "y": 0
+        },
+        "masked": 12,
+        "placements": 9,
+        "leafCount": 0,
+        "draws": 231,
+        "triangles": 121500,
+        "authority": false
+      }
+    }
+  ],
+  "scope": "independent visual fit on real city model, not a production or traversal certification",
+  "step": "residence-sample-near"
+}
