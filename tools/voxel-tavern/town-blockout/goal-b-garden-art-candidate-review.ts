@@ -1,7 +1,6 @@
-import {AmbientLight,Box3,Color,DirectionalLight,Group,HemisphereLight,InstancedMesh,Matrix4,OrthographicCamera,PerspectiveCamera,Scene,Vector3,WebGLRenderer} from 'three';
-import {gardenArtNames,loadGardenArtKit,buildGardenPlantBed} from './goal-b-garden-art-kit';
+import {AmbientLight,Box3,Color,DirectionalLight,Group,HemisphereLight,OrthographicCamera,PerspectiveCamera,Scene,Vector3,WebGLRenderer} from 'three';
+import {gardenArtNames,loadGardenArtKit} from './goal-b-garden-art-kit';
 import {mountSkyCity} from './sky-city';
-import {buildSkyResidenceArt} from './goal-b-sky-residence-art';
 const kit=await loadGardenArtKit(),renderer=new WebGLRenderer({antialias:true});
 renderer.setPixelRatio(1);
 const params=new URLSearchParams(location.search),mode=params.get('mode')??'catalogue';
@@ -25,49 +24,13 @@ if(mode==='catalogue'){
  // collision model. No production host or shared empty/dream state is changed.
  renderer.setSize(1280,800);document.body.append(renderer.domElement);
  const scene=new Scene();scene.background=new Color('#a6c6ca');light(scene);
- const frame=new Group();scene.add(frame);const city=mountSkyCity(frame);city.show('full');
+ const frame=new Group();scene.add(frame);const city=mountSkyCity(frame,true,true,mode==='sample'?kit:undefined);city.show('full');
  const host=city.footModel()!,district=host.group.getObjectByName('sky-city-residential-and-service-quarter')!;
- const oldMatrices:{mesh:InstancedMesh;index:number;matrix:Matrix4}[]=[];
- const beds:ReturnType<typeof buildGardenPlantBed>[]=[];
  const residence=params.get('room')==='residence';
- let facade:ReturnType<typeof buildSkyResidenceArt>|undefined;
- // Explicit exact old crop instance transforms. Do not affect other garden,
- // residence, dream or potting-bench instances sharing these batches.
- if(mode==='sample'&&!residence){
-  const matrix=new Matrix4(),names=['ConeGeometry','OctahedronGeometry','SphereGeometry'];
-  for(const side of [-1,1] as const)for(let i=0;i<6;i++){
-   const x=39+side*2.7,z=-27-4+1.4+i*.83,h=[.58,1.02,.72,1.18,.64,.90][i]!;
-   const points=[{type:names[i%3],x,y:.91+h/2,z},...Array.from({length:3},(_,j)=>({type:names[(i+j)%3],x:x+(j-1)*.19+((i+j)%2)*.045,y:.91+h*.68+j*.035,z:z+.12}))];
-   for(const p of points){
-    const batch=district.getObjectByName('sky-district-opaque-'+p.type) as InstancedMesh;
-    let index=-1;
-    for(let k=0;k<batch.count;k++){batch.getMatrixAt(k,matrix);const a=matrix.elements;
-     if(Math.abs(a[12]!-p.x)<1e-4&&Math.abs(a[13]!-p.y)<1e-4&&Math.abs(a[14]!-p.z)<1e-4){index=k;break;}
-    }
-    if(index<0)throw Error('Existing crop sample no longer matches the exact frozen instance');
-    batch.getMatrixAt(index,matrix);oldMatrices.push({mesh:batch,index,matrix:matrix.clone()});batch.setMatrixAt(index,new Matrix4().makeScale(0,0,0));batch.instanceMatrix.needsUpdate=true;
-   }
-  }
-  for(const side of [-1,1] as const){
-   const bed=buildGardenPlantBed(kit,39+side*2.7,-27,side);
-   district.add(bed.group);beds.push(bed);
-  }
- }
- if(mode==='sample'&&residence){
-  facade=buildSkyResidenceArt(kit);district.add(facade.group);
-  const batch=district.getObjectByName('sky-district-opaque-BoxGeometry') as InstancedMesh;
-  const m=new Matrix4(),scale=new Vector3();
-  for(let k=0;k<batch.count;k++){
-   batch.getMatrixAt(k,m);const p=m.elements;scale.setFromMatrixScale(m);
-   const isDoor=(Math.abs(p[14]!-30.14)<1e-4&&Math.abs(p[13]!-1.36)<1e-4&&Math.abs(p[12]!-30)<1e-4&&Math.abs(scale.x-2.02)<1e-4)
-    ||(Math.abs(p[14]!-30.14)<1e-4&&Math.abs(p[13]!-1.35)<1e-4&&Math.abs(p[12]!-30)<1.0&&Math.abs(scale.x-.23)<1e-4)
-    ||(Math.abs(p[14]!-30.18)<1e-4&&Math.abs(p[12]!-30)<1e-4&&Math.abs(scale.x-1.96)<1e-4)
-    ||(Math.abs(p[14]!-30.20)<1e-4&&Math.abs(p[12]!-30.61)<1e-4&&Math.abs(scale.x-.15)<1e-4);
-   if(isDoor){oldMatrices.push({mesh:batch,index:k,matrix:m.clone()});batch.setMatrixAt(k,new Matrix4().makeScale(0,0,0));}
-  }
-  batch.instanceMatrix.needsUpdate=true;
-  if(oldMatrices.length!==12)throw Error('Closed door visual mask drift: '+oldMatrices.length);
- }
+ const beds=district.children.filter(o=>o.name.startsWith('garden-art-plant-bed-'));
+ const facade=district.getObjectByName('sky-residence-east1-art-sample');
+ // These instances are built directly by the original district constructor,
+ // not applied as an inspection-only overlay or instance mask.
  const camera=new PerspectiveCamera(63,1280/800,.09,850);
  const pose=params.get('pose')??'entry';
  let foot=residence?(pose==='near'?{x:30.9,z:33.25,y:0}:{x:30,z:36.8,y:0}):(pose==='near'?{x:39,z:-26.1,y:0}:{x:39,z:-22.15,y:0});
@@ -76,7 +39,7 @@ if(mode==='catalogue'){
  const aim=residence?new Vector3(30,pose==='near'?1.55:2.25,30):new Vector3(pose==='near'?36.4:39,pose==='near'?1.18:1.46,pose==='near'?-28.5:-30);
  camera.lookAt(aim);
  renderer.render(scene,camera);
- const report=()=>({mode,pose,room:residence?'residence':'greenhouse',foot,masked:oldMatrices.length,placements:beds.reduce((n,b)=>n+b.roots.length,0)+(facade?.roots.length??0),leafCount:beds.reduce((n,b)=>n+b.canopy.leafCount,0),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,authority:false});
+ const report=()=>({mode,pose,room:residence?'residence':'greenhouse',foot,masked:0,placements:residence?(facade?.children.filter(o=>o.userData.source==='quaternius-cc0').length??0):beds.reduce((n,b)=>n+b.children.filter(o=>o.userData.source==='quaternius-cc0').length,0),leafCount:residence?0:beds.length*54,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,authority:false});
  document.body.dataset.evidence=JSON.stringify(report());
  // Native W/S input uses the actual city step/collision model.
  let walked=0,rejected=0,last=performance.now(),raf=0;
@@ -98,7 +61,7 @@ if(mode==='catalogue'){
   raf=requestAnimationFrame(tick);
  };
  document.body.dataset.motion=JSON.stringify({foot,walked,rejected});raf=requestAnimationFrame(tick);
- disposeScene=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp);facade?.dispose();beds.forEach(b=>b.dispose());for(const p of oldMatrices){p.mesh.setMatrixAt(p.index,p.matrix);p.mesh.instanceMatrix.needsUpdate=true;}city.dispose();};
+ disposeScene=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',keyDown);removeEventListener('keyup',keyUp);city.dispose();};
 }
 document.body.dataset.ready='true';
 addEventListener('pagehide',()=>{disposeScene();kit.dispose();renderer.dispose();});

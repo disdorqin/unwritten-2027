@@ -4,6 +4,8 @@ import {
   MeshStandardMaterial, Object3D, PlaneGeometry, PointLight, SRGBColorSpace, type BufferGeometry,
 } from 'three';
 import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+import {buildGardenPlantBed,type GardenArtKit} from './goal-b-garden-art-kit';
+import {buildSkyResidenceArt} from './goal-b-sky-residence-art';
 
 type Solid = { x:number; z:number; y:number; w:number; d:number; h:number };
 type Plot = { name:string; x:number; z:number; w:number; d:number; use:'home'|'clinic'|'seed'|'gallery'|'glasshouse' };
@@ -34,9 +36,11 @@ type Finish = keyof typeof colors;
  * Static geometry and solid envelopes share the same dimensions. Empty city
  * is the sole shipped presentation; dream lighting is reserved to its host.
  */
-export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean) {
+export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)=>boolean,artKit?:GardenArtKit) {
   const group = new Group(); group.name='sky-city-residential-and-service-quarter';
   const solids:Solid[]=[];
+  const externalArt:{group:Group;dispose():void}[]=[];
+  function disposeArt(){for(const asset of externalArt.splice(0))asset.dispose();}
   const box=new BoxGeometry(), column=new CylinderGeometry(.5,.5,1,8), sprout=new OctahedronGeometry(1,0),
     greenhouseBlade=new ConeGeometry(.5,1,5,1), greenhouseBloom=new SphereGeometry(1,6,4);
   const tmp=new Object3D();
@@ -165,6 +169,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
           // Break the mirrored seedling row into three low-poly silhouettes
           // and a restrained height rhythm while preserving each raised bed,
           // its support, and the clear central aisle.
+          if(!artKit){
           const height=[.58,1.02,.72,1.18,.64,.90][i]!;
           const main=i%3===0?greenhouseBlade:i%3===1?sprout:greenhouseBloom;
           part(i%3===1?'leaf':'moss',px,.91+height/2,pz,.32,height,.32,false,.4+(i%2)*.24,main);
@@ -175,9 +180,11 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
             part((i+j)%3===2?'pale':'leaf',px+xOffset,.91+height*.68+j*.035,pz+.12,
               .17,crownHeight,.16,false,yaw,crown);
           }
+          }
           if(i%2===0)part('copper',px,1.80,pz,.07,2.3,.07);
         }
       }
+      if(artKit)for(const side of [-1,1] as const){const bed=buildGardenPlantBed(artKit,x+side*2.7,z,side);externalArt.push(bed);group.add(bed.group);}
       // A small working potting bench belongs against the windowless rear
       // wall. Its true footprint is also the only new blocker; the center
       // aisle remains passable around either side. Blank seed drawers and
@@ -317,11 +324,15 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
       // observatory dormitory, clinic, and seed store are the three interiors
       // designated for entry; keep this visible panel and collision aligned.
       const doorZ=z+d/2+.14;
-      part('wood',x,1.36,doorZ,2.02,2.58,.12);
       solids.push({x,z:doorZ,y:1.325,w:2.02,d:.16,h:2.65});
+      if(artKit&&p.name==='东一民居'){
+        const facade=buildSkyResidenceArt(artKit,x,z);externalArt.push(facade);group.add(facade.group);
+      }else{
+      part('wood',x,1.36,doorZ,2.02,2.58,.12);
       for(let i=0;i<8;i++)part(i%3?'wood':'sandstone',x-.91+i*.26,1.35,z+d/2+.14,.23,2.57,.05);
       for(const yy of [.48,2.18])part('bronze',x,yy,z+d/2+.18,1.96,.11,.07);
       part('brass',x+.61,1.28,z+d/2+.20,.15,.12,.10);
+      }
       for(const s of [-1,1]){
         part('stone',x+s*1.12,.18,z+d/2+.48,.38,.36,.62);
         part('wood',x+s*1.24,1.72,z+d/2+.44,.13,3.0,.15);
@@ -508,7 +519,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
     const mesh=object as Mesh;if(mesh.isMesh&&mesh.material instanceof MeshStandardMaterial)echoMaterials.add(mesh.material);
   });
   let dream=false;
-  return {group,accepted,anchors:anchorGroup,
+  return {group,accepted,anchors:anchorGroup,disposeArt,
     setDreamLighting(active:boolean){dream=active;lanterns.visible=active;residentEchoes.visible=active;
       if(!active){residentEchoes.children.forEach(echo=>{echo.position.y=0;echo.rotation.y=0});echoMaterials.forEach(material=>material.opacity=.27);}},
     updateDream(seconds:number){if(!dream)return;residentEchoes.children.forEach((echo,index)=>{

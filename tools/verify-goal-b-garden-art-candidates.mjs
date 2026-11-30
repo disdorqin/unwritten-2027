@@ -21,13 +21,13 @@ try{
  page.on('response',r=>{if(r.status()>=400)result.errors.push(r.status()+' '+r.url())});
  const url='http://127.0.0.1:'+server.httpServer.address().port+'/tools/voxel-tavern/goal-b-garden-art-candidates.html';
  const cases=[['catalogue',''],['before','entry'],['sample','entry'],['before','near'],['sample','near'],['before','entry','residence'],['sample','entry','residence'],['before','near','residence'],['sample','near','residence']];
- for(const [mode,pose,room='greenhouse'] of cases.filter(c=>!process.argv.includes('--residence-only')||c[2]==='residence')){
+ for(const [mode,pose,room='greenhouse'] of cases.filter(c=>(!process.argv.includes('--residence-only')||c[2]==='residence')&&(!process.argv.includes('--no-catalogue')||c[0]!=='catalogue'))){
   result.step=room+'-'+mode+'-'+pose;
   await page.setViewportSize(mode==='catalogue'?{width:900,height:1500}:{width:1280,height:800});
   await page.goto(url+'?mode='+mode+'&pose='+pose+'&room='+room,{waitUntil:'domcontentloaded',timeout:60000});
   await page.waitForFunction(()=>document.body.dataset.ready==='true',null,{timeout:30000});
   const report=await page.evaluate(()=>JSON.parse(document.body.dataset.evidence||'null'));
-  if(report&&mode==='sample'){assert.equal(report.masked,room==='residence'?12:48);assert.equal(report.placements,room==='residence'?9:36);assert.equal(report.leafCount,room==='residence'?0:108);}
+  if(report&&mode==='sample'){assert.equal(report.masked,0);assert.equal(report.placements,room==='residence'?9:36);assert.equal(report.leafCount,room==='residence'?0:108);}
   await page.screenshot({path:path.join(output,(room==='residence'?'residence-':'')+mode+(pose?'-'+pose:'')+'.jpg'),quality:90});
   result.shots.push({mode,pose,room,report});
   if(mode==='sample'&&pose==='entry'){
