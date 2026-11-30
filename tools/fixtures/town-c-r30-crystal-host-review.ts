@@ -1,16 +1,18 @@
 import {AmbientLight,Color,FogExp2,Group,PerspectiveCamera,PointLight,Scene,Vector3,WebGLRenderer} from 'three';
 import {mountWestCraterRoad} from '../voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../voxel-tavern/town-blockout/underground-domain-host.js';
-import {crystalCavernTrailEast,crystalCavernTrailHeight,crystalCavernToWorld} from '../voxel-tavern/town-blockout/underground-crystal-cavern.js';
-import {r30CrystalDomain,crystalSideTrailNorth} from '../voxel-tavern/town-blockout/town-c-r30-crystal-support.js';
+import {crystalCavernPlan,crystalCavernTrailEast,crystalCavernTrailHeight,crystalCavernToWorld} from '../voxel-tavern/town-blockout/underground-crystal-cavern.js';
+import {crystalLocal,r30CrystalDomain,crystalSideTrailNorth} from '../voxel-tavern/town-blockout/town-c-r30-crystal-support.js';
 import {createUndergroundMineGate} from '../../src/presence/underground-mine-gate.js';
 const scene=new Scene();scene.background=new Color(0x17232a);scene.fog=new FogExp2(0x17232a,.017);
 const root=new Group();scene.add(root,new AmbientLight(0xa2cbdc,.65));
 const road=mountWestCraterRoad(260,()=>10.7773);
 let gate:ReturnType<typeof createUndergroundMineGate>|undefined,now=0,reviewStoneAtOrigin=true;
 let foot:{playerId:string;domainId:string;east:number;north:number;height:number}|undefined;
+let camera:PerspectiveCamera|undefined,lastObservation='idle',selectedCluster='15';
 const hostResult=mountUndergroundDomainHost({parent:root,road,readAcceptedDomainFoot:()=>foot,
  crystalBridge:{acceptsFrame:()=>true,readGateStage:()=>gate?.state(),readLightBudget:()=>3,
+  interaction:{readPlayerId:()=> 'review',isAimingAt(point){if(!camera)return false;const target=new Vector3(point.east,point.height,-point.north).sub(camera.position).normalize();return camera.getWorldDirection(new Vector3()).dot(target)>.999;},dispatch:()=>{}},
   // Review-only presentation receipt. Not a production star-stone authority.
   monkeySeat:{acceptsSite:()=>true,read:()=>({atOrigin:reviewStoneAtOrigin,resonant:true}),readPlayerId:()=> 'review',isAimingAt:()=>true,dispatch:()=>{}}}});
 if(hostResult.kind!=='ready')throw Error(hostResult.reason);
@@ -24,7 +26,7 @@ foot={...c.winch,playerId:'review'};if(gate.openFromMine('review')!=='ajar')thro
 now=1001;h.mounted.sync();foot={...c.mine,playerId:'review'};
 const receipt=gate.resolveTraversal('review');if(!receipt)throw Error('gate receipt missing');
 foot={...receipt.landing,playerId:'review'};h.mounted.sync();
-const camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,120);
+camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,120);
 const torch=new PointLight(0xc0f4ee,40,22,2);camera.add(torch);scene.add(camera);
 const renderer=new WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 const views:Record<string,{n:number;e?:number;lookN:number;lookE?:number;lookH?:number}>={
@@ -41,10 +43,28 @@ const views:Record<string,{n:number;e?:number;lookN:number;lookE?:number;lookH?:
  'rear-stop':{e:8.7,n:97.5,lookE:8.7,lookN:108,lookH:2},
 };
 let frames=0,walked=0,rejected=0,trustedW=0,view='entry',stamp=performance.now();
+const observationHud=document.createElement('div');observationHud.id='crystal-observation-review-hud';observationHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:600px;padding:12px 16px;background:#14221fe8;border:1px solid #83c8b4;color:#eaf7ef;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;pointer-events:none;display:none';document.body.append(observationHud);
+function updateObservationHud(){
+ if(!view.startsWith('observation-')){observationHud.style.display='none';return}
+ observationHud.style.display='block';const seen=ch.observation?.observed()??[];
+ observationHud.textContent=`晶簇观察台：${seen.length}/3 已记录（${seen.join('、')||'暂无'}）\n当前目标：${selectedCluster}\n1/2/3选择晶簇15/16/17；E瞄准记录；R复位\n反馈：${lastObservation}`;
+}
 const keys=new Set<string>(),direction=new Vector3();
 const world=(e:number,n:number,height=crystalCavernTrailHeight(n))=>crystalCavernToWorld(c.frame,[e,height,n]);
 const v=(p:{east:number;north:number;height:number})=>new Vector3(p.east,p.height,-p.north);
 function setView(name:string){
+ observationHud.style.display='none';
+ if(name.startsWith('observation-')){
+  const match=/^observation-(15|16|17|off-target)$/.exec(name);if(!match||!camera)return false;
+  const id=match[1]==='off-target'?'17':match[1]!,target=ch.observation?.targets.get(id);if(!target)return false;
+  const center=crystalCavernPlan.overlook,local={east:center.east+1.8,north:center.north,height:center.height};
+  const p=crystalCavernToWorld(c.frame,[local.east,local.height,local.north]),pass=ch.passageAt(r30CrystalDomain,p.east,p.north);if(!pass)return false;
+  foot={...p,height:pass.floor,domainId:r30CrystalDomain,playerId:'review'};
+  h.mounted.sync();
+  camera.position.copy(v(foot)).add(new Vector3(0,1.67,0));
+  const offset=name==='observation-off-target'?new Vector3(1.5,0,0):new Vector3();
+  camera.lookAt(v(target).add(offset));selectedCluster=id;lastObservation='尚未操作';view=name;updateObservationHud();return true;
+ }
  const q=views[name];if(!q)return false;
  reviewStoneAtOrigin=name!=='monkey-empty';
  const e=q.e??crystalCavernTrailEast(q.n),p=world(e,q.n),pass=ch.passageAt(r30CrystalDomain,p.east,p.north);
@@ -66,8 +86,17 @@ function step(seconds:number){
  }
  return true;
 }
-addEventListener('keydown',e=>{if(e.key.toLowerCase()==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault()}});
+addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ if(key==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault();return}
+ if(!view.startsWith('observation-'))return;
+ if(key==='1'||key==='2'||key==='3'){selectedCluster=String(14+Number(key));lastObservation='已选择目标';}
+ else if(key==='e'){lastObservation=ch.observeCrystal(selectedCluster);}
+ else if(key==='r'){ch.observation?.reset();lastObservation='本地记录已复位';}
+ else return;
+ updateObservationHud();e.preventDefault();
+});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 if(!setView('entry'))throw Error('entry blocked');
 function frame(){h.mounted.sync();renderer.render(scene,camera);frames++;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:renderer.info.render.calls,tris:renderer.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),crystalPieces:ch.mounted?.architecture.cuboids,gate:ch.stage()})}});
+Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:renderer.info.render.calls,tris:renderer.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),crystalPieces:ch.mounted?.architecture.cuboids,observed:ch.observation?.observed()??[],observation:lastObservation,gate:ch.stage()})}});

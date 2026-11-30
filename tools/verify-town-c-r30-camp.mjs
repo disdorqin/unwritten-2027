@@ -44,8 +44,30 @@ for(const name of process.argv[2]==='crystal-spur'?['monkey-seat','monkey-empty'
   assert.match(prepState?.message??'',/准备已取消/);
   result.minerPrepInteraction={wrongItemRejected:true,sequence:'boots/lamp/pick',repeat:true,cancel:true,hud:await hud.innerText()};
  }
+ if(process.argv[2]==='crystal'){
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-15')),'AX02 crystal observation view blocked');
+  const hud=page.locator('#crystal-observation-review-hud');await hud.waitFor({state:'visible'});
+  await page.keyboard.press('e');
+  let obs=await page.evaluate(()=>window.campR30.inspect());
+  assert.deepEqual(obs.observed,['15'],'E records the directly aimed supported crystal target');
+  await page.keyboard.press('2');await page.keyboard.press('e');
+  obs=await page.evaluate(()=>window.campR30.inspect());
+  assert.equal(obs.observation,'not-aimed','the selected but off-axis crystal is rejected');
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-16')),'second AX02 target view blocked');
+  await page.keyboard.press('e');
+  obs=await page.evaluate(()=>window.campR30.inspect());assert.deepEqual(obs.observed,['15','16']);
+  assert.match(await hud.innerText(),/2\/3 已记录/);
+  await page.screenshot({path:resolve(out,'observation-15-16-complete.jpg'),type:'jpeg',quality:88});
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-off-target')),'AX02 off-axis validation view blocked');
+  await page.keyboard.press('e');obs=await page.evaluate(()=>window.campR30.inspect());
+  assert.equal(obs.observation,'not-aimed','incorrect view target does not record crystal 17');
+  await page.keyboard.press('r');obs=await page.evaluate(()=>window.campR30.inspect());
+  assert.deepEqual(obs.observed,[],'local R reset clears all observed indicators');
+  result.crystalObservationInteraction={observed:['15','16'],offAxisRejected:true,reset:true,hud:await hud.innerText()};
+ }
  await page.evaluate(()=>{window.campR30.setView('entry');window.campR30.reset()});
- assert.equal(await page.locator('#miner-prep-review-hud').evaluate(el=>getComputedStyle(el).display),'none','candidate interaction prompt is hidden outside its local review view');
+ if(process.argv[2]==='mainline')assert.equal(await page.locator('#miner-prep-review-hud').evaluate(el=>getComputedStyle(el).display),'none','candidate interaction prompt is hidden outside its local review view');
+ if(process.argv[2]==='crystal')assert.equal(await page.locator('#crystal-observation-review-hud').evaluate(el=>getComputedStyle(el).display),'none','candidate interaction prompt is hidden outside its local review view');
  await page.keyboard.down('w');assert.ok(await page.evaluate(()=>window.campR30.step(1)));await page.keyboard.up('w');
  await page.waitForTimeout(1200);result.walk=await page.evaluate(()=>window.campR30.inspect());
  assert.ok(result.walk.walked>2.69&&result.walk.trustedW>0&&result.walk.rejected===0);assert.deepEqual(result.errors,[]);result.passed=true;

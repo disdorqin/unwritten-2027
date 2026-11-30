@@ -371,3 +371,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 C-R03 AX01 矿工准备站正常键盘候选实玩补证
 - 将一矿现有 review fixture 的 `miner-prep` 视点补成独立本地键盘体验：`E`开始、`1/2/3`依序检查靴具/头灯/探矿镐、`R`重玩、`Esc`取消；屏幕提示同步候选活动状态及模型灯/物状态。不扩写公共viewer输入、玩家背包、矿工库存、奖励或服务端权威；离开该候选视点时HUD隐藏。
 - `node --import tsx --test tests/town-c-r30-miner-prep.test.ts tests/town-c-r30-mainline-host.test.ts tests/town-c-r30-first-mine-journey.test.ts` 4/4；`node tools/verify-town-c-r30-camp.mjs mainline`通过：8个现有机位均无页面异常；错误次序拒绝并复位→键盘完成三件→R重玩→Esc取消；矿工HUD随状态更新，退出机位即隐藏；既有候选W步进2.70m、拒绝0。局部完成画面`.evidence/c-r30-mainline/miner-prep-complete.jpg`已查看，截图表明活动状态、器具灯、桌体和原矿轨同屏可辨。此证据只属于本地候选review host的正常浏览器输入验收，不是production viewer/Presence/库存接线、手机真机或完整GA/R7验收；AX02/AX05真实玩家输入和生产跨层仍有独立差额。
+
+## 2026-11-30 C-R03 AX02 晶洞观察台候选键盘/视线闭环
+- 晶洞review fixture新增AX02独立观察机位与键盘操作提示：实际受理脚点由host通行查询核验，镜头朝向对 `mountR30CrystalObservation` 中原晶簇15/16/17目标中心计算视线余弦，`E`提交观察、`1/2/3`选择目标、`R`清空本地记录；未瞄准返回`not-aimed`，操作HUD仅在本地观察视点显示，离开即隐藏。不改C2晶体/门禁几何、故事、图鉴存档、公共viewer、Presence或采矿奖励权限。
+- `node tools/verify-town-c-r30-camp.mjs crystal`通过：原晶洞5机位均受理；第一人称候选键盘成功记入15/16，切17但未对准时拒绝，复位后观察集为空；镜头视线经真实世界坐标指向原晶簇中心。首人称图`.evidence/c-r30-crystal-host/observation-15-16-complete.jpg`已抽看，可辨中轴、两侧晶簇及2/3 HUD；既有W走行2.70m、拒绝0。证据仍为离线review fixture，不等于公共输入接入、生产玩家转场或真机验收。
