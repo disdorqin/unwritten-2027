@@ -10,7 +10,8 @@ import {GARDEN_GLIDE_APPROACH_DISTANCE,GARDEN_GLIDE_LANDING_RADIUS} from './goal
 // transfer, inventory or server authority. Production must inject GA21.
 const islesMode=new URL(location.href).searchParams.get('room')==='isles';
 const canonicalMode=new URL(location.href).searchParams.get('terrain')==='ga21';
-const terrain=canonicalMode?buildGoalBFloatingGardenTerrain(islesMode?'alien-garden-isles':'alien-garden-dome'):undefined;
+const appearance=new URL(location.href).searchParams.get('ground')==='before'?'legacy':'garden';
+const terrain=canonicalMode?buildGoalBFloatingGardenTerrain(islesMode?'alien-garden-isles':'alien-garden-dome',[],appearance):undefined;
 const startHeight=terrain?.supportAt(64,64);
 if(canonicalMode&&startHeight===undefined)throw new Error('GA21 canonical ground has no support at the review spawn.');
 const height=startHeight??(islesMode?45:18);
@@ -99,7 +100,7 @@ function frame(now:number){
  }else if(fs?.phase==='landed'&&remaining!==undefined){
    guide.hidden=false;guide.textContent=fs.recovered?'已安全回收，未命中落环':remaining<=GARDEN_GLIDE_LANDING_RADIUS?'已落入原3.5m目标圆盘':'落地，距环 '+remaining.toFixed(1)+' m';
  }else{guide.hidden=true;}
- document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
+ document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,appearance,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

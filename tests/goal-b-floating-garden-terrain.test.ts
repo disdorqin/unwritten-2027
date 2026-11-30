@@ -37,6 +37,26 @@ test('Goal-B floating-garden candidate renders and supports from the accepted GA
   assert.equal(terrain.blocked(64, 64, 40, .28, 1.8), true);
 });
 
+test('GA21 material finish preserves the original positions, indices and seam colors',()=>{
+  const old=buildGoalBFloatingGardenTerrain('alien-garden-isles',[],'legacy');
+  const next=buildGoalBFloatingGardenTerrain('alien-garden-isles');
+  try{
+    const before=(old.group.children[0] as Mesh).geometry,after=(next.group.children[0] as Mesh).geometry;
+    assert.deepEqual(after.getAttribute('position').array,before.getAttribute('position').array);
+    assert.deepEqual(after.index!.array,before.index!.array);
+    const position=after.getAttribute('position'),color=after.getAttribute('color'),uv=after.getAttribute('uv');
+    assert.equal(color.count,position.count);assert.equal(uv.count,position.count);
+    const known=new Map<string,string>();let seams=0;
+    for(let i=0;i<position.count;i++){
+      const key=[position.getX(i),position.getY(i),position.getZ(i)].join(',');
+      const tint=[color.getX(i),color.getY(i),color.getZ(i),uv.getX(i),uv.getY(i)].join(',');
+      if(known.has(key)){assert.equal(tint,known.get(key));seams++;}else known.set(key,tint);
+    }
+    assert.ok(seams>1000);
+    assert.ok(new Set(known.values()).size>1000);
+  }finally{old.dispose();next.dispose();}
+});
+
 test('GA21-isles candidate flight lands on the same real triangle support used by collision', async () => {
   const terrain = buildGoalBFloatingGardenTerrain('alien-garden-isles');
   const scene = await buildGoalBFloatingGardenScene({
