@@ -1,0 +1,86 @@
+{
+  "source": "2c6c835ab53914df22f3bbb701dc57cd1fa29678",
+  "status": "passed",
+  "errors": [],
+  "shots": [
+    {
+      "mode": "catalogue",
+      "pose": "",
+      "report": null
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "foot": {
+          "x": 39,
+          "z": -22.15,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "draws": 18,
+        "triangles": 66244,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "foot": {
+          "x": 39,
+          "z": -22.15,
+          "y": 0
+        },
+        "masked": 48,
+        "placements": 36,
+        "draws": 76,
+        "triangles": 93928,
+        "authority": false
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "foot": {
+          "x": 39,
+          "z": -26.1,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "draws": 38,
+        "triangles": 78278,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "foot": {
+          "x": 39,
+          "z": -26.1,
+          "y": 0
+        },
+        "masked": 48,
+        "placements": 36,
+        "draws": 63,
+        "triangles": 90000,
+        "authority": false
+      }
+    }
+  ],
+  "scope": "independent visual fit on real city model, not a production or traversal certification",
+  "step": "sample-near"
+}
