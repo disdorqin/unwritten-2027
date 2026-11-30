@@ -339,3 +339,6 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 AX07 中继站首入实体台阶与胶囊步进复验
 - 本地正常输入复验AX07时发现旧中继站北侧平台支撑片高于自然地面约0.71m，胶囊在踏面可选中之前先撞到支撑板侧缘，旧候选路线卡在E376/N352.1。修复为站外三段实体踏步（每级0.24m、宽3.6m、深1.3m），与现有站台面平顺连接；不改门洞、控制台、交互脚点和回门锚。GA21 `blocked` 新增可选 `maxStepUp` 参数（默认0保持所有旧调用行为），AX预览行走器以已存在的0.82m可达升高限制避开可一步踏上的支撑板侧缘，超出限高仍按实体阻挡；未改公共viewer或多人体权威。
 - 新增站点三踏面局部胶囊步进确定性回放，支持从E376/N354经抬升平台与北门走到N342；普通台阶尺寸与范围检查通过。回归：`node --import tsx --test tests/town-alien-silent-relay-service-dressing.test.ts tests/town-alien-region-scene.test.ts tests/town-alien-terrain-handoff.test.ts` 7/7；`npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --grep "alien-signal-relay" --workers=1` 1/1通过（7.0m），验证沿原域路实际第一人称进入、E/A/D校准、错误锁定回退、重复与复位。此浏览器仍是本地候选preview，不是production host/手机或真实多人验收；GA25/26、AX08和完整R7未完成。
+
+## 2026-11-30 四落区交互及回门路线合并重验
+- 在AX07踏步/0.82m候选step-up接线后串行重跑`npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --workers=1`：赤砾降落站51.9s、赤砾采石场7.0m、静默中继站7.1m、静默观测中心6.5m，4/4通过（21.5m）。均由本地候选preview正常第一人称鼠标/键盘沿注册道路进入任务点、完成原交互及返回锚；采石场还走到新维护台截取首人称局部视图，静默观测中心走星台西阶并原路回撤。未宣称回门触发公共transfer、生产viewer、触屏真机、多玩家/死亡重连/正式world authority验收；AX08/GA25/26和R7仍未闭。
