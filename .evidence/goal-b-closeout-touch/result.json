@@ -1,0 +1,404 @@
+{
+  "source": "682831433b7218581c8f74c8231ac8d0a8fa274c",
+  "status": "passed",
+  "scope": "Chromium touch emulation, not physical phone; native pointer controls and canonical terrain",
+  "checks": [
+    {
+      "name": "01-touch-observe",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 189.3737146200969,
+        "height": 51.17577890201237
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 3.0101400000000638,
+      "rejected": 0,
+      "observation": {
+        "count": 1,
+        "labels": [
+          "温室宽叶标本"
+        ],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 233,
+      "triangles": 386674,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "02-touch-reset",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 189.3737146200969,
+        "height": 51.17577890201237
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 3.0101400000000638,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 233,
+      "triangles": 386674,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "03-touch-repeat",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 189.3737146200969,
+        "height": 51.17577890201237
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 3.0101400000000638,
+      "rejected": 0,
+      "observation": {
+        "count": 1,
+        "labels": [
+          "温室宽叶标本"
+        ],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 233,
+      "triangles": 386674,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-reload-clears-local-state",
+      "foot": {
+        "east": 207.74608115884536,
+        "north": 192.38385462009697,
+        "height": 50.87694482070477
+      },
+      "yaw": 1.5707963267948966,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 219,
+      "triangles": 330490,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-touch-glide",
+      "foot": {
+        "east": 272.6792351446831,
+        "north": 293.9564523967294,
+        "height": 71.29175000000004
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": true,
+      "walked": 2.9400000000000293,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": true,
+        "complete": false,
+        "seconds": 0.3832999999999999,
+        "metres": 5.749500000000008
+      },
+      "flight": {
+        "east": 272.6792351446831,
+        "north": 293.9564523967294,
+        "height": 71.29175000000004,
+        "heading": 1.0191413442663497,
+        "speed": 15,
+        "bank": 0,
+        "elapsed": 0.3832999999999999,
+        "horizontalMetres": 5.7494999999999985,
+        "phase": "glide",
+        "touchdown": null,
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": true,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 41,
+      "triangles": 242188,
+      "fixture": false,
+      "launchInspect": true,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-touch-landed",
+      "foot": {
+        "east": 380.2089783125974,
+        "north": 360.128602038531,
+        "height": 46.996192524878914
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 3.0802800000000228,
+      "rejected": 0,
+      "practice": {
+        "count": 3,
+        "total": 3,
+        "active": false,
+        "complete": true,
+        "seconds": 8.76550000000002,
+        "metres": 132.14903334000104
+      },
+      "flight": {
+        "east": 380.3284489412647,
+        "north": 360.2021224254033,
+        "height": 47.0033541080313,
+        "heading": 1.0191413442663497,
+        "speed": 0,
+        "bank": 0,
+        "elapsed": 8.765500000000051,
+        "horizontalMetres": 132.14903334000087,
+        "phase": "landed",
+        "touchdown": "soft",
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": false,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 22,
+      "triangles": 266456,
+      "fixture": false,
+      "launchInspect": true,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "errors": []
+}

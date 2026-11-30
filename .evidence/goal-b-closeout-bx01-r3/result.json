@@ -1,0 +1,339 @@
+{
+  "source": "eb447552c0e7e483c8a8aa64fdcdba9227473552",
+  "status": "passed",
+  "fixture": true,
+  "scope": "optional scenic rings in explicit cloudsea training fixture; not canonical terrain or transfer",
+  "checks": [
+    {
+      "name": "01-assembly",
+      "foot": {
+        "east": 341,
+        "north": 689,
+        "height": 512.005
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": false,
+      "assembled": false,
+      "launchArmed": false,
+      "walked": 0,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 25,
+      "triangles": 104120,
+      "fixture": true
+    },
+    {
+      "name": "02-assembled",
+      "foot": {
+        "east": 341,
+        "north": 689,
+        "height": 512.005
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": false,
+      "assembled": true,
+      "launchArmed": false,
+      "walked": 0,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 25,
+      "triangles": 104120,
+      "fixture": true
+    },
+    {
+      "name": "03-runway",
+      "foot": {
+        "east": 330.1514000000005,
+        "north": 662.2291999999958,
+        "height": 511.57456299999996
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": false,
+      "assembled": true,
+      "launchArmed": false,
+      "walked": 25.079600000000255,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 20,
+      "triangles": 102616,
+      "fixture": true
+    },
+    {
+      "name": "03b-armed",
+      "foot": {
+        "east": 330.1514000000005,
+        "north": 662.2291999999958,
+        "height": 511.57456299999996
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": false,
+      "assembled": true,
+      "launchArmed": true,
+      "walked": 25.079600000000255,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 20,
+      "triangles": 102616,
+      "fixture": true
+    },
+    {
+      "name": "04-ring-one",
+      "foot": {
+        "east": 276.6682666400006,
+        "north": 662,
+        "height": 516.6528000000037
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": true,
+      "assembled": true,
+      "launchArmed": false,
+      "walked": 25.079600000000255,
+      "rejected": 0,
+      "flight": {
+        "point": {
+          "east": 276.6682666400006,
+          "north": 662,
+          "height": 516.6528000000037
+        },
+        "heading": -1.5707963267948966,
+        "speed": 11.999600000000012,
+        "bank": 0,
+        "phase": "airborne",
+        "elapsed": 11.348500000000136,
+        "metres": 53.331733360000044,
+        "rollMetres": 40,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 0,
+        "recovery": null,
+        "touchdown": null,
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "full",
+        "fuelSeconds": 588.6514999999881,
+        "thrust": 1,
+        "airspace": "cloud-belt",
+        "usesBothHands": true,
+        "damage": 0
+      },
+      "practice": {
+        "count": 1,
+        "total": 3,
+        "active": true,
+        "complete": false,
+        "seconds": 11.348500000000012,
+        "metres": 53.33173335999942
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 11,
+      "triangles": 101936,
+      "fixture": true
+    },
+    {
+      "name": "05-three-rings",
+      "foot": {
+        "east": 243.9409113850001,
+        "north": 662,
+        "height": 525.2516000000105
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "airborne": true,
+      "assembled": true,
+      "launchArmed": false,
+      "walked": 25.079600000000255,
+      "rejected": 0,
+      "flight": {
+        "point": {
+          "east": 243.9409113850001,
+          "north": 662,
+          "height": 525.2516000000105
+        },
+        "heading": -1.5707963267948966,
+        "speed": 18.448700000000073,
+        "bank": 0,
+        "phase": "airborne",
+        "elapsed": 13.498200000000223,
+        "metres": 86.05908861500014,
+        "rollMetres": 40,
+        "slideLeft": 0,
+        "recoverLeft": 0,
+        "glideShare": 0,
+        "recovery": null,
+        "touchdown": null,
+        "waterSkims": 0,
+        "ceilingReached": false,
+        "throttle": "full",
+        "fuelSeconds": 586.5017999999864,
+        "thrust": 1,
+        "airspace": "cloud-belt",
+        "usesBothHands": true,
+        "damage": 0
+      },
+      "practice": {
+        "count": 3,
+        "total": 3,
+        "active": false,
+        "complete": true,
+        "seconds": 13.398300000000003,
+        "metres": 84.23103349999985
+      },
+      "runway": {
+        "id": "goal-b-cloudsea-runway",
+        "width": 4,
+        "start": {
+          "east": 330,
+          "north": 662,
+          "height": 511.57
+        },
+        "end": {
+          "east": 290,
+          "north": 662,
+          "height": 510.97
+        }
+      },
+      "survey": {
+        "ok": true,
+        "length": 40,
+        "heading": -1.5707963267948966,
+        "checkedMetres": 40
+      },
+      "drawCalls": 8,
+      "triangles": 92784,
+      "fixture": true
+    }
+  ],
+  "errors": []
+}
