@@ -92,6 +92,27 @@ test('GA23: 40×30m quarry power station has industrial silhouette and collision
   assert.equal(model.isDisposed(), true);
 });
 
+test('GA23: actual Kenney CC0 equipment keeps original indexed mesh, fitted support and owned resources',()=>{
+ const landing=createRedGravelLandingStation(),quarry=createRedGravelPowerStation();
+ try{
+  const a=landing.group.getObjectByName('console-screen-0') as THREE.Mesh,b=landing.group.getObjectByName('console-screen-2') as THREE.Mesh;
+  const mid=landing.group.getObjectByName('console-screen-1') as THREE.Mesh;
+  const sys=quarry.group.getObjectByName('kenney-quarry-diagnostic-terminal') as THREE.Mesh;
+  const can=quarry.group.getObjectByName('kenney-quarry-spare-canister-0') as THREE.Mesh;
+  assert.equal(a.geometry.getAttribute('position').count,346);assert.equal(a.geometry.index?.count,594);
+  assert.equal(mid.geometry.index?.count,522);assert.equal(sys.geometry.index?.count,528);assert.equal(can.geometry.index?.count,264);
+  assert.equal(a.geometry,b.geometry);assert.equal(a.material,mid.material);
+  for(const [mesh,baseY] of [[a,2.6],[mid,2.6],[sys,2.5],[can,1.87]] as const){
+   assert.equal(mesh.userData.sourceLicense,'CC0');assert.equal(mesh.userData.renderClass,'S1');
+   assert.ok(Math.abs(new THREE.Box3().setFromObject(mesh).min.y-baseY)<1e-6);
+   assert.ok(mesh.scale.x===mesh.scale.y&&mesh.scale.y===mesh.scale.z);
+  }
+  const mat=a.material as THREE.MeshStandardMaterial,map=mat.map!;
+  assert.equal(map.image.width,512);assert.equal(map.image.height,512);assert.equal(map.magFilter,THREE.NearestFilter);
+  let maps=0,geos=0;map.addEventListener('dispose',()=>maps++);a.geometry.addEventListener('dispose',()=>geos++);
+  landing.dispose();landing.dispose();assert.deepEqual([maps,geos],[1,1]);
+ }finally{landing.dispose();quarry.dispose()}
+});
 test('GA23: conveyor is a deterministic, finite truss assembly with structural collision data', () => {
   const a = createRedGravelQuarryConveyor(), b = createRedGravelQuarryConveyor();
   assert.equal(a.id, 'quarry-conveyor');

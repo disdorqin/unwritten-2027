@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {industrialSurface} from './industrial-surface.js';
+import {createKenneyStationKit} from './kenney-station-kit.js';
 
 export interface StaticPoiCollider {
   readonly center: THREE.Vector3;
@@ -278,9 +279,9 @@ export function createRedGravelLandingStation(): RedGravelPoiModel {
     box(m, `survey-board-face-${i}`, [1.05, 1.68, 0.12], [-10.2 + i * 1.6, 3.3, -6.0], i === 1 ? p.light : p.dark, false);
   }
   box(m, 'communications-console', [3.7, 1.6, 1.4], [7.8, 1.8, 1.2], p.dark);
-  for (let screen = 0; screen < 3; screen++) {
-    box(m, `console-screen-${screen}`, [0.9, 0.7, 0.12], [6.8 + screen * 1.0, 2.9, 1.8], p.glass, false);
-    box(m, `console-status-${screen}`, [0.2, 0.12, 0.08], [6.9 + screen * 1.0, 2.35, 1.92], p.light, false);
+  const kit=createKenneyStationKit(m.group,'alien-red-landing');
+  for(let screen=0;screen<3;screen++){
+    kit.place(screen===1?'wide':'screen',`console-screen-${screen}`,[6.8+screen,2.6,1.2],[.96,.88,.85]);
   }
   for (const side of [-1, 1]) {
     for (let bay = 0; bay < 3; bay++) {
@@ -340,6 +341,8 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
     box(m, `generator-plinth-${i}`, [5, 0.5, 5], [x, 0.75, 2.2], p.rock);
   }
   box(m, 'control-console', [4.2, 1.6, 1.1], [7.8, 1.7, -5.5], p.dark);
+  const kit=createKenneyStationKit(m.group,'alien-red-quarry');
+  kit.place('system','kenney-quarry-diagnostic-terminal',[7.8,2.5,-5.5],[1.45,1,.96]);
   for (let lamp = 0; lamp < 4; lamp++) box(m, `console-indicator-${lamp}`, [0.32, 0.25, 0.08], [6.5 + lamp * 0.82, 2.2, -4.9], p.light, false);
   // CA03 native industrial dressing in the existing west maintenance edge.
   // The existing power-task console, doorway and all movement/support owners
@@ -355,8 +358,10 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
   // display geometry, not pickups, inventory, repair authority or rewards.
   for (let i = 0; i < 3; i++) {
     const x = benchX - 0.62 + i * 0.62;
-    box(m, `ca03-spare-tray-${i}`, [0.5, 0.08, 0.46], [x, serviceFloor + 1.12, benchZ], i === 1 ? p.ochre : p.dark, false);
-    box(m, `ca03-spare-tray-riser-${i}`, [0.08, 0.12, 0.46], [x - 0.25, serviceFloor + 1.19, benchZ], p.oxide, false);
+    if(i===1){
+      box(m, `ca03-spare-tray-${i}`, [0.5, 0.08, 0.46], [x, serviceFloor + 1.12, benchZ], p.ochre, false);
+      box(m, `ca03-spare-tray-riser-${i}`, [0.08, 0.12, 0.46], [x - 0.25, serviceFloor + 1.19, benchZ], p.oxide, false);
+    }else kit.place('container',`kenney-quarry-spare-canister-${i}`,[x,serviceFloor+1.07,benchZ],[.44,.48,.44],i*.7);
   }
   const rackX = -10.3, rackZ = -7.15;
   for (const [side, x] of [['west', rackX - 0.82], ['east', rackX + 0.82]] as const) {

@@ -18,7 +18,7 @@ try{
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/goal-a-art-review',{waitUntil:'domcontentloaded',timeout:15000});
  await page.waitForFunction(()=>typeof window.goalAArtReview==='function',undefined,{timeout:12000});
  console.log('Goal-A art review module ready');
- for(const name of ['landingOutside','landingInside','quarryOutside','quarryPlant','relayOutside','relayConsole','observatoryOutside','observatoryChart']){
+ for(const name of process.argv[3]==='equipment'?['landingComms','quarryTerminal','quarryBench']:['landingOutside','landingInside','quarryOutside','quarryPlant','relayOutside','relayConsole','observatoryOutside','observatoryChart']){
   console.log('Goal-A supported camera '+name);
   result.views[name]=await page.evaluate(n=>window.goalAArtReview(n),name);
   await page.screenshot({path:resolve(out,name+'.jpg'),type:'jpeg',quality:85});

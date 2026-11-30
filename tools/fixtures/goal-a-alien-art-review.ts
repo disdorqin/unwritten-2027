@@ -20,8 +20,11 @@ async function texture(file:string){
 const views={
  landingOutside:{id:'alien-red-landing',foot:[80,80],look:[80,96,6]},
  landingInside:{id:'alien-red-landing',foot:[80,92],look:[72.2,93.8,2.5]},
+ landingComms:{id:'alien-red-landing',foot:[87.8,92],look:[87.8,94.8,3.0]},
  quarryOutside:{id:'alien-red-quarry',foot:[390,362],look:[390,380,6]},
  quarryPlant:{id:'alien-red-quarry',foot:[386,375],look:[382,377.8,3.1]},
+ quarryTerminal:{id:'alien-red-quarry',foot:[397.8,382],look:[397.8,385.5,2.8]},
+ quarryBench:{id:'alien-red-quarry',foot:[380,382.5],look:[380,384.5,2.1]},
  relayOutside:{id:'alien-signal-relay',foot:[376,360],look:[376,340,6]},
  relayConsole:{id:'alien-signal-relay',foot:[376.75,342.75],look:[380.9,342.2,1.3]},
  observatoryOutside:{id:'alien-signal-observatory',foot:[240,220],look:[240,240,4]},
