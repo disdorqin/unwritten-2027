@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Group, IcosahedronGeometry,
+  BoxGeometry, BufferGeometry, CylinderGeometry, DodecahedronGeometry, Float32BufferAttribute, Group, IcosahedronGeometry,
   InstancedMesh, LOD, Mesh, MeshLambertMaterial, Object3D, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -106,6 +106,10 @@ const treeAssetSpecs = floatingGardenPreset.treePrototypes.map((prototype, index
   ...prototype,
   name: ['blue-crown', 'teal-umbrella', 'pale-gold-crystal', 'silver-bent'][index]!,
   angle: index * fullTurn / floatingGardenPreset.treePrototypes.length + .3,
+  // Keep the four existing prototypes visually distinct without letting the
+  // unusually broad umbrella asset swallow the shared island-top viewpoint.
+  // The same scalar applies to every LOD so swaps never pop in size.
+  scale: [0.6,  0.35, 0.9, 0.55][index]!,
 }));
 
 function disposeObjectTree(root: Object3D) {
@@ -142,6 +146,7 @@ export async function loadFloatingGardenTreeAssets(owner: Group, baseUrl = '/mod
       throw error;
     }
     const radius = 7.4;
+    lod.scale.setScalar(spec.scale);
     lod.position.set(250 + Math.cos(spec.angle) * radius, 72, -280 + Math.sin(spec.angle) * radius);
     owner.add(lod); lods.push(lod);
   }
@@ -193,6 +198,37 @@ export function buildFloatingGardenIsles(options: FloatingGardenIslesOptions) {
     root.rotation.y = -angle;
     root.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
     group.add(root);
+  }
+  // Two small understorey silhouettes break up the bare walkable rock surface.
+  // They are decorative only and deliberately stay off the stair/landing/glide
+  // centerlines; the original support and collision contracts remain untouched.
+  const shrubSites = [
+    [{ east: 240.8, north: 274.8 }, { east: 240.6, north: 289.4 }, { east: 257.4, north: 274.8 }],
+    [{ east: 259.1, north: 282.4 }, { east: 254.1, north: 290.3 }, { east: 244.1, north: 273.2 }],
+  ] as const;
+  const shrubSpecs = [
+    { name: 'moss-round', geometry: new DodecahedronGeometry(.68, 0), color: '#738d59' },
+    { name: 'silver-bloom', geometry: new IcosahedronGeometry(.62, 1), color: '#9fae76' },
+  ] as const;
+  for (const [species, shrub] of shrubSpecs.entries()) {
+    const mesh = new InstancedMesh(shrub.geometry,
+      new MeshLambertMaterial({ color: shrub.color, flatShading: true }), shrubSites[species]!.length * 3);
+    mesh.name = `isle-understorey-${shrub.name}`;
+    const leaf = new Object3D();
+    shrubSites[species]!.forEach((site, siteIndex) => {
+      for (let leafIndex = 0; leafIndex < 3; leafIndex++) {
+        const angle = leafIndex * fullTurn / 3 + siteIndex * .41 + species * .23;
+        leaf.position.set(site.east + Math.cos(angle) * .28,
+          reachable.top + .42 + (leafIndex === 1 ? .12 : 0), -site.north + Math.sin(angle) * .28);
+        leaf.rotation.set((leafIndex - 1) * .14, angle, (siteIndex % 2 ? 1 : -1) * .12);
+        leaf.scale.set(.72 + leafIndex * .06, .72 + (leafIndex === 1 ? .12 : 0), .72 + leafIndex * .04);
+        leaf.updateMatrix();
+        mesh.setMatrixAt(siteIndex * 3 + leafIndex, leaf.matrix);
+      }
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.userData = { visualOnly: true, support: false, collision: false, owner: 'goal-b-floating-garden' };
+    group.add(mesh);
   }
   // Tree GLBs are attached through loadFloatingGardenTreeAssets after the world group is built.
 

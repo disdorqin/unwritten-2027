@@ -75,6 +75,16 @@ test('walkable floating isle owns a separate support surface and a real stair ro
     'root details remain on the inner island-top surface, away from the stair landing');
   assert.deepEqual(garden.surfaceAt(250, 280, 72), { height: 72, kind: 'island-top' }, 'root dressing does not redefine island support');
   assert.equal(garden.blocked(250, 280, 72), false, 'root dressing does not change the canonical top collision query');
+  const shrubs = ['isle-understorey-moss-round', 'isle-understorey-silver-bloom']
+    .map(name => garden.group.getObjectByName(name) as any);
+  assert.ok(shrubs.every(shrub => shrub?.isInstancedMesh && shrub.count === 9),
+    'two shared low-poly understorey prototypes provide sparse island-top foliage');
+  assert.ok(shrubs.every(shrub => shrub.userData.visualOnly && shrub.userData.support === false && shrub.userData.collision === false));
+  for (const [east, north] of [[240.8, 274.8], [240.6, 289.4], [257.4, 274.8], [259.1, 282.4], [254.1, 290.3], [244.1, 273.2]]) {
+    assert.deepEqual(garden.surfaceAt(east!, north!, 72), { height: 72, kind: 'island-top' },
+      'understorey remains on the frozen island support surface');
+    assert.equal(garden.blocked(east!, north!, 72), false, 'understorey does not add collision blockers');
+  }
   assert.equal(garden.group.children.filter(child => child.name.startsWith('isle-distant-rock-')).length, 2);
 
   garden.dispose();
@@ -100,6 +110,10 @@ test('EZ-Tree deliverable contains deterministic four-prototype near/mid/far GLB
   const models = await loadFloatingGardenTreeAssets(scene, '/models/goal-world/alien-world/floating-garden/', fakeLoader as never);
   assert.equal(models.length, 4);
   assert.deepEqual(models.map(lod => lod.levels.length), [3, 3, 3, 3]);
+  assert.deepEqual(models.map(lod => lod.scale.x), [0.6, 0.35, 0.9, 0.55],
+    'four reused EZ-Tree species fit the walkable isle without one broad canopy dominating it');
+  assert.ok(models.every(lod => lod.scale.x === lod.scale.y && lod.scale.y === lod.scale.z),
+    'all existing LODs share one uniform prototype scale so swaps do not pop');
   assert.equal(scene.children.length, 4);
   assert.ok(manifest.lods.every(asset => asset.seed >= 4101 && asset.seed <= 4104));
   assert.ok(base.length > 0);
