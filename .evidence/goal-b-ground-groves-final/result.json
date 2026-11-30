@@ -1,0 +1,149 @@
+{
+  "groves": true,
+  "source": "f0b5c86d9c3f96f00d6a41b77063affdc32f8c60",
+  "status": "passed",
+  "scope": "same-position local GA21 candidate, no transfer authority",
+  "shots": [
+    {
+      "name": "dome-legacy",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 494,
+      "triangles": 140716,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 0,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "dome-garden",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 610,
+      "triangles": 640920,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "isles-legacy",
+      "foot": {
+        "east": 265.27875020167954,
+        "north": 289.40230781641816,
+        "height": 72
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 13,
+      "triangles": 133156,
+      "fixture": false,
+      "launchInspect": true,
+      "appearance": "garden",
+      "groveCount": 0,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "isles-garden",
+      "foot": {
+        "east": 265.27875020167954,
+        "north": 289.40230781641816,
+        "height": 72
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 69,
+      "triangles": 385136,
+      "fixture": false,
+      "launchInspect": true,
+      "appearance": "garden",
+      "groveCount": 69,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "errors": []
+}

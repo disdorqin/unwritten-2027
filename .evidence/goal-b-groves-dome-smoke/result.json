@@ -1,0 +1,91 @@
+{
+  "glideOnly": false,
+  "source": "f0b5c86d9c3f96f00d6a41b77063affdc32f8c60",
+  "room": "dome",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 610,
+      "triangles": 640920,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "movement-east",
+      "foot": {
+        "east": 69.52807968587533,
+        "north": 64.1069978977107,
+        "height": 42.70205381127209
+      },
+      "yaw": 1.564978163397446,
+      "airborne": false,
+      "walked": 5.529720000000118,
+      "rejected": 0,
+      "draws": 498,
+      "triangles": 529754,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "movement-north",
+      "foot": {
+        "east": 70.06786437876077,
+        "north": 69.53752880164933,
+        "height": 43.183584226385975
+      },
+      "yaw": 0.06485816339744299,
+      "airborne": false,
+      "walked": 10.988879999999986,
+      "rejected": 0,
+      "draws": 405,
+      "triangles": 414692,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "07-return",
+      "foot": {
+        "east": 70.06786437876077,
+        "north": 69.53752880164933,
+        "height": 43.183584226385975
+      },
+      "yaw": 3.0946181633974406,
+      "airborne": false,
+      "walked": 10.988879999999986,
+      "rejected": 0,
+      "draws": 4,
+      "triangles": 157080,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "movement-smoke"
+}
