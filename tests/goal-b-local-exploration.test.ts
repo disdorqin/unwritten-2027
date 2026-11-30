@@ -50,4 +50,5 @@ test('BX07 rejects missed and reverse crossings, recovery and illegal landing; o
  assert.equal(a.snapshot().count,3);assert.equal(a.snapshot().complete,false);
  a.update({east:380,north:360,height:47},1,false,false,true);assert.equal(a.snapshot().complete,true);
  a.reset();assert.equal(a.snapshot().count,0);
+ a.dispose();a.start(launch);assert.equal(a.snapshot().active,false);
 });

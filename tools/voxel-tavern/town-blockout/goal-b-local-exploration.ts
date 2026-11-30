@@ -5,17 +5,17 @@ type Station=Readonly<Point&{id:string;label:string}>;
 /** Local, optional activities only. No inventory, persistent record or authority. */
 export function createGardenObservation(stations:readonly Station[]){
  const seen=new Set<string>();let disposed=false;
- const near=(p:Point)=>stations.find(s=>Math.hypot(s.east-p.east,s.north-p.north)<=1.45&&Math.abs(s.height-p.height)<=.65);
+ const near=(p:Point)=>disposed?undefined:stations.find(s=>Math.hypot(s.east-p.east,s.north-p.north)<=1.45&&Math.abs(s.height-p.height)<=.65);
  return {stations,near,observe(p:Point){if(disposed)return false;const s=near(p);if(!s)return false;seen.add(s.id);return true;},
  snapshot(){return {count:seen.size,labels:stations.filter(s=>seen.has(s.id)).map(s=>s.label),complete:seen.size===stations.length};},
  reset(){seen.clear();},dispose(){disposed=true;seen.clear();}};
 }
 export function createLocalFlightPractice(gates:readonly Gate[],requiresLanding:boolean){
- let count=0,active=false,complete=false,seconds=0,metres=0,prior:Point|undefined;
+ let count=0,active=false,complete=false,seconds=0,metres=0,prior:Point|undefined,disposed=false;
  function reset(){count=0;active=false;complete=false;seconds=0;metres=0;prior=undefined;}
- return {gates,reset,start(p:Point){reset();active=true;prior={...p};},
+ return {gates,reset,start(p:Point){if(disposed)return;reset();active=true;prior={...p};},
  update(p:Point,dt:number,flying:boolean,recovered=false,legalLanding=false){
-  if(!active||!prior)return;
+  if(disposed||!active||!prior)return;
   if(recovered){active=false;prior=undefined;return;}
   if(flying||legalLanding){
    seconds+=dt;metres+=Math.hypot(p.east-prior.east,p.north-prior.north);
@@ -33,7 +33,7 @@ export function createLocalFlightPractice(gates:readonly Gate[],requiresLanding:
   if(!requiresLanding&&count===gates.length){complete=true;active=false;}
   if(!flying){complete=legalLanding&&count===gates.length;active=false;}
  },
- snapshot(){return {count,total:gates.length,active,complete,seconds,metres};},dispose:reset};
+ snapshot(){return {count,total:gates.length,active,complete,seconds,metres};},dispose(){disposed=true;reset();}};
 }
 export function buildLocalActivityMarkers(stations:readonly Station[],gates:readonly Gate[]){
  const group=new Group();group.name='goal-b-optional-local-activity-markers';
