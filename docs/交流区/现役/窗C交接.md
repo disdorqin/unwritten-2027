@@ -401,3 +401,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 对照冻结参考图 `docs/交流区/GPT/地下概念首轮-2026-11-20/04-水晶洞低顶甬道-模型截帧.png` 复核 `.evidence/c-r30-crystal-detail/entry.jpg` 与 `forest.jpg`：原低层晶林全簇重复青绿色，缺参考图中的冷蓝/紫晶对比。仅修改A-owned低层晶林晶体实例色，新增确定性紫晶与冰蓝两组及对应高光/刻面；几何、倾角、支撑、碰撞、路径、光源预算和世界权威均不变。
 - `tests/town-c-r30-crystal-grove.test.ts` 断言两种新色系可见于真实晶体部件；`node --import tsx --test tests/town-c-r30-crystal-grove.test.ts tests/town-c-r30-crystal-host.test.ts tests/town-c-r30-crystal-observation.test.ts` 3/3。`node tools/verify-town-c-r30-camp.mjs crystal-detail` 本地mounted-host review 通过：8视点0页面错误，晶洞既有W步行2.70m/拒绝0；复拍图在 `.evidence/c-r30-crystal-detail/` 并抽查。报告的SwiftShader帧率不是目标设备性能证据，review host不替代生产viewer/C2审核/全路线R7。
 - 仍需对参考图做全洞室逐区精修与实走；当前只补低层晶林配色，不表示GA07/09或C-R03整体完成。
+
+## 2026-11-30 C-R03 晶洞主晶簇色谱补全
+- 进一步对照同一冻结晶洞参考图，发现上一包仅改变低层侧廊晶林，主洞9046件环境模型中的主要晶簇仍统一青色，色彩变化没有覆盖主视觉体量。对 `underground-crystal-cavern.ts` 的既有单个晶体实例批次加入稳定cluster-ID派生的紫晶/冰蓝 `instanceColor`，保留原几何、纹理、灯预算和8个实例批次数；非R30旧路径不启用该染色，碰撞与交互不变。
+- 测试新增R30主晶簇两种tint与draw-batch数断言；`node --import tsx --test tests/town-blockout-underground-crystal-cavern.test.ts tests/town-c-r30-crystal-grove.test.ts` 10/10，`node tools/run.mjs check`、`git diff --check`通过；review浏览器8机位页面错误0，entry至矿道候选正常W步进2.70m、拒绝0。评审截图覆盖视点已重拍`.evidence/c-r30-crystal-detail/`，仍需由配对审查按主参考图确认色彩表现；SwiftShader帧率非设备性能证据。
+- 仍未完成整洞室R4/R5逐区审图、生产viewer/Presence接线、真实玩家全程及R7；此为独立材料色彩包，不报GA07/09或C-R03收工。
