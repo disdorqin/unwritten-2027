@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, DataTexture, Group, InstancedMesh, Matrix4, MeshStandardMaterial,
+  BoxGeometry, Color, DataTexture, Group, InstancedMesh, Matrix4, MeshStandardMaterial,
   NearestFilter, Object3D, PointLight, SRGBColorSpace,
 } from 'three';
 
@@ -571,6 +571,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   root.position.set(frame.east,frame.height,-frame.north);
   root.rotation.y=frame.yaw;
   const blocks=new Map<Family,Matrix4[]>();
+  const instanceTints=new Map<Family,number[]>();
   const temp=new Object3D();
   for(const b of pieces) {
     temp.position.set(b.center[0],b.center[1],-b.center[2]);
@@ -583,6 +584,14 @@ export function mountUndergroundCrystalCavern(host: Options) {
     const batch=blocks.get(family)??[];
     batch.push(temp.matrix.clone());
     blocks.set(family,batch);
+    const tints=instanceTints.get(family)??[];
+    const crystalCluster=family==='crystal'&&host.r30Art?Number(b.name.match(/^u3\/crystals\/(\d+)\//)?.[1]):-1;
+    // The reference cavern alternates cold blue, cyan and amethyst growth.
+    // Keep one material/one instanced draw; deterministic per-instance tint
+    // gives complete clusters a coherent mineral hue without new lights.
+    const tint=crystalCluster>=0?(crystalCluster%8===0?0x9b77d1:crystalCluster%8===4?0x679fd0:0xffffff):0xffffff;
+    tints.push(tint);
+    instanceTints.set(family,tints);
   }
   const geo=new BoxGeometry();
   const meshes:InstancedMesh[]=[];
@@ -600,8 +609,13 @@ export function mountUndergroundCrystalCavern(host: Options) {
     });
     const batch=new InstancedMesh(geo,m,matrices.length);
     batch.name='u3-crystal-cavern/'+family;
-    matrices.forEach((matrix,i)=>batch.setMatrixAt(i,matrix));
+    const tints=instanceTints.get(family)??[];
+    matrices.forEach((matrix,i)=>{
+      batch.setMatrixAt(i,matrix);
+      if(tints[i]!==undefined&&tints[i]!==0xffffff)batch.setColorAt(i,new Color(tints[i]!));
+    });
     batch.instanceMatrix.needsUpdate=true;
+    if(batch.instanceColor)batch.instanceColor.needsUpdate=true;
     batch.computeBoundingSphere();
     root.add(batch);
     meshes.push(batch);maps.push(t);mats.push(m);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, NearestFilter, type MeshStandardMaterial } from 'three';
+import { Color, Group, NearestFilter, type MeshStandardMaterial } from 'three';
 import {
   CRYSTAL_CAVERN_CANT_RAD,
   crystalCavernArchitecture,
@@ -67,6 +67,19 @@ test('U-3 R1 models the entire 180×120m layer, 97m path, vault, clusters, river
   const materials = new Set(pieces.map(p => p.family));
   assert.deepEqual([...materials].sort(),
     ['crystal','moonstone','moss','rock','rust','shadow','slate','water'].sort());
+});
+
+test('R30 crystal instances use deterministic cyan, blue and amethyst cluster tints without extra render batches',()=>{
+  const f=fixture(),scene=mountUndergroundCrystalCavern({...f.host,r30Art:true});
+  assert.equal(scene.kind,'ready');if(scene.kind!=='ready')assert.fail();
+  const crystal=scene.meshes.find(mesh=>mesh.name==='u3-crystal-cavern/crystal');
+  assert.ok(crystal);assert.ok(crystal.instanceColor,'cluster color is carried by the existing instanced batch');
+  const palette=new Set<number>(),color=new Color();
+  for(let i=0;i<crystal.count;i++){crystal.getColorAt(i,color);palette.add(color.getHex())}
+  assert.ok(palette.has(0x9b77d1),'at least one complete cluster uses the amethyst tint');
+  assert.ok(palette.has(0x679fd0),'at least one complete cluster uses the ice-blue tint');
+  assert.equal(scene.meshes.length,8,'color variation must not add draw batches');
+  scene.dispose();
 });
 
 test('U-3 R2 all crystalline growth is tilted exactly +20° and grouped, 6 cold fixtures have physical crystals', () => {
