@@ -24,16 +24,17 @@ import {secondMineDomainId,secondMineToWorld} from '../../src/shared/underground
 import type {C2PumpHouseActionRole} from '../voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.js';
 const pumpLocalFeet={journal:[-35.25,120.9],pump:[-29.75,119.45],'open-cover':[-31.6,116.75],'strike-blockage':[-31.6,116.75],'reset-lever':[-31.55,118.25],cross:[-32,101.2],ore:[-33.75,105.8]} as const;
 const pumpPoint=(role:C2PumpHouseActionRole)=>secondMineToWorld({east:pumpLocalFeet[role][0],north:pumpLocalFeet[role][1],height:0});
+const pumpStand=(role:C2PumpHouseActionRole)=>pumpPoint(role);
 const closePumpPoint=(a:{east:number;north:number;height:number},b:{east:number;north:number;height:number})=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<.03;
 let reviewCamera:PerspectiveCamera|undefined,pumpClock=performance.now(),pumpHeld=false,pumpLastAt=0,lastPumpFeedback='待机',lastPumpSight:{role:string;dot:number;distance:number}|undefined;
 const createPumpOwner=()=>createUndergroundPumpHouse({domainId:secondMineDomainId,now:()=>pumpClock,readAcceptedFoot:id=>({...reviewCampFoot!,domainId:secondMineDomainId,playerId:id}),
- canUse:(_id,action,p)=>closePumpPoint(p,pumpPoint(action)),canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
+ canUse:(_id,action,p)=>closePumpPoint(p,pumpStand(action)),canSpendStamina:()=>true,save:()=>{},mayCross:()=>false,isRegisteredLowWaterOre:()=>false,
  config:{drainPerSecond:.2,refillPerSecond:.01,passageWaterLimit:.2,jamEveryPumpMs:10000,pumpHeartbeatMaxMs:1500,staminaPerSecond:1,blockageStrikes:3}});
 let pumpOwner=createPumpOwner();
 const hostResult=mountUndergroundDomainHost({parent:root,road,waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
  pumpHouseBridge:{supportsSite:s=>s.domainId===secondMineDomainId&&closePumpPoint(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(role,p)=>closePumpPoint(p,pumpPoint(role)),
   readPlayerId:()=> 'review-pump-player',readPumpSnapshot:()=>pumpOwner.snapshot(),readPassageOpen:()=>pumpOwner.projected()?.passageOpen===true,
-  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.999;},
+  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height+1.2,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9;},
   dispatch:intent=>{if(intent.role==='pump')lastPumpFeedback=pumpOwner.pump(intent.playerId,intent.revision);else if(intent.role==='journal'||intent.role==='open-cover'||intent.role==='strike-blockage'||intent.role==='reset-lever')lastPumpFeedback=pumpOwner.interact(intent.playerId,intent.revision,intent.role);}},
  readAcceptedMiningTargets:()=>reviewTargets,
  oreBridge:{acceptsSite:()=>oreReview.length>0,readTargets:()=>oreReview,readCores:()=>oreCores},
@@ -61,9 +62,9 @@ function updatePumpHud(){
  pumpHud.textContent=`U-17 ${s?.stage??'离线'} · 水位 ${Math.round((s?.water??1)*100)}% · 维护 ${s?.repairedJams??0} 次\n${lastPumpFeedback}\nE 执行当前提示 · Space 持续摇泵 · 松开 Space 停止\n1 日志 · 2 泵机 · 3 拆盖 · 4 清堵 · 5 复位 · R 重置候选`;
 }
 function pumpAction(role:C2PumpHouseActionRole){
- if(!reviewCamera||!closePumpPoint(reviewCampFoot!,pumpPoint(role)))return false;
- const delta=new Vector3(pumpPoint(role).east,pumpPoint(role).height,-pumpPoint(role).north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
- lastPumpSight={role,dot,distance};if(distance>3||dot<.999)return false;
+ if(!reviewCamera||!closePumpPoint(reviewCampFoot!,pumpStand(role)))return false;
+ const delta=new Vector3(pumpPoint(role).east,pumpPoint(role).height+1.2,-pumpPoint(role).north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
+ lastPumpSight={role,dot,distance};if(distance>3||dot<.9)return false;
  pumpClock=performance.now();lastPumpFeedback=role==='pump'?pumpOwner.pump('review-pump-player',pumpOwner.snapshot().revision):pumpOwner.interact('review-pump-player',pumpOwner.snapshot().revision,role);
  host.mounted.sync();updatePumpHud();return lastPumpFeedback!=='rejected';
 }
@@ -173,11 +174,15 @@ function setView(name:string){
   const role=({ 'pump-journal':'journal','pump-machine':'pump','pump-cover':'open-cover','pump-debris':'strike-blockage','pump-reset':'reset-lever'} as const)[name as 'pump-journal'|'pump-machine'|'pump-cover'|'pump-debris'|'pump-reset'];
   if(!role)return false;
   pumpClock=performance.now();pumpLastAt=0;
-  domain=secondMineDomainId;reviewCampFoot=pumpPoint(role);mainlineReview=undefined;reviewCamera=camera;host.mounted.sync();
-  const p=pumpPoint(role),passage=host.deepHost.passageAt(secondMineDomainId,p.east,p.north);
+  const target=pumpPoint(role);
+  domain=secondMineDomainId;reviewCampFoot=target;mainlineReview=undefined;reviewCamera=camera;host.mounted.sync();
+  const p=target,passage=host.deepHost.passageAt(secondMineDomainId,p.east,p.north);
   if(!passage)return false;
-  camera.position.set(p.east,p.height+1.67,-p.north);
-  camera.lookAt(p.east,p.height,-p.north);camera.updateMatrixWorld(true);reviewCamera=camera;torch.intensity=26;view=name;host.mounted.sync();updatePumpHud();return true;
+  // The review camera is an eye/view composition, not a second accepted player pose.
+  // Keep the authoritative accepted foot at the certified action marker while
+  // placing the eye just behind it so the local voxel model is not viewed from inside.
+  camera.position.set(p.east+.35,p.height+1.67,-p.north+.8);
+  camera.lookAt(target.east,target.height+1.2,-target.north);camera.updateMatrixWorld(true);reviewCamera=camera;torch.intensity=10;view=name;host.mounted.sync();updatePumpHud();return true;
  }
  waterConnected=true;
  if(name.startsWith('creature-')){
