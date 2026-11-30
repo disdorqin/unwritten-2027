@@ -141,6 +141,7 @@ const CONFIGS = {
   spinWarm: { label: '到达后驱动真实帧循环转满一周', query: 'profile', siteSetup: ['spin'] },
   noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
   aerial: { label: '候选空中实例批次', query: 'profile&perfAerial=1' },
+  arrival: { label: '到达即编译候选', query: 'profile&perfArrival=1' },
 };
 
 /** Appended to the viewer module. Runs inside the real page module scope. */

@@ -55,6 +55,7 @@ import { mountZa29GuardPost, type Za29GuardPostKind } from './town-za29-guard-sc
 import { createZa29GuardDuty, za29GuardDutyForPhase } from './town-za29-guard-duty';
 import { createTownViewBatches } from './town-view-batches';
 import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-instance-batches';
+import { createArrivalCompiler } from './engine-perf/adapters/arrival-compile';
 import { createTownViewFaces } from './town-view-faces';
 import { addDistrictHousing } from './district-layout';
 import { sharedHomeLayer } from '../../../src/presence/shared-home-space';
@@ -515,6 +516,14 @@ window.addEventListener('pagehide', event => {
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted && aerialBatches) aerialBatches.restore();
+});
+// 3.3 F-F06: opt-in '?perfArrival=1' keeps recompiling programs after streamed
+// graphs grow, so a cold crater turn does not compile everything inside one frame.
+const arrivalCompiler = previewOptions.has('perfArrival')
+  ? createArrivalCompiler(renderer, scene, camera, { intervalMs: 500, maxCalls: 240 })
+  : undefined;
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) arrivalCompiler?.dispose();
 });
 // Same terrain source as the D2 walkable main summit, sampled at a distant LOD.
 const summitSkylineOrigin = new Vector3(300, 0, -676);
@@ -4417,12 +4426,14 @@ renderer.setAnimationLoop(now => {
   const towerInterior = architecture.get('clocktower')?.userData.detailInterior as Group | undefined;
   if (towerInterior) towerInterior.visible = Math.hypot(camera.position.x - 226, camera.position.z + 223) < 45;
   updateTowerWingVisibility(tower, camera.position.x, -camera.position.z, camera.position.y);
+  const landmarksStartedAt = profileTown ? performance.now() : 0;
   if (!homeReturn) {
     if (!cloudRoute.active() && camera.position.x < 100) {
       ensureWestCraterRoad().craterActions.setNight(nightMode);
     }
     prepareLandmarks(camera.position.x, -camera.position.z);
   }
+  const landmarksMs = profileTown ? performance.now() - landmarksStartedAt : 0;
   if (!homeReturn && !extensionStreetsLoad && (camera.position.x > 320 || -camera.position.z > 275)) {
     void prepareExtensionStreets();
   }
@@ -4430,7 +4441,9 @@ renderer.setAnimationLoop(now => {
   zodiacSites.update(camera.position, !homeReturn);
   const baths = architecture.get('hot-spring');
   if (baths) baths.userData.updateSteam(dt, camera.position.distanceTo(baths.position));
+  const sceneryStartedAt = profileTown ? performance.now() : 0;
   scenery.update(dt, walking, camera.position.x, camera.position.y, camera.position.z);
+  const sceneryMs = profileTown ? performance.now() - sceneryStartedAt : 0;
   outdoorCampfires.updateFlames(dt, camera.position.x, -camera.position.z, Boolean(homeReturn));
   scenery.updatePlazaSnowSupply(plazaSnowSupply.heightScale, camera.position.x, -camera.position.z);
   const museum = architecture.get('memorial');
@@ -4637,6 +4650,8 @@ renderer.setAnimationLoop(now => {
     tavernDrinkEffects.apply(camera, now, walking && (x !== startEast || n !== startNorth), walking);
     let drinkEffectsMs = profileTown ? performance.now() - drinkStartedAt : 0;
     summitSkylineDraws = 0;
+    const renderStartedAt = profileTown ? performance.now() : 0;
+    let renderMs = 0;
     try {
       if (groupPhotoFrame) {
         createTheaterPhotoCamera(groupPhotoFrame.view, groupPhotoFrame.people, grid.heightAt, plazaCamera);
@@ -4669,19 +4684,23 @@ renderer.setAnimationLoop(now => {
       } else renderer.render(scene, camera);
     }
     finally {
+      renderMs = profileTown ? performance.now() - renderStartedAt : 0;
       const restoreStartedAt = profileTown ? performance.now() : 0;
       tavernDrinkEffects.restore(camera);
       if (shakeBell) camera.quaternion.copy(cameraBeforeBellShake);
       if (profileTown) drinkEffectsMs += performance.now() - restoreStartedAt;
     }
+    arrivalCompiler?.tick(now);
     if (profileTown) {
       const skylinePeak = reportSummitSkyline ? summitSkylinePeakNdc.copy(summitSkylinePeak).project(camera) : null;
       renderer.domElement.dispatchEvent(new CustomEvent('town-frame-profile', { detail: {
         frameMs: frameSeconds * 1000, feedbackMs, drinkEffectsMs,
         movementMs: movementStepMs, snowballMs: snowballPhysicsMs,
         calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, cameraY: camera.position.y, detailMs,
+        renderMs, terrainMs, landmarksMs, sceneryMs,
         batcher: aerialBatches ? { mode: 'aerial', ...aerialBatches.stats() } : { mode: 'legacy' },
         programs: renderer.info.programs?.length ?? 0,
+        arrival: arrivalCompiler?.stats(),
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,
