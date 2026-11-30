@@ -58,6 +58,13 @@ export function mountR30MinerPrep(parent: Group, camp: UndergroundMainlinePoint,
     add(`ax01-tool-hook-tip-${x}`,iron,[x,1.57,-.51],[.06,.05,.16],`goal-a/mine/ax01/tool-hook-tip-${x}`,'voxel-tool-hook-tip','S0');
   }
   for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-plank-${x}`,wood,[x,2.25,.10],[.98,.11,1.36],`goal-a/mine/ax01/shed-roof-plank-${x}`,'voxel-shed-roof','S0');
+  // Supported rest surface, shift card and cup atop the existing right supply crate.
+  if(crateSites.some(point=>point.side===1)){
+    add('ax01-rest-table-top',wood,[1.75,.66,-2],[.56,.08,.56],'goal-a/mine/ax01/rest-table-top','voxel-rest-table','S0');
+    for(const x of [1.51,1.99])add(`ax01-rest-table-edge-${x}`,iron,[x,.66,-2],[.035,.10,.56],`goal-a/mine/ax01/rest-table-edge-${x}`,'voxel-table-edge','S0');
+    add('ax01-rest-table-cup',iron,[1.62,.75,-2],[.10,.10,.10],'goal-a/mine/ax01/rest-table-cup','voxel-rest-cup','S0');
+    add('ax01-rest-table-shift-card',wood,[1.84,.71,-2],[.18,.025,.26],'goal-a/mine/ax01/rest-table-shift-card','voxel-shift-card','S0');
+  }
   for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-iron-cap-${x}`,iron,[x,2.32,-.50],[.09,.04,.18],`goal-a/mine/ax01/shed-roof-iron-cap-${x}`,'voxel-shed-strap','S0');
   // An open stone-sample tray sits on the work surface; it is dressing, not loot.
   add('ax01-ore-tray-base',iron,[1.02,1.02,.24],[.52,.08,.40],'goal-a/mine/ax01/ore-tray-base','voxel-ore-tray','S0');
@@ -97,7 +104,7 @@ export function mountR30MinerPrep(parent: Group, camp: UndergroundMainlinePoint,
   }
   const colliders=Object.freeze(crateSites.map(point=>Object.freeze({
     min:Object.freeze([point.east-.29,point.height,-point.north-.29]),
-    max:Object.freeze([point.east+.29,point.height+.60,-point.north+.29]),
+    max:Object.freeze([point.east+.29,point.height+(point.side===1&&crateSites.some(candidate=>candidate.side===1)?.70:.60),-point.north+.29]),
   })));
   function blocks(east:number,north:number,y:number,radius:number,height:number){
     if(![east,north,y,radius,height].every(Number.isFinite)||radius<=0||height<=0)return true;
