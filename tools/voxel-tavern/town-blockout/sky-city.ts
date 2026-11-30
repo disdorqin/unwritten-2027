@@ -30,9 +30,9 @@ function* buildCity(group:Group,art:boolean,cloudArt:boolean,gardenArtKit?:Garde
   // or rendering; near arrival completes any remaining stages synchronously.
   const island = buildSkyCityIsland(art);group.add(island.group);if(cloudArt)group.add(buildSkyCityCloudscape().group);yield;
   const tree = buildSkyCityTree(art);group.add(tree.group);yield;
-  const buildings = buildSkyCityBuildings();group.add(buildings.group);yield;
+  const buildings = buildSkyCityBuildings(gardenArtKit);group.add(buildings.group);externalArtCleanup.set(group,buildings.disposeArt);yield;
   const tower = buildSkyCityTower();group.add(tower.group);yield;
-  const district=buildSkyCityDistrict(island.supports,gardenArtKit);group.add(district.group);externalArtCleanup.set(group,district.disposeArt);yield;
+  const district=buildSkyCityDistrict(island.supports,gardenArtKit);group.add(district.group);externalArtCleanup.set(group,()=>{buildings.disposeArt();district.disposeArt();});yield;
   const hall=buildSkyObservatoryHall();group.add(hall.group);
   if(!island.supports(skyObservatoryHall.x,skyObservatoryHall.z,Math.hypot(skyObservatoryHall.w/2,skyObservatoryHall.d/2)))throw new Error('Observatory hall must be on the surveyed island');
   // The physical empty city is default. These presentation hooks are only

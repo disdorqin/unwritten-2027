@@ -19,7 +19,7 @@ export function buildGardenWetland(o:Options){
  if(base===undefined)throw Error('Wetland requires canonical basin support');
  const level=base+c.level,group=new Group();group.name='garden-'+o.room+'-wetland';
  const positions:number[]=[],indices:number[]=[],colors:number[]=[];
- const shallow=new Color('#9acbbb'),deep=new Color(o.room==='dome'?'#397d79':'#408f96');
+ const shallow=new Color('#91bba5'),deep=new Color(o.room==='dome'?'#286d67':'#347985');
  const route=o.room==='dome'?o.route??[]:islesRoute;
  const safe=(e:number,n:number,r:number)=>!route.some((p,i)=>i>0&&segmentDistance(point(e,n),route[i-1]!,p)<r+4);
  const sample=(e:number,n:number)=>{const y=o.supportAt(e,n);if(y===undefined||!Number.isFinite(y))throw Error('Missing wetland support');return {e,n,y};};
@@ -37,7 +37,8 @@ export function buildGardenWetland(o:Options){
   }
   if(polygon.length<3)return;
   const offset=positions.length/3;
-  for(const p of polygon){positions.push(p.e,level+.012,-p.n);const color=shallow.clone().lerp(deep,Math.min(1,Math.max(0,(level-p.y)/c.level)));colors.push(color.r,color.g,color.b);}
+  for(const p of polygon){positions.push(p.e,level+.012,-p.n);const color=shallow.clone().lerp(deep,Math.min(1,Math.max(0,(level-p.y)/c.level)));
+   color.multiplyScalar(.94+.06*Math.sin(p.e*.83+p.n*.64));colors.push(color.r,color.g,color.b);}
   for(let i=1;i<polygon.length-1;i++)indices.push(offset,offset+i,offset+i+1);
  }
  for(let e=c.e-extent;e<c.e+extent;e+=step)for(let n=c.n-extent;n<c.n+extent;n+=step){
@@ -46,7 +47,7 @@ export function buildGardenWetland(o:Options){
  }
  if(indices.length===0||maxDepth>.65||!safe(c.e,c.n,extent))throw Error('Unsafe wetland location');
  const geo=new BufferGeometry();geo.setAttribute('position',new Float32BufferAttribute(positions,3));geo.setAttribute('color',new Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
- const mat=new MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.32,metalness:.25,transparent:true,opacity:.73,depthWrite:false,side:DoubleSide});
+ const mat=new MeshStandardMaterial({color:'#ffffff',vertexColors:true,roughness:.24,metalness:.16,transparent:true,opacity:.84,depthWrite:false,side:DoubleSide});
  const water=new Mesh(geo,mat);water.name='canonical-shallow-water-visual';water.userData={visualOnly:true,support:false,collision:false,level,maxDepth};group.add(water);
  const blockers:{minE:number;maxE:number;minN:number;maxN:number;minY:number;maxY:number}[]=[];
  const place=(name:GardenArtName,e:number,n:number,y:number,w:number,h:number,d:number,yaw:number,uniform:boolean)=>{
@@ -72,6 +73,14 @@ export function buildGardenWetland(o:Options){
    const rr=5.6+Math.floor(i/9)*1.05,e=c.e+Math.cos(a)*rr,n=c.n+Math.sin(a)*rr,y=sample(e,n).y;
    if(y<level-.025||y>level+.55||!safe(e,n,1)||o.blocked(e,n,y,.45,1.8))continue;
    group.add(place(i%4===0?'Mushroom_3':'Lettuce_4',e,n,y-.025,.64,.38,.65,a+i*.3,true));groundCover++;
+  }
+  // Cluster existing low broadleaf assets at the wet/dry edge.
+  for(let i=0;i<36;i++){
+   const a=(o.room==='dome'?-.7:1.4)+(i%9)*.17,rr=6.2+Math.floor(i/9)*.78;
+   const e=c.e+Math.cos(a)*rr,n=c.n+Math.sin(a)*rr,y=sample(e,n).y;
+   if(y<level-.07||y>level+.55||!safe(e,n,1)||o.blocked(e,n,y,.5,1.8))continue;
+   const name:GardenArtName=i%5===0?'Flower_4':i%2?'Plant_5':'Lettuce_4';
+   group.add(place(name,e,n,Math.max(y-.025,level-.035),.70,.52+(i%3)*.14,.72,a+i*.71,true));groundCover++;
   }
   // Three asymmetrical rock outcrops; choose dry supported sites outside the
   // water and route. Preserve real mesh shape with uniform scale per piece.

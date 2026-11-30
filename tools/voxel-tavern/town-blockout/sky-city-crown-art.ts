@@ -23,9 +23,11 @@ export function buildSkyCrownArt(boughs:readonly Bough[]){
  }
  for(const [i,{tip,spread}] of boughs.entries()){
   for(let j=0;j<160;j++){
-   const s=i*997+j*31,a=j*2.399963+i*.3,r=spread*Math.sqrt(rand(s))*1.5;
+   const s=i*997+j*31,a=j*2.399963+i*.3;
+   const lobe=1+.23*Math.sin(a*3+i*1.7)+.13*Math.sin(a*5-i);
+   const r=spread*Math.sqrt(rand(s))*1.4*lobe;
    const center=new Vector3(tip[0]+Math.cos(a)*r,tip[1]-12+(rand(s+2)-.48)*spread*1.45,tip[2]+Math.sin(a)*r*.88);
-   const length=.72+rand(s+3)*.65,width=length*(.23+rand(s+4)*.13);
+   const length=.58+rand(s+3)*.91,width=length*(.23+rand(s+4)*.15);
    leaf(center,a+rand(s+5)*2,(rand(s+6)-.5)*1.4,length,width,palette[(i+j)%palette.length]!);
   }
  }

@@ -14,13 +14,18 @@ export function sculptSkyCliffPanel(quad:Quad,a:Point,b:Point,c:Point,d:Point,se
   const y=(1-v)*(a[1]*(1-u)+b[1]*u)+v*(d[1]*(1-u)+c[1]*u);
   const z=(1-v)*(a[2]*(1-u)+b[2]*u)+v*(d[2]*(1-u)+c[2]*u);
   const taper=Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
-  const ledge=(j%2===0?.86:-.24)+.17*Math.sin(sector*1.4+i*.6+ring);
+  const band=.62+.43*hash(sector*13+ring*71);
+  const ledge=(j%2===0?band:-.18-.14*hash(sector+ring*3))+.30*Math.sin(sector*.73+i*.81+ring*1.7);
   const radial=Math.max(1,Math.hypot(x,z));
   return [x+x/radial*ledge*taper,y+.24*taper*Math.sin(i*1.7+ring*.9),z+z/radial*ledge*taper];
  }
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
   const shade=palette[(ring*2+Math.floor(j/2))%palette.length]!.clone();
-  shade.multiplyScalar(.93+.09*hash(sector*37+ring*19+Math.floor(i/2)));
+  shade.multiplyScalar(.86+.18*hash(sector*37+ring*19+Math.floor(i/2)));
+  // Weathering follows discontinuous seams, not identical bands.
+  const seam=hash(sector*11+ring*67+Math.floor(i/2)*3);
+  if(seam>.70&&j<3)shade.lerp(new Color('#8f826a'),.22);
+  if(seam<.23&&ring<2)shade.lerp(new Color('#4d6847'),.30);
   if(j===1||j===3)shade.multiplyScalar(.85);
   if(ring===0&&j<2)shade.lerp(new Color('#647947'),.44);
   quad(point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1),shade);
@@ -55,12 +60,13 @@ export function buildSkyIslandHangingRoots(){
   const a=i*tau/22+.08;
   // Begin below the original root-vault and deliberately avoid waterfall angles.
   if([4,22,36,43].some(k=>Math.abs(Math.atan2(Math.sin(a-k*tau/48),Math.cos(a-k*tau/48)))<.20))continue;
-  const rr=46+hash(i*3)*3;
+  const rr=44.5+hash(i*3)*5.5;
   const start:Point=[Math.cos(a)*rr,-13.5-hash(i)*2,Math.sin(a)*rr];
   const shoulder:Point=[Math.cos(a+.04)*37,-22.8,Math.sin(a+.04)*37];
   const elbow:Point=[Math.cos(a+.09)*26,-32.5,Math.sin(a+.09)*26];
   const knee:Point=[Math.cos(a+.14)*18,-40.5-hash(i*5)*2,Math.sin(a+.14)*18];
-  const tip:Point=[Math.cos(a+.08)*11,-46-hash(i*7)*9,Math.sin(a+.08)*11];
+  const tipRadius=8+hash(i*19)*7;
+  const tip:Point=[Math.cos(a+.08)*tipRadius,-44-hash(i*7)*12,Math.sin(a+.08)*tipRadius];
   root([start,shoulder,elbow,knee,tip],1.05+hash(i*11)*.65,i);
   root([elbow,[elbow[0]*.92,-37.6,elbow[2]*.92],[knee[0]*1.16,-44.5,knee[2]*1.16],[tip[0]*1.16,tip[1]+2,tip[2]*1.16]],.28+hash(i*13)*.28,i+3);
  }

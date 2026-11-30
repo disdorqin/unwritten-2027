@@ -5,6 +5,7 @@ import {
 } from 'three';
 import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
 import {buildGardenPlantBed,type GardenArtKit} from './goal-b-garden-art-kit';
+import {buildSkyServiceArt} from './sky-city-service-art';
 import {buildSkyResidenceArt} from './goal-b-sky-residence-art';
 
 type Solid = { x:number; z:number; y:number; w:number; d:number; h:number };
@@ -72,6 +73,7 @@ export function buildSkyCityDistrict(supports:(x:number,z:number,radius?:number)
   function furniture(p:Plot) {
     const {x,z,w,d,use}=p;
     const west=x-w/2+.72,north=z-d/2+.68;
+    if(artKit&&(use==='clinic'||use==='seed'||use==='gallery')){const props=buildSkyServiceArt(artKit,use);externalArt.push(props);group.add(props.group);}
     if(use==='clinic'){
       for(const a of [-1,1]){
         part('wood',x+a*1.7,.42,north+1.1,1.25,.75,2.1,true);

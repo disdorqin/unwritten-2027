@@ -3,6 +3,9 @@ import {
   InstancedMesh, Matrix4, Mesh, MeshLambertMaterial, Object3D, Shape, SphereGeometry,
   type BufferGeometry,
 } from 'three';
+import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
+import {buildSkyServiceArt} from './sky-city-service-art';
+import type {GardenArtKit} from './goal-b-garden-art-kit';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 type FloorPoint = readonly [x: number, y: number, z: number];
@@ -20,7 +23,7 @@ const palette = {
 } as const;
 type Finish = keyof typeof palette;
 
-export function buildSkyCityBuildings() {
+export function buildSkyCityBuildings(artKit?:GardenArtKit) {
   const group = new Group();
   group.name = 'Sky City west observatory and cloister';
   const masonry = new Group();
@@ -38,6 +41,9 @@ export function buildSkyCityBuildings() {
   const material = Object.fromEntries(Object.entries(palette).map(([finish, color]) => [
     finish, new MeshLambertMaterial({ color }),
   ])) as Record<Finish, MeshLambertMaterial>;
+  const grain=artKit?createSkyCitySurfaceGrain():undefined;
+  if(grain)for(const key of ['ashlar','chalk','shade','oak','honey','quilt','linen'] as const)material[key].map=grain;
+  const props=artKit?buildSkyServiceArt(artKit,'dorm'):undefined;if(props)furniture.add(props.group);
   const box = new BoxGeometry();
   const leaf = new IcosahedronGeometry(1, 0);
   const dowel = new CylinderGeometry(1, 1, 1, 12, 1);
@@ -319,5 +325,5 @@ export function buildSkyCityBuildings() {
       return Math.hypot(dx, dz) < radius;
     });
   }
-  return { group, blocked, dormRoute,setDreamLighting(active:boolean){warmWindows.visible=active} };
+  return { group, blocked, dormRoute,disposeArt(){props?.dispose();},setDreamLighting(active:boolean){warmWindows.visible=active} };
 }

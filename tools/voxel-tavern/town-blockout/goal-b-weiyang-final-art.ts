@@ -9,13 +9,13 @@ export function mountWeiyangFinalArt(kit:WeiyangArtKit,roots:readonly Group[],li
  const groups:Group[]=[],hidden:Object3D[]=[],finishes=new Map<Material,Material>();
  const grain=createSkyCitySurfaceGrain();grain.name='weiyang-final-aged-plate-grain';
  const restored=new Map<Mesh,Mesh['material']>(),grainVariants=new Map<Material,Material>();
- const palette:Record<string,string>={Main:'#49565c',DarkGrey:'#2c373a',Accent:'#a1814d',DarkAccent:'#5a4935',Black:'#152326',Light:'#c6bc9a',Wood_Dark:'#302b25',Cushin:'#655e50'};
+ const palette:Record<string,string>={Main:'#58676d',DarkGrey:'#39474c',Accent:'#a1814d',DarkAccent:'#67543c',Black:'#182d34',Light:'#c6bc9a',Wood_Dark:'#443b30',Cushin:'#746d5b'};
  const finish=(m:Material)=>{
   if(!(m as MeshStandardMaterial).isMeshStandardMaterial)return m;
   let v=finishes.get(m);if(v)return v;
   const next=(m as MeshStandardMaterial).clone();
   next.color.set(palette[m.name]??'#64706b');next.roughness=.83;next.metalness=m.name==='Cushin'||m.name==='Wood_Dark'?.08:.38;
-  if(m.name==='Black'){next.emissive.set('#2c6161');next.emissiveIntensity=.17;}
+  if(m.name==='Black'){next.emissive.set('#2c6161');next.emissiveIntensity=.26;}else if(m.name==='Main'||m.name==='DarkGrey'){next.emissive.set('#17272d');next.emissiveIntensity=.23;}
   if(m.name==='Light'){next.emissive.set('#bda777');next.emissiveIntensity=.16;}
   if(!next.map&&m.name!=='Black'&&m.name!=='Light')next.map=grain;
   finishes.set(m,next);return next;
@@ -55,7 +55,7 @@ export function mountWeiyangFinalArt(kit:WeiyangArtKit,roots:readonly Group[],li
   }
   for(const side of sideWalls)for(let j=0;j<nz;j++){
    const z=centerZ-d/2+(j+.5)*dz;
-   put(g,'Wall_3',g.name+'-wall-'+side+'-'+j,[side*w/2, h*.51,z],[.12,h*.94,dz-.03],side*-Math.PI/2);
+   put(g,'Wall_3',g.name+'-wall-'+side+'-'+j,[side*(w/2-.055), h*.51,z],[.10,h*.94,dz-.03],side*-Math.PI/2);
   }
  }
  function addGrain(root:Group){
@@ -73,7 +73,16 @@ export function mountWeiyangFinalArt(kit:WeiyangArtKit,roots:readonly Group[],li
    shell(g,5.2,8.8,3.45,-4.5,[-1,1]);
    // Keep the actual table and archived clues on its top; real twin
    // communications cabinets and five tall racks replace the flat fronts.
-   for(let i=0;i<5;i++)replace(room,g,find(room,'broadcast-rack-'+i),'Props_Computer','broadcast-real-rack-'+i,0);
+   for(let i=0;i<5;i++){
+    const rack=find(room,'broadcast-rack-'+i);
+    if(i===1||i===3){
+     // Distinct power/cable banks retain the original cabinet and fit the
+     // actual panel and exposed loom wholly against its front.
+     const x=-2.02+i*1.01;
+     put(g,'Wall_3','broadcast-rack-bus-panel-'+i,[x,1.42,-8.20],[.63,2.36,.095],0);
+     put(g,'Details_Pipes_Long','broadcast-rack-cable-bus-'+i,[x,1.40,-8.13],[.44,1.58,.075],0);
+    }else replace(room,g,rack,'Props_Computer','broadcast-real-rack-'+i,0);
+   }
    for(const x of [-.53,.53])put(g,'Props_ComputerSmall','broadcast-radio-module-'+x,[x,.57,-2.15],[1.03,1.08,.61],0);
    // Old console body is replaced, but its original upper surface supports
    // the existing headset/recording/keys. Do not move interaction landmarks.
@@ -116,7 +125,7 @@ export function mountWeiyangFinalArt(kit:WeiyangArtKit,roots:readonly Group[],li
    }
    if(id==='cold-storage'){
     fixtures('cryo-capsule','Props_Vessel_Tall',0);
-    for(const o of room.children.filter(o=>/^life-cold-storage-cryo-(view-panel|frame-upright|status-strip|status-cell|vent-slot)$/.test(o.name)))hide(o);
+    for(const o of room.children.filter(o=>/^life-cold-storage-cryo-(frame-upright)$/.test(o.name)))hide(o);
    }
    if(id==='dining')fixtures('mess-seat','Chair_3',Math.PI/2);
    // Preserve the actual personal locker and bunks; only improve their finish.
@@ -127,9 +136,10 @@ export function mountWeiyangFinalArt(kit:WeiyangArtKit,roots:readonly Group[],li
     fixtures('medical-monitor','Props_ComputerSmall',Math.PI);
    }
    if(id==='escape'){
-    // Keep pod hatch and original footprint. Fit a true equipment module
-    // into the existing hull, behind the original hatch/frame.
-    fixtures('escape-pod-shell','Props_Vessel_Tall',Math.PI/2);
+    // The pressure vessel silhouette failed the hatch fit review. Preserve
+    // the original correctly fitted pod/hatch and reuse the actual overhead
+    // service loom instead of disguising the pod as an industrial tank.
+    put(g,'Details_Pipes_Long','life-escape-service-loom',[0,3.32,1.65],[1.85,.20,.60]);
    }
   }
  }
