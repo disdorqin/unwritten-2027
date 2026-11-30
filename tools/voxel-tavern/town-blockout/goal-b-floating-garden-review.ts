@@ -6,6 +6,9 @@ import {buildGoalBFloatingGardenTerrain} from './goal-b-floating-garden-terrain'
 import {createGoalBFloatingGardenFlight,type GoalBFloatingGardenFlightPoint} from './goal-b-floating-garden-flight';
 import {GARDEN_GLIDE_APPROACH_DISTANCE,GARDEN_GLIDE_LANDING_RADIUS} from './goal-b-floating-garden-pois';
 import {buildGardenGroundGroves} from './goal-b-garden-ground-groves';
+import {mountGardenDomeArt} from './goal-b-garden-dome-art';
+import {loadGardenArtKit} from './goal-b-garden-art-kit';
+import {loadFloatingGardenTreeAssets} from './alien-world/geometry/floating-garden-isles';
 import {buildGoalBFloatingGardenSky} from './goal-b-floating-garden-sky';
 
 // Independent review fixture ONLY: no terrain generator, registry, live
@@ -27,8 +30,13 @@ const groundBlocked=(e:number,n:number,y:number,r:number,h:number)=>terrain
 const dome=islesMode?undefined:buildGoalBFloatingGardenDome({supportAt,blocked:groundBlocked});
 const isles=islesMode?await buildGoalBFloatingGardenScene({supportAt,blocked:groundBlocked}):undefined;
 const world=dome??isles!;
+const domeArtKit=canonicalMode&&dome&&new URL(location.href).searchParams.get('plants')!=='before'?await loadGardenArtKit():undefined;
+// Reuse the existing grove prototype owner, not a second source tree load.
+const domeTreeOwner=new Group();
+const domeTrees=domeArtKit?await loadFloatingGardenTreeAssets(domeTreeOwner):undefined;
+const domeArt=domeArtKit&&dome&&domeTrees?mountGardenDomeArt(dome,domeArtKit,domeTrees):undefined;
 const groves=canonicalMode&&new URL(location.href).searchParams.get('groves')!=='before'
- ?await buildGardenGroundGroves({room:islesMode?'isles':'dome',supportAt,blocked:world.blocked,route:dome?.route,sources:isles?.trees}):undefined;
+ ?await buildGardenGroundGroves({room:islesMode?'isles':'dome',supportAt,blocked:world.blocked,route:dome?.route,sources:isles?.trees??domeTrees}):undefined;
 const worldBlocked=(e:number,n:number,y:number,r:number,h:number)=>world.blocked(e,n,y,r,h)||(groves?.blocked(e,n,y,r,h)??false);
 if(dome)Object.assign(window,{goalBGardenCanonicalRoute:dome.route,goalBGardenAnchors:dome.anchors});
 const scene=new Scene();scene.background=new Color('#acd3cb');scene.fog=new Fog('#acd3cb',210,620);scene.add(world.group);if(terrain)scene.add(terrain.group);if(groves)scene.add(groves.group);
@@ -49,6 +57,13 @@ if(launchInspect&&isles){
  const s=isles.surfaceAt(e,n,p.height);
  if(!s||isles.blocked(e,n,s.height,.28,1.8))throw new Error('No physical glide inspection approach');
  foot={east:e,north:n,height:s.height};yaw=p.heading;
+}
+const inspect=new URL(location.href).searchParams.get('inspect');
+if(canonicalMode&&dome&&(inspect==='greenhouse'||inspect==='roots')){
+ const p=inspect==='greenhouse'?{east:207.74608115884536,north:192.38385462009697}:{east:341.7552632556784,north:339.7172245218885};
+ const y=supportAt(p.east,p.north);
+ if(y===undefined||worldBlocked(p.east,p.north,y,.28,1.8))throw Error('Art pose is not supported');
+ foot={...p,height:y};yaw=inspect==='greenhouse'?Math.PI/2:Math.PI/2;
 }
 let walked=0,rejected=0,last=performance.now();
 const keys=new Set<string>();const look=createDesktopLook(renderer.domElement,()=>!airborne,(dx,dy)=>{yaw+=dx;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy));});
@@ -108,8 +123,11 @@ function frame(now:number){
  }else if(fs?.phase==='landed'&&remaining!==undefined){
    guide.hidden=false;guide.textContent=fs.recovered?'已安全回收，未命中落环':remaining<=GARDEN_GLIDE_LANDING_RADIUS?'已落入原3.5m目标圆盘':'落地，距环 '+remaining.toFixed(1)+' m';
  }else{guide.hidden=true;}
- document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,appearance,groveCount:groves?.placements.length??0,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
+ document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,appearance,groveCount:groves?.placements.length??0,plantModules:domeArt?.beds.length??0,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();flight?.dispose();groves?.dispose();domeSky?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});
+addEventListener('pagehide',()=>{look.release();flight?.dispose();groves?.dispose();domeArt?.dispose();domeArtKit?.dispose();
+ const gs=new Set<import('three').BufferGeometry>(),ms=new Set<import('three').Material>();
+ domeTreeOwner.traverse(o=>{const m=o as Mesh;if(m.isMesh){gs.add(m.geometry);for(const mat of Array.isArray(m.material)?m.material:[m.material])ms.add(mat);}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());domeTreeOwner.clear();
+ domeSky?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});

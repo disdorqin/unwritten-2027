@@ -1,4 +1,6 @@
 import type {PerspectiveCamera} from 'three';
+import {mountGardenDomeArt} from './goal-b-garden-dome-art';
+import type {GardenArtKit} from './goal-b-garden-art-kit';
 import {buildGardenGroundGroves} from './goal-b-garden-ground-groves';
 import {buildGoalBFloatingGardenSky} from './goal-b-floating-garden-sky';
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -21,6 +23,8 @@ export type GoalBFloatingGardenRoomsOptions = Readonly<{
   loader?: GLTFLoader;
   /** Opt-in B-side art layer for the total controller's candidate host. */
   environmentArt?:boolean;
+  /** Caller-owned, optional licensed plant kit. */
+  gardenArtKit?:GardenArtKit;
 }>;
 
 /**
@@ -47,6 +51,7 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
   let domeGrove:Awaited<ReturnType<typeof buildGardenGroundGroves>>|undefined;
   let islesGrove:Awaited<ReturnType<typeof buildGardenGroundGroves>>|undefined;
   let domeSky:ReturnType<typeof buildGoalBFloatingGardenSky>|undefined;
+  let domeArt:ReturnType<typeof mountGardenDomeArt>|undefined;
   try {
     isles = await buildGoalBFloatingGardenScene({
       supportAt: options.isles.supportAt,
@@ -64,6 +69,7 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       dome.group.add(domeGrove.group,domeSky.group);
       mountedIsles.group.add(islesGrove.group);
     }
+    if(options.gardenArtKit)domeArt=mountGardenDomeArt(dome,options.gardenArtKit,mountedIsles.trees);
     const domeScene={...dome,blocked(e:number,n:number,y:number,r=.28,h=1.8){return dome.blocked(e,n,y,r,h)||(domeGrove?.blocked(e,n,y,r,h)??false);}};
     const islesScene={...mountedIsles,blocked(e:number,n:number,y:number,r=.28,h=1.8){return mountedIsles.blocked(e,n,y,r,h)||(islesGrove?.blocked(e,n,y,r,h)??false);}};
     let disposed = false;
@@ -91,12 +97,12 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       dispose() {
         if (disposed) return;
         disposed = true;
-        domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();mountedIsles.dispose();
+        domeArt?.dispose();domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();mountedIsles.dispose();
         dome.dispose();
       },
     });
   } catch (error) {
-    domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();isles?.dispose();dome.dispose();
+    domeArt?.dispose();domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();isles?.dispose();dome.dispose();
     throw error;
   }
 }
@@ -114,7 +120,7 @@ export async function buildGoalBFloatingGardenSharedTerrainRooms(options: Omit<G
     rooms=await buildGoalBFloatingGardenRooms({
       dome:{supportAt:domeTerrain.supportAt,blocked:domeTerrain.blocked},
       isles:{supportAt:islesTerrain.supportAt,blocked:islesTerrain.blocked},
-      treeBaseUrl:options.treeBaseUrl,loader:options.loader,environmentArt:options.environmentArt,
+      treeBaseUrl:options.treeBaseUrl,loader:options.loader,environmentArt:options.environmentArt,gardenArtKit:options.gardenArtKit,
     });
     const dome=rooms.getRoom('alien-garden-dome')!;
     const isles=rooms.getRoom('alien-garden-isles')!;

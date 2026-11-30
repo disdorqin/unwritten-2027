@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {Group,Mesh} from 'three';
+import {Box3,Group,Mesh} from 'three';
+import {gardenArtNames,type GardenArtName,type GardenArtKit} from '../tools/voxel-tavern/town-blockout/goal-b-garden-art-kit.ts';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadFloatingGardenTreeAssets} from '../tools/voxel-tavern/town-blockout/alien-world/geometry/floating-garden-isles.ts';
 import {buildGardenGroundGroves} from '../tools/voxel-tavern/town-blockout/goal-b-garden-ground-groves.ts';
@@ -56,7 +57,13 @@ test('real GA21 isle groves preserve exact normal glide and return corridor',asy
 });
 
 test('opt-in existing canonical room adapter mounts both ecology layers with shared source and releases them',async()=>{
- const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({loader,environmentArt:true});
+ const models=new Map<GardenArtName,Group>();
+ for(const name of gardenArtNames){
+  const raw=Buffer.from(await readFile(new URL('../public/models/goal-world/B/garden/quaternius/'+name+'.glb.b64',import.meta.url),'utf8'),'base64');
+  models.set(name,(await gltf.parseAsync(Uint8Array.from(raw).buffer,'')).scene);
+ }
+ const kit:GardenArtKit={models,dispose(){}};
+ const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({loader,environmentArt:true,gardenArtKit:kit});
  try{
   const dome=rooms.getRoom('alien-garden-dome')!,isles=rooms.getRoom('alien-garden-isles')!;
   assert.equal(dome.groveCount,68);assert.equal(isles.groveCount,69);
@@ -69,6 +76,28 @@ test('opt-in existing canonical room adapter mounts both ecology layers with sha
   const p=d.children[0]!.position,y=rooms.terrain['alien-garden-dome'].supportAt(p.x,-p.z)!;
   assert.equal(dome.scene.blocked(p.x,-p.z,y),true,'new actual room collision sees tree base');
   assert.equal(dome.scene.blocked(64,64,rooms.terrain['alien-garden-dome'].supportAt(64,64)!),false);
- }finally{rooms.dispose();rooms.dispose();}
+  const art=dome.group.getObjectByName('garden-dome-ecology-art')!;
+  assert.equal(art.children.length,13);
+  assert.equal(dome.group.getObjectByName('greenhouse-specimen-0-0')?.visible,false);
+  assert.equal(dome.group.getObjectByName('crystal-root-canopy-0')?.visible,false);
+  assert.equal(dome.group.getObjectByName('crystal-root-main-limb-0')?.visible,true);
+  const anchor=dome.scene.anchors.greenhouse;
+  for(let k=0;k<6;k++)for(const side of ['north','south']){
+   const bed=art.getObjectByName('garden-dome-bed-'+k+'-'+side)!;
+   const b=new Box3().setFromObject(bed),x=anchor.east-17+k*6.8;
+   assert.ok(b.min.x>=x-1.25&&b.max.x<=x+1.25);
+   assert.ok(b.min.z>=-anchor.north+2-5.25&&b.max.z<=-anchor.north+2+5.25);
+   assert.ok(b.min.y>=anchor.height+.97&&b.max.y<=anchor.height+2.3);
+  }
+  for(const p of dome.scene.route)assert.equal(dome.scene.blocked(p.east,p.north,p.height),false);
+  const crown=art.getObjectByName('crystal-root-existing-ez-tree-crown')!;
+  assert.equal(crown.children.length,10);
+  const r=dome.scene.anchors.crystalRootGarden,b=new Box3().setFromObject(crown);
+  assert.ok(b.min.y>r.height+4);
+  assert.ok(b.min.x>r.east-8&&b.max.x<r.east+8&&b.min.z>-r.north-8&&b.max.z<-r.north+8);
+  let sourceDisposed=false;
+  models.get('Houseplant_6')!.traverse(o=>{if((o as Mesh).isMesh)(o as Mesh).geometry.addEventListener('dispose',()=>{sourceDisposed=true;});});
+  rooms.dispose();assert.equal(sourceDisposed,false,'caller-owned plants survive room dispose');
+ }finally{rooms.dispose();rooms.dispose();const gs=new Set<any>(),ms=new Set<any>();models.forEach(m=>m.traverse(o=>{const p=o as Mesh;if(p.isMesh){gs.add(p.geometry);for(const mat of Array.isArray(p.material)?p.material:[p.material])ms.add(mat);}}));gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
  assert.equal(rooms.getRoom('alien-garden-isles'),undefined);
 });
