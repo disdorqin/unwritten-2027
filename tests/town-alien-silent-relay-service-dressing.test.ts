@@ -13,8 +13,8 @@ test('CA03 relay service-floor visual is grounded, owned, flush and keeps host c
   const stationDescriptor = station.group.userData.assetDescriptor;
   assert.equal(stationDescriptor.assetId, 'goal-a/silent-relay-station');
   assert.equal(stationDescriptor.renderClass, 'S0-container');
-  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && Math.abs(stationDescriptor.bounds.min[2] + 11.76) < .01);
-  assert.ok(stationDescriptor.bounds.min[1] >= -.001 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
+  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && stationDescriptor.bounds.min[2] > -14);
+  assert.ok(stationDescriptor.bounds.min[1] >= -.6 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
   assert.ok(stationDescriptor.bounds.max[1] > 11 && stationDescriptor.bounds.max[1] < 12);
   assert.equal(stationDescriptor.collisionOwner, 'existing-signal-relay-station');
   const controls = station.group.getObjectByName('goal-a:silent-signal:relay-calibration-controls');
@@ -79,13 +79,15 @@ test('AX07 north entry is walkable through the actual raised deck and open relay
   const domain = GOAL_A_DOMAINS.find(({ id }) => id === 'alien-signal-relay')!;
   const scene = createGoalARegionScene(domain, 8);
   try {
-    let foot = { east: 376, north: 354, height: scene.sampler.sample(376, 354).height };
+    let foot = { east: 376, north: 357, height: scene.sampler.sample(376, 357).height };
     let accepted = 0;
-    for (let north = 353.92; north >= 342; north -= .08) {
-      const support = supportAtRegion(scene, 376, north, { footHeight: foot.height, maxRise: .82, maxDrop: .82 });
+    for (let north = 356.92; north >= 342; north -= .08) {
+      const support = supportAtRegion(scene, 376, north, { footHeight: foot.height, maxRise: .32, maxDrop: .82 });
       assert.ok(support, `no authored support at ${north.toFixed(2)}`);
-      assert.equal(blocked(scene.colliders, { east: 376, north, height: support!.height }, .32, 1.7, true, .82), false,
+      assert.equal(blocked(scene.colliders, { east: 376, north, height: support!.height }, .32, 1.7, true, .32), false,
         `player capsule must pass at ${north.toFixed(2)}`);
+      assert.ok(Math.abs(support!.height-foot.height)<=.32+1e-8||support!.height<foot.height,
+        `normal step-up limit exceeded at ${north.toFixed(2)}`);
       foot = { east: 376, north, height: support!.height };
       accepted++;
     }

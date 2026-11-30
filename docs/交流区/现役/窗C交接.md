@@ -445,3 +445,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - **A-F03：AX02候选操作验收通过（review host范围）**。新增观察HUD触屏按钮（目标15/16/17、记录、重玩、退出），复用已有朝向/脚点校验；`node tools/verify-town-c-r30-camp.mjs crystal` 证明3/3、偏轴拒绝、取消退出、R清空、重玩再完成，触屏tap按钮跑通。证据`.evidence/af01-crystal-review.log`、`.evidence/c-r30-crystal-host/observation-15-16-17-complete.jpg`。只代表review host合成触控，不是手机真机/生产viewer接入。AX01/03/04/05规则不改；AX06/07不伪报新实玩。此前四域已有路线证据仅保留，不在本轮重复长测。
 - **A-F04：GA25/26/CA04/AX08边界登记**。`goal-a-domain-host.ts` 为A候选prepare/ready/returnAt/dispose；GA26为CPU候选场景释放压力，不是生产跨域transfer/GPU或手机高水位。CA04、AX08已有实体/资产描述样本和侧车，尚未由Friend1/总控生产编译及真实viewer挂载。需viewer owner提供正式domain create/attach、accepted foot、return/cancel/dispose接线契约；需C2 owner核准矿区层口及D shell实体挂接；不把生产权限改为本线。
 - **本轮代码验证**：矿工准备、晶洞几何/host/材质/AX02定向测试15/15；headless `mainline`、`crystal`浏览器候选无页面异常，AX02报告3/3；`node tools/run.mjs check`及`git diff --check`通过。浏览器模拟FPS不作设备性能证据。此提交只交候选返工工包；A-F01路线、A-F02晶洞实图、跨线viewer/C2/真机与第二轮独立退回处理仍未完成，不发【本线收工候选】。
+
+## 2026-11-30 A-F01 后续定点修复：静默中继站实体阶梯
+- 按总控对GA21 `0.82m maxStepUp`的审查，撤回AX预览器0.82升阶容差，正常上行限高改为0.32m；保留最大下落0.82m用于落差检测。中继站北入口新增6级真实踏步，每级0.14m，上下踏面均有对应碰撞支撑；将站点合法局部footprint由24×24调整为24×28以容纳阶梯。未更改共享核心默认值、境界authority或其他域碰撞。
+- `tests/town-alien-silent-relay-service-dressing.test.ts`改为从N357以0.32m上行逐步走过台阶和原门口至地面/站体，定向3/3通过；AX07实地候选路测试不再给0.82m上台阶权限。尝试实际浏览器完整短路线 `npx playwright test tests/browser/goal-a-alien-field-interaction.spec.ts --workers=1 --grep "alien-signal-relay"`，约90秒仍无测试进展，人工中止；**不计浏览器通过**。仍需定位预览路径卡点并以第一人称浏览器完成回程证明；该中继站单点踏步测试不代表A-F01全路线。

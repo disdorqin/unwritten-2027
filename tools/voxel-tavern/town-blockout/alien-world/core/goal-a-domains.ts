@@ -95,7 +95,7 @@ export const GOAL_A_DOMAINS: readonly GoalADomainManifest[] = Object.freeze([
     terrainRevision: 'ga21-terrain-v1', entry: anchor('entry', 64, 64), return: anchor('return', 80, 64),
     pois: Object.freeze([
       poi('impact-crater-ring', 'landform', 230, 240, [180, 180], 90),
-      poi('signal-relay-station', 'building', 376, 340, [24, 24]),
+      poi('signal-relay-station', 'building', 376, 340, [24, 28]),
     ]),
     route: Object.freeze([
       point(64, 64), point(130, 150), point(230, 150), point(320, 240),

@@ -212,6 +212,25 @@ export function createSilentRelayStation(): SilentPoiAsset {
   }
   // Shallow segmented roof crown leaves the door clear below its lintel.
   cylinder(group, MAT.shadow, [0, 4.15, 0], 4.9, 5.1, 0.8, 6);
+  // Physical north approach stair: the raised service deck was previously
+  // reachable only by an oversized 0.82m step-up. Six authored 0.14m risers
+  // bridge the terrain-to-deck difference; each visible tread is also a
+  // support collider, so the player remains on ordinary step-up limits.
+  const stairCollision: SilentCollisionBox[] = [];
+  const stairBase = -0.56, stairTop = 0.28, stairCount = 6, riser = (stairTop - stairBase) / stairCount;
+  for (let i = 0; i < stairCount; i++) {
+    const top = stairBase + riser * (i + 1), bottom = stairBase + riser * i;
+    const center: [number, number, number] = [0, (top + bottom) / 2, -13.73 + i * .34];
+    const size: [number, number, number] = [2.4, top - bottom, .5];
+    box(group, i % 2 ? MAT.silver : MAT.basalt, center, size);
+    const tread = group.children[group.children.length - 1]!;
+    tread.name = `goal-a:silent-signal:relay-entry-stair-${i + 1}`;
+    tread.userData.assetDescriptor = Object.freeze({ owner: 'goal-a', assetId: `goal-a/silent-relay/entry-stair-${i + 1}`,
+      domainId: 'alien-signal-relay', spaceId: 'relay-station/north-entry', geometryRev: 'relay-entry-stairs-r1',
+      coordinateFrame: 'relay-station-local-E-Y-minusN', renderClass: 'S0', collision: true,
+      collisionOwner: 'existing-signal-relay-station', resourceOwner: 'goal-a/silent-relay-station' });
+    stairCollision.push(collider(center, size, 'support'));
+  }
   // Tower, ring braces, three radial booms and segmented dish.
   cylinder(group, MAT.silver, [0, 6.7, 0], 0.42, 0.68, 5.6, 8);
   cylinder(group, MAT.cold, [0, 8.6, 0], 1.3, 1.3, 0.22, 12);
@@ -268,7 +287,7 @@ export function createSilentRelayStation(): SilentPoiAsset {
     collider([9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
     collider([0, 0.12, -9.12], [13.44, 0.24, 5.28], 'support'),
     collider([0, 0.12, 9.12], [13.44, 0.24, 5.28], 'support'),
-    ...wallCollision,
+    ...wallCollision, ...stairCollision,
     collider([0, 6.7, 0], [1.2, 5.6, 1.2], 'blocker'),
     collider([0, 10.2, 0], [4.1, 2.5, 4.1], 'blocker'),
     collider([4.9, 0.85, -2.2], [2.4, 1.5, 1.4], 'blocker'),
@@ -285,7 +304,7 @@ export function createSilentRelayStation(): SilentPoiAsset {
     prototypeIds: ['silent-relay/basalt-shell', 'silent-relay/hex-roof', 'silent-relay/dish-array', 'goal-a/silent-relay/ax07-controls'],
     resourceOwner: 'goal-a/silent-relay-station', collisionOwner: 'existing-signal-relay-station',
     collisionCount: collision.length, sourceResource: 'project-authored-native-geometry', sourceLicense: 'project MIT' });
-  return asset('signal-relay-station', group, { east: 24, height: 11, north: 24 }, collision);
+  return asset('signal-relay-station', group, { east: 24, height: 11, north: 28 }, collision);
 }
 
 /** 40×32m observatory with segmented array and an accessible central floor. */
