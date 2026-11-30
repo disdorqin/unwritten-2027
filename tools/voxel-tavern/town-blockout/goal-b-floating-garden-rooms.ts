@@ -1,4 +1,5 @@
 import type {PerspectiveCamera} from 'three';
+import {createGardenObservation,createLocalFlightPractice,buildLocalActivityMarkers,gardenObservationStations,gardenGlideGates} from './goal-b-local-exploration';
 import {mountGardenDomeArt} from './goal-b-garden-dome-art';
 import {buildGardenWetland} from './goal-b-garden-wetland';
 import type {GardenArtKit} from './goal-b-garden-art-kit';
@@ -53,6 +54,8 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
   let islesGrove:Awaited<ReturnType<typeof buildGardenGroundGroves>>|undefined;
   let domeSky:ReturnType<typeof buildGoalBFloatingGardenSky>|undefined;
   let domeArt:ReturnType<typeof mountGardenDomeArt>|undefined;
+  let observation:ReturnType<typeof createGardenObservation>|undefined,practice:ReturnType<typeof createLocalFlightPractice>|undefined;
+  let observationMarkers:ReturnType<typeof buildLocalActivityMarkers>|undefined,practiceMarkers:ReturnType<typeof buildLocalActivityMarkers>|undefined;
   let domeWetland:ReturnType<typeof buildGardenWetland>|undefined,islesWetland:ReturnType<typeof buildGardenWetland>|undefined;
   try {
     isles = await buildGoalBFloatingGardenScene({
@@ -77,6 +80,12 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       islesWetland=buildGardenWetland({room:'isles',kit:options.gardenArtKit,supportAt:options.isles.supportAt,blocked:(e,n,y,r,h)=>mountedIsles.blocked(e,n,y,r,h)||(islesGrove?.blocked(e,n,y,r,h)??false)});
       dome.group.add(domeWetland.group);mountedIsles.group.add(islesWetland.group);
     }
+    if(options.environmentArt){
+      observation=createGardenObservation(gardenObservationStations(dome.route,dome.anchors));
+      practice=createLocalFlightPractice(gardenGlideGates(mountedIsles.islands.launch),true);
+      observationMarkers=buildLocalActivityMarkers(observation.stations,[]);practiceMarkers=buildLocalActivityMarkers([],practice.gates);
+      dome.group.add(observationMarkers.group);mountedIsles.group.add(practiceMarkers.group);
+    }
     const domeScene={...dome,blocked(e:number,n:number,y:number,r=.28,h=1.8){return dome.blocked(e,n,y,r,h)||(domeGrove?.blocked(e,n,y,r,h)??false)||(domeWetland?.blocked(e,n,y,r,h)??false);}};
     const islesScene={...mountedIsles,blocked(e:number,n:number,y:number,r=.28,h=1.8){return mountedIsles.blocked(e,n,y,r,h)||(islesGrove?.blocked(e,n,y,r,h)??false)||(islesWetland?.blocked(e,n,y,r,h)??false);}};
     let disposed = false;
@@ -84,12 +93,12 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       'alien-garden-dome': Object.freeze({
         domainId: domeManifest.domainId, owner: 'B' as const, origin: domeManifest.origin,
         bounds: domeManifest.bounds, group: dome.group, scene: options.environmentArt?domeScene:dome,
-        groveCount:domeGrove?.placements.length??0,updateView(camera:PerspectiveCamera){domeSky?.fitCamera(camera);},
+        observation,groveCount:domeGrove?.placements.length??0,updateView(camera:PerspectiveCamera){domeSky?.fitCamera(camera);},
       }),
       'alien-garden-isles': Object.freeze({
         domainId: islesManifest.domainId, owner: 'B' as const, origin: islesManifest.origin,
         bounds: islesManifest.bounds, group: mountedIsles.group, scene: options.environmentArt?islesScene:mountedIsles,
-        groveCount:islesGrove?.placements.length??0,updateView(camera:PerspectiveCamera){mountedIsles.sky.fitCamera(camera);},
+        practice,groveCount:islesGrove?.placements.length??0,updateView(camera:PerspectiveCamera){mountedIsles.sky.fitCamera(camera);},
       }),
     });
     return Object.freeze({
@@ -104,11 +113,13 @@ export async function buildGoalBFloatingGardenRooms(options: GoalBFloatingGarden
       dispose() {
         if (disposed) return;
         disposed = true;
+        observation?.dispose();practice?.dispose();observationMarkers?.dispose();practiceMarkers?.dispose();
         domeWetland?.dispose();islesWetland?.dispose();domeArt?.dispose();domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();mountedIsles.dispose();
         dome.dispose();
       },
     });
   } catch (error) {
+    observation?.dispose();practice?.dispose();observationMarkers?.dispose();practiceMarkers?.dispose();
     domeWetland?.dispose();islesWetland?.dispose();domeArt?.dispose();domeGrove?.dispose();islesGrove?.dispose();domeSky?.dispose();isles?.dispose();dome.dispose();
     throw error;
   }

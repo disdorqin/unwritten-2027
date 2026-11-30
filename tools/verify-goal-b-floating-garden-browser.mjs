@@ -136,6 +136,7 @@ try{
   const landed=await snap();assert.equal(landed.flight.recovered,false);
   result.landingErrorMetres=Math.hypot(landed.foot.east-380,landed.foot.north-360);
   assert.equal(landed.flight.touchdown,'soft');
+  if(canonical){assert.equal(landed.practice.count,3);assert.equal(landed.practice.complete,true);}
   await shot('06-glide-landed');
   assert.ok(result.landingErrorMetres<=(canonical?3.5:15),'actual input reaches the frozen landing disk (GA21) or legacy flat apron (fixture)');
   if(!glideOnly){

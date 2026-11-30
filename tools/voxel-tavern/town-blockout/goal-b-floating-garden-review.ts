@@ -11,6 +11,7 @@ import {buildGardenWetland} from './goal-b-garden-wetland';
 import {loadGardenArtKit} from './goal-b-garden-art-kit';
 import {loadFloatingGardenTreeAssets} from './alien-world/geometry/floating-garden-isles';
 import {buildGoalBFloatingGardenSky} from './goal-b-floating-garden-sky';
+import {createGardenObservation,createLocalFlightPractice,buildLocalActivityMarkers,gardenObservationStations,gardenGlideGates} from './goal-b-local-exploration';
 
 // Independent review fixture ONLY: no terrain generator, registry, live
 // transfer, inventory or server authority. Production must inject GA21.
@@ -82,23 +83,36 @@ const sweep=(a:GoalBFloatingGardenFlightPoint,b:GoalBFloatingGardenFlightPoint,r
  const samples=Math.max(1,Math.ceil(Math.hypot(b.east-a.east,b.north-a.north,b.height-a.height)/.07));
  for(let i=1;i<=samples;i++){const t=i/samples;if(worldBlocked(a.east+(b.east-a.east)*t,a.north+(b.north-a.north)*t,a.height+(b.height-a.height)*t,r,h))return 'fixture-scene-collision';}
 };
+const observation=canonicalMode&&dome?createGardenObservation(gardenObservationStations(dome.route,dome.anchors)):undefined;
+const practice=canonicalMode&&isles?createLocalFlightPractice(gardenGlideGates(isles.islands.launch),true):undefined;
+const markers=buildLocalActivityMarkers(observation?.stations??[],practice?.gates??[]);scene.add(markers.group);
 const flight=isles?createGoalBFloatingGardenFlight({supportHeightAt:isles.supportHeightAt,landingHeightAt:isles.landingHeightAt,
  blocked:worldBlocked,contains,sweep,recoveryAt:()=>({east:80,north:64,height:supportAt(80,64)??height})}):undefined;
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
 addEventListener('blur',()=>keys.clear());
-addEventListener('keydown',event=>{
- if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight'].includes(event.code)){keys.add(event.code);event.preventDefault();}
- if(event.code==='KeyE'&&!event.repeat&&!airborne&&isles&&flight){
+function action(code:string){
+ if(code==='KeyR'&&!airborne){observation?.reset();practice?.reset();return;}
+ if(code==='KeyE'&&!airborne&&dome){observation?.observe(foot);return;}
+ if(code==='KeyE'&&!airborne&&isles&&flight){
   const launch=isles.islands.launch;
   if(Math.hypot(foot.east-launch.east,foot.north-launch.north)>.23||Math.abs(foot.height-launch.height)>.08)return;
   const next={east:foot.east+Math.sin(launch.heading)*.7,north:foot.north+Math.cos(launch.heading)*.7,height:foot.height};
   const drop=foot.height-(isles.landingHeightAt(next.east,next.north)??Infinity);
   if(flight.launch({...foot,heading:launch.heading,claimed:true,speed:15,drop,pathClear:!sweep(foot,next,.28,1.8)})){
-    airborne=true;yaw=launch.heading;pitch=-.1;
+    airborne=true;yaw=launch.heading;pitch=-.1;practice?.start(foot);
   }
  }
+}
+addEventListener('keydown',event=>{
+ if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight'].includes(event.code)){keys.add(event.code);event.preventDefault();}
+ if(!event.repeat)action(event.code);
 });
 addEventListener('keyup',event=>keys.delete(event.code));
+document.querySelectorAll<HTMLButtonElement>('[data-hold]').forEach(button=>{
+ const code=button.dataset.hold!;button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);keys.add(code);});
+ const release=()=>keys.delete(code);button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
+});
+document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(button=>button.addEventListener('click',()=>action(button.dataset.action!)));
 function walk(east:number,north:number){
  const from=foot,steps=Math.max(1,Math.ceil(Math.hypot(east-from.east,north-from.north)/.07));let y=from.height;
  for(let i=1;i<=steps;i++){
@@ -114,7 +128,7 @@ function frame(now:number){
  if(!airborne)yaw+=(Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*dt*1.8;
  if(airborne&&flight){
   const state=flight.advance(dt,{pitch:keys.has('KeyS')?-.45:keys.has('KeyW')?.35:0,turn:Number(keys.has('KeyD'))-Number(keys.has('KeyA'))});
-  if(state){foot={east:state.east,north:state.north,height:state.height};yaw=state.heading;airborne=state.phase!=='landed';}
+  if(state){foot={east:state.east,north:state.north,height:state.height};yaw=state.heading;airborne=state.phase!=='landed';practice?.update(foot,dt,airborne,state.recovered,state.phase==='landed'&&state.touchdown==='soft'&&Math.hypot(foot.east-380,foot.north-360)<=GARDEN_GLIDE_LANDING_RADIUS);}
  }else{
   const f=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),s=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
   if(f||s){const d=dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?10:4.2)/Math.hypot(f,s);
@@ -134,11 +148,14 @@ function frame(now:number){
  }else if(fs?.phase==='landed'&&remaining!==undefined){
    guide.hidden=false;guide.textContent=fs.recovered?'已安全回收，未命中落环':remaining<=GARDEN_GLIDE_LANDING_RADIUS?'已落入原3.5m目标圆盘':'落地，距环 '+remaining.toFixed(1)+' m';
  }else{guide.hidden=true;}
- document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,appearance,groveCount:groves?.placements.length??0,plantModules:domeArt?.beds.length??0,wetland:wetland?{reeds:wetland.reeds,pillars:wetland.pillars,groundCover:wetland.groundCover,level:wetland.level,maxDepth:wetland.maxDepth}:undefined,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
+ const activity=document.querySelector<HTMLElement>('#activity')!;
+ const observationState=observation?.snapshot(),practiceState=practice?.snapshot();
+ activity.textContent=observationState?'生态观察 '+observationState.count+'/3 · '+(observation?.near(foot)?.label??'前往金色观察标记')+' · E 观察 / R 重置':practiceState?'滑翔练习 '+practiceState.count+'/3 · '+(practiceState.complete?'成功着陆':practiceState.active?'穿过青色环':'可重试'):'';
+ document.dispatchEvent(new CustomEvent('goal-b-garden-frame',{detail:{foot,yaw,airborne,walked,rejected,observation:observationState,observationStations:observation?.stations,practice:practiceState,flight:flight?.snapshot(),stair:isles?.islands.stair,landing:isles?.islands.landing,launch:isles?.islands.launch,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,fixture:!canonicalMode,launchInspect:!!launchInspect,appearance,groveCount:groves?.placements.length??0,plantModules:domeArt?.beds.length??0,wetland:wetland?{reeds:wetland.reeds,pillars:wetland.pillars,groundCover:wetland.groundCover,level:wetland.level,maxDepth:wetland.maxDepth}:undefined,terrainRevision:terrain?.sampler.revision,terrainSeed:terrain?.sampler.seed}}));
  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();flight?.dispose();wetland?.dispose();groves?.dispose();domeArt?.dispose();domeArtKit?.dispose();
+addEventListener('pagehide',()=>{look.release();observation?.dispose();practice?.dispose();markers.dispose();flight?.dispose();wetland?.dispose();groves?.dispose();domeArt?.dispose();domeArtKit?.dispose();
  const gs=new Set<import('three').BufferGeometry>(),ms=new Set<import('three').Material>();
  domeTreeOwner.traverse(o=>{const m=o as Mesh;if(m.isMesh){gs.add(m.geometry);for(const mat of Array.isArray(m.material)?m.material:[m.material])ms.add(mat);}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());domeTreeOwner.clear();
  domeSky?.dispose();world.dispose();terrain?.dispose();floor?.geometry.dispose();floor?.material.dispose();renderer.dispose();});

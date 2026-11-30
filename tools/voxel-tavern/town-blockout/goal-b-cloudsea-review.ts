@@ -3,6 +3,7 @@ import { createFlightThrust } from '../../../src/shared/flight-thrust.js';
 import { createGoalBStarportFlight } from './goal-b-cloudsea-flight.js';
 import { createGoalBCloudSeaScene } from './goal-b-cloudsea-scene.js';
 import { createDesktopLook } from './desktop-look.js';
+import {createLocalFlightPractice,buildLocalActivityMarkers,cloudScenicGates} from './goal-b-local-exploration';
 
 // Deliberately isolated review fixture. Production must inject canonical terrain and collision.
 const center = { east: 320, north: 670 };
@@ -30,6 +31,8 @@ const flight = createGoalBStarportFlight(candidate.starport, {
   },
 });
 const runwaySurvey = flight.survey();
+const practice=createLocalFlightPractice(cloudScenicGates(flight.runway),false);
+const markers=buildLocalActivityMarkers([],practice.gates);scene.add(markers.group);
 const look = createDesktopLook(renderer.domElement, () => true, (dyaw, dpitch) => {
   yaw += dyaw; pitch = Math.max(-1.2, Math.min(1.2, pitch + dpitch));
 });
@@ -40,7 +43,7 @@ function handleKey(code: string, input: 'keyboard' | 'touch' = 'keyboard') {
   if (code === 'KeyE' && !airborne) {
     if (assembled && Math.hypot(foot.east - flight.runway.start.east, foot.north - flight.runway.start.north) < .7 &&
       Math.abs(foot.height - flight.runway.start.height) < .08) {
-      if (flight.launchRunway(true, flight.runway.start)) airborne = true;
+      if (flight.launchRunway(true, flight.runway.start)) {airborne = true;practice.start(foot);}
       return;
     }
     const focused = candidate.assemblyActivity.focus(foot);
@@ -59,7 +62,7 @@ function handleKey(code: string, input: 'keyboard' | 'touch' = 'keyboard') {
       lastAction = `${code}:${result.accepted ? result.stage : result.reason}`;
     }
   }
-  if (code === 'KeyR' && flight.snapshot()?.phase === 'recovering') { flight.skipRecovery(); airborne = false; }
+  if (code === 'KeyR' && flight.snapshot()?.phase === 'recovering') { flight.skipRecovery(); airborne = false;practice.reset(); }
 }
 addEventListener('keydown', event => {
   if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight'].includes(event.code)) { keys.add(event.code); event.preventDefault(); }
@@ -94,7 +97,7 @@ function frame(now: number) {
     turn: Number(keys.has('KeyD')) - Number(keys.has('KeyA')), pitch: Number(keys.has('KeyW')) - Number(keys.has('KeyS')) };
   if (airborne) {
     const state = flight.advance(dt, flightInput);
-    if (state) { foot = { east: state.point.east, north: state.point.north, height: state.point.height }; yaw = state.heading; airborne = state.phase !== 'landed'; }
+    if (state) { foot = { east: state.point.east, north: state.point.north, height: state.point.height }; yaw = state.heading; airborne = state.phase !== 'landed';practice.update(foot,dt,airborne,state.phase==='recovering'); }
   } else {
     const f = Number(keys.has('KeyW')) - Number(keys.has('KeyS')), s = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
     if (f || s) { const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 7 : 3.8, scale = dt * speed / Math.hypot(f, s);
@@ -109,10 +112,10 @@ function frame(now: number) {
   camera.lookAt(foot.east + Math.sin(yaw) * Math.cos(pitch), foot.height + 1.65 + Math.sin(pitch), -foot.north - Math.cos(yaw) * Math.cos(pitch));
   renderer.render(scene, camera);
   const status = flight.snapshot();
-  output.value = `${airborne ? '飞行' : '步行'} · ${foot.east.toFixed(1)}, ${foot.north.toFixed(1)}, ${foot.height.toFixed(1)}m · 装配${partIndex}/3(${candidate.assemblyActivity.snapshot().state}) · ${status?.phase ?? 'idle'} · 飞行${(status?.metres ?? 0).toFixed(0)}m · 拒步${rejected} · ${lastAction}`;
+  output.value = `${airborne ? '飞行' : '步行'} · ${foot.east.toFixed(1)}, ${foot.north.toFixed(1)}, ${foot.height.toFixed(1)}m · 装配${partIndex}/3(${candidate.assemblyActivity.snapshot().state}) · ${status?.phase ?? 'idle'} · 飞行${(status?.metres ?? 0).toFixed(0)}m · 拒步${rejected} · ${lastAction} · 观景飞行环 ${practice.snapshot().count}/3`;
   document.dispatchEvent(new CustomEvent('goal-b-cloudsea-frame', { detail: { foot, yaw, pitch, airborne, assembled, walked, rejected, flight: status,
-    runway: flight.runway, survey: runwaySurvey, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fixture: true } }));
+    practice:practice.snapshot(),runway: flight.runway, survey: runwaySurvey, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fixture: true } }));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('pagehide', () => { look.release(); candidate.dispose(); flight.dispose(); renderer.dispose(); });
+addEventListener('pagehide', () => { look.release();practice.dispose();markers.dispose(); candidate.dispose(); flight.dispose(); renderer.dispose(); });
