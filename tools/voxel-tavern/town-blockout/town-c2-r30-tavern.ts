@@ -132,7 +132,7 @@ function pixelTexture(family: C2R30TavernFamily) {
   const size = 16, pixels = new Uint8Array(size * size * 4);
   const base = c2R30TavernPalette[family];
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    let color = base;
+    let color: number = base;
     const grain = (Math.imul(x + 7, 15731) ^ Math.imul(y + 11, 4817)) >>> 0;
     if (family === 'rust') {
       color = y % 5 === 4 ? c2R30TavernPalette.shadow :
