@@ -176,9 +176,14 @@ function buildLocalCabinFixture(
   const blockers: CabinBlocker[] = [];
   const box = new BoxGeometry(1, 1, 1);
   geometries.add(box);
-  const hull = new MeshStandardMaterial({ color: id === 'reactor' ? 0x3d4851 : 0x46545c, roughness: .84, metalness: .28 });
-  const trim = new MeshStandardMaterial({ color: 0x9b8660, roughness: .68, metalness: .45 });
-  const dark = new MeshStandardMaterial({ color: 0x202a31, roughness: .9, metalness: .15 });
+  // Low-output material emission lifts the blue-gray plate read in shadowed
+  // rooms without adding dozens of dynamic lights or changing the host rig.
+  const hull = new MeshStandardMaterial({
+    color: id === 'reactor' ? 0x3d4851 : 0x46545c, emissive: 0x18252b, emissiveIntensity: .28,
+    roughness: .84, metalness: .28,
+  });
+  const trim = new MeshStandardMaterial({ color: 0x9b8660, emissive: 0x241b0e, emissiveIntensity: .16, roughness: .68, metalness: .45 });
+  const dark = new MeshStandardMaterial({ color: 0x202a31, emissive: 0x0d151a, emissiveIntensity: .24, roughness: .9, metalness: .15 });
   const light = new MeshStandardMaterial({
     color: id === 'reactor' ? 0x806b42 : 0x9b7757,
     emissive: id === 'reactor' ? 0x30210a : 0x2e1508,

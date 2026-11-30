@@ -129,6 +129,29 @@ test('local fixture cabins keep their visual status separate from authority and 
   assert.equal(ring.getObjectByName('goal-b-weiyang-cabin-docking'), undefined);
 });
 
+test('canon cabin plate materials keep a subtle readable emissive lift without dynamic lights', () => {
+  const cabins = createGoalBWeiyangCanonCabins();
+  try {
+    const materialOf = (name: string) => {
+      const mesh = cabins.group.getObjectByName(name) as { material?: unknown } | undefined;
+      return mesh?.material as { emissive?: { getHex(): number }; emissiveIntensity?: number } | undefined;
+    };
+    const hull = materialOf('broadcast-ceiling');
+    const trim = materialOf('broadcast-entry-header');
+    const dark = materialOf('broadcast-deck');
+    assert.equal(hull?.emissive?.getHex(), 0x18252b);
+    assert.equal(hull?.emissiveIntensity, .28);
+    assert.equal(trim?.emissive?.getHex(), 0x241b0e);
+    assert.equal(trim?.emissiveIntensity, .16);
+    assert.equal(dark?.emissive?.getHex(), 0x0d151a);
+    assert.equal(dark?.emissiveIntensity, .24);
+    assert.equal(cabins.group.children.some(child => child.type.includes('Light')), false,
+      'readability uses static material energy rather than per-room runtime lights');
+  } finally {
+    cabins.dispose();
+  }
+});
+
 test('bridge panorama injection is visual-only and leaves the caller texture owned by its loader', () => {
   const sky = new DataTexture(new Uint8Array([20, 40, 80, 255, 20, 40, 80, 255]), 2, 1);
   let textureDisposed = false;
