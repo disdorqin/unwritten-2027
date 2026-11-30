@@ -24,8 +24,10 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
   test.setTimeout(900_000);
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  console.log(`[Goal-A ${approach.domainId}] opening preview`);
   await page.goto(preview);
   await page.locator('#position').waitFor();
+  console.log(`[Goal-A ${approach.domainId}] preview ready`);
   // Keep pointer-lock's synthetic cursor in a wide virtual viewport for the
   // long out-and-back walk; a narrow cursor range clips 180° southbound turns.
   await page.setViewportSize({ width: 8192, height: 900 });
@@ -107,6 +109,13 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     ...approach.path.slice(1),
   ];
   const routeWaypointCount = domain.route.slice(1, joinIndex + 1).length;
+  console.log(`[Goal-A ${domain.id}] pointer locked, walking from actual spawn ${JSON.stringify(await position())}`);
+  // Reach the FIRST canonical route waypoint before turning onto its next leg.
+  // The old script cut across the corner from the spawn to a point on leg 2.
+  const firstFoot=await position(), [firstEast,firstNorth]=waypoints[0]!;
+  const firstSteps=Math.max(1,Math.ceil(Math.hypot(firstEast-firstFoot.east,firstNorth-firstFoot.north)/6));
+  for(let i=1;i<=firstSteps;i++)await walkTo(firstFoot.east+(firstEast-firstFoot.east)*i/firstSteps,firstFoot.north+(firstNorth-firstFoot.north)*i/firstSteps);
+  console.log(`[Goal-A ${domain.id}] reached first route waypoint ${firstEast}/${firstNorth}`);
   for (let segment = 0; segment + 1 < waypoints.length; segment++) {
     const [east0, north0] = waypoints[segment]!;
     const [east1, north1] = waypoints[segment + 1]!;
@@ -116,6 +125,7 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
       const t = step / subdivisions;
       await walkTo(east0 + (east1 - east0) * t, north0 + (north1 - north0) * t);
     }
+    console.log(`[Goal-A ${domain.id}] outbound ${segment+1}/${waypoints.length-1}: ${east1}/${north1}`);
   }
 
   const current = await position();
@@ -133,6 +143,7 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
   scene.dispose();
   await turn(targetYaw, targetPitch);
   await expect(page.locator('#interaction-prompt')).toBeVisible();
+  console.log(`[Goal-A ${domain.id}] reached task, focus accepted`);
   if (domain.id === 'alien-signal-relay') {
     await expect(page.locator('#interaction-prompt')).toContainText('AX07');
     await page.keyboard.press('e');
@@ -258,6 +269,7 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
         ...domain.route.slice(joinIndex + 1).map(({ east, north }) => [east, north] as const),
       ];
     }
+    console.log(`[Goal-A ${domain.id}] starting return route`);
     for (const [targetEast, targetNorth] of returnWaypoints) {
       const from = await position();
       const subdivisions = Math.max(1, Math.ceil(Math.hypot(targetEast - from.east, targetNorth - from.north) / 12));
@@ -265,6 +277,7 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
         const t = step / subdivisions;
         await walkTo(from.east + (targetEast - from.east) * t, from.north + (targetNorth - from.north) * t);
       }
+      console.log(`[Goal-A ${domain.id}] return waypoint ${targetEast}/${targetNorth}`);
     }
     const returned = await position();
     expect(Math.hypot(returned.east - domain.return.east, returned.north - domain.return.north)).toBeLessThan(1);
