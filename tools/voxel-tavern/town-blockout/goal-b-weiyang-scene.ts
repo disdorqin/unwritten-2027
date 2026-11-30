@@ -12,6 +12,7 @@ import { createGoalBWeiyangLifeBand } from './goal-b-weiyang-life-band.js';
 import { createGoalBWeiyangDeckZones } from './goal-b-weiyang-deck-zones.js';
 import { createGoalBWeiyangLifeBandActivities } from './goal-b-weiyang-life-band-activities.js';
 import { createGoalBWeiyangNavigationActivity } from './goal-b-weiyang-navigation-activity.js';
+import { createGoalBWeiyangEquipmentDiagnosticActivity } from './goal-b-weiyang-equipment-diagnostic-activity.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
   ring?: WeiyangRingOptions;
@@ -33,6 +34,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
   );
   let lifeBandActivities:ReturnType<typeof createGoalBWeiyangLifeBandActivities>|undefined;
   let navigationActivity:ReturnType<typeof createGoalBWeiyangNavigationActivity>|undefined;
+  let diagnosticActivity:ReturnType<typeof createGoalBWeiyangEquipmentDiagnosticActivity>|undefined;
   try {
     const cabins = createGoalBWeiyangCanonCabins(ring, options.windowSkyTexture);
     navigationActivity=createGoalBWeiyangNavigationActivity(cabins);
@@ -50,6 +52,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       yaw: Math.PI / 2,
     });
     lifeBandActivities=createGoalBWeiyangLifeBandActivities(lifeBand);
+    diagnosticActivity=createGoalBWeiyangEquipmentDiagnosticActivity(lifeBand);
     const deckZones = createGoalBWeiyangDeckZones({
       center: ring.center,
       outerRadius: ring.outerRadius,
@@ -93,6 +96,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       expeditionPort.dispose();
       lifeBandActivities?.dispose();
       navigationActivity?.dispose();
+      diagnosticActivity?.dispose();
       lifeBand.dispose();
       deckZones.dispose();
       cabins.dispose();
@@ -106,6 +110,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       lifeBand,
       lifeBandActivities,
       navigationActivity,
+      diagnosticActivity,
       deckZones,
       decks: ring.decks,
       ports: cabins.cabins,
@@ -133,6 +138,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
   } catch (error) {
     lifeBandActivities?.dispose();
     navigationActivity?.dispose();
+    diagnosticActivity?.dispose();
     ring.dispose();
     throw error;
   }

@@ -92,6 +92,9 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
     assert.equal(scene.ports[1]!.room.getObjectByName('bridge-detail-chart-instrument') !== undefined, true);
     assert.equal(scene.navigationActivity.group.parent, scene.ports[1]!.room, 'BX05 uses the existing bridge chart cabin');
     assert.equal(scene.navigationActivity.focus(scene.navigationActivity.anchor).accepted, true, 'simulation footpoint lies on the canonical bridge deck');
+    const engineRoom=scene.lifeBand.rooms.find(room=>room.id==='engine')!;
+    assert.equal(scene.diagnosticActivity.group.parent,scene.group.getObjectByName('weiyang-life-room-engine'), 'BX06 uses the existing engine room');
+    assert.equal(scene.diagnosticActivity.focus(engineRoom.center).accepted,true,'diagnostic footing lies on the existing engine-room floor');
     assert.equal(scene.ports[2]!.room.getObjectByName('broadcast-detail-headset') !== undefined, true);
     assert.equal(scene.ports[3]!.room.getObjectByName('captain-detail-empty-log-slot-base') !== undefined, true);
     assert.equal(scene.ports[4]!.room.getObjectByName('reactor-detail-weld-patch') !== undefined, true);
@@ -101,6 +104,7 @@ test('GB15/21 build one ready-to-mount three-deck Weiyang hub with five dressed 
   }
   assert.equal(scene.group.parent, null);
   assert.throws(() => scene.navigationActivity.snapshot(), /disposed/);
+  assert.throws(() => scene.diagnosticActivity.snapshot(), /disposed/);
 });
 
 test('GB15/21 loader failure rejects the hub candidate without leaving a partial ring', async () => {

@@ -23,13 +23,21 @@ addEventListener('resize',resize);resize();
 addEventListener('blur',()=>keys.clear());
 addEventListener('keydown',e=>{
   if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){keys.add(e.code);e.preventDefault();}
-  if(e.code==='KeyE'&&!e.repeat&&deck==='middle'){
-    const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
-    ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
-  }
   if(e.code==='KeyE'&&!e.repeat&&deck==='upper'){
     const focused=ship.navigationActivity.focus(foot);
     if(focused.accepted&&ship.navigationActivity.snapshot().state!=='active')ship.navigationActivity.start('keyboard',performance.now());
+  }
+  if(e.code==='KeyE'&&!e.repeat&&deck==='middle'){
+    const focused=ship.diagnosticActivity.focus(foot);
+    if(focused.accepted&&ship.diagnosticActivity.snapshot().state!=='active')ship.diagnosticActivity.start('keyboard',performance.now());
+    else if(!focused.accepted){
+      const current=destinations.findIndex(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
+      ship.expeditionPort.selectTargetAt(foot,destinations[(current+1)%destinations.length]!.domainId);
+    }
+  }
+  const diagnosticChannel=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];
+  if(diagnosticChannel!==undefined&&deck==='middle'&&ship.diagnosticActivity.snapshot().state==='active'){
+    ship.diagnosticActivity.adjust(diagnosticChannel,1,'keyboard',performance.now());e.preventDefault();return;
   }
   const dial=({Digit1:0,Digit2:1,Digit3:2} as Record<string,number>)[e.code];
   if(dial!==undefined&&deck==='upper'&&ship.navigationActivity.snapshot().state==='active'){
@@ -57,10 +65,11 @@ function frame(now:number){
   camera.lookAt(foot.east+Math.sin(yaw)*Math.cos(pitch),foot.height+1.65+Math.sin(pitch),-foot.north-Math.cos(yaw)*Math.cos(pitch));
   renderer.render(scene,camera);
   const selected=destinations.find(t=>t.domainId===ship.expeditionPort.getSelectedTargetDomain());
-  const nav=ship.navigationActivity.snapshot();
+  const nav=ship.navigationActivity.snapshot(),diagnostic=ship.diagnosticActivity.snapshot();
   if(deck==='upper')ship.navigationActivity.focus(foot);
-  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'');
-  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
+  if(deck==='middle')ship.diagnosticActivity.focus(foot);
+  status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'')+(diagnostic.state!=='idle'?' · 设备诊断 '+diagnostic.progress+'/3':'');
+  document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

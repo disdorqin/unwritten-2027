@@ -23,6 +23,13 @@ test('BX05 bridge navigation simulation is footed, repeatable, time-bounded, and
     assert.equal(activity.rotateDial(0, 1, 'touch', 30).bearings[0], 2);
     assert.equal(activity.rotateDial(2, -1, 'keyboard', 40).bearings[2], 3);
     assert.equal(activity.snapshot().state, 'success');
+    assert.equal(activity.focus(foot).state, 'success');
+    assert.equal(activity.snapshot().progress, 3);
+    assert.equal(activity.start('touch', 50).accepted, true);
+    assert.deepEqual(activity.snapshot().bearings, [0, 0, 0]);
+    activity.rotateDial(0, 1, 'keyboard', 60);activity.rotateDial(0, 1, 'keyboard', 70);
+    activity.rotateDial(2, -1, 'keyboard', 80);
+    assert.equal(activity.snapshot().state, 'success');
     assert.equal(activity.release()?.accepted, true);
     assert.equal(activity.snapshot().bearings.join(','), '0,0,0');
     assert.equal(activity.focus(foot).accepted, true);

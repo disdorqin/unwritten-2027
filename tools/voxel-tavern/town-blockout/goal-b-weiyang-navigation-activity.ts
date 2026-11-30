@@ -66,11 +66,11 @@ export function createGoalBWeiyangNavigationActivity(cabins:WeiyangNavigationCab
       release();return result(false,'out-of-reach');
     }
     if(!visible){release();return result(false,'occluded');}
-    if(state==='idle'||state==='cancel'||state==='success')state='focused';return result(true);
+    if(state==='idle'||state==='cancel')state='focused';return result(true);
   }
   function start(nextInput:WeiyangNavigationInput,nowMs:number){
     alive();if((nextInput!=='keyboard'&&nextInput!=='touch')||!Number.isFinite(nowMs))return result(false,'invalid-input');
-    if(state!=='focused')return result(false,'not-focused');state='active';startedAt=nowMs;input=nextInput;bearings=[0,0,0];render();return result(true);
+    if(state!=='focused'&&state!=='success')return result(false,'not-focused');state='active';startedAt=nowMs;input=nextInput;bearings=[0,0,0];render();return result(true);
   }
   function rotateDial(index:number,delta:number,nextInput:WeiyangNavigationInput,nowMs:number){
     alive();if(state!=='active')return result(false,'not-active');
