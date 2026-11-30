@@ -331,3 +331,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 新增 `town-c-r30-palace-pattern-practice.ts`：只在已挂载且真实 `passageLocal` 支撑通过的C2地宫侧廊候选位，以A-owned sibling挂载三枚石纹板与三盏锁定灯；不作为C2场景子节点、不改其几何/碰撞/权限。资产具有稳定A/domain/space/prototype/state/resourceOwner描述，几何与材质由本件释放。练习需当前地宫域、有效受理脚点、2.4m范围及瞄准，按A/D/E重排裂纹/双脊/涡纹，错序复位，支持R重玩/Esc取消。
 - 深层assembly仅在地宫层通过现有支撑/可用门槛后挂载此侧件，并暴露 `palacePatternPractice()` / `pressPalacePattern()` 局部候选接口；不触碰C2授权或正式剧情。测试以测试专用地宫snapshot验证同一assembly集成、拒绝未瞄准、正确序列/复位及 sibling隔离。`node --import tsx --test tests/town-c-r30-palace-pattern-practice.test.ts tests/town-c-r30-deep-assembly.test.ts` 2/2、`node tools/run.mjs check`、`git diff --check`通过。
 - 尚未接正常玩家键鼠/触屏viewer，也未浏览器实走地宫或以C2 production scene做挂点视觉审图；属于AX05本地候选样件和局部接口，不表示R6/R7或GA13–20完成。其余GA07/09、GA13–20、AX08、CA余项及最终实玩收工门继续未结。
+
+## 2026-11-30 CA03 赤砾动力站维护边带实体补景
+- 在既有赤砾动力站西侧室内服务带增设固定维护工作台、三只备件盘、双立柱三层材料架、绝缘备件及四组管线托架；全部沿用原站点像素色材与本地盒体，工作台/架柱等固体件沿用POI现有静态碰撞适配器。保持原门洞、控制台、道路与区域支撑/碰撞owner不变；陈列件不是pickup、库存、维修权威、奖励或新任务。资产标记S0、稳定part/prototype ID、局部bounds、domain/space、碰撞及资源owner/source描述。
+- 验证：`node --import tsx --test tests/town-alien-red-poi.test.ts tests/town-alien-red-geology-sampling.test.ts tests/town-alien-field-interactions.test.ts tests/town-alien-region-scene.test.ts` 12/12；`node tools/run.mjs check`、`git diff --check`通过。扩展AX06正常键鼠红砾站路线后，第一人称完成原站任务及地质练习，再以键盘行至站内维护台，浏览器测试1/1（6.9m）；截图`.evidence/goal-a-ca03/red-quarry-maintenance-bay.jpg`。不代表生产viewer/手机验收或CA03整站完成；静默星天线/观测仪等CA03余项及R7未结。

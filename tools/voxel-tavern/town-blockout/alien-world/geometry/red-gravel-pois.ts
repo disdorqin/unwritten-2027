@@ -161,6 +161,30 @@ function cylinder(
 }
 
 function finish(model: ReturnType<typeof createModel>): RedGravelPoiModel {
+  if (model.id === 'quarry-power-station') {
+    model.group.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(model.group);
+    const components: string[] = [];
+    model.group.traverse((node) => {
+      if (!node.name.startsWith('ca03-')) return;
+      components.push(node.name);
+      node.userData = { owner: 'goal-a', assetId: `goal-a/red-quarry/${node.name}`, partId: node.name,
+        domainId: 'alien-red-quarry', spaceId: 'power-station/west-service-bay',
+        geometryRev: 'ca03-power-station-dressing-r1', materialRev: 'red-gravel-poi-palette-r1',
+        transformRev: 'station-local-fixed-r1', renderClass: 'S0', stateGroup: undefined,
+        collisionOwner: 'red-quarry-power-station', resourceOwner: 'quarry-power-station',
+        prototypeId: node.name.includes('pipe') || node.name.includes('conduit') ? 'red-industrial/pipe-bracket'
+          : node.name.includes('rack') || node.name.includes('insulator') ? 'red-industrial/material-rack'
+            : 'red-industrial/maintenance-bench', sourceResource: 'project-authored-native-geometry' };
+    });
+    model.group.userData.assetDescriptor = Object.freeze({ owner: 'goal-a', assetId: 'goal-a/red-quarry/power-station',
+      domainId: 'alien-red-quarry', spaceId: 'power-station', geometryRev: 'goal-a-power-station-ca03-r1',
+      materialRev: 'red-gravel-poi-palette-r1', transformRev: 'poi-anchor-fixed-r1',
+      coordinateFrame: 'station-local-E-Y-minusN', renderClass: 'S0-container', coverageRequired: true,
+      bounds: { min: bounds.min.toArray(), max: bounds.max.toArray() }, components: Object.freeze(components),
+      supportOwner: 'goal-a-region/supportAtRegion', collisionOwner: 'goal-a-region/domain-colliders',
+      resourceOwner: 'quarry-power-station', sourceResource: 'project-authored-native-geometry', sourceLicense: 'project MIT' });
+  }
   return Object.freeze({
     ...model,
     colliders: Object.freeze(model.mutableColliders.slice()),
@@ -304,6 +328,41 @@ export function createRedGravelPowerStation(): RedGravelPoiModel {
   }
   box(m, 'control-console', [4.2, 1.6, 1.1], [7.8, 1.7, -5.5], p.dark);
   for (let lamp = 0; lamp < 4; lamp++) box(m, `console-indicator-${lamp}`, [0.32, 0.25, 0.08], [6.5 + lamp * 0.82, 2.2, -4.9], p.light, false);
+  // CA03 native industrial dressing in the existing west maintenance edge.
+  // The existing power-task console, doorway and all movement/support owners
+  // remain where they were; each solid work surface is represented by the same
+  // local box envelope used by this POI's collision adapter.
+  const serviceFloor = 0.8;
+  const benchX = -10.0, benchZ = -4.5;
+  for (const [i, [dx, dz]] of [[-0.86, -0.31], [0.86, -0.31], [-0.86, 0.31], [0.86, 0.31]].entries())
+    box(m, `ca03-maintenance-bench-leg-${i}`, [0.16, 0.9, 0.16], [benchX + dx, serviceFloor + 0.45, benchZ + dz], p.metal);
+  box(m, 'ca03-maintenance-bench-top', [2.15, 0.18, 0.92], [benchX, serviceFloor + 0.98, benchZ], p.rock);
+  box(m, 'ca03-maintenance-bench-front-rail', [1.72, 0.12, 0.12], [benchX, serviceFloor + 0.56, benchZ + 0.36], p.oxide, false);
+  // Three individually readable spare-part trays on the bench; they are fixed
+  // display geometry, not pickups, inventory, repair authority or rewards.
+  for (let i = 0; i < 3; i++) {
+    const x = benchX - 0.62 + i * 0.62;
+    box(m, `ca03-spare-tray-${i}`, [0.5, 0.08, 0.46], [x, serviceFloor + 1.12, benchZ], i === 1 ? p.ochre : p.dark, false);
+    box(m, `ca03-spare-tray-riser-${i}`, [0.08, 0.12, 0.46], [x - 0.25, serviceFloor + 1.19, benchZ], p.oxide, false);
+  }
+  const rackX = -10.3, rackZ = -7.15;
+  for (const [side, x] of [['west', rackX - 0.82], ['east', rackX + 0.82]] as const) {
+    box(m, `ca03-material-rack-post-${side}`, [0.14, 2.25, 0.16], [x, serviceFloor + 1.125, rackZ], p.metal);
+    for (const [level, y] of [[0, 0.26], [1, 1.02], [2, 1.78]] as const)
+      box(m, `ca03-material-rack-shelf-${side}-${level}`, [0.18, 0.1, 1.42], [x, serviceFloor + y, rackZ], p.ochre, false);
+  }
+  for (let i = 0; i < 3; i++) {
+    const z = rackZ - 0.48 + i * 0.48;
+    box(m, `ca03-stored-insulator-${i}`, [0.42, 0.48, 0.38], [rackX, serviceFloor + 0.54 + (i % 2) * 0.76, z], i === 1 ? p.oxide : p.dark, false);
+    box(m, `ca03-insulator-band-${i}`, [0.45, 0.08, 0.4], [rackX, serviceFloor + 0.58 + (i % 2) * 0.76, z], p.ochre, false);
+  }
+  // Protected cable/pipe brackets follow the same side utility run and stop
+  // before the hall opening. They add visible depth without changing support.
+  for (let i = 0; i < 4; i++) {
+    const z = -10.2 + i * 1.1;
+    box(m, `ca03-service-pipe-bracket-${i}`, [0.24, 0.18, 0.18], [-11.9, 2.95, z], p.metal, false);
+    box(m, `ca03-service-conduit-${i}`, [0.2, 0.14, 1.08], [-11.9, 3.12, z + 0.55], p.oxide, false);
+  }
   // Exterior transformers, pipe elbows, handrails, and a fenced service bay.
   box(m, 'transformer-base', [6, 0.65, 5], [16, 0.6, -7], p.rock, false);
   for (let i = 0; i < 3; i++) {

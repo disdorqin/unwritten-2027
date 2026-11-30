@@ -69,12 +69,23 @@ test('GA23: 40×30m quarry power station has industrial silhouette and collision
   const model = createRedGravelPowerStation();
   assert.equal(model.id, 'quarry-power-station');
   assert.deepEqual(model.footprint, { width: 40, depth: 30 });
-  assert.ok(model.group.children.length >= 70);
-  assert.ok(model.colliders.length >= 25);
+  assert.ok(model.group.children.length >= 100);
+  assert.ok(model.colliders.length >= 32);
+  const descriptor = model.group.userData.assetDescriptor;
+  assert.equal(descriptor.assetId, 'goal-a/red-quarry/power-station');
+  assert.equal(descriptor.renderClass, 'S0-container');
+  assert.equal(descriptor.collisionOwner, 'goal-a-region/domain-colliders');
+  assert.ok(descriptor.components.includes('ca03-maintenance-bench-top'));
+  assert.ok(descriptor.components.includes('ca03-material-rack-post-west'));
   const names = new Set<string>();
   model.group.traverse((node) => names.add(node.name));
   for (const needed of ['exhaust-flue-west', 'generator-core-0', 'generator-core-1', 'generator-core-2', 'control-console', 'transformer-coil-2'])
     assert.ok(names.has(needed), `missing ${needed}`);
+  for (const needed of ['ca03-maintenance-bench-top', 'ca03-maintenance-bench-leg-0', 'ca03-material-rack-post-west',
+    'ca03-material-rack-shelf-west-1', 'ca03-spare-tray-1', 'ca03-service-conduit-0'])
+    assert.ok(names.has(needed), `missing CA03 detail ${needed}`);
+  for (const part of model.group.children.filter((node) => node.name.startsWith('ca03-')))
+    assert.equal(part.userData.renderClass, 'S0');
   checkFiniteAndWithinFootprint(model);
   model.dispose();
   model.dispose();

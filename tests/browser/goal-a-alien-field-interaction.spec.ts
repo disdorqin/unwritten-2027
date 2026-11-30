@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import * as THREE from 'three';
 import { GOAL_A_DOMAINS } from '../../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
 import { createGoalARegionScene, supportAtRegion } from '../../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
@@ -165,6 +167,26 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     await page.keyboard.press('e');
     await page.keyboard.press('Escape');
     await expect(page.locator('#field-status')).toContainText('练习已取消');
+    // Leave the repair console, walk to the newly-dressed maintenance bay
+    // through ordinary first-person input, and record the real visible model.
+    await walkTo(380, 382.5);
+    const dressedScene = createGoalARegionScene(domain, 8);
+    dressedScene.root.updateMatrixWorld(true);
+    const workbench = dressedScene.root.getObjectByName('ca03-maintenance-bench-top');
+    expect(workbench).toBeDefined();
+    const workbenchPoint = workbench!.getWorldPosition(new THREE.Vector3());
+    const currentFoot = await position();
+    const currentSupport = supportAtRegion(dressedScene, currentFoot.east, currentFoot.north);
+    expect(currentSupport).toBeDefined();
+    const workbenchEye = new THREE.Vector3(currentFoot.east, currentSupport!.height + 1.65, -currentFoot.north);
+    const workbenchTarget = workbenchPoint.clone().sub(workbenchEye);
+    const workbenchYaw = -Math.atan2(workbenchTarget.x, -workbenchTarget.z);
+    const workbenchPitch = Math.atan2(workbenchTarget.y, Math.hypot(workbenchTarget.x, workbenchTarget.z));
+    dressedScene.dispose();
+    await turn(workbenchYaw, workbenchPitch);
+    const evidencePath = resolve('.evidence/goal-a-ca03/red-quarry-maintenance-bay.jpg');
+    await mkdir(resolve('.evidence/goal-a-ca03'), { recursive: true });
+    await page.screenshot({ path: evidencePath, type: 'jpeg', quality: 88 });
   } else {
     await expect(page.locator('#interaction-prompt')).toContainText('E操作设备');
     await page.keyboard.press('e');
