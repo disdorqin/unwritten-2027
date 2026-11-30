@@ -87,7 +87,7 @@ const held = new Set<string>();
 let activeSkyActivity:SkyActivityId|undefined;
 let selectedSeed=0;
 const seedCategories=['grain','herb','flower'] as const;
-const keys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6']);
+const keys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyZ', 'KeyX', 'KeyC', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6']);
 
 const newApproach = () => createSkyCityApproach({
   site: skyCityApproachSite,
@@ -184,7 +184,7 @@ addEventListener('keydown', event => {
     const now=performance.now();skyActivities.focus(activeSkyActivity,foot!,activityVisible(activeSkyActivity),now);
     if(activeSkyActivity==='sky-city.seed-classification'){
       if(event.code.startsWith('Digit')){const digit=Number(event.code.slice(5));if(digit>=1&&digit<=6)selectedSeed=digit-1;}
-      const category=event.code==='KeyA'?0:event.code==='KeyS'?1:event.code==='KeyD'?2:-1;
+      const category=event.code==='KeyZ'?0:event.code==='KeyX'?1:event.code==='KeyC'?2:-1;
       if(category>=0)skyActivities.placeSeed(selectedSeed,seedCategories[category]!,'keyboard',now);
     }else if(event.code==='Digit1'||event.code==='Digit2'||event.code==='Digit3'){
       const dial=Number(event.code.slice(5))-1;skyActivities.turnDial(dial,1,'keyboard',now);
@@ -207,7 +207,7 @@ function renderSkyActivity(){
   const state=skyActivities.snapshot()[activeSkyActivity];if(!state)return;
   const done=state.state==='success';
   if(activeSkyActivity==='sky-city.seed-classification'){
-    activityStatus.textContent=`种子分类 ${state.progress}/6 · 当前槽位 ${selectedSeed+1} · ${done?'完成，可按 E 重新开始':'数字 1–6 选槽，A 谷物 / S 草本 / D 花卉'}`;
+    activityStatus.textContent=`种子分类 ${state.progress}/6 · 当前槽位 ${selectedSeed+1} · ${done?'完成，可按 E 重新开始':'数字 1–6 选槽，Z 谷物 / X 草本 / C 花卉'}`;
     activityActions.replaceChildren(...Array.from({length:6},(_,i)=>{const button=document.createElement('button');button.type='button';button.textContent=`种子槽 ${i+1}`;button.setAttribute('aria-pressed',String(selectedSeed===i));button.onclick=()=>{selectedSeed=i;renderSkyActivity();};return button;}),...seedCategories.map((category,index)=>{const button=document.createElement('button');button.type='button';button.textContent=['谷物','草本','花卉'][index]!;button.onclick=()=>{skyActivities.placeSeed(selectedSeed,category,'touch',performance.now());renderSkyActivity();};return button;}));
   }else{
     activityStatus.textContent=`星图校准 ${state.progress}/3 · ${done?'完成，可按 E 重新开始':'点盘/按 1–3 各旋转一格（目标刻度 3 / 6 / 2）'}`;
