@@ -62,7 +62,7 @@ export function gardenObservationStations(route:readonly Point[],anchors:{greenh
  });
 }
 export function gardenGlideGates(launch:Point&{heading:number}){
- return [30,65,100].map(distance=>Object.freeze({east:launch.east+Math.sin(launch.heading)*distance,north:launch.north+Math.cos(launch.heading)*distance,height:launch.height-distance*.1232,heading:launch.heading,radius:3.2}));
+ return [30,65,100].map(distance=>Object.freeze({east:launch.east+Math.sin(launch.heading)*distance,north:launch.north+Math.cos(launch.heading)*distance,height:launch.height+.25-distance/6,heading:launch.heading,radius:3.2}));
 }
 export function cloudScenicGates(runway:{start:Point;end:Point}){
  const heading=Math.atan2(runway.end.east-runway.start.east,runway.end.north-runway.start.north);

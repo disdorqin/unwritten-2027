@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {Box3,Group,Mesh} from 'three';
+import {createLocalFlightPractice,gardenGlideGates} from '../tools/voxel-tavern/town-blockout/goal-b-local-exploration';
 import {gardenArtNames,type GardenArtName,type GardenArtKit} from '../tools/voxel-tavern/town-blockout/goal-b-garden-art-kit.ts';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadFloatingGardenTreeAssets} from '../tools/voxel-tavern/town-blockout/alien-world/geometry/floating-garden-isles.ts';
@@ -46,7 +47,9 @@ test('real GA21 isle groves preserve exact normal glide and return corridor',asy
   const p=scene.islands.launch;const drop=p.height-terrain.supportAt(p.east+Math.sin(p.heading)*.7,p.north+Math.cos(p.heading)*.7)!;
   assert.ok(flight.launch({...p,drop,claimed:true,speed:15,pathClear:true}));
   let state=flight.snapshot()!,dive=false;
-  for(let i=0;i<1200&&state.phase!=='landed';i++){dive ||=Math.hypot(state.east-380,state.north-360)<=11;state=flight.advance(1/60,{pitch:dive?-.45:0})!;}
+  const practice=createLocalFlightPractice(gardenGlideGates(p),true);practice.start(p);
+  for(let i=0;i<1200&&state.phase!=='landed';i++){dive ||=Math.hypot(state.east-380,state.north-360)<=11;state=flight.advance(1/60,{pitch:dive?-.45:0})!;practice.update(state,1/60,state.phase!=='landed',state.recovered,state.touchdown==='soft'&&Math.hypot(state.east-380,state.north-360)<=3.5);}
+  assert.equal(practice.snapshot().count,3);assert.equal(practice.snapshot().complete,true);
   assert.equal(state.phase,'landed');assert.equal(state.recovered,false);assert.ok(Math.hypot(state.east-380,state.north-360)<=3.5);
   for(const [a,b] of [[[380,360],[400,340]],[[400,340],[400,70]],[[400,70],[80,70]],[[80,70],[80,64]]])for(let i=0;i<=Math.ceil(Math.hypot(b![0]!-a![0]!,b![1]!-a![1]!));i++){
    const t=i/Math.ceil(Math.hypot(b![0]!-a![0]!,b![1]!-a![1]!)),e=a![0]!+(b![0]!-a![0]!)*t,n=a![1]!+(b![1]!-a![1]!)*t;
