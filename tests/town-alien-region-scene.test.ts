@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
 import { isBodyBlocked } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/collision';
 import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import {blocked} from '../tools/voxel-tavern/town-blockout/alien-world/core/terrain-handoff';
 import { createGoalADomainHost } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-domain-host';
 
 test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and returns cleanly', () => {
@@ -83,6 +84,28 @@ test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and ret
   }
 });
 
+test('GA25: all frozen routes including both observatory stair directions obey ordinary 0.32m step limit',()=>{
+ for(const d of GOAL_A_DOMAINS){
+  const scene=createGoalARegionScene(d,8);
+  try{
+   let foot={east:d.entry.east,north:d.entry.north,height:supportAtRegion(scene,d.entry.east,d.entry.north)!.height};
+   let metres=0,steps=0;
+   for(const target of d.route.slice(1)){
+    const start=foot,length=Math.hypot(target.east-start.east,target.north-start.north),count=Math.ceil(length/.08);
+    for(let i=1;i<=count;i++){
+     const east=start.east+(target.east-start.east)*i/count,north=start.north+(target.north-start.north)*i/count;
+     const support=supportAtRegion(scene,east,north,{footHeight:foot.height,maxRise:.32,maxDrop:.82});
+     assert.ok(support,`${d.id} no reachable support at ${east}/${north}`);
+     const next={east,north,height:support.height};
+     assert.equal(blocked(scene.colliders,next,.32,1.7,true,.32),false,`${d.id} ordinary capsule blocked at ${east}/${north}`);
+     metres+=Math.hypot(east-foot.east,north-foot.north);steps++;foot=next;
+    }
+   }
+   assert.ok(Math.hypot(foot.east-d.return.east,foot.north-d.return.north)<1e-8);
+   console.log(d.id,'canonical support sweep',metres.toFixed(3),'m',steps,'steps (not browser input)');
+  }finally{scene.dispose()}
+ }
+});
 test('GA21-25: aborted region construction cleans partial scene inputs', () => {
   const abort = new AbortController();
   abort.abort(new Error('cancel scene build'));

@@ -463,7 +463,7 @@ export function createSilentStargazingPlatform(
   if (![centerTerrainHeight, stairStartHeight].every(Number.isFinite))
     throw new RangeError('stargazing platform terrain samples must be finite');
   const platformTop = 0.36;
-  const stairStartEast = -30, stairEndEast = -23.4, stairCount = 12;
+  const stairStartEast = -30, stairEndEast = -23.4, stairCount = 16;
   const stairWidth = (stairEndEast - stairStartEast) / stairCount;
   const collision: SilentCollisionBox[] = [
     collider([0, 0.18, 0], [46.8, 0.36, 31.2], 'support'),
@@ -473,8 +473,8 @@ export function createSilentStargazingPlatform(
     collider([0, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
     collider([7, 2.1, -5], [2.2, 3.2, 2.2], 'blocker'),
   ];
-  // The west approach crosses a 3m terrain-to-deck rise. Twelve real stone treads
-  // keep every support increment below an ordinary first-person step while preserving
+  // The actual frozen terrain-to-deck rise is approximately 3.98m.
+  // Sixteen real stone treads keep each riser below the ordinary 0.32m limit while preserving
   // the platform's surveyed footprint and deck elevation.
   for (let step = 0; step < stairCount; step++) {
     const t = (step + 1) / stairCount;

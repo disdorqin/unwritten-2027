@@ -26,8 +26,8 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
     assert.deepEqual(assets.map(({ size }) => [size.east, size.north]), [[24, 28], [40, 32], [60.6, 32]],
       'relay retains the six-step north apron; viewing deck remains 48×32m plus west stair apron');
     assert.ok(assets[0].collision.some(({ yaw }) => yaw !== undefined), 'hex wall collision retains its wall rotation');
-    assert.equal(assets[2].collision.filter(({ role }) => role === 'support').length, 13,
-      'the raised 48×32m deck has twelve real stair treads along its west approach');
+    assert.equal(assets[2].collision.filter(({ role }) => role === 'support').length, 17,
+      'the raised 48×32m deck has sixteen real stair treads along its west approach');
     const reflector=assets[0].group.getObjectByName('goal-a/silent-radio/concave-reflector') as Mesh;
     assert.ok(reflector?.isMesh);
     const geometry=reflector.geometry,p=geometry.getAttribute('position'),index=geometry.getIndex()!;
