@@ -13,13 +13,10 @@ test('CA03 relay service-floor visual is grounded, owned, flush and keeps host c
   const stationDescriptor = station.group.userData.assetDescriptor;
   assert.equal(stationDescriptor.assetId, 'goal-a/silent-relay-station');
   assert.equal(stationDescriptor.renderClass, 'S0-container');
-  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && stationDescriptor.bounds.min[2] <= -13.29);
-  assert.ok(stationDescriptor.bounds.min[1] >= -.53 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
+  assert.ok(Math.abs(stationDescriptor.bounds.min[0] + 11.76) < .01 && Math.abs(stationDescriptor.bounds.min[2] + 11.76) < .01);
+  assert.ok(stationDescriptor.bounds.min[1] >= -.001 && stationDescriptor.bounds.max[0] < 12 && stationDescriptor.bounds.max[2] < 12);
   assert.ok(stationDescriptor.bounds.max[1] > 11 && stationDescriptor.bounds.max[1] < 12);
   assert.equal(stationDescriptor.collisionOwner, 'existing-signal-relay-station');
-  const approachTreads = station.collision.filter((box) => box.role === 'support' && box.center[2] <= -12 && box.center[2] >= -14);
-  assert.equal(approachTreads.length, 3, 'three measured north-entry treads connect the exterior terrain to the raised deck');
-  assert.deepEqual(approachTreads.map((box) => box.center[1]), [-.4, -.16, .08]);
   const controls = station.group.getObjectByName('goal-a:silent-signal:relay-calibration-controls');
   assert.ok(controls);
   assert.equal(controls!.userData.renderClass, 'S2');

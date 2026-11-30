@@ -30,6 +30,15 @@ test('GA24: relay, observation array, and open-air platform are measurable low-p
       'the raised 48×32m deck has twelve real stair treads along its west approach');
     assert.equal(hitsBlocker(assets[0], [0, 1.3, -4.42]), false, 'relay doorway remains a real clear capsule corridor');
     assert.equal(hitsBlocker(assets[0], [0, 1.8, 4.42]), true, 'relay shell blocks the rear wall');
+    const observatoryMarks = assets[1].group.getObjectByName('goal-a:silent-signal:ca03-observatory-chart-marks');
+    assert.ok(observatoryMarks, 'CA03 fixed calibration marks are mounted on the accessible central star chart');
+    assert.equal(observatoryMarks!.userData.assetDescriptor.assetId, 'goal-a/silent-observatory/ca03-chart-marks');
+    assert.equal(observatoryMarks!.userData.assetDescriptor.renderClass, 'S0');
+    assert.equal(observatoryMarks!.userData.assetDescriptor.collision, false);
+    assert.equal(observatoryMarks!.userData.assetDescriptor.interaction, false);
+    assert.equal(observatoryMarks!.children.length, 16, 'the visible 8-way chart bearing has a primary mark and secondary tick per direction');
+    assert.equal(assets[1].collision.filter(({ role }) => role === 'blocker').length, 8,
+      'visual service marks do not add physical blockers or narrow the chart aisle');
     const dishCounts: number[] = [];
     for (const asset of assets) {
       assert.ok(asset.group.children.length >= 20, `${asset.id} has distinguishable structural/detail pieces`);

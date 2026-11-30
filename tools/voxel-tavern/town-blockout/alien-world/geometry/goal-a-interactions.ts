@@ -50,7 +50,10 @@ const SPECS: readonly GoalAInteractionSpec[] = Object.freeze([
   Object.freeze({
     id: 'silent-observatory-chart', domainId: 'alien-signal-observatory', label: '星图记录',
     prompt: '记录主阵方向与观星坪基准', completedText: '记录完成：阵列与观星坪基准已对照。',
-    range: 4.5, focusObject: 'goal-a:silent-signal:observation-center', localFocus: [0, 1.76, 0] as const,
+    range: 4.5, focusObject: 'goal-a:silent-signal:observation-center',
+    // Aim at the raised, visible CA03 bearing on the existing chart, not the
+    // chart center behind the tall table lip from the south approach.
+    localFocus: [1.6617, 2.12, 1.6617] as const,
   }),
 ]);
 

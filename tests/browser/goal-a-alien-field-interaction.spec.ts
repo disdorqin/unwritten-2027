@@ -207,6 +207,24 @@ for (const approach of approaches) test(`Goal-A ${approach.domainId}: enter, nav
     expect(Math.hypot(returned.east - domain.return.east, returned.north - domain.return.north)).toBeLessThan(1);
   }
   if (domain.id === 'alien-signal-observatory') {
+    const marksScene = createGoalARegionScene(domain, 8);
+    marksScene.root.updateMatrixWorld(true);
+    const marker = marksScene.root.getObjectByName('ca03-observatory-chart-bearing-1');
+    expect(marker).toBeDefined();
+    const markerWorld = marker!.getWorldPosition(new THREE.Vector3());
+    const markFoot = await position();
+    const markSupport = supportAtRegion(marksScene, markFoot.east, markFoot.north);
+    expect(markSupport).toBeDefined();
+    const markEye = new THREE.Vector3(markFoot.east, markSupport!.height + 1.65, -markFoot.north);
+    const markTarget = markerWorld.clone().sub(markEye);
+    const markYaw = -Math.atan2(markTarget.x, -markTarget.z);
+    const markPitch = Math.atan2(markTarget.y, Math.hypot(markTarget.x, markTarget.z));
+    marksScene.dispose();
+    await turn(markYaw, markPitch);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await mkdir(resolve('.evidence/goal-a-ca03'), { recursive: true });
+    await page.screenshot({ path: resolve('.evidence/goal-a-ca03/silent-observatory-service-marks.jpg'), type: 'jpeg', quality: 88 });
+    await page.setViewportSize({ width: 8192, height: 900 });
     // Continue the same first-person traversal over the west stair and back off the raised deck.
     const platformRoute = [[240, 220], [263, 220], [360, 352], [380, 352], [360, 352]] as const;
     let from: readonly [number, number] = approach.path.at(-1)!;

@@ -260,20 +260,9 @@ export function createSilentRelayStation(): SilentPoiAsset {
   sequence.name = 'relay-calibration-status-strip';
   tuneGroup.add(sequence);
   group.add(tuneGroup);
-  // A measured three-step walk-up connects the northern terrain to the raised
-  // station deck. The old deck support began within capsule radius, so its side
-  // blocked players before their foot could select the top surface. The three
-  // 0.24m risers are local static geometry and use the station's existing support.
-  const entrySteps = [-14, -13, -12] as const;
-  for (let i = 0; i < entrySteps.length; i++) {
-    const topY = [-0.28, -0.04, 0.20][i]!;
-    box(group, i === 1 ? MAT.silver : MAT.basalt,
-      [0, topY - 0.12, entrySteps[i]!], [3.6, 0.24, 1.3]);
-  }
   for (let i = 0; i < 4; i++) cylinder(group, MAT.silver, [-5 + i * 3.3, 0.72, 5.7], 0.19, 0.25, 0.9, 6);
   const collision = [
     collider([0, 0.14, 0], [13.92, 0.28, 13.92], 'support'),
-    ...entrySteps.map((z, i) => collider([0, [-0.4, -0.16, 0.08][i]!, z], [3.6, 0.24, 1.3], 'support')),
     collider([0, 0.31, 0], [10.08, 0.08, 10.08], 'support'),
     collider([-9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
     collider([9.12, 0.12, 0], [5.28, 0.24, 13.44], 'support'),
@@ -329,6 +318,42 @@ export function createSilentObservationCenter(): SilentPoiAsset {
     radioDish(group, [x, 3.05, z], 0.8, -Math.PI / 3.5);
     instrumentCollisions.push(collider([x, 3.25, z], [1.8, 1.6, 1.8], 'blocker'));
   }
+  // CA03: accessible fixed calibration marks on the public star-chart table.
+  // Keep these on the existing central instrument rather than in the four
+  // peripheral room cells; the original room blockers make those backsides
+  // non-walkable. The marks add no collision, interaction, light, or authority.
+  const serviceMarks = new Group();
+  serviceMarks.name = 'goal-a:silent-signal:ca03-observatory-chart-marks';
+  serviceMarks.userData.assetDescriptor = Object.freeze({ owner: 'goal-a', assetId: 'goal-a/silent-observatory/ca03-chart-marks',
+    domainId: 'alien-signal-observatory', spaceId: 'observation-center/chart-table-alignment',
+    geometryRev: 'ca03-observatory-chart-marks-r1', materialRev: 'silent-signal-poi-palette-r1',
+    transformRev: 'observatory-local-fixed-r1', coordinateFrame: 'observatory-local-E-Y-minusN',
+    renderClass: 'S0', stateGroup: undefined, collision: false, interaction: false,
+    collisionOwner: 'existing-observation-center', resourceOwner: 'observation-center-array',
+    prototypeIds: ['silent-observatory/chart-bearing-mark', 'silent-observatory/chart-secondary-tick'],
+    sourceResource: 'project-authored-native-geometry', sourceLicense: 'project MIT' });
+  const markNames: string[] = [];
+  for (let i = 0; i < 8; i++) {
+    const angle = i * Math.PI / 4;
+    for (const [kind, radius, width, depth, material] of [
+      ['bearing', 2.35, 0.42, 0.14, i % 2 ? MAT.silver : MAT.cold],
+      ['tick', 1.95, 0.2, 0.1, MAT.pale],
+    ] as const) {
+      const mark = mesh(new BoxGeometry(width, depth, 0.12), material,
+        [Math.cos(angle) * radius, 2.12, Math.sin(angle) * radius]);
+      mark.rotation.y = -angle;
+      mark.name = `ca03-observatory-chart-${kind}-${i}`;
+      mark.userData.assetId = `goal-a/silent-observatory/ca03-chart-${kind}-${i}`;
+      mark.userData.prototypeId = kind === 'bearing' ? 'silent-observatory/chart-bearing-mark' : 'silent-observatory/chart-secondary-tick';
+      mark.userData.renderClass = 'S0';
+      mark.userData.collision = false;
+      mark.userData.resourceOwner = 'observation-center-array';
+      markNames.push(mark.name);
+      serviceMarks.add(mark);
+    }
+  }
+  serviceMarks.userData.componentIds = Object.freeze(markNames);
+  group.add(serviceMarks);
   for (let i = 0; i < 5; i++) {
     const x = -16 + i * 8;
     box(group, MAT.silver, [x, 0.45, 12], [3.4, 0.7, 1.2]);
