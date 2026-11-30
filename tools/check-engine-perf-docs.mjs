@@ -10,12 +10,15 @@
  * 3. the baseline stage list, the verifier's browser stages and the README's
  *    validator count must agree;
  * 4. local paths cited by the handoff (including `file.ts:line` anchors) must
- *    still exist at the cited place.
+ *    still exist at the cited place;
+ * 5. the README engine-defaults table must spell the values that
+ *    `assets/option-defaults.ts` declares.
  */
 import {execSync} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 
 import {candidateProfileFingerprint, createCandidateProfile} from './voxel-tavern/town-blockout/engine-perf/candidate-profile.ts';
+import {PERF_OPTION_DEFAULTS} from './voxel-tavern/town-blockout/engine-perf/assets/option-defaults.ts';
 
 const ENGINE = 'tools/voxel-tavern/town-blockout/engine-perf';
 const DOCS = [
@@ -224,6 +227,36 @@ if (existsSync(CARD)) {
   }
 }
 
+// 7. The engine-defaults table in the README must spell the values that
+//    `assets/option-defaults.ts` declares. The unit test pins the module to the
+//    real consumers; this check pins the prose to the module, so a doc edit
+//    cannot silently advertise a different budget than the code ships.
+const defaults = PERF_OPTION_DEFAULTS;
+const DEFAULTS_TABLE = [
+  ['cellSize', `| \`cellSize\` | ${defaults.cellSize}m |`],
+  [
+    'residency',
+    `| \`residency\` | near ${defaults.residency.near} / middle ${defaults.residency.middle} / far ${defaults.residency.far} / hysteresis ${defaults.residency.hysteresis} / simulation ${defaults.residency.simulation} |`,
+  ],
+  [
+    'compile',
+    `| \`compile\` | minMergeMembers ${defaults.compile.minMergeMembers} / maxTriangles ${defaults.compile.maxTrianglesPerBatch} / maxMembers ${defaults.compile.maxMembersPerBatch} / maxInstances ${defaults.compile.maxInstancesPerBatch} |`,
+  ],
+  [
+    'impostor',
+    `| \`impostor\` | full ${defaults.impostor.fullDetailPx}px / impostor ${defaults.impostor.impostorPx}px / hysteresis ${defaults.impostor.hysteresis} |`,
+  ],
+];
+let defaultsRows = 0;
+const readmeText = existsSync(`${ENGINE}/README.md`) ? readFileSync(`${ENGINE}/README.md`, 'utf8') : '';
+for (const [group, expected] of DEFAULTS_TABLE) {
+  if (readmeText.includes(expected)) {
+    defaultsRows += 1;
+  } else {
+    problems.push(`README engine defaults drifted for ${group}: expected ${expected.slice(0, 120)}`);
+  }
+}
+
 let resolved = 0;
 for (const sha of [...commits].sort()) {
   try {
@@ -253,6 +286,7 @@ const result = {
   packageTargets,
   completedRows,
   completedRowRefs,
+  defaultsRows,
   problems,
 };
 console.log(JSON.stringify(result, null, 2));
