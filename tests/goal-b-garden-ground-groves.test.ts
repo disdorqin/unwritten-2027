@@ -77,7 +77,9 @@ test('opt-in existing canonical room adapter mounts both ecology layers with sha
   assert.equal(dome.scene.blocked(p.x,-p.z,y),true,'new actual room collision sees tree base');
   assert.equal(dome.scene.blocked(64,64,rooms.terrain['alien-garden-dome'].supportAt(64,64)!),false);
   const art=dome.group.getObjectByName('garden-dome-ecology-art')!;
-  assert.equal(art.children.length,13);
+  assert.equal(art.children.length,14);
+  assert.equal(art.getObjectByName('crystal-root-cc0-moss-bank')?.children.length,8);
+  assert.ok((dome.group.getObjectByName('greenhouse-raised-bed-0') as Mesh).material!==undefined);
   assert.equal(dome.group.getObjectByName('greenhouse-specimen-0-0')?.visible,false);
   assert.equal(dome.group.getObjectByName('crystal-root-canopy-0')?.visible,false);
   assert.equal(dome.group.getObjectByName('crystal-root-main-limb-0')?.visible,true);
