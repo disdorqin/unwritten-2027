@@ -11,7 +11,7 @@ function stubRenderer() {
       return Promise.resolve();
     },
   };
-  return { renderer: renderer as never, calls };
+  return { renderer: renderer as unknown as Parameters<typeof createArrivalCompiler>[0], calls };
 }
 
 const scene = {} as never;
@@ -30,7 +30,7 @@ const camera = {} as never;
   const { renderer, calls } = stubRenderer();
   const compiler = createArrivalCompiler(renderer, scene, camera, { intervalMs: 100 });
   compiler.tick(0);
-  renderer.info.programs.push({});
+  renderer.info.programs!.push({} as never);
   compiler.tick(150);
   await new Promise(resolve => setTimeout(resolve, 5));
   assert.equal(calls.length, 1, 'growth must trigger one compileAsync');
@@ -60,7 +60,7 @@ const camera = {} as never;
   renderer.compileAsync = () => Promise.reject(new Error('context lost'));
   const compiler = createArrivalCompiler(renderer, scene, camera, { intervalMs: 100 });
   compiler.tick(0);
-  renderer.info.programs.push({});
+  renderer.info.programs!.push({} as never);
   compiler.tick(150);
   await new Promise(resolve => setTimeout(resolve, 10));
   assert.equal(compiler.stats().skipped >= 1, true, 'rejections are counted, not thrown');
