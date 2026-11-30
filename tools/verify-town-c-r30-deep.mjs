@@ -6,8 +6,8 @@ import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {createServer} from 'vite';
 const root=fileURLToPath(new URL('../',import.meta.url)),sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const mode=process.argv[2]==='mobile'?'mobile':'desktop';
-const out=resolve(root,'.evidence/c-r30-deep-review-'+sha.slice(0,8)+'-'+mode),cache=resolve(out,'.vite-cache');
+const mode=process.argv[2]==='mobile'?'mobile':process.argv[2]==='tavern'?'tavern':'desktop';
+const out=resolve(root,'.evidence/c-r30-deep-review-'+sha.slice(0,8)+'-'+mode+(process.argv[3]?'-'+process.argv[3]:'')),cache=resolve(out,'.vite-cache');
 await mkdir(out,{recursive:true});
 const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><style>body{margin:0;overflow:hidden;background:#161e27}button{font:16px sans-serif;background:#403729;color:#fff3dc;border:1px solid #9e8e75;border-radius:5px}</style><script type="module" src="/tools/fixtures/town-c-r30-deep-review.ts"></script>';
 const server=await createServer({configFile:false,root,publicDir:false,cacheDir:cache,resolve:{dedupe:['three']},plugins:[{name:'deep-r30-review',configureServer(vite){vite.middlewares.use('/deep-r30-review',(_req,res)=>{res.setHeader('Content-Type','text/html');res.end(html)})}}],server:{host:'127.0.0.1',port:0,hmr:false}});
@@ -19,12 +19,25 @@ try{
  page.on('pageerror',e=>result.errors.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/deep-r30-review',{waitUntil:'networkidle',timeout:25000});
  await page.waitForFunction(()=>window.deepReview?.inspect().frames>2);
- for(const name of mode==='mobile'?['open','corridor1','palaceArena']:['sealed','open','corridor1','city','corridor2','palace','palaceArena']){
+ for(const name of mode==='mobile'?['open','corridor1','palaceArena']:mode==='tavern'?['tavernEntry','tavernBar','tavernHearth']:['sealed','open','corridor1','city','corridor2','palace','palaceArena']){
   assert.equal(await page.evaluate(n=>window.deepReview.setView(n),name),true,name);
   await page.evaluate(()=>window.deepReview.reset());
   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))));
   result.views[name]=await page.evaluate(()=>window.deepReview.inspect());
   await page.screenshot({path:resolve(out,name+'.jpg'),type:'jpeg',quality:82});
+ }
+ if(mode==='tavern'){
+  assert.equal(await page.evaluate(()=>window.deepReview.setView('tavernEntry')),true);
+  const start=await page.evaluate(()=>window.deepReview.inspect());
+  for(let i=0;i<14;i++)await page.keyboard.press('w');
+  const inside=await page.evaluate(()=>window.deepReview.inspect());
+  for(let i=0;i<14;i++)await page.keyboard.press('s');
+  const back=await page.evaluate(()=>window.deepReview.inspect());
+  assert.equal(back.rejected,start.rejected);assert.ok(back.trustedKeys-start.trustedKeys>=28);
+  assert.ok(Math.hypot(inside.foot.east-start.foot.east,inside.foot.north-start.foot.north)>5.5);
+  assert.ok(Math.hypot(back.foot.east-start.foot.east,back.foot.north-start.foot.north)<.01);
+  result.tavernWalk={start,inside,back};
+  await page.evaluate(()=>window.deepReview.reset());
  }
  await page.evaluate(()=>window.deepReview.setView('open'));
  if(mode==='mobile'){await page.getByRole('button',{name:'穿过层界'}).tap();await page.getByRole('button',{name:'前进'}).tap()}

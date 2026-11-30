@@ -30,6 +30,9 @@ const views={
  open:{domainId:r30DeepDomains.minus140,at:r30DeepWorldFeet.minus140.exit,look:p(0,9),open:true},
  corridor1:{domainId:r30LinkDomain(links[0]),at:p(0,62),look:p(0,78),open:true},
  city:{domainId:r30DeepDomains.minus165,at:l('minus165',25,0),look:l('minus165',38,6,1.3),open:true},
+ tavernEntry:{domainId:r30DeepDomains.minus165,at:l('minus165',125,13.6),look:l('minus165',125,23.15,1.8),open:true},
+ tavernBar:{domainId:r30DeepDomains.minus165,at:l('minus165',125,19),look:l('minus165',125,23.7,2.5),open:true},
+ tavernHearth:{domainId:r30DeepDomains.minus165,at:l('minus165',125,19.4),look:l('minus165',121.2,22.7,1.45),open:true},
  corridor2:{domainId:r30LinkDomain(links[1]),at:p(1,49),look:p(1,63),open:true},
  palace:{domainId:r30DeepDomains.minus190,at:l('minus190',0,20,-2.4),look:l('minus190',0,45,-.9),open:true},
  palaceArena:{domainId:r30DeepDomains.minus190,at:l('minus190',0,112,-2.4),look:l('minus190',0,125.4,-.8),open:true},
@@ -45,8 +48,8 @@ function setView(name:keyof typeof views){
 }
 function advance(metres:number){
  const dir=camera.getWorldDirection(new Vector3());dir.y=0;dir.normalize();
- for(let i=0;i<Math.ceil(metres/.08);i++){
-  const d=metres/Math.ceil(metres/.08);
+ for(let i=0;i<Math.ceil(Math.abs(metres)/.08);i++){
+  const d=metres/Math.ceil(Math.abs(metres)/.08);
   const dest={east:foot.east+dir.x*d,north:foot.north-dir.z*d};
   const step=host.resolveUndergroundStep(foot,dest,'standing');
   if(!step){rejected++;return false}
@@ -70,6 +73,7 @@ function cross(){
 }
 addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='w'){if(e.isTrusted)trustedKeys++;advance(.4);e.preventDefault()}
+ if(e.key.toLowerCase()==='s'){if(e.isTrusted)trustedKeys++;advance(-.4);e.preventDefault()}
  if(e.key.toLowerCase()==='e'){if(e.isTrusted)trustedKeys++;cross();e.preventDefault()}
 });
 stepButton.addEventListener('click',e=>{if(e.isTrusted)trustedTaps++;advance(.4)});
