@@ -16,6 +16,8 @@ test('AX05 side-alcove stone-pattern board is A-owned, sight-gated, repeatable, 
   try {
     assert.equal(c2Shell.group.children.length, originalChildren, 'A practice remains a sibling asset; it does not edit C2-owned palace meshes');
     for (const id of ['ax05-stone-pattern-board', 'ax05-stone-motif-0', 'ax05-lock-indicator-0']) assert.ok(practice.group.getObjectByName(id));
+    for (const id of ['ax05-board-frame-top','ax05-motif-crack-0','ax05-motif-double-ridge-0','ax05-motif-whorl-0']) assert.ok(practice.group.getObjectByName(id),`distinct voxel-detail ${id} exists`);
+    assert.equal(practice.group.children.filter((child) => child.name.startsWith('ax05-board-frame-')).length,4);
     const foot = { ...practice.world, domainId: 'underground/palace' };
     const press = (action: Parameters<typeof practice.press>[0]) => {
       const result = practice.press(action, foot, true);

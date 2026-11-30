@@ -383,3 +383,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 C-R04 AX04 锻造温窗练习候选键盘闭环
 - 既有Goal-A本地铁匠铺review fixture新增AX04固定机位与普通键盘路径：E开始/检查、A/D选冷却/锻烧/淬火温窗、R重玩、Esc取消；原三击铁锭命中及温窗状态模型随输入变色，整项保留在A-owned本地锻造练习，不调用C2 U7锻炉、锻造库存或正式权限。
 - `node tools/verify-underground-warrior-forge.mjs .evidence/goal-a-forge`通过：4个铁匠铺视角×两种候选手灯态、入口W前行3.0m且拒绝0；错温窗被拒后，键盘完成cooling→forging→quenching，再R重玩/Esc取消，现场反馈与模型更新可见，异常0。截图`.evidence/goal-a-forge/ax04-practice-complete.png`留存。仍为离线独立场景，不是勇士城生产C2 viewer、U7正式锻炉、多人/手机输入验收。
+
+## 2026-11-30 AX05 石纹板视觉细节修补
+- 上一轮第一人称验收发现棋盘以纯色方片区分“裂纹/双脊/涡纹”，可辨度不足。复用原camp程序化rock/wood/iron最近邻贴图，增加木边框和嵌面石板，并以13个实际浅浮雕片构成裂纹折线、双脊及方形涡纹；稳定ID/owner/resourceOwner均在A-owned练习件下。碰撞体、侧廊支撑、操作顺序及C2 shell均不改。
+- 单测新增原型/边框/三种浮雕的断言。`node tools/verify-goal-a-palace-ca02.mjs .evidence/goal-a-ca02-palace`已重跑：六位点及AX05全交互仍过、页错0；实图`ax05-pattern-complete.jpg`复看纹样清晰浮于嵌面，浮雕无悬空穿板。依然是D shell review snapshot候选，不代表C2 production审核。
