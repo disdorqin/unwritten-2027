@@ -82,10 +82,11 @@ for(const name of process.argv[2]==='pump'?['pump-journal','pump-machine']:proce
   const state=()=>page.evaluate(()=>window.campR30.inspect());
   assert.ok(await view('pump-journal'),'pump journal view blocked');
   const hud=page.locator('#pump-house-review-hud');await hud.waitFor({state:'visible'});
+  assert.equal((await state()).pumpPrompt?.role,'journal');
   await page.keyboard.press('e');assert.deepEqual((await state()).pump.journalReaders,['review-pump-player']);
   await view('pump-cover');await page.keyboard.press('e');assert.equal((await state()).pump.stage,'running','cover cannot open before jam');
-  const jam=async()=>{await view('pump-machine');await page.keyboard.down('Space');await page.waitForTimeout(10800);await page.keyboard.up('Space');await page.waitForFunction(()=>window.campR30.inspect().pump.stage==='jammed',undefined,{timeout:3000});};
-  const repair=async()=>{await view('pump-cover');await page.keyboard.press('e');assert.equal((await state()).pump.stage,'cover-open');await view('pump-debris');for(let i=1;i<=3;i++){await page.keyboard.press('e');assert.equal((await state()).pump.repairHits,i)}assert.equal((await state()).pump.stage,'blockage-cleared');await view('pump-reset');await page.keyboard.press('e');assert.equal((await state()).pump.stage,'running');};
+  const jam=async()=>{await view('pump-machine');assert.equal((await state()).pumpPrompt?.role,'pump');await page.keyboard.down('Space');await page.waitForTimeout(10800);await page.keyboard.up('Space');await page.waitForFunction(()=>window.campR30.inspect().pump.stage==='jammed',undefined,{timeout:3000});};
+  const repair=async()=>{await view('pump-cover');assert.equal((await state()).pumpPrompt?.role,'open-cover');await page.keyboard.press('e');assert.equal((await state()).pump.stage,'cover-open');await view('pump-debris');assert.equal((await state()).pumpPrompt?.role,'strike-blockage');for(let i=1;i<=3;i++){await page.keyboard.press('e');assert.equal((await state()).pump.repairHits,i)}assert.equal((await state()).pump.stage,'blockage-cleared');await view('pump-reset');assert.equal((await state()).pumpPrompt?.role,'reset-lever');await page.keyboard.press('e');assert.equal((await state()).pump.stage,'running');};
   await jam();await page.screenshot({path:resolve(out,'pump-jammed.jpg'),type:'jpeg',quality:88});await repair();assert.equal((await state()).pump.repairedJams,1);
   await jam();await repair();assert.equal((await state()).pump.repairedJams,2,'complete maintenance loop is repeatable');
   await page.screenshot({path:resolve(out,'pump-repaired-twice.jpg'),type:'jpeg',quality:88});

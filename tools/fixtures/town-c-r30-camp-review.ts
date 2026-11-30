@@ -35,7 +35,7 @@ let pumpOwner=createPumpOwner();
 const hostResult=mountUndergroundDomainHost({parent:root,road,interlayerRide:{read:()=>reviewInterlayerRide,now:()=>reviewInterlayerNow,lowerOpeningCertified:()=>reviewInterlayerCertified},waterBridge:{readWaterSnapshot:()=>waterConnected?water.tonight():undefined},
  pumpHouseBridge:{supportsSite:s=>s.domainId===secondMineDomainId&&closePumpPoint(s,secondMineToWorld({east:-32,north:123,height:0})),supportsActionFoot:(role,p)=>closePumpPoint(p,pumpPoint(role)),
   readPlayerId:()=> 'review-pump-player',readPumpSnapshot:()=>pumpOwner.snapshot(),readPassageOpen:()=>pumpOwner.projected()?.passageOpen===true,
-  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height+1.2,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9;},
+  canSee:(role,p)=>{if(!reviewCamera)return false;const delta=new Vector3(p.east,p.height+1.2,-p.north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());lastPumpSight={role,dot,distance};return dot>.9&&distance<=3;},
   dispatch:intent=>{if(intent.role==='pump')lastPumpFeedback=pumpOwner.pump(intent.playerId,intent.revision);else if(intent.role==='journal'||intent.role==='open-cover'||intent.role==='strike-blockage'||intent.role==='reset-lever')lastPumpFeedback=pumpOwner.interact(intent.playerId,intent.revision,intent.role);}},
  readAcceptedMiningTargets:()=>reviewTargets,
  oreBridge:{acceptsSite:()=>oreReview.length>0,readTargets:()=>oreReview,readCores:()=>oreCores},
@@ -44,7 +44,7 @@ const hostResult=mountUndergroundDomainHost({parent:root,road,interlayerRide:{re
  tutorialCartBridge:{acceptsTrack:()=>!!tutorialCartReview,readSnapshot:()=>tutorialCartReview,readViewer:()=>undefined,canSee:()=>false,dispatch:()=>{}},
  campBridge:{now:()=>performance.now(),readWorldFoot:()=>reviewCampFoot,sit:()=>false,stand:()=>false,onSeatedChange:()=>{},isAimingAt:()=>false,showPickupNotice:()=>{},onRested:()=>{},
   pickaxeReceipt:{read:()=>({playerId:'review-only',domainId:domain,claimed:reviewPickaxeClaimed}),claim:async()=>'rejected'}},
- readAcceptedDomainFoot:()=>({domainId:domain,...(domain===interlayerSite.lower.domainId?interlayerSite.lower.foot:reviewCampFoot??interlayerSite.upper.foot)})});
+ readAcceptedDomainFoot:()=>({domainId:domain,...(domain===interlayerSite.lower.domainId?(reviewCampFoot?.height===-140?reviewCampFoot:interlayerSite.lower.foot):reviewCampFoot??interlayerSite.upper.foot)})});
 if(hostResult.kind!=='ready')throw Error(hostResult.reason);
 const host=hostResult;
 const camp=host.mounted.camp!;
@@ -66,8 +66,10 @@ function pumpAction(role:C2PumpHouseActionRole){
  if(!reviewCamera||!closePumpPoint(reviewCampFoot!,pumpStand(role)))return false;
  const delta=new Vector3(pumpPoint(role).east,pumpPoint(role).height+1.2,-pumpPoint(role).north).sub(reviewCamera.position),distance=delta.length(),dot=reviewCamera.getWorldDirection(new Vector3()).dot(delta.normalize());
  lastPumpSight={role,dot,distance};if(distance>3||dot<.9)return false;
- pumpClock=performance.now();lastPumpFeedback=role==='pump'?pumpOwner.pump('review-pump-player',pumpOwner.snapshot().revision):pumpOwner.interact('review-pump-player',pumpOwner.snapshot().revision,role);
- host.mounted.sync();updatePumpHud();return lastPumpFeedback!=='rejected';
+ pumpClock=performance.now();host.mounted.sync();
+ const accepted=host.deepHost.mounted?.pressPump(role,role==='pump')===true;
+ if(!accepted)lastPumpFeedback='宿主拒绝：当前脚点/提示/瞄准不匹配';
+ host.mounted.sync();updatePumpHud();return accepted;
 }
 const prepActivity=host.mainline?.kind==='ready'?host.mainline.prep:undefined;
 function updatePrepHud(){
