@@ -351,3 +351,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在原 `underground-warrior-city-candidate` 的市场拱廊后沿新增六类原生盒体素静态原型：箍桶、角铁木箱、残口石柱段、铁壁托架、三层货架、石托静态火炬，各两处，共12件。只选现有勇士城 `shell.canStand` 支撑且避开既有实体/CA01拱门包络的后沿挂点；与市场公共通路保持分离。S0组合根/S1部件描述符包含稳定asset/prototype ID、局部边界、domain/space、render与资源/碰撞owner；原生16px最近邻像素贴图沿用灰石/赭木/冷铁色相，不引用或复制外部几何/贴图。各件碰撞盒与Three坐标 `Z=-north` 对齐，并追加到候选静态足碰撞索引。
 - `tests/town-blockout-underground-warrior-ca02-market-props.test.ts`核六类原型/12个实例、匹配碰撞及公开走道净空；城市实例/碰撞索引回归更新以计入CA01四拱和本CA02实例。CA02+CA01+city-index+deep-assembly 定向5/5；`node tools/run.mjs check`及`git diff --check`通过。`node tools/verify-underground-warrior-city.mjs .evidence/goal-a-ca02`本地离线评审成功：8机位均可站立、页错误0、gate至E9第一人称W步进9m且拒绝0；后沿机位图 `.evidence/goal-a-ca02/marketStorage.png` 可见新增纹理箱件。此为SwiftShader本机candidate fixture，低FPS不作性能证据，不等于production/C2 viewer、多人或手机验收。
 - 这是CA02的集市后沿部分包，不覆盖空白边缘规范要求的全部camp/tavern/palace地点与全部变体，更不宣称CA02完成；GA13–20、GA25/26、CA04与R7仍未收工。
+
+### CA02 同包扩展：地下酒馆后角实挂
+- 在原市场包上补四个地下酒馆后角收纳件（两只箍桶、两只角铁木箱），挂入同一Goal-A离线勇士城候选，但子部件分别标明 `tavern/rear-corners`；不改C2酒馆源场景、台面/座位、交互或空间权威。全部16处挂点逐点由原勇士城shell支撑与旧碰撞索引筛选，新增实心foot blocker参与candidate查询；对象投影按Three `Z=-north`修正，消除了初验发现的North/scene-Z符号错位。
+- 集市后沿与酒馆中心通路测试均通过；补评审机位 `.evidence/goal-a-ca02/tavernStorage.png`，镜头位置本身已走行验证可站，浏览器统计全九视点站立、整页无异常、原门廊W实走9m零拒绝。9视点为离线SwiftShader评审图，不是正式玩家或性能/FPS验收。扩展后复跑CA02/CA01/城市碰撞索引/deep assembly 5/5，`node tools/run.mjs check`和`git diff --check`通过。
+- 当前新增CA02样件覆盖市场后沿与酒馆两侧后角，共六类prototype、16个实例；仍缺camp与palace的空白边带逐区扫描/复用安装、全部变体与路线/参考图审查，故CA02继续记为部分施工。
