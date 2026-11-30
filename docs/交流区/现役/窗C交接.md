@@ -456,3 +456,10 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 A-F01 连续浏览器路线复验结论（本轮复测）
 - 两次在原headless Playwright中仅筛选 `alien-signal-relay` 的正常第一人称路线：分别运行约90秒、115秒无段落/结束结果后中止；均不记通过。无桌面鼠标控制。第二次使用加入实体台阶与正常0.32m step-up后的版本，仍未能取得路线证据；这说明单点`resolve`连续踩踏测试不足以替代真实浏览器验证。下次先定位脚本当前停留位置/浏览器状态再跑，禁止再次空等长测。
 - A-F02最后图像复审：新headless `.evidence/c-r30-crystal-host/forest.jpg` 已生成，AX02交互仍3/3通过；但晶洞外观实图仍未达到参考中主簇丰满、多尺度和岩层空间层级，返工项保持打开。
+
+## 2026-11-30 GPT-C正式接任 Goal-A：美术生产第一批候选
+- 开工核实际总控9068d1af、lane-c本地/远端ebc9f146；DevSpace在飞Codex任务0。沿用登记工作树 `D:\computer learning\game_exe\kuanian\.worktrees\window-c`，不新建工程、不合并整枝、不动旧证据。阅读现役美术纠偏/两轮收工/冻结/社区与资产风格规程及历史酒馆美术规格；实看V3吧台、62地下酒馆、56晶洞、61勇士城、69地宫、14坑底、静默候选图及实际新旧机位。
+- ac9f9447：OS30 KayKit Dungeon 1.1 FREE原始CC0包实际复用五种网格（barrel_small、三种bottle、plate_stack），保留顶点/法线/UV/索引；共享256px nearest atlas派生与五种实例原型。源许可、zip SHA256及派生说明入assets-source/goal-world/underground/kaykit-tavern/README.md。替换原矩形瓶桶陈设，新增连续木地板、柜台木饰面、厚石和木纹材质、斜撑；保留城市壳/酒馆空间、原权威及通行；修正原酒桶底座落地。两盏既有暖光提高强度，不添PointLight。243e8fdb修正材质分流后TS颜色类型。真实宿主定向2/2，三机位及28个可信W/S按键往返5.6m各方向、140步、0拒绝/0页面异常。证据 .evidence/c-r30-deep-review-ebc9f146-tavern-before、-after-kaykit、-after-surfaces；最终 .evidence/c-r30-deep-review-ac9f9447-tavern-final-r1。实际审图较旧版有明确改善，但未达到V3精度，火塘、桌椅和空间细节仍需精修，未签美术通过。
+- a3671418：晶洞连续六/七边刻面几何，替换R30原三层晶柱、三主晶柱、石基和吊岩的重复方块外观；三共享实例批次及六处离开受理路径的地质焦点簇，保留原正典pieces、碰撞/路面、观察目标和旧U3回退。矿物用固有发光顶点色模拟，不添灯；原有冷灯预算和位置保留、强度调整。两轮真实宿主浏览器图分别 .evidence/c-r30-crystal-host-gpt-art-r1、-r2；后者入口/晶林/眺望/码头/远端5机位，AX02 3/3、偏轴拒绝、触屏、退出、重玩均通过，W实走2.70m/0拒绝/0页面异常。实际观察晶林形状/色谱提升，但远端原巨大洞壁和顶部仍显空及暗，离参考图的自然层岩层次有差距。定向11/11、项目check与diff-check通过；全量生产构建未复跑。当前是本地真实host review而非公共viewer/生产Presence/真机。
+- Friend1交接：goal-a-kaykit-tavern-art.ts、goal-a-tavern-surfaces.ts、goal-a-crystal-geology.ts中稳定prototypeId/assetId/owner/spaceId/revision/state/resourceOwner/supportId及实例bounds；酒馆五个实例原型共享图集和材质，晶体三实例原型；均S0/S1视觉，动态灯/交互/跨层权威仍由原宿主负责。未直接接Friend1生产编译。
+- 后续仍待：酒馆与晶洞继续同机位审图精修，岩壁/洞顶自然形态、近景家具和火塘；样板审查后才扩到矿营、泵房、勇士城其他内景、地宫及四外星落区。A-F01、GA25/26、CA04、AX08和AX07连续正常输入/正式宿主/合法回程等未闭环，静默relay长测仍未计成功，不越权解锁。没有调用Codex或控制用户桌面，本轮不是收工候选。
