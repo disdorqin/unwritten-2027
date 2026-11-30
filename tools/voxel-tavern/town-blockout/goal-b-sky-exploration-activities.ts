@@ -15,7 +15,8 @@ export type SkyActivityResult = Readonly<{
 const SEED_TARGETS = Object.freeze(['grain','herb','flower','grain','herb','flower'] as const);
 const STAR_TARGETS = Object.freeze([2,5,1] as const);
 const seedPlot=skyCityDistrictPlots.find(plot=>plot.use==='seed')!;
-const seedStation=Object.freeze({x:seedPlot.x-2.38,y:0,z:seedPlot.z-seedPlot.d/2+1});
+// Keep the sorting tray on the walkable west approach, clear of the seed house wall.
+const seedStation=Object.freeze({x:seedPlot.x-seedPlot.w/2-1.6,y:0,z:seedPlot.z-seedPlot.d/2+1});
 // Place the calibration console beside the hall's clear entrance aisle rather
 // than behind the telescope body; the chart table and stair keep their paths.
 const starStation=Object.freeze({x:skyObservatoryHall.x-1,y:0,z:skyObservatoryHall.z+2.6});

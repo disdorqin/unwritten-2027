@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createGoalBSkyExplorationActivities, buildGoalBSkyActivityStations } from '../tools/voxel-tavern/town-blockout/goal-b-sky-exploration-activities.ts';
 import { buildGoalBSkyCityScene } from '../tools/voxel-tavern/town-blockout/goal-b-sky-city-scene.ts';
+import { skyCityDistrictPlots } from '../tools/voxel-tavern/town-blockout/sky-city-district.ts';
 
 test('BX02 seed sorting is optional, local, repeatable, proximity- and visibility-gated for keyboard/touch',()=>{
   const activity=createGoalBSkyExplorationActivities(),station=buildGoalBSkyActivityStations();
@@ -47,6 +48,8 @@ test('BX03 star-map calibration is a 3-dial local exercise with retry and 120 s 
 test('BX02/BX03 stations mount only with the Goal-B candidate full city and dispose with it',()=>{
   const city=buildGoalBSkyCityScene();
   try{
+    const seedPlot=skyCityDistrictPlots.find(plot=>plot.use==='seed')!;
+    assert.ok(city.activityStations.seedStation.x<seedPlot.x-seedPlot.w/2,'seed tray stays on the walkable approach outside the seed-house footprint');
     assert.equal(city.activityStations.group.parent,city.host.frame);
     city.update({kind:'summit'},0);
     assert.equal(city.activityStations.group.visible,false);

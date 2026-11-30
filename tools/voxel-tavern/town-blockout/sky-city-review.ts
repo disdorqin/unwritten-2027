@@ -87,7 +87,7 @@ const held = new Set<string>();
 let activeSkyActivity:SkyActivityId|undefined;
 let selectedSeed=0;
 const seedCategories=['grain','herb','flower'] as const;
-const keys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3']);
+const keys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6']);
 
 const newApproach = () => createSkyCityApproach({
   site: skyCityApproachSite,
@@ -180,7 +180,7 @@ addEventListener('keydown', event => {
   event.preventDefault();
   held.add(event.code);
   if(view==='city'&&!event.repeat&&event.code==='KeyE'&&foot)startNearbySkyActivity('keyboard');
-  if(activeSkyActivity&&view==='city'&&!event.repeat){
+  if(activeSkyActivity&&view==='city'&&!event.repeat&&skyActivities.snapshot()[activeSkyActivity]?.state==='active'){
     const now=performance.now();skyActivities.focus(activeSkyActivity,foot!,activityVisible(activeSkyActivity),now);
     if(activeSkyActivity==='sky-city.seed-classification'){
       if(event.code.startsWith('Digit')){const digit=Number(event.code.slice(5));if(digit>=1&&digit<=6)selectedSeed=digit-1;}
