@@ -50,6 +50,8 @@ test('BX02/BX03 stations mount only with the Goal-B candidate full city and disp
   try{
     const seedPlot=skyCityDistrictPlots.find(plot=>plot.use==='seed')!;
     assert.ok(city.activityStations.seedStation.x<seedPlot.x-seedPlot.w/2,'seed tray stays on the walkable approach outside the seed-house footprint');
+    assert.ok(city.activityStations.group.getObjectByName('sky-seed-classification-table'));
+    assert.ok(city.activityStations.group.getObjectByName('sky-seed-classification-bin-2'));
     assert.equal(city.activityStations.group.parent,city.host.frame);
     city.update({kind:'summit'},0);
     assert.equal(city.activityStations.group.visible,false);

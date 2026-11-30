@@ -26,16 +26,22 @@ export function buildGoalBSkyActivityStations(){
   const group=new Group();group.name='goal-b-sky-exploration-stations';
   group.userData={domainId:'sky-city-Y750',activityAuthority:false,network:false,persistence:false};
   const cardGeometry=new BoxGeometry(.18,.12,.12),dialGeometry=new TorusGeometry(.13,.025,5,12);
+  const seedTopGeometry=new BoxGeometry(1.46,.12,.80),seedLegGeometry=new BoxGeometry(.10,.72,.10),seedBinGeometry=new BoxGeometry(.34,.06,.22);
   const consoleTopGeometry=new BoxGeometry(1.16,.12,.62),consoleLegGeometry=new BoxGeometry(.09,.72,.09);
   const seedMaterials=['#bd8060','#779e58','#d7d9a4'].map(color=>new MeshStandardMaterial({color,roughness:.82}));
   const brass=new MeshStandardMaterial({color:'#b89963',metalness:.36,roughness:.58});
   const consoleWood=new MeshStandardMaterial({color:'#80694c',roughness:.88});
+  const seedWood=new MeshStandardMaterial({color:'#947653',roughness:.9});
+  const seedBinMaterials=['#bd8060','#779e58','#d7d9a4'].map(color=>new MeshStandardMaterial({color,roughness:.86}));
+  const seedTop=new Mesh(seedTopGeometry,seedWood);seedTop.name='sky-seed-classification-table';seedTop.position.set(seedStation.x,.84,seedStation.z);seedTop.userData={activityId:'sky-city.seed-classification',domainId:'sky-city-Y750',partId:'seed-table-top',interactive:false,authority:false,collision:false};group.add(seedTop);
+  for(const dx of [-.62,.62])for(const dz of [-.30,.30]){const leg=new Mesh(seedLegGeometry,seedWood);leg.name='sky-seed-classification-table-leg';leg.position.set(seedStation.x+dx,.40,seedStation.z+dz);leg.userData={activityId:'sky-city.seed-classification',domainId:'sky-city-Y750',partId:'seed-table-leg',interactive:false,authority:false,collision:false};group.add(leg);}
+  for(let i=0;i<3;i++){const bin=new Mesh(seedBinGeometry,seedBinMaterials[i]!);bin.name=`sky-seed-classification-bin-${i}`;bin.position.set(seedStation.x-.42+i*.42,.96,seedStation.z+.42);bin.userData={activityId:'sky-city.seed-classification',domainId:'sky-city-Y750',partId:`seed-bin-${i}`,interactive:false,authority:false,collision:false};group.add(bin);}
   const consoleTop=new Mesh(consoleTopGeometry,consoleWood);consoleTop.name='sky-star-map-console-top';consoleTop.position.set(starStation.x,.82,starStation.z+1.4);consoleTop.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:'console-top',interactive:false,authority:false,collision:false};group.add(consoleTop);
   for(const dx of [-.48,.48])for(const dz of [-.22,.22]){const leg=new Mesh(consoleLegGeometry,consoleWood);leg.name='sky-star-map-console-leg';leg.position.set(starStation.x+dx,.40,starStation.z+1.4+dz);leg.userData={activityId:'sky-city.star-map-calibration',domainId:'sky-city-Y750',partId:'console-leg',interactive:false,authority:false,collision:false};group.add(leg);}
   for(let i=0;i<6;i++){
     const token=new Mesh(cardGeometry,seedMaterials[i%3]!);
     token.name=`sky-seed-sort-card-${i}`;
-    token.position.set(seedStation.x-.32+(i%3)*.32,1.14,seedStation.z-.18+Math.floor(i/3)*.28);
+    token.position.set(seedStation.x-.32+(i%3)*.32,1.02,seedStation.z-.18+Math.floor(i/3)*.28);
     token.userData={activityId:'sky-city.seed-classification',domainId:'sky-city-Y750',partId:`seed-${i}`,interactive:true,authority:false,collision:false};group.add(token);
   }
   const dials=new Group();dials.name='sky-star-map-calibration-dials';
@@ -45,7 +51,7 @@ export function buildGoalBSkyActivityStations(){
   }
   group.add(dials);
   let disposed=false;
-  return Object.freeze({group,seedStation,starStation,dispose(){if(disposed)return;disposed=true;cardGeometry.dispose();dialGeometry.dispose();consoleTopGeometry.dispose();consoleLegGeometry.dispose();seedMaterials.forEach(m=>m.dispose());brass.dispose();consoleWood.dispose();group.removeFromParent();group.clear();}});
+  return Object.freeze({group,seedStation,starStation,dispose(){if(disposed)return;disposed=true;cardGeometry.dispose();dialGeometry.dispose();seedTopGeometry.dispose();seedLegGeometry.dispose();seedBinGeometry.dispose();consoleTopGeometry.dispose();consoleLegGeometry.dispose();seedMaterials.forEach(m=>m.dispose());seedBinMaterials.forEach(m=>m.dispose());brass.dispose();consoleWood.dispose();seedWood.dispose();group.removeFromParent();group.clear();}});
 }
 
 /**

@@ -12,8 +12,9 @@
     h1{font:inherit;font-size:1.24rem;font-weight:700;margin:0 0 5px}p{margin:6px 0 0;line-height:1.5;font-size:.9rem}
     nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}button{font:inherit;color:inherit;background:#3f554b;border:1px solid #c6d5b381;border-radius:5px;padding:5px 10px;cursor:pointer}button:focus-visible{outline:2px solid #f5cf79}button[aria-pressed=true]{background:#d8d9ad;color:#1d3028}
     #reticle{position:fixed;top:50%;left:50%;height:4px;width:4px;transform:translate(-50%,-50%);border:1px solid #182a22;border-radius:50%;background:#fffbe7;pointer-events:none}
-    #activity{position:fixed;right:clamp(14px,4vw,36px);bottom:clamp(14px,4vw,36px);max-width:min(520px,calc(100vw - 28px));padding:12px 14px;background:#263934ed;border:1px solid #d1ddbc80;border-radius:10px}
+    #activity{position:fixed;top:clamp(14px,4vw,36px);right:clamp(14px,4vw,36px);max-width:min(520px,calc(100vw - 28px));padding:12px 14px;background:#263934ed;border:1px solid #d1ddbc80;border-radius:10px}
     #activity[hidden]{display:none}#activity-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#activity-status{margin:0;line-height:1.45}
+    @media(max-width:760px){#activity{top:auto;bottom:clamp(14px,4vw,36px);left:14px;right:14px;max-width:none}}
   </style>
 </head>
 <body>
