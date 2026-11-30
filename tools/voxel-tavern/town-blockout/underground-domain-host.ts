@@ -16,7 +16,7 @@ import { resolveR30ShaftContract } from './town-c-r30-shaft-contract.js';
 import {r30DeepFrames,r30DeepLocalFeet,r30DeepWorldFeet,r30DepthLinks,r30DeepRoomProposals} from './town-c-r30-deep-layer-contract.js';
 import {createR30DeepHost} from './town-c-r30-deep-host.js';
 import type {R30PumpHouseBridge} from './town-c-r30-pump-port.js';
-import {mountR30InterlayerLift,r30InterlayerLiftSite,splitR30LiftAperture,type R30InterlayerRide} from './town-c-r30-interlayer-lift.js';
+import {mountR30InterlayerLift,r30InterlayerLiftSite,splitR30LiftAperture,sampleR30InterlayerRide,type R30InterlayerRide} from './town-c-r30-interlayer-lift.js';
 import {createR30C2Consumer,type R30DeepRoomPort} from './town-c-r30-c2-consumer.js';
 import {createR30OreActions} from './town-c-r30-ore-actions.js';
 import {createR30CrystalHost,type R30CrystalBridge} from './town-c-r30-crystal-host.js';
@@ -673,6 +673,37 @@ export function mountUndergroundDomainHost(options: Readonly<{
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
   }
+  /** Narrow transport consumer for the sole external movement owner.
+   * These are support proposals, never trip allocation or a pose commit.
+   * Read the live accepted receipt, not a caller-supplied arrival coordinate. */
+  function interlayerDeparture(toDomain:string){
+    const port=options.interlayerRide,from=options.readAcceptedDomainFoot?.();
+    if(!port||!interlayerLift||!from||!port.lowerOpeningCertified()||!deepHost.lowerApertureReady()||!mounted.hasUpperLiftAperture?.())return;
+    const {upper,lower}=r30InterlayerLiftSite;
+    const pair=from.domainId===upper.domainId&&toDomain===lower.domainId?[upper,lower]:
+      from.domainId===lower.domainId&&toDomain===upper.domainId?[lower,upper]:undefined;
+    if(!pair)return;
+    const [a,b]=pair;
+    const live=port.read(),cue=live&&sampleR30InterlayerRide(live,port.now());
+    if(live&&(!cue||!cue.arrived))return;
+    if(!(Math.hypot(from.east-a.foot.east,from.north-a.foot.north,from.height-a.foot.height)<=.025))return;
+    const local=domainPassageAt(a.domainId,from.east,from.north);
+    if(!local||Math.abs(local.floor-from.height)>.025)return;
+    const destination=b.domainId===lower.domainId?deepHost.supportsArrival(b.domainId,b.foot):
+      Math.abs((passageAt(b.foot.east,b.foot.north)?.floor??Infinity)-b.foot.height)<.025;
+    if(!destination)return;
+    return {linkId:r30InterlayerLiftSite.id,from:{domainId:a.domainId,...a.foot},to:{domainId:b.domainId,...b.foot}};
+  }
+  function interlayerArrival(riderId:string,tripId:number){
+    const port=options.interlayerRide,live=port?.read();
+    if(!port||!live||!riderId||live.riderId!==riderId||live.id!==tripId||!sampleR30InterlayerRide(live,port.now())?.arrived)return;
+    const accepted=options.readAcceptedDomainFoot?.();
+    if(accepted?.domainId!==live.fromDomain)return;
+    const proposal=interlayerDeparture(live.toDomain);
+    const current=port.read();
+    if(!proposal||!current||current.id!==live.id||current.riderId!==live.riderId||current.fromDomain!==live.fromDomain||current.toDomain!==live.toDomain||current.departedAt!==live.departedAt||current.travelMs!==live.travelMs||current.linkId!==live.linkId)return;
+    return {...proposal,tripId:live.id,riderId:live.riderId};
+  }
   const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();registerCaveLayer('crystal-cavern',crystalHost?.mounted?.group);mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();registerCaveLayer('deep-mine',deepHost.mounted?.group);deepAssembly.sync();registerCaveLayer('warrior-city',deepAssembly.mountedLayerRoot('minus165'));registerCaveLayer('vault',deepAssembly.mountedLayerRoot('minus190'));
     // When the physically connected passage is active, retain the adjacent
     // second-mine geometry without enabling its movement domain.
@@ -695,7 +726,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     deepLayerContract:shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered'
       ?{frames:r30DeepFrames,localFeet:r30DeepLocalFeet,worldFeet:r30DeepWorldFeet,
         links:r30DepthLinks,roomProposals:r30DeepRoomProposals,productionReady:false as const}:undefined,
-    resolveMineStep,domainPassageAt,resolveUndergroundStep,
+    resolveMineStep,domainPassageAt,resolveUndergroundStep,interlayerDeparture,interlayerArrival,
     canStandUpInDomain:(domain:string,east:number,north:number)=>domainPassageAt(domain,east,north,'standing')!==undefined,
     canStandUp:(east:number,north:number)=>passageAt(east,north,'standing')!==undefined,
     floorAt: (east: number, north: number,posture:'standing'|'crouching'='standing') => passageAt(east, north,posture)?.floor,
