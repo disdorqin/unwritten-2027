@@ -1,0 +1,103 @@
+{
+  "cloudOnly": true,
+  "source": "a1ec669f19baf25a2c9f5e22d04043a170e6f33f",
+  "status": "passed",
+  "scope": "actual full sky city candidate; exterior art cameras and local supported tree pose; not transfer",
+  "shots": [
+    {
+      "pose": "cliff",
+      "mode": "before",
+      "camera": [
+        -82,
+        721,
+        82
+      ],
+      "draws": 250,
+      "triangles": 181020
+    },
+    {
+      "pose": "cliff",
+      "mode": "sample",
+      "camera": [
+        -82,
+        721,
+        82
+      ],
+      "draws": 235,
+      "triangles": 342940
+    },
+    {
+      "pose": "panorama",
+      "mode": "before",
+      "camera": [
+        70,
+        782,
+        92
+      ],
+      "draws": 252,
+      "triangles": 181180
+    },
+    {
+      "pose": "panorama",
+      "mode": "sample",
+      "camera": [
+        70,
+        782,
+        92
+      ],
+      "draws": 235,
+      "triangles": 342940
+    },
+    {
+      "pose": "tree",
+      "mode": "before",
+      "camera": [
+        -12,
+        751.65,
+        2
+      ],
+      "foot": {
+        "x": -12,
+        "y": 0,
+        "z": 2
+      },
+      "draws": 195,
+      "triangles": 157170
+    },
+    {
+      "pose": "tree",
+      "mode": "sample",
+      "camera": [
+        -12,
+        751.65,
+        2
+      ],
+      "foot": {
+        "x": -12,
+        "y": 0,
+        "z": 2
+      },
+      "draws": 194,
+      "triangles": 320210
+    }
+  ],
+  "errors": [],
+  "step": "tree-sample",
+  "motion": {
+    "start": {
+      "x": -12,
+      "y": 0,
+      "z": 2
+    },
+    "inside": {
+      "x": -12,
+      "y": 0,
+      "z": 3.47288
+    },
+    "end": {
+      "x": -12,
+      "y": 0,
+      "z": 2.112880000000001
+    }
+  }
+}
