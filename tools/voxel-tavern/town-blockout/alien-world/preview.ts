@@ -70,6 +70,15 @@ let frameCount = 0;
 let fps = 0;
 let buildMs = 0;
 const keys = new Set<string>();
+const touchMode=matchMedia('(pointer: coarse)').matches;
+const touchMoves=new Map<number,string>();
+let lookTouch:{id:number;x:number;y:number}|undefined;
+function clearInput(){keys.clear();touchMoves.clear();lookTouch=undefined;}
+function syncControlMode(){
+ $('touch-controls').hidden=!touchMode||!walking;
+ document.body.classList.toggle('touch-walking',touchMode&&walking);
+ $('walk').classList.toggle('active',walking);
+}
 const terrainTextureByPath = new Map<string, Promise<THREE.Texture>>();
 const interactionRaycaster = new THREE.Raycaster();
 let interactionState: GoalAInteractionState | undefined;
@@ -147,7 +156,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
     return;
   }
   if (document.pointerLockElement) document.exitPointerLock();
-  walking = false;savedWalk=undefined;keys.clear();
+  walking = false;savedWalk=undefined;clearInput();syncControlMode();
   orbit.enabled = true;
   if (active) {
     scene.remove(active.root); // prepare owns the old scene teardown
@@ -184,7 +193,7 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
 function setWalking(next: boolean): void {
   if (!active) return;
   if(next===walking)return;
-  keys.clear();focusedInteraction=undefined;
+  clearInput();focusedInteraction=undefined;
   if(!next){
     // Escape may be consumed by the browser. Retain the exact foot and view.
     savedWalk={position:camera.position.clone(),yaw,pitch};
@@ -206,9 +215,9 @@ function setWalking(next: boolean): void {
     }
     syncEye();
     $('position').textContent=`${camera.position.x.toFixed(1)} / ${(-camera.position.z).toFixed(1)} / ${(camera.position.y-1.65).toFixed(1)}`;
-    canvas.requestPointerLock?.();
+    if(!touchMode)canvas.requestPointerLock?.();
   }
-  $('walk').classList.toggle('active',walking);
+  syncControlMode();
 }
 
 function syncEye(): void {
@@ -376,28 +385,34 @@ function completeFocusedInteraction(): void {
   $('interaction-prompt').innerHTML = `<strong>✓ ${interactionSpec.label}</strong>${result.message}`;
 }
 
-window.addEventListener('keydown', (event) => {
-  if (event.code === 'KeyF') { if(!event.repeat)setWalking(!walking); return; }
+function controlAction(code:string,repeat=false):boolean {
+  if(code==='Pause'){setWalking(false);return true;}
+  if(code==='KeyF'){if(!repeat)setWalking(!walking);return true;}
   if (activeDomain.id === 'alien-signal-relay' && relayCanOperate()) {
     const actions: Partial<Record<string, RelayCalibrationAction>> = {
       KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
       KeyE: relayCalibration.status === 'idle' ? 'start' : 'lock', KeyR: 'reset', Escape: 'cancel',
     };
-    const action = actions[event.code];
-    if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateRelay(action); return; }
+    const action = actions[code];
+    if(action&&!repeat){operateRelay(action);return true;}
   }
-  if (activeDomain.id === 'alien-red-quarry' && interactionState?.completed && (geologyState.status !== 'success' || event.code === 'KeyR') && candidateCanOperate('alien-red-quarry')) {
+  if (activeDomain.id === 'alien-red-quarry' && interactionState?.completed && (geologyState.status !== 'success' || code === 'KeyR') && candidateCanOperate('alien-red-quarry')) {
     const actions: Partial<Record<string, RedGeologyAction>> = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyE: geologyState.status === 'idle' ? 'start' : 'analyze', KeyR: 'reset', Escape: 'cancel' };
-    const action = actions[event.code];
-    if (action && !event.repeat) { event.preventDefault(); event.stopPropagation(); operateGeology(action); return; }
+    const action = actions[code];
+    if(action&&!repeat){operateGeology(action);return true;}
   }
-  if (event.code === 'KeyE' && !event.repeat) { event.preventDefault(); if(!acceptLocalReturn())completeFocusedInteraction(); return; }
-  keys.add(event.code);
+  if(code==='KeyE'&&!repeat){if(!acceptLocalReturn())completeFocusedInteraction();return true;}
+  return false;
+}
+window.addEventListener('keydown',(event)=>{
+ if(controlAction(event.code,event.repeat)){event.preventDefault();event.stopPropagation();return;}
+ keys.add(event.code);
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
-window.addEventListener('blur',()=>keys.clear());
+window.addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
 document.addEventListener('pointerlockchange', () => {
-  if (!document.pointerLockElement && walking) setWalking(false);
+  if(!touchMode&&!document.pointerLockElement&&walking)setWalking(false);
 });
 document.addEventListener('mousemove', (event) => {
   if (!walking || document.pointerLockElement !== canvas) return;
@@ -405,13 +420,38 @@ document.addEventListener('mousemove', (event) => {
   pitch = Math.max(-1.25, Math.min(1.25, pitch - event.movementY * 0.0019));
   syncEye();
 });
-canvas.addEventListener('click', () => { if (walking && !document.pointerLockElement) canvas.requestPointerLock?.(); });
+canvas.addEventListener('click',()=>{if(!touchMode&&walking&&!document.pointerLockElement)canvas.requestPointerLock?.()});
+const touchControls=$('touch-controls');
+touchControls.addEventListener('pointerdown',event=>{
+ if(!touchMode||!walking)return;
+ const button=(event.target as HTMLElement).closest<HTMLButtonElement>('button[data-move]');
+ if(!button||!button.dataset.move)return;
+ event.preventDefault();button.setPointerCapture(event.pointerId);touchMoves.set(event.pointerId,button.dataset.move);
+});
+const releaseTouch=(event:PointerEvent)=>{touchMoves.delete(event.pointerId)};
+for(const name of ['pointerup','pointercancel','lostpointercapture'] as const)touchControls.addEventListener(name,releaseTouch);
+touchControls.addEventListener('click',event=>{
+ if(!touchMode||!walking)return;
+ const button=(event.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]');
+ if(button?.dataset.action)controlAction(button.dataset.action);
+});
+canvas.addEventListener('pointerdown',event=>{
+ if(!touchMode||!walking||lookTouch)return;
+ event.preventDefault();canvas.setPointerCapture(event.pointerId);lookTouch={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+canvas.addEventListener('pointermove',event=>{
+ if(!walking||lookTouch?.id!==event.pointerId)return;
+ yaw-=(event.clientX-lookTouch.x)*.006;pitch=Math.max(-1.25,Math.min(1.25,pitch-(event.clientY-lookTouch.y)*.005));
+ lookTouch.x=event.clientX;lookTouch.y=event.clientY;syncEye();
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture'] as const)canvas.addEventListener(name,event=>{if(lookTouch?.id===event.pointerId)lookTouch=undefined});
+function moveHeld(code:string){return keys.has(code)||[...touchMoves.values()].includes(code)}
 
 function walk(delta: number): void {
   if (!walking || !active) return;
   const speed = (keys.has('ShiftLeft') ? 7 : 4.1) * delta;
-  const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
-  const side = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
+  const forward=Number(moveHeld('KeyW'))-Number(moveHeld('KeyS'));
+  const side=Number(moveHeld('KeyD'))-Number(moveHeld('KeyA'));
   if (!forward && !side) return;
   const length = Math.hypot(forward, side) || 1;
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw);

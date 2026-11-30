@@ -34,6 +34,23 @@ h1 { margin: 12px 0 6px; font-size: 20px; line-height: 1.25; }
 .interaction-prompt strong { display: block; margin-bottom: 3px; color: #b8e7d4; font-size: 13px; }
 .interaction-prompt kbd { margin: 0 5px 0 0; color: #e3f5ee; }
 .interaction-prompt[hidden] { display: none; }
-body.hud-hidden .interaction-prompt { display: block; }
+body.hud-hidden .interaction-prompt:not([hidden]) { display: block; }
 .bottom-note { position: fixed; bottom: 14px; left: 20px; right: 20px; display: flex; justify-content: space-between; text-shadow: 0 1px 8px #000; color: #adbab5; }
-@media (max-width: 760px) { .toolbar { inset: 8px; flex-wrap: wrap; } .brand { width: calc(100% - 10px); } .toolbar label { flex: 1; } select { min-width: 0; width: 100%; } .panel { top: 140px; left: 8px; width: 238px; padding: 12px; } h1 { font-size: 17px; } .interaction-prompt { bottom: 10%; min-width: 210px; padding: 10px 12px; font-size: 11px; } .bottom-note { left: 8px; right: 8px; font-size: 8px; } }
+#touch-controls { position:fixed; z-index:4; left:12px; right:12px; bottom:calc(20px + env(safe-area-inset-bottom)); display:flex; justify-content:space-between; align-items:end; pointer-events:none; }
+#touch-controls[hidden] { display:none; }
+#touch-controls button { pointer-events:auto; touch-action:none; min-width:48px; min-height:48px; font-size:16px; background:#172127e8; border-color:#b2d1ca66; user-select:none; }
+#touch-controls button:active { background:#47615d; }
+.touch-direction { display:grid; grid-template-columns:repeat(3,48px); gap:5px; }
+.touch-direction button:first-child { grid-column:2; }
+.touch-direction button:nth-child(2) { grid-column:1; }
+.touch-actions { display:grid; gap:8px; }
+body.touch-walking #world { touch-action:none; }
+body.touch-walking .interaction-prompt { bottom:150px; }
+body.touch-walking .interaction-prompt button { min-height:44px; }
+body.touch-walking .panel .hint,body.touch-walking .panel-head,body.touch-walking .panel h1,body.touch-walking .panel #description,body.touch-walking .panel .anchors { display:none; }
+body.touch-walking .panel { width:min(220px,56vw); padding:8px; }
+body.touch-walking .metrics { margin:0 0 5px; gap:4px; }
+body.touch-walking .metrics div { min-height:28px; padding:3px 5px; }
+body.touch-walking .metrics div:nth-child(-n+4) { display:none; }
+body.touch-walking .bottom-note { display:none; }
+@media (max-width: 760px) { .toolbar { inset: 8px 8px auto; flex-wrap: wrap; z-index:5; } .toolbar button { flex:1 1 0; min-width:0; min-height:44px; } .brand { width: calc(100% - 10px); min-width:0; } .toolbar label { flex:1 1 calc(50% - 10px); min-width:0; } select { min-width: 0; width: 100%; } .panel { top: 186px; left: 8px; width: 238px; padding: 12px; pointer-events:none; } h1 { font-size: 17px; } .interaction-prompt { bottom: 10%; min-width: 210px; padding: 10px 12px; font-size: 11px; } .bottom-note { left: 8px; right: 8px; font-size: 8px; } }
