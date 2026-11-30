@@ -1,0 +1,285 @@
+{
+  "source": "9f0d42467c23fc78ca4d7f6522ebd118059044e2",
+  "trackedDirty": "",
+  "status": "passed",
+  "errors": [],
+  "shots": [
+    {
+      "name": "bridge-entry-before",
+      "foot": {
+        "east": 256,
+        "north": 293.2,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "before",
+      "draws": 120,
+      "triangles": 22278
+    },
+    {
+      "name": "bridge-entry-sample",
+      "foot": {
+        "east": 256,
+        "north": 293.2,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 293,
+      "triangles": 43428
+    },
+    {
+      "name": "bridge-main-before",
+      "foot": {
+        "east": 256,
+        "north": 297.15,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "before",
+      "draws": 36,
+      "triangles": 3468
+    },
+    {
+      "name": "bridge-main-sample",
+      "foot": {
+        "east": 256,
+        "north": 297.15,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 111,
+      "triangles": 11866
+    },
+    {
+      "name": "bridge-detail-before",
+      "foot": {
+        "east": 256,
+        "north": 298.7,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "before",
+      "draws": 22,
+      "triangles": 348
+    },
+    {
+      "name": "bridge-detail-sample",
+      "foot": {
+        "east": 256,
+        "north": 298.7,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 62,
+      "triangles": 4490
+    },
+    {
+      "name": "bridge-chart-before",
+      "foot": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "before",
+      "draws": 86,
+      "triangles": 14928
+    },
+    {
+      "name": "bridge-chart-sample",
+      "foot": {
+        "east": 252.45,
+        "north": 295.8,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 178,
+      "triangles": 26488
+    },
+    {
+      "name": "bridge-walk-in",
+      "foot": {
+        "east": 256,
+        "north": 297.2243000000004,
+        "height": 6
+      },
+      "yaw": 0,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 104,
+      "triangles": 10978
+    },
+    {
+      "name": "reactor-entry-before",
+      "foot": {
+        "east": 256,
+        "north": 218.8,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "before",
+      "draws": 151,
+      "triangles": 21392
+    },
+    {
+      "name": "reactor-entry-sample",
+      "foot": {
+        "east": 256,
+        "north": 218.8,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 418,
+      "triangles": 62350
+    },
+    {
+      "name": "reactor-main-before",
+      "foot": {
+        "east": 256,
+        "north": 214.8,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "before",
+      "draws": 88,
+      "triangles": 6960
+    },
+    {
+      "name": "reactor-main-sample",
+      "foot": {
+        "east": 256,
+        "north": 214.8,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 299,
+      "triangles": 40372
+    },
+    {
+      "name": "reactor-detail-before",
+      "foot": {
+        "east": 256,
+        "north": 213.35,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "before",
+      "draws": 80,
+      "triangles": 6864
+    },
+    {
+      "name": "reactor-detail-sample",
+      "foot": {
+        "east": 256,
+        "north": 213.35,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 266,
+      "triangles": 36060
+    },
+    {
+      "name": "reactor-side-before",
+      "foot": {
+        "east": 254,
+        "north": 211.28,
+        "height": -6
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "art": "before",
+      "draws": 706,
+      "triangles": 44152
+    },
+    {
+      "name": "reactor-side-sample",
+      "foot": {
+        "east": 254,
+        "north": 211.28,
+        "height": -6
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 889,
+      "triangles": 74076
+    },
+    {
+      "name": "reactor-walk-in",
+      "foot": {
+        "east": 256,
+        "north": 214.7753500000004,
+        "height": -6
+      },
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "art": "sample",
+      "draws": 299,
+      "triangles": 40372
+    }
+  ],
+  "walks": [
+    {
+      "room": "bridge",
+      "start": {
+        "east": 256,
+        "north": 293.2,
+        "height": 6
+      },
+      "inside": {
+        "east": 256,
+        "north": 297.2243000000004,
+        "height": 6
+      },
+      "exit": {
+        "east": 256,
+        "north": 293.3169,
+        "height": 6
+      },
+      "walked": 7.9317000000008875,
+      "blocked": 0
+    },
+    {
+      "room": "reactor",
+      "start": {
+        "east": 256,
+        "north": 218.8,
+        "height": -6
+      },
+      "inside": {
+        "east": 256,
+        "north": 214.7753500000004,
+        "height": -6
+      },
+      "exit": {
+        "east": 256,
+        "north": 218.68310000000002,
+        "height": -6
+      },
+      "walked": 7.932399999999234,
+      "blocked": 0
+    }
+  ],
+  "step": "reactor short native entry/return"
+}
