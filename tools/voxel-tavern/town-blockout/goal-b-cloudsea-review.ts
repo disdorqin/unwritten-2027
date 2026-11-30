@@ -36,7 +36,7 @@ const look = createDesktopLook(renderer.domElement, () => true, (dyaw, dpitch) =
 const parts = ['snow-wing', 'booster', 'navigation-core'] as const;
 let partIndex = 0;
 let lastAction = 'idle';
-function handleKey(code: string) {
+function handleKey(code: string, input: 'keyboard' | 'touch' = 'keyboard') {
   if (code === 'KeyE' && !airborne) {
     if (assembled && Math.hypot(foot.east - flight.runway.start.east, foot.north - flight.runway.start.north) < .7 &&
       Math.abs(foot.height - flight.runway.start.height) < .08) {
@@ -46,14 +46,14 @@ function handleKey(code: string) {
     const focused = candidate.assemblyActivity.focus(foot);
     lastAction = `E:${focused.accepted ? 'focused' : focused.reason}`;
     if (candidate.assemblyActivity.snapshot().state !== 'active') {
-      const started = candidate.assemblyActivity.start('keyboard', performance.now());
+      const started = candidate.assemblyActivity.start(input, performance.now());
       lastAction += `/${started.accepted ? 'started' : started.reason}`;
     }
   }
   if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
     const requestedIndex = Number(code.at(-1)) - 1;
     if (requestedIndex === partIndex && partIndex < parts.length) {
-      const result = candidate.assemblyActivity.install(parts[requestedIndex]!, 'keyboard', performance.now());
+      const result = candidate.assemblyActivity.install(parts[requestedIndex]!, input, performance.now());
       if (result.accepted) partIndex++;
       assembled = partIndex === parts.length;
       lastAction = `${code}:${result.accepted ? result.stage : result.reason}`;
@@ -66,6 +66,16 @@ addEventListener('keydown', event => {
   if (!event.repeat && ['KeyE', 'KeyR', 'Digit1', 'Digit2', 'Digit3'].includes(event.code)) handleKey(event.code);
 });
 addEventListener('keyup', event => keys.delete(event.code)); addEventListener('blur', () => keys.clear());
+document.querySelectorAll<HTMLButtonElement>('[data-hold]').forEach(button => {
+  const code = button.dataset.hold!;
+  button.addEventListener('pointerdown', event => { event.preventDefault(); button.setPointerCapture(event.pointerId); keys.add(code); });
+  const release = (event: PointerEvent) => { event.preventDefault(); keys.delete(code); };
+  button.addEventListener('pointerup', release); button.addEventListener('pointercancel', release);
+  button.addEventListener('lostpointercapture', () => keys.delete(code));
+});
+document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(button => {
+  button.addEventListener('click', () => handleKey(button.dataset.action!, 'touch'));
+});
 function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 resize(); addEventListener('resize', resize);
 function walk(east: number, north: number) {
