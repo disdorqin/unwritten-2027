@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 import {Box3,Vector3,Mesh,Group} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {weiyangArtModelNames,type WeiyangArtKit,type WeiyangArtModelName,placeWeiyangArtModel} from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-art-kit.ts';
+import {mountWeiyangFinalArt} from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-final-art';
+import {createGoalBWeiyangLifeBand} from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-life-band';
 import {createGoalBWeiyangCanonCabins} from '../tools/voxel-tavern/town-blockout/goal-b-weiyang-canon-cabins.ts';
 
 const blobs=['2662e373e0176adbf830ab84d368472b4c64483c','3b9f2f2e2d38dcc39647277ea66f8efbe788f47b','460b015bb790f6775728f212bf9b71a9435a637d','a6241ed6a999694933c272cd5a0a60f5b88315b3','64ea6c8e2f4bf0e6ba4f654b81c84e72d7b712ac','96313ee508685903926ff60167a406c1850a16ac','a8f4cb6b1f482513abbf3edd47ae1725f550a5ec','b4c00e9d439616c886744aedd14ff8ecee8a2583'];
@@ -33,6 +35,26 @@ test('D-Art01 mounts the eight original GLBs and keeps frozen cabin support and 
    const [e,z]=at(p,...(id==='bridge'?[3.7,4.96]:[0,6.72]) as [number,number]);
    assert.equal(sample.isWalkable(e,z,id,.28),false,id+' real equipment footprint');
   }
+  for(const id of ['broadcast','captain','docking'] as const){
+   const port=sample.cabins.find(c=>c.id===id)!.port;
+   assert.ok(sample.group.getObjectByName('weiyang-final-art-'+id));
+   for(let x=-4.8;x<=4.8;x+=.25)for(let n=-.8;n<=9.8;n+=.25){
+    const [e,z]=at(port,x,n);
+    assert.equal(sample.floorHeightAt(e,z,id),legacy.floorHeightAt(e,z,id));
+    assert.equal(sample.isWalkable(e,z,id,.28),legacy.isWalkable(e,z,id,.28));
+   }
+  }
+  const oldLife=createGoalBWeiyangLifeBand(),newLife=createGoalBWeiyangLifeBand();
+  const lifeArt=mountWeiyangFinalArt(kit,[],newLife.group);
+  try{
+   assert.equal(lifeArt.groups.length,8);
+   assert.equal(newLife.group.getObjectByName('life-engine-engine-service-console')?.visible,false);
+   assert.ok(newLife.group.getObjectByName('life-engine-real-engine-service-console-0'));
+   for(let e=296;e<=348;e+=.5)for(let n=247.5;n<=264.5;n+=.5){
+    assert.equal(newLife.floorHeightAt(e,n),oldLife.floorHeightAt(e,n));
+    assert.equal(newLife.isWalkable(e,n,.28),oldLife.isWalkable(e,n,.28));
+   }
+  }finally{lifeArt.dispose();oldLife.dispose();newLife.dispose();}
   const p=sample.cabins.find(c=>c.id==='reactor')!.port;
   assert.equal(sample.isWalkable(...at(p,2,6.72),'reactor',.28),true);
   assert.equal(sample.group.getObjectByName('reactor-core-shell')?.visible,false);

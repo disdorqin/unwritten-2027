@@ -26,7 +26,23 @@ let deck:WeiyangDeckId='middle', foot:WeiyangPassengerFoot={east:294,north:256,h
 // Explicit isolated art-review start poses. These are not gameplay spawns,
 // teleport authority or proof of a long route. The normal review is unchanged.
 const artInspect=params.get('art-inspect'),pose=params.get('pose')??'entry';
-if(artInspect==='bridge'||artInspect==='reactor'){
+if(artInspect==='broadcast'||artInspect==='captain'||artInspect==='docking'){
+ const port=ship.ports.find(c=>c.id===artInspect)!.port;
+ const theta=port.yaw+Math.PI;
+ const coords=artInspect==='broadcast'?(pose==='entry'?[0,-.8]:[1.65,3.8]):artInspect==='captain'?(pose==='entry'?[0,-.8]:[1.65,4.3]):(pose==='entry'?[0,-.8]:[0,3.4]);
+ const [x,n]=coords,aim=artInspect==='broadcast'&&pose!=='entry'?Math.atan2(-x,8.5-n):artInspect==='captain'&&pose!=='entry'?Math.atan2(-x,5.95-n):0;
+ const east=port.east+Math.cos(theta)*x!-Math.sin(theta)*n!,north=port.north+Math.sin(theta)*x!+Math.cos(theta)*n!;
+ if(!ship.walkableAt(east,north,port.deck,.28))throw Error('Unwalkable art pose '+artInspect+'/'+pose);
+ deck=port.deck;foot={east,north,height:port.height};yaw=aim-theta;
+}else if(artInspect?.startsWith('life-')){
+ const id=artInspect.slice(5),room=ship.lifeBand.rooms.find(r=>r.id===id);if(!room)throw Error('Unknown life room');
+ const start=room.approach,dir={east:room.center.east-start.east,north:room.center.north-start.north},len=Math.hypot(dir.east,dir.north);
+ const t=pose==='entry'?.30:.64;
+ const east=start.east+dir.east*t,north=start.north+dir.north*t;
+ if(!ship.walkableAt(east,north,'middle',.28))throw Error('Unwalkable life art pose '+id+'/'+pose);
+ foot={east,north,height:room.center.height};yaw=Math.atan2(dir.east,dir.north);
+ if(pose!=='entry'&&id!=='cold-storage'&&id!=='berth'&&id!=='escape')yaw=Math.PI/2;
+}else if(artInspect==='bridge'||artInspect==='reactor'){
  const port=ship.ports.find(c=>c.id===artInspect)!.port;
  const points=artInspect==='bridge'
   ?{entry:[0,-.8,0],main:[0,3.15,0],detail:[0,4.70,0],chart:[-3.55,1.8,.0]}

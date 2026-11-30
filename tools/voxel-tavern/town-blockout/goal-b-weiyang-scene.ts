@@ -13,6 +13,7 @@ import { createGoalBWeiyangDeckZones } from './goal-b-weiyang-deck-zones.js';
 import { createGoalBWeiyangLifeBandActivities } from './goal-b-weiyang-life-band-activities.js';
 import { createGoalBWeiyangNavigationActivity } from './goal-b-weiyang-navigation-activity.js';
 import { createGoalBWeiyangEquipmentDiagnosticActivity } from './goal-b-weiyang-equipment-diagnostic-activity.js';
+import {mountWeiyangFinalArt} from './goal-b-weiyang-final-art';
 import type {WeiyangArtKit} from './goal-b-weiyang-art-kit.js';
 
 export type GoalBWeiyangSceneOptions = Readonly<{
@@ -54,6 +55,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       },
       yaw: Math.PI / 2,
     });
+    const lifeArt=options.artKit?mountWeiyangFinalArt(options.artKit,[],lifeBand.group):undefined;
     lifeBandActivities=createGoalBWeiyangLifeBandActivities(lifeBand);
     diagnosticActivity=createGoalBWeiyangEquipmentDiagnosticActivity(lifeBand);
     const deckZones = createGoalBWeiyangDeckZones({
@@ -100,7 +102,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       lifeBandActivities?.dispose();
       navigationActivity?.dispose();
       diagnosticActivity?.dispose();
-      lifeBand.dispose();
+      lifeArt?.dispose();lifeBand.dispose();
       deckZones.dispose();
       cabins.dispose();
       ring.dispose();

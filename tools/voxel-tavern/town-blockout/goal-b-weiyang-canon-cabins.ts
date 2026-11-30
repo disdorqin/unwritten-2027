@@ -5,6 +5,7 @@ import { createGoalBWeiyangMainRing } from './goal-b-weiyang-main-ring.js';
 import { createOrbitalLivingCabin } from './orbital-living-cabin.js';
 import { createOrbitalObservationCabin } from './orbital-observation-cabin.js';
 import { attachGoalBWeiyangCabinDetails } from './goal-b-weiyang-cabin-details.js';
+import {mountWeiyangFinalArt} from './goal-b-weiyang-final-art';
 import {mountWeiyangCabinArt,type WeiyangArtKit} from './goal-b-weiyang-art-kit.js';
 
 export type GoalBWeiyangCabinId = 'docking' | 'bridge' | 'broadcast' | 'captain' | 'reactor';
@@ -89,6 +90,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
   });
   const cabinDetails = attachGoalBWeiyangCabinDetails({ cabins: slots });
   const art=artKit?mountWeiyangCabinArt(artKit,slots.find(slot=>slot.id==='bridge')!.room,slots.find(slot=>slot.id==='reactor')!.room,windowSkyTexture):undefined;
+  const finalArt=artKit?mountWeiyangFinalArt(artKit,slots.map(s=>s.room)):undefined;
   if(art){
     fixtureBlockers.set('bridge',art.blockers.bridge);
     fixtureBlockers.set('reactor',[...(fixtureBlockers.get('reactor')??[]),...art.blockers.reactor]);
@@ -134,7 +136,7 @@ export function createGoalBWeiyangCanonCabins(ringArgument?: Ring, windowSkyText
     if (disposed) return;
     disposed = true;
     group.removeFromParent();
-    art?.dispose();
+    finalArt?.dispose();art?.dispose();
     cabinDetails.dispose();
     for (const item of imported.values()) item.dispose();
     for (const geometry of ownedGeometry) geometry.dispose();
