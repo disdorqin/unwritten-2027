@@ -92,6 +92,21 @@ test('opt-in existing canonical room adapter mounts both ecology layers with sha
    assert.ok(b.min.y>=anchor.height+.97&&b.max.y<=anchor.height+2.3);
   }
   for(const p of dome.scene.route)assert.equal(dome.scene.blocked(p.east,p.north,p.height),false);
+  for(const [room,domain] of [[dome,'alien-garden-dome'],[isles,'alien-garden-isles']] as const){
+   const ground=rooms.terrain[domain],wet=room.group.getObjectByName('garden-'+(domain.endsWith('dome')?'dome':'isles')+'-wetland')!;
+   const water=wet.getObjectByName('canonical-shallow-water-visual') as Mesh;
+   assert.equal(water.userData.support,false);assert.equal(water.userData.collision,false);
+   assert.ok(water.userData.maxDepth<.65);
+   const verts=water.geometry.getAttribute('position');
+   for(let k=0;k<verts.count;k++){
+    const h=ground.supportAt(verts.getX(k),-verts.getZ(k))!;
+    assert.ok(h<=water.userData.level+.001,'water vertices stay over real shallow basin');
+   }
+   for(const rock of wet.children.filter(o=>o.name.startsWith('wetland-rock-outcrop-'))){
+    const b=new Box3().setFromObject(rock),p=b.getCenter(new (await import('three')).Vector3());
+    assert.equal(room.scene.blocked(p.x,-p.z,ground.supportAt(p.x,-p.z)!),true);
+   }
+  }
   const crown=art.getObjectByName('crystal-root-existing-ez-tree-crown')!;
   assert.equal(crown.children.length,10);
   const r=dome.scene.anchors.crystalRootGarden,b=new Box3().setFromObject(crown);
