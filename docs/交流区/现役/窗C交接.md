@@ -379,3 +379,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 C-R04 AX05 地宫侧廊石纹练习候选输入闭环
 - 在仅供评审的原D地宫shell快照上装配既有A-owned `mountR30PalacePatternPractice` 同级活动件，加入第一人称review输入映射（E开始/确认，A/D转纹样，R重玩，Esc取消）和状态提示。活动端通过candidate foot与实际camera朝向验证2.4m/瞄准；错纹样清序、正确“双脊→涡纹→裂纹”成功点亮三个实体槽灯。未修改C2生产层、C2场景/碰撞/剧情权限或公共输入协议。
 - `node tools/verify-goal-a-palace-ca02.mjs .evidence/goal-a-ca02-palace`完成六个既有候选机位及AX05键盘路径：错误首纹拒绝、正确序列成功、R复位、Esc取消、偏轴启动拒绝；页错0。完成画面`.evidence/goal-a-ca02-palace/ax05-pattern-complete.jpg`已查看，评审确认棋盘/纹样/槽灯及反馈可见。仍为review snapshot候选，不等于C2 production shell、玩家生产键鼠/触屏接线或多人/正式剧情验收。
+
+## 2026-11-30 C-R04 AX04 锻造温窗练习候选键盘闭环
+- 既有Goal-A本地铁匠铺review fixture新增AX04固定机位与普通键盘路径：E开始/检查、A/D选冷却/锻烧/淬火温窗、R重玩、Esc取消；原三击铁锭命中及温窗状态模型随输入变色，整项保留在A-owned本地锻造练习，不调用C2 U7锻炉、锻造库存或正式权限。
+- `node tools/verify-underground-warrior-forge.mjs .evidence/goal-a-forge`通过：4个铁匠铺视角×两种候选手灯态、入口W前行3.0m且拒绝0；错温窗被拒后，键盘完成cooling→forging→quenching，再R重玩/Esc取消，现场反馈与模型更新可见，异常0。截图`.evidence/goal-a-forge/ax04-practice-complete.png`留存。仍为离线独立场景，不是勇士城生产C2 viewer、U7正式锻炉、多人/手机输入验收。

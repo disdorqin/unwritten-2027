@@ -38,7 +38,19 @@ try{
   await page.keyboard.up('w');
   const walk=await page.evaluate(()=>window.forgeReview.inspect());
   assert.ok(walk.trustedW>0);assert.ok(walk.walked>=2.99);assert.ok(walk.clear);assert.equal(walk.rejected,0);
-  result.entryWalk=walk;assert.deepEqual(result.errors,[]);result.passed=true;
+  result.entryWalk=walk;
+  assert.ok(await page.evaluate(()=>window.forgeReview.setView('forge-practice')),'AX04 anvil practice view must have support');
+  const hud=page.locator('#forge-practice-review-hud');await hud.waitFor({state:'visible'});await page.locator('canvas').click({position:{x:640,y:360}});
+  await page.keyboard.press('e');await page.keyboard.press('e');
+  let practice=await page.evaluate(()=>window.forgeReview.inspect());assert.equal(practice.pattern.step,0);assert.match(practice.pattern.message,/温窗错位/);
+  await page.keyboard.press('a');await page.keyboard.press('e');await page.keyboard.press('d');await page.keyboard.press('e');await page.keyboard.press('d');await page.keyboard.press('e');
+  practice=await page.evaluate(()=>window.forgeReview.inspect());assert.equal(practice.pattern.status,'success','keyboard A/D/E completes all three forge windows');
+  assert.match(await hud.innerText(),/练习完成/);await page.screenshot({path:resolve(out,'ax04-practice-complete.png')});
+  await page.keyboard.press('r');assert.equal((await page.evaluate(()=>window.forgeReview.inspect())).pattern.status,'idle');
+  await page.keyboard.press('e');await page.keyboard.press('Escape');practice=await page.evaluate(()=>window.forgeReview.inspect());
+  assert.match(practice.pattern.message,/练习已取消/);
+  result.forgePractice={wrongWindowRejected:true,sequence:'cooling/forging/quenching',repeat:true,cancel:true,clear:practice.clear};
+  assert.deepEqual(result.errors,[]);result.passed=true;
 }catch(e){error=e;result.errors.push(String(e))}
 finally{
   await browser?.close().catch(()=>{});await server.close();
