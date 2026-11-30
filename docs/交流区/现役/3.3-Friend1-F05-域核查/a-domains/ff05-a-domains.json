@@ -1,0 +1,76 @@
+{
+  "base": "http://localhost:5240",
+  "page": "/tools/voxel-tavern/town-blockout/alien-world/preview.html",
+  "domains": [
+    {
+      "id": "alien-red-landing",
+      "changed": true,
+      "readyMs": 832,
+      "status": "现场任务：勘测路线 · 未完成",
+      "raf": {
+        "frames": 90,
+        "p50": 16.7,
+        "p95": 17,
+        "max": 17.3,
+        "mean": 16.57
+      },
+      "shot": "D:\\snowtown\\.evidence\\engine-perf\\ff05-a-domains\\alien-red-landing.png",
+      "ok": true
+    },
+    {
+      "id": "alien-red-quarry",
+      "changed": true,
+      "readyMs": 840,
+      "status": "现场任务：动力站修复 · 未完成",
+      "raf": {
+        "frames": 90,
+        "p50": 16.7,
+        "p95": 16.9,
+        "max": 17.3,
+        "mean": 16.59
+      },
+      "shot": "D:\\snowtown\\.evidence\\engine-perf\\ff05-a-domains\\alien-red-quarry.png",
+      "ok": true
+    },
+    {
+      "id": "alien-signal-relay",
+      "changed": true,
+      "readyMs": 865,
+      "status": "现场任务：中继校准 · 未完成",
+      "raf": {
+        "frames": 90,
+        "p50": 16.6,
+        "p95": 17.1,
+        "max": 17.5,
+        "mean": 16.6
+      },
+      "shot": "D:\\snowtown\\.evidence\\engine-perf\\ff05-a-domains\\alien-signal-relay.png",
+      "ok": true
+    },
+    {
+      "id": "alien-signal-observatory",
+      "changed": true,
+      "readyMs": 811,
+      "status": "现场任务：星图记录 · 未完成",
+      "raf": {
+        "frames": 90,
+        "p50": 16.7,
+        "p95": 16.9,
+        "max": 17.4,
+        "mean": 16.6
+      },
+      "shot": "D:\\snowtown\\.evidence\\engine-perf\\ff05-a-domains\\alien-signal-observatory.png",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-11-30T12:36:45.289Z",
+  "options": [
+    "alien-red-landing",
+    "alien-red-quarry",
+    "alien-signal-relay",
+    "alien-signal-observatory"
+  ],
+  "ok": true,
+  "finishedAt": "2026-11-30T12:37:06.182Z"
+}

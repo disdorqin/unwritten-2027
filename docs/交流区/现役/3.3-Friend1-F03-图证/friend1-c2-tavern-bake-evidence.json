@@ -1,0 +1,500 @@
+{
+  "startedAt": "2026-11-30T12:32:41.856Z",
+  "status": "failed",
+  "base": "http://127.0.0.1:5230",
+  "page": "http://127.0.0.1:5230/friend1-c2-tavern-bake-review.html",
+  "port": 5230,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "modes": {
+    "realtime": {
+      "views": [
+        {
+          "mode": "realtime",
+          "frames": 167,
+          "draws": 20,
+          "tris": 61260,
+          "pieces": 607,
+          "realLights": 2,
+          "instanceColorMeshes": 0,
+          "averageTint": 0,
+          "bakeMs": 0,
+          "lightsRemoved": 0,
+          "minTint": 0,
+          "maxTint": 0,
+          "gridCells": 0,
+          "siteCertified": true,
+          "averageLuminance": 36.224876678079056,
+          "meanRgb": [
+            42.96328549382716,
+            35.037568672839505,
+            28.144225308641975
+          ],
+          "histogram": [
+            162184,
+            551230,
+            120875,
+            402192,
+            31190,
+            6441,
+            1912,
+            5654,
+            11539,
+            2129,
+            143,
+            150,
+            85,
+            55,
+            34,
+            187
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.699999999999818,
+            "p95": 16.90000000000009,
+            "min": 2.5000000029801868,
+            "max": 17.299999999999955,
+            "average": 16.544166666691503
+          },
+          "view": "门口",
+          "screenshot": ".evidence/engine-perf/ff03-realtime-0-门口.png",
+          "framesBeforeShot": 39
+        },
+        {
+          "mode": "realtime",
+          "frames": 492,
+          "draws": 19,
+          "tris": 61248,
+          "pieces": 607,
+          "realLights": 2,
+          "instanceColorMeshes": 0,
+          "averageTint": 0,
+          "bakeMs": 0,
+          "lightsRemoved": 0,
+          "minTint": 0,
+          "maxTint": 0,
+          "gridCells": 0,
+          "siteCertified": true,
+          "averageLuminance": 36.85170505202591,
+          "meanRgb": [
+            44.4411936728395,
+            35.45660725308642,
+            28.323293209876542
+          ],
+          "histogram": [
+            233197,
+            432541,
+            345437,
+            178525,
+            42907,
+            19200,
+            1835,
+            7704,
+            26320,
+            8334,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.699999999999818,
+            "p95": 16.899999999999636,
+            "min": 3.800000002980596,
+            "max": 17.199999999999818,
+            "average": 16.555000000024833
+          },
+          "view": "吧台",
+          "screenshot": ".evidence/engine-perf/ff03-realtime-1-吧台.png",
+          "framesBeforeShot": 366
+        },
+        {
+          "mode": "realtime",
+          "frames": 815,
+          "draws": 28,
+          "tris": 78708,
+          "pieces": 607,
+          "realLights": 2,
+          "instanceColorMeshes": 0,
+          "averageTint": 0,
+          "bakeMs": 0,
+          "lightsRemoved": 0,
+          "minTint": 0,
+          "maxTint": 0,
+          "gridCells": 0,
+          "siteCertified": true,
+          "averageLuminance": 30.750705261642644,
+          "meanRgb": [
+            34.52491203703703,
+            30.104418209876542,
+            26.03918364197531
+          ],
+          "histogram": [
+            360062,
+            426292,
+            199962,
+            299654,
+            245,
+            58,
+            63,
+            9391,
+            267,
+            2,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.69999999999891,
+            "p95": 17,
+            "min": 2.0999999985106115,
+            "max": 17.5,
+            "average": 16.54166666665425
+          },
+          "view": "室内回望",
+          "screenshot": ".evidence/engine-perf/ff03-realtime-2-室内回望.png",
+          "framesBeforeShot": 690
+        }
+      ]
+    },
+    "baked": {
+      "views": [
+        {
+          "mode": "baked",
+          "frames": 330,
+          "draws": 20,
+          "tris": 61260,
+          "pieces": 607,
+          "realLights": 0,
+          "instanceColorMeshes": 9,
+          "averageTint": 0.6923916762839621,
+          "bakeMs": 18.30000000447035,
+          "lightsRemoved": 2,
+          "minTint": 0.5022767080232766,
+          "maxTint": 0.9962379896164238,
+          "gridCells": 56212,
+          "siteCertified": true,
+          "averageLuminance": 29.476478167283698,
+          "meanRgb": [
+            32.54990740740741,
+            28.992574074074074,
+            25.21992901234568
+          ],
+          "histogram": [
+            388747,
+            419918,
+            124320,
+            344186,
+            701,
+            381,
+            191,
+            11003,
+            6553,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.699999999999818,
+            "p95": 16.900000000000546,
+            "min": 14.800000004470348,
+            "max": 17.5,
+            "average": 16.64750000003725
+          },
+          "view": "门口",
+          "screenshot": ".evidence/engine-perf/ff03-baked-0-门口.png",
+          "framesBeforeShot": 204
+        },
+        {
+          "mode": "baked",
+          "frames": 654,
+          "draws": 19,
+          "tris": 61248,
+          "pieces": 607,
+          "realLights": 0,
+          "instanceColorMeshes": 9,
+          "averageTint": 0.6923916762839621,
+          "bakeMs": 14.200000002980232,
+          "lightsRemoved": 2,
+          "minTint": 0.5022767080232766,
+          "maxTint": 0.9962379896164238,
+          "gridCells": 56212,
+          "siteCertified": true,
+          "averageLuminance": 25.880115965942498,
+          "meanRgb": [
+            27.495698302469137,
+            25.647111111111112,
+            23.43097839506173
+          ],
+          "histogram": [
+            611398,
+            304959,
+            272766,
+            65929,
+            959,
+            137,
+            222,
+            37763,
+            1867,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.69999999999891,
+            "p95": 16.899999999999636,
+            "min": 8.200000000000728,
+            "max": 17.19999999999891,
+            "average": 16.59083333333333
+          },
+          "view": "吧台",
+          "screenshot": ".evidence/engine-perf/ff03-baked-1-吧台.png",
+          "framesBeforeShot": 529
+        },
+        {
+          "mode": "baked",
+          "frames": 977,
+          "draws": 28,
+          "tris": 78708,
+          "pieces": 607,
+          "realLights": 0,
+          "instanceColorMeshes": 9,
+          "averageTint": 0.6923916762839621,
+          "bakeMs": 9.299999997019768,
+          "lightsRemoved": 2,
+          "minTint": 0.5022767080232766,
+          "maxTint": 0.9962379896164238,
+          "gridCells": 56212,
+          "siteCertified": true,
+          "averageLuminance": 27.640893503313684,
+          "meanRgb": [
+            30.130234567901233,
+            27.233016975308644,
+            24.351134259259258
+          ],
+          "histogram": [
+            426345,
+            394569,
+            251465,
+            213689,
+            163,
+            73,
+            72,
+            9351,
+            267,
+            2,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "sampleCount": 1296000,
+          "timing": {
+            "count": 120,
+            "median": 16.69999999999891,
+            "p95": 17,
+            "min": 1.20000000149048,
+            "max": 17.299999999999272,
+            "average": 16.535000000012406
+          },
+          "view": "室内回望",
+          "screenshot": ".evidence/engine-perf/ff03-baked-2-室内回望.png",
+          "framesBeforeShot": 852
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "id": "baked-real-lights-0",
+      "passed": true,
+      "detail": "门口: baked realLights=0, lightsRemoved=2"
+    },
+    {
+      "id": "baked-instance-color-meshes-0",
+      "passed": true,
+      "detail": "门口: instanceColorMeshes=9"
+    },
+    {
+      "id": "realtime-lights-0",
+      "passed": true,
+      "detail": "门口: realLights=2, instanceColorMeshes=0"
+    },
+    {
+      "id": "brightness-0",
+      "passed": true,
+      "detail": "门口: realtime=36.22, baked=29.48, delta=18.6%"
+    },
+    {
+      "id": "p95-0",
+      "passed": true,
+      "detail": "门口: realtime=16.90ms, baked=16.90ms, delta=0.0%"
+    },
+    {
+      "id": "render-payload-0",
+      "passed": true,
+      "detail": "门口: draws=20, tris=61260, samples=1296000, luminance=29.48"
+    },
+    {
+      "id": "baked-real-lights-1",
+      "passed": true,
+      "detail": "吧台: baked realLights=0, lightsRemoved=2"
+    },
+    {
+      "id": "baked-instance-color-meshes-1",
+      "passed": true,
+      "detail": "吧台: instanceColorMeshes=9"
+    },
+    {
+      "id": "realtime-lights-1",
+      "passed": true,
+      "detail": "吧台: realLights=2, instanceColorMeshes=0"
+    },
+    {
+      "id": "brightness-1",
+      "passed": false,
+      "detail": "吧台: realtime=36.85, baked=25.88, delta=29.8%"
+    },
+    {
+      "id": "p95-1",
+      "passed": true,
+      "detail": "吧台: realtime=16.90ms, baked=16.90ms, delta=0.0%"
+    },
+    {
+      "id": "render-payload-1",
+      "passed": true,
+      "detail": "吧台: draws=19, tris=61248, samples=1296000, luminance=25.88"
+    },
+    {
+      "id": "baked-real-lights-2",
+      "passed": true,
+      "detail": "室内回望: baked realLights=0, lightsRemoved=2"
+    },
+    {
+      "id": "baked-instance-color-meshes-2",
+      "passed": true,
+      "detail": "室内回望: instanceColorMeshes=9"
+    },
+    {
+      "id": "realtime-lights-2",
+      "passed": true,
+      "detail": "室内回望: realLights=2, instanceColorMeshes=0"
+    },
+    {
+      "id": "brightness-2",
+      "passed": true,
+      "detail": "室内回望: realtime=30.75, baked=27.64, delta=10.1%"
+    },
+    {
+      "id": "p95-2",
+      "passed": true,
+      "detail": "室内回望: realtime=17.00ms, baked=17.00ms, delta=0.0%"
+    },
+    {
+      "id": "render-payload-2",
+      "passed": true,
+      "detail": "室内回望: draws=28, tris=78708, samples=1296000, luminance=27.64"
+    },
+    {
+      "id": "brightness-all-views",
+      "passed": false,
+      "detail": "门口=18.6%, 吧台=29.8%, 室内回望=10.1%"
+    },
+    {
+      "id": "p95-all-views",
+      "passed": true,
+      "detail": "门口=16.90/16.90ms, 吧台=16.90/16.90ms, 室内回望=17.00/17.00ms"
+    },
+    {
+      "id": "page-errors",
+      "passed": true,
+      "detail": "none"
+    }
+  ],
+  "pageErrors": [],
+  "serverExit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "browser": {
+    "channel": "chrome",
+    "headless": true,
+    "version": "158.0.8127.37"
+  },
+  "realtimeBakedTable": [
+    {
+      "view": "门口",
+      "realtime": {
+        "luminance": 36.224876678079056,
+        "p95": 16.90000000000009,
+        "draws": 20,
+        "tris": 61260
+      },
+      "baked": {
+        "luminance": 29.476478167283698,
+        "p95": 16.900000000000546,
+        "draws": 20,
+        "tris": 61260
+      }
+    },
+    {
+      "view": "吧台",
+      "realtime": {
+        "luminance": 36.85170505202591,
+        "p95": 16.899999999999636,
+        "draws": 19,
+        "tris": 61248
+      },
+      "baked": {
+        "luminance": 25.880115965942498,
+        "p95": 16.899999999999636,
+        "draws": 19,
+        "tris": 61248
+      }
+    },
+    {
+      "view": "室内回望",
+      "realtime": {
+        "luminance": 30.750705261642644,
+        "p95": 17,
+        "draws": 28,
+        "tris": 78708
+      },
+      "baked": {
+        "luminance": 27.640893503313684,
+        "p95": 17,
+        "draws": 28,
+        "tris": 78708
+      }
+    }
+  ],
+  "finishedAt": "2026-11-30T12:33:02.166Z",
+  "serverOutput": "\n  VITE v7.3.6  ready in 454 ms\n\n  ➜  Local:   http://localhost:5230/\n  ➜  Network: http://198.18.0.1:5230/\n  ➜  Network: http://172.23.64.151:5230/\n",
+  "error": "Error: FF03 gate failed:\nbrightness-1: 吧台: realtime=36.85, baked=25.88, delta=29.8%\nbrightness-all-views: 门口=18.6%, 吧台=29.8%, 室内回望=10.1%\n    at main (file:///D:/snowtown/tools/verify-c2-tavern-bake.mjs:301:36)"
+}

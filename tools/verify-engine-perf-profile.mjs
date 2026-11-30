@@ -145,6 +145,7 @@ const CONFIGS = {
   staticPkg: { label: '离线静态包候选', query: 'profile&staticPkg=1' },
   arrival: { label: '到达即编译候选', query: 'profile&perfArrival=1' },
   lightCap: { label: '灯数封顶候选', query: 'profile&perfLightCap=1' },
+  shaderReady: { label: '加载期着色器就绪候选', query: 'profile&perfShaderReady=1', waitEntry: true },
 };
 
 /** Appended to the viewer module. Runs inside the real page module scope. */
@@ -197,6 +198,27 @@ __ep.jump = (label) => {
 __ep.programs = () => (renderer.info.programs ?? []).map((program) => ({
   id: program.id, key: program.cacheKey, used: program.usedTimes,
 }));
+__ep.entries = [];
+addEventListener('town-entry-ready', (event) => { __ep.entries.push(event.detail ?? null); });
+// Polls the entry-ready registry until the preparation is no longer active. A
+// legal jump queues a run in the same task, so pending() keeps this honest even
+// before the adapter's first onProgress tick.
+__ep.waitEntry = async (timeoutMs) => {
+  const registry = globalThis.__townEntryReady;
+  if (!registry || typeof registry.stats !== 'function') return null;
+  const startedAt = performance.now();
+  let quiet = 0;
+  let last = null;
+  while (performance.now() - startedAt < (timeoutMs || 60000)) {
+    last = registry.stats();
+    const pending = typeof registry.pending === 'function' ? registry.pending() : false;
+    const active = pending || (last && (last.phase === 'waiting' || last.phase === 'compile' || last.phase === 'textures'));
+    quiet = active ? 0 : quiet + 1;
+    if (quiet >= 3) return { ...last, waitedMs: performance.now() - startedAt };
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  return { ...(last || {}), waitTimedOut: true, waitedMs: performance.now() - startedAt };
+};
 __ep.programDigest = () => {
   const programs = renderer.info.programs ?? [];
   const counts = new Map();
@@ -757,6 +779,9 @@ const __epSample = (now) => {
       staticPkg: profile && profile.staticPkg,
       arrival: profile && profile.arrival,
       lightCap: profile && profile.lightCap,
+      entry: profile && profile.entry ? profile.entry.phase : null,
+      entryGate: profile ? profile.entryGate : null,
+      entryPending: profile && profile.entry ? profile.entry.programsPending : null,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       points: renderer.info.render.points,
@@ -932,6 +957,11 @@ async function runScenario(page, site, options, config = {}, configName = 'defau
   const stepCount = options.steps;
   const fullTurn = Math.PI * 2;
   const state = await goToSite(page, site);
+  const entry = config.waitEntry
+    ? await page.evaluate((timeoutMs) => globalThis.__enginePerf.waitEntry(timeoutMs), options.entryTimeoutMs ?? 60000)
+    : null;
+  if (entry) console.log(`[perf-profile] ${site.key} entry ${JSON.stringify({phase: entry.phase, supported: entry.supported, totalMs: entry.totalMs, materials: entry.materials, textures: entry.textures, programsBefore: entry.programsBefore, programsAfter: entry.programsAfter, timedOut: entry.timedOut, waitedMs: entry.waitedMs})}`);
+  const entries = await page.evaluate(() => globalThis.__enginePerf.entries.slice());
   const siteSetup = [];
   // primeBeforeJump hook (measurement only): warm the destination region while
   // the player is still somewhere else, so this arm can be compared against a
@@ -995,7 +1025,7 @@ async function runScenario(page, site, options, config = {}, configName = 'defau
     await turnBy(page, yaw0, Math.PI, Math.max(8, Math.round(stepCount / 2)), options.settleFrames);
   } finally { await page.keyboard.up('w'); }
   await mark(page, 'end');
-  return { ...state, yaw0, siteSetup };
+  return { ...state, yaw0, siteSetup, entry, entries };
 }
 
 function selectFrames(frames, fromMark, toMark) {

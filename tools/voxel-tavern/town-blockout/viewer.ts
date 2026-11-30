@@ -58,6 +58,7 @@ import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-insta
 import { createArrivalCompiler } from './engine-perf/adapters/arrival-compile';
 import { createLightBudget } from './engine-perf/adapters/light-budget';
 import { createStaticRegionHost, staticRegionEnabled } from './engine-perf/adapters/static-region-host';
+import { createEntryShaderReady } from './engine-perf/adapters/entry-shader-ready';
 import { offlineStaticRegions } from './static-region-catalog';
 import { createTownViewFaces } from './town-view-faces';
 import { addDistrictHousing } from './district-layout';
@@ -546,6 +547,88 @@ const staticRegions = staticRegionEnabled(previewOptions)
 window.addEventListener('pagehide', event => {
   if (!event.persisted) staticRegions?.dispose();
 });
+// 3.3 F-F06: opt-in '?perfShaderReady=1' moves cold program link and texture upload
+// into the entry (or a legal cross-world) window instead of the first visible draw.
+// Input is gated only while preparation runs and the real readiness (compileAsync
+// resolving after every program reports isReady) or the deadline finishes it.
+// Default off; removing the flag is the rollback. Not combined with arrival/lightCap.
+let entryShaderGate = false;
+let entryReadyPending = false;
+const entryOverlay = previewOptions.has('perfShaderReady') ? (() => {
+  const el = document.createElement('div');
+  el.id = 'entry-shader-progress';
+  el.setAttribute('role', 'status');
+  el.style.cssText = 'position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(10,14,20,.94);color:#e8eef8;font:14px/1.7 system-ui,sans-serif;pointer-events:auto';
+  const box = document.createElement('div');
+  box.style.cssText = 'max-width:320px;text-align:center';
+  const title = document.createElement('div');
+  title.textContent = '正在准备小镇…';
+  title.style.cssText = 'font-size:16px;margin-bottom:6px';
+  const body = document.createElement('div');
+  body.className = 'entry-phase';
+  body.textContent = '等待场景内容安定';
+  box.append(title, body);
+  el.append(box);
+  document.body.append(el);
+  return el;
+})() : undefined;
+function entryOverlayUpdate(stats: { phase: string; percent: number; uploaded: number; textures: number }) {
+  if (!entryOverlay) return;
+  entryOverlay.style.display = entryShaderGate ? 'grid' : 'none';
+  const body = entryOverlay.querySelector<HTMLElement>('.entry-phase');
+  if (!body) return;
+  body.textContent = stats.phase === 'waiting'
+    ? '等待场景内容安定'
+    : stats.phase === 'compile'
+      ? `编译着色器 ${Math.round(stats.percent)}%`
+      : stats.phase === 'textures'
+        ? `上传纹理 ${stats.uploaded}/${stats.textures}`
+        : stats.phase === 'timeout'
+          ? '超时，先进入游戏并保留回退'
+          : stats.phase === 'failed'
+            ? '准备失败，按旧路径进入'
+            : '准备完成';
+}
+const entryShaderReady = previewOptions.has('perfShaderReady')
+  ? createEntryShaderReady(renderer, scene, camera, {
+    settleMs: 900,
+    deadlineMs: 20000,
+    textureChunk: 8,
+    onProgress: stats => {
+      entryShaderGate = stats.phase === 'waiting' || stats.phase === 'compile' || stats.phase === 'textures';
+      entryOverlayUpdate(stats);
+    },
+  })
+  : undefined;
+async function runEntryReady() {
+  if (!entryShaderReady) return;
+  while (entryReadyPending) {
+    entryReadyPending = false;
+    entryShaderGate = true;
+    entryOverlayUpdate(entryShaderReady.stats());
+    await new Promise(resolve => setTimeout(resolve, 150));
+    const stats = await entryShaderReady.prepare();
+    entryShaderGate = false;
+    entryOverlayUpdate(stats);
+    window.dispatchEvent(new CustomEvent('town-entry-ready', { detail: { ...stats, readyAt: performance.now() } }));
+  }
+}
+function requestEntryReady() {
+  if (!entryShaderReady) return;
+  entryReadyPending = true;
+  const phase = entryShaderReady.stats().phase;
+  if (phase === 'waiting' || phase === 'compile' || phase === 'textures') return;
+  void runEntryReady();
+}
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) entryShaderReady?.dispose();
+});
+(globalThis as unknown as { __townEntryReady?: unknown }).__townEntryReady = entryShaderReady ? {
+  stats: () => entryShaderReady.stats(),
+  pending: () => entryReadyPending,
+  request: () => requestEntryReady(),
+  cancel: () => entryShaderReady.cancel(),
+} : undefined;
 // Same terrain source as the D2 walkable main summit, sampled at a distant LOD.
 const summitSkylineOrigin = new Vector3(300, 0, -676);
 const summitSkylinePeak = new Vector3(mainSummitLayout.summit.east, mainSummitSpec.summitHeight,
@@ -3207,7 +3290,7 @@ const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'
 const forwardKey = (code: string) => code === 'KeyW' || code === 'ArrowUp';
 const forwardHeld = () => keys.has('KeyW') || keys.has('ArrowUp');
 function lookAllowed() {
-  return walking && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
+  return walking && !entryShaderGate && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
 function moveAllowed() { return lookAllowed() && !seated && !boardingGround && !cableController.riding() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
@@ -3216,6 +3299,7 @@ function skatesOnIce() {
     Math.abs(ground - grid.heightAt(x, n)) <= .16;
 }
 function turnView(horizontal: number, vertical: number) {
+  if (entryShaderGate) return;
   if (horizontal || vertical) ceremonyLook = undefined;
   if (boardingGround) {
     rideYawOffset += horizontal;
@@ -3563,6 +3647,9 @@ function settleTownLanding(targetEast = x, targetNorth = n, heightHint?: number)
   ({ x, n, ground } = landing);
   airHeight = undefined;
   riseSpeed = 0;
+  // F-F06: a landing is the legal cross-world/region window where the candidate
+  // prepares the destination's programs before the player can turn into them.
+  requestEntryReady();
   return true;
 }
 
@@ -3882,6 +3969,9 @@ function showLiveRailSchedule(title: string, read: () => string) {
 if (!landAtSelectedDestination()) throw new Error('小镇出生点不可用');
 townSledRacks = createSledRacks('town');
 walking = true;
+// F-F06: the first legal entry also gets the readiness window; the overlay hides
+// as soon as compileAsync confirms every program is ready (or the deadline hits).
+requestEntryReady();
 element('help').textContent = touchWalk.active()
   ? '滑动转向，短按大交互键互动。瞄准雪地长按交互键采雪。点地预览，再点同一处放墙。点空处或人物投雪球。'
   : walkDragHelp;
@@ -4724,8 +4814,10 @@ renderer.setAnimationLoop(now => {
         batcher: aerialBatches ? { mode: 'aerial', ...aerialBatches.stats() } : { mode: 'legacy' },
         programs: renderer.info.programs?.length ?? 0,
         arrival: arrivalCompiler?.stats(),
-    lightCap: lightBudget?.stats(),
+        lightCap: lightBudget?.stats(),
         staticPkg: staticRegions?.stats(),
+        entry: entryShaderReady?.stats() ?? null,
+        entryGate: entryShaderGate,
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,

@@ -1,0 +1,158 @@
+{
+  "glideOnly": false,
+  "source": "21e68d3f7e358c12a0fa4478a8836d78b4d580e2",
+  "room": "dome",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "draws": 894,
+      "triangles": 847792,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "02-greenhouse-entry-ga21",
+      "foot": {
+        "east": 207.74695908543302,
+        "north": 192.4150471807175,
+        "height": 50.87430757158582
+      },
+      "yaw": -3.621181836602534,
+      "airborne": false,
+      "walked": 347.61500000000217,
+      "rejected": 0,
+      "draws": 170,
+      "triangles": 225440,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "03-greenhouse-interior-ga21",
+      "foot": {
+        "east": 207.74695908543302,
+        "north": 192.4150471807175,
+        "height": 50.87430757158582
+      },
+      "yaw": -4.670941836602525,
+      "airborne": false,
+      "walked": 347.61500000000217,
+      "rejected": 0,
+      "draws": 351,
+      "triangles": 445264,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-greenhouse-aisle-ga21",
+      "foot": {
+        "east": 207.74695908543302,
+        "north": 192.4150471807175,
+        "height": 50.87430757158582
+      },
+      "yaw": -6.260521836602528,
+      "airborne": false,
+      "walked": 347.61500000000217,
+      "rejected": 0,
+      "draws": 190,
+      "triangles": 249752,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-crystal-root-garden-ga21",
+      "foot": {
+        "east": 341.62280240185873,
+        "north": 339.6849747392558,
+        "height": 53.689320513561164
+      },
+      "yaw": -5.507941836602513,
+      "airborne": false,
+      "walked": 603.9079999999952,
+      "rejected": 0,
+      "draws": 107,
+      "triangles": 312248,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-return-ga21",
+      "foot": {
+        "east": 80.3045861345728,
+        "north": 64.24392652627948,
+        "height": 42.36121053376085
+      },
+      "yaw": -2.3610018366027963,
+      "airborne": false,
+      "walked": 1128.1520000000057,
+      "rejected": 0,
+      "draws": 7,
+      "triangles": 132164,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "07-return",
+      "foot": {
+        "east": 80.3045861345728,
+        "north": 64.24392652627948,
+        "height": 42.36121053376085
+      },
+      "yaw": -3.11034183660283,
+      "airborne": false,
+      "walked": 1128.1520000000057,
+      "rejected": 0,
+      "draws": 6,
+      "triangles": 157124,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "canonical-dome-route"
+}

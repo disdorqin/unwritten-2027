@@ -94,6 +94,12 @@ export interface TavernInstanceBakeOptions {
    * most that many, `false`/omitted keeps them. Restored by `restore()`.
    */
   readonly removeLights?: boolean | number;
+  /**
+   * Cheapest orientation layer: dim downward-facing pieces so ceilings and
+   * undersides separate from floors without a second light. `0` keeps the old
+   * flat ambient; `0.35` dims a fully inverted face by 35% of its tint.
+   */
+  readonly orientation?: number;
 }
 
 export interface TavernInstanceBakeResult {
@@ -178,6 +184,8 @@ export function bakeTavernInstanceLighting(
   const reinhard = options.tone === 'reinhard';
   const inverseSquare = options.falloff === 'inverse-square';
   const maxTint = options.maxTint === undefined ? 1 : Math.max(1, positive(options.maxTint, 'maxTint'));
+  const orientation = clamp01(options.orientation ?? 0);
+  const worldUp = new Vector3(0, 1, 0);
   const batches = collectBatches(root);
   if (batches.length === 0) throw new Error('bakeTavernInstanceLighting: no InstancedMesh under root');
 
@@ -228,9 +236,15 @@ export function bakeTavernInstanceLighting(
         rgb[1]! += light * lamp.color.g;
         rgb[2]! += light * lamp.color.b;
       }
-      const r = Math.min(maxTint, toneMap(rgb[0]! * exposure, reinhard)) * ao;
-      const g = Math.min(maxTint, toneMap(rgb[1]! * exposure, reinhard)) * ao;
-      const b = Math.min(maxTint, toneMap(rgb[2]! * exposure, reinhard)) * ao;
+      // Orientation layer: a voxel's world up tells whether it is a floor, a
+      // wall or a ceiling. Only the downward half is dimmed so the count of
+      // real lights stays zero and the room keeps the warmer floor-to-ceiling
+      // gradient of the reference without a global exposure change.
+      const upY = orientation > 0 ? worldUp.clone().applyQuaternion(entry.rotation).y : 1;
+      const orient = 1 - orientation * clamp01((1 - upY) * .5);
+      const r = Math.min(maxTint, toneMap(rgb[0]! * exposure, reinhard)) * ao * orient;
+      const g = Math.min(maxTint, toneMap(rgb[1]! * exposure, reinhard)) * ao * orient;
+      const b = Math.min(maxTint, toneMap(rgb[2]! * exposure, reinhard)) * ao * orient;
       const offset = entry.index * 3;
       colors[offset] = r;
       colors[offset + 1] = g;
