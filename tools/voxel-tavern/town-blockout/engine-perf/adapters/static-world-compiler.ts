@@ -212,7 +212,10 @@ function visibleInHierarchy(object: Object3D, root: Object3D): boolean {
 }
 
 function findFlaggedAncestor(mesh: Mesh, root: Object3D, isDynamic?: (node: Object3D) => boolean): Object3D | undefined {
-  let node: Object3D | null = mesh.parent;
+  // A mesh may carry the flag itself (a single-mesh animated prop) or inherit
+  // it from a parent group (a door with hinge + leaf children). Both must stay
+  // on the original path, so the walk starts at the mesh, not its parent.
+  let node: Object3D | null = mesh;
   while (node) {
     const userData = node.userData as Record<string, unknown> | undefined;
     if (userData?.perfDynamic === true || isDynamic?.(node) === true) return node;
@@ -1061,4 +1064,111 @@ export function chunkAssetPart(compileChunk: CompiledChunk, owner: string): Asse
     castsShadow: true,
     receivesShadow: true,
   };
+}
+
+/**
+ * PF02-A: descriptors for the parts the compiler is *not* allowed to batch
+ * (animated doors, lifts, lifts' platforms, interactive props, visuals...).
+ * They keep the original path but still need an owner, space, floor, bounds,
+ * stability revisions and a static/dynamic class. This pass registers them so
+ * the host can query one asset contract for the whole domain, including the
+ * parts that stay live. IDs and revisions use the same conventions as the
+ * compiler, so a part that later becomes batchable keeps its identity.
+ */
+export type SceneAssetPartOptions = Readonly<{
+  root: Object3D;
+  owner: string;
+  domainId: string;
+  floorId?: string;
+  spaceId?: string;
+  /** Prefix for part ids; multi-material meshes append `:g<index>`. */
+  partIdPrefix?: string;
+  spaceOf?(mesh: Mesh, bounds: Bounds3): string | undefined;
+  floorOf?(mesh: Mesh, bounds: Bounds3): string | undefined;
+  kindOf?(mesh: Mesh, material: Material, dynamic: boolean): AssetKind | undefined;
+  include?(mesh: Mesh): boolean;
+  isDynamic?(node: Object3D): boolean;
+  registry?: AssetRegistry;
+}>;
+
+export type SceneAssetPartReport = Readonly<{
+  parts: readonly AssetPartDescriptor[];
+  registeredKeys: readonly string[];
+  skipped: number;
+}>;
+
+export function describeSceneAssetParts(options: SceneAssetPartOptions): SceneAssetPartReport {
+  const {root} = options;
+  root.updateWorldMatrix(true, true);
+  const rootWorld = root.matrixWorld;
+  const rootInverse = new Matrix4().copy(rootWorld).invert();
+  const prefix = options.partIdPrefix ?? 'mesh';
+  const floorDefault = options.floorId ?? 'ground';
+  const spaceDefault = options.spaceId ?? 'world';
+  const parts: AssetPartDescriptor[] = [];
+  let skipped = 0;
+  const registeredKeys: string[] = [];
+  const placements: number[][] = [];
+  const instanceMatrix = new Matrix4();
+  const localMatrix = new Matrix4();
+  root.traverse((object) => {
+    const mesh = object as Mesh;
+    if (!mesh.isMesh) return;
+    if (!visibleInHierarchy(mesh, root)) return;
+    if (options.include && !options.include(mesh)) return;
+    const geometry = mesh.geometry;
+    if (!geometry) return;
+    const layout = describeGeometryLayout(geometry);
+    if (!layout) { skipped += 1; return; }
+    const dynamic = findFlaggedAncestor(mesh, root, options.isDynamic) !== undefined;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (materials.length === 0) return;
+    const groups = materials.length > 1 ? geometry.groups : [];
+    const instanced = (mesh as unknown as {isInstancedMesh?: boolean}).isInstancedMesh === true;
+    if (instanced) {
+      placements.length = 0;
+      localMatrix.copy(rootInverse).multiply(mesh.matrixWorld);
+      for (let index = 0; index < (mesh as InstancedMesh).count; index += 1) {
+        (mesh as InstancedMesh).getMatrixAt(index, instanceMatrix);
+        TEMP_MATRIX.copy(localMatrix).multiply(instanceMatrix);
+        placements.push(TEMP_MATRIX.toArray());
+      }
+    }
+    const groupCount = groups.length > 0 ? groups.length : 1;
+    for (let groupIndex = 0; groupIndex < groupCount; groupIndex += 1) {
+      const material = materials[groups.length > 0 ? groups[groupIndex].materialIndex ?? 0 : 0] ?? materials[0];
+      if (!material) continue;
+      const signature = describeMaterialSignature(material);
+      const bounds = assetPartBounds(mesh, geometry, instanced ? placements : undefined, rootWorld);
+      if (!bounds) continue;
+      const kind: AssetKind =
+        options.kindOf?.(mesh, material, dynamic) ??
+        (instanced ? 'instance' : dynamic ? 'rigid' : 'static');
+      const spaceId = options.spaceOf?.(mesh, bounds) ?? spaceDefault;
+      const floorId = options.floorOf?.(mesh, bounds) ?? floorDefault;
+      const partId = groupCount > 1 ? `${prefix}:g${groupIndex}` : prefix;
+      const part = assetPartFor({
+        mesh,
+        geometry,
+        owner: options.owner,
+        domainId: options.domainId,
+        floorId,
+        spaceId,
+        assetId: stablePath(mesh, root),
+        partId,
+        kind,
+        layoutKey: layout.key,
+        materialKey: materialSignatureKey(signature),
+        localWorld: localMatrix.copy(rootInverse).multiply(mesh.matrixWorld),
+        castsShadow: mesh.castShadow,
+        receivesShadow: mesh.receiveShadow,
+        placements: instanced ? placements : undefined,
+        rootWorld,
+      });
+      if (!part) continue;
+      parts.push(part);
+      if (options.registry) registeredKeys.push(options.registry.register(part));
+    }
+  });
+  return {parts, registeredKeys, skipped};
 }

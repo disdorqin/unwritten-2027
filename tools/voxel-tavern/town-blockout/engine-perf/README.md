@@ -77,7 +77,19 @@ GitHub Actions verify-engine-perf.yml 只负责架构/功能确定性检查；�
 - 安全边界：绝不动 `root.visible`、不删除 authoring 对象、不改碰撞/pick；`apply()` 只把被完全代理的原 mesh `layers.mask` 置 0 并记录原值，`restore()` 还原；`dispose()` 只释放自建几何；`builder()` 返回的 payload `owned:false`，淘汰只从父级移除，共享几何不释放。
 - 当前限制：编译器一次性同步编译；Worker/分帧上传属于 PF03；尚未接入生产 viewer（F 只交独立开关补丁）。
 
-验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（这三个文件 36 项；全量 `tests/town-engine-perf-*.test.ts` 现为 289 项）。
+验证：`node --import tsx --test tests/town-engine-perf-assets.test.ts tests/town-engine-perf-compile-plan.test.ts tests/town-engine-perf-static-compiler.test.ts`（这三个文件 36 项；全量 `tests/town-engine-perf-*.test.ts` 现为 293 项）。
+
+### 未合批部件的资产描述（动态/交互/视觉）
+
+`compileStaticWorld` 只登记真正进批的 part；动态门、电梯、交互道具等留在原路径的网格同样需要描述符。`describeSceneAssetParts({root, owner, domainId, spaceId?, floorId?, registry?, include?, kindOf?, isDynamic?})` 遍历场景并返回 `{parts, registeredKeys, skipped}`：
+
+- `static` / `instance` / `rigid` 三分类：`InstancedMesh` 默认 `instance`，带动态祖先（或自身 `userData.perfDynamic=true`，本轮同时修正了编译器原先只看祖先的漏洞）默认 `rigid`，其余 `static`；
+- 每个 part 带 3D 世界 bounds、`geometryRev`（与 planner 同一 `layout.key`）、`materialRev`（材质签名）、`transformRev`（root-local 矩阵哈希），共享几何/相同材质/相同变换产生相同 revision；
+- part id 默认 `mesh`，多材质网格按 group 拆成 `mesh:g0`、`mesh:g1`，与该网格将来进批时的 `g<index>` 命名一致；
+- 传入 `registry` 时逐条 `register()`，重复调用得到相同的 `assetPartKey`（幂等），宿主可把它与编译产物放在同一资产契约里查询；
+- 不拥有几何/材质/碰撞，不改变可见性与层级；隐藏子树、`include` 拒绝、无布局（interleaved）的网格跳过并计入 `skipped`。
+
+验证：`node --import tsx --test tests/town-engine-perf-scene-parts.test.ts`（4 用例：三分类与 3D bounds/instanced 并集、revision 稳定性、隐藏与多材质拆分、registry 集成）。
 
 ## PF02-A 联合样板（一栋建筑 + 树 + 路灯 + 动态门）
 
