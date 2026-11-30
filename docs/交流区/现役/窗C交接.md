@@ -322,6 +322,11 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在静默中继站 `goal-a/silent-relay-station` 增加S0站体sidecar（本地包络[-11.76,0,-11.76]–[11.76,11.49,11.76]m，world锚来自冻结E376/N340 POI）及独立S2 `ax07-controls`状态组、状态集合、局部bounds、3个可复用prototype ID与collision/resource owner；不拆站体资源所有权或碰撞表。其实际第一人称入口在现有域route到E376.75/N342.75，经竖直坐标查询得到眼位；AX07完整E/A/D流程已有现役键鼠场景测试路径。本样件源为项目MIT自制几何，不复制外部资产。
 - 核验：一矿existing host/workface视图可见于`.evidence/c-r30-workface/workface.jpg`（该图为review机位，不冒称第一人称）；站体局部精确bounds与S2 controls metadata由测试断言。`node --import tsx --test tests/town-c-r30-workface-dressing.test.ts tests/town-alien-silent-relay-service-dressing.test.ts` 3/3、`node tools/run.mjs check`、`git diff --check`通过。未提供真实移动设备/production viewer图审，亦未接F compiler或核其schema消费；这是供Friend1读取的内容owner样件，不是F接纳证明。AX08其它场景与PC/触屏/生产权限/完整跨域进退仍待续。
 
+## 2026-11-30 GA07/GA09 原浅层闭环物理补证
+- `town-c-r30-shallow-gallery.test.ts`现在把已登记浅层探索环路从路径查询升级为host实际胶囊步进器回放：沿原`firstMineShallowWorks.path`正向并原路反向，以≤0.12m增量逐步调用 `resolveMineStep`（站立/需要时蹲姿），记录实际接受步数、支持高度与两端落点。累计往返>450m，全部普通走姿步可通；此为真实host movement resolver确定性fixture，不冒充production输入/真人浏览器路线。
+- `town-c-r30-thin-wall.test.ts`现对两处薄墙在原矿业权威最终strike形成实体开口后，逐0.1m从入口通过并完整逆行返回，确认支撑高度、开口显隐持续一致且返回点误差<4cm。未授权/变形snapshot仍封闭。
+- 与GA07既有低洞真实姿态进退、GA09实际采矿E操作/错视线与旧revison拒绝/掉落拾取单次、first-mine一矿347.54m旅程复合回归，共5/5；`node tools/run.mjs check`、`git diff --check`通过。下界仍是review-host/authority fixtures而非production host、真实桌面玩家或移动设备实走；GA07全分支串联与GA09游戏日再生/多人并发仍留整体收工验收。
+
 ## 2026-11-29 AX05 地宫侧廊石纹复位练习
 - 新增 `town-c-r30-palace-pattern-practice.ts`：只在已挂载且真实 `passageLocal` 支撑通过的C2地宫侧廊候选位，以A-owned sibling挂载三枚石纹板与三盏锁定灯；不作为C2场景子节点、不改其几何/碰撞/权限。资产具有稳定A/domain/space/prototype/state/resourceOwner描述，几何与材质由本件释放。练习需当前地宫域、有效受理脚点、2.4m范围及瞄准，按A/D/E重排裂纹/双脊/涡纹，错序复位，支持R重玩/Esc取消。
 - 深层assembly仅在地宫层通过现有支撑/可用门槛后挂载此侧件，并暴露 `palacePatternPractice()` / `pressPalacePattern()` 局部候选接口；不触碰C2授权或正式剧情。测试以测试专用地宫snapshot验证同一assembly集成、拒绝未瞄准、正确序列/复位及 sibling隔离。`node --import tsx --test tests/town-c-r30-palace-pattern-practice.test.ts tests/town-c-r30-deep-assembly.test.ts` 2/2、`node tools/run.mjs check`、`git diff --check`通过。
