@@ -20,7 +20,32 @@ for(const name of process.argv[2]==='crystal-spur'?['monkey-seat','monkey-empty'
   result.views[name]=await page.evaluate(()=>window.campR30.inspect());
   await page.screenshot({path:resolve(out,name+'.jpg'),type:'jpeg',quality:82});
  }
+ if(process.argv[2]==='mainline'){
+  assert.ok(await page.evaluate(()=>window.campR30.setView('miner-prep')),'miner prep interaction view blocked');
+  await page.waitForTimeout(100);
+  const hud=page.locator('#miner-prep-review-hud');
+  await assert.doesNotReject(()=>hud.waitFor({state:'visible'}));
+  await page.keyboard.press('e');
+  assert.equal((await page.evaluate(()=>window.campR30.inspect())).minerPrep?.status,'active','E starts the candidate review activity');
+  await page.keyboard.press('2');
+  let prepState=(await page.evaluate(()=>window.campR30.inspect())).minerPrep;
+  assert.equal(prepState?.step,0,'wrong item is rejected and resets the sequence');
+  assert.match(prepState?.message??'',/顺序不对/);
+  await page.keyboard.press('1');await page.keyboard.press('2');await page.keyboard.press('3');
+  prepState=(await page.evaluate(()=>window.campR30.inspect())).minerPrep;
+  assert.equal(prepState?.status,'success','normal keyboard input completes boots/lamp/pick sequence');
+  assert.match(await hud.innerText(),/准备完成/);
+  await page.screenshot({path:resolve(out,'miner-prep-complete.jpg'),type:'jpeg',quality:88});
+  await page.keyboard.press('r');
+  assert.equal((await page.evaluate(()=>window.campR30.inspect())).minerPrep?.status,'idle','R resets for repeat play');
+  await page.keyboard.press('e');await page.keyboard.press('Escape');
+  prepState=(await page.evaluate(()=>window.campR30.inspect())).minerPrep;
+  assert.equal(prepState?.status,'idle','Escape cancels the activity');
+  assert.match(prepState?.message??'',/准备已取消/);
+  result.minerPrepInteraction={wrongItemRejected:true,sequence:'boots/lamp/pick',repeat:true,cancel:true,hud:await hud.innerText()};
+ }
  await page.evaluate(()=>{window.campR30.setView('entry');window.campR30.reset()});
+ assert.equal(await page.locator('#miner-prep-review-hud').evaluate(el=>getComputedStyle(el).display),'none','candidate interaction prompt is hidden outside its local review view');
  await page.keyboard.down('w');assert.ok(await page.evaluate(()=>window.campR30.step(1)));await page.keyboard.up('w');
  await page.waitForTimeout(1200);result.walk=await page.evaluate(()=>window.campR30.inspect());
  assert.ok(result.walk.walked>2.69&&result.walk.trustedW>0&&result.walk.rejected===0);assert.deepEqual(result.errors,[]);result.passed=true;

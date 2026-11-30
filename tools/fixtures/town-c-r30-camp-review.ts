@@ -38,6 +38,13 @@ let relocation:ReturnType<typeof mountR30ReturnRelocationCandidate>|undefined;
 const camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,65);
 const torch=new PointLight(0xffd1a0,35,16,2);camera.add(torch);scene.add(camera);
 const render=new WebGLRenderer({antialias:false,powerPreference:'low-power'});render.setSize(innerWidth,innerHeight);document.body.append(render.domElement);
+const prepHud=document.createElement('div');prepHud.id='miner-prep-review-hud';prepHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:560px;padding:12px 16px;background:#18201ee8;border:1px solid #8db49a;color:#eef5eb;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;pointer-events:none;display:none';document.body.append(prepHud);
+const prepActivity=host.mainline?.kind==='ready'?host.mainline.prep:undefined;
+function updatePrepHud(){
+ if(view!=='miner-prep'||prepActivity?.kind!=='ready'){prepHud.style.display='none';return}
+ prepHud.style.display='block';const state=prepActivity.getState();
+ prepHud.textContent=`${state.message}\nE 开始；1 靴具 · 2 头灯 · 3 探矿镐\nR 重玩 · Esc 取消`;
+}
 const vec=(local:readonly [number,number,number])=>{const p=host.mounted.toWorld(local)!;return new Vector3(p.east,p.height,-p.north)};
 const eyes:Record<string,{eye:readonly [number,number,number];look:readonly [number,number,number]}>={
  entry:{eye:[0,-91,35.29],look:[0,-90.4,40]},
@@ -93,7 +100,7 @@ const eyes:Record<string,{eye:readonly [number,number,number];look:readonly [num
 let frames=0,walked=0,rejected=0,trustedW=0,view='entry',stamp=performance.now();
 const keys=new Set<string>(),direction=new Vector3();
 function setView(name:string){
- root.visible=true;relocationRoot.visible=false;
+ root.visible=true;relocationRoot.visible=false;prepHud.style.display='none';
  if(name.startsWith('returnreloc-')){
   relocation??=mountR30ReturnRelocationCandidate(relocationRoot);
   root.visible=false;relocationRoot.visible=true;
@@ -184,7 +191,7 @@ function setView(name:string){
   if(!eye)return false;
   const q=host.passageAt(eye.east,eye.north)!;
   camera.position.set(eye.east,q.floor+1.67,-eye.north);
-  camera.lookAt(prep.site.east,prep.site.height+.86,-prep.site.north);torch.intensity=25;view=name;return true;
+  camera.lookAt(prep.site.east,prep.site.height+.86,-prep.site.north);torch.intensity=25;view=name;updatePrepHud();return true;
  }
  if(name.startsWith('rail-')){
   const m=host.mainline;if(m?.kind!=='ready')return false;
@@ -250,8 +257,18 @@ function step(seconds:number){
   camera.position.set(next.x,p.floor+1.67,next.z);walked+=distance/count;
  }return true;
 }
-addEventListener('keydown',e=>{if(e.key.toLowerCase()==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault()}});
+addEventListener('keydown',e=>{
+ const key=e.key.toLowerCase();
+ if(key==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault();return}
+ if(view!=='miner-prep'||prepActivity?.kind!=='ready')return;
+ if(key==='e'&&prepActivity.getState().status==='idle')prepActivity.press('start');
+ else if(key==='1'||key==='2'||key==='3')prepActivity.press('place',({1:'boots',2:'lamp',3:'pick'} as const)[key as '1'|'2'|'3']);
+ else if(key==='r')prepActivity.press('reset');
+ else if(key==='escape')prepActivity.press('cancel');
+ else return;
+ updatePrepHud();e.preventDefault();
+});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 if(!setView('entry'))throw Error('camp entry blocked');
 function frame(){host.mounted.sync();render.render(scene,camera);frames++;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});
+Object.assign(window,{campR30:{setView,step,reset:()=>{frames=0;stamp=performance.now()},inspect:()=>({view,frames,walked,rejected,trustedW,calls:render.info.render.calls,tris:render.info.render.triangles,fps:frames*1000/Math.max(1,performance.now()-stamp),roofParts:camp.r30Roof.parts.length,props:camp.props.length,interlayerParts:host.interlayerLift?.parts,galleryParts:host.mounted.galleryArt?.parts.length,workbayParts:host.mounted.workbay?.parts,annexParts:host.mounted.supportAnnex?.parts.length,returnBayParts:host.returnBay.parts.length,mainlineLength:host.mainline?.kind==='ready'?host.mainline.route.length:0,mainlineParts:host.mainline?.kind==='ready'?host.mainline.scene.r30Dressing?.parts:0,minerPrep:prepActivity?.kind==='ready'?prepActivity.getState():undefined,retiredCarts:host.mounted.workbay?.cartCount,deepStatus:host.deepHost.status()})}});
