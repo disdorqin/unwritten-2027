@@ -91,6 +91,7 @@ function walk(east: number, north: number) {
   }
   walked += distance;
 }
+let disposed=false,raf=0;
 function frame(now: number) {
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
   const flightInput = { throttle: keys.has('ShiftLeft') || keys.has('ShiftRight') ? 'full' as const : 'off' as const,
@@ -120,7 +121,8 @@ function frame(now: number) {
   output.value = `${airborne ? '飞行' : '步行'} · ${foot.east.toFixed(1)}, ${foot.north.toFixed(1)}, ${foot.height.toFixed(1)}m · 装配${partIndex}/3(${candidate.assemblyActivity.snapshot().state}) · ${status?.phase ?? 'idle'} · 飞行${(status?.metres ?? 0).toFixed(0)}m · 拒步${rejected} · ${lastAction} · 观景飞行环 ${practice.snapshot().count}/3`;
   document.dispatchEvent(new CustomEvent('goal-b-cloudsea-frame', { detail: { foot, yaw, pitch, airborne, assembled,launchArmed, walked, rejected, flight: status,
     practice:practice.snapshot(),runway: flight.runway, survey: runwaySurvey, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, fixture: true } }));
-  requestAnimationFrame(frame);
+  if(!disposed)raf=requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
-addEventListener('pagehide', () => { look.release();practice.dispose();markers.dispose(); candidate.dispose(); flight.dispose(); renderer.dispose(); });
+raf=requestAnimationFrame(frame);
+addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+addEventListener('pagehide', () => { if(disposed)return;disposed=true;cancelAnimationFrame(raf);keys.clear();look.release();practice.dispose();markers.dispose(); candidate.dispose(); flight.dispose(); renderer.dispose(); });

@@ -170,6 +170,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>keys.delete(e.code));
 let last=performance.now(),walked=0,blocked=0,elapsed=0;
+let disposed=false,raf=0;
 function frame(now:number){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;elapsed+=dt;
   // Cap per-frame keyboard turn increments so low-FPS first-person review
@@ -199,7 +200,8 @@ function frame(now:number){
   renderActivityPanel();
   status.value=ship.decks[deck].name+' · '+foot.east.toFixed(1)+' / '+foot.north.toFixed(1)+' m'+(selected?' · '+selected.planetLabel+'／'+selected.label+'（候选，未获转场授权）':'')+(nav.state!=='idle'?' · 导航练习 '+nav.progress+'/3':'')+(diagnostic.state!=='idle'?' · 设备诊断 '+diagnostic.progress+'/3':'');
   document.dispatchEvent(new CustomEvent('goal-b-weiyang-frame',{detail:{foot,deck,yaw,pitch,art:artKit?'sample':'before',artInspect,pose,walked,blocked,elapsed,elevator:ship.ring.elevatorSnapshot(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,navigation:nav,navigationAnchor:ship.navigationActivity.anchor,diagnostic,diagnosticAnchor:ship.diagnosticActivity.anchor,lifeActivities:lifeActivities.snapshot(),selectedTarget:ship.expeditionPort.getSelectedTargetDomain(),gateStates:ship.expeditionPort.gates.map(id=>ship.expeditionPort.getGatePresentation(id)),rooms:ship.lifeBand.rooms.map(({id,approach,center})=>({id,approach,center}))}}));
-  requestAnimationFrame(frame);
+  if(!disposed)raf=requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
-addEventListener('pagehide',()=>{look.release();ship.dispose();artKit?.dispose();texture.dispose();renderer.dispose();});
+raf=requestAnimationFrame(frame);
+addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+addEventListener('pagehide',()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);keys.clear();look.release();ship.dispose();artKit?.dispose();texture.dispose();renderer.dispose();});
