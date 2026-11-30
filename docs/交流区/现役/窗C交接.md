@@ -406,3 +406,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 进一步对照同一冻结晶洞参考图，发现上一包仅改变低层侧廊晶林，主洞9046件环境模型中的主要晶簇仍统一青色，色彩变化没有覆盖主视觉体量。对 `underground-crystal-cavern.ts` 的既有单个晶体实例批次加入稳定cluster-ID派生的紫晶/冰蓝 `instanceColor`，保留原几何、纹理、灯预算和8个实例批次数；非R30旧路径不启用该染色，碰撞与交互不变。
 - 测试新增R30主晶簇两种tint与draw-batch数断言；`node --import tsx --test tests/town-blockout-underground-crystal-cavern.test.ts tests/town-c-r30-crystal-grove.test.ts` 10/10，`node tools/run.mjs check`、`git diff --check`通过；review浏览器8机位页面错误0，entry至矿道候选正常W步进2.70m、拒绝0。评审截图覆盖视点已重拍`.evidence/c-r30-crystal-detail/`，仍需由配对审查按主参考图确认色彩表现；SwiftShader帧率非设备性能证据。
 - 仍未完成整洞室R4/R5逐区审图、生产viewer/Presence接线、真实玩家全程及R7；此为独立材料色彩包，不报GA07/09或C-R03收工。
+
+## 2026-11-30 本轮增量与当前候选状态
+- 本轮代码候选已推 `origin/lane-c`：`82129147`（低层晶林紫/冰蓝配色与测试）、`384111d0`（R30主晶簇稳定instanceColor色谱与8批次约束）；现交接记录提交为`c2af9663`，交接更新后另行提交。当前HEAD以`git rev-parse HEAD`为准。最新复验：全部`tests/town-c-r30-*.test.ts`及`tests/town-blockout-underground-crystal-cavern.test.ts`共71/71；`node tools/run.mjs check`与`git diff --check`通过；晶洞review浏览器8机位、0页面错误、W2.70m、拒绝0。仅本地candidate/review，不等于正式生产或目标设备验收。
+- active C-R01–R04尚不能签收：R01新B坑边界/支撑联合验收未到；R02仍需A/总控真实viewer下降、入坑与回程receiver/受理接线；R03缺GA07/09完整正常玩家矿道—晶洞—返程连续实走及全域参考图精修；R04缺C2生产场景接缝/地宫审核接纳与A/总控跨层viewer/Presence生产接线。配对审、总控串行入干、R7真实玩家/多人/手机验收均未完成。
