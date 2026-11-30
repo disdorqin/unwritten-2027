@@ -1,21 +1,30 @@
 import {BoxGeometry,Color,DataTexture,ExtrudeGeometry,Group,Mesh,MeshLambertMaterial,MeshBasicMaterial,NearestFilter,PlaneGeometry,RepeatWrapping,Shape,SRGBColorSpace,Vector3,BufferGeometry,Float32BufferAttribute,CylinderGeometry} from 'three';
-type Surface='wood'|'darkWood'|'stone'|'floor';
+type Surface='wood'|'darkWood'|'stone'|'floor'|'panel';
 /** Consistent, broad wood grain and stone faces: no brick pattern inside
  * every actual brick, no high-frequency black noise. Pixel edges stay crisp. */
 export function tavernSurfaceTexture(family:Surface,size=64){
  const data=new Uint8Array(size*size*4);
- const base=new Color(family==='wood'?0x906745:family==='darkWood'?0x4e3728:family==='floor'?0x6f513a:0x726d64);
+ const base=new Color(family==='wood'||family==='panel'?0x906745:family==='darkWood'?0x4e3728:family==='floor'?0x6f513a:0x726d64);
  const rgb=base.getHex();const channels=[rgb>>16,rgb>>8&255,rgb&255];
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const nx=x/size,ny=y/size,grain=((x*31+y*17+x*y*3)%53)/53;
   let factor:number;
   if(family==='stone'){
    const mineral=.5+.5*Math.sin(nx*9+Math.sin(ny*5)*.8);
-   factor=.78+.18*mineral+.06*grain;
-   if(y<2||x<2)factor*=.80;
+   const seam=Math.abs(ny-(.61+.08*Math.sin(nx*5.5)+.035*Math.sin(nx*15)));
+   factor=.72+.22*mineral+.06*grain+(seam<.025?-.10:seam<.045?.06:0);
+   // A narrow darker lower course and bevel read as one dressed stone.
+   if(y<2||x<1)factor*=.79;
   }else{
    const ring=.5+.5*Math.sin((nx*20+.12*Math.sin(ny*7)+.09*Math.sin(ny*13))*Math.PI);
    factor=.79+.18*ring+.045*grain;
+   if(family==='panel'){
+    // Each UV repeat is one recessed cabinet panel. Contact/bevel shading
+    // is baked into the existing facing, not an extra wall or light.
+    const edge=Math.min(nx,1-nx,ny,1-ny);
+    factor*=edge<.055?.60:edge<.095?1.08:edge<.145?.72:.94;
+    if(ny<.18)factor*=.80;
+   }
    if(family==='floor'){
     const board=Math.floor(nx*8),seam=x%Math.max(1,Math.floor(size/8))===0;
     factor*=.86+.10*((board*7)%5)/4;
@@ -34,7 +43,8 @@ export function mountGoalATavernSurfaces(parent:Group){
  const owned:Mesh[]=[];
  const floorMap=tavernSurfaceTexture('floor'),woodMap=tavernSurfaceTexture('wood'),darkMap=tavernSurfaceTexture('darkWood');
  floorMap.repeat.set(3,2);woodMap.repeat.set(2,1);
- const floorMat=new MeshLambertMaterial({map:floorMap,color:0xeee2d0}),wood=new MeshLambertMaterial({map:woodMap}),dark=new MeshLambertMaterial({map:darkMap});
+ const panelMap=tavernSurfaceTexture('panel');panelMap.repeat.set(6,1);
+ const floorMat=new MeshLambertMaterial({map:floorMap,color:0xeee2d0}),wood=new MeshLambertMaterial({map:woodMap}),dark=new MeshLambertMaterial({map:darkMap}),panel=new MeshLambertMaterial({map:panelMap});
  function add(name:string,geometry:BoxGeometry|PlaneGeometry|ExtrudeGeometry,material:MeshLambertMaterial,p:Vector3){
   const m=new Mesh(geometry,material);m.name=name;m.position.copy(p);
   m.userData={owner:'goal-a',domainId:'underground/warrior-city',spaceId:'tavern',assetId:'goal-a/tavern/'+name,partId:'mesh',revision:'r1',state:'S0',kind:'static',resourceOwner:'goal-a/tavern-finish',supportId:'c2-tavern-original-shell'};
@@ -43,7 +53,7 @@ export function mountGoalATavernSurfaces(parent:Group){
  const floor=add('continuous-board-floor',new PlaneGeometry(10.15,9.15),floorMat,new Vector3(125,.014,-19.55));floor.rotation.x=-Math.PI/2;
  // The bar's old stone base remains the exact collision solid; a single
  // wooden facing and two continuous mouldings give it the V3 cabinet read.
- add('bar-wainscot',new BoxGeometry(7.35,.82,.045),wood,new Vector3(124.85,.48,-22.65));
+ add('bar-wainscot',new BoxGeometry(7.35,.82,.045),panel,new Vector3(124.85,.48,-22.65));
  for(const y of [.13,.86])add('bar-continuous-trim-'+y,new BoxGeometry(7.5,.115,.10),dark,new Vector3(124.85,y,-22.61));
  // Real bevelled timber, not stair-step cube braces. Four bays sit well
  // above the original standing headroom and touch the existing ceiling.
@@ -84,5 +94,5 @@ export function mountGoalATavernSurfaces(parent:Group){
  }
  const fg=new BufferGeometry();fg.setAttribute('position',new Float32BufferAttribute(verts,3));fg.setAttribute('color',new Float32BufferAttribute(tones,3));fg.computeVertexNormals();
  const fire=new Mesh(fg,flameMat);fire.name='hearth-faceted-embers';root.add(fire);owned.push(fire);
- return {root,dispose(){root.removeFromParent();for(const m of owned)m.geometry.dispose();for(const m of [floorMat,wood,dark,stone,soot,flameMat,logMat])m.dispose();for(const t of [floorMap,woodMap,darkMap,hearthStone])t.dispose();root.clear()}};
+ return {root,dispose(){root.removeFromParent();for(const m of owned)m.geometry.dispose();for(const m of [floorMat,wood,dark,panel,stone,soot,flameMat,logMat])m.dispose();for(const t of [floorMap,woodMap,darkMap,panelMap,hearthStone])t.dispose();root.clear()}};
 }

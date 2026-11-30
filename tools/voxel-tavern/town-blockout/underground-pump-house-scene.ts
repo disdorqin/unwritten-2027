@@ -222,8 +222,8 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   // conduits and cast collars. The original 502 collision solids and all
   // revision-controlled machinery remain untouched.
   const pipeRoot=new Group();pipeRoot.name='goal-a/pump/continuous-pipework';root.add(pipeRoot);
-  const pipeMat=new MeshStandardMaterial({color:0x9c6440,roughness:.78,metalness:.33,flatShading:true});
-  const flangeMat=new MeshStandardMaterial({color:0x535b61,roughness:.83,metalness:.38,flatShading:true});
+  const pipeMat=new MeshStandardMaterial({color:0x8b694b,roughness:.78,metalness:.33,flatShading:true});
+  const flangeMat=new MeshStandardMaterial({color:0x3f484d,roughness:.83,metalness:.38,flatShading:true});
   const pipeMeshes:Mesh[]=[];
   function pipeMesh(name:string,g:CylinderGeometry|TorusGeometry,mat:MeshStandardMaterial,x:number,y:number,z:number){
     const mesh=new Mesh(g,mat);mesh.name='goal-a/pump/'+name;mesh.position.set(x,y,z);
@@ -249,10 +249,13 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   lever.position.set(.42, .06, 0);
   lever.scale.set(.84, .12, .16);
   pumpLever.add(lever);
-  const grip = new Mesh(leverGeometry, new MeshStandardMaterial({ color: palette.timber, roughness: .96 }));
+  // Replace the existing grip box with a chamfered wooden handle of the
+  // same envelope; no action foot, crank pivot or owner state changes.
+  const gripGeometry=new CylinderGeometry(.5,.5,1,8,1,false,Math.PI/8);
+  const grip = new Mesh(gripGeometry, new MeshStandardMaterial({ color: palette.timber, roughness: .92, flatShading:true }));
   grip.name = 'pump-crank-wooden-grip';
   grip.position.set(.86, .05, -.1);
-  grip.scale.set(.16, .24, .25);
+  grip.scale.set(.16, .25, .24);grip.rotation.x=Math.PI/2;
   pumpLever.add(grip);
   const cap = new Mesh(leverGeometry, new MeshStandardMaterial({ color: palette.rust, roughness: .94 }));
   cap.name = 'pump-removable-maintenance-lid';
@@ -521,7 +524,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
       for (const map of texMaps) map.dispose();
       for(const mesh of pipeMeshes)mesh.geometry.dispose();pipeMat.dispose();flangeMat.dispose();pipeRoot.clear();
       sharedBox.dispose();
-      leverGeometry.dispose();
+      leverGeometry.dispose();gripGeometry.dispose();
       lampGeometry.dispose();
       circleGeometry.dispose();
       waterGeometry.dispose();
