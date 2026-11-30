@@ -1,6 +1,7 @@
 export * from './residency';
 export * from './assets/asset-descriptor';
 export * from './assets/variant-set';
+export * from './assets/option-defaults';
 export * from './assets/impostor-manifest';
 export * from './assets/static-pack';
 export * from './core/contracts';

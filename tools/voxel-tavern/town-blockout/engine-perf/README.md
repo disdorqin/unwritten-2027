@@ -516,5 +516,19 @@ node --import tsx tools/compare-engine-perf.mjs \
 
 限制：只读已记录证据，不能证明浏览器跑的是期望代码；`gapMs` 受 vsync 封顶，不是 GPU 时间；本工具不做帧率达标判定。
 
+## 引擎默认值（PF02-A）
+
+`assets/option-defaults.ts` 把引擎各层的构造参数默认值集中成一份可检查的数据：
+
+| 组 | 默认值 | 来源（测试对齐的真实模块） |
+| --- | --- | --- |
+| `cellSize` | 64m | 静态世界编译器 |
+| `residency` | near 128 / middle 384 / far 1536 / hysteresis 32 / simulation 96 | `initialPerfPolicy`（`residency.ts`） |
+| `compile` | minMergeMembers 2 / maxTriangles 60000 / maxMembers 4096 / maxInstances 8192 | `CompileOptions` 缺省（`rendering/compile-plan.ts`） |
+| `impostor` | full 96px / impostor 32px / hysteresis 0.2 | `IMPOSTOR_LOD_RULES`（`assets/impostor-manifest.ts`） |
+
+`defineOptionDefaults(partial)` 校验并安装会话级覆盖（浅合并到各组），非法值抛 `RangeError` 且保留旧值；`optionDefaults()` 返回冻结副本；`describeOptionDefaults()` 给出四行稳定描述，便于写进进度卡或候选档案。
+
+这些是**代码默认值**，不读取环境变量或配置文件；生产部署要用别的数字，必须显式传参并记入候选档案。单元测试会同时读取真实模块对比，任一处单独漂移都会失败。
 ## 研究依据
 Sodium: https://github.com/CaffeineMC/sodium/blob/dev/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager.java 及 ChunkBuilder、OcclusionCuller，参考队列/区块构建与异步遮挡，不复制上游代码。现有专项P32-1..5为唯一任务源；另见现役架构验收细则。
