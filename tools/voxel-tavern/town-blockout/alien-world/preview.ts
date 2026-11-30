@@ -61,7 +61,12 @@ orbit.update();
 const domainHost=createGoalADomainHost();
 // Explicit dev-only local review start. Never changes the registered entry
 // or creates a transfer receipt. All later motion uses the normal controls.
-const localReview=import.meta.env.DEV&&new URLSearchParams(location.search).get('review')==='relay-north-entry';
+const localReview=import.meta.env.DEV?new URLSearchParams(location.search).get('review'):null;
+function reviewEntry(id:string){
+  if(localReview==='relay-north-entry'&&id==='alien-signal-relay')return {east:376,north:360,yaw:Math.PI};
+  if(localReview==='observatory-west-entry'&&id==='alien-signal-observatory')return {east:358,north:352,yaw:-Math.PI/2};
+  return undefined;
+}
 let active: GoalARegionScene | undefined;
 let activeDomain = GOAL_A_DOMAINS[0];
 let walking = false;
@@ -189,7 +194,8 @@ function loadDomain(id: string, lod: 2 | 8 | 32): void {
   orbit.update();
   const [title, description] = titleMap[id];
   $('title').textContent = title;
-  $('description').textContent = localReview&&domain.id==='alien-signal-relay'?'局部审查起点 E376/N360（不是正式落区入口） · '+description:description;
+  const review=reviewEntry(domain.id);
+  $('description').textContent = review?`局部审查起点 E${review.east}/N${review.north}（不是正式落区入口） · ${description}`:description;
   $('chunks').textContent = `${active.terrain.length} / 64`;
 }
 
@@ -206,8 +212,8 @@ function setWalking(next: boolean): void {
     walking=false;orbit.enabled=true;
     if(document.pointerLockElement===canvas)document.exitPointerLock();
   }else{
-    const reviewStart=localReview&&activeDomain.id==='alien-signal-relay';
-    const entry=reviewStart?{east:376,north:360}:activeDomain.entry;
+    const reviewStart=reviewEntry(activeDomain.id);
+    const entry=reviewStart??activeDomain.entry;
     const support=supportAtRegion(active,entry.east,entry.north);
     if(!support||blocked(active.colliders,{...entry,height:support.height},.32,1.7,true,.32))return;
     walking=true;orbit.enabled=false;
@@ -215,7 +221,7 @@ function setWalking(next: boolean): void {
       camera.position.copy(savedWalk.position);yaw=savedWalk.yaw;pitch=savedWalk.pitch;
     }else{
       const focus=activeDomain.route[1]??activeDomain.pois[0];
-      yaw=reviewStart?Math.PI:-Math.atan2(focus.east-entry.east,focus.north-entry.north);pitch=-.05;
+      yaw=reviewStart?.yaw??-Math.atan2(focus.east-entry.east,focus.north-entry.north);pitch=-.05;
       camera.position.set(entry.east,support.height+1.65,-entry.north);
     }
     syncEye();
