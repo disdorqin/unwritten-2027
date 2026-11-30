@@ -431,3 +431,8 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 ## 2026-11-30 GA26 双星域切换/旋转/LOD/释放压力fixture
 - 在 `tests/town-alien-region-scene.test.ts` 增加六次串行512m候选域生命周期回放，跨四域反复切换并使用LOD2/8/32；每次对根组执行0/90/180/270/360度旋转，断言本地采样不变、根子树不重建；采样64m/256m/512m边界，核entry/return支撑。每轮双dispose后检查root无子对象、`isDisposed`为真、旧域support不泄漏到下一域。
 - 定向测试3/3通过，`node tools/run.mjs check`和`git diff --check`通过。该fixture仅证明CPU候选对象生命周期和静态资源数量存在，不伪称GPU/真机高水位、生产viewer跨域transfer或GA26整体收工。
+
+## 2026-11-30 GA25 双星独立宿主本地候选生命周期接口
+- 新增 `alien-world/geometry/goal-a-domain-host.ts`：按冻结manifest注册四个合法domain，`prepare`构建512m候选scene；`ready`返回domain/planet/terrain revision、bounds、真实supported entry/return坐标及chunk数；仅当玩家脚点邻近已支撑的当前domain return anchor时产生`candidate-return`描述。失败域切换保留先前ready scene；成功切换才dispose旧scene；dispose幂等并封闭后续操作。
+- 此接口仅为Goal-A candidate seam：不做生产viewer挂接、跨行星公共transfer、Presence、重生/存档或多人权威，不能代替总控选定的生产连接协议。
+- `tests/town-alien-region-scene.test.ts`增加GA25合法/越距/高差拒绝、未知域与已取消切换恢复、双域成功切换、旧域回门拒绝及最终dispose清理；与GA26六轮切域/LOD/旋转stress fixture一起4/4。`node tools/run.mjs check`、`npm run typecheck`和`git diff --check`通过。

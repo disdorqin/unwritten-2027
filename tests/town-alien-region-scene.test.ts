@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GOAL_A_DOMAINS } from '../tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains';
 import { isBodyBlocked } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/collision';
 import { createGoalARegionScene, supportAtRegion } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region';
+import { createGoalADomainHost } from '../tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-domain-host';
 
 test('GA21-24: each frozen Goal-A domain builds a 512m terrain/POI scene and returns cleanly', () => {
   for (const domain of GOAL_A_DOMAINS) {
@@ -135,4 +136,49 @@ test('GA26 repeated domain/LOD stress fixture preserves local terrain under rota
   }
   assert.ok(switches >= 4, 'fixture crosses domain ownership repeatedly in both directions');
   assert.ok(Number.isFinite(peakObjects) && peakObjects > 0, 'recorded mounted-object high-water mark is finite');
+});
+
+test('GA25 local domain host prepares, reports legal return anchors, recovers failed switches, and disposes', () => {
+  const host = createGoalADomainHost(8);
+  assert.equal(host.getState(), 'idle');
+  assert.equal(host.returnAt(0, 0, 0).status, 'not-ready');
+  const first = host.prepare('alien-red-landing');
+  assert.equal(first.status, 'ready');
+  if (first.status !== 'ready') return;
+  assert.equal(first.info.terrainRevision, 'ga21-terrain-v1');
+  assert.equal(first.info.visualChunks, 64);
+  assert.equal(first.info.supportChunks, 64);
+  assert.equal(host.ready()?.domainId, 'alien-red-landing');
+  const landing = first.info.return;
+  const accepted = host.returnAt(landing.east, landing.north, landing.height);
+  assert.equal(accepted.status, 'candidate-return');
+  if (accepted.status === 'candidate-return') assert.equal(accepted.anchorId, 'return');
+  assert.equal(host.returnAt(landing.east + 20, landing.north, landing.height).status, 'not-at-return');
+  assert.equal(host.returnAt(landing.east, landing.north, landing.height + 8).status, 'not-at-return');
+
+  const badSwitch = host.prepare('unknown-domain');
+  assert.equal(badSwitch.status, 'failed');
+  assert.equal(host.getState(), 'ready');
+  assert.equal(host.ready()?.domainId, 'alien-red-landing', 'a failed candidate switch preserves the current ready host');
+  const abort = new AbortController(); abort.abort(new Error('fixture abort'));
+  const abortedSwitch = host.prepare('alien-signal-relay', 8, abort.signal);
+  assert.equal(abortedSwitch.status, 'failed');
+  assert.equal(host.ready()?.domainId, 'alien-red-landing');
+
+  const second = host.prepare('alien-signal-relay');
+  assert.equal(second.status, 'ready');
+  if (second.status !== 'ready') return;
+  assert.equal(host.ready()?.domainId, 'alien-signal-relay');
+  assert.equal(host.returnAt(landing.east, landing.north, landing.height).status, 'not-at-return',
+    'the previous domain anchor cannot return from the new domain');
+  const relay = second.info.return;
+  assert.equal(host.returnAt(relay.east, relay.north, relay.height).status, 'candidate-return');
+  const mounted = host.currentScene();
+  assert.ok(mounted && !mounted.isDisposed());
+  host.dispose(); host.dispose();
+  assert.equal(host.getState(), 'disposed');
+  assert.equal(host.ready(), undefined);
+  assert.equal(host.returnAt(relay.east, relay.north, relay.height).status, 'disposed');
+  assert.equal(mounted?.isDisposed(), true);
+  assert.equal(mounted?.root.children.length, 0);
 });
