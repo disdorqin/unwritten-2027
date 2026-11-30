@@ -3,6 +3,7 @@ import {
   NearestFilter, Object3D, PointLight, SRGBColorSpace,
 } from 'three';
 import {isGoalACrystalGeology,mountGoalACrystalGeology} from './goal-a-crystal-geology.js';
+import {goalAVaultReplaces,mountGoalACrystalVault} from './goal-a-crystal-vault.js';
 
 /**
  * U-3/second underground chapter, full environmental geometry only.
@@ -579,9 +580,10 @@ export function mountUndergroundCrystalCavern(host: Options) {
   const blocks=new Map<Family,Matrix4[]>();
   const instanceTints=new Map<Family,number[]>();
   const temp=new Object3D();
-  const geology=host.r30Art?mountGoalACrystalGeology(root,pieces,crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
+  const vault=host.r30Art?mountGoalACrystalVault(root):undefined;
+  const geology=host.r30Art?mountGoalACrystalGeology(root,pieces.filter(p=>!goalAVaultReplaces(p)),crystalCavernTrailEast,crystalCavernTrailHeight):undefined;
   for(const b of pieces) {
-    if(geology&&isGoalACrystalGeology(b))continue;
+    if(vault&&goalAVaultReplaces(b)||geology&&isGoalACrystalGeology(b))continue;
     temp.position.set(b.center[0],b.center[1],-b.center[2]);
     temp.scale.set(...b.size);
     temp.rotation.set(0,0,b.rotationZ);
@@ -663,7 +665,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
   return {
     kind:'ready',group:root,
     plan:crystalCavernPlan,architecture:crystalCavernArchitecture.numbers,
-    meshes:[...meshes,...(geology?.meshes??[])],lights,colliders,toWorld:getWorld,isClearLocal,sync,
+    meshes:[...meshes,...(geology?.meshes??[])],vault:vault?.meshes??[],lights,colliders,toWorld:getWorld,isClearLocal,sync,
     dispose(){
       if(disposed)return;
       disposed=true;
@@ -672,7 +674,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
       mats.forEach(m=>m.dispose());
       maps.forEach(m=>m.dispose());
       geo.dispose();
-      geology?.dispose();
+      geology?.dispose();vault?.dispose();
       root.clear();
     },
   } as const;

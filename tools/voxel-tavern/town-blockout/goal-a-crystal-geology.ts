@@ -5,8 +5,9 @@ type Growth={id:string;pieces:CrystalCavernBlock[];monolith:boolean};
 const spike=/^(u3\/crystals\/\d+\/spike-\d+)-tier-\d+$/;
 const mono=/^(u3\/hall\/monolith-\d+)\/(spine|facet)-/;
 const socket=/^u3\/crystals\/\d+\/socket-/;
+const attached=/^u3\/light\/attached-(\d+)-(\d+)$/;
 const shale=/^(u3\/vault\/hanging-shale-.*)-tier-\d+$/;
-export function isGoalACrystalGeology(p:CrystalCavernBlock){return !p.solid&&(spike.test(p.name)||mono.test(p.name)||socket.test(p.name)||shale.test(p.name)||p.name.startsWith('u3/floor/lichen-boulder-'))}
+export function isGoalACrystalGeology(p:CrystalCavernBlock){return !p.solid&&(spike.test(p.name)||mono.test(p.name)||socket.test(p.name)||attached.test(p.name)||shale.test(p.name)||p.name.startsWith('u3/floor/lichen-boulder-'))}
 
 /** Closed continuous mineral growth: polygonal prism, asymmetric crown, long
  * planar faces. Per-face tonal variation and darker root remain visible in
@@ -38,6 +39,12 @@ export function mountGoalACrystalGeology(parent:Group,pieces:readonly CrystalCav
   const s=p.name.match(spike),m=p.name.match(mono),sh=p.name.match(shale);
   if(s||m||sh){const id=(s||m||sh)![1]!;const bucket=growth.get(id)??{id,pieces:[],monolith:!!m};bucket.pieces.push(p);growth.set(id,bucket);continue}
   const [x,y,n]=p.center,[w,h,d]=p.size;
+  const lamp=p.name.match(attached);
+  if(lamp){
+   const angle=p.rotationZ,j=Number(lamp[2]);
+   rows.push({id:p.name,x:x+Math.sin(angle)*h/2,y:y-Math.cos(angle)*h/2,z:-n,w,h,d,rz:angle,tint:j%3===0?0x83d8ef:0x68e0d3,kind:j%2===0?0:1});
+   continue;
+  }
   rows.push({id:p.name,x,y:y-h/2,z:-n,w,h,d,rz:0,tint:0x62676b,kind:2});
  }
  // Growth keeps authored roots and +20° direction. Enlarge only far from

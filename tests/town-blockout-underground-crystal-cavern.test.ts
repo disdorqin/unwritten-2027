@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Color, Group, NearestFilter, type MeshStandardMaterial } from 'three';
+import { Color, Group, NearestFilter, Raycaster, Vector3, type MeshStandardMaterial } from 'three';
 import {
   CRYSTAL_CAVERN_CANT_RAD,
   crystalCavernArchitecture,
@@ -78,7 +78,14 @@ test('R30 continuous crystal geology uses shared faceted prototypes and determin
   for(let i=0;i<crystal.count;i++){crystal.getColorAt(i,color);palette.add(color.getHex())}
   assert.ok(palette.has(0x9b77d1),'at least one complete cluster uses the amethyst tint');
   assert.ok(palette.has(0x679fd0),'at least one complete cluster uses the ice-blue tint');
-  assert.equal(scene.meshes.length,11,'three reusable geology batches replace stacked growths');
+  assert.equal(scene.meshes.length,10,'all original crystal cubes now replaced by shared faceted batches');
+  assert.ok(scene.vault.length>0);
+  scene.group.updateMatrixWorld(true);
+  for(let n=0;n<=110;n+=2.7){
+    const p=crystalCavernToWorld(frame,[crystalCavernTrailEast(n),5,n]);
+    const hits=new Raycaster(new Vector3(p.east,p.height,-p.north),new Vector3(0,1,0)).intersectObjects([...scene.vault],false);
+    assert.ok(hits.length&&hits[0]!.point.y-frame.height>=20,`continuous inward-facing roof over n=${n}`);
+  }
   assert.ok(crystal.geometry.getAttribute('normal').count>36);
   assert.ok(crystal.geometry.getAttribute('uv'));
   assert.ok(crystal.geometry.getAttribute('color'));
