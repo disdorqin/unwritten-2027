@@ -1,8 +1,8 @@
 import {AmbientLight,Color,FogExp2,Group,PerspectiveCamera,PointLight,Scene,Vector3,WebGLRenderer} from 'three';
 import {mountWestCraterRoad} from '../voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../voxel-tavern/town-blockout/underground-domain-host.js';
-const scene=new Scene();scene.background=new Color(0x1c232a);scene.fog=new FogExp2(0x1c232a,.035);
-const root=new Group();scene.add(root,new AmbientLight(0xb4c4de,.55));
+const scene=new Scene();scene.background=new Color(0x1c232a);scene.fog=new FogExp2(0x1c232a,.026);
+const root=new Group();scene.add(root,new AmbientLight(0xb4c4de,.82));
 const road=mountWestCraterRoad(260,()=>10.7773);
 import {createUndergroundWaterState} from '../../src/presence/underground-water-state.js';
 import {r30InterlayerLiftSite as interlayerSite,type R30InterlayerRide} from '../voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
@@ -234,7 +234,7 @@ function setView(name:string){
   if(!eye)return false;
   const q=host.passageAt(eye.east,eye.north)!;
   camera.position.set(eye.east,q.floor+1.67,-eye.north);
-  camera.lookAt(prep.site.east,prep.site.height+.86,-prep.site.north);torch.intensity=25;view=name;updatePrepHud();return true;
+  camera.lookAt(prep.site.east,prep.site.height+.86,-prep.site.north);torch.intensity=72;view=name;updatePrepHud();return true;
  }
  if(name.startsWith('rail-')){
   const m=host.mainline;if(m?.kind!=='ready')return false;

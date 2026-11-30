@@ -18,9 +18,12 @@ export function mountR30MinerPrep(parent: Group, camp: UndergroundMainlinePoint,
   group.name = 'goal-a/underground/mine/ax01-miner-prep';
   group.position.set(site.east, site.height, -site.north);
   const woodMap=makeCampGrain('wood'),ironMap=makeCampGrain('iron'),neutralMap=makeCampGrain('neutral');
-  const wood = new MeshStandardMaterial({ color: '#634b35',map:woodMap, roughness: .93 });
-  const iron = new MeshStandardMaterial({ color: '#59636a',map:ironMap, metalness: .42, roughness: .58 });
-  const inactive = new MeshStandardMaterial({ color: '#41474b',map:neutralMap, emissive: '#14191b', roughness: .7 });
+  // Local material contrast lets the existing headlamp/workbench read at the
+  // low ambient levels used by the mine; geometry, light budget and gameplay
+  // state stay unchanged.
+  const wood = new MeshStandardMaterial({ color: '#806447',map:woodMap, roughness: .93 });
+  const iron = new MeshStandardMaterial({ color: '#82929a',map:ironMap, metalness: .34, roughness: .58 });
+  const inactive = new MeshStandardMaterial({ color: '#596267',map:neutralMap, emissive: '#20282b', emissiveIntensity:.35, roughness: .7 });
   const active = new MeshStandardMaterial({ color: '#82c6a3',map:ironMap, emissive: '#205d41', emissiveIntensity: .85, roughness: .5 });
   const geo = new BoxGeometry();
   const add = (name: string, material: MeshStandardMaterial, position: readonly [number, number, number], size: readonly [number, number, number], id: string, kind: string, assetState:'S0'|'S2'='S2') => {

@@ -12,7 +12,7 @@ const server=await createServer({configFile:false,root,publicDir:false,cacheDir:
 let browser;const result={scope:'real mounted mine host and local movement query, review camera light only, not live Presence or device performance',errors:[],views:{},passed:false};
 try{
  await server.listen();browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=d3d11']});
- const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:.8});page.on('pageerror',e=>result.errors.push(String(e)));
+ const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:.8,hasTouch:true});page.on('pageerror',e=>result.errors.push(String(e)));
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/camp-r30-review',{waitUntil:'networkidle'});await page.waitForFunction(()=>window.campR30?.inspect().frames>2);
 for(const name of process.argv[2]==='pump'?['pump-journal','pump-machine']:process.argv[2]==='crystal-spur'?['monkey-seat','monkey-empty','west-join','west-approach','west-bend','west-end','quay-edge','rear-stop']:process.argv[2]==='crystal-detail'?['entry','vestibule','grove','returnlever','forest','overlook','quay','far']:process.argv[2]==='returnreloc'?['returnreloc-join','returnreloc-corridor','returnreloc-dock']:process.argv[2]==='tutorial'?['tutorial-cart-start','tutorial-cart-end','tutorial-pickaxe-ready','tutorial-pickaxe-taken']:process.argv[2]==='water'?['water-high','water-mid','water-low','water-pending']:process.argv[2]==='terminal'?['terminal-camp-empty','terminal-gate-loaded','terminal-gate-empty','terminal-gate-pending','rail-gate']:process.argv[2]==='crouch'?['crouchshore','crouchcamp','crouchinside']:process.argv[2]==='bank'?['bankwest','bankbench','bankwater','bankeast','bankbypass','retreatwest','retreateast']:process.argv[2]==='shallow'?['shallowentry','shallowdesk','shallowrack','shallowturn','shallowbench','shallowbarrels','shallowexit']:process.argv[2]==='creaturepose'?['creature-90-A-01-action','creature-90-B-04-action','creature-90-C-02-action','creature-90-D-03-action']:process.argv[2]==='creature'?['creature-90-A-01','creature-90-A-05','creature-90-B-04','creature-90-C-02','creature-90-D-01','creature-90-D-03']:process.argv[2]==='ore'?['ore-1','ore-2','ore-3','ore-4','ore-5','ore-1-cracked','ore-1-open']:process.argv[2]==='railcargo'?['rail-cargo-camp','rail-cargo-curve','rail-cargo-gate']:process.argv[2]==='railrepair'?['rail-damage-sleepers','rail-damage-gauge','rail-damage-turnout-rust','rail-sleepers','rail-gauge','rail-turnout-rust']:process.argv[2]==='mainline'?['miner-prep','rail-camp','rail-sleepers','rail-gauge','rail-curve','rail-turnout-rust','rail-turnout','rail-gate']:process.argv[2]==='return'?['returnapproach','returnstand','returnbell']:process.argv[2]==='annex'?['annexentry','annexbunk','annexmap','annexrear','annexsupply','annexreturn']:process.argv[2]==='thinwall'?['pocketclosed','pocketopen','shortcutclosed','shortcutopen','baycart']:process.argv[2]==='workbay'?['bayentry','baycart','baywreck','baydesk']:process.argv[2]==='workface'?['workface','workface-sort','workface-timber']:process.argv[2]==='gallery'?['gallery','collapse','mainshaft','oldsupports','deeptrack']:process.argv[2]==='crystal'?['entry','forest','overlook','quay','far']:process.argv[2]==='deep'?['deep-upper','deep-bore','deep-lower']:process.argv[2]==='lift'?['lift-upper','lift-mid','lift-deep','wreck']:['entry','hearth','dorm','canteen','memorial','exit']){
   assert.ok(await page.evaluate(name=>window.campR30.setView(name),name),name+' blocked');
@@ -47,9 +47,9 @@ for(const name of process.argv[2]==='pump'?['pump-journal','pump-machine']:proce
  if(process.argv[2]==='crystal'){
   assert.ok(await page.evaluate(()=>window.campR30.setView('observation-15')),'AX02 crystal observation view blocked');
   const hud=page.locator('#crystal-observation-review-hud');await hud.waitFor({state:'visible'});
-  await page.keyboard.press('e');
+  await page.locator('#crystal-observation-touch-controls button[data-action="e"]').tap();
   let obs=await page.evaluate(()=>window.campR30.inspect());
-  assert.deepEqual(obs.observed,['15'],'E records the directly aimed supported crystal target');
+  assert.deepEqual(obs.observed,['15'],'touch record button records the directly aimed supported crystal target');
   await page.keyboard.press('2');await page.keyboard.press('e');
   obs=await page.evaluate(()=>window.campR30.inspect());
   assert.equal(obs.observation,'not-aimed','the selected but off-axis crystal is rejected');
@@ -57,13 +57,25 @@ for(const name of process.argv[2]==='pump'?['pump-journal','pump-machine']:proce
   await page.keyboard.press('e');
   obs=await page.evaluate(()=>window.campR30.inspect());assert.deepEqual(obs.observed,['15','16']);
   assert.match(await hud.innerText(),/2\/3 已记录/);
-  await page.screenshot({path:resolve(out,'observation-15-16-complete.jpg'),type:'jpeg',quality:88});
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-17')),'third AX02 target view blocked');
+  await page.locator('#crystal-observation-touch-controls button[data-action="e"]').tap();
+  obs=await page.evaluate(()=>window.campR30.inspect());assert.deepEqual(obs.observed,['15','16','17']);
+  assert.match(await hud.innerText(),/3\/3 已记录/);
+  await page.screenshot({path:resolve(out,'observation-15-16-17-complete.jpg'),type:'jpeg',quality:88});
   assert.ok(await page.evaluate(()=>window.campR30.setView('observation-off-target')),'AX02 off-axis validation view blocked');
   await page.keyboard.press('e');obs=await page.evaluate(()=>window.campR30.inspect());
-  assert.equal(obs.observation,'not-aimed','incorrect view target does not record crystal 17');
+  assert.equal(obs.observation,'not-aimed','incorrect view target does not record selected crystal');
+  await page.locator('#crystal-observation-touch-controls button[data-action="escape"]').tap();
+  assert.equal((await page.evaluate(()=>window.campR30.inspect())).view,'entry','touch exit returns to the mine route');
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-15')),'AX02 replay entry blocked');
   await page.keyboard.press('r');obs=await page.evaluate(()=>window.campR30.inspect());
   assert.deepEqual(obs.observed,[],'local R reset clears all observed indicators');
-  result.crystalObservationInteraction={observed:['15','16'],offAxisRejected:true,reset:true,hud:await hud.innerText()};
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-15')),'AX02 replay target blocked');
+  await page.keyboard.press('e');await page.keyboard.press('2');
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-16')),'AX02 replay second target blocked');await page.keyboard.press('e');
+  assert.ok(await page.evaluate(()=>window.campR30.setView('observation-17')),'AX02 replay third target blocked');await page.keyboard.press('e');
+  obs=await page.evaluate(()=>window.campR30.inspect());assert.deepEqual(obs.observed,['15','16','17'],'the full observation loop can be repeated');
+  result.crystalObservationInteraction={observed:['15','16','17'],offAxisRejected:true,touchEntry:true,exit:true,cancel:true,replay:true,hud:await hud.innerText()};
  }
  if(process.argv[2]==='pump'){
   const view=name=>page.evaluate(name=>window.campR30.setView(name),name);

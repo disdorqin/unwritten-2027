@@ -279,6 +279,10 @@ function makeCavern() {
       const cx = e + Math.cos(angle) * radius;
       const cn = n + Math.sin(angle) * radius;
       const height = .8 + stable(cluster * 11 + t, 5) * 5.3;
+      // Three landmark growths (entry, low forest, far wall) use broad
+      // spear facets as focal clusters; the smaller surrounding growths keep
+      // the established silhouette and all gameplay/collision coordinates.
+      const landmark = cluster === 6 || cluster === 26 || cluster === 50;
       add('shadow', base + '/socket-' + t, cx, h + .10, cn,
         .65, .22, .61);
       // The first visual review showed solid rectangular glowing sticks.
@@ -294,8 +298,8 @@ function makeCavern() {
           // three tier ends float apart despite identical 20° rotations.
           cx - Math.sin(CRYSTAL_CAVERN_CANT_RAD) * height * frac,
           h + Math.cos(CRYSTAL_CAVERN_CANT_RAD) * height * frac + .23, cn,
-          (.4 + (t % 3) * .12) * scale, segmentHeight,
-          (.42 + (t % 2) * .17) * scale,
+          (.4 + (t % 3) * .12) * scale * (landmark && t === 0 ? 1.55 : 1), segmentHeight,
+          (.42 + (t % 2) * .17) * scale * (landmark && t === 0 ? 1.55 : 1),
           false, CRYSTAL_CAVERN_CANT_RAD);
       }
       add('moss', base + '/growth-moss-' + t,
@@ -589,7 +593,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
     // The reference cavern alternates cold blue, cyan and amethyst growth.
     // Keep one material/one instanced draw; deterministic per-instance tint
     // gives complete clusters a coherent mineral hue without new lights.
-    const tint=crystalCluster>=0?(crystalCluster%8===0?0x9b77d1:crystalCluster%8===4?0x679fd0:0xffffff):0xffffff;
+    const tint=crystalCluster>=0?(crystalCluster%8===0?0x9b77d1:crystalCluster%8===4?0x679fd0:crystalCluster%8===2?0x83a9e6:crystalCluster%8===6?0x59ddc8:0xffffff):0xffffff;
     tints.push(tint);
     instanceTints.set(family,tints);
   }
@@ -605,7 +609,7 @@ export function mountUndergroundCrystalCavern(host: Options) {
       metalness:family==='rust'?.12:0,
       flatShading:true,
       ...(family==='water'?{transparent:true,opacity:.62,depthWrite:false}:{}),
-      ...(luminous?(host.r30Art?{emissive:0x86cfcb,emissiveMap:t,emissiveIntensity:.42}:{emissive:0x7fd4c8,emissiveIntensity:.23}):{}),
+      ...(luminous?(host.r30Art?{emissive:0x86cfcb,emissiveMap:t,emissiveIntensity:.62}:{emissive:0x7fd4c8,emissiveIntensity:.23}):{}),
     });
     const batch=new InstancedMesh(geo,m,matrices.length);
     batch.name='u3-crystal-cavern/'+family;

@@ -4,8 +4,8 @@ import {mountUndergroundDomainHost} from '../voxel-tavern/town-blockout/undergro
 import {crystalCavernPlan,crystalCavernTrailEast,crystalCavernTrailHeight,crystalCavernToWorld} from '../voxel-tavern/town-blockout/underground-crystal-cavern.js';
 import {crystalLocal,r30CrystalDomain,crystalSideTrailNorth} from '../voxel-tavern/town-blockout/town-c-r30-crystal-support.js';
 import {createUndergroundMineGate} from '../../src/presence/underground-mine-gate.js';
-const scene=new Scene();scene.background=new Color(0x17232a);scene.fog=new FogExp2(0x17232a,.017);
-const root=new Group();scene.add(root,new AmbientLight(0xa2cbdc,.65));
+const scene=new Scene();scene.background=new Color(0x17232a);scene.fog=new FogExp2(0x17232a,.009);
+const root=new Group();scene.add(root,new AmbientLight(0xa2cbdc,.88));
 const road=mountWestCraterRoad(260,()=>10.7773);
 let gate:ReturnType<typeof createUndergroundMineGate>|undefined,now=0,reviewStoneAtOrigin=true;
 let foot:{playerId:string;domainId:string;east:number;north:number;height:number}|undefined;
@@ -27,7 +27,7 @@ now=1001;h.mounted.sync();foot={...c.mine,playerId:'review'};
 const receipt=gate.resolveTraversal('review');if(!receipt)throw Error('gate receipt missing');
 foot={...receipt.landing,playerId:'review'};h.mounted.sync();
 camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,120);
-const torch=new PointLight(0xc0f4ee,40,22,2);camera.add(torch);scene.add(camera);
+const torch=new PointLight(0xc0f4ee,62,26,2);camera.add(torch);scene.add(camera);
 const renderer=new WebGLRenderer({antialias:false,powerPreference:'low-power'});renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
 const views:Record<string,{n:number;e?:number;lookN:number;lookE?:number;lookH?:number}>={
  entry:{n:-9.6,lookN:17},vestibule:{n:-6.2,lookN:9,lookH:1.6},grove:{n:4.8,lookN:12.5,lookH:.65},returnlever:{n:-7.8,lookN:-7.8,lookE:1.45,lookH:1.08},forest:{n:22,lookN:42,lookE:-8,lookH:4},
@@ -43,11 +43,22 @@ const views:Record<string,{n:number;e?:number;lookN:number;lookE?:number;lookH?:
  'rear-stop':{e:8.7,n:97.5,lookE:8.7,lookN:108,lookH:2},
 };
 let frames=0,walked=0,rejected=0,trustedW=0,view='entry',stamp=performance.now();
-const observationHud=document.createElement('div');observationHud.id='crystal-observation-review-hud';observationHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:600px;padding:12px 16px;background:#14221fe8;border:1px solid #83c8b4;color:#eaf7ef;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;pointer-events:none;display:none';document.body.append(observationHud);
+const observationHud=document.createElement('div');observationHud.id='crystal-observation-review-hud';observationHud.style.cssText='position:fixed;left:20px;bottom:20px;max-width:600px;padding:12px 16px;background:#14221fe8;border:1px solid #83c8b4;color:#eaf7ef;font:16px/1.45 system-ui,sans-serif;white-space:pre-line;display:none';document.body.append(observationHud);
+const touchRow=document.createElement('div');touchRow.id='crystal-observation-touch-controls';touchRow.style.cssText='display:flex;gap:8px;margin-top:8px;touch-action:manipulation';
+for(const [label,action] of [['15','1'],['16','2'],['17','3'],['记录','e'],['重玩','r'],['退出','escape']] as const){const button=document.createElement('button');button.type='button';button.textContent=label;button.dataset.action=action;button.style.cssText='min-width:48px;min-height:44px;border:1px solid #83c8b4;background:#253a37;color:#f3fff8;font:600 15px system-ui';button.addEventListener('click',()=>handleObservationInput(action));touchRow.append(button)}
+observationHud.append(touchRow);
+function handleObservationInput(key:string){
+ if(!view.startsWith('observation-'))return;
+ if(key==='1'||key==='2'||key==='3'){selectedCluster=String(14+Number(key));lastObservation='已选择目标';}
+ else if(key==='e'){lastObservation=ch.observeCrystal(selectedCluster);}
+ else if(key==='r'){ch.observation?.reset();lastObservation='本地记录已复位';}
+ else if(key==='escape'){lastObservation='观察已退出';setView('entry');return}
+ updateObservationHud();
+}
 function updateObservationHud(){
  if(!view.startsWith('observation-')){observationHud.style.display='none';return}
  observationHud.style.display='block';const seen=ch.observation?.observed()??[];
- observationHud.textContent=`晶簇观察台：${seen.length}/3 已记录（${seen.join('、')||'暂无'}）\n当前目标：${selectedCluster}\n1/2/3选择晶簇15/16/17；E瞄准记录；R复位\n反馈：${lastObservation}`;
+ observationHud.replaceChildren(document.createTextNode(`晶簇观察台：${seen.length}/3 已记录（${seen.join('、')||'暂无'}）\n当前目标：${selectedCluster}\n1/2/3选择晶簇15/16/17；E瞄准记录；R复位\n反馈：${lastObservation}`),touchRow);
 }
 const keys=new Set<string>(),direction=new Vector3();
 const world=(e:number,n:number,height=crystalCavernTrailHeight(n))=>crystalCavernToWorld(c.frame,[e,height,n]);
@@ -90,11 +101,7 @@ addEventListener('keydown',e=>{
  const key=e.key.toLowerCase();
  if(key==='w'){keys.add('w');if(e.isTrusted)trustedW++;e.preventDefault();return}
  if(!view.startsWith('observation-'))return;
- if(key==='1'||key==='2'||key==='3'){selectedCluster=String(14+Number(key));lastObservation='已选择目标';}
- else if(key==='e'){lastObservation=ch.observeCrystal(selectedCluster);}
- else if(key==='r'){ch.observation?.reset();lastObservation='本地记录已复位';}
- else return;
- updateObservationHud();e.preventDefault();
+ if(['1','2','3','e','r','escape'].includes(key)){handleObservationInput(key);e.preventDefault();}
 });
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 if(!setView('entry'))throw Error('entry blocked');
