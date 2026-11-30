@@ -48,11 +48,12 @@ function circleHits(b:TerrainCollider,east:number,north:number,radius:number){
 }
 /** Vertical body overlap with exact local oriented boxes. A physical
  * support slab of nonzero thickness also blocks movement from below. */
-export function blocked(colliders:readonly TerrainCollider[],foot:Point,radius=.32,height=1.7,includeSupportSlabs=true):boolean{
- if(![foot.east,foot.north,foot.height,radius,height].every(Number.isFinite)||radius<=0||height<=0)throw new RangeError('body coordinates must be finite and dimensions positive');
+export function blocked(colliders:readonly TerrainCollider[],foot:Point,radius=.32,height=1.7,includeSupportSlabs=true,maxStepUp=0):boolean{
+ if(![foot.east,foot.north,foot.height,radius,height,maxStepUp].every(Number.isFinite)||radius<=0||height<=0||maxStepUp<0)throw new RangeError('body coordinates and dimensions must be finite and positive');
  for(const b of colliders)validateTerrainCollider(b);
  return colliders.some(b=>{
-  if(b.role==='support'&&(!includeSupportSlabs||b.halfExtents[1]===0))return false;
+  if(b.role==='support'&&(!includeSupportSlabs||b.halfExtents[1]===0||
+    (b.center[1]+b.halfExtents[1]>=foot.height-1e-8&&b.center[1]+b.halfExtents[1]-foot.height<=maxStepUp+1e-8)))return false;
   const cy=b.center[1],hy=b.halfExtents[1];
   return foot.height+height>cy-hy+1e-8&&foot.height<cy+hy-1e-8&&circleHits(b,foot.east,foot.north,radius);
  });
