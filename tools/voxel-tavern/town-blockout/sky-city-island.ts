@@ -5,6 +5,7 @@ import {
 import { insideSkyCityDistrictFootprint } from './sky-city-district';
 import { insideSkyObservatoryHall } from './sky-city-observatory-hall';
 import { skyCityRingLap } from './goal-b-sky-ring-route';
+import {sculptSkyCliffPanel,buildSkyIslandHangingRoots} from './sky-city-island-strata';
 
 type Point = readonly [x: number, y: number, z: number];
 type PlanPoint = readonly [x: number, z: number];
@@ -159,7 +160,7 @@ function meadow() {
   return model.mesh('spring-meadow-grass-and-flowers');
 }
 
-function waterfall() {
+function waterfall(art:boolean) {
   const position: number[] = [], uv: number[] = [];
   const springs = facets();
   const mist = facets();
@@ -176,11 +177,11 @@ function waterfall() {
     };
     springs.panel(sourcePoint(7, -.20), sourcePoint(5.5, .26), sourcePoint(.35, .48), sourcePoint(.35, -.48), waterColor);
     const ribbonPoint = (u: number, t: number): Point => {
-      const out = radius + .22 + 6.1 * t + Math.sin(t * 4) * .80;
+      const out = radius + .22 + 6.1 * t + Math.sin(t * 4) * .80+(art?Math.sin(u*17+t*8)*.36*t:0);
       const side = u * breadth * (1 + .2 * Math.sin(t * 7) - .40 * t);
       return [cos * out - sin * side, -.20 - t * depth, sin * out + cos * side];
     };
-    const columns = 9, rows = 21;
+    const columns = art?18:9, rows = art?32:21;
     for (let column = 0; column < columns; column++) for (let row = 0; row < rows; row++) {
       const u = column / columns, v = row / rows, du = 1 / columns, dv = 1 / rows;
       for (const [x, y] of [[u, v], [u + du, v], [u + du, v + dv], [u, v], [u + du, v + dv], [u, v + dv]]) {
@@ -203,13 +204,14 @@ function waterfall() {
   geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   const water = new ShaderMaterial({
     side: DoubleSide, transparent: true, depthWrite: false, forceSinglePass: true,
-    uniforms: { time: { value: 0 } },
+    uniforms: { time: { value: 0 }, art: {value:art?1:0} },
     vertexShader: `varying vec2 ribbon;
       void main() {
         ribbon = uv;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: `uniform float time;
+      uniform float art;
       varying vec2 ribbon;
       void main() {
         float u = ribbon.x;
@@ -219,7 +221,10 @@ function waterfall() {
         float edge = smoothstep(0.0, 0.11, min(u, 1.0 - u));
         float breakUp = 1.0 - smoothstep(.66, 1.0, v);
         vec3 color = mix(vec3(.22,.60,.63), vec3(.85,.99,.95), .28 + .48 * vein + .20 * ripple);
-        gl_FragColor = vec4(color, edge * breakUp * (.47 + .39 * vein + .10 * ripple));
+        float split = smoothstep(.12,.52, sin(u*29.0+sin(v*13.0)*.52)*.5+.5);
+        float foam = smoothstep(.52,.91,vein*ripple);
+        color=mix(color,vec3(.92,.99,.97),foam*art*.55);
+        gl_FragColor = vec4(color, edge * breakUp * (.47 + .39 * vein + .10 * ripple)*mix(1.0,.32+.68*split,art));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -240,7 +245,7 @@ function waterfall() {
   };
 }
 
-export function buildSkyCityIsland() {
+export function buildSkyCityIsland(art=true) {
   const group = new Group();
   group.name = 'inverted-spring-island';
   const turf = facets(), stone = facets();
@@ -274,8 +279,11 @@ export function buildSkyCityIsland() {
       if (aperture && ring < 2) continue;
       const a = cliffPoint(ring, i), b = cliffPoint(ring, i + 1);
       const c = cliffPoint(ring + 1, i + 1), d = cliffPoint(ring + 1, i);
-      stone.triangle(a, b, c, fieldColor(rock, 617 + i * 17 + ring * 11));
-      stone.triangle(a, c, d, fieldColor(rock, 617 + i * 17 + ring * 11 + 2));
+      if(art)sculptSkyCliffPanel(stone.panel,a,b,c,d,i,ring);
+      else{
+        stone.triangle(a, b, c, fieldColor(rock, 617 + i * 17 + ring * 11));
+        stone.triangle(a, c, d, fieldColor(rock, 617 + i * 17 + ring * 11 + 2));
+      }
     }
     if (aperture) {
       stone.panel(cliffPoint(0, i), cliffPoint(0, i + 1), shaft(i + 1, -.85), shaft(i, -.85), shaftWall);
@@ -289,7 +297,8 @@ export function buildSkyCityIsland() {
     stone.panel(cliffPoint(0, edge), cliffPoint(2, edge), shaft(edge, -7.7), shaft(edge, -.85), new Color('#43585b'));
   }
 
-  const falls = waterfall();
+  const falls = waterfall(art);
+  if(art)group.add(buildSkyIslandHangingRoots());
   group.add(stone.mesh('layered-inverted-rock-and-core-aperture'), turf.mesh('annular-spring-turf'),
     paths(), meadow(), falls.springs, falls.curtains, falls.spray);
 

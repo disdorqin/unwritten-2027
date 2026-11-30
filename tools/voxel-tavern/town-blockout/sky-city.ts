@@ -21,12 +21,12 @@ export function skyCityTier(view: 'ground' | 'summit' | 'aircraft' | 'city', dis
   return 'silhouette';
 }
 
-function* buildCity(group:Group) {
+function* buildCity(group:Group,art:boolean) {
   // Build disjoint canonical components one at a time while still on the
   // silhouette. The partially constructed group is never exposed to walking
   // or rendering; near arrival completes any remaining stages synchronously.
-  const island = buildSkyCityIsland();group.add(island.group);yield;
-  const tree = buildSkyCityTree();group.add(tree.group);yield;
+  const island = buildSkyCityIsland(art);group.add(island.group);yield;
+  const tree = buildSkyCityTree(art);group.add(tree.group);yield;
   const buildings = buildSkyCityBuildings();group.add(buildings.group);yield;
   const tower = buildSkyCityTower();group.add(tower.group);yield;
   const district=buildSkyCityDistrict(island.supports);group.add(district.group);yield;
@@ -89,7 +89,7 @@ function disposeModel(root: Group) {
   root.removeFromParent();
 }
 
-export function mountSkyCity(parent: Group) {
+export function mountSkyCity(parent: Group,art=true) {
   let silhouette: Group | undefined;
   type FullModel=ReturnType<typeof buildCity> extends Generator<unknown,infer T,unknown>?T:never;
   let full: FullModel | undefined;
@@ -98,7 +98,7 @@ export function mountSkyCity(parent: Group) {
   let current: SkyCityTier = 'hidden';
   function prepare(){
     if(full)return true;
-    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup)}
+    if(!pending){preparedGroup=new Group();preparedGroup.name='sky-city-full';pending=buildCity(preparedGroup,art)}
     const result=pending.next();
     if(result.done){full=result.value;pending=undefined;preparedGroup=undefined;}
     return !!full;

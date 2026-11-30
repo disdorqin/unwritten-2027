@@ -23,7 +23,10 @@ scene.add(sunlight);
 const islandFrame = new Group();
 skyCityApproachSite.place(islandFrame);
 scene.add(islandFrame);
-const city = mountSkyCity(islandFrame);
+const artParams=new URLSearchParams(location.search);
+const islandArt=artParams.get('islandArt')!=='before';
+const artInspect=artParams.get('artInspect');
+const city = mountSkyCity(islandFrame,islandArt);
 const skyActivities=createGoalBSkyExplorationActivities();
 const skyStations=buildGoalBSkyActivityStations();
 islandFrame.add(skyStations.group);
@@ -185,7 +188,7 @@ addEventListener('keydown', event => {
     if(activeSkyActivity==='sky-city.seed-classification'){
       if(event.code.startsWith('Digit')){const digit=Number(event.code.slice(5));if(digit>=1&&digit<=6)selectedSeed=digit-1;}
       const category=event.code==='KeyZ'?0:event.code==='KeyX'?1:event.code==='KeyC'?2:-1;
-      if(category>=0)skyActivities.placeSeed(selectedSeed,seedCategories[category]!,'keyboard',now);
+      if(category===0||category===1||category===2)skyActivities.placeSeed(selectedSeed,seedCategories[category],'keyboard',now);
     }else if(event.code==='Digit1'||event.code==='Digit2'||event.code==='Digit3'){
       const dial=Number(event.code.slice(5))-1;skyActivities.turnDial(dial,1,'keyboard',now);
     }
@@ -249,12 +252,24 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 setView('summit');
+const exteriorPose=artInspect==='cliff'||artInspect==='panorama';
+if(exteriorPose){city.show('full');departure.visible=false;}
+if(artInspect==='tree'){
+ setView('city');foot={x:-12,y:0,z:2};yaw=Math.PI/2;pitch=.38;
+ if(city.footModel()!.floorAt(foot.x,foot.z)===undefined||city.footModel()!.obstructs(foot.x,foot.z,0,.28))throw Error('Tree review pose is not supported');
+}
 renderer.setAnimationLoop(now => {
   const rawDt = (now - (previous ?? now)) / 1000;
   const dt = Math.min(.064,rawDt);
   previous = now;
   const elapsed = now / 1000;
-  if (view === 'ground') {
+  if(exteriorPose){
+    // Local art camera, NOT an aircraft input or player teleport.
+    const p=artInspect==='cliff'?{x:-82,y:-29,z:82}:{x:70,y:32,z:92};
+    const target=artInspect==='cliff'?{x:0,y:-19,z:0}:{x:0,y:-4,z:0};
+    const eye=skyCityApproachSite.toWorld(p),at=skyCityApproachSite.toWorld(target);
+    camera.position.set(eye.east,eye.height,-eye.north);camera.lookAt(at.east,at.height,-at.north);fog.near=150;fog.far=570;
+  }else if (view === 'ground') {
     fog.near = 100;
     fog.far = 490;
     lookFrom(skyCityDeparture.east, 650, zMax + 45, 0, .65);
@@ -293,7 +308,7 @@ renderer.setAnimationLoop(now => {
   city.update(elapsed);
   renderer.render(scene, camera);
   document.dispatchEvent(new CustomEvent('sky-city-frame', { detail: {
-    view, tier: city.current(), foot, yaw, night:reviewNight, dream:reviewDream, observatoryAccess:city.footModel()?.observatoryAccess, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
+    view, tier: city.current(), foot, yaw, islandArt,artInspect,camera:camera.position.toArray(),night:reviewNight, dream:reviewDream, observatoryAccess:city.footModel()?.observatoryAccess, prepared:city.prepared(), fps:rawDt>0?Math.round(1/rawDt):0, drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles, flight: approach.snapshot().flight,
   } }));
 });
