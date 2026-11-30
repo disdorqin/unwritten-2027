@@ -18,7 +18,7 @@ test('AX01 supported mine camp preparation station is visible, repeatable, and a
     assert.ok(bay.group.getObjectByName('ax01-supply-crate-left'));
     assert.ok(bay.group.getObjectByName('ax01-supply-crate-right'));
     assert.equal(bay.colliders.length,2);
-    for(const name of ['ax01-shed-upright--1.22','ax01-shed-wall-beam','ax01-shed-roof-plank-0','ax01-ore-tray-base','ax01-ore-sample-1'])
+    for(const name of ['ax01-shed-upright--1.22','ax01-shed-wall-beam','ax01-shed-roof-plank-0','ax01-ore-tray-base','ax01-ore-sample-1','ax01-boot-locker-case','ax01-boot-locker-door--1','ax01-tool-hook-0.48'])
       assert.ok(bay.group.getObjectByName(name),`${name} is a visible AX01 repair-shed/sample-tray part`);
     assert.equal(bay.group.getObjectByName('ax01-shed-wall-beam')?.userData.assetDescriptor.state,'S0');
     assert.equal(bay.group.getObjectByName('ax01-ore-tray-base')?.userData.assetDescriptor.prototypeId,'miner-prep/voxel-ore-tray');

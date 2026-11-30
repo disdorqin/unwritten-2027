@@ -419,3 +419,7 @@ C2等帧已优先交付。C方正式放置坐标契约 town-c-r30-deep-layer-con
 - 在既有AX01准备台上增补贴墙式木棚（立柱、墙梁、三段顶板及铁箍）与开放式矿样盘/三枚装饰矿样，扩大“矿工准备站”到实际修整工位的可读性；顶棚不增地面支点，不扩大窄轨道工区脚印。矿样仅为S0陈设，不是拾取物、矿点或奖励；沿用A-owned原生体素构件及稳定asset/prototype描述，不改三步靴具/头灯/探矿镐状态机、碰撞、库存、世界权限。
 - `tests/town-c-r30-miner-prep.test.ts`新增棚体与矿样盘实例、S0/原型描述断言。定向矿工准备站/主线host/首坠旅程 4/4，`node tools/run.mjs check`、`git diff --check`通过；`node tools/verify-town-c-r30-camp.mjs mainline`浏览器候选8机位无页面错误，入口W步进2.70m/拒绝0。新棚和台面在`.evidence/c-r30-mainline/miner-prep.jpg`可见；SwiftShader候选预览不代替正式viewer/生产玩家、多人或真机验收。
 - 合包后追加回归：`node --import tsx --test tests/town-alien-*.test.ts tests/town-blockout-underground-crystal-cavern.test.ts tests/town-blockout-underground-warrior-ca02-market-props.test.ts tests/town-c-r30-*.test.ts tests/town-c-r30-deep-assembly.test.ts` 全部通过；`node tools/run.mjs build`生产构建通过（保留既有`node:module` externalized与大chunk提示）。本轮另尝试单独复跑AX07 Playwright relay视点，长时间无测试进展输出后主动中止；不计作新增浏览器通过，沿用上一条已记录的本地候选1/1成功证据。工作树只保留既存未跟踪`.evidence/`、`.npm-cache/`。
+
+## 2026-11-30 AX01 补充靴柜与工具挂钩
+- 延续准备棚施工，在原工作架范围增补双门木靴柜、铁把手及三组工具挂钩/挂钩尖，均为S0固定装饰、沿用AX01稳定描述符并完全悬挂在既有通行扫掠高度以上；不增加落地点、地面占用或碰撞体，不修改三件工具练习状态与矿道净空。
+- AX01定向4/4、项目check与`git diff --check`通过。全部操作均为仓库文件编辑、命令行测试与headless候选验证，没有控制桌面或用户鼠标。

@@ -46,6 +46,17 @@ export function mountR30MinerPrep(parent: Group, camp: UndergroundMainlinePoint,
   // adding ground posts to the narrow supported haulage bay.
   for(const x of [-1.22,1.22])add(`ax01-shed-upright-${x}`,wood,[x,1.83,-.53],[.12,1.02,.13],`goal-a/mine/ax01/shed-upright-${x}`,'voxel-shed-upright','S0');
   add('ax01-shed-wall-beam',wood,[0,2.31,-.53],[2.76,.14,.16],'goal-a/mine/ax01/shed-wall-beam','voxel-shed-beam','S0');
+  // Compact wall-mounted boot locker and three iron tool hooks make the
+  // existing shelf read as storage, while remaining above the standing sweep.
+  add('ax01-boot-locker-case',wood,[-.84,1.70,-.34],[.48,.54,.36],'goal-a/mine/ax01/boot-locker-case','voxel-boot-locker','S0');
+  for(const side of [-1,1]){
+    add(`ax01-boot-locker-door-${side}`,wood,[-.84+side*.115,1.70,-.145],[.215,.49,.035],`goal-a/mine/ax01/boot-locker-door-${side}`,'voxel-boot-locker-door','S0');
+    add(`ax01-boot-locker-handle-${side}`,iron,[-.84+side*.115,1.70,-.115],[.035,.12,.035],`goal-a/mine/ax01/boot-locker-handle-${side}`,'voxel-boot-locker-handle','S0');
+  }
+  for(const x of [.18,.48,.78]){
+    add(`ax01-tool-hook-${x}`,iron,[x,1.67,-.58],[.06,.20,.08],`goal-a/mine/ax01/tool-hook-${x}`,'voxel-tool-hook','S0');
+    add(`ax01-tool-hook-tip-${x}`,iron,[x,1.57,-.51],[.06,.05,.16],`goal-a/mine/ax01/tool-hook-tip-${x}`,'voxel-tool-hook-tip','S0');
+  }
   for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-plank-${x}`,wood,[x,2.25,.10],[.98,.11,1.36],`goal-a/mine/ax01/shed-roof-plank-${x}`,'voxel-shed-roof','S0');
   for(const x of [-1.02,0,1.02])add(`ax01-shed-roof-iron-cap-${x}`,iron,[x,2.32,-.50],[.09,.04,.18],`goal-a/mine/ax01/shed-roof-iron-cap-${x}`,'voxel-shed-strap','S0');
   // An open stone-sample tray sits on the work surface; it is dressing, not loot.
