@@ -52,6 +52,7 @@ function parseArgs(argv) {
     swiftshader: false,
     cold: false,
     primeBeforeJump: false,
+  shots: process.env.PERF_SHOTS ?? null,
     primeRadius: 60,
     primeBudget: 4,
     primeDraw: false,
@@ -924,7 +925,7 @@ async function goToSite(page, site) {
   return { ...state, requestedJump: site.jump, jumpOk: result.ok, driftFromCurated: drift };
 }
 
-async function runScenario(page, site, options, config = {}) {
+async function runScenario(page, site, options, config = {}, configName = 'default') {
   const stepCount = options.steps;
   const fullTurn = Math.PI * 2;
   const state = await goToSite(page, site);
@@ -974,6 +975,10 @@ async function runScenario(page, site, options, config = {}) {
   const yaw0 = state.yaw;
   await mark(page, 'still');
   await waitFrames(page, 90);
+  if (options.shots) {
+    const dir = options.shots.replace(/[\\/]$/, '');
+    await page.screenshot({ path: dir + '/' + configName + '-' + site.key + '.png' });
+  }
   await mark(page, 'firstTurn');
   await turnBy(page, yaw0, fullTurn, stepCount, options.settleFrames);
   await mark(page, 'repeatTurn');
@@ -1068,7 +1073,7 @@ async function runConfig(browser, options, configName) {
     const site = SITES.find((candidate) => candidate.key === siteKey);
     if (!site) throw new Error(`unknown site ${siteKey}; use --list-sites to print keys`);
     const before = await frameCount(page);
-    const state = await runScenario(page, site, options, config);
+    const state = await runScenario(page, site, options, config, configName);
     const frames = await page.evaluate(() => globalThis.__enginePerf.frames);
     const slice = frames.slice(before);
     const marks = await page.evaluate(() => globalThis.__enginePerf.marks);
