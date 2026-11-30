@@ -1,0 +1,305 @@
+{
+  "glideOnly": true,
+  "source": "9110e9636fa773513aa8601fdf07757a6ab15981",
+  "room": "isles",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 265.27875020167954,
+        "north": 289.40230781641816,
+        "height": 72
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 13,
+      "triangles": 133156,
+      "fixture": false,
+      "launchInspect": true,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-glide-lip",
+      "foot": {
+        "east": 267.6631550241234,
+        "north": 290.8696338609994,
+        "height": 72
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 2.7997199999999833,
+      "rejected": 0,
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 12,
+      "triangles": 133012,
+      "fixture": false,
+      "launchInspect": true,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-gliding",
+      "foot": {
+        "east": 272.77438241182557,
+        "north": 294.01500456112404,
+        "height": 71.24975
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": true,
+      "walked": 2.7997199999999833,
+      "rejected": 0,
+      "flight": {
+        "east": 272.77438241182557,
+        "north": 294.01500456112404,
+        "height": 71.24975,
+        "heading": 1.0191413442663497,
+        "speed": 15,
+        "bank": 0,
+        "elapsed": 0.4000999999999985,
+        "horizontalMetres": 6.001499999999978,
+        "phase": "glide",
+        "touchdown": null,
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": true,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 10,
+      "triangles": 132856,
+      "fixture": false,
+      "launchInspect": true,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-glide-landed",
+      "foot": {
+        "east": 380.0240876142063,
+        "north": 360.01482314720965,
+        "height": 46.98510938147022
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 2.7997199999999833,
+      "rejected": 0,
+      "flight": {
+        "east": 380.0240876142063,
+        "north": 360.01482314720965,
+        "height": 46.98510938147022,
+        "heading": 1.0191413442663497,
+        "speed": 0,
+        "bank": 0,
+        "elapsed": 8.748799999999997,
+        "horizontalMetres": 131.93193841500022,
+        "phase": "landed",
+        "touchdown": "soft",
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": false,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 5,
+      "triangles": 132704,
+      "fixture": false,
+      "launchInspect": true,
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "glide",
+  "brakeInputAt": {
+    "foot": {
+      "east": 370.70146229977746,
+      "north": 354.27782295371486,
+      "height": 52.08574999999969
+    },
+    "yaw": 1.0191413442663497,
+    "airborne": true,
+    "walked": 2.7997199999999833,
+    "rejected": 0,
+    "flight": {
+      "east": 370.70146229977746,
+      "north": 354.27782295371486,
+      "height": 52.08574999999969,
+      "heading": 1.0191413442663497,
+      "speed": 15,
+      "bank": 0,
+      "elapsed": 8.065699999999962,
+      "horizontalMetres": 120.98550000000014,
+      "phase": "glide",
+      "touchdown": null,
+      "unreferencedCloudSeconds": 0,
+      "usesBothHands": true,
+      "stallCue": "clear",
+      "visibilityMetres": null,
+      "needsCloudReference": false,
+      "recovered": false
+    },
+    "stair": {
+      "start": {
+        "east": 211,
+        "north": 344
+      },
+      "end": {
+        "east": 239.22,
+        "north": 292.54
+      },
+      "treadCount": 138,
+      "rise": 0.17869891291079315,
+      "treadDepth": 0.4752888611484306
+    },
+    "landing": {
+      "start": {
+        "east": 239.22,
+        "north": 292.54
+      },
+      "end": {
+        "east": 245,
+        "north": 282
+      },
+      "height": 72
+    },
+    "launch": {
+      "east": 267.83372515179315,
+      "north": 290.97460009341114,
+      "height": 72,
+      "heading": 1.0191413442663497
+    },
+    "draws": 9,
+    "triangles": 132832,
+    "fixture": false,
+    "launchInspect": true,
+    "terrainRevision": "ga21-terrain-v1",
+    "terrainSeed": 20270102
+  },
+  "landingErrorMetres": 0.028283190261172254
+}
