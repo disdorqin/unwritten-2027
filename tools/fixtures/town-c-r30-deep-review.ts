@@ -62,6 +62,8 @@ function advance(metres:number){
  return true;
 }
 function cross(){
+ // Consume the latest actual player foot, even between render frames.
+ host.mounted.sync();
  const a=host.deepAssembly;
  for(const c of a.contracts){
   for(const target of [c.domainId,c.entry.domainId,c.exit.domainId]){
@@ -75,8 +77,8 @@ function cross(){
  rejected++;return false;
 }
 addEventListener('keydown',e=>{
- if(e.key.toLowerCase()==='w'){if(e.isTrusted)trustedKeys++;advance(.4);e.preventDefault()}
- if(e.key.toLowerCase()==='s'){if(e.isTrusted)trustedKeys++;advance(-.4);e.preventDefault()}
+ if(e.key.toLowerCase()==='w'){if(e.isTrusted)trustedKeys++;advance(e.shiftKey?2:.4);e.preventDefault()}
+ if(e.key.toLowerCase()==='s'){if(e.isTrusted)trustedKeys++;advance(e.shiftKey?-2:-.4);e.preventDefault()}
  if(e.key.toLowerCase()==='e'){if(e.isTrusted)trustedKeys++;cross();e.preventDefault()}
 });
 stepButton.addEventListener('click',e=>{if(e.isTrusted)trustedTaps++;advance(.4)});
