@@ -1,4 +1,5 @@
-import {Box3,Group,Vector3} from 'three';
+import {Box3,BoxGeometry,Group,Mesh,MeshStandardMaterial,Vector3} from 'three';
+import {createSkyCitySurfaceGrain} from './sky-city-surface-grain';
 import type {GardenArtKit,GardenArtName} from './goal-b-garden-art-kit';
 
 /** Independent facade components for the existing closed East-1 residence.
@@ -20,6 +21,15 @@ export function buildSkyResidenceArt(kit:GardenArtKit,x=30,z=27){
  };
  // The original door's solid closed plane remains. A shallow original stone
  // arch/wood panel assembly occupies only the existing threshold's facade.
+ // Fill the original rectangular closed aperture behind the rounded arch.
+ // Otherwise the visual corners would show sky through the still-solid door.
+ const grain=createSkyCitySurfaceGrain();
+ const backingGeometry=new BoxGeometry(2.02,2.65,.04);
+ const backingMaterial=new MeshStandardMaterial({color:'#99917d',map:grain,roughness:.94});
+ const backing=new Mesh(backingGeometry,backingMaterial);
+ backing.name='east1-closed-aperture-stone-backing';backing.position.set(x,1.325,z+3.045);
+ backing.userData={visualOnly:true,collisionOwner:'original closed door'};
+ group.add(backing);
  place('Door_Round','east1-carved-arch-door',[x,1.37,z+3.17],[2.00,2.60,.20],0);
  // Windows sit flush on the existing opaque front wall, never open a hole.
  for(const s of [-1,1]){
@@ -29,5 +39,6 @@ export function buildSkyResidenceArt(kit:GardenArtKit,x=30,z=27){
   for(let k=0;k<3;k++)place('Rock_Moss_4','east1-foundation-moss-'+s+'-'+k,
    [x+s*(1.62+k*.65),.27,z+3.11],[.61,.47,.16],s*(k*.9+.4));
  }
- return {group,roots,dispose(){group.removeFromParent();group.clear();}};
+ let disposed=false;
+ return {group,roots,dispose(){if(disposed)return;disposed=true;backingGeometry.dispose();backingMaterial.dispose();grain.dispose();group.removeFromParent();group.clear();}};
 }
