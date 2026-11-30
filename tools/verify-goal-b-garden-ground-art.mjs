@@ -9,7 +9,8 @@ await mkdir(out,{recursive:true});
 const require=createRequire(path.join(root,'package.json')),vr=createRequire(path.join(root,'tools/voxel-tavern/package.json'));
 const {createServer}=await import(pathToFileURL(path.join(path.dirname(vr.resolve('vite/package.json')),'dist/node/index.js')));
 const {chromium}=require('playwright');
-const result={source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),status:'failed',scope:'same-position local GA21 candidate, no transfer authority',shots:[],errors:[]};
+const groves=process.argv.includes('--groves');
+const result={groves,source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),status:'failed',scope:'same-position local GA21 candidate, no transfer authority',shots:[],errors:[]};
 let server,browser,page;
 try{
  server=await createServer({root,configFile:false,server:{host:'127.0.0.1',port:0},logLevel:'warn'});await server.listen();
@@ -22,11 +23,11 @@ try{
   let prior;
   for(const appearance of ['legacy','garden']){
    const name=room+'-'+appearance;
-   await page.goto(base+'?terrain=ga21&room='+room+(room==='isles'?'&inspect=glide':'')+(appearance==='legacy'?'&ground=before':''),{waitUntil:'domcontentloaded',timeout:60000});
-   await page.waitForFunction(a=>window.lastGardenFrame?.draws>0&&window.lastGardenFrame.appearance===a,appearance,{timeout:30000});
+   await page.goto(base+'?terrain=ga21&room='+room+(room==='isles'?'&inspect=glide':'')+(appearance==='legacy'?(groves?'&groves=before':'&ground=before'):'')+(!groves?'&groves=before':''),{waitUntil:'domcontentloaded',timeout:60000});
+   await page.waitForFunction(({a,g})=>window.lastGardenFrame?.draws>0&&(g?window.lastGardenFrame.appearance==='garden'&&(a==='legacy'?window.lastGardenFrame.groveCount===0:window.lastGardenFrame.groveCount>0):window.lastGardenFrame.appearance===a),{a:appearance,g:groves},{timeout:45000});
    const state=await page.evaluate(()=>window.lastGardenFrame);
    assert.equal(state.fixture,false);assert.equal(state.terrainSeed,20270102);
-   if(prior){assert.deepEqual(state.foot,prior.foot);assert.equal(state.yaw,prior.yaw);assert.equal(state.triangles,prior.triangles);}
+   if(prior){assert.deepEqual(state.foot,prior.foot);assert.equal(state.yaw,prior.yaw);if(!groves)assert.equal(state.triangles,prior.triangles);else assert.ok(state.groveCount>0);}
    prior=state;
    await page.locator('header').evaluate(el=>el.style.visibility='hidden');
    await page.screenshot({path:path.join(out,name+'.jpg'),quality:90});
