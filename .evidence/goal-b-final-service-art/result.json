@@ -1,0 +1,461 @@
+{
+  "source": "f1e040a61c6e779d23668a181fcc5d1df4aceecd",
+  "status": "passed",
+  "errors": [],
+  "shots": [
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "clinic",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "clinic",
+        "foot": {
+          "x": 22,
+          "z": 17.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 176,
+        "triangles": 313666,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "clinic",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "clinic",
+        "foot": {
+          "x": 22,
+          "z": 17.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 3,
+        "leafCount": 0,
+        "draws": 246,
+        "triangles": 345210,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": 22,
+            "z": 17.2,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": 22,
+            "y": 0,
+            "z": 15.399399999999996
+          },
+          "walked": 1.8006000000000029,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": 22,
+            "y": 0,
+            "z": 17.09890000000001
+          },
+          "walked": 3.5001000000000175,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "clinic",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "clinic",
+        "foot": {
+          "x": 22,
+          "z": 13.3,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 83,
+        "triangles": 320760,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "clinic",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "clinic",
+        "foot": {
+          "x": 22,
+          "z": 13.3,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 3,
+        "leafCount": 0,
+        "draws": 98,
+        "triangles": 322424,
+        "authority": false
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "seed",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "seed",
+        "foot": {
+          "x": 34,
+          "z": 9.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 103,
+        "triangles": 278088,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "seed",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "seed",
+        "foot": {
+          "x": 34,
+          "z": 9.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 4,
+        "leafCount": 0,
+        "draws": 172,
+        "triangles": 309552,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": 34,
+            "z": 9.2,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": 34,
+            "y": 0,
+            "z": 7.3504999999999985
+          },
+          "walked": 1.8495000000000008,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": 34,
+            "y": 0,
+            "z": 9.100700000000002
+          },
+          "walked": 3.599700000000004,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "seed",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "seed",
+        "foot": {
+          "x": 34,
+          "z": 5.1,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 198,
+        "triangles": 337426,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "seed",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "seed",
+        "foot": {
+          "x": 34,
+          "z": 5.1,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 4,
+        "leafCount": 0,
+        "draws": 206,
+        "triangles": 341004,
+        "authority": false
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "gallery",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "gallery",
+        "foot": {
+          "x": -32,
+          "z": -19.3,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 25,
+        "triangles": 266616,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "gallery",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "gallery",
+        "foot": {
+          "x": -32,
+          "z": -19.3,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 2,
+        "leafCount": 0,
+        "draws": 29,
+        "triangles": 266600,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": -32,
+            "z": -19.3,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": -32,
+            "y": 0,
+            "z": -21.100000000000012
+          },
+          "walked": 1.8000000000000114,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": -32,
+            "y": 0,
+            "z": -19.400500000000005
+          },
+          "walked": 3.499500000000019,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "gallery",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "gallery",
+        "foot": {
+          "x": -32,
+          "z": -23.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 19,
+        "triangles": 253486,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "gallery",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "gallery",
+        "foot": {
+          "x": -32,
+          "z": -23.2,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 2,
+        "leafCount": 0,
+        "draws": 21,
+        "triangles": 253342,
+        "authority": false
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "entry",
+      "room": "dorm",
+      "report": {
+        "mode": "before",
+        "pose": "entry",
+        "room": "dorm",
+        "foot": {
+          "x": -17.9,
+          "z": 12,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 58,
+        "triangles": 284498,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "entry",
+      "room": "dorm",
+      "report": {
+        "mode": "sample",
+        "pose": "entry",
+        "room": "dorm",
+        "foot": {
+          "x": -17.9,
+          "z": 12,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 3,
+        "leafCount": 0,
+        "draws": 67,
+        "triangles": 285520,
+        "authority": false
+      },
+      "motion": {
+        "start": {
+          "foot": {
+            "x": -17.9,
+            "z": 12,
+            "y": 0
+          },
+          "walked": 0,
+          "rejected": 0
+        },
+        "inside": {
+          "foot": {
+            "x": -19.700000000000006,
+            "y": 0,
+            "z": 12
+          },
+          "walked": 1.8000000000000078,
+          "rejected": 0
+        },
+        "returned": {
+          "foot": {
+            "x": -18.0005,
+            "y": 0,
+            "z": 12
+          },
+          "walked": 3.4995000000000154,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "mode": "before",
+      "pose": "near",
+      "room": "dorm",
+      "report": {
+        "mode": "before",
+        "pose": "near",
+        "room": "dorm",
+        "foot": {
+          "x": -24,
+          "z": 12,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 0,
+        "leafCount": 0,
+        "draws": 53,
+        "triangles": 284654,
+        "authority": false
+      }
+    },
+    {
+      "mode": "sample",
+      "pose": "near",
+      "room": "dorm",
+      "report": {
+        "mode": "sample",
+        "pose": "near",
+        "room": "dorm",
+        "foot": {
+          "x": -24,
+          "z": 12,
+          "y": 0
+        },
+        "masked": 0,
+        "placements": 3,
+        "leafCount": 0,
+        "draws": 58,
+        "triangles": 285264,
+        "authority": false
+      }
+    }
+  ],
+  "scope": "independent visual fit on real city model, not a production or traversal certification",
+  "step": "dorm-sample-near"
+}

@@ -1,0 +1,561 @@
+{
+  "source": "f1e040a61c6e779d23668a181fcc5d1df4aceecd",
+  "status": "passed",
+  "scope": "same real scene, supported local inspection start, native short entry and return, not public transfer",
+  "errors": [],
+  "shots": [
+    {
+      "name": "broadcast-before",
+      "foot": {
+        "east": 218.8,
+        "north": 256,
+        "height": 0
+      },
+      "yaw": -1.5707963267948966,
+      "draws": 137,
+      "triangles": 22620
+    },
+    {
+      "name": "broadcast-sample",
+      "foot": {
+        "east": 218.8,
+        "north": 256,
+        "height": 0
+      },
+      "yaw": -1.5707963267948966,
+      "draws": 333,
+      "triangles": 52592
+    },
+    {
+      "name": "broadcast-main-before",
+      "foot": {
+        "east": 214.2,
+        "north": 257.65,
+        "height": 0
+      },
+      "yaw": -1.9084185641833287,
+      "draws": 82,
+      "triangles": 17400
+    },
+    {
+      "name": "broadcast-main-sample",
+      "foot": {
+        "east": 214.2,
+        "north": 257.65,
+        "height": 0
+      },
+      "yaw": -1.9084185641833287,
+      "draws": 208,
+      "triangles": 37550
+    },
+    {
+      "name": "captain-before",
+      "foot": {
+        "east": 293.2,
+        "north": 256,
+        "height": 6
+      },
+      "yaw": -4.71238898038469,
+      "draws": 645,
+      "triangles": 36736
+    },
+    {
+      "name": "captain-sample",
+      "foot": {
+        "east": 293.2,
+        "north": 256,
+        "height": 6
+      },
+      "yaw": -4.71238898038469,
+      "draws": 1581,
+      "triangles": 172134
+    },
+    {
+      "name": "captain-main-before",
+      "foot": {
+        "east": 298.3,
+        "north": 254.35,
+        "height": 6
+      },
+      "yaw": -5.497787143782138,
+      "draws": 427,
+      "triangles": 20348
+    },
+    {
+      "name": "captain-main-sample",
+      "foot": {
+        "east": 298.3,
+        "north": 254.35,
+        "height": 6
+      },
+      "yaw": -5.497787143782138,
+      "draws": 966,
+      "triangles": 98522
+    },
+    {
+      "name": "docking-before",
+      "foot": {
+        "east": 256,
+        "north": 293.2,
+        "height": 0
+      },
+      "yaw": -6.283185307179586,
+      "draws": 78,
+      "triangles": 21498
+    },
+    {
+      "name": "docking-sample",
+      "foot": {
+        "east": 256,
+        "north": 293.2,
+        "height": 0
+      },
+      "yaw": -6.283185307179586,
+      "draws": 253,
+      "triangles": 46974
+    },
+    {
+      "name": "life-observation-before",
+      "foot": {
+        "east": 299.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 141,
+      "triangles": 30994
+    },
+    {
+      "name": "life-observation-sample",
+      "foot": {
+        "east": 299.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 305,
+      "triangles": 53700
+    },
+    {
+      "name": "life-engine-before",
+      "foot": {
+        "east": 320.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 79,
+      "triangles": 4836
+    },
+    {
+      "name": "life-engine-sample",
+      "foot": {
+        "east": 320.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 232,
+      "triangles": 29240
+    },
+    {
+      "name": "life-engine-main-before",
+      "foot": {
+        "east": 320.5,
+        "north": 259.426,
+        "height": 0
+      },
+      "yaw": 1.5707963267948966,
+      "draws": 183,
+      "triangles": 7536
+    },
+    {
+      "name": "life-engine-main-sample",
+      "foot": {
+        "east": 320.5,
+        "north": 259.426,
+        "height": 0
+      },
+      "yaw": 1.5707963267948966,
+      "draws": 483,
+      "triangles": 49420
+    },
+    {
+      "name": "life-cold-storage-before",
+      "foot": {
+        "east": 327.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 94,
+      "triangles": 10464
+    },
+    {
+      "name": "life-cold-storage-sample",
+      "foot": {
+        "east": 327.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 218,
+      "triangles": 28594
+    },
+    {
+      "name": "life-cold-storage-main-before",
+      "foot": {
+        "east": 327.5,
+        "north": 252.574,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 84,
+      "triangles": 9528
+    },
+    {
+      "name": "life-cold-storage-main-sample",
+      "foot": {
+        "east": 327.5,
+        "north": 252.574,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 182,
+      "triangles": 24474
+    },
+    {
+      "name": "life-antenna-watch-before",
+      "foot": {
+        "east": 341.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 42,
+      "triangles": 3144
+    },
+    {
+      "name": "life-antenna-watch-sample",
+      "foot": {
+        "east": 341.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 142,
+      "triangles": 15980
+    },
+    {
+      "name": "life-dining-before",
+      "foot": {
+        "east": 306.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 115,
+      "triangles": 20984
+    },
+    {
+      "name": "life-dining-sample",
+      "foot": {
+        "east": 306.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 261,
+      "triangles": 41708
+    },
+    {
+      "name": "life-berth-before",
+      "foot": {
+        "east": 299.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 166,
+      "triangles": 31056
+    },
+    {
+      "name": "life-berth-sample",
+      "foot": {
+        "east": 299.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 387,
+      "triangles": 64146
+    },
+    {
+      "name": "life-medical-before",
+      "foot": {
+        "east": 306.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 134,
+      "triangles": 21024
+    },
+    {
+      "name": "life-medical-sample",
+      "foot": {
+        "east": 306.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "yaw": 3.141592653589793,
+      "draws": 296,
+      "triangles": 44504
+    },
+    {
+      "name": "life-escape-before",
+      "foot": {
+        "east": 327.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 60,
+      "triangles": 4548
+    },
+    {
+      "name": "life-escape-sample",
+      "foot": {
+        "east": 327.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "yaw": 0,
+      "draws": 226,
+      "triangles": 28668
+    }
+  ],
+  "walks": [
+    {
+      "room": "broadcast",
+      "from": {
+        "east": 218.8,
+        "north": 256,
+        "height": 0
+      },
+      "inside": {
+        "east": 217.8665500000001,
+        "north": 256,
+        "height": 0
+      },
+      "to": {
+        "east": 218.68310000000002,
+        "north": 256,
+        "height": 0
+      },
+      "walked": 1.7499999999998295,
+      "blocked": 0
+    },
+    {
+      "room": "captain",
+      "from": {
+        "east": 293.2,
+        "north": 256,
+        "height": 6
+      },
+      "inside": {
+        "east": 294.1338000000001,
+        "north": 256,
+        "height": 6
+      },
+      "to": {
+        "east": 293.31795000000005,
+        "north": 256,
+        "height": 6
+      },
+      "walked": 1.7496500000002015,
+      "blocked": 0
+    },
+    {
+      "room": "docking",
+      "from": {
+        "east": 256,
+        "north": 293.2,
+        "height": 0
+      },
+      "inside": {
+        "east": 256,
+        "north": 294.1338000000001,
+        "height": 0
+      },
+      "to": {
+        "east": 256,
+        "north": 293.31829999999997,
+        "height": 0
+      },
+      "walked": 1.7493000000002894,
+      "blocked": 0
+    },
+    {
+      "room": "life-observation",
+      "from": {
+        "east": 299.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "inside": {
+        "east": 299.5,
+        "north": 258.7781000000002,
+        "height": 0
+      },
+      "to": {
+        "east": 299.5,
+        "north": 257.96120000000013,
+        "height": 0
+      },
+      "walked": 1.7500000000002842,
+      "blocked": 0
+    },
+    {
+      "room": "life-engine",
+      "from": {
+        "east": 320.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "inside": {
+        "east": 320.5,
+        "north": 258.7781000000002,
+        "height": 0
+      },
+      "to": {
+        "east": 320.5,
+        "north": 257.9608500000001,
+        "height": 0
+      },
+      "walked": 1.75035000000031,
+      "blocked": 0
+    },
+    {
+      "room": "life-cold-storage",
+      "from": {
+        "east": 327.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "inside": {
+        "east": 327.5,
+        "north": 253.2219000000001,
+        "height": 0
+      },
+      "to": {
+        "east": 327.5,
+        "north": 254.0388,
+        "height": 0
+      },
+      "walked": 1.7499999999998295,
+      "blocked": 0
+    },
+    {
+      "room": "life-antenna-watch",
+      "from": {
+        "east": 341.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "inside": {
+        "east": 341.5,
+        "north": 258.7784500000002,
+        "height": 0
+      },
+      "to": {
+        "east": 341.5,
+        "north": 257.9626000000001,
+        "height": 0
+      },
+      "walked": 1.7493000000002326,
+      "blocked": 0
+    },
+    {
+      "room": "life-dining",
+      "from": {
+        "east": 306.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "inside": {
+        "east": 306.5,
+        "north": 258.7781000000001,
+        "height": 0
+      },
+      "to": {
+        "east": 306.5,
+        "north": 257.96155,
+        "height": 0
+      },
+      "walked": 1.7496500000002015,
+      "blocked": 0
+    },
+    {
+      "room": "life-berth",
+      "from": {
+        "east": 299.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "inside": {
+        "east": 299.5,
+        "north": 253.22295000000008,
+        "height": 0
+      },
+      "to": {
+        "east": 299.5,
+        "north": 254.0402,
+        "height": 0
+      },
+      "walked": 1.7492999999998347,
+      "blocked": 0
+    },
+    {
+      "room": "life-medical",
+      "from": {
+        "east": 306.5,
+        "north": 254.155,
+        "height": 0
+      },
+      "inside": {
+        "east": 306.5,
+        "north": 253.2219000000001,
+        "height": 0
+      },
+      "to": {
+        "east": 306.5,
+        "north": 254.03810000000001,
+        "height": 0
+      },
+      "walked": 1.7492999999998347,
+      "blocked": 0
+    },
+    {
+      "room": "life-escape",
+      "from": {
+        "east": 327.5,
+        "north": 257.845,
+        "height": 0
+      },
+      "inside": {
+        "east": 327.5,
+        "north": 258.77845000000013,
+        "height": 0
+      },
+      "to": {
+        "east": 327.5,
+        "north": 257.96190000000007,
+        "height": 0
+      },
+      "walked": 1.7500000000001705,
+      "blocked": 0
+    }
+  ],
+  "step": "life-escape"
+}
