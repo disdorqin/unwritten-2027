@@ -58,7 +58,12 @@ export function materialFromPack(material: StaticPackMaterial): MeshStandardMate
 
 /** Decodes pack bytes and builds a ready-to-add group. */
 export function loadStaticPack(buffer: Uint8Array, options: StaticPackLoadOptions = {}): LoadedStaticPack {
-  const pack = decodeStaticPack(buffer);
+  return loadStaticPackFromDecoded(decodeStaticPack(buffer), options);
+}
+
+/** Builds a group from an already-decoded pack. Hosts that validate the
+ * manifest first (revision/packId) avoid paying the decode twice. */
+export function loadStaticPackFromDecoded(pack: StaticPack, options: StaticPackLoadOptions = {}): LoadedStaticPack {
   const materialByKey = new Map<string, Material>();
   const overriddenKeys = new Set<string>();
   for (const entry of pack.manifest.materials) {

@@ -56,6 +56,8 @@ import { createZa29GuardDuty, za29GuardDutyForPhase } from './town-za29-guard-du
 import { createTownViewBatches } from './town-view-batches';
 import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-instance-batches';
 import { createArrivalCompiler } from './engine-perf/adapters/arrival-compile';
+import { createStaticRegionHost, staticRegionEnabled } from './engine-perf/adapters/static-region-host';
+import { offlineStaticRegions } from './engine-perf/adapters/static-region-catalog';
 import { createTownViewFaces } from './town-view-faces';
 import { addDistrictHousing } from './district-layout';
 import { sharedHomeLayer } from '../../../src/presence/shared-home-space';
@@ -417,6 +419,7 @@ function applyDreamLanding(foot: { east: number; north: number; height: number }
   ground = foot.height;
   airHeight = undefined;
   riseSpeed = 0;
+  staticRegions?.teleport({ east: x, north: n });
   presence.setMineDomain(toMine);
   landingFeedback.reset();
   storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);
@@ -524,6 +527,15 @@ const arrivalCompiler = previewOptions.has('perfArrival')
   : undefined;
 window.addEventListener('pagehide', event => {
   if (!event.persisted) arrivalCompiler?.dispose();
+});
+// 3.3 F-F02: opt-in '?staticPkg=1' streams the domain's offline region pack under
+// revision + visibility leases. Default off; any fetch, decode or revision failure
+// falls back to the untouched runtime build.
+const staticRegions = staticRegionEnabled(previewOptions)
+  ? createStaticRegionHost({ regions: offlineStaticRegions, scene })
+  : undefined;
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) staticRegions?.dispose();
 });
 // Same terrain source as the D2 walkable main summit, sampled at a distant LOD.
 const summitSkylineOrigin = new Vector3(300, 0, -676);
@@ -4639,6 +4651,7 @@ renderer.setAnimationLoop(now => {
     }
     viewBatches.update(cullStationView, cullCamera ?? camera, staticViewRoots);
     viewFaces.update(cullStationView, camera.position, architecture.values());
+    staticRegions?.update({ east: x, north: n });
     const detailMs = profileTown ? terrainMs + performance.now() - batchesStartedAt : 0;
     const shakeAge = now - bellShakeStartedAt;
     const shakeBell = walking && shakeAge >= 0 && shakeAge < 320 && !reduceSnowEffects.matches;
@@ -4701,6 +4714,7 @@ renderer.setAnimationLoop(now => {
         batcher: aerialBatches ? { mode: 'aerial', ...aerialBatches.stats() } : { mode: 'legacy' },
         programs: renderer.info.programs?.length ?? 0,
         arrival: arrivalCompiler?.stats(),
+        staticPkg: staticRegions?.stats(),
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,

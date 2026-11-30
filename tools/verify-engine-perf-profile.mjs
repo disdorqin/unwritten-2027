@@ -140,7 +140,8 @@ const CONFIGS = {
   sweep: { label: '离屏扫掠预热', query: 'profile', siteSetup: ['sweep'] },
   spinWarm: { label: '到达后驱动真实帧循环转满一周', query: 'profile', siteSetup: ['spin'] },
   noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
-  aerial: { label: '候选空中实例批次', query: 'profile&perfAerial=1' },
+  
+  staticPkg: { label: '离线静态包候选', query: 'profile&staticPkg=1' },
   arrival: { label: '到达即编译候选', query: 'profile&perfArrival=1' },
 };
 
@@ -751,6 +752,7 @@ const __epSample = (now) => {
       renderMs: __ep.lastRenderMs,
       gpuMs: __epGpu ? __epGpu.read() : null,
       lights: programChanged ? __ep.lightDigest() : undefined,
+      staticPkg: profile && profile.staticPkg,
       draws: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       points: renderer.info.render.points,
