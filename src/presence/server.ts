@@ -30,6 +30,7 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
   type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {MountedRepairRequest} from './mounted-cable-policy.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
@@ -124,6 +125,8 @@ type Options = {
   authorizeCableRepair?: (line:Za36CableRepairLine,event:Za36CableRepairEvent,record?:Readonly<PresenceRecord>)=>boolean;
   /** Optional host-side cable ride authority. Omission keeps board/exit requests locked. */
   anonymousGuest?: AnonymousGuestLedger;
+  resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
+  authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
     playerId: string;
@@ -1538,6 +1541,33 @@ export async function createPresenceServer(options: Options = {}) {
     try{if(!options.anonymousGuest.commit(peer.guestPrincipal,peer,peer.guestCheckpoint,next))return false;peer.guestCheckpoint=next;return true;}catch{return false;}
   }
 
+  /** The mounted car, not the passenger's wire position, owns a durable ride.
+   * Update on the normal snapshot clock even when the passenger sends nothing. */
+  function refreshMountedRide(peer:Peer){
+    if(!options.resolveCableRidePose)return false;
+    const ride=cableRideStore.get(String(peer.id));
+    if(!ride)return false;
+    let foot:CableRideLanding|undefined;
+    try{foot=options.resolveCableRidePose(ride);}catch{/* keep the last valid foot and lock */}
+    const domain=worldDomains.get(peer.worldDomain);
+    if(!foot||!isCableRideLanding(foot)||!domain||ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision||
+        !presenceLocalFootToWorld(domain,foot)){peer.recordAt=undefined;return true;}
+    const old=peer.record,next:PresenceRecord={id:peer.id,east:Math.round(foot.east*100),north:Math.round(foot.north*100),height:Math.round(foot.height*100),
+      yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:((old?.seq??0)+1)&65535};
+    if(!old||old.east!==next.east||old.north!==next.north||old.height!==next.height||old.yaw!==next.yaw){
+      peer.record=next;peer.version++;syncWorldResumeTicket(peer);
+    }
+    peer.recordAt=now();
+    return true;
+  }
+  function acceptMountedRepair(peer:Peer,line:1|2,event:Za36CableRepairEvent){
+    const time=now(),p=peer.record,principalId=peer.guestPrincipal;
+    if(!options.authorizeMountedCableRepair||!principalId||!options.anonymousGuest?.principal(principalId,peer)||!p||peer.recordAt===undefined||
+       time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(peer.id)))return false;
+    try{return options.authorizeMountedCableRepair({principalId,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
+      acceptedFoot:{east:p.east/100,north:p.north/100,height:p.height/100,yaw:p.yaw*Math.PI*2/65536},line,event,now:wallNow()})===true;}catch{return false;}
+  }
+
   async function requestCableRide(peer: Peer, value: unknown) {
     if (!isCableRideRequest(value)) return;
     const {requestId,action,line,cabin}=value,playerId=String(peer.id);
@@ -1550,6 +1580,7 @@ export async function createPresenceServer(options: Options = {}) {
     try{
       const previous=cableRideQueues.get(playerId)??Promise.resolve();
       const task=previous.catch(()=>undefined).then(()=>cableRideReplies.run(playerId,requestId,fingerprint,async()=>{
+        refreshMountedRide(peer);
         const time=now(),ride=currentRide();
         if(!options.resolveCableRideRequest)return rejected('locked');
         if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return rejected('locked');
@@ -1584,6 +1615,7 @@ export async function createPresenceServer(options: Options = {}) {
             if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:acceptedFoot.yaw},ride:snapshot}))return rejected('unavailable');
           }
           cableRideStore.set(playerId,snapshot);
+          refreshMountedRide(peer);
           return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:snapshot};
         }
         if(!('landing'in decision)||!isCableRideLanding(decision.landing))return rejected('unsafe-landing');
@@ -1638,7 +1670,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && ['world-domain-transfer','cable-ride-request'].includes(String(message.kind)))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -1700,18 +1732,17 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
       if (message.kind === 'cable-release-summit') {
-        // Legacy room-relative coordinates are not an authenticated world-space repair receipt.
-        if(options.anonymousGuest)return;
+        if(options.anonymousGuest){if(allowEvent(peer,now())&&acceptMountedRepair(peer,2,{kind:'wake',impact:'night-window'}))cableLine.applyEvent(2,{kind:'wake',impact:'night-window'},peer);return;}
         if (allowEvent(peer, now()) && peer.record && options.authorizeSummitCableRelease?.(peer.record) === true) {
           cableLine.applyEvent(2, {kind:'wake',impact:'night-window'});
         }
         return;
       }
       if (message.kind === 'cable-repair') {
-        if(options.anonymousGuest)return;
         const line = 'line' in message ? message.line : undefined;
         const event = 'event' in message ? message.event : undefined;
         if (allowEvent(peer, now()) && isCableRepairLine(line) && isCableRepairEvent(event)) {
+          if(options.anonymousGuest){if(event.kind!=='wake'&&acceptMountedRepair(peer,line,event))cableLine.applyEvent(line,event,peer);return;}
           // The production summit route must first be released by the verified summit host.
           if (line===2 && event.kind==='wake' && options.requireSummitCableRelease) return;
           if(options.summitRoom&&line!==2)return;
@@ -1837,7 +1868,7 @@ export async function createPresenceServer(options: Options = {}) {
         peer.recordAt=undefined;
       }
       peer.recordAt=undefined;
-      if(checkpoint.ride)cableRideStore.set(String(peer.id),checkpoint.ride);
+      if(checkpoint.ride){cableRideStore.set(String(peer.id),checkpoint.ride);refreshMountedRide(peer);}
       else cableRideStore.clear(String(peer.id));
     }
     clearTimeout(peer.joinTimer);
@@ -1852,7 +1883,7 @@ export async function createPresenceServer(options: Options = {}) {
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');
     const resumeRegistration=worldDomains.get(peer.worldDomain);
-    const resumeWorldFoot=resumeRegistration&&resumed.ticket&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
+    const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
@@ -1938,6 +1969,7 @@ export async function createPresenceServer(options: Options = {}) {
       record.north = Math.min(record.north, Math.round(domain.depth * 100));
       record.height = Math.min(record.height, Math.round(domain.height * 100));
     }
+    if(refreshMountedRide(peer))return;
     if (peer.record?.seq === record.seq) return;
     peer.record = record;
     peer.recordAt=time;
@@ -1957,6 +1989,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function sendSnapshots() {
+    for(const peer of peers.values())if(peer.name)refreshMountedRide(peer);
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {

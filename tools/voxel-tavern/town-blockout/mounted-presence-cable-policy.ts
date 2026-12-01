@@ -1,0 +1,119 @@
+import {Group,type Object3D,type Mesh,type Material} from 'three';
+import {createMountedCablePolicy,type MountedCablePolicy,type MountedLine,type MountedRepairRequest} from '../../../src/presence/mounted-cable-policy';
+import type {PresenceStartOptions} from '../../../src/presence/start';
+import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld} from '../../../src/presence/world-domain-registry';
+import {isOrdinaryTownNight} from '../../../src/shared/town-night-window';
+import {summitReleaseApproaches} from '../../../src/shared/za22-summit-presence-domain';
+import {createTerrainGrid,worldBounds} from './terrain';
+import {mountWestCraterRoad} from './town-za22-crater-road';
+import {createTownRailway} from './town-railway';
+import {buildCraterRailExtension} from './town-crater-rail-extension';
+import {mountProductionRidge} from './town-d-r30-production-ridge';
+import {buildRailwayStation} from './landmark-station';
+import {extensionPlots,extensionRoadClearance} from './town-extension';
+import {createTownD2R30ProductionHost} from './town-d2-r30-production-host';
+import {createA32SouthSectorInstaller} from './town-a32-south-installer';
+import {createWestSectorInstaller,createEastSectorInstaller} from './town-d2-r30-sector-installers';
+import {retireA31LegacySectorOverlays} from './town-a31-summit-visual-ownership';
+import {readA31FrontCable,readA31UpperCable} from './town-a31-cable-binding';
+import {buildPineCamp} from './town-pine-camp';
+import {addScenery} from './scenery';
+import {addDistrictHousing} from './district-layout';
+import {addStreetscape} from './streetscape';
+import {addForestDensity} from './forest-density';
+import {buildExtensionStreets} from './extension-streets';
+import {extensionStreetClearance} from './town-extension';
+import {buildShankouNodeScenery} from './town-shankou-node-scenery';
+import {mountZa32StreetProps} from './town-za32-street-props';
+import {mountTownFillNorth} from './town-fill-north';
+import {mountTownFillEast} from './town-fill-east';
+import {mountTownFillB3} from './town-fill-b3';
+import {mountTownFillPinewood} from './town-fill-pinewood';
+import {mountTownFillB1} from './town-fill-b1';
+import {mountTownFillB6} from './town-fill-b6';
+import {mountTownFillB3x} from './town-fill-b3x';
+import {mountTownFillSouthGate} from './town-fill-south-gate';
+import {mountTownFillRimeGrove} from './town-fill-rime-grove';
+import {mountTownFillLakeEast} from './town-fill-lake-east';
+import {mountTownFillReedMarsh} from './town-fill-reed-marsh';
+import {mountTownFillPlumSlope} from './town-fill-plum-slope';
+import {mountTownFillNorthWest} from './town-fill-north-west';
+import {summitAssemblyAnchor as origin} from './main-summit-assembly';
+
+type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0];
+type Foot=Readonly<{east:number;north:number;height:number}>;
+const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
+const local=(p:Foot)=>({...p,east:p.east-origin.east,north:p.north-origin.north});
+const world=(p:Foot)=>({...p,east:p.east+origin.east,north:p.north+origin.north});
+const finite=(p:Foot)=>[p.east,p.north,p.height].every(Number.isFinite);
+const near=(p:Foot,a:Readonly<{east:number;north:number}>,r=2.24)=>Math.hypot(p.east-a.east,p.north-a.north)<=r;
+function disposeTree(root:Object3D){
+ const gs=new Set<Mesh['geometry']>(),ms=new Set<Material>();
+ root.traverse(o=>{const m=o as Mesh;if(m.isMesh){gs.add(m.geometry);for(const mat of Array.isArray(m.material)?m.material:[m.material])ms.add(mat);}});
+ gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear();
+}
+/** Explicit local candidate. Uses original mounted collision and service
+ * builders, never a replay of fixture dock coordinates or a second reducer.
+ * Front certification covers the rail/hall/ridge + actual surrounding
+ * procedural scenery; unrelated remote landmarks are not generated. */
+export async function createMountedPresenceCablePolicy(context:Context){
+ const {authority,now,dawnEpoch}=context,root=new Group(),landscape=new Group();root.add(landscape);
+ const grid=createTerrainGrid(),west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
+ const rail=createTownRailway(grid,now),branch=buildCraterRailExtension(grid,west,rail.route.points);
+ const hall=buildRailwayStation(),plot=extensionPlots.find(p=>p.id==='railway-station')!;
+ hall.position.set(plot.origin[0],plot.origin[2],-plot.origin[1]);hall.name=plot.id;
+ root.add(rail.group,branch.group,hall,west.group);
+ const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:false});
+ const rear=createTownD2R30ProductionHost({epochMs:Math.floor(now()),includeRopeway:false,deferDetails:true});
+ let disposed=false;
+ const dispose=()=>{if(disposed)return;disposed=true;rear.dispose();front.dispose();disposeTree(root);};
+ const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
+ try{
+  const pine=buildPineCamp(grid);landscape.add(pine.group);
+  const scenery=addScenery(landscape,grid,pine.keepClear);
+  const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
+  const streets=addStreetscape(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||extensionRoadClearance(e,n,r)||pine.keepClear(e,n,r));
+  for(const mount of [mountZa32StreetProps,mountTownFillNorth,mountTownFillEast,mountTownFillB3,mountTownFillPinewood,mountTownFillB1,mountTownFillB6,mountTownFillB3x,mountTownFillSouthGate,mountTownFillRimeGrove,mountTownFillLakeEast,mountTownFillReedMarsh,mountTownFillPlumSlope,mountTownFillNorthWest])mount(landscape,grid.heightAt);
+  addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r));
+  root.add(buildShankouNodeScenery(grid).group);
+  const extra=buildExtensionStreets(grid,(e,n,r)=>rail.keepClear(e,n,r)||front.reserveRoad(e,n,r),districts.keepClear);
+  root.add(extra.group);
+  const frontPrepared=await front.preparePublicFrontCable(port(1),[rail.group,branch.group,hall],{yieldTask:async()=>{}});
+  for(const detail of rear.pendingDetails())rear.mountDetails(detail);
+  rear.install('A',createA32SouthSectorInstaller());rear.install('B',createWestSectorInstaller());rear.install('C2',createEastSectorInstaller());retireA31LegacySectorOverlays(rear.group);
+  let rearFailure:string|undefined;
+  try{await rear.preparePublicCable(port(2),{yieldTask:async()=>{}});}catch(e){rearFailure=String(e);}
+  const bindings=readA31FrontCable(front),upper=readA31UpperCable(rear);
+  const f=bindings.front?.ready?bindings.front:undefined;
+  const frontSupport=(p:Foot)=>!!f&&!!bindings.frontRepair&&bindings.frontRepair.clear(p);
+  const rearSupport=(p:Foot)=>{const q=local(p),h=rear.supportNearFeet(q.east,q.north,q.height,.27);return h!==undefined&&Math.abs(h-q.height)<=.08&&!rear.blocked(q.east,q.north,q.height,.27,1.8);};
+  const seam=front.certifyPublicSeam((e,n)=>{const p={east:e,north:n,height:347};return rearSupport(p)?347:undefined;});
+  const lines:Partial<Record<1|2,MountedLine>>={};
+  if(f)lines[1]={domain:'town',certified:()=>!disposed&&front.transportReady&&f.service.physical,epoch:()=>authority.hello(1).wokeAt??undefined,board:(p,c)=>!!f.service.board(p,c),pose:c=>f.service.ridePose({cabin:c})?.feet,exit:c=>f.service.exit({cabin:c}),supported:frontSupport};
+  if(upper)lines[2]={domain:'summit',certified:()=>!disposed&&rear.cableState().boardable&&upper.service.physical,epoch:()=>authority.hello(2).wokeAt??undefined,board:(p,c)=>!!upper.service.board(local(p),c),pose:c=>{const p=upper.service.ridePose({cabinIndex:c});return p&&world(p.feet);},exit:c=>{const p=upper.service.exit({cabinIndex:c});return p&&world(p);},supported:rearSupport};
+  const policy=createMountedCablePolicy(lines);
+  const pryAt=new Map<string,number>();
+  function authorizeMountedCableRepair(r:MountedRepairRequest){
+   const line=lines[r.line],registration=domains.get(r.domainId);
+   const p=registration&&presenceLocalFootToWorld(registration,r.acceptedFoot);
+   if(!line||!registration||!p||!finite(p)||line.domain!==r.domainId||!line.certified()||!line.supported(p))return false;
+   // No client impact is sufficient to wake line 1. Line 2 uses the
+   // original physical release approaches, after the actual common gate.
+   if(r.event.kind==='wake')return r.line===2&&seam&&r.event.impact==='night-window'&&summitReleaseApproaches.some(a=>near(p,a,1.35)&&Math.abs(p.height-a.height)<=.43);
+   const state=authority.snapshot(r.line);if(state.stage!=='one-station')return false;
+   const anchors=r.line===1?bindings.frontRepair?.anchors:upper?.workshop.repairAnchors;
+   const q=r.line===1?p:local(p);
+   if(!anchors||!near(q,r.event.kind==='strike-rust'||r.event.kind==='pull-brake'?anchors.brake:r.event.kind==='take-weight'?anchors.weightTower:r.event.kind==='hang-weight'?anchors.weightFrame:anchors.cableWheel))return false;
+   if(r.line===2&&!upper?.workshop.repairFootClear(q))return false;
+   if(r.event.kind==='pry-cable'){
+    const key=r.principalId+':'+r.line,last=pryAt.get(key)??-Infinity;
+    if(r.event.effort<=0||r.event.effort>.125000001||r.now-last<240)return false;
+    pryAt.set(key,r.now);
+   }
+   return true;
+  }
+  return {...policy,authorizeMountedCableRepair,dispose,
+   certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
+   lines,front,rear} satisfies MountedCablePolicy&Record<string,unknown>;
+ }catch(e){dispose();throw e;}
+}

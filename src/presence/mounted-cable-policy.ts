@@ -1,0 +1,55 @@
+import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld,worldFootToPresenceLocal} from './world-domain-registry.js';
+import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
+import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
+import type {PresenceCableRideResolver} from './start.js';
+
+type Foot=Readonly<{east:number;north:number;height:number}>;
+type Cabin=0|1;
+export type MountedLine=Readonly<{
+ domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
+ board:(world:Foot,cabin:Cabin)=>boolean;
+ pose:(cabin:Cabin)=>Foot|undefined;
+ exit:(cabin:Cabin)=>Foot|undefined;
+ // Every receiving foot comes from the original installed dock and is
+ // checked again against the final owner, not a coordinate whitelist.
+ supported:(world:Foot)=>boolean;
+}>;
+export type MountedRepairRequest=Readonly<{principalId:string;domainId:string;domainRevision:number;acceptedFoot:CableRideLanding;line:CableRideLine;event:Za36CableRepairEvent;now:number}>;
+export type MountedCablePolicy=Readonly<{
+ resolveCableRideRequest:PresenceCableRideResolver;
+ resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
+ authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
+ dispose?:()=>void;
+}>;
+const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
+const distance=(a:Foot,b:Foot)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
+export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRideLine,MountedLine>>>):MountedCablePolicy{
+ function resolveCableRidePose(ride:CableRideSnapshot){
+  const line=lines[ride.line],domain=domains.get(ride.domain);
+  if(!line||!domain||!line.certified()||line.domain!==ride.domain||line.epoch()!==ride.rideEpochMs)return;
+  const world=line.pose(ride.cabin),local=world&&worldFootToPresenceLocal(domain,world);
+  return local?{...local,yaw:0}:undefined;
+ }
+ const resolveCableRideRequest:PresenceCableRideResolver=(r)=>{
+  const line=lines[r.line],domain=domains.get(r.domainId);
+  const reject=(reason:string)=>({kind:'rejected' as const,reason});
+  if(!r.principalId||!line||!domain||line.domain!==r.domainId||!line.certified())return reject('uncertified-line');
+  const epoch=line.epoch(),world=presenceLocalFootToWorld(domain,r.acceptedFoot);
+  if(!world||epoch===undefined||!Number.isSafeInteger(epoch)||epoch>r.now)return reject('unavailable');
+  if(r.action==='board'){
+   if(r.ride||!line.supported(world)||!line.board(world,r.cabin))return reject('not-at-open-dock');
+   const car=line.pose(r.cabin);
+   if(!car||!worldFootToPresenceLocal(domain,car))return reject('unsafe-cabin');
+   return {kind:'accepted',rideEpochMs:epoch};
+  }
+  if(!r.ride||r.ride.line!==r.line||r.ride.cabin!==r.cabin||r.ride.domain!==r.domainId||r.ride.domainRevision!==r.domainRevision||r.ride.rideEpochMs!==epoch)return reject('ride-mismatch');
+  const cabin=line.pose(r.cabin);
+  // This is a check against the server-derived passenger position; a
+  // moving cabin cannot be dismounted even at a forged client coordinate.
+  if(!cabin||distance(world,cabin)>1.5)return reject('not-at-cabin');
+  const landing=line.exit(r.cabin);
+  const local=landing&&line.supported(landing)&&worldFootToPresenceLocal(domain,landing);
+  return local?{kind:'accepted',landing:{...local,yaw:r.acceptedFoot.yaw}}:reject('not-at-clear-dock');
+ };
+ return {resolveCableRideRequest,resolveCableRidePose};
+}

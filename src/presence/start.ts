@@ -20,6 +20,7 @@ import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 import {createCableLineFileStore} from './cable-line-file-store.js';
 import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
+import type {MountedCablePolicy} from './mounted-cable-policy.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
@@ -40,6 +41,8 @@ export type PresenceStartOptions = Readonly<{
   resolveCableRideRequest?: PresenceCableRideResolver;
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
+  /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -85,12 +88,14 @@ const defaultTownNightBeaconReceipt = '/tmp/town-night-beacon-receipt.json';
 export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number,
   options: PresenceStartOptions = {}) {
   const unifiedDomains = unifiedPresenceModeEnabled();
-  if(options.resolveCableRideRequest&&!unifiedDomains){
+  if((options.resolveCableRideRequest||options.createCablePolicy)&&!unifiedDomains){
     throw new Error('A server cable ride resolver requires the single unified Presence authority.');
   }
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
   const durableGuests=process.env.PRESENCE_PERSISTENT_GUESTS==='on';
   if(durableGuests&&(!unifiedDomains||!['127.0.0.1','::1'].includes(host)))throw Error('Persistent guests require explicit unified local-loopback authority.');
+  if(options.createCablePolicy&&!durableGuests)throw Error('Mounted cable policy requires persistent guest authority.');
+  if(durableGuests&&options.resolveCableRideRequest)throw Error('Persistent rides require a certified mounted cable policy factory.');
   if(durableGuests&&options.resolveWorldDomainTransfer)throw Error('Persistent guests must use the authenticated policy router, not a raw transfer callback.');
   let guestDirectory:string|undefined;
   if(durableGuests){
@@ -118,19 +123,20 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:false}):undefined;
   let server:Awaited<ReturnType<typeof createPresenceServer>>;
   let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
+  let cablePolicy:MountedCablePolicy|undefined;
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:options.worldTransferPolicies??[],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!});
   server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
-    ...(options.resolveCableRideRequest
-      ? { resolveCableRideRequest: options.resolveCableRideRequest } : {}),
+    ...(cablePolicy??(options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{})),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     requireSummitCableRelease:true,
@@ -149,7 +155,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     // G-09 reuses the exact ZB-17 dawn origin; no second weather calendar.
     townOutdoorWeather: townWeather,
     ceremonyStartAt,
-  });}catch(e){guestLedger?.close();throw e;}
+  });}catch(e){try{cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
     if (!unifiedDomains) for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
@@ -182,7 +188,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   }
   console.log(`Town presence listening on ${server.address().port}`);
   const signals=['SIGINT','SIGTERM'] as const;
-  const close=async()=>{for(const signal of signals)process.removeListener(signal,onSignal);await Promise.all([server,...separateRooms].map(room=>room.close()));};
+  let closing:Promise<void>|undefined;
+  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.dispose?.();}})();
   const onSignal=()=>{void close().catch(error=>{console.error(error);process.exitCode=1;});};
   for(const signal of signals)process.once(signal,onSignal);
   return {address:server.address,stats:server.stats,close};
