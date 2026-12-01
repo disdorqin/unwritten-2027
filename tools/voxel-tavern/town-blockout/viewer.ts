@@ -1400,7 +1400,16 @@ const plotLabels = ['钟楼', '酒馆', '邮局', '纪念馆入口', '长殿', '
 layout.plots.forEach((plot, i) => {
   points.set(plotLabels[i], plot.id === 'tavern' ? [159, 219.5] : plot.connect);
 });
-for (const key of points.keys()) selector.add(new Option(key, key));
+// Read-only review location choices use the existing safe landing path.
+ // No public menu addition, alternate world, or server authority bypass.
+ if(['127.0.0.1','localhost'].includes(location.hostname)&&previewOptions.has('mSceneryReview')){
+   points.set('审图·倒木桥西岸',[223.6,470]);
+   points.set('审图·古松王',[162,512]);
+   points.set('审图·红梅坡',[579,138]);
+   points.set('审图·雾凇林',[13.5,222]);
+   points.set('审图·芦苇荡',[29,122]);
+ }
+ for (const key of points.keys()) selector.add(new Option(key, key));
 
 const eye = 1.65;
 const keys = new Set<string>();

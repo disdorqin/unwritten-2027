@@ -11,7 +11,8 @@ const bare = process.env.ZA22_BARE === '1';
 const url = new URL(bare ? (process.env.ZA22_PROFILE==='1'?'/?profile&mRoadSurvey':'/') : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
-assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic','cj04-short-day-night'].includes(segment), segment);
+if(segment==='cj02-winter-sites')url.searchParams.set('mSceneryReview','');
+assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic','cj04-short-day-night','cj02-winter-sites'].includes(segment), segment);
 
 const spawn = [223, 180];
 const station = [
@@ -730,6 +731,34 @@ try{
   }finally{await peerBrowser.close();browser=firstBrowser;lastPage=page;lastEvidence=firstEvidence;}
   report.traversal={top:await readPose(page),returned:await readPose(page)};
   assert.ok(report.performanceSamples.every(x=>x.frames>0&&Number.isFinite(x.fps)&&Number.isFinite(x.frameMs.p99)));
+ }else if(segment==='cj02-winter-sites'){
+  const snapshots=[];
+  const visit=async(label,e,n)=>{
+   await page.locator('#town-panel-toggle').click();
+   await page.locator('#jump').selectOption({label});
+   if(await page.locator('#town-settings').evaluate(d=>d.open))await page.locator('#town-settings-close').click();
+   await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-e,p.north-n)<1.6,15000);
+  };
+  const take=async(label)=>{
+   const pose=await readPose(page),f=await page.evaluate(()=>window.__za22Frame);
+   snapshots.push({label,pose,calls:f?.calls,triangles:f?.triangles});
+   await picture(page,evidence,label);
+  };
+  await visit('审图·倒木桥西岸',223.6,470);
+  await face(page,evidence,Math.PI/2);await take('bridge-west');
+  for(const p of [[228,470],[238,470],[248,470],[255.4,470]])await walkTo(page,evidence,p,'bridge-eastbound',.27);
+  await face(page,evidence,-Math.PI/2);await take('bridge-east');
+  for(const p of [[248,470],[238,470],[228,470],[223.6,470]])await walkTo(page,evidence,p,'bridge-westbound',.27);
+  report.traversal={top:evidence.checkpoints.find(p=>p.target[0]===255.4),returned:await readPose(page)};
+  report.entry={scope:'loopback review menu selects dry bank via existing landing; real WASD log-bridge roundtrip, no new domain; art locations are review only',snapshots};
+  for(const [label,e,n,yaw,shot] of [
+    ['审图·古松王',162,512,Math.PI/2,'ancient-pine'],
+    ['审图·红梅坡',579,138,Math.PI/2,'plum'],
+    ['审图·雾凇林',13.5,222,-Math.PI/2,'rime'],
+    ['审图·芦苇荡',29,122,.4,'reeds']
+  ]){
+   await visit(label,e,n);await face(page,evidence,yaw);await take(shot);
+  }
  }else if(segment==='cj04-short-day-night'){
   const snapshots=[];
   const take=async(label)=>{
