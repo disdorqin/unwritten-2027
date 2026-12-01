@@ -80,6 +80,9 @@ const defaultTownNightBeaconReceipt = '/tmp/town-night-beacon-receipt.json';
 export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number,
   options: PresenceStartOptions = {}) {
   const unifiedDomains = unifiedPresenceModeEnabled();
+  if(options.resolveCableRideRequest&&!unifiedDomains){
+    throw new Error('A server cable ride resolver requires the single unified Presence authority.');
+  }
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
   const townNight = readTownNightOptions(
     process.env.TOWN_NIGHT_SCHEDULE || defaultTownNightSchedule,
