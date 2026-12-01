@@ -294,7 +294,9 @@ async function walkTo(page, evidence, target, label, precision=.46) {
         const steps=window.__za22Frame?.movement?.clock?.totals?.executedSteps;
         return Number.isFinite(baselineSteps)&&Number.isFinite(steps)&&steps-baselineSteps>=maxPhysicalSteps?'physics-step-budget':false;
       }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance, precision, baselineSteps, maxPhysicalSteps },
-      { timeout: Math.min(360_000,Math.ceil(30_000+distance*10_000)) });
+      // Poll independently of renderer RAF: SwiftShader can stall for seconds,
+      // but a walk checkpoint is a DOM/world-state predicate, not an animation.
+      { timeout: Math.min(360_000,Math.ceil(30_000+distance*10_000)), polling: 100 });
       const outcomeValue=await outcome.jsonValue();await outcome.dispose();
       if(outcomeValue==='physics-step-budget')throw new Error(`Native walk exceeded ${maxPhysicalSteps} executed physics steps before reaching ${label}`);
     } catch (error) {

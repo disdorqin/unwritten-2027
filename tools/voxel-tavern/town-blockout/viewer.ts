@@ -1396,7 +1396,7 @@ const crosshair = element('walk-crosshair');
 const lockLookButton = element<HTMLButtonElement>('lock-look');
 const envBanner = element('env-banner');
 const touchJump = element<HTMLButtonElement>('touch-jump');
-const walkClock = createTownPhysicsClock();
+const walkClock = createTownPhysicsClock(previewOptions.has('profile'));
 const landingFeedback = createLandingFeedback();
 const landingSnow = createLandingSnow(scene);
 // 3.0 M5 quality tiers: resolution cap + particle density, applied live.

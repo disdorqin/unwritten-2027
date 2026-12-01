@@ -55,7 +55,7 @@ test('bridge decks and the ice lake keep dry support despite nearby river water'
 });
 
 test('the 60 Hz town physics clock preserves fractional interpolation and drops excess steps', () => {
-  const clock = createTownPhysicsClock();
+  const clock = createTownPhysicsClock(true);
   let physicsSteps = 0;
   const step = () => physicsSteps++;
 
@@ -66,13 +66,21 @@ test('the 60 Hz town physics clock preserves fractional interpolation and drops 
 
   assert.ok(Math.abs(clock.advance(townPhysicsDelta * 10.25, step) - .25) < 1e-8);
   assert.equal(physicsSteps, 3);
-  assert.deepEqual(clock.diagnostics().last,{elapsedSeconds:townPhysicsDelta*10.25,availableSteps:10,executedSteps:2,discardedSteps:8});
+  assert.deepEqual(clock.diagnostics()!.last,{elapsedSeconds:townPhysicsDelta*10.25,availableSteps:10,executedSteps:2,discardedSteps:8});
   assert.equal(clock.advance(0, step).toFixed(2), '0.25');
   assert.equal(physicsSteps, 3);
-  assert.deepEqual(clock.diagnostics().totals,{elapsedSeconds:townPhysicsDelta*11.25,availableSteps:11,executedSteps:3,discardedSteps:8});
+  assert.deepEqual(clock.diagnostics()!.totals,{elapsedSeconds:townPhysicsDelta*11.25,availableSteps:11,executedSteps:3,discardedSteps:8});
 
   clock.reset();
-  assert.equal(clock.diagnostics().totals.discardedSteps,0);
+  assert.equal(clock.diagnostics()!.totals.discardedSteps,0);
   assert.equal(clock.advance(0, step), 0);
   assert.equal(physicsSteps, 3);
+});
+
+test('production physics clock skips profiling allocations unless explicitly enabled', () => {
+  const clock = createTownPhysicsClock();
+  let physicsSteps = 0;
+  assert.equal(clock.advance(townPhysicsDelta * 3, () => physicsSteps++), 0);
+  assert.equal(physicsSteps, 2);
+  assert.equal(clock.diagnostics(), undefined);
 });
