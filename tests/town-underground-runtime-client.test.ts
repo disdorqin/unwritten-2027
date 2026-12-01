@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTownUndergroundRuntimeClient} from '../tools/voxel-tavern/town-blockout/town-underground-runtime-client';
 import type {AcceptedWorldDomainFoot} from '../tools/voxel-tavern/town-blockout/world-domain-foot-client';
+import {Group,Raycaster,Vector3} from 'three';
+import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
+import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host';
 test('formal underground consumer uses only fresh matching accepted domain receipts',()=>{
  let now=1000,foot:AcceptedWorldDomainFoot|undefined={domainId:'underground/mine',revision:3,version:1,east:-119,north:189,height:-91.2,yaw:0};
  const sent:string[]=[];
@@ -25,4 +28,52 @@ test('formal underground consumer uses only fresh matching accepted domain recei
  c.clear();assert.equal(c.read(),undefined);foot=undefined;
  assert.equal(c.receive(state),false);
  assert.equal(sent.length,1);
+});
+test('private crystal receipt mounts the canonical room and routes both real gate actions through the sole authority',()=>{
+ let now=1000,foot:AcceptedWorldDomainFoot|undefined;
+ const sent:string[]=[],transfers:string[]=[];
+ const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>now,send:message=>{sent.push(message);return true}});
+ const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773);
+ const canSee=(p:{east:number;north:number;height:number})=>{
+  if(!foot)return false;
+  parent.updateMatrixWorld(true);
+  const eye=new Vector3(foot.east,foot.height+1.65,-foot.north),delta=new Vector3(p.east,p.height,-p.north).sub(eye),d=delta.length();
+  return !new Raycaster(eye,delta.normalize(),0,Math.max(0,d-.12)).intersectObject(parent,true)
+   .find(hit=>{for(let o:typeof hit.object|null=hit.object;o;o=o.parent)if(!o.visible)return false;return true});
+ };
+ const h=mountUndergroundDomainHost({parent,road,readAcceptedDomainFoot:()=>foot,...c.bridges(canSee,target=>transfers.push(target))});
+ assert.equal(h.kind,'ready');if(h.kind!=='ready')assert.fail();
+ try{
+  const ch=h.crystalHost!,contract=ch.contract!;
+  const set=(p:{domainId:string;east:number;north:number;height:number},revision=1)=>{foot={...p,revision,version:1,yaw:0}};
+  const snapshot=(version:number,stage:'closed'|'ajar'|'open',gateRevision=3)=>({domainId:foot!.domainId,domainRevision:foot!.revision,version,playerId:'accepted-player',held:'pickaxe',crystal:{frame:contract.frame,room:contract.room,stage,revision:gateRevision,lightBudget:2}});
+  set(contract.winch);h.mounted.sync();assert.equal(ch.mounted,undefined);
+  const wrong=snapshot(1,'closed');assert.equal(c.receive({...wrong,crystal:{...wrong.crystal,frame:{...contract.frame,east:contract.frame.east+1}}}),true);
+  h.mounted.sync();assert.equal(ch.mounted,undefined);
+  assert.equal(c.receive(snapshot(2,'closed')),true);h.mounted.sync();assert.ok(ch.mounted);
+  assert.equal(ch.prompt(),undefined,'the physical switch centre cannot be a standing foot');
+  assert.ok(contract.winchApproach);
+  set({...contract.winchApproach,domainId:'underground/mine'});h.mounted.sync();
+  assert.equal(h.passageAt(foot!.east,foot!.north)?.floor,foot!.height);
+  assert.equal(ch.prompt()?.action,'open-mine');
+  assert.equal(ch.press('crystal-gate/open-mine'),true);
+  assert.deepEqual(JSON.parse(sent[0]!).intent,{action:'crystal-gate',operation:'open-mine',expectedRevision:3});
+  set(contract.mine);assert.equal(c.receive(snapshot(3,'ajar')),true);h.mounted.sync();assert.equal(ch.prompt(),undefined);
+  assert.equal(c.receive(snapshot(4,'open',4)),true);h.mounted.sync();
+  assert.equal(ch.press('crystal-gate/traverse'),true);assert.deepEqual(transfers,['underground/crystal']);
+  assert.equal(ch.passageAt('underground/crystal',contract.crystal.east,contract.crystal.north),undefined);
+  set(contract.crystal,2);assert.equal(c.read(),undefined);
+  assert.equal(c.receive(snapshot(1,'open',4)),true);h.mounted.sync();
+  assert.ok(ch.passageAt('underground/crystal',contract.crystal.east,contract.crystal.north));
+  assert.equal(ch.press('crystal-gate/traverse'),true);assert.deepEqual(transfers,['underground/crystal','underground/mine']);
+  // An accepted player already inside the chamber may use its actual
+  // return switch after a closed-gate receipt, not walk into the lever.
+  set({...contract.returnApproach,domainId:'underground/crystal'},2);
+  assert.equal(c.receive(snapshot(2,'closed',5)),true);h.mounted.sync();
+  assert.equal(ch.passageAt('underground/crystal',foot!.east,foot!.north)?.floor,foot!.height);
+  assert.equal(ch.press('crystal-gate/open-crystal'),true);
+  assert.deepEqual(JSON.parse(sent[1]!).intent,{action:'crystal-gate',operation:'open-crystal',expectedRevision:5});
+  now+=5001;h.mounted.sync();assert.equal(ch.prompt(),undefined);assert.equal(ch.stage(),'closed');
+  assert.equal(ch.passageAt('underground/crystal',contract.crystal.east,contract.crystal.north),undefined);
+ }finally{h.mounted.dispose()}
 });

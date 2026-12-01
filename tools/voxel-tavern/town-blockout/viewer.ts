@@ -340,7 +340,7 @@ function ensureWestCraterRoad() {
         const hit=new Raycaster(camera.position,delta,0,Math.max(0,distance-.12)).intersectObject(undergroundParent,true)
           .find(h=>{for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
         return !hit;
-      }),
+      },requestFormalUndergroundTransfer),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
       },
@@ -3007,6 +3007,8 @@ function formalUndergroundAction(){
     if(arrival)return {label:'升降笼到站 · 确认下笼',run(){if(host.interlayerArrival(live.playerId,lift.id))requestFormalUndergroundTransfer(lift.toDomain);}};
     return {label:'升降笼运行中 · 等待受理到站',run(){}};
   }
+  const crystal=host.crystalHost?.prompt();
+  if(crystal)return {label:crystal.label,run(){host.crystalHost?.press(crystal.id);}};
   const pump=host.deepHost.mounted?.pumpPrompt();
   if(pump)return {label:pump.role==='pump'?'长按 E 摇泵':pump.label,run(){if(pump.role!=='pump')host.deepHost.mounted?.pressPump(pump.role);}};
   const ore=host.oreActions?.prompt();

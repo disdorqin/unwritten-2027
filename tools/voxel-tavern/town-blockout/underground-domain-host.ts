@@ -590,8 +590,11 @@ export function mountUndergroundDomainHost(options: Readonly<{
   const registeredSeam=shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered';
   interlayerLift=registeredSeam?mountR30InterlayerLift(mounted.group):undefined;
   const crystalFrame=registeredSeam?makeR30CrystalFrame(mounted.toWorld,road.anchor.yaw):undefined;
-  const mineThreshold=mounted.toWorld([0,-91,139.5])!,mineWinch=mounted.toWorld(gateWinchLocal??[-2.28,-91,138.02])!;
-  crystalHost=createR30CrystalHost({parent,frame:crystalFrame,mineThreshold,mineWinch,
+  const mineThreshold=mounted.toWorld([0,-91,139.5])!,switchLocal=gateWinchLocal??[-2.28,-91,138.02];
+  const mineWinch=mounted.toWorld(switchLocal)!;
+  const mineWinchAim=mounted.toWorld([switchLocal[0]+.16,switchLocal[1]+1.08,switchLocal[2]])!;
+  const mineWinchApproach=mounted.toWorld([switchLocal[0]+.65,switchLocal[1],switchLocal[2]])!;
+  crystalHost=createR30CrystalHost({parent,frame:crystalFrame,mineThreshold,mineWinch,mineWinchAim,mineWinchApproach,
     supportsMineThreshold:()=>!!mine.queryPassage(0,139.5,.27,1.8,'open'),
     installMouth:mounted.installCrystalMouth,bridge:options.crystalBridge,readAcceptedFoot:options.readAcceptedDomainFoot,
     supportsMineInteractionFoot:p=>{const q=passageAt(p.east,p.north);return !!q&&Math.abs(q.floor-p.height)<.025}});

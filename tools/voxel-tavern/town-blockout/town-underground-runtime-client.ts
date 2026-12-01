@@ -10,6 +10,10 @@ import { c2PumpHouseFixtureSceneSite } from './town-c2-r30-pump-house-adapter';
 import { secondMineToWorld, secondMineWorldFrame, secondMineDomainId } from '../../../src/shared/underground-second-mine-presence-domain';
 import { sampleR30InterlayerRide,type R30InterlayerRide } from './town-c-r30-interlayer-lift';
 import {validTownC2R30FerryReceipt,type TownC2R30FerryReceipt} from './town-c2-r30-ferry';
+import type {R30CrystalBridge,CrystalRoom} from './town-c-r30-crystal-host';
+import type {CrystalCavernFrame} from './underground-crystal-cavern';
+import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
+export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
 type PumpRole=Parameters<R30PumpHouseBridge['supportsActionFoot']>[0];
@@ -24,6 +28,7 @@ type Snapshot=Readonly<{
  lift?:Readonly<{receipt?:R30InterlayerRide;lowerOpeningCertified:boolean}>;
  forge?:FormalForgeSnapshot;
  ferry?:TownC2R30FerryReceipt;
+ crystal?:FormalCrystalSnapshot;
 }>;
 export type UndergroundRuntimeIntent=
  | {action:'mining';operation:'strike'|'pickup';targetId:string}
@@ -31,7 +36,8 @@ export type UndergroundRuntimeIntent=
  | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number}
  | {action:'forge';operation:FormalForgeAction;expectedRevision:number;socketId:string}
  | {action:'combat';operation:'strike';targetId:string}
- | {action:'ferry';operation:'board'|'pole'|'travel'|'disembark';expectedRevision:number};
+ | {action:'ferry';operation:'board'|'pole'|'travel'|'disembark';expectedRevision:number}
+ | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
@@ -61,6 +67,11 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(v.encounters!==undefined&&(!object(v.encounters)||!object(v.encounters.rooms)||!Object.values(v.encounters.rooms).every(nonempty)||
  !Array.isArray(v.encounters.actors)||v.encounters.actors.length>128||!v.encounters.actors.every(actor)))return false;
  if(v.pump!==undefined&&!pump(v.pump))return false;
+ if(v.crystal!==undefined){
+  const c=v.crystal;
+  if(!['underground/mine','underground/crystal'].includes(String(v.domainId))||!object(c)||!object(c.frame)||c.frame.domainId!=='underground/crystal'||!Number.isFinite(c.frame.yaw)||!point(c.frame)||!object(c.room)||!point(c.room.origin)||!object(c.room.bounds)||!['closed','ajar','open'].includes(String(c.stage))||!int(c.revision)||!int(c.lightBudget)||c.lightBudget>4)return false;
+  if(!['width','depth','height'].every(key=>{const n=(c.room as CrystalRoom).bounds[key as keyof CrystalRoom['bounds']];return int(n)&&n>0&&n<=512;}))return false;
+ }
  if(v.ferry!==undefined&&(v.domainId!==secondMineDomainId||!validTownC2R30FerryReceipt(v.ferry)))return false;
  if(v.forge!==undefined){
   const f=v.forge;if(v.domainId!=='underground/warrior-city'||!object(f)||!['materials','ready','heating','outlet'].includes(String(f.phase))||!int(f.revision)||
@@ -98,7 +109,7 @@ export function createTownUndergroundRuntimeClient(options:{
   // D assigns the stable principal and revalidates the current action.
   return options.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:s.domainRevision,sequence:++sequence,intent}));
  }
- function bridges(canSee:(point:Point)=>boolean){
+ function bridges(canSee:(point:Point)=>boolean,requestCrystalTransfer?:(target:'underground/mine'|'underground/crystal')=>void){
   const oreBridge:R30OreBridge={
    acceptsSite:site=>!!read()?.mining?.targets.some(t=>t.id===site.target.id&&near(t.at,site.target.at)),
    readTargets:()=>read()?.mining?.targets,readCores:()=>read()?.mining?.cores,
@@ -114,7 +125,25 @@ export function createTownUndergroundRuntimeClient(options:{
    readLightBudget:()=>read()?.pump?.lightBudget??0,canSee:(_role,p)=>canSee(p),
    dispatch:i=>{send({action:'pump',role:i.role,expectedRevision:i.revision,hold:i.hold===true});},
   };
-  return {oreBridge,encounterBridge,pumpHouseBridge,readAcceptedMiningTargets:oreBridge.readTargets,
+  const crystalBridge:R30CrystalBridge={
+   acceptsFrame:(frame,room)=>{
+    const c=read()?.crystal;
+    return !!c&&frame.domainId===c.frame.domainId&&near(frame,c.frame)&&Math.abs(frame.yaw-c.frame.yaw)<.001&&near(room.origin,c.room.origin)&&
+     room.bounds.width===c.room.bounds.width&&room.bounds.depth===c.room.bounds.depth&&room.bounds.height===c.room.bounds.height;
+   },
+   readGateStage:()=>read()?.crystal?.stage,readLightBudget:()=>read()?.crystal?.lightBudget??0,
+   interaction:{
+    readPlayerId:()=>read()?.playerId,isAimingAt:canSee,
+    dispatch:(playerId,action)=>{
+     const s=read(),c=s?.crystal;if(!s||!c||s.playerId!==playerId)return;
+     if(action==='traverse'){
+      if(c.stage==='open')requestCrystalTransfer?.(s.domainId==='underground/mine'?'underground/crystal':'underground/mine');
+     }else if(c.stage==='closed'&&((action==='open-mine'&&s.domainId==='underground/mine')||(action==='open-crystal'&&s.domainId==='underground/crystal')))
+      send({action:'crystal-gate',operation:action,expectedRevision:c.revision});
+    }
+   }
+  };
+  return {oreBridge,encounterBridge,pumpHouseBridge,crystalBridge,readAcceptedMiningTargets:oreBridge.readTargets,
    interlayerRide:{read:()=>read()?.lift?.receipt,now:options.now,lowerOpeningCertified:()=>read()?.lift?.lowerOpeningCertified===true,readPlayerId:()=>read()?.playerId}};
  }
  return {receive,read,send,bridges,clear(){state=undefined;receivedAt=-Infinity;}};
