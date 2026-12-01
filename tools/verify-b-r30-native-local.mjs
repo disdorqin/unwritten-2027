@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
@@ -176,6 +177,18 @@ try {
   const ports = persistent ? {town:townPort,unified:true} : {town:townPort,mountain:await freePort(),west:await freePort(),sky:await freePort()};
   const ledger=join(temporary,'guest-ledger');
   if(persistent)await mkdir(ledger);
+  const fixtureTokens=[];
+  // Offline fixture before the test authority acquires its writer lock. It is
+  // a valid public town save, not a teleport or a private-domain grant.
+  if(persistent&&process.env.P_TURN_PUBLIC_MOUTH==='1'){
+    for(const _ of (process.env.P_TURN_ARMS??'baseline').split(',')){
+      const token=randomBytes(32).toString('base64url');
+      const key=createHash('sha256').update(token).digest('hex');
+      const checkpoint={domain:'town',revision:0,foot:{east:2,north:159,height:10.855027198791504,yaw:0}};
+      await writeFile(join(ledger,key+'.json'),JSON.stringify({version:1,principal:randomBytes(16).toString('hex'),expiresAt:Date.now()+3600000,revoked:false,checkpoint}),{flag:'wx'});
+      fixtureTokens.push(token);
+    }
+  }
   frontend = servePreview(ports, commit);
   const port = await usePort(frontend);
   const base = `http://${host}:${port}`;
@@ -202,7 +215,7 @@ try {
   await Promise.all(Object.values(ports).filter(p=>typeof p==='number').map(assigned => waitForPresence(assigned, presence)));
   const three=segment==='turn-perf'?JSON.parse(await readFile(join(dirname(viewerRequire.resolve('three')),'..','package.json'),'utf8')).version:undefined;
   driver = startNode(segment==='turn-perf' ? ['--import','tsx',join(repo,'tools','verify-engine-perf-profile.mjs'),'--production-turn',base,output] : ['--import','tsx',join(repo,'tools',segment==='perf'?'verify-p-r30-performance.mjs':'verify-b-r30-native-walk.mjs'),base,output,segment], {
-    ...(chrome ? { CHROMIUM_PATH: chrome } : {}), ZA22_HARDWARE: hardware ? '1' : '0', P_TURN_THREE:three, P_TURN_PERSISTENT:persistent?'1':'0',
+    ...(chrome ? { CHROMIUM_PATH: chrome } : {}), ZA22_HARDWARE: hardware ? '1' : '0', P_TURN_THREE:three, P_TURN_PERSISTENT:persistent?'1':'0',P_TURN_FIXTURE_TOKENS:fixtureTokens.length?fixtureTokens.join(','):undefined,
   });
   await finish(driver);
 } finally {

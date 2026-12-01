@@ -48,12 +48,15 @@ async function verifyLifecycle(page) {
 }
 
 export async function productionTurnProfile(origin, out) {
+  const local=new URL(origin);
+  assert.ok(local.protocol==='http:'&&local.hostname==='127.0.0.1','Expected the isolated loopback host');
   const hardware = process.env.ZA22_HARDWARE === '1';
   const arms = (process.env.P_TURN_ARMS ?? 'baseline').split(',');
   const steps = Number(process.env.P_TURN_STEPS ?? 36);
   const cold = process.env.P_TURN_WARM !== '1';
   const trace = process.env.P_TURN_TRACE === '1';
-  const report = {entry:'/town-blockout.html', viewport:{width:1280,height:720}, dpr:1, three:process.env.P_TURN_THREE, persistent:process.env.P_TURN_PERSISTENT==='1', quality:'smooth', hardware, cold, steps, arms:[]};
+  const fixtureTokens=process.env.P_TURN_FIXTURE_TOKENS?.split(',');
+  const report = {entry:'/town-blockout.html', viewport:{width:1280,height:720}, dpr:1, three:process.env.P_TURN_THREE, persistent:process.env.P_TURN_PERSISTENT==='1', restoredPublicSave:!!fixtureTokens, quality:'smooth', hardware, cold, steps, arms:[]};
   assert.ok(Number.isInteger(steps) && steps >= 4 && steps <= 120);
   const probeRoot = './tools/voxel-tavern/town-blockout/engine-perf/adapters';
   const {outputFiles:[probe]} = await build({stdin:{resolveDir:process.cwd(),contents:`
@@ -91,6 +94,7 @@ export async function productionTurnProfile(origin, out) {
     report.arms.push(arm);
     try{
       const ctx=await browser.newContext({viewport:report.viewport,deviceScaleFactor:1,locale:'zh-CN'});
+      if(fixtureTokens)await ctx.addCookies([{url:origin,name:'unwritten_guest_v1',value:fixtureTokens[report.arms.length-1],httpOnly:true,sameSite:'Strict'}]);
       const page=await ctx.newPage();
       await page.addInitScript({content:probe.text});
       page.on('pageerror',e=>arm.errors.push(e.message));
@@ -118,9 +122,10 @@ export async function productionTurnProfile(origin, out) {
         await page.locator('#town-panel-toggle').click();
         await page.locator('#jump').selectOption({label:'陨石坑口'});
         if (await page.locator('#town-settings').evaluate(e=>e.open)) await page.locator('#town-settings-close').click();
-        await page.waitForFunction(()=>/东\s*2(?:\.\d+)?\s*m\s*·\s*北\s*159(?:\.\d+)?\s*m/.test(document.querySelector('#position')?.textContent??''),{},{timeout:45000});
       }
-      arm.poseMode=report.persistent?'public mouth camera only; actual guest retains original pose':'review jump to public mouth then camera-only turns';
+      if(!report.persistent||fixtureTokens)
+        await page.waitForFunction(()=>/东\s*2(?:\.\d+)?\s*m\s*·\s*北\s*159(?:\.\d+)?\s*m/.test(document.querySelector('#position')?.textContent??''),{},{timeout:45000});
+      arm.poseMode=fixtureTokens?'server restored a disposable public mouth save; camera-only turns':report.persistent?'public mouth camera only; actual guest retains original pose':'review jump to public mouth then camera-only turns';
       arm.pose=await page.locator('#position').textContent();
       const cdp=trace?await ctx.newCDPSession(page):null;
       const startPageMs=cdp?await page.evaluate(()=>performance.now()):0;
@@ -146,7 +151,7 @@ export async function productionTurnProfile(origin, out) {
         }
         marks.push(['end',cap.rows.length]);
         return {position,initial, marks:marks.map(([k,i])=>[k,i-start]), rows:cap.rows.slice(start), startup:cap.rows.slice(0,start),longTasks:cap.longTasks};
-      },{steps,persistent:report.persistent});
+      },{steps,persistent:report.persistent&&!fixtureTokens});
       if(cdp){
         const {profile}=await cdp.send('Profiler.stop');
         const stopPageMs=await page.evaluate(()=>performance.now());
