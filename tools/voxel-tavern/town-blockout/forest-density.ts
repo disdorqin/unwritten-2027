@@ -3,6 +3,7 @@ import {
   InstancedMesh, Group, MeshLambertMaterial, Object3D, Quaternion, Vector3,
 } from 'three';
 import { isWater, layout, riverX, type createTerrainGrid } from './terrain';
+import { fillNorthClusters, FILL_RADII } from './town-fill-north';
 
 type Terrain = ReturnType<typeof createTerrainGrid>;
 type KeepClear = (x: number, north: number, radius: number) => boolean;
@@ -225,7 +226,12 @@ export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepCl
       const before = layers.map(layer => layer.length);
       if (random() < birchChance) placeBirch(x, y, -n, h * .79, density < .55 && random() < .23);
       else placePine(x, y, -n, h, radius);
-      const reserved = reserve?.(x, n, radius);
+      // The pre-mounted north fill is not part of the terrain/road reserve.
+      // Keep tree crowns and trunks outside its authored footprint so the
+      // forest pass cannot grow through snowmen, mounds, or village props.
+      const fillNorthReserved = fillNorthClusters.some(cluster =>
+        Math.hypot(cluster.east - x, cluster.north - n) < FILL_RADII[cluster.kind] + radius + 1.25);
+      const reserved = fillNorthReserved || reserve?.(x, n, radius) === true;
       // Consume the same seed and spacing even when a new corridor intersects an old tree.
       if (reserved) layers.forEach((layer, index) => { layer.length = before[index]; });
       occupy(x, n, radius, reserved ? 0 : h * .040);

@@ -3,13 +3,14 @@ import test from 'node:test';
 const gradient = () => ({ addColorStop() {} });
 const context = { createRadialGradient: gradient, createLinearGradient: gradient, fillRect() {}, strokeRect() {}, fillText() {}, drawImage() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {}, stroke() {}, translate() {}, rotate() {}, measureText() { return { width: 1 }; } };
 Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ getContext: () => context, width: 0, height: 0 }) } });
-const { Group } = await import('three');
+const { Group, Matrix4, Quaternion, Vector3 } = await import('three');
 const terrain = await import('../tools/voxel-tavern/town-blockout/terrain.ts');
 const { addScenery } = await import('../tools/voxel-tavern/town-blockout/scenery.ts');
 const { addDistrictHousing } = await import('../tools/voxel-tavern/town-blockout/district-layout.ts');
 const { createTownRailway } = await import('../tools/voxel-tavern/town-blockout/town-railway.ts');
 const { extensionRoadClearance, extensionStreetClearance } = await import('../tools/voxel-tavern/town-blockout/town-extension.ts');
 const { mountTownFillNorth, fillNorthClusters, FILL_RADII } = await import('../tools/voxel-tavern/town-blockout/town-fill-north.ts');
+const { addForestDensity } = await import('../tools/voxel-tavern/town-blockout/forest-density.ts');
 const { isWater } = terrain;
 
 test('fill-north clusters clear the assembled town at their own radii', () => {
@@ -48,4 +49,35 @@ test('fill-north clusters clear the assembled town at their own radii', () => {
   assert.ok(mounted.group.children.length <= 11, 'merged draws exceed palette size');
   assert.ok((mounted.group.userData.parts as number) > fillNorthClusters.length, 'parts lost in merge');
   mounted.dispose();
+});
+
+test('forest density reserves mounted north-fill footprints', () => {
+  const parent = new Group();
+  const grid = terrain.createTerrainGrid();
+  addForestDensity(parent, grid, () => false);
+  const matrix = new Matrix4();
+  const position = new Vector3();
+  const quaternion = new Quaternion();
+  const vertical = new Vector3();
+  let trunks = 0;
+  parent.traverse(node => {
+    const mesh = node as any;
+    if (!mesh.isInstancedMesh || !mesh.name.startsWith('Forest trunks and branches')) return;
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, matrix);
+      matrix.decompose(position, quaternion, new Vector3());
+      // placePine/placeBirch emit a vertical main trunk; branches are excluded
+      // so this asserts actual tree trunks against the prop footprints.
+      vertical.setFromMatrixColumn(matrix, 1).normalize();
+      if (Math.hypot(vertical.x, vertical.z) > .12) continue;
+      trunks++;
+      const east = position.x, north = -position.z;
+      for (const cluster of fillNorthClusters) {
+        const clearance = FILL_RADII[cluster.kind] + .7;
+        assert.ok(Math.hypot(east - cluster.east, north - cluster.north) >= clearance,
+          `${cluster.id} intersects a forest trunk at ${east.toFixed(1)},${north.toFixed(1)}`);
+      }
+    }
+  });
+  assert.ok(trunks > 0, 'forest fixture produced no trunk instances');
 });
