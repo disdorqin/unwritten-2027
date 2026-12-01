@@ -78,7 +78,7 @@ import { mountTownFillLakeEast } from './town-fill-lake-east';
 import { mountTownFillReedMarsh } from './town-fill-reed-marsh';
 import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
-import { mountProductionRidge } from './town-d-r30-production-ridge';
+import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
 import {setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
@@ -920,10 +920,9 @@ westMountainGround=mountWestMountainGround(ensureWestCraterRoad().heightAt,{west
 scene.add(westMountainGround.group);
 scene.add(mountWestMountainFootway(westGroundAt).group);
 productionRidge=mountProductionRidge(scene,grid,{loop:railway.route.points,branch:railExtension.samples,
-  // The normal candidate entry now attempts the independently audited four-road
-  // field. mountProductionRidge retains the original three roads if its
-  // protected-vertex / grade / cable audit rejects the connector.
-  rearConnectorCandidate:!(previewOptions.has('mRearConnectorOff')&&['127.0.0.1','localhost'].includes(location.hostname))});
+  // The prior connector exceeds the 8m earthwork budget. It is never a
+  // normal entry route; only the explicit local survey may inspect it.
+  rearConnectorCandidate:rearRidgeConnectorPreviewEnabled(location.search,location.hostname)});
 if(westSurfacePort){
   westSurfaceAssembly=westSurfacePort.attach(ensureWestCraterRoad(),railExtension);
   try{assertAR30SurfaceAttachment(ensureWestCraterRoad(),railExtension);}
@@ -4052,6 +4051,7 @@ function renderFrontCableFrame(frame: CableRideFrame,dt:number,now:number,frameS
  snowCover.update(dt,nightMode);
  prepareTerrain(f.east,f.north,false,false,visualSnowCover,camera,true);
  productionRidge?.updateView(f.east,f.north,!previewOptions.has('mRidgeDistantOff'));
+ forest.setPanoramaAt(f.east,f.north);
  const detailMs=profileTown?performance.now()-detailStart:0;
  element('position').textContent='缆车一线 · 前山'+(frame.synchronized?'':' · 等待同步');
  presence.update(dt);
@@ -4444,6 +4444,7 @@ renderer.setAnimationLoop(now => {
       !previewOptions.has('pPerfCompare')&&!previewOptions.has('mTerrainCullOff');
     prepareTerrain(camera.position.x,-camera.position.z,false,false,visualSnowCover,walkingTerrainCull?camera:cullCamera,walkingTerrainCull);
     productionRidge?.updateView(camera.position.x,-camera.position.z,!previewOptions.has('mRidgeDistantOff'));
+    forest.setPanoramaAt(camera.position.x,-camera.position.z);
   }
   const terrainMs = profileTown ? performance.now() - detailStartedAt : 0;
   stampMarkers.visible = stampSites.some(site =>

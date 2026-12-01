@@ -15,6 +15,10 @@ export const B3X_RADII: Record<B3xKind, number> = {
   mushroomPatch: 1.5, berryThicket: 1.9, iceChute: 2.2, chuteGate: 1.6,
 };
 
+// Longitudinal coverage of one ice section. The sections are placed on an
+// 18 m cadence; keep a small overlap so yaw/rounding cannot leave a seam.
+export const B3X_ICE_CHUTE_LENGTH = 18.4;
+
 export const fillB3xClusters: readonly B3xCluster[] = [
   { id: 'b3x-shroom-180', kind: 'mushroomPatch', east: 180, north: 528, touch: 'gather — pine mushrooms for the tavern kitchen' },
   { id: 'b3x-shroom-300', kind: 'mushroomPatch', east: 300, north: 548, touch: 'gather — pine mushrooms for the tavern kitchen' },
@@ -22,12 +26,12 @@ export const fillB3xClusters: readonly B3xCluster[] = [
   { id: 'b3x-berry-240', kind: 'berryThicket', east: 240, north: 560, touch: 'gather — winter berries' },
   { id: 'b3x-berry-505', kind: 'berryThicket', east: 505, north: 555, touch: 'gather — winter berries' },
   { id: 'b3x-gate', kind: 'chuteGate', east: 233, north: 438, heading: 0.08, touch: 'play — slide start gate below the railway crossing' },
-  { id: 'b3x-chute-1', kind: 'iceChute', east: 229, north: 420, heading: 0.06, touch: 'play — frozen-stream slide' },
-  { id: 'b3x-chute-2', kind: 'iceChute', east: 228, north: 402, heading: -0.02, touch: 'play — frozen-stream slide' },
-  { id: 'b3x-chute-3', kind: 'iceChute', east: 229, north: 384, heading: -0.04, touch: 'play — frozen-stream slide' },
-  { id: 'b3x-chute-4', kind: 'iceChute', east: 231, north: 366, heading: -0.03, touch: 'play — frozen-stream slide' },
-  { id: 'b3x-chute-5', kind: 'iceChute', east: 232, north: 348, heading: -0.1, touch: 'play — frozen-stream slide' },
-  { id: 'b3x-chute-6', kind: 'iceChute', east: 239, north: 333, heading: -0.24, touch: 'play — slide run-out at the channel bend' },
+  { id: 'b3x-chute-1', kind: 'iceChute', east: 233, north: 426, heading: 0.06, touch: 'play — frozen-stream slide' },
+  { id: 'b3x-chute-2', kind: 'iceChute', east: 231, north: 408, heading: -0.02, touch: 'play — frozen-stream slide' },
+  { id: 'b3x-chute-3', kind: 'iceChute', east: 229, north: 390, heading: -0.04, touch: 'play — frozen-stream slide' },
+  { id: 'b3x-chute-4', kind: 'iceChute', east: 231, north: 372, heading: -0.03, touch: 'play — frozen-stream slide' },
+  { id: 'b3x-chute-5', kind: 'iceChute', east: 232, north: 354, heading: 0.2, touch: 'play — frozen-stream slide' },
+  { id: 'b3x-chute-6', kind: 'iceChute', east: 236, north: 336, heading: 0.22, touch: 'play — slide run-out at the channel bend' },
 ];
 
 const PALETTE = {
@@ -70,10 +74,10 @@ const BUILDERS: Record<B3xKind, (part: Part) => void> = {
   },
   iceChute(part) {
     // One banked segment of the slide; segments chain by placement.
-    part(0, 0.05, 0, [3.2, 0.1, 9.6], PALETTE.ice);
-    part(0, 0.09, 0, [2.2, 0.05, 9.6], PALETTE.iceDeep);
-    part(-1.95, 0.32, 0, [0.75, 0.55, 9.6], PALETTE.snow);
-    part(1.95, 0.32, 0, [0.75, 0.55, 9.6], PALETTE.snow);
+    part(0, 0.05, 0, [3.2, 0.1, B3X_ICE_CHUTE_LENGTH], PALETTE.ice);
+    part(0, 0.09, 0, [2.2, 0.05, B3X_ICE_CHUTE_LENGTH], PALETTE.iceDeep);
+    part(-1.95, 0.32, 0, [0.75, 0.55, B3X_ICE_CHUTE_LENGTH], PALETTE.snow);
+    part(1.95, 0.32, 0, [0.75, 0.55, B3X_ICE_CHUTE_LENGTH], PALETTE.snow);
   },
   chuteGate(part) {
     for (const u of [-1.9, 1.9]) part(u, 1.15, 0, [0.18, 2.3, 0.18], PALETTE.timber);

@@ -16,6 +16,7 @@ import type {NightBAuditSliceOptions} from './town-night-b-audit-slices';
 import { createTownD2R30SummitPlay, type TownD2R30SummitPlay } from './town-d2-r30-summit-play';
 import { certifyRoadJoint, surveyRoadConnector } from './town-d2-r30-road-joint';
 import { c2EastRoadHandoffs } from './town-night-c2-summit-road-handoff';
+import { createTownD2R30FarLod } from './town-d2-r30-far-lod';
 
 /**
  * D2's real production host for the 3.1 four-sector summit (D31-1).
@@ -258,6 +259,44 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
     const cableDeck=cablePackage?.supportAt(east,north,radius);
     if(cableDeck!==undefined)height=height===undefined?cableDeck:Math.max(height,cableDeck);
     return height;
+  }
+
+  /** D33-2: choose an actual mounted surface near the player's current feet.
+   * The legacy supportAt contract intentionally reports the highest deck;
+   * this avoids snapping a lower-level player through an upper floor. */
+  function supportNearFeet(east: number, north: number, feet: number, radius = .27) {
+    if (disposed) return undefined;
+    if (!Number.isFinite(east) || !Number.isFinite(north) || !Number.isFinite(feet)) {
+      throw new RangeError('supportNearFeet needs a finite position and foot height.');
+    }
+    const STEP_UP = .45, STEP_DOWN = 1.2;
+    const surfaces: number[] = [];
+    const ground = collision.surfaceAt(east, north);
+    if (ground !== undefined) surfaces.push(ground);
+    for (const pkg of installed.values()) {
+      if (!ownsPoint(pkg.sector, east, north)) continue;
+      if (pkg.coversCut) {
+        if (!pkg.coversCut(east, north)) continue;
+        const cut = pkg.cutGroundAt?.(east, north);
+        if (cut !== undefined) surfaces.push(cut);
+        continue;
+      }
+      const groundAt = pkg.groundAt?.(east, north);
+      if (groundAt !== undefined) surfaces.push(groundAt);
+      const deck = pkg.deckAt ? pkg.deckAt(east, north) : pkg.supportAt?.(east, north, radius);
+      if (deck !== undefined) surfaces.push(deck);
+    }
+    const cableDeck = cablePackage?.supportAt(east, north, radius);
+    if (cableDeck !== undefined) surfaces.push(cableDeck);
+    if (surfaces.length === 0) return undefined;
+    surfaces.sort((a, b) => a - b);
+    for (let i = surfaces.length - 1; i >= 0; i--) {
+      const surface = surfaces[i]!;
+      if (surface <= feet + STEP_UP && surface >= feet - STEP_DOWN) return surface;
+    }
+    let below: number | undefined;
+    for (const surface of surfaces) if (surface <= feet) below = surface;
+    return below ?? surfaces[0];
   }
 
   function blocked(east: number, north: number, height: number, radius = .27, bodyHeight = 1.8) {
@@ -1011,7 +1050,11 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
     heightAt,
     surfaceAt,
     supportAt,
+    supportNearFeet,
     blocked,
+    /** D33-1 same-source far layer; mount in the same local D2 frame, and do
+     * not mount alongside the legacy R31 faux skyline. */
+    createFarLod: () => createTownD2R30FarLod(heightAt),
     update(east: number, north: number, nowMs?: number) {
       if (disposed) return;
       if (!Number.isFinite(east) || !Number.isFinite(north)) {

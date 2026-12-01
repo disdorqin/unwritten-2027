@@ -21,7 +21,15 @@ function owned(group:Object3D,root:Object3D){
 }
 export function readA31FrontCable(owner:A31FrontCableOwner|undefined):Pick<A31CableBindings,'front'|'frontRepair'>{
  const op=owner?.frontOperation,repair=owner?.frontRepair;
- if(!owner?.transportReady||!op?.ready||!op.service.physical||owner.facilities!==op.facilities||!op.facilities.group.parent||!repair||typeof repair.surfaceAt!=='function'||typeof repair.clear!=='function')return {};
+ // Front and rear bindings share one ride controller. A stale/partially
+ // installed front owner used to pass on `physical` alone, then throw when
+ // board/exit/pose was invoked. Require the complete real service contract
+ // before publishing it, just as the rear binding does below.
+ const service=op?.service as Partial<Front['service']>|undefined;
+ if(!owner?.transportReady||!op?.ready||!service?.physical||
+    typeof service.serviceOpen!=='function'||typeof service.present!=='function'||
+    typeof service.board!=='function'||typeof service.exit!=='function'||typeof service.ridePose!=='function'||
+    owner.facilities!==op.facilities||!op.facilities.group.parent||!repair||typeof repair.surfaceAt!=='function'||typeof repair.clear!=='function')return {};
  if(!(['brake','cableWheel','weightTower','weightFrame'] as const).every(k=>{const p=repair.anchors?.[k];return p&&Number.isFinite(p.east)&&Number.isFinite(p.north);}))return {};
  return {front:op,frontRepair:repair};
 }
