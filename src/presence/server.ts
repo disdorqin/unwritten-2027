@@ -1591,7 +1591,8 @@ export async function createPresenceServer(options: Options = {}) {
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          intent.action==='mining'&&['strike','pickup'].includes(String(intent.operation))&&typeof intent.targetId==='string'&&intent.targetId.length<=96&&c.domainId.startsWith('underground/')||
-         intent.action==='claim-pickaxe'&&intent.siteId==='mine-camp-old-pickaxe'&&c.domainId.startsWith('underground/')))return;
+         intent.action==='claim-pickaxe'&&intent.siteId==='mine-camp-old-pickaxe'&&c.domainId.startsWith('underground/')||
+         intent.action==='collect-snowball'&&typeof intent.siteId==='string'&&intent.siteId.length<=96&&c.domainId==='underground/mine'))return;
     peer.undergroundSequence=message.sequence;
     try{
       // The receipt's source foot must survive restart before its trip is published.

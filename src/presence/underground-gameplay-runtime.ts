@@ -6,6 +6,7 @@ import type { MountedUndergroundRuntime, UndergroundContext } from './undergroun
 
 type MiningIntent = Readonly<{ action:'mining'; operation:'strike'|'pickup'; targetId:string }>;
 type ClaimIntent = Readonly<{ action:'claim-pickaxe'; siteId:typeof undergroundCampPickaxe.siteId }>;
+type SnowballIntent = Readonly<{action:'collect-snowball';siteId:string}>;
 type HostSite = Readonly<{ id:string; kind:'ore'|'gate-rubble'|'gate-ice'|'gate-wood'|'thin-wall'; at:UndergroundMiningPoint;
   surface:'rock'|'crystal'|'rubble'|'ice'|'wood'; strikes:number }>;
 type Accepted = Readonly<{sequence:number;action:'strike'|'pickup';targetId:string;feet:UndergroundMiningPoint;active:boolean;held:'pickaxe'|'other'|null}>;
@@ -26,20 +27,31 @@ export type UndergroundGameplayHost = Readonly<{
   /** One atomic, durable profile receipt + actual tool grant; must reject duplicate/full inventory. */
   grantPickaxeOnce(principalId:string,pickup:typeof undergroundCampPickaxe):Promise<UndergroundCampPickaxeResult>;
   initialMiningState?:UndergroundMiningState;
+  /** Six host-authored real collection points; callbacks perform server geometry and atomic stock receipts. */
+  snowballSites?:readonly Readonly<{id:string;at:UndergroundMiningPoint}>[];
+  supportsSnowballPickup?(context:UndergroundContext,site:Readonly<{id:string;at:UndergroundMiningPoint}>):boolean;
+  collectSnowballOnce?(principalId:string,siteId:string):Promise<'granted'|'already-collected'|'rejected'>;
+  readSnowballCount?(principalId:string):number;
 }>;
 
 const pointEqual=(a:UndergroundMiningPoint,b:UndergroundMiningPoint)=>a.layer===b.layer&&
   Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<=.002;
-function intentOf(value:unknown):MiningIntent|ClaimIntent|undefined {
+function intentOf(value:unknown):MiningIntent|ClaimIntent|SnowballIntent|undefined {
   if(!value||typeof value!=='object')return;
   const v=value as Record<string,unknown>;
   if(v.action==='mining'&&(v.operation==='strike'||v.operation==='pickup')&&typeof v.targetId==='string'&&v.targetId.length>0&&v.targetId.length<=96)
     return {action:'mining',operation:v.operation,targetId:v.targetId};
   if(v.action==='claim-pickaxe'&&v.siteId===undergroundCampPickaxe.siteId)return {action:'claim-pickaxe',siteId:undergroundCampPickaxe.siteId};
+  if(v.action==='collect-snowball'&&typeof v.siteId==='string'&&v.siteId.length>0&&v.siteId.length<=96)return {action:'collect-snowball',siteId:v.siteId};
 }
 
 /** Installs the original mining and pickaxe authorities as a policy on the existing Presence server. */
 export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
+  if(host.snowballSites&& (host.snowballSites.length!==6||new Set(host.snowballSites.map(s=>s.id)).size!==6||
+      host.snowballSites.some(s=>!s.id.trim()||s.at.layer!=='underground/mine'||![s.at.east,s.at.north,s.at.height].every(Number.isFinite))))
+    throw new RangeError('The first mine installs exactly six finite host-owned snowball sites');
+  if(host.snowballSites&&(!host.supportsSnowballPickup||!host.collectSnowballOnce||!host.readSnowballCount))
+    throw new Error('Snowball sites need server geometry, durable idempotent collection and inventory reads');
   const acceptedContexts=new Map<string,UndergroundContext>();
   const acceptedActions=new Map<string,Accepted>();
   const validContext=(c:UndergroundContext)=>c.domainId.startsWith('underground/')&&
@@ -65,6 +77,11 @@ export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
       const intent=intentOf(value);if(!validContext(context)||!intent)return false;
       acceptedContexts.set(context.principalId,structuredClone(context));acceptedActions.delete(context.principalId);
       if(intent.action==='claim-pickaxe')return await claimPickaxe(context.principalId,intent.siteId)!=='rejected';
+      if(intent.action==='collect-snowball'){
+        const site=host.snowballSites?.find(s=>s.id===intent.siteId);
+        if(!site||site.at.layer!==context.domainId||host.supportsSnowballPickup?.(context,site)!==true)return false;
+        return await host.collectSnowballOnce?.(context.principalId,site.id)==='granted';
+      }
       if(!Number.isSafeInteger(sequence)||!sequence||sequence<1)return false;
       const action=host.acceptMining(context,sequence,intent);
       if(!action||action.sequence!==sequence||action.action!==intent.operation||action.targetId!==intent.targetId||
@@ -76,7 +93,8 @@ export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
       if(!validContext(context))return {};
       const point=mapPoint(context);
       return {held:null,mining:mining.readLayer(context.domainId),...(host.hasMineArrival(context.principalId,context)?
-        {campPickaxe:{siteId:undergroundCampPickaxe.siteId,tool:undergroundCampPickaxe.tool,at:{...host.pickaxeSite}}}:{})};
+        {campPickaxe:{siteId:undergroundCampPickaxe.siteId,tool:undergroundCampPickaxe.tool,at:{...host.pickaxeSite}},
+         ...(host.snowballSites?{snowballs:{count:host.readSnowballCount!(context.principalId),sites:host.snowballSites.map(s=>({id:s.id,at:{...s.at}}))}}:{})}: {})};
     },
     blocksMotion:()=>false,
     allowsTransfer:()=>true,

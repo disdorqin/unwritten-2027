@@ -28,6 +28,8 @@ test('the original pickaxe and ore authorities execute only through one authenti
  const ledger=createAnonymousGuestLedger(root,{secureCookie:false});
  const inventory=new Map<string,{pickaxe:boolean;fragments:number;cores:number}>();
  let miningState:UndergroundMiningState|undefined,now=Date.now();
+ const snowballSites=Array.from({length:6},(_,i)=>({id:`mine-snow-${i+1}`,at:{...target,east:target.east+i*.1}}));
+ const collectedSnowballs=new Set<string>();
  const host={ores:ore,openings:[],pickaxeSite:{domainId:layer,east:target.east,north:target.north,height:target.height},now:()=>now,
   strikeDelayMs:()=>100,
   acceptMining(context:any,sequence:number,intent:any){
@@ -45,6 +47,10 @@ test('the original pickaxe and ore authorities execute only through one authenti
    miningState=structuredClone(next);return true;
   },
   async grantPickaxeOnce(id:string,_pickup:unknown):Promise<UndergroundCampPickaxeResult>{const bag=inventory.get(id)!;if(bag.pickaxe)return'already-granted';bag.pickaxe=true;return'granted';},
+  snowballSites,
+  supportsSnowballPickup(context:any,site:any){return context.domainId===layer&&Math.hypot(context.foot.east-site.at.east,context.foot.north-site.at.north)<1;},
+  async collectSnowballOnce(id:string,siteId:string){const key=id+'/'+siteId;if(collectedSnowballs.has(key))return'already-collected' as const;collectedSnowballs.add(key);return'granted' as const;},
+  readSnowballCount(id:string){return [...collectedSnowballs].filter(k=>k.startsWith(id+'/')).length;},
   initialMiningState:miningState,
  };
  const gameplay=createUndergroundGameplayRuntime(host);
@@ -69,6 +75,9 @@ test('the original pickaxe and ore authorities execute only through one authenti
  await sendPose();await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});
  assert.equal(inventory.get(binding.principal)?.pickaxe,true);
  await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.get(binding.principal)?.pickaxe,true);
+ await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
+ await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
+ assert.equal(collectedSnowballs.size,1,'one real registered snowball site grants at most one durable receipt');
  // Claims embedded in a mining message (position, held slot, reward) are ignored; the host derives all three.
  await sendAction({action:'mining',operation:'strike',targetId:'qb-vein',feet:{east:999,north:999,height:0},held:'other',reward:{mineral:'moonstone',amount:999}});
  assert.equal(inventory.get(binding.principal)?.fragments,1);assert.equal(inventory.get(binding.principal)?.cores,0);
