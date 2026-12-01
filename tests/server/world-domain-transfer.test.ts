@@ -114,3 +114,22 @@ test('registry rejects domains that cannot fit the existing unsigned-centimetre 
     { id: 'town', width: 640, depth: 800, height: 900 },
   ] }), /Invalid or duplicate v1 presence domain/);
 });
+
+test('failed server-side landing validation rolls back prepared destination without moving the peer', async t => {
+  let rolledBack = 0;
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {},
+    resolveWorldDomainTransfer: () => ({ kind: 'accepted', targetDomain: 'alien-red-landing',
+      landing: { east: 900, north: 64, height: 3, yaw: 0 }, rollback: () => { rolledBack++; } }),
+  });
+  t.after(() => server.close());
+  const client = await join(server.address().port, '回滚验证', socket => t.after(() => socket.terminate()));
+  client.socket.send(pose(12, 12, 0, 1));
+  client.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'transfer-rollback-0001', targetDomain: 'alien-red-landing' }));
+  const result = await eventually(() => client.texts.find(message =>
+    message.type === 'world-domain-transfer-result' && message.requestId === 'transfer-rollback-0001'));
+  assert.equal(result.kind, 'rejected');
+  assert.equal(result.reason, 'unsafe-landing');
+  assert.equal(rolledBack, 1);
+  assert.equal(server.stats().online, 1);
+});
