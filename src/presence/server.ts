@@ -14,7 +14,7 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
-import { createUndergroundWaterState } from './underground-water-state.js';
+import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
 import { createIceThroneAuthority } from './ice-throne-authority.js';
 import { isIcePalaceThroneRecord } from './ice-throne-site.js';
@@ -152,7 +152,7 @@ type Options = {
   /** Secondary rooms relay primary-town weather rather than running a second schedule. */
   townOutdoorWeatherFeed?: TownWeatherFeed;
   /** Author the underground river state only in the primary room, on the ZB-17 dawn anchor. */
-  undergroundWater?: Readonly<{ dawnEpoch: number }>;
+  undergroundWater?: Readonly<{ dawnEpoch: number; state?: UndergroundWaterState }>;
   /** The mine room follows the primary room's river state rather than running a second one. */
   undergroundWaterFeed?: UndergroundWaterFeed;
   /** Optional G-09 server-authoritative shot-time wind. Leave disabled until clients support relay kind 3. */
@@ -396,9 +396,9 @@ export async function createPresenceServer(options: Options = {}) {
     throw new Error('Underground water must use the town night dawn anchor.');
   }
   const waterListeners = new Set<(frame: string) => void>();
-  const undergroundWater = waterConfig && createUndergroundWaterState({
+  const undergroundWater = waterConfig && (waterConfig.state ?? createUndergroundWaterState({
     dawnEpoch: waterConfig.dawnEpoch, now: wallNow,
-  });
+  }));
   const ownedWaterFeed: UndergroundWaterFeed | undefined = undergroundWater && {
     snapshot: undergroundWater.tonight,
     subscribe(receive) {
@@ -1554,7 +1554,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
        !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id)))return;
     const time=now();
-    if(!flush&&time-(peer.guestCheckpointAt??peer.joinedAt??time)<5000)return;
+    if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot||peer.guestCheckpoint.domain!==peer.worldDomain||peer.guestCheckpoint.revision!==peer.worldRevision)return;
@@ -1910,6 +1910,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(passportGuest)peer.passportProfileKey=passportGuest.profileKey;
     const joinedAt = wallNow();
     peer.joinedAt = joinedAt;
+    peer.guestCheckpointAt = now();
     if (joinedAt < ceremonyEndAt) ceremonyWaiting.add(peer);
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');

@@ -21,6 +21,7 @@ import {createCableLineFileStore} from './cable-line-file-store.js';
 import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
 import type {MountedCablePolicy} from './mounted-cable-policy.js';
+import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
@@ -42,7 +43,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -126,7 +127,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   let cablePolicy:MountedCablePolicy|undefined;
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!});
+  const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water});
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
@@ -153,7 +155,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     townNight,
     // The underground river state is authored once, on the same dawn
     // anchor as the night clock; the mine room follows it via the feed.
-    undergroundWater: { dawnEpoch: townNight!.dawnEpoch! },
+    undergroundWater: { dawnEpoch: townNight!.dawnEpoch!,state:water },
     // G-09 reuses the exact ZB-17 dawn origin; no second weather calendar.
     townOutdoorWeather: townWeather,
     ceremonyStartAt,
