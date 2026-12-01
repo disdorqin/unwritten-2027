@@ -5,11 +5,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { WebSocket } from 'ws';
 import { createPresenceServer } from '../../src/presence/server.js';
 import { readRecord, RECORD_BYTES } from '../../src/presence/protocol.js';
+import { defaultPresenceWorldDomains, presenceLocalFootToWorld, validatePresenceWorldDomains,
+  worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
 
 type WireClient = { socket: WebSocket; texts: any[]; snapshots: Buffer[]; id: number };
 const worldDomains = [
   { id: 'town', width: 640, depth: 655.35, height: 655.35 },
-  { id: 'alien-red-landing', width: 512, depth: 512, height: 512 },
+  { id: 'alien-red-landing', width: 512, depth: 512, height: 512,
+    origin: { east: 1024, north: -512, height: 256 } },
 ] as const;
 
 async function eventually<T>(read: () => T | undefined, timeout = 2_000): Promise<T> {
@@ -80,7 +83,7 @@ test('registered host acceptance commits once on the real server and isolates ol
         return { kind: 'rejected', reason: 'out-of-reach' } as const;
       }
       return { kind: 'accepted', targetDomain: 'alien-red-landing',
-        landing: { east: 64, north: 64, height: 3, yaw: Math.PI / 4 } } as const;
+        landing: { east: 1088, north: -448, height: 259, yaw: Math.PI / 4 } } as const;
     },
   });
   t.after(() => server.close());
@@ -95,7 +98,7 @@ test('registered host acceptance commits once on the real server and isolates ol
   const accepted = await eventually(() => traveler.texts.find(message =>
     message.type === 'world-domain-transfer-result' && message.requestId === 'transfer-atomic-0001'));
   assert.equal(accepted.kind, 'accepted');
-  assert.deepEqual(accepted.landing, { east: 64, north: 64, height: 3, yaw: Math.PI / 4 });
+  assert.deepEqual(accepted.landing, { east: 1088, north: -448, height: 259, yaw: Math.PI / 4 });
   assert.equal(accepted.revision, 1);
   await eventually(() => townPeer.texts.some(message => message.type === 'leave' && message.id === traveler.id) || undefined);
   assert.equal(snapshotHas(townPeer, traveler.id), false);
@@ -113,6 +116,22 @@ test('registry rejects domains that cannot fit the existing unsigned-centimetre 
   await assert.rejects(createPresenceServer({ worldDomains: [
     { id: 'town', width: 640, depth: 800, height: 900 },
   ] }), /Invalid or duplicate v1 presence domain/);
+});
+
+test('registered domain transforms keep world offsets and summit compression out of the uint16-centimetre frame', () => {
+  const domains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
+  for (const id of ['underground/mine', 'underground/mine-2', 'underground/warrior-city',
+    'underground/palace', 'underground/link/minus140-to-minus165',
+    'underground/link/minus165-to-minus190']) assert.ok(domains.has(id), `missing ${id}`);
+  const mine = domains.get('underground/mine-2')!;
+  const mineWorld = presenceLocalFootToWorld(mine, { east: 25, north: 119, height: 14 });
+  assert.deepEqual(mineWorld, { east: 5, north: 149, height: -141 });
+  assert.deepEqual(worldFootToPresenceLocal(mine, mineWorld!), { east: 25, north: 119, height: 14 });
+  const summit = domains.get('summit')!;
+  const compressed = worldFootToPresenceLocal(summit, { east: 324, north: 1_670, height: 800 });
+  assert.deepEqual(compressed, { east: 281, north: 260, height: 340 });
+  assert.deepEqual(presenceLocalFootToWorld(summit, compressed!), { east: 324, north: 1_670, height: 800 });
+  assert.equal(worldFootToPresenceLocal(mine, { east: 5, north: 149, height: -200 }), undefined);
 });
 
 test('failed server-side landing validation rolls back prepared destination without moving the peer', async t => {

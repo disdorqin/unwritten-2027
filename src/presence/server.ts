@@ -44,7 +44,8 @@ import {
 } from './snowfight-events.js';
 import { createTestFireworksSchedule } from './test-fireworks.js';
 import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../shared/idempotent-request-cache.js';
-import { validatePresenceWorldDomains, validLocalPresenceFoot, type PresenceWorldDomain } from './world-domain-registry.js';
+import { validatePresenceWorldDomains, presenceLocalFootToWorld, worldFootToPresenceLocal,
+  type PresenceWorldDomain } from './world-domain-registry.js';
 import { createTownNightBeaconHost } from './town-night-beacon.js';
 import { createTownOutdoorWeatherHost } from './town-outdoor-weather.js';
 import type { TownOutdoorWeatherState } from '../shared/town-outdoor-weather.js';
@@ -1257,13 +1258,18 @@ export async function createPresenceServer(options: Options = {}) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'locked' };
         }
         const accepted = peer.record;
-        if (!accepted) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        const sourceRegistration = worldDomains.get(sourceDomain);
+        const acceptedWorldFoot = accepted && sourceRegistration && presenceLocalFootToWorld(sourceRegistration, {
+          east: accepted.east / 100, north: accepted.north / 100, height: accepted.height / 100,
+        });
+        if (!accepted || !acceptedWorldFoot) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        }
         let decision;
         try {
           decision = await options.resolveWorldDomainTransfer({
             playerId: String(peer.id), requestId, sourceDomain, sourceRevision,
-            acceptedPose: { east: accepted.east / 100, north: accepted.north / 100,
-              height: accepted.height / 100, yaw: accepted.yaw / 65535 * Math.PI * 2 },
+            acceptedPose: { ...acceptedWorldFoot, yaw: accepted.yaw / 65535 * Math.PI * 2 },
             targetDomain,
           });
         } catch {
@@ -1282,7 +1288,8 @@ export async function createPresenceServer(options: Options = {}) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
         }
         const landing = decision.landing;
-        if (decision.targetDomain !== targetDomain || !validLocalPresenceFoot(domain, landing) ||
+        const localLanding = worldFootToPresenceLocal(domain, landing);
+        if (decision.targetDomain !== targetDomain || !localLanding ||
             !Number.isFinite(landing.yaw) || !Number.isSafeInteger(sourceRevision + 1)) {
           await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unsafe-landing' };
@@ -1292,8 +1299,8 @@ export async function createPresenceServer(options: Options = {}) {
         // v1-compatible local pose change together only after host acceptance.
         const nextRecord: PresenceRecord = {
           id: peer.id,
-          east: Math.round(landing.east * 100), north: Math.round(landing.north * 100),
-          height: Math.round(landing.height * 100),
+          east: Math.round(localLanding.east * 100), north: Math.round(localLanding.north * 100),
+          height: Math.round(localLanding.height * 100),
           yaw: Math.round(((landing.yaw % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) /
             (Math.PI * 2) * 65536) & 0xffff,
           seq: (accepted.seq + 1) & 0xffff,
