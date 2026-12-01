@@ -13,6 +13,7 @@ import type { mountWestCraterRoad } from './town-za22-crater-road';
 import type { AcceptedUndergroundWaterSnapshot } from '../../../src/shared/town-c-water-snapshot-port.js';
 import type { UndergroundWater90OreVisual } from './town-c2-underground-water-minus90.js';
 import { resolveR30ShaftContract } from './town-c-r30-shaft-contract.js';
+import {createR30FirstShaftPort} from './town-c-r30-first-shaft.js';
 import {r30DeepFrames,r30DeepLocalFeet,r30DeepWorldFeet,r30DepthLinks,r30DeepRoomProposals} from './town-c-r30-deep-layer-contract.js';
 import {createR30DeepHost} from './town-c-r30-deep-host.js';
 import type {R30PumpHouseBridge} from './town-c-r30-pump-port.js';
@@ -596,6 +597,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     supportAt: (east,north) => road.heightAt(east,north),
     lampRoom: road.lampRoom?.footprint,
   }) : { kind: 'unregistered-shaft' as const };
+  const firstShaft=createR30FirstShaftPort(road,registration);
   const registeredSeam=shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered';
   interlayerLift=registeredSeam?mountR30InterlayerLift(mounted.group):undefined;
   const crystalFrame=registeredSeam?makeR30CrystalFrame(mounted.toWorld,road.anchor.yaw):undefined;
@@ -777,9 +779,9 @@ export function mountUndergroundDomainHost(options: Readonly<{
       lowerApertureOpen=!!cue&&!cue.arrived;
       deepHost.mounted?.syncLiftAperture();
     }
-  },dispose(){caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();mineSnow?.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
+  },dispose(){firstShaft?.dispose();caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();mineSnow?.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
   return {
-    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,mineSnow,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,workfaceDressing,caveDetails:caveDetails.status,
+    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,firstShaft,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,mineSnow,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,workfaceDressing,caveDetails:caveDetails.status,
     crouchGuidance(){const foot=options.readAcceptedDomainFoot?.();if(foot?.domainId!==undergroundMineLanding.domainId)return;const local=toLocal?.(foot);if(!local)return;const q=passageAt(foot.east,foot.north,'crouching');if(!q||Math.abs(q.floor-foot.height)>.25)return;return crouchRoute.guidance(local[0],local[2])},
     // Layout contract only. The actual city/palace receiving shells and
     // movement/presence host must approve before mounting or allowing travel.

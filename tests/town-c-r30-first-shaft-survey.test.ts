@@ -41,6 +41,26 @@ test('C-J03 measures existing shaft approach and pool, without certifying a seal
    ring.push({east:e,north:n,height:h});
   }
   assert.ok(ring.length>0,'at least one supported approach outside future opening');
+  const port=host.firstShaft;assert.ok(port);
+  assert.equal(port.approaches.length,32);
+  assert.ok(port.approaches.every(p=>port.supportsDeparture(p)));
+  assert.equal(port.supportsDeparture(s),false,'shaft axis is not a safe departure foot');
+  assert.equal(port.supportsDeparture({...port.approaches[0],domainId:'town'}),false);
+  assert.equal(port.supportsWinch(c.surface.winch),true,'actual winch has real standing clearance');
+  assert.equal(port.supportsWinch({...c.surface.winch,east:NaN}),false);
+  const edge=port.approaches[0],far=port.approaches[16];
+  assert.equal(port.blocksStep(edge,s),false,'the original sealed cover remains walkable');
+  port.sync(true);assert.equal(cover.visible,false);
+  assert.equal(port.blocksStep(edge,s),true,'open mouth has no phantom walkable floor');
+  assert.equal(port.blocksStep(edge,far),true,'sweep prevents crossing the mouth');
+  assert.equal(port.blocksStep(s,edge),false,'allow a player stranded by opening to retreat');
+  assert.equal(port.blocksStep(edge,{...edge,east:edge.east+.5}),false);
+  assert.equal(port.blocksStep({...edge,height:-91},{...s,height:-91}),false,'no phantom obstacle in underground');
+  const presentation=host.mounted.shaftRide;assert.ok(presentation);
+  presentation.showOpenBore();assert.equal(presentation.root.visible,true);assert.equal(presentation.cage.visible,false);
+  presentation.sample({id:1,first:true,departedAt:0,travelMs:25000,direction:'down'},1000);
+  assert.equal(presentation.cage.visible,true);
+  port.sync(false);assert.equal(cover.visible,true);
   const candidate=ring[0];
   assert.ok(Math.hypot(candidate.east-s.east,candidate.north-s.north)>55/30+bodyRadius);
   console.log(JSON.stringify({firstFallApproachCandidates:ring.length,candidate,shaft:s,pool:p,bed:bed.floor,centerSealed:true,productionReady:false}));

@@ -21,11 +21,14 @@ type Point=Readonly<{east:number;north:number;height:number}>;
 type PumpRole=Parameters<R30PumpHouseBridge['supportsActionFoot']>[0];
 export type FormalForgeSnapshot=Readonly<{phase:'materials'|'ready'|'heating'|'outlet';revision:number;acceptsHeatingStoke?:boolean;heat?:Readonly<{level:number;min:number;max:number}>}>;
 export type FormalForgeAction='place'|'stoke'|'collect';
+export type FormalFirstShaftRide=Readonly<{id:number;riderId:string;departedAt:number;travelMs:number;fromDomain:'west';toDomain:'underground/mine'}>;
+export type FormalFirstShaftSnapshot=Readonly<{coverOpen:boolean;firstFallPending:boolean;revision:number;receipt?:FormalFirstShaftRide}>;
 type Snapshot=Readonly<{
  domainId:string;domainRevision:number;version:number;playerId:string;
  held:'pickaxe'|'other'|null;
  /** Server advertises the exact shared, geometry-restricted automatic posture sweep. */
  automaticCollapsePosture?:true;
+ firstShaft?:FormalFirstShaftSnapshot;
  pickaxe?:Readonly<{siteId:typeof undergroundCampPickaxe.siteId;claimed:boolean}>;
  /** View of the existing profile snow stock, not another local inventory. */
  snowCombat?:Readonly<{ammo:number;gatherSiteIds:readonly string[]}>;
@@ -47,7 +50,8 @@ export type UndergroundRuntimeIntent=
  | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number}
  | {action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId}
  | {action:'snow-combat';operation:'gather';siteId:string}
- | {action:'snow-combat';operation:'throw';direction:Point};
+ | {action:'snow-combat';operation:'throw';direction:Point}
+ | {action:'first-shaft';operation:'crank'|'release'|'depart';expectedRevision:number};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
@@ -70,8 +74,15 @@ function pump(v:unknown){if(!object(v)||!object(v.snapshot))return false;const s
  ['running','jammed','cover-open','blockage-cleared'].includes(String(s.stage))&&int(s.repairHits)&&int(s.repairedJams)&&Array.isArray(s.journalReaders)&&s.journalReaders.length<=128&&s.journalReaders.every(nonempty)&&
  (s.operator===undefined||nonempty(s.operator))&&(s.lastPumpAtMs===undefined||Number.isFinite(s.lastPumpAtMs));}
 function validSnapshot(v:unknown):v is Snapshot{
- if(!object(v)||!nonempty(v.domainId)||!v.domainId.startsWith('underground/')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
+ if(!object(v)||!nonempty(v.domainId)||!(v.domainId.startsWith('underground/')||v.domainId==='west')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
  !['pickaxe','other',null].includes(v.held as never))return false;
+ if(v.domainId==='west'&&(v.held!==null||!v.firstShaft||['automaticCollapsePosture','pickaxe','snowCombat','mining','encounters','pump','lift','forge','ferry','crystal'].some(k=>v[k]!==undefined)))return false;
+ if(v.firstShaft!==undefined){
+  const f=v.firstShaft;
+  if(v.domainId!=='west'||!object(f)||typeof f.coverOpen!=='boolean'||typeof f.firstFallPending!=='boolean'||!int(f.revision))return false;
+  const r=f.receipt;
+  if(r!==undefined&&(!f.coverOpen||!f.firstFallPending||!object(r)||!int(r.id)||r.id===0||r.riderId!==v.playerId||r.fromDomain!=='west'||r.toDomain!=='underground/mine'||!Number.isFinite(r.departedAt)||r.travelMs!==25000))return false;
+ }
  if(v.automaticCollapsePosture!==undefined&&v.automaticCollapsePosture!==true)return false;
  if(v.snowCombat!==undefined){
   const s=v.snowCombat;
@@ -133,6 +144,13 @@ export function createTownUndergroundRuntimeClient(options:{
  }
  function send(intent:UndergroundRuntimeIntent){
   const s=read();if(!s)return false;
+  if(intent.action==='first-shaft'){
+   const f=s.firstShaft;
+   if(s.domainId!=='west'||!f||f.revision!==intent.expectedRevision||f.receipt)return false;
+   if(intent.operation==='depart'?(!f.coverOpen||!f.firstFallPending):f.coverOpen)return false;
+  }else if(s.domainId==='west'||transportPending()&&
+    !(intent.action==='ferry'&&s.ferry?.riderId===s.playerId&&intent.operation!=='board')&&
+    !(intent.action==='lift'&&s.lift?.receipt?.riderId===s.playerId&&intent.operation==='arrive'))return false;
   if(intent.action==='snow-combat'){
    const stock=s.snowCombat;
    if(!stock||transportPending())return false;
@@ -199,7 +217,7 @@ export function createTownUndergroundRuntimeClient(options:{
  function transportPending(){
   const f=options.readFoot(),s=state;
   return !!s&&!!f&&s.domainId===f.domainId&&s.domainRevision===f.revision&&
-   (!!s.lift?.receipt&&s.lift.receipt.riderId===s.playerId&&s.lift.receipt.fromDomain===s.domainId||
+   (!!s.firstShaft?.receipt&&s.firstShaft.receipt.riderId===s.playerId||!!s.lift?.receipt&&s.lift.receipt.riderId===s.playerId&&s.lift.receipt.fromDomain===s.domainId||
     !!s.ferry?.riderId&&s.ferry.riderId===s.playerId);
  }
  return {receive,read,send,bridges,pickaxeReceipt,transportPending,clear(){finishPickaxe('rejected');state=undefined;receivedAt=-Infinity;}};

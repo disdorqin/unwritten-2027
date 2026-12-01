@@ -154,7 +154,7 @@ export function mountR30LiftPresentation(parent:Group,shaft:Point,landing:Point,
   // this original cage, never render the old slanted lining on the new axis.
   if(route&&(trip.first||![route.shaft.east,route.shaft.north,route.shaft.height,route.landing.east,route.landing.north,route.landing.height].every(Number.isFinite)||
     Math.hypot(route.shaft.east-route.landing.east,route.shaft.north-route.landing.north)>1e-6||route.shaft.height<=route.landing.height)){root.visible=false;lamp.visible=false;return}
-  lining.root.visible=!route;
+  lining.root.visible=!route;cage.visible=true;
   const p=route?new Vector3(route.shaft.east,route.shaft.height+(route.landing.height-route.shaft.height)*u,-route.shaft.north):point(u),sway=trip.first?Math.sin(t*44)*Math.min(.055,t*.08):Math.sin(t*17)*.012;
   cage.position.copy(p);cage.rotation.z=sway;
   // First fall retains its intact opening shot then snaps. Regular
@@ -167,5 +167,5 @@ export function mountR30LiftPresentation(parent:Group,shaft:Point,landing:Point,
   const eye={east:p.x,north:-p.z,height:p.y+1.59};
   return {eye,progress:t,blackout:trip.first&&t>=.88,visible:root.visible};
  }
- return {root,cage,cabinFrame,doors:doors.map(d=>d.hinge),rope,parts:lining.count+cabin.count+doors.reduce((n,d)=>n+d.art.count,0)+1,sample,hide(){root.visible=false;lamp.visible=false;rope.visible=false},dispose(){if(disposed)return;disposed=true;lining.dispose();cabin.dispose();doors.forEach(d=>{d.art.dispose();d.hinge.removeFromParent()});rope.removeFromParent();ropeGeo.dispose();ropeMat.dispose();ropeMap.dispose();lamp.removeFromParent();root.removeFromParent()}};
+ return {root,cage,cabinFrame,doors:doors.map(d=>d.hinge),rope,parts:lining.count+cabin.count+doors.reduce((n,d)=>n+d.art.count,0)+1,sample,showOpenBore(){if(disposed)return;root.visible=true;lining.root.visible=true;cage.visible=false;lamp.visible=false;rope.visible=false},hide(){root.visible=false;lamp.visible=false;rope.visible=false},dispose(){if(disposed)return;disposed=true;lining.dispose();cabin.dispose();doors.forEach(d=>{d.art.dispose();d.hinge.removeFromParent()});rope.removeFromParent();ropeGeo.dispose();ropeMat.dispose();ropeMap.dispose();lamp.removeFromParent();root.removeFromParent()}};
 }

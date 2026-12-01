@@ -29,6 +29,36 @@ test('formal underground consumer uses only fresh matching accepted domain recei
  assert.equal(c.receive(state),false);
  assert.equal(sent.length,1);
 });
+test('original well consumes only a private west receipt and locks the accepted ring foot during first fall',()=>{
+ let now=1000;
+ let foot:AcceptedWorldDomainFoot={domainId:'west',revision:5,version:1,east:-117.8166667,north:185,height:-24.2227,yaw:0};
+ const sent:string[]=[];
+ const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>now,send:msg=>{sent.push(msg);return true}});
+ const base={domainId:'west',domainRevision:5,version:1,playerId:'guest',held:null};
+ const state={...base,firstShaft:{coverOpen:false,firstFallPending:false,revision:2}};
+ const crank={action:'first-shaft',operation:'crank',expectedRevision:2} as const;
+ assert.equal(c.receive(base),false);
+ assert.equal(c.receive({...state,held:'pickaxe'}),false);
+ assert.equal(c.receive(state),true);
+ assert.equal(c.send(crank),true);
+ assert.equal(c.send({...crank,expectedRevision:1}),false);
+ assert.equal(c.send({action:'first-shaft',operation:'depart',expectedRevision:2}),false);
+ assert.equal(c.send({action:'mining',operation:'strike',targetId:'fake'}),false);
+ const opened={...state,version:2,firstShaft:{coverOpen:true,firstFallPending:true,revision:3}};
+ assert.equal(c.receive(opened),true);
+ assert.equal(c.send({action:'first-shaft',operation:'depart',expectedRevision:3}),true);
+ const receipt={id:12,riderId:'guest',departedAt:1000,travelMs:25000,fromDomain:'west',toDomain:'underground/mine'};
+ assert.equal(c.receive({...opened,version:3,firstShaft:{...opened.firstShaft,receipt:{...receipt,riderId:'intruder'}}}),false);
+ const riding={...opened,version:3,firstShaft:{...opened.firstShaft,receipt}};
+ assert.equal(c.receive(riding),true);
+ assert.equal(c.transportPending(),true);
+ assert.equal(c.send({action:'first-shaft',operation:'depart',expectedRevision:3}),false);
+ now+=6000;assert.equal(c.read(),undefined);assert.equal(c.transportPending(),true);
+ foot={...foot,domainId:'underground/mine',revision:6,east:-119,north:189,height:-90};
+ assert.equal(c.transportPending(),false);assert.equal(c.receive(riding),false);
+ assert.equal(c.receive({...base,domainId:foot.domainId,domainRevision:6}),true);
+ assert.equal(sent.length,2);
+});
 test('temporary stale transport receipt locks the source body until a new authoritative state or revision',()=>{
  let now=1000,foot:AcceptedWorldDomainFoot={domainId:'underground/mine',revision:7,version:1,east:0,north:0,height:-91,yaw:0};
  const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>now,send:()=>true});

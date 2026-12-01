@@ -307,6 +307,9 @@ let undergroundTransferPending = false;
 let lastFormalPumpAt=-Infinity;
 let dreamEKey = false;
 let formalPumpTouch:number|undefined;
+let formalShaftTouch:number|undefined, lastFormalShaftCrank=-Infinity;
+let formalShaftHolding=false;
+let formalFirstTrip:Readonly<{id:number;sourceRevision:number;playerId:string}>|undefined;
 addEventListener('keydown', (e) => { if (e.code === 'KeyE') dreamEKey = true; });
 addEventListener('keyup', (e) => {
   if (e.code !== 'KeyE') return;
@@ -349,7 +352,7 @@ function ensureWestCraterRoad() {
       campBridge: {
         now: () => performance.now(),
         pickaxeReceipt:presence.undergroundRuntime.pickaxeReceipt,
-        legacyPickaxeAllowed:()=>presence.currentRoom()==='mine'&&!presence.acceptedWorldDomainSnapshot(),
+        legacyPickaxeAllowed:()=>presence.currentRoom()==='mine'&&!usesFormalPresence(),
         readWorldFoot: () => ({ east: x, north: n, height: airHeight ?? ground }),
         sit: (roomId) => { dreamCampSeated = roomId; return true; },
         stand: (roomId) => {
@@ -439,8 +442,14 @@ function applyDreamLanding(foot: { east: number; north: number; height: number }
   storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);
 }
 
-function startDreamTrip(trip: DreamChainTrip) {
-  if (!dreamChain||dreamTripActive||dreamControlsLocked) return;
+// D's persistent guest mode is available when its exact Presence owner is
+// integrated. The accepted snapshot is also a permanent no-legacy boundary.
+function usesFormalPresence(){
+  return !!presence.acceptedWorldDomainSnapshot()||
+    (presence as typeof presence&{persistentGuestMode?:()=>boolean}).persistentGuestMode?.()===true;
+}
+function startDreamTrip(trip: DreamChainTrip,formal=false) {
+  if (!dreamChain||dreamTripActive||dreamControlsLocked||(!formal&&usesFormalPresence())) return;
   const chain=dreamChain;
   dreamActiveTripId=trip.id;
   dreamTripStartedAt = performance.now();
@@ -472,12 +481,34 @@ function startDreamTrip(trip: DreamChainTrip) {
     parent: element('scene'),
     setControlsLocked: (locked) => {
       dreamControlsLocked = locked;
-      if(!locked){dreamActiveTripId=undefined;showDreamRecovery('idle');}
+      if(!locked){dreamActiveTripId=undefined;formalFirstTrip=undefined;showDreamRecovery('idle');}
     },
     cameraMotion: (motion) => { dreamMotion = motion; },
     requestMineLanding: async (tripId,signal) => {
+      if(formalFirstTrip){
+        const expected=formalFirstTrip,live=presence.undergroundRuntime.read(),f=presence.acceptedWorldDomainFoot();
+        if(signal.aborted||expected.id!==tripId)return undefined;
+        // A lost response may already have committed the durable landing.
+        // Only a fresh matching principal, exactly next revision and
+        // canonical pool foot can recover that cinematic, not a new warp.
+        const pool=undergroundDomain?.kind==='ready'?undergroundDomain.firstShaft?.pool:undefined;
+        if(pool&&f?.domainId==='underground/mine'&&f.revision===expected.sourceRevision+1&&
+           live?.playerId===expected.playerId&&Math.hypot(f.east-pool.east,f.north-pool.north)<=.025&&
+           Math.abs(f.height-pool.height)<=.025){
+          dreamTripActive=false;showDreamRecovery('idle');
+          return {tripId,destination:'mine',fallDamage:0} as const;
+        }
+        if(live?.firstShaft?.receipt?.id!==tripId||live.playerId!==expected.playerId||
+           f?.domainId!=='west'||f.revision!==expected.sourceRevision||
+           presence.serverNow()<live.firstShaft.receipt.departedAt+live.firstShaft.receipt.travelMs)return undefined;
+        const reply=await presence.requestWorldDomainTransfer('underground/mine');
+        if(signal.aborted||formalFirstTrip!==expected||reply.kind!=='accepted'||reply.domain!=='underground/mine'||
+          presence.currentRoom()!=='underground/mine'||presence.acceptedWorldDomainSnapshot()?.revision!==reply.revision)return undefined;
+        dreamTripActive=false;showDreamRecovery('idle');
+        return {tripId,destination:'mine',fallDamage:0} as const;
+      }
       const current=dreamChain;
-      if (!current||signal.aborted||dreamActiveTripId!==tripId) return undefined;
+      if (!current||signal.aborted||dreamActiveTripId!==tripId||usesFormalPresence()) return undefined;
       const foot = await current.requestLanding(tripId);
       if (!foot||signal.aborted||dreamChain!==current||dreamActiveTripId!==tripId||current.phase()!=='mine'||![foot.east,foot.north,foot.height].every(Number.isFinite)) return undefined;
       applyDreamLanding(foot, true);showDreamRecovery('idle');
@@ -2631,14 +2662,20 @@ const baseSnowControls = createTownSnowControls({
 const snowControls:typeof baseSnowControls={
   ...baseSnowControls,
   keyDown(code,repeat){
-    if(dreamInMine())return baseSnowControls.keyDown(code,repeat);
+    if(dreamInMine()||formalFirstShaftAction())return baseSnowControls.keyDown(code,repeat);
     if(code==='KeyE'&&cableInput.down(code,repeat)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&!repeat&&craterPlayInput.down(code,code==='KeyQ'?-1:1)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&repeat&&craterPlayInput.target())return true;
     return baseSnowControls.keyDown(code,repeat);
   },
-  keyUp(code){return dreamInMine()?baseSnowControls.keyUp(code):cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
+  keyUp(code){return dreamInMine()||formalFirstShaftAction()?baseSnowControls.keyUp(code):cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
   pressTouch(pointer){
+    const shaftAction=formalFirstShaftAction();
+    if(shaftAction){
+      const accepted=baseSnowControls.pressTouch(pointer);
+      if(accepted&&shaftAction.label==='长按 E 转绞盘')formalShaftTouch=pointer;
+      return accepted;
+    }
     if(dreamInMine()){
       const action=formalUndergroundAction();
       const accepted=baseSnowControls.pressTouch(pointer);
@@ -2647,10 +2684,10 @@ const snowControls:typeof baseSnowControls={
     }
     if(cableInput.down('touch-'+pointer)||craterPlayInput.down('touch-'+pointer)){baseSnowControls.cancel();return true;}return baseSnowControls.pressTouch(pointer);
   },
-  releaseTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;return dreamInMine()?baseSnowControls.releaseTouch(pointer):cableInput.up('touch-'+pointer)||craterPlayInput.up('touch-'+pointer)||baseSnowControls.releaseTouch(pointer);},
-  cancelTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;cableInput.up('touch-'+pointer);craterPlayInput.cancelSource('touch-'+pointer);baseSnowControls.cancelTouch(pointer);},
-  interact(){return dreamInMine()?baseSnowControls.interact():cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
-  cancel(){cableInput.cancel();craterPlayInput.clear();baseSnowControls.cancel();dreamEKey=false;formalPumpTouch=undefined;},
+  releaseTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;if(formalShaftTouch===pointer){formalShaftTouch=undefined;return baseSnowControls.releaseTouch(pointer);}return dreamInMine()?baseSnowControls.releaseTouch(pointer):cableInput.up('touch-'+pointer)||craterPlayInput.up('touch-'+pointer)||baseSnowControls.releaseTouch(pointer);},
+  cancelTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;if(formalShaftTouch===pointer)formalShaftTouch=undefined;cableInput.up('touch-'+pointer);craterPlayInput.cancelSource('touch-'+pointer);baseSnowControls.cancelTouch(pointer);},
+  interact(){return dreamInMine()||formalFirstShaftAction()?baseSnowControls.interact():cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
+  cancel(){cableInput.cancel();craterPlayInput.clear();baseSnowControls.cancel();dreamEKey=false;formalPumpTouch=undefined;formalShaftTouch=undefined;},
   update(dt){if(!dreamInMine())craterPlayInput.update();baseSnowControls.update(dt);},
 };
 const mobileControls = mountTownMobileControls(snowControls, {
@@ -3136,11 +3173,29 @@ function formalUndergroundAction(){
     }};
   }
 }
+function formalFirstShaftAction(){
+  const host=undergroundDomain;
+  if(!usesFormalPresence()||presence.currentRoom()!=='west'||host?.kind!=='ready'||!host.firstShaft||airHeight!==undefined)return;
+  const port=host.firstShaft,accepted=presence.acceptedWorldDomainFoot();
+  if(!accepted||accepted.domainId!=='west'||Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
+  const live=presence.undergroundRuntime.read()?.firstShaft;
+  const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted);
+  if(!atWinch&&!atMouth)return;
+  if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};
+  if(live.receipt)return {label:'入梦升降笼运行中',run(){}};
+  if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};
+  if(live.coverOpen&&live.firstFallPending&&atMouth)return {label:'跃入井口',run(){
+    const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();
+    if(s?.coverOpen&&s.firstFallPending&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});
+  }};
+  return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};
+}
 function currentAction() {
-  if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open) return undefined;
+  if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;
   // Formal underground interactions never fall through to overlapping
   // surface-world or legacy dream-chain controls.
   if(formalUndergroundRoom())return formalUndergroundAction();
+  const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;
   if(cableController.riding())return cableAction();
   if (sledRide.active()) return { label: '下橇', run: leaveSled };
   if (airHeight !== undefined) return undefined;
@@ -3194,7 +3249,7 @@ function currentAction() {
   // C2 dream chain: winch / shaft / cage actions at the crater floor and in
   // the mine. The night gate is the ZB-17 restricted-entry flag, read through
   // the same presence state the guard posts use; there is no second clock.
-  if (!homeReturn && dreamChain) {
+  if (!homeReturn && dreamChain&&!usesFormalPresence()) {
     const chain = dreamChain;
     const nearPoint = (p: { east: number; north: number; height: number }, range: number) =>
       Math.hypot(x - p.east, n - p.north) <= range && Math.abs(ground - p.height) <= 2;
@@ -3210,7 +3265,7 @@ function currentAction() {
         if (!chain.pendingRide() && !chain.requestCageRide('up')) announceActivity('笼子还没到这一层');
       } };
     } else if (chain.coverOpen()) {
-      if (nearPoint(chain.shaftFoot, 2.4)) {
+      if (undergroundDomain?.kind==='ready'&&undergroundDomain.firstShaft?.supportsDeparture({domainId:'west',east:x,north:n,height:ground})) {
         if (chain.firstFallPending()) return { label: '跃入井口', run() {
           if (!chain.requestFirstFall()) announceActivity('先站稳到井口圈梁上');
         } };
@@ -3822,6 +3877,8 @@ function tryMove(nextX: number, nextN: number) {
   };
   if(pendingGateStep)return reject('pending-gate');
   if (dreamInMine()) return tryMoveInMine(nextX, nextN);
+  if(presence.undergroundRuntime.transportPending())return reject('transport-locked');
+  if(!homeReturn&&undergroundDomain?.kind==='ready'&&undergroundDomain.firstShaft?.blocksStep({east:x,north:n,height:ground},{east:nextX,north:nextN,height:ground}))return reject('open-well');
   // At the surveyed same-height seam, both actual support authorities
   // must agree before the outgoing scene's ordinary filters veto entry.
   const seamFrom={east:x,north:n,height:ground},seamTo={east:nextX,north:nextN,height:ground};
@@ -4569,14 +4626,30 @@ renderer.setAnimationLoop(now => {
       if(prompt?.role==='pump')undergroundDomain.deepHost.mounted?.pressPump('pump',true);
     }
   }
-  if (dreamChain) {
+  // Private first-fall receipt: same accepted source body throughout the
+  // visual ride, and the sole domain-transfer result applies the landing.
+  const firstLive=usesFormalPresence()?presence.undergroundRuntime.read():undefined;
+  const firstRide=firstLive?.firstShaft?.receipt,firstFoot=presence.acceptedWorldDomainFoot();
+  if(firstRide&&firstFoot?.domainId==='west'&&!formalFirstTrip&&!dreamControlsLocked&&!dreamTripActive&&
+    undergroundDomain?.kind==='ready'&&undergroundDomain.firstShaft?.supportsDeparture(firstFoot)){
+    formalFirstTrip={id:firstRide.id,sourceRevision:firstFoot.revision,playerId:firstLive!.playerId};
+    startDreamTrip({id:firstRide.id,first:true,direction:'down',departedAt:now-(presence.serverNow()-firstRide.departedAt),travelMs:firstRide.travelMs},true);
+  }
+  const firstState=firstLive?.firstShaft;
+  const crank=!!firstState&&!firstState.coverOpen&&!firstState.receipt&&(dreamEKey||formalShaftTouch!==undefined)&&moveAllowed()&&formalFirstShaftAction()?.label==='长按 E 转绞盘';
+  if(firstState&&performance.now()-lastFormalShaftCrank>=150&&(crank||formalShaftHolding)){
+    lastFormalShaftCrank=performance.now();
+    presence.undergroundRuntime.send({action:'first-shaft',operation:crank?'crank':'release',expectedRevision:firstState.revision});
+    formalShaftHolding=crank;
+  }else if(!firstState)formalShaftHolding=false;
+  if(dreamDescent)dreamDescent.update(now);
+  if (dreamChain&&!usesFormalPresence()) {
     dreamChain.update();
-    if (dreamDescent) dreamDescent.update(now);
     const chain = dreamChain;
     const atWinch = chain.phase() === 'surface' && !chain.coverOpen() &&
       Math.hypot(x - chain.winchFoot.east, n - chain.winchFoot.north) <= 1.6 &&
       Math.abs(ground - chain.winchFoot.height) <= 2;
-    if (dreamEKey && atWinch && presence.northRidgeNightOpen()) {
+    if ((dreamEKey||formalShaftTouch!==undefined) && atWinch && presence.northRidgeNightOpen()&&moveAllowed()) {
       dreamHoldE = true;
       // 乙案: the leaf paces the crank (40 s solo, duo rope faster); the
       // bridge's external stream carries the opening credential.
@@ -4606,11 +4679,22 @@ renderer.setAnimationLoop(now => {
     craterExteriorCertified=setCraterExteriorRenderRoots(westCraterRoad.group,
       [landscape,detailedBridges,...architecture.values(),...(extensionStreets?[extensionStreets.group]:[]),...(productionRidge?.staticRenderRoots??[]),...(trackViewRoot?[trackViewRoot]:[])]);
   }
+  const wellOpen=usesFormalPresence()?firstState?.coverOpen===true||!!formalFirstTrip:dreamChain?.coverOpen()===true;
+  if(undergroundDomain?.kind==='ready'){
+    const port=undergroundDomain.firstShaft,shaft=undergroundDomain.mounted.shaftRide;
+    port?.sync(wellOpen);
+    const trip=usesFormalPresence()?(firstRide&&formalFirstTrip?.id===firstRide.id?{id:firstRide.id,first:true,direction:'down' as const,departedAt:firstRide.departedAt,travelMs:firstRide.travelMs}:undefined):dreamChain?.presentationTrip();
+    const sampled=trip&&dreamTripActive?shaft?.sample(trip,usesFormalPresence()?presence.serverNow():now):undefined;
+    if(sampled?.visible&&walking){
+      faceFrom(sampled.eye.east,sampled.eye.north,sampled.eye.height,yaw+dreamMotion.yaw,pitch+dreamMotion.pitch);
+      if(dreamMotion.roll)camera.rotateZ(dreamMotion.roll);
+    }else if(wellOpen)shaft?.showOpenBore();else shaft?.hide();
+  }
   if(undergroundRenderParent){
     const known=undergroundDomain?.kind==='ready'&&!!dreamChain;
     applyCraterUndergroundRenderGate(undergroundRenderParent,{known,inMine:dreamInMine(),
       transition:dreamControlsLocked||dreamTripActive||dreamActiveTripId!==undefined,
-      coverOpen:dreamChain?.coverOpen()??true});
+      coverOpen:wellOpen});
   }
   const presenceFoot={
     east:boardingGround ? camera.position.x : seated?.x ?? x,
@@ -4620,8 +4704,8 @@ renderer.setAnimationLoop(now => {
   const ordinaryOutdoor=walking&&!homeReturn&&!dreamInMine()&&!dreamControlsLocked&&!dreamTripActive&&skyCityViewKind==='ground';
   // Never publish a clamped 655.35m town pose while on the north apron.
   // The same actual walking/seat foot selects and enters its valid room.
-  const roomReady=!ordinaryOutdoor||syncA31OutdoorRoom(presenceFoot,presence);
-  if(!ordinaryOutdoor&&!formalUndergroundRoom())presence.setWestDomain(walking && !homeReturn && x < 0);
+  const roomReady=!ordinaryOutdoor||usesFormalPresence()||syncA31OutdoorRoom(presenceFoot,presence);
+  if(!ordinaryOutdoor&&!formalUndergroundRoom()&&!usesFormalPresence())presence.setWestDomain(walking && !homeReturn && x < 0);
   presence.sample(walking&&roomReady,presenceFoot.east,presenceFoot.north,presenceFoot.height,
     boardingGround ? Math.atan2(lookAhead.x, -lookAhead.z) + rideYawOffset : seated?.yaw ?? playerBodyYaw(),
     walking && roomReady && !museumOverlay(),
