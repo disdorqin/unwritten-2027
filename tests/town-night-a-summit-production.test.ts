@@ -108,6 +108,9 @@ test('full 833m A assembly replaces actual D2 8m tiles and restores them, not ju
     return {covers,surfaceAt(e,n){ray.ray.origin.set(e,900,-n);return ray.intersectObject(m,false)[0]?.point.y;},dispose(){}};
    })
   });
+  if(!('supportAt' in south))throw new Error('Southern production must return a mounted, foot-supported sector');
+  const productionRoad=south.sector.road;
+  if(!productionRoad||!('supportAt' in productionRoad))throw new Error('Southern road contract must publish its sampled support');
   try{
    assert.ok(south.cutChunks>1);
    assert.equal(south.cutChunks,topTiles.filter((m,i)=>m.geometry!==originals[i]).length);
@@ -119,7 +122,7 @@ test('full 833m A assembly replaces actual D2 8m tiles and restores them, not ju
      return {e:p.east-dn/d*t,n:p.north+de/d*t};
     };
     for(const t of [-1,0,1])for(const f of actualB?[.125,.375,.625,.875]:[.5]){
-     const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=south.supportAt(e,n),road=south.sector.road!.supportAt(e,n);
+     const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=south.supportAt(e,n),road=productionRoad.supportAt(e,n);
      assert.ok(h!==undefined&&road!==undefined&&Math.abs(h-road)<.001,JSON.stringify({i,e,n,h,road}));
      assert.equal(south.blocked(e,n,h),false,JSON.stringify({i,e,n,h}));samples++;
     }

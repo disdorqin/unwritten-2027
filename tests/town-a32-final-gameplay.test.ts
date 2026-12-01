@@ -17,7 +17,6 @@ import {createWestSectorInstaller,createEastSectorInstaller} from '../tools/voxe
 import {retireA31LegacySectorOverlays} from '../tools/voxel-tavern/town-blockout/town-a31-summit-visual-ownership';
 import {readA31FrontCable,readA31UpperCable} from '../tools/voxel-tavern/town-blockout/town-a31-cable-binding';
 import {createNightBProductionController} from '../tools/voxel-tavern/town-blockout/town-night-b-production-controller';
-import type {CableRideFrame} from '../tools/voxel-tavern/town-blockout/town-night-b-summit-ride-host';
 import type {Za36CableRepairEvent} from '../src/shared/za36-cable-repair';
 type Foot={east:number;north:number;height:number};
 /** Deterministic actual-owner integration, NOT a browser walk. The test
@@ -37,12 +36,13 @@ test('mounted both lines complete real controller repair, round trips, release a
   assert.ok(await front.preparePublicFrontCable(port(1),[rail.group,branch.group,hall],{yieldTask:async()=>{}}));
   assert.ok((await rear.preparePublicCable(port(2),{yieldTask:async()=>{}})).boardable);
   const bindings=readA31FrontCable(front),upper=readA31UpperCable(rear);
-  assert.ok(bindings.front&&bindings.frontRepair&&upper);
+  if(!bindings.front?.ready||!bindings.frontRepair||!upper?.ready)throw new Error('Both installed cable owners must certify their real service ports');
+  const frontService=bindings.front.service,upperService=upper.service;
   const world=(p:Foot)=>({...p,east:p.east+300,north:p.north+676});
   const rearSupport=(e:number,n:number)=>{const h=rear.supportAt(e-300,n-676);return h!==undefined&&!rear.blocked(e-300,n-676,h)?h:undefined;};
   assert.ok(front.certifyPublicSeam(rearSupport));
   const record=()=>{const p=toSummitPresencePose(foot);assert.ok(p);return {east:Math.round(p.east*100),north:Math.round(p.north*100),height:Math.round(p.height*100)};};
-  let frame:CableRideFrame|undefined;
+  let frame:{line:1|2;feet:Foot;synchronized:boolean}|undefined;
   const controller=createNightBProductionController({...bindings,upper,upperOrigin:{east:300,north:676},domain:()=>room,inputNow:()=>inputNow,
    acceptLanding:(line,f)=>line===1?bindings.frontRepair!.clear(f)&&!front.blocked(f.east,f.north,f.height):Math.abs((rearSupport(f.east,f.north)??Infinity)-f.height)<=.08,
    presence:{
@@ -80,13 +80,13 @@ test('mounted both lines complete real controller repair, round trips, release a
    assert.equal(authority.snapshot(line).stage,'full-line');
   }
   function boardAndRide(line:1|2,start:string,end:string){
-   const service=line===1?bindings.front!.service:upper!.service;
+   const service=line===1?frontService:upperService;
    let boarded=false;
    for(let i=0;i<1800;i++,now+=1000){
     const states=service.cabinStates();
     for(const cabin of [0,1] as const){
      const s=states?.[cabin];if(s?.station!==start)continue;
-     const p=line===1?bindings.front!.service.exit({cabin}):upper!.service.exit({cabinIndex:cabin});
+     const p=line===1?frontService.exit({cabin}):upperService.exit({cabinIndex:cabin});
      if(!p)continue;foot=line===1?p:world(p);
      if(!controller.actions(foot).some(a=>a.id==='board-'+cabin))continue;
      act('board-'+cabin);boarded=true;break;
