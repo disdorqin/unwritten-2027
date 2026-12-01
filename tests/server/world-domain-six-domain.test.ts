@@ -85,3 +85,67 @@ test('one real Presence candidate commits and returns all six registered 512m do
   assert.equal(revision, 12);
   assert.equal(server.stats().online, 1);
 });
+
+test('two clients can occupy different accepted domains without cross-domain presence snapshots', async t => {
+  let travelerId = '';
+  const server = await createPresenceServer({
+    host: '127.0.0.1', port: 0, connectionLog() {},
+    worldDomains: defaultPresenceWorldDomains,
+    defaultWorldDomain: 'weiyang-hub',
+    worldDomainEndpoints: [{ path: '/presence-test-alien', domainId: 'alien-red-landing' }],
+    resolveWorldDomainTransfer: request => {
+      if (request.playerId !== travelerId) return { kind: 'rejected', reason: 'locked' } as const;
+      if (request.sourceDomain === 'weiyang-hub' && request.targetDomain === 'alien-red-landing') {
+        return { kind: 'accepted', targetDomain: request.targetDomain,
+          landing: { east: 64, north: 64, height: 8, yaw: 0 } } as const;
+      }
+      if (request.sourceDomain === 'alien-red-landing' && request.targetDomain === 'weiyang-hub') {
+        return { kind: 'accepted', targetDomain: request.targetDomain,
+          landing: { east: 96, north: 96, height: 3, yaw: 0 } } as const;
+      }
+      return { kind: 'rejected', reason: 'locked' } as const;
+    },
+  });
+  t.after(() => server.close());
+  type Client = { socket: WebSocket; messages: any[]; snapshots: Buffer[]; id: number };
+  const connect = async (name: string): Promise<Client> => {
+    const socket = new WebSocket(`ws://127.0.0.1:${server.address().port}/presence`);
+    t.after(() => socket.terminate());
+    const messages: any[] = [], snapshots: Buffer[] = [];
+    socket.on('message', (data, binary) => {
+      const bytes = Buffer.isBuffer(data) ? data : Buffer.from(data as ArrayBuffer);
+      if (binary) snapshots.push(bytes); else messages.push(JSON.parse(bytes.toString()));
+    });
+    await once(socket, 'open');
+    socket.send(JSON.stringify({ type: 'join', name }));
+    const joined = await eventually(() => messages.find(message => message.type === 'join' && message.self));
+    return { socket, messages, snapshots, id: joined.id };
+  };
+  const traveler = await connect('traveler-test');
+  travelerId = String(traveler.id);
+  const townPeer = await connect('town-peer-test');
+  traveler.socket.send(pose(80, 80, 3, 1));
+  townPeer.socket.send(pose(90, 90, 3, 1));
+  const transferId = 'two-domain-transfer-0001';
+  traveler.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer', requestId: transferId,
+    targetDomain: 'alien-red-landing' }));
+  const accepted = await eventually(() => traveler.messages.find(message => message.type === 'world-domain-transfer-result' && message.requestId === transferId));
+  assert.equal(accepted.kind, 'accepted');
+  await eventually(() => townPeer.messages.find(message => message.type === 'leave' && message.id === traveler.id));
+
+  townPeer.messages.length = 0;
+  traveler.socket.send(pose(70, 70, 8, 3));
+  const alienFoot = await eventually(() => traveler.messages.find(message => message.type === 'world-domain-foot'));
+  assert.equal(alienFoot.domain, 'alien-red-landing');
+  assert.equal(alienFoot.revision, 1);
+  assert.equal(townPeer.messages.some(message => message.type === 'world-domain-foot'), false,
+    'the peer remaining in Weiyang must not receive the other domain pose');
+
+  const returnId = 'two-domain-return-0001';
+  traveler.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer', requestId: returnId, targetDomain: 'weiyang-hub' }));
+  const returned = await eventually(() => traveler.messages.find(message => message.type === 'world-domain-transfer-result' && message.requestId === returnId));
+  assert.equal(returned.kind, 'accepted');
+  assert.equal(returned.domain, 'weiyang-hub');
+  await eventually(() => townPeer.messages.find(message => message.type === 'join' && message.id === traveler.id));
+  assert.equal(server.stats().online, 2);
+});
