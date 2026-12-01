@@ -634,10 +634,11 @@ presence.onPersistentGuestRestore((domainId,_revision,foot)=>{
    GOAL_A_DOMAINS.some(d=>d.id===domainId)||gardenViewerHost.supports(domainId)?alienScene:undefined;
  if(!destination)return;
  if(domainId==='town'&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.08)return;
+ if(domainId==='sky'){skyCityHost.update({kind:'city'},0);const verified=skyCityHost.step(foot,foot.east,foot.north);if(!verified)return;}
  resetMovement();const next=domainId.startsWith('alien-')?wire:foot;
  x=next.east;n=next.north;ground=next.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
  skyCityViewKind=domainId==='sky'?'city':'ground';
- if(domainId==='sky'){skyCityHost.update({kind:'city'},0);const verified=skyCityHost.step(foot,foot.east,foot.north);if(!verified)return;ensureSkyArt();}
+ if(domainId==='sky')ensureSkyArt();
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);
  faceFrom(x,n,ground+eye,yaw,pitch);return destination;
 });

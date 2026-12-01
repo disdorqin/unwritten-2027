@@ -746,7 +746,8 @@ export function createTownPresence(
             const restored=message.restoredWorldFoot as PresencePose|undefined;
             const revision=Number(message.worldRevision),target=message.worldDomain;
             // A persisted remote landing may only be restored by its real host.
-            if(target!==domain||revision!==domainRevision||(restored&&!acceptedDomainSnapshot)){
+            if(acceptedDomainSnapshot&&(revision<domainRevision||(revision===domainRevision&&target!==domain))){connectionLost();return;}
+            if(target!==domain||revision!==domainRevision||restored){
               if(!restored||![restored.east,restored.north,restored.height,restored.yaw].every(Number.isFinite)||!guestRestore){guestPoseSuspended=true;connectionLost();return;}
               const next=guestRestore(target,revision,restored);if(!next){guestPoseSuspended=true;connectionLost();return;}
               const registered=registeredWorldDomains.get(target)!;
@@ -972,7 +973,7 @@ export function createTownPresence(
     const position = outgoing.getUint32(2, true);
     const heightYaw = outgoing.getUint32(6, true);
     const changed = position !== lastPosition || heightYaw !== lastHeightYaw;
-    const passportHeartbeat=summitPassportSupported&&!!passportCredential&&performance.now()-lastPassportPoseAt>=750;
+    const passportHeartbeat=(guestHandshake.mode()==='persistent'||(summitPassportSupported&&!!passportCredential))&&performance.now()-lastPassportPoseAt>=750;
     if (!changed && !moving && !passportHeartbeat) return;
     lastPassportPoseAt=performance.now();
     // Send one terminal pose at the moving → stationary edge so peers stop extrapolating.

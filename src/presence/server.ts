@@ -1700,12 +1700,15 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
       if (message.kind === 'cable-release-summit') {
+        // Legacy room-relative coordinates are not an authenticated world-space repair receipt.
+        if(options.anonymousGuest)return;
         if (allowEvent(peer, now()) && peer.record && options.authorizeSummitCableRelease?.(peer.record) === true) {
           cableLine.applyEvent(2, {kind:'wake',impact:'night-window'});
         }
         return;
       }
       if (message.kind === 'cable-repair') {
+        if(options.anonymousGuest)return;
         const line = 'line' in message ? message.line : undefined;
         const event = 'event' in message ? message.event : undefined;
         if (allowEvent(peer, now()) && isCableRepairLine(line) && isCableRepairEvent(event)) {
@@ -1848,10 +1851,12 @@ export async function createPresenceServer(options: Options = {}) {
     if (joinedAt < ceremonyEndAt) ceremonyWaiting.add(peer);
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');
+    const resumeRegistration=worldDomains.get(peer.worldDomain);
+    const resumeWorldFoot=resumeRegistration&&resumed.ticket&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
-      ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:peer.guestCheckpoint.foot}:{}),
+      ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
@@ -1920,6 +1925,7 @@ export async function createPresenceServer(options: Options = {}) {
     peer.tokenAt = time;
     if (peer.tokens < 1) return;
     peer.tokens--;
+    if(options.anonymousGuest&&(!domain||record.east>Math.min(eastLimit,Math.round(domain.width*100))||record.north>Math.min(northLimit,Math.round(domain.depth*100))||record.height>Math.min(heightLimit,Math.round(domain.height*100))))return;
     record.id = peer.id;
     record.east = Math.min(eastLimit, record.east);
     record.north = Math.min(northLimit, record.north);
