@@ -1,0 +1,153 @@
+import {
+  type AircraftInput,
+  type AircraftLoadout,
+  type AircraftPoint,
+  type AircraftRunway,
+  type AircraftThrottle,
+  type AircraftWorld,
+  type AircraftThrust,
+  createAircraftFlight,
+} from './aircraft-flight.js';
+
+export type GoalBFlightControls = Readonly<{
+  sequence: number;
+  throttle: AircraftThrottle;
+  turn: number;
+  pitch: number;
+}>;
+
+export type GoalBFlightSnapshot = NonNullable<ReturnType<ReturnType<typeof createAircraftFlight>['snapshot']>>;
+export type GoalBFlightState = Readonly<{ revision: number; flight: GoalBFlightSnapshot | null }>;
+export type GoalBFlightReject = 'unavailable' | 'not-authorized' | 'not-assembled' | 'bad-request' |
+  'stale-sequence' | 'conflict' | 'runway-invalid' | 'launch-rejected';
+
+/**
+ * Server-owned boundary for the original deterministic flight simulation.
+ * Requests carry controls only: pose, time, loadout, destination and landing
+ * are always read/derived by the host. This module owns no wire codec, item
+ * ledger, persistence schema or global router.
+ */
+export type GoalBFlightAuthorityHost = Readonly<{
+  read(playerId: string): GoalBFlightState | undefined | Promise<GoalBFlightState | undefined>;
+  /** Server accepted feet in the mountain domain; never request coordinates. */
+  acceptedFeet(playerId: string): AircraftPoint | undefined;
+  /** Read from B's accepted item/assembly authority, not client inventory. */
+  loadout(playerId: string): AircraftLoadout | undefined;
+  /** Existing assembled craft ignition, chapter/key and fuel policy. */
+  canOperate(playerId: string): boolean;
+  world(playerId: string): AircraftWorld | undefined;
+  power(playerId: string): AircraftThrust | undefined;
+  runway(playerId: string): AircraftRunway | undefined;
+  /** Build or retrieve one server-owned engine for this player's active flight. */
+  engine(playerId: string, world: AircraftWorld, power: AircraftThrust): ReturnType<typeof createAircraftFlight>;
+  /** Atomic compare-and-swap; B persists this accepted snapshot in its ledger. */
+  commit(playerId: string, expectedRevision: number, next: GoalBFlightState, guard: () => boolean): boolean | Promise<boolean>;
+  /** Server simulation delta, never supplied by the client. */
+  tickSeconds(): number;
+  /** A true result means actual registered host support accepted the landed feet. */
+  legalLanding(playerId: string, feet: AircraftPoint, flight: GoalBFlightSnapshot): boolean;
+}>;
+
+const finitePoint = (point: AircraftPoint | undefined): point is AircraftPoint =>
+  !!point && [point.east, point.north, point.height].every(Number.isFinite);
+
+function validControls(value: unknown): value is GoalBFlightControls {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const item = value as Record<string, unknown>;
+  // Strict key allowlist rejects client position/destination/delta-time injection.
+  if (Object.keys(item).sort().join(',') !== 'pitch,sequence,throttle,turn') return false;
+  return Number.isSafeInteger(item.sequence) && (item.sequence as number) >= 0 &&
+    ['off', 'cruise', 'full'].includes(String(item.throttle)) &&
+    typeof item.turn === 'number' && Number.isFinite(item.turn) && Math.abs(item.turn) <= 1 &&
+    typeof item.pitch === 'number' && Number.isFinite(item.pitch) && Math.abs(item.pitch) <= 1;
+}
+
+/**
+ * A one-player request adapter intended to be installed by B's single
+ * Presence/service authority. Call tick() only from the server simulation loop.
+ */
+export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
+  const lastSequence = new Map<string, number>();
+  const engines = new Map<string, ReturnType<typeof createAircraftFlight>>();
+  const locks = new Map<string, Promise<void>>();
+
+  async function exclusive<T>(playerId: string, run: () => Promise<T>): Promise<T> {
+    const previous = locks.get(playerId) ?? Promise.resolve();
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const queued = previous.then(() => gate);
+    locks.set(playerId, queued);
+    await previous;
+    try { return await run(); }
+    finally {
+      release();
+      if (locks.get(playerId) === queued) locks.delete(playerId);
+    }
+  }
+
+  async function launchOnce(playerId: string): Promise<{ kind: 'launched'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
+    if (!playerId) return { kind: 'bad-request' };
+    const current = await host.read(playerId), feet = host.acceptedFeet(playerId);
+    const loadout = host.loadout(playerId), world = host.world(playerId), power = host.power(playerId), runway = host.runway(playerId);
+    if (!current || !Number.isSafeInteger(current.revision) || current.revision < 0 || !finitePoint(feet) ||
+        !world || !power || !runway) return { kind: 'unavailable' };
+    if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
+    if (!loadout?.snowWingClaimed || !loadout.boosterOwned || !loadout.aircraftAssembled) return { kind: 'not-assembled' };
+    const engine = engines.get(playerId) ?? host.engine(playerId, world, power);
+    if (!engine.launchRunway(true, feet, runway)) return { kind: 'runway-invalid' };
+    const flight = engine.snapshot();
+    if (!flight) return { kind: 'launch-rejected' };
+    const next = { revision: current.revision + 1, flight };
+    const guard = () => host.canOperate(playerId) && finitePoint(host.acceptedFeet(playerId)) &&
+      Math.hypot(host.acceptedFeet(playerId)!.east - feet.east, host.acceptedFeet(playerId)!.north - feet.north,
+        host.acceptedFeet(playerId)!.height - feet.height) <= .25;
+    if (!await host.commit(playerId, current.revision, next, guard)) {
+      engines.delete(playerId);
+      return { kind: 'conflict' };
+    }
+    engines.set(playerId, engine);
+    lastSequence.delete(playerId);
+    return { kind: 'launched', state: next };
+  }
+
+  async function controlsOnce(playerId: string, request: unknown): Promise<
+    { kind: 'accepted' | 'landing-rejected-recovering'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
+    if (!playerId || !validControls(request)) return { kind: 'bad-request' };
+    const previousSequence = lastSequence.get(playerId);
+    if (previousSequence !== undefined && request.sequence <= previousSequence) return { kind: 'stale-sequence' };
+    const current = await host.read(playerId), engine = engines.get(playerId);
+    if (!current || !engine || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0) return { kind: 'unavailable' };
+    if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
+    const seconds = host.tickSeconds();
+    if (!Number.isFinite(seconds) || seconds <= 0 || seconds > .1) return { kind: 'unavailable' };
+    const flight = engine.advance(seconds, { throttle: request.throttle, turn: request.turn, pitch: request.pitch });
+    if (!flight) return { kind: 'unavailable' };
+    let acceptedFlight = flight;
+    let kind: 'accepted' | 'landing-rejected-recovering' = 'accepted';
+    if (flight.phase === 'landed' && !host.legalLanding(playerId, flight.point, flight)) {
+      const recovery = engine.rejectLanding();
+      if (!recovery) return { kind: 'unavailable' };
+      acceptedFlight = recovery;
+      kind = 'landing-rejected-recovering';
+    }
+    const next = { revision: current.revision + 1, flight: acceptedFlight };
+    const guard = () => host.canOperate(playerId) && engines.get(playerId) === engine &&
+      lastSequence.get(playerId) === previousSequence;
+    if (!await host.commit(playerId, current.revision, next, guard)) {
+      engines.delete(playerId);
+      return { kind: 'conflict' };
+    }
+    lastSequence.set(playerId, request.sequence);
+    if (acceptedFlight.phase === 'landed') engines.delete(playerId);
+    return { kind, state: next };
+  }
+
+  return Object.freeze({
+    launch: (playerId: string) => exclusive(playerId, () => launchOnce(playerId)),
+    controls: (playerId: string, request: unknown) => exclusive(playerId, () => controlsOnce(playerId, request)),
+  });
+}
+
+/** Request shape exported to the router: the caller adds identity, never coordinates. */
+export type GoalBFlightControlRequest = GoalBFlightControls;
+export type GoalBFlightInput = AircraftInput;

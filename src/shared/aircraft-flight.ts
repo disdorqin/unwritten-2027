@@ -261,6 +261,13 @@ export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust
     return true;
   }
 
+  /** Server-only landing gate: reject an unregistered touchdown and route the craft to recovery. */
+  function rejectLanding() {
+    if (!flight || flight.phase !== 'landed') return;
+    recover(flight, 'unsafe-surface');
+    return snapshot();
+  }
+
   function advance(seconds: number, input: AircraftInput = {}) {
     if (!Number.isFinite(seconds) || seconds < 0 || seconds > 1 ||
         [input.turn, input.pitch].some(value => value !== undefined && !Number.isFinite(value))) {
@@ -297,5 +304,5 @@ export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust
     return snapshot();
   }
 
-  return { launchRunway, launchEdge, advance, skipRecovery, snapshot };
+  return { launchRunway, launchEdge, advance, skipRecovery, rejectLanding, snapshot };
 }
