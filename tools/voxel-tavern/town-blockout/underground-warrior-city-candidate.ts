@@ -4,6 +4,9 @@ import {createWarriorCityShell} from './underground-warrior-city-shell.js';
 import {mountWarriorStoneDistrict} from './underground-warrior-stone-district.js';
 import {createWarriorForgeHall,warriorForgeHallSite} from './underground-warrior-forge-hall.js';
 import {createWarriorSquare} from './underground-warrior-square.js';
+import {mountWarriorCa01ArchSample} from './underground-warrior-ca01-arch-sample.js';
+import {mountWarriorCa02MarketProps} from './underground-warrior-ca02-market-props.js';
+import {createWarriorForgePractice} from './town-c-r30-forge-practice.js';
 /** Offline candidate assembly, not a production registration or authority port.
  * Reuses existing canonical assets, at their actual relative ENY positions. */
 export function createWarriorCityCandidate(){
@@ -17,9 +20,22 @@ export function createWarriorCityCandidate(){
  });
  if(district.kind!=='ready'){shell.dispose();throw Error('existing city district '+district.kind)}
  const forge=createWarriorForgeHall({...warriorForgeHallSite,height:0});group.add(forge.group);
+ const forgePractice=createWarriorForgePractice(forge.group);
  const square=createWarriorSquare();square.group.position.y+=165;group.add(square.group);
  const squareBoxes=square.colliders.map(b=>({min:[b.min[0],b.min[1]+165,b.min[2]],max:[b.max[0],b.max[1]+165,b.max[2]]}));
- const colliders=[...district.colliders,...forge.colliders,...squareBoxes];
+ const existing=[...district.colliders,...forge.colliders,...squareBoxes],baseIndex=createStaticFootIndex(existing);
+ // Actual empty, supported street cells only. Existing city floor and
+ // C2 doorway/house footprints remain the authority; new arch masonry
+ // enters the same collision index as all existing static props.
+ const ca01Arch=mountWarriorCa01ArchSample(group,(e,n,h)=>{
+   const q=shell.passageLocal(e,n,.045,h);
+   return !!q&&Math.abs(q.floor)<.001&&!baseIndex.blocks(e,n,q.floor,.045,h);
+ });
+ const ca01Index=createStaticFootIndex([...existing,...ca01Arch.colliders]);
+ const ca02MarketProps=mountWarriorCa02MarketProps(group,(e,n,r)=>{
+   return shell.canStand(e,n,0,r)&&!ca01Index.blocks(e,n,0,r);
+ });
+ const colliders=[...existing,...ca01Arch.colliders,...(ca02MarketProps.kind==='ready'?ca02MarketProps.colliders:[])];
  const collisionIndex=createStaticFootIndex(colliders);
  function canStand(e:number,n:number,y=0,r=.27){
    if(!shell.canStand(e,n,y,r))return false;
@@ -61,8 +77,8 @@ export function createWarriorCityCandidate(){
    child.visible=false;
  }
  let instancedPieces=0;group.traverse(o=>{if(o instanceof InstancedMesh&&o.visible)instancedPieces+=o.count});
- return {group,shell,district,forge,square,canStand,colliders,instancedPieces,spatialChunks,
+ return {group,shell,district,forge,forgePractice,square,ca01Arch,ca02MarketProps,canStand,colliders,instancedPieces,spatialChunks,
    dispose(){group.removeFromParent();for(const chunk of spatialChunks){chunk.removeFromParent();chunk.dispose();}
      for(const material of simpleMaterials.values())material.dispose();
-     square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
+     forgePractice.dispose();if(ca02MarketProps.kind==='ready')ca02MarketProps.dispose();ca01Arch.dispose();square.dispose();forge.dispose();district.dispose();shell.dispose();group.clear();}};
 }

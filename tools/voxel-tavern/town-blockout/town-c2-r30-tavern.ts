@@ -4,6 +4,8 @@ import {
   SRGBColorSpace, StaticDrawUsage, UnsignedByteType,
 } from 'three';
 import { createStaticFootIndex } from './town-c-static-foot-index.js';
+import {kaykitTavernReplaces,mountGoalAKaykitTavern} from './goal-a-kaykit-tavern-art.js';
+import {mountGoalATavernSurfaces,tavernSurfaceTexture} from './goal-a-tavern-surfaces.js';
 
 /**
  * C2-R02 -165 warrior-city tavern sample, in the city's local ENY frame
@@ -121,24 +123,18 @@ function hash(...values: readonly number[]) {
 const noise = (...values: readonly number[]) => hash(...values) / 0x1_0000_0000;
 
 function pixelTexture(family: C2R30TavernFamily) {
+  if(family==='timber'||family==='dark-timber')return tavernSurfaceTexture(family==='timber'?'wood':'darkWood',16);
+  if(family==='deep-stone'||family==='old-stone'||family==='wet-stone'){
+    const t=tavernSurfaceTexture('stone',16),data=t.image.data as Uint8Array,base=c2R30TavernPalette[family];
+    for(let i=0;i<data.length;i+=4){const ratio=data[i]!/0x72;data[i]=Math.round((base>>16)*ratio);data[i+1]=Math.round((base>>8&255)*ratio);data[i+2]=Math.round((base&255)*ratio)}
+    return t;
+  }
   const size = 16, pixels = new Uint8Array(size * size * 4);
   const base = c2R30TavernPalette[family];
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    let color = base;
+    let color: number = base;
     const grain = (Math.imul(x + 7, 15731) ^ Math.imul(y + 11, 4817)) >>> 0;
-    if (family === 'deep-stone' || family === 'old-stone' || family === 'wet-stone') {
-      const course = Math.floor(y / 4), shiftedX = x + (course % 2) * 4;
-      const joint = y % 4 === 0 || shiftedX % 8 === 0;
-      const facet = (Math.floor(x / 4) * 3 + Math.floor(y / 4)) % 5;
-      color = joint ? c2R30TavernPalette.shadow :
-        facet === 0 ? c2R30TavernPalette['wet-stone'] :
-          grain % 23 < 3 ? c2R30TavernPalette['old-stone'] : base;
-    } else if (family === 'timber' || family === 'dark-timber') {
-      const grainLine = (x + Math.floor(y / 5) * 3) % 7;
-      color = grainLine === 0 ? c2R30TavernPalette.shadow :
-        grainLine === 1 ? c2R30TavernPalette.rust :
-          grain % 29 < 4 ? c2R30TavernPalette.timber : base;
-    } else if (family === 'rust') {
+    if (family === 'rust') {
       color = y % 5 === 4 ? c2R30TavernPalette.shadow :
         grain % 17 < 4 ? c2R30TavernPalette['dark-timber'] : base;
     } else if (family === 'warm-ember') {
@@ -263,7 +259,7 @@ export function c2R30TavernPlan(): readonly C2R30TavernPiece[] {
   ];
   for (const [e, n, scale] of barrelSpots) {
     const h = 1.05 * scale;
-    add('seating', 'barrel', 'dark-timber', e, h / 2, n, .78 * scale, h, .78 * scale, true);
+    add('seating', 'barrel', 'dark-timber', e, 0, n, .78 * scale, h, .78 * scale, true);
     for (const band of [.24, .68]) {
       add('seating', 'barrel', 'rust', e, h * band, n, .82 * scale, .09, .82 * scale);
     }
@@ -398,7 +394,10 @@ export function mountTownC2R30Tavern(options: Readonly<{
   const matrices = new Map<C2R30TavernFamily, Matrix4[]>();
   const matrix = new Matrix4(), pose = new Object3D();
   for (const family of familyOrder) matrices.set(family, []);
+  const matureProps=mountGoalAKaykitTavern(group,pieces);
+  const surfaces=mountGoalATavernSurfaces(group);
   for (const piece of pieces) {
+    if(kaykitTavernReplaces(piece)||(!piece.solid&&piece.zone==='hearth'&&piece.role==='hearth'))continue; // original solid footprints remain authoritative
     pose.position.set(piece.e, piece.y + piece.h / 2, -piece.n);
     pose.rotation.set(0, 0, 0);
     pose.scale.set(piece.w, piece.h, piece.d);
@@ -442,8 +441,8 @@ export function mountTownC2R30Tavern(options: Readonly<{
   const night = options.readNight?.() !== false;
   const budget = night ? Math.max(0, Math.floor(options.readLightBudget?.() ?? 2)) : 0;
   const lightSpecs = [
-    { e: 125, y: 3.24, n: 22.7, color: 0xe5a45d, power: 6.5 },
-    { e: 121.2, y: .8, n: 22.3, color: 0xe5a45d, power: 5.5 },
+    { e: 125, y: 3.24, n: 22.7, color: 0xffb96b, power: 22 },
+    { e: 121.2, y: .8, n: 22.3, color: 0xffa050, power: 18 },
   ];
   for (const spec of lightSpecs.slice(0, budget)) {
     const light = new PointLight(spec.color, spec.power, 11, 2);
@@ -482,7 +481,7 @@ export function mountTownC2R30Tavern(options: Readonly<{
       paletteCounts: Object.freeze(counts(pieces.map(piece => piece.family), familyOrder)),
       roleCounts: Object.freeze(counts(pieces.map(piece => piece.role), roleOrder)),
       zoneCounts: Object.freeze(counts(pieces.map(piece => piece.zone), zoneOrder)),
-      drawBatchCount: disposed ? 0 : meshes.length,
+      drawBatchCount: disposed ? 0 : meshes.length+matureProps.group.children.length+surfaces.root.children.length,
       pixelTextureCount: disposed ? 0 : textures.length,
       textureSize: 16 as const,
       textureFilter: 'nearest' as const,
@@ -506,6 +505,7 @@ export function mountTownC2R30Tavern(options: Readonly<{
       if (disposed) return;
       disposed = true;
       group.removeFromParent();
+      matureProps.dispose();surfaces.dispose();
       for (const mesh of meshes) mesh.dispose();
       for (const material of materials) material.dispose();
       for (const texture of textures) texture.dispose();

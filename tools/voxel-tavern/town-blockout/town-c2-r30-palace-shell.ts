@@ -1,4 +1,5 @@
 import { BoxGeometry, Color, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial } from 'three';
+import {isCarvedPalaceShaft,mountGoalAPalaceColumns,palaceStoneMap} from './goal-a-palace-masonry.js';
 import { c2R30DeepMouths, type C2R30DeepMouth } from './town-c2-r30-deep-mouths.js';
 
 type PalacePoint = readonly [east: number, north: number];
@@ -216,21 +217,25 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
   block([0, palaceFloor, opening.north + .74, opening.width, opening.height, .36], '#252b36');
 
   const geometry = new BoxGeometry(1, 1, 1);
-  const material = new MeshLambertMaterial();
-  const mesh = new InstancedMesh(geometry, material, blocks.length);
+  const map=palaceStoneMap();
+  const material = new MeshLambertMaterial({map,emissive:0x455365,emissiveIntensity:.20});
+  const masonry=blocks.filter(b=>!isCarvedPalaceShaft(b.solid));
+  const mesh = new InstancedMesh(geometry, material, masonry.length);
   mesh.name = 'palace-masonry';
   const pose = new Matrix4();
   const tint = new Color();
-  for (const [index, { solid: [e, floor, n, w, h, d], color }] of blocks.entries()) {
+  for (const [index, { solid: [e, floor, n, w, h, d], color }] of masonry.entries()) {
     pose.makeScale(w, h, d).setPosition(e, floor + h / 2, -n);
     mesh.setMatrixAt(index, pose);
     mesh.setColorAt(index, tint.set(color));
   }
-  mesh.computeBoundingSphere();
+  mesh.computeBoundingBox();mesh.computeBoundingSphere();
+  mesh.userData={owner:'goal-a',assetId:'goal-a/palace/masonry',partId:'shell',domainId:'underground/palace',spaceId:'palace',prototypeId:'unit-box/palace-stone',revision:'r1',kind:'instance',state:'S1',resourceOwner:'goal-a/palace-masonry',bounds:{min:mesh.boundingBox!.min.toArray(),max:mesh.boundingBox!.max.toArray()}};
   group.add(mesh);
+  const columns=mountGoalAPalaceColumns(group,blocks,map);
   // The exact semicircle supports the irregular last cells of the tiled edge.
   const apronGeometry = new CylinderGeometry(arena.radius + .004, arena.radius + .004, .24, 128, 1, false, -Math.PI / 2, Math.PI);
-  const apronMaterial = new MeshLambertMaterial({ color: palette[1] });
+  const apronMaterial = new MeshLambertMaterial({ color: palette[1],map });
   const apron = new Mesh(apronGeometry, apronMaterial);
   apron.name = 'vault-forecourt-slab';
   apron.position.set(0, palaceFloor - .122, -arena.centre[1]);
@@ -316,12 +321,12 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
       if (disposed) return;
       disposed = true;
       group.removeFromParent();
-      group.clear();
+      columns.dispose();group.clear();
       mesh.dispose();
       geometry.dispose();
       material.dispose();
       apronGeometry.dispose();
-      apronMaterial.dispose();
+      apronMaterial.dispose();map.dispose();
     },
   });
 }

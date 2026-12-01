@@ -97,27 +97,37 @@ test('C2 R02 uses the nine-colour 16px Nearest Lambert board in instanced batche
     assert.equal(stats.textureSize, 16);
     assert.equal(stats.textureFilter, 'nearest');
     assert.equal(stats.shading, 'lambert');
-    assert.equal(stats.drawBatchCount, stats.pixelTextureCount);
-    assert.ok(stats.drawBatchCount <= 9);
+    // The original 9 palette batches remain; KayKit models and architectural
+    // finishes add their own batches without changing the C2 collision owner.
+    assert.ok(stats.drawBatchCount >= stats.pixelTextureCount);
     for (const family of Object.keys(c2R30TavernPalette) as (keyof typeof c2R30TavernPalette)[]) {
       assert.ok(stats.paletteCounts[family] > 0, `${family} absent from palette`);
     }
     const meshes: InstancedMesh[] = [];
     tavern.group.traverse(object => { if (object instanceof InstancedMesh) meshes.push(object); });
-    assert.equal(meshes.length, stats.drawBatchCount);
-    assert.equal(meshes.reduce((sum, mesh) => sum + mesh.count, 0), stats.pieceCount);
+    const paletteMeshes = meshes.filter(mesh => mesh.name.startsWith('town-c2-r30-tavern/'));
+    const sourcedMeshes = meshes.filter(mesh => mesh.name.startsWith('goal-a/kaykit-tavern-props/'));
+    assert.equal(paletteMeshes.length, 9);
+    assert.equal(sourcedMeshes.length, 5);
+    assert.equal(meshes.length, 14);
+    assert.equal(stats.drawBatchCount, 38, 'draw count includes 24 architectural finish meshes');
+    assert.equal(stats.colliderCount, 504, 'old physical shells remain under the new visuals');
+    assert.equal(paletteMeshes.reduce((sum, mesh) => sum + mesh.count, 0), 532);
+    assert.equal(sourcedMeshes.reduce((sum, mesh) => sum + mesh.count, 0), 51);
+    const surface = tavern.group.getObjectByName('goal-a/tavern/architectural-finish');
+    assert.ok(surface && surface.children.length > 0);
     let colours = 0;
     for (const mesh of meshes) {
       assert.ok(mesh.material instanceof MeshLambertMaterial);
       const map = mesh.material.map;
       assert.ok(map instanceof DataTexture);
-      assert.equal(map.image.width, 16);
+      assert.equal(map.image.width, mesh.name.startsWith('goal-a/kaykit-tavern-props/') ? 256 : 16);
       assert.equal(map.minFilter, NearestFilter);
       assert.equal(map.magFilter, NearestFilter);
-      assert.equal(map.generateMipmaps, false);
+      if (mesh.name.startsWith('town-c2-r30-tavern/')) assert.equal(map.generateMipmaps, false);
       colours += mesh.count;
     }
-    assert.equal(colours, stats.pieceCount);
+    assert.equal(colours, 583, 'the fixture plus CC0 source models remain batched and mounted');
   } finally {
     tavern.dispose();
   }
