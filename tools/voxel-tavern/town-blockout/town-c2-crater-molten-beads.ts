@@ -183,13 +183,19 @@ function installNearReadGate(material: MeshLambertMaterial) {
       float moltenTop = smoothstep(0.46, 0.5, vMoltenBeadLocal.y);
       float moltenCore = 1.0 - smoothstep(0.06, 0.46, length(vMoltenBeadLocal.xz));
       float moltenLayer = moltenTop * moltenCore;
-      vec3 moltenEdgeTint = mix(vec3(0.32, 0.55, 0.48), vColor, 0.7);
-      vec3 moltenCoreTint = mix(vColor, vec3(0.72, 1.0, 0.86), 0.55);
+      // Three r180 and r183 declare vColor with different component counts.
+      // Preserve the actual instance tint, including in the RGBA shader variant.
+      vec3 moltenInstanceTint = vec3(1.0);
+      #if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+        moltenInstanceTint = vColor.rgb;
+      #endif
+      vec3 moltenEdgeTint = mix(vec3(0.32, 0.55, 0.48), moltenInstanceTint, 0.7);
+      vec3 moltenCoreTint = mix(moltenInstanceTint, vec3(0.72, 1.0, 0.86), 0.55);
       totalEmissiveRadiance *= moltenNearRead * mix(0.52, 1.0, moltenCore)
         * mix(moltenEdgeTint, moltenCoreTint, moltenLayer);`,
     );
   };
-  material.customProgramCacheKey = () => 'c2-molten-beads-near-read-15-v2';
+  material.customProgramCacheKey = () => 'c2-molten-beads-near-read-15-v3';
   material.userData.nearReadDistance = c2CraterMoltenBeadsPlan.nearReadDistance;
 }
 
