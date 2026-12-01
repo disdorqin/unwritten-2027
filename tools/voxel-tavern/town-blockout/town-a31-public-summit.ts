@@ -148,9 +148,9 @@ export function createA31PublicSummitRoute(input:Input){
   const seconds=snowPending;snowPending=0;
   production.updateSnow(seconds,(e:number,n:number,h:number)=>sample(e+summitAssemblyAnchor.east,n+summitAssemblyAnchor.north,h));
  }
- function surveyedSupport(e:number,n:number,r=.27){
+ function surveyedSupport(e:number,n:number,r=.27,feet?:number){
   if(!production||!Number.isFinite(e)||!Number.isFinite(n)||!Number.isFinite(r)||r<0)return;
-  const [le,ln]=local(e,n),h=production.supportAt(le,ln,r);
+  const [le,ln]=local(e,n),h=feet===undefined?production.supportAt(le,ln,r):Number.isFinite(feet)?production.supportNearFeet(le,ln,feet,r):undefined;
   if(h===undefined||!Number.isFinite(h))return;
   // Missing any point of the player's footprint is an actual edge, not
   // permission to fall back to the former town or analytic height.
@@ -181,10 +181,10 @@ export function createA31PublicSummitRoute(input:Input){
   // D2 reports a fixed return anchor; preserve the validated walking foot.
   active=false;input.town.add(production.group);near=false;update(p);return true;
  }
- function surfaceAt(e:number,n:number,r=.27){return active?surveyedSupport(e,n,r):undefined;}
- function acceptsStep(fe:number,fn:number,te:number,tn:number,r=.27){
+ function surfaceAt(e:number,n:number,r=.27,feet?:number){return active?surveyedSupport(e,n,r,feet):undefined;}
+ function acceptsStep(fe:number,fn:number,te:number,tn:number,r=.27,feet?:number){
   if(!active)return false;
-  const a=surfaceAt(fe,fn,r),b=surfaceAt(te,tn,r),d=Math.hypot(te-fe,tn-fn);
+  const a=surfaceAt(fe,fn,r,feet),b=a===undefined?undefined:surfaceAt(te,tn,r,a),d=Math.hypot(te-fe,tn-fn);
   return a!==undefined&&b!==undefined&&(d<1e-6||b-a<=.85*d+.001);
  }
  function setNight(value:boolean){

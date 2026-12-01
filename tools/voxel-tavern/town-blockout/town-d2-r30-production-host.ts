@@ -296,7 +296,7 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
     }
     let below: number | undefined;
     for (const surface of surfaces) if (surface <= feet) below = surface;
-    return below ?? surfaces[0];
+    return below; // No upward teleport when every installed surface is above the foot.
   }
 
   function blocked(east: number, north: number, height: number, radius = .27, bodyHeight = 1.8) {

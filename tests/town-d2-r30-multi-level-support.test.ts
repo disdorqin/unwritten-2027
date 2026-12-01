@@ -64,6 +64,7 @@ test('D33-2 foot-aware support falls back to the nearest landing, not a void', (
     // Far above everything, the player lands on the highest real surface
     // below them — never snapped up through a higher deck, never left void.
     assert.equal(host.supportNearFeet(0, 100, ground + 200), ground + 40);
+    assert.equal(host.supportNearFeet(0, 100, ground - 10), undefined);
   } finally {
     host.dispose();
   }

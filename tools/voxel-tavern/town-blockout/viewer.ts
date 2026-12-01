@@ -3366,7 +3366,7 @@ let previous = performance.now();
 let snowMoveScale = 1;
 let chillMoveScale = 1;
 function walkable(x: number, n: number) {
-  if (cloudRoute.active()) return cloudRoute.walkingSurfaceAt(x, n, bodyRadius) !== undefined;
+  if (cloudRoute.active()) return cloudRoute.walkingSurfaceAt(x, n, bodyRadius,airHeight??ground) !== undefined;
   return homeReturn ? sharedHomeWalkable(x, n) : outdoorWalkable(x, n);
 }
 function outdoorWalkable(x: number, n: number) {
@@ -3396,7 +3396,7 @@ const surfaceEpsilon = .025;
 const gravity = 22;
 const jumpVelocity = Math.sqrt(2 * gravity * 1.255);
 function surfaceAt(east: number, north: number, hintHeight?: number) {
-  if (cloudRoute.active()) return cloudRoute.walkingSurfaceAt(east, north, bodyRadius) ?? ground;
+  if (cloudRoute.active()) return cloudRoute.walkingSurfaceAt(east, north, bodyRadius,hintHeight??airHeight??ground) ?? ground;
   return homeReturn ? sharedHomeSpawn.ground : outdoorSurfaceAt(east, north, hintHeight);
 }
 // M1: the ridge is installed in the sole town grid before mesh creation.
@@ -3650,8 +3650,8 @@ function tryMove(nextX: number, nextN: number) {
    if(profileTown)frameTryMove.queuedGate++;
    pendingGateStep={from:seamFrom,to:seamTo,entering:!cloudRoute.active()};return true;
   }
-  if (cloudRoute.active() && !cloudRoute.acceptsStep(x, n, nextX, nextN, bodyRadius))
-    return reject('rear-support-or-grade',{support:cloudRoute.walkingSurfaceAt(nextX,nextN,bodyRadius)});
+  if (cloudRoute.active() && !cloudRoute.acceptsStep(x, n, nextX, nextN, bodyRadius,ground))
+    return reject('rear-support-or-grade',{support:cloudRoute.walkingSurfaceAt(nextX,nextN,bodyRadius,ground)});
   if (!walkable(nextX, nextN))return reject('walkable',{terrain:canEnter(nextX,nextN),scenery:scenery.blocked(nextX,nextN),district:districts.blocked(nextX,nextN),forest:forest.blocked(nextX,nextN),street:streetscape.blocked(nextX,nextN)});
   const feet = airHeight ?? ground;
   const limit = feet + (airHeight === undefined ? stepHeight : surfaceEpsilon);
@@ -4130,7 +4130,7 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
   ceremonyFrost.setWarmth('fire-source',false);
   if(warmDrinkUntil&&performance.now()>=warmDrinkUntil){warmDrinkUntil=0;ceremonyFrost.setWarmth('hot-drink',false);}
   const mountainAssembly=cloudRoute.assembly();
-  const support=cloudRoute.walkingSurfaceAt(x,n,bodyRadius);
+  const support=cloudRoute.walkingSurfaceAt(x,n,bodyRadius,ground);
   const actualSnow=mountainAssembly&&!roof&&!cabin&&walking&&airHeight===undefined&&support!==undefined&&Math.abs(support-ground)<.18
     ?mountainAssembly.summitSnowAt(x-mountainAssembly.group.position.x,n+mountainAssembly.group.position.z):undefined;
   const coldDepth=actualSnow!==undefined&&Number.isFinite(actualSnow)?Math.max(0,Math.min(1,actualSnow)):0;

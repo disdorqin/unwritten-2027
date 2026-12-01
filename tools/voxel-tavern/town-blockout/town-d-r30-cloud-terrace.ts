@@ -59,6 +59,16 @@ export function surveyCloudFootpath(field:FrontRidgeR30Field,start:TerraceFoot,t
 export const productionCloudSeam=Object.freeze({east:townD2CloudTerraceContract.worldAnchor.east,
  north:townD2CloudTerraceContract.worldAnchor.north+townD2CloudTerraceContract.seamNorthLocal,
  height:townD2CloudTerraceContract.arrivalHeight,gateNorth:za22GateSeamNorth});
+/** Same-source front-side support for the entire handoff strip, including
+ * the section north of the legacy terrace mask. Not an entrance grant. */
+export function ridgeCloudSeamFootAt(field:FrontRidgeR30Field,e:number,n:number,r=.27){
+ if(![e,n,r].every(Number.isFinite)||r<0||r>.27||e<298.75||e>301.25||n<662.5||n>669)return;
+ for(const [dx,dn] of [[0,0],[-r,0],[r,0],[0,-r],[0,r],[-r*.707,-r*.707],[r*.707,-r*.707],[-r*.707,r*.707],[r*.707,r*.707]]){
+  const h=field.heightAt(e+dx!,n+dn!);
+  if(h===undefined||!Number.isFinite(h)||Math.abs(h-347)>.08)return;
+ }
+ return field.heightAt(e,n);
+}
 export function auditProductionCloudSeam(field:FrontRidgeR30Field){
  const s=productionCloudSeam;let samples=0,maxError=0;
  for(let e=s.east-5.5;e<=s.east+5.5;e+=.25)for(let n=654.5;n<=s.gateNorth;n+=.25){
@@ -191,8 +201,8 @@ export function mountRidgeCloudTerrace(owner:Object3D,field:FrontRidgeR30Field,e
   seam.open();let accepted=false;
   try{
    for(let n=662.5;n<=669;n+=.25)for(let e=298.75;e<=301.25;e+=.25){
-    const h=field.heightAt(e,n);
-    if(h===undefined||Math.abs(h-347)>.08||blocked(e,n,h,.27)){seamFailure=`front ${e},${n},${h}`;return false;}
+    const h=ridgeCloudSeamFootAt(field,e,n);
+    if(h===undefined||blocked(e,n,h,.27)){seamFailure=`front ${e},${n},${h}`;return false;}
     if(n>=666.5){const rh=rear(e,n);if(rh===undefined||Math.abs(rh-h)>.08){seamFailure=`rear ${e},${n},${rh}`;return false;}}
    }
    // A real terrace foot must reach the open corridor. No standalone gate.
