@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, InstancedMesh } from 'three';
+import { Group, type InstancedMesh } from 'three';
 import { createWarriorCityCandidate } from '../tools/voxel-tavern/town-blockout/underground-warrior-city-candidate.js';
 import { mountWarriorCa01ArchSample, warriorCa01ArchSample } from '../tools/voxel-tavern/town-blockout/underground-warrior-ca01-arch-sample.js';
 
@@ -23,7 +23,8 @@ test('CA01 KayKit silhouette becomes grounded voxel masonry repeated only at sup
     assert.ok(city.canStand(43, 0), 'the existing center route stays walkable beneath the raised arch');
     assert.ok(city.canStand(43, 1.7), 'the existing 3.4m contract opening stays unobstructed');
     assert.ok(city.colliders.length > 0);
-    assert.ok(city.ca01Arch.group.children.every((child) => child instanceof InstancedMesh));
+    assert.ok(city.ca01Arch.group.children.every((child) =>
+      'isInstancedMesh' in child && child.isInstancedMesh === true));
     assert.ok(warriorCa01ArchSample.bounds.maxY >= 7, 'visual arch preserves more than 3.2m of player clearance');
   } finally {
     city.dispose();

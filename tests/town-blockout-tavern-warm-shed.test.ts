@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { InstancedMesh, Light } from 'three';
 import { readWalkGeometry } from '../tools/voxel-tavern/town-blockout/landmark-kit.ts';
 import { roadCorridorKeepClear } from '../tools/voxel-tavern/town-blockout/road-clearance.ts';
 import {
@@ -22,8 +21,11 @@ test('the tavern warm shed keeps its entrance, shelter and four seats within its
   assert.equal(group.children.length, 2);
   let triangles = 0;
   group.traverse(node => {
-    assert.ok(!(node instanceof Light));
-    if (node instanceof InstancedMesh) triangles += node.geometry.index!.count / 3 * node.count;
+    assert.ok(!('isLight' in node && node.isLight === true));
+    if ('isInstancedMesh' in node && node.isInstancedMesh === true) {
+      const mesh = node as import('three').InstancedMesh;
+      triangles += mesh.geometry.index!.count / 3 * mesh.count;
+    }
   });
   assert.equal(triangles, 1536);
 

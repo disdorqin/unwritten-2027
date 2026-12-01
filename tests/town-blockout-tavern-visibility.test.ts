@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test, type TestContext } from 'node:test';
-import { Mesh, Vector3, type Group } from 'three';
+import { Vector3, type Group, type Mesh } from 'three';
 import {
   buildTavernLandmark, tavernInteriorContains, tavernModelToPlot, updateTavernInteriorVisibility,
 } from '../tools/voxel-tavern/town-blockout/landmark-tavern.ts';
@@ -27,7 +27,7 @@ function buildTavern(t: TestContext) {
 function visibleTavernMeshes(tavern: Group) {
   const meshes: Mesh[] = [];
   tavern.traverseVisible(object => {
-    if (object instanceof Mesh && object.name.startsWith('酒馆 · ')) meshes.push(object);
+    if ('isMesh' in object && object.isMesh === true && object.name.startsWith('酒馆 · ')) meshes.push(object as Mesh);
   });
   return meshes;
 }

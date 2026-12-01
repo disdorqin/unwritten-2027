@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { InstancedMesh } from 'three';
 import { createWarriorCityCandidate } from '../tools/voxel-tavern/town-blockout/underground-warrior-city-candidate.js';
 
 test('CA02 market and tavern storage props keep both public routes open', () => {
@@ -24,7 +23,8 @@ test('CA02 market and tavern storage props keep both public routes open', () => 
     ]);
     assert.equal(props.colliders.length, 16);
     assert.ok(props.group.children.length >= 4);
-    assert.ok(props.group.children.every((child) => child instanceof InstancedMesh));
+    assert.ok(props.group.children.every((child) =>
+      'isInstancedMesh' in child && child.isInstancedMesh === true));
     for (const site of props.sites) assert.equal(city.canStand(site.east, site.north), false, `${site.id} has a matching foot blocker`);
     for (const n of [-24.7, -22, -20, -18]) assert.equal(city.canStand(140, n), true, `market public route stays open at north ${n}`);
     for (const n of [16, 17, 18, 19, 20]) assert.equal(city.canStand(125, n), true, `tavern center route stays open at north ${n}`);

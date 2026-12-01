@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DataTexture, Group, InstancedMesh, MeshLambertMaterial, NearestFilter, PointLight } from 'three';
+import { Group, NearestFilter, type DataTexture, type InstancedMesh, type MeshLambertMaterial, type PointLight } from 'three';
 import {
   c2R30TavernBoxAllowed, c2R30TavernFixtureSite, c2R30TavernPalette,
   c2R30TavernPlan, mountTownC2R30Tavern,
@@ -104,7 +104,7 @@ test('C2 R02 uses the nine-colour 16px Nearest Lambert board in instanced batche
       assert.ok(stats.paletteCounts[family] > 0, `${family} absent from palette`);
     }
     const meshes: InstancedMesh[] = [];
-    tavern.group.traverse(object => { if (object instanceof InstancedMesh) meshes.push(object); });
+    tavern.group.traverse(object => { if ('isInstancedMesh' in object && object.isInstancedMesh === true) meshes.push(object as InstancedMesh); });
     const paletteMeshes = meshes.filter(mesh => mesh.name.startsWith('town-c2-r30-tavern/'));
     const sourcedMeshes = meshes.filter(mesh => mesh.name.startsWith('goal-a/kaykit-tavern-props/'));
     assert.equal(paletteMeshes.length, 9);
@@ -118,9 +118,11 @@ test('C2 R02 uses the nine-colour 16px Nearest Lambert board in instanced batche
     assert.ok(surface && surface.children.length > 0);
     let colours = 0;
     for (const mesh of meshes) {
-      assert.ok(mesh.material instanceof MeshLambertMaterial);
-      const map = mesh.material.map;
-      assert.ok(map instanceof DataTexture);
+      assert.ok(!Array.isArray(mesh.material));
+      const material = mesh.material as MeshLambertMaterial;
+      assert.ok('isMeshLambertMaterial' in material && material.isMeshLambertMaterial === true);
+      const map = material.map as DataTexture | null;
+      assert.ok(map && 'isDataTexture' in map && map.isDataTexture === true);
       assert.equal(map.image.width, mesh.name.startsWith('goal-a/kaykit-tavern-props/') ? 256 : 16);
       assert.equal(map.minFilter, NearestFilter);
       assert.equal(map.magFilter, NearestFilter);
@@ -153,7 +155,7 @@ test('C2 R02 warm pools are bounded by night and host light budget', () => {
   try {
     assert.equal(two.stats().realLightCount, 2);
     let lights = 0;
-    two.group.traverse(object => { if (object instanceof PointLight) lights++; });
+    two.group.traverse(object => { if ('isPointLight' in object && object.isPointLight === true) lights++; });
     assert.equal(lights, 2);
   } finally { two.dispose(); }
 });
@@ -162,7 +164,7 @@ test('C2 R02 dispose is idempotent and releases only owned GPU resources once', 
   const parent = new Group();
   const tavern = mountTownC2R30Tavern({ parent, readNight: () => true, readLightBudget: () => 2 });
   const meshes: InstancedMesh[] = [];
-  tavern.group.traverse(object => { if (object instanceof InstancedMesh) meshes.push(object); });
+  tavern.group.traverse(object => { if ('isInstancedMesh' in object && object.isInstancedMesh === true) meshes.push(object as InstancedMesh); });
   const geometry = meshes[0]!.geometry;
   const material = meshes[0]!.material as MeshLambertMaterial;
   const texture = material.map as DataTexture;
@@ -172,7 +174,7 @@ test('C2 R02 dispose is idempotent and releases only owned GPU resources once', 
   texture.addEventListener('dispose', () => counts.texture++);
   for (const mesh of meshes) mesh.addEventListener('dispose', () => counts.mesh++);
   const lights: PointLight[] = [];
-  tavern.group.traverse(object => { if (object instanceof PointLight) lights.push(object); });
+  tavern.group.traverse(object => { if ('isPointLight' in object && object.isPointLight === true) lights.push(object as PointLight); });
   for (const light of lights) {
     const original = light.dispose.bind(light);
     light.dispose = () => { counts.light++; original(); };
