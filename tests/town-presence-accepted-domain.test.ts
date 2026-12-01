@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { createWorldDomainTransferClient } from '../tools/voxel-tavern/town-blockout/world-domain-transfer-client.js';
+
+const sourceUrl = new URL('../tools/voxel-tavern/town-blockout/town-presence.ts', import.meta.url);
+
+test('presence snapshots are written only after validated accepted transfer and release without erasing recovery revision', async () => {
+  const source = await readFile(sourceUrl, 'utf8');
+  const accept = source.slice(source.indexOf('acceptWorldDomainTransfer(reply:'), source.indexOf('onAcceptedWorldDomainSnapshotChange(handler:'));
+  const disconnect = source.slice(source.indexOf('function disconnect(graceful: boolean)'), source.indexOf('function switchDomain('));
+  assert.match(accept, /!haveId[\s\S]*reply\.revision <= domainRevision/);
+  assert.match(accept, /acceptedDomainSnapshot = Object\.freeze\(\{ domainId: reply\.domain, revision: reply\.revision \}\)/);
+  assert.match(accept, /try \{ onAcceptedDomainSnapshotChange\?\.\(acceptedDomainSnapshot\);/);
+  assert.match(source, /acceptedWorldDomainSnapshot: \(\): AcceptedPresenceDomainSnapshot \| undefined => acceptedDomainSnapshot/);
+  assert.match(disconnect, /onAcceptedDomainSnapshotChange\?\.\(undefined\)/);
+  assert.doesNotMatch(disconnect, /acceptedDomainSnapshot\s*=/);
+  assert.doesNotMatch(disconnect, /domainRevision\s*=\s*0/);
+});
+
+test('an unmatched transfer reply cannot produce an accepted result for the presence adapter', async () => {
+  const sent: string[] = [];
+  const client = createWorldDomainTransferClient(message => { sent.push(message); return true; }, {
+    requestId: () => 'matched-request-001', timeoutMs: 1000,
+  });
+  const pending = client.request('alien-red-landing');
+  const request = JSON.parse(sent[0]!);
+  const accepted = { type: 'world-domain-transfer-result', kind: 'accepted', requestId: 'other-request-001',
+    domain: 'alien-red-landing', revision: 8, landing: { east: 10, north: 12, height: 2, yaw: 0.5 } };
+  assert.equal(client.receive(accepted), false);
+  assert.equal(client.pending(), 1);
+  assert.equal(client.receive({ ...accepted, requestId: request.requestId }), true);
+  assert.deepEqual(await pending, {
+    kind: 'accepted', requestId: request.requestId, domain: 'alien-red-landing', revision: 8,
+    landing: { east: 10, north: 12, height: 2, yaw: 0.5 },
+  });
+  client.disconnect();
+});
