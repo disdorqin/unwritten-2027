@@ -50,7 +50,7 @@ export function createNightBProductionController(input:Input){
  domain:()=>{const d=input.domain();return d==='mountain'?'town':d;},acceptLanding:input.acceptLanding});
  let serverRide:CableRideSnapshot|undefined,serverCableReady=false,rideRequestPending=false;
  p.onCableRideSnapshot?.((snapshot,supported,connected)=>{
-  if(!connected)return; // Preserve the last pose, but it is not request authority during a network gap.
+  if(!connected){serverCableReady=false;return;} // Preserve the last pose, but no action is available during a network gap.
   serverCableReady=supported;serverRide=snapshot;
   if(!supported||!snapshot){ride.clearRide();return;}
   if(snapshot.domain===p.currentWorldDomain?.()&&((snapshot.line===1&&(input.domain()==='town'||input.domain()==='mountain'))||(snapshot.line===2&&input.domain()==='summit'))){
