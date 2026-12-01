@@ -88,6 +88,10 @@ import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
 import { skyTransferEndpoints } from '../../../src/shared/sky-city-transfer';
 import { createGoalBWeiyangViewerHost } from './goal-b-weiyang-viewer-host.js';
+import { createGoalAFormalViewerHost } from './goal-a-formal-viewer-host.js';
+import { createGoalBFormalGardenViewerHost, GOAL_B_FORMAL_GARDEN_DOMAIN_IDS } from './goal-b-formal-garden-viewer-host.js';
+import { GOAL_A_DOMAINS } from './alien-world/core/goal-a-domains.js';
+import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest.js';
 import { addNewYearDecor } from './town-new-year';
 import { createSnowfall } from './snowfall';
 import { createFestival, makeTestFireworksTable } from './festival';
@@ -578,18 +582,32 @@ const weiyangKeyLight = new DirectionalLight(0xffe6c2, 2.2);
 weiyangKeyLight.position.set(12, 24, 8);
 weiyangScene.add(weiyangKeyLight);
 const weiyangViewerHost = createGoalBWeiyangViewerHost(weiyangScene);
+const alienScene = new Scene();
+alienScene.name = 'formal-ga21-accepted-landing-domain';
+alienScene.background = new Color('#101616');
+alienScene.add(new AmbientLight(0xc5d4c7, 1.55));
+const alienKeyLight = new DirectionalLight(0xf4e4bf, 1.8);
+alienKeyLight.position.set(18, 32, -12);
+alienScene.add(alienKeyLight);
+const goalAViewerHost = createGoalAFormalViewerHost(alienScene, { lod: 2 });
+const gardenViewerHost = createGoalBFormalGardenViewerHost(alienScene);
 let weiyangHostReady = false;
+let goalAHostReady = false;
+let gardenHostReady = false;
 let weiyangHostRevision = -1;
 let weiyangTransferPending = false;
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
-  void weiyangViewerHost.applyAcceptedDomain(snapshot).then(ready => {
-    if (!ready) return;
-    weiyangHostReady = weiyangViewerHost.status().ready;
-    weiyangHostRevision = snapshot?.domainId === 'weiyang-hub' ? snapshot.revision : -1;
+  void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
+    weiyangHostReady = weiyangApplied && weiyangViewerHost.status().ready;
+    goalAHostReady = goalAApplied && goalAViewerHost.current().ready;
+    gardenHostReady = gardenApplied && gardenViewerHost.current().ready;
+    weiyangHostRevision = weiyangHostReady && snapshot?.domainId === 'weiyang-hub' ? snapshot.revision : -1;
   }).catch(() => {
     weiyangHostReady = false;
+    goalAHostReady = false;
+    gardenHostReady = false;
     weiyangHostRevision = -1;
-    announceActivity('未央号资源加载失败；当前服务器域仍保持受理状态，稍后可重连恢复。');
+    announceActivity('跨域场景资源加载失败；不改变服务器受理状态，等待恢复。');
   });
 });
 let skyCityViewKind: 'ground' | 'summit' | 'city' = 'ground';
@@ -657,6 +675,75 @@ async function requestWeiyangReturn() {
   } catch {
     announceActivity('返航连接中断，位置保持在服务器最后受理区域。');
   } finally { weiyangTransferPending = false; }
+}
+async function requestWeiyangExpedition(domainId: string) {
+  if (weiyangTransferPending || !weiyangHostReady || (!GOAL_A_DOMAINS.some(domain => domain.id === domainId) && !gardenViewerHost.supports(domainId))) return;
+  const intent = weiyangViewerHost.selectExpeditionTarget({ east: x, north: n, height: ground }, domainId);
+  if (intent.kind !== 'request-transfer') {
+    announceActivity(intent.kind === 'out-of-reach' ? '请走到未央号远征港导航台前。' : '这个落区尚未接入本viewer的实际宿主。');
+    return;
+  }
+  weiyangTransferPending = true;
+  try {
+    const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
+    if (reply.kind !== 'accepted') {
+      announceActivity(reply.reason === 'locked' ? '远征门尚未获服务端授权，仍留在未央号。' : '远征未受理，仍留在未央号。');
+      return;
+    }
+    if (reply.domain !== domainId || !presence.acceptWorldDomainTransfer(reply, alienScene)) {
+      announceActivity('远征回复与落区注册不匹配；保持当前受理域。');
+      return;
+    }
+    resetMovement();
+    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
+    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+    faceFrom(x, n, ground + eye, yaw, pitch);
+    announceActivity(`服务器已受理，进入${GOAL_A_DOMAINS.find(domain => domain.id === domainId)?.pois[0]?.id ?? getGoalBExpeditionManifest(domainId)?.pois[0]?.id ?? domainId}。`);
+  } catch {
+    announceActivity('远征连接中断，位置保持在服务器最后受理区域。');
+  } finally { weiyangTransferPending = false; }
+}
+async function requestAlienReturn() {
+  if (weiyangTransferPending || (!goalAHostReady && !gardenHostReady)) return;
+  const foot = { east: x, north: n, height: ground };
+  const intent = gardenHostReady ? gardenViewerHost.returnIntent(foot) : goalAViewerHost.returnIntent(foot);
+  if (intent.kind !== 'request-transfer') {
+    announceActivity(intent.kind === 'out-of-reach' ? '请走到入口旁实体返航门。' : '返航锚尚未就绪。');
+    return;
+  }
+  weiyangTransferPending = true;
+  try {
+    const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
+    if (reply.kind !== 'accepted') {
+      announceActivity(reply.reason === 'locked' ? '返航尚未获服务端授权，仍留在当前落区。' : '返航未受理，仍留在当前落区。');
+      return;
+    }
+    if (reply.domain !== 'weiyang-hub' || !presence.acceptWorldDomainTransfer(reply, weiyangScene)) {
+      announceActivity('返航回复与未央号注册落点不匹配；保持当前受理域。');
+      return;
+    }
+    resetMovement();
+    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
+    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+    faceFrom(x, n, ground + eye, yaw, pitch);
+    announceActivity('服务器已受理，返回未央号远征港。');
+  } catch {
+    announceActivity('返航连接中断，位置保持在服务器最后受理区域。');
+  } finally { weiyangTransferPending = false; }
+}
+function openWeiyangExpeditionMenu() {
+  const panel = openPlace('未央号 · 远征港', '六个既有 GA21 落区由普通viewer承载；门权限、落点与提交均由服务端决定。');
+  const targets = [...GOAL_A_DOMAINS.map(domain => ({ id: domain.id, label: `${domain.planetId} · ${domain.pois[0]?.id ?? domain.id}` })),
+    ...GOAL_B_FORMAL_GARDEN_DOMAIN_IDS.map(id => ({ id, label: `${getGoalBExpeditionManifest(id)?.planetId ?? 'alien-garden'} · ${getGoalBExpeditionManifest(id)?.pois[0]?.id ?? id}` }))];
+  for (const domain of targets) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = domain.label;
+    button.onclick = () => { placeCard.close(); void requestWeiyangExpedition(domain.id); };
+    panel.append(button);
+  }
 }
 // A31 public world: one real four-sector owner and the existing far LOD.
 // Old ZA22 moving cabins and their independent mountain are review-only.
@@ -3034,6 +3121,17 @@ let craterTelescopeSpot:{east:number;north:number;height:number;range:number}|un
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open) return undefined;
   if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
+      weiyangViewerHost.canUseExpeditionConsole({ east: x, north: n, height: ground }))
+    return { label: weiyangTransferPending ? '正在申请远征…' : 'E · 打开远征港星图', run: openWeiyangExpeditionMenu };
+  if (presence.currentRoom().startsWith('alien-') && goalAHostReady &&
+      (goalAViewerHost.returnIntent({ east: x, north: n, height: ground }).kind === 'request-transfer' || gardenViewerHost.returnIntent({ east: x, north: n, height: ground }).kind === 'request-transfer')) {
+    return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回未央号', run: () => { void requestAlienReturn(); } };
+  }
+  if (presence.currentRoom().startsWith('alien-') && gardenHostReady &&
+      gardenViewerHost.returnIntent({ east: x, north: n, height: ground }).kind === 'request-transfer') {
+    return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回未央号', run: () => { void requestAlienReturn(); } };
+  }
+  if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
       weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground }).kind === 'request-transfer') {
     return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回小镇', run: () => { void requestWeiyangReturn(); } };
   }
@@ -4256,6 +4354,38 @@ function renderWeiyang(frameSeconds: number) {
   renderer.render(weiyangScene, camera);
 }
 
+function renderGoalADomain(frameSeconds: number) {
+  const dt = Math.min(.25, frameSeconds);
+  const { forward, right, sprint } = walkingAxes();
+  const magnitude = Math.hypot(forward, right);
+  const activeGarden = gardenHostReady && gardenViewerHost.current().ready;
+  const activeGoalA = goalAHostReady && goalAViewerHost.current().ready;
+  const activeDomain = activeGarden ? gardenViewerHost.current().mountedDomain : goalAViewerHost.current().mountedDomain;
+  if ((activeGoalA || activeGarden) && walking && !weiyangTransferPending && magnitude > .001) {
+    const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
+    const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
+    const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
+    const foot = { east: x, north: n, height: ground };
+    const moved = activeGarden ? gardenViewerHost.stepAtFoot(foot, x + east, n + north) : goalAViewerHost.stepAtFoot(foot, x + east, n + north);
+    if (moved) { x = moved.east; n = moved.north; ground = moved.height; }
+  }
+  storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+  faceFrom(x, n, ground + eye, yaw, pitch);
+  presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
+  presence.sample(walking && (activeGoalA || activeGarden), x, n, ground, playerBodyYaw());
+  presence.update(dt);
+  element('position').textContent = activeGoalA || activeGarden
+    ? `${activeDomain ?? '外星落区'} · 东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m${weiyangTransferPending ? ' · 返航受理中' : ''}`
+    : '外星落区 · 正在恢复服务器已受理地形';
+  touchWalk.setAllowed(walking && (activeGoalA || activeGarden) && !weiyangTransferPending);
+  crosshair.hidden = !lookAllowed();
+  touchJump.disabled = true;
+  museumMapButton.hidden = true;
+  snowballControls.hidden = true;
+  refreshPlayerControls();
+  renderer.render(alienScene, camera);
+}
+
 renderer.setAnimationLoop(now => {
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
@@ -4265,6 +4395,7 @@ renderer.setAnimationLoop(now => {
   if(document.body.classList.contains('town-entry-pending'))return;
   if (presence.currentRoom() === 'sky') { renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
+  if (presence.currentRoom().startsWith('alien-')) { renderGoalADomain(frameSeconds); return; }
   commitGateStep();
   cablePresentation.beginFrame();
   cableInput.tick();cableFrame=cableController.tick(playerBodyYaw());

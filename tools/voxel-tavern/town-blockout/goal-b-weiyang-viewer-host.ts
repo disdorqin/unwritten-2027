@@ -57,6 +57,20 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
   }
 
   /** Select one of the six registered landing domains at the physical console. */
+  function canUseExpeditionConsole(foot: WeiyangFoot) {
+    const scene = liveScene();
+    if (!scene || ![foot?.east, foot?.north, foot?.height].every(Number.isFinite)) {
+      return false;
+    }
+    // The console itself is a solid obstacle; select from the clear west-side
+    // approach, not from the overlapping terminal footprint.
+    const consoleFoot = { east: scene.expeditionPort.anchor.east - 1.8, north: scene.expeditionPort.anchor.north - 8.9,
+      height: scene.expeditionPort.anchor.height };
+    return Math.abs(foot.height - consoleFoot.height) <= .08 &&
+      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north) <= 2.65 &&
+      scene.walkableAt(foot.east, foot.north, 'middle', .28);
+  }
+
   function selectExpeditionTarget(foot: WeiyangFoot, targetDomain: string) {
     const scene = liveScene();
     if (!scene || ![foot?.east, foot?.north, foot?.height].every(Number.isFinite)) {
@@ -65,14 +79,7 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
     const target = scene.expeditionPort.directory.flatMap(gate => gate.targets)
       .find(candidate => candidate.domainId === targetDomain);
     if (!target) return { kind: 'invalid-target' as const };
-
-    // The console itself is a solid obstacle; select from the clear west-side
-    // approach, not from the overlapping terminal footprint.
-    const consoleFoot = { east: scene.expeditionPort.anchor.east - 1.8, north: scene.expeditionPort.anchor.north - 8.9,
-      height: scene.expeditionPort.anchor.height };
-    const onConsoleApproach = Math.abs(foot.height - consoleFoot.height) <= .08 &&
-      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north) <= 2.65 &&
-      scene.walkableAt(foot.east, foot.north, 'middle', .28);
+    const onConsoleApproach = canUseExpeditionConsole(foot);
     if (!onConsoleApproach) return { kind: 'out-of-reach' as const };
     if (!scene.selectExpeditionTargetDomain(targetDomain)) return { kind: 'invalid-target' as const };
     return Object.freeze({ kind: 'request-transfer' as const, domainId: target.domainId,
@@ -115,6 +122,6 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
       expeditionTargets: liveScene()?.expeditionPort.directory.flatMap(gate => gate.targets).length ?? 0 });
   }
 
-  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
+  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, canUseExpeditionConsole, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
     dispose: () => mount.dispose() });
 }
