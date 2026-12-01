@@ -11,7 +11,7 @@ const bare = process.env.ZA22_BARE === '1';
 const url = new URL(bare ? (process.env.ZA22_PROFILE==='1'?'/?profile&mRoadSurvey':'/') : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
-assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit'].includes(segment), segment);
+assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic'].includes(segment), segment);
 
 const spawn = [223, 180];
 const station = [
@@ -325,7 +325,8 @@ async function walkTo(page, evidence, target, label, precision=.46) {
 }
 import { createTerrainGrid, worldBounds } from './voxel-tavern/town-blockout/terrain.ts';
 import {smelterFootway} from './voxel-tavern/town-blockout/town-a-r30-west-landscape.ts';
-import { mountWestCraterRoad } from './voxel-tavern/town-blockout/town-za22-crater-road.ts';
+import { mountWestCraterRoad, craterWestSurvey } from './voxel-tavern/town-blockout/town-za22-crater-road.ts';
+import { createMeteorCrater, meteorCraterFixturePlan } from './voxel-tavern/town-blockout/meteor-crater.ts';
 
 async function picture(page,evidence,label){
   if(sampleFrames&&!bare){
@@ -408,6 +409,35 @@ try{
   const returned=await readPose(page);await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-223,p.north-180)<1);
   await picture(page,evidence,'town-returned');report.traversal={start,mouth,top:mouth,returned};
   }
+ }else if(segment==='birth-crater-mouth-diagnostic'){
+  assert.ok(!bare,'The obstruction diagnostic needs profile telemetry on the formal entry.');
+  const path=[...westShore.slice(0,-1),[71,161.8],[63,161],[2,159],[-12,159],[-40,159],[-40,160.25],[-70,160.25],[-71.5335167358,160.25],[-71.5335167358,159]];
+  for(const [i,p]of path.entries())await walkTo(page,evidence,p,'birth-crater-mouth-diagnostic-'+i,.65);
+  const mouth=await readPose(page);await picture(page,evidence,'crater-mouth-diagnostic');
+  report.traversal={mouth,scope:'profile-instrumented ordinary spawn route to authored crater entrance; diagnostic only'};
+ }else if(segment==='birth-crater-floor-roundtrip'){
+  assert.ok(bare,'The crater route must use the ordinary, non-profiled formal entry.');
+  const start=await readPose(page);
+  const path=[...westShore.slice(0,-1),[71,161.8],[63,161],[2,159],[-12,159],[-40,159],[-40,160.25],[-70,160.25],[-71.5335167358,160.25],[-71.5335167358,159]];
+  for(const [i,p]of path.entries())await walkTo(page,evidence,p,'birth-crater-approach-'+i,.65);
+  const yaw=road.anchor.yaw;
+  const crater=createMeteorCrater(meteorCraterFixturePlan);
+  const trail=Array.from({length:101},(_,i)=>{
+    const t=i/100,p=crater.mainTrailPoint(t);
+    return {east:craterWestSurvey.east+Math.cos(yaw)*p.east+Math.sin(yaw)*p.north,
+      north:craterWestSurvey.north-Math.sin(yaw)*p.east+Math.cos(yaw)*p.north,
+      height:road.lip.height+p.heightOffset,t};
+  });
+  for(const [i,p]of trail.entries()){
+    await walkTo(page,evidence,[p.east,p.north],`crater-trail-down-${i}`,1.1);
+    const pose=await readPose(page);
+    assert.ok(Math.abs(pose.height-p.height)<.65,`crater descent left the authored spiral at t=${p.t}: ${JSON.stringify({pose,expected:p.height})}`);
+  }
+  const bottom=await readPose(page);await picture(page,evidence,'birth-crater-floor');
+  for(const [i,p]of [...trail.slice(0,-1).reverse(),...path.slice().reverse().slice(1),spawn].entries())
+    await walkTo(page,evidence,[p.east??p[0],p.north??p[1]],`crater-trail-return-${i}`,1.1);
+  const returned=await readPose(page);await picture(page,evidence,'birth-crater-returned');
+  report.traversal={start,bottom,returned,scope:'continuous ordinary spawn→west crater road→authored spiral floor→same route back; native walking only'};
  }else if(segment==='night-r3-bare-west'){
   assert.ok(bare);
   const start=await readPose(page);

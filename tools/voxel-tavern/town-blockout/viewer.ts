@@ -3625,7 +3625,10 @@ function tryMove(nextX: number, nextN: number) {
     bodyRadius, surfaceAt(nextX, nextN, ground),localGeometry);
   const nextHeight = airHeight === undefined ? floor : feet;
   if (floor > limit || obstructed(nextX, nextN, nextHeight,localGeometry)) {
-    return reject(floor>limit?'floor':'obstructed',{floor,limit,ridge:productionRidge?.blocked(nextX,nextN,nextHeight),rail:railway.vehicleBlocks(nextX,nextN,nextHeight,bodyHeight,bodyRadius),boxes:[...localGeometry.colliders,...localGeometry.floors].filter(box=>nextHeight+surfaceEpsilon<box.max[1]&&nextHeight+bodyHeight-surfaceEpsilon>box.min[1]&&overlapsBody(nextX,nextN,box)).length});
+    const blockingBoxes=profileTown?[...localGeometry.colliders,...localGeometry.floors]
+      .filter(box=>nextHeight+surfaceEpsilon<box.max[1]&&nextHeight+bodyHeight-surfaceEpsilon>box.min[1]&&overlapsBody(nextX,nextN,box))
+      .slice(0,4).map(box=>({min:box.min,max:box.max})):undefined;
+    return reject(floor>limit?'floor':'obstructed',{floor,limit,ridge:productionRidge?.blocked(nextX,nextN,nextHeight),rail:railway.vehicleBlocks(nextX,nextN,nextHeight,bodyHeight,bodyRadius),boxes:blockingBoxes?.length??0,blockingBoxes});
   }
   if(!homeReturn&&!cloudRoute.active()&&airHeight===undefined&&productionRidge&&
     !productionRidge.allowsUphill({east:x,north:n,height:ground},{east:nextX,north:nextN,height:floor}))return reject('grade',{floor});

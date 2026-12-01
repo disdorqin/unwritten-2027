@@ -3,6 +3,10 @@ import { test } from 'node:test';
 import { bridgeAt, createTerrainGrid, layout, riverX, waterHeight, worldBounds } from '../tools/voxel-tavern/town-blockout/terrain.ts';
 import { createTownWater, shoreJumpDepth } from '../tools/voxel-tavern/town-blockout/town-water.ts';
 import { createTownPhysicsClock, townPhysicsDelta } from '../tools/voxel-tavern/town-blockout/town-physics-clock.ts';
+import { mountWestCraterRoad } from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.ts';
+import { buildCraterRailExtension } from '../tools/voxel-tavern/town-blockout/town-crater-rail-extension.ts';
+import { buildTownRailRoute } from '../tools/voxel-tavern/town-blockout/town-railway.ts';
+import { supportFootprintOverlaps } from '../tools/voxel-tavern/town-blockout/town-a-r30-oriented-support.ts';
 
 const grid = createTerrainGrid();
 const water = createTownWater(grid);
@@ -83,4 +87,30 @@ test('production physics clock skips profiling allocations unless explicitly ena
   assert.equal(clock.advance(townPhysicsDelta * 3, () => physicsSteps++), 0);
   assert.equal(physicsSteps, 2);
   assert.equal(clock.diagnostics(), undefined);
+});
+
+test('the crater public approach uses a collision-clear offset around the rail siding', () => {
+  const road = mountWestCraterRoad(worldBounds.depth, n => grid.groundHeightAt(0, n));
+  const rail = buildCraterRailExtension(grid, road, buildTownRailRoute(grid).points);
+  const groups = [road.group, rail.group];
+  const blocked = (east: number, north: number) => {
+    const feet = road.heightAt(east, north);
+    assert.ok(Number.isFinite(feet) && road.terrainReadyAt(east, north), `unsupported approach point ${east}, ${north}`);
+    if (road.fenceBlocks(east, north, feet!, .38)) return true;
+    return groups.some(group => ['colliders', 'floors'].some(kind =>
+      ((group.userData[kind] as readonly {min:readonly number[];max:readonly number[] }[] | undefined) ?? []).some(box =>
+        feet! + .025 < box.max[1]! && feet! + 1.8 - .025 > box.min[1]! &&
+        supportFootprintOverlaps(east, north, box as never, .38))));
+  };
+  assert.equal(Array.from({length:129},(_,i)=>-40-i*.25).some(east=>blocked(east,159)),true,
+    'the direct approach must retain the measured siding obstruction');
+
+  const detour = [[-40,159],[-40,160.25],[-70,160.25],[-71.5335167358,160.25],[-71.5335167358,159]] as const;
+  for (const [[e0,n0],[e1,n1]] of detour.slice(1).map((next,i)=>[detour[i]!,next] as const)) {
+    const steps=Math.ceil(Math.hypot(e1-e0,n1-n0)/.25);
+    for(let i=0;i<=steps;i++){
+      const t=i/steps,e=e0+(e1-e0)*t,n=n0+(n1-n0)*t;
+      assert.equal(blocked(e,n),false,`approved offset approach intersects a real rail/road box at ${e}, ${n}`);
+    }
+  }
 });
