@@ -11,7 +11,7 @@ const world: AircraftWorld = { contains: () => true,
   sweep: () => undefined, recoveryAt: () => feet };
 
 function fixture(authorized = true, assembled = true) {
-  let state: GoalBFlightState = { revision: 0, flight: null };
+  let state: GoalBFlightState = { revision: 0, inputSequence: 0, flight: null };
   let acceptedFeet = { ...feet };
   let engine: ReturnType<typeof createAircraftFlight> | undefined;
   const service = createGoalBFlightAuthority({

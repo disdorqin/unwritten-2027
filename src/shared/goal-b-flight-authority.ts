@@ -17,7 +17,7 @@ export type GoalBFlightControls = Readonly<{
 }>;
 
 export type GoalBFlightSnapshot = NonNullable<ReturnType<ReturnType<typeof createAircraftFlight>['snapshot']>>;
-export type GoalBFlightState = Readonly<{ revision: number; flight: GoalBFlightSnapshot | null }>;
+export type GoalBFlightState = Readonly<{ revision: number; inputSequence: number; flight: GoalBFlightSnapshot | null }>;
 export type GoalBFlightReject = 'unavailable' | 'not-authorized' | 'not-assembled' | 'bad-request' |
   'stale-sequence' | 'conflict' | 'runway-invalid' | 'launch-rejected';
 
@@ -67,7 +67,6 @@ function validControls(value: unknown): value is GoalBFlightControls {
  * Presence/service authority. Call tick() only from the server simulation loop.
  */
 export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
-  const lastSequence = new Map<string, number>();
   const engines = new Map<string, ReturnType<typeof createAircraftFlight>>();
   const locks = new Map<string, Promise<void>>();
 
@@ -89,7 +88,8 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     if (!playerId) return { kind: 'bad-request' };
     const current = await host.read(playerId), feet = host.acceptedFeet(playerId);
     const loadout = host.loadout(playerId), world = host.world(playerId), power = host.power(playerId), runway = host.runway(playerId);
-    if (!current || !Number.isSafeInteger(current.revision) || current.revision < 0 || !finitePoint(feet) ||
+    if (!current || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
+        !Number.isSafeInteger(current.inputSequence) || current.inputSequence < 0 || !finitePoint(feet) ||
         !world || !power || !runway) return { kind: 'unavailable' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
     if (!loadout?.snowWingClaimed || !loadout.boosterOwned || !loadout.aircraftAssembled) return { kind: 'not-assembled' };
@@ -97,7 +97,7 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     if (!engine.launchRunway(true, feet, runway)) return { kind: 'runway-invalid' };
     const flight = engine.snapshot();
     if (!flight) return { kind: 'launch-rejected' };
-    const next = { revision: current.revision + 1, flight };
+    const next = { revision: current.revision + 1, inputSequence: current.inputSequence, flight };
     const guard = () => host.canOperate(playerId) && finitePoint(host.acceptedFeet(playerId)) &&
       Math.hypot(host.acceptedFeet(playerId)!.east - feet.east, host.acceptedFeet(playerId)!.north - feet.north,
         host.acceptedFeet(playerId)!.height - feet.height) <= .25;
@@ -106,17 +106,16 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
       return { kind: 'conflict' };
     }
     engines.set(playerId, engine);
-    lastSequence.delete(playerId);
     return { kind: 'launched', state: next };
   }
 
   async function controlsOnce(playerId: string, request: unknown): Promise<
     { kind: 'accepted' | 'landing-rejected-recovering'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
     if (!playerId || !validControls(request)) return { kind: 'bad-request' };
-    const previousSequence = lastSequence.get(playerId);
-    if (previousSequence !== undefined && request.sequence <= previousSequence) return { kind: 'stale-sequence' };
     const current = await host.read(playerId);
-    if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0) return { kind: 'unavailable' };
+    if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
+        !Number.isSafeInteger(current.inputSequence) || current.inputSequence < 0) return { kind: 'unavailable' };
+    if (request.sequence <= current.inputSequence) return { kind: 'stale-sequence' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
     let engine = engines.get(playerId);
     if (!engine) {
@@ -138,14 +137,12 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
       acceptedFlight = recovery;
       kind = 'landing-rejected-recovering';
     }
-    const next = { revision: current.revision + 1, flight: acceptedFlight };
-    const guard = () => host.canOperate(playerId) && engines.get(playerId) === engine &&
-      lastSequence.get(playerId) === previousSequence;
+    const next = { revision: current.revision + 1, inputSequence: request.sequence, flight: acceptedFlight };
+    const guard = () => host.canOperate(playerId) && engines.get(playerId) === engine;
     if (!await host.commit(playerId, current.revision, next, guard)) {
       engines.delete(playerId);
       return { kind: 'conflict' };
     }
-    lastSequence.set(playerId, request.sequence);
     if (acceptedFlight.phase === 'landed') engines.delete(playerId);
     return { kind, state: next };
   }
