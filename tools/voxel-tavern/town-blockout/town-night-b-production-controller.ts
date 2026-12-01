@@ -76,7 +76,7 @@ export function createNightBProductionController(input:Input){
  }
  function actions(feet:Foot){
   if(![feet.east,feet.north,feet.height].every(Number.isFinite))return [];
-  if(rideRequestPending)return [];
+  if(rideRequestPending||(serverRide&&serverCableReady&&!ride.riding()))return [];
   if(ride.riding())return serverCableReady&&ride.exitCandidate()?[{id:'exit',label:'下车'}]:[];
   const d=input.domain(),line=d==='summit'?2:1;
   if(d!=='town'&&d!=='mountain'&&d!=='summit')return [];
@@ -139,7 +139,7 @@ export function createNightBProductionController(input:Input){
   const eligible=actions(feet).some(a=>a.id==='pry-cable')?(input.domain()==='summit'?2:1):undefined;
   pry.update(held,eligible);
  }
- return {tick,actions,action,requestRideAction,rideRequestPending:()=>rideRequestPending,updateRepairHold,repairHolding:pry.active,riding:ride.riding,pose:ride.pose,
+ return {tick,actions,action,requestRideAction,rideRequestPending:()=>rideRequestPending||!!(serverRide&&serverCableReady&&!ride.riding()),updateRepairHold,repairHolding:pry.active,riding:ride.riding,pose:ride.pose,
   /** Only the verified physical impact listener may call this. */
   reportFrontImpact(kind:'sled'|'big-snowball'|'snowball'|'snow-wall',impact:Foot){
    const domain=input.domain();if(!front||(domain!=='town'&&domain!=='mountain')||ride.riding()||p.getCableLineState(1)?.stage!=='dormant'||![impact.east,impact.north,impact.height].every(Number.isFinite))return false;
