@@ -46,6 +46,16 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
     return scene.step(foot, east, north, deck);
   }
 
+  /** Resolve the accepted foot to the closest authored deck; never infer a deck from a client target. */
+  function stepAtHeight(foot: WeiyangFoot, east: number, north: number) {
+    const scene = liveScene();
+    if (!scene || !Number.isFinite(foot?.height)) return;
+    const deck = (Object.entries(scene.decks) as [WeiyangDeck, { height: number }][])
+      .sort((a, b) => Math.abs(a[1].height - foot.height) - Math.abs(b[1].height - foot.height))[0];
+    if (!deck || Math.abs(deck[1].height - foot.height) > .08) return;
+    return scene.step(foot, east, north, deck[0]);
+  }
+
   /** Select one of the six registered landing domains at the physical console. */
   function selectExpeditionTarget(foot: WeiyangFoot, targetDomain: string) {
     const scene = liveScene();
@@ -70,6 +80,24 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
       targetDomain: target.domainId, authority: 'server-required' as const });
   }
 
+  /** Return only from the authored physical throat; the server still decides and resolves the landing. */
+  function selectReturnTarget(foot: WeiyangFoot) {
+    const scene = liveScene();
+    if (!scene || ![foot?.east, foot?.north, foot?.height].every(Number.isFinite)) {
+      return { kind: 'unavailable' as const };
+    }
+    const anchor = scene.expeditionPort.anchor;
+    const dx = foot.east - anchor.east, dz = -(foot.north - anchor.north);
+    const localEast = dx * Math.cos(anchor.yaw) - dz * Math.sin(anchor.yaw);
+    const localSouth = dx * Math.sin(anchor.yaw) + dz * Math.cos(anchor.yaw);
+    const atThroat = Math.abs(localEast) <= 1.35 && localSouth >= .9 && localSouth <= 5.8 &&
+      Math.abs(foot.height - anchor.height) <= .08 &&
+      scene.walkableAt(foot.east, foot.north, 'middle', .28);
+    if (!atThroat) return { kind: 'out-of-reach' as const };
+    return Object.freeze({ kind: 'request-transfer' as const, sourceDomain: goalBExpeditionHubDomain,
+      targetDomain: 'town' as const, authority: 'server-required' as const });
+  }
+
   /** A UI may display these microgames as local-only; none can change story/transfer state. */
   function activitySnapshot() {
     const scene = liveScene();
@@ -87,6 +115,6 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
       expeditionTargets: liveScene()?.expeditionPort.directory.flatMap(gate => gate.targets).length ?? 0 });
   }
 
-  return Object.freeze({ applyAcceptedDomain, step, selectExpeditionTarget, activitySnapshot, status,
+  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
     dispose: () => mount.dispose() });
 }

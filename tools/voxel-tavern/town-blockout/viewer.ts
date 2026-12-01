@@ -87,6 +87,7 @@ import { createFrontRidgeCloudBand } from './front-ridge-cloud-band';
 import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
 import { skyTransferEndpoints } from '../../../src/shared/sky-city-transfer';
+import { createGoalBWeiyangViewerHost } from './goal-b-weiyang-viewer-host.js';
 import { addNewYearDecor } from './town-new-year';
 import { createSnowfall } from './snowfall';
 import { createFestival, makeTestFireworksTable } from './festival';
@@ -566,6 +567,31 @@ const skyCityScene = new Scene();
 skyCityScene.background = new Color('#adc2dd');
 skyCityScene.fog = weatherFog;
 const skyCityHost = mountSkyCityHost(skyCityScene, skyCityApproachSite);
+// The accepted-domain Weiyang host is rendered by the same ordinary viewer,
+// never by a parallel entry page. Its scene resources exist only while the
+// server-accepted domain snapshot is live; disconnect releases the host.
+const weiyangScene = new Scene();
+weiyangScene.name = 'formal-weiyang-presence-domain';
+weiyangScene.background = new Color('#080e18');
+weiyangScene.add(new AmbientLight(0xa6b6ce, 1.6));
+const weiyangKeyLight = new DirectionalLight(0xffe6c2, 2.2);
+weiyangKeyLight.position.set(12, 24, 8);
+weiyangScene.add(weiyangKeyLight);
+const weiyangViewerHost = createGoalBWeiyangViewerHost(weiyangScene);
+let weiyangHostReady = false;
+let weiyangHostRevision = -1;
+let weiyangTransferPending = false;
+presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
+  void weiyangViewerHost.applyAcceptedDomain(snapshot).then(ready => {
+    if (!ready) return;
+    weiyangHostReady = weiyangViewerHost.status().ready;
+    weiyangHostRevision = snapshot?.domainId === 'weiyang-hub' ? snapshot.revision : -1;
+  }).catch(() => {
+    weiyangHostReady = false;
+    weiyangHostRevision = -1;
+    announceActivity('未央号资源加载失败；当前服务器域仍保持受理状态，稍后可重连恢复。');
+  });
+});
 let skyCityViewKind: 'ground' | 'summit' | 'city' = 'ground';
 let skyTransferPending = false;
 let skyTransferHintAt = -Infinity;
@@ -603,6 +629,34 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
   } catch {
     announceActivity('转场连接中断，位置保持在服务端最后受理区域。');
   } finally { skyTransferPending = false; }
+}
+async function requestWeiyangReturn() {
+  if (weiyangTransferPending || !weiyangHostReady) return;
+  const intent = weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground });
+  if (intent.kind !== 'request-transfer') {
+    announceActivity(intent.kind === 'out-of-reach' ? '请走到未央号远征港的实体返航廊口。' : '返航受理点尚未就绪。');
+    return;
+  }
+  weiyangTransferPending = true;
+  try {
+    const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
+    if (reply.kind !== 'accepted') {
+      announceActivity(reply.reason === 'locked' ? '返航尚未获服务端授权，仍留在未央号。' : '返航未受理，仍留在未央号。');
+      return;
+    }
+    if (reply.domain !== 'town' || !presence.acceptWorldDomainTransfer(reply, scene)) {
+      announceActivity('返航回复与当前正式域不匹配；保留原场景等待恢复。');
+      return;
+    }
+    resetMovement();
+    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
+    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+    faceFrom(x, n, ground + eye, yaw, pitch);
+    announceActivity('服务器已受理，返回原小镇。');
+  } catch {
+    announceActivity('返航连接中断，位置保持在服务器最后受理区域。');
+  } finally { weiyangTransferPending = false; }
 }
 // A31 public world: one real four-sector owner and the existing far LOD.
 // Old ZA22 moving cabins and their independent mountain are review-only.
@@ -2979,6 +3033,10 @@ let craterTelescopeActive = false;
 let craterTelescopeSpot:{east:number;north:number;height:number;range:number}|undefined;
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open) return undefined;
+  if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
+      weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground }).kind === 'request-transfer') {
+    return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回小镇', run: () => { void requestWeiyangReturn(); } };
+  }
   if (presence.currentRoom() === 'sky' && skyEndpointNear(skyTransferEndpoints.sky)) {
     return { label: skyTransferPending ? '正在申请返回星港坪…' : '按 E 请求返回星港坪',
       run: () => { void requestSkyDomain('summit'); } };
@@ -4170,6 +4228,34 @@ function renderSkyCity(frameSeconds: number) {
   renderer.render(skyCityScene, camera);
 }
 
+function renderWeiyang(frameSeconds: number) {
+  const dt = Math.min(.25, frameSeconds);
+  const { forward, right, sprint } = walkingAxes();
+  const magnitude = Math.hypot(forward, right);
+  if (weiyangHostReady && walking && !weiyangTransferPending && magnitude > .001) {
+    const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
+    const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
+    const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
+    const moved = weiyangViewerHost.stepAtHeight({ east: x, north: n, height: ground }, x + east, n + north);
+    if (moved) { x = moved.east; n = moved.north; ground = moved.height; }
+  }
+  storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+  faceFrom(x, n, ground + eye, yaw, pitch);
+  presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
+  presence.sample(walking && weiyangHostReady, x, n, ground, playerBodyYaw());
+  presence.update(dt);
+  element('position').textContent = weiyangHostReady
+    ? `未央号 · ${x.toFixed(1)} m / ${n.toFixed(1)} m · 域修订 ${weiyangHostRevision}${weiyangTransferPending ? ' · 返航受理中' : ''}`
+    : '未央号 · 正在恢复服务器已受理场景';
+  touchWalk.setAllowed(walking && weiyangHostReady && !weiyangTransferPending);
+  crosshair.hidden = !lookAllowed();
+  touchJump.disabled = true;
+  museumMapButton.hidden = true;
+  snowballControls.hidden = true;
+  refreshPlayerControls();
+  renderer.render(weiyangScene, camera);
+}
+
 renderer.setAnimationLoop(now => {
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
@@ -4178,6 +4264,7 @@ renderer.setAnimationLoop(now => {
   // screen. Do not render or accept movement into a half-built world.
   if(document.body.classList.contains('town-entry-pending'))return;
   if (presence.currentRoom() === 'sky') { renderSkyCity(frameSeconds); return; }
+  if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
   commitGateStep();
   cablePresentation.beginFrame();
   cableInput.tick();cableFrame=cableController.tick(playerBodyYaw());

@@ -44,6 +44,10 @@ test('movement and expedition intent require accepted hub, console footing and n
     assert.equal(host.step({ east: 294, north: 256, height: 0 }, 294.1, 256, 'middle'), undefined);
     assert.equal(await host.applyAcceptedDomain({ domainId: goalBExpeditionHubDomain, revision: 4 }), true);
     assert.ok(host.step({ east: 294, north: 256, height: 0 }, 294.1, 256, 'middle'));
+    assert.ok(host.stepAtHeight({ east: 294, north: 256, height: 0 }, 294.1, 256),
+      'the ordinary viewer resolves the deck from accepted foot height');
+    assert.equal(host.stepAtHeight({ east: 294, north: 256, height: 40 }, 294.1, 256), undefined,
+      'unmapped heights cannot be treated as a valid deck');
 
     const before = host.status();
     const noAuthority = host.selectExpeditionTarget({ east: 256, north: 240, height: 0 }, 'alien-red-landing');
@@ -56,6 +60,18 @@ test('movement and expedition intent require accepted hub, console footing and n
       assert.equal(selection.targetDomain, 'alien-red-landing');
     }
     assert.deepEqual(host.status(), before);
+  } finally { await host.dispose(); }
+});
+
+test('the ordinary-viewer return intent is only exposed on the physical hub throat and stays server-owned', async () => {
+  const host = await fixture();
+  try {
+    assert.equal(host.selectReturnTarget({ east: 256, north: 218, height: 0 }).kind, 'unavailable');
+    assert.equal(await host.applyAcceptedDomain({ domainId: goalBExpeditionHubDomain, revision: 5 }), true);
+    assert.equal(host.selectReturnTarget({ east: 280, north: 256, height: 0 }).kind, 'out-of-reach');
+    assert.deepEqual(host.selectReturnTarget({ east: 256, north: 215.2, height: 0 }), {
+      kind: 'request-transfer', sourceDomain: goalBExpeditionHubDomain, targetDomain: 'town', authority: 'server-required',
+    });
   } finally { await host.dispose(); }
 });
 
