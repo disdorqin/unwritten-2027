@@ -673,9 +673,16 @@ try{
   const take=async(label)=>{const f=await state();assert.equal(f.ridge.roads,4);assert.ok(f.calls>0&&f.triangles>0);
    const w=f.weatherCycle;assert.ok(w&&Number.isFinite(w.phase)&&w.phase>=0&&w.phase<1&&Number.isFinite(w.dawnEpoch));
    assert.ok(Number.isFinite(w.visibility)&&w.visibility>0&&w.snow>0&&f.fogFar>f.fogNear);
-   snapshots.push({label,foot:f.ridge.foot,calls:f.calls,triangles:f.triangles,ridge:f.ridge,weatherCycle:w,fogNear:f.fogNear,fogFar:f.fogFar,points:f.points,summitProduction:f.summitProduction});
+   snapshots.push({label,foot:f.ridge.foot,calls:f.calls,triangles:f.triangles,ridge:f.ridge,weatherCycle:w,fogNear:f.fogNear,fogFar:f.fogFar,points:f.points,summitProduction:f.summitProduction,worldInventory:f.worldInventory});
    await picture(page,evidence,label);};
   await take('normal-entry');
+  const inventory=initial.worldInventory;
+  assert.ok(inventory&&inventory.landmarkGroups>=10,JSON.stringify(inventory));
+  for(const id of ['clocktower','tavern','memorial','crater','frontRidge'])assert.equal(inventory[id],true,`canonical entry missing ${id}: ${JSON.stringify(inventory)}`);
+  const runtime=await page.evaluate(()=>({title:document.title,entryModule:document.querySelector('#scene canvas')?'town-blockout/town-entry.ts → viewer.ts':'missing',scripts:performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/\.js(?:\?|$)/.test(n)).slice(-16),presenceStatus:document.querySelector('#town-presence-status')?.textContent??'',webgl:document.querySelector('#scene canvas')?.getContext('webgl2')?.getParameter(0x1F02)??null}));
+  assert.equal(runtime.entryModule,'town-blockout/town-entry.ts → viewer.ts');
+  assert.ok(report.paths[0].sockets.some(url=>url.includes('/presence')),'formal town must connect to Presence');
+  report.canonicalEntry={html:'tools/voxel-tavern/town-blockout.html',module:'tools/voxel-tavern/town-blockout/town-entry.ts',viewer:'tools/voxel-tavern/town-blockout/viewer.ts',runtime,worldInventory:inventory};
   await page.locator('#town-panel-toggle').click();
   await page.locator('#jump').selectOption({label:'山口站'});
   if(await page.locator('#town-settings').evaluate(d=>d.open))await page.locator('#town-settings-close').click();
