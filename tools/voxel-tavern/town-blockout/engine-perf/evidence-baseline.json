@@ -1,0 +1,480 @@
+{
+  "schema": "town-engine-perf/evidence-baseline@1",
+  "recordedAt": "2026-11-29T17:41:24.841Z",
+  "environment": "Windows 10, headless Chrome 158 (ANGLE D3D11), 960x540, Vite dev server",
+  "notes": [
+    "Deterministic counters captured from the real-WebGL verifiers. A candidate that changes draws, triangles, chunks, bytes or AO/lightmap texels must update this file explicitly (tools/verify-engine-perf-candidate.mjs --update-baseline).",
+    "Timings (bakeMs, loadMs, fetchMs) are deliberately excluded: they vary per machine and are not part of the same-content claim.",
+    "Alpha/lit pixel counts are render readings and carry a tolerance."
+  ],
+  "stages": {
+    "impostor-runtime": {
+      "evidence": ".evidence/engine-perf/pf02c-impostor-runtime.json",
+      "expect": {
+        "stats.loadedPrototypes": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "stats.instances": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "stats.draws": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "stats.renderTriangles": {
+          "value": 6,
+          "tolerance": 0
+        },
+        "stats.uploads": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.matrixWrites": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "stats.tileWrites": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "stats.secondFrameUploads": {
+          "value": 0,
+          "tolerance": 0
+        },
+        "stats.secondFrameWrites": {
+          "value": 0,
+          "tolerance": 0
+        },
+        "stats.alphaPixels": {
+          "value": 85,
+          "tolerance": 15
+        },
+        "stats.litPixels": {
+          "value": 65,
+          "tolerance": 15
+        }
+      }
+    },
+    "impostor-lod-ab": {
+      "evidence": ".evidence/engine-perf/pf02c-impostor-lod.json",
+      "expect": {
+        "baseline.calls": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "baseline.triangles": {
+          "value": 19008,
+          "tolerance": 0
+        },
+        "hybrid.calls": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "hybrid.triangles": {
+          "value": 3294,
+          "tolerance": 0
+        },
+        "hybrid.near": {
+          "value": 42,
+          "tolerance": 0
+        },
+        "hybrid.far": {
+          "value": 135,
+          "tolerance": 0
+        },
+        "hybrid.culled": {
+          "value": 87,
+          "tolerance": 0
+        },
+        "hybrid.held": {
+          "value": 14,
+          "tolerance": 0
+        }
+      }
+    },
+    "compiler-sample": {
+      "evidence": ".evidence/engine-perf/pf02a-compiler-sample.json",
+      "expect": {
+        "stats.sourceDraws": {
+          "value": 18,
+          "tolerance": 0
+        },
+        "stats.drawsAfter": {
+          "value": 8,
+          "tolerance": 0
+        },
+        "stats.mergeBatches": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.instanceBatches": {
+          "value": 4,
+          "tolerance": 0
+        },
+        "stats.instancedPlacements": {
+          "value": 10,
+          "tolerance": 0
+        },
+        "stats.mergedMembers": {
+          "value": 6,
+          "tolerance": 0
+        },
+        "stats.chunks": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "stats.aoBakedGeometries": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.aoBakedVertices": {
+          "value": 1032,
+          "tolerance": 0
+        },
+        "stats.maskedCount": {
+          "value": 16,
+          "tolerance": 0
+        },
+        "stats.callsAfter": {
+          "value": 8,
+          "tolerance": 0
+        },
+        "stats.exempt.pick-owner": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "stats.exempt.dynamic-ancestor": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "stats.wallCornerBrightness": {
+          "value": 0.847222218910853,
+          "tolerance": 0.02
+        }
+      }
+    },
+    "voxel-ao": {
+      "evidence": ".evidence/engine-perf/pf04a-voxel-ao.json",
+      "expect": {
+        "stats.quads": {
+          "value": 680,
+          "tolerance": 0
+        },
+        "stats.vertices": {
+          "value": 2720,
+          "tolerance": 0
+        },
+        "stats.draws": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.triangles": {
+          "value": 1360,
+          "tolerance": 0
+        },
+        "stats.aoCorner": {
+          "value": 188.1,
+          "tolerance": 1
+        },
+        "stats.aoCenter": {
+          "value": 218.84,
+          "tolerance": 1
+        },
+        "stats.flatCorner": {
+          "value": 219.33,
+          "tolerance": 0.5
+        },
+        "stats.flatCenter": {
+          "value": 219.33,
+          "tolerance": 0.5
+        }
+      }
+    },
+    "mesh-ao": {
+      "evidence": ".evidence/engine-perf/pf04b-mesh-ao.json",
+      "expect": {
+        "stats.bakedMeshes": {
+          "value": 5,
+          "tolerance": 0
+        },
+        "stats.bakedVertices": {
+          "value": 2544,
+          "tolerance": 0
+        },
+        "stats.triangles": {
+          "value": 1696,
+          "tolerance": 0
+        },
+        "stats.draws": {
+          "value": 10,
+          "tolerance": 0
+        },
+        "stats.aoFloorNear": {
+          "value": 90.6,
+          "tolerance": 1
+        },
+        "stats.aoFloorOpen": {
+          "value": 102.67,
+          "tolerance": 1
+        },
+        "stats.aoWallBottom": {
+          "value": 118.13,
+          "tolerance": 1
+        },
+        "stats.aoWallTop": {
+          "value": 140.33,
+          "tolerance": 1
+        }
+      }
+    },
+    "mesh-lightmap": {
+      "evidence": ".evidence/engine-perf/pf04b-mesh-lightmap.json",
+      "expect": {
+        "baked.rectangles": {
+          "value": 7,
+          "tolerance": 0
+        },
+        "baked.atlasSize": {
+          "value": 512,
+          "tolerance": 0
+        },
+        "baked.lightmappedMeshes": {
+          "value": 7,
+          "tolerance": 0
+        },
+        "baked.uv1Meshes": {
+          "value": 7,
+          "tolerance": 0
+        },
+        "baked.texels": {
+          "value": 136294,
+          "tolerance": 0
+        },
+        "baked.pointLights": {
+          "value": 0,
+          "tolerance": 0
+        },
+        "baked.shadowCastingLights": {
+          "value": 0,
+          "tolerance": 0
+        },
+        "baked.occluded": {
+          "value": 8456,
+          "tolerance": 4000
+        },
+        "baked.atlasLitTexels": {
+          "value": 141017,
+          "tolerance": 5000
+        },
+        "realtime.pointLights": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "realtime.shadowCastingLights": {
+          "value": 1,
+          "tolerance": 0
+        },
+        "realtime.lightmappedMeshes": {
+          "value": 0,
+          "tolerance": 0
+        }
+      }
+    },
+    "static-pack-town": {
+      "evidence": ".evidence/engine-perf/pf06-static-pack.json",
+      "expect": {
+        "stats.loadedChunks": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.draws": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.triangles": {
+          "value": 240,
+          "tolerance": 0
+        },
+        "stats.vertices": {
+          "value": 720,
+          "tolerance": 0
+        },
+        "stats.bytes": {
+          "value": 28800,
+          "tolerance": 0
+        },
+        "stats.materialKeys": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.vertexColorChunks": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.revision": {
+          "value": "be120c85",
+          "tolerance": 0
+        }
+      }
+    },
+    "static-pack-region": {
+      "evidence": ".evidence/engine-perf/pf05-region-pack-runtime.json",
+      "expect": {
+        "packs.station-40m.ok": {
+          "value": true,
+          "tolerance": 0
+        },
+        "packs.station-80m.ok": {
+          "value": true,
+          "tolerance": 0
+        },
+        "packs.station-120m.ok": {
+          "value": true,
+          "tolerance": 0
+        },
+        "stats.loadedChunks": {
+          "value": 13,
+          "tolerance": 0
+        },
+        "stats.draws": {
+          "value": 13,
+          "tolerance": 0
+        },
+        "stats.triangles": {
+          "value": 4638,
+          "tolerance": 0
+        },
+        "stats.vertices": {
+          "value": 10886,
+          "tolerance": 0
+        },
+        "stats.bytes": {
+          "value": 374880,
+          "tolerance": 0
+        },
+        "stats.materialKeys": {
+          "value": 12,
+          "tolerance": 0
+        },
+        "stats.revision": {
+          "value": "d889a693",
+          "tolerance": 0
+        }
+      }
+    },
+    "sky-city": {
+      "evidence": ".evidence/engine-perf/pf05-sky-city-region.json",
+      "expect": {
+        "stats.callsBefore": {
+          "value": 112,
+          "tolerance": 0
+        },
+        "stats.callsAfter": {
+          "value": 87,
+          "tolerance": 0
+        },
+        "stats.trianglesBefore": {
+          "value": 111768,
+          "tolerance": 0
+        },
+        "stats.trianglesAfter": {
+          "value": 111768,
+          "tolerance": 0
+        },
+        "stats.chunks": {
+          "value": 5,
+          "tolerance": 0
+        },
+        "stats.candidates": {
+          "value": 106,
+          "tolerance": 0
+        },
+        "stats.masked": {
+          "value": 67,
+          "tolerance": 0
+        },
+        "stats.mergeBatches": {
+          "value": 12,
+          "tolerance": 0
+        },
+        "stats.instanceBatches": {
+          "value": 30,
+          "tolerance": 0
+        },
+        "stats.proxyTriangles": {
+          "value": 79450,
+          "tolerance": 0
+        }
+      }
+    },
+    "underground": {
+      "evidence": ".evidence/engine-perf/pf05-underground-region.json",
+      "expect": {
+        "stats.callsBefore": {
+          "value": 185,
+          "tolerance": 0
+        },
+        "stats.callsAfter": {
+          "value": 163,
+          "tolerance": 0
+        },
+        "stats.trianglesBefore": {
+          "value": 167536,
+          "tolerance": 0
+        },
+        "stats.trianglesAfter": {
+          "value": 215220,
+          "tolerance": 0
+        },
+        "stats.chunks": {
+          "value": 22,
+          "tolerance": 0
+        },
+        "stats.candidates": {
+          "value": 200,
+          "tolerance": 0
+        },
+        "stats.masked": {
+          "value": 167,
+          "tolerance": 0
+        },
+        "stats.instanceBatches": {
+          "value": 96,
+          "tolerance": 0
+        }
+      }
+    },
+    "variant-switch": {
+      "evidence": ".evidence/engine-perf/pf02b-variant-switch.json",
+      "expect": {
+        "stats.builds": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.uploads": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.cacheHits": {
+          "value": 2,
+          "tolerance": 0
+        },
+        "stats.switches": {
+          "value": 4,
+          "tolerance": 0
+        },
+        "stats.active": {
+          "value": "on",
+          "tolerance": 0
+        },
+        "stats.glError": {
+          "value": 0,
+          "tolerance": 0
+        }
+      }
+    }
+  },
+  "candidateProfileFingerprint": "799be123"
+}

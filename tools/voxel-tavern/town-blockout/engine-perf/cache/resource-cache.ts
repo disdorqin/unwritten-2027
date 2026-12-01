@@ -14,7 +14,7 @@ export class ResourceCache<T>{
   this.items.set(key,{resource,pins:0,stamp:++this.stamp});this.total+=resource.bytes;return true;
  }
  acquire(key:string){const item=this.items.get(key);if(!item)return undefined;item.pins++;item.stamp=++this.stamp;let released=false;
-  return {value:item.resource.value,release:()=>{if(!released){released=true;item.pins--;}}};
+  return {value:item.resource.value,bytes:item.resource.bytes,release:()=>{if(!released){released=true;item.pins--;}}};
  }
  remove(key:string){const item=this.items.get(key);if(!item||item.pins)return false;this.items.delete(key);this.total-=item.resource.bytes;item.resource.dispose();return true;}
  clear(){for(const key of this.items.keys())this.remove(key);}

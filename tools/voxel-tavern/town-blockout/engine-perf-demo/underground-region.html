@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>engine-perf underground region compile</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #07090d; overflow: hidden; }
+      canvas { display: block; }
+      #status {
+        position: fixed; left: 8px; top: 8px; z-index: 2;
+        font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #cfe3ff; background: rgba(6, 12, 20, .72); padding: 4px 8px; border-radius: 4px;
+        white-space: pre; pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">booting</div>
+    <script type="module" src="./underground-region.ts"></script>
+  </body>
+</html>

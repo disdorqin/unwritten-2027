@@ -1,9 +1,14 @@
 import {readFileSync} from 'node:fs';
 import {summarizeFrames} from '../tools/voxel-tavern/town-blockout/engine-perf/metrics/frame-profiler.ts';
+import {
+  candidateProfileFingerprint,
+  validateCandidateProfile,
+} from '../tools/voxel-tavern/town-blockout/engine-perf/candidate-profile.ts';
 // Run with node --import tsx. This checks declared evidence, not hardware
 // authenticity. The reviewer must inspect raw captures and production SHA.
 const file=process.argv[2];
-if(!file){console.error('Usage: node --import tsx tools/check-engine-perf-release.mjs <evidence.json>');process.exit(2);}
+const requireProfile=process.argv.includes('--require-profile');
+if(!file){console.error('Usage: node --import tsx tools/check-engine-perf-release.mjs <evidence.json> [--require-profile]');process.exit(2);}
 const report=JSON.parse(readFileSync(file==='-'?0:file,'utf8'));
 const issues=[];
 const need=(ok,msg)=>{if(!ok)issues.push(msg);};
@@ -11,6 +16,29 @@ const sha=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s);
 need(report.scope==='production-browser','production-browser evidence required');
 need(sha(report.baselineSha)&&sha(report.candidateSha)&&report.baselineSha!==report.candidateSha,'distinct full SHAs');
 for(const k of ['sameContent','sameQuality','coverage','collision','interaction','multiplayer','rollback'])need(report.checks?.[k]===true,'missing acceptance: '+k);
+
+// PF07: bind the evidence to the exact candidate profile that produced it.
+// The profile is optional so historical evidence still parses, but once it is
+// present the fingerprint, the declared scopes and the frame budgets must all
+// agree with it; --require-profile makes it mandatory for a release.
+const profile=report.candidateProfile;
+if(profile===undefined){
+  if(requireProfile)issues.push('candidate profile required but missing');
+}else{
+  for(const problem of validateCandidateProfile(profile))issues.push('candidate profile: '+problem);
+  const fingerprint=candidateProfileFingerprint(profile);
+  need(report.candidateProfileFingerprint===fingerprint,'candidate profile fingerprint mismatch (declared '+String(report.candidateProfileFingerprint)+' != '+fingerprint+')');
+  const scopes=Array.isArray(report.evidenceScopes)?report.evidenceScopes:[];
+  for(const scope of profile.evidenceScopes??[])need(scopes.includes(scope),'candidate profile evidence scope missing: '+scope);
+  for(const run of Array.isArray(report.runs)?report.runs:[]){
+    for(const frame of Array.isArray(run.candidate)?run.candidate:[]){
+      need(frame.draws<=profile.budgets.maxDraws,'candidate frame exceeds maxDraws: '+frame.draws+'>'+profile.budgets.maxDraws);
+      need(frame.triangles<=profile.budgets.maxTriangles,'candidate frame exceeds maxTriangles: '+frame.triangles+'>'+profile.budgets.maxTriangles);
+    }
+  }
+  console.log('profile',profile.name,fingerprint);
+}
+
 const cases=['plaza-turn','crater-turn','front-turn','rear-turn','walk-stream','sled','cable','cold-entry'];
 const med=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
 for(const device of ['pc','mobile-real'])for(const name of cases){

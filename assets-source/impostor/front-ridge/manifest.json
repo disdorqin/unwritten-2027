@@ -1,0 +1,137 @@
+{
+  "schema": "town-engine-perf/impostor-manifest@1",
+  "version": 1,
+  "generatedAt": "2026-11-29T12:59:38.095Z",
+  "generator": "tools/build-impostor-atlas.mjs (Playwright + Vite bake page, no runtime dependency)",
+  "prototypes": [
+    {
+      "key": "front-ridge-pine",
+      "domainId": "front-ridge",
+      "spaceId": "front-ridge/south-face",
+      "sourceRevision": "front-ridge-vegetation.ts@9527ef41593d",
+      "atlasFile": "front-ridge-pine.png",
+      "atlasRevision": "2aa668de",
+      "atlasWidth": 1024,
+      "atlasHeight": 128,
+      "tileSize": 128,
+      "columns": 8,
+      "elevations": [
+        0
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "minX": -1.8523629903793335,
+        "minY": 4.7683716530855236e-8,
+        "minZ": -1.7118408679962158,
+        "maxX": 1.8523629903793335,
+        "maxY": 8.5,
+        "maxZ": 1.899999976158142
+      },
+      "alphaCutoff": 0.5,
+      "lighting": "view-aligned-neutral",
+      "colorSpace": "srgb",
+      "memoryBytes": 699051,
+      "coverage": [
+        0.09564208984375,
+        0.09600830078125,
+        0.0966796875,
+        0.09832763671875,
+        0.0980224609375,
+        0.09814453125,
+        0.09637451171875,
+        0.09576416015625
+      ],
+      "note": "baked from front-ridge-pine source (60 triangles), padding 2px, camera-aligned neutral light, no sun direction"
+    },
+    {
+      "key": "front-ridge-flagpine",
+      "domainId": "front-ridge",
+      "spaceId": "front-ridge/south-face",
+      "sourceRevision": "front-ridge-vegetation.ts@9527ef41593d",
+      "atlasFile": "front-ridge-flagpine.png",
+      "atlasRevision": "7783bccc",
+      "atlasWidth": 1024,
+      "atlasHeight": 128,
+      "tileSize": 128,
+      "columns": 8,
+      "elevations": [
+        0
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "minX": -0.3490380644798279,
+        "minY": -4.7683716530855236e-8,
+        "minZ": -1.5,
+        "maxX": 2.249037981033325,
+        "maxY": 6.949999809265137,
+        "maxZ": 1.5
+      },
+      "alphaCutoff": 0.5,
+      "lighting": "view-aligned-neutral",
+      "colorSpace": "srgb",
+      "memoryBytes": 699051,
+      "coverage": [
+        0.0806884765625,
+        0.08416748046875,
+        0.0853271484375,
+        0.08404541015625,
+        0.080078125,
+        0.08441162109375,
+        0.08587646484375,
+        0.08441162109375
+      ],
+      "note": "baked from front-ridge-flagpine source (44 triangles), padding 2px, camera-aligned neutral light, no sun direction"
+    },
+    {
+      "key": "front-ridge-shrub",
+      "domainId": "front-ridge",
+      "spaceId": "front-ridge/south-face",
+      "sourceRevision": "front-ridge-vegetation.ts@9527ef41593d",
+      "atlasFile": "front-ridge-shrub.png",
+      "atlasRevision": "c8a988cd",
+      "atlasWidth": 1024,
+      "atlasHeight": 128,
+      "tileSize": 128,
+      "columns": 8,
+      "elevations": [
+        0
+      ],
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "bounds": {
+        "minX": -1.2954555749893188,
+        "minY": -0.185715913772583,
+        "minZ": -0.935715913772583,
+        "maxX": 1.4805206060409546,
+        "maxY": 1.685715913772583,
+        "maxZ": 0.9805206656455994
+      },
+      "alphaCutoff": 0.5,
+      "lighting": "view-aligned-neutral",
+      "colorSpace": "srgb",
+      "memoryBytes": 699051,
+      "coverage": [
+        0.22381591796875,
+        0.16534423828125,
+        0.16717529296875,
+        0.2138671875,
+        0.222900390625,
+        0.1654052734375,
+        0.166015625,
+        0.21429443359375
+      ],
+      "note": "baked from front-ridge-shrub source (60 triangles), padding 2px, camera-aligned neutral light, no sun direction"
+    }
+  ]
+}

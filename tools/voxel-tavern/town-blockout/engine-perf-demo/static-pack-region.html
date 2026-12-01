@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Static pack region - real town props</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #101725;
+      }
+      #status {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 2;
+        color: #cfe3ff;
+        font: 12px/1.4 ui-monospace, monospace;
+        background: rgba(8, 12, 20, 0.72);
+        padding: 6px 8px;
+        border-radius: 4px;
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">loading region pack…</div>
+    <script type="module" src="./static-pack-region.ts"></script>
+  </body>
+</html>

@@ -7,6 +7,9 @@ export class BudgetQueue{
  constructor(private clock:Clock){}
  enqueue(job:BudgetJob){if(!job.id||![job.priority,job.bytes,job.estimatedMs].every(Number.isFinite)||job.bytes<0||job.estimatedMs<0)throw RangeError('invalid job');if(this.jobs.has(job.id))return false;this.jobs.set(job.id,job);return true;}
  cancel(id:string){const job=this.jobs.get(id);if(!job)return false;this.jobs.delete(id);job.cancel?.();return true;}
+ get pending(){return this.jobs.size;}
+ /** Cancels every queued job and releases their resources; never runs them. */
+ clear(){for(const job of this.jobs.values())job.cancel?.();this.jobs.clear();}
  drain(budget:FrameBudget){
   if(!Number.isFinite(budget.ms)||!Number.isFinite(budget.bytes)||budget.ms<0||budget.bytes<0)throw RangeError('invalid budget');
   const start=this.clock.now();let bytes=0,completed=0;
