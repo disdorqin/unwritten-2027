@@ -19,6 +19,7 @@ import {readA31FrontCable,readA31UpperCable} from '../tools/voxel-tavern/town-bl
 import {createNightBProductionController} from '../tools/voxel-tavern/town-blockout/town-night-b-production-controller';
 import type {CableRideFrame} from '../tools/voxel-tavern/town-blockout/town-night-b-summit-ride-host';
 import type {Za36CableRepairEvent} from '../src/shared/za36-cable-repair';
+import type {CableRideSnapshot} from '../src/shared/cable-ride';
 type Foot={east:number;north:number;height:number};
 /** Deterministic actual-owner integration, NOT a browser walk. The test
  * supplies verified fixture feet and advances the authority clock; the
@@ -42,6 +43,21 @@ test('mounted both lines complete real controller repair, round trips, release a
   const rearSupport=(e:number,n:number)=>{const h=rear.supportAt(e-300,n-676);return h!==undefined&&!rear.blocked(e-300,n-676,h)?h:undefined;};
   assert.ok(front.certifyPublicSeam(rearSupport));
   const record=()=>{const p=toSummitPresencePose(foot);assert.ok(p);return {east:Math.round(p.east*100),north:Math.round(p.north*100),height:Math.round(p.height*100)};};
+  let rideSnapshot:CableRideSnapshot|undefined,rideListener:((s:CableRideSnapshot|undefined,supported:boolean,connected:boolean)=>void)|undefined;
+  const frontReady=bindings.front&&'service' in bindings.front?bindings.front:undefined;
+  const upperReady=upper&&'service' in upper?upper:undefined;
+  const fakeCableResolver=async(action:'board'|'exit',line:1|2,cabin:0|1)=>{
+   if(action==='board'){
+    rideSnapshot={rideId:(line===1?'1':'2').repeat(32),line,cabin,domain:room,domainRevision:0,boardedAt:now,rideEpochMs:now};
+    rideListener?.(rideSnapshot,true,true);
+    return {type:'cable-ride-result' as const,requestId:'test',action,line,cabin,kind:'accepted' as const,ride:rideSnapshot};
+   }
+   const foot=line===1?frontReady!.service.exit({cabin}):(()=>{const p=upperReady!.service.exit({cabinIndex:cabin});return p&&world(p);})();
+   assert.ok(foot,'Fake resolver only returns real production dock candidates.');
+   const local=line===1?foot:toSummitPresencePose(foot);assert.ok(local);
+   rideSnapshot=undefined;rideListener?.(undefined,true,true);
+   return {type:'cable-ride-result' as const,requestId:'test',action,line,cabin,kind:'accepted' as const,ride:null,landing:{...local,yaw:0}};
+  };
   let frame:Pick<CableRideFrame,'line'|'feet'|'synchronized'>|undefined;
   const controller=createNightBProductionController({...bindings,upper,upperOrigin:{east:300,north:676},domain:()=>room,inputNow:()=>inputNow,
    acceptLanding:(line,f)=>line===1?bindings.frontRepair!.clear(f)&&!front.blocked(f.east,f.north,f.height):Math.abs((rearSupport(f.east,f.north)??Infinity)-f.height)<=.08,
@@ -51,6 +67,9 @@ test('mounted both lines complete real controller repair, round trips, release a
     sampleCableRide:f=>{frame=f;return true;},setActivityPose:()=>{},
     sendSummitCableRelease:()=>room==='summit'&&isSummitCableReleaseRecord(record())&&!!authority.applyEvent(2,{kind:'wake',impact:'sled'},actor),
     sendCableRepair:(line,event:Za36CableRepairEvent)=>((room==='summit'&&authorizeRearCableRepair(line,event,record()))||(room==='town'&&line===1))&&!!authority.applyEvent(line,event,actor),
+    requestCableRide:async(action,line,cabin)=>fakeCableResolver(action,line,cabin),cableRideSnapshot:()=>rideSnapshot,cableRideSupported:()=>true,cableRideConnected:()=>true,
+    currentWorldDomain:()=>room,
+    onCableRideSnapshot:handler=>{rideListener=handler;handler(rideSnapshot,true,true);},
    }});
   const tick=()=>controller.tick(0);
   const act=(id:string)=>{tick();assert.ok(controller.actions(foot).some(a=>a.id===id),JSON.stringify({room,foot,id,actions:controller.actions(foot)}));const r=controller.action(id,foot);assert.ok(r.accepted,id);return r;};
@@ -79,9 +98,7 @@ test('mounted both lines complete real controller repair, round trips, release a
    for(let i=0;i<4;i++){locate('take-weight',anchors.weightTower,line);act('take-weight');tick();locate('hang-weight',anchors.weightFrame,line);act('hang-weight');}
    assert.equal(authority.snapshot(line).stage,'full-line');
   }
-  function boardAndRide(line:1|2,start:string,end:string){
-   const frontReady=bindings.front&&'service' in bindings.front?bindings.front:undefined;
-   const upperReady=upper&&'service' in upper?upper:undefined;
+  async function boardAndRide(line:1|2,start:string,end:string){
    const service=line===1?frontReady?.service:upperReady?.service;
    assert.ok(service,'The selected cable host must expose its ready service.');
    let boarded=false;
@@ -92,7 +109,8 @@ test('mounted both lines complete real controller repair, round trips, release a
      const p=line===1?frontReady!.service.exit({cabin}):upperReady!.service.exit({cabinIndex:cabin});
      if(!p)continue;foot=line===1?p:world(p);
      if(!controller.actions(foot).some(a=>a.id==='board-'+cabin))continue;
-     act('board-'+cabin);boarded=true;break;
+     assert.ok(controller.actions(foot).some(a=>a.id==='board-'+cabin));
+     const granted=await controller.requestRideAction('board-'+cabin,foot);assert.ok(granted.accepted);boarded=true;break;
     }
     if(boarded)break;
    }
@@ -102,22 +120,22 @@ test('mounted both lines complete real controller repair, round trips, release a
     const f=tick();assert.ok(f?.synchronized&&frame?.line===line);
     if(!f.station)moving=true;
     if(f.station===end&&controller.actions(foot).some(a=>a.id==='exit')){
-     foot=act('exit').landing!;completed=true;break;
+     const exited=await controller.requestRideAction('exit',foot);assert.ok(exited.accepted&&exited.landing,JSON.stringify(exited));foot=exited.landing!;completed=true;break;
     }
    }
    assert.ok(moving&&completed,'No completed ride '+start+' -> '+end);assert.ok(!controller.riding());
   }
   assert.equal(controller.reportFrontImpact('snowball',foot),false);
   assert.ok(controller.reportFrontImpact('sled',foot));repair(1,bindings.frontRepair.anchors);
-  boardAndRide(1,'base','summit');
+  await boardAndRide(1,'base','summit');
   assert.ok(rear.enterRear({east:300,north:668,height:347}).ok);room='summit';
   // Both actual release approaches are accepted by the same server gate.
   for(const approach of summitReleaseApproaches){foot={...approach};assert.ok(controller.actions(foot).some(a=>a.id==='release'));}
   foot={...summitReleaseApproaches[0]!};act('release');
   const a=upper.workshop.repairAnchors,offset=(p:{east:number;north:number})=>({east:p.east+300,north:p.north+676});
   repair(2,{brake:offset(a.brake),cableWheel:offset(a.cableWheel),weightTower:offset(a.weightTower),weightFrame:offset(a.weightFrame)});
-  boardAndRide(2,'cloud-deck','summit');boardAndRide(2,'summit','cloud-deck');
-  assert.ok(rear.exitRear().ok);room='town';boardAndRide(1,'summit','base');
+  await boardAndRide(2,'cloud-deck','summit');await boardAndRide(2,'summit','cloud-deck');
+  assert.ok(rear.exitRear().ok);room='town';await boardAndRide(1,'summit','base');
   assert.deepEqual(authority.flags(),{cableLine1Open:true,cableLine2Open:true});
  }finally{rear.dispose();front.dispose();}
 });

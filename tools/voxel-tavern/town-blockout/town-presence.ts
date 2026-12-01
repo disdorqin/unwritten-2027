@@ -57,6 +57,8 @@ import { createWorldDomainTransferClient, type WorldDomainTransferReply } from '
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
+import type {CableRideRequest,CableRideSnapshot} from '../../../src/shared/cable-ride';
+import {createCableRideClient} from './cable-ride-client';
 
 type Actor = PresencePose & {
   id: number; name: string; history: PresenceSample[]; seen: number; throwGestureStarted?: number;
@@ -431,6 +433,7 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
+    cableRide.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
     stopPoll(graceful);
@@ -537,9 +540,11 @@ export function createTownPresence(
         icePalaceRites?: boolean; present?: unknown; requestId?: unknown;
         townNightWindow?: unknown; townOutdoorWeather?: unknown; townOutdoorWeatherDawnEpoch?: unknown; state?: unknown;
         undergroundWater?: unknown;
+        cableRideSupported?: unknown; cableRide?: unknown;
       };
       try { message = JSON.parse(data); } catch { return; }
       if (!message) return;
+      if (message.type === 'cable-ride-result') { cableRide.receive(message); return; }
       if (message.type === 'world-domain-transfer-result') {
         if (worldDomainTransfer.receive(message) && message.kind === 'accepted') {
           // The matching validated server result is the only accepted callback.
@@ -748,6 +753,7 @@ export function createTownPresence(
           }
           iceThroneSupported = message.iceThrone === true;
           cableLineSupported = message.cableLine === true;
+          cableRide.resume(message.cableRideSupported === true,message.cableRide);
           // A reconnect may be a restarted server; never reuse its prior opening epoch.
           clearCableFrames();
           icePalaceSupported = message.icePalaceRites === true;
@@ -972,6 +978,7 @@ export function createTownPresence(
   }
 
   const worldDomainTransfer = createWorldDomainTransferClient(sendEvent);
+  const cableRide=createCableRideClient((message:CableRideRequest)=>{sendEvent(JSON.stringify(message));});
 
   /** One ice-palace request/response round trip: the server's result frame
    * (matched by requestId) is the only verdict; a missing reply settles
@@ -1235,6 +1242,15 @@ export function createTownPresence(
     selfId: () => joinedId,
     /** Request a server-owned transfer; the request carries only target ID and request ID. */
     requestWorldDomainTransfer: (targetDomain: string) => worldDomainTransfer.request(targetDomain),
+    /** Cable requests carry intent only; server snapshots are the sole resume authority. */
+    requestCableRide: (action:'board'|'exit',line:1|2,cabin:0|1) => cableRide.request(action,line,cabin),
+    cableRideSnapshot: ():CableRideSnapshot|undefined => cableRide.snapshot(),
+    cableRideSupported: () => cableRide.supported(),
+    cableRideConnected: () => cableRide.connected(),
+    currentWorldDomain: () => domain,
+    onCableRideSnapshot(handler:(snapshot:CableRideSnapshot|undefined,supported:boolean,connected:boolean)=>void) {
+      cableRide.onChange(handler);
+    },
     /** Apply a response already matched to this request by the transfer client. No reconnect or client landing is allowed. */
     acceptWorldDomainTransfer(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>, nextScene = avatarScene) {
       if (!haveId || !registeredWorldDomains.has(domain) ||

@@ -824,10 +824,27 @@ function makePublicCableController(assets:A31CableBindings={}){return createNigh
 let cableController=makePublicCableController();
 let cableFrame:CableRideFrame|undefined;
 function currentCableAction(){
- if(!walking||homeReturn||houseDoorTravel||seated||boardingGround||sledRide.active()||airHeight!==undefined||townSettings.open||placeCard.open||museumVisit.dialog.open||presence.chatFocused()||document.hidden)return;
+ if(!walking||homeReturn||houseDoorTravel||seated||boardingGround||sledRide.active()||cableController.rideRequestPending()||airHeight!==undefined||townSettings.open||placeCard.open||museumVisit.dialog.open||presence.chatFocused()||document.hidden)return;
  return cableController.actions({east:x,north:n,height:ground})[0];
 }
 function runCableAction(id:string){
+ if(id==='exit'||id==='board-0'||id==='board-1'){
+  const feet={east:x,north:n,height:ground};
+  void cableController.requestRideAction(id,feet).then(result=>{
+   if(!result.accepted){if(result.notice)announceActivity(result.notice);return;}
+   cableAudio.repair(id,true,weatherAudioToggle.checked&&!document.hidden);
+   if(id.startsWith('board-')){
+    resetMovement();airHeight=undefined;riseSpeed=0;
+    if(!cloudRoute.active())presence.setFrontCableRideDomain(scene);
+   }
+   if(result.landing){
+    x=result.landing.east;n=result.landing.north;ground=result.landing.height;
+    cableFrame=undefined;airHeight=undefined;riseSpeed=0;stopTravel();
+    storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
+   }
+  }).catch(()=>announceActivity('缆车受理连接中断，保持服务端最后确认的位置。'));
+  return true;
+ }
  const result=cableController.action(id,{east:x,north:n,height:ground});
  if(!result.accepted)return false;
  if(result.notice)announceActivity(result.notice);
@@ -3374,7 +3391,7 @@ function lookAllowed() {
   return walking && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
-function moveAllowed() { return lookAllowed() && !seated && !boardingGround && !cableController.riding() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
+function moveAllowed() { return lookAllowed() && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
 function skatesOnIce() {
   return lakeSkating.enabled() && airHeight === undefined && isLakeSkateIce(x, n) &&
     Math.abs(ground - grid.heightAt(x, n)) <= .16;
