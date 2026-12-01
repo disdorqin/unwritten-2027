@@ -58,6 +58,16 @@ test('real pinned C2 shells, actual mouths and original C movement host connect 
    }
   }
   for(const root of Object.values(templates))root.traverse(c=>{if(c instanceof Mesh){c.geometry.dispose();(c.material as MeshStandardMaterial).dispose()}});
+  // A local movement preview may advance while the accepted network foot
+  // remains unchanged; the strict authority query must still reject it.
+  const acceptedOrigin={...foot};
+  const toward=r30LayerWorld(r30DeepFrames.minus140,{east:0,north:195.5,height:0});
+  const predicted=host.predictUndergroundStep(acceptedOrigin,toward,'standing');
+  assert.ok(predicted);
+  assert.deepEqual(foot,acceptedOrigin);
+  assert.equal(host.resolveUndergroundStep(predicted.foot,acceptedOrigin,'standing'),undefined);
+  assert.equal(host.predictUndergroundStep({...predicted.foot,domainId:'underground/palace'},toward,'standing'),undefined);
+  assert.equal(host.predictUndergroundStep({...predicted.foot,east:acceptedOrigin.east+3},toward,'standing'),undefined);
   let steps=0,distance=0;
   function walk(target:{east:number;north:number}){
    const start={...foot},d=Math.hypot(target.east-start.east,target.north-start.north),n=Math.max(1,Math.ceil(d/1.0));

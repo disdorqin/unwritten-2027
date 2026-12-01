@@ -95,6 +95,12 @@ const roleAim:Readonly<Record<Role,readonly [number,number,number]>>={
  'open-cover':[-1,.99,-6.18],'strike-blockage':[-1,.8,-6.17],
  'reset-lever':[-1.25,1.25,-5.3],cross:roleFeet.cross,ore:roleFeet.ore,
 };
+export const pumpHouseActionRoles=Object.freeze(Object.keys(roleFeet) as Role[]);
+/** Same actual authored feet consumed by the mounted scene and server survey. */
+export function pumpHouseActionFootAt(site:PumpHouseSceneSite,role:Role):Point{
+ const p=new Vector3(...roleFeet[role]).applyAxisAngle(new Vector3(0,1,0),site.yaw);
+ return {east:site.east+p.x,north:site.north-p.z,height:site.height+p.y};
+}
 export function pumpHouseAimAt(site:PumpHouseSceneSite,role:Role):Point{
  const p=new Vector3(...roleAim[role]).applyAxisAngle(new Vector3(0,1,0),site.yaw);
  return {east:site.east+p.x,north:site.north-p.z,height:site.height+p.y};
@@ -140,7 +146,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
     return { east: p.x, north: -p.z, height: p.y };
   };
   const feet = Object.fromEntries((Object.keys(roleFeet) as Role[]).map(role =>
-    [role, localToWorld(roleFeet[role])])) as Record<Role, Point>;
+    [role, pumpHouseActionFootAt(installedSite,role)])) as Record<Role, Point>;
   for (const role of Object.keys(roleFeet) as Role[]) {
     if (host.supportsActionFoot(role, feet[role]) !== true) return { kind: 'unsupported-feet' } as const;
   }

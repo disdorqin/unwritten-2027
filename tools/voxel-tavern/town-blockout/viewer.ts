@@ -186,7 +186,7 @@ import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
 import { mountUndergroundDomainHost } from './underground-domain-host';
 import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
-import { findAcceptedUndergroundRamp } from './underground-world-transfer-policy';
+import { r30DeepTransitContracts } from './town-c-r30-deep-assembly';
 import { surveyZa36RopeStay } from './town-za36-rope-stay';
 import { createUndergroundDreamChain, type DreamChainTrip } from './underground-dream-chain';
 import { mountUndergroundDescent } from './underground-descent';
@@ -304,6 +304,7 @@ let dreamTripActive = false;
 let dreamRopeAnnounced = false;
 let dreamCampSeated: string | undefined;
 let undergroundTransferPending = false;
+let lastFormalPumpAt=-Infinity;
 let dreamEKey = false;
 addEventListener('keydown', (e) => { if (e.code === 'KeyE') dreamEKey = true; });
 addEventListener('keyup', (e) => {
@@ -332,6 +333,14 @@ function ensureWestCraterRoad() {
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
       deepRooms: createTownAR30DeepRoomPort(),
+      ...presence.undergroundRuntime.bridges(point=>{
+        const delta=new Vector3(point.east,point.height,-point.north).sub(camera.position),distance=delta.length();
+        if(distance<.01||distance>3||camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())>.24)return false;
+        undergroundParent.updateWorldMatrix(true,true);
+        const hit=new Raycaster(camera.position,delta,0,Math.max(0,distance-.12)).intersectObject(undergroundParent,true)
+          .find(h=>{for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
+        return !hit;
+      }),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
       },
@@ -571,6 +580,7 @@ presence.onWorldDomainTransferAccepted((reply) => {
   x = reply.landing.east;
   n = reply.landing.north;
   ground = reply.landing.height;
+  yaw = reply.landing.yaw;
   airHeight = undefined;
   riseSpeed = 0;
   resetMovement();
@@ -2966,8 +2976,49 @@ function openTavernSeatActions() {
 const tavernSeatAction = { label: '酒馆座位', run: openTavernSeatActions };
 let craterTelescopeActive = false;
 let craterTelescopeSpot:{east:number;north:number;height:number;range:number}|undefined;
+function requestFormalUndergroundTransfer(target:string){
+  if(undergroundTransferPending)return;
+  undergroundTransferPending=true;
+  void presence.requestWorldDomainTransfer(target).then(reply=>{
+    undergroundTransferPending=false;
+    if(reply.kind==='rejected')announceActivity('换层未受理：'+reply.reason);
+  },()=>{undergroundTransferPending=false;announceActivity('换层请求未应答 · 保持原落脚点');});
+}
+function formalUndergroundAction(){
+  const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();
+  if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
+  if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
+  const pump=host.deepHost.mounted?.pumpPrompt();
+  if(pump)return {label:pump.role==='pump'?'长按 E 摇泵':pump.label,run(){if(pump.role!=='pump')host.deepHost.mounted?.pressPump(pump.role);}};
+  const ore=host.oreActions?.prompt();
+  if(ore)return {label:ore.label,run(){host.oreActions?.press(ore.id);}};
+  const live=presence.undergroundRuntime.read();
+  const lift=live?.lift?.receipt;
+  if(live&&lift&&lift.riderId===live.playerId&&lift.fromDomain===room){
+    const arrival=host.interlayerArrival(live.playerId,lift.id);
+    if(arrival)return {label:'升降笼到站 · 确认下笼',run(){requestFormalUndergroundTransfer(lift.toDomain);}};
+    return {label:'升降笼运行中 · 等待受理到站',run(){}};
+  }
+  if(live&&live.lift?.lowerOpeningCertified&&(room==='underground/mine'||room==='underground/mine-2')){
+    const target=room==='underground/mine'?'underground/mine-2':'underground/mine';
+    if(host.interlayerDeparture(target))return {label:'乘坐层间升降笼',run(){if(host.interlayerDeparture(target))presence.undergroundRuntime.send({action:'lift',operation:'depart',targetDomain:target});}};
+  }
+  const targets=[...new Set(r30DeepTransitContracts.flatMap(c=>[c.entry.domainId,c.exit.domainId,c.domainId]))];
+  for(const target of targets){
+    const transfer=host.deepAssembly.resolveHandoff(accepted,target);
+    if(!transfer||Math.hypot(x-transfer.from.east,n-transfer.from.north,ground-transfer.from.height)>.45)continue;
+    return {label:'沿已认证地下通道换区',run(){
+      const latest=presence.acceptedWorldDomainFoot();
+      if(!latest||!host.deepAssembly.resolveHandoff(latest,target))return;
+      requestFormalUndergroundTransfer(target);
+    }};
+  }
+}
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open) return undefined;
+  // Formal underground interactions never fall through to overlapping
+  // surface-world or legacy dream-chain controls.
+  if(formalUndergroundRoom())return formalUndergroundAction();
   if(cableController.riding())return cableAction();
   if (sledRide.active()) return { label: '下橇', run: leaveSled };
   if (airHeight !== undefined) return undefined;
@@ -3058,28 +3109,6 @@ function currentAction() {
       } };
     }
   }
-  // C2's two certified walking ramps have real source-side portals. The
-  // player deliberately presses E at the portal; Presence still supplies
-  // only requestId+targetDomain, and this viewer waits for the server's
-  // accepted landing before changing rooms or the local collision foot.
-  if (!homeReturn && !undergroundTransferPending) {
-    const accepted = presence.acceptedWorldDomainFoot();
-    const link = findAcceptedUndergroundRamp(accepted, { east: x, north: n, height: ground });
-    if (link) {
-      const label = link.toDomain === 'underground/warrior-city' ? '继续前往勇士城' :
-        link.toDomain === 'underground/palace' ? '进入地宫' : '返回上一层';
-      return { label, run() {
-        undergroundTransferPending = true;
-        void presence.requestWorldDomainTransfer(link.toDomain).then(reply => {
-          undergroundTransferPending = false;
-          if (reply.kind === 'rejected') announceActivity(`换层未受理：${reply.reason}`);
-        }, () => {
-          undergroundTransferPending = false;
-          announceActivity('换层请求未应答 · 仍在当前安全落脚点');
-        });
-      } };
-    }
-  }
   const surfacePlay=craterPlayInput.target();
   if(surfacePlay)return {label:surfacePlay.available?surfacePlay.label:surfacePlay.label+' · 暂不可用',run(){/* Surface input owns its original press, not a legacy release. */}};
   if (craterSpot && works) return { label: craterSpot.label, run() {
@@ -3118,6 +3147,7 @@ function interact() {
   if (!placeCard.open && !museumVisit.dialog.open) renderer.domElement.focus();
 }
 function landAtSelectedDestination() {
+  if(dreamInMine()){announceActivity('请沿已认证的地下返程路线离开。');return false;}
   if (selector.value === '星港坪') {
     // M3: do not retain the legacy direct domain teleport even if an
     // obsolete menu or saved selection reintroduces this value.
@@ -3261,7 +3291,7 @@ qualityTierSelect.addEventListener('change', () => {
   applyQualityTier();
 });
 function canJump() {
-  return moveAllowed() && landingFeedback.pose() === 'none' && airHeight === undefined &&
+  return !formalUndergroundRoom() && moveAllowed() && landingFeedback.pose() === 'none' && airHeight === undefined &&
     (waterAtFeet()?.depth ?? 0) <= shoreJumpDepth;
 }
 function requestJump() {
@@ -3569,12 +3599,31 @@ function settleTownLanding(targetEast = x, targetNorth = n, heightHint?: number)
   return true;
 }
 
+function formalUndergroundRoom(){
+  const room=presence.currentRoom();
+  return room.startsWith('underground/')?room:undefined;
+}
 function dreamInMine() {
-  return dreamChain?.phase() === 'mine' && undergroundDomain?.kind === 'ready';
+  return undergroundDomain?.kind === 'ready' &&
+    (!!formalUndergroundRoom() || (presence.currentRoom()==='mine'&&dreamChain?.phase() === 'mine'));
 }
 
 function tryMoveInMine(nextX: number, nextN: number) {
   if (undergroundDomain?.kind !== 'ready') return false;
+  const room=formalUndergroundRoom();
+  if(room){
+    const live=presence.undergroundRuntime.read();
+    if(airHeight!==undefined||undergroundTransferPending||live?.lift?.receipt?.riderId===live?.playerId&&!!live?.lift?.receipt)return false;
+    const accepted=presence.acceptedWorldDomainFoot();
+    if(!accepted||accepted.domainId!==room)return false;
+    const from={domainId:room,east:x,north:n,height:ground};
+    const settled=room==='underground/mine'&&ground===-90?undergroundDomain.predictUndergroundStep(from,from,'standing'):undefined;
+    if(settled&&'waterSettle' in settled){ground=settled.foot.height;return true;}
+    const step=undergroundDomain.predictUndergroundStep(from,{east:nextX,north:nextN},'standing');
+    if(!step)return false;
+    x=step.foot.east;n=step.foot.north;ground=step.foot.height;
+    return true;
+  }
   const passage = undergroundDomain.passageAt(nextX, nextN);
   if (!passage) return false;
   const floor = passage.floor;
@@ -4346,6 +4395,20 @@ renderer.setAnimationLoop(now => {
   presence.setActivityPose(ceremonyArrivalPose?.value ?? activityPose);
   const throneSeat = palaceThroneSeat();
   if (undergroundDomain?.kind === 'ready') undergroundDomain.mounted.sync();
+  const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
+  const pumpHeld=!!pumpLive&&dreamEKey&&walking&&moveAllowed()&&!undergroundTransferPending;
+  if(!pumpHeld&&pumpLive?.pump?.snapshot.operator===pumpLive?.playerId&&pumpLive?.pump&&performance.now()-lastFormalPumpAt>=350){
+    lastFormalPumpAt=performance.now();
+    presence.undergroundRuntime.send({action:'pump',role:'pump',expectedRevision:pumpLive.pump.snapshot.revision,hold:false});
+  }
+  if(pumpHeld){
+    const nowMs=performance.now();
+    if(nowMs-lastFormalPumpAt>=350&&undergroundDomain?.kind==='ready'){
+      lastFormalPumpAt=nowMs;
+      const prompt=undergroundDomain.deepHost.mounted?.pumpPrompt();
+      if(prompt?.role==='pump')undergroundDomain.deepHost.mounted?.pressPump('pump',true);
+    }
+  }
   if (dreamChain) {
     dreamChain.update();
     if (dreamDescent) dreamDescent.update(now);
@@ -4398,7 +4461,7 @@ renderer.setAnimationLoop(now => {
   // Never publish a clamped 655.35m town pose while on the north apron.
   // The same actual walking/seat foot selects and enters its valid room.
   const roomReady=!ordinaryOutdoor||syncA31OutdoorRoom(presenceFoot,presence);
-  if(!ordinaryOutdoor)presence.setWestDomain(walking && !homeReturn && x < 0);
+  if(!ordinaryOutdoor&&!formalUndergroundRoom())presence.setWestDomain(walking && !homeReturn && x < 0);
   presence.sample(walking&&roomReady,presenceFoot.east,presenceFoot.north,presenceFoot.height,
     boardingGround ? Math.atan2(lookAhead.x, -lookAhead.z) + rideYawOffset : seated?.yaw ?? playerBodyYaw(),
     walking && roomReady && !museumOverlay(),

@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTownUndergroundRuntimeClient} from '../tools/voxel-tavern/town-blockout/town-underground-runtime-client';
+import type {AcceptedWorldDomainFoot} from '../tools/voxel-tavern/town-blockout/world-domain-foot-client';
+test('formal underground consumer uses only fresh matching accepted domain receipts',()=>{
+ let now=1000,foot:AcceptedWorldDomainFoot|undefined={domainId:'underground/mine',revision:3,version:1,east:-119,north:189,height:-91.2,yaw:0};
+ const sent:string[]=[];
+ const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>now,send:message=>{sent.push(message);return true}});
+ const intent={action:'mining',operation:'strike',targetId:'ore1'} as const;
+ const state={domainId:'underground/mine',domainRevision:3,version:1,playerId:'server-player',held:'pickaxe',mining:{targets:[],cores:[]}};
+ assert.equal(c.send(intent),false);
+ assert.equal(c.receive({...state,domainRevision:2}),false);
+ assert.equal(c.receive({...state,mining:{targets:[null],cores:[]}}),false);
+ assert.equal(c.receive(state),true);
+ assert.equal(c.receive(state),false);
+ assert.equal(c.bridges(()=>true).oreBridge.interaction?.readHeld(),'pickaxe');
+ assert.equal(c.send(intent),true);
+ assert.deepEqual(JSON.parse(sent[0]!),{type:'event',kind:'underground-action',domainRevision:3,sequence:1,intent});
+ now+=5001;assert.equal(c.read(),undefined);assert.equal(c.send(intent),false);
+ assert.equal(c.receive({...state,version:2}),true);
+ foot={...foot!,domainId:'underground/mine-2',revision:4};
+ assert.equal(c.read(),undefined);
+ assert.equal(c.receive({...state,version:3}),false);
+ assert.equal(c.receive({...state,domainId:foot.domainId,domainRevision:4}),true);
+ c.clear();assert.equal(c.read(),undefined);foot=undefined;
+ assert.equal(c.receive(state),false);
+ assert.equal(sent.length,1);
+});

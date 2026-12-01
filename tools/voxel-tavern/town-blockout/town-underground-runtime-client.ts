@@ -1,0 +1,107 @@
+import type { AcceptedWorldDomainFoot } from './world-domain-foot-client';
+import type { UndergroundMiningTargetView, UndergroundMiningCore } from '../../../src/shared/underground-mining';
+import { mineBestiary,type createMineBestiaryEncounter } from '../../../src/shared/mine-bestiary';
+import type { PumpHouseSnapshot } from '../../../src/presence/underground-pump-house';
+import type { R30OreBridge } from './town-c-r30-ore-art';
+import type { R30EncounterBridge } from './town-c-r30-encounter-art';
+import type { R30PumpHouseBridge } from './town-c-r30-pump-port';
+import { pumpHouseActionFootAt } from './underground-pump-house-scene';
+import { c2PumpHouseFixtureSceneSite } from './town-c2-r30-pump-house-adapter';
+import { secondMineToWorld, secondMineWorldFrame, secondMineDomainId } from '../../../src/shared/underground-second-mine-presence-domain';
+import { sampleR30InterlayerRide,type R30InterlayerRide } from './town-c-r30-interlayer-lift';
+type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
+type Point=Readonly<{east:number;north:number;height:number}>;
+type PumpRole=Parameters<R30PumpHouseBridge['supportsActionFoot']>[0];
+type Snapshot=Readonly<{
+ domainId:string;domainRevision:number;version:number;playerId:string;
+ held:'pickaxe'|'other'|null;
+ mining?:Readonly<{targets:readonly UndergroundMiningTargetView[];cores:readonly UndergroundMiningCore[]}>;
+ encounters?:Readonly<{rooms:Readonly<Record<string,string>>;actors:readonly Actor[]}>;
+ pump?:Readonly<{snapshot:PumpHouseSnapshot;passageOpen:boolean;ferryRunning:boolean;lightBudget:number}>;
+ lift?:Readonly<{receipt?:R30InterlayerRide;lowerOpeningCertified:boolean}>;
+}>;
+export type UndergroundRuntimeIntent=
+ | {action:'mining';operation:'strike'|'pickup';targetId:string}
+ | {action:'pump';role:PumpRole;expectedRevision:number;hold:boolean}
+ | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number};
+const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
+const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
+const point=(v:unknown):v is Point=>object(v)&&[v.east,v.north,v.height].every(Number.isFinite);
+const at=(v:unknown)=>point(v)&&nonempty((v as Point&{layer?:unknown}).layer);
+const near=(a:Point,b:Point)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<.001;
+const phases=['rest','peek','chase','orbit','windup','recover','retreat','rebuild','defeated'];
+const pumpSite={...secondMineToWorld(c2PumpHouseFixtureSceneSite),domainId:secondMineDomainId,yaw:secondMineWorldFrame.yaw+c2PumpHouseFixtureSceneSite.yaw};
+function target(v:unknown){
+ return object(v)&&nonempty(v.id)&&at(v.at)&&['ore','gate-rubble','gate-ice','gate-wood','thin-wall'].includes(String(v.kind))&&
+  ['rock','crystal','rubble','ice','wood'].includes(String(v.surface))&&int(v.strikes)&&v.strikes>0&&int(v.hits)&&v.hits<=v.strikes&&typeof v.open==='boolean'&&
+  (v.mineral===undefined||nonempty(v.mineral))&&(v.regrowAt===undefined||Number.isFinite(v.regrowAt));
+}
+function core(v:unknown){return object(v)&&nonempty(v.id)&&at(v.at)&&nonempty(v.mineral)&&int(v.amount)&&v.amount>0;}
+function actor(v:unknown){return object(v)&&nonempty(v.id)&&nonempty(v.room)&&typeof v.species==='string'&&Object.hasOwn(mineBestiary,v.species)&&
+ phases.includes(String(v.phase))&&int(v.remainingHits)&&object(v.at)&&Number.isFinite(v.at.east)&&Number.isFinite(v.at.north);}
+function pump(v:unknown){if(!object(v)||!object(v.snapshot))return false;const s=v.snapshot;
+ return typeof v.passageOpen==='boolean'&&typeof v.ferryRunning==='boolean'&&int(v.lightBudget)&&v.lightBudget<=4&&int(s.revision)&&
+ Number.isFinite(s.lastAtMs)&&Number(s.lastAtMs)>=0&&Number.isFinite(s.water)&&Number(s.water)>=0&&Number(s.water)<=1&&Number.isFinite(s.pumpedMs)&&Number(s.pumpedMs)>=0&&
+ ['running','jammed','cover-open','blockage-cleared'].includes(String(s.stage))&&int(s.repairHits)&&int(s.repairedJams)&&Array.isArray(s.journalReaders)&&s.journalReaders.length<=128&&s.journalReaders.every(nonempty)&&
+ (s.operator===undefined||nonempty(s.operator))&&(s.lastPumpAtMs===undefined||Number.isFinite(s.lastPumpAtMs));}
+function validSnapshot(v:unknown):v is Snapshot{
+ if(!object(v)||!nonempty(v.domainId)||!v.domainId.startsWith('underground/')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
+ !['pickaxe','other',null].includes(v.held as never))return false;
+ if(v.mining!==undefined&&(!object(v.mining)||!Array.isArray(v.mining.targets)||!Array.isArray(v.mining.cores)||v.mining.targets.length>512||v.mining.cores.length>512||
+ !v.mining.targets.every(target)||!v.mining.cores.every(core)))return false;
+ if(v.encounters!==undefined&&(!object(v.encounters)||!object(v.encounters.rooms)||!Object.values(v.encounters.rooms).every(nonempty)||
+ !Array.isArray(v.encounters.actors)||v.encounters.actors.length>128||!v.encounters.actors.every(actor)))return false;
+ if(v.pump!==undefined&&!pump(v.pump))return false;
+ if(v.lift!==undefined){
+  if(!object(v.lift)||typeof v.lift.lowerOpeningCertified!=='boolean')return false;
+  const r=v.lift.receipt;
+  if(r!==undefined&&(!object(r)||!nonempty(r.riderId)||!Number.isFinite(r.departedAt)||!sampleR30InterlayerRide(r as unknown as R30InterlayerRide,Number(r.departedAt))))return false;
+ }
+ return true;
+}
+/** D-owned single Presence transport consumer. No world state is created here.
+ * Snapshots are private, revision-scoped, monotonic server receipts. The
+ * existing socket must call receive only for an active authenticated channel. */
+export function createTownUndergroundRuntimeClient(options:{
+ readFoot:()=>AcceptedWorldDomainFoot|undefined;send:(frame:string)=>boolean;now:()=>number;
+}){
+ let state:Snapshot|undefined,sequence=0,receivedAt=-Infinity;
+ function read(){
+  const f=options.readFoot();
+  return state&&f&&f.domainId===state.domainId&&f.revision===state.domainRevision&&options.now()-receivedAt<=5000?state:undefined;
+ }
+ function receive(input:unknown){
+  if(!validSnapshot(input))return false;
+  const f=options.readFoot();
+  if(!f||f.domainId!==input.domainId||f.revision!==input.domainRevision)return false;
+  if(state?.domainId===input.domainId&&state.domainRevision===input.domainRevision&&input.version<=state.version)return false;
+  state=structuredClone(input);receivedAt=options.now();return true;
+ }
+ function send(intent:UndergroundRuntimeIntent){
+  const s=read();if(!s)return false;
+  // Never transmit principal, pose, held item, reward or a claimed landing.
+  // D assigns the stable principal and revalidates the current action.
+  return options.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:s.domainRevision,sequence:++sequence,intent}));
+ }
+ function bridges(canSee:(point:Point)=>boolean){
+  const oreBridge:R30OreBridge={
+   acceptsSite:site=>!!read()?.mining?.targets.some(t=>t.id===site.target.id&&near(t.at,site.target.at)),
+   readTargets:()=>read()?.mining?.targets,readCores:()=>read()?.mining?.cores,
+   interaction:{readPlayerId:()=>read()?.playerId,readHeld:()=>read()?.held,
+    canSee:(_player,_target,p)=>canSee(p),dispatch:i=>{send({action:'mining',operation:i.action,targetId:i.targetId});}},
+  };
+  const encounterBridge:R30EncounterBridge={acceptGroup:g=>read()?.encounters?.rooms[g.id],readActors:()=>read()?.encounters?.actors};
+  const pumpHouseBridge:R30PumpHouseBridge={
+   supportsSite:s=>s.domainId===pumpSite.domainId&&near(s,pumpSite)&&Math.abs(s.yaw-pumpSite.yaw)<.001,
+   supportsActionFoot:(role,p)=>near(p,pumpHouseActionFootAt(pumpSite,role)),
+   readPlayerId:()=>read()?.playerId,readPumpSnapshot:()=>read()?.pump?.snapshot,
+   readPassageOpen:()=>read()?.pump?.passageOpen===true,readFerryRunning:()=>read()?.pump?.ferryRunning,
+   readLightBudget:()=>read()?.pump?.lightBudget??0,canSee:(_role,p)=>canSee(p),
+   dispatch:i=>{send({action:'pump',role:i.role,expectedRevision:i.revision,hold:i.hold===true});},
+  };
+  return {oreBridge,encounterBridge,pumpHouseBridge,readAcceptedMiningTargets:oreBridge.readTargets,
+   interlayerRide:{read:()=>read()?.lift?.receipt,now:options.now,lowerOpeningCertified:()=>read()?.lift?.lowerOpeningCertified===true}};
+ }
+ return {receive,read,send,bridges,clear(){state=undefined;receivedAt=-Infinity;}};
+}

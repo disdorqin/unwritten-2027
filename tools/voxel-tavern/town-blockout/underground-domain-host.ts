@@ -644,10 +644,16 @@ export function mountUndergroundDomainHost(options: Readonly<{
       posture==='crouching'?undergroundMineSpec.walker.crouchingHeight:undergroundMineSpec.walker.standingHeight);
     return q?{...q,requiresCrouch:q.clearance<undergroundMineSpec.walker.standingHeight}:undefined;
   }
-  function resolveUndergroundStep(from:Point&Readonly<{domainId:string}>,to:Readonly<{east:number;north:number}>,posture:'standing'|'crouching'){
+  type DomainFoot=Point&Readonly<{domainId:string}>;
+  function probeUndergroundStep(from:DomainFoot,to:Readonly<{east:number;north:number}>,posture:'standing'|'crouching',prediction:boolean){
     const accepted=options.readAcceptedDomainFoot?.();
-    if(!accepted||from.domainId!==accepted.domainId||![from.east,from.north,from.height,to.east,to.north].every(Number.isFinite)||
-       Math.hypot(from.east-accepted.east,from.north-accepted.north,from.height-accepted.height)>.025)return;
+    if(!accepted||from.domainId!==accepted.domainId||![from.east,from.north,from.height,to.east,to.north,accepted.east,accepted.north,accepted.height].every(Number.isFinite))return;
+    // A predicted pose is only local display/motion, not an action receipt.
+    // Bound both ends to the latest accepted foot; delayed updates freeze
+    // motion rather than minting a new server-authoritative coordinate.
+    const limit=prediction?2:.025;
+    if(Math.hypot(from.east-accepted.east,from.north-accepted.north,from.height-accepted.height)>limit)return;
+    if(prediction&&Math.hypot(to.east-accepted.east,to.north-accepted.north)>limit)return;
     const distance=Math.hypot(to.east-from.east,to.north-from.north);
     if(distance>3)return;
     const initial=domainPassageAt(from.domainId,from.east,from.north,posture);
@@ -659,7 +665,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     if(from.domainId===undergroundMineLanding.domainId&&distance<=.001&&
        Math.hypot(from.east-undergroundMineLanding.east,from.north-undergroundMineLanding.north,from.height-undergroundMineLanding.height)<=.001&&
        'zone' in initial&&initial.zone==='pool'&&'waterDepth' in initial&&typeof initial.waterDepth==='number'&&initial.waterDepth>0&&
-       Math.abs(initial.floor+initial.waterDepth-from.height)<.001){
+       Math.abs(initial.floor+initial.waterDepth-from.height)<.001&&Math.hypot(from.east-accepted.east,from.north-accepted.north,from.height-accepted.height)<=.025){
       return {foot:{east:from.east,north:from.north,height:initial.floor,domainId:from.domainId},posture,clearance:initial.clearance,
        eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:initial.requiresCrouch,waterSettle:true as const};
     }
@@ -672,6 +678,12 @@ export function mountUndergroundDomainHost(options: Readonly<{
     }
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
+  }
+  function resolveUndergroundStep(from:DomainFoot,to:Readonly<{east:number;north:number}>,posture:'standing'|'crouching'){
+    return probeUndergroundStep(from,to,posture,false);
+  }
+  function predictUndergroundStep(from:DomainFoot,to:Readonly<{east:number;north:number}>,posture:'standing'|'crouching'){
+    return probeUndergroundStep(from,to,posture,true);
   }
   /** Narrow transport consumer for the sole external movement owner.
    * These are support proposals, never trip allocation or a pose commit.
@@ -729,7 +741,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     deepLayerContract:shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered'
       ?{frames:r30DeepFrames,localFeet:r30DeepLocalFeet,worldFeet:r30DeepWorldFeet,
         links:r30DepthLinks,roomProposals:r30DeepRoomProposals,productionReady:false as const}:undefined,
-    resolveMineStep,domainPassageAt,resolveUndergroundStep,interlayerDeparture,interlayerArrival,
+    resolveMineStep,domainPassageAt,resolveUndergroundStep,predictUndergroundStep,interlayerDeparture,interlayerArrival,
     canStandUpInDomain:(domain:string,east:number,north:number)=>domainPassageAt(domain,east,north,'standing')!==undefined,
     canStandUp:(east:number,north:number)=>passageAt(east,north,'standing')!==undefined,
     floorAt: (east: number, north: number,posture:'standing'|'crouching'='standing') => passageAt(east, north,posture)?.floor,
