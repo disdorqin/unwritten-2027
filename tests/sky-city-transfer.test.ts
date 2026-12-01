@@ -125,3 +125,18 @@ test('ZD-05 concurrent entry requests cannot commit two transitions at one revis
   assert.ok(results.some(r => r.kind !== 'entered'), 'a stale concurrent attempt cannot transit twice');
   assert.equal(t.committed(), 1);
 });
+
+test('ZD-05 retries replay the accepted transfer without firing a second commit', async () => {
+  const t = rig();
+  const accepted = await t.authority.enter('pilot', 'sky-transfer-0001');
+  const retry = await t.authority.enter('pilot', 'sky-transfer-0001');
+  assert.deepEqual(retry, accepted);
+  assert.equal(t.committed(), 1);
+});
+
+test('ZD-05 rejects reusing one request id for the opposite transfer direction', async () => {
+  const t = rig();
+  assert.equal((await t.authority.enter('pilot', 'sky-transfer-0002')).kind, 'entered');
+  assert.equal((await t.authority.returnToStarport('pilot', 'sky-transfer-0002')).kind, 'conflict');
+  assert.equal(t.committed(), 1);
+});

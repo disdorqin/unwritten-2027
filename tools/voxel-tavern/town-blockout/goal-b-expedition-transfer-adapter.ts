@@ -3,6 +3,7 @@ import {
   goalBAnchorSamplingPoint,
   type GoalBLocalAnchor,
 } from './goal-b-expedition-manifest.js';
+import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../../../src/shared/idempotent-request-cache.js';
 
 /** The logical hub is kept separate from the six room-local planet domains. */
 export const goalBExpeditionHubDomain = 'weiyang-hub' as const;
@@ -70,10 +71,11 @@ export function createGoalBExpeditionTransferAdapter(
   host: GoalBExpeditionTransferHost,
   options: Readonly<{ reachMetres?: number }> = {},
 ) {
+  const idempotency = createIdempotentRequestCache<GoalBExpeditionTransferResult>();
   const reach = options.reachMetres ?? 2.12;
   if (!Number.isFinite(reach) || reach <= 0) throw new RangeError('Transfer reach must be positive and finite.');
 
-  async function transfer(playerId: string, requestedTarget: unknown): Promise<GoalBExpeditionTransferResult> {
+  async function transferOnce(playerId: string, requestedTarget: unknown): Promise<GoalBExpeditionTransferResult> {
     if (!playerId || typeof requestedTarget !== 'string') return { kind: 'invalid-target' };
     const targetManifest = requestedTarget === goalBExpeditionHubDomain
       ? undefined
@@ -143,5 +145,17 @@ export function createGoalBExpeditionTransferAdapter(
     return { kind: fromHub ? 'entered' : 'returned', state: next, landing: { ...landing } };
   }
 
-  return Object.freeze({ request: transfer });
+  async function request(playerId: string, requestedTarget: unknown, requestId?: string) {
+    try {
+      const fingerprint = typeof requestedTarget === 'string'
+        ? `expedition-transfer:${requestedTarget}` : 'expedition-transfer:invalid';
+      return await idempotency.run(playerId, requestId, fingerprint,
+        () => transferOnce(playerId, requestedTarget));
+    } catch (error) {
+      if (error instanceof IdempotencyKeyConflict) return { kind: 'conflict' } as const;
+      if (error instanceof TypeError) return { kind: 'unavailable' } as const;
+      throw error;
+    }
+  }
+  return Object.freeze({ request });
 }

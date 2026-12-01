@@ -137,3 +137,30 @@ test('revision conflict leaves transfer unapplied and drops only the prepared de
   assert.deepEqual(t.discarded, [isles.domainId]);
   assert.equal(t.committed.length, 0);
 });
+
+test('a retried expedition request replays its accepted result without a second transition', async () => {
+  const t = rig();
+  const first = await t.adapter.request('pilot', isles.domainId, 'expedition-req-0001');
+  const retry = await t.adapter.request('pilot', isles.domainId, 'expedition-req-0001');
+  assert.deepEqual(retry, first);
+  assert.equal(t.committed.length, 1);
+  assert.deepEqual(t.read(), { revision: 4, domainId: isles.domainId });
+});
+
+test('concurrent duplicate expedition packets share one prepare and one atomic commit', async () => {
+  const t = rig();
+  const [first, duplicate] = await Promise.all([
+    t.adapter.request('pilot', isles.domainId, 'expedition-req-0003'),
+    t.adapter.request('pilot', isles.domainId, 'expedition-req-0003'),
+  ]);
+  assert.deepEqual(duplicate, first);
+  assert.equal(t.prepared.length, 1);
+  assert.equal(t.committed.length, 1);
+});
+
+test('an expedition idempotency key cannot be replayed for another destination', async () => {
+  const t = rig();
+  assert.equal((await t.adapter.request('pilot', isles.domainId, 'expedition-req-0002')).kind, 'entered');
+  assert.equal((await t.adapter.request('pilot', quarry.domainId, 'expedition-req-0002')).kind, 'conflict');
+  assert.equal(t.committed.length, 1);
+});
