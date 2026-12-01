@@ -100,6 +100,16 @@ test('ride authority consumes accepted server pose, returns explicit results, an
   assert.deepEqual(exited.landing, { east: 40, north: 50, height: 3, yaw: Math.round(.5 / (Math.PI * 2) * 65_536) * Math.PI * 2 / 65_536 });
   assert.deepEqual(seen[1].ride, boarded.ride);
   assert.deepEqual(seen[1].acceptedFoot, { east: 13, north: 24, height: 5, yaw: 0 });
+  resumed.socket.send(JSON.stringify(board));
+  const staleBoardReplay = await resumed.next(frame => frame.type === 'cable-ride-result' && frame.requestId === board.requestId);
+  assert.equal(staleBoardReplay.kind, 'rejected');
+  assert.equal(staleBoardReplay.reason, 'stale-replay');
+  resumed.socket.send(pose(41, 50, 3, 4));
+  await sleep(120); // Let the server accept the new 10 Hz pose before replaying the old exit id.
+  resumed.socket.send(JSON.stringify({type:'event',kind:'cable-ride-request',requestId:'exit-ride-0001',action:'exit',line:2,cabin:1}));
+  const staleExitReplay = await resumed.next(frame => frame.type === 'cable-ride-result' && frame.requestId === 'exit-ride-0001');
+  assert.equal(staleExitReplay.kind, 'rejected');
+  assert.equal(staleExitReplay.reason, 'stale-replay');
 });
 
 test('missing ride resolver explicitly advertises locked support and cannot accept client authorization', { timeout: 8_000 }, async t => {

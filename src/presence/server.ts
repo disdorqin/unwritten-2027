@@ -1574,6 +1574,21 @@ export async function createPresenceServer(options: Options = {}) {
       cableRideQueues.delete(playerId);
       reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:error instanceof IdempotencyKeyConflict?'request-conflict':'unavailable',ride:currentRide()};
     }
+    // Idempotent replay may arrive after the player has already dismounted or
+    // the ride ended. Never replay a stale acceptance that could resurrect a
+    // client-side cabin lock or teleport back to an old server landing.
+    if(reply.kind==='accepted'&&action==='board'){
+      const granted=reply.ride;
+      if(!isCableRideSnapshot(granted)||currentRide()?.rideId!==granted.rideId){
+        reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:'stale-replay',ride:currentRide()};
+      }
+    }else if(reply.kind==='accepted'&&action==='exit'){
+      const landing=isCableRideLanding(reply.landing)?reply.landing:undefined,record=peer.record;
+      const matches=landing&&record&&Math.round(landing.east*100)===record.east&&Math.round(landing.north*100)===record.north&&
+        Math.round(landing.height*100)===record.height&&
+        (Math.round(((landing.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65_536)&0xffff)===record.yaw;
+      if(currentRide()||!matches)reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:'stale-replay',ride:currentRide()};
+    }
     if(peers.get(peer.id)===peer)send(peer,JSON.stringify(reply));
   }
 
