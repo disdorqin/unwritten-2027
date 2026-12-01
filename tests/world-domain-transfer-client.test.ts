@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createWorldDomainTransferClient } from '../tools/voxel-tavern/town-blockout/world-domain-transfer-client.js';
+
+test('client transfer request sends only registered target and request id; acceptance is consumed once', async () => {
+  const sent: string[] = [];
+  const client = createWorldDomainTransferClient(message => { sent.push(message); return true; }, {
+    requestId: () => 'world-xfer-0001', timeoutMs: 100,
+  });
+  const pending = client.request('alien-garden-isles');
+  assert.deepEqual(JSON.parse(sent[0]!), { type: 'event', kind: 'world-domain-transfer',
+    requestId: 'world-xfer-0001', targetDomain: 'alien-garden-isles' });
+  assert.equal(client.pending(), 1);
+  const accepted = { type: 'world-domain-transfer-result', requestId: 'world-xfer-0001', kind: 'accepted',
+    domain: 'alien-garden-isles', revision: 3,
+    landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 } };
+  assert.equal(client.receive(accepted), true);
+  assert.equal(client.receive(accepted), false, 'duplicate response must not mutate accepted client state twice');
+  assert.deepEqual(await pending, { kind: 'accepted', requestId: 'world-xfer-0001', domain: 'alien-garden-isles',
+    revision: 3, landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 } });
+  assert.equal(client.pending(), 0);
+});
+
+test('rejection, offline send and disconnect preserve source by returning rejected results', async () => {
+  let id = 0;
+  const offline = createWorldDomainTransferClient(() => false, { requestId: () => `request-${++id}0000` });
+  assert.deepEqual(await offline.request('weiyang-hub'), { kind: 'rejected', requestId: 'request-10000', reason: 'offline' });
+  const client = createWorldDomainTransferClient(() => true, { requestId: () => `request-${++id}0000`, timeoutMs: 100 });
+  const rejected = client.request('weiyang-hub');
+  assert.equal(client.receive({ type: 'world-domain-transfer-result', requestId: 'request-20000', kind: 'rejected', reason: 'locked' }), true);
+  assert.deepEqual(await rejected, { kind: 'rejected', requestId: 'request-20000', reason: 'locked' });
+  const lost = client.request('alien-red-landing');
+  client.disconnect();
+  assert.deepEqual(await lost, { kind: 'rejected', requestId: 'request-30000', reason: 'disconnected' });
+});
+
+test('malformed replies and invalid targets are ignored without accepting client-proposed landing data', async () => {
+  let id = 0;
+  const client = createWorldDomainTransferClient(() => true, { requestId: () => `request-${++id}0000`, timeoutMs: 100 });
+  assert.deepEqual(await client.request('../town'), { kind: 'rejected', requestId: '', reason: 'invalid-target' });
+  const pending = client.request('alien-red-landing');
+  assert.equal(client.receive({ type: 'world-domain-transfer-result', requestId: 'request-10000', kind: 'accepted',
+    domain: 'alien-red-landing', revision: 1, landing: { east: 0, north: NaN, height: 1, yaw: 0 } }), false);
+  client.disconnect();
+  assert.equal((await pending).kind, 'rejected');
+});
