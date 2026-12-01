@@ -2993,6 +2993,24 @@ function formalUndergroundAction(){
   const ore=host.oreActions?.prompt();
   if(ore)return {label:ore.label,run(){host.oreActions?.press(ore.id);}};
   const live=presence.undergroundRuntime.read();
+  if(room==='underground/mine-2'&&live?.ferry&&live.pump?.ferryRunning===true&&host.deepHost.mounted?.getRiverState()==='middle'){
+    const ferry=live.ferry,piers=host.deepHost.mounted.ferryPiers();
+    if(piers){
+      const pier=ferry.state.startsWith('far-')?piers.far:piers.near;
+      const nearPier=Math.hypot(accepted.east-pier.east,accepted.north-pier.north,accepted.height-pier.height)<=1.45;
+      const own=ferry.riderId===live.playerId;
+      const action=(!ferry.riderId&&nearPier&&ferry.state.endsWith('-docked'))?'board':
+        own&&ferry.state.endsWith('-boarded')&&nearPier?'pole':
+        own&&ferry.state.endsWith('-ready')?'travel':undefined;
+      const disembark=own&&ferry.state.endsWith('-boarded')&&nearPier&&ferry.progress===1;
+      const operation=disembark?'disembark':action;
+      if(operation)return {label:operation==='board'?'登渡船':operation==='pole'?'撑篙准备':operation==='travel'?'渡河':'离船上岸',run(){
+        if(presence.undergroundRuntime.read()?.ferry?.revision===ferry.revision)
+          presence.undergroundRuntime.send({action:'ferry',operation,expectedRevision:ferry.revision});
+      }};
+      if(own)return {label:'渡船由服务端运行中',run(){}};
+    }
+  }
   if(room==='underground/warrior-city'&&live?.forge){
     const f=live.forge,operation=f.phase==='materials'?'place':f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
     const socket=operation&&host.deepAssembly.forgeSockets()?.find(s=>s.action===operation);
@@ -3645,7 +3663,7 @@ function tryMoveInMine(nextX: number, nextN: number) {
   const room=formalUndergroundRoom();
   if(room){
     const live=presence.undergroundRuntime.read();
-    if(airHeight!==undefined||undergroundTransferPending||live?.lift?.receipt?.riderId===live?.playerId&&!!live?.lift?.receipt)return false;
+    if(airHeight!==undefined||undergroundTransferPending||live?.lift?.receipt?.riderId===live?.playerId&&!!live?.lift?.receipt||live?.ferry?.riderId===live?.playerId&&!!live?.ferry?.riderId)return false;
     const accepted=presence.acceptedWorldDomainFoot();
     if(!accepted||accepted.domainId!==room)return false;
     const from={domainId:room,east:x,north:n,height:ground};
@@ -4430,7 +4448,21 @@ renderer.setAnimationLoop(now => {
   const throneSeat = palaceThroneSeat();
   if (undergroundDomain?.kind === 'ready') {
     undergroundDomain.mounted.sync();
-    undergroundDomain.deepAssembly.syncForgeHeat(presence.undergroundRuntime.read()?.forge?.heat);
+    const live=presence.undergroundRuntime.read();
+    undergroundDomain.deepAssembly.syncForgeHeat(live?.forge?.heat);
+    if(formalUndergroundRoom()==='underground/mine-2'){
+      const m=undergroundDomain.deepHost.mounted;
+      const ferry=live?.pump?.ferryRunning===true?live.ferry:undefined;
+      if(m?.syncFerryReceipt(ferry)&&ferry?.riderId&&ferry.riderId===live?.playerId){
+        const foot=presence.acceptedWorldDomainFoot();
+        // Follow only the already accepted server foot inside the actual
+        // hull envelope. The visual boat itself never transports the player.
+        if(foot?.domainId==='underground/mine-2'&&m.supportsFerryPassenger(foot)){
+          x=foot.east;n=foot.north;ground=foot.height;airHeight=undefined;
+          storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
+        }
+      }
+    }
   }
   const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
   const pumpHeld=!!pumpLive&&dreamEKey&&walking&&moveAllowed()&&!undergroundTransferPending;

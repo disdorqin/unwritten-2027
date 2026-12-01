@@ -1,4 +1,6 @@
 import {Group} from 'three';
+import type {TownC2R30FerryReceipt} from './town-c2-r30-ferry.js';
+import {secondMineAnchors} from '../../../src/shared/underground-second-mine-layout.js';
 import {createR30PumpHousePort,type R30PumpHouseBridge} from './town-c-r30-pump-port.js';
 import type {C2PumpHouseActionRole} from './town-c2-r30-pump-house-adapter.js';
 type PumpPort=Readonly<{bridge:R30PumpHouseBridge;readFoot:()=> (MinePoint&{domainId:string})|undefined;active:()=>boolean}>;
@@ -63,6 +65,17 @@ export function mountSecondMineDomain(options:{
    syncLiftAperture:()=>!disposed&&scene.syncLiftAperture(),
    toWorld:(local:MinePoint)=>toWorld(local),getRiverState:()=>available?scene.riverState:undefined,
    pumpStats:()=>scene.pumpHouse?.stats(),
+   syncFerryReceipt:(receipt:TownC2R30FerryReceipt|undefined)=>!disposed&&available&&scene.ferry?.syncAccepted(receipt)===true,
+   supportsFerryPassenger(foot:MinePoint){
+     if(disposed||!available||scene.riverState!=='middle'||!scene.ferry?.stats().available)return false;
+     const local=toLocal(foot),b=scene.ferry.stats().position;
+     // Original hull inner envelope; server still owns the exact foot.
+     return [local.east,local.north,local.height].every(Number.isFinite)&&Math.abs(local.east-b.east)<=.75&&Math.abs(local.north-b.north)<=2&&local.height>=b.height+.08&&local.height<=b.height+.76;
+   },
+   ferryPiers:()=>!disposed&&available?{
+     near:toWorld({...secondMineAnchors.nearPier,height:0}),
+     far:toWorld({...secondMineAnchors.farPier,height:0}),
+   }:undefined,
    pumpPrompt(){if(!disposed&&available&&options.pumpPort?.active()){scene.pumpHouse?.sync();return scene.pumpHouse?.prompt()}},
    pressPump(role:C2PumpHouseActionRole,hold=false){if(disposed||!available||!options.pumpPort?.active())return false;scene.pumpHouse?.sync();return scene.pumpHouse?.press(role,hold)===true;},
    dispose(){if(disposed)return;disposed=true;scene.dispose();}} as const;

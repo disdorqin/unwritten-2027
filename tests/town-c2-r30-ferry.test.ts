@@ -93,6 +93,22 @@ test('C2-R01 middle water supports a complete local board/pole/travel/disembark 
   ferry.dispose();
 });
 
+test('formal receipt moves only the visual boat and disables the local fixture clock',()=>{
+ const ferry=mountTownC2R30Ferry();
+ try{
+  ferry.sync('middle');assert.equal(ferry.syncAccepted(undefined),false);
+  assert.equal(ferry.stats().notice,'停渡');assert.equal(ferry.board(),false);
+  assert.equal(ferry.syncAccepted({revision:3,state:'traveling-to-far',progress:.5,riderId:'guest'}),true);
+  assert.equal(positionAt(ferry).north,137);assert.equal(ferry.update(3),false);
+  assert.equal(ferry.syncAccepted({revision:2,state:'near-docked',progress:0}),false);
+  assert.equal(positionAt(ferry).north,137);
+  assert.equal(ferry.syncAccepted({revision:4,state:'far-boarded',progress:1,riderId:'guest'}),true);
+  assert.equal(positionAt(ferry).north,148);assert.equal(ferry.disembark(),false);
+  ferry.sync('high');assert.equal(ferry.syncAccepted({revision:5,state:'far-boarded',progress:1,riderId:'guest'}),false);
+  assert.equal(ferry.stats().notice,'停渡');
+ }finally{ferry.dispose()}
+});
+
 test('C2-R01 rejects high/low service and malformed levels without retaining passenger state', () => {
   const ferry = mountTownC2R30Ferry();
   ferry.sync('middle');
