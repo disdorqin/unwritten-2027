@@ -11,7 +11,7 @@ const bare = process.env.ZA22_BARE === '1';
 const url = new URL(bare ? (process.env.ZA22_PROFILE==='1'?'/?profile&mRoadSurvey':'/') : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
-assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic'].includes(segment), segment);
+assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic','cj04-short-day-night'].includes(segment), segment);
 
 const spawn = [223, 180];
 const station = [
@@ -730,6 +730,28 @@ try{
   }finally{await peerBrowser.close();browser=firstBrowser;lastPage=page;lastEvidence=firstEvidence;}
   report.traversal={top:await readPose(page),returned:await readPose(page)};
   assert.ok(report.performanceSamples.every(x=>x.frames>0&&Number.isFinite(x.fps)&&Number.isFinite(x.frameMs.p99)));
+ }else if(segment==='cj04-short-day-night'){
+  const snapshots=[];
+  const take=async(label)=>{
+   const f=await page.evaluate(()=>window.__za22Frame);
+   assert.ok(f?.calls>0&&f.triangles>0);
+   snapshots.push({label,foot:f.ridge?.foot,roads:f.ridge?.roads,worldInventory:f.worldInventory,weatherCycle:f.weatherCycle,calls:f.calls,triangles:f.triangles});
+   await picture(page,evidence,label);
+  };
+  await page.waitForFunction(()=>window.__za22Frame?.ridge?.roads===3,{},{timeout:40000});
+  await face(page,evidence,0);
+  await take('town-far');
+  await page.locator('#town-panel-toggle').click();
+  await page.locator('#jump').selectOption({label:'山口站'});
+  if(await page.locator('#town-settings').evaluate(d=>d.open))await page.locator('#town-settings-close').click();
+  await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-296,p.north-520)<1.2,20000);
+  await face(page,evidence,0);await take('station-near');
+  await page.locator('#town-panel-toggle').click();await page.locator('#lighting').click();await page.locator('#town-settings-close').click();
+  await page.waitForTimeout(1200);await take('station-other-light');
+  await walkTo(page,evidence,[296,516],'station-out',.4);await take('station-mid');
+  await walkTo(page,evidence,[296,520],'station-return',.4);
+  report.traversal={top:snapshots[1]?.foot,returned:await readPose(page)};
+  report.entry={scope:'formal town entry; menu station positioning then bounded native walk, not continuous ascent',snapshots};
  }else if(segment==='night-r3-entry'){
   const state=()=>page.evaluate(()=>window.__za22Frame);
   await page.waitForFunction(()=>window.__za22Frame?.ridge?.roads===4&&window.__za22Frame?.summitProduction?.status==='idle',null,{timeout:45000});

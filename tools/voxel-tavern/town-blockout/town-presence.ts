@@ -430,6 +430,7 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
+    undergroundWaterSnapshot=undefined;
     undergroundRuntime.clear();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;

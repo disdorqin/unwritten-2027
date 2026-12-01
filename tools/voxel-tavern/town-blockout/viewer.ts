@@ -4344,7 +4344,9 @@ renderer.setAnimationLoop(now => {
           if (speed > 0 && landingFeedback.pose() === 'none' && (forward || right)) {
             const water = waterAtFeet();
             let moveScale = 1;
-            if (water || airHeight !== undefined) {
+            if (dreamInMine()) {
+              snowMoveScale = chillMoveScale = 1;
+            } else if (water || airHeight !== undefined) {
               snowMoveScale = chillMoveScale = 1;
               moveScale = water ? water.speed * (sprint ? 7.5 / 11.3 : 1) : (sprint ? 1 : .8);
             } else {

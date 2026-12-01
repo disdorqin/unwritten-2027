@@ -2,6 +2,7 @@ import { Color } from 'three';
 import { mainSummitBounds } from './main-summit-block';
 import { buildTownD2R30ChunkGeometry } from './town-d2-r30-massif';
 import { townD2R30Spec } from './town-d2-r30-domain';
+import { applyTownD2R30SkylineHaze } from './town-d2-r30-skyline';
 
 const {west,east,south,north}=mainSummitBounds;
 const spacing=townD2R30Spec.farSpacing;
@@ -31,6 +32,7 @@ export function buildR31PublicSkyline(townNorth:number){
   const weight=a*b*d;
   p.setY(i,toe+(h-toe)*weight);
   color.setRGB(c.getX(i),c.getY(i),c.getZ(i));
+  applyTownD2R30SkylineHaze(color,h,n);
   color.lerp(low,(1-weight)*.7);
   c.setXYZ(i,color.r,color.g,color.b);
  }

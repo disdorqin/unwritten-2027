@@ -34,6 +34,13 @@ const smoothstep = (lower: number, upper: number, value: number) => {
   return weight * weight * (3 - 2 * weight);
 };
 
+/** Shared colour treatment; does not change any terrain coordinates. */
+export function applyTownD2R30SkylineHaze(color:Color,height:number,north:number){
+  const heightHaze=1-smoothstep(townD2R30Spec.baseHeight,townD2R30Spec.summitHeight,height);
+  const depthHaze=1-smoothstep(SKYLINE_SOUTH,mainSummitBounds.north,north);
+  return color.lerp(SKYLINE_HAZE,TOWN_D2_R30_SKYLINE_MAX_HAZE*heightHaze*(.55+.45*depthHaze));
+}
+
 export const townD2R30SkylineContract = Object.freeze({
   south: SKYLINE_SOUTH,
   north: mainSummitBounds.north,
@@ -77,12 +84,8 @@ export function buildR30TownSkyline() {
   for (let index = 0; index < topCount; index++) {
     const height = positions[index * 3 + 1]!;
     const northPos = -positions[index * 3 + 2]!;
-    const heightHaze = 1 - smoothstep(townD2R30Spec.baseHeight, townD2R30Spec.summitHeight, height);
-    const depthHaze = 1 - smoothstep(south, north, northPos);
-    const hazeAmount = TOWN_D2_R30_SKYLINE_MAX_HAZE * heightHaze * (.55 + .45 * depthHaze);
-    if (hazeAmount <= 0) continue;
     hazeTemp.setRGB(colors[index * 3]!, colors[index * 3 + 1]!, colors[index * 3 + 2]!);
-    hazeTemp.lerp(SKYLINE_HAZE, hazeAmount);
+    applyTownD2R30SkylineHaze(hazeTemp,height,northPos);
     colors[index * 3] = hazeTemp.r;
     colors[index * 3 + 1] = hazeTemp.g;
     colors[index * 3 + 2] = hazeTemp.b;

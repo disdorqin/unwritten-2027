@@ -145,11 +145,15 @@ export function makeFrontRidgePixelTexture(): DataTexture {
       if(distance<near){runnerUp=near;near=distance;}
       else if(distance<runnerUp)runnerUp=distance;
     }
-    const grain=(h%31)-15;
-    const speck=h%29===1 ? -34 : 0;
-    const seam=runnerUp-near<7 && h%7!==1 ? -48 : 0;
-    const cluster=(coarse%24)-12;
-    const value=Math.max(112,Math.min(252,222+grain+speck+seam+cluster));
+    // Coherent warped mineral beds, periodic at the same 2 m tile.
+    // Reduce point noise; retain occasional deep fissures in the old palette.
+    const phase=(y+2*Math.sin(x*Math.PI*2/edge)+edge)%edge;
+    const bed=[-10,5,-4,10][Math.floor(phase/8)]!;
+    const grain=(h%15)-7;
+    const speck=h%41===1 ? -18 : 0;
+    const seam=runnerUp-near<7 && h%7!==1 ? (runnerUp-near<2?-58:-24) : 0;
+    const cluster=(coarse%12)-6;
+    const value=Math.max(112,Math.min(252,218+bed+grain+speck+seam+cluster));
     const i=(y*edge+x)*4;
     pixels[i]=value;
     pixels[i+1]=Math.max(0,value-2+(h%5));
