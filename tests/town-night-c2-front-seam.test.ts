@@ -79,4 +79,17 @@ test('a seam with no ground or a broken deck is refused, never silently flattene
   assert.equal(broken.supported, false);
   const offset = planC2FrontSeam((east, north) => heightAt(east, north)! + 1.2);
   assert.equal(offset.supported, false, 'a metre of drift is not inside the 0.08 m contract');
+  for (const unsupported of [
+    mountC2FrontSeam(() => undefined),
+    mountC2FrontSeam((east, north) => heightAt(east, north)! + 1.2),
+  ]) {
+    try {
+      assert.equal(unsupported.stats().pieces, 0, 'unsupported survey must not render a false apron/gate');
+      assert.equal(unsupported.blocked(c2FrontSeamSpec.east, c2FrontSeamSpec.seamNorth, 347), false);
+      unsupported.open();
+      assert.equal(unsupported.closed(), true, 'unsupported barrier cannot be opened');
+    } finally {
+      unsupported.dispose();
+    }
+  }
 });
