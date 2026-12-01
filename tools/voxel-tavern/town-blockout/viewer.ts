@@ -185,6 +185,7 @@ import { createTownLights } from './town-lights';
 import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
 import { mountUndergroundDomainHost } from './underground-domain-host';
+import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
 import { surveyZa36RopeStay } from './town-za36-rope-stay';
 import { createUndergroundDreamChain, type DreamChainTrip } from './underground-dream-chain';
 import { mountUndergroundDescent } from './underground-descent';
@@ -327,6 +328,8 @@ function ensureWestCraterRoad() {
     scene.add(undergroundParent);
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
+      readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
+      deepRooms: createTownAR30DeepRoomPort(),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
       },

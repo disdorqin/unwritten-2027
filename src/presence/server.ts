@@ -1324,6 +1324,7 @@ export async function createPresenceServer(options: Options = {}) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
         }
         const rollbackPrepared = async () => {
+          if (decision.kind !== 'accepted') return;
           try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
         };
         if (!peers.has(peer.id) || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
