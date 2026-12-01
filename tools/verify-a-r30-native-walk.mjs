@@ -8,7 +8,7 @@ import {fromSummitPresencePose} from '../src/shared/za22-summit-presence-domain.
 const [origin, output, segment = 'all'] = process.argv.slice(2);
 assert.ok(origin && output, 'Use the production-preview loopback URL and an evidence directory');
 const bare = process.env.ZA22_BARE === '1';
-const url = new URL(bare ? '/' : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
+const url = new URL(bare ? (process.env.ZA22_PROFILE==='1'?'/?profile':'/') : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
 assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit'].includes(segment), segment);
@@ -280,7 +280,8 @@ async function walkTo(page, evidence, target, label, precision=.46) {
       { timeout: Math.ceil(30_000 + distance * 1000) });
     } catch (error) {
       const stopped = await readPose(page);
-      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify(stopped)}`, { cause: error });
+      const walkability=await page.evaluate(()=>window.__za22Frame?.walkability??null);
+      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ ...stopped,walkability })}`, { cause: error });
     } finally {
       await page.keyboard.up(key);
       if (fast) await page.keyboard.up('Shift');

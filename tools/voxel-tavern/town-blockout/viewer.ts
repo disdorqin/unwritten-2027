@@ -3328,20 +3328,25 @@ function walkable(x: number, n: number) {
   return homeReturn ? sharedHomeWalkable(x, n) : outdoorWalkable(x, n);
 }
 function outdoorWalkable(x: number, n: number) {
+  return outdoorWalkabilityAt(x,n).allowed;
+}
+function outdoorWalkabilityAt(x:number,n:number) {
   if (x < 0) {
     // All five footprint probes consume the original carrier or the
     // newly constructed single-owner northern extension.
-    return n>=1 && n<=Math.min(worldBounds.depth-1,westPresenceBounds.depth-bodyRadius) && westGroundReady(x,n)
+    const support=n>=1 && n<=Math.min(worldBounds.depth-1,westPresenceBounds.depth-bodyRadius) && westGroundReady(x,n)
       && westGroundReady(x-bodyRadius,n)
       && westGroundReady(Math.min(0,x+bodyRadius),n)
       && westGroundReady(x,n-bodyRadius)
       && westGroundReady(x,n+bodyRadius);
+    return {allowed:support,terrain:support,scenery:true,plaza:true,districts:true,forest:true,streetscape:true};
   }
   // E0 is a supported mesh seam. The legacy 1 m world-edge margin is open only here.
   const westSeam = x < 1 && n >= 1 && n <= worldBounds.depth - 1 && !isWater(x, n);
   const terrainPassable = westSeam || canEnter(x, n) || bridgeAt(x, n) !== undefined || townWater.at(x, n) !== undefined;
-  return terrainPassable && !scenery.blocked(x, n) && !scenery.plazaCoverBlocks(x, n, bodyRadius) && !districts.blocked(x, n) &&
-    !forest.blocked(x, n) && !streetscape.blocked(x, n);
+  const result={terrain:terrainPassable,scenery:!scenery.blocked(x,n),plaza:!scenery.plazaCoverBlocks(x,n,bodyRadius),
+    districts:!districts.blocked(x,n),forest:!forest.blocked(x,n),streetscape:!streetscape.blocked(x,n)};
+  return {allowed:Object.values(result).every(Boolean),...result};
 }
 const bodyHeight = 1.8;
 const stepHeight = .43;
@@ -4670,6 +4675,7 @@ renderer.setAnimationLoop(now => {
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,
         craterPerf:{exteriorCertified:craterExteriorCertified,undergroundVisible:undergroundRenderParent?.visible},
+        walkability:{foot:[x,n],at:outdoorWalkabilityAt(x,n),west:outdoorWalkabilityAt(x-.5,n),east:outdoorWalkabilityAt(x+.5,n),north:outdoorWalkabilityAt(x,n+.5),south:outdoorWalkabilityAt(x,n-.5)},
         worldInventory:{landmarkGroups:architecture.size,clocktower:architecture.get('clocktower')?.parent===scene,tavern:architecture.get('tavern')?.parent===scene,memorial:architecture.get('memorial')?.parent===scene,crater:westCraterRoad?.group.parent===scene,frontRidge:productionRidge?.model.group.parent===scene},
         summitProduction:{...cloudRoute.state(),farDraws:summitSkylineDraws,frontPreparationMs,frontPreparationError,frontAuditSlices:productionRidge?.frontAuditSlices,frontRouteAudit:productionRidge?.frontRouteAudit,rearSeam:rearSeamCertificate,publicTransportBound,frontTrail:frontTrail?{ready:frontTrail.ready,metres:frontTrail.metres,maxGrade:frontTrail.maxGrade,samples:frontTrail.samples,markers:frontTrailGuides?.markers,...(!frontTrail.ready?{failed:frontTrail.failed}:{})}:undefined,frontTrailFailure},
       terrainPreload:townTerrainPreloadStats(),
