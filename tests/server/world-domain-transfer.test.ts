@@ -9,6 +9,7 @@ import { defaultPresenceWorldDomains, presenceLocalFootToWorld, validatePresence
   worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
 
 type WireClient = { socket: WebSocket; texts: any[]; snapshots: Buffer[]; id: number };
+type WorldTransferResolver = NonNullable<NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']>;
 const worldDomains = [
   { id: 'town', width: 640, depth: 655.35, height: 655.35 },
   { id: 'alien-red-landing', width: 512, depth: 512, height: 512,
@@ -149,6 +150,33 @@ test('failed server-side landing validation rolls back prepared destination with
     message.type === 'world-domain-transfer-result' && message.requestId === 'transfer-rollback-0001'));
   assert.equal(result.kind, 'rejected');
   assert.equal(result.reason, 'unsafe-landing');
+  assert.equal(rolledBack, 1);
+  assert.equal(server.stats().online, 1);
+});
+
+test('a source pose revision conflict releases only the prepared target and leaves the live peer in source', async t => {
+  let release!: (value: { kind: 'accepted'; targetDomain: string; landing: { east: number; north: number; height: number; yaw: number }; rollback: () => void }) => void;
+  let rolledBack = 0;
+  const prepared = new Promise<Awaited<ReturnType<WorldTransferResolver>>>(resolve => {
+    release = value => resolve(value);
+  });
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {},
+    resolveWorldDomainTransfer: () => prepared,
+  });
+  t.after(() => server.close());
+  const client = await join(server.address().port, '并发冲突', socket => t.after(() => socket.terminate()));
+  client.socket.send(pose(12, 12, 0, 1));
+  client.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'transfer-conflict-0001', targetDomain: 'alien-red-landing' }));
+  await delay(30);
+  client.socket.send(pose(14, 12, 0, 2));
+  await delay(30);
+  release({ kind: 'accepted', targetDomain: 'alien-red-landing',
+    landing: { east: 1088, north: -448, height: 259, yaw: 0 }, rollback: () => { rolledBack++; } });
+  const result = await eventually(() => client.texts.find(message =>
+    message.type === 'world-domain-transfer-result' && message.requestId === 'transfer-conflict-0001'));
+  assert.equal(result.kind, 'rejected');
+  assert.equal(result.reason, 'conflict');
   assert.equal(rolledBack, 1);
   assert.equal(server.stats().online, 1);
 });
