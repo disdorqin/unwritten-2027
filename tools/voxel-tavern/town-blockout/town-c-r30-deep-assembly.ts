@@ -34,6 +34,7 @@ type ScenePort=Readonly<{
  /** C2 certifies the actual opening mesh, including any attached art. */
  acceptsMouth(mouth:R30DeepMouth):boolean;
  sync?:()=>void;
+ forge?:ReturnType<typeof import('./underground-warrior-forge-hall.js').createWarriorForgeHall>;
  dispose:()=>void;
 }>;
 export type R30DeepAssemblyBridge=Readonly<{
@@ -218,6 +219,17 @@ export function createR30DeepAssembly(options:Readonly<{
   availableLayers:()=>[...available],openLinks:()=>[...openLinks],
   mountedLayerRoot:(layer:Layer)=>!disposed&&layerCurrent(layer)?scenes.get(layer)?.group:undefined,
   supportsArrival:preflight,blocksLayerBoundary,
+  forgeSockets(){
+   const f=scenes.get('minus165')?.forge;if(!f||!layerCurrent('minus165'))return;
+   const frame=r30DeepFrames.minus165;
+   return (['place','stoke','collect'] as const).flatMap(action=>{
+    const s=f.sockets[action],foot=r30LayerWorld(frame,s.foot),aim=r30LayerWorld(frame,s.aim);
+    return supportsLayer('minus165',foot)?[{action,id:s.id,foot,aim}]:[];
+   });
+  },
+  syncForgeHeat(heat:Parameters<NonNullable<ScenePort['forge']>['updateHeat']>[0]){
+   scenes.get('minus165')?.forge?.updateHeat(activeDomain===r30DeepDomains.minus165?heat:undefined);
+  },
   passageAt(domain:string,east:number,north:number,radius=.27,height=1.8){
    const foot=options.readAcceptedFoot?.();
    if(disposed||activeDomain!==domain||foot?.domainId!==domain||![foot.east,foot.north,foot.height,east,north,radius,height].every(Number.isFinite)||radius<=0||height<=0)return;

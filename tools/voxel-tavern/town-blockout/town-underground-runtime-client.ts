@@ -12,6 +12,8 @@ import { sampleR30InterlayerRide,type R30InterlayerRide } from './town-c-r30-int
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
 type PumpRole=Parameters<R30PumpHouseBridge['supportsActionFoot']>[0];
+export type FormalForgeSnapshot=Readonly<{phase:'materials'|'ready'|'heating'|'outlet';revision:number;acceptsHeatingStoke?:boolean;heat?:Readonly<{level:number;min:number;max:number}>}>;
+export type FormalForgeAction='place'|'stoke'|'collect';
 type Snapshot=Readonly<{
  domainId:string;domainRevision:number;version:number;playerId:string;
  held:'pickaxe'|'other'|null;
@@ -19,11 +21,14 @@ type Snapshot=Readonly<{
  encounters?:Readonly<{rooms:Readonly<Record<string,string>>;actors:readonly Actor[]}>;
  pump?:Readonly<{snapshot:PumpHouseSnapshot;passageOpen:boolean;ferryRunning:boolean;lightBudget:number}>;
  lift?:Readonly<{receipt?:R30InterlayerRide;lowerOpeningCertified:boolean}>;
+ forge?:FormalForgeSnapshot;
 }>;
 export type UndergroundRuntimeIntent=
  | {action:'mining';operation:'strike'|'pickup';targetId:string}
  | {action:'pump';role:PumpRole;expectedRevision:number;hold:boolean}
- | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number};
+ | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number}
+ | {action:'forge';operation:FormalForgeAction;expectedRevision:number;socketId:string}
+ | {action:'combat';operation:'strike';targetId:string};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
@@ -53,6 +58,11 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(v.encounters!==undefined&&(!object(v.encounters)||!object(v.encounters.rooms)||!Object.values(v.encounters.rooms).every(nonempty)||
  !Array.isArray(v.encounters.actors)||v.encounters.actors.length>128||!v.encounters.actors.every(actor)))return false;
  if(v.pump!==undefined&&!pump(v.pump))return false;
+ if(v.forge!==undefined){
+  const f=v.forge;if(v.domainId!=='underground/warrior-city'||!object(f)||!['materials','ready','heating','outlet'].includes(String(f.phase))||!int(f.revision)||
+  (f.acceptsHeatingStoke!==undefined&&typeof f.acceptsHeatingStoke!=='boolean'))return false;
+  if(f.heat!==undefined&&(!object(f.heat)||![f.heat.level,f.heat.min,f.heat.max].every(Number.isFinite)||Number(f.heat.min)<0||Number(f.heat.max)>1||Number(f.heat.min)>=Number(f.heat.max)||Number(f.heat.level)<0||Number(f.heat.level)>1))return false;
+ }
  if(v.lift!==undefined){
   if(!object(v.lift)||typeof v.lift.lowerOpeningCertified!=='boolean')return false;
   const r=v.lift.receipt;

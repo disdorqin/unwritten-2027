@@ -46,8 +46,21 @@ test('C2 palace restores the pinned shell and adds only the 44-course N0 receivi
     assert.equal(shell.cover.length, 6);
 
     const pieces = masonry(shell);
-    assert.equal(pieces.length, 6501, '6457 pinned masonry pieces plus 44 N0 courses');
-    assert.equal(shell.group.children.length, 2, 'one masonry batch and the original apron');
+    // A's accepted fa4ae5e2 replaces exactly 18 of the original masonry
+    // shafts with carved continuous meshes, not deleted columns.
+    assert.equal(pieces.length,6483);
+    const shaft=shell.group.getObjectByName('goal-a/palace/carved-column-shaft') as InstancedMesh;
+    assert.ok(shaft?.isInstancedMesh);assert.equal(shaft.count,18);
+    assert.equal(pieces.length+shaft.count,6501,'all original pieces and 44 receiving courses accounted for');
+    const matrix=new Matrix4(),sites=new Set<string>();
+    for(let i=0;i<shaft.count;i++){
+      shaft.getMatrixAt(i,matrix);const v=matrix.elements;
+      assert.ok((Math.abs(v[0]!-1.06)<epsilon&&Math.abs(v[5]!-7.75)<epsilon)||(Math.abs(v[0]!-1.4)<epsilon&&Math.abs(v[5]!-12.6)<epsilon));
+      near(v[0]!,v[10]!);sites.add(v[12]+':'+v[14]);
+      assert.equal(shell.canStand(v[12]!,-v[14]!),false,'column remains a physical obstacle');
+    }
+    assert.equal(sites.size,18);
+    assert.equal(shell.group.children.length,3,'masonry, carved colonnade and original apron');
     const wall = pieces.filter(piece => Math.abs(piece.north) <= epsilon && Math.abs(piece.depth - .48) <= epsilon);
     assert.equal(wall.length, 44);
     const left = wall.filter(piece => piece.east + piece.width / 2 <= -1.7 + epsilon);

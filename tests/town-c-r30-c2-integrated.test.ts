@@ -37,6 +37,9 @@ test('real pinned C2 shells, actual mouths and original C movement host connect 
   linkAccepted=true;host.mounted.sync();assert.equal(stop.visible,false);
   assert.deepEqual(a.availableLayers(),['minus165','minus190']);assert.equal(a.openLinks().length,2);
   assert.ok(parent.getObjectByName('town-c2-r30-tavern-dressing'));assert.ok(parent.getObjectByName('town-c2-r30-remnant-ring'));
+  const sockets=a.forgeSockets()!;
+  assert.deepEqual(sockets.map(s=>s.action),['place','stoke','collect']);
+  for(const socket of sockets)assert.ok(a.supportsArrival('underground/warrior-city',socket.foot));
   const layers=[['deep-mine',host.deepHost.mounted!.group],['warrior-city',a.mountedLayerRoot('minus165')!],['vault',a.mountedLayerRoot('minus190')!]] as const;
   const templates={corner:new Group().add(new Mesh(new BoxGeometry(2,3,1),new MeshStandardMaterial())),wall:new Group().add(new Mesh(new BoxGeometry(4,3,2),new MeshStandardMaterial()))};
   for(const [layer,target] of layers){

@@ -47,7 +47,7 @@ export function palaceStoneMap(){
 export function mountGoalAPalaceColumns(parent:Group,blocks:readonly Stone[],map:DataTexture){
  const rows=blocks.filter(b=>isCarvedPalaceShaft(b.solid));
  const root=new Group();root.name='goal-a/palace/carved-colonnade';
- const geo=carvedColumn(),mat=new MeshLambertMaterial({map,vertexColors:true,flatShading:true,emissive:0x526170,emissiveIntensity:.26});
+ const geo=carvedColumn(),mat=new MeshLambertMaterial({map,vertexColors:true,flatShading:true,emissive:0x526170,emissiveMap:map,emissiveIntensity:.40});
  const batch=new InstancedMesh(geo,mat,rows.length),pose=new Matrix4(),tint=new Color();
  rows.forEach(({solid:[e,y,n,w,h,d],color},i)=>{
   pose.makeScale(w,h,d).setPosition(e,y,-n);

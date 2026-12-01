@@ -2993,6 +2993,38 @@ function formalUndergroundAction(){
   const ore=host.oreActions?.prompt();
   if(ore)return {label:ore.label,run(){host.oreActions?.press(ore.id);}};
   const live=presence.undergroundRuntime.read();
+  if(room==='underground/warrior-city'&&live?.forge){
+    const f=live.forge,operation=f.phase==='materials'?'place':f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
+    const socket=operation&&host.deepAssembly.forgeSockets()?.find(s=>s.action===operation);
+    if(socket&&Math.hypot(accepted.east-socket.foot.east,accepted.north-socket.foot.north,accepted.height-socket.foot.height)<=.85){
+      const delta=new Vector3(socket.aim.east,socket.aim.height,-socket.aim.north).sub(camera.position);
+      if(delta.length()<=2.6&&camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())<.35)
+       return {label:operation==='place'?'放入锻造材料':operation==='stoke'?'拉动风箱':'领取锻造结果',run(){
+        const latest=presence.undergroundRuntime.read()?.forge,foot=presence.acceptedWorldDomainFoot();
+        if(latest?.revision!==f.revision||!foot||foot.domainId!==room||Math.hypot(foot.east-socket.foot.east,foot.north-socket.foot.north,foot.height-socket.foot.height)>.85)return;
+        presence.undergroundRuntime.send({action:'forge',operation:socket.action,expectedRevision:f.revision,socketId:socket.id});
+       }};
+    }
+  }
+  if(room==='underground/mine'&&live?.held==='pickaxe'&&host.encounterArt&&undergroundRenderParent){
+    const actors=host.encounterArt.accepted().filter(a=>a.phase!=='defeated'&&a.species!=='snow-clump'&&a.species!=='crystal-bat'&&Math.hypot(a.at.east-accepted.east,a.at.north-accepted.north)<=2);
+    if(actors.length){
+      const root=undergroundRenderParent;
+      const hit=new Raycaster(camera.position,camera.getWorldDirection(new Vector3()),0,2.2).intersectObject(root,true)
+        .find(h=>{for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
+      let target:typeof actors[number]|undefined;
+      if(hit)for(let o:Object3D|null=hit.object;o;o=o.parent){target=actors.find(a=>a.id===o!.name);if(target)break;}
+      if(target){
+        const id=target.id;
+        return {label:'挥镐迎击',run(){
+          const latest=presence.undergroundRuntime.read(),f=presence.acceptedWorldDomainFoot();
+          const actor=host.encounterArt?.accepted().find(a=>a.id===id&&a.phase!=='defeated');
+          if(latest?.held==='pickaxe'&&f?.domainId===room&&actor&&Math.hypot(actor.at.east-f.east,actor.at.north-f.north)<=2)
+            presence.undergroundRuntime.send({action:'combat',operation:'strike',targetId:id});
+        }};
+      }
+    }
+  }
   const lift=live?.lift?.receipt;
   if(live&&lift&&lift.riderId===live.playerId&&lift.fromDomain===room){
     const arrival=host.interlayerArrival(live.playerId,lift.id);
@@ -4396,7 +4428,10 @@ renderer.setAnimationLoop(now => {
     : effectiveTownAvatarPose(now < drinkingPoseUntil, hotSpringSoak.active(), !!boardingGround, !!seated, presenceSkateSpeed, sledRide.active(), sledRide.drifting());
   presence.setActivityPose(ceremonyArrivalPose?.value ?? activityPose);
   const throneSeat = palaceThroneSeat();
-  if (undergroundDomain?.kind === 'ready') undergroundDomain.mounted.sync();
+  if (undergroundDomain?.kind === 'ready') {
+    undergroundDomain.mounted.sync();
+    undergroundDomain.deepAssembly.syncForgeHeat(presence.undergroundRuntime.read()?.forge?.heat);
+  }
   const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
   const pumpHeld=!!pumpLive&&dreamEKey&&walking&&moveAllowed()&&!undergroundTransferPending;
   if(!pumpHeld&&pumpLive?.pump?.snapshot.operator===pumpLive?.playerId&&pumpLive?.pump&&performance.now()-lastFormalPumpAt>=350){
