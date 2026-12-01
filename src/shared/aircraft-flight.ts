@@ -127,6 +127,7 @@ type ThrustReading = Readonly<{
 export type AircraftThrust = {
   step(seconds: number, requested: AircraftThrottle, height: number): ThrustReading;
   snapshot(): Pick<ThrustReading, 'throttle' | 'fuelSeconds' | 'thrust'>;
+  restore?(state: Pick<ThrustReading, 'throttle' | 'fuelSeconds' | 'thrust'>): boolean;
 };
 
 export type AircraftInput = Readonly<{ throttle?: AircraftThrottle; turn?: number; pitch?: number }>;
@@ -136,6 +137,10 @@ type Flight = {
   elapsed: number; metres: number; rollMetres: number; slideLeft: number; recoverLeft: number; glideShare: number;
   recovery: RecoveryReason | null; touchdown: AircraftSurface['kind'] | null; waterSkims: number; ceilingReached: boolean;
 };
+export type AircraftFlightSnapshot = Readonly<Flight & { home: AircraftPoint } &
+  Pick<ThrustReading, 'throttle' | 'fuelSeconds' | 'thrust'> & {
+    airspace: ReturnType<typeof aircraftAirspaceAt>; usesBothHands: boolean; damage: 0;
+  }>;
 
 export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust) {
   let flight: Flight | undefined;
@@ -248,10 +253,43 @@ export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust
     state.slideLeft = floor.kind === 'ice' ? 8 : floor.kind === 'roof' ? 2 : floor.kind === 'deep-snow' ? .3 : 4;
   }
 
-  function snapshot() {
+  function snapshot(): AircraftFlightSnapshot | undefined {
     if (!flight) return;
-    return { ...flight, point: { ...flight.point }, ...power.snapshot(), airspace: aircraftAirspaceAt(flight.point.height),
+    return { ...flight, point: { ...flight.point }, home: { ...home! }, ...power.snapshot(), airspace: aircraftAirspaceAt(flight.point.height),
       usesBothHands: flight.phase === 'airborne' || flight.phase === 'rolling', damage: 0 as const };
+  }
+
+  function restore(checkpoint: AircraftFlightSnapshot) {
+    const phases: readonly Phase[] = ['rolling', 'airborne', 'sliding', 'recovering', 'landed'];
+    const recoveries: readonly (RecoveryReason | null)[] = ['wall', 'tree', 'snowbank', 'interior', 'unsafe-surface', 'water', 'runway-blocked', null];
+    const touchdownKinds: readonly (AircraftSurface['kind'] | null)[] = ['snow', 'ice', 'roof', 'deep-snow', 'water', null];
+    const finite = [checkpoint?.point?.east, checkpoint?.point?.north, checkpoint?.point?.height,
+      checkpoint?.home?.east, checkpoint?.home?.north, checkpoint?.home?.height, checkpoint?.heading,
+      checkpoint?.speed, checkpoint?.bank, checkpoint?.elapsed, checkpoint?.metres, checkpoint?.rollMetres,
+      checkpoint?.slideLeft, checkpoint?.recoverLeft, checkpoint?.glideShare, checkpoint?.fuelSeconds,
+      checkpoint?.thrust];
+    if (!checkpoint || finite.some(value => !Number.isFinite(value)) || !phases.includes(checkpoint.phase) ||
+        !recoveries.includes(checkpoint.recovery) || !touchdownKinds.includes(checkpoint.touchdown) ||
+        checkpoint.speed < 0 || checkpoint.elapsed < 0 || checkpoint.metres < 0 || checkpoint.rollMetres < 0 ||
+        checkpoint.slideLeft < 0 || checkpoint.recoverLeft < 0 || checkpoint.fuelSeconds < 0 ||
+        checkpoint.thrust < 0 || checkpoint.thrust > 1 || typeof checkpoint.ceilingReached !== 'boolean' ||
+        !['off', 'cruise', 'full'].includes(checkpoint.throttle) || !world.contains(checkpoint.point) ||
+        !world.contains(checkpoint.home)) return false;
+    const restoredPower = power.restore?.({ throttle: checkpoint.throttle, fuelSeconds: checkpoint.fuelSeconds,
+      thrust: checkpoint.thrust });
+    if (power.restore && restoredPower !== true) return false;
+    if (!power.restore) {
+      const current = power.snapshot();
+      if (current.throttle !== checkpoint.throttle || current.fuelSeconds !== checkpoint.fuelSeconds ||
+          current.thrust !== checkpoint.thrust) return false;
+    }
+    home = { ...checkpoint.home };
+    flight = { point: { ...checkpoint.point }, heading: wrap(checkpoint.heading), speed: checkpoint.speed,
+      bank: checkpoint.bank, phase: checkpoint.phase, elapsed: checkpoint.elapsed, metres: checkpoint.metres,
+      rollMetres: checkpoint.rollMetres, slideLeft: checkpoint.slideLeft, recoverLeft: checkpoint.recoverLeft,
+      glideShare: checkpoint.glideShare, recovery: checkpoint.recovery, touchdown: checkpoint.touchdown,
+      waterSkims: checkpoint.waterSkims, ceilingReached: checkpoint.ceilingReached };
+    return true;
   }
 
   function skipRecovery() {
@@ -304,5 +342,5 @@ export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust
     return snapshot();
   }
 
-  return { launchRunway, launchEdge, advance, skipRecovery, rejectLanding, snapshot };
+  return { launchRunway, launchEdge, advance, skipRecovery, rejectLanding, snapshot, restore };
 }

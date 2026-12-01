@@ -115,9 +115,17 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     if (!playerId || !validControls(request)) return { kind: 'bad-request' };
     const previousSequence = lastSequence.get(playerId);
     if (previousSequence !== undefined && request.sequence <= previousSequence) return { kind: 'stale-sequence' };
-    const current = await host.read(playerId), engine = engines.get(playerId);
-    if (!current || !engine || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0) return { kind: 'unavailable' };
+    const current = await host.read(playerId);
+    if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0) return { kind: 'unavailable' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
+    let engine = engines.get(playerId);
+    if (!engine) {
+      const world = host.world(playerId), power = host.power(playerId);
+      if (!world || !power) return { kind: 'unavailable' };
+      engine = host.engine(playerId, world, power);
+      if (!engine.restore(current.flight)) return { kind: 'unavailable' };
+      engines.set(playerId, engine);
+    }
     const seconds = host.tickSeconds();
     if (!Number.isFinite(seconds) || seconds <= 0 || seconds > .1) return { kind: 'unavailable' };
     const flight = engine.advance(seconds, { throttle: request.throttle, turn: request.turn, pitch: request.pitch });
