@@ -17,6 +17,7 @@ import { readTownWeatherOptions } from './town-weather-config.js';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { defaultPresenceWorldDomains } from './world-domain-registry.js';
+import {createCableLineFileStore} from './cable-line-file-store.js';
 import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
 
@@ -103,7 +104,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   );
   const townWeather = readTownWeatherOptions(townNight!.dawnEpoch!,
     process.env.TOWN_WEATHER_WARNING_RECEIPT || join(tmpdir(), 'unwritten-town-weather-warning-receipt.json'));
-  const cableLineAuthority = createCableLineAuthority();
+  // Persistent cable epochs are loaded under the guest-ledger writer lock.
   // Explicit total-control opt-in to location-gated guest passports.
   // No implicit identity from nickname, temporary storage, or client claims.
   let passport:ReturnType<typeof createSummitPassportGuestAuthority>|undefined;
@@ -115,11 +116,14 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
   const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:false}):undefined;
+  let server:Awaited<ReturnType<typeof createPresenceServer>>;
+  let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
+  try{
+  cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:options.worldTransferPolicies??[],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
-  let server:Awaited<ReturnType<typeof createPresenceServer>>;
-  try{server = await createPresenceServer({
+  server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),

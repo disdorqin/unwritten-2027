@@ -1,5 +1,5 @@
 import {
-  createZa36CableRepair,
+  createZa36CableRepair,validZa36CableRepairState,
   type Za36CableRepairEvent,
   type Za36CableRepairLine,
   type Za36CableRepairState,
@@ -19,7 +19,7 @@ import {
  * 'one-station' (woken by an impact) is NOT open — it authorises the
  * single-station run only. Window D's line-2 instance consumes this
  * same authority; it must not keep a shadow repair state. Scope is
- * the server run: a restart returns both lines to dormant.
+ * the server run in legacy mode; durable mode restores the same repair and dispatch epochs.
  */
 export type CableLineFlags = Readonly<{ cableLine1Open: boolean; cableLine2Open: boolean }>;
 
@@ -37,14 +37,26 @@ export type CableLineFrame = Readonly<{
   flags: CableLineFlags;
 }>;
 
-export function createCableLineAuthority(now:()=>number=Date.now) {
-  const lines = {
-    1: createZa36CableRepair(1),
-    2: createZa36CableRepair(2),
-  } as const;
-
-  const openedAt:Record<Za36CableRepairLine,number|null>={1:null,2:null};
-  const wokeAt:Record<Za36CableRepairLine,number|null>={1:null,2:null};
+export type CableLineCheckpoint=Readonly<{state:Za36CableRepairState;openedAt:number|null;wokeAt:number|null}>;
+export type CableLineStorage=Readonly<{load():Readonly<Record<Za36CableRepairLine,CableLineCheckpoint>>|undefined;save(rows:Readonly<Record<Za36CableRepairLine,CableLineCheckpoint>>):void}>;
+export function createCableLineAuthority(now:()=>number=Date.now,storage?:CableLineStorage) {
+  const initial=storage?.load();
+  if(initial)for(const line of [1,2] as const){
+    const row=initial[line],validEpoch=(n:number|null)=>Number.isSafeInteger(n)&&n!>=0&&n!<=now();
+    if(!row||!validZa36CableRepairState(row.state,line)||
+      (row.state.stage==='dormant'?row.wokeAt!==null:!validEpoch(row.wokeAt))||
+      (row.state.stage==='full-line'?(!validEpoch(row.openedAt)||row.openedAt!<row.wokeAt!):row.openedAt!==null))throw Error('Invalid durable cable epoch/state');
+  }
+  const lines={1:createZa36CableRepair(1,initial?.[1].state),2:createZa36CableRepair(2,initial?.[2].state)};
+  const openedAt:Record<Za36CableRepairLine,number|null>={1:initial?.[1].openedAt??null,2:initial?.[2].openedAt??null};
+  const wokeAt:Record<Za36CableRepairLine,number|null>={1:initial?.[1].wokeAt??null,2:initial?.[2].wokeAt??null};
+  const checkpoint=(line:Za36CableRepairLine):CableLineCheckpoint=>({state:lines[line].snapshot(),openedAt:openedAt[line],wokeAt:wokeAt[line]});
+  const save=()=>storage?.save({1:checkpoint(1),2:checkpoint(2)});
+  // An in-hand counterweight is not an inventory grant across process death.
+  // Return it to its original rack through the same reducer.
+  const returned1=lines[1].returnCarriedWeight(),returned2=lines[2].returnCarriedWeight();
+  if(returned1||returned2)save();
+  function rollback(line:Za36CableRepairLine,row:CableLineCheckpoint){lines[line]=createZa36CableRepair(line,row.state);openedAt[line]=row.openedAt;wokeAt[line]=row.wokeAt;}
   const listeners = new Set<(frame: CableLineFrame) => void>();
   const localActor={};
   const weightOwners:Partial<Record<Za36CableRepairLine,object>>={};
@@ -69,7 +81,7 @@ export function createCableLineAuthority(now:()=>number=Date.now) {
     },
     snapshot: (line: Za36CableRepairLine) => lines[line].snapshot(),
     snapshotFor(line:Za36CableRepairLine,actor:object){const s=lines[line].snapshot();return {...s,carriedBySelf:s.carriedWeight!==null&&weightOwners[line]===actor};},
-    releaseActor(actor:object){for(const line of [1,2] as const){if(weightOwners[line]!==actor)continue;delete weightOwners[line];if(lines[line].returnCarriedWeight())publish(line,false);}},
+    releaseActor(actor:object){for(const line of [1,2] as const){if(weightOwners[line]!==actor)continue;const before=checkpoint(line);if(lines[line].returnCarriedWeight()){try{save();}catch{rollback(line,before);continue;}delete weightOwners[line];publish(line,false);}}},
     /** The frame a newly connected client needs for one line. */
     hello: (line: Za36CableRepairLine) => frame(line, false),
     /**
@@ -81,10 +93,12 @@ export function createCableLineAuthority(now:()=>number=Date.now) {
       if(event.kind==='hang-weight'&&weightOwners[line]!==actor)return undefined;
       const epoch=now();
       if(!Number.isSafeInteger(epoch)||epoch<0)return undefined;
+      const before=checkpoint(line);
       const result = lines[line].apply(event);
       if (!result.accepted) return undefined;
       if(event.kind==='wake')wokeAt[line]=epoch;
       if(result.opened)openedAt[line]=epoch;
+      try{save();}catch{rollback(line,before);return undefined;}
       if(event.kind==='take-weight')weightOwners[line]=actor;
       if(event.kind==='hang-weight')delete weightOwners[line];
       return publish(line,result.opened);

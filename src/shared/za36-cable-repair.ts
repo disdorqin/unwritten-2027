@@ -35,12 +35,27 @@ export type Za36CableRepairEvent =
  * The host must authenticate each input, persist versioned accepted events
  * and gate cable runs until cableLine{1,2}Open has authoritative approval.
  */
-export function createZa36CableRepair(line: Za36CableRepairLine) {
-  let stage: Za36CableRepairStage = 'dormant';
-  let impacts = 0, brakePulled = false, cableHeight = 0;
-  let cableAligned = false, cableTurns = 0, carriedWeight: number | null = null;
-  const weightMounted = [false, false, false, false];
-  let version = 0;
+/** Validate persisted snapshots before restoring the original reducer. */
+export function validZa36CableRepairState(s:Za36CableRepairState,line:Za36CableRepairLine){
+  if(!s||s.line!==line||!['dormant','one-station','full-line'].includes(s.stage)||!Number.isSafeInteger(s.version)||s.version<0||
+     !Number.isInteger(s.impacts)||s.impacts<0||s.impacts>9||typeof s.brakePulled!=='boolean'||(s.brakePulled&&s.impacts!==9)||
+     !Number.isFinite(s.cableHeight)||s.cableHeight<0||s.cableHeight>1||s.cableAligned!==(s.cableHeight===1)||
+     !Number.isInteger(s.cableTurns)||s.cableTurns<0||s.cableTurns>3||(!s.cableAligned&&s.cableTurns!==0)||
+     !Array.isArray(s.weightMounted)||s.weightMounted.length!==4||s.weightMounted.some(x=>typeof x!=='boolean')||
+     !(s.carriedWeight===null||Number.isInteger(s.carriedWeight)&&s.carriedWeight>=0&&s.carriedWeight<4&&!s.weightMounted[s.carriedWeight]))return false;
+  const repaired=[s.brakePulled?'rust-brake':'pending',s.cableAligned&&s.cableTurns===3?'cable-wheel':'pending',s.weightMounted.every(Boolean)?'counterweight':'pending'];
+  if(JSON.stringify(s.repaired)!==JSON.stringify(repaired))return false;
+  if(s.stage==='full-line')return repaired.every(x=>x!=='pending')&&s.carriedWeight===null;
+  if(s.stage==='dormant')return s.version===0&&s.impacts===0&&!s.brakePulled&&s.cableHeight===0&&s.cableTurns===0&&!s.weightMounted.some(Boolean)&&s.carriedWeight===null;
+  return s.version>0&&repaired.some(x=>x==='pending');
+}
+export function createZa36CableRepair(line: Za36CableRepairLine, initial?:Za36CableRepairState) {
+  if(initial&&!validZa36CableRepairState(initial,line))throw Error('Invalid stored cable repair state');
+  let stage: Za36CableRepairStage = initial?.stage??'dormant';
+  let impacts = initial?.impacts??0, brakePulled = initial?.brakePulled??false, cableHeight = initial?.cableHeight??0;
+  let cableAligned = initial?.cableAligned??false, cableTurns = initial?.cableTurns??0, carriedWeight: number | null = initial?.carriedWeight??null;
+  const weightMounted = initial?[...initial.weightMounted]:[false, false, false, false];
+  let version = initial?.version??0;
 
   const repaired = (): Za36CableRepairState['repaired'] => [
     brakePulled ? 'rust-brake' : 'pending',
