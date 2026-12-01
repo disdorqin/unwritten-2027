@@ -1553,7 +1553,8 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function undergroundContext(peer:Peer):UndergroundContext|undefined{
-    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||!peer.worldDomain.startsWith('underground/'))return;
+    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||
+       !(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/')))return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
@@ -1585,8 +1586,10 @@ export async function createPresenceServer(options: Options = {}) {
        typeof message.sequence!=='number'||!Number.isSafeInteger(message.sequence)||message.sequence<1||message.sequence<=(peer.undergroundSequence??0)||
        peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return;
     const intent=message.intent as Record<string,unknown>|undefined;
-    if(!intent||typeof intent!=='object'||intent.action!=='lift'||!['depart','arrive'].includes(String(intent.operation))||
-       !['underground/mine','underground/mine-2'].includes(String(intent.targetDomain)))return;
+    if(!intent||typeof intent!=='object'||
+       !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
+         ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
+         intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'))return;
     peer.undergroundSequence=message.sequence;
     try{
       // The receipt's source foot must survive restart before its trip is published.
@@ -2079,7 +2082,11 @@ export async function createPresenceServer(options: Options = {}) {
       // elapsed offline time into a teleport. Walking candidate only.
       let supported=false;
       if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
-        try{supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,{...from,yaw:previous.yaw*Math.PI*2/65536},{...to,yaw:record.yaw*Math.PI*2/65536},elapsed)===true;}catch{/* reject */}
+        try{
+          const a={...from,yaw:previous.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
+          supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,a,b,elapsed)===true&&
+            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true;
+        }catch{/* reject */}
       }
       if(!supported){
         peer.recordAt=undefined;

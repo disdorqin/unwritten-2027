@@ -16,6 +16,8 @@ export type MountedUndergroundRuntime=Readonly<{
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;
+ /** Optional server-side continuation of the registered mounted geometry sweep. */
+ blocksStep?(principalId:string,domainId:string,from:TransferPose,to:TransferPose):boolean;
 }>;
 const layer=(d:unknown):d is string=>d===interlayerUpper||d===interlayerLower;
 const finite=(p:TransferPose)=>!!p&&[p.east,p.north,p.height,p.yaw].every(Number.isFinite);

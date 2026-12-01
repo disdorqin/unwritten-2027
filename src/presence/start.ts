@@ -20,7 +20,7 @@ import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 import {createCableLineFileStore} from './cable-line-file-store.js';
 import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
-import type {MountedCablePolicy} from './mounted-cable-policy.js';
+import {composeMountedUndergroundRuntimes,type MountedCablePolicy} from './mounted-cable-policy.js';
 import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
 import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
@@ -133,7 +133,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
   cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,...(guestDirectory&&guestLedger?{interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
-    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
+    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
+      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
   if(passportDir)await mkdir(passportDir,{recursive:true});
@@ -144,7 +145,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
-      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,undergroundRuntime:cablePolicy.undergroundRuntime}:
+      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
@@ -165,7 +167,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     // G-09 reuses the exact ZB-17 dawn origin; no second weather calendar.
     townOutdoorWeather: townWeather,
     ceremonyStartAt,
-  });}catch(e){try{cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
+  });}catch(e){try{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
     if (!unifiedDomains) for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
@@ -199,7 +201,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   console.log(`Town presence listening on ${server.address().port}`);
   const signals=['SIGINT','SIGTERM'] as const;
   let closing:Promise<void>|undefined;
-  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.dispose?.();}})();
+  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}})();
   const onSignal=()=>{void close().catch(error=>{console.error(error);process.exitCode=1;});};
   for(const signal of signals)process.once(signal,onSignal);
   return {address:server.address,stats:server.stats,close};
