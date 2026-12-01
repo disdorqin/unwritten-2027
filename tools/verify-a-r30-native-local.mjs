@@ -152,6 +152,7 @@ function servePreview(ports, commit) {
       downstream.pipe(upstream).pipe(downstream);
     });
     upstream.on('error', () => downstream.destroy());
+    downstream.on('error', () => upstream.destroy());
     downstream.on('close', () => upstream.destroy());
   });
   return server;
