@@ -3,7 +3,49 @@ import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
+import {functionTable} from './verify-engine-perf-trace.mjs';
 import {summarizeSamples} from './voxel-tavern/town-blockout/engine-perf/metrics/frame-sampler.ts';
+
+async function verifyLifecycle(page) {
+  const capture = () => window.__turnCapture.rows.filter(r=>r.render).length;
+  const hidden=await page.evaluate(async ()=>{
+    const count=()=>window.__turnCapture.rows.filter(r=>r.render).length;
+    Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    try{
+      await new Promise(r=>setTimeout(r,100));
+      const before=count();
+      await new Promise(r=>setTimeout(r,1200));
+      return count()-before;
+    }finally{
+      delete document.hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+    }
+  });
+  assert.equal(hidden,0,'Hidden page continued visual frames');
+  const resumed=await page.evaluate(capture);
+  await page.waitForFunction(n=>window.__turnCapture.rows.filter(r=>r.render).length>n+2,resumed);
+  const context=await page.evaluate(async ()=>{
+    const canvas=document.querySelector('#scene canvas'),gl=canvas.getContext('webgl2');
+    const ext=gl.getExtension('WEBGL_lose_context');
+    if(!ext)return {supported:false};
+    const once=name=>new Promise((resolve,reject)=>{
+      const onEvent=()=>{clearTimeout(timer);resolve();};
+      const timer=setTimeout(()=>{canvas.removeEventListener(name,onEvent);reject(new Error(name+' timeout'));},12000);
+      canvas.addEventListener(name,onEvent,{once:true});
+    });
+    const lost=once('webglcontextlost');ext.loseContext();await lost;
+    await new Promise(r=>setTimeout(r,1050));
+    const restored=once('webglcontextrestored');ext.restoreContext();await restored;
+    return {supported:true,restored:!gl.isContextLost()};
+  });
+  if(context.supported){
+    assert.ok(context.restored,'WebGL context did not restore');
+    const frames=await page.evaluate(capture);
+    await page.waitForFunction(n=>window.__turnCapture.rows.filter(r=>r.render).length>n+2,frames, {timeout:90000});
+  }
+  return {syntheticHidden:true,visualFramesWhileHidden:hidden,context};
+}
 
 export async function productionTurnProfile(origin, out) {
   const hardware = process.env.ZA22_HARDWARE === '1';
@@ -33,7 +75,8 @@ export async function productionTurnProfile(origin, out) {
       if(latest) Object.assign(latest,{detailMs:detail.detailMs,weatherMs:detail.weatherMs,cameraY:detail.cameraY,east:detail.actualFoot?.east,north:detail.actualFoot?.north});
     },true);
     function frame(t){
-      rows.push({at:t,gapMs:last===undefined?null:t-last,render:latest, ...p.read(),...(p.read().shaderCompiles?{shaders:d.read().variants}:null)});
+      const gl=p.read();
+      rows.push({at:t,gapMs:last===undefined?null:t-last,render:latest,...gl,...(gl.shaderCompiles?{shaders:d.read().variants}:null)});
       latest=undefined; last=t; p.beginFrame(); d.reset(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -68,21 +111,28 @@ export async function productionTurnProfile(origin, out) {
         const gl=document.querySelector('#scene canvas').getContext('webgl2'), ext=gl.getExtension('WEBGL_debug_renderer_info');
         return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,canvas:[gl.drawingBufferWidth,gl.drawingBufferHeight]};
       });
-      await page.locator('#town-panel-toggle').click();
-      await page.locator('#jump').selectOption({label:'陨石坑口'});
-      if (await page.locator('#town-settings').evaluate(e=>e.open)) await page.locator('#town-settings-close').click();
-      await page.waitForFunction(()=>/东\s*2(?:\.\d+)?\s*m\s*·\s*北\s*159(?:\.\d+)?\s*m/.test(document.querySelector('#position')?.textContent??''),{},{timeout:45000});
+      // Durable guests may not use the review teleport. Keep their actual
+      // pose authoritative; the built scene's render-only probe may visit
+      // the public mouth at the same surveyed camera in every arm.
+      if(!report.persistent){
+        await page.locator('#town-panel-toggle').click();
+        await page.locator('#jump').selectOption({label:'陨石坑口'});
+        if (await page.locator('#town-settings').evaluate(e=>e.open)) await page.locator('#town-settings-close').click();
+        await page.waitForFunction(()=>/东\s*2(?:\.\d+)?\s*m\s*·\s*北\s*159(?:\.\d+)?\s*m/.test(document.querySelector('#position')?.textContent??''),{},{timeout:45000});
+      }
+      arm.poseMode=report.persistent?'public mouth camera only; actual guest retains original pose':'review jump to public mouth then camera-only turns';
       arm.pose=await page.locator('#position').textContent();
       const cdp=trace?await ctx.newCDPSession(page):null;
+      const startPageMs=cdp?await page.evaluate(()=>performance.now()):0;
       if(cdp){await cdp.send('Profiler.enable');await cdp.send('Profiler.start');}
-      arm.samples=await page.evaluate(async (steps)=>{
+      arm.samples=await page.evaluate(async ({steps,persistent})=>{
         const cap=window.__turnCapture, start=cap.rows.length, marks=[];
         // Use the production render-only camera hook at the real rim.
         // Do not modify authoritative player pose or bypass area gates.
         const initial=cap.rows.findLast(r=>r.render);
         const liveY=initial?.render.cameraY;
         const height=Number(document.querySelector('#position')?.textContent?.match(/高\s*(-?[\d.]+)/)?.[1]);
-        const position=[2,Number.isFinite(liveY)?liveY:Number.isFinite(height)?height+1.65:18,-159];
+        const position=[2,persistent?12.505027198791504:Number.isFinite(liveY)?liveY:Number.isFinite(height)?height+1.65:18,-159];
         function turn(i){
           const a=i*2*Math.PI/steps;
           document.dispatchEvent(new CustomEvent('town-p1-perf-control',{detail:{enabled:true,camera:{position,target:[2+Math.sin(a)*50,position[1]-5,-159+Math.cos(a)*50]}}}));
@@ -97,9 +147,11 @@ export async function productionTurnProfile(origin, out) {
         marks.push(['end',cap.rows.length]);
         document.dispatchEvent(new CustomEvent('town-p1-perf-control',{detail:{enabled:true}}));
         return {position,initial, marks:marks.map(([k,i])=>[k,i-start]), rows:cap.rows.slice(start), startup:cap.rows.slice(0,start),longTasks:cap.longTasks};
-      },steps);
+      },{steps,persistent:report.persistent});
       if(cdp){
         const {profile}=await cdp.send('Profiler.stop');
+        const stopPageMs=await page.evaluate(()=>performance.now());
+        arm.trace=functionTable(profile,{startPageMs,stopPageMs}).slice(0,40).map(({key,micros,hits})=>({key,micros,hits}));
         await writeFile(join(out,'cpu-'+report.arms.length+'.json'),JSON.stringify(profile));
         await cdp.detach();
       }
@@ -110,6 +162,7 @@ export async function productionTurnProfile(origin, out) {
           compiles:frames.reduce((sum,r)=>sum+r.shaderCompiles,0),
           uploadedBytes:frames.reduce((sum,r)=>sum+r.bufferBytes,0)};
       }
+      if(process.env.P_TURN_LIFECYCLE==='1')arm.lifecycle=await verifyLifecycle(page);
       await page.screenshot({path:join(out,`rim-${report.arms.length}.png`),timeout:30000});
       arm.proxyRefresh=await page.evaluate(()=>window.__turnCapture.refresh);
       assert.ok(arm.presenceFrames>0,'No real Presence frames');
@@ -118,7 +171,7 @@ export async function productionTurnProfile(origin, out) {
     finally{
       await browser.close();
       await writeFile(join(out,'turn-profile.json'),JSON.stringify(report,null,2));
-      const {samples, ...summary}=arm;
+      const {samples,trace,...summary}=arm;
       console.log(JSON.stringify(summary));
     }
   }

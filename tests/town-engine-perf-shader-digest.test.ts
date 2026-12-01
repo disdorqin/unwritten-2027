@@ -89,3 +89,11 @@ test('shader digest: reset, uninstall and reinstall behave, and classification n
   assert.doesNotThrow(() => classifyShaderSource(42));
   assert.equal(classifyShaderSource(null).signature, 'unknown||');
 });
+
+test('shader digests retain the resolved point light array size', () => {
+ const a=classifyShaderSource('uniform PointLight pointLights[ 8 ];');
+ const b=classifyShaderSource('uniform PointLight pointLights[16];');
+ assert.ok(a.features.includes('pointLights=8'));
+ assert.ok(b.features.includes('pointLights=16'));
+ assert.notEqual(a.signature,b.signature);
+});

@@ -64,6 +64,12 @@ function classifySource(source: unknown): {shaderType: 'vertex' | 'fragment' | '
     if (FEATURE_PREFIXES.some((prefix) => name.startsWith(prefix)) || FEATURE_EXACT.has(name)) features.add(name);
     else if (/^SHADOWMAP_TYPE_/.test(name)) features.add(name);
   }
+  // Three replaces light macros with integers before calling shaderSource
+  // (r180 and r183). Preserve the actual generated array size, not only
+  // the presence of a generic light define.
+  for (const match of text.matchAll(/uniform\s+(?:PointLight|DirectionalLight|SpotLight|HemisphereLight)\s+(pointLights|directionalLights|spotLights|hemisphereLights)\s*\[\s*(\d+)\s*\]/g)) {
+    features.add(match[1] + '=' + match[2]);
+  }
   const sorted = [...features].sort();
   const signature = `${shaderType}|${marker}|${sorted.join(',')}`;
   return {shaderType, marker, features: sorted, signature};

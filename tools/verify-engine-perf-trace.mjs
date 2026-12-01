@@ -14,6 +14,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 
@@ -139,7 +140,7 @@ const waitFrames = (page, count) => page.evaluate((n) => new Promise((resolve) =
   requestAnimationFrame(step);
 }), count);
 
-async function functionTable(profile, clock) {
+export function functionTable(profile, clock) {
   const byId = new Map(profile.nodes.map((node) => [node.id, node]));
   const selfMicros = new Map();
   // CDP timestamps are monotonic microseconds relative to the browser process,
@@ -154,7 +155,7 @@ async function functionTable(profile, clock) {
     const node = byId.get(profile.samples[index]);
     if (!node) continue;
     const callFrame = node.callFrame;
-    const key = `${callFrame.functionName || '(anonymous)'} @ ${callFrame.url.replace(/^http:\/\/127\.0\.0\.1:5200\//, '')}:${callFrame.lineNumber + 1}`;
+    const key = `${callFrame.functionName || '(anonymous)'} @ ${callFrame.url.replace(/^http:\/\/127\.0\.0\.1:\d+\//, '')}:${callFrame.lineNumber + 1}`;
     const item = selfMicros.get(key) ?? { key, micros: 0, hits: 0, samples: [] };
     item.micros += index === 0 ? 0 : profile.timeDeltas[index];
     item.hits += 1;
@@ -309,7 +310,7 @@ async function main() {
   console.log(`[perf-trace] evidence -> ${output}`);
 }
 
-main().catch((error) => {
+if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
 });
