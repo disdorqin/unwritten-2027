@@ -31,7 +31,9 @@ export function surveyMountedStarport(front:ReturnType<typeof mountProductionRid
  const certificate=surveyAircraftRunway(runway,world);
  const assembly=ridgeCloudHandoff.assemblyVisitor;
  const assemblySupported=front.terrace?.footAt(assembly.east,assembly.north)===assembly.height&&!front.blocked(assembly.east,assembly.north,assembly.height);
- return {runway,certificate,assemblySupported,domain:'mountain' as const};
+ // Expose this exact surveyed host to the single server adapter. Do not create
+ // a parallel world from the visual-only starport review candidate.
+ return {runway,world,certificate,assemblySupported,domain:'mountain' as const};
 }
 /** Lazy mount of the very same island collision host used by the ordinary
  * viewer. This is movement and landing geometry only. No teleport or story

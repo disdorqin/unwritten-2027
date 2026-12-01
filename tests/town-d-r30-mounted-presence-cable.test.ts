@@ -24,6 +24,9 @@ test('certify real mounted two-line services, use canonical clocks and support f
   assert.equal(policy.starport.domain,'mountain');
   assert.equal(policy.starport.assemblySupported,true);
   assert.equal(policy.starport.certificate.ok,true,JSON.stringify(policy.starport));
+  assert.equal(policy.starport.world.contains(policy.starport.runway.start),true);
+  assert.equal(policy.starport.world.surfaceAt(policy.starport.runway.start.east,policy.starport.runway.start.north,0)?.height,
+    policy.starport.runway.start.height);
   const skyFoot={east:-14,north:-35,height:750,yaw:0};
   assert.ok(policy.sky.landingFoot(skyFoot),'actual sky landing lane');
   assert.ok(policy.mountedGuestMotion.supportsStep('sky',skyFoot,{...skyFoot,north:-34.5}));
