@@ -639,6 +639,30 @@ export function mountUndergroundDomainHost(options: Readonly<{
     return {foot:{...to,height:previous.floor,domainId:from.domainId},posture,clearance:previous.clearance,
       eyeHeight:posture==='crouching'?1:1.67,requiresCrouch:previous.requiresCrouch};
   }
+  // Same narrow geometry predicate as C c51e815d; no client posture claim.
+  function collapsePostureAt(domain:string,east:number,north:number){
+    if(domain!==undergroundMineLanding.domainId||domainPassageAt(domain,east,north,'standing'))return;
+    const local=toLocal?.({east,north,height:undergroundMineLanding.height});
+    if(!local||Math.abs(local[0])>.8||local[2]<mine.crouchInterval[0]-.001||local[2]>mine.crouchInterval[1]+.001)return;
+    const crouched=domainPassageAt(domain,east,north,'crouching');
+    return crouched?.requiresCrouch===true?crouched:undefined;
+  }
+  function resolveAutomaticUndergroundStep(from:Point&Readonly<{domainId:string}>,to:Readonly<{east:number;north:number}>){
+    const standing=resolveUndergroundStep(from,to,'standing');
+    if(standing)return standing;
+    if(from.domainId!==undergroundMineLanding.domainId)return;
+    const crouched=resolveUndergroundStep(from,to,'crouching');
+    if(!crouched)return;
+    const steps=Math.max(1,Math.ceil(Math.hypot(to.east-from.east,to.north-from.north)/.08));
+    let low=false;
+    for(let i=0;i<=steps;i++){
+      const e=from.east+(to.east-from.east)*i/steps,n=from.north+(to.north-from.north)*i/steps;
+      if(domainPassageAt(from.domainId,e,n,'standing'))continue;
+      if(!collapsePostureAt(from.domainId,e,n))return;
+      low=true;
+    }
+    return low?crouched:undefined;
+  }
   const composed={...mounted,sync(){horseSeat?.sync();approachStory?.sync();if(tutorialCart?.kind==='ready'){const t=performance.now();tutorialCart.sync();tutorialCart.update(Math.max(0,Math.min(.15,(t-tutorialLastFrame)/1000)));tutorialLastFrame=t}encounterArt?.sync();oreArt?.sync();if(mainline?.kind==='ready')mainline.sync();openThinWalls=thinWalls.sync(options.readAcceptedMiningTargets?.());crystalHost?.sync();mounted.sync();acoustics?.sync();waterReadout?.sync(mounted.waterOverlay?.stats());deepHost.sync();deepAssembly.sync();
     // When the physically connected passage is active, retain the adjacent
     // second-mine geometry without enabling its movement domain.
@@ -661,7 +685,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
     deepLayerContract:shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered'
       ?{frames:r30DeepFrames,localFeet:r30DeepLocalFeet,worldFeet:r30DeepWorldFeet,
         links:r30DepthLinks,roomProposals:r30DeepRoomProposals,productionReady:false as const}:undefined,
-    resolveMineStep,domainPassageAt,resolveUndergroundStep,
+    resolveMineStep,domainPassageAt,resolveUndergroundStep,resolveAutomaticUndergroundStep,collapsePostureAt,
     canStandUpInDomain:(domain:string,east:number,north:number)=>domainPassageAt(domain,east,north,'standing')!==undefined,
     canStandUp:(east:number,north:number)=>passageAt(east,north,'standing')!==undefined,
     floorAt: (east: number, north: number,posture:'standing'|'crouching'='standing') => passageAt(east, north,posture)?.floor,

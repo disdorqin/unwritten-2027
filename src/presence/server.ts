@@ -2079,7 +2079,7 @@ export async function createPresenceServer(options: Options = {}) {
       // elapsed offline time into a teleport. Walking candidate only.
       let supported=false;
       if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
-        try{supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,{...from,yaw:previous.yaw*Math.PI*2/65536},{...to,yaw:record.yaw*Math.PI*2/65536})===true;}catch{/* reject */}
+        try{supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,{...from,yaw:previous.yaw*Math.PI*2/65536},{...to,yaw:record.yaw*Math.PI*2/65536},elapsed)===true;}catch{/* reject */}
       }
       if(!supported){
         peer.recordAt=undefined;

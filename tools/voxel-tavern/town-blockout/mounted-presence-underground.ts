@@ -65,14 +65,14 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return fn();
   }finally{foot=undefined;}
  }
- function supportsStep(domainId:string,from:R30Point,to:R30Point){
+ function supportsStep(domainId:string,from:R30Point,to:R30Point,elapsedSeconds?:number){
   if(!keys.has(domainId)||![from.east,from.north,from.height,to.east,to.north,to.height].every(Number.isFinite)||distance(from,to)>3)return false;
   const a=normalize(domainId,from),b=normalize(domainId,to);
-  // C's host implements the actual floor, collision and .08m sweep.
-  // Standing only: a client must not silently select a smaller capsule.
+  // Standing first; only the original collapsed gallery may reduce the capsule.
   return withFoot(a,()=>{
-   const step=host.resolveUndergroundStep(a,b,'standing');
-   return !!step&&distance(step.foot,b)<=.035;
+   const step=host.resolveAutomaticUndergroundStep(a,b);
+   return !!step&&distance(step.foot,b)<=.035&&
+    (step.posture!=='crouching'||elapsedSeconds===undefined||distance(a,b)<=2.4*elapsedSeconds+.06);
   })===true;
  }
  function liftCertified(c:UndergroundContext){
@@ -111,5 +111,6 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return {kind:'accepted',targetDomain:r.targetDomain,landing:{east:result.to.east,north:result.to.north,height:result.to.height,yaw:link.yaw}};
   }
  };
- return {supportsStep,transfer,transport,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;host.mounted.dispose();parent.clear();}};
+ const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return {...transport!.runtime.snapshot(c),automaticCollapsePosture:true};}};
+ return {supportsStep,transfer,transport,runtime,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;host.mounted.dispose();parent.clear();}};
 }

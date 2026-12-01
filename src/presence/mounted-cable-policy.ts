@@ -21,7 +21,7 @@ export type MountedGuestMotion=Readonly<{
  /** A new anonymous visitor starts at the actual authored plaza spawn. */
  initialFoot:CableRideLanding;
  /** Server-owned geometry sweep in canonical world coordinates. */
- supportsStep:(domainId:string,from:CableRideLanding,to:CableRideLanding)=>boolean;
+ supportsStep:(domainId:string,from:CableRideLanding,to:CableRideLanding,elapsedSeconds?:number)=>boolean;
 }>;
 export type MountedCablePolicy=Readonly<{
  resolveCableRideRequest:PresenceCableRideResolver;

@@ -5,6 +5,7 @@ import {createMountedPresenceUnderground} from '../tools/voxel-tavern/town-block
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
 import {createTerrainGrid,worldBounds} from '../tools/voxel-tavern/town-blockout/terrain';
 import {ar30SurfacePort} from '../tools/voxel-tavern/town-blockout/town-a-r30-surface-port';
+import {firstMineConnectionDatum} from '../src/shared/underground-second-mine-presence-domain';
 import {r30DepthLinks,r30LinkPoint} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import {undergroundTransferConnections} from '../tools/voxel-tavern/town-blockout/underground-world-transfer-policy';
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal,presenceLocalFootToWorld,validatePresenceWorldDomains} from '../src/presence/world-domain-registry';
@@ -43,6 +44,10 @@ test('D-J01 physical underground ramp policy uses C/C2 geometry, water and wire 
    const from=r30LinkPoint(link,link.length/2)!,to={...from,height:from.height+2};
    assert.equal(host.supportsStep(domain,from,to),false);
   }
+  const {landing,yaw,localPool}=firstMineConnectionDatum;
+  const low=(z:number)=>({east:landing.east+Math.sin(yaw)*(z-localPool[2]),north:landing.north-Math.cos(yaw)*(z-localPool[2]),height:-91});
+  assert.ok(host.supportsStep('underground/mine',low(33),low(33.2),.1),'real crouch motion');
+  assert.equal(host.supportsStep('underground/mine',low(33),low(33.5),.1),false,'server time prevents sprint through low opening');
   console.log('eight real portal transitions and 508 directional corridor segments verified');
  }finally{host.dispose();}
 });

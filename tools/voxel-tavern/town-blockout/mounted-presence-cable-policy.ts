@@ -133,10 +133,10 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
   }
-  function supportsStep(domainId:string,from:Foot,to:Foot){
+  function supportsStep(domainId:string,from:Foot,to:Foot,elapsedSeconds?:number){
    if(!finite(from)||!finite(to))return false;
    if(domainId==='west')return westWalk.supportsStep(from,to);
-   if(domainId.startsWith('underground/'))return underground?.supportsStep(domainId,from,to)===true;
+   if(domainId.startsWith('underground/'))return underground?.supportsStep(domainId,from,to,elapsedSeconds)===true;
    if(domainId==='sky')return sky.supportsStep(from,to);
    const distance=Math.hypot(to.east-from.east,to.north-from.north);
    if(distance>10||Math.abs(to.height-from.height)>10)return false;
@@ -195,7 +195,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.transport?.runtime,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
