@@ -135,6 +135,24 @@ test('registered domain transforms keep world offsets and summit compression out
   assert.equal(worldFootToPresenceLocal(mine, { east: 5, north: 149, height: -200 }), undefined);
 });
 
+test('all six Goal-B landing rooms remain independently bounded to 512m wire-local frames', () => {
+  const domains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
+  const landingIds = [
+    'alien-red-landing', 'alien-red-quarry',
+    'alien-garden-dome', 'alien-garden-isles',
+    'alien-signal-relay', 'alien-signal-observatory',
+  ];
+  for (const id of landingIds) {
+    const domain = domains.get(id);
+    assert.ok(domain, `missing registered room ${id}`);
+    assert.deepEqual({ width: domain.width, depth: domain.depth, height: domain.height },
+      { width: 512, depth: 512, height: 512 }, `${id} must not inherit a global coordinate frame`);
+    const edge = { east: 512, north: 512, height: 512 };
+    assert.deepEqual(worldFootToPresenceLocal(domain, edge), edge, `${id} edge should fit v1 centimetres`);
+    assert.deepEqual(presenceLocalFootToWorld(domain, edge), edge, `${id} remains its own local origin`);
+  }
+});
+
 test('failed server-side landing validation rolls back prepared destination without moving the peer', async t => {
   let rolledBack = 0;
   const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {},
