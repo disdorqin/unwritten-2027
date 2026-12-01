@@ -30,6 +30,12 @@ const stands: Patch[] = [
   { x: 351, north: 18, rx: 68, rn: 23, density: .65, birch: .28 },
 ];
 
+/** Stable, hysteretic LOD decision for the authored forest stands. */
+export function forestPanoramaWideAt(east:number,north:number,currentlyWide=false){
+  const nearest=stands.reduce((best,stand)=>Math.min(best,Math.hypot((east-stand.x)/stand.rx,(north-stand.north)/stand.rn)),Infinity);
+  return currentlyWide?nearest>1.02:nearest>1.18;
+}
+
 const pines = ['#223e37', '#274638', '#2a4944', '#2e5049', '#435854', '#28464b'];
 const needles = ['#d0e2f2', '#bfd2e5', '#aebfd5', '#dce9f4', '#c0d6e5'];
 const barks = ['#5d504a', '#695346', '#4e4544', '#715b4e'];

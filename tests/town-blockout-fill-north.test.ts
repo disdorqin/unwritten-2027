@@ -10,7 +10,7 @@ const { addDistrictHousing } = await import('../tools/voxel-tavern/town-blockout
 const { createTownRailway } = await import('../tools/voxel-tavern/town-blockout/town-railway.ts');
 const { extensionRoadClearance, extensionStreetClearance } = await import('../tools/voxel-tavern/town-blockout/town-extension.ts');
 const { mountTownFillNorth, fillNorthClusters, FILL_RADII } = await import('../tools/voxel-tavern/town-blockout/town-fill-north.ts');
-const { addForestDensity } = await import('../tools/voxel-tavern/town-blockout/forest-density.ts');
+const { addForestDensity, forestPanoramaWideAt } = await import('../tools/voxel-tavern/town-blockout/forest-density.ts');
 const { isWater } = terrain;
 
 test('fill-north clusters clear the assembled town at their own radii', () => {
@@ -80,4 +80,11 @@ test('forest density reserves mounted north-fill footprints', () => {
     }
   });
   assert.ok(trunks > 0, 'forest fixture produced no trunk instances');
+});
+
+test('forest panorama LOD selects distant views and has a hysteresis band',()=>{
+  assert.equal(forestPanoramaWideAt(54,329,false),false,'near a detailed stand stays high detail');
+  assert.equal(forestPanoramaWideAt(639,839,false),true,'outside every stand transitions to panorama');
+  assert.equal(forestPanoramaWideAt(120,112,true),true,'wide state remains in the hysteresis band');
+  assert.equal(forestPanoramaWideAt(120,112,false),false,'detail state remains in the hysteresis band');
 });
