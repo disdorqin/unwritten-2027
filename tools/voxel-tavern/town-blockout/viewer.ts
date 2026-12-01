@@ -86,6 +86,7 @@ import { createTownSkyClouds } from './town-sky-clouds';
 import { createFrontRidgeCloudBand } from './front-ridge-cloud-band';
 import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
+import { skyTransferEndpoints } from '../../../src/shared/sky-city-transfer';
 import { addNewYearDecor } from './town-new-year';
 import { createSnowfall } from './snowfall';
 import { createFestival, makeTestFireworksTable } from './festival';
@@ -558,21 +559,51 @@ if (reportSummitSkyline||previewOptions.has('profile')) {
 const presence = createTownPresence(scene, camera, announceActivity, resetMovement,
   (east, north) => east < 0 ? westGroundAt(east, north) ?? grid.heightAt(east, north)
     : grid.heightAt(east, north));
-// ZD-05 sky-city domain prep (zone-1 wiring plan, ruling 304c2e38):
-// the island lives in its own scene, hosted at the surveyed approach
-// site (island surface Y750). Tier driving follows the player domain:
-// ground -> hidden, summit -> silhouette. The render switch and the
-// presence 'sky' domain land with the flight state-machine batch
-// (ZB-22/G-01/ZB-17); until then enterSkyCity has no caller and the
-// island scene is never rendered — grading stays 未挂载.
+// ZD-05: the mature island model stays in a separate scene. Its only live
+// entry/return is the server-accepted world-domain transfer below; the old
+// local boolean shortcut is intentionally removed.
 const skyCityScene = new Scene();
 skyCityScene.background = new Color('#adc2dd');
 skyCityScene.fog = weatherFog;
 const skyCityHost = mountSkyCityHost(skyCityScene, skyCityApproachSite);
 let skyCityViewKind: 'ground' | 'summit' | 'city' = 'ground';
-function enterSkyCity() { skyCityViewKind = 'city'; }
-function exitSkyCity() { skyCityViewKind = 'ground'; }
-void enterSkyCity; void exitSkyCity; void skyCityHost;
+let skyTransferPending = false;
+let skyTransferHintAt = -Infinity;
+function skyEndpointNear(endpoint: { east: number; north: number; height: number }) {
+  return Math.hypot(x - endpoint.east, n - endpoint.north, ground - endpoint.height) <= 2.12;
+}
+async function requestSkyDomain(target: 'sky' | 'summit') {
+  if (skyTransferPending) return;
+  skyTransferPending = true;
+  try {
+    const reply = await presence.requestWorldDomainTransfer(target);
+    if (reply.kind !== 'accepted') {
+      const now = performance.now();
+      if (now - skyTransferHintAt > 1800) {
+        skyTransferHintAt = now;
+        announceActivity(reply.reason === 'locked'
+          ? '星港转场尚未获服务端授权，当前保持原地。'
+          : '转场未受理，仍留在当前区域。');
+      }
+      return;
+    }
+    const destination = target === 'sky' ? skyCityScene : cloudRoute.scene;
+    if (!presence.acceptWorldDomainTransfer(reply, destination)) {
+      announceActivity('服务器已回复，但当前Presence连接无法安全应用该域状态；未切换场景。');
+      return;
+    }
+    resetMovement();
+    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
+    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    skyCityViewKind = target === 'sky' ? 'city' : 'summit';
+    if (target === 'summit') skyCityHost.update({ kind: 'ground' }, 0);
+    storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+    faceFrom(x, n, ground + eye, yaw, pitch);
+    announceActivity(target === 'sky' ? '服务器已受理，抵达天空之城。' : '服务器已受理，返回星港坪。');
+  } catch {
+    announceActivity('转场连接中断，位置保持在服务端最后受理区域。');
+  } finally { skyTransferPending = false; }
+}
 // A31 public world: one real four-sector owner and the existing far LOD.
 // Old ZA22 moving cabins and their independent mountain are review-only.
 const cloudRoute = createA31PublicSummitRoute({town:scene,skyline:summitSkyline,now:presence.serverNow,profile:previewOptions.has('profile'),cableAuthority:nightBProductionAuthority(presence,2),
@@ -2948,6 +2979,14 @@ let craterTelescopeActive = false;
 let craterTelescopeSpot:{east:number;north:number;height:number;range:number}|undefined;
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open) return undefined;
+  if (presence.currentRoom() === 'sky' && skyEndpointNear(skyTransferEndpoints.sky)) {
+    return { label: skyTransferPending ? '正在申请返回星港坪…' : '按 E 请求返回星港坪',
+      run: () => { void requestSkyDomain('summit'); } };
+  }
+  if (presence.currentRoom() === 'summit' && skyEndpointNear(skyTransferEndpoints.summit)) {
+    return { label: skyTransferPending ? '正在申请进入天空之城…' : '按 E 请求进入天空之城',
+      run: () => { void requestSkyDomain('sky'); } };
+  }
   if(cableController.riding())return cableAction();
   if (sledRide.active()) return { label: '下橇', run: leaveSled };
   if (airHeight !== undefined) return undefined;
@@ -4104,6 +4143,33 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
   }
 }
 
+function renderSkyCity(frameSeconds: number) {
+  const dt = Math.min(.25, frameSeconds);
+  const { forward, right, sprint } = walkingAxes();
+  const magnitude = Math.hypot(forward, right);
+  if (walking && magnitude > .001 && !skyTransferPending) {
+    const speed = (sprint ? 11.3 : 7.5) / Math.max(1, magnitude);
+    const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
+    const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
+    const moved = skyCityHost.step({ east: x, north: n, height: ground }, x + east, n + north);
+    if (moved) { x = moved.east; n = moved.north; ground = moved.height; }
+  }
+  storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
+  faceFrom(x, n, ground + eye, yaw, pitch);
+  skyCityHost.update({ kind: 'city' }, dt);
+  presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
+  presence.sample(walking, x, n, ground, playerBodyYaw());
+  presence.update(dt);
+  element('position').textContent = `天空之城 · 东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m${skyTransferPending ? ' · 转场确认中' : ''}`;
+  touchWalk.setAllowed(walking && !skyTransferPending);
+  crosshair.hidden = !lookAllowed();
+  touchJump.disabled = true;
+  museumMapButton.hidden = true;
+  snowballControls.hidden = true;
+  refreshPlayerControls();
+  renderer.render(skyCityScene, camera);
+}
+
 renderer.setAnimationLoop(now => {
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
@@ -4111,6 +4177,7 @@ renderer.setAnimationLoop(now => {
   // The root entry awaits the real D2 staging behind the existing loading
   // screen. Do not render or accept movement into a half-built world.
   if(document.body.classList.contains('town-entry-pending'))return;
+  if (presence.currentRoom() === 'sky') { renderSkyCity(frameSeconds); return; }
   commitGateStep();
   cablePresentation.beginFrame();
   cableInput.tick();cableFrame=cableController.tick(playerBodyYaw());
@@ -4125,11 +4192,12 @@ renderer.setAnimationLoop(now => {
   showSummitStatus(now);
   // The mountain branch returns before the ordinary town weather block.
   // Apply the same authoritative cycle here, before its scene is rendered.
-  const summitSkyFrame=cloudRoute.active()?updateNightSky(dimLevelAt(ceremonyClock.now(),ceremonyClock.utcOffsetMinutes)):undefined;
+  const summitDomainActive = cloudRoute.active() || presence.currentRoom() === 'summit';
+  const summitSkyFrame=summitDomainActive?updateNightSky(dimLevelAt(ceremonyClock.now(),ceremonyClock.utcOffsetMinutes)):undefined;
   if(summitSkyFrame)applyNightSide(summitSkyFrame);
   southEntryHost.sync(cloudRoute.assembly(),nightMode);
   updateGuardPosts();
-  if (summitSkyFrame) {
+  if (summitSkyFrame && (cloudRoute.active() || presence.currentRoom() === 'summit')) {
     renderCloudRoute(frameSeconds,summitSkyFrame);
     return;
   }
