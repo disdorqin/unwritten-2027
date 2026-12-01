@@ -11,8 +11,8 @@ const bare = process.env.ZA22_BARE === '1';
 const url = new URL(bare ? (process.env.ZA22_PROFILE==='1'?'/?profile&mRoadSurvey':'/') : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
-if(segment==='cj02-winter-sites')url.searchParams.set('mSceneryReview','');
-assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic','cj04-short-day-night','cj02-winter-sites'].includes(segment), segment);
+if(['cj02-winter-sites','cj02-plum-close'].includes(segment))url.searchParams.set('mSceneryReview','');
+assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit','birth-crater-floor-roundtrip','birth-crater-mouth-diagnostic','cj04-short-day-night','cj02-winter-sites','cj02-plum-close'].includes(segment), segment);
 
 const spawn = [223, 180];
 const station = [
@@ -731,6 +731,24 @@ try{
   }finally{await peerBrowser.close();browser=firstBrowser;lastPage=page;lastEvidence=firstEvidence;}
   report.traversal={top:await readPose(page),returned:await readPose(page)};
   assert.ok(report.performanceSamples.every(x=>x.frames>0&&Number.isFinite(x.fps)&&Number.isFinite(x.frameMs.p99)));
+ }else if(segment==='cj02-plum-close'){
+  await page.locator('#town-panel-toggle').click();
+  await page.locator('#jump').selectOption({label:'审图·红梅坡'});
+  if(await page.locator('#town-settings').evaluate(d=>d.open))await page.locator('#town-settings-close').click();
+  const p=await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-585,p.north-138)<.5,15000);
+  await face(page,evidence,-Math.PI/2);
+  await page.waitForTimeout(750);
+  const before=await page.evaluate(()=>window.__za22Frame);
+  await picture(page,evidence,'plum-close-first');
+  await page.locator('#town-panel-toggle').click();
+  await page.locator('#lighting').click();
+  await page.locator('#town-settings-close').click();
+  await page.waitForTimeout(900);
+  const after=await page.evaluate(()=>window.__za22Frame);
+  await picture(page,evidence,'plum-close-other-light');
+  assert.ok(before?.calls>0&&after?.calls>0);
+  report.entry={scope:'same actual plum model from surveyed downhill standing foot, two local lighting review states',frames:[{calls:before.calls,triangles:before.triangles},{calls:after.calls,triangles:after.triangles}]};
+  report.traversal={top:p,returned:await readPose(page)};
  }else if(segment==='cj02-winter-sites'){
   const snapshots=[];
   const visit=async(label,e,n)=>{
@@ -765,7 +783,7 @@ try{
   report.entry={scope:'loopback review menu selects dry bank via existing landing; real WASD log-bridge roundtrip, no new domain; art locations are review only',snapshots};
   for(const [label,e,n,yaw,shot] of [
     ['审图·古松王',162,512,Math.PI/2,'ancient-pine'],
-    ['审图·红梅坡',579,138,Math.PI/2,'plum'],
+    ['审图·红梅坡',585,138,-Math.PI/2,'plum'],
     ['审图·雾凇林',13.5,222,-Math.PI/2,'rime'],
     ['审图·芦苇荡',29,122,.4,'reeds']
   ]){

@@ -1405,7 +1405,7 @@ layout.plots.forEach((plot, i) => {
  if(['127.0.0.1','localhost'].includes(location.hostname)&&previewOptions.has('mSceneryReview')){
    points.set('审图·倒木桥西岸',[223.6,470]);
    points.set('审图·古松王',[162,512]);
-   points.set('审图·红梅坡',[579,138]);
+   points.set('审图·红梅坡',[585,138]);
    points.set('审图·雾凇林',[13.5,222]);
    points.set('审图·芦苇荡',[29,122]);
  }
@@ -3234,6 +3234,7 @@ function landAtSelectedDestination() {
     '火车站': [526, 312], '环镇列车站': [478, 224],
     '温泉浴场': [524, 158], '冰雪城堡': [460, 72], '山口': [320,600], '山口站':[440,520],
     '雪团练习场': snowPracticeTarget, '南河岸': [303, 120], '北河岸': [246, 400],
+    '审图·红梅坡':[582,138],
   };
   const [east, north] = target?.door ?? destinations[selector.value] ?? [226, 223];
   yaw = Math.atan2(east - x, north - n);
