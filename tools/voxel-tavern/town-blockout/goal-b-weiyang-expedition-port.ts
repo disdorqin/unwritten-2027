@@ -133,6 +133,12 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
     'alien-red': 'red-gravel', 'alien-garden': 'floating-garden', 'alien-signal': 'silent-signal',
   };
   const gateIndices = new Map(goalBExpeditionGateIds.map((id, index) => [id, index]));
+  // Clear west-side visitor footing; the console itself is solid.
+  const consoleApproach = Object.freeze({
+    east: east - 2 * Math.cos(yaw) + 8.9 * Math.sin(yaw),
+    north: north - 2 * Math.sin(yaw) - 8.9 * Math.cos(yaw),
+    height,
+  });
   const directory = Object.freeze(goalBExpeditionGateIds.map(id => {
     const index = gateIndices.get(id)!;
     const localX = (index - 1) * 4.5;
@@ -239,7 +245,7 @@ export function createGoalBWeiyangExpeditionPort(options: GoalBExpeditionPortOpt
     for (const material of materials) material.dispose();
   }
 
-  return { group, anchor: { east, north, height, yaw }, gates: goalBExpeditionGateIds, directory,
+  return { group, anchor: { east, north, height, yaw }, consoleApproach, gates: goalBExpeditionGateIds, directory,
     selectTargetDomain, selectTargetAt, clearTargetSelection, getSelectedTargetDomain,getGatePresentation,
     floorHeightAt, isWalkable, blockedAt, setGatePresentation, dispose } as const;
 }

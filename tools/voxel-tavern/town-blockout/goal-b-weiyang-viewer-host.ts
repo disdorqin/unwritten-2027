@@ -7,7 +7,7 @@ import {
   createAcceptedDomainSceneMount,
   type AcceptedDomainSnapshot,
 } from './goal-b-weiyang-runtime.js';
-import { goalBExpeditionHubDomain } from './goal-b-expedition-transfer-adapter.js';
+import { goalBExpeditionHubDomain, goalBExpeditionReachMetres } from './goal-b-expedition-transfer-adapter.js';
 
 type WeiyangScene = Awaited<ReturnType<typeof createGoalBWeiyangScene>>;
 type WeiyangFoot = Readonly<{ east: number; north: number; height: number }>;
@@ -62,12 +62,9 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
     if (!scene || ![foot?.east, foot?.north, foot?.height].every(Number.isFinite)) {
       return false;
     }
-    // The console itself is a solid obstacle; select from the clear west-side
-    // approach, not from the overlapping terminal footprint.
-    const consoleFoot = { east: scene.expeditionPort.anchor.east - 1.8, north: scene.expeditionPort.anchor.north - 8.9,
-      height: scene.expeditionPort.anchor.height };
+    const consoleFoot = scene.expeditionPort.consoleApproach;
     return Math.abs(foot.height - consoleFoot.height) <= .08 &&
-      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north) <= 2.65 &&
+      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north, foot.height - consoleFoot.height) <= goalBExpeditionReachMetres &&
       scene.walkableAt(foot.east, foot.north, 'middle', .28);
   }
 
