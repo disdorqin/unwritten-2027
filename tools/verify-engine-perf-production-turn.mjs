@@ -83,7 +83,7 @@ export async function productionTurnProfile(origin, out) {
     window.__turnCapture={rows,longTasks,refresh};
   `},bundle:true,write:false,format:'iife',platform:'browser'});
   for(const mode of arms){
-    assert.ok(['baseline','stable','legacy-refresh'].includes(mode));
+    assert.ok(['baseline','stable','legacy-refresh','legacy-ring'].includes(mode));
     const args=hardware?['--use-gl=angle','--use-angle=d3d11']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
     if(cold) args.push('--disable-gpu-shader-disk-cache','--disable-gpu-program-cache');
     const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args});
@@ -101,7 +101,7 @@ export async function productionTurnProfile(origin, out) {
         if(typeof payload==='string'){try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)arm.join={persistent:m.persistentGuest===true,domain:m.worldDomain};}catch{}}
       });});
       const start=Date.now();
-      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure&pProxyRefreshReview'+(mode==='stable'?'&pStablePointLights':mode==='legacy-refresh'?'&pLegacyProxyRefresh':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
+      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure&pProxyRefreshReview'+(mode==='stable'?'&pStablePointLights':mode==='legacy-refresh'?'&pLegacyProxyRefresh':mode==='legacy-ring'?'&pLegacyCraterRing':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,{},{timeout:120000});
       assert.ok(await page.locator('#town-entry-error').evaluate(e=>e.hidden),'Entry failed');
       if(await page.locator('#town-entry-continue').isVisible())await page.locator('#town-entry-continue').click();
@@ -145,7 +145,6 @@ export async function productionTurnProfile(origin, out) {
           for(let i=1;i<=steps;i++){turn(i);for(let hold=0;hold<4;hold++)await raf();}
         }
         marks.push(['end',cap.rows.length]);
-        document.dispatchEvent(new CustomEvent('town-p1-perf-control',{detail:{enabled:true}}));
         return {position,initial, marks:marks.map(([k,i])=>[k,i-start]), rows:cap.rows.slice(start), startup:cap.rows.slice(0,start),longTasks:cap.longTasks};
       },{steps,persistent:report.persistent});
       if(cdp){
@@ -162,8 +161,9 @@ export async function productionTurnProfile(origin, out) {
           compiles:frames.reduce((sum,r)=>sum+r.shaderCompiles,0),
           uploadedBytes:frames.reduce((sum,r)=>sum+r.bufferBytes,0)};
       }
-      if(process.env.P_TURN_LIFECYCLE==='1')arm.lifecycle=await verifyLifecycle(page);
       await page.screenshot({path:join(out,`rim-${report.arms.length}.png`),timeout:30000});
+      await page.evaluate(()=>document.dispatchEvent(new CustomEvent('town-p1-perf-control',{detail:{enabled:true}})));
+      if(process.env.P_TURN_LIFECYCLE==='1'&&arm===report.arms.at(-1)&&report.arms.length===arms.length)arm.lifecycle=await verifyLifecycle(page);
       arm.proxyRefresh=await page.evaluate(()=>window.__turnCapture.refresh);
       assert.ok(arm.presenceFrames>0,'No real Presence frames');
       if(report.persistent)assert.equal(arm.join?.persistent,true,'No persistent guest acceptance');

@@ -11,7 +11,7 @@ function wallMaterial(m:Mesh['material']):m is MeshStandardMaterial{return m ins
  * triangles, not a height estimate or a cylindrical proxy. Every edge
  * must be covered by a union of triangle intersections. The minimum
  * interpolated surface height on all those intersections is conservative. */
-export function certifyCraterWallRing(mesh:Mesh,east:number,north:number,radius=52,segments=64):Ring|undefined{
+export function certifyCraterWallRing(mesh:Mesh,east:number,north:number,radius=52,segments=64,spatialBroadphase=true):Ring|undefined{
  if(![east,north,radius,segments].every(Number.isFinite)||radius<=0||segments<16||!Number.isInteger(segments))return;
  const material=mesh.material;
  if(!wallMaterial(material)||mesh.geometry.morphAttributes.position?.length)return;
@@ -19,14 +19,50 @@ export function certifyCraterWallRing(mesh:Mesh,east:number,north:number,radius=
  const g=mesh.geometry,p=g.getAttribute('position'),index=g.index;
  if(!p||p.itemSize!==3||!index||g.drawRange.start!==0||g.drawRange.count<index.count)return;
  const world=new Float64Array(p.count*3),v=new Vector3();
- for(let i=0;i<p.count;i++)v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld).toArray(world,i*3);
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+  if(!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.z))return;
+  v.toArray(world,i*3);
+ }
  const rim=Array.from({length:segments},(_,i)=>[east+radius*Math.cos(i*2*Math.PI/segments),-north+radius*Math.sin(i*2*Math.PI/segments)]);
+ const boxes=rim.map(([sx,sz],i)=>{
+  const [ex,ez]=rim[(i+1)%segments];
+  return [Math.min(sx,ex)-1e-7,Math.min(sz,ez)-1e-7,Math.max(sx,ex)+1e-7,Math.max(sz,ez)+1e-7];
+ });
+ // Exact broad phase: an overlapping pair of expanded edge/triangle
+ // AABBs shares at least one closed grid cell. Only cells touched by an
+ // edge are allocated; the same interpolation/coverage proof runs below.
+ const side=16, extent=radius+1e-7, minX=east-extent, minZ=-north-extent, maxX=east+extent,maxZ=-north+extent;
+ const cell=(v:number,min:number)=>Math.max(0,Math.min(side-1,Math.floor((v-min)*side/(2*extent))));
+ function cells(box:readonly number[],visit:(tile:number)=>void){
+  for(let z=cell(box[1],minZ),endZ=cell(box[3],minZ);z<=endZ;z++)
+   for(let x=cell(box[0],minX),endX=cell(box[2],minX);x<=endX;x++)visit(z*side+x);
+ }
+ let bins:(number[]|undefined)[]|undefined;
+ if(spatialBroadphase){
+  bins=new Array(side*side);
+  const grid=bins;
+  for(const box of boxes)cells(box,tile=>{grid[tile]??=[];});
+  for(let i=0;i<index.count;i+=3){
+   const a=index.getX(i)*3,b=index.getX(i+1)*3,c=index.getX(i+2)*3;
+   if(![a,b,c].every(j=>Number.isInteger(j)&&j>=0&&j<world.length))return;
+   const ax=world[a],az=world[a+2],bx=world[b],bz=world[b+2],cx=world[c],cz=world[c+2];
+   const left=Math.min(ax,bx,cx),right=Math.max(ax,bx,cx),near=Math.min(az,bz,cz),far=Math.max(az,bz,cz);
+   if(right<minX||left>maxX||far<minZ||near>maxZ)continue;
+   cells([left,near,right,far],tile=>grid[tile]?.push(i));
+  }
+ }
+ const seen=bins?new Uint32Array(Math.ceil(index.count/3)):undefined;
  let minHeight=Infinity;
  for(let k=0;k<segments;k++){
   const [sx,sz]=rim[k],[ex,ez]=rim[(k+1)%segments];
-  const lowX=Math.min(sx,ex)-1e-7,highX=Math.max(sx,ex)+1e-7,lowZ=Math.min(sz,ez)-1e-7,highZ=Math.max(sz,ez)+1e-7;
+  const [lowX,lowZ,highX,highZ]=boxes[k],candidates:number[]=[];
+  if(bins&&seen)cells(boxes[k],tile=>{
+   for(const i of bins![tile]??[]){if(seen[i/3]===k+1)continue;seen[i/3]=k+1;candidates.push(i);}
+  });
   const intervals:[number,number][]=[];
-  for(let i=0;i<index.count;i+=3){
+  for(let j=0,count=bins?candidates.length:Math.floor(index.count/3);j<count;j++){
+   const i=bins?candidates[j]:j*3;
    const a=index.getX(i)*3,b=index.getX(i+1)*3,c=index.getX(i+2)*3;
    const ax=world[a],az=world[a+2],bx=world[b],bz=world[b+2],cx=world[c],cz=world[c+2];
    if(Math.max(ax,bx,cx)<lowX||Math.min(ax,bx,cx)>highX||Math.max(az,bz,cz)<lowZ||Math.min(az,bz,cz)>highZ)continue;
@@ -111,13 +147,13 @@ function opaqueMesh(o:Object3D):o is Mesh{
  * has not yet been registered remains visible. All layer masks restored
  * after the render pass. Small static instance sets use their complete
  * transformed geometry bounds; dynamic instancing/skinning excluded. */
-export function createCraterExteriorOcclusion(mesh:Mesh,anchor:{east:number;north:number},heightAt:Ground){
+export function createCraterExteriorOcclusion(mesh:Mesh,anchor:{east:number;north:number},heightAt:Ground,spatialBroadphase=true){
  let ring:Ring|undefined,certified=false,objects:Mesh[]=[],warmCursor=0;
  type Certificate={geometry:Mesh['geometry'];position:ReturnType<Mesh['geometry']['getAttribute']>;positionVersion:number;index:NonNullable<Mesh['geometry']['index']>;indexVersion:number;world:Matrix4;material:MeshStandardMaterial;side:number;shader:MeshStandardMaterial['onBeforeCompile']};
  let certificate:Certificate|undefined;
  function certificateCurrent(){const c=certificate,g=mesh.geometry,p=g.getAttribute('position');return !!c&&g===c.geometry&&p===c.position&&attributeVersion(p)===c.positionVersion&&g.index===c.index&&c.index.version===c.indexVersion&&g.drawRange.start===0&&g.drawRange.count>=c.index.count&&mesh.matrixWorld.equals(c.world)&&wallMaterial(mesh.material)&&mesh.material===c.material&&mesh.material.side===c.side&&mesh.material.onBeforeCompile===c.shader&&!g.morphAttributes.position?.length;}
  function prepare(){
-  if(!certified){ring=certifyCraterWallRing(mesh,anchor.east,anchor.north);certified=true;const g=mesh.geometry,p=g.getAttribute('position');
+  if(!certified){ring=certifyCraterWallRing(mesh,anchor.east,anchor.north,52,64,spatialBroadphase);certified=true;const g=mesh.geometry,p=g.getAttribute('position');
    if(ring&&p&&g.index&&wallMaterial(mesh.material))certificate={geometry:g,position:p,positionVersion:attributeVersion(p),index:g.index,indexVersion:g.index.version,world:mesh.matrixWorld.clone(),material:mesh.material,side:mesh.material.side,shader:mesh.material.onBeforeCompile};}
   return certificateCurrent()?ring:undefined;
  }

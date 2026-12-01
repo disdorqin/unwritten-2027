@@ -26,10 +26,13 @@ export function setCraterExteriorRenderRoots(root:Group,roots:readonly Object3D[
  if(proxyRefreshReview&&new URLSearchParams(location.search).has('pLegacyProxyRefresh')){
   coalescer?.dispose();props?.dispose();palettes?.dispose();
  }
- session.refresh([...roots,...root.children.filter(o=>localWallRoots.has(o.name))]);session.prepare();
+ session.refresh([...roots,...root.children.filter(o=>localWallRoots.has(o.name))]);
+ const certifyStart=before?performance.now():0;
+ session.prepare();
+ const certificationMs=before?performance.now()-certifyStart:0;
  exteriorCells.get(root)?.replaceRoots(roots);coalescer?.register(roots);props?.register(roots);palettes?.register(roots);
  sceneLightRefresh.get(root)?.();
- if(before)document.dispatchEvent(new CustomEvent('town-p-proxy-refresh',{detail:{ms:performance.now()-start,before,ready:ready()}}));
+ if(before)document.dispatchEvent(new CustomEvent('town-p-proxy-refresh',{detail:{ms:performance.now()-start,certificationMs,before,ready:ready(),ringHeight:session.ring?.minHeight??null}}));
  return !!session.ring;
 }
 
@@ -113,7 +116,8 @@ type GroundSource={mesh:Mesh;anchor:{east:number;north:number};heightAt:(east:nu
  * geometry. Only finite non-shadow-casting lights whose influence
  * sphere cannot meet the current frustum are excluded for this pass. */
 export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:GroundSource){
- const exterior=ground?createCraterExteriorOcclusion(ground.mesh,ground.anchor,ground.heightAt):undefined;
+ const linearRing=proxyRefreshReview&&new URLSearchParams(location.search).has('pLegacyCraterRing');
+ const exterior=ground?createCraterExteriorOcclusion(ground.mesh,ground.anchor,ground.heightAt,!linearRing):undefined;
  const localCells=createCraterInstanceCells(24,8),externalCells=createCraterInstanceCells(32,24);
  const localStatic=createCraterStaticMeshBatches(16),externalStatic=createCraterStaticMeshBatches(20);
  const coalescer=createCraterInstanceBatches(192,true),props=createCraterPropBatches(48),indices=createCraterIndexCells(root),palettes=createCraterPaletteBatches();
