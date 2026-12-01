@@ -21,12 +21,12 @@
     "baseUrl": ".",
     "paths": {
       "three": [
-        "./tools/voxel-tavern/node_modules/@types/three",
-        "./node_modules/@types/three"
+        "./node_modules/@types/three",
+        "./tools/voxel-tavern/node_modules/@types/three"
       ],
       "three/addons/*": [
-        "./tools/voxel-tavern/node_modules/@types/three/examples/jsm/*",
-        "./node_modules/@types/three/examples/jsm/*"
+        "./node_modules/@types/three/examples/jsm/*",
+        "./tools/voxel-tavern/node_modules/@types/three/examples/jsm/*"
       ]
     }
   },

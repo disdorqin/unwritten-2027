@@ -12,6 +12,13 @@ export type FloatingGardenIslesOptions = Readonly<{
   terrainSupport: GardenTerrainSupport;
 }>;
 
+/** Runtime-only loader boundary for the separately installed Three r183 asset
+ * worker. Root r180 tests can inject a decoder without mixing private loader
+ * implementation types; the decoded scene is attached through Object3D. */
+export type FloatingGardenTreeLoader = Readonly<{
+  loadAsync(url: string): Promise<{ scene: unknown }>;
+}>;
+
 type Island = Readonly<{
   east: number;
   north: number;
@@ -128,15 +135,16 @@ function disposeObjectTree(root: Object3D) {
 }
 
 /** Attach licensed generated EZ-Tree models to the B-owned floating isle. */
-export async function loadFloatingGardenTreeAssets(owner: Group, baseUrl = '/models/goal-world/alien-world/floating-garden/', loader = new GLTFLoader()): Promise<readonly LOD[]> {
+export async function loadFloatingGardenTreeAssets(owner: Group, baseUrl = '/models/goal-world/alien-world/floating-garden/', loader: FloatingGardenTreeLoader = new GLTFLoader()): Promise<readonly LOD[]> {
   const lods: LOD[] = [];
   for (const spec of treeAssetSpecs) {
     const lod = new LOD(); lod.name = `ez-tree-${spec.seed}`;
     try {
       for (const [index, distance] of [0, 80, 200].entries()) {
         const model = await loader.loadAsync(`${baseUrl}tree-${spec.seed}-${spec.name}-lod${index}.glb`);
-        model.scene.name = `ez-tree-${spec.seed}-lod${index}`;
-        lod.addLevel(model.scene, distance);
+        const root = model.scene as Object3D;
+        root.name = `ez-tree-${spec.seed}-lod${index}`;
+        lod.addLevel(root, distance);
       }
     } catch (error) {
       // The current species is not parented until all LODs have loaded, so the

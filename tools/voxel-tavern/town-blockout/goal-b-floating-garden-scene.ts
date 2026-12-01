@@ -1,7 +1,6 @@
 import { Group } from 'three';
-import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
-  buildFloatingGardenIsles, loadFloatingGardenTreeAssets,
+  buildFloatingGardenIsles, loadFloatingGardenTreeAssets, type FloatingGardenTreeLoader,
 } from './alien-world/geometry/floating-garden-isles.js';
 import type { GardenTerrainSupport } from './alien-world/geometry/floating-garden-isles.js';
 import { buildGoalBFloatingGardenPois } from './goal-b-floating-garden-pois.js';
@@ -12,7 +11,7 @@ export type GoalBFloatingGardenSceneOptions = Readonly<{
   supportAt: GardenTerrainSupport;
   blocked: (east: number, north: number, feet: number, radius: number, bodyHeight: number) => boolean;
   treeBaseUrl?: string;
-  loader?: GLTFLoader;
+  loader?: FloatingGardenTreeLoader;
 }>;
 
 /**
