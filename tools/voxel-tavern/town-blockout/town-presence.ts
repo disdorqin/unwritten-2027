@@ -54,6 +54,8 @@ import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
+import { defaultPresenceWorldDomains, presenceLocalFootToWorld, validatePresenceWorldDomains,
+  worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
 
 type Actor = PresencePose & {
   id: number; name: string; history: PresenceSample[]; seen: number; throwGestureStarted?: number;
@@ -218,8 +220,14 @@ export function createTownPresence(
   let retryAt: number | undefined;
   let retryIndex = 0;
   let inTown = false;
-  let domain: 'town' | 'mountain' | 'summit' | 'west' | 'sky' | 'mine' = 'town';
+  const registeredWorldDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
+  let domain: string = 'town';
+  let centralDomainTransfer = false;
+  let domainRevision = 0;
   function presencePath(path: string) {
+    // Accepted moves stay on the primary authoritative socket. Legacy
+    // isolated-room paths remain available only to their original transitions.
+    if (centralDomainTransfer) return path;
     if (domain === 'town') return path;
     if (domain === 'sky') return skyCityPresenceEndpoint(path);
     if (domain === 'summit') return summitPresenceEndpoint(path);
@@ -464,11 +472,13 @@ export function createTownPresence(
     }
   }
 
-  function switchDomain(next: typeof domain, nextScene = scene) {
+  function switchDomain(next: string, nextScene = scene) {
     if (domain === next) return;
     resetRetry();
     disconnect(true);
     domain = next;
+    centralDomainTransfer = false;
+    domainRevision = 0;
     avatarScene = nextScene;
     avatars?.setScene(avatarScene);
     lastPosition = lastHeightYaw = -1;
@@ -797,7 +807,10 @@ export function createTownPresence(
     const time = performance.now();
     let mascotSeen = false;
     const valid = visitPresenceSnapshot(data, (id, localEast, localNorth, localHeight, yaw, sequence) => {
-      const received = domain === 'sky'
+      const registration = registeredWorldDomains.get(domain);
+      const received = centralDomainTransfer && registration
+        ? presenceLocalFootToWorld(registration, { east: localEast, north: localNorth, height: localHeight })
+        : domain === 'sky'
         ? fromSkyCityPresencePose({ east: localEast, north: localNorth, height: localHeight })
         : domain === 'summit'
           ? fromSummitPresencePose({east:localEast,north:localNorth,height:localHeight})
@@ -861,7 +874,12 @@ export function createTownPresence(
     const interval = poll ? pollSampleIntervalSeconds : sampleInterval;
     if (remaining > 0 || (!poll && active!.bufferedAmount > maximumBufferedBytes)) return;
     remaining = remaining > -interval ? remaining + interval : interval;
-    if (domain === 'mountain') {
+    if (centralDomainTransfer) {
+      const registration = registeredWorldDomains.get(domain);
+      const safe = registration && worldFootToPresenceLocal(registration, local);
+      if (!safe) return;
+      writePresencePose({ ...safe, yaw: local.yaw }, seq, outgoing);
+    } else if (domain === 'mountain') {
       if (!isMountainPresenceFoot(local.east, local.north, local.height)) return;
       writePresencePose({ ...local, north: local.north - mountainPresenceNorthOrigin }, seq, outgoing);
     } else if (domain === 'summit') {
@@ -1181,6 +1199,27 @@ export function createTownPresence(
     selfId: () => joinedId,
     /** Request a server-owned transfer; the request carries only target ID and request ID. */
     requestWorldDomainTransfer: (targetDomain: string) => worldDomainTransfer.request(targetDomain),
+    /** Apply a response already matched to this request by the transfer client. No reconnect or client landing is allowed. */
+    acceptWorldDomainTransfer(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>, nextScene = avatarScene) {
+      if (!haveId || !registeredWorldDomains.has(domain) ||
+          !Number.isSafeInteger(reply.revision) || reply.revision <= domainRevision) return false;
+      const registration = registeredWorldDomains.get(reply.domain);
+      const localLanding = registration && worldFootToPresenceLocal(registration, reply.landing);
+      if (!localLanding) return false;
+      domain = reply.domain;
+      domainRevision = reply.revision;
+      centralDomainTransfer = true;
+      local.east = reply.landing.east;
+      local.north = reply.landing.north;
+      local.height = reply.landing.height;
+      local.yaw = reply.landing.yaw;
+      avatarScene = nextScene;
+      avatars?.setScene(avatarScene);
+      actors.clear(); renderList.length = 0; remoteActivityPoses.clear(); pendingActivityPoses.clear();
+      lastPosition = lastHeightYaw = -1;
+      remaining = 0;
+      return true;
+    },
     /** Accepted-only observer; receiving an acceptance never changes local room/scene by itself. */
     onWorldDomainTransferAccepted(handler: (reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) {
       onWorldDomainTransferAccepted = handler;
