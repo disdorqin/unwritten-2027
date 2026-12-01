@@ -45,12 +45,13 @@ export function createDesktopLook(
     }
   }
   function fail(reason: DesktopLookLockFailure) {
+    releaseRequested = true; // A browser may grant a timed-out request late.
     clearRequest();
     fallbackReady = callbacks.onFallbackPrimary !== undefined && doc.pointerLockElement !== canvas;
     callbacks.onLockFailed?.(reason);
   }
   function engage() {
-    if (doc.pointerLockElement === canvas || requestPending) return;
+    if (doc.hidden || !allowed() || doc.pointerLockElement === canvas || requestPending) return;
     fallbackReady = false;
     if (drag) drag.tap = undefined;
     if (!canvas.requestPointerLock) {
@@ -63,7 +64,7 @@ export function createDesktopLook(
     // is ignored; without this timer requestPending would latch for the page.
     const timer = setTimeout(() => {
       if (callbacks.onFallbackPrimary) fail('error');
-      else clearRequest();
+      else { releaseRequested = true; clearRequest(); }
     }, requestTimeoutMs);
     requestTimer = timer;
     try {
@@ -129,9 +130,12 @@ export function createDesktopLook(
     if (!nowLocked) return;
     fallbackReady = false;
     stopDrag();
-    if (releaseRequested || !allowed()) doc.exitPointerLock();
+    if (releaseRequested || doc.hidden || !allowed()) doc.exitPointerLock();
   });
   doc.addEventListener('pointerlockerror', () => fail('error'));
+  doc.addEventListener('keydown', event => { if (event.code === 'Escape') release(); }, true);
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) release(); });
   doc.defaultView?.addEventListener('blur', release);
+  doc.defaultView?.addEventListener('pagehide', release);
   return { release, engage };
 }

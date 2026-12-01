@@ -22,7 +22,8 @@ class FakeEmitter {
 
 class FakeDocument extends FakeEmitter {
   pointerLockElement: unknown = null;
-  defaultView = null;
+  hidden = false;
+  defaultView = new FakeEmitter();
   exitPointerLock() {
     this.pointerLockElement = null;
     this.emit('pointerlockchange');
@@ -71,6 +72,34 @@ function fixture(request?: () => Promise<void> | undefined, fallback = false) {
 }
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 10));
+
+test('desktop look: Escape, hidden tab and pagehide release ownership; no lock when hidden', () => {
+  const f = fixture(() => Promise.resolve());
+  const grant = () => { f.doc.pointerLockElement = f.canvas; f.doc.emit('pointerlockchange'); };
+  f.look.engage(); grant();
+  f.doc.emit('keydown', { code: 'Escape' });
+  assert.equal(f.doc.pointerLockElement, null);
+  f.look.engage(); grant();
+  f.doc.hidden = true; f.doc.emit('visibilitychange');
+  assert.equal(f.doc.pointerLockElement, null);
+  const requests = f.requests();
+  f.look.engage(); assert.equal(f.requests(), requests);
+  f.doc.hidden = false; f.look.engage(); grant();
+  f.doc.defaultView.emit('pagehide');
+  assert.equal(f.doc.pointerLockElement, null);
+});
+
+test('desktop look: a rejected or cancelled request cannot later seize the pointer', () => {
+  const f = fixture(() => new Promise<void>(() => {}));
+  f.look.engage();
+  f.doc.emit('pointerlockerror');
+  f.doc.pointerLockElement = f.canvas; f.doc.emit('pointerlockchange');
+  assert.equal(f.doc.pointerLockElement, null);
+  f.look.engage();
+  f.look.release();
+  f.doc.pointerLockElement = f.canvas; f.doc.emit('pointerlockchange');
+  assert.equal(f.doc.pointerLockElement, null);
+});
 
 test('desktop look: missing Pointer Lock API reports unsupported and stays retryable', () => {
   const { look, failures, pointerDown } = fixture();
