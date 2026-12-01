@@ -16,10 +16,12 @@ try{
  await server.listen();
  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=d3d11']});
  const page=await browser.newPage(mode==='mobile'?{viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720},deviceScaleFactor:1});
+ await page.addInitScript(()=>Object.defineProperty(Element.prototype,'requestPointerLock',{value:undefined}));
  page.on('pageerror',e=>result.errors.push(String(e)));
+ page.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())});
  await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/deep-r30-review',{waitUntil:'networkidle',timeout:25000});
  await page.waitForFunction(()=>window.deepReview?.inspect().frames>2);
- for(const name of mode==='mobile'?['open','corridor1','palaceArena']:['sealed','open','corridor1','city','corridor2','palace','palaceArena']){
+ for(const name of mode==='mobile'?['open','corridor1','palaceArena']:['sealed','open','corridor1','city','tavern','corridor2','palace','palaceArena','crystalEntry','crystalGrove']){
   assert.equal(await page.evaluate(n=>window.deepReview.setView(n),name),true,name);
   await page.evaluate(()=>window.deepReview.reset());
   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))));

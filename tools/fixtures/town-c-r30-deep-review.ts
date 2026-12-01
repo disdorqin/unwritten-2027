@@ -4,6 +4,7 @@ import {mountUndergroundDomainHost} from '../voxel-tavern/town-blockout/undergro
 import {r30DeepDomains,r30LinkDomain} from '../voxel-tavern/town-blockout/town-c-r30-deep-assembly.js';
 import {r30DeepFrames,r30DepthLinks,r30DeepWorldFeet,r30LayerWorld,r30LinkPoint,type R30Point} from '../voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.js';
 import {createUndergroundWaterState} from '../../src/presence/underground-water-state.js';
+import {crystalCavernToWorld,crystalCavernTrailEast,crystalCavernTrailHeight} from '../voxel-tavern/town-blockout/underground-crystal-cavern.js';
 type Foot=R30Point&{domainId:string};
 const scene=new Scene();scene.background=new Color(0x161e27);scene.fog=new FogExp2(0x161e27,.022);
 const root=new Group();scene.add(root,new AmbientLight(0xaebfd8,.48));
@@ -11,6 +12,7 @@ const water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
 let linksAccepted=false,foot:Foot={domainId:r30DeepDomains.minus140,...r30DeepWorldFeet.minus140.exit};
 const m=mountUndergroundDomainHost({parent:root,road:mountWestCraterRoad(260,()=>10.7773),
  readAcceptedDomainFoot:()=>foot,waterBridge:{readWaterSnapshot:()=>water.tonight()},
+ crystalBridge:{acceptsFrame:()=>true,readGateStage:()=>foot.domainId==='underground/crystal'?'open':'closed',readLightBudget:()=>2},
  deepRooms:{acceptsRoom:()=>true,acceptsFrame:()=>true,acceptsLink:()=>linksAccepted,readNight:()=>true,readLightBudget:()=>1}});
 if(m.kind!=='ready')throw Error(m.reason);const host=m;
 const camera=new PerspectiveCamera(70,innerWidth/innerHeight,.05,90);
@@ -25,7 +27,12 @@ const vec=(p:R30Point)=>new Vector3(p.east,p.height,-p.north);
 const layers=r30DeepFrames,links=r30DepthLinks;
 const l=(layer:keyof typeof layers,east:number,north:number,height=0)=>r30LayerWorld(layers[layer],{east,north,height});
 const p=(i:number,t:number)=>r30LinkPoint(links[i],t)!;
+const crystalFrame=host.crystalHost!.contract!.frame;
+const crystal=(n:number,offset=0,up=0)=>crystalCavernToWorld(crystalFrame,[crystalCavernTrailEast(n)+offset,crystalCavernTrailHeight(n)+up,n]);
 const views={
+ crystalEntry:{domainId:'underground/crystal',at:crystal(1),look:crystal(16,0,1.5),open:true},
+ crystalGrove:{domainId:'underground/crystal',at:crystal(11),look:crystal(18,1.3,.8),open:true},
+ tavern:{domainId:r30DeepDomains.minus165,at:l('minus165',125,19.55),look:l('minus165',121.2,22.5,1.1),open:true},
  sealed:{domainId:r30DeepDomains.minus140,at:l('minus140',0,194),look:l('minus140',0,198,1.5),open:false},
  open:{domainId:r30DeepDomains.minus140,at:r30DeepWorldFeet.minus140.exit,look:p(0,9),open:true},
  corridor1:{domainId:r30LinkDomain(links[0]),at:p(0,62),look:p(0,78),open:true},
