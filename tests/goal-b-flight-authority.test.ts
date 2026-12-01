@@ -10,8 +10,8 @@ const world: AircraftWorld = { contains: () => true,
   surfaceAt: () => ({ height: 0, kind: 'snow', slopeDegrees: 0, obstacleAhead: 0 }),
   sweep: () => undefined, recoveryAt: () => feet };
 
-function fixture(authorized = true, assembled = true) {
-  let state: GoalBFlightState = { revision: 0, inputSequence: 0, flight: null };
+function fixture(authorized = true, assembled = true, initial?: GoalBFlightState) {
+  let state: GoalBFlightState = initial ?? { revision: 0, inputSequence: 0, flight: null };
   let acceptedFeet = { ...feet };
   let engine: ReturnType<typeof createAircraftFlight> | undefined;
   const service = createGoalBFlightAuthority({
@@ -38,6 +38,14 @@ test('flight authority requires live server permission, assembled loadout and ac
   assert.deepEqual(await fixture(true, false).service.launch('p1'), { kind: 'not-assembled' });
   const far = fixture(); far.feet = { east: 100, north: 100, height: 50 };
   assert.deepEqual(await far.service.launch('p1'), { kind: 'runway-invalid' });
+});
+
+test('persisted rolling flight cannot relaunch after authority restart', async () => {
+  const first = fixture();
+  assert.equal((await first.service.launch('p1')).kind, 'launched');
+  const restarted = fixture(true, true, first.state);
+  assert.deepEqual(await restarted.service.launch('p1'), { kind: 'launch-rejected' });
+  assert.equal(restarted.state.revision, first.state.revision);
 });
 
 test('flight requests accept controls only and advance by server tick, rejecting coordinate claims and replayed sequence', async () => {

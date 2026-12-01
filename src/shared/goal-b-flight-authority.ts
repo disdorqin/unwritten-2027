@@ -94,6 +94,9 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
         !world || !power || !runway) return { kind: 'unavailable' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
     if (!loadout?.snowWingClaimed || !loadout.boosterOwned || !loadout.aircraftAssembled) return { kind: 'not-assembled' };
+    // A server restart must not turn a persisted airborne/recovery flight into
+    // an apparently idle engine and allow another launch from stale feet.
+    if (current.flight && current.flight.phase !== 'landed') return { kind: 'launch-rejected' };
     const engine = engines.get(playerId) ?? host.engine(playerId, world, power);
     if (!engine.launchRunway(true, feet, runway)) return { kind: 'runway-invalid' };
     const flight = engine.snapshot();
