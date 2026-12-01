@@ -1,5 +1,5 @@
 import { BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Matrix4, Mesh, MeshLambertMaterial } from 'three';
-import {winterBotany} from './town-cj02-winter-botany';
+import {winterBotany,winterPlantLocalGround} from './town-cj02-winter-botany';
 import {mountPinewoodLogCrossing} from './town-cj02-pinewood-crossing';
 import {riverX,waterHeight} from './terrain';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -218,7 +218,7 @@ export function mountTownFillPinewood(parent: Group, heightAt: (east: number, no
   for(const c of fillPinewoodClusters){
     const height=c.kind==='ancient18'?18:c.kind==='pineKing'?34:c.kind==='ancient26'||c.kind==='pineHollow'?26:0;
     if(!height)continue;
-    const tree=winterBotany('pine',height,PINEWOOD_RADII[c.kind]*.94,c.east+c.north);
+    const tree=winterBotany('pine',height,PINEWOOD_RADII[c.kind]*.94,c.east+c.north,winterPlantLocalGround(heightAt,c.east,c.north,c.heading??0));
     tree.position.set(c.east,heightAt(c.east,c.north),-c.north);tree.rotation.y=c.heading??0;
     tree.userData.assetId=c.id+'/winter-botany';tree.userData.spaceId=c.id;group.add(tree);owned.push(tree);
   }

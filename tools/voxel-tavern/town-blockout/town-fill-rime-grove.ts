@@ -1,5 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshLambertMaterial } from 'three';
-import {winterBotany} from './town-cj02-winter-botany';
+import {winterBotany,winterPlantLocalGround} from './town-cj02-winter-botany';
 
 // Blank-fill campaign, lake scene 1 of 3 (zone-2 self-build + self-stage, 暂存):
 // Rime grove on the mirror lake west shore (E 8–22, N 188–228). Same builders
@@ -92,7 +92,7 @@ export function mountTownFillRimeGrove(parent: Group, heightAt: (east: number, n
       item.add(mesh);
     };
     if(cluster.kind==='rimeFir'){
-      const plant=winterBotany('rime',2.8,1.14,cluster.east+cluster.north);plant.userData.assetId=cluster.id+'/winter-botany';plant.userData.spaceId=cluster.id;item.add(plant);
+      const plant=winterBotany('rime',2.8,1.14,cluster.east+cluster.north,winterPlantLocalGround(heightAt,cluster.east,cluster.north,yaw));plant.userData.assetId=cluster.id+'/winter-botany';plant.userData.spaceId=cluster.id;item.add(plant);
     }else BUILDERS[cluster.kind](part);
     group.add(item);
     placed.push(cluster.id);

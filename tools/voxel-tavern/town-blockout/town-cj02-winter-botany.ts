@@ -3,7 +3,14 @@ type Kind='pine'|'rime'|'plum'|'reeds';
 /** Authored faceted winter vegetation; one vertex-coloured mesh per site.
  * Original site footprints and all gameplay/support remain with their hosts.
  * No light, transparent billboard, external dependency or new world authority. */
-export function winterBotany(kind:Kind,height:number,radius:number,seed:number){
+export function winterPlantLocalGround(heightAt:(e:number,n:number)=>number,east:number,north:number,yaw=0){
+ const base=heightAt(east,north),c=Math.cos(yaw),s=Math.sin(yaw);
+ return (x:number,z:number)=>{
+  const h=heightAt(east+c*x+s*z,north+s*x-c*z);
+  return Number.isFinite(h)&&Number.isFinite(base)?h-base:0;
+ };
+}
+export function winterBotany(kind:Kind,height:number,radius:number,seed:number,ground:(x:number,z:number)=>number=()=>0){
  const position:number[]=[],color:number[]=[];
  const tint=new Color(),up=new Vector3(0,1,0);
  let i=0;
@@ -27,8 +34,12 @@ export function winterBotany(kind:Kind,height:number,radius:number,seed:number){
  function v(x:number,y:number,z:number){return new Vector3(x,y,z)}
  if(kind==='pine'||kind==='rime'){
   const ice=kind==='rime',trunk=ice?.09:height*.017;
-  branch(v(0,-.12,0),v(.04*radius,height*.77,-.04*radius),trunk,trunk*.23,0x59483b);
-  if(!ice)for(let k=0;k<5;k++){const a=k*1.256;branch(v(0,.45,0),v(Math.cos(a)*trunk*2.1,-.05,Math.sin(a)*trunk*2.1),trunk*.47,trunk*.12,0x594638)}
+  const base=v(0,-.18,0),mid=v(.02*radius,height*.54,-.02*radius),tip=v(.04*radius,height*.98,-.04*radius);
+  branch(base,mid,trunk,trunk*.54,0x59483b);branch(mid,tip,trunk*.54,trunk*.055,0x695443);
+  for(let k=0;k<(ice?3:5);k++){
+   const a=k*1.256,r=trunk*(ice?2.4:2.1),x=Math.cos(a)*r,z=Math.sin(a)*r;
+   branch(v(0,.38,0),v(x,ground(x,z)-.055,z),trunk*.47,trunk*.12,0x594638);
+  }
   const layers=ice?5:7;
   for(let j=0;j<layers;j++){
    const t=j/(layers-1),y=height*(.36+t*.57),reach=radius*(.91-.69*t),arms=ice?5:6;
@@ -44,6 +55,12 @@ export function winterBotany(kind:Kind,height:number,radius:number,seed:number){
  }else if(kind==='plum'){
   const a=v(0,-.08,0),b=v(-.11,.75,0),c=v(.06,1.38,.08);
   branch(a,b,.15,.105,0x463b37);branch(b,c,.106,.074,0x57443b);
+  // The plum belt lies on an inclined bank. Each exposed root continues
+  // down to its own terrain point rather than ending at a flat local y=0.
+  for(let k=0;k<5;k++){
+   const ang=k*2*Math.PI/5+seed*.17,x=Math.cos(ang)*.39,z=Math.sin(ang)*.39;
+   branch(v(0,.16,0),v(x,ground(x,z)-.05,z),.066,.016,0x59453d);
+  }
   for(let k=0;k<5;k++){
    const ang=k*2.39996+seed*.23,r=radius*(.56+.14*rnd()),tip=v(Math.cos(ang)*r,1.62+.45*rnd(),Math.sin(ang)*r),joint=v(tip.x*.46,1.43,tip.z*.46);
    branch(k%2?b:c,joint,.075,.043,0x59453d);branch(joint,tip,.043,.014,0x674a42);
@@ -56,7 +73,7 @@ export function winterBotany(kind:Kind,height:number,radius:number,seed:number){
  }else{
   for(let k=0;k<19;k++){
    const a=k*2.39996,r=radius*.64*Math.sqrt(rnd()),x=Math.cos(a)*r,z=Math.sin(a)*r,h=.65+.68*rnd(),dx=(rnd()-.35)*.45,dz=(rnd()-.5)*.35;
-   const start=v(x,-.045,z),joint=v(x+dx*.35,h*.54,z+dz*.35),tip=v(x+dx,h,z+dz);
+   const y=ground(x,z),start=v(x,y-.045,z),joint=v(x+dx*.35,y+h*.54,z+dz*.35),tip=v(x+dx,y+h,z+dz);
    branch(start,joint,.019,.012,0xa19777);branch(joint,tip,.012,.006,0xc5bda0);
    const head=tip.clone().add(v(dx*.10,.10,dz*.10));
    branch(tip,head,.032,.023,0x816e51);

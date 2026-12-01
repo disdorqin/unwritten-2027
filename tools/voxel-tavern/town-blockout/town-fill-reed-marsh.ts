@@ -1,5 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshLambertMaterial } from 'three';
-import {winterBotany} from './town-cj02-winter-botany';
+import {winterBotany,winterPlantLocalGround} from './town-cj02-winter-botany';
 
 // Blank-fill campaign, lake scene 2 of 3 (zone-2 self-build + self-stage, 暂存):
 // Reed marsh on the mirror lake south-shore shallows (E 28–76, N 120–128).
@@ -81,7 +81,7 @@ export function mountTownFillReedMarsh(parent: Group, heightAt: (east: number, n
       item.add(mesh);
     };
     if(cluster.kind==='reedClump'){
-      const plant=winterBotany('reeds',1.4,1.05,cluster.east+cluster.north);plant.userData.assetId=cluster.id+'/winter-botany';plant.userData.spaceId=cluster.id;item.add(plant);
+      const plant=winterBotany('reeds',1.4,1.05,cluster.east+cluster.north,winterPlantLocalGround(heightAt,cluster.east,cluster.north,yaw));plant.userData.assetId=cluster.id+'/winter-botany';plant.userData.spaceId=cluster.id;item.add(plant);
     }else BUILDERS[cluster.kind](part);
     group.add(item);
     placed.push(cluster.id);
