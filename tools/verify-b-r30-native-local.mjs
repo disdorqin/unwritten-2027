@@ -178,7 +178,13 @@ try {
     PRESENCE_MOUNTAIN_PORT: String(ports.mountain), PRESENCE_WEST_PORT: String(ports.west),
     PRESENCE_SKY_PORT: String(ports.sky),
     TOWN_NIGHT_SCHEDULE: JSON.stringify({
-      dawnEpoch: Date.now() - 390_000, beaconOffsetsAfterDusk: Array(12).fill(60_000), cueFreshnessMs: 2_000,
+      // Start shortly before the canonical first-night beacon so the real
+      // server dispatcher records it after the headless page has joined.
+      // The previous -390s / 2s cue expired during town bundle hydration,
+      // making a valid route fail for a stale test fixture rather than auth.
+      dawnEpoch: Date.now() - 399_000,
+      beaconOffsetsAfterDusk: Array.from({length:12},(_,day)=>50_000+day*11_000),
+      cueFreshnessMs: 60_000,
     }),
     TOWN_NIGHT_BEACON_RECEIPT: join(temporary, 'town-night-beacon-receipt.json'),
   });
