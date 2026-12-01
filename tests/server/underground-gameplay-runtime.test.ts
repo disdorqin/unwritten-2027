@@ -12,6 +12,7 @@ import { createPresenceServer } from '../../src/presence/server.js';
 import { defaultPresenceWorldDomains, worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
 import { RECORD_BYTES } from '../../src/presence/protocol.js';
 import { createUndergroundGameplayRuntime } from '../../src/presence/underground-gameplay-runtime.js';
+import { createUndergroundInventoryStore } from '../../src/presence/underground-inventory-store.js';
 import type { UndergroundMiningState } from '../../src/presence/underground-mining.js';
 import type { UndergroundMiningPoint } from '../../src/shared/underground-mining.js';
 import type { UndergroundCampPickaxeResult } from '../../src/shared/underground-camp-pickaxe.js';
@@ -26,14 +27,14 @@ function pose(point:UndergroundMiningPoint,seq:number){const domain=defaultPrese
 test('the original pickaxe and ore authorities execute only through one authenticated Presence WebSocket', {timeout:15000}, async t=>{
  const root=await mkdtemp(join(tmpdir(),'unwritten-underground-gameplay-'));
  const ledger=createAnonymousGuestLedger(root,{secureCookie:false});
- const inventory=new Map<string,{pickaxe:boolean;fragments:number;cores:number}>();
+ const inventory=createUndergroundInventoryStore(root);
  let miningState:UndergroundMiningState|undefined,now=Date.now();
  const snowballSites=Array.from({length:6},(_,i)=>({id:`mine-snow-${i+1}`,at:{...target,east:target.east+i*.1}}));
  const collectedSnowballs=new Set<string>();
  const host={ores:ore,openings:[],pickaxeSite:{domainId:layer,east:target.east,north:target.north,height:target.height},now:()=>now,
   strikeDelayMs:()=>100,
   acceptMining(context:any,sequence:number,intent:any){
-   const bag=inventory.get(context.principalId);if(!bag?.pickaxe||intent.operation!=='strike'||intent.targetId!=='qb-vein')return;
+   const bag=inventory.inventory(context.principalId);if(!bag?.pickaxe||intent.operation!=='strike'||intent.targetId!=='qb-vein')return;
    // The fixture's server sight test is deliberately independent of client-provided feet/held/ray fields.
    if(Math.hypot(context.foot.east-target.east,context.foot.north-target.north,context.foot.height-target.height)>1.2)return;
    return {sequence,action:'strike' as const,targetId:'qb-vein',feet:{layer,east:context.foot.east,north:context.foot.north,height:context.foot.height},active:true,held:'pickaxe' as const};
@@ -41,12 +42,10 @@ test('the original pickaxe and ore authorities execute only through one authenti
   hasPickaxeSight(context:any){return context.domainId===layer&&Math.hypot(context.foot.east-target.east,context.foot.north-target.north)<=1.15&&Math.abs(context.foot.height-target.height)<=.35;},
   hasMineArrival(_id:string,context:any){return context.domainId===layer;},
   commitMiningAndInventory(id:string,next:UndergroundMiningState,reward?:{kind:'fragment'|'core';mineral:string;amount:number}){
-   const bag=inventory.get(id);if(!bag)return false;
-   // This single callback is the transaction boundary for world state and real inventory.
-   if(reward){if(reward.kind==='fragment')bag.fragments+=reward.amount;else bag.cores+=reward.amount;}
+   if(!inventory.commitMiningAndInventory(id,next,reward))return false;
    miningState=structuredClone(next);return true;
   },
-  async grantPickaxeOnce(id:string,_pickup:unknown):Promise<UndergroundCampPickaxeResult>{const bag=inventory.get(id)!;if(bag.pickaxe)return'already-granted';bag.pickaxe=true;return'granted';},
+  async grantPickaxeOnce(id:string,_pickup:unknown):Promise<UndergroundCampPickaxeResult>{return inventory.grantPickaxeOnce(id);},
   snowballSites,
   supportsSnowballPickup(context:any,site:any){return context.domainId===layer&&Math.hypot(context.foot.east-site.at.east,context.foot.north-site.at.north)<1;},
   async collectSnowballOnce(id:string,siteId:string){const key=id+'/'+siteId;if(collectedSnowballs.has(key))return'already-collected' as const;collectedSnowballs.add(key);return'granted' as const;},
@@ -67,7 +66,7 @@ test('the original pickaxe and ore authorities execute only through one authenti
  const base=`http://127.0.0.1:${server.address().port}`;const issue=await fetch(base+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});assert.equal(issue.status,204);
  const cookie=issue.headers.get('set-cookie')!.split(';')[0]!,owner={},binding=ledger.bind({headers:{cookie}} as IncomingMessage,owner);assert.ok(binding);
  assert.equal(ledger.commit(binding.principal,owner,binding.checkpoint,{domain:layer,revision:1,foot:{...target,yaw:0}}),true);
- ledger.release(binding.principal,owner);inventory.set(binding.principal,{pickaxe:false,fragments:0,cores:0});
+ ledger.release(binding.principal,owner);
  const frames:any[]=[];socket=new WebSocket(base.replace('http:','ws:')+'/presence',{headers:{cookie}});socket.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});await once(socket,'open');
  socket.send(JSON.stringify({type:'join',name:'qb-gameplay'}));await eventually(()=>frames.find(x=>x.type==='join'&&x.self));
  let wireSeq=0,actionSeq=0;const sendPose=async()=>{const from=frames.length;socket!.send(pose(target,++wireSeq));await eventually(()=>frames.slice(from).find(x=>x.type==='world-domain-foot'));};
@@ -75,8 +74,8 @@ test('the original pickaxe and ore authorities execute only through one authenti
   socket!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent}));
   return eventually(()=>frames.filter(x=>x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>v));};
  await sendPose();await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});
- assert.equal(inventory.get(binding.principal)?.pickaxe,true);
- await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.get(binding.principal)?.pickaxe,true);
+ assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
+ await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
  await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
  await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
  assert.equal(collectedSnowballs.size,1,'one real registered snowball site grants at most one durable receipt');
@@ -86,11 +85,15 @@ test('the original pickaxe and ore authorities execute only through one authenti
  inTransit=false;
  // Claims embedded in a mining message (position, held slot, reward) are ignored; the host derives all three.
  await sendAction({action:'mining',operation:'strike',targetId:'qb-vein',feet:{east:999,north:999,height:0},held:'other',reward:{mineral:'moonstone',amount:999}});
- assert.equal(inventory.get(binding.principal)?.fragments,1);assert.equal(inventory.get(binding.principal)?.cores,0);
+ assert.equal(inventory.inventory(binding.principal)?.fragments.stardust,1);assert.deepEqual(inventory.inventory(binding.principal)?.cores,{});
  now+=101;await sendAction({action:'mining',operation:'strike',targetId:'qb-vein'});now+=101;await sendAction({action:'mining',operation:'strike',targetId:'qb-vein'});
- assert.equal(inventory.get(binding.principal)?.fragments,3);
+ assert.equal(inventory.inventory(binding.principal)?.fragments.stardust,3);
  assert.equal(gameplay.snapshot().cores.length,1);assert.equal(gameplay.snapshot().deposits[0]?.hits,3);
  // Unknown targets and unsupported operations never become inventory rewards.
  await sendAction({action:'mining',operation:'pickup',targetId:'not-a-core'});await sendAction({action:'mining',operation:'strike',targetId:'other-wall'});
- assert.equal(inventory.get(binding.principal)?.fragments,3);
+ assert.equal(inventory.inventory(binding.principal)?.fragments.stardust,3);
+ const restored=createUndergroundInventoryStore(root);
+ assert.equal(restored.inventory(binding.principal)?.fragments.stardust,3);
+ assert.equal(restored.inventory(binding.principal)?.pickaxe,true);
+ assert.deepEqual(restored.mining(),gameplay.snapshot());
 });
