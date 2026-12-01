@@ -11,6 +11,7 @@ const { createTownRailway } = await import('../tools/voxel-tavern/town-blockout/
 const { extensionRoadClearance, extensionStreetClearance } = await import('../tools/voxel-tavern/town-blockout/town-extension.ts');
 const { mountTownFillPlumSlope, fillPlumSlopeClusters, PLUM_SLOPE_RADII } = await import('../tools/voxel-tavern/town-blockout/town-fill-plum-slope.ts');
 const { isWater } = terrain;
+const { buildExtensionStreets } = await import('../tools/voxel-tavern/town-blockout/extension-streets.ts');
 
 test('fill-plum-slope clusters clear the assembled town at their own radii', () => {
   const landscape = new Group();
@@ -18,6 +19,12 @@ test('fill-plum-slope clusters clear the assembled town at their own radii', () 
   const track = createTownRailway(grid);
   const scenery = addScenery(landscape, grid);
   const district = addDistrictHousing(landscape, grid, scenery.blocked, track.keepClear);
+  const streets = buildExtensionStreets(grid, track.keepClear, district.keepClear);
+  const colliders = streets.group.userData.colliders as {min: number[]; max: number[]}[];
+  const extensionBlocked = (e:number,n:number,r:number) => colliders.some(b => e > b.min[0]-r-.75 && e < b.max[0]+r+.75 && -n > b.min[2]-r-.75 && -n < b.max[2]+r+.75);
+  assert.ok(streets.sites.some(s => s.x===586 && s.n===136), 'real lakeside residence must be mounted');
+  assert.equal(extensionBlocked(585,138,.5),true, 'old review foot was inside the actual residence');
+  assert.equal(extensionBlocked(592,146,.5),false, 'new review foot must clear late-mounted solids');
   const sampled = (fn: (x: number, n: number) => boolean, e: number, n: number, r: number) => {
     if (fn(e, n)) return true;
     for (let i = 0; i < 8; i++) {
@@ -34,6 +41,7 @@ test('fill-plum-slope clusters clear the assembled town at their own radii', () 
     const r = PLUM_SLOPE_RADII[cluster.kind];
     assert.equal(blocked(cluster.east, cluster.north, r), false,
       `${cluster.id} blocked at ${cluster.east},${cluster.north} r=${r}`);
+    assert.equal(extensionBlocked(cluster.east,cluster.north,r),false,`${cluster.id} overlaps extension solids/eaves`);
     assert.equal(isWater(cluster.east, cluster.north), false, `${cluster.id} in water`);
     assert.notEqual(grid.surfaces[Math.round(cluster.north) * grid.gridWidth + Math.round(cluster.east)], 4,
       `${cluster.id} on a type-4 surface`);

@@ -735,7 +735,7 @@ try{
   await page.locator('#town-panel-toggle').click();
   await page.locator('#jump').selectOption({label:'审图·红梅坡'});
   if(await page.locator('#town-settings').evaluate(d=>d.open))await page.locator('#town-settings-close').click();
-  const p=await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-585,p.north-138)<.5,15000);
+  const p=await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-592,p.north-146)<.5,15000);
   await face(page,evidence,-Math.PI/2);
   await page.waitForTimeout(750);
   const before=await page.evaluate(()=>window.__za22Frame);
@@ -783,7 +783,7 @@ try{
   report.entry={scope:'loopback review menu selects dry bank via existing landing; real WASD log-bridge roundtrip, no new domain; art locations are review only',snapshots};
   for(const [label,e,n,yaw,shot] of [
     ['审图·古松王',162,512,Math.PI/2,'ancient-pine'],
-    ['审图·红梅坡',585,138,-Math.PI/2,'plum'],
+    ['审图·红梅坡',592,146,-Math.PI/2,'plum'],
     ['审图·雾凇林',13.5,222,-Math.PI/2,'rime'],
     ['审图·芦苇荡',29,122,.4,'reeds']
   ]){

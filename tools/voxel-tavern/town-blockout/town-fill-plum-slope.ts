@@ -19,18 +19,18 @@ export const PLUM_SLOPE_RADII: Record<PlumSlopeKind, number> = {
 };
 
 export const fillPlumSlopeClusters: readonly PlumSlopeCluster[] = [
-  { id: 'ps-plum-1', kind: 'plumTree', east: 582, north: 138 },
+  { id: 'ps-plum-1', kind: 'plumTree', east: 578, north: 138 },
   { id: 'ps-plum-2', kind: 'plumTree', east: 588, north: 146, heading: 0.5 },
   { id: 'ps-plum-3', kind: 'plumTree', east: 584, north: 154, heading: -0.4 },
-  { id: 'ps-plum-4', kind: 'plumTree', east: 592, north: 136, heading: 0.9 },
+  { id: 'ps-plum-4', kind: 'plumTree', east: 594, north: 136, heading: 0.9 },
   { id: 'ps-plum-5', kind: 'plumTree', east: 596, north: 148 },
-  { id: 'ps-plum-6', kind: 'plumTree', east: 588, north: 152, heading: -0.7 },
+  { id: 'ps-plum-6', kind: 'plumTree', east: 594, north: 152, heading: -0.7 },
   { id: 'ps-plum-7', kind: 'plumTree', east: 600, north: 142, heading: 0.3 },
-  { id: 'ps-plum-8', kind: 'plumTree', east: 602, north: 138, heading: 1.1 },
+  { id: 'ps-plum-8', kind: 'plumTree', east: 598, north: 136, heading: 1.1 },
   // Undulation + warm rocks (geothermal belt).
   { id: 'ps-mound-1', kind: 'snowMound', east: 580, north: 148 },
-  { id: 'ps-mound-2', kind: 'snowMound', east: 598, north: 132 },
-  { id: 'ps-rock-1', kind: 'rockCluster', east: 594, north: 162 },
+  { id: 'ps-mound-2', kind: 'snowMound', east: 595, north: 140 },
+  { id: 'ps-rock-1', kind: 'rockCluster', east: 596, north: 160 },
 ];
 
 const PALETTE = {

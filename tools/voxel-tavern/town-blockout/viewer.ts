@@ -1405,7 +1405,7 @@ layout.plots.forEach((plot, i) => {
  if(['127.0.0.1','localhost'].includes(location.hostname)&&previewOptions.has('mSceneryReview')){
    points.set('审图·倒木桥西岸',[223.6,470]);
    points.set('审图·古松王',[162,512]);
-   points.set('审图·红梅坡',[585,138]);
+   points.set('审图·红梅坡',[592,146]);
    points.set('审图·雾凇林',[13.5,222]);
    points.set('审图·芦苇荡',[29,122]);
  }
