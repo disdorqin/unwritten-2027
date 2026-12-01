@@ -86,8 +86,7 @@ import { createTownSkyClouds } from './town-sky-clouds';
 import { createFrontRidgeCloudBand } from './front-ridge-cloud-band';
 import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
-import { skyTransferEndpoints } from '../../../src/shared/sky-city-transfer';
-import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
+import { isSkyTransferEndpointNear } from './sky-city-transfer-entry';
 import { createGoalBWeiyangViewerHost } from './goal-b-weiyang-viewer-host.js';
 import { createGoalAFormalViewerHost } from './goal-a-formal-viewer-host.js';
 import { createGoalBFormalGardenViewerHost, GOAL_B_FORMAL_GARDEN_DOMAIN_IDS } from './goal-b-formal-garden-viewer-host.js';
@@ -614,16 +613,12 @@ presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
 let skyCityViewKind: 'ground' | 'summit' | 'city' = 'ground';
 let skyTransferPending = false;
 let skyTransferHintAt = -Infinity;
-const skyTransferPresenceDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
 function skyEndpointNear(domainId: 'sky' | 'summit') {
   // Endpoint declarations live in canonical world coordinates while the
   // original v1 Presence room and viewer movement use registered local metres.
   // Convert at the boundary so the formal E interaction is reachable without
   // putting a global coordinate into the legacy 12-byte frame.
-  if (presence.currentRoom() !== domainId) return false;
-  const registration = skyTransferPresenceDomains.get(domainId);
-  const endpoint = registration && worldFootToPresenceLocal(registration, skyTransferEndpoints[domainId]);
-  return !!endpoint && Math.hypot(x - endpoint.east, n - endpoint.north, ground - endpoint.height) <= 2.12;
+  return isSkyTransferEndpointNear(presence.currentRoom(), domainId, { east: x, north: n, height: ground });
 }
 async function requestSkyDomain(target: 'sky' | 'summit') {
   if (skyTransferPending) return;
