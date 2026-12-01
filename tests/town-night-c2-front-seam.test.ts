@@ -80,3 +80,18 @@ test('a seam with no ground or a broken deck is refused, never silently flattene
   const offset = planC2FrontSeam((east, north) => heightAt(east, north)! + 1.2);
   assert.equal(offset.supported, false, 'a metre of drift is not inside the 0.08 m contract');
 });
+
+test('an uncertified seam mounts no false 347 m apron or openable gate', () => {
+  const asset = mountC2FrontSeam((east, north) => heightAt(east, north)! + 1.2);
+  try {
+    assert.equal(asset.stats().supported, false);
+    assert.equal(asset.stats().pieces, 0, 'no partial or default-height bridge is rendered');
+    assert.equal(asset.closed(), true);
+    asset.open();
+    assert.equal(asset.closed(), true, 'an unsupported seam cannot be opened');
+    assert.equal(asset.blocked(c2FrontSeamSpec.east, c2FrontSeamSpec.seamNorth,
+      c2FrontSeamSpec.deckHeight), false, 'unmounted art adds no phantom collider');
+  } finally {
+    asset.dispose();
+  }
+});
