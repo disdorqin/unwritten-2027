@@ -29,6 +29,7 @@ import type {
 import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
   type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
 import { createCableRideStore } from './cable-ride-store.js';
+import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
@@ -122,8 +123,11 @@ type Options = {
   authorizeSummitCableRelease?: (record: Readonly<PresenceRecord>) => boolean;
   authorizeCableRepair?: (line:Za36CableRepairLine,event:Za36CableRepairEvent,record?:Readonly<PresenceRecord>)=>boolean;
   /** Optional host-side cable ride authority. Omission keeps board/exit requests locked. */
+  anonymousGuest?: AnonymousGuestLedger;
+  /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
     playerId: string;
+    principalId?: string;
     requestId: string;
     action: CableRideAction;
     line: CableRideLine;
@@ -173,6 +177,7 @@ type Options = {
   /** Resolves only from the peer's server-accepted source pose; clients cannot submit a landing. */
   resolveWorldDomainTransfer?: (request: Readonly<{
     playerId: string;
+    principalId?: string;
     requestId: string;
     sourceDomain: string;
     sourceRevision: number;
@@ -210,6 +215,10 @@ type Peer = {
   worldDomain: string;
   worldRevision: number;
   resumeTicket?: PresenceResumeTicket;
+  guestRequest?: IncomingMessage;
+  guestPrincipal?: string;
+  guestCheckpoint?: GuestCheckpoint;
+  guestExpiresAt?: number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -245,6 +254,7 @@ type Peer = {
 
 type PresenceResumeTicket = {
   token: string;
+  guestPrincipal?: string;
   id: number;
   name: string;
   worldDomain: string;
@@ -464,6 +474,8 @@ export async function createPresenceServer(options: Options = {}) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 512, perMessageDeflate: false });
   const fallbackListener: RequestListener = (_req, res) => { res.writeHead(404).end(); };
   const http = createServer((req, res) => {
+    const path=requestPath(req.url);
+    if(options.anonymousGuest&&(path==='/presence/guest'||path==='/presence/guest/revoke')){options.anonymousGuest.respond(req,res);return;}
     const route = pollEndpoints.get(requestPath(req.url) ?? '');
     if (route) {
       void handlePoll(req, res, route);
@@ -588,7 +600,7 @@ export async function createPresenceServer(options: Options = {}) {
     const token = randomBytes(32).toString('base64url');
     if (prior) worldResumeTickets.delete(prior.token);
     const ticket: PresenceResumeTicket = prior ?? {
-      token, id: peer.id, name: peer.name!, worldDomain: peer.worldDomain,
+      token, guestPrincipal:peer.guestPrincipal,id: peer.id, name: peer.name!, worldDomain: peer.worldDomain,
       worldRevision: peer.worldRevision, record: peer.record && { ...peer.record }, active: true, expiresAt: 0,
     };
     ticket.token = token;
@@ -619,7 +631,7 @@ export async function createPresenceServer(options: Options = {}) {
         peer.worldDomain !== defaultWorldDomain || options.summitRoom) return { attempted: true as const };
     sweepWorldResumeTickets();
     const ticket = worldResumeTickets.get(tokenValue);
-    if (!ticket || ticket.active || ticket.expiresAt <= now() || ticket.name !== name || peers.has(ticket.id)) {
+    if (!ticket || ticket.active || ticket.expiresAt <= now() || ticket.name !== name || ticket.guestPrincipal!==peer.guestPrincipal || (peer.guestCheckpoint&&(ticket.worldDomain!==peer.guestCheckpoint.domain||ticket.worldRevision!==peer.guestCheckpoint.revision)) || peers.has(ticket.id)) {
       return { attempted: true as const };
     }
     worldResumeTickets.delete(ticket.token);
@@ -658,13 +670,13 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function createPeer(transport: 'ws' | 'poll', socket?: WebSocket,
-    initialDomain: string = defaultWorldDomain): Peer {
+    initialDomain: string = defaultWorldDomain,guestRequest?:IncomingMessage): Peer {
     while (nextId === MASCOT_ACTOR_ID || peers.has(nextId)) nextId = nextId % 65535 + 1;
     const id = nextId;
     nextId = nextId % 65535 + 1;
     const t = now();
     const peer: Peer = {
-      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,
+      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,guestRequest,
       visible: [], version: 0, alive: true, tokens: rateBurst,
       tokenAt: t, outbox: [], outboxBytes: 0, lastPollAt: t,
       throws: { tokens: throwBurst, at: t }, chat: { tokens: 2, at: t }, poseRate: { tokens: 5, at: t },
@@ -741,7 +753,7 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
       connLog('poll', '-', 'attempt', 'accepted');
-      const peer = createPeer('poll', undefined, route.domainId);
+      const peer = createPeer('poll', undefined, route.domainId,req);
       connLog('poll', peer.id, 'session', 'ok');
       receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,
         passportCredential:body.passportCredential, resumeToken:body.resumeToken }), 'utf8'));
@@ -760,6 +772,7 @@ export async function createPresenceServer(options: Options = {}) {
       reply(401, { error: 'session' });
       return;
     }
+    if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.ownsRequest(req,peer.guestPrincipal,peer)||wallNow()>=(peer.guestExpiresAt??0))){reply(401,{error:'guest'});return;}
     peer.lastPollAt = now();
 
     if (route.action === 'leave') {
@@ -1276,6 +1289,7 @@ export async function createPresenceServer(options: Options = {}) {
 
   function remove(peer: Peer) {
     if (!peers.delete(peer.id)) return;
+    if(peer.guestPrincipal)options.anonymousGuest?.release(peer.guestPrincipal,peer);
     const ticket = peer.resumeTicket;
     const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
       peer.dropReason !== 'invalid-name';
@@ -1421,6 +1435,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (!peer.name || typeof requestId !== 'string' || typeof targetDomain !== 'string' ||
         !/^[\w:.-]{8,128}$/.test(requestId)) return;
     if (!allowEvent(peer, now())) return;
+    if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return;
     const sourceDomain = peer.worldDomain;
     const sourceRevision = peer.worldRevision;
     const requestKey = String(peer.id);
@@ -1441,13 +1456,13 @@ export async function createPresenceServer(options: Options = {}) {
         const acceptedWorldFoot = accepted && sourceRegistration && presenceLocalFootToWorld(sourceRegistration, {
           east: accepted.east / 100, north: accepted.north / 100, height: accepted.height / 100,
         });
-        if (!accepted || !acceptedWorldFoot) {
+        if (!accepted || !acceptedWorldFoot || (options.anonymousGuest&&(peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs))) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
         }
         let decision;
         try {
           decision = await options.resolveWorldDomainTransfer({
-            playerId: String(peer.id), requestId, sourceDomain, sourceRevision,
+            playerId: String(peer.id), principalId:peer.guestPrincipal,requestId, sourceDomain, sourceRevision,
             acceptedPose: { ...acceptedWorldFoot, yaw: accepted.yaw / 65535 * Math.PI * 2 },
             targetDomain,
           });
@@ -1461,8 +1476,8 @@ export async function createPresenceServer(options: Options = {}) {
         const rollbackPrepared = async () => {
           try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
         };
-        if (!peers.has(peer.id) || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
-            peer.record !== accepted) {
+        if (peers.get(peer.id)!==peer || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
+            peer.record !== accepted || cableRideStore.get(String(peer.id))) {
           await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
         }
@@ -1484,6 +1499,10 @@ export async function createPresenceServer(options: Options = {}) {
             (Math.PI * 2) * 65536) & 0xffff,
           seq: (accepted.seq + 1) & 0xffff,
         };
+        if(options.anonymousGuest){
+          const next:GuestCheckpoint={domain:targetDomain,revision:sourceRevision+1,foot:{...landing}};
+          if(!persistGuest(peer,next)){await rollbackPrepared();return {type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'conflict'};}
+        }
         for (const recipient of peers.values()) {
           if (recipient !== peer && recipient.name && recipient.worldDomain === sourceDomain) {
             send(recipient, JSON.stringify({ type: 'leave', id: peer.id }));
@@ -1509,7 +1528,14 @@ export async function createPresenceServer(options: Options = {}) {
       reply = { type: 'world-domain-transfer-result', requestId, kind: 'rejected',
         reason: error instanceof IdempotencyKeyConflict ? 'conflict' : 'unavailable' };
     }
-    if (peers.has(peer.id)) send(peer, JSON.stringify(reply));
+    if(reply.kind==='accepted'&&(reply.domain!==peer.worldDomain||reply.revision!==peer.worldRevision))reply={type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'stale-replay'};
+    if (peers.get(peer.id)===peer) send(peer, JSON.stringify(reply));
+  }
+
+  function persistGuest(peer:Peer,next:GuestCheckpoint){
+    if(!options.anonymousGuest)return true;
+    if(!peer.guestPrincipal||!peer.guestCheckpoint)return false;
+    try{if(!options.anonymousGuest.commit(peer.guestPrincipal,peer,peer.guestCheckpoint,next))return false;peer.guestCheckpoint=next;return true;}catch{return false;}
   }
 
   async function requestCableRide(peer: Peer, value: unknown) {
@@ -1526,6 +1552,7 @@ export async function createPresenceServer(options: Options = {}) {
       const task=previous.catch(()=>undefined).then(()=>cableRideReplies.run(playerId,requestId,fingerprint,async()=>{
         const time=now(),ride=currentRide();
         if(!options.resolveCableRideRequest)return rejected('locked');
+        if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return rejected('locked');
         if(peers.get(peer.id)!==peer)return rejected('disconnected');
         if(!peer.record||peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return rejected('stale-pose');
         if(action==='board'&&ride)return rejected('already-riding');
@@ -1536,7 +1563,7 @@ export async function createPresenceServer(options: Options = {}) {
         const acceptedFoot=Object.freeze({east:acceptedRecord.east/100,north:acceptedRecord.north/100,
           height:acceptedRecord.height/100,yaw:acceptedRecord.yaw*Math.PI*2/65_536});
         let decision:Awaited<ReturnType<NonNullable<Options['resolveCableRideRequest']>>>;
-        try{decision=await options.resolveCableRideRequest({playerId,requestId,action,line,cabin,domainId:peer.worldDomain,
+        try{decision=await options.resolveCableRideRequest({playerId,principalId:peer.guestPrincipal,requestId,action,line,cabin,domainId:peer.worldDomain,
           domainRevision:acceptedRevision,acceptedFoot,acceptedAt:peer.recordAt,now:wallNow(),ride:ride??undefined});}
         catch{return rejected('unavailable');}
         if(peers.get(peer.id)!==peer||peer.dropReason)return rejected('disconnected');
@@ -1552,6 +1579,10 @@ export async function createPresenceServer(options: Options = {}) {
           const snapshot: CableRideSnapshot={rideId:randomBytes(16).toString('hex'),line,cabin,domain:peer.worldDomain,
             domainRevision:peer.worldRevision,boardedAt:wallNow(),rideEpochMs:decision.rideEpochMs};
           if(!isCableRideSnapshot(snapshot))return rejected('unsafe-ride-state');
+          if(options.anonymousGuest){
+            const domain=worldDomains.get(peer.worldDomain),world=domain&&presenceLocalFootToWorld(domain,acceptedFoot);
+            if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:acceptedFoot.yaw},ride:snapshot}))return rejected('unavailable');
+          }
           cableRideStore.set(playerId,snapshot);
           return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:snapshot};
         }
@@ -1563,6 +1594,10 @@ export async function createPresenceServer(options: Options = {}) {
         const nextRecord:PresenceRecord={id:peer.id,east:Math.round(landing.east*100),north:Math.round(landing.north*100),
           height:Math.round(landing.height*100),yaw:Math.round(((landing.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65_536)&0xffff,
           seq:(accepted.seq+1)&0xffff};
+        if(options.anonymousGuest){
+          const world=presenceLocalFootToWorld(domain,landing);
+          if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:landing.yaw}}))return rejected('unavailable');
+        }
         peer.record=nextRecord;peer.recordAt=time;peer.version++;syncWorldResumeTicket(peer);cableRideStore.clear(playerId);
         return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:null,
           landing:{east:nextRecord.east/100,north:nextRecord.north/100,height:nextRecord.height/100,yaw:nextRecord.yaw*Math.PI*2/65_536}};
@@ -1593,6 +1628,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveText(peer: Peer, bytes: Uint8Array) {
+    if(peer.guestExpiresAt!==undefined&&wallNow()>=peer.guestExpiresAt){failPeer(peer);return;}
     let message: unknown;
     try { message = JSON.parse(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('utf8')); }
     catch { failPeer(peer); return; }
@@ -1772,16 +1808,39 @@ export async function createPresenceServer(options: Options = {}) {
     if((options.summitRoom&&requestedFrame!=='summit-v1')||(!options.summitRoom&&requestedFrame!==undefined)){failPeer(peer);return;}
     const name = validName(message.name);
     if (!name) { peer.dropReason ??= 'invalid-name'; failPeer(peer); return; }
+    if(options.anonymousGuest){
+      if(peer.worldDomain!==defaultWorldDomain||!peer.guestRequest){failPeer(peer);return;}
+      let auth;try{auth=options.anonymousGuest.bind(peer.guestRequest,peer);}catch{failPeer(peer);return;}
+      if(!auth){send(peer,JSON.stringify({type:'world-domain-resume-result',accepted:false}));failPeer(peer);return;}
+      peer.guestPrincipal=auth.principal;peer.guestCheckpoint=auth.checkpoint;peer.guestExpiresAt=auth.expiresAt;
+      // Discard the raw HTTP request, including the cookie, after binding.
+      peer.guestRequest=undefined;
+    }
     const resumed = resumeWorldPeer(peer, 'resumeToken' in message ? message.resumeToken : undefined, name);
-    if (resumed.attempted && !resumed.ticket) {
+    if (resumed.attempted && !resumed.ticket && !peer.guestPrincipal) {
       send(peer, JSON.stringify({ type: 'world-domain-resume-result', accepted: false }));
       failPeer(peer);
       return;
     }
+    if(peer.guestCheckpoint){
+      const checkpoint=peer.guestCheckpoint;
+      if(!resumed.ticket){
+        const registration=worldDomains.get(checkpoint.domain),foot=checkpoint.foot;
+        const local=registration&&foot&&worldFootToPresenceLocal(registration,foot);
+        if(!registration||((checkpoint.revision>0||checkpoint.ride)&&!local)){failPeer(peer);return;}
+        peer.worldDomain=checkpoint.domain;peer.worldRevision=checkpoint.revision;
+        if(local&&foot)peer.record={id:peer.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:0};
+        // Durable checkpoint is a committed landing, not a fresh movement pose.
+        peer.recordAt=undefined;
+      }
+      peer.recordAt=undefined;
+      if(checkpoint.ride)cableRideStore.set(String(peer.id),checkpoint.ride);
+      else cableRideStore.clear(String(peer.id));
+    }
     clearTimeout(peer.joinTimer);
     peer.name = name;
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
-    const restoredCableRide=resumed.ticket?cableRideStore.get(String(peer.id))??null:null;
+    const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);
     if(passportGuest)peer.passportProfileKey=passportGuest.profileKey;
     const joinedAt = wallNow();
@@ -1792,6 +1851,7 @@ export async function createPresenceServer(options: Options = {}) {
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
+      ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:peer.guestCheckpoint.foot}:{}),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
@@ -1833,6 +1893,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveState(peer: Peer, bytes: Uint8Array) {
+    if(peer.guestExpiresAt!==undefined&&wallNow()>=peer.guestExpiresAt){failPeer(peer);return;}
     const record = readRecord(bytes);
     if (!peer.name || !record) { failPeer(peer); return; }
     const domain = worldDomains.get(peer.worldDomain);
@@ -1966,7 +2027,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (closing || peers.size >= MAX_SESSIONS) { connLog('ws', '-', 'attempt', 'full'); refuse(socket, '503 Service Unavailable'); return; }
     connLog('ws', '-', 'attempt', 'accepted');
     wss.handleUpgrade(req, socket, head, ws => {
-      const peer = createPeer('ws', ws, routeDomain);
+      const peer = createPeer('ws', ws, routeDomain,req);
       connLog('ws', peer.id, 'session', 'ok');
       peer.joinTimer = setTimeout(() => { connLog('ws', peer.id, 'join', 'timeout'); ws.close(1008); }, 5000);
       ws.on('error', () => { peer.dropReason ??= 'socket-error'; remove(peer); ws.terminate(); });
@@ -2072,7 +2133,7 @@ export async function createPresenceServer(options: Options = {}) {
       cableRideQueues.clear();
       wss.close();
       stop = new Promise<void>((resolve, reject) => http.close(error => error ? reject(error) : resolve()))
-        .then(() => summitPassport?.flush()).then(()=>options.summitPassportGuest?.authority.flush());
+        .then(() => summitPassport?.flush()).then(()=>options.summitPassportGuest?.authority.flush()).finally(()=>options.anonymousGuest?.close());
       return stop;
     },
   };
