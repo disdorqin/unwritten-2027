@@ -115,7 +115,7 @@ export function createTownUndergroundRuntimeClient(options:{
    dispatch:i=>{send({action:'pump',role:i.role,expectedRevision:i.revision,hold:i.hold===true});},
   };
   return {oreBridge,encounterBridge,pumpHouseBridge,readAcceptedMiningTargets:oreBridge.readTargets,
-   interlayerRide:{read:()=>read()?.lift?.receipt,now:options.now,lowerOpeningCertified:()=>read()?.lift?.lowerOpeningCertified===true}};
+   interlayerRide:{read:()=>read()?.lift?.receipt,now:options.now,lowerOpeningCertified:()=>read()?.lift?.lowerOpeningCertified===true,readPlayerId:()=>read()?.playerId}};
  }
  return {receive,read,send,bridges,clear(){state=undefined;receivedAt=-Infinity;}};
 }

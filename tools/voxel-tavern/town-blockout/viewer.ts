@@ -2997,11 +2997,20 @@ function formalUndergroundAction(){
   const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();
   if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
   if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
+  const live=presence.undergroundRuntime.read();
+  const lift=live?.lift?.receipt;
+  // During a trip the only action is a server-confirmed arrival request.
+  // The eye can be 49m below the accepted source foot; never use that eye
+  // for mining, pump or other domain actions in this interval.
+  if(live&&lift&&lift.riderId===live.playerId&&lift.fromDomain===room){
+    const arrival=host.interlayerArrival(live.playerId,lift.id);
+    if(arrival)return {label:'升降笼到站 · 确认下笼',run(){if(host.interlayerArrival(live.playerId,lift.id))requestFormalUndergroundTransfer(lift.toDomain);}};
+    return {label:'升降笼运行中 · 等待受理到站',run(){}};
+  }
   const pump=host.deepHost.mounted?.pumpPrompt();
   if(pump)return {label:pump.role==='pump'?'长按 E 摇泵':pump.label,run(){if(pump.role!=='pump')host.deepHost.mounted?.pressPump(pump.role);}};
   const ore=host.oreActions?.prompt();
   if(ore)return {label:ore.label,run(){host.oreActions?.press(ore.id);}};
-  const live=presence.undergroundRuntime.read();
   if(room==='underground/mine-2'&&live?.ferry&&live.pump?.ferryRunning===true&&host.deepHost.mounted?.getRiverState()==='middle'){
     const ferry=live.ferry,piers=host.deepHost.mounted.ferryPiers();
     if(piers){
@@ -3051,12 +3060,6 @@ function formalUndergroundAction(){
         }};
       }
     }
-  }
-  const lift=live?.lift?.receipt;
-  if(live&&lift&&lift.riderId===live.playerId&&lift.fromDomain===room){
-    const arrival=host.interlayerArrival(live.playerId,lift.id);
-    if(arrival)return {label:'升降笼到站 · 确认下笼',run(){requestFormalUndergroundTransfer(lift.toDomain);}};
-    return {label:'升降笼运行中 · 等待受理到站',run(){}};
   }
   if(live&&live.lift?.lowerOpeningCertified&&(room==='underground/mine'||room==='underground/mine-2')){
     const target=room==='underground/mine'?'underground/mine-2':'underground/mine';
@@ -3508,7 +3511,7 @@ function snowCleared(east: number, north: number, feet: number) {
   return Boolean(homeReturn) || districts.sweptAt(east, north) || roofed(east, north, feet);
 }
 function waterAtFeet() {
-  if (cloudRoute.active() || homeReturn || airHeight !== undefined) return undefined;
+  if (cloudRoute.active() || homeReturn || airHeight !== undefined || dreamInMine()) return undefined;
   const water = townWater.at(x, n);
   return water && Math.abs(ground - water.ground) < .25 ? water : undefined;
 }
@@ -4459,6 +4462,14 @@ renderer.setAnimationLoop(now => {
     undergroundDomain.mounted.sync();
     const live=presence.undergroundRuntime.read();
     undergroundDomain.deepAssembly.syncForgeHeat(live?.forge?.heat);
+    const liftView=undergroundDomain.interlayerView();
+    if(walking&&formalUndergroundRoom()&&liftView){
+      // Camera only: keep x/n/ground, walk interpolation and outgoing
+      // Presence foot at the server-accepted departure dock.
+      faceFrom(liftView.eye.east,liftView.eye.north,liftView.eye.height,yaw,pitch);
+      element('position').textContent=liftView.arrived?'层间升降笼 · 已到站，等待确认下笼':
+        '层间升降笼 · '+Math.round(liftView.progress*100)+'% · 深度 '+Math.round(-liftView.height)+' m';
+    }
     if(formalUndergroundRoom()==='underground/mine-2'){
       const m=undergroundDomain.deepHost.mounted;
       const ferry=live?.pump?.ferryRunning===true?live.ferry:undefined;
@@ -4692,7 +4703,7 @@ renderer.setAnimationLoop(now => {
   const roofSheltered = walking && !boardingGround && !homeReturn && !sheltered && !shedSheltered &&
     roofed(shedEast, shedNorth, shedFeet);
   townWeatherVisual.update(weather,regionalWeather?.weather,regionalWeather?.exposure??1,dt,now);
-  snowfall.update(camera, dt, walking, sheltered || shedSheltered || roofSheltered || Boolean(homeReturn));
+  snowfall.update(camera, dt, walking, sheltered || shedSheltered || roofSheltered || Boolean(homeReturn) || dreamInMine());
   applySouthWeatherPresentation(scene,weatherFog,weather,skyFrame,particleDensityScale(),regionalWeather?.weather);
   // Weather changes the snow tint and cold exposure. The movement and gathering cover
   // still follows the existing ceremony intensity and night mode.
@@ -4716,7 +4727,7 @@ renderer.setAnimationLoop(now => {
   const railNotice = railOvernightBroadcast(ceremonyState.now, atRailwayPlatform);
   if (railNotice) announceActivity(railNotice);
   ceremonyOverlay.apply(ceremonyState);
-  const indoors = sheltered || Boolean(homeReturn) || shedSheltered || roofSheltered;
+  const indoors = sheltered || Boolean(homeReturn) || shedSheltered || roofSheltered || dreamInMine();
   regionalAudio.sync(regionalWeather?.weather,indoors,!!boardingGround,ordinaryBellHours,now);
   showRegionalWeather(southWeatherStatus(skyFrame,outdoorWeather,regionalWeather?.weather,!ordinaryBellHours,!!boardingGround,indoors));
   ceremonyFrost.setWarmth('interior', indoors);

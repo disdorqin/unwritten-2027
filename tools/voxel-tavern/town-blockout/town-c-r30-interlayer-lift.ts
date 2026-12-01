@@ -57,6 +57,17 @@ export function sampleR30InterlayerRide(ride:R30InterlayerRide,now:number){
  const h=down?top.height+(bottom.height-top.height)*smooth:bottom.height+(top.height-bottom.height)*smooth;
  return {progress,height:h,eye:{east:top.east,north:top.north,height:h+1.6},arrived:progress===1};
 }
+/** A render-only rider view. Accepted foot stays at the departure dock
+ * until the sole server completes the domain transfer. Never send this
+ * interpolated eye or use it as a movement/interaction support. */
+export function r30InterlayerRiderView(ride:R30InterlayerRide|undefined,now:number,playerId:string|undefined,foot:(R30Point&{domainId:string})|undefined,certified:boolean){
+ if(!certified||!ride||!playerId||ride.riderId!==playerId||!foot||foot.domainId!==ride.fromDomain)return;
+ const source=ride.fromDomain===upper?top:ride.fromDomain===lower?bottom:undefined;
+ if(!source||![foot.east,foot.north,foot.height].every(Number.isFinite)||Math.hypot(foot.east-source.east,foot.north-source.north)>.4||Math.abs(foot.height-source.height)>.025)return;
+ const cue=sampleR30InterlayerRide(ride,now);
+ if(!cue)return;
+ return {...cue,tripId:ride.id,fromDomain:ride.fromDomain,toDomain:ride.toDomain};
+}
 function stationParts(isUpper:boolean){
  const rows:Part[]=[];
  const put=(family:Part['family'],x:number,y:number,z:number,w:number,h:number,d:number,color:number)=>rows.push({family,at:[x,y,z],size:[w,h,d],color});
@@ -188,14 +199,21 @@ export function mountR30InterlayerLift(parent:Group){
    return (Math.abs(z)<1.31+radius&&Math.abs(Math.abs(x)-1.2)<.17+radius)||
     (Math.abs(x)<1.14+radius&&Math.abs(z-closed)<.06+radius);
   },
-  present(ride:R30InterlayerRide|undefined,now:number,openingsCertified:boolean){
+  present(ride:R30InterlayerRide|undefined,now:number,openingsCertified:boolean,localRiderView=false){
    if(disposed)return;
    const cue=openingsCertified&&ride?sampleR30InterlayerRide(ride,now):undefined;
    hatchOpen=!!cue&&!cue.arrived;
    hatch.group.visible=!hatchOpen;guard.group.visible=hatchOpen;
    bore.group.visible=hatchOpen;
    dockedDomain=cue?.arrived?ride!.toDomain:undefined;
-   cabin.group.visible=hatchOpen||dockedDomain===visibleDomain;
+   // A local passenger awaiting the atomic domain handoff still sees the
+   // actual receiving cage and station, but cannot walk on either domain.
+   a.group.visible=visibleDomain===upper;b.group.visible=visibleDomain===lower;
+   cabin.group.visible=hatchOpen||dockedDomain===visibleDomain||!!cue&&localRiderView;
+   if(cue&&localRiderView&&cue.arrived){
+    if(ride!.toDomain===lower)b.group.visible=true;
+    else a.group.visible=true;
+   }
    if(cue){
     // Deck top (.12m above model origin) matches accepted rider foot.
     cabin.group.position.y=cue.height-top.height-.12;

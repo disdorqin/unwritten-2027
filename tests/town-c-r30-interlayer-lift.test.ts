@@ -4,7 +4,7 @@ import {Group,Vector3,InstancedMesh,Matrix4,Box3} from 'three';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state.js';
-import {r30InterlayerLiftSite as site,splitR30LiftAperture,sampleR30InterlayerRide,type R30InterlayerRide} from '../tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
+import {r30InterlayerLiftSite as site,splitR30LiftAperture,sampleR30InterlayerRide,r30InterlayerRiderView,type R30InterlayerRide} from '../tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.js';
 const ride:R30InterlayerRide={id:1,linkId:'mine1-mine2-lift',riderId:'accepted-test-rider',fromDomain:site.upper.domainId,toDomain:site.lower.domainId,departedAt:1000,travelMs:25000};
 test('49m shaft station models align to the registered feet and preserve a real walkable approach',()=>{
  const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773),water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
@@ -77,6 +77,36 @@ test('49m shaft station models align to the registered feet and preserve a real 
   assert.equal(lift.blocks(site.lower.domainId,{east:edge.x,north:-edge.z,height:edge.y}),false);
  }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
+});
+test('accepted rider eye follows the actual cage without granting a new foot',()=>{
+ const foot=Object.freeze({domainId:site.upper.domainId,...site.upper.foot});
+ assert.equal(r30InterlayerRiderView(ride,13500,'wrong-rider',foot,true),undefined);
+ assert.equal(r30InterlayerRiderView(ride,13500,ride.riderId,foot,false),undefined);
+ assert.equal(r30InterlayerRiderView(ride,13500,ride.riderId,{...foot,east:foot.east+.41},true),undefined);
+ assert.equal(r30InterlayerRiderView(ride,13500,ride.riderId,{...foot,height:-115.5},true),undefined);
+ const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773),water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
+ let accepted=foot as {domainId:string;east:number;north:number;height:number},now=1000,live:R30InterlayerRide|undefined=ride,certified=true;
+ const h=mountUndergroundDomainHost({parent,road,waterBridge:{readWaterSnapshot:()=>water.tonight()},readAcceptedDomainFoot:()=>accepted,interlayerRide:{read:()=>live,now:()=>now,lowerOpeningCertified:()=>certified,readPlayerId:()=>ride.riderId}});
+ assert.equal(h.kind,'ready');if(h.kind!=='ready')assert.fail();
+ try{
+  const art=h.interlayerLift!;
+  for(const t of [1000,1650,13500,25350,26000]){
+   now=t;h.mounted.sync();parent.updateMatrixWorld(true);
+   const view=h.interlayerView();assert.ok(view);
+   const body=art.cage.getWorldPosition(new Vector3());
+   assert.ok(art.cage.visible);
+   assert.ok(Math.abs(view.eye.height-body.y-.12-1.6)<1e-6);
+   assert.ok(Math.hypot(view.eye.east-body.x,view.eye.north+body.z)<1e-6);
+   assert.deepEqual(accepted,foot);
+   assert.equal(h.domainPassageAt(site.lower.domainId,site.lower.foot.east,site.lower.foot.north),undefined);
+  }
+  assert.equal(h.interlayerView()?.arrived,true);
+  assert.equal(art.lower.visible,true);
+  assert.ok(h.deepHost.mounted?.group.visible);
+  live=undefined;h.mounted.sync();assert.equal(h.interlayerView(),undefined);assert.equal(art.cage.visible,false);assert.equal(art.lower.visible,false);
+  live=ride;certified=false;h.mounted.sync();assert.equal(h.interlayerView(),undefined);
+  certified=true;accepted={domainId:site.lower.domainId,...site.lower.foot};h.mounted.sync();assert.equal(h.interlayerView(),undefined);
+ }finally{h.mounted.dispose()}
 });
 test('aperture leaves 4 nonoverlapping shell strips and accepted travel never changes the endpoint',()=>{
  const rect={minX:-6,maxX:6,minZ:0,maxZ:24},hole={minX:-1.1,maxX:1.1,minZ:.9,maxZ:3.1};
