@@ -31,6 +31,7 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
+import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
@@ -128,6 +129,7 @@ type Options = {
   resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
+  undergroundRuntime?:MountedUndergroundRuntime;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
     playerId: string;
@@ -226,6 +228,9 @@ type Peer = {
   guestMotionAt?:number;
   guestCorrectionAt?:number;
   guestCheckpointAt?:number;
+  undergroundSequence?:number;
+  undergroundVersion?:number;
+  undergroundSnapshotAt?:number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -1447,6 +1452,12 @@ export async function createPresenceServer(options: Options = {}) {
     if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return;
     const sourceDomain = peer.worldDomain;
     const sourceRevision = peer.worldRevision;
+    const underground=undergroundContext(peer);
+    try{
+      if(underground&&options.undergroundRuntime&&!options.undergroundRuntime.allowsTransfer(underground,targetDomain)){
+        send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'lift-in-transit'}));return;
+      }
+    }catch{send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'unavailable'}));return;}
     const requestKey = String(peer.id);
     let reply: Readonly<Record<string, unknown>>;
     try {
@@ -1539,6 +1550,52 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if(reply.kind==='accepted'&&(reply.domain!==peer.worldDomain||reply.revision!==peer.worldRevision))reply={type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'stale-replay'};
     if (peers.get(peer.id)===peer) send(peer, JSON.stringify(reply));
+  }
+
+  function undergroundContext(peer:Peer):UndergroundContext|undefined{
+    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||!peer.worldDomain.startsWith('underground/'))return;
+    const d=worldDomains.get(peer.worldDomain),r=peer.record;
+    const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;
+    return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
+      foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
+  }
+  function refreshUnderground(peer:Peer,force=false){
+    const c=undergroundContext(peer),runtime=options.undergroundRuntime;
+    if(!c||!runtime)return false;
+    const time=now();
+    try{
+      const riding=runtime.blocksMotion(c);
+      if(riding)peer.recordAt=time; // cabin owns the fixed source pose until dock CAS
+      if(force||time-(peer.undergroundSnapshotAt??-Infinity)>=1000){
+        peer.undergroundSnapshotAt=time;
+        if(options.anonymousGuest?.principal(c.principalId,peer)){
+          const state=runtime.snapshot(c);
+          send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
+           domainRevision:c.domainRevision,playerId:c.principalId,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+        }
+      }
+      return riding;
+    }catch{return true;} // fail closed on storage/geometry errors
+  }
+  function receiveUndergroundAction(peer:Peer,message:Record<string,unknown>){
+    const c=undergroundContext(peer),runtime=options.undergroundRuntime,time=now();
+    if(!c||!runtime||!options.anonymousGuest?.principal(c.principalId,peer)||cableRideStore.get(String(peer.id))||
+       !allowEvent(peer,time)||message.domainRevision!==peer.worldRevision||
+       typeof message.sequence!=='number'||!Number.isSafeInteger(message.sequence)||message.sequence<1||message.sequence<=(peer.undergroundSequence??0)||
+       peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return;
+    const intent=message.intent as Record<string,unknown>|undefined;
+    if(!intent||typeof intent!=='object'||intent.action!=='lift'||!['depart','arrive'].includes(String(intent.operation))||
+       !['underground/mine','underground/mine-2'].includes(String(intent.targetDomain)))return;
+    peer.undergroundSequence=message.sequence;
+    try{
+      // The receipt's source foot must survive restart before its trip is published.
+      const old=peer.guestCheckpoint?.foot;
+      if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&
+        !persistGuest(peer,{domain:c.domainId,revision:c.domainRevision,foot:{...c.foot}}))return;
+      runtime.action(c,message.intent);
+      refreshUnderground(peer,true);
+    }catch{/* no grant on failure */}
   }
 
   function persistGuest(peer:Peer,next:GuestCheckpoint){
@@ -1694,7 +1751,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -1751,6 +1808,7 @@ export async function createPresenceServer(options: Options = {}) {
         void requestWorldDomainTransfer(peer, requestId, targetDomain);
         return;
       }
+      if(message.kind==='underground-action'){receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='cable-ride-request'){
         void requestCableRide(peer,message);
         return;
@@ -2001,7 +2059,7 @@ export async function createPresenceServer(options: Options = {}) {
       record.north = Math.min(record.north, Math.round(domain.depth * 100));
       record.height = Math.min(record.height, Math.round(domain.height * 100));
     }
-    if(refreshMountedRide(peer))return;
+    if(refreshMountedRide(peer)||refreshUnderground(peer))return;
     if (peer.record?.seq === record.seq) return;
     if(options.mountedGuestMotion){
       const previous=peer.record;
@@ -2043,7 +2101,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function sendSnapshots() {
-    for(const peer of peers.values())if(peer.name)refreshMountedRide(peer);
+    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {

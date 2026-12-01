@@ -22,6 +22,8 @@ import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
 import type {MountedCablePolicy} from './mounted-cable-policy.js';
 import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
+import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
+import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
@@ -43,7 +45,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -128,7 +130,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water});
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,...(guestDirectory&&guestLedger?{interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
@@ -139,7 +141,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
-      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion}:
+      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,undergroundRuntime:cablePolicy.undergroundRuntime}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),

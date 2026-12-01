@@ -68,7 +68,7 @@ function disposeTree(root:Object3D){
  * Front certification covers the rail/hall/ridge + actual surrounding
  * procedural scenery; unrelated remote landmarks are not generated. */
 export async function createMountedPresenceCablePolicy(context:Context){
- const {authority,now,dawnEpoch,water}=context,root=new Group(),landscape=new Group();root.add(landscape);
+ const {authority,now,dawnEpoch,water,interlayer}=context,root=new Group(),landscape=new Group();root.add(landscape);
  const grid=createTerrainGrid(),westPort=ar30SurfacePort();
  const west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:westPort.story});
  assertAR30SurfaceLifecycle(west,westPort);
@@ -90,7 +90,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
  const dispose=()=>{if(disposed)return;disposed=true;sky.dispose();underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
  try{
-  if(water)underground=createMountedPresenceUnderground({road:west,water});
+  if(water)underground=createMountedPresenceUnderground({road:west,water,...(interlayer?{interlayer:{...interlayer,now}}:{})});
   const pine=buildPineCamp(grid);landscape.add(pine.group);
   const scenery=addScenery(landscape,grid,pine.keepClear);
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
@@ -188,7 +188,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[])],dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.transport?.runtime,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

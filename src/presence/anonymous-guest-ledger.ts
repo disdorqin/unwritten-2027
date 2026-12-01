@@ -1,5 +1,5 @@
 import {createHash,randomBytes} from 'node:crypto';
-import {closeSync,existsSync,fsyncSync,openSync,readFileSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
+import {closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import {isCableRideSnapshot,type CableRideSnapshot} from '../shared/cable-ride.js';
@@ -31,6 +31,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  const lock=openSync(lockPath,'wx',0o600);
  try{writeFileSync(lock,String(process.pid));fsyncSync(lock);}catch(e){closeSync(lock);unlinkSync(lockPath);throw e;}
  const active=new Map<string,{hash:string;owner:object}>();
+ const principalIndex=new Map<string,string>();
  let closed=false;
  const path=(hash:string)=>join(dir,hash+'.json');
  function read(hash:string):GuestRow|undefined{
@@ -54,6 +55,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  function bind(req:IncomingMessage,owner:object):Binding|undefined{
   const auth=verified(req);if(!auth||active.has(auth.row.principal))return;
   active.set(auth.row.principal,{hash:auth.hash,owner});
+  principalIndex.set(auth.row.principal,auth.hash);
   return {principal:auth.row.principal,checkpoint:structuredClone(auth.row.checkpoint),expiresAt:auth.row.expiresAt};
  }
  function current(principal:string,owner?:object){
@@ -87,7 +89,24 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   }catch{res.writeHead(503).end();}
  }
  function cookie(value:string,maxAge:number){return guestCookieName+'='+value+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+maxAge+(options.secureCookie?'; Secure':'');}
- return {bind,commit,respond,
+ /** Internal recovery only; never expose this lookup on the wire. The
+  * ledger writer lock covers the transport store as well. */
+ function checkpointForPrincipal(principal:string){
+  if(closed||!principalPattern.test(principal))return;
+  let hash=principalIndex.get(principal);
+  if(!hash){
+   for(const file of readdirSync(dir)){
+    if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+    const key=file.slice(0,-5),row=read(key);
+    if(row)principalIndex.set(row.principal,key);
+   }
+   hash=principalIndex.get(principal);
+  }
+  const row=hash&&read(hash);
+  if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
+  return structuredClone(row.checkpoint);
+ }
+ return {bind,commit,respond,checkpointForPrincipal,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},

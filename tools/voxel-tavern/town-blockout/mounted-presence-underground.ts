@@ -2,6 +2,9 @@ import {Group} from 'three';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import type {UndergroundWaterState} from '../../../src/presence/underground-water-state';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
+import {createInterlayerTransport,type InterlayerStore,type UndergroundContext} from '../../../src/presence/underground-interlayer-transport';
+import type {GuestCheckpoint} from '../../../src/presence/anonymous-guest-ledger';
+import {r30InterlayerLiftSite} from './town-c-r30-interlayer-lift';
 import {mountUndergroundDomainHost} from './underground-domain-host';
 import type {mountWestCraterRoad} from './town-za22-crater-road';
 import {r30DeepFrames,r30DepthLinks,type R30Point} from './town-c-r30-deep-layer-contract';
@@ -18,11 +21,14 @@ const walkingLinks=undergroundTransferConnections.filter(c=>c.id.includes('/ramp
  * transitions; shaft/lift, crystal, inventory and story gates remain closed. */
 export function createMountedPresenceUnderground(options:Readonly<{
  road:ReturnType<typeof mountWestCraterRoad>;water:UndergroundWaterState;
+ interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined;now:()=>number};
 }>){
  const parent=new Group();
  let foot:Foot|undefined,contextKey='',disposed=false;
+ let transport:ReturnType<typeof createInterlayerTransport>|undefined;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
   waterBridge:{readWaterSnapshot:options.water.tonight},
+  ...(options.interlayer?{interlayerRide:{read:()=>transport?.ride(),now:options.interlayer.now,lowerOpeningCertified:()=>true}}:{}),
   deepRooms:{
    acceptsRoom(id,room){
     const d=domains.get(id),o=d?.origin,b=room.bounds;
@@ -53,7 +59,8 @@ export function createMountedPresenceUnderground(options:Readonly<{
   if(!d||!worldFootToPresenceLocal(d,p))return;
   foot=p;
   try{
-   const w=options.water.tonight(),key=p.domainId+'/'+w.nightOrdinal+'/'+w.level;
+   const w=options.water.tonight(),ride=transport?.ride(),phase=ride&&options.interlayer!.now()>=ride.departedAt+ride.travelMs?'arrived':'moving';
+   const key=p.domainId+'/'+w.nightOrdinal+'/'+w.level+'/'+(ride?.id??0)+'/'+phase;
    if(key!==contextKey){host.mounted.sync();contextKey=key;}
    return fn();
   }finally{foot=undefined;}
@@ -68,6 +75,26 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return !!step&&distance(step.foot,b)<=.035;
   })===true;
  }
+ function liftCertified(c:UndergroundContext){
+  return withFoot({domainId:c.domainId,...c.foot},()=>host.deepHost.lowerApertureReady()&&host.mounted.hasUpperLiftAperture?.()===true)===true;
+ }
+ function liftDeparture(c:UndergroundContext,target:string){
+  const {upper,lower,yaw}=r30InterlayerLiftSite;
+  const pair=c.domainId===upper.domainId&&target===lower.domainId?[upper,lower]:
+   c.domainId===lower.domainId&&target===upper.domainId?[lower,upper]:undefined;
+  if(!pair)return;
+  const [a,b]=pair;
+  if(Math.hypot(c.foot.east-a.foot.east,c.foot.north-a.foot.north)>.4||Math.abs(c.foot.height-a.foot.height)>.025)return;
+  return withFoot({domainId:c.domainId,...c.foot},()=>{
+   if(!host.deepHost.lowerApertureReady()||!host.mounted.hasUpperLiftAperture?.())return;
+   const current=host.domainPassageAt(a.domainId,c.foot.east,c.foot.north,'standing');
+   if(!current||Math.abs(current.floor-c.foot.height)>.025)return;
+   const supported=b.domainId===lower.domainId?host.deepHost.supportsArrival(b.domainId,b.foot):
+    Math.abs((host.passageAt(b.foot.east,b.foot.north)?.floor??Infinity)-b.foot.height)<.025;
+   if(supported)return {...b.foot,yaw:yaw+(b.domainId===upper.domainId?Math.PI:0)};
+  });
+ }
+ if(options.interlayer)transport=createInterlayerTransport({...options.interlayer,certify:liftCertified,departure:liftDeparture});
  const transfer:WorldTransferPolicy={
   accepts:(s,t)=>walkingLinks.some(l=>l.fromDomain===s&&l.toDomain===t),
   resolve(r,principal){
@@ -84,5 +111,5 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return {kind:'accepted',targetDomain:r.targetDomain,landing:{east:result.to.east,north:result.to.north,height:result.to.height,yaw:link.yaw}};
   }
  };
- return {supportsStep,transfer,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;host.mounted.dispose();parent.clear();}};
+ return {supportsStep,transfer,transport,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;host.mounted.dispose();parent.clear();}};
 }

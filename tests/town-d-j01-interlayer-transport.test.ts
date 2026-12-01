@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {once} from 'node:events';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import type {IncomingMessage} from 'node:http';
+import {WebSocket} from 'ws';
+import {createPresenceServer} from '../src/presence/server';
+import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
+import {createInterlayerFileStore} from '../src/presence/underground-interlayer-transport';
+import {createUndergroundWaterState} from '../src/presence/underground-water-state';
+import {createMountedPresenceUnderground} from '../tools/voxel-tavern/town-blockout/mounted-presence-underground';
+import {r30InterlayerLiftSite} from '../tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift';
+import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
+import {createTerrainGrid,worldBounds} from '../tools/voxel-tavern/town-blockout/terrain';
+import {ar30SurfacePort} from '../tools/voxel-tavern/town-blockout/town-a-r30-surface-port';
+import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/presence/world-domain-registry';
+import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
+import {RECORD_BYTES} from '../src/presence/protocol';
+test('actual interlayer cabin: authenticated WS, durable trip, premature denial, restart, arrival and return',{timeout:90000},async()=>{
+ const epoch=1795850000000;let now=epoch;
+ const upper=r30InterlayerLiftSite.upper,lower=r30InterlayerLiftSite.lower;
+ const dir=await mkdtemp(join(tmpdir(),'unwritten-lift-'));
+ const water=createUndergroundWaterState({dawnEpoch:epoch,now:()=>now});
+ const grid=createTerrainGrid(),port=ar30SurfacePort(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:port.story});
+ let ledger:ReturnType<typeof createAnonymousGuestLedger>,host:ReturnType<typeof createMountedPresenceUnderground>,server:Awaited<ReturnType<typeof createPresenceServer>>|undefined;
+ let ws:WebSocket|undefined;
+ let frames:any[]=[];
+ const wait=async(f:()=>any)=>{for(let i=0;i<350;i++){const v=f();if(v!==undefined)return v;await new Promise(r=>setTimeout(r,12));}throw Error('frame timeout '+JSON.stringify(frames.slice(-6)));};
+ const url=()=> 'http://127.0.0.1:'+server!.address().port;
+ async function boot(){
+  ledger=createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now});
+  host=createMountedPresenceUnderground({road,water,interlayer:{store:createInterlayerFileStore(dir),checkpoint:ledger.checkpointForPrincipal,now:()=>now}});
+  assert.ok(host?.transport);
+  const authority=host;
+  server=await createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:ledger,
+   mountedGuestMotion:{initialFoot:{east:1,north:1,height:1,yaw:0},supportsStep:authority.supportsStep},
+   undergroundRuntime:authority.transport!.runtime,
+   resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:[authority.transfer,authority.transport!.transfer]})});
+ }
+ async function seed(domainId:string,foot:{east:number;north:number;height:number}){
+  const issue=await fetch(url()+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+  assert.equal(issue.status,204);const cookie=issue.headers.get('set-cookie')!.split(';')[0]!;
+  // Test-only durable fixture at a real boarding floor. No production grant.
+  const owner={},auth=ledger.bind({headers:{cookie}} as IncomingMessage,owner)!;assert.ok(auth);
+  assert.ok(ledger.commit(auth.principal,owner,auth.checkpoint,{domain:domainId,revision:1,foot:{...foot,yaw:0}}));
+  ledger.release(auth.principal,owner);return cookie;
+ }
+ async function connect(cookie:string){
+  frames=[];ws=new WebSocket(url().replace('http:','ws:')+'/presence',{headers:{cookie}});
+  ws.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'lift-fixture'}));
+  return wait(()=>frames.find(f=>f.self));
+ }
+ async function close(){if(ws){const done=once(ws,'close');ws.terminate();await done;ws=undefined;}await server?.close();server=undefined;host?.dispose();host=undefined;}
+ function sendPose(domainId:string,foot:{east:number;north:number;height:number},seq:number){
+  const d=defaultPresenceWorldDomains.find(d=>d.id===domainId)!,p=worldFootToPresenceLocal(d,foot)!;
+  const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(p.east*100),2);b.writeUInt16LE(Math.round(p.north*100),4);b.writeUInt16LE(Math.round(p.height*100),6);b.writeUInt16LE(seq,10);ws!.send(b);
+ }
+ const runtime=()=>frames.filter(f=>f.kind==='underground-runtime').at(-1)?.state;
+ function depart(revision:number,targetDomain:string,sequence:number){ws!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence,intent:{action:'lift',operation:'depart',targetDomain}}));}
+ async function cross(targetDomain:string,requestId:string){ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',targetDomain,requestId}));return wait(()=>frames.find(f=>f.requestId===requestId));}
+ try{
+  await boot();const cookie=await seed(upper.domainId,upper.foot),other=await seed(upper.domainId,upper.foot);
+  const hello=await connect(cookie);assert.equal(hello.worldDomain,upper.domainId);
+  sendPose(upper.domainId,upper.foot,1);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
+  const first=await wait(()=>runtime()?.lift?.lowerOpeningCertified?runtime():undefined);assert.equal(first.lift.receipt,undefined);
+  assert.equal((await cross(lower.domainId,'lift-no-receipt-01')).kind,'rejected');
+  depart(1,lower.domainId,1);
+  const accepted=await wait(()=>runtime()?.lift?.receipt);assert.equal(accepted.travelMs,25000);
+  assert.equal((await cross(lower.domainId,'lift-too-early-01')).kind,'rejected');
+  now+=10000;await close();await boot();
+  const otherHello=await connect(other);assert.equal(otherHello.worldRevision,1);
+  sendPose(upper.domainId,upper.foot,1);await wait(()=>runtime());
+  depart(1,lower.domainId,1);await new Promise(r=>setTimeout(r,150));assert.equal(runtime().lift.receipt,undefined);
+  assert.equal((await cross(lower.domainId,'lift-steal-00001')).kind,'rejected');
+  await close();await boot();
+  const resumed=await connect(cookie);assert.equal(resumed.worldDomain,upper.domainId);
+  assert.deepEqual(await wait(()=>runtime()?.lift?.receipt),accepted);
+  now+=15000;
+  const landed=await cross(lower.domainId,'lift-arrive-0001');assert.equal(landed.kind,'accepted',JSON.stringify(landed));
+  assert.equal(landed.revision,2);
+  assert.ok(Math.hypot(landed.landing.east-lower.foot.east,landed.landing.north-lower.foot.north,landed.landing.height-lower.foot.height)<.001);
+  depart(2,upper.domainId,1); // stale sequence is rejected only within connection
+  const up=await wait(()=>{const r=runtime()?.lift?.receipt;return r&&r.id>accepted.id?r:undefined;});
+  assert.equal(up.fromDomain,lower.domainId);
+  now+=25000;
+  const returned=await cross(upper.domainId,'lift-return-0001');assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.revision,3);
+  await close();await boot();
+  const restored=await connect(cookie);assert.equal(restored.worldDomain,upper.domainId);assert.equal(restored.worldRevision,3);
+  assert.equal((await wait(()=>runtime())).lift.receipt,undefined);
+  console.log('real shaft geometry, authenticated private receipt, restart, contention, early denial, both dock CAS and durable return passed');
+ }finally{await close();await rm(dir,{recursive:true,force:true});}
+});

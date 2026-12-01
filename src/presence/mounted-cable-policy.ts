@@ -2,6 +2,7 @@ import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFo
 import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
+import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
@@ -27,6 +28,7 @@ export type MountedCablePolicy=Readonly<{
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  mountedGuestMotion?:MountedGuestMotion;
+ undergroundRuntime?:MountedUndergroundRuntime;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;
