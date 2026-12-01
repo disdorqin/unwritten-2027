@@ -17,8 +17,9 @@ test('upper shaft cut removes exactly the certified 2.2m square from existing fl
 test('real mesh aperture and closed hatch only open for certified accepted ride, then reclose',()=>{
  const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773);
  let lower=false,waterAvailable=false,now=1000,ride:R30InterlayerRide|undefined;
+ let foot={domainId:site.upper.domainId,...site.upper.foot};
  const water=createUndergroundWaterState({dawnEpoch:0,now:()=>0});
- const h=mountUndergroundDomainHost({parent,road,waterBridge:{readWaterSnapshot:()=>waterAvailable?water.tonight():undefined},interlayerRide:{lowerOpeningCertified:()=>lower,read:()=>ride,now:()=>now}});
+ const h=mountUndergroundDomainHost({parent,road,readAcceptedDomainFoot:()=>foot,waterBridge:{readWaterSnapshot:()=>waterAvailable?water.tonight():undefined},interlayerRide:{lowerOpeningCertified:()=>lower,read:()=>ride,now:()=>now}});
  assert.equal(h.kind,'ready');if(h.kind!=='ready')assert.fail();
  try{
   const mesh=h.mounted.group.getObjectByName('underground-mine-rock')!;
@@ -28,16 +29,38 @@ test('real mesh aperture and closed hatch only open for certified accepted ride,
    return new Raycaster(new Vector3(p.east,p.height+.45,-p.north),new Vector3(0,-1,0),0,.9).intersectObject(mesh)[0];
   }
   assert.ok(floorHit());h.mounted.sync();assert.equal(h.mounted.hasUpperLiftAperture(),false);
+  assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
   lower=true;h.mounted.sync();assert.equal(h.mounted.hasUpperLiftAperture(),false,'no physical lower scene');
   waterAvailable=true;h.mounted.sync();assert.equal(h.deepHost.mounted?.lowerAperturePrepared(),true);
   assert.equal(h.mounted.hasUpperLiftAperture(),true);assert.equal(floorHit(),undefined);
   assert.ok(lift.hatch.visible&&!lift.guard.visible);assert.equal(h.passageAt(p.east,p.north)?.floor,-91);
+  assert.deepEqual(h.interlayerDeparture(site.lower.domainId)?.to,{domainId:site.lower.domainId,...site.lower.foot});
+  foot={domainId:site.upper.domainId,...site.upper.foot,east:site.upper.foot.east+.3};
+  assert.deepEqual(h.interlayerDeparture(site.lower.domainId)?.from,foot,'use actual nearby grounded departure foot without snapping');
+  foot={...foot,height:foot.height+.1};assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
+  foot={domainId:site.upper.domainId,...site.approach.upper};assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
+  foot={domainId:site.upper.domainId,...site.upper.foot};
   ride={id:1,linkId:'mine1-mine2-lift',riderId:'accepted-rider',fromDomain:site.upper.domainId,toDomain:site.lower.domainId,departedAt:1000,travelMs:25000};
   now=13500;h.mounted.sync();
   assert.equal(lift.hatch.visible,false);assert.equal(lift.guard.visible,true);
   assert.equal(h.passageAt(p.east,p.north),undefined);
+  assert.equal(h.interlayerArrival('accepted-rider',1),undefined);
+  assert.equal(h.interlayerDeparture(site.lower.domainId),undefined);
   lower=false;h.mounted.sync();assert.ok(lift.hatch.visible);assert.equal(h.passageAt(p.east,p.north)?.floor,-91);
   lower=true;now=26000;h.mounted.sync();assert.ok(lift.hatch.visible);assert.equal(lift.guard.visible,false);
+  assert.equal(h.interlayerArrival('wrong-rider',1),undefined);
+  assert.equal(h.interlayerArrival('accepted-rider',2),undefined);
+  const arrival=h.interlayerArrival('accepted-rider',1);assert.ok(arrival);
+  assert.deepEqual(arrival.to,{domainId:site.lower.domainId,...site.lower.foot});
+  waterAvailable=false;assert.equal(h.interlayerArrival('accepted-rider',1),undefined);
+  waterAvailable=true;h.mounted.sync();
+  // External fixture commits the supported proposal; the host never commits.
+  foot=arrival.to;h.mounted.sync();assert.equal(h.interlayerArrival('accepted-rider',1),undefined);
+  assert.deepEqual(h.interlayerDeparture(site.upper.domainId)?.to,{domainId:site.upper.domainId,...site.upper.foot});
+  ride={...ride,id:2,fromDomain:site.lower.domainId,toDomain:site.upper.domainId,departedAt:now};
+  now+=12500;h.mounted.sync();assert.equal(h.interlayerArrival('accepted-rider',2),undefined);
+  now+=12500;h.mounted.sync();
+  assert.deepEqual(h.interlayerArrival('accepted-rider',2)?.to,{domainId:site.upper.domainId,...site.upper.foot});
  }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
 });

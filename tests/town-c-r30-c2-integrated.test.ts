@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Raycaster,Vector3} from 'three';
+import {Group,Raycaster,Vector3,BoxGeometry,Mesh,MeshStandardMaterial,Box3} from 'three';
+import {surveyGoalACaveWallSites} from '../tools/voxel-tavern/town-blockout/goal-a-cave-wall-sites.js';
+import {mountGoalACaveDetailLayers,type GoalACaveDetailLayer} from '../tools/voxel-tavern/town-blockout/underground-cave-detail-set.js';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state.js';
@@ -35,6 +37,27 @@ test('real pinned C2 shells, actual mouths and original C movement host connect 
   linkAccepted=true;host.mounted.sync();assert.equal(stop.visible,false);
   assert.deepEqual(a.availableLayers(),['minus165','minus190']);assert.equal(a.openLinks().length,2);
   assert.ok(parent.getObjectByName('town-c2-r30-tavern-dressing'));assert.ok(parent.getObjectByName('town-c2-r30-remnant-ring'));
+  const layers=[['deep-mine',host.deepHost.mounted!.group],['warrior-city',a.mountedLayerRoot('minus165')!],['vault',a.mountedLayerRoot('minus190')!]] as const;
+  const templates={corner:new Group().add(new Mesh(new BoxGeometry(2,3,1),new MeshStandardMaterial())),wall:new Group().add(new Mesh(new BoxGeometry(4,3,2),new MeshStandardMaterial()))};
+  for(const [layer,target] of layers){
+   const [pose,...additional]=surveyGoalACaveWallSites(layer,target);
+   assert.ok(pose&&additional.length>=3,layer+' actual wall survey must admit multiple reliefs');
+   const art=mountGoalACaveDetailLayers([{layer,target,pose:{...pose,additional}}],templates);
+   assert.equal(art.kind,'ready');
+   if(art.kind==='ready'){
+    const roots=target.children.filter(c=>c.name.startsWith('goal-a/underground/'));
+    assert.equal(roots.length,1+additional.length);
+    for(const root of roots){
+     root.updateWorldMatrix(true,true);
+     const size=new Box3().setFromObject(root).getSize(new Vector3());
+     assert.ok(size.y<=.39&&Math.max(size.x,size.z)<.54);
+     assert.equal(root.userData.collision,false);
+    }
+    art.dispose();
+    assert.equal(target.children.filter(c=>c.name.startsWith('goal-a/underground/')).length,0);
+   }
+  }
+  for(const root of Object.values(templates))root.traverse(c=>{if(c instanceof Mesh){c.geometry.dispose();(c.material as MeshStandardMaterial).dispose()}});
   let steps=0,distance=0;
   function walk(target:{east:number;north:number}){
    const start={...foot},d=Math.hypot(target.east-start.east,target.north-start.north),n=Math.max(1,Math.ceil(d/1.0));

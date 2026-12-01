@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Vector3} from 'three';
+import {Group,Vector3,InstancedMesh,Matrix4,Box3} from 'three';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state.js';
@@ -32,7 +32,49 @@ test('49m shaft station models align to the registered feet and preserve a real 
   }
   assert.equal(lift.present(ride,13500,false),undefined);assert.equal(lift.bore.visible,false);
   assert.equal(lift.present(ride,13500,true)?.height,-115.5);assert.ok(lift.bore.visible);
-  assert.equal(lift.present(ride,26000,true)?.arrived,true);assert.equal(lift.cage.visible,false);
+  const matrix=new Matrix4(),inverse=lift.lower.matrixWorld.clone().invert();
+  // The lower receiving chamber must have no lintel, hoist or other
+  // visible overhead obstacle in the actual travelling cage envelope.
+  lift.lower.traverse(node=>{
+   if(!(node instanceof InstancedMesh))return;
+   for(let i=0;i<node.count;i++){
+    node.getMatrixAt(i,matrix);
+    const bounds=new Box3();
+    for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5])
+     bounds.expandByPoint(new Vector3(x,y,z).applyMatrix4(matrix).applyMatrix4(node.matrixWorld).applyMatrix4(inverse));
+    if(bounds.max.y>2.40)assert.ok(bounds.max.x<=-.94||bounds.min.x>=.94||bounds.max.z<=-.94||bounds.min.z>=.94,'lower station overhead intersects actual cage sweep');
+   }
+  });
+  for(const elapsed of [0,325,650,12500,24350,24675,24999]){
+   const cue=lift.present(ride,ride.departedAt+elapsed,true)!;parent.updateMatrixWorld(true);
+   if(elapsed<650)assert.equal(cue.height,site.upper.foot.height);
+   if(elapsed>24350)assert.equal(cue.height,site.lower.foot.height);
+   const frame=lift.cage.matrixWorld.clone().invert();
+   lift.cage.traverse(node=>{
+    if(!(node instanceof InstancedMesh))return;
+    for(let i=0;i<node.count;i++){
+     node.getMatrixAt(i,matrix);
+     for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5]){
+      const p=new Vector3(x,y,z).applyMatrix4(matrix).applyMatrix4(node.matrixWorld).applyMatrix4(frame);
+      assert.ok(Math.abs(p.x)<.95&&Math.abs(p.z)<.95,'cage exceeds original 2.2m aperture');
+     }
+    }
+   });
+   assert.equal(lift.doors.filter(d=>Math.abs(d.rotation.y)>1e-8).length,elapsed<650||elapsed>24350?2:0);
+  }
+  assert.equal(lift.present(ride,26000,true)?.arrived,true);assert.equal(lift.cage.visible,true);
+  parent.updateMatrixWorld(true);
+  assert.ok(Math.abs(lift.cage.getWorldPosition(new Vector3()).y+.12-site.lower.foot.height)<1e-6);
+  assert.equal(lift.doors.filter(d=>Math.abs(d.rotation.y)>1e-8).length,2);
+  const dock=site.lower.foot;
+  assert.equal(lift.blocks(site.lower.domainId,dock),false);
+  const edge=new Vector3(.65,.12,0).applyMatrix4(lift.cage.matrixWorld);
+  assert.equal(lift.blocks(site.lower.domainId,{east:edge.x,north:-edge.z,height:edge.y}),true);
+  lift.showDomain(site.upper.domainId);assert.equal(lift.cage.visible,false);
+  lift.showDomain(site.lower.domainId);assert.equal(lift.cage.visible,true);
+  assert.equal(lift.present(undefined,26001,false),undefined);
+  assert.equal(lift.cage.visible,false);
+  assert.equal(lift.blocks(site.lower.domainId,{east:edge.x,north:-edge.z,height:edge.y}),false);
  }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
 });

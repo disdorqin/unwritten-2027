@@ -7,7 +7,7 @@ import {createUndergroundWaterState} from '../src/presence/underground-water-sta
 import {createWarriorCityCandidate} from '../tools/voxel-tavern/town-blockout/underground-warrior-city-candidate.js';
 import {createUndergroundPalaceShell} from '../tools/fixtures/underground-palace-d-shell-snapshot.js';
 import {r30DeepDomains,r30LinkDomain,r30DeepMouths,type R30DeepAssemblyBridge} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-assembly.js';
-import {r30DeepFrames,r30DepthLinks,r30LinkPoint,r30DeepWorldFeet} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.js';
+import {r30DeepFrames,r30DepthLinks,r30LinkPoint,r30DeepWorldFeet,r30LayerWorld} from '../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.js';
 /** The old palace is a test-only faithful source snapshot. Mouth and room
  * acceptance below are deliberate test inputs, not actual C2 authorization. */
 test('registered deep assembly mounts real local source geometry, joins graded links, denies absent or revoked acceptance',()=>{
@@ -42,6 +42,39 @@ test('registered deep assembly mounts real local source geometry, joins graded l
   accepted=true;host.mounted.sync();assert.equal(mounts,2);
   assert.deepEqual(a.availableLayers(),['minus165','minus190']);assert.deepEqual(a.openLinks(),[]);
   assert.ok(city&&palace);
+  const pattern=a.palacePatternPractice();
+  assert.ok(pattern,'A-owned palace practice mounts only beside a supported C2 palace');
+  assert.equal(pattern.group.parent,parent);
+  assert.equal(pattern.group.children.some(child=>child.parent===palace!.group),false,'practice remains a sibling; C2 geometry is untouched');
+  assert.equal(pattern.getState().status,'idle');
+  foot={domainId:r30DeepDomains.minus190,...pattern.world};host.mounted.sync();
+  assert.equal(a.activeDomain(),r30DeepDomains.minus190);
+  const ca02=a.palaceCa02Props();assert.ok(ca02,'CA02 adds only when the accepted C2 palace layer is mounted');
+  assert.equal(ca02.group.parent,parent);
+  assert.equal(ca02.group.children.some(child=>child.parent===palace!.group),false,'CA02 props are an A-owned sibling, not C2 shell children');
+  assert.equal(ca02.sites.length,8,'six native storage prototypes stay in supported entry and side alcoves');
+  assert.equal(ca02.colliders.length,8);
+  assert.equal(new Set(ca02.sites.map(site=>site.prototypeId)).size,6);
+  for(const site of ca02.sites){
+   const at=r30LayerWorld(r30DeepFrames.minus190,{east:site.east,north:site.north,height:site.floor});
+   assert.equal(a.passageAt(r30DeepDomains.minus190,at.east,at.north,.27,1.8),undefined,site.id+' has its matching solid foot blocker');
+  }
+  const mainRoute=r30LayerWorld(r30DeepFrames.minus190,{east:0,north:34,height:-2.4});
+  assert.ok(a.passageAt(r30DeepDomains.minus190,mainRoute.east,mainRoute.north,.27,1.8),'central palace passage stays open');
+  const pressPattern=(action:'start'|'left'|'right'|'confirm'|'reset')=>{
+   const state=a.pressPalacePattern(action,true);assert.ok(state);return state;
+  };
+  assert.equal(a.pressPalacePattern('start',false),false,'must aim at the visible board');
+  assert.equal(pressPattern('start').status,'active');
+  assert.equal(pressPattern('right').selected,1);
+  assert.equal(pressPattern('confirm').slot,1);
+  assert.equal(pressPattern('right').selected,2);
+  assert.equal(pressPattern('confirm').slot,2);
+  assert.equal(pressPattern('left').selected,1);
+  assert.equal(pressPattern('left').selected,0);
+  assert.equal(pressPattern('confirm').status,'success');
+  assert.equal(pressPattern('reset').status,'idle');
+  foot={domainId:r30DeepDomains.minus140,...r30DeepWorldFeet.minus140.exit};host.mounted.sync();
   for(const [layer,g] of [['minus165',city.group],['minus190',palace.group]] as const){
    parent.updateMatrixWorld(true);
    const q=g.getWorldPosition(new Vector3()),p=r30DeepFrames[layer].worldOffset;

@@ -252,13 +252,12 @@ test('U-3 R4/R5 eight-or-fewer instanced nearest pixel palettes and six attached
     assert.ok(mesh.material instanceof Object);
     const material = mesh.material as MeshStandardMaterial;
     assert.ok(material.map);
-    const image=material.map.image as {width:number;height:number;data:Uint8Array};
-    assert.equal(image.width,16);
-    assert.equal(image.height,16);
+    assert.equal(material.map.image.width,16);
+    assert.equal(material.map.image.height,16);
     assert.equal(material.map.magFilter, NearestFilter);
     assert.equal(material.map.minFilter, NearestFilter);
     assert.equal(material.map.generateMipmaps,false);
-    assert.equal(image.data.length,16*16*4);
+    assert.equal(material.map.image.data.length,16*16*4);
   }
   const at=scene.toWorld([8.7,-2.960,98]);
   const check=crystalCavernToWorld(frame,[8.7,-2.960,98]);

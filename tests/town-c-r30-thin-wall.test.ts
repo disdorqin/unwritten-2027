@@ -48,6 +48,12 @@ test('both authored walls are solid until original mining authority confirms fin
     const step=host.resolveMineStep(foot,next,'standing');assert.ok(step,'step '+j+' for '+site.id);foot=step.foot;
    }
    assert.equal(foot.height,-91);
+   for(let j=count-1;j>=0;j--){
+    const next=world(ax+(bx-ax)*j/count,az+(bz-az)*j/count);
+    const step=host.resolveMineStep(foot,next,'standing');assert.ok(step,'return '+j+' for '+site.id);foot=step.foot;
+   }
+   assert.ok(Math.hypot(foot.east-a.east,foot.north-a.north)<.04,site.id+' opens a traversable return');
+   assert.equal(wall.visible,false,'opened return is not visually resealed');
   }
   assert.equal(rewards,0);assert.equal(authority.readLayer(layer).cores.length,0);
   // Reconnection projects persistent authority state; malformed/missing

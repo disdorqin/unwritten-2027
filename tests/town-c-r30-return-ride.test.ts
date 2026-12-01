@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Vector3} from 'three';
+import {Group,Vector3,InstancedMesh,Matrix4} from 'three';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road.js';
 import {mountUndergroundDomainHost} from '../tools/voxel-tavern/town-blockout/underground-domain-host.js';
 import {createUndergroundDreamChain,type DreamChainTrip} from '../tools/voxel-tavern/town-blockout/underground-dream-chain.js';
@@ -59,6 +59,28 @@ test('same original lift serves certified new axis; first fall remains original 
   parent.updateMatrixWorld(true);const actual=h.mounted.shaftRide!.cage.getWorldPosition(new Vector3());
   assert.ok(Math.hypot(actual.x-axis.east,actual.z+axis.north)<1e-6);
   assert.ok(Math.abs(sample.eye.height-(axis.height+lower.world.height)/2-1.59)<1e-6);
+  const shaft=h.mounted.shaftRide!;
+  // Measure actual moving mesh corners in the certified bore frame,
+  // including sway, door and guide shoes. No bounding-box shortcut.
+  for(const elapsed of [0,325,650,12500,24350,24675,24999]){
+   const cue=shaft.sample(up,now+elapsed)!;parent.updateMatrixWorld(true);
+   if(elapsed<650)assert.ok(Math.abs(cue.eye.height-lower.world.height-1.59)<1e-6);
+   if(elapsed>24350)assert.ok(Math.abs(cue.eye.height-axis.height-1.59)<1e-6);
+   const center=shaft.cage.getWorldPosition(new Vector3());
+   const matrix=new Matrix4();
+   shaft.cabinFrame.traverse(node=>{
+    if(!(node instanceof InstancedMesh))return;
+    for(let i=0;i<node.count;i++){
+     node.getMatrixAt(i,matrix);
+     for(const x of [-.5,.5])for(const y of [-.5,.5])for(const z of [-.5,.5]){
+      const p=new Vector3(x,y,z).applyMatrix4(matrix).applyMatrix4(node.matrixWorld).sub(center).applyAxisAngle(new Vector3(0,1,0),-survey.yaw);
+      assert.ok(Math.abs(p.x)<.87&&Math.abs(p.z)<.87,'actual cage corner exceeds 1.74m square '+p.toArray());
+     }
+    }
+   });
+   assert.equal(shaft.doors.every(d=>Math.abs(d.rotation.y)<1e-8),elapsed>=650&&elapsed<=24350);
+  }
+  assert.ok(shaft.rope.visible,'return suspension remains attached');
   accepted=undefined;now+=25000;chain.update();assert.equal(chain.phase(),'mine','revocation cannot land');
   accepted=certificate;landingSupported=false;chain.update();assert.equal(chain.phase(),'mine','uncertified receiving floor cannot land');
   landingSupported=true;chain.update();assert.deepEqual(await landing,port.path.shaft);assert.equal(chain.phase(),'surface');

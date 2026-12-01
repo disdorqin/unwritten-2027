@@ -43,7 +43,17 @@ test('actual ore interaction dispatches only current reachable aimed strike and 
   assert.equal(actions.press(pickup!.id),true);sync();
   assert.equal(actions.press(pickup!.id),false);assert.equal(rewards.filter(r=>r.kind==='core').length,1);
   assert.equal(cores.length,0);assert.equal(requests.length,4);
+  // An accepted 30-minute game-day deadline restores the same authored ore site;
+  // repeat the full strike/core loop rather than stopping at a refreshed prompt.
   now+=1800001;sync();held='pickaxe';assert.equal(actions.prompt()?.id,strike);
- }finally{h.mounted.dispose()}
+  for(let i=0;i<3;i++){
+   assert.equal(actions.press(strike),true,'regrown ore accepts a complete second mining cycle');
+   now+=400;sync();
+  }
+  assert.equal(rewards.filter(r=>r.kind==='fragment').length,6);
+  const repeatPickup=actions.prompt();assert.equal(repeatPickup?.action,'pickup');held=null;
+  assert.equal(actions.press(repeatPickup!.id),true);sync();
+  assert.equal(rewards.filter(r=>r.kind==='core').length,2);
+  assert.equal(cores.length,0); }finally{h.mounted.dispose()}
  assert.equal(parent.children.length,0);
 });

@@ -1,4 +1,5 @@
 import {Group} from 'three';
+import type {R30PumpHouseBridge} from './town-c-r30-pump-port.js';
 import {mountRegisteredSecondMineDomain} from './town-c-second-mine-domain.js';
 import {readUndergroundWaterPresentation,type AcceptedWaterReader} from '../../../src/shared/town-c-water-snapshot-port.js';
 import {secondMineDomainId,isSecondMinePresenceFoot,secondMineConnections} from '../../../src/shared/underground-second-mine-presence-domain.js';
@@ -13,6 +14,7 @@ type HostOptions=Readonly<{
  seamRegistered:boolean;
  readAcceptedWater:AcceptedWaterReader;
  liftAperture?:SecondMineLiftAperturePort;
+ pumpBridge?:R30PumpHouseBridge;
  /** The movement/Presence owner supplies its accepted domain and foot.
   * This is deliberately NOT the camera, current target, or local height. */
  readAcceptedFoot?:()=>AcceptedFoot|undefined;
@@ -44,10 +46,10 @@ export function createR30DeepHost(options:HostOptions){
   // exactly this value, not a second time-varying read from the network.
   const raw=options.readAcceptedWater();
   const water=readUndergroundWaterPresentation(()=>raw);
-  if(!water){status='awaiting-water';clear();return false}
+  if(!water){status='awaiting-water';snapshot=undefined;second?.sync();clear();return false}
   snapshot=raw?{...raw}:undefined;
   if(!second){
-   const m=mountRegisteredSecondMineDomain({parent:options.parent,readAcceptedWater:()=>snapshot,liftAperture:options.liftAperture});
+   const m=mountRegisteredSecondMineDomain({parent:options.parent,readAcceptedWater:()=>snapshot,liftAperture:options.liftAperture,pumpPort:options.pumpBridge?{bridge:options.pumpBridge,readFoot:()=>options.readAcceptedFoot?.(),active:()=>!disposed&&active&&waterCurrent()&&acceptedDomainNow()}:undefined});
    if(m.kind!=='ready'){status='awaiting-water';clear();return false}
    second=m;
   }
