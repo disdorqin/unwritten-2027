@@ -1255,7 +1255,7 @@ function geometry() {
     }
   }
   index(scenery.plazaCoverBoxes, (cell, box) => cell.colliders.push(box));
-  const groups = [...architecture.values(), slide, railway.group, railExtension.group, bridgeCollision, tigerPine, pineCamp.group];
+  const groups = [...architecture.values(), slide, railway.group, railExtension.group, bridgeCollision, tigerPine, pineCamp.group,townFillPinewood.group];
   if (extensionStreets) groups.push(extensionStreets.group);
   if (productionRidge?.facilities) groups.push(productionRidge.facilities.group);
   for (const group of groups) {

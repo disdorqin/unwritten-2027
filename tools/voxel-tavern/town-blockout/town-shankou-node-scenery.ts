@@ -126,11 +126,16 @@ export function buildShankouNodeScenery(grid: Terrain) {
   {
     const { east, north } = site('gate-arch', 306, 530);
     const gw = grid.heightAt(302.5, 530), ge = grid.heightAt(309.5, 530);
-    for (const [px, g] of [[302.5, gw], [309.5, ge]] as const) {
-      box(stone, px, g + .25, north, 1, .5, 1);
-      box(timber, px, g + 2.55, north, .34, 4.6, .34);
+    const top=Math.max(gw,ge);
+    for(const [px,g] of [[302.5,gw],[309.5,ge]] as const){
+      // Each masonry footing is founded on the lowest corner and capped at
+      // its own centre grade. Both posts meet the same roof beam.
+      const ground=Math.min(...[-.5,.5].flatMap(dx=>[-.5,.5].map(dn=>grid.heightAt(px+dx,north+dn))))-.08;
+      const base=g+.5;
+      box(stone,px,(ground+base)/2,north,1,base-ground,1);
+      const beamBottom=top+4.41;
+      box(timber,px,(base+beamBottom)/2,north,.34,beamBottom-base,.34);
     }
-    const top = Math.max(gw, ge);
     box(timber, east, top + 4.62, north, 8.6, .42, .5);
     box(timber, east, top + 3.3, north, 7.6, .3, .36);
     box(slate, east, top + 5.02, north, 9, .16, 1.1);
@@ -188,7 +193,8 @@ export function buildShankouNodeScenery(grid: Terrain) {
     });
     for (const [px, pz] of [[-1.6, -1.2], [1.6, -1.2], [-1.6, 1.2], [1.6, 1.2]] as const) {
       const p = at(px, pz);
-      box(greenWood, p.east, g + 1.25, p.north, .2, 2.5, .2, yaw);
+      const bed=grid.heightAt(p.east,p.north)-.08,head=g+2.6;
+      if(head>bed)box(greenWood,p.east,(bed+head)/2,p.north,.2,head-bed,.2,yaw);
     }
     const back = at(0, -1.32);
     box(greenWood, back.east, g + 1.2, back.north, 3.6, 2.4, .12, yaw);
