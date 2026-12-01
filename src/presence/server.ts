@@ -154,9 +154,9 @@ type Options = {
     targetDomain: string;
   }>) => Promise<Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
     east: number; north: number; height: number; yaw: number;
-  }> } | { kind: 'rejected'; reason: string }>> | Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
+  }>; rollback?: () => void | Promise<void> } | { kind: 'rejected'; reason: string }>> | Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
     east: number; north: number; height: number; yaw: number;
-  }> } | { kind: 'rejected'; reason: string }>;
+  }>; rollback?: () => void | Promise<void> } | { kind: 'rejected'; reason: string }>;
 };
 
 type PollFrame = { t: 'text'; d: string } | { t: 'bin'; d: Uint8Array };
@@ -1269,8 +1269,12 @@ export async function createPresenceServer(options: Options = {}) {
         } catch {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
         }
+        const rollbackPrepared = async () => {
+          try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
+        };
         if (!peers.has(peer.id) || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
             peer.record !== accepted) {
+          await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
         }
         if (decision.kind !== 'accepted') {
@@ -1280,6 +1284,7 @@ export async function createPresenceServer(options: Options = {}) {
         const landing = decision.landing;
         if (decision.targetDomain !== targetDomain || !validLocalPresenceFoot(domain, landing) ||
             !Number.isFinite(landing.yaw) || !Number.isSafeInteger(sourceRevision + 1)) {
+          await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unsafe-landing' };
         }
 
