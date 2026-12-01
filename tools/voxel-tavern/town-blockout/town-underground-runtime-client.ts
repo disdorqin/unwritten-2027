@@ -14,6 +14,7 @@ import type {R30CrystalBridge,CrystalRoom} from './town-c-r30-crystal-host';
 import type {CrystalCavernFrame} from './underground-crystal-cavern';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
 import {undergroundCampPickaxe,type UndergroundCampPickaxeResult} from '../../../src/shared/underground-camp-pickaxe';
+import {snowResourceLimit} from '../../../src/shared/snow-stock';
 export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
@@ -26,6 +27,8 @@ type Snapshot=Readonly<{
  /** Server advertises the exact shared, geometry-restricted automatic posture sweep. */
  automaticCollapsePosture?:true;
  pickaxe?:Readonly<{siteId:typeof undergroundCampPickaxe.siteId;claimed:boolean}>;
+ /** View of the existing profile snow stock, not another local inventory. */
+ snowCombat?:Readonly<{ammo:number;gatherSiteIds:readonly string[]}>;
  mining?:Readonly<{targets:readonly UndergroundMiningTargetView[];cores:readonly UndergroundMiningCore[]}>;
  encounters?:Readonly<{rooms:Readonly<Record<string,string>>;actors:readonly Actor[]}>;
  pump?:Readonly<{snapshot:PumpHouseSnapshot;passageOpen:boolean;ferryRunning:boolean;lightBudget:number}>;
@@ -42,7 +45,9 @@ export type UndergroundRuntimeIntent=
  | {action:'combat';operation:'strike';targetId:string}
  | {action:'ferry';operation:'board'|'pole'|'travel'|'disembark';expectedRevision:number}
  | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number}
- | {action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId};
+ | {action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId}
+ | {action:'snow-combat';operation:'gather';siteId:string}
+ | {action:'snow-combat';operation:'throw';direction:Point};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
@@ -68,6 +73,12 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(!object(v)||!nonempty(v.domainId)||!v.domainId.startsWith('underground/')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
  !['pickaxe','other',null].includes(v.held as never))return false;
  if(v.automaticCollapsePosture!==undefined&&v.automaticCollapsePosture!==true)return false;
+ if(v.snowCombat!==undefined){
+  const s=v.snowCombat;
+  if(!['underground/mine','underground/crystal'].includes(String(v.domainId))||!object(s)||!int(s.ammo)||s.ammo>snowResourceLimit||!Array.isArray(s.gatherSiteIds)||s.gatherSiteIds.length>6||
+   !s.gatherSiteIds.every(id=>Array.from({length:6},(_,i)=>'mine1/snow/90-A-0'+(i+1)).includes(id))||new Set(s.gatherSiteIds).size!==s.gatherSiteIds.length||
+   v.domainId==='underground/crystal'&&s.gatherSiteIds.length>0)return false;
+ }
  if(v.pickaxe!==undefined&&(!object(v.pickaxe)||v.domainId!=='underground/mine'||v.pickaxe.siteId!==undergroundCampPickaxe.siteId||typeof v.pickaxe.claimed!=='boolean'))return false;
  if(v.mining!==undefined&&(!object(v.mining)||!Array.isArray(v.mining.targets)||!Array.isArray(v.mining.cores)||v.mining.targets.length>512||v.mining.cores.length>512||
  !v.mining.targets.every(target)||!v.mining.cores.every(core)))return false;
@@ -122,6 +133,13 @@ export function createTownUndergroundRuntimeClient(options:{
  }
  function send(intent:UndergroundRuntimeIntent){
   const s=read();if(!s)return false;
+  if(intent.action==='snow-combat'){
+   const stock=s.snowCombat;
+   if(!stock||transportPending())return false;
+   if(intent.operation==='gather'){
+    if(stock.ammo>=snowResourceLimit||!stock.gatherSiteIds.includes(intent.siteId))return false;
+   }else if(stock.ammo<=0||!point(intent.direction)||Math.abs(Math.hypot(intent.direction.east,intent.direction.north,intent.direction.height)-1)>.001)return false;
+  }
   // Never transmit principal, pose, held item, reward or a claimed landing.
   // D assigns the stable principal and revalidates the current action.
   return options.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:s.domainRevision,sequence:++sequence,intent}));

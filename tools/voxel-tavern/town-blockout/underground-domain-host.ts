@@ -39,6 +39,7 @@ import {mountR30DeepBank} from './town-c-r30-deep-bank.js';
 import {mountR30WaterReadout} from './town-c-r30-water-readout.js';
 import {mountR30DeepRetreat} from './town-c-r30-deep-retreat.js';
 import {mountR30CrouchRoute} from './town-c-r30-crouch-route.js';
+import {mountR30MineSnow} from './town-c-r30-mine-snow.js';
 import {mountR30ShallowWayfinding} from './town-c-r30-shallow-wayfinding.js';
 import {surveyR30Encounters} from './town-c-r30-encounter-survey.js';
 import {mountR30EncounterArt,type R30EncounterBridge} from './town-c-r30-encounter-art.js';
@@ -570,6 +571,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
   const safeCenters=[campFireWorld,...(mine.supportStation?[worldOf([mine.supportStation.x,mine.supportStation.y,mine.supportStation.z])]:[])];
   const encounterSurvey=oreSurvey.kind==='ready'?surveyR30Encounters(worldOf,p=>passageAt(p.east,p.north),oreSurvey,safeCenters):undefined;
   const encounterArt=encounterSurvey?.ready?mountR30EncounterArt(mounted.group,encounterSurvey,options.encounterBridge,(e,n)=>passageAt(e,n)):undefined;
+  const mineSnow=encounterSurvey?.ready?mountR30MineSnow(mounted.group,encounterSurvey.groups,(e,n)=>passageAt(e,n)):undefined;
   if (originW && basisXW && basisZW) {
     const bxE = basisXW.east - originW.east, bxN = basisXW.north - originW.north;
     const bzE = basisZW.east - originW.east, bzN = basisZW.north - originW.north;
@@ -775,9 +777,9 @@ export function mountUndergroundDomainHost(options: Readonly<{
       lowerApertureOpen=!!cue&&!cue.arrived;
       deepHost.mounted?.syncLiftAperture();
     }
-  },dispose(){caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
+  },dispose(){caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();mineSnow?.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
   return {
-    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,workfaceDressing,caveDetails:caveDetails.status,
+    kind: 'ready', registration, mounted:composed, passageAt, shaftContract,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,mineSnow,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,workfaceDressing,caveDetails:caveDetails.status,
     crouchGuidance(){const foot=options.readAcceptedDomainFoot?.();if(foot?.domainId!==undergroundMineLanding.domainId)return;const local=toLocal?.(foot);if(!local)return;const q=passageAt(foot.east,foot.north,'crouching');if(!q||Math.abs(q.floor-foot.height)>.25)return;return crouchRoute.guidance(local[0],local[2])},
     // Layout contract only. The actual city/palace receiving shells and
     // movement/presence host must approve before mounting or allowing travel.

@@ -306,6 +306,7 @@ let dreamCampSeated: string | undefined;
 let undergroundTransferPending = false;
 let lastFormalPumpAt=-Infinity;
 let dreamEKey = false;
+let formalPumpTouch:number|undefined;
 addEventListener('keydown', (e) => { if (e.code === 'KeyE') dreamEKey = true; });
 addEventListener('keyup', (e) => {
   if (e.code !== 'KeyE') return;
@@ -2557,7 +2558,28 @@ function aimedSnowWall() {
   return snowWallTarget(tossOrigin, tossDirection);
 }
 
+function formalSnowStock(){
+  const room=formalUndergroundRoom();
+  if((room!=='underground/mine'&&room!=='underground/crystal')||undergroundTransferPending||presence.undergroundRuntime.transportPending())return;
+  const foot=presence.acceptedWorldDomainFoot();
+  if(!foot||foot.domainId!==room||Math.hypot(x-foot.east,n-foot.north,ground-foot.height)>.6)return;
+  const stock=presence.undergroundRuntime.read()?.snowCombat;
+  if(stock)return {stock,foot};
+}
+function aimedMineSnow(){
+  const live=formalSnowStock();
+  if(!live||live.stock.ammo>=snowResourceLimit||undergroundDomain?.kind!=='ready')return;
+  const site=undergroundDomain.mineSnow?.aimedSite(live.foot,camera.position,camera.getWorldDirection(new Vector3()))?.site;
+  return site&&live.stock.gatherSiteIds.includes(site.id)?site:undefined;
+}
 function throwSnowball(origin: Vector3, direction: Vector3) {
+  if(dreamInMine()){
+    const live=formalSnowStock();
+    if(!live||live.stock.ammo===0){announceActivity('对准矿内雪地，长按 E 采集雪团');return;}
+    const d=direction.clone().normalize();
+    presence.undergroundRuntime.send({action:'snow-combat',operation:'throw',direction:{east:d.x,north:-d.z,height:d.y}});
+    return;
+  }
   if (!snowballs.getState().ammo) {
     announceActivity(touchWalk.active() ? '对准近处雪地，长按交互键采集' : '对准近处雪地，按住 E 采集');
     return;
@@ -2574,18 +2596,22 @@ function tapSnowTarget(clientX: number, clientY: number) {
   camera.updateMatrixWorld();
   touchSnowRay.setFromCamera(touchSnowCoordinates, camera);
   const { origin, direction } = touchSnowRay.ray;
-  return snowControls.touchPrimary(snowWallTarget(origin, direction), () => {
+  return snowControls.touchPrimary(dreamInMine()?undefined:snowWallTarget(origin, direction), () => {
     tossOrigin.copy(origin).addScaledVector(direction, .06);
     throwSnowball(tossOrigin, direction);
   });
 }
 
 const canUseSnow = () => moveAllowed() && !cloudRoute.active() && !sledRide.active() && !homeReturn &&
-  waterAtFeet()?.mode !== 'swim';
+  (dreamInMine()?!!formalSnowStock():waterAtFeet()?.mode !== 'swim');
 const baseSnowControls = createTownSnowControls({
   canUseSnow,
-  canGather: () => snowballs.getState().ammo < snowResourceLimit && aimsAtNearbySnow(),
+  canGather: () => dreamInMine()?!!aimedMineSnow():snowballs.getState().ammo < snowResourceLimit && aimsAtNearbySnow(),
   gather() {
+    if(dreamInMine()){
+      const site=aimedMineSnow();if(site)presence.undergroundRuntime.send({action:'snow-combat',operation:'gather',siteId:site.id});
+      return;
+    }
     if (plazaSnowSupply.gather(snowballs, 1, gatherCheck.supply)) {
       teamFight.onGatherTick();
       gatherCheck.x = NaN;
@@ -2597,26 +2623,35 @@ const baseSnowControls = createTownSnowControls({
     aimSnowball();
     throwSnowball(tossOrigin, tossDirection);
   },
-  wallTarget: aimedSnowWall,
-  placeWall: teamFight.tryPlace,
+  wallTarget: ()=>dreamInMine()?undefined:aimedSnowWall(),
+  placeWall: cell=>{if(!dreamInMine())teamFight.tryPlace(cell);},
 });
 // One input owner: captured B interactions never fall through to snow,
  // the winch, or another action on release. Legacy controls remain intact.
 const snowControls:typeof baseSnowControls={
   ...baseSnowControls,
   keyDown(code,repeat){
+    if(dreamInMine())return baseSnowControls.keyDown(code,repeat);
     if(code==='KeyE'&&cableInput.down(code,repeat)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&!repeat&&craterPlayInput.down(code,code==='KeyQ'?-1:1)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&repeat&&craterPlayInput.target())return true;
     return baseSnowControls.keyDown(code,repeat);
   },
-  keyUp(code){return cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
-  pressTouch(pointer){if(cableInput.down('touch-'+pointer)||craterPlayInput.down('touch-'+pointer)){baseSnowControls.cancel();return true;}return baseSnowControls.pressTouch(pointer);},
-  releaseTouch(pointer){return cableInput.up('touch-'+pointer)||craterPlayInput.up('touch-'+pointer)||baseSnowControls.releaseTouch(pointer);},
-  cancelTouch(pointer){cableInput.up('touch-'+pointer);craterPlayInput.cancelSource('touch-'+pointer);baseSnowControls.cancelTouch(pointer);},
-  interact(){return cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
-  cancel(){cableInput.cancel();craterPlayInput.clear();baseSnowControls.cancel();dreamEKey=false;},
-  update(dt){craterPlayInput.update();baseSnowControls.update(dt);},
+  keyUp(code){return dreamInMine()?baseSnowControls.keyUp(code):cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
+  pressTouch(pointer){
+    if(dreamInMine()){
+      const action=formalUndergroundAction();
+      const accepted=baseSnowControls.pressTouch(pointer);
+      if(accepted&&action?.label==='长按 E 摇泵')formalPumpTouch=pointer;
+      return accepted;
+    }
+    if(cableInput.down('touch-'+pointer)||craterPlayInput.down('touch-'+pointer)){baseSnowControls.cancel();return true;}return baseSnowControls.pressTouch(pointer);
+  },
+  releaseTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;return dreamInMine()?baseSnowControls.releaseTouch(pointer):cableInput.up('touch-'+pointer)||craterPlayInput.up('touch-'+pointer)||baseSnowControls.releaseTouch(pointer);},
+  cancelTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;cableInput.up('touch-'+pointer);craterPlayInput.cancelSource('touch-'+pointer);baseSnowControls.cancelTouch(pointer);},
+  interact(){return dreamInMine()?baseSnowControls.interact():cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
+  cancel(){cableInput.cancel();craterPlayInput.clear();baseSnowControls.cancel();dreamEKey=false;formalPumpTouch=undefined;},
+  update(dt){if(!dreamInMine())craterPlayInput.update();baseSnowControls.update(dt);},
 };
 const mobileControls = mountTownMobileControls(snowControls, {
   action: actionButton,
@@ -2633,6 +2668,22 @@ function snowballJumped() {
   }
 }
 function updateSnowFight(dt: number) {
+  if(dreamInMine()){
+    formalSnowFight=false;
+    // No underground target may be hit by a stale surface-world shot.
+    playerTarget.y=-10000;remoteSnowballTargets.length=0;snowballExtras.length=0;
+    teamFight.update(dt,undefined);snowballPhysicsMs=snowballs.update(dt);
+    if(snowHatTime>0&&(snowHatTime-=dt)<=0)snowOnHead=0;
+    if(snowStaggerTime>0&&(snowStaggerTime-=dt)<=0)snowballWalkFactor=1;
+    snowControls.update(dt);
+    const stock=formalSnowStock()?.stock;
+    const text=stock?'矿内雪团 '+stock.ammo+'/'+snowResourceLimit:'地下 · 雪团受理暂未开放';
+    if(snowballScore.textContent!==text)snowballScore.textContent=text;
+    if(menuSnowInventory.textContent!==text)menuSnowInventory.textContent=text;
+    showSnowGatherProgress();
+    snowballControls.hidden=!stock;
+    return;
+  }
   const inPlaza = Math.abs(x - 223) < 30 && Math.abs(n - 186) < 24;
   const active = moveAllowed();
   const outdoor = active && !roofed(x, n, airHeight ?? ground);
@@ -4505,7 +4556,7 @@ renderer.setAnimationLoop(now => {
     }
   }
   const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
-  const pumpHeld=!!pumpLive&&dreamEKey&&walking&&moveAllowed()&&!undergroundTransferPending;
+  const pumpHeld=!!pumpLive&&(dreamEKey||formalPumpTouch!==undefined)&&walking&&moveAllowed()&&!undergroundTransferPending&&!presence.undergroundRuntime.transportPending();
   if(!pumpHeld&&pumpLive?.pump?.snapshot.operator===pumpLive?.playerId&&pumpLive?.pump&&performance.now()-lastFormalPumpAt>=350){
     lastFormalPumpAt=performance.now();
     presence.undergroundRuntime.send({action:'pump',role:'pump',expectedRevision:pumpLive.pump.snapshot.revision,hold:false});
