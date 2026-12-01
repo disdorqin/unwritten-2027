@@ -1595,6 +1595,10 @@ export async function createPresenceServer(options: Options = {}) {
          intent.action==='collect-snowball'&&typeof intent.siteId==='string'&&intent.siteId.length<=96&&c.domainId==='underground/mine'))return;
     peer.undergroundSequence=message.sequence;
     try{
+      // A passenger is bound to the server-controlled transport until its
+      // domain commit. Only the transport's own arrival/retry may proceed;
+      // a fresh client pose must not authorize inventory or interaction work.
+      if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft')return;
       // The receipt's source foot must survive restart before its trip is published.
       const old=peer.guestCheckpoint?.foot;
       if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&

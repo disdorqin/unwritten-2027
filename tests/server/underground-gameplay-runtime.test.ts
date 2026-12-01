@@ -54,9 +54,11 @@ test('the original pickaxe and ore authorities execute only through one authenti
   initialMiningState:miningState,
  };
  const gameplay=createUndergroundGameplayRuntime(host);
+ let inTransit=false;
+ const runtime={...gameplay.runtime,blocksMotion:()=>inTransit};
  const server=await createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',
  worldDomainEndpoints:[{domainId:'underground/mine-2',path:'/presence-mine-2'}],
-  anonymousGuest:ledger,undergroundRuntime:gameplay.runtime,
+  anonymousGuest:ledger,undergroundRuntime:runtime,
   authorizeInitialWorldDomain:domain=>domain===layer,
   mountedGuestMotion:{initialFoot:{east:target.east,north:target.north,height:target.height,yaw:0},supportsStep:()=>true},
   connectionLog(){},wallNow:()=>now});
@@ -78,6 +80,10 @@ test('the original pickaxe and ore authorities execute only through one authenti
  await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
  await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
  assert.equal(collectedSnowballs.size,1,'one real registered snowball site grants at most one durable receipt');
+ inTransit=true;
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'collect-snowball',siteId:'mine-snow-2'}}));
+ await delay(100);assert.equal(collectedSnowballs.size,1,'transport blocks inventory actions even at a previously accepted foot');
+ inTransit=false;
  // Claims embedded in a mining message (position, held slot, reward) are ignored; the host derives all three.
  await sendAction({action:'mining',operation:'strike',targetId:'qb-vein',feet:{east:999,north:999,height:0},held:'other',reward:{mineral:'moonstone',amount:999}});
  assert.equal(inventory.get(binding.principal)?.fragments,1);assert.equal(inventory.get(binding.principal)?.cores,0);
