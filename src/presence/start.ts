@@ -21,6 +21,9 @@ import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
 >;
+export type PresenceCableRideResolver = NonNullable<
+  NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
+>;
 export type PresenceStartOptions = Readonly<{
   /**
    * Optional adapter to an already-existing authenticated server policy.
@@ -29,6 +32,9 @@ export type PresenceStartOptions = Readonly<{
    * ports are intentionally not given a second transfer authority.
    */
   resolveWorldDomainTransfer?: PresenceWorldTransferResolver;
+  /** Optional single-server cable policy. The callback must validate the server-accepted pose,
+   * active domain/revision, real station schedule and supported landing; omission stays locked. */
+  resolveCableRideRequest?: PresenceCableRideResolver;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -98,6 +104,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(options.resolveWorldDomainTransfer
       ? { resolveWorldDomainTransfer: options.resolveWorldDomainTransfer } : {}),
+    ...(options.resolveCableRideRequest
+      ? { resolveCableRideRequest: options.resolveCableRideRequest } : {}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     requireSummitCableRelease:true,
