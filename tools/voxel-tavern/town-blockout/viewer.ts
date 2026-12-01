@@ -87,6 +87,7 @@ import { createFrontRidgeCloudBand } from './front-ridge-cloud-band';
 import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
 import { skyTransferEndpoints } from '../../../src/shared/sky-city-transfer';
+import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
 import { createGoalBWeiyangViewerHost } from './goal-b-weiyang-viewer-host.js';
 import { createGoalAFormalViewerHost } from './goal-a-formal-viewer-host.js';
 import { createGoalBFormalGardenViewerHost, GOAL_B_FORMAL_GARDEN_DOMAIN_IDS } from './goal-b-formal-garden-viewer-host.js';
@@ -613,8 +614,16 @@ presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
 let skyCityViewKind: 'ground' | 'summit' | 'city' = 'ground';
 let skyTransferPending = false;
 let skyTransferHintAt = -Infinity;
-function skyEndpointNear(endpoint: { east: number; north: number; height: number }) {
-  return Math.hypot(x - endpoint.east, n - endpoint.north, ground - endpoint.height) <= 2.12;
+const skyTransferPresenceDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
+function skyEndpointNear(domainId: 'sky' | 'summit') {
+  // Endpoint declarations live in canonical world coordinates while the
+  // original v1 Presence room and viewer movement use registered local metres.
+  // Convert at the boundary so the formal E interaction is reachable without
+  // putting a global coordinate into the legacy 12-byte frame.
+  if (presence.currentRoom() !== domainId) return false;
+  const registration = skyTransferPresenceDomains.get(domainId);
+  const endpoint = registration && worldFootToPresenceLocal(registration, skyTransferEndpoints[domainId]);
+  return !!endpoint && Math.hypot(x - endpoint.east, n - endpoint.north, ground - endpoint.height) <= 2.12;
 }
 async function requestSkyDomain(target: 'sky' | 'summit') {
   if (skyTransferPending) return;
@@ -3139,11 +3148,11 @@ function currentAction() {
       weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground }).kind === 'request-transfer') {
     return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回小镇', run: () => { void requestWeiyangReturn(); } };
   }
-  if (presence.currentRoom() === 'sky' && skyEndpointNear(skyTransferEndpoints.sky)) {
+  if (skyEndpointNear('sky')) {
     return { label: skyTransferPending ? '正在申请返回星港坪…' : '按 E 请求返回星港坪',
       run: () => { void requestSkyDomain('summit'); } };
   }
-  if (presence.currentRoom() === 'summit' && skyEndpointNear(skyTransferEndpoints.summit)) {
+  if (skyEndpointNear('summit')) {
     return { label: skyTransferPending ? '正在申请进入天空之城…' : '按 E 请求进入天空之城',
       run: () => { void requestSkyDomain('sky'); } };
   }
