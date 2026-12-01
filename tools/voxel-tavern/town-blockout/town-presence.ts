@@ -53,6 +53,7 @@ import {
 import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
+import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
 
 type Actor = PresencePose & {
   id: number; name: string; history: PresenceSample[]; seen: number; throwGestureStarted?: number;
@@ -172,6 +173,7 @@ export function createTownPresence(
   let crownedId: number | null = null;
   const bellEvents: BellEvent[] = [];
   let onBellEvent: ((event: BellEvent) => void) | undefined;
+  let onWorldDomainTransferAccepted: ((reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) | undefined;
   let bellHolderId: number | null = null;
   const local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
   const outgoing = new DataView(new ArrayBuffer(presenceRecordBytes));
@@ -409,6 +411,7 @@ export function createTownPresence(
   }
 
   function disconnect(graceful: boolean) {
+    worldDomainTransfer.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
     stopPoll(graceful);
@@ -509,6 +512,14 @@ export function createTownPresence(
       };
       try { message = JSON.parse(data); } catch { return; }
       if (!message) return;
+      if (message.type === 'world-domain-transfer-result') {
+        if (worldDomainTransfer.receive(message) && message.kind === 'accepted') {
+          // The matching validated server result is the only accepted callback.
+          // This module intentionally does not change room or scene state.
+          onWorldDomainTransferAccepted?.(message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>);
+        }
+        return;
+      }
       if (message.type === 'event' && (message.kind === 'town-outdoor-weather' || message.kind === 'town-outdoor-weather-warning')) {
         if (haveId && (receivingFrom === 'ws' ? socketJoined : !socketJoined)) townWeather.accept(message);
         return;
@@ -906,6 +917,8 @@ export function createTownPresence(
     catch { connectionLost(); return false; }
   }
 
+  const worldDomainTransfer = createWorldDomainTransferClient(sendEvent);
+
   /** One ice-palace request/response round trip: the server's result frame
    * (matched by requestId) is the only verdict; a missing reply settles
    * false after the timeout so the activity never hangs on a dead room. */
@@ -1166,6 +1179,12 @@ export function createTownPresence(
       avatars.render(people.map(person => ({ ...person, yaw: Math.PI })), undefined, view, showNames);
     },
     selfId: () => joinedId,
+    /** Request a server-owned transfer; the request carries only target ID and request ID. */
+    requestWorldDomainTransfer: (targetDomain: string) => worldDomainTransfer.request(targetDomain),
+    /** Accepted-only observer; receiving an acceptance never changes local room/scene by itself. */
+    onWorldDomainTransferAccepted(handler: (reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) {
+      onWorldDomainTransferAccepted = handler;
+    },
     playerName: () => joinedName ?? getName(),
     townRoster: (): readonly string[] | undefined => joinedId !== null && joinedName ? [joinedName, ...roster.values()] : undefined,
     onlineThroneOwned: () => iceThroneSupported ? crownedId !== null && crownedId === joinedId : undefined,
