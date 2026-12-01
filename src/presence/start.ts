@@ -16,6 +16,7 @@ import { readTownNightOptions } from './town-night-config.js';
 import { readTownWeatherOptions } from './town-weather-config.js';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 
 // The town night clock is core game canon (one game day = 10 minutes:
 // 6 daylight, 4 night; the thirteenth bell sounds 60 s after dusk), so it
@@ -53,6 +54,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
   const server = await createPresenceServer({
+    worldDomains: defaultPresenceWorldDomains,
+    defaultWorldDomain: 'town',
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     requireSummitCableRelease:true,
@@ -74,14 +77,15 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   });
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
-    for (const [port, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, mountainPresenceBounds],
-      [process.env.PRESENCE_WEST_PORT, westPresenceBounds],
-      [process.env.PRESENCE_SUMMIT_PORT, summitPresenceBounds],
-      [process.env.PRESENCE_SKY_PORT, skyCityPresenceBounds],
-      [process.env.PRESENCE_MINE_PORT, minePresenceBounds],
-      [process.env.PRESENCE_MINE2_PORT, secondMinePresenceBounds]] as const) {
+    for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
+      [process.env.PRESENCE_WEST_PORT, 'west', westPresenceBounds],
+      [process.env.PRESENCE_SUMMIT_PORT, 'summit', summitPresenceBounds],
+      [process.env.PRESENCE_SKY_PORT, 'sky', skyCityPresenceBounds],
+      [process.env.PRESENCE_MINE_PORT, 'mine', minePresenceBounds],
+      [process.env.PRESENCE_MINE2_PORT, 'underground/mine-2', secondMinePresenceBounds]] as const) {
       if (port) separateRooms.push(await createPresenceServer({
-        host, port: Number(port), ...bounds, ceremonyStartAt: 0, townNightFeed: server.townNightFeed,
+        host, port: Number(port), ...bounds, worldDomains: defaultPresenceWorldDomains, defaultWorldDomain: domainId,
+        ceremonyStartAt: 0, townNightFeed: server.townNightFeed,
         townOutdoorWeatherFeed: server.townOutdoorWeatherFeed,
         ...(passport&&bounds===mountainPresenceBounds?{summitPassportGuest:{authority:passport,room:'mountain' as const}}:{}),
         ...(passport&&bounds===summitPresenceBounds?{summitPassportGuest:{authority:passport,room:'summit' as const}}:{}),
