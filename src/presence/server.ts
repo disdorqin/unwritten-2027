@@ -43,6 +43,8 @@ import {
   encodeWallSet,
 } from './snowfight-events.js';
 import { createTestFireworksSchedule } from './test-fireworks.js';
+import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../shared/idempotent-request-cache.js';
+import { validatePresenceWorldDomains, validLocalPresenceFoot, type PresenceWorldDomain } from './world-domain-registry.js';
 import { createTownNightBeaconHost } from './town-night-beacon.js';
 import { createTownOutdoorWeatherHost } from './town-outdoor-weather.js';
 import type { TownOutdoorWeatherState } from '../shared/town-outdoor-weather.js';
@@ -139,6 +141,22 @@ type Options = {
   summitPassportGuest?: {authority:ReturnType<typeof createSummitPassportGuestAuthority>;room:SummitPassportRoom};
   /** S2 结构化连接日志的注入点；默认 console.log。 */
   connectionLog?: PresenceConnectionLog;
+  /** One server-owned domain catalog. Transfers stay locked unless an authority is wired. */
+  worldDomains?: readonly PresenceWorldDomain[];
+  defaultWorldDomain?: string;
+  /** Resolves only from the peer's server-accepted source pose; clients cannot submit a landing. */
+  resolveWorldDomainTransfer?: (request: Readonly<{
+    playerId: string;
+    requestId: string;
+    sourceDomain: string;
+    sourceRevision: number;
+    acceptedPose: Readonly<{ east: number; north: number; height: number; yaw: number }>;
+    targetDomain: string;
+  }>) => Promise<Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
+    east: number; north: number; height: number; yaw: number;
+  }> } | { kind: 'rejected'; reason: string }>> | Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
+    east: number; north: number; height: number; yaw: number;
+  }> } | { kind: 'rejected'; reason: string }>;
 };
 
 type PollFrame = { t: 'text'; d: string } | { t: 'bin'; d: Uint8Array };
@@ -155,6 +173,8 @@ type Peer = {
   /** S2 连接日志：断开原因码，由各断开路径在回收前置入，remove() 统一记录。 */
   dropReason?: string;
   id: number;
+  worldDomain: string;
+  worldRevision: number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -347,6 +367,18 @@ export async function createPresenceServer(options: Options = {}) {
   const eastLimit = metresToLimit(options.width ?? TOWN_BOUNDS.width);
   const northLimit = metresToLimit(options.depth ?? TOWN_BOUNDS.depth);
   const heightLimit = metresToLimit(options.height ?? TOWN_BOUNDS.height);
+  const fallbackDomain: PresenceWorldDomain = {
+    id: options.defaultWorldDomain ?? 'town',
+    width: Math.min(options.width ?? TOWN_BOUNDS.width, 655.35),
+    depth: Math.min(options.depth ?? TOWN_BOUNDS.depth, 655.35),
+    height: Math.min(options.height ?? TOWN_BOUNDS.height, 655.35),
+  };
+  const worldDomains = validatePresenceWorldDomains(options.worldDomains ?? [fallbackDomain]);
+  const defaultWorldDomain = options.defaultWorldDomain ?? worldDomains.keys().next().value;
+  if (!defaultWorldDomain || !worldDomains.has(defaultWorldDomain)) {
+    throw new Error('Default presence world domain is not registered.');
+  }
+  const transferReplies = createIdempotentRequestCache<Readonly<Record<string, unknown>>>({ maxEntriesPerPlayer: 64 });
   const wss = new WebSocketServer({ noServer: true, maxPayload: 512, perMessageDeflate: false });
   const fallbackListener: RequestListener = (_req, res) => { res.writeHead(404).end(); };
   const http = createServer((req, res) => {
@@ -474,7 +506,8 @@ export async function createPresenceServer(options: Options = {}) {
     nextId = nextId % 65535 + 1;
     const t = now();
     const peer: Peer = {
-      transport, socket, id, visible: [], version: 0, alive: true, tokens: rateBurst,
+      transport, socket, id, worldDomain: defaultWorldDomain!, worldRevision: 0,
+      visible: [], version: 0, alive: true, tokens: rateBurst,
       tokenAt: t, outbox: [], outboxBytes: 0, lastPollAt: t,
       throws: { tokens: throwBurst, at: t }, chat: { tokens: 2, at: t }, poseRate: { tokens: 5, at: t },
       snowPlace: { tokens: 6, at: t }, nextSnowfightRequest: 0, pose: 0,
@@ -804,7 +837,7 @@ export async function createPresenceServer(options: Options = {}) {
     const nearby: { peer: Peer; distance: number }[] = [];
     for (const candidate of peers.values()) {
       const candidateState = candidate.record;
-      if (candidate === peer || !candidateState) continue;
+      if (candidate === peer || !candidateState || candidate.worldDomain !== peer.worldDomain) continue;
       if (heightGate && Math.abs(state.height - candidateState.height) > 1000/verticalWireScale) continue;
       const distance = horizontalDistanceSquared(state, candidateState);
       if (distance <= radiusSquared) nearby.push({ peer: candidate, distance });
@@ -1029,7 +1062,9 @@ export async function createPresenceServer(options: Options = {}) {
     if (!clean || [...clean].length > 100 || !consume(peer.chat, now(), 1 / 1.5, 2)) return;
     const scope = requestedScope === 'town' ? 'town' : 'near';
     const relay = JSON.stringify({ type: 'chat', id: peer.id, name: peer.name, scope, text: clean });
-    if (scope === 'town') broadcast(relay, peer);
+    if (scope === 'town') {
+      for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) send(recipient, relay);
+    }
     else for (const recipient of relevantPeers(peer, 40, MAX_SESSIONS, true)) send(recipient, relay);
   }
 
@@ -1076,6 +1111,7 @@ export async function createPresenceServer(options: Options = {}) {
 
   function remove(peer: Peer) {
     if (!peers.delete(peer.id)) return;
+    transferReplies.clearPlayer(String(peer.id));
     cableLine.releaseActor(peer);
     summitPassport?.forget(peer.id);
     if (peer.session) pollSessions.delete(peer.session);
@@ -1092,7 +1128,9 @@ export async function createPresenceServer(options: Options = {}) {
     clearTimeout(peer.joinTimer);
     if (!peer.name) return;
     online--;
-    broadcast(JSON.stringify({ type: 'leave', id: peer.id }), peer);
+    for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) {
+      send(recipient, JSON.stringify({ type: 'leave', id: peer.id }));
+    }
     updateFireworks(now());
   }
 
@@ -1202,6 +1240,86 @@ export async function createPresenceServer(options: Options = {}) {
     publishPhoto(invite);
   }
 
+  async function requestWorldDomainTransfer(peer: Peer, requestId: unknown, targetDomain: unknown) {
+    if (!peer.name || typeof requestId !== 'string' || typeof targetDomain !== 'string' ||
+        !/^[\w:.-]{8,128}$/.test(requestId)) return;
+    if (!allowEvent(peer, now())) return;
+    const sourceDomain = peer.worldDomain;
+    const sourceRevision = peer.worldRevision;
+    const requestKey = String(peer.id);
+    let reply: Readonly<Record<string, unknown>>;
+    try {
+      reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
+        const domain = worldDomains.get(targetDomain);
+        if (!domain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'invalid-target' };
+        if (targetDomain === sourceDomain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
+        if (!options.resolveWorldDomainTransfer) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'locked' };
+        }
+        const accepted = peer.record;
+        if (!accepted) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        let decision;
+        try {
+          decision = await options.resolveWorldDomainTransfer({
+            playerId: String(peer.id), requestId, sourceDomain, sourceRevision,
+            acceptedPose: { east: accepted.east / 100, north: accepted.north / 100,
+              height: accepted.height / 100, yaw: accepted.yaw / 65535 * Math.PI * 2 },
+            targetDomain,
+          });
+        } catch {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        }
+        if (!peers.has(peer.id) || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
+            peer.record !== accepted) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
+        }
+        if (decision.kind !== 'accepted') {
+          const reason = /^[a-z0-9-]{1,48}$/.test(decision.reason) ? decision.reason : 'locked';
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason };
+        }
+        const landing = decision.landing;
+        if (decision.targetDomain !== targetDomain || !validLocalPresenceFoot(domain, landing) ||
+            !Number.isFinite(landing.yaw) || !Number.isSafeInteger(sourceRevision + 1)) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unsafe-landing' };
+        }
+
+        // This is the sole write boundary: room membership, revision and the
+        // v1-compatible local pose change together only after host acceptance.
+        const nextRecord: PresenceRecord = {
+          id: peer.id,
+          east: Math.round(landing.east * 100), north: Math.round(landing.north * 100),
+          height: Math.round(landing.height * 100),
+          yaw: Math.round(((landing.yaw % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) /
+            (Math.PI * 2) * 65536) & 0xffff,
+          seq: (accepted.seq + 1) & 0xffff,
+        };
+        for (const recipient of peers.values()) {
+          if (recipient !== peer && recipient.name && recipient.worldDomain === sourceDomain) {
+            send(recipient, JSON.stringify({ type: 'leave', id: peer.id }));
+          }
+        }
+        peer.worldDomain = targetDomain;
+        peer.worldRevision = sourceRevision + 1;
+        peer.record = nextRecord;
+        peer.recordAt = now();
+        peer.version++;
+        peer.visible = [];
+        for (const recipient of peers.values()) {
+          if (recipient !== peer && recipient.name && recipient.worldDomain === targetDomain) {
+            send(recipient, JSON.stringify({ type: 'join', id: peer.id, name: peer.name }));
+          }
+        }
+        return { type: 'world-domain-transfer-result', requestId, kind: 'accepted',
+          domain: targetDomain, revision: peer.worldRevision,
+          landing: { east: landing.east, north: landing.north, height: landing.height, yaw: landing.yaw } };
+      });
+    } catch (error) {
+      reply = { type: 'world-domain-transfer-result', requestId, kind: 'rejected',
+        reason: error instanceof IdempotencyKeyConflict ? 'conflict' : 'unavailable' };
+    }
+    if (peers.has(peer.id)) send(peer, JSON.stringify(reply));
+  }
+
   function receiveText(peer: Peer, bytes: Uint8Array) {
     let message: unknown;
     try { message = JSON.parse(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('utf8')); }
@@ -1210,6 +1328,9 @@ export async function createPresenceServer(options: Options = {}) {
       failPeer(peer);
       return;
     }
+    if (peer.worldDomain !== defaultWorldDomain &&
+        message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
+        !(message.type === 'event' && 'kind' in message && message.kind === 'world-domain-transfer')) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -1260,6 +1381,12 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (message.type === 'event' && 'kind' in message && peer.name) {
+      if (message.kind === 'world-domain-transfer') {
+        const requestId = 'requestId' in message ? message.requestId : undefined;
+        const targetDomain = 'targetDomain' in message ? message.targetDomain : undefined;
+        void requestWorldDomainTransfer(peer, requestId, targetDomain);
+        return;
+      }
       if (message.kind === 'cable-release-summit') {
         if (allowEvent(peer, now()) && peer.record && options.authorizeSummitCableRelease?.(peer.record) === true) {
           cableLine.applyEvent(2, {kind:'wake',impact:'night-window'});
@@ -1395,10 +1522,14 @@ export async function createPresenceServer(options: Options = {}) {
     send(peer, JSON.stringify({ type: 'ice-palace-rite', state: icePalaceRites.snapshot(peer.id).rites }));
     send(peer, JSON.stringify(icePalaceFragment.frame()));
     for (const other of peers.values()) {
-      if (other !== peer && other.name) send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+      if (other !== peer && other.name && other.worldDomain === peer.worldDomain) {
+        send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+      }
     }
     issueOwnerChallenge(peer);
-    broadcast(JSON.stringify({ type: 'join', id: peer.id, name }), peer);
+    for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) {
+      send(recipient, JSON.stringify({ type: 'join', id: peer.id, name }));
+    }
     if (snowMatch.phase === 'build' || snowMatch.phase === 'battle') {
       snowMatch.addPlayer(peer.id);
       sendSnowfightStateTo(peer);
@@ -1416,6 +1547,7 @@ export async function createPresenceServer(options: Options = {}) {
   function receiveState(peer: Peer, bytes: Uint8Array) {
     const record = readRecord(bytes);
     if (!peer.name || !record) { failPeer(peer); return; }
+    const domain = worldDomains.get(peer.worldDomain);
     const time = now();
     if(options.summitRoom&&(record.id===MASCOT_ACTOR_ID||record.east>eastLimit||record.north>northLimit||record.height>heightLimit))return;
     if (record.id === MASCOT_ACTOR_ID) {
@@ -1443,6 +1575,14 @@ export async function createPresenceServer(options: Options = {}) {
     record.east = Math.min(eastLimit, record.east);
     record.north = Math.min(northLimit, record.north);
     record.height = Math.min(heightLimit, record.height);
+    // Keep the legacy frame's established clamp behavior, but clamp within
+    // this peer's registered local domain as well (never interpret a global
+    // multi-domain coordinate inside the old 12-byte pose frame).
+    if (domain) {
+      record.east = Math.min(record.east, Math.round(domain.width * 100));
+      record.north = Math.min(record.north, Math.round(domain.depth * 100));
+      record.height = Math.min(record.height, Math.round(domain.height * 100));
+    }
     if (peer.record?.seq === record.seq) return;
     peer.record = record;
     peer.recordAt=time;
@@ -1475,7 +1615,7 @@ export async function createPresenceServer(options: Options = {}) {
       for (let north = minN; north <= maxN; north++) {
         for (let east = minX; east <= maxX; east++) {
           for (const other of grid.get(east + north * cellStride) ?? []) {
-            if (other === peer) continue;
+            if (other === peer || other.worldDomain !== peer.worldDomain) continue;
             const position = other.record!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
             if (distance <= radiusSquared) nearby.push({ peer: other, distance });
@@ -1485,7 +1625,7 @@ export async function createPresenceServer(options: Options = {}) {
       nearby.sort((a, b) => a.distance - b.distance || a.peer.id - b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
         nearby.slice(0, eventVisibleLimits[tierIndex]).map(entry => entry.peer);
-      if (mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
+      if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
           Math.abs(state.height - mascot.record.height) <= 1000) {
         if (visible.length === eventVisibleLimits[tierIndex]) visible.pop();
         visible.push(mascot);
