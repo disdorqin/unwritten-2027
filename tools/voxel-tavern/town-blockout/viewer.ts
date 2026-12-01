@@ -48,7 +48,8 @@ import {warmA32SummitMeshes} from './town-a32-gpu-warmup';
 import {createNightBCablePresentation,createNightBCableAudio} from './town-night-b-cable-presentation';
 import {createFriend3TravelAudio} from './town-friend3-travel-audio';
 import {createA31CableInput} from './town-a31-cable-input';
-import {syncA31OutdoorRoom} from './town-a31-outdoor-presence';
+import {syncA31OutdoorRoom,a31OutdoorRoom} from './town-a31-outdoor-presence';
+import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import {a31GateCrossing,a31GateEligible,a31GateNorth} from './town-a31-gate-handoff';
 import type {CableRideFrame} from './town-night-b-summit-ride-host';
 import { mountZa29GuardPost, type Za29GuardPostKind } from './town-za29-guard-scenes';
@@ -88,6 +89,11 @@ import { mountSkyCityHost } from './sky-city-host';
 import { skyCityApproachSite } from './sky-city-approach';
 import { isSkyTransferEndpointNear } from './sky-city-transfer-entry';
 import { createGoalBWeiyangViewerHost } from './goal-b-weiyang-viewer-host.js';
+import {createGoalBWeiyangScene} from './goal-b-weiyang-scene';
+import {loadWeiyangArtKit} from './goal-b-weiyang-art-kit';
+import {loadGoalBWeiyangWindowSky} from './goal-b-weiyang-window-sky';
+import {loadGardenArtKit,type GardenArtKit} from './goal-b-garden-art-kit';
+import {buildGoalBFloatingGardenSharedTerrainRooms} from './goal-b-floating-garden-rooms';
 import { createGoalAFormalViewerHost } from './goal-a-formal-viewer-host.js';
 import { createGoalBFormalGardenViewerHost, GOAL_B_FORMAL_GARDEN_DOMAIN_IDS } from './goal-b-formal-garden-viewer-host.js';
 import { GOAL_A_DOMAINS } from './alien-world/core/goal-a-domains.js';
@@ -570,7 +576,18 @@ const presence = createTownPresence(scene, camera, announceActivity, resetMoveme
 const skyCityScene = new Scene();
 skyCityScene.background = new Color('#adc2dd');
 skyCityScene.fog = weatherFog;
-const skyCityHost = mountSkyCityHost(skyCityScene, skyCityApproachSite);
+let skyCityHost = mountSkyCityHost(skyCityScene, skyCityApproachSite);
+let skyArtKit:GardenArtKit|undefined,skyArtPending:Promise<void>|undefined,skyArtDisposed=false;
+function ensureSkyArt(){
+ if(skyArtKit||skyArtPending||skyArtDisposed)return;
+ skyArtPending=loadGardenArtKit().then(kit=>{
+  if(skyArtDisposed){kit.dispose();return;}
+  const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
+  skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
+  skyCityHost.update({kind:skyCityViewKind},0);
+ }).catch(()=>announceActivity('天空城美术资源加载失败，保留原实体场景。')).finally(()=>{skyArtPending=undefined;});
+}
+window.addEventListener('pagehide',event=>{if(!event.persisted){skyArtDisposed=true;skyCityHost.dispose();skyArtKit?.dispose();}});
 // The accepted-domain Weiyang host is rendered by the same ordinary viewer,
 // never by a parallel entry page. Its scene resources exist only while the
 // server-accepted domain snapshot is live; disconnect releases the host.
@@ -581,7 +598,12 @@ weiyangScene.add(new AmbientLight(0xa6b6ce, 1.6));
 const weiyangKeyLight = new DirectionalLight(0xffe6c2, 2.2);
 weiyangKeyLight.position.set(12, 24, 8);
 weiyangScene.add(weiyangKeyLight);
-const weiyangViewerHost = createGoalBWeiyangViewerHost(weiyangScene);
+const weiyangViewerHost = createGoalBWeiyangViewerHost(weiyangScene,{createScene:async()=>{
+ const artKit=await loadWeiyangArtKit();let texture:Awaited<ReturnType<typeof loadGoalBWeiyangWindowSky>>|undefined;
+ try{texture=await loadGoalBWeiyangWindowSky();const ship=await createGoalBWeiyangScene({artKit,windowSkyTexture:texture});
+  let disposed=false;return {...ship,dispose(){if(disposed)return;disposed=true;try{ship.dispose();}finally{artKit.dispose();texture?.dispose();}}};
+ }catch(error){artKit.dispose();texture?.dispose();throw error;}
+}});
 const alienScene = new Scene();
 alienScene.name = 'formal-ga21-accepted-landing-domain';
 alienScene.background = new Color('#101616');
@@ -590,12 +612,35 @@ const alienKeyLight = new DirectionalLight(0xf4e4bf, 1.8);
 alienKeyLight.position.set(18, 32, -12);
 alienScene.add(alienKeyLight);
 const goalAViewerHost = createGoalAFormalViewerHost(alienScene, { lod: 2 });
-const gardenViewerHost = createGoalBFormalGardenViewerHost(alienScene);
+const gardenViewerHost = createGoalBFormalGardenViewerHost(alienScene,{buildRooms:async()=>{
+ const kit=await loadGardenArtKit();
+ try{const rooms=await buildGoalBFloatingGardenSharedTerrainRooms({environmentArt:true,gardenArtKit:kit});let disposed=false;
+  return {...rooms,dispose(){if(disposed)return;disposed=true;try{rooms.dispose();}finally{kit.dispose();}}};
+ }catch(error){kit.dispose();throw error;}
+}});
+window.addEventListener('pagehide',event=>{if(!event.persisted){weiyangViewerHost.dispose();gardenViewerHost.dispose();goalAViewerHost.dispose();}});
 let weiyangHostReady = false;
 let goalAHostReady = false;
 let gardenHostReady = false;
 let weiyangHostRevision = -1;
 let weiyangTransferPending = false;
+const formalWorldDomains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
+presence.onPersistentGuestRestore((domainId,_revision,foot)=>{
+ const registration=formalWorldDomains.get(domainId),wire=registration&&worldFootToPresenceLocal(registration,foot);
+ if(!wire)return;
+ // Restore only the original supported hosts; summit/underground must
+ // complete their own real owner recovery, not reuse a generic spawn.
+ const destination=domainId==='town'?scene:domainId==='sky'?skyCityScene:domainId==='weiyang-hub'?weiyangScene:
+   GOAL_A_DOMAINS.some(d=>d.id===domainId)||gardenViewerHost.supports(domainId)?alienScene:undefined;
+ if(!destination)return;
+ if(domainId==='town'&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.08)return;
+ resetMovement();const next=domainId.startsWith('alien-')?wire:foot;
+ x=next.east;n=next.north;ground=next.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
+ skyCityViewKind=domainId==='sky'?'city':'ground';
+ if(domainId==='sky'){skyCityHost.update({kind:'city'},0);const verified=skyCityHost.step(foot,foot.east,foot.north);if(!verified)return;ensureSkyArt();}
+ storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);
+ faceFrom(x,n,ground+eye,yaw,pitch);return destination;
+});
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
   void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
     weiyangHostReady = weiyangApplied && weiyangViewerHost.status().ready;
@@ -618,7 +663,8 @@ function skyEndpointNear(domainId: 'sky' | 'summit') {
   // original v1 Presence room and viewer movement use registered local metres.
   // Convert at the boundary so the formal E interaction is reachable without
   // putting a global coordinate into the legacy 12-byte frame.
-  return isSkyTransferEndpointNear(presence.currentRoom(), domainId, { east: x, north: n, height: ground });
+  const registration=formalWorldDomains.get(domainId),local=registration&&worldFootToPresenceLocal(registration,{east:x,north:n,height:ground});
+  return !!local&&isSkyTransferEndpointNear(presence.currentRoom(),domainId,local);
 }
 async function requestSkyDomain(target: 'sky' | 'summit') {
   if (skyTransferPending) return;
@@ -647,6 +693,7 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
     yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     skyCityViewKind = target === 'sky' ? 'city' : 'summit';
     if (target === 'summit') skyCityHost.update({ kind: 'ground' }, 0);
+    else ensureSkyArt();
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity(target === 'sky' ? '服务器已受理，抵达天空之城。' : '服务器已受理，返回星港坪。');
@@ -4369,7 +4416,8 @@ function renderWeiyang(frameSeconds: number) {
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
   presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
-  presence.sample(walking && weiyangHostReady, x, n, ground, playerBodyYaw());
+  presence.suspendGuestPose(!weiyangHostReady);
+  presence.sample(walking, x, n, ground, playerBodyYaw(),walking&&weiyangHostReady);
   presence.update(dt);
   element('position').textContent = weiyangHostReady
     ? `未央号 · ${x.toFixed(1)} m / ${n.toFixed(1)} m · 域修订 ${weiyangHostRevision}${weiyangTransferPending ? ' · 返航受理中' : ''}`
@@ -4401,7 +4449,8 @@ function renderGoalADomain(frameSeconds: number) {
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
   presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
-  presence.sample(walking && (activeGoalA || activeGarden), x, n, ground, playerBodyYaw());
+  presence.suspendGuestPose(!activeGoalA&&!activeGarden);
+  presence.sample(walking, x, n, ground, playerBodyYaw(),walking&&(activeGoalA||activeGarden));
   presence.update(dt);
   element('position').textContent = activeGoalA || activeGarden
     ? `${activeDomain ?? '外星落区'} · 东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m${weiyangTransferPending ? ' · 返航受理中' : ''}`
@@ -4663,9 +4712,10 @@ renderer.setAnimationLoop(now => {
   const ordinaryOutdoor=walking&&!homeReturn&&!dreamInMine()&&!dreamControlsLocked&&!dreamTripActive&&skyCityViewKind==='ground';
   // Never publish a clamped 655.35m town pose while on the north apron.
   // The same actual walking/seat foot selects and enters its valid room.
-  const roomReady=!ordinaryOutdoor||syncA31OutdoorRoom(presenceFoot,presence);
-  if(!ordinaryOutdoor)presence.setWestDomain(walking && !homeReturn && x < 0);
-  presence.sample(walking&&roomReady,presenceFoot.east,presenceFoot.north,presenceFoot.height,
+  const roomReady=!ordinaryOutdoor||(presence.persistentGuestMode()?a31OutdoorRoom(presenceFoot)===presence.currentRoom():syncA31OutdoorRoom(presenceFoot,presence));
+  if(!ordinaryOutdoor&&!presence.persistentGuestMode())presence.setWestDomain(walking && !homeReturn && x < 0);
+  if(ordinaryOutdoor)presence.suspendGuestPose(!roomReady);
+  presence.sample(walking&&(roomReady||presence.persistentGuestMode()),presenceFoot.east,presenceFoot.north,presenceFoot.height,
     boardingGround ? Math.atan2(lookAhead.x, -lookAhead.z) + rideYawOffset : seated?.yaw ?? playerBodyYaw(),
     walking && roomReady && !museumOverlay(),
   );

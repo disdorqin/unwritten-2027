@@ -56,9 +56,10 @@ import {
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
-  worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
+  worldFootToPresenceLocal,presenceLocalFootToWorld } from '../../../src/presence/world-domain-registry';
 import type {CableRideRequest,CableRideSnapshot} from '../../../src/shared/cable-ride';
 import {createCableRideClient} from './cable-ride-client';
+import {createPersistentGuestHandshake} from './persistent-guest-handshake';
 
 type Actor = PresencePose & {
   id: number; name: string; history: PresenceSample[]; seen: number; throwGestureStarted?: number;
@@ -121,6 +122,9 @@ export function createTownPresence(
   heightAt: (east: number, north: number) => number = () => 0,
 ) {
   const getName = presenceName();
+  const guestHandshake=createPersistentGuestHandshake();
+  let connectingGuest=false,guestPoseSuspended=false;
+  let guestRestore:((domainId:string,revision:number,foot:PresencePose)=>Scene|undefined)|undefined;
   // Private guest-passport capability only; never include it in chat or actor frames.
   const passportKey='unwritten-summit-passport-v1';
   const validPassport=(v:unknown):v is string=>typeof v==='string'&&/^v1\.[0-9a-f]{48}\.[0-9a-f]{64}$/.test(v);
@@ -239,7 +243,7 @@ export function createTownPresence(
   function presencePath(path: string) {
     // Accepted moves stay on the primary authoritative socket. Legacy
     // isolated-room paths remain available only to their original transitions.
-    if (centralDomainTransfer) return path;
+    if (centralDomainTransfer || guestHandshake.mode()==='persistent') return path;
     if (domain === 'town') return path;
     if (domain === 'sky') return skyCityPresenceEndpoint(path);
     if (domain === 'summit') return summitPresenceEndpoint(path);
@@ -279,7 +283,7 @@ export function createTownPresence(
   }
 
   function scheduleConnection() {
-    if (!inTown || socket || retryTimer !== undefined || document.visibilityState !== 'visible') return;
+    if (!inTown || socket || connectingGuest || retryTimer !== undefined || document.visibilityState !== 'visible' || (guestHandshake.mode()==='persistent'&&poll)) return;
     if (retryAt === undefined) {
       connect();
       return;
@@ -352,10 +356,11 @@ export function createTownPresence(
 
   async function pollJoin(channel: PollChannel): Promise<boolean> {
     try {
+      await guestHandshake.ensure();if(poll!==channel||socketJoined)return false;
       const response = await fetch(presencePath(POLL_JOIN_URL), {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ name: getName(), ...(worldResumeToken ? { resumeToken: worldResumeToken } : {}),
-          ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) }),signal:AbortSignal.timeout(4000),
+          ...passportJoin(), ...(domain==='summit'&&guestHandshake.mode()!=='persistent'?{presenceFrame:summitPresenceFrame}:{}) }),signal:AbortSignal.timeout(4000),
       });
       if (!response.ok) return false;
       const data = await response.json() as { session?: unknown };
@@ -493,6 +498,8 @@ export function createTownPresence(
 
   function switchDomain(next: string, nextScene = scene) {
     if (domain === next) return;
+    // Legacy room selection cannot authorize a durable domain switch.
+    if(guestHandshake.mode()==='persistent'){guestPoseSuspended=true;return;}
     resetRetry();
     disconnect(true);
     worldResumeToken = undefined;
@@ -536,6 +543,7 @@ export function createTownPresence(
         fireworks?: boolean; firecrackers?: boolean; bell?: boolean; theme?: FireworksTheme; from?: number; waitMs?: number; totalMs?: unknown; at?: unknown;
         nonce?: string; accepted?: boolean; iceThrone?: boolean; crowned?: boolean; summitPassport?: boolean;
         worldDomain?: unknown; worldRevision?: unknown; worldResumeToken?: unknown;
+        persistentGuest?:unknown;restoredWorldFoot?:unknown;
         cableLine?: boolean; line?: unknown; flags?: unknown; openedAt?: unknown; wokeAt?: unknown; presenceFrame?:unknown; passportCredential?:unknown;
         icePalaceRites?: boolean; present?: unknown; requestId?: unknown;
         townNightWindow?: unknown; townOutdoorWeather?: unknown; townOutdoorWeatherDawnEpoch?: unknown; state?: unknown;
@@ -733,6 +741,23 @@ export function createTownPresence(
       const id = message.id!;
       if (message.type === 'join' && typeof message.name === 'string') {
         if (message.self) {
+          if(guestHandshake.mode()==='persistent'){
+            if(message.persistentGuest!==true||typeof message.worldDomain!=='string'||!registeredWorldDomains.has(message.worldDomain)||!Number.isSafeInteger(message.worldRevision)||Number(message.worldRevision)<0){connectionLost();return;}
+            const restored=message.restoredWorldFoot as PresencePose|undefined;
+            const revision=Number(message.worldRevision),target=message.worldDomain;
+            // A persisted remote landing may only be restored by its real host.
+            if(target!==domain||revision!==domainRevision||(restored&&!acceptedDomainSnapshot)){
+              if(!restored||![restored.east,restored.north,restored.height,restored.yaw].every(Number.isFinite)||!guestRestore){guestPoseSuspended=true;connectionLost();return;}
+              const next=guestRestore(target,revision,restored);if(!next){guestPoseSuspended=true;connectionLost();return;}
+              const registered=registeredWorldDomains.get(target)!;
+              const wire=worldFootToPresenceLocal(registered,restored);if(!wire){connectionLost();return;}
+              Object.assign(local,target.startsWith('alien-')?wire:restored,{yaw:restored.yaw});
+              avatarScene=next;avatars?.setScene(next);
+            }
+            domain=target;domainRevision=revision;centralDomainTransfer=true;
+            acceptedDomainSnapshot=Object.freeze({domainId:target,revision});
+            guestPoseSuspended=false;
+          }
           if (centralDomainTransfer && acceptedDomainSnapshot &&
               (message.worldDomain !== acceptedDomainSnapshot.domainId || message.worldRevision !== acceptedDomainSnapshot.revision)) {
             // Do not publish a prior sky/alien room pose into a fresh town peer
@@ -742,7 +767,7 @@ export function createTownPresence(
           if (typeof message.worldResumeToken === 'string' && /^[A-Za-z0-9_-]{43}$/.test(message.worldResumeToken)) {
             worldResumeToken = message.worldResumeToken;
           }
-          if((domain==='summit')!==(message.presenceFrame===summitPresenceFrame)){connectionLost();return;}
+          if(guestHandshake.mode()!=='persistent'&&(domain==='summit')!==(message.presenceFrame===summitPresenceFrame)){connectionLost();return;}
           if (receivingFrom === 'ws') {
             socketJoined = true;
             if (poll) promoteFromPoll();
@@ -796,6 +821,7 @@ export function createTownPresence(
           lastPosition = lastHeightYaw = -1;
           moving = false;
           remaining = 0;
+          if(acceptedDomainSnapshot)try{onAcceptedDomainSnapshotChange?.(acceptedDomainSnapshot);}catch{/* host observer */}
         } else if (roster.has(id) || roster.size < 64) {
           if (message.crowned === true) crownedId = id;
           if (isTownAvatarPose(message.pose)) pendingActivityPoses.set(id, message.pose);
@@ -848,7 +874,7 @@ export function createTownPresence(
     const valid = visitPresenceSnapshot(data, (id, localEast, localNorth, localHeight, yaw, sequence) => {
       const registration = registeredWorldDomains.get(domain);
       const received = centralDomainTransfer && registration
-        ? { east: localEast, north: localNorth, height: localHeight }
+        ? domain.startsWith('alien-')?{east:localEast,north:localNorth,height:localHeight}:presenceLocalFootToWorld(registration,{east:localEast,north:localNorth,height:localHeight})
         : domain === 'sky'
         ? fromSkyCityPresencePose({ east: localEast, north: localNorth, height: localHeight })
         : domain === 'summit'
@@ -882,7 +908,11 @@ export function createTownPresence(
     if (valid) for (const actor of actors.values()) if (actor.seen !== stamp) actors.delete(actor.id);
   }
 
-  function connect() {
+  async function connect() {
+    if(connectingGuest)return;connectingGuest=true;
+    try{await guestHandshake.ensure();}catch{connectingGuest=false;connectionLost();return;}
+    connectingGuest=false;
+    if(!inTown||socket||document.visibilityState!=='visible'||(guestHandshake.mode()==='persistent'&&poll))return;
     try {
       const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
       const ws = new WebSocket(`${protocol}//${location.host}${presencePath('/presence')}`);
@@ -897,7 +927,7 @@ export function createTownPresence(
         if (socket === ws) {
           link.socketOpened();
           try { ws.send(JSON.stringify({ type: 'join', name: getName(), ...(worldResumeToken ? { resumeToken: worldResumeToken } : {}),
-            ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) })); }
+            ...passportJoin(), ...(domain==='summit'&&guestHandshake.mode()!=='persistent'?{presenceFrame:summitPresenceFrame}:{}) })); }
           catch { connectionLost(); }
         }
       };
@@ -908,7 +938,7 @@ export function createTownPresence(
 
   function sendPose(dt: number) {
     const active = socket;
-    if (!haveId || (!poll && active?.readyState !== WebSocket.OPEN)) return;
+    if (!haveId || guestPoseSuspended || (!poll && active?.readyState !== WebSocket.OPEN)) return;
     remaining -= dt;
     // 备用通道下状态上报降频：采样间隔由 0.1 s 放宽到 0.5 s（2 Hz），只发最新一帧。
     const interval = poll ? pollSampleIntervalSeconds : sampleInterval;
@@ -916,11 +946,9 @@ export function createTownPresence(
     remaining = remaining > -interval ? remaining + interval : interval;
     if (centralDomainTransfer) {
       const registration = registeredWorldDomains.get(domain);
-      if (!registration || !validLocalPresenceFoot(registration, local)) return;
-      // `local` already is the active room's local position. The server
-      // separately converts its authoritative record to canonical world
-      // coordinates for policy evaluation and foot telemetry.
-      writePresencePose(local, seq, outgoing);
+      const wire=registration&&(domain.startsWith('alien-')?local:worldFootToPresenceLocal(registration,local));
+      if(!registration||!wire||!validLocalPresenceFoot(registration,wire))return;
+      writePresencePose({...wire,yaw:local.yaw},seq,outgoing);
     } else if (domain === 'mountain') {
       if (!isMountainPresenceFoot(local.east, local.north, local.height)) return;
       writePresencePose({ ...local, north: local.north - mountainPresenceNorthOrigin }, seq, outgoing);
@@ -1247,6 +1275,9 @@ export function createTownPresence(
     cableRideSnapshot: ():CableRideSnapshot|undefined => cableRide.snapshot(),
     cableRideSupported: () => cableRide.supported(),
     cableRideConnected: () => cableRide.connected(),
+    persistentGuestMode:()=>guestHandshake.mode()==='persistent',
+    onPersistentGuestRestore(handler:(domainId:string,revision:number,foot:PresencePose)=>Scene|undefined){guestRestore=handler;},
+    suspendGuestPose(suspended:boolean){if(guestHandshake.mode()==='persistent')guestPoseSuspended=suspended;},
     currentWorldDomain: () => domain,
     onCableRideSnapshot(handler:(snapshot:CableRideSnapshot|undefined,supported:boolean,connected:boolean)=>void) {
       cableRide.onChange(handler);
@@ -1262,13 +1293,15 @@ export function createTownPresence(
       domainRevision = reply.revision;
       acceptedDomainSnapshot = Object.freeze({ domainId: reply.domain, revision: reply.revision });
       centralDomainTransfer = true;
+      guestPoseSuspended=false;
       // Resolver replies and accepted-foot telemetry use canonical world
       // coordinates; viewer physics and the 12-byte Presence record use this
       // room's independent local frame. Do not leak a 1km/2km sample origin
       // into local movement or the legacy codec.
-      local.east = localLanding.east;
-      local.north = localLanding.north;
-      local.height = localLanding.height;
+      const viewerLanding=reply.domain.startsWith('alien-')?localLanding:reply.landing;
+      local.east = viewerLanding.east;
+      local.north = viewerLanding.north;
+      local.height = viewerLanding.height;
       local.yaw = reply.landing.yaw;
       acceptedDomainFoot.seed(reply.domain, reply.revision, reply.landing);
       try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observer cannot undo an accepted server transfer. */ }
@@ -1278,7 +1311,7 @@ export function createTownPresence(
       lastPosition = lastHeightYaw = -1;
       remaining = 0;
       try { onAcceptedDomainSnapshotChange?.(acceptedDomainSnapshot); } catch { /* Observers cannot roll back an accepted server transfer. */ }
-      return Object.freeze({ ...localLanding, yaw: reply.landing.yaw });
+      return Object.freeze({ ...viewerLanding, yaw: reply.landing.yaw });
     },
     /** Last server-accepted domain and revision; retained across disconnect for recovery checks. */
     acceptedWorldDomainSnapshot: (): AcceptedPresenceDomainSnapshot | undefined => acceptedDomainSnapshot,
