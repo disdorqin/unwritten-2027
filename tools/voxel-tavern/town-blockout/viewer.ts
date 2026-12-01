@@ -62,7 +62,7 @@ import { type TownHousePortal } from './town-house-portals';
 import { createHouseDoorBook, findHouseDoorLanding, houseDoorBookCopy, recordHouseDoorVisit, renderHouseDoorBook } from './town-house-door-book';
 import { prewarmHouseDoorTextures } from './town-house-door-textures';
 import './town-house-door-book.css';
-import { addForestDensity, forestPanoramaWideAt } from './forest-density';
+import { addForestDensity } from './forest-density';
 import { addStreetscape } from './streetscape';
 import { mountZa32StreetProps } from './town-za32-street-props';
 import { mountTownFillNorth } from './town-fill-north';
@@ -1155,7 +1155,6 @@ const forest = addForestDensity(landscape, grid,
   (east, north, radius) => districts.keepClear(east, north, radius) ||
     streetscape.occupied(east, north, radius) || pineCamp.keepClear(east, north, radius),
   (east, north, radius) => extensionRoadClearance(east, north, radius) || railway.keepClear(east, north, radius) || extensionStreetClearance(east, north, radius));
-let forestPanoramaWide=false;
 const snowfall = createSnowfall(scene);
 const summitSnowfall = createSnowfall(cloudRoute.scene);
 const townWeatherVisual=createSouthWeatherVisual(snowfall,particleDensityScale);
@@ -4711,8 +4710,7 @@ renderer.setAnimationLoop(now => {
       !previewOptions.has('pPerfCompare')&&!previewOptions.has('mTerrainCullOff');
     prepareTerrain(camera.position.x,-camera.position.z,false,false,visualSnowCover,walkingTerrainCull?camera:cullCamera,walkingTerrainCull);
     productionRidge?.updateView(camera.position.x,-camera.position.z,!previewOptions.has('mRidgeDistantOff'));
-    const wideForest=forestPanoramaWideAt(camera.position.x,-camera.position.z,forestPanoramaWide);
-    if(wideForest!==forestPanoramaWide){forestPanoramaWide=wideForest;forest.setPanorama(wideForest);}
+    forest.setPanoramaAt(camera.position.x,-camera.position.z);
   }
   const terrainMs = profileTown ? performance.now() - detailStartedAt : 0;
   stampMarkers.visible = stampSites.some(site =>
