@@ -181,14 +181,19 @@ try {
   const base = `http://${host}:${port}`;
   presence = startNode([join(compiled, 'presence', 'index.js')], {
     NODE_ENV: 'production', PRESENCE_HOST: host, PRESENCE_PORT: String(ports.town),
-    PRESENCE_MOUNTAIN_PORT: String(ports.mountain), PRESENCE_WEST_PORT: String(ports.west),
-    PRESENCE_SKY_PORT: String(ports.sky),
+    ...(persistent ? {
+      PRESENCE_UNIFIED_DOMAINS:'on',PRESENCE_PERSISTENT_GUESTS:'on',PRESENCE_GUEST_LEDGER_DIR:ledger,
+      PRESENCE_MOUNTAIN_PORT:undefined,PRESENCE_WEST_PORT:undefined,PRESENCE_SKY_PORT:undefined,
+      PRESENCE_SUMMIT_PORT:undefined,PRESENCE_MINE_PORT:undefined,PRESENCE_MINE2_PORT:undefined,
+      PRESENCE_SUMMIT_PASSPORT:undefined,
+    } : {PRESENCE_MOUNTAIN_PORT:String(ports.mountain),PRESENCE_WEST_PORT:String(ports.west),PRESENCE_SKY_PORT:String(ports.sky)}),
+    TOWN_WEATHER_WARNING_RECEIPT:join(temporary,'town-weather-warning-receipt.json'),
     TOWN_NIGHT_SCHEDULE: JSON.stringify({
       // Start in daylight and let the canonical first-night beacon occur
       // during the real route. The previous near-immediate cue could fire
       // before the browser subscribed to the west-domain night feed, leaving
       // a later WS peer without the receipt-backed permission snapshot.
-      dawnEpoch: Date.now() - 300_000,
+      dawnEpoch: Date.now() - (persistent ? 20_000 : 300_000),
       beaconOffsetsAfterDusk: Array.from({length:12},(_,day)=>50_000+day*11_000),
       cueFreshnessMs: 60_000,
     }),
