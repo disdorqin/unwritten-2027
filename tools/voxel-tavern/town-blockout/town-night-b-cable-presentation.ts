@@ -1,4 +1,4 @@
-import {Color,Fog,type Scene} from 'three';
+import {Color,type Scene} from 'three';
 import {summitCableSpec} from './main-summit-cable';
 import type {CableRideFrame} from './town-night-b-summit-ride-host';
 import type {Friend3TravelAudio} from './town-friend3-travel-audio';
@@ -25,8 +25,12 @@ export function createNightBCablePresentation(){
  function apply(scene:Scene,frame?:CableRideFrame){
   beginFrame();
   const amount=nightBCableCloudAmount(frame);
-  if(amount<=0||!(scene.fog instanceof Fog))return;
-  const fog=scene.fog,background=scene.background,saved={near:fog.near,far:fog.far,color:fog.color.clone()};
+  // The production viewer bundle and Node test runner may load Three through
+  // different module conditions (ESM/CJS), so `instanceof Fog` is not a
+  // reliable scene capability check across that boundary.
+  const fog=scene.fog;
+  if(amount<=0||!fog||!('isFog'in fog)||fog.isFog!==true)return;
+  const background=scene.background,saved={near:fog.near,far:fog.far,color:fog.color.clone()};
   restore=()=>{fog.near=saved.near;fog.far=saved.far;fog.color.copy(saved.color);scene.background=background;};
   fog.near=saved.near*(1-amount)+.75*amount;
   fog.far=saved.far*(1-amount)+2.6*amount;
