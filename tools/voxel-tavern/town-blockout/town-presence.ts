@@ -54,6 +54,7 @@ import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
+import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, presenceLocalFootToWorld, validatePresenceWorldDomains,
   worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
 
@@ -227,6 +228,11 @@ export function createTownPresence(
   let domain: string = 'town';
   let centralDomainTransfer = false;
   let domainRevision = 0;
+  const acceptedDomainFoot = createWorldDomainFootClient((domainId, foot) => {
+    const registration = registeredWorldDomains.get(domainId);
+    return !!registration && !!worldFootToPresenceLocal(registration, foot);
+  });
+  let onAcceptedDomainFootChange: ((foot: AcceptedWorldDomainFoot | undefined) => void) | undefined;
   function presencePath(path: string) {
     // Accepted moves stay on the primary authoritative socket. Legacy
     // isolated-room paths remain available only to their original transitions.
@@ -433,6 +439,8 @@ export function createTownPresence(
     // Resource hosts must release the departed world's scene resources. Keep
     // the accepted revision in acceptedDomainSnapshot for server recovery.
     try { onAcceptedDomainSnapshotChange?.(undefined); } catch { /* Observers cannot interrupt teardown. */ }
+    acceptedDomainFoot.clear();
+    try { onAcceptedDomainFootChange?.(undefined); } catch { /* Foot observers cannot interrupt teardown. */ }
     cableClockReady=false;cableLease.invalidate();
     cableLineSupported=false;clearCableFrames();
     townNight.disconnect();
@@ -533,6 +541,12 @@ export function createTownPresence(
           // The matching validated server result is the only accepted callback.
           // This module intentionally does not change room or scene state.
           onWorldDomainTransferAccepted?.(message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>);
+        }
+        return;
+      }
+      if (message.type === 'world-domain-foot') {
+        if (haveId && centralDomainTransfer && acceptedDomainFoot.receive(message)) {
+          try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observers cannot affect presence state. */ }
         }
         return;
       }
@@ -1220,6 +1234,8 @@ export function createTownPresence(
       local.north = reply.landing.north;
       local.height = reply.landing.height;
       local.yaw = reply.landing.yaw;
+      acceptedDomainFoot.seed(reply.domain, reply.revision, reply.landing);
+      try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observer cannot undo an accepted server transfer. */ }
       avatarScene = nextScene;
       avatars?.setScene(avatarScene);
       actors.clear(); renderList.length = 0; remoteActivityPoses.clear(); pendingActivityPoses.clear();
@@ -1230,6 +1246,12 @@ export function createTownPresence(
     },
     /** Last server-accepted domain and revision; retained across disconnect for recovery checks. */
     acceptedWorldDomainSnapshot: (): AcceptedPresenceDomainSnapshot | undefined => acceptedDomainSnapshot,
+    /** Last server-issued/normalized Presence foot for this accepted domain; not a collision or authorization grant. */
+    acceptedWorldDomainFoot: (): AcceptedWorldDomainFoot | undefined => acceptedDomainFoot.current(),
+    onAcceptedWorldDomainFootChange(handler: (foot: AcceptedWorldDomainFoot | undefined) => void) {
+      onAcceptedDomainFootChange = handler;
+      try { handler(haveId ? acceptedDomainFoot.current() : undefined); } catch { /* Observers cannot affect the session. */ }
+    },
     /** Accepted state is emitted only after local apply succeeds; undefined means release the prior host. */
     onAcceptedWorldDomainSnapshotChange(handler: (snapshot: AcceptedPresenceDomainSnapshot | undefined) => void) {
       onAcceptedDomainSnapshotChange = handler;

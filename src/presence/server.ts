@@ -1647,6 +1647,16 @@ export async function createPresenceServer(options: Options = {}) {
     peer.record = record;
     peer.recordAt=time;
     peer.version++;
+    // Once the sole unified service has accepted a domain transition, echo its
+    // normalized v1 pose to this peer only. This lets existing scene hosts read
+    // the server's current Presence record without changing the 12-byte frame;
+    // it is not a claim that Presence simulates collision or walking physics.
+    if (options.worldDomainEndpoints?.length && peer.worldRevision > 0 && domain) {
+      const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
+      if (foot) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
+        revision: peer.worldRevision, version: peer.version,
+        foot: { ...foot, yaw: record.yaw * Math.PI * 2 / 65_536 } }));
+    }
     if(!options.summitRoom)observeIceThrone(peer, time);
   }
 
