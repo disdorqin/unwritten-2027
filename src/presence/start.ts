@@ -18,6 +18,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 
+export type PresenceWorldTransferResolver = NonNullable<
+  NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
+>;
+export type PresenceStartOptions = Readonly<{
+  /**
+   * Optional adapter to an already-existing authenticated server policy.
+   * Omitted by every current entry point, so formal transfers remain locked.
+   * This resolver is wired only to the primary authority; legacy isolated
+   * ports are intentionally not given a second transfer authority.
+   */
+  resolveWorldDomainTransfer?: PresenceWorldTransferResolver;
+}>;
+
 // The town night clock is core game canon (one game day = 10 minutes:
 // 6 daylight, 4 night; the thirteenth bell sounds 60 s after dusk), so it
 // defaults ON. TOWN_NIGHT_SCHEDULE / TOWN_NIGHT_BEACON_RECEIPT override it.
@@ -34,7 +47,8 @@ const defaultTownNightSchedule = JSON.stringify({
 });
 const defaultTownNightBeaconReceipt = '/tmp/town-night-beacon-receipt.json';
 
-export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number) {
+export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number,
+  options: PresenceStartOptions = {}) {
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
   const townNight = readTownNightOptions(
     process.env.TOWN_NIGHT_SCHEDULE || defaultTownNightSchedule,
@@ -56,6 +70,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
+    ...(options.resolveWorldDomainTransfer
+      ? { resolveWorldDomainTransfer: options.resolveWorldDomainTransfer } : {}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     requireSummitCableRelease:true,
