@@ -20,6 +20,7 @@ function orthogonal(m:Matrix4){
  * per-leaf model transforms and original collision/interaction identities.
  * Rendering substitutes a spatial instance batch for compatible box leaves. */
 export function createCraterPropBatches(cell=48){
+ const targets=new Set<Object3D>();
  const jobs:Job[]=[],batches:Batch[]=[],masked:{m:Mesh;mask:number}[]=[],active:InstancedMesh[]=[];
  const inverse=new Matrix4(),relative=new Matrix4(),frustum=new Frustum(),vp=new Matrix4();
  const white=new MeshLambertMaterial(),reference=new MeshLambertMaterial(),plainCache=new Map<MeshLambertMaterial,boolean>();
@@ -38,11 +39,20 @@ export function createCraterPropBatches(cell=48){
  }
  let stats={batches:0,savedDraws:0,extraTriangles:0};
  function restore(){for(const x of masked)x.m.layers.mask=x.mask;masked.length=0;for(const p of active){p.visible=false;p.layers.mask=0;}active.length=0;}
- function dispose(){restore();for(const b of batches){b.proxy.removeFromParent();b.proxy.dispose();}batches.length=0;jobs.length=0;resetChecks();white.dispose();}
+ function dispose(){restore();for(const b of batches){b.proxy.removeFromParent();b.proxy.dispose();}batches.length=0;jobs.length=0;targets.clear();resetChecks();white.dispose();}
  function register(roots:readonly Object3D[]){
-  dispose();const targets=new Set<Object3D>();
-  for(const r of roots){if(approved.has(r.name))targets.add(r);for(const child of r.children)if(approved.has(child.name))targets.add(child);}
-  for(const root of targets){
+  const next=new Set<Object3D>();
+  for(const r of roots){if(approved.has(r.name))next.add(r);for(const child of r.children)if(approved.has(child.name))next.add(child);}
+  if(next.size===targets.size&&[...next].every(root=>targets.has(root)))return;
+  restore();resetChecks();
+  for(let i=batches.length-1;i>=0;i--)if(!next.has(batches[i].root)){
+   const [batch]=batches.splice(i,1);batch.proxy.removeFromParent();batch.proxy.dispose();
+  }
+  for(let i=jobs.length-1;i>=0;i--)if(!next.has(jobs[i].root))jobs.splice(i,1);
+  for(const root of targets)if(!next.has(root))targets.delete(root);
+  for(const root of next){
+   if(targets.has(root))continue;
+   targets.add(root);
    root.updateWorldMatrix(true,true);inverse.copy(root.matrixWorld).invert();const bins=new Map<string,Leaf[]>();
    root.traverse(o=>{
     if(!eligible(o,geometryChecks,materialChecks)||!o.visible||!parentVisible(o.parent,root)||!o.layers.mask)return;

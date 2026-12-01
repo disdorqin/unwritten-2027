@@ -25,11 +25,11 @@ export async function productionTurnProfile(origin, out) {
     new PerformanceObserver(list => longTasks.push(...list.getEntries().map(({startTime,duration})=>({startTime,duration})))).observe({entryTypes:['longtask']});
     let latest, last;
     document.addEventListener('town-p1-render-profile', ({detail})=>{
-      const {draws,tris,renderCpuMs,gpuMs,excludedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs} = detail;
-      latest={draws,tris,renderCpuMs,gpuMs,excludedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs};
+      const {draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs} = detail;
+      latest={draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs};
     });
     document.addEventListener('town-frame-profile', ({detail})=>{
-      if(latest) Object.assign(latest,{detailMs:detail.detailMs,weatherMs:detail.weatherMs,cameraY:detail.cameraY});
+      if(latest) Object.assign(latest,{detailMs:detail.detailMs,weatherMs:detail.weatherMs,cameraY:detail.cameraY,east:detail.actualFoot?.east,north:detail.actualFoot?.north});
     },true);
     function frame(t){
       rows.push({at:t,gapMs:last===undefined?null:t-last,render:latest, ...p.read(),...(p.read().shaderCompiles?{shaders:d.read().variants}:null)});
@@ -50,7 +50,8 @@ export async function productionTurnProfile(origin, out) {
       const page=await ctx.newPage();
       await page.addInitScript({content:probe.text});
       page.on('pageerror',e=>arm.errors.push(e.message));
-      page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
+      page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text()+' '+m.location().url);});
+      page.on('response',r=>{if(r.status()>=400)arm.errors.push('HTTP '+r.status()+' '+new URL(r.url()).pathname);});
       page.on('websocket',ws=>{if(new URL(ws.url()).pathname.startsWith('/presence'))ws.on('framereceived',()=>arm.presenceFrames++);});
       const start=Date.now();
       await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure'+(mode==='stable'?'&pStablePointLights':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
