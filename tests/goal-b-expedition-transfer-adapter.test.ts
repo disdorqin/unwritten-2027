@@ -48,7 +48,7 @@ function rig() {
   };
   const adapter = createGoalBExpeditionTransferAdapter(host);
   return {
-    adapter, read: () => ({ ...state }), foot: () => ({ ...feet }), committed, prepared, discarded,
+    adapter, host, read: () => ({ ...state }), foot: () => ({ ...feet }), committed, prepared, discarded,
     allow(value: boolean) { allow = value; },
     stand(value: boolean) { canStand = value; },
     support(value: boolean) { hasSupport = value; },
@@ -145,6 +145,15 @@ test('a retried expedition request replays its accepted result without a second 
   assert.deepEqual(retry, first);
   assert.equal(t.committed.length, 1);
   assert.deepEqual(t.read(), { revision: 4, domainId: isles.domainId });
+});
+
+test('deferred server mode validates the canonical transaction but leaves the only state write to Presence', async () => {
+  const t = rig();
+  const adapter = createGoalBExpeditionTransferAdapter(t.host, { deferCommit: true });
+  assert.equal((await adapter.request('pilot', isles.domainId, 'expedition-deferred-0001')).kind, 'entered');
+  assert.deepEqual(t.read(), { revision: 3, domainId: goalBExpeditionHubDomain });
+  assert.equal(t.committed.length, 0, 'the policy adapter must not commit a second domain authority');
+  assert.deepEqual(t.prepared, [isles.domainId]);
 });
 
 test('concurrent duplicate expedition packets share one prepare and one atomic commit', async () => {

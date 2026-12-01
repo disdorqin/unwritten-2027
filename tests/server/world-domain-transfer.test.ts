@@ -148,8 +148,10 @@ test('all six Goal-B landing rooms remain independently bounded to 512m wire-loc
     assert.deepEqual({ width: domain.width, depth: domain.depth, height: domain.height },
       { width: 512, depth: 512, height: 512 }, `${id} must not inherit a global coordinate frame`);
     const edge = { east: 512, north: 512, height: 512 };
-    assert.deepEqual(worldFootToPresenceLocal(domain, edge), edge, `${id} edge should fit v1 centimetres`);
-    assert.deepEqual(presenceLocalFootToWorld(domain, edge), edge, `${id} remains its own local origin`);
+    const world = presenceLocalFootToWorld(domain, edge);
+    assert.ok(world, `${id} local edge should decode to canonical terrain coordinates`);
+    assert.deepEqual(worldFootToPresenceLocal(domain, world), edge, `${id} local frame round trips without changing v1 centimetres`);
+    assert.notEqual(world.east, 2_048, 'sample origins stay outside the wire record; no global 2km point is encoded directly');
   }
 });
 

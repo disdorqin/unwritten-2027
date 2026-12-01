@@ -69,7 +69,7 @@ function sampledPoint(host: GoalBExpeditionTransferHost, domainId: string, ancho
  */
 export function createGoalBExpeditionTransferAdapter(
   host: GoalBExpeditionTransferHost,
-  options: Readonly<{ reachMetres?: number }> = {},
+  options: Readonly<{ reachMetres?: number; deferCommit?: boolean }> = {},
 ) {
   const idempotency = createIdempotentRequestCache<GoalBExpeditionTransferResult>();
   const reach = options.reachMetres ?? 2.12;
@@ -128,14 +128,18 @@ export function createGoalBExpeditionTransferAdapter(
     }
 
     const next = { revision: current.revision + 1, domainId: targetDomain };
+    const guard = () => {
+      const acceptedFeet = host.pose(playerId, sourceDomain);
+      return host.ready(sourceDomain) && host.ready(targetDomain) &&
+        isPose(acceptedFeet) && withinReach(acceptedFeet, sourceAnchor, reach) &&
+        host.authorized(playerId, sourceDomain, targetDomain) && host.canStand(targetDomain, landing);
+    };
     let committed = false;
     try {
-      committed = await host.commit(playerId, current.revision, next, { ...landing }, () => {
-        const acceptedFeet = host.pose(playerId, sourceDomain);
-        return host.ready(sourceDomain) && host.ready(targetDomain) &&
-          isPose(acceptedFeet) && withinReach(acceptedFeet, sourceAnchor, reach) &&
-          host.authorized(playerId, sourceDomain, targetDomain) && host.canStand(targetDomain, landing);
-      });
+      // A presence-server adapter performs only its final read-side guard
+      // here. The one actual write is deferred to createPresenceServer's
+      // source-revision compare-and-swap after this resolver returns.
+      committed = options.deferCommit ? guard() : await host.commit(playerId, current.revision, next, { ...landing }, guard);
     } catch { committed = false; }
 
     if (!committed) {

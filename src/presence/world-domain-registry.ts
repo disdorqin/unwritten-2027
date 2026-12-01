@@ -35,12 +35,21 @@ export const defaultPresenceWorldDomains: readonly PresenceWorldDomain[] = Objec
   { id: 'underground/link/minus165-to-minus190', width: 121, depth: 31, height: 29,
     origin: { east: 501, north: 17, height: -190 } },
   { id: 'weiyang-hub', width: 512, depth: 512, height: 512 },
-  { id: 'alien-red-landing', width: 512, depth: 512, height: 512 },
-  { id: 'alien-red-quarry', width: 512, depth: 512, height: 512 },
-  { id: 'alien-garden-dome', width: 512, depth: 512, height: 512 },
-  { id: 'alien-garden-isles', width: 512, depth: 512, height: 512 },
-  { id: 'alien-signal-relay', width: 512, depth: 512, height: 512 },
-  { id: 'alien-signal-observatory', width: 512, depth: 512, height: 512 },
+  // Wire coordinates remain 0..512 m in every landing room. These origins
+  // bridge each independent frame to its frozen GA21 canonical sample grid;
+  // no 1 km/2 km global geometry coordinate enters the legacy uint16 frame.
+  { id: 'alien-red-landing', width: 512, depth: 512, height: 512,
+    origin: { east: 0, north: 0, height: 0 } },
+  { id: 'alien-red-quarry', width: 512, depth: 512, height: 512,
+    origin: { east: 1024, north: 1024, height: 0 } },
+  { id: 'alien-garden-dome', width: 512, depth: 512, height: 512,
+    origin: { east: 0, north: 0, height: 0 } },
+  { id: 'alien-garden-isles', width: 512, depth: 512, height: 512,
+    origin: { east: 768, north: 768, height: 0 } },
+  { id: 'alien-signal-relay', width: 512, depth: 512, height: 512,
+    origin: { east: 0, north: 0, height: 0 } },
+  { id: 'alien-signal-observatory', width: 512, depth: 512, height: 512,
+    origin: { east: 1024, north: 512, height: 0 } },
 ]);
 
 export function validatePresenceWorldDomains(input: readonly PresenceWorldDomain[]) {

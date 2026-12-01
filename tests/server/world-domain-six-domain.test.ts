@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { WebSocket } from 'ws';
 import { createPresenceServer } from '../../src/presence/server.js';
-import { defaultPresenceWorldDomains } from '../../src/presence/world-domain-registry.js';
+import { defaultPresenceWorldDomains, presenceLocalFootToWorld, worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
 import { RECORD_BYTES } from '../../src/presence/protocol.js';
 
 const sixLandingDomains = [
@@ -44,9 +44,14 @@ test('one real Presence candidate commits and returns all six registered 512m do
       if (!entering && !returning) return { kind: 'rejected', reason: 'locked' } as const;
       const index = entering ? sixLandingDomains.indexOf(request.targetDomain as typeof sixLandingDomains[number]) :
         sixLandingDomains.indexOf(request.sourceDomain as typeof sixLandingDomains[number]);
-      return { kind: 'accepted', targetDomain: request.targetDomain, landing: entering
-        ? { east: 64 + index * 48, north: 96 + index * 32, height: 8 + index, yaw: .25 * index }
-        : { east: 96 + index * 20, north: 96 + index * 16, height: 3, yaw: 0 } } as const;
+      const target = defaultPresenceWorldDomains.find(domain => domain.id === request.targetDomain)!;
+      const local = entering
+        ? { east: 64 + index * 48, north: 96 + index * 32, height: 8 + index }
+        : { east: 96 + index * 20, north: 96 + index * 16, height: 3 };
+      const world = presenceLocalFootToWorld(target, local);
+      assert.ok(world, `test landing must translate from ${request.targetDomain}'s local frame`);
+      return { kind: 'accepted', targetDomain: request.targetDomain,
+        landing: { ...world, yaw: .25 * index } } as const;
     },
   });
   t.after(() => server.close());
@@ -68,9 +73,12 @@ test('one real Presence candidate commits and returns all six registered 512m do
     assert.equal(entered.kind, 'accepted');
     assert.equal(entered.domain, targetDomain);
     assert.equal(entered.revision, ++revision);
-    assert.ok(entered.landing.east >= 0 && entered.landing.east <= 512);
-    assert.ok(entered.landing.north >= 0 && entered.landing.north <= 512);
-    assert.ok(entered.landing.height >= 0 && entered.landing.height <= 512);
+    const landingRegistration = defaultPresenceWorldDomains.find(domain => domain.id === targetDomain)!;
+    const localLanding = worldFootToPresenceLocal(landingRegistration, entered.landing);
+    assert.ok(localLanding, `${targetDomain} world landing must map back into its 512m local frame`);
+    assert.ok(localLanding.east >= 0 && localLanding.east <= 512);
+    assert.ok(localLanding.north >= 0 && localLanding.north <= 512);
+    assert.ok(localLanding.height >= 0 && localLanding.height <= 512);
     assert.equal(RECORD_BYTES, 12);
 
     const returnId = `six-domain-return-${index.toString().padStart(2, '0')}`;
@@ -79,8 +87,9 @@ test('one real Presence candidate commits and returns all six registered 512m do
     assert.equal(returned.kind, 'accepted');
     assert.equal(returned.domain, 'weiyang-hub');
     assert.equal(returned.revision, ++revision);
-    assert.ok(returned.landing.east >= 0 && returned.landing.east <= 512);
-    assert.ok(returned.landing.north >= 0 && returned.landing.north <= 512);
+    const hub = defaultPresenceWorldDomains.find(domain => domain.id === 'weiyang-hub')!;
+    const hubLanding = worldFootToPresenceLocal(hub, returned.landing);
+    assert.ok(hubLanding && hubLanding.east >= 0 && hubLanding.east <= 512 && hubLanding.north >= 0 && hubLanding.north <= 512);
   }
   assert.equal(revision, 12);
   assert.equal(server.stats().online, 1);
