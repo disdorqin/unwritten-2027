@@ -88,6 +88,8 @@ export function createAcceptedDomainSceneMount<T extends MountedDomainResource>(
   return Object.freeze({
     applyAcceptedState,
     dispose,
+    /** Read-only current resource for the accepted-domain host adapter. */
+    mountedResource: () => mounted,
     status: () => Object.freeze({
       disposed,
       desiredDomain,
