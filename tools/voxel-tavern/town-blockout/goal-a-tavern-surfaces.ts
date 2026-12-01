@@ -44,7 +44,7 @@ export function mountGoalATavernSurfaces(parent:Group){
  const floorMap=tavernSurfaceTexture('floor'),woodMap=tavernSurfaceTexture('wood'),darkMap=tavernSurfaceTexture('darkWood');
  floorMap.repeat.set(3,2);woodMap.repeat.set(2,1);
  const panelMap=tavernSurfaceTexture('panel');panelMap.repeat.set(6,1);
- const floorMat=new MeshLambertMaterial({map:floorMap,color:0xeee2d0}),wood=new MeshLambertMaterial({map:woodMap}),dark=new MeshLambertMaterial({map:darkMap}),panel=new MeshLambertMaterial({map:panelMap});
+ const floorMat=new MeshLambertMaterial({map:floorMap,color:0xeee2d0,emissive:0xa47749,emissiveMap:floorMap,emissiveIntensity:.39}),wood=new MeshLambertMaterial({map:woodMap,emissive:0x98673b,emissiveMap:woodMap,emissiveIntensity:.35}),dark=new MeshLambertMaterial({map:darkMap,emissive:0x6f4b2e,emissiveMap:darkMap,emissiveIntensity:.29}),panel=new MeshLambertMaterial({map:panelMap,emissive:0xa47749,emissiveMap:panelMap,emissiveIntensity:.43});
  function add(name:string,geometry:BoxGeometry|PlaneGeometry|ExtrudeGeometry,material:MeshLambertMaterial,p:Vector3){
   const m=new Mesh(geometry,material);m.name=name;m.position.copy(p);
   m.userData={owner:'goal-a',domainId:'underground/warrior-city',spaceId:'tavern',assetId:'goal-a/tavern/'+name,partId:'mesh',revision:'r1',state:'S0',kind:'static',resourceOwner:'goal-a/tavern-finish',supportId:'c2-tavern-original-shell'};
@@ -65,7 +65,7 @@ export function mountGoalATavernSurfaces(parent:Group){
  }
  // The masonry surround follows the existing firebox, with carved radial
  // voussoirs. The old physical hearth is untouched and no light is created.
- const hearthStone=tavernSurfaceTexture('stone'),stone=new MeshLambertMaterial({map:hearthStone,color:0x96938a});
+ const hearthStone=tavernSurfaceTexture('stone'),stone=new MeshLambertMaterial({map:hearthStone,color:0xaaa092,emissive:0x92613b,emissiveMap:hearthStone,emissiveIntensity:.36});
  const soot=new MeshLambertMaterial({color:0x201d1b});
  const flameMat=new MeshBasicMaterial({vertexColors:true});
  const logMat=new MeshLambertMaterial({map:darkMap,color:0x87705a});

@@ -178,7 +178,7 @@ export function createWarriorCityShell(){
  const group=new Group();group.name='u10-city-complete-street-shell';const geo=new BoxGeometry(),pose=new Object3D();
  const resources:{mesh:InstancedMesh;mat:MeshLambertMaterial;map:DataTexture}[]=[];
  for(const f of Object.keys(colors) as Family[]){
-   const rows=pieces.filter(p=>p.family===f&&!p.id.startsWith('tavern/'));if(!rows.length)continue;const map=texture(f),mat=new MeshLambertMaterial({map,...(f==='crystal'||f==='moon'?{emissive:new Color(colors[f]),emissiveIntensity:.65,emissiveMap:map}:{})});
+   const rows=pieces.filter(p=>p.family===f&&!p.id.startsWith('tavern/'));if(!rows.length)continue;const map=texture(f),mat=new MeshLambertMaterial({map,emissive:new Color(f==='crystal'||f==='moon'?colors[f]:f==='wood'||f==='tan'?0x5f4931:0x37434b),emissiveIntensity:f==='crystal'||f==='moon'?.65:.30,emissiveMap:map});
    // Spatial chunks prevent the entire 180m street from rendering around every corner.
    for(let start=0;start<180;start+=30){
     const chunk=rows.filter(p=>Math.min(179.999,Math.max(0,p.e))>=start&&Math.min(179.999,Math.max(0,p.e))<start+30);if(!chunk.length)continue;
@@ -189,7 +189,7 @@ export function createWarriorCityShell(){
  // retains its original material and batching. Brick dimensions stay exact.
  for(const f of Object.keys(colors) as Family[]){
   const rows=pieces.filter(p=>p.family===f&&p.id.startsWith('tavern/')&&!kaykitShellReplaces(p));if(!rows.length)continue;
-  const map=tavernSurfaceTexture(f==='wood'?'wood':f==='tan'?'wood':'stone'),mat=new MeshLambertMaterial({map,color:f==='shade'?0x8c949b:f==='tan'?0xd6c2a0:0xffffff});
+  const map=tavernSurfaceTexture(f==='wood'?'wood':f==='tan'?'wood':'stone'),mat=new MeshLambertMaterial({map,color:f==='shade'?0x8c949b:f==='tan'?0xd6c2a0:0xffffff,emissive:f==='wood'||f==='tan'?0x805638:0x444d52,emissiveMap:map,emissiveIntensity:.40});
   const mesh=new InstancedMesh(geo,mat,rows.length);mesh.name='warrior-city/tavern-shell/'+f;
   const c=new Color();rows.forEach((p,i)=>{pose.position.set(p.e,p.y,-p.n);pose.scale.set(p.w,p.h,p.d);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);const v=.81+.19*((i*13)%17)/16;mesh.setColorAt(i,c.setRGB(v,v,v))});
   mesh.computeBoundingSphere();group.add(mesh);resources.push({mesh,mat,map});

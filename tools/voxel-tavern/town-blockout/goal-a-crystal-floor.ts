@@ -14,7 +14,7 @@ export function mountGoalACrystalFloor(parent:Group,trailEast:(n:number)=>number
   pixels.set([value,value,value,255],(y*size+x)*4);
  }
  const map=new DataTexture(pixels,size,size);map.colorSpace=SRGBColorSpace;map.wrapS=map.wrapT=RepeatWrapping;map.magFilter=map.minFilter=NearestFilter;map.needsUpdate=true;
- const material=new MeshLambertMaterial({map,vertexColors:true,flatShading:true});
+ const material=new MeshLambertMaterial({map,vertexColors:true,flatShading:true,emissive:0x334747,emissiveMap:map,emissiveIntensity:.28});
  const patches=[[14,-1],[28,-1],[36,-1],[44,1],[88,-1],[94,1]].map(([n,s])=>({e:trailEast(n!)+s!*10.7,n:n!}));
  function knot(e:number,n:number){
   const near=Math.abs(e-trailEast(n)),river=e>=18&&e<=60&&n>=60&&n<=98;
@@ -28,7 +28,7 @@ export function mountGoalACrystalFloor(parent:Group,trailEast:(n:number)=>number
   const base=new Color(0x77766d).lerp(new Color(0x4d5455),wave*.8);
   let glow=0;
   for(const p of patches)glow=Math.max(glow,Math.exp(-((e-p.e)**2+(n-p.n)**2)/20));
-  base.multiplyScalar(.82+.18*wave);base.lerp(new Color(0x4c9390),glow*.52);
+  base.multiplyScalar(.92+.18*wave);base.lerp(new Color(0x6ca6a0),glow*.70);
   return base;
  }
  const meshes:Mesh[]=[];

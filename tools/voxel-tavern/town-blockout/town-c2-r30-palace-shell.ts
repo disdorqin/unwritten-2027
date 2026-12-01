@@ -218,7 +218,7 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
 
   const geometry = new BoxGeometry(1, 1, 1);
   const map=palaceStoneMap();
-  const material = new MeshLambertMaterial({map,emissive:0x455365,emissiveIntensity:.20});
+  const material = new MeshLambertMaterial({map,emissive:0x455365,emissiveMap:map,emissiveIntensity:.46});
   const masonry=blocks.filter(b=>!isCarvedPalaceShaft(b.solid));
   const mesh = new InstancedMesh(geometry, material, masonry.length);
   mesh.name = 'palace-masonry';
@@ -235,7 +235,7 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
   const columns=mountGoalAPalaceColumns(group,blocks,map);
   // The exact semicircle supports the irregular last cells of the tiled edge.
   const apronGeometry = new CylinderGeometry(arena.radius + .004, arena.radius + .004, .24, 128, 1, false, -Math.PI / 2, Math.PI);
-  const apronMaterial = new MeshLambertMaterial({ color: palette[1],map });
+  const apronMaterial = new MeshLambertMaterial({ color: palette[1],map,emissive:0x35414c,emissiveMap:map,emissiveIntensity:.30 });
   const apron = new Mesh(apronGeometry, apronMaterial);
   apron.name = 'vault-forecourt-slab';
   apron.position.set(0, palaceFloor - .122, -arena.centre[1]);

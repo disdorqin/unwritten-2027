@@ -160,6 +160,18 @@ test('C2 R02 warm pools are bounded by night and host light budget', () => {
   } finally { two.dispose(); }
 });
 
+test('C2 R02 mounted tavern obeys live budget revocation and recovery', () => {
+  let budget=2,night=true;
+  const tavern=mountTownC2R30Tavern({readLightBudget:()=>budget,readNight:()=>night});
+  try{
+    assert.equal(tavern.stats().realLightCount,2);
+    budget=0;tavern.sync();assert.equal(tavern.stats().realLightCount,0);
+    budget=1;tavern.sync();assert.equal(tavern.stats().realLightCount,1);
+    night=false;tavern.sync();assert.equal(tavern.stats().realLightCount,0);
+    night=true;budget=2;tavern.sync();assert.equal(tavern.stats().realLightCount,2);
+  }finally{tavern.dispose();}
+});
+
 test('C2 R02 dispose is idempotent and releases only owned GPU resources once', () => {
   const parent = new Group();
   const tavern = mountTownC2R30Tavern({ parent, readNight: () => true, readLightBudget: () => 2 });

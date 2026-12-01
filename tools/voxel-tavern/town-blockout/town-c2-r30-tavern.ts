@@ -357,6 +357,7 @@ export type C2R30TavernScene = Readonly<{
   colliders: readonly C2R30TavernCollider[];
   canStand(e: number, n: number, y?: number, r?: number): boolean;
   stats(): C2R30TavernStats;
+  sync(): void;
   dispose(): void;
 }>;
 
@@ -438,18 +439,23 @@ export function mountTownC2R30Tavern(options: Readonly<{
   // Two bounded warm pools: one over the bar, one at the hearth. The host's
   // night/light budget can dim them; they never leak beyond the tavern room.
   const lights: PointLight[] = [];
-  const night = options.readNight?.() !== false;
-  const budget = night ? Math.max(0, Math.floor(options.readLightBudget?.() ?? 2)) : 0;
+  // Underground ambience stays warm; the host can withdraw real lights live.
+  // Budget changes must not leave lights allocated at a previous room's quota.
   const lightSpecs = [
     { e: 125, y: 3.24, n: 22.7, color: 0xffb96b, power: 22 },
     { e: 121.2, y: .8, n: 22.3, color: 0xffa050, power: 18 },
   ];
-  for (const spec of lightSpecs.slice(0, budget)) {
-    const light = new PointLight(spec.color, spec.power, 11, 2);
-    light.name = 'town-c2-r30-tavern/warm-pool';
-    light.position.set(spec.e, spec.y, -spec.n);
-    group.add(light);
-    lights.push(light);
+  function sync() {
+    if(disposed)return;
+    const requested=options.readLightBudget?.()??2;
+    const budget=options.readNight?.()===false||!Number.isFinite(requested)?0:Math.min(lightSpecs.length,Math.max(0,Math.floor(requested)));
+    while(lights.length>budget){const light=lights.pop()!;light.removeFromParent();light.dispose();}
+    while(lights.length<budget){
+      const spec=lightSpecs[lights.length]!;
+      const light=new PointLight(spec.color,spec.power,11,2);
+      light.name='town-c2-r30-tavern/warm-pool';light.position.set(spec.e,spec.y,-spec.n);
+      group.add(light);lights.push(light);
+    }
   }
 
   const solidPieces = pieces.filter(piece => piece.solid);
@@ -467,6 +473,7 @@ export function mountTownC2R30Tavern(options: Readonly<{
   }
 
   let disposed = false;
+  sync();
   function stats(): C2R30TavernStats {
     return Object.freeze({
       coordinateFrame: 'warrior-city-local-east-height-north' as const,
@@ -500,7 +507,7 @@ export function mountTownC2R30Tavern(options: Readonly<{
 
   options.parent?.add(group);
   return Object.freeze({
-    group, pieces, colliders, canStand, stats,
+    group, pieces, colliders, canStand, stats, sync,
     dispose() {
       if (disposed) return;
       disposed = true;
