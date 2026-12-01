@@ -1,0 +1,130 @@
+{
+  "commit": "9629acee7cf38d24271bd0f11bbe183308be9fed",
+  "three": "0.180.0",
+  "command": "node tools/verify-c2-molten-beads-webgl.mjs",
+  "rendererInfo": {
+    "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (AMD)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "near": {
+    "view": "near",
+    "distance": 5.581442465886395,
+    "beads": 640,
+    "instances": 640,
+    "colors": 640,
+    "cacheKey": "c2-molten-beads-near-read-15-v3",
+    "visible": true,
+    "programs": 3,
+    "calls": 3,
+    "triangles": 38776,
+    "samples": {
+      "center": [
+        41,
+        31,
+        20
+      ],
+      "warmRatio": 0.014592539307368205,
+      "coldRatio": 0.09084369540643304
+    },
+    "errors": []
+  },
+  "far": {
+    "view": "far",
+    "distance": 24.119701490690147,
+    "beads": 640,
+    "instances": 640,
+    "colors": 640,
+    "cacheKey": "c2-molten-beads-near-read-15-v3",
+    "visible": false,
+    "programs": 3,
+    "calls": 2,
+    "triangles": 8056,
+    "samples": {
+      "center": [
+        11,
+        13,
+        16
+      ],
+      "warmRatio": 0,
+      "coldRatio": 0
+    },
+    "errors": []
+  },
+  "rgba": {
+    "compiledPrograms": 1,
+    "pixel": [
+      255,
+      186,
+      108
+    ],
+    "errors": [],
+    "rgbaAttributeSize": 4
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "ff01-molten-near.png",
+    "ff01-molten-far.png",
+    "ff01-molten-rgba.png"
+  ],
+  "gates": [
+    {
+      "name": "webgl2",
+      "ok": true,
+      "detail": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    {
+      "name": "real-gpu",
+      "ok": true,
+      "detail": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "near-instances-640",
+      "ok": true,
+      "detail": "instances=640 colors=640"
+    },
+    {
+      "name": "near-readable-15m",
+      "ok": true,
+      "detail": "distance=5.58 visible=true"
+    },
+    {
+      "name": "near-shader-v3",
+      "ok": true,
+      "detail": "c2-molten-beads-near-read-15-v3"
+    },
+    {
+      "name": "near-draws",
+      "ok": true,
+      "detail": "calls=3 tris=38776"
+    },
+    {
+      "name": "near-pixels",
+      "ok": true,
+      "detail": "center=41,31,20"
+    },
+    {
+      "name": "far-gate-15m",
+      "ok": true,
+      "detail": "distance=24.12 visible=false"
+    },
+    {
+      "name": "rgba-compiles",
+      "ok": true,
+      "detail": "programs+1 errors=0"
+    },
+    {
+      "name": "rgba-tint-pixel",
+      "ok": true,
+      "detail": "pixel=255,186,108"
+    },
+    {
+      "name": "no-errors-hidden",
+      "ok": true,
+      "detail": "console=0 page=0"
+    }
+  ],
+  "pass": true,
+  "at": "2026-12-01T12:13:00.368Z"
+}
