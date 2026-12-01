@@ -137,6 +137,10 @@ test('C2-03 restrains night emission and hides all near-read beads beyond 15 m a
   assert.match(shader.fragmentShader, /smoothstep\(14\.5, 15\.0, distance\(vMoltenBeadWorld, cameraPosition\)\)/);
   assert.match(shader.fragmentShader, /moltenCore = 1\.0 - smoothstep\(0\.06, 0\.46, length\(vMoltenBeadLocal\.xz\)\)/);
   assert.match(shader.fragmentShader, /mix\(moltenEdgeTint, moltenCoreTint, moltenLayer\)/);
+  assert.match(shader.fragmentShader, /#if defined\( USE_COLOR \) \|\| defined\( USE_COLOR_ALPHA \)\s+moltenInstanceTint = vColor\.rgb;/);
+  assert.match(shader.fragmentShader, /mix\(vec3\(0\.32, 0\.55, 0\.48\), moltenInstanceTint, 0\.7\)/);
+  assert.match(shader.fragmentShader, /mix\(moltenInstanceTint, vec3\(0\.72, 1\.0, 0\.86\), 0\.55\)/);
+  assert.equal(material.customProgramCacheKey(), 'c2-molten-beads-near-read-15-v3');
   assert.match(shader.vertexShader, /vMoltenBeadLocal = transformed/);
   assert.match(shader.vertexShader, /instanceMatrix \* moltenWorldPosition/);
 });
