@@ -2998,6 +2998,7 @@ function formalUndergroundAction(){
   if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
   if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
   const live=presence.undergroundRuntime.read();
+  if(!live&&presence.undergroundRuntime.transportPending())return {label:'运输回执暂不可用 · 等待重新同步',run(){}};
   const lift=live?.lift?.receipt;
   // During a trip the only action is a server-confirmed arrival request.
   // The eye can be 49m below the accepted source foot; never use that eye
@@ -3521,7 +3522,9 @@ function waterAtFeet() {
 
 function storeWalkView(position: Vector3) {
   const water = waterAtFeet();
-  position.set(x, (airHeight ?? ground) + (water?.mode === 'swim' ? 1.52 : eye), -n);
+  const room=formalUndergroundRoom(),low=room==='underground/mine'&&undergroundDomain?.kind==='ready'&&
+    undergroundDomain.collapsePostureAt(room,x,n);
+  position.set(x, (airHeight ?? ground) + (low ? 1 : water?.mode === 'swim' ? 1.52 : eye), -n);
 }
 
 function overlapsBody(east: number, north: number, box: Box, radius = bodyRadius) {
@@ -3678,13 +3681,19 @@ function tryMoveInMine(nextX: number, nextN: number) {
   const room=formalUndergroundRoom();
   if(room){
     const live=presence.undergroundRuntime.read();
-    if(airHeight!==undefined||undergroundTransferPending||live?.lift?.receipt?.riderId===live?.playerId&&!!live?.lift?.receipt||live?.ferry?.riderId===live?.playerId&&!!live?.ferry?.riderId)return false;
+    if(airHeight!==undefined||undergroundTransferPending||presence.undergroundRuntime.transportPending())return false;
     const accepted=presence.acceptedWorldDomainFoot();
     if(!accepted||accepted.domainId!==room)return false;
     const from={domainId:room,east:x,north:n,height:ground};
     const settled=room==='underground/mine'&&ground===-90?undergroundDomain.predictUndergroundStep(from,from,'standing'):undefined;
     if(settled&&'waterSettle' in settled){ground=settled.foot.height;return true;}
-    const step=undergroundDomain.predictUndergroundStep(from,{east:nextX,north:nextN},'standing');
+    let step=live?.automaticCollapsePosture===true?
+      undergroundDomain.predictAutomaticUndergroundStep(from,{east:nextX,north:nextN}):
+      undergroundDomain.predictUndergroundStep(from,{east:nextX,north:nextN},'standing');
+    if(step?.posture==='crouching'){
+      const dx=nextX-x,dn=nextN-n,distance=Math.hypot(dx,dn),max=2.4*townPhysicsDelta;
+      if(distance>max)step=undergroundDomain.predictAutomaticUndergroundStep(from,{east:x+dx*max/distance,north:n+dn*max/distance});
+    }
     if(!step)return false;
     x=step.foot.east;n=step.foot.north;ground=step.foot.height;
     return true;
@@ -4449,7 +4458,9 @@ renderer.setAnimationLoop(now => {
       landingPose === 'prone' ? '趴倒' : landingPose === 'compress' ? '落地' :
       water?.mode === 'swim' ? '游泳' : water?.mode === 'wade' ? '涉水' :
       airHeight !== undefined ? '腾空' : skatesOnIce() ? '滑冰' : sprint ? '疾跑' : '行走';
-    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${movement}`;
+    const mineGuidance=formalUndergroundRoom()==='underground/mine'&&undergroundDomain?.kind==='ready'?
+      undergroundDomain.crouchGuidance():undefined;
+    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}`;
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
   const poseSession = presence.selfId();

@@ -29,6 +29,19 @@ test('formal underground consumer uses only fresh matching accepted domain recei
  assert.equal(c.receive(state),false);
  assert.equal(sent.length,1);
 });
+test('temporary stale transport receipt locks the source body until a new authoritative state or revision',()=>{
+ let now=1000,foot:AcceptedWorldDomainFoot={domainId:'underground/mine',revision:7,version:1,east:0,north:0,height:-91,yaw:0};
+ const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>now,send:()=>true});
+ const lift={id:9,linkId:'mine1-mine2-lift',riderId:'player',fromDomain:'underground/mine',toDomain:'underground/mine-2',departedAt:1000,travelMs:25000};
+ const state={domainId:foot.domainId,domainRevision:7,version:1,playerId:'player',held:null,automaticCollapsePosture:true,lift:{lowerOpeningCertified:true,receipt:lift}};
+ assert.equal(c.receive({...state,automaticCollapsePosture:false}),false);
+ assert.equal(c.receive(state),true);assert.equal(c.transportPending(),true);
+ now+=6000;assert.equal(c.read(),undefined);assert.equal(c.transportPending(),true);
+ assert.equal(c.send({action:'lift',operation:'depart',targetDomain:'underground/mine-2'}),false);
+ assert.equal(c.receive({...state,version:2,lift:{lowerOpeningCertified:true}}),true);assert.equal(c.transportPending(),false);
+ assert.equal(c.receive({...state,version:3}),true);assert.equal(c.transportPending(),true);
+ foot={...foot,domainId:'underground/mine-2',revision:8};assert.equal(c.transportPending(),false);
+});
 test('private crystal receipt mounts the canonical room and routes both real gate actions through the sole authority',()=>{
  let now=1000,foot:AcceptedWorldDomainFoot|undefined;
  const sent:string[]=[],transfers:string[]=[];

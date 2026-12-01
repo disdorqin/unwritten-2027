@@ -22,6 +22,8 @@ export type FormalForgeAction='place'|'stoke'|'collect';
 type Snapshot=Readonly<{
  domainId:string;domainRevision:number;version:number;playerId:string;
  held:'pickaxe'|'other'|null;
+ /** Server advertises the exact shared, geometry-restricted automatic posture sweep. */
+ automaticCollapsePosture?:true;
  mining?:Readonly<{targets:readonly UndergroundMiningTargetView[];cores:readonly UndergroundMiningCore[]}>;
  encounters?:Readonly<{rooms:Readonly<Record<string,string>>;actors:readonly Actor[]}>;
  pump?:Readonly<{snapshot:PumpHouseSnapshot;passageOpen:boolean;ferryRunning:boolean;lightBudget:number}>;
@@ -62,6 +64,7 @@ function pump(v:unknown){if(!object(v)||!object(v.snapshot))return false;const s
 function validSnapshot(v:unknown):v is Snapshot{
  if(!object(v)||!nonempty(v.domainId)||!v.domainId.startsWith('underground/')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
  !['pickaxe','other',null].includes(v.held as never))return false;
+ if(v.automaticCollapsePosture!==undefined&&v.automaticCollapsePosture!==true)return false;
  if(v.mining!==undefined&&(!object(v.mining)||!Array.isArray(v.mining.targets)||!Array.isArray(v.mining.cores)||v.mining.targets.length>512||v.mining.cores.length>512||
  !v.mining.targets.every(target)||!v.mining.cores.every(core)))return false;
  if(v.encounters!==undefined&&(!object(v.encounters)||!object(v.encounters.rooms)||!Object.values(v.encounters.rooms).every(nonempty)||
@@ -146,5 +149,13 @@ export function createTownUndergroundRuntimeClient(options:{
   return {oreBridge,encounterBridge,pumpHouseBridge,crystalBridge,readAcceptedMiningTargets:oreBridge.readTargets,
    interlayerRide:{read:()=>read()?.lift?.receipt,now:options.now,lowerOpeningCertified:()=>read()?.lift?.lowerOpeningCertified===true,readPlayerId:()=>read()?.playerId}};
  }
- return {receive,read,send,bridges,clear(){state=undefined;receivedAt=-Infinity;}};
+ // Even a temporarily stale receipt must keep the local body locked until
+ // fresh authority clears the ride or the accepted domain revision changes.
+ function transportPending(){
+  const f=options.readFoot(),s=state;
+  return !!s&&!!f&&s.domainId===f.domainId&&s.domainRevision===f.revision&&
+   (!!s.lift?.receipt&&s.lift.receipt.riderId===s.playerId&&s.lift.receipt.fromDomain===s.domainId||
+    !!s.ferry?.riderId&&s.ferry.riderId===s.playerId);
+ }
+ return {receive,read,send,bridges,transportPending,clear(){state=undefined;receivedAt=-Infinity;}};
 }

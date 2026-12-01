@@ -688,6 +688,33 @@ export function mountUndergroundDomainHost(options: Readonly<{
   function predictUndergroundStep(from:DomainFoot,to:Readonly<{east:number;north:number}>,posture:'standing'|'crouching'){
     return probeUndergroundStep(from,to,posture,true);
   }
+  /** Automatic posture is restricted to the original surveyed collapsed
+   * gallery. A blocked standing query elsewhere (furniture, gate, wall,
+   * another domain) is NOT permission to reduce the body capsule.
+   * Both client prediction and server verification call this same sweep. */
+  function collapsePostureAt(domain:string,east:number,north:number){
+    if(domain!==undergroundMineLanding.domainId||domainPassageAt(domain,east,north,'standing'))return;
+    const local=toLocal?.({east,north,height:undergroundMineLanding.height});
+    if(!local||Math.abs(local[0])>.8||local[2]<mine.crouchInterval[0]-.001||local[2]>mine.crouchInterval[1]+.001)return;
+    const crouched=domainPassageAt(domain,east,north,'crouching');
+    return crouched?.requiresCrouch===true?crouched:undefined;
+  }
+  function automaticUndergroundStep(from:DomainFoot,to:Readonly<{east:number;north:number}>,prediction:boolean){
+    const standing=probeUndergroundStep(from,to,'standing',prediction);
+    if(standing)return standing;
+    if(from.domainId!==undergroundMineLanding.domainId)return;
+    const crouched=probeUndergroundStep(from,to,'crouching',prediction);
+    if(!crouched)return;
+    const steps=Math.max(1,Math.ceil(Math.hypot(to.east-from.east,to.north-from.north)/.08));
+    let low=false;
+    for(let i=0;i<=steps;i++){
+      const e=from.east+(to.east-from.east)*i/steps,n=from.north+(to.north-from.north)*i/steps;
+      if(domainPassageAt(from.domainId,e,n,'standing'))continue;
+      if(!collapsePostureAt(from.domainId,e,n))return;
+      low=true;
+    }
+    return low?crouched:undefined;
+  }
   /** Narrow transport consumer for the sole external movement owner.
    * These are support proposals, never trip allocation or a pose commit.
    * Read the live accepted receipt, not a caller-supplied arrival coordinate. */
@@ -750,7 +777,10 @@ export function mountUndergroundDomainHost(options: Readonly<{
     deepLayerContract:shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered'
       ?{frames:r30DeepFrames,localFeet:r30DeepLocalFeet,worldFeet:r30DeepWorldFeet,
         links:r30DepthLinks,roomProposals:r30DeepRoomProposals,productionReady:false as const}:undefined,
-    resolveMineStep,domainPassageAt,resolveUndergroundStep,predictUndergroundStep,interlayerDeparture,interlayerArrival,interlayerView:()=>riderView,
+    resolveMineStep,domainPassageAt,resolveUndergroundStep,predictUndergroundStep,
+    resolveAutomaticUndergroundStep:(from:DomainFoot,to:Readonly<{east:number;north:number}>)=>automaticUndergroundStep(from,to,false),
+    predictAutomaticUndergroundStep:(from:DomainFoot,to:Readonly<{east:number;north:number}>)=>automaticUndergroundStep(from,to,true),
+    collapsePostureAt,interlayerDeparture,interlayerArrival,interlayerView:()=>riderView,
     canStandUpInDomain:(domain:string,east:number,north:number)=>domainPassageAt(domain,east,north,'standing')!==undefined,
     canStandUp:(east:number,north:number)=>passageAt(east,north,'standing')!==undefined,
     floorAt: (east: number, north: number,posture:'standing'|'crouching'='standing') => passageAt(east, north,posture)?.floor,
