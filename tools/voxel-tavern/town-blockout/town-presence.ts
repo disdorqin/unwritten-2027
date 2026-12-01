@@ -55,7 +55,7 @@ import {
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
-import { defaultPresenceWorldDomains, presenceLocalFootToWorld, validatePresenceWorldDomains,
+import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal } from '../../../src/presence/world-domain-registry';
 
 type Actor = PresencePose & {
@@ -829,7 +829,7 @@ export function createTownPresence(
     const valid = visitPresenceSnapshot(data, (id, localEast, localNorth, localHeight, yaw, sequence) => {
       const registration = registeredWorldDomains.get(domain);
       const received = centralDomainTransfer && registration
-        ? presenceLocalFootToWorld(registration, { east: localEast, north: localNorth, height: localHeight })
+        ? { east: localEast, north: localNorth, height: localHeight }
         : domain === 'sky'
         ? fromSkyCityPresencePose({ east: localEast, north: localNorth, height: localHeight })
         : domain === 'summit'
@@ -841,7 +841,7 @@ export function createTownPresence(
               height: localHeight + (domain === 'west' ? westPresenceHeightOrigin : 0) };
       if (!received) return; // Invalid sky-room record must not be painted in another domain.
       const { east, north, height } = received;
-      if (isSharedHomePosition(east, north, height) !== insideSharedHome) return;
+      if (!centralDomainTransfer && isSharedHomePosition(east, north, height) !== insideSharedHome) return;
       if (id === MASCOT_ACTOR_ID) {
         mascotSeen = true;
         pushPresenceSample(mascotHistory, { east, north, height, yaw, seq: sequence, time });
@@ -896,9 +896,11 @@ export function createTownPresence(
     remaining = remaining > -interval ? remaining + interval : interval;
     if (centralDomainTransfer) {
       const registration = registeredWorldDomains.get(domain);
-      const safe = registration && worldFootToPresenceLocal(registration, local);
-      if (!safe) return;
-      writePresencePose({ ...safe, yaw: local.yaw }, seq, outgoing);
+      if (!registration || !validLocalPresenceFoot(registration, local)) return;
+      // `local` already is the active room's local position. The server
+      // separately converts its authoritative record to canonical world
+      // coordinates for policy evaluation and foot telemetry.
+      writePresencePose(local, seq, outgoing);
     } else if (domain === 'mountain') {
       if (!isMountainPresenceFoot(local.east, local.north, local.height)) return;
       writePresencePose({ ...local, north: local.north - mountainPresenceNorthOrigin }, seq, outgoing);

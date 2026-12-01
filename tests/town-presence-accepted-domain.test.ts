@@ -29,6 +29,16 @@ test('the ordinary viewer applies validated local landings rather than global te
   assert.match(source, /x = localLanding\.east; n = localLanding\.north; ground = localLanding\.height;/);
 });
 
+test('central-domain pose sync stays in the registered local wire frame while server telemetry stays canonical', async () => {
+  const source = await readFile(sourceUrl, 'utf8');
+  const sendPose = source.slice(source.indexOf('function sendPose(dt: number)'), source.indexOf('function sendChat('));
+  const snapshot = source.slice(source.indexOf('const valid = visitPresenceSnapshot'), source.indexOf('function connect()'));
+  assert.match(sendPose, /if \(!registration \|\| !validLocalPresenceFoot\(registration, local\)\) return;[\s\S]*writePresencePose\(local, seq, outgoing\)/);
+  assert.doesNotMatch(sendPose, /centralDomainTransfer\)[\s\S]*worldFootToPresenceLocal\(registration, local\)/);
+  assert.match(snapshot, /centralDomainTransfer && registration\s*\?\s*\{ east: localEast, north: localNorth, height: localHeight \}/,
+    'peers in one registered room must be rendered in the same room-local scene frame');
+});
+
 test('an unmatched transfer reply cannot produce an accepted result for the presence adapter', async () => {
   const sent: string[] = [];
   const client = createWorldDomainTransferClient(message => { sent.push(message); return true; }, {
