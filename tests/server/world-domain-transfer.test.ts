@@ -154,6 +154,58 @@ test('accepted domain and idempotency survive a disconnected unified-domain peer
   assert.equal(calls, 1, 'the accepted host transition must not execute twice');
 });
 
+test('polling reconnect restores the accepted domain through the same one-time ticket contract', { timeout: 8_000 }, async t => {
+  let clock = Date.now(), calls = 0;
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, now: () => clock, worldDomains,
+    worldDomainEndpoints: [{ domainId: 'alien-red-landing', path: '/presence/alien-red-landing' }],
+    connectionLog() {}, resolveWorldDomainTransfer: () => {
+      calls++;
+      return { kind: 'accepted', targetDomain: 'alien-red-landing',
+        landing: { east: 1088, north: -448, height: 259, yaw: Math.PI / 4 } } as const;
+    },
+  });
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const post = async (path: string, body: unknown, session?: string) => {
+    const response = await fetch(`${base}${path}`, { method: 'POST', headers: {
+      'content-type': 'application/json', ...(session ? { 'x-presence-session': session } : {}),
+    }, body: JSON.stringify(body) });
+    return { status: response.status, body: await response.json() as any };
+  };
+  const first = await post('/presence/poll/join', { name: '轮询断线远征者' });
+  assert.equal(first.status, 200);
+  const initialJoin = first.body.messages.map((item: any) => JSON.parse(item.d)).find((item: any) => item.type === 'join' && item.self);
+  assert.match(initialJoin.worldResumeToken, /^[A-Za-z0-9_-]{43}$/);
+  const session = first.body.session as string;
+  await post('/presence/poll', { state: pose(12, 12, 0, 1).toString('base64') }, session);
+  await post('/presence/poll', { events: [{ t: 'text', d: JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'poll-resume-transfer-01', targetDomain: 'alien-red-landing' }) }] }, session);
+  await delay(30);
+  const transfer = await post('/presence/poll', {}, session);
+  const accepted = transfer.body.messages.map((item: any) => JSON.parse(item.d)).find((item: any) =>
+    item.type === 'world-domain-transfer-result' && item.requestId === 'poll-resume-transfer-01');
+  assert.ok(accepted, JSON.stringify(transfer.body));
+  assert.equal(accepted.kind, 'accepted');
+  clock += 10_001;
+  await eventually(() => server.stats().online === 0 ? true : undefined);
+
+  const resumed = await post('/presence/poll/join', { name: '轮询断线远征者', resumeToken: initialJoin.worldResumeToken });
+  assert.equal(resumed.status, 200);
+  const resumedJoin = resumed.body.messages.map((item: any) => JSON.parse(item.d)).find((item: any) => item.type === 'join' && item.self);
+  assert.equal(resumed.body.id, first.body.id);
+  assert.equal(resumedJoin.worldDomain, 'alien-red-landing');
+  assert.equal(resumedJoin.worldRevision, 1);
+  assert.notEqual(resumedJoin.worldResumeToken, initialJoin.worldResumeToken);
+  await post('/presence/poll', { events: [{ t: 'text', d: JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'poll-resume-transfer-01', targetDomain: 'alien-red-landing' }) }] }, resumed.body.session);
+  await delay(20);
+  const replay = await post('/presence/poll', {}, resumed.body.session);
+  const replayed = replay.body.messages.map((item: any) => JSON.parse(item.d)).find((item: any) =>
+    item.type === 'world-domain-transfer-result' && item.requestId === 'poll-resume-transfer-01');
+  assert.deepEqual(replayed, accepted);
+  assert.equal(calls, 1);
+});
+
 test('registry rejects domains that cannot fit the existing unsigned-centimetre frame', async () => {
   await assert.rejects(createPresenceServer({ worldDomains: [
     { id: 'town', width: 640, depth: 800, height: 900 },
