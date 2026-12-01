@@ -7,7 +7,8 @@ import {join} from 'node:path';
 import {WebSocket} from 'ws';
 import {createPresenceServer} from '../src/presence/server';
 import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
-import {defaultPresenceWorldDomains} from '../src/presence/world-domain-registry';
+import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/presence/world-domain-registry';
+import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
 import {RECORD_BYTES} from '../src/presence/protocol';
 import {createCableLineAuthority} from '../src/presence/cable-line-authority';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
@@ -97,7 +98,7 @@ test('certify real mounted two-line services, use canonical clocks and support f
   let ws:WebSocket|undefined;
   const frames:any[]=[];
   const wait=async (f:()=>any)=>{for(let i=0;i<250;i++){const v=f();if(v!==undefined)return v;await new Promise(r=>setTimeout(r,12));}throw Error('mounted frame timeout');};
-  const boot=()=>createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),cableLineAuthority:authority,resolveCableRideRequest:policy.resolveCableRideRequest,resolveCableRidePose:policy.resolveCableRidePose,mountedGuestMotion:{...motion,initialFoot:dock!}});
+  const boot=(initialFoot=dock!)=>createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),cableLineAuthority:authority,resolveCableRideRequest:policy.resolveCableRideRequest,resolveCableRidePose:policy.resolveCableRidePose,mountedGuestMotion:{...motion,initialFoot},resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:policy.worldTransferPolicies})});
   const url=()=> 'http://127.0.0.1:'+server!.address().port;
   async function connect(cookie:string){frames.length=0;ws=new WebSocket(url().replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-fixture'}));return wait(()=>frames.find(f=>f.self));}
   function sendPose(p:typeof spawn,seq:number){const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(p.east*100),2);b.writeUInt16LE(Math.round(p.north*100),4);b.writeUInt16LE(Math.round(p.height*100),6);b.writeUInt16LE(seq,10);ws!.send(b);}
@@ -127,6 +128,33 @@ test('certify real mounted two-line services, use canonical clocks and support f
    const exit=await request('exit','mounted-exit-0002');assert.equal(exit.kind,'accepted',JSON.stringify(exit));assert.equal(exit.ride,null);
    assert.ok(Math.hypot(exit.landing.east-landing.east,exit.landing.north-landing.north,exit.landing.height-landing.height)<.03);
    console.log('mounted WS + durable ledger: correction, board, moving exit rejection, restart, dock exit verified');
+   // Separate anonymous visitor, initialized only in this test at the certified common seam.
+   await close();server=await boot(westSeam);
+   const westIssue=await fetch(url()+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+   assert.equal(westIssue.status,204);const westCookie=westIssue.headers.get('set-cookie')!.split(';')[0]!;
+   await connect(westCookie);
+   async function cross(targetDomain:string,requestId:string){
+    ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',targetDomain,requestId,landing:{east:100,north:100,height:100}}));
+    return wait(()=>frames.find(f=>f.type==='world-domain-transfer-result'&&f.requestId===requestId));
+   }
+   sendPose(westSeam,1);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
+   const entered=await cross('west','mounted-west-enter-01');assert.equal(entered.kind,'accepted',JSON.stringify(entered));assert.equal(entered.domain,'west');
+   assert.ok(Math.abs(entered.landing.east)<.001);
+   const westRegistration=defaultPresenceWorldDomains.find(d=>d.id==='west')!;
+   const p={...westSeam,east:-.5};const h=policy.westWalk.floorAt(p,p.height);assert.notEqual(h,undefined);
+   const local=worldFootToPresenceLocal(westRegistration,{...p,height:h!})!;
+   await new Promise(r=>setTimeout(r,200));sendPose({...local,yaw:0},3);
+   await wait(()=>frames.find(f=>f.type==='world-domain-foot'&&f.domain==='west'&&Math.abs(f.foot.east+.5)<.02));
+   assert.equal((await cross('town','mounted-west-away-01')).kind,'rejected');
+   await close();server=await boot(westSeam);
+   const recovered=await connect(westCookie);
+   assert.equal(recovered.domainId??recovered.worldDomain??recovered.domain,'west',JSON.stringify(recovered));
+   const back=worldFootToPresenceLocal(westRegistration,westSeam)!;
+   await new Promise(r=>setTimeout(r,200));sendPose({...back,yaw:0},5);
+   await wait(()=>frames.find(f=>f.type==='world-domain-foot'&&f.domain==='west'&&Math.abs(f.foot.east)<.001));
+   const returned=await cross('town','mounted-west-return-01');
+   assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.domain,'town');assert.equal(returned.revision,entered.revision+1);
+   console.log('mounted WS west: certified seam, forged landing ignored, actual west motion, off-seam rejection, restart, return verified');
   }finally{await close();await rm(dir,{recursive:true,force:true});}
  }finally{policy.dispose();}
 });
