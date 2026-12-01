@@ -40,6 +40,7 @@ import {mountTownFillNorth} from './town-fill-north';
 import {mountTownFillEast} from './town-fill-east';
 import {mountTownFillB3} from './town-fill-b3';
 import {mountTownFillPinewood} from './town-fill-pinewood';
+import {readWalkGeometry} from './landmark-kit';
 import {mountTownFillB1} from './town-fill-b1';
 import {mountTownFillB6} from './town-fill-b6';
 import {mountTownFillB3x} from './town-fill-b3x';
@@ -95,7 +96,10 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const scenery=addScenery(landscape,grid,pine.keepClear);
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
   const streets=addStreetscape(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||extensionRoadClearance(e,n,r)||pine.keepClear(e,n,r));
-  for(const mount of [mountZa32StreetProps,mountTownFillNorth,mountTownFillEast,mountTownFillB3,mountTownFillPinewood,mountTownFillB1,mountTownFillB6,mountTownFillB3x,mountTownFillSouthGate,mountTownFillRimeGrove,mountTownFillLakeEast,mountTownFillReedMarsh,mountTownFillPlumSlope,mountTownFillNorthWest])mount(landscape,grid.heightAt);
+  const pinewood=mountTownFillPinewood(landscape,grid.heightAt);
+  const bridgeWalk=createA32FrontWalkAuthority([pinewood.group],grid.heightAt,{minEast:220,maxEast:260,minNorth:465,maxNorth:475});
+  const bridgeFloors=readWalkGeometry(pinewood.group).floors;
+  for(const mount of [mountZa32StreetProps,mountTownFillNorth,mountTownFillEast,mountTownFillB3,mountTownFillB1,mountTownFillB6,mountTownFillB3x,mountTownFillSouthGate,mountTownFillRimeGrove,mountTownFillLakeEast,mountTownFillReedMarsh,mountTownFillPlumSlope,mountTownFillNorthWest])mount(landscape,grid.heightAt);
   const forest=addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r));
   root.add(buildShankouNodeScenery(grid).group);
   const extra=buildExtensionStreets(grid,(e,n,r)=>rail.keepClear(e,n,r)||front.reserveRoad(e,n,r),districts.keepClear);
@@ -120,8 +124,11 @@ export async function createMountedPresenceCablePolicy(context:Context){
   // sled/train/race movement and other gameplay owners must supply their
   // own authoritative motion port instead of weakening these checks.
   function outdoorSupport(p:Foot,tolerance=.10){
-   if(!finite(p)||p.east<0||!(canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
-   const h=bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
+   const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
+   const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
+   if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
+   if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
+   const h=bridge?deck!.max[1]:bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
    if(h===undefined||Math.abs(h-p.height)>tolerance)return false;
    if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);

@@ -70,6 +70,8 @@ test('certify real mounted two-line services, use canonical clocks and support f
   const service=policy.lines[1]!,motion=policy.mountedGuestMotion;
   const spawn=motion.initialFoot;
   assert.ok(motion.supportsStep('town',spawn,spawn));
+  for(let e=224.3;e<254.6;e+=.4){const p={east:e,north:470,height:5.72},q={...p,east:e+.4};assert.ok(motion.supportsStep('town',p,q),`bridge east ${e}`);assert.ok(motion.supportsStep('town',q,p),`bridge west ${e}`);}
+  assert.equal(motion.supportsStep('town',{east:239,north:470,height:5.72},{east:239,north:471.2,height:5.72}),false);
   assert.equal(motion.supportsStep('town',spawn,{...spawn,east:spawn.east+20}),false);
   const seam={east:300,north:668,height:347,yaw:0};
   const transfer=policy.worldTransferPolicies[0]!;

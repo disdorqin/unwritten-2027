@@ -1,4 +1,7 @@
-import { BoxGeometry, Group, Matrix4, Mesh, MeshLambertMaterial } from 'three';
+import { BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, Matrix4, Mesh, MeshLambertMaterial } from 'three';
+import {winterBotany,winterPlantLocalGround} from './town-cj02-winter-botany';
+import {mountPinewoodLogCrossing} from './town-cj02-pinewood-crossing';
+import {riverX,waterHeight} from './terrain';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Blank-fill campaign, independent package (zone-1): the ancient pine
@@ -67,18 +70,9 @@ type Part = (u: number, h: number, v: number, size: [number, number, number], he
 // An ancient pine of total height H: bare trunk to ~0.38H, then five
 // canopy tiers tapering from 0.34H wide to a point, snow on each tier.
 function ancient(part: Part, u: number, v: number, H: number) {
-  const trunkW = H * 0.038;
-  part(u, H * 0.19, v, [trunkW, H * 0.38, trunkW], PALETTE.timber);
-  part(u, H * 0.02, v, [trunkW * 1.7, H * 0.04, trunkW * 1.7], PALETTE.timber);
-  const tiers = 5;
-  for (let i = 0; i < tiers; i++) {
-    const t = i / (tiers - 1);
-    const y = H * (0.36 + t * 0.58);
-    const w = H * 0.34 * (1 - t * 0.78);
-    part(u, y, v, [w, H * 0.075, w * 0.86], i % 2 ? PALETTE.firB : PALETTE.firA);
-    part(u, y + H * 0.048, v, [w * 0.9, H * 0.016, w * 0.76], PALETTE.snow);
-  }
-  part(u, H * 0.99, v, [H * 0.03, H * 0.05, H * 0.03], PALETTE.firA);
+  // The sculpted crown and continuous trunk are mounted after the legacy
+  // palette merge. Keep the original builder's named props only.
+  void part;void u;void v;void H;
 }
 
 const BUILDERS: Record<PinewoodKind, (part: Part) => void> = {
@@ -167,6 +161,34 @@ function mergePackage(group: Group): number {
   return parts;
 }
 
+export function makePinewoodIce(heightAt:(east:number,north:number)=>number){
+ const points=fillPinewoodClusters.filter(c=>c.kind==='frozenStream');
+ const p:number[]=[],rgb:number[]=[],tone=new Color();
+ function axis(n:number){
+  for(let i=1;i<points.length;i++){const a=points[i-1]!,b=points[i]!;if(n<=b.north)return a.east+(b.east-a.east)*Math.max(0,Math.min(1,(n-a.north)/(b.north-a.north)));}
+  return points.at(-1)!.east;
+ }
+ function triangle(a:number[],b:number[],c:number[]){
+  for(const [e,n] of [a,b,c]){
+   const distance=Math.abs(e-axis(n)),vein=Math.sin(e*2.6+n*.31)+.5*Math.sin(e*5.7-n*.62);
+   tone.setHex(distance>2.5?0xc5dce3:0x83b9c4).lerp(new Color(0xe0eef0),Math.max(0,vein)*.22);
+   p.push(e,Math.max(waterHeight+.028,heightAt(e,n)+.027),-n);rgb.push(tone.r,tone.g,tone.b);
+  }
+ }
+ for(let n=444;n<503;n++)for(let e=208;e<268;e++){
+   const mid=n+.5,h=heightAt(e+.5,mid);
+   // Keep the open current and the original water authority. Only shallow
+   // shore shelves get a visible ice crust, not the central channel.
+   if(Math.abs(e+.5-riverX(mid))<7.5||h<waterHeight-.75||h>waterHeight+.40)continue;
+   const a=[e,n],b=[e+1,n],c=[e,n+1],d=[e+1,n+1];
+   if(![a,b,c,d].every(v=>Number.isFinite(heightAt(v[0]!,v[1]!))))continue;
+   triangle(a,b,c);triangle(b,d,c);
+ }
+ const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('color',new Float32BufferAttribute(rgb,3));g.computeVertexNormals();g.computeBoundingSphere();
+ const mesh=new Mesh(g,new MeshLambertMaterial({vertexColors:true,flatShading:true}));mesh.name='cj02/pinewood/terrain-conforming-frozen-stream';
+ mesh.userData={owner:'C-J02',assetId:mesh.name,spaceId:'pinewood/frozen-stream',kind:'static',resourceOwner:'cj02/pinewood-ice',revision:'r1',visualOnly:true};
+ return mesh;
+}
 export function mountTownFillPinewood(parent: Group, heightAt: (east: number, north: number) => number) {
   const group = new Group();
   group.name = 'town-fill-pinewood';
@@ -186,11 +208,32 @@ export function mountTownFillPinewood(parent: Group, heightAt: (east: number, no
       mesh.rotation.set(pitch, partYaw, roll);
       item.add(mesh);
     };
-    BUILDERS[cluster.kind](part);
+    if(cluster.kind!=='frozenStream'&&cluster.kind!=='logBridge')BUILDERS[cluster.kind](part);
     group.add(item);
     placed.push(cluster.id);
   }
   const parts = mergePackage(group);
   group.userData.parts = parts;
-  return { group, placed, dispose() { parent.remove(group); } };
+  const owned:Mesh<BufferGeometry,MeshLambertMaterial>[]=[];
+  for(const c of fillPinewoodClusters){
+    const height=c.kind==='ancient18'?18:c.kind==='pineKing'?34:c.kind==='ancient26'||c.kind==='pineHollow'?26:0;
+    if(!height)continue;
+    const tree=winterBotany('pine',height,PINEWOOD_RADII[c.kind]*.94,c.east+c.north,winterPlantLocalGround(heightAt,c.east,c.north,c.heading??0));
+    tree.position.set(c.east,heightAt(c.east,c.north),-c.north);tree.rotation.y=c.heading??0;
+    tree.userData.assetId=c.id+'/winter-botany';tree.userData.spaceId=c.id;group.add(tree);owned.push(tree);
+  }
+  // Frozen water follows the very same integer-cell diagonal as the
+  // production terrain instead of four floating flat rectangular blocks.
+  // Existing river/bridge physics are untouched; this is visual ice only.
+  const ice=makePinewoodIce(heightAt);group.add(ice);owned.push(ice);
+  const crossing=mountPinewoodLogCrossing(heightAt);group.add(crossing.group);
+  group.userData.floors=crossing.floors;group.userData.colliders=crossing.colliders;
+  let disposed=false;
+  return { group, placed, dispose() {
+    if(disposed)return;disposed=true;parent.remove(group);crossing.dispose();
+    for(const m of owned){m.geometry.dispose();m.material.dispose();}
+    for(const child of group.children)if(child instanceof Mesh&&!owned.includes(child))child.geometry.dispose();
+    group.clear();
+  } };
 }
+

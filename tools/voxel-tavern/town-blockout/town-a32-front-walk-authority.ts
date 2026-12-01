@@ -3,9 +3,9 @@ import {readWalkGeometry,type Box} from './landmark-kit';
 import {createNightBFrontFloorSupport} from './town-night-b-front-floor-support';
 type Ground=(e:number,n:number)=>number|undefined;
 /** Actual mounted floor/solid boxes, retaining the viewer's clearance. */
-export function createA32FrontWalkAuthority(groups:readonly Group[],ground:Ground){
+export function createA32FrontWalkAuthority(groups:readonly Group[],ground:Ground,bounds={minEast:270,maxEast:580,minNorth:290,maxNorth:680}){
  const cells=new Map<string,{floors:Box[];solids:Box[];support?:Ground}>(),cellSize=8;
- const relevant=(b:Box)=>b.max[0]!>=270&&b.min[0]!<=580&&-b.min[2]!>=290&&-b.max[2]!<=680;
+ const relevant=(b:Box)=>b.max[0]!>=bounds.minEast&&b.min[0]!<=bounds.maxEast&&-b.min[2]!>=bounds.minNorth&&-b.max[2]!<=bounds.maxNorth;
  function add(b:Box,floor:boolean){
   if(!relevant(b))return;
   for(let e=Math.floor((b.min[0]!-.5)/cellSize);e<=Math.floor((b.max[0]!+.5)/cellSize);e++)
