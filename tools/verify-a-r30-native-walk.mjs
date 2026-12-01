@@ -273,7 +273,10 @@ async function walkTo(page, evidence, target, label, precision=.46) {
         const point = new RegExp(pattern).exec(document.querySelector('#position')?.textContent ?? '');
         if (!point) return false;
         const x = Number(point[1]), n = Number(point[2]);
-        if (Math.hypot(x - east, n - north) <= Math.max(.10,precision*.7)) return true;
+        // Match the declared checkpoint tolerance used by walkTo()'s settle
+        // branch below. Tightening it to 0.7× precision can report a blocked
+        // walk after the avatar is already within the requested tolerance.
+        if (Math.hypot(x - east, n - north) <= precision) return true;
         const forward = ((x - start.east) * dx + (n - start.north) * dn) / distance;
         return forward >= distance;
       }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance, precision },
