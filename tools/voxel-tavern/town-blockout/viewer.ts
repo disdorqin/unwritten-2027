@@ -78,7 +78,7 @@ import { mountTownFillLakeEast } from './town-fill-lake-east';
 import { mountTownFillReedMarsh } from './town-fill-reed-marsh';
 import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
-import { mountProductionRidge } from './town-d-r30-production-ridge';
+import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
 import {setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
@@ -1083,10 +1083,10 @@ westMountainGround=mountWestMountainGround(ensureWestCraterRoad().heightAt,{west
 scene.add(westMountainGround.group);
 scene.add(mountWestMountainFootway(westGroundAt).group);
 productionRidge=mountProductionRidge(scene,grid,{loop:railway.route.points,branch:railExtension.samples,
-  // The normal candidate entry now attempts the independently audited four-road
-  // field. mountProductionRidge retains the original three roads if its
-  // protected-vertex / grade / cable audit rejects the connector.
-  rearConnectorCandidate:!(previewOptions.has('mRearConnectorOff')&&['127.0.0.1','localhost'].includes(location.hostname))});
+  // The 567m rear connector is still a geometry/earthwork candidate, not an
+  // accepted production road. Keep it out of the normal map until the full
+  // grade, earthwork, width and support survey is signed off.
+  rearConnectorCandidate:rearRidgeConnectorPreviewEnabled(location.search,location.hostname)});
 if(westSurfacePort){
   westSurfaceAssembly=westSurfacePort.attach(ensureWestCraterRoad(),railExtension);
   try{assertAR30SurfaceAttachment(ensureWestCraterRoad(),railExtension);}

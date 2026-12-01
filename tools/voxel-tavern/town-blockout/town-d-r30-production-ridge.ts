@@ -34,6 +34,10 @@ const c2FrontRepairAnchors=Object.freeze({
 });
 type Grid=ReturnType<typeof createTerrainGrid>;
 type Options=Parameters<typeof createAR30RidgeOwnership>[0]&{rearConnectorCandidate?:boolean};
+/** Unaccepted earthwork routes are visible only on an explicit localhost preview. */
+export function rearRidgeConnectorPreviewEnabled(search:string,hostname:string){
+ return new URLSearchParams(search).has('mRearConnectorOn')&&['127.0.0.1','localhost'].includes(hostname);
+}
 /** M1 production only: actual rail geometry defines the protected H0.
  * No old spiral support, no uncertified cable/domain transfer. */
 export function mountProductionRidge(owner:Object3D,grid:Grid,options:Options){
