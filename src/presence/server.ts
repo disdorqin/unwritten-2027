@@ -30,7 +30,7 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
   type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
-import type {MountedRepairRequest} from './mounted-cable-policy.js';
+import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
@@ -127,6 +127,7 @@ type Options = {
   anonymousGuest?: AnonymousGuestLedger;
   resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
+  mountedGuestMotion?:MountedGuestMotion;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
     playerId: string;
@@ -222,6 +223,8 @@ type Peer = {
   guestPrincipal?: string;
   guestCheckpoint?: GuestCheckpoint;
   guestExpiresAt?: number;
+  guestMotionAt?:number;
+  guestCorrectionAt?:number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -1514,7 +1517,7 @@ export async function createPresenceServer(options: Options = {}) {
         peer.worldDomain = targetDomain;
         peer.worldRevision = sourceRevision + 1;
         peer.record = nextRecord;
-        peer.recordAt = now();
+        peer.recordAt = now();peer.guestMotionAt=peer.recordAt;
         syncWorldResumeTicket(peer);
         peer.version++;
         peer.visible = [];
@@ -1630,7 +1633,7 @@ export async function createPresenceServer(options: Options = {}) {
           const world=presenceLocalFootToWorld(domain,landing);
           if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:landing.yaw}}))return rejected('unavailable');
         }
-        peer.record=nextRecord;peer.recordAt=time;peer.version++;syncWorldResumeTicket(peer);cableRideStore.clear(playerId);
+        peer.record=nextRecord;peer.recordAt=time;peer.guestMotionAt=time;peer.version++;syncWorldResumeTicket(peer);cableRideStore.clear(playerId);
         return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:null,
           landing:{east:nextRecord.east/100,north:nextRecord.north/100,height:nextRecord.height/100,yaw:nextRecord.yaw*Math.PI*2/65_536}};
       }));
@@ -1857,7 +1860,14 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if(peer.guestCheckpoint){
-      const checkpoint=peer.guestCheckpoint;
+      let checkpoint=peer.guestCheckpoint;
+      if(options.mountedGuestMotion&&!checkpoint.foot){
+        const initial=options.mountedGuestMotion.initialFoot;
+        const registered=worldDomains.get(defaultWorldDomain);
+        if(checkpoint.domain!==defaultWorldDomain||checkpoint.revision!==0||!registered||!worldFootToPresenceLocal(registered,initial)||
+           !persistGuest(peer,{domain:checkpoint.domain,revision:0,foot:{...initial}})){failPeer(peer);return;}
+        checkpoint=peer.guestCheckpoint!;
+      }
       if(!resumed.ticket){
         const registration=worldDomains.get(checkpoint.domain),foot=checkpoint.foot;
         const local=registration&&foot&&worldFootToPresenceLocal(registration,foot);
@@ -1867,7 +1877,7 @@ export async function createPresenceServer(options: Options = {}) {
         // Durable checkpoint is a committed landing, not a fresh movement pose.
         peer.recordAt=undefined;
       }
-      peer.recordAt=undefined;
+      peer.recordAt=undefined;peer.guestMotionAt=now();
       if(checkpoint.ride){cableRideStore.set(String(peer.id),checkpoint.ride);refreshMountedRide(peer);}
       else cableRideStore.clear(String(peer.id));
     }
@@ -1971,6 +1981,27 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if(refreshMountedRide(peer))return;
     if (peer.record?.seq === record.seq) return;
+    if(options.mountedGuestMotion){
+      const previous=peer.record;
+      const from=domain&&previous&&presenceLocalFootToWorld(domain,{east:previous.east/100,north:previous.north/100,height:previous.height/100});
+      const to=domain&&presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+      const elapsed=Math.max(0,Math.min(.6,(time-(peer.guestMotionAt??time))/1000));
+      // An untrusted client can neither choose the initial foot nor bank
+      // elapsed offline time into a teleport. Walking candidate only.
+      let supported=false;
+      if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
+        try{supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,{...from,yaw:previous.yaw*Math.PI*2/65536},{...to,yaw:record.yaw*Math.PI*2/65536})===true;}catch{/* reject */}
+      }
+      if(!supported){
+        peer.recordAt=undefined;
+        if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
+          peer.guestCorrectionAt=time;
+          send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...from,yaw:previous.yaw*Math.PI*2/65536}}));
+        }
+        return;
+      }
+      peer.guestMotionAt=time;
+    }
     peer.record = record;
     peer.recordAt=time;
     syncWorldResumeTicket(peer);
@@ -1979,7 +2010,7 @@ export async function createPresenceServer(options: Options = {}) {
     // normalized v1 pose to this peer only. This lets existing scene hosts read
     // the server's current Presence record without changing the 12-byte frame;
     // it is not a claim that Presence simulates collision or walking physics.
-    if (options.worldDomainEndpoints?.length && peer.worldRevision > 0 && domain) {
+    if (options.worldDomainEndpoints?.length && (peer.worldRevision > 0||options.anonymousGuest) && domain) {
       const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
       if (foot) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
         revision: peer.worldRevision, version: peer.version,

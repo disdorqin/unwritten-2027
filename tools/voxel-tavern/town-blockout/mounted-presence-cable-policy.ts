@@ -4,7 +4,11 @@ import type {PresenceStartOptions} from '../../../src/presence/start';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld} from '../../../src/presence/world-domain-registry';
 import {isOrdinaryTownNight} from '../../../src/shared/town-night-window';
 import {summitReleaseApproaches} from '../../../src/shared/za22-summit-presence-domain';
-import {createTerrainGrid,worldBounds} from './terrain';
+import {createTerrainGrid,worldBounds,layout,canEnter} from './terrain';
+import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
+import {a31GateFoot} from './town-a31-gate-handoff';
+import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
+import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
 import {mountWestCraterRoad} from './town-za22-crater-road';
 import {createTownRailway} from './town-railway';
 import {buildCraterRailExtension} from './town-crater-rail-extension';
@@ -74,11 +78,13 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
   const streets=addStreetscape(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||extensionRoadClearance(e,n,r)||pine.keepClear(e,n,r));
   for(const mount of [mountZa32StreetProps,mountTownFillNorth,mountTownFillEast,mountTownFillB3,mountTownFillPinewood,mountTownFillB1,mountTownFillB6,mountTownFillB3x,mountTownFillSouthGate,mountTownFillRimeGrove,mountTownFillLakeEast,mountTownFillReedMarsh,mountTownFillPlumSlope,mountTownFillNorthWest])mount(landscape,grid.heightAt);
-  addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r));
+  const forest=addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r));
   root.add(buildShankouNodeScenery(grid).group);
   const extra=buildExtensionStreets(grid,(e,n,r)=>rail.keepClear(e,n,r)||front.reserveRoad(e,n,r),districts.keepClear);
   root.add(extra.group);
-  const frontPrepared=await front.preparePublicFrontCable(port(1),[rail.group,branch.group,hall],{yieldTask:async()=>{}});
+  const walkGroups=[rail.group,branch.group,hall,extra.group,pine.group];
+  const frontPrepared=await front.preparePublicFrontCable(port(1),walkGroups,{yieldTask:async()=>{}});
+  const frontWalk=createA32FrontWalkAuthority(walkGroups,grid.heightAt);
   for(const detail of rear.pendingDetails())rear.mountDetails(detail);
   rear.install('A',createA32SouthSectorInstaller());rear.install('B',createWestSectorInstaller());rear.install('C2',createEastSectorInstaller());retireA31LegacySectorOverlays(rear.group);
   let rearFailure:string|undefined;
@@ -92,6 +98,50 @@ export async function createMountedPresenceCablePolicy(context:Context){
   if(f)lines[1]={domain:'town',certified:()=>!disposed&&front.transportReady&&f.service.physical,epoch:()=>authority.hello(1).wokeAt??undefined,board:(p,c)=>!!f.service.board(p,c),pose:c=>f.service.ridePose({cabin:c})?.feet,exit:c=>f.service.exit({cabin:c}),supported:frontSupport};
   if(upper)lines[2]={domain:'summit',certified:()=>!disposed&&rear.cableState().boardable&&upper.service.physical,epoch:()=>authority.hello(2).wokeAt??undefined,board:(p,c)=>!!upper.service.board(local(p),c),pose:c=>{const p=upper.service.ridePose({cabinIndex:c});return p&&world(p.feet);},exit:c=>{const p=upper.service.exit({cabinIndex:c});return p&&world(p);},supported:rearSupport};
   const policy=createMountedCablePolicy(lines);
+  // This candidate certifies outdoor pedestrian motion only. Interiors,
+  // sled/train/race movement and other gameplay owners must supply their
+  // own authoritative motion port instead of weakening these checks.
+  function outdoorSupport(p:Foot,tolerance=.10){
+   if(!finite(p)||!canEnter(p.east,p.north))return false;
+   const h=bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
+   if(h===undefined||Math.abs(h-p.height)>tolerance)return false;
+   if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
+   return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
+  }
+  function supportsStep(domainId:string,from:Foot,to:Foot){
+   if(!finite(from)||!finite(to))return false;
+   const distance=Math.hypot(to.east-from.east,to.north-from.north);
+   if(distance>10||Math.abs(to.height-from.height)>10)return false;
+   const frontDomain=domainId==='town'||domainId==='mountain';
+   if(!frontDomain&&domainId!=='summit')return false;
+   const checks=Math.max(1,Math.ceil(distance/.20));
+   let last=from;
+   for(let i=1;i<=checks;i++){
+    const t=i/checks,p={east:from.east+(to.east-from.east)*t,north:from.north+(to.north-from.north)*t,height:from.height+(to.height-from.height)*t};
+    if(frontDomain){
+     if(!outdoorSupport(p,i===checks?.10:.30)||!front.allowsUphill(last,p))return false;
+    }else{
+     const q=local(p),h=rear.supportNearFeet(q.east,q.north,q.height,.27);
+     if(h===undefined||Math.abs(h-q.height)>(i===checks?.10:.30)||rear.blocked(q.east,q.north,q.height,.27,1.8))return false;
+    }
+    if(Math.abs(p.height-last.height)>.43+.001)return false;
+    last=p;
+   }
+   return true;
+  }
+  const walkingTransfer:WorldTransferPolicy={
+   accepts:(s,t)=>(s==='town'&&t==='mountain')||(s==='mountain'&&t==='town')||(s==='mountain'&&t==='summit')||(s==='summit'&&t==='mountain'),
+   resolve(r){
+    const p=r.acceptedPose;
+    const crossingSummit=r.sourceDomain==='summit'||r.targetDomain==='summit';
+    const valid=crossingSummit?seam&&a31GateFoot(p)&&outdoorSupport(p)&&rearSupport(p):Math.abs(p.north-a31OutdoorMountainNorth)<=.04&&outdoorSupport(p);
+    return valid?{kind:'accepted',targetDomain:r.targetDomain,landing:{...p}}:{kind:'rejected',reason:'not-at-supported-seam'};
+   }
+  };
+  const [spawnEast,spawnNorth]=layout.plaza.spawn;
+  const spawn={east:spawnEast!,north:spawnNorth!,height:grid.heightAt(spawnEast!,spawnNorth!),yaw:0};
+  if(!outdoorSupport(spawn))throw Error('Canonical plaza spawn failed server support.');
+  const mountedGuestMotion={initialFoot:spawn,supportsStep};
   const pryAt=new Map<string,number>();
   function authorizeMountedCableRepair(r:MountedRepairRequest){
    const line=lines[r.line],registration=domains.get(r.domainId);
@@ -112,7 +162,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer],dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

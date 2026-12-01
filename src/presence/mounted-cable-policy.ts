@@ -2,6 +2,7 @@ import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFo
 import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
+import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Cabin=0|1;
@@ -15,10 +16,18 @@ export type MountedLine=Readonly<{
  supported:(world:Foot)=>boolean;
 }>;
 export type MountedRepairRequest=Readonly<{principalId:string;domainId:string;domainRevision:number;acceptedFoot:CableRideLanding;line:CableRideLine;event:Za36CableRepairEvent;now:number}>;
+export type MountedGuestMotion=Readonly<{
+ /** A new anonymous visitor starts at the actual authored plaza spawn. */
+ initialFoot:CableRideLanding;
+ /** Server-owned geometry sweep in canonical world coordinates. */
+ supportsStep:(domainId:string,from:CableRideLanding,to:CableRideLanding)=>boolean;
+}>;
 export type MountedCablePolicy=Readonly<{
  resolveCableRideRequest:PresenceCableRideResolver;
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
+ mountedGuestMotion?:MountedGuestMotion;
+ worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
@@ -33,7 +42,7 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
  const resolveCableRideRequest:PresenceCableRideResolver=(r)=>{
   const line=lines[r.line],domain=domains.get(r.domainId);
   const reject=(reason:string)=>({kind:'rejected' as const,reason});
-  if(!r.principalId||!line||!domain||line.domain!==r.domainId||!line.certified())return reject('uncertified-line');
+  if(!r.principalId||!(/^[a-f0-9]{32}$/.test(r.principalId))||!line||!domain||line.domain!==r.domainId||!line.certified())return reject('uncertified-line');
   const epoch=line.epoch(),world=presenceLocalFootToWorld(domain,r.acceptedFoot);
   if(!world||epoch===undefined||!Number.isSafeInteger(epoch)||epoch>r.now)return reject('unavailable');
   if(r.action==='board'){

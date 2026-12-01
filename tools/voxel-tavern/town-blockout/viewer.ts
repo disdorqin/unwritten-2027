@@ -48,7 +48,7 @@ import {warmA32SummitMeshes} from './town-a32-gpu-warmup';
 import {createNightBCablePresentation,createNightBCableAudio} from './town-night-b-cable-presentation';
 import {createFriend3TravelAudio} from './town-friend3-travel-audio';
 import {createA31CableInput} from './town-a31-cable-input';
-import {syncA31OutdoorRoom,a31OutdoorRoom} from './town-a31-outdoor-presence';
+import {syncA31OutdoorRoom,a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import {a31GateCrossing,a31GateEligible,a31GateNorth} from './town-a31-gate-handoff';
 import type {CableRideFrame} from './town-night-b-summit-ride-host';
@@ -625,15 +625,30 @@ let gardenHostReady = false;
 let weiyangHostRevision = -1;
 let weiyangTransferPending = false;
 const formalWorldDomains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
-presence.onPersistentGuestRestore((domainId,_revision,foot)=>{
+let summitRestorePending=false,summitRestoreGeneration=0;
+presence.onPersistentGuestRestore((domainId,revision,foot,ride)=>{
  const registration=formalWorldDomains.get(domainId),wire=registration&&worldFootToPresenceLocal(registration,foot);
  if(!wire)return;
  // Restore only the original supported hosts; summit/underground must
  // complete their own real owner recovery, not reuse a generic spawn.
- const destination=domainId==='town'?scene:domainId==='sky'?skyCityScene:domainId==='weiyang-hub'?weiyangScene:
+ const destination=domainId==='town'||domainId==='mountain'?scene:domainId==='summit'?cloudRoute.scene:domainId==='sky'?skyCityScene:domainId==='weiyang-hub'?weiyangScene:
    GOAL_A_DOMAINS.some(d=>d.id===domainId)||gardenViewerHost.supports(domainId)?alienScene:undefined;
  if(!destination)return;
- if(domainId==='town'&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.08)return;
+ if((domainId==='town'||domainId==='mountain')&&!ride&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.12)return;
+ const generation=++summitRestoreGeneration;
+ summitRestorePending=domainId==='summit';
+ if(summitRestorePending){
+  void cloudRoute.prepare().then(ready=>{
+   if(generation!==summitRestoreGeneration||presence.currentRoom()!=='summit'||presence.acceptedWorldDomainSnapshot()?.revision!==revision)return;
+   const supported=ride?.line===2?!!cloudRoute.upperOperation():Math.abs((cloudRoute.surveyedSupport(foot.east,foot.north)??Infinity)-foot.height)<=.12&&!cloudRoute.surveyedBlocked(foot.east,foot.north,foot.height);
+   // Re-establish the already accepted host's scene ownership at its
+   // original gate; the player's recovered position remains the server foot.
+   if(!ready||!supported||(!cloudRoute.active()&&!cloudRoute.enterAt({east:300,north:668,height:347},()=>true))){
+    announceActivity('主峰恢复等待真实宿主认证，保持服务器乘车或域状态。');return;
+   }
+   summitRestorePending=false;presence.suspendGuestPose(false);
+  }).catch(()=>announceActivity('主峰资源恢复失败，保留已受理域。'));
+ }
  if(domainId==='sky'){skyCityHost.update({kind:'city'},0);const verified=skyCityHost.step(foot,foot.east,foot.north);if(!verified)return;}
  resetMovement();const next=domainId.startsWith('alien-')?wire:foot;
  x=next.east;n=next.north;ground=next.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
@@ -641,6 +656,13 @@ presence.onPersistentGuestRestore((domainId,_revision,foot)=>{
  if(domainId==='sky')ensureSkyArt();
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);
  faceFrom(x,n,ground+eye,yaw,pitch);return destination;
+});
+presence.onPersistentGuestCorrection(foot=>{
+ if(!['town','mountain','summit'].includes(presence.currentRoom())||presence.cableRideSnapshot()||summitRestorePending)return;
+ if(gateTransferInFlight||outdoorTransferInFlight)return;
+ pendingGateStep=undefined;pendingOutdoorTransfer=undefined;
+ resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;airHeight=undefined;riseSpeed=0;
+ storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
   void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
@@ -821,7 +843,7 @@ let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
 function preparePublicTransport(foot:{east:number;north:number;height:number}){
- if(publicTransportBound||publicTransportPreparing||!a32SummitPrefetch(foot))return;
+ if(publicTransportBound||publicTransportPreparing||(!a32SummitPrefetch(foot)&&presence.currentRoom()!=='summit'&&!presence.cableRideSnapshot()))return;
  publicTransportPreparing=true;
  void (async()=>{
   const ready=await cloudRoute.prepare();
@@ -3393,6 +3415,7 @@ function refreshLockHint() {
   else help.textContent = walkDragHelp;
 }
 function visitSelectedDestination() {
+  if(presence.persistentGuestMode()){announceActivity('正式访客模式请沿实际道路和交通设施前往目的地。');return false;}
   if (houseDoorTravel||dreamControlsLocked||dreamTripActive||dreamInMine()) return false;
   if (sledRide.active()) {
     announceActivity('下橇后再切换地点');
@@ -3438,7 +3461,7 @@ function lookAllowed() {
   return walking && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
-function moveAllowed() { return lookAllowed() && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
+function moveAllowed() { return lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
 function skatesOnIce() {
   return lakeSkating.enabled() && airHeight === undefined && isLakeSkateIce(x, n) &&
     Math.abs(ground - grid.heightAt(x, n)) <= .16;
@@ -3838,6 +3861,35 @@ function stepJumpInMine(dt: number) {
 
 type A31GateFoot={east:number;north:number;height:number};
 let pendingGateStep:{from:A31GateFoot;to:A31GateFoot;entering:boolean}|undefined;
+let gateTransferInFlight=false,outdoorTransferInFlight=false;
+let pendingOutdoorTransfer:{source:'town'|'mountain';target:'town'|'mountain';foot:A31GateFoot}|undefined;
+function acceptedAt(domain:string,foot:A31GateFoot){
+ const accepted=presence.acceptedWorldDomainFoot(),snapshot=presence.acceptedWorldDomainSnapshot();
+ return !!accepted&&!!snapshot&&accepted.domainId===domain&&accepted.revision===snapshot.revision&&
+  Math.hypot(accepted.east-foot.east,accepted.north-foot.north)<=.065&&Math.abs(accepted.height-foot.height)<=.08;
+}
+function commitOutdoorTransfer(){
+ const p=pendingOutdoorTransfer;
+ if(!p||outdoorTransferInFlight||presence.currentRoom()!==p.source||!acceptedAt(p.source,p.foot))return;
+ outdoorTransferInFlight=true;
+ void presence.requestWorldDomainTransfer(p.target).then(reply=>{
+  if(reply.kind!=='accepted'){announceActivity('山域接缝未受理，仍留原路。');return;}
+  const landing=presence.acceptWorldDomainTransfer(reply,scene);
+  if(!landing)return;
+  x=landing.east;n=landing.north;ground=landing.height;airHeight=undefined;riseSpeed=0;
+  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
+ }).catch(()=>announceActivity('山域连接暂不可用。')).finally(()=>{outdoorTransferInFlight=false;if(pendingOutdoorTransfer===p)pendingOutdoorTransfer=undefined;});
+}
+function queueGateStep(from:A31GateFoot,to:A31GateFoot){
+ if(presence.persistentGuestMode()){
+  const fraction=Math.abs(to.north-from.north)<1e-9?0:(a31GateNorth-from.north)/(to.north-from.north);
+  const foot={east:from.east+(to.east-from.east)*fraction,north:a31GateNorth,height:from.height+(to.height-from.height)*fraction};
+  if(!gateStepEligible(from,foot))return false;
+  x=foot.east;n=foot.north;ground=foot.height;
+  pendingGateStep={from:foot,to:foot,entering:!cloudRoute.active()};return true;
+ }
+ pendingGateStep={from,to,entering:!cloudRoute.active()};return true;
+}
 function gateRouteCertified():boolean{return Boolean(productionRidge?.cloudSeam.domainReady)&&cloudRoute.seamReady();}
 function gateStepEligible(from:A31GateFoot,to:A31GateFoot){
  return a31GateEligible(gateRouteCertified(),from,to,
@@ -3845,7 +3897,24 @@ function gateStepEligible(from:A31GateFoot,to:A31GateFoot){
   (e,n)=>{const h=cloudRoute.surveyedSupport(e,n,bodyRadius);return h!==undefined&&!cloudRoute.surveyedBlocked(e,n,h,bodyRadius,bodyHeight)?h:undefined;});
 }
 function commitGateStep(){
- const p=pendingGateStep;pendingGateStep=undefined;
+ const p=pendingGateStep;
+ if(p&&presence.persistentGuestMode()){
+  const source=p.entering?'mountain':'summit',target=p.entering?'summit':'mountain';
+  if(gateTransferInFlight||presence.currentRoom()!==source||!acceptedAt(source,p.from))return;
+  gateTransferInFlight=true;
+  void presence.requestWorldDomainTransfer(target).then(reply=>{
+   if(reply.kind!=='accepted'){announceActivity('主峰山门未获服务端受理。');return;}
+   const destination=p.entering?cloudRoute.scene:scene;
+   const foot=presence.acceptWorldDomainTransfer(reply,destination);if(!foot)return;
+   const allowed=()=>gateStepEligible(p.from,p.to);
+   const moved=p.entering?cloudRoute.enterAt(foot,allowed):cloudRoute.leaveAt(foot,allowed);
+   x=foot.east;n=foot.north;ground=foot.height;
+   if(!moved){summitRestorePending=true;presence.suspendGuestPose(true);announceActivity('域已受理但实际山门宿主尚未恢复；禁止继续移动。');return;}
+   stopTravel();landingFeedback.reset();airHeight=undefined;riseSpeed=0;storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
+  }).catch(()=>announceActivity('主峰转场连接中断。')).finally(()=>{gateTransferInFlight=false;if(pendingGateStep===p)pendingGateStep=undefined;});
+  return;
+ }
+ pendingGateStep=undefined;
  if(!p||!walking||homeReturn||airHeight!==undefined||sledRide.active()||cableController.riding()||x!==p.from.east||n!==p.from.north||ground!==p.from.height||cloudRoute.active()===p.entering)return;
  const accept=()=>gateStepEligible(p.from,p.to);
  const moved=p.entering?cloudRoute.enterAt(p.to,accept):cloudRoute.leaveAt(p.to,accept);
@@ -3860,8 +3929,19 @@ function commitGateStep(){
 }
 let ridgeMoveReject:unknown;
 function tryMove(nextX: number, nextN: number) {
-  if(pendingGateStep)return false;
+  if(pendingGateStep||pendingOutdoorTransfer||summitRestorePending)return false;
   if (dreamInMine()) return tryMoveInMine(nextX, nextN);
+  let nextOutdoorDomain:'town'|'mountain'|undefined;
+  if(presence.persistentGuestMode()&&!cloudRoute.active()&&!homeReturn&&airHeight===undefined){
+   const current=presence.currentRoom();
+   // Other real outdoor seams still await the actual C geometry port.
+   if(nextX<1)return false;
+   if((current==='town'&&nextN>=a31OutdoorMountainNorth)||(current==='mountain'&&nextN<a31OutdoorMountainNorth)){
+    const t=Math.abs(nextN-n)<1e-9?0:Math.max(0,Math.min(1,(a31OutdoorMountainNorth-n)/(nextN-n)));
+    nextX=x+(nextX-x)*t;nextN=a31OutdoorMountainNorth;
+    nextOutdoorDomain=current==='town'?'mountain':'town';
+   }
+  }
   // At the surveyed same-height seam, both actual support authorities
   // must agree before the outgoing scene's ordinary filters veto entry.
   const seamFrom={east:x,north:n,height:ground},seamTo={east:nextX,north:nextN,height:ground};
@@ -3870,7 +3950,7 @@ function tryMove(nextX: number, nextN: number) {
     if(profileTown)ridgeMoveReject={reason:'seam-denied',from:seamFrom,to:seamTo,frontCertified:productionRidge?.cloudSeam.domainReady,rearStatus:cloudRoute.state().status,air:airHeight!==undefined,sled:sledRide.active()};
     return false;
    }
-   pendingGateStep={from:seamFrom,to:seamTo,entering:!cloudRoute.active()};return true;
+   return queueGateStep(seamFrom,seamTo);
   }
   if (cloudRoute.active() && !cloudRoute.acceptsStep(x, n, nextX, nextN, bodyRadius)) {
     if(profileTown)ridgeMoveReject={reason:'rear-support-or-grade',from:[x,n,ground],next:[nextX,nextN],support:cloudRoute.walkingSurfaceAt(nextX,nextN,bodyRadius)};
@@ -3905,7 +3985,7 @@ function tryMove(nextX: number, nextN: number) {
     if(airHeight!==undefined||sledRide.active()||sledRide.recovering()||!gateStepEligible(gateFrom,gateTo))return false;
     // Commit at the next frame boundary, so the old scene cannot run
     // its remaining physics/render/presence work in the new room.
-    pendingGateStep={from:gateFrom,to:gateTo,entering:!cloudRoute.active()};return true;
+    return queueGateStep(gateFrom,gateTo);
   }
   [x, n] = [nextX, nextN];
   if (airHeight === undefined) {
@@ -3914,6 +3994,9 @@ function tryMove(nextX: number, nextN: number) {
       airHeight = ground;
       riseSpeed = 0;
     } else ground = nextHeight;
+  }
+  if(nextOutdoorDomain&&airHeight===undefined){
+   pendingOutdoorTransfer={source:nextOutdoorDomain==='town'?'mountain':'town',target:nextOutdoorDomain,foot:{east:x,north:n,height:ground}};
   }
   return true;
 }
@@ -4475,7 +4558,13 @@ renderer.setAnimationLoop(now => {
   if (presence.currentRoom() === 'sky') { renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
   if (presence.currentRoom().startsWith('alien-')) { renderGoalADomain(frameSeconds); return; }
-  commitGateStep();
+  commitOutdoorTransfer();commitGateStep();
+  if(summitRestorePending){
+   const foot={east:x,north:n,height:ground};cloudRoute.update(foot);preparePublicTransport(foot);
+   presence.suspendGuestPose(true);presence.update(dt);
+   element('position').textContent='主峰 · 等待服务器已受理宿主恢复';
+   renderer.render(cloudRoute.scene,camera);return;
+  }
   cablePresentation.beginFrame();
   cableInput.tick();cableFrame=cableController.tick(playerBodyYaw());
   const currentFoot=cableFrame?.feet??{east:x,north:n,height:ground};
@@ -4713,7 +4802,8 @@ renderer.setAnimationLoop(now => {
   const ordinaryOutdoor=walking&&!homeReturn&&!dreamInMine()&&!dreamControlsLocked&&!dreamTripActive&&skyCityViewKind==='ground';
   // Never publish a clamped 655.35m town pose while on the north apron.
   // The same actual walking/seat foot selects and enters its valid room.
-  const roomReady=!ordinaryOutdoor||(presence.persistentGuestMode()?a31OutdoorRoom(presenceFoot)===presence.currentRoom():syncA31OutdoorRoom(presenceFoot,presence));
+  const registeredRoom=formalWorldDomains.get(presence.currentRoom());
+  const roomReady=!ordinaryOutdoor||(presence.persistentGuestMode()?!!registeredRoom&&!!worldFootToPresenceLocal(registeredRoom,presenceFoot):syncA31OutdoorRoom(presenceFoot,presence));
   if(!ordinaryOutdoor&&!presence.persistentGuestMode())presence.setWestDomain(walking && !homeReturn && x < 0);
   if(ordinaryOutdoor)presence.suspendGuestPose(!roomReady);
   presence.sample(walking&&(roomReady||presence.persistentGuestMode()),presenceFoot.east,presenceFoot.north,presenceFoot.height,

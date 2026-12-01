@@ -126,17 +126,19 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   let cablePolicy:MountedCablePolicy|undefined;
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
-  const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
-    principalForPeer:()=>undefined,policies:options.worldTransferPolicies??[],authenticatedPrincipal:true}):undefined;
-  const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!});
+  const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
+    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
+  const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
-    ...(cablePolicy??(options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{})),
+    ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
+      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion}:
+      options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     requireSummitCableRelease:true,

@@ -57,7 +57,7 @@ import { createWorldDomainTransferClient, type WorldDomainTransferReply } from '
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal,presenceLocalFootToWorld } from '../../../src/presence/world-domain-registry';
-import type {CableRideRequest,CableRideSnapshot} from '../../../src/shared/cable-ride';
+import {isCableRideSnapshot,type CableRideRequest,type CableRideSnapshot} from '../../../src/shared/cable-ride';
 import {createCableRideClient} from './cable-ride-client';
 import {createPersistentGuestHandshake} from './persistent-guest-handshake';
 
@@ -124,7 +124,8 @@ export function createTownPresence(
   const getName = presenceName();
   const guestHandshake=createPersistentGuestHandshake();
   let connectingGuest=false,guestPoseSuspended=false;
-  let guestRestore:((domainId:string,revision:number,foot:PresencePose)=>Scene|undefined)|undefined;
+  let guestRestore:((domainId:string,revision:number,foot:PresencePose,ride?:CableRideSnapshot)=>Scene|undefined)|undefined;
+  let guestCorrection:((foot:PresencePose)=>void)|undefined;
   // Private guest-passport capability only; never include it in chat or actor frames.
   const passportKey='unwritten-summit-passport-v1';
   const validPassport=(v:unknown):v is string=>typeof v==='string'&&/^v1\.[0-9a-f]{48}\.[0-9a-f]{64}$/.test(v);
@@ -561,6 +562,16 @@ export function createTownPresence(
         }
         return;
       }
+      if(message.type==='world-domain-motion-correction'){
+        const correction=message as unknown as {domain:string;revision:number;foot:PresencePose};
+        const p=correction.foot,registration=registeredWorldDomains.get(domain);
+        if(haveId&&guestHandshake.mode()==='persistent'&&!cableRide.snapshot()&&correction.domain===domain&&correction.revision===domainRevision&&p&&registration&&Number.isFinite(p.yaw)&&worldFootToPresenceLocal(registration,p)){
+          const localFoot=domain.startsWith('alien-')?worldFootToPresenceLocal(registration,p)!:p;
+          Object.assign(local,localFoot,{yaw:p.yaw});
+          guestCorrection?.({...localFoot,yaw:p.yaw});
+        }
+        return;
+      }
       if (message.type === 'world-domain-foot') {
         if (haveId && centralDomainTransfer && acceptedDomainFoot.receive(message)) {
           try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observers cannot affect presence state. */ }
@@ -749,7 +760,8 @@ export function createTownPresence(
             if(acceptedDomainSnapshot&&(revision<domainRevision||(revision===domainRevision&&target!==domain))){connectionLost();return;}
             if(target!==domain||revision!==domainRevision||restored){
               if(!restored||![restored.east,restored.north,restored.height,restored.yaw].every(Number.isFinite)||!guestRestore){guestPoseSuspended=true;connectionLost();return;}
-              const next=guestRestore(target,revision,restored);if(!next){guestPoseSuspended=true;connectionLost();return;}
+              const restoredRide=isCableRideSnapshot(message.cableRide)&&message.cableRide.domain===target&&message.cableRide.domainRevision===revision?message.cableRide:undefined;
+              const next=guestRestore(target,revision,restored,restoredRide);if(!next){guestPoseSuspended=true;connectionLost();return;}
               const registered=registeredWorldDomains.get(target)!;
               const wire=worldFootToPresenceLocal(registered,restored);if(!wire){connectionLost();return;}
               Object.assign(local,target.startsWith('alien-')?wire:restored,{yaw:restored.yaw});
@@ -757,6 +769,8 @@ export function createTownPresence(
             }
             domain=target;domainRevision=revision;centralDomainTransfer=true;
             acceptedDomainSnapshot=Object.freeze({domainId:target,revision});
+            if(restored)acceptedDomainFoot.seed(target,revision,restored);
+            else acceptedDomainFoot.clear();
             guestPoseSuspended=false;
           }
           if (centralDomainTransfer && acceptedDomainSnapshot &&
@@ -1277,7 +1291,8 @@ export function createTownPresence(
     cableRideSupported: () => cableRide.supported(),
     cableRideConnected: () => cableRide.connected(),
     persistentGuestMode:()=>guestHandshake.mode()==='persistent',
-    onPersistentGuestRestore(handler:(domainId:string,revision:number,foot:PresencePose)=>Scene|undefined){guestRestore=handler;},
+    onPersistentGuestRestore(handler:(domainId:string,revision:number,foot:PresencePose,ride?:CableRideSnapshot)=>Scene|undefined){guestRestore=handler;},
+    onPersistentGuestCorrection(handler:(foot:PresencePose)=>void){guestCorrection=handler;},
     suspendGuestPose(suspended:boolean){if(guestHandshake.mode()==='persistent')guestPoseSuspended=suspended;},
     currentWorldDomain: () => domain,
     onCableRideSnapshot(handler:(snapshot:CableRideSnapshot|undefined,supported:boolean,connected:boolean)=>void) {

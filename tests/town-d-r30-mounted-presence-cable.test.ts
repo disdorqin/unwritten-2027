@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {once} from 'node:events';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {WebSocket} from 'ws';
+import {createPresenceServer} from '../src/presence/server';
+import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
+import {defaultPresenceWorldDomains} from '../src/presence/world-domain-registry';
+import {RECORD_BYTES} from '../src/presence/protocol';
 import {createCableLineAuthority} from '../src/presence/cable-line-authority';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
@@ -46,5 +55,58 @@ test('certify real mounted two-line services, use canonical clocks and support f
    }
    assert.ok(moved&&exit,'no real exit on line '+line);
   }
+  // Real server + disk checkpoint, isolated fixture at an actually certified dock.
+  const service=policy.lines[1]!,motion=policy.mountedGuestMotion;
+  const spawn=motion.initialFoot;
+  assert.ok(motion.supportsStep('town',spawn,spawn));
+  assert.equal(motion.supportsStep('town',spawn,{...spawn,east:spawn.east+20}),false);
+  const seam={east:300,north:668,height:347,yaw:0};
+  const transfer=policy.worldTransferPolicies[0]!;
+  const decision=await transfer.resolve({playerId:'1',principalId,requestId:'fixture-gate-0001',sourceDomain:'mountain',sourceRevision:0,acceptedPose:seam,targetDomain:'summit'},principalId);
+  assert.equal(decision.kind,'accepted',JSON.stringify(decision));
+  const forged=await transfer.resolve({playerId:'1',principalId,requestId:'fixture-gate-0002',sourceDomain:'mountain',sourceRevision:0,acceptedPose:spawn,targetDomain:'summit'},principalId);
+  assert.equal(forged.kind,'rejected');
+  let dock:typeof spawn|undefined;
+  for(let t=0;t<1800;t++,now+=1000){
+   const p=service.exit(0);
+   if(p&&service.board(p,0)&&motion.supportsStep('town',p,p)){dock={...p,yaw:0};break;}
+  }
+  assert.ok(dock,'certified dock with walking support');
+  const dir=await mkdtemp(join(tmpdir(),'unwritten-mounted-'));
+  let server:Awaited<ReturnType<typeof createPresenceServer>>|undefined;
+  let ws:WebSocket|undefined;
+  const frames:any[]=[];
+  const wait=async (f:()=>any)=>{for(let i=0;i<250;i++){const v=f();if(v!==undefined)return v;await new Promise(r=>setTimeout(r,12));}throw Error('mounted frame timeout');};
+  const boot=()=>createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),cableLineAuthority:authority,resolveCableRideRequest:policy.resolveCableRideRequest,resolveCableRidePose:policy.resolveCableRidePose,mountedGuestMotion:{...motion,initialFoot:dock!}});
+  const url=()=> 'http://127.0.0.1:'+server!.address().port;
+  async function connect(cookie:string){frames.length=0;ws=new WebSocket(url().replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-fixture'}));return wait(()=>frames.find(f=>f.self));}
+  function sendPose(p:typeof spawn,seq:number){const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(p.east*100),2);b.writeUInt16LE(Math.round(p.north*100),4);b.writeUInt16LE(Math.round(p.height*100),6);b.writeUInt16LE(seq,10);ws!.send(b);}
+  async function request(action:'board'|'exit',requestId:string){ws!.send(JSON.stringify({type:'event',kind:'cable-ride-request',action,line:1,cabin:0,requestId}));return wait(()=>frames.find(f=>f.requestId===requestId));}
+  async function close(){if(ws){const ended=once(ws,'close');ws.terminate();await ended;ws=undefined;}await server?.close();server=undefined;}
+  try{
+   server=await boot();
+   const issue=await fetch(url()+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+   assert.equal(issue.status,204);const cookie=issue.headers.get('set-cookie')!.split(';')[0]!;
+   const hello=await connect(cookie);assert.equal(hello.cableRideSupported,true);assert.deepEqual(hello.restoredWorldFoot,dock);
+   sendPose(spawn,1);
+   const correction=await wait(()=>frames.find(f=>f.type==='world-domain-motion-correction'));
+   assert.ok(Math.hypot(correction.foot.east-dock.east,correction.foot.north-dock.north)<.02);
+   sendPose(dock,2);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
+   const board=await request('board','mounted-board-0001');assert.equal(board.kind,'accepted',JSON.stringify(board));const ride=board.ride;assert.ok(ride);
+   const boarded=policy.resolveCableRidePose(ride)!;
+   for(let t=0;t<1800;t++,now+=1000){const p=policy.resolveCableRidePose(ride);if(p&&!service.exit(0)&&Math.hypot(p.east-boarded.east,p.north-boarded.north,p.height-boarded.height)>5)break;}
+   assert.equal(service.exit(0),undefined);
+   sendPose(dock,3);
+   const denied=await request('exit','mounted-exit-0001');assert.equal(denied.kind,'rejected');assert.deepEqual(denied.ride,ride);
+   await close();server=await boot();
+   const restored=await connect(cookie);assert.deepEqual(restored.cableRide,ride);
+   const car=policy.resolveCableRidePose(ride)!;
+   assert.ok(Math.hypot(restored.restoredWorldFoot.east-car.east,restored.restoredWorldFoot.north-car.north,restored.restoredWorldFoot.height-car.height)<.03);
+   for(let t=0;t<1800&&!service.exit(0);t++,now+=1000){}
+   const landing=service.exit(0);assert.ok(landing);
+   const exit=await request('exit','mounted-exit-0002');assert.equal(exit.kind,'accepted',JSON.stringify(exit));assert.equal(exit.ride,null);
+   assert.ok(Math.hypot(exit.landing.east-landing.east,exit.landing.north-landing.north,exit.landing.height-landing.height)<.03);
+   console.log('mounted WS + durable ledger: correction, board, moving exit rejection, restart, dock exit verified');
+  }finally{await close();await rm(dir,{recursive:true,force:true});}
  }finally{policy.dispose();}
 });
