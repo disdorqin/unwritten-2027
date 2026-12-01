@@ -41,3 +41,8 @@ JSONï¼š`a-domains/ff05-a-domains.json`ï¼›å››æ¡å‡ `ok=true`ï¼Œæ— é¡µé¢é”™è¯¯ã€
 - æœªé‡‡é›† A/D å€™é€‰çš„ program/draw/trisï¼ˆå…¶é¡µé¢æœªæš´éœ² rendererï¼‰ï¼Œæœªåšé…å¯¹å¸§æ—¶ï¼›
 - æœªåšæ˜¼å¤œ/å¤©æ°”/æ‰‹æœºï¼›
 - æœªæŠŠæœ¬çº¿æ€§èƒ½å€™é€‰ï¼ˆF-F01/F-F02/F-F06ï¼‰æ¥å…¥ A/D å€™é€‰é¡µï¼Œè·¨åŸŸå¤ç”¨ä»éœ€æ€»æ§ç»™æ­£å¼å®¿ä¸»æ¥å£ã€‚
+
+## D 27104b43£¨2026-12-01 ¸´Ñé£©
+- Ö»¶Á worktree \.worktrees/d-27104b43\£¨node_modules junction£©£¬\
+ode tools/verify-goal-b-floating-garden-browser.mjs <dir> --ga21\ PASS£ºroom=dome¡¢7 checks¡¢walked 1127.69m¡¢rejected 0¡¢errors []¡£
+- \--ga21 --isles\ PASS£ºroom=isles¡¢º¬ stair-0.25/0.5/0.75/1¡¢island-top¡¢glide¡¢return£¬rejected 0¡¢errors []¡£²úÎï¼û \d-27104b43/\£¨JPG + result.json/result-isles.json£©£»½öÖ¤Ã÷ÓòÈë¿ÚÓëÉúÌ¬¿ÉÓÃ£¬·ÇÍæ¼Ò»úÎ»Ö¡Ê±¡£

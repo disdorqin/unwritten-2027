@@ -1,0 +1,875 @@
+{
+  "glideOnly": false,
+  "source": "27104b436f70135a9796451f217206ddcc409f2b",
+  "room": "isles",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 57.8808708190918
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 300,
+      "triangles": 637036,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "02-stair-foot",
+      "foot": {
+        "east": 210.93304077587803,
+        "north": 344.1752427703296,
+        "height": 47.37085695523255
+      },
+      "yaw": 2.614918163397435,
+      "airborne": false,
+      "walked": 329.2755800000018,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 67,
+      "triangles": 343560,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "stair-0.25",
+      "foot": {
+        "east": 218.08605549661038,
+        "north": 331.17747418975813,
+        "height": 53.594011970188305
+      },
+      "yaw": 2.6440781633974297,
+      "airborne": false,
+      "walked": 344.11258000000237,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 61,
+      "triangles": 318288,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "stair-0.5",
+      "foot": {
+        "east": 225.0838669647822,
+        "north": 318.2920481721241,
+        "height": 59.66977500915527
+      },
+      "yaw": 2.6440781633974297,
+      "airborne": false,
+      "walked": 358.77558000000295,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 53,
+      "triangles": 285264,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "stair-0.75",
+      "foot": {
+        "east": 232.0831101614137,
+        "north": 305.40398584008983,
+        "height": 65.92423696103303
+      },
+      "yaw": 2.6440781633974297,
+      "airborne": false,
+      "walked": 373.4415800000034,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 51,
+      "triangles": 276840,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "stair-1",
+      "foot": {
+        "east": 239.16158443516653,
+        "north": 292.55743322657736,
+        "height": 72
+      },
+      "yaw": 2.5844981633974324,
+      "airborne": false,
+      "walked": 388.11158000000364,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 51,
+      "triangles": 276840,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "03-island-top",
+      "foot": {
+        "east": 249.88785709746972,
+        "north": 279.9313399904387,
+        "height": 72
+      },
+      "yaw": 1.5952181633974356,
+      "airborne": false,
+      "walked": 405.4445800000037,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 77,
+      "triangles": 388184,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-glide-lip",
+      "foot": {
+        "east": 267.65432098163603,
+        "north": 290.98736791565653,
+        "height": 72
+      },
+      "yaw": 0.9961781633974174,
+      "airborne": false,
+      "walked": 426.3744400000021,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": false,
+        "complete": false,
+        "seconds": 0,
+        "metres": 0
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 200,
+      "triangles": 423488,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-gliding",
+      "foot": {
+        "east": 272.13063709423494,
+        "north": 293.74202398494845,
+        "height": 71.37400000000008
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": true,
+      "walked": 426.3744400000021,
+      "rejected": 0,
+      "practice": {
+        "count": 0,
+        "total": 3,
+        "active": true,
+        "complete": false,
+        "seconds": 0.3504000000000016,
+        "metres": 5.25599999999994
+      },
+      "flight": {
+        "east": 272.13063709423494,
+        "north": 293.74202398494845,
+        "height": 71.37400000000008,
+        "heading": 1.0191413442663497,
+        "speed": 15,
+        "bank": 0,
+        "elapsed": 0.35040000000000154,
+        "horizontalMetres": 5.256000000000022,
+        "phase": "glide",
+        "touchdown": null,
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": true,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 204,
+      "triangles": 498476,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-glide-landed",
+      "foot": {
+        "east": 380.01076259572807,
+        "north": 360.1297935243335,
+        "height": 46.9879644713188
+      },
+      "yaw": 1.0191413442663497,
+      "airborne": false,
+      "walked": 426.3744400000021,
+      "rejected": 0,
+      "practice": {
+        "count": 3,
+        "total": 3,
+        "active": false,
+        "complete": true,
+        "seconds": 8.748600000000009,
+        "metres": 131.9266652016652
+      },
+      "flight": {
+        "east": 380.01076259572807,
+        "north": 360.1297935243335,
+        "height": 46.9879644713188,
+        "heading": 1.0191413442663497,
+        "speed": 0,
+        "bank": 0,
+        "elapsed": 8.748466666666655,
+        "horizontalMetres": 131.92666520166668,
+        "phase": "landed",
+        "touchdown": "soft",
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": false,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 23,
+      "triangles": 266488,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "07-return",
+      "foot": {
+        "east": 79.95648988854569,
+        "north": 64.45563449767214,
+        "height": 57.17617843325564
+      },
+      "yaw": 3.18148134426644,
+      "airborne": false,
+      "walked": 1049.4174399999968,
+      "rejected": 0,
+      "practice": {
+        "count": 3,
+        "total": 3,
+        "active": false,
+        "complete": true,
+        "seconds": 8.748600000000009,
+        "metres": 131.9266652016652
+      },
+      "flight": {
+        "east": 380.01076259572807,
+        "north": 360.1297935243335,
+        "height": 46.9879644713188,
+        "heading": 1.0191413442663497,
+        "speed": 0,
+        "bank": 0,
+        "elapsed": 8.748466666666655,
+        "horizontalMetres": 131.92666520166668,
+        "phase": "landed",
+        "touchdown": "soft",
+        "unreferencedCloudSeconds": 0,
+        "usesBothHands": false,
+        "stallCue": "clear",
+        "visibilityMetres": null,
+        "needsCloudReference": false,
+        "recovered": false
+      },
+      "stair": {
+        "start": {
+          "east": 211,
+          "north": 344
+        },
+        "end": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "treadCount": 138,
+        "rise": 0.17869891291079315,
+        "treadDepth": 0.4752888611484306
+      },
+      "landing": {
+        "start": {
+          "east": 239.22,
+          "north": 292.54
+        },
+        "end": {
+          "east": 245,
+          "north": 282
+        },
+        "height": 72
+      },
+      "launch": {
+        "east": 267.83372515179315,
+        "north": 290.97460009341114,
+        "height": 72,
+        "heading": 1.0191413442663497
+      },
+      "draws": 13,
+      "triangles": 213624,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 69,
+      "plantModules": 0,
+      "wetland": {
+        "reeds": 42,
+        "pillars": 3,
+        "groundCover": 35,
+        "level": 55.2523664855957,
+        "maxDepth": 0.20317214965820085
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "return",
+  "brakeInputAt": {
+    "foot": {
+      "east": 370.6900732823402,
+      "north": 354.39398471609485,
+      "height": 52.08624999999994
+    },
+    "yaw": 1.0191413442663497,
+    "airborne": true,
+    "walked": 426.3744400000021,
+    "rejected": 0,
+    "practice": {
+      "count": 3,
+      "total": 3,
+      "active": true,
+      "complete": false,
+      "seconds": 8.065500000000007,
+      "metres": 120.98249999999857
+    },
+    "flight": {
+      "east": 370.6900732823402,
+      "north": 354.39398471609485,
+      "height": 52.08624999999994,
+      "heading": 1.0191413442663497,
+      "speed": 15,
+      "bank": 0,
+      "elapsed": 8.065499999999957,
+      "horizontalMetres": 120.98249999999993,
+      "phase": "glide",
+      "touchdown": null,
+      "unreferencedCloudSeconds": 0,
+      "usesBothHands": true,
+      "stallCue": "clear",
+      "visibilityMetres": null,
+      "needsCloudReference": false,
+      "recovered": false
+    },
+    "stair": {
+      "start": {
+        "east": 211,
+        "north": 344
+      },
+      "end": {
+        "east": 239.22,
+        "north": 292.54
+      },
+      "treadCount": 138,
+      "rise": 0.17869891291079315,
+      "treadDepth": 0.4752888611484306
+    },
+    "landing": {
+      "start": {
+        "east": 239.22,
+        "north": 292.54
+      },
+      "end": {
+        "east": 245,
+        "north": 282
+      },
+      "height": 72
+    },
+    "launch": {
+      "east": 267.83372515179315,
+      "north": 290.97460009341114,
+      "height": 72,
+      "heading": 1.0191413442663497
+    },
+    "draws": 31,
+    "triangles": 298016,
+    "fixture": false,
+    "launchInspect": false,
+    "appearance": "garden",
+    "groveCount": 69,
+    "plantModules": 0,
+    "wetland": {
+      "reeds": 42,
+      "pillars": 3,
+      "groundCover": 35,
+      "level": 55.2523664855957,
+      "maxDepth": 0.20317214965820085
+    },
+    "terrainRevision": "ga21-terrain-v1",
+    "terrainSeed": 20270102
+  },
+  "landingErrorMetres": 0.13023898197433537
+}

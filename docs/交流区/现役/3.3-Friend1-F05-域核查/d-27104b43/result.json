@@ -1,0 +1,403 @@
+{
+  "glideOnly": false,
+  "source": "27104b436f70135a9796451f217206ddcc409f2b",
+  "room": "dome",
+  "fixture": false,
+  "status": "passed",
+  "errors": [],
+  "checks": [
+    {
+      "name": "01-entry",
+      "foot": {
+        "east": 64,
+        "north": 64,
+        "height": 42.52898406982422
+      },
+      "yaw": 0.7853981633974483,
+      "airborne": false,
+      "walked": 0,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 1028,
+      "triangles": 924052,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "02-greenhouse-entry-ga21",
+      "foot": {
+        "east": 207.7328227681128,
+        "north": 192.4240914450854,
+        "height": 50.87322612068336
+      },
+      "yaw": -3.618841836602541,
+      "airborne": false,
+      "walked": 347.60899999999936,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 170,
+      "triangles": 225128,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "03-greenhouse-interior-ga21",
+      "foot": {
+        "east": 207.7328227681128,
+        "north": 192.4240914450854,
+        "height": 50.87322612068336
+      },
+      "yaw": -4.669321836602549,
+      "airborne": false,
+      "walked": 347.60899999999936,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 482,
+      "triangles": 520660,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "04-greenhouse-aisle-ga21",
+      "foot": {
+        "east": 207.7328227681128,
+        "north": 192.4240914450854,
+        "height": 50.87322612068336
+      },
+      "yaw": -6.2590818366025385,
+      "airborne": false,
+      "walked": 347.60899999999936,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 196,
+      "triangles": 251236,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "05-crystal-root-garden-ga21",
+      "foot": {
+        "east": 341.6713389992155,
+        "north": 339.6444020110503,
+        "height": 53.6862009533075
+      },
+      "yaw": -5.506681836602514,
+      "airborne": false,
+      "walked": 603.6039999999986,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 109,
+      "triangles": 312296,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "06-return-ga21",
+      "foot": {
+        "east": 80.3631031949043,
+        "north": 64.27513024402319,
+        "height": 42.36117247023319
+      },
+      "yaw": -2.388361836602525,
+      "airborne": false,
+      "walked": 1127.6909999999962,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 6,
+      "triangles": 132140,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    },
+    {
+      "name": "07-return",
+      "foot": {
+        "east": 80.3631031949043,
+        "north": 64.27513024402319,
+        "height": 42.36117247023319
+      },
+      "yaw": -3.108541836602538,
+      "airborne": false,
+      "walked": 1127.6909999999962,
+      "rejected": 0,
+      "observation": {
+        "count": 0,
+        "labels": [],
+        "complete": false
+      },
+      "observationStations": [
+        {
+          "east": 208,
+          "north": 189,
+          "height": 51.22360610961914,
+          "id": "leaf",
+          "label": "温室宽叶标本"
+        },
+        {
+          "east": 208,
+          "north": 195,
+          "height": 50.67362594604492,
+          "id": "flower",
+          "label": "温室开花标本"
+        },
+        {
+          "east": 342,
+          "north": 340,
+          "height": 53.67539978027344,
+          "id": "crystal",
+          "label": "晶根园发光晶簇"
+        }
+      ],
+      "draws": 6,
+      "triangles": 157124,
+      "fixture": false,
+      "launchInspect": false,
+      "appearance": "garden",
+      "groveCount": 68,
+      "plantModules": 12,
+      "wetland": {
+        "reeds": 35,
+        "pillars": 3,
+        "groundCover": 43,
+        "level": 48.47464736938477,
+        "maxDepth": 0.36306365966797216
+      },
+      "terrainRevision": "ga21-terrain-v1",
+      "terrainSeed": 20270102
+    }
+  ],
+  "step": "canonical-dome-route"
+}
