@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test';
 const [origin, output, segment = 'roundtrip'] = process.argv.slice(2);
 assert.ok(origin && output, 'Use the production-preview loopback URL and an evidence directory');
 const bare = process.env.ZA22_BARE === '1';
-const url = new URL(bare ? '/' : '/?profile', origin);
+const url = new URL(bare ? '/' : process.env.ZA22_ROAD_DIAGNOSTIC === '1' ? '/?profile&mRoadSurvey' : '/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
 assert.ok(['descent','roundtrip','rim-return'].includes(segment), segment);
@@ -270,7 +270,9 @@ async function walkTo(page, evidence, target, label, precise=false) {
       { timeout: Math.min(remaining(),Math.ceil(30_000 + distance * 1000)) });
     } catch (error) {
       const stopped = await readPose(page);
-      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify(stopped)}`, { cause: error });
+      const diagnosis = process.env.ZA22_ROAD_DIAGNOSTIC === '1'
+        ? await page.evaluate(() => window.__za22Frame?.ridge ?? null) : undefined;
+      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ stopped, diagnosis })}`, { cause: error });
     } finally {
       await page.keyboard.up(key);
       if (fast) await page.keyboard.up('Shift');
