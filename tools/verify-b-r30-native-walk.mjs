@@ -262,7 +262,11 @@ async function walkTo(page, evidence, target, label, precise=false) {
         if (Math.hypot(x - east, n - north) <= tolerance) return true;
         const forward = ((x - start.east) * dx + (n - start.north) * dn) / distance;
         return forward >= distance;
-      }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance,tolerance:precise?.13:.32 },
+      // Keep the in-flight browser wait at least as permissive as the final
+      // checkpoint predicate above. A tighter wait could time out while
+      // already inside the accepted route tolerance (especially near terrain
+      // collision boundaries), turning a valid checkpoint into a false stop.
+      }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance,tolerance:precise?.19:.46 },
       { timeout: Math.min(remaining(),Math.ceil(30_000 + distance * 1000)) });
     } catch (error) {
       const stopped = await readPose(page);
