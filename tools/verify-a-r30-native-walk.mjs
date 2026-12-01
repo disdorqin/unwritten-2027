@@ -746,10 +746,22 @@ try{
   };
   await visit('审图·倒木桥西岸',223.6,470);
   await face(page,evidence,Math.PI/2);await take('bridge-west');
-  for(const p of [[228,470],[238,470],[248,470],[255.4,470]])await walkTo(page,evidence,p,'bridge-eastbound',.27);
+  const cross=async(dir)=>{
+   await face(page,evidence,dir>0?Math.PI/2:-Math.PI/2);
+   const start=evidence.poses.length;
+   await page.keyboard.down('w');
+   try{await page.waitForFunction(sign=>{const f=window.__za22Frame?.ridge?.foot;return f&&sign*(f[0]-(sign>0?255.4:223.6))>=0&&Math.abs(f[1]-470)<.55;},dir,{timeout:30000,polling:75});}
+   finally{await page.keyboard.up('w');}
+   const landed=await waitForWire(page,evidence,p=>p?.area==='town'&&dir*(p.east-(dir>0?255.25:223.75))>=0&&Math.abs(p.north-470)<.55,10000);
+   const samples=evidence.poses.slice(start).filter(p=>p.east>=225&&p.east<=254);
+   assert.ok(samples.length>=10&&samples.every(p=>Math.abs(p.height-5.72)<.065&&Math.abs(p.north-470)<.55),JSON.stringify(samples));
+   return {landed,deckSamples:samples.length,minEast:Math.min(...samples.map(p=>p.east)),maxEast:Math.max(...samples.map(p=>p.east))};
+  };
+  const eastbound=await cross(1);
   await face(page,evidence,-Math.PI/2);await take('bridge-east');
-  for(const p of [[248,470],[238,470],[228,470],[223.6,470]])await walkTo(page,evidence,p,'bridge-westbound',.27);
-  report.traversal={top:evidence.checkpoints.find(p=>p.target[0]===255.4),returned:await readPose(page)};
+  const westbound=await cross(-1);
+  await take('bridge-returned');
+  report.traversal={top:eastbound,returned:westbound};
   report.entry={scope:'loopback review menu selects dry bank via existing landing; real WASD log-bridge roundtrip, no new domain; art locations are review only',snapshots};
   for(const [label,e,n,yaw,shot] of [
     ['审图·古松王',162,512,Math.PI/2,'ancient-pine'],
