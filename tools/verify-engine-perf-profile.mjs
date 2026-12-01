@@ -1535,7 +1535,10 @@ async function main() {
   console.log(`[perf-profile] evidence -> ${options.out}`);
 }
 
-main().catch((error) => {
+const run = process.argv[2] === '--production-turn'
+  ? import('./verify-engine-perf-production-turn.mjs').then(({productionTurnProfile}) => productionTurnProfile(process.argv[3],process.argv[4]))
+  : main();
+run.catch((error) => {
   console.error(error);
   process.exit(1);
 });
