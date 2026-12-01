@@ -1,5 +1,7 @@
 # UNWRITTEN 2027
 
+**2026-12-01 强制正式入口及桌面安全（所有窗口）**：先读 [正式入口纠偏与桌面输入安全令](docs/交流区/现役/3.3-正式入口纠偏与桌面输入安全令.md)。唯一正式地图为 `tools/voxel-tavern/town-blockout.html` 经原 `town-entry.ts` / `viewer.ts` 和真实 Presence 接入；根 `node tools/run.mjs dev` 的 `/src/client/main.ts` 是旧demo，不得作为正式验收。所有扩展接原地图/合法分域，禁止另造平行世界。自动化默认独立 headless Playwright 临时上下文、测试页禁用 Pointer Lock、同机重GPU串行；禁止接管用户日常浏览器/Playwright Extension/前台鼠标键盘、系统锁鼠或自动全屏。Esc/失焦/隐藏/离页/面板/转场释放输入，禁止自动重锁；真实有头锁鼠测试须用户另行明确许可。只关闭自己创建的测试资源，记录真实 GPU/入口/SHA，禁止把服务端tick或旧demo截图当生产FPS/地图验收。
+
 **长期工程入口（2026-11-25 用户定调）**：先读 [项目脑](docs/项目脑.md)。本机唯一正式 Git 根 `D:\computer learning\game_exe\kuanian`；新窗口必须恢复登记的 D 盘现役工作树，不得在 C 盘、其他 D 盘目录或 DevSpace 默认临时路径重新 clone/建树。所有新施工源与项目临时产物在此根内；发现根外工作树先保全并由总控协调迁移，不强搬或删。各线本地制作后推自有分支，配对审核、总控串行合入，最后全图 P-OPT 后才发版。历史审计不是派工源。
 
 
