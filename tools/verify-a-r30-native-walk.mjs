@@ -282,7 +282,9 @@ async function walkTo(page, evidence, target, label, precision=.46) {
       const stopped = await readPose(page);
       const roadSurvey = await page.evaluate(() => {
         const frame = window.__za22Frame;
-        return frame ? { ridge: frame.ridge, moveReject: frame.moveReject, summitProduction: frame.summitProduction } : null;
+        return frame ? { ridge: frame.ridge && { foot: frame.ridge.foot, heading: frame.ridge.heading,
+          support: frame.ridge.support, surface: frame.ridge.surface, movement: frame.ridge.movement, moveReject: frame.ridge.moveReject },
+          moveReject: frame.moveReject } : null;
       }).catch(() => null);
       throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ pose: stopped, roadSurvey })}`, { cause: error });
     } finally {
