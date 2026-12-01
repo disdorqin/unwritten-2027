@@ -10,7 +10,7 @@ const request = Object.freeze({ playerId: 'ephemeral-peer', requestId: 'undergro
   acceptedPose: { ...lift.departure, yaw: 1.2 }, targetDomain: lift.toDomain });
 
 test('underground links are exact canonical thresholds and keep the existing authority fail-closed', async () => {
-  assert.equal(undergroundTransferConnections.length, 6);
+  assert.equal(undergroundTransferConnections.length, 10);
   const policy = createUndergroundWorldTransferPolicy({ authorize: () => ({ accepted: false }), supports: () => true });
   assert.equal(policy.accepts(request.sourceDomain, request.targetDomain), true);
   assert.equal((await policy.resolve(request, 'principal-1')).kind, 'rejected');
@@ -45,7 +45,20 @@ test('unsupported receiver rolls back prepared server receipts and never transfe
 });
 
 test('registered routes include both return links and reject duplicate/invalid supplemental links', async () => {
-  assert.ok(undergroundTransferConnections.some(link => link.id === 'palace-to-warrior-city-ramp'));
+  assert.ok(undergroundTransferConnections.some(link => link.fromDomain==='underground/palace'&&link.toDomain.startsWith('underground/link/')));
+  const ramps=undergroundTransferConnections.filter(link=>link.id.includes('ramp'));
+  assert.equal(ramps.length,8);
+  for(const ramp of ramps){
+    assert.deepEqual(ramp.departure,ramp.landing,'only a shared physical socket may transfer');
+    assert.ok(defaultPresenceWorldDomains.some(d=>d.id===ramp.fromDomain&&worldFootToPresenceLocal(d,ramp.departure)));
+    assert.ok(defaultPresenceWorldDomains.some(d=>d.id===ramp.toDomain&&worldFootToPresenceLocal(d,ramp.landing)));
+  }
+  const policy=createUndergroundWorldTransferPolicy({authorize:()=>({accepted:true}),supports:()=>true});
+  assert.equal(policy.accepts('underground/mine-2','underground/warrior-city'),false);
+  assert.equal(policy.accepts('underground/warrior-city','underground/palace'),false);
+  const enter=ramps.find(l=>l.id==='minus140-to-minus165/ramp-enter-start')!;
+  const exit=ramps.find(l=>l.id==='minus140-to-minus165/ramp-exit-end')!;
+  assert.equal((await policy.resolve({...request,sourceDomain:enter.toDomain,targetDomain:exit.toDomain,acceptedPose:{...enter.landing,yaw:0}},'principal')).kind,'rejected','cannot bypass walking the entire corridor');
   const link = undergroundTransferConnections[0]!;
   assert.throws(() => createUndergroundWorldTransferPolicy({ authorize: () => ({ accepted: true }), supports: () => true,
     extraConnections: [link] }), /Invalid or duplicate/);
@@ -73,7 +86,7 @@ test('A adapter composes with B router and the registered Presence landing frame
 });
 
 test('ramp action requires the local body and server-accepted foot at the same registered endpoint', () => {
-  const ramp = undergroundTransferConnections.find(link => link.id === 'warrior-city-to-palace-ramp')!;
+  const ramp = undergroundTransferConnections.find(link => link.id === 'minus165-to-minus190/ramp-enter-start')!;
   const accepted = { domainId: ramp.fromDomain, ...ramp.departure };
   assert.equal(findAcceptedUndergroundRamp(accepted, ramp.departure), ramp);
   assert.equal(findAcceptedUndergroundRamp(accepted, { ...ramp.departure, north: ramp.departure.north + 1.1 }), undefined);

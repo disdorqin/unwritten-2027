@@ -1,5 +1,5 @@
 import { firstMineDownFoot, secondMineRegisteredFeet, secondMineWorldFrame } from '../../../src/shared/underground-second-mine-presence-domain.js';
-import { r30DeepWorldFeet } from './town-c-r30-deep-layer-contract.js';
+import { r30DepthLinks } from './town-c-r30-deep-layer-contract.js';
 import type { TransferPose, WorldTransferPolicy, WorldDomainTransferRequest } from './world-domain-transfer-router.js';
 
 export type UndergroundTransferConnection = Readonly<{
@@ -32,18 +32,20 @@ export const undergroundTransferConnections: readonly UndergroundTransferConnect
   { id: 'mine2-to-mine1-lift', fromDomain: 'underground/mine-2', toDomain: 'underground/mine',
     departure: secondMineRegisteredFeet.entry, landing: firstMineDownFoot,
     yaw: secondMineWorldFrame.yaw + Math.PI, departureRadius: .45 },
-  { id: 'mine2-to-warrior-city-ramp', fromDomain: 'underground/mine-2', toDomain: 'underground/warrior-city',
-    departure: r30DeepWorldFeet.minus140.exit, landing: r30DeepWorldFeet.minus165.entry,
-    yaw: secondMineWorldFrame.yaw + Math.PI / 2, departureRadius: .6 },
-  { id: 'warrior-city-to-mine2-ramp', fromDomain: 'underground/warrior-city', toDomain: 'underground/mine-2',
-    departure: r30DeepWorldFeet.minus165.entry, landing: r30DeepWorldFeet.minus140.exit,
-    yaw: secondMineWorldFrame.yaw - Math.PI / 2, departureRadius: .6 },
-  { id: 'warrior-city-to-palace-ramp', fromDomain: 'underground/warrior-city', toDomain: 'underground/palace',
-    departure: r30DeepWorldFeet.minus165.exit, landing: r30DeepWorldFeet.minus190.entry,
-    yaw: secondMineWorldFrame.yaw, departureRadius: .6 },
-  { id: 'palace-to-warrior-city-ramp', fromDomain: 'underground/palace', toDomain: 'underground/warrior-city',
-    departure: r30DeepWorldFeet.minus190.entry, landing: r30DeepWorldFeet.minus165.exit,
-    yaw: secondMineWorldFrame.yaw + Math.PI, departureRadius: .6 },
+  // A transfer crosses only a shared threshold. The player must actually
+  // walk the 134m/120m corridors under their own registered Presence domains.
+  ...r30DepthLinks.flatMap(link=>{
+    const domain='underground/link/'+link.id;
+    const from=link.from==='minus140'?'underground/mine-2':'underground/warrior-city';
+    const to=link.to==='minus165'?'underground/warrior-city':'underground/palace';
+    const yaw=Math.atan2(link.end.east-link.start.east,link.end.north-link.start.north);
+    return [
+      {id:link.id+'/ramp-enter-start',fromDomain:from,toDomain:domain,departure:link.start,landing:link.start,yaw,departureRadius:.45},
+      {id:link.id+'/ramp-exit-end',fromDomain:domain,toDomain:to,departure:link.end,landing:link.end,yaw,departureRadius:.45},
+      {id:link.id+'/ramp-enter-end',fromDomain:to,toDomain:domain,departure:link.end,landing:link.end,yaw:yaw+Math.PI,departureRadius:.45},
+      {id:link.id+'/ramp-exit-start',fromDomain:domain,toDomain:from,departure:link.start,landing:link.start,yaw:yaw+Math.PI,departureRadius:.45},
+    ] satisfies UndergroundTransferConnection[];
+  }),
 ]);
 
 /** Build the surface-shaft pair from the mounted, surveyed ZA31 winch foot. */
@@ -64,7 +66,7 @@ const undergroundMineLandingFoot = Object.freeze({ east: -119, north: 189, heigh
 
 const near = (a: TransferPose, b: UndergroundTransferConnection['departure'], radius: number) =>
   [a.east, a.north, a.height, a.yaw].every(Number.isFinite) &&
-  Math.hypot(a.east - b.east, a.north - b.north) <= radius && Math.abs(a.height - b.height) <= .3;
+  Math.hypot(a.east - b.east, a.north - b.north,a.height-b.height) <= radius;
 
 /** Return only a walking-ramp portal shared by the live body and latest server foot. */
 export function findAcceptedUndergroundRamp(
@@ -74,9 +76,8 @@ export function findAcceptedUndergroundRamp(
   if (!accepted || ![accepted.east,accepted.north,accepted.height,body.east,body.north,body.height].every(Number.isFinite)) return;
   return undergroundTransferConnections.find(link => link.id.includes('ramp') &&
     link.fromDomain === accepted.domainId &&
-    Math.hypot(body.east-link.departure.east,body.north-link.departure.north)<=.9 &&
-    Math.hypot(accepted.east-link.departure.east,accepted.north-link.departure.north)<=.65 &&
-    Math.abs(body.height-link.departure.height)<=.25 && Math.abs(accepted.height-link.departure.height)<=.25);
+    Math.hypot(body.east-link.departure.east,body.north-link.departure.north,body.height-link.departure.height)<=link.departureRadius &&
+    Math.hypot(accepted.east-link.departure.east,accepted.north-link.departure.north,accepted.height-link.departure.height)<=link.departureRadius);
 }
 
 /**
