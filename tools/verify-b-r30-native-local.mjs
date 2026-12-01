@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { createReadStream, existsSync } from 'node:fs';
-import { mkdir, mkdtemp, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { createRequire } from 'node:module';
 import { connect } from 'node:net';
@@ -24,6 +24,7 @@ const cwdRequire = createRequire(join(repo, 'package.json'));
 const viewerRequire = createRequire(join(viewer, 'package.json'));
 const vite = join(dirname(viewerRequire.resolve('vite/package.json')), 'bin', 'vite.js');
 const tsc = join(dirname(cwdRequire.resolve('typescript/package.json')), 'bin', 'tsc');
+const persistent = segment==='turn-perf' && process.env.P_TURN_LEGACY_GUEST !== '1';
 const hardware = process.env.ZA22_HARDWARE === '1';
 const installedChrome = process.platform === 'win32' ? [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -69,6 +70,8 @@ async function freePort() {
 
 function routePresence(url, ports) {
   const pathname = new URL(url, 'http://127.0.0.1').pathname;
+  if(ports.unified && /^\/presence(?:-[a-z0-9]+)?(?:\/|$)/.test(pathname))
+    return {hostname:host,port:ports.town,path:url};
   if (pathname === '/presence-mountain' || pathname.startsWith('/presence-mountain/'))
     return { hostname: host, port: ports.mountain, path: url.replace(/^\/presence-mountain/, '/presence') };
   if (pathname === '/presence-west' || pathname.startsWith('/presence-west/'))
@@ -169,7 +172,10 @@ try {
   // Presence now has a separate start.ts: compile the complete NodeNext graph,
   // not just index.ts, whose JS-suffixed dependency is otherwise left un-emitted.
   await finish(startNode([tsc, '-p', 'tsconfig.server.json', '--outDir', compiled], {}));
-  const ports = { town: await freePort(), mountain: await freePort(), west: await freePort(), sky: await freePort() };
+  const townPort = await freePort();
+  const ports = persistent ? {town:townPort,unified:true} : {town:townPort,mountain:await freePort(),west:await freePort(),sky:await freePort()};
+  const ledger=join(temporary,'guest-ledger');
+  if(persistent)await mkdir(ledger);
   frontend = servePreview(ports, commit);
   const port = await usePort(frontend);
   const base = `http://${host}:${port}`;
@@ -188,9 +194,10 @@ try {
     }),
     TOWN_NIGHT_BEACON_RECEIPT: join(temporary, 'town-night-beacon-receipt.json'),
   });
-  await Promise.all(Object.values(ports).map(assigned => waitForPresence(assigned, presence)));
+  await Promise.all(Object.values(ports).filter(p=>typeof p==='number').map(assigned => waitForPresence(assigned, presence)));
+  const three=segment==='turn-perf'?JSON.parse(await readFile(join(dirname(viewerRequire.resolve('three')),'..','package.json'),'utf8')).version:undefined;
   driver = startNode(segment==='turn-perf' ? ['--import','tsx',join(repo,'tools','verify-engine-perf-profile.mjs'),'--production-turn',base,output] : ['--import','tsx',join(repo,'tools',segment==='perf'?'verify-p-r30-performance.mjs':'verify-b-r30-native-walk.mjs'),base,output,segment], {
-    ...(chrome ? { CHROMIUM_PATH: chrome } : {}), ZA22_HARDWARE: hardware ? '1' : '0',
+    ...(chrome ? { CHROMIUM_PATH: chrome } : {}), ZA22_HARDWARE: hardware ? '1' : '0', P_TURN_THREE:three, P_TURN_PERSISTENT:persistent?'1':'0',
   });
   await finish(driver);
 } finally {

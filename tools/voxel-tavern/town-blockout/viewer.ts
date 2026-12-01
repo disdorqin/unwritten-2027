@@ -80,6 +80,7 @@ import { mountTownFillReedMarsh } from './town-fill-reed-marsh';
 import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
 import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
+import {installRenderLifecycle} from './engine-perf/adapters/render-lifecycle';
 import {setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
@@ -4556,7 +4557,10 @@ function renderGoalADomain(frameSeconds: number) {
   renderer.render(alienScene, camera);
 }
 
+const renderLifecycle = installRenderLifecycle(document, window, renderer.domElement,
+  () => presence.update(0, false), () => { previous = performance.now(); });
 renderer.setAnimationLoop(now => {
+  if (!renderLifecycle.active()) return;
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;

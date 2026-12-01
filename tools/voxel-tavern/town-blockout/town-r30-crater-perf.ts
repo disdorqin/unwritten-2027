@@ -17,7 +17,21 @@ const sceneLightRefresh=new WeakMap<Group,()=>void>();
 const exteriorCells=new WeakMap<Group,ReturnType<typeof createCraterInstanceCells>>();
 const exteriorSessions=new WeakMap<Group,ReturnType<typeof createCraterExteriorOcclusion>>();
 /** D registers explicitly approved exterior roots after normal scene assembly. */
-export function setCraterExteriorRenderRoots(root:Group,roots:readonly Object3D[]){const session=exteriorSessions.get(root);if(!session)return false;const coalescer=exteriorCoalescers.get(root),props=exteriorProps.get(root),palettes=exteriorPalettes.get(root);session.refresh([...roots,...root.children.filter(o=>localWallRoots.has(o.name))]);session.prepare();exteriorCells.get(root)?.replaceRoots(roots);coalescer?.register(roots);props?.register(roots);palettes?.register(roots);sceneLightRefresh.get(root)?.();return !!session.ring;}
+const proxyRefreshReview=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pProxyRefreshReview');
+export function setCraterExteriorRenderRoots(root:Group,roots:readonly Object3D[]){
+ const session=exteriorSessions.get(root);if(!session)return false;
+ const coalescer=exteriorCoalescers.get(root),props=exteriorProps.get(root),palettes=exteriorPalettes.get(root);
+ const ready=()=>[coalescer?.count??0,props?.count??0,palettes?.count??0];
+ const start=proxyRefreshReview?performance.now():0, before=proxyRefreshReview?ready():null;
+ if(proxyRefreshReview&&new URLSearchParams(location.search).has('pLegacyProxyRefresh')){
+  coalescer?.dispose();props?.dispose();palettes?.dispose();
+ }
+ session.refresh([...roots,...root.children.filter(o=>localWallRoots.has(o.name))]);session.prepare();
+ exteriorCells.get(root)?.replaceRoots(roots);coalescer?.register(roots);props?.register(roots);palettes?.register(roots);
+ sceneLightRefresh.get(root)?.();
+ if(before)document.dispatchEvent(new CustomEvent('town-p-proxy-refresh',{detail:{ms:performance.now()-start,before,ready:ready()}}));
+ return !!session.ring;
+}
 
 const comparison=()=>typeof location!=='undefined'&&new URLSearchParams(location.search).has('profile')&&new URLSearchParams(location.search).has('pPerfCompare');
 type Batch={original:Mesh[];mesh:Mesh};
@@ -113,7 +127,12 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  let enabled=!compare,p2Enabled=!compare,p3Enabled=!compare,globalLights=!compare,scene:Scene|undefined,previousBefore:Scene['onBeforeRender']|undefined,previousAfter:Scene['onAfterRender']|undefined;
  let probe:Profile['camera'],savedPosition:Vector3|undefined,savedQuaternion:Camera['quaternion']|undefined;
  const frustum=new Frustum(),matrix=new Matrix4(),sphere=new Sphere(),lights:PointLight[]=[],externalLights:PointLight[]=[],masked:{light:PointLight;mask:number;intensity?:number}[]=[];
+ let queryCanvas: HTMLCanvasElement | undefined;
  let started=0,gpu:WebGL2RenderingContext|undefined,ext:TimerExtension|null|undefined,active:WebGLQuery|null=null,pending:GPUQuery[]=[],lastGpu:number|null=null,generation=0;
+ function resetQueries(){
+  // The lost context invalidates all old handles; never poll them on restore.
+  active=null;pending=[];ext=undefined;lastGpu=null;generation++;
+ }
  let breakdown:ReturnType<typeof renderBreakdown>|undefined;
  const stableLights=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pStablePointLights');
  const profile=compare||(typeof location!=='undefined'&&new URLSearchParams(location.search).has('profile')&&new URLSearchParams(location.search).has('pPerfMeasure'));
@@ -145,6 +164,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   restoreLights();restorePresentation();culledExterior=0;
   if(profile){
    started=performance.now();lastGpu=null;
+   if(!queryCanvas){queryCanvas=renderer.domElement;queryCanvas.addEventListener('webglcontextlost',resetQueries);}
    if(ext===undefined){gpu=renderer.getContext() as WebGL2RenderingContext;ext=gpu.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExtension|null;}
    if(ext&&gpu){
     while(pending.length&&gpu.getQueryParameter(pending[0].query,gpu.QUERY_RESULT_AVAILABLE)){
@@ -205,7 +225,8 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   restoreLights();restorePresentation();indices.dispose();
   if(scene){if(scene.onBeforeRender===before)scene.onBeforeRender=previousBefore!;if(scene.onAfterRender===after)scene.onAfterRender=previousAfter!;}
   scene=undefined;lights.length=0;externalLights.length=0;
-  if(gpu){for(const p of pending)gpu.deleteQuery(p.query);}pending=[];ext=undefined;
+  queryCanvas?.removeEventListener('webglcontextlost',resetQueries);queryCanvas=undefined;
+  if(gpu){for(const p of pending)gpu.deleteQuery(p.query);}resetQueries();gpu=undefined;
  }
  function attach(){
   if(!(root.parent instanceof Scene)||scene===root.parent)return;

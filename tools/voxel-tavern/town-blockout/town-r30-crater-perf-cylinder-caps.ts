@@ -40,5 +40,8 @@ export function createCraterCylinderCaps(){
   masked.push({mesh:m,geometry:m.geometry});m.geometry=g;return (cert.i.count-g.index!.count)/3*m.count;
  }
  function dispose(){restore();for(const c of certs.values())drop(c);certs.clear();}
- return {envelope,apply,restore,dispose};
+ function retain(used: ReadonlySet<BufferGeometry>){
+  for(const [g,cert] of certs)if(!used.has(g)){drop(cert);certs.delete(g);}
+ }
+ return {envelope,apply,restore,dispose,retain};
 }

@@ -11,7 +11,7 @@ export async function productionTurnProfile(origin, out) {
   const steps = Number(process.env.P_TURN_STEPS ?? 36);
   const cold = process.env.P_TURN_WARM !== '1';
   const trace = process.env.P_TURN_TRACE === '1';
-  const report = {entry:'/town-blockout.html', viewport:{width:1280,height:720}, dpr:1, quality:'smooth', hardware, cold, steps, arms:[]};
+  const report = {entry:'/town-blockout.html', viewport:{width:1280,height:720}, dpr:1, three:process.env.P_TURN_THREE, persistent:process.env.P_TURN_PERSISTENT==='1', quality:'smooth', hardware, cold, steps, arms:[]};
   assert.ok(Number.isInteger(steps) && steps >= 4 && steps <= 120);
   const probeRoot = './tools/voxel-tavern/town-blockout/engine-perf/adapters';
   const {outputFiles:[probe]} = await build({stdin:{resolveDir:process.cwd(),contents:`
@@ -21,7 +21,8 @@ export async function productionTurnProfile(origin, out) {
     localStorage.setItem('unwritten.quality.tier.v1','smooth');
     const p = WebGLProbe.install(WebGL2RenderingContext.prototype);
     const d = ShaderDigest.install(WebGL2RenderingContext.prototype);
-    const rows = []; const longTasks = [];
+    const rows = [], longTasks = [], refresh=[];
+    document.addEventListener('town-p-proxy-refresh', ({detail})=>refresh.push(detail));
     new PerformanceObserver(list => longTasks.push(...list.getEntries().map(({startTime,duration})=>({startTime,duration})))).observe({entryTypes:['longtask']});
     let latest, last;
     document.addEventListener('town-p1-render-profile', ({detail})=>{
@@ -36,10 +37,10 @@ export async function productionTurnProfile(origin, out) {
       latest=undefined; last=t; p.beginFrame(); d.reset(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    window.__turnCapture={rows,longTasks};
+    window.__turnCapture={rows,longTasks,refresh};
   `},bundle:true,write:false,format:'iife',platform:'browser'});
   for(const mode of arms){
-    assert.ok(['baseline','stable'].includes(mode));
+    assert.ok(['baseline','stable','legacy-refresh'].includes(mode));
     const args=hardware?['--use-gl=angle','--use-angle=d3d11']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
     if(cold) args.push('--disable-gpu-shader-disk-cache','--disable-gpu-program-cache');
     const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args});
@@ -52,9 +53,12 @@ export async function productionTurnProfile(origin, out) {
       page.on('pageerror',e=>arm.errors.push(e.message));
       page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text()+' '+m.location().url);});
       page.on('response',r=>{if(r.status()>=400)arm.errors.push('HTTP '+r.status()+' '+new URL(r.url()).pathname);});
-      page.on('websocket',ws=>{if(new URL(ws.url()).pathname.startsWith('/presence'))ws.on('framereceived',()=>arm.presenceFrames++);});
+      page.on('websocket',ws=>{if(new URL(ws.url()).pathname.startsWith('/presence'))ws.on('framereceived',({payload})=>{
+        arm.presenceFrames++;
+        if(typeof payload==='string'){try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)arm.join={persistent:m.persistentGuest===true,domain:m.worldDomain};}catch{}}
+      });});
       const start=Date.now();
-      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure'+(mode==='stable'?'&pStablePointLights':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
+      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure&pProxyRefreshReview'+(mode==='stable'?'&pStablePointLights':mode==='legacy-refresh'?'&pLegacyProxyRefresh':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,{},{timeout:120000});
       assert.ok(await page.locator('#town-entry-error').evaluate(e=>e.hidden),'Entry failed');
       if(await page.locator('#town-entry-continue').isVisible())await page.locator('#town-entry-continue').click();
@@ -107,7 +111,9 @@ export async function productionTurnProfile(origin, out) {
           uploadedBytes:frames.reduce((sum,r)=>sum+r.bufferBytes,0)};
       }
       await page.screenshot({path:join(out,`rim-${report.arms.length}.png`),timeout:30000});
+      arm.proxyRefresh=await page.evaluate(()=>window.__turnCapture.refresh);
       assert.ok(arm.presenceFrames>0,'No real Presence frames');
+      if(report.persistent)assert.equal(arm.join?.persistent,true,'No persistent guest acceptance');
     }catch(e){arm.failure=String(e.stack??e);throw e;}
     finally{
       await browser.close();
