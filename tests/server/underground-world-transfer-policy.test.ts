@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { defaultPresenceWorldDomains, worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
 import { createUndergroundShaftTransferConnections, createUndergroundWorldTransferPolicy, undergroundTransferConnections } from '../../tools/voxel-tavern/town-blockout/underground-world-transfer-policy.js';
+import { createWorldDomainTransferRouter } from '../../tools/voxel-tavern/town-blockout/world-domain-transfer-router.js';
 
 const lift = undergroundTransferConnections.find(link => link.id === 'mine1-to-mine2-lift')!;
 const request = Object.freeze({ playerId: 'ephemeral-peer', requestId: 'underground-0001',
@@ -54,4 +56,18 @@ test('shaft connection is derived from the mounted winch survey and includes a s
   assert.deepEqual([down?.fromDomain, down?.toDomain, down?.departure], ['west', 'underground/mine', { east: -8, north: 4, height: -2 }]);
   assert.deepEqual([up?.fromDomain, up?.toDomain, up?.landing], ['underground/mine', 'west', { east: -8, north: 4, height: -2 }]);
   assert.throws(() => createUndergroundShaftTransferConnections({ east: NaN, north: 0, height: 0 }, 0), /finite mounted/);
+});
+
+test('A adapter composes with B router and the registered Presence landing frame', async () => {
+  const policy = createUndergroundWorldTransferPolicy({ authorize: (_principal, link) => ({ accepted: link.id === lift.id }),
+    supports: (domainId, point) => {
+      const domain = defaultPresenceWorldDomains.find(entry => entry.id === domainId);
+      return !!domain && !!worldFootToPresenceLocal(domain, point);
+    } });
+  const router = createWorldDomainTransferRouter({ domains: defaultPresenceWorldDomains,
+    principalForPeer: peer => peer === request.playerId ? 'stable-account' : undefined, policies: [policy] });
+  assert.equal((await router(request)).kind, 'accepted');
+  const denied = createWorldDomainTransferRouter({ domains: defaultPresenceWorldDomains,
+    principalForPeer: () => undefined, policies: [policy] });
+  assert.deepEqual(await denied(request), { kind: 'rejected', reason: 'locked' });
 });
