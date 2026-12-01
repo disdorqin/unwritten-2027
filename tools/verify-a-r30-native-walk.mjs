@@ -112,8 +112,17 @@ async function openTown(name) {
     // This is the viewer's ordinary saved graphics setting. It does not change the world or movement.
     localStorage.setItem('unwritten.quality.tier.v1', 'smooth');
     window.__a31LoadFrames=[];
+    window.__za22WalkTrace={active:false,frames:0,walkingFrames:0,frameMs:[],executedSteps:0,discardedSteps:0,attempts:0,accepted:0,queuedGate:0,rejected:{},last:null};
     document.addEventListener('town-frame-profile', event => {
       window.__za22Frame = event.detail;
+      const trace=window.__za22WalkTrace,m=event.detail.movement;
+      if(trace?.active&&m){
+        trace.frames++;trace.frameMs.push(event.detail.frameMs);if(m.walking)trace.walkingFrames++;
+        trace.executedSteps+=m.clock?.last?.executedSteps??0;trace.discardedSteps+=m.clock?.last?.discardedSteps??0;
+        trace.attempts+=m.tryMove?.attempts??0;trace.accepted+=m.tryMove?.accepted??0;trace.queuedGate+=m.tryMove?.queuedGate??0;
+        for(const [reason,count] of Object.entries(m.tryMove?.rejected??{}))trace.rejected[reason]=(trace.rejected[reason]??0)+count;
+        trace.last={frameMs:event.detail.frameMs,stepMs:m.stepMs,walking:m.walking,allowed:m.allowed,axes:m.axes,keys:m.keys,clock:m.clock?.last,tryMove:m.tryMove};
+      }
       const s=event.detail.summitProduction;
       if(s&&window.__a31LoadFrames.length<4000)window.__a31LoadFrames.push({ms:event.detail.frameMs,status:s.status,stage:s.stage,near:s.near,draws:s.draws});
     }, true);
@@ -266,31 +275,49 @@ async function walkTo(page, evidence, target, label, precision=.46) {
     await face(page, evidence, desired+(backwards?Math.PI:0));
     const key = backwards ? 's' : 'w';
     const fast = !backwards&&precision >= .3 && distance > (segment==='joint-historic'?3.5:9) && segment !== 'a4-shots';
+    await page.evaluate(()=>{window.__za22WalkTrace={active:true,frames:0,walkingFrames:0,frameMs:[],executedSteps:0,discardedSteps:0,attempts:0,accepted:0,queuedGate:0,rejected:{},last:null};});
+    const baselineSteps=await page.evaluate(()=>window.__za22Frame?.movement?.clock?.totals?.executedSteps);
+    const nominalSpeed=fast?11.3:7.5;
+    const maxPhysicalSteps=Math.ceil(distance/(nominalSpeed/60)*1.5)+60;
     if (fast) await page.keyboard.down('Shift');
     await page.keyboard.down(key);
     try {
-      await page.waitForFunction(({ pattern, start, east, north, dx, dn, distance, precision }) => {
+      const outcome=await page.waitForFunction(({ pattern, start, east, north, dx, dn, distance, precision, baselineSteps, maxPhysicalSteps }) => {
         const point = new RegExp(pattern).exec(document.querySelector('#position')?.textContent ?? '');
         if (!point) return false;
         const x = Number(point[1]), n = Number(point[2]);
-        if (Math.hypot(x - east, n - north) <= Math.max(.10,precision*.7)) return true;
+        // The settle loop below accepts `precision`; waiting for 0.7×
+        // precision spuriously times out after an already-valid checkpoint.
+        if (Math.hypot(x - east, n - north) <= precision) return true;
         const forward = ((x - start.east) * dx + (n - start.north) * dn) / distance;
-        return forward >= distance;
-      }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance, precision },
-      { timeout: Math.ceil(30_000 + distance * 1000) });
+        if(forward >= distance)return true;
+        const steps=window.__za22Frame?.movement?.clock?.totals?.executedSteps;
+        return Number.isFinite(baselineSteps)&&Number.isFinite(steps)&&steps-baselineSteps>=maxPhysicalSteps?'physics-step-budget':false;
+      }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance, precision, baselineSteps, maxPhysicalSteps },
+      { timeout: Math.min(360_000,Math.ceil(30_000+distance*10_000)) });
+      const outcomeValue=await outcome.jsonValue();await outcome.dispose();
+      if(outcomeValue==='physics-step-budget')throw new Error(`Native walk exceeded ${maxPhysicalSteps} executed physics steps before reaching ${label}`);
     } catch (error) {
       const stopped = await readPose(page);
       const diagnostic=await page.evaluate(()=>{
-        const frame=window.__za22Frame,point=frame?.ridge?.foot,probe=frame?.walkability?.probe;
-        if(!point||typeof probe!=='function')return {walkability:frame?.walkability??null,ridgeMoveReject:frame?.ridge?.moveReject??null};
-        return {walkability:frame.walkability,ridgeMoveReject:frame.ridge?.moveReject??null,westSweep:Array.from({length:41},(_,i)=>({metres:i*.1,result:probe(point[0]-i*.1,point[1])}))};
+        const trace=window.__za22WalkTrace,sorted=[...(trace?.frameMs??[])].sort((a,b)=>a-b),quantile=q=>sorted.length?sorted[Math.floor((sorted.length-1)*q)]:undefined;
+        return {trace:trace&&{...trace,active:false,frameMs:undefined,frameStats:{count:sorted.length,median:quantile(.5),p95:quantile(.95),max:sorted.at(-1)},meanFrameMs:sorted.length?sorted.reduce((sum,value)=>sum+value,0)/sorted.length:undefined},lastFrame:window.__za22Frame?.movement};
       });
       throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ ...stopped,...diagnostic })}`, { cause: error });
     } finally {
+      await page.evaluate(()=>{if(window.__za22WalkTrace)window.__za22WalkTrace.active=false;});
       await page.keyboard.up(key);
       if (fast) await page.keyboard.up('Shift');
     }
+    const movementTrace=await page.evaluate(()=>{
+      const trace=window.__za22WalkTrace,values=[...(trace?.frameMs??[])].sort((a,b)=>a-b),q=p=>values.length?values[Math.floor((values.length-1)*p)]:undefined;
+      return trace&&{frames:trace.frames,walkingFrames:trace.walkingFrames,meanFrameMs:values.length?values.reduce((a,b)=>a+b,0)/values.length:undefined,
+        medianFrameMs:q(.5),p95FrameMs:q(.95),maxFrameMs:values.at(-1),executedSteps:trace.executedSteps,discardedSteps:trace.discardedSteps,
+        tryMove:{attempts:trace.attempts,accepted:trace.accepted,queuedGate:trace.queuedGate,rejected:trace.rejected},last:trace.last};
+    });
     after = await readPose(page);
+    report.movementDiagnostics??=[];
+    report.movementDiagnostics.push({label,from:{east:from.east,north:from.north},target:{east,north},at:{east:after.east,north:after.north},movementTrace});
   }
   assert.fail(`Native walking did not settle at ${label}: ${JSON.stringify(after)}`);
 }
@@ -368,13 +395,17 @@ try{
   assert.ok(bare);const start=await readPose(page);
   // The reverse straight chord near E67/N164 intersects an actual tree.
   // Walk around the existing trunk on its south side, both directions.
-  const path=[...westShore.slice(0,-1),[71,161.8],[63,161],[2,159],[-12,159],[-40,159]];
+  const diagnosticOnly=process.env.ZA22_CRATER_DIAGNOSTIC_ONLY==='1';
+  const path=diagnosticOnly?[[192,180]]:[...westShore.slice(0,-1),[71,161.8],[63,161],[2,159],[-12,159],[-40,159]];
   for(const [i,p] of path.entries())await walkTo(page,evidence,p,'crater-out-'+i,.65);
+  if(diagnosticOnly)report.traversal={start,diagnosticStop:await readPose(page),purpose:'single first leg; no repeated whole-map walk'};
+  else {
   const mouth=await readPose(page);await waitForWire(page,evidence,p=>p?.area==='west'&&Math.hypot(p.east+40,p.north-159)<1);
   await picture(page,evidence,'crater-mouth');
   for(const [i,p] of [...path.slice(0,-1).reverse(),spawn].entries())await walkTo(page,evidence,p,'crater-return-'+i,.65);
   const returned=await readPose(page);await waitForWire(page,evidence,p=>p?.area==='town'&&Math.hypot(p.east-223,p.north-180)<1);
   await picture(page,evidence,'town-returned');report.traversal={start,mouth,top:mouth,returned};
+  }
  }else if(segment==='night-r3-bare-west'){
   assert.ok(bare);
   const start=await readPose(page);

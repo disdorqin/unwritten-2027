@@ -3591,28 +3591,26 @@ function commitGateStep(){
  presence.sample(true,x,n,ground,playerBodyYaw());
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
 }
-let ridgeMoveReject:unknown;
+let frameTryMove={attempts:0,accepted:0,queuedGate:0,rejected:{} as Record<string,number>,last:undefined as unknown};
 function tryMove(nextX: number, nextN: number) {
-  if(pendingGateStep)return false;
+  if(profileTown)frameTryMove.attempts++;
+  const reject=(reason:string,detail:Record<string,unknown>={})=>{
+    if(profileTown){frameTryMove.rejected[reason]=(frameTryMove.rejected[reason]??0)+1;frameTryMove.last={reason,from:[x,n,ground],to:[nextX,nextN],...detail};}
+    return false;
+  };
+  if(pendingGateStep)return reject('pending-gate');
   if (dreamInMine()) return tryMoveInMine(nextX, nextN);
   // At the surveyed same-height seam, both actual support authorities
   // must agree before the outgoing scene's ordinary filters veto entry.
   const seamFrom={east:x,north:n,height:ground},seamTo={east:nextX,north:nextN,height:ground};
   if(a31GateCrossing(cloudRoute.active(),seamFrom,seamTo)){
-   if(airHeight!==undefined||sledRide.active()||sledRide.recovering()||!gateStepEligible(seamFrom,seamTo)){
-    if(profileTown)ridgeMoveReject={reason:'seam-denied',from:seamFrom,to:seamTo,frontCertified:productionRidge?.cloudSeam.domainReady,rearStatus:cloudRoute.state().status,air:airHeight!==undefined,sled:sledRide.active()};
-    return false;
-   }
+   if(airHeight!==undefined||sledRide.active()||sledRide.recovering()||!gateStepEligible(seamFrom,seamTo))return reject('seam-denied',{frontCertified:productionRidge?.cloudSeam.domainReady,rearStatus:cloudRoute.state().status,air:airHeight!==undefined,sled:sledRide.active()});
+   if(profileTown)frameTryMove.queuedGate++;
    pendingGateStep={from:seamFrom,to:seamTo,entering:!cloudRoute.active()};return true;
   }
-  if (cloudRoute.active() && !cloudRoute.acceptsStep(x, n, nextX, nextN, bodyRadius)) {
-    if(profileTown)ridgeMoveReject={reason:'rear-support-or-grade',from:[x,n,ground],next:[nextX,nextN],support:cloudRoute.walkingSurfaceAt(nextX,nextN,bodyRadius)};
-    return false;
-  }
-  if (!walkable(nextX, nextN)) {
-    if(profileTown&&previewOptions.has('mRoadSurvey'))ridgeMoveReject={reason:'walkable',next:[nextX,nextN],terrain:canEnter(nextX,nextN),scenery:scenery.blocked(nextX,nextN),district:districts.blocked(nextX,nextN),forest:forest.blocked(nextX,nextN),street:streetscape.blocked(nextX,nextN)};
-    return false;
-  }
+  if (cloudRoute.active() && !cloudRoute.acceptsStep(x, n, nextX, nextN, bodyRadius))
+    return reject('rear-support-or-grade',{support:cloudRoute.walkingSurfaceAt(nextX,nextN,bodyRadius)});
+  if (!walkable(nextX, nextN))return reject('walkable',{terrain:canEnter(nextX,nextN),scenery:scenery.blocked(nextX,nextN),district:districts.blocked(nextX,nextN),forest:forest.blocked(nextX,nextN),street:streetscape.blocked(nextX,nextN)});
   const feet = airHeight ?? ground;
   const limit = feet + (airHeight === undefined ? stepHeight : surfaceEpsilon);
   // 甲案 (总控裁定 2026-11-24): the walking step threads the player's
@@ -3624,20 +3622,19 @@ function tryMove(nextX: number, nextN: number) {
     bodyRadius, surfaceAt(nextX, nextN, ground),localGeometry);
   const nextHeight = airHeight === undefined ? floor : feet;
   if (floor > limit || obstructed(nextX, nextN, nextHeight,localGeometry)) {
-    if(profileTown&&previewOptions.has('mRoadSurvey'))ridgeMoveReject={reason:floor>limit?'floor':'obstructed',next:[nextX,nextN,floor],ridge:productionRidge?.blocked(nextX,nextN,nextHeight),rail:railway.vehicleBlocks(nextX,nextN,nextHeight,bodyHeight,bodyRadius),
-     boxes:[...localGeometry.colliders,...localGeometry.floors].filter(box=>nextHeight+surfaceEpsilon<box.max[1]&&nextHeight+bodyHeight-surfaceEpsilon>box.min[1]&&overlapsBody(nextX,nextN,box)).map(box=>({...box,owner:ridgeGeometryOwners.get(box)}))};
-    return false;
+    return reject(floor>limit?'floor':'obstructed',{floor,limit,ridge:productionRidge?.blocked(nextX,nextN,nextHeight),rail:railway.vehicleBlocks(nextX,nextN,nextHeight,bodyHeight,bodyRadius),boxes:[...localGeometry.colliders,...localGeometry.floors].filter(box=>nextHeight+surfaceEpsilon<box.max[1]&&nextHeight+bodyHeight-surfaceEpsilon>box.min[1]&&overlapsBody(nextX,nextN,box)).length});
   }
   if(!homeReturn&&!cloudRoute.active()&&airHeight===undefined&&productionRidge&&
-    !productionRidge.allowsUphill({east:x,north:n,height:ground},{east:nextX,north:nextN,height:floor})){if(profileTown&&previewOptions.has('mRoadSurvey'))ridgeMoveReject={reason:'grade',next:[nextX,nextN,floor]};return false;}
+    !productionRidge.allowsUphill({east:x,north:n,height:ground},{east:nextX,north:nextN,height:floor}))return reject('grade',{floor});
   if (!homeReturn && currentGuardDuty()?.blocksStep(
     { east: x, north: n, height: feet }, { east: nextX, north: nextN, height: nextHeight },
-  )) {if(profileTown&&previewOptions.has('mRoadSurvey'))ridgeMoveReject={reason:'guard',next:[nextX,nextN,floor]};return false;}
+  ))return reject('guard',{floor});
   const gateFrom={east:x,north:n,height:ground},gateTo={east:nextX,north:nextN,height:nextHeight};
   if(a31GateCrossing(cloudRoute.active(),gateFrom,gateTo)){
-    if(airHeight!==undefined||sledRide.active()||sledRide.recovering()||!gateStepEligible(gateFrom,gateTo))return false;
+    if(airHeight!==undefined||sledRide.active()||sledRide.recovering()||!gateStepEligible(gateFrom,gateTo))return reject('gate-denied',{floor});
     // Commit at the next frame boundary, so the old scene cannot run
     // its remaining physics/render/presence work in the new room.
+    if(profileTown)frameTryMove.queuedGate++;
     pendingGateStep={from:gateFrom,to:gateTo,entering:!cloudRoute.active()};return true;
   }
   [x, n] = [nextX, nextN];
@@ -3648,6 +3645,7 @@ function tryMove(nextX: number, nextN: number) {
       riseSpeed = 0;
     } else ground = nextHeight;
   }
+  if(profileTown)frameTryMove.accepted++;
   return true;
 }
 
@@ -4104,7 +4102,7 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
       triangles: renderer.info.render.triangles, cameraY: camera.position.y,
       weatherCycle:southWeatherProfile(skyFrame,weatherState,weather,local?.weather),
       fogNear:fog.near,fogFar:fog.far,points:renderer.info.render.points,mountainSheltered:roof,mountainSnowDepth:coldDepth,
-      summitProduction:cloudRoute.state(),cableRide:cableFrame,actualFoot:cableFrame?.feet??{east:x,north:n,height:airHeight??ground},moveReject:ridgeMoveReject,
+      summitProduction:cloudRoute.state(),cableRide:cableFrame,actualFoot:cableFrame?.feet??{east:x,north:n,height:airHeight??ground},
     } }));
   }
 }
@@ -4667,6 +4665,9 @@ renderer.setAnimationLoop(now => {
     }
     if (profileTown) {
       const skylinePeak = reportSummitSkyline ? summitSkylinePeakNdc.copy(summitSkylinePeak).project(camera) : null;
+      const movementProfile={frameSeconds:frameSeconds,stepMs:movementStepMs,walking,allowed:moveAllowed(),axes:walkingAxes(),keys:[...keys],
+        clock:walkClock.diagnostics(),tryMove:frameTryMove};
+      frameTryMove={attempts:0,accepted:0,queuedGate:0,rejected:{},last:undefined};
       renderer.domElement.dispatchEvent(new CustomEvent('town-frame-profile', { detail: {
         frameMs: frameSeconds * 1000, feedbackMs, drinkEffectsMs,
         movementMs: movementStepMs, snowballMs: snowballPhysicsMs,
@@ -4675,11 +4676,11 @@ renderer.setAnimationLoop(now => {
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,
         craterPerf:{exteriorCertified:craterExteriorCertified,undergroundVisible:undergroundRenderParent?.visible},
-        walkability:{foot:[x,n],at:outdoorWalkabilityAt(x,n),west:outdoorWalkabilityAt(x-.5,n),east:outdoorWalkabilityAt(x+.5,n),north:outdoorWalkabilityAt(x,n+.5),south:outdoorWalkabilityAt(x,n-.5),probe:(east:number,north:number)=>{const floor=supportAt(east,north,ground+stepHeight,ground+surfaceEpsilon),geometry=geometryAt(east,north);return {walk:outdoorWalkabilityAt(east,north),surface:outdoorSurfaceAt(east,north,ground),support:floor,ridgeFrom:productionRidge?.heightAt(x,n),ridgeTo:productionRidge?.heightAt(east,north),ridgeAllows:!productionRidge||productionRidge.allowsUphill({east:x,north:n,height:ground},{east,north,height:floor}),ridgeBlocked:productionRidge?.blocked(east,north,floor,bodyRadius),railBlocked:railway.vehicleBlocks(east,north,floor,bodyHeight,bodyRadius),activityBlocks:activities.map((activity,index)=>activity.blocked?.(east,north,floor)?index:undefined).filter(index=>index!==undefined),solidBlocks:[...geometry.colliders,...geometry.floors].filter(box=>floor+surfaceEpsilon<box.max[1]&&floor+bodyHeight-surfaceEpsilon>box.min[1]&&overlapsBody(east,north,box)).map(box=>({min:box.min,max:box.max}))}}},
+        movement:movementProfile,
         worldInventory:{landmarkGroups:architecture.size,clocktower:architecture.get('clocktower')?.parent===scene,tavern:architecture.get('tavern')?.parent===scene,memorial:architecture.get('memorial')?.parent===scene,crater:westCraterRoad?.group.parent===scene,frontRidge:productionRidge?.model.group.parent===scene},
         summitProduction:{...cloudRoute.state(),farDraws:summitSkylineDraws,frontPreparationMs,frontPreparationError,frontAuditSlices:productionRidge?.frontAuditSlices,frontRouteAudit:productionRidge?.frontRouteAudit,rearSeam:rearSeamCertificate,publicTransportBound,frontTrail:frontTrail?{ready:frontTrail.ready,metres:frontTrail.metres,maxGrade:frontTrail.maxGrade,samples:frontTrail.samples,markers:frontTrailGuides?.markers,...(!frontTrail.ready?{failed:frontTrail.failed}:{})}:undefined,frontTrailFailure},
       terrainPreload:townTerrainPreloadStats(),
-        ridge:productionRidge&&{changed:productionRidge.changedVertices,roads:productionRidge.roads.length,frontRoadHandoffs:productionRidge.frontRoadHandoffs,lod:productionRidge.model.detailCounts(),stationReady:productionRidge.stationReady,transportReady:productionRidge.transportReady,foot:[x,n,ground],heading:yaw,...(previewOptions.has('mRoadSurvey')?{roadGuide:productionRidge.baseToMiddleGuide,rearConnected:productionRidge.rearConnected,moveReject:ridgeMoveReject}:{}),surface:outdoorSurfaceAt(x,n),support:supportAt(x,n,ground+stepHeight,ground+surfaceEpsilon),cableMounted:!!productionRidge.facilities,cableInstances:productionRidge.facilities?.visibleInstances(),terraceMounted:!!productionRidge.terrace,cloudSeam:productionRidge.cloudSeam},
+        ridge:productionRidge&&{changed:productionRidge.changedVertices,roads:productionRidge.roads.length,frontRoadHandoffs:productionRidge.frontRoadHandoffs,lod:productionRidge.model.detailCounts(),stationReady:productionRidge.stationReady,transportReady:productionRidge.transportReady,foot:[x,n,ground],heading:yaw,...(previewOptions.has('mRoadSurvey')?{roadGuide:productionRidge.baseToMiddleGuide,rearConnected:productionRidge.rearConnected}:{}),surface:outdoorSurfaceAt(x,n),support:supportAt(x,n,ground+stepHeight,ground+surfaceEpsilon),cableMounted:!!productionRidge.facilities,cableInstances:productionRidge.facilities?.visibleInstances(),terraceMounted:!!productionRidge.terrace,cloudSeam:productionRidge.cloudSeam},
         ...(skylinePeak ? { summitSkyline: { draws: summitSkylineDraws, peakNdc: skylinePeak.toArray(),
           camera: camera.position.toArray(), far: camera.far } } : {}),
       } }));
