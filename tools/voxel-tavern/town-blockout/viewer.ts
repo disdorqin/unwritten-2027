@@ -186,6 +186,7 @@ import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
 import { mountUndergroundDomainHost } from './underground-domain-host';
 import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
+import { undergroundTransferConnections } from './underground-world-transfer-policy';
 import { surveyZa36RopeStay } from './town-za36-rope-stay';
 import { createUndergroundDreamChain, type DreamChainTrip } from './underground-dream-chain';
 import { mountUndergroundDescent } from './underground-descent';
@@ -302,6 +303,7 @@ let dreamTripStartedAt = 0;
 let dreamTripActive = false;
 let dreamRopeAnnounced = false;
 let dreamCampSeated: string | undefined;
+let undergroundTransferPending = false;
 let dreamEKey = false;
 addEventListener('keydown', (e) => { if (e.code === 'KeyE') dreamEKey = true; });
 addEventListener('keyup', (e) => {
@@ -3054,6 +3056,32 @@ function currentAction() {
         } else {
           announceActivity('按住 E 别松手 · 摇满约四十秒开井；有人扶稳绳更快');
         }
+      } };
+    }
+  }
+  // C2's two certified walking ramps have real source-side portals. The
+  // player deliberately presses E at the portal; Presence still supplies
+  // only requestId+targetDomain, and this viewer waits for the server's
+  // accepted landing before changing rooms or the local collision foot.
+  if (!homeReturn && !undergroundTransferPending) {
+    const accepted = presence.acceptedWorldDomainFoot();
+    const link = accepted && undergroundTransferConnections.find(candidate =>
+      candidate.id.includes('ramp') && candidate.fromDomain === accepted.domainId &&
+      Math.hypot(x - candidate.departure.east, n - candidate.departure.north) <= .9 &&
+      Math.hypot(accepted.east - candidate.departure.east, accepted.north - candidate.departure.north) <= .65 &&
+      Math.abs(ground - candidate.departure.height) <= .25 && Math.abs(accepted.height - candidate.departure.height) <= .25);
+    if (link) {
+      const label = link.toDomain === 'underground/warrior-city' ? '继续前往勇士城' :
+        link.toDomain === 'underground/palace' ? '进入地宫' : '返回上一层';
+      return { label, run() {
+        undergroundTransferPending = true;
+        void presence.requestWorldDomainTransfer(link.toDomain).then(reply => {
+          undergroundTransferPending = false;
+          if (reply.kind === 'rejected') announceActivity(`换层未受理：${reply.reason}`);
+        }, () => {
+          undergroundTransferPending = false;
+          announceActivity('换层请求未应答 · 仍在当前安全落脚点');
+        });
       } };
     }
   }
