@@ -68,6 +68,7 @@ function validControls(value: unknown): value is GoalBFlightControls {
  */
 export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
   const engines = new Map<string, ReturnType<typeof createAircraftFlight>>();
+  const latestControls = new Map<string, Omit<GoalBFlightControls, 'sequence'>>();
   const locks = new Map<string, Promise<void>>();
 
   async function exclusive<T>(playerId: string, run: () => Promise<T>): Promise<T> {
@@ -106,16 +107,33 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
       return { kind: 'conflict' };
     }
     engines.set(playerId, engine);
+    latestControls.delete(playerId);
     return { kind: 'launched', state: next };
   }
 
   async function controlsOnce(playerId: string, request: unknown): Promise<
-    { kind: 'accepted' | 'landing-rejected-recovering'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
+    { kind: 'accepted'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
     if (!playerId || !validControls(request)) return { kind: 'bad-request' };
     const current = await host.read(playerId);
     if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
         !Number.isSafeInteger(current.inputSequence) || current.inputSequence < 0) return { kind: 'unavailable' };
     if (request.sequence <= current.inputSequence) return { kind: 'stale-sequence' };
+    if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
+    const next = { revision: current.revision + 1, inputSequence: request.sequence, flight: current.flight };
+    const guard = () => host.canOperate(playerId);
+    if (!await host.commit(playerId, current.revision, next, guard)) {
+      return { kind: 'conflict' };
+    }
+    latestControls.set(playerId, { throttle: request.throttle, turn: request.turn, pitch: request.pitch });
+    return { kind: 'accepted', state: next };
+  }
+
+  async function tickOnce(playerId: string): Promise<
+    { kind: 'advanced' | 'landing-rejected-recovering'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
+    if (!playerId) return { kind: 'bad-request' };
+    const current = await host.read(playerId);
+    if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
+        !Number.isSafeInteger(current.inputSequence) || current.inputSequence < 0) return { kind: 'unavailable' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
     let engine = engines.get(playerId);
     if (!engine) {
@@ -127,29 +145,35 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     }
     const seconds = host.tickSeconds();
     if (!Number.isFinite(seconds) || seconds <= 0 || seconds > .1) return { kind: 'unavailable' };
-    const flight = engine.advance(seconds, { throttle: request.throttle, turn: request.turn, pitch: request.pitch });
+    const input = latestControls.get(playerId) ?? { throttle: 'off' as const, turn: 0, pitch: 0 };
+    const flight = engine.advance(seconds, input);
     if (!flight) return { kind: 'unavailable' };
     let acceptedFlight = flight;
-    let kind: 'accepted' | 'landing-rejected-recovering' = 'accepted';
+    let kind: 'advanced' | 'landing-rejected-recovering' = 'advanced';
     if (flight.phase === 'landed' && !host.legalLanding(playerId, flight.point, flight)) {
       const recovery = engine.rejectLanding();
       if (!recovery) return { kind: 'unavailable' };
       acceptedFlight = recovery;
       kind = 'landing-rejected-recovering';
     }
-    const next = { revision: current.revision + 1, inputSequence: request.sequence, flight: acceptedFlight };
+    const next = { revision: current.revision + 1, inputSequence: current.inputSequence, flight: acceptedFlight };
     const guard = () => host.canOperate(playerId) && engines.get(playerId) === engine;
     if (!await host.commit(playerId, current.revision, next, guard)) {
       engines.delete(playerId);
+      latestControls.delete(playerId);
       return { kind: 'conflict' };
     }
-    if (acceptedFlight.phase === 'landed') engines.delete(playerId);
+    if (acceptedFlight.phase === 'landed') {
+      engines.delete(playerId);
+      latestControls.delete(playerId);
+    }
     return { kind, state: next };
   }
 
   return Object.freeze({
     launch: (playerId: string) => exclusive(playerId, () => launchOnce(playerId)),
     controls: (playerId: string, request: unknown) => exclusive(playerId, () => controlsOnce(playerId, request)),
+    tick: (playerId: string) => exclusive(playerId, () => tickOnce(playerId)),
   });
 }
 

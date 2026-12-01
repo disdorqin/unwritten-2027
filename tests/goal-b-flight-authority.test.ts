@@ -47,9 +47,11 @@ test('flight requests accept controls only and advance by server tick, rejecting
   assert.deepEqual(await f.service.controls('p1', { sequence: 1, throttle: 'full', turn: 0, pitch: 0, destination: 'sky-city' }),
     { kind: 'bad-request' });
   assert.equal((await f.service.controls('p1', { sequence: 1, throttle: 'full', turn: 0, pitch: 0 })).kind, 'accepted');
+  assert.equal(f.state.flight?.elapsed, 0, 'input packet frequency must not drive simulation time');
+  assert.equal((await f.service.tick('p1')).kind, 'advanced');
   assert.deepEqual(await f.service.controls('p1', { sequence: 1, throttle: 'full', turn: 0, pitch: 0 }),
     { kind: 'stale-sequence' });
-  assert.equal(f.state.revision, 2);
+  assert.equal(f.state.revision, 3);
   assert.equal(f.state.flight?.elapsed, 1 / 60);
 });
 
