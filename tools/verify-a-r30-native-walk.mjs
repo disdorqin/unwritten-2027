@@ -280,8 +280,11 @@ async function walkTo(page, evidence, target, label, precision=.46) {
       { timeout: Math.ceil(30_000 + distance * 1000) });
     } catch (error) {
       const stopped = await readPose(page);
-      const reject = await page.evaluate(() => window.__za22Frame?.ridge?.moveReject ?? null).catch(() => null);
-      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ pose: stopped, ridgeMoveReject: reject })}`, { cause: error });
+      const roadSurvey = await page.evaluate(() => {
+        const frame = window.__za22Frame;
+        return frame ? { ridge: frame.ridge, moveReject: frame.moveReject, summitProduction: frame.summitProduction } : null;
+      }).catch(() => null);
+      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ pose: stopped, roadSurvey })}`, { cause: error });
     } finally {
       await page.keyboard.up(key);
       if (fast) await page.keyboard.up('Shift');
