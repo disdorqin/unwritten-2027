@@ -1269,6 +1269,10 @@ export async function createPresenceServer(options: Options = {}) {
         } catch {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
         }
+        if (decision.kind !== 'accepted') {
+          const reason = /^[a-z0-9-]{1,48}$/.test(decision.reason) ? decision.reason : 'locked';
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason };
+        }
         const rollbackPrepared = async () => {
           try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
         };
@@ -1276,10 +1280,6 @@ export async function createPresenceServer(options: Options = {}) {
             peer.record !== accepted) {
           await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
-        }
-        if (decision.kind !== 'accepted') {
-          const reason = /^[a-z0-9-]{1,48}$/.test(decision.reason) ? decision.reason : 'locked';
-          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason };
         }
         const landing = decision.landing;
         if (decision.targetDomain !== targetDomain || !validLocalPresenceFoot(domain, landing) ||
