@@ -71,6 +71,10 @@ export interface RidgeForestImpostorStats {
   triangles: number;
   textureMemoryBytes: number;
   updates: number;
+  writes: number;
+  lastWriteMs: number;
+  averageWriteMs: number;
+  maxWriteMs: number;
   fallbackReason: string;
   tint: [number, number, number];
 }
@@ -113,6 +117,19 @@ export function createRidgeForestImpostor(options: RidgeForestImpostorOptions): 
   let enabled = true;
   let mode: RidgeForestImpostorStats['mode'] = 'billboard';
   let updates = 0;
+let writes = 0;
+let lastWriteMs = 0;
+let writeMsTotal = 0;
+let maxWriteMs = 0;
+// A stopped camera or a turn smaller than the card precision cannot change
+// which placements are outside the near radius or what the Y-axis billboard
+// normal is. Skipping the rewrite keeps the same pixels without touching 116
+// instance matrices every frame.
+let lastX = Number.NaN;
+let lastZ = Number.NaN;
+let lastDirX = 0;
+let lastDirY = 1;
+let lastDirZ = 0;
   let hiddenFar = 0;
   let fallbackReason = '';
   const tint = new Color(1, 1, 1);
@@ -206,6 +223,10 @@ export function createRidgeForestImpostor(options: RidgeForestImpostorOptions): 
     triangles: 0,
     textureMemoryBytes: 0,
     updates: 0,
+    writes: 0,
+    lastWriteMs: 0,
+    averageWriteMs: 0,
+    maxWriteMs: 0,
     fallbackReason: '',
     tint: [tint.r, tint.g, tint.b],
   };
@@ -223,6 +244,10 @@ export function createRidgeForestImpostor(options: RidgeForestImpostorOptions): 
     stats.draws = draws;
     stats.triangles = billboardTrees * 2;
     stats.updates = updates;
+    stats.writes = writes;
+    stats.lastWriteMs = lastWriteMs;
+    stats.averageWriteMs = writes === 0 ? 0 : writeMsTotal / writes;
+    stats.maxWriteMs = maxWriteMs;
     stats.fallbackReason = fallbackReason;
     stats.textureMemoryBytes = treeLights.reduce((sum, texture) => {
       const image = texture.image as { width?: number; height?: number } | undefined;
@@ -243,7 +268,24 @@ export function createRidgeForestImpostor(options: RidgeForestImpostorOptions): 
       group.visible = true;
       group.position.set(0, 0, 0);
       setFarVisible(false);
+      const moved = Math.abs(camera.position.x - lastX) + Math.abs(camera.position.z - lastZ) > 0.05;
+      const turned = 1 - (FORWARD.x * lastDirX + FORWARD.y * lastDirY + FORWARD.z * lastDirZ) > 1e-5;
+      if (!moved && !turned) {
+        refreshStats();
+        return;
+      }
+      const started = performance.now();
       writeInstances(camera);
+      const elapsed = performance.now() - started;
+      writes += 1;
+      lastWriteMs = elapsed;
+      writeMsTotal += elapsed;
+      maxWriteMs = Math.max(maxWriteMs, elapsed);
+      lastX = camera.position.x;
+      lastZ = camera.position.z;
+      lastDirX = FORWARD.x;
+      lastDirY = FORWARD.y;
+      lastDirZ = FORWARD.z;
       refreshStats();
     },
     setEnabled(value: boolean): void {
