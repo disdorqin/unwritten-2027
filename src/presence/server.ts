@@ -225,6 +225,7 @@ type Peer = {
   guestExpiresAt?: number;
   guestMotionAt?:number;
   guestCorrectionAt?:number;
+  guestCheckpointAt?:number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -1295,6 +1296,8 @@ export async function createPresenceServer(options: Options = {}) {
 
   function remove(peer: Peer) {
     if (!peers.delete(peer.id)) return;
+    // Flush the last server-validated pedestrian foot before releasing the identity.
+    checkpointGuestWalk(peer,true);
     if(peer.guestPrincipal)options.anonymousGuest?.release(peer.guestPrincipal,peer);
     const ticket = peer.resumeTicket;
     const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
@@ -1542,6 +1545,24 @@ export async function createPresenceServer(options: Options = {}) {
     if(!options.anonymousGuest)return true;
     if(!peer.guestPrincipal||!peer.guestCheckpoint)return false;
     try{if(!options.anonymousGuest.commit(peer.guestPrincipal,peer,peer.guestCheckpoint,next))return false;peer.guestCheckpoint=next;return true;}catch{return false;}
+  }
+
+  /** Persist only server-validated walking records, never an unchecked legacy
+   * pose or the passenger's client position. Bound disk writes to changed
+   * checkpoints every five seconds and flush on graceful disconnect. */
+  function checkpointGuestWalk(peer:Peer,flush=false){
+    if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
+       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id)))return;
+    const time=now();
+    if(!flush&&time-(peer.guestCheckpointAt??peer.joinedAt??time)<5000)return;
+    const d=worldDomains.get(peer.worldDomain),r=peer.record;
+    const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot||peer.guestCheckpoint.domain!==peer.worldDomain||peer.guestCheckpoint.revision!==peer.worldRevision)return;
+    const next={...foot,yaw:r.yaw*Math.PI*2/65536};
+    const old=peer.guestCheckpoint.foot;
+    peer.guestCheckpointAt=time;
+    if(old&&Math.hypot(old.east-next.east,old.north-next.north,old.height-next.height)<.01&&Math.abs(old.yaw-next.yaw)<.01)return;
+    persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:next});
   }
 
   /** The mounted car, not the passenger's wire position, owns a durable ride.
@@ -2004,6 +2025,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     peer.record = record;
     peer.recordAt=time;
+    checkpointGuestWalk(peer);
     syncWorldResumeTicket(peer);
     peer.version++;
     // Once the sole unified service has accepted a domain transition, echo its

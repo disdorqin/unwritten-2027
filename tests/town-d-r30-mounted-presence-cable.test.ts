@@ -149,6 +149,7 @@ test('certify real mounted two-line services, use canonical clocks and support f
    await close();server=await boot(westSeam);
    const recovered=await connect(westCookie);
    assert.equal(recovered.domainId??recovered.worldDomain??recovered.domain,'west',JSON.stringify(recovered));
+   assert.ok(Math.abs(recovered.restoredWorldFoot.east+.5)<.011,'restore last accepted walking foot, not previous seam');
    const back=worldFootToPresenceLocal(westRegistration,westSeam)!;
    await new Promise(r=>setTimeout(r,200));sendPose({...back,yaw:0},5);
    await wait(()=>frames.find(f=>f.type==='world-domain-foot'&&f.domain==='west'&&Math.abs(f.foot.east)<.001));
