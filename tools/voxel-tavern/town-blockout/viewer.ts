@@ -554,81 +554,148 @@ window.addEventListener('pagehide', event => {
 // Default off; removing the flag is the rollback. Not combined with arrival/lightCap.
 let entryShaderGate = false;
 let entryReadyPending = false;
+let entryRunInFlight = false;
+let entryAnchor: { east: number; north: number } | undefined;
 const entryOverlay = previewOptions.has('perfShaderReady') ? (() => {
   const el = document.createElement('div');
   el.id = 'entry-shader-progress';
   el.setAttribute('role', 'status');
   el.style.cssText = 'position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(10,14,20,.94);color:#e8eef8;font:14px/1.7 system-ui,sans-serif;pointer-events:auto';
   const box = document.createElement('div');
-  box.style.cssText = 'max-width:320px;text-align:center';
+  box.style.cssText = 'max-width:340px;text-align:center';
   const title = document.createElement('div');
   title.textContent = '正在准备小镇…';
   title.style.cssText = 'font-size:16px;margin-bottom:6px';
   const body = document.createElement('div');
   body.className = 'entry-phase';
   body.textContent = '等待场景内容安定';
-  box.append(title, body);
+  const actions = document.createElement('div');
+  actions.className = 'entry-actions';
+  actions.style.cssText = 'display:none;gap:8px;justify-content:center;margin-top:10px';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'entry-retry';
+  retry.textContent = '重试';
+  retry.style.cssText = 'padding:4px 14px;border-radius:6px;border:1px solid #9db4d0;background:#22303f;color:#e8eef8;cursor:pointer';
+  const skip = document.createElement('button');
+  skip.type = 'button';
+  skip.className = 'entry-skip';
+  skip.textContent = '继续进入';
+  skip.style.cssText = 'padding:4px 14px;border-radius:6px;border:1px solid #9db4d0;background:transparent;color:#e8eef8;cursor:pointer';
+  actions.append(retry, skip);
+  box.append(title, body, actions);
   el.append(box);
   document.body.append(el);
   return el;
 })() : undefined;
-function entryOverlayUpdate(stats: { phase: string; percent: number; uploaded: number; textures: number }) {
+function entryOverlayUpdate(stats: { phase: string; percent: number; uploaded: number; textures: number; programsPending?: number }) {
   if (!entryOverlay) return;
   entryOverlay.style.display = entryShaderGate ? 'grid' : 'none';
   const body = entryOverlay.querySelector<HTMLElement>('.entry-phase');
+  const actions = entryOverlay.querySelector<HTMLElement>('.entry-actions');
+  if (actions) actions.style.display = stats.phase === 'timeout' || stats.phase === 'failed' || stats.phase === 'cancelled' ? 'flex' : 'none';
   if (!body) return;
   body.textContent = stats.phase === 'waiting'
-    ? '等待场景内容安定'
+    ? '等待入口区域资源与场景安定'
     : stats.phase === 'compile'
       ? `编译着色器 ${Math.round(stats.percent)}%`
       : stats.phase === 'textures'
         ? `上传纹理 ${stats.uploaded}/${stats.textures}`
-        : stats.phase === 'timeout'
-          ? '超时，先进入游戏并保留回退'
-          : stats.phase === 'failed'
-            ? '准备失败，按旧路径进入'
-            : '准备完成';
+        : stats.phase === 'verifying'
+          ? `等待着色器完成 ${stats.programsPending ?? 0}`
+          : stats.phase === 'timeout'
+            ? '超时，可重试或按旧路径进入'
+            : stats.phase === 'failed'
+              ? '准备失败，可重试或按旧路径进入'
+              : stats.phase === 'cancelled'
+                ? '已取消，可重试或继续进入'
+                : '准备完成';
+}
+/** Entry neighbourhood manifest: building list settled and nearby landmark plots really placed (or failed). */
+function entryManifestReady() {
+  if (!walking || !entryAnchor || !buildingsLoaded) return false;
+  const near = extensionPlots.filter(({ origin }) => Math.hypot(entryAnchor!.east - origin[0], entryAnchor!.north - origin[1]) < 148);
+  return near.every(({ id }) => architecture.has(id) || failedPlots.has(id));
 }
 const entryShaderReady = previewOptions.has('perfShaderReady')
   ? createEntryShaderReady(renderer, scene, camera, {
     settleMs: 900,
     deadlineMs: 20000,
+    maxRounds: 3,
+    linkWaitMs: 4000,
     textureChunk: 8,
+    readyWhen: entryManifestReady,
     onProgress: stats => {
-      entryShaderGate = stats.phase === 'waiting' || stats.phase === 'compile' || stats.phase === 'textures';
+      entryShaderGate = stats.phase === 'waiting' || stats.phase === 'compile' || stats.phase === 'textures' || stats.phase === 'verifying';
       entryOverlayUpdate(stats);
     },
   })
   : undefined;
 async function runEntryReady() {
-  if (!entryShaderReady) return;
-  while (entryReadyPending) {
-    entryReadyPending = false;
-    entryShaderGate = true;
-    entryOverlayUpdate(entryShaderReady.stats());
-    await new Promise(resolve => setTimeout(resolve, 150));
-    const stats = await entryShaderReady.prepare();
-    entryShaderGate = false;
-    entryOverlayUpdate(stats);
-    window.dispatchEvent(new CustomEvent('town-entry-ready', { detail: { ...stats, readyAt: performance.now() } }));
+  if (!entryShaderReady || entryRunInFlight) return;
+  entryRunInFlight = true;
+  try {
+    while (entryReadyPending) {
+      entryReadyPending = false;
+      entryShaderGate = true;
+      entryOverlayUpdate(entryShaderReady.stats());
+      await new Promise(resolve => setTimeout(resolve, 150));
+      const stats = await entryShaderReady.prepare();
+      entryShaderGate = false;
+      entryOverlayUpdate(stats);
+      window.dispatchEvent(new CustomEvent('town-entry-ready', { detail: { ...stats, manifest: entryManifestReady(), readyAt: performance.now() } }));
+      if (stats.phase === 'ready') break;
+    }
+  } finally {
+    entryRunInFlight = false;
   }
 }
 function requestEntryReady() {
   if (!entryShaderReady) return;
   entryReadyPending = true;
+  entryAnchor = { east: x, north: n };
+  if (entryRunInFlight) return;
   const phase = entryShaderReady.stats().phase;
-  if (phase === 'waiting' || phase === 'compile' || phase === 'textures') return;
+  if (phase === 'waiting' || phase === 'compile' || phase === 'textures' || phase === 'verifying') {
+    if (!entryRunInFlight) void runEntryReady();
+    return;
+  }
   void runEntryReady();
 }
+function retryEntryReady() {
+  if (!entryShaderReady) return;
+  entryShaderReady.reset();
+  requestEntryReady();
+}
+function skipEntryReady() {
+  if (!entryShaderReady) return;
+  entryShaderReady.cancel();
+  entryReadyPending = false;
+  entryShaderGate = false;
+  entryOverlayUpdate({ ...entryShaderReady.stats(), phase: 'cancelled' });
+  window.dispatchEvent(new CustomEvent('town-entry-ready', { detail: { ...entryShaderReady.stats(), skipped: true, manifest: entryManifestReady(), readyAt: performance.now() } }));
+}
+entryOverlay?.querySelector('.entry-retry')?.addEventListener('click', retryEntryReady);
+entryOverlay?.querySelector('.entry-skip')?.addEventListener('click', skipEntryReady);
 window.addEventListener('pagehide', event => {
   if (!event.persisted) entryShaderReady?.dispose();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted && entryShaderReady) requestEntryReady();
 });
 (globalThis as unknown as { __townEntryReady?: unknown }).__townEntryReady = entryShaderReady ? {
   stats: () => entryShaderReady.stats(),
   pending: () => entryReadyPending,
+  manifest: () => entryManifestReady(),
   request: () => requestEntryReady(),
+  retry: () => retryEntryReady(),
   cancel: () => entryShaderReady.cancel(),
+  skip: () => skipEntryReady(),
 } : undefined;
+if (previewOptions.has('profile')) {
+  (globalThis as unknown as { __townProgramKeys?: unknown }).__townProgramKeys = () =>
+    (renderer.info.programs ?? []).map(program => String((program as unknown as { cacheKey?: unknown }).cacheKey));
+}
 // Same terrain source as the D2 walkable main summit, sampled at a distant LOD.
 const summitSkylineOrigin = new Vector3(300, 0, -676);
 const summitSkylinePeak = new Vector3(mainSummitLayout.summit.east, mainSummitSpec.summitHeight,
@@ -1413,6 +1480,8 @@ const extensionBuilders: Record<string, () => Promise<Group>> = {
   'ice-castle': () => import('./landmark-ice-castle').then(module => module.buildIceCastle()),
 };
 const requestedPlots = new Set<string>();
+const failedPlots = new Set<string>();
+let buildingsLoaded = false;
 const landmarkLoads = new Map<string,Promise<void>>();
 function loadExtensionLandmark(plot:typeof extensionPlots[number]):Promise<void>{
   if(architecture.has(plot.id))return Promise.resolve();
@@ -1427,6 +1496,7 @@ function loadExtensionLandmark(plot:typeof extensionPlots[number]):Promise<void>
     if (palace) registerIcePalaceActivities(group, palace[0].createIcePalaceLandmarkActivity, palace[1].createCastleIceSlideActivity);
   }).catch(error => {
     requestedPlots.delete(plot.id);
+    failedPlots.add(plot.id);
     console.error(`Loading ${plot.id}`, error);
     throw error;
   }).finally(()=>landmarkLoads.delete(plot.id));
@@ -1438,6 +1508,7 @@ function prepareLandmarks(east: number, north: number) {
   if(plot)void loadExtensionLandmark(plot).catch(()=>{});
 }
 async function loadBuildings() {
+  try {
   const response = await fetch(new URL('index.json', assetBase));
   if (!response.ok || !response.headers.get('content-type')?.includes('json')) return;
   const models: Model[] = await response.json();
@@ -1458,6 +1529,9 @@ async function loadBuildings() {
   walkGeometry = geometry();
   const failed = results.filter(result => result.status === 'rejected').length;
   if (failed) console.warn(`${failed} 栋替换模型加载失败`);
+  } finally {
+    buildingsLoaded = true;
+  }
 }
 if (location.protocol !== 'file:') loadBuildings().catch(error => console.error('建筑清单读取失败', error));
 
