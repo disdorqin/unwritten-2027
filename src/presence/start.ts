@@ -146,7 +146,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
-      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime)}:
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),

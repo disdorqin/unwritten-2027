@@ -12,7 +12,7 @@ type Trip=Readonly<{id:number;fromDomain:string;toDomain:string;departedAt:numbe
 type Row=Readonly<{version:1;lastId:number;dock:string;trip?:Trip}>;
 export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
 export type MountedUndergroundRuntime=Readonly<{
- action(context:UndergroundContext,intent:unknown):boolean;
+ action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;

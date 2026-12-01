@@ -32,6 +32,8 @@ export type MountedCablePolicy=Readonly<{
  undergroundRuntime?:MountedUndergroundRuntime;
  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
  firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;
+ /** Optional original underground gameplay policies installed on this same Presence authority. */
+ undergroundGameplayRuntime?:MountedUndergroundRuntime;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;
@@ -73,7 +75,7 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
 export function composeMountedUndergroundRuntimes(...items:readonly (MountedUndergroundRuntime|undefined)[]):MountedUndergroundRuntime|undefined{
  const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
  return {
-  action:(c,i)=>runtimes.some(r=>r.action(c,i)),
+  async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
   snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
   blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
   allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),

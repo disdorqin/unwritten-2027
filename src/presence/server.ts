@@ -1579,7 +1579,7 @@ export async function createPresenceServer(options: Options = {}) {
       return riding;
     }catch{return true;} // fail closed on storage/geometry errors
   }
-  function receiveUndergroundAction(peer:Peer,message:Record<string,unknown>){
+  async function receiveUndergroundAction(peer:Peer,message:Record<string,unknown>){
     const c=undergroundContext(peer),runtime=options.undergroundRuntime,time=now();
     if(!c||!runtime||!options.anonymousGuest?.principal(c.principalId,peer)||cableRideStore.get(String(peer.id))||
        !allowEvent(peer,time)||message.domainRevision!==peer.worldRevision||
@@ -1589,14 +1589,16 @@ export async function createPresenceServer(options: Options = {}) {
     if(!intent||typeof intent!=='object'||
        !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
-         intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'))return;
+         intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
+         intent.action==='mining'&&['strike','pickup'].includes(String(intent.operation))&&typeof intent.targetId==='string'&&intent.targetId.length<=96&&c.domainId.startsWith('underground/')||
+         intent.action==='claim-pickaxe'&&intent.siteId==='mine-camp-old-pickaxe'&&c.domainId.startsWith('underground/')))return;
     peer.undergroundSequence=message.sequence;
     try{
       // The receipt's source foot must survive restart before its trip is published.
       const old=peer.guestCheckpoint?.foot;
       if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&
         !persistGuest(peer,{domain:c.domainId,revision:c.domainRevision,foot:{...c.foot}}))return;
-      runtime.action(c,message.intent);
+      await runtime.action(c,message.intent,message.sequence);
       refreshUnderground(peer,true);
     }catch{/* no grant on failure */}
   }
@@ -1811,7 +1813,7 @@ export async function createPresenceServer(options: Options = {}) {
         void requestWorldDomainTransfer(peer, requestId, targetDomain);
         return;
       }
-      if(message.kind==='underground-action'){receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
+      if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='cable-ride-request'){
         void requestCableRide(peer,message);
         return;
