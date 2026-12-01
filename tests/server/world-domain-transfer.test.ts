@@ -65,6 +65,8 @@ test('world transfer stays locked without a server authority even when the clien
   const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {} });
   t.after(() => server.close());
   const client = await join(server.address().port, '未授权请求', socket => t.after(() => socket.terminate()));
+  const self = client.texts.find(message => message.type === 'join' && message.self);
+  assert.equal(self.worldResumeToken, undefined, 'legacy/unified-off authority does not issue cross-domain resume tickets');
   client.socket.send(pose(12, 12, 0, 1));
   client.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
     requestId: 'locked-transfer-0001', targetDomain: 'alien-red-landing',
