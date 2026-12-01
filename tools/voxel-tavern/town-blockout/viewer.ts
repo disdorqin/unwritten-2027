@@ -186,7 +186,7 @@ import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
 import { mountUndergroundDomainHost } from './underground-domain-host';
 import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
-import { undergroundTransferConnections } from './underground-world-transfer-policy';
+import { findAcceptedUndergroundRamp } from './underground-world-transfer-policy';
 import { surveyZa36RopeStay } from './town-za36-rope-stay';
 import { createUndergroundDreamChain, type DreamChainTrip } from './underground-dream-chain';
 import { mountUndergroundDescent } from './underground-descent';
@@ -3065,11 +3065,7 @@ function currentAction() {
   // accepted landing before changing rooms or the local collision foot.
   if (!homeReturn && !undergroundTransferPending) {
     const accepted = presence.acceptedWorldDomainFoot();
-    const link = accepted && undergroundTransferConnections.find(candidate =>
-      candidate.id.includes('ramp') && candidate.fromDomain === accepted.domainId &&
-      Math.hypot(x - candidate.departure.east, n - candidate.departure.north) <= .9 &&
-      Math.hypot(accepted.east - candidate.departure.east, accepted.north - candidate.departure.north) <= .65 &&
-      Math.abs(ground - candidate.departure.height) <= .25 && Math.abs(accepted.height - candidate.departure.height) <= .25);
+    const link = findAcceptedUndergroundRamp(accepted, { east: x, north: n, height: ground });
     if (link) {
       const label = link.toDomain === 'underground/warrior-city' ? '继续前往勇士城' :
         link.toDomain === 'underground/palace' ? '进入地宫' : '返回上一层';

@@ -66,6 +66,19 @@ const near = (a: TransferPose, b: UndergroundTransferConnection['departure'], ra
   [a.east, a.north, a.height, a.yaw].every(Number.isFinite) &&
   Math.hypot(a.east - b.east, a.north - b.north) <= radius && Math.abs(a.height - b.height) <= .3;
 
+/** Return only a walking-ramp portal shared by the live body and latest server foot. */
+export function findAcceptedUndergroundRamp(
+  accepted: Readonly<{domainId:string;east:number;north:number;height:number}>|undefined,
+  body: Readonly<{east:number;north:number;height:number}>,
+) {
+  if (!accepted || ![accepted.east,accepted.north,accepted.height,body.east,body.north,body.height].every(Number.isFinite)) return;
+  return undergroundTransferConnections.find(link => link.id.includes('ramp') &&
+    link.fromDomain === accepted.domainId &&
+    Math.hypot(body.east-link.departure.east,body.north-link.departure.north)<=.9 &&
+    Math.hypot(accepted.east-link.departure.east,accepted.north-link.departure.north)<=.65 &&
+    Math.abs(body.height-link.departure.height)<=.25 && Math.abs(accepted.height-link.departure.height)<=.25);
+}
+
 /**
  * B-owned Presence adapter. `authorize` must consult the existing server-side
  * receipt (accepted lift trip / room-link traversal / winch operation); it is

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { defaultPresenceWorldDomains, worldFootToPresenceLocal } from '../../src/presence/world-domain-registry.js';
-import { createUndergroundShaftTransferConnections, createUndergroundWorldTransferPolicy, undergroundTransferConnections } from '../../tools/voxel-tavern/town-blockout/underground-world-transfer-policy.js';
+import { createUndergroundShaftTransferConnections, createUndergroundWorldTransferPolicy, findAcceptedUndergroundRamp, undergroundTransferConnections } from '../../tools/voxel-tavern/town-blockout/underground-world-transfer-policy.js';
 import { createWorldDomainTransferRouter } from '../../tools/voxel-tavern/town-blockout/world-domain-transfer-router.js';
 
 const lift = undergroundTransferConnections.find(link => link.id === 'mine1-to-mine2-lift')!;
@@ -70,4 +70,15 @@ test('A adapter composes with B router and the registered Presence landing frame
   const denied = createWorldDomainTransferRouter({ domains: defaultPresenceWorldDomains,
     principalForPeer: () => undefined, policies: [policy] });
   assert.deepEqual(await denied(request), { kind: 'rejected', reason: 'locked' });
+});
+
+test('ramp action requires the local body and server-accepted foot at the same registered endpoint', () => {
+  const ramp = undergroundTransferConnections.find(link => link.id === 'warrior-city-to-palace-ramp')!;
+  const accepted = { domainId: ramp.fromDomain, ...ramp.departure };
+  assert.equal(findAcceptedUndergroundRamp(accepted, ramp.departure), ramp);
+  assert.equal(findAcceptedUndergroundRamp(accepted, { ...ramp.departure, north: ramp.departure.north + 1.1 }), undefined);
+  assert.equal(findAcceptedUndergroundRamp({ ...accepted, east: accepted.east + .8 }, ramp.departure), undefined);
+  assert.equal(findAcceptedUndergroundRamp({ ...accepted, domainId: 'underground/mine' }, ramp.departure), undefined);
+  const lift = undergroundTransferConnections.find(link => link.id === 'mine1-to-mine2-lift')!;
+  assert.equal(findAcceptedUndergroundRamp({ domainId: lift.fromDomain, ...lift.departure }, lift.departure), undefined);
 });
