@@ -21,7 +21,7 @@ function portFor(worker: Worker): WorkerPort {
     onerror: null,
   };
   worker.on('message', (data) => port.onmessage?.({data}));
-  worker.on('error', (error) => port.onerror?.({message: error.message}));
+  worker.on('error', (error) => port.onerror?.({message: error instanceof Error ? error.message : String(error)}));
   return port;
 }
 
