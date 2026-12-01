@@ -728,9 +728,9 @@ export function buildCraterMouthWorks(road: CraterRoad) {
       const d=t+Math.sign(t)*.052,q=fr.at(-1.8,D/4+.4+d*Math.cos(.18));
       cyl(iron,q.east,roofY+1.12+d*Math.sin(.18),q.north,r*.77,r*.77,.012,10,fr.yaw,Math.PI/2-.18);
     }
-    // Reuse the existing optical affordance, not a new story/ledger event.
-    const scopeUse=fr.at(-.85,1.84);
-    actions.push({id:'telescope',label:'使用屋顶望筒观坑',...scopeUse,height:deckY,range:1.15});
+    // The roof tube is a distant silhouette on a non-certified roof deck.
+    // Keep it visual-only; the reachable ground tripod below is the sole
+    // telescope action and avoids advertising an inaccessible interaction.
     colliders.push(orientedSupportBox(scope.east,scope.north,fr.yaw,.65,.65,deckY,deckY+1.65));
     // Door lanterns (one real light) and the doorway step.
     for (const s of [-1, 1]) {
