@@ -179,6 +179,7 @@ export function createTownPresence(
   let onBellEvent: ((event: BellEvent) => void) | undefined;
   let onWorldDomainTransferAccepted: ((reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) | undefined;
   let acceptedDomainSnapshot: AcceptedPresenceDomainSnapshot | undefined;
+  let worldResumeToken: string | undefined;
   let onAcceptedDomainSnapshotChange: ((snapshot: AcceptedPresenceDomainSnapshot | undefined) => void) | undefined;
   let bellHolderId: number | null = null;
   const local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
@@ -351,7 +352,8 @@ export function createTownPresence(
     try {
       const response = await fetch(presencePath(POLL_JOIN_URL), {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: getName(), ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) }),signal:AbortSignal.timeout(4000),
+        body: JSON.stringify({ name: getName(), ...(worldResumeToken ? { resumeToken: worldResumeToken } : {}),
+          ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) }),signal:AbortSignal.timeout(4000),
       });
       if (!response.ok) return false;
       const data = await response.json() as { session?: unknown };
@@ -490,6 +492,7 @@ export function createTownPresence(
     if (domain === next) return;
     resetRetry();
     disconnect(true);
+    worldResumeToken = undefined;
     domain = next;
     centralDomainTransfer = false;
     domainRevision = 0;
@@ -529,6 +532,7 @@ export function createTownPresence(
         kind?: string; message?: string; seed?: number; startAt?: number; pose?: unknown; plazaPhoto?: boolean; sentAt?: number; reason?: string;
         fireworks?: boolean; firecrackers?: boolean; bell?: boolean; theme?: FireworksTheme; from?: number; waitMs?: number; totalMs?: unknown; at?: unknown;
         nonce?: string; accepted?: boolean; iceThrone?: boolean; crowned?: boolean; summitPassport?: boolean;
+        worldDomain?: unknown; worldRevision?: unknown; worldResumeToken?: unknown;
         cableLine?: boolean; line?: unknown; flags?: unknown; openedAt?: unknown; wokeAt?: unknown; presenceFrame?:unknown; passportCredential?:unknown;
         icePalaceRites?: boolean; present?: unknown; requestId?: unknown;
         townNightWindow?: unknown; townOutdoorWeather?: unknown; townOutdoorWeatherDawnEpoch?: unknown; state?: unknown;
@@ -724,6 +728,15 @@ export function createTownPresence(
       const id = message.id!;
       if (message.type === 'join' && typeof message.name === 'string') {
         if (message.self) {
+          if (centralDomainTransfer && acceptedDomainSnapshot &&
+              (message.worldDomain !== acceptedDomainSnapshot.domainId || message.worldRevision !== acceptedDomainSnapshot.revision)) {
+            // Do not publish a prior sky/alien room pose into a fresh town peer
+            // if the server cannot restore the previously accepted session.
+            connectionLost();return;
+          }
+          if (typeof message.worldResumeToken === 'string' && /^[A-Za-z0-9_-]{43}$/.test(message.worldResumeToken)) {
+            worldResumeToken = message.worldResumeToken;
+          }
           if((domain==='summit')!==(message.presenceFrame===summitPresenceFrame)){connectionLost();return;}
           if (receivingFrom === 'ws') {
             socketJoined = true;
@@ -877,7 +890,8 @@ export function createTownPresence(
       ws.onopen = () => {
         if (socket === ws) {
           link.socketOpened();
-          try { ws.send(JSON.stringify({ type: 'join', name: getName(), ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) })); }
+          try { ws.send(JSON.stringify({ type: 'join', name: getName(), ...(worldResumeToken ? { resumeToken: worldResumeToken } : {}),
+            ...passportJoin(), ...(domain==='summit'?{presenceFrame:summitPresenceFrame}:{}) })); }
           catch { connectionLost(); }
         }
       };

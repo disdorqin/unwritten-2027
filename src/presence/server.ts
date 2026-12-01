@@ -189,6 +189,7 @@ type Peer = {
   id: number;
   worldDomain: string;
   worldRevision: number;
+  resumeTicket?: PresenceResumeTicket;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -222,6 +223,17 @@ type Peer = {
   ownerRetryAt?: number;
 };
 
+type PresenceResumeTicket = {
+  token: string;
+  id: number;
+  name: string;
+  worldDomain: string;
+  worldRevision: number;
+  record?: PresenceRecord;
+  active: boolean;
+  expiresAt: number;
+};
+
 type TokenBucket = { tokens: number; at: number };
 type PendingThrow = { expiresAt: number; recipients: Set<Peer>; confirmed: boolean };
 
@@ -235,6 +247,8 @@ const eventFloodPerSecond = 128;
 const pollOutboxLimitBytes = 512 * 1024;
 const pollBodyLimitBytes = 64 * 1024;
 const pollEventsPerRequest = 64;
+const worldResumeTtlMs = 5 * 60_000;
+const worldResumeTicketLimit = 4096;
 const eventVisibleLimits = [MAX_VISIBLE, 40, 32] as const;
 const fallbackLoadTier = { minOnline: 49, radius: 48, hz: 2.5 } as const;
 
@@ -432,6 +446,7 @@ export async function createPresenceServer(options: Options = {}) {
   });
   const peers = new Map<number, Peer>();
   const pollSessions = new Map<string, Peer>();
+  const worldResumeTickets = new Map<string, PresenceResumeTicket>();
   let crownOwner: number | null = null;
   // Cable repair authority (window B's module): one repair state machine
   // per line, this server the only writer. The wire frame is B's
@@ -517,6 +532,75 @@ export async function createPresenceServer(options: Options = {}) {
     socket.send(data);
     egress.record(now(), bytes);
     return true;
+  }
+
+  function sweepWorldResumeTickets(time = now()) {
+    for (const [token, ticket] of worldResumeTickets) {
+      if (!ticket.active && ticket.expiresAt <= time) {
+        worldResumeTickets.delete(token);
+        transferReplies.clearPlayer(String(ticket.id));
+      }
+    }
+  }
+
+  function issueWorldResumeTicket(peer: Peer, prior?: PresenceResumeTicket) {
+    if (!options.worldDomainEndpoints?.length || !peer.name) return undefined;
+    sweepWorldResumeTickets();
+    if (!prior && worldResumeTickets.size >= worldResumeTicketLimit) {
+      // Evict oldest suspended tickets only; never revoke a live peer's credential.
+      const oldest = [...worldResumeTickets].find(([, ticket]) => !ticket.active);
+      if (oldest) {
+        worldResumeTickets.delete(oldest[0]);
+        transferReplies.clearPlayer(String(oldest[1].id));
+      } else return undefined;
+    }
+    const token = randomBytes(32).toString('base64url');
+    if (prior) worldResumeTickets.delete(prior.token);
+    const ticket: PresenceResumeTicket = prior ?? {
+      token, id: peer.id, name: peer.name!, worldDomain: peer.worldDomain,
+      worldRevision: peer.worldRevision, record: peer.record && { ...peer.record }, active: true, expiresAt: 0,
+    };
+    ticket.token = token;
+    ticket.id = peer.id;
+    ticket.name = peer.name!;
+    ticket.worldDomain = peer.worldDomain;
+    ticket.worldRevision = peer.worldRevision;
+    ticket.record = peer.record && { ...peer.record };
+    ticket.active = true;
+    ticket.expiresAt = 0;
+    peer.resumeTicket = ticket;
+    worldResumeTickets.set(token, ticket);
+    return token;
+  }
+
+  function syncWorldResumeTicket(peer: Peer) {
+    const ticket = peer.resumeTicket;
+    if (!ticket) return;
+    ticket.name = peer.name ?? ticket.name;
+    ticket.worldDomain = peer.worldDomain;
+    ticket.worldRevision = peer.worldRevision;
+    ticket.record = peer.record && { ...peer.record };
+  }
+
+  function resumeWorldPeer(peer: Peer, tokenValue: unknown, name: string) {
+    if (tokenValue === undefined) return { attempted: false as const };
+    if (typeof tokenValue !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(tokenValue) ||
+        peer.worldDomain !== defaultWorldDomain || options.summitRoom) return { attempted: true as const };
+    sweepWorldResumeTickets();
+    const ticket = worldResumeTickets.get(tokenValue);
+    if (!ticket || ticket.active || ticket.expiresAt <= now() || ticket.name !== name || peers.has(ticket.id)) {
+      return { attempted: true as const };
+    }
+    worldResumeTickets.delete(ticket.token);
+    peers.delete(peer.id);
+    peer.id = ticket.id;
+    peer.worldDomain = ticket.worldDomain;
+    peer.worldRevision = ticket.worldRevision;
+    peer.record = ticket.record && { ...ticket.record };
+    peer.recordAt = peer.record ? now() : undefined;
+    peer.resumeTicket = ticket;
+    peers.set(peer.id, peer);
+    return { attempted: true as const, ticket };
   }
 
   /** 协议错误时断开该对等端：WS 关连接（1008），轮询直接回收会话。 */
@@ -605,7 +689,7 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
     }
-    let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown };
+    let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
     try { body = JSON.parse(await readBody(req) || '{}') as typeof body; }
     catch {
       if (route.action === 'join') connLog('poll', '-', 'attempt', 'body');
@@ -628,7 +712,8 @@ export async function createPresenceServer(options: Options = {}) {
       connLog('poll', '-', 'attempt', 'accepted');
       const peer = createPeer('poll', undefined, route.domainId);
       connLog('poll', peer.id, 'session', 'ok');
-      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,passportCredential:body.passportCredential }), 'utf8'));
+      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,
+        passportCredential:body.passportCredential, resumeToken:body.resumeToken }), 'utf8'));
       if (!peer.name || !peers.has(peer.id)) { reply(400, { error: 'name' }); return; }
       const session = randomBytes(16).toString('hex');
       peer.session = session;
@@ -1160,7 +1245,17 @@ export async function createPresenceServer(options: Options = {}) {
 
   function remove(peer: Peer) {
     if (!peers.delete(peer.id)) return;
-    transferReplies.clearPlayer(String(peer.id));
+    const ticket = peer.resumeTicket;
+    const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
+      peer.dropReason !== 'invalid-name';
+    if (ticket && resumable) {
+      syncWorldResumeTicket(peer);
+      ticket.active = false;
+      ticket.expiresAt = now() + worldResumeTtlMs;
+    } else {
+      if (ticket) worldResumeTickets.delete(ticket.token);
+      transferReplies.clearPlayer(String(peer.id));
+    }
     cableLine.releaseActor(peer);
     summitPassport?.forget(peer.id);
     if (peer.session) pollSessions.delete(peer.session);
@@ -1362,6 +1457,7 @@ export async function createPresenceServer(options: Options = {}) {
         peer.worldRevision = sourceRevision + 1;
         peer.record = nextRecord;
         peer.recordAt = now();
+        syncWorldResumeTicket(peer);
         peer.version++;
         peer.visible = [];
         for (const recipient of peers.values()) {
@@ -1556,8 +1652,15 @@ export async function createPresenceServer(options: Options = {}) {
     if((options.summitRoom&&requestedFrame!=='summit-v1')||(!options.summitRoom&&requestedFrame!==undefined)){failPeer(peer);return;}
     const name = validName(message.name);
     if (!name) { peer.dropReason ??= 'invalid-name'; failPeer(peer); return; }
+    const resumed = resumeWorldPeer(peer, 'resumeToken' in message ? message.resumeToken : undefined, name);
+    if (resumed.attempted && !resumed.ticket) {
+      send(peer, JSON.stringify({ type: 'world-domain-resume-result', accepted: false }));
+      failPeer(peer);
+      return;
+    }
     clearTimeout(peer.joinTimer);
     peer.name = name;
+    const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);
     if(passportGuest)peer.passportProfileKey=passportGuest.profileKey;
     const joinedAt = wallNow();
@@ -1566,6 +1669,8 @@ export async function createPresenceServer(options: Options = {}) {
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
+      worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
+      ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
       ...(summitPassport || passportGuest ? { summitPassport: true } : {}),
       ...(passportGuest?{passportCredential:passportGuest.credential}:{}),
@@ -1646,6 +1751,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (peer.record?.seq === record.seq) return;
     peer.record = record;
     peer.recordAt=time;
+    syncWorldResumeTicket(peer);
     peer.version++;
     // Once the sole unified service has accepted a domain transition, echo its
     // normalized v1 pose to this peer only. This lets existing scene hosts read
@@ -1769,6 +1875,7 @@ export async function createPresenceServer(options: Options = {}) {
   const stopFollowingWeather = options.townOutdoorWeatherFeed?.subscribe(frame => broadcast(frame));
   const tick = setInterval(() => {
     const time = now();
+    sweepWorldResumeTickets(time);
     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
     for (const peer of [...peers.values()]) {
       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {

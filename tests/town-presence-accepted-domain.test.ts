@@ -22,6 +22,18 @@ test('presence snapshots are written only after validated accepted transfer and 
   assert.doesNotMatch(disconnect, /domainRevision\s*=\s*0/);
 });
 
+test('accepted-domain reconnect carries a rotating server resume ticket and rejects a mismatched restored domain', async () => {
+  const source = await readFile(sourceUrl, 'utf8');
+  assert.match(source, /body: JSON\.stringify\(\{ name: getName\(\), \...\(worldResumeToken \? \{ resumeToken: worldResumeToken \} : \{\}\)/,
+    'poll join must carry the same server-issued resume ticket as websocket join');
+  assert.match(source, /type: 'join', name: getName\(\), \...\(worldResumeToken \? \{ resumeToken: worldResumeToken \} : \{\}\)/,
+    'websocket reconnect must send the opaque resume ticket');
+  assert.match(source, /message\.worldDomain !== acceptedDomainSnapshot\.domainId \|\| message\.worldRevision !== acceptedDomainSnapshot\.revision/,
+    'the client must fail closed if a reconnect would downgrade the accepted room');
+  assert.match(source, /worldResumeToken = undefined;[\s\S]*domain = next;/,
+    'an intentional domain switch must not carry a previous session ticket');
+});
+
 test('the ordinary viewer applies validated local landings rather than global terrain sample coordinates', async () => {
   const source = await readFile(new URL('../tools/voxel-tavern/town-blockout/viewer.ts', import.meta.url), 'utf8');
   assert.equal((source.match(/const localLanding = .*presence\.acceptWorldDomainTransfer\(reply/g) ?? []).length, 4);

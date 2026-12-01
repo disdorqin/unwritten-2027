@@ -26,8 +26,9 @@ async function eventually<T>(read: () => T | undefined, timeout = 2_000): Promis
   throw new Error('Timed out waiting for presence transfer response.');
 }
 
-async function join(port: number, name: string, cleanup: (socket: WebSocket) => void): Promise<WireClient> {
-  const socket = new WebSocket(`ws://127.0.0.1:${port}/presence`);
+async function join(port: number, name: string, cleanup: (socket: WebSocket) => void,
+  resumeToken?: string, path = '/presence'): Promise<WireClient> {
+  const socket = new WebSocket(`ws://127.0.0.1:${port}${path}`);
   cleanup(socket);
   const texts: any[] = [], snapshots: Buffer[] = [];
   socket.on('message', (data, binary) => {
@@ -36,7 +37,7 @@ async function join(port: number, name: string, cleanup: (socket: WebSocket) => 
     else texts.push(JSON.parse(frame.toString()));
   });
   await once(socket, 'open');
-  socket.send(JSON.stringify({ type: 'join', name }));
+  socket.send(JSON.stringify({ type: 'join', name, ...(resumeToken ? { resumeToken } : {}) }));
   const id = await eventually(() => texts.find(message => message.type === 'join' && message.self)?.id);
   return { socket, texts, snapshots, id };
 }
@@ -111,6 +112,44 @@ test('registered host acceptance commits once on the real server and isolates ol
   assert.deepEqual(replayed, accepted);
   assert.equal(calls, 1);
   assert.equal(server.stats().online, 2);
+});
+
+test('accepted domain and idempotency survive a disconnected unified-domain peer resume exactly once', { timeout: 8_000 }, async t => {
+  let calls = 0;
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains,
+    worldDomainEndpoints: [{ domainId: 'alien-red-landing', path: '/presence/alien-red-landing' }],
+    connectionLog() {}, resolveWorldDomainTransfer: () => {
+      calls++;
+      return { kind: 'accepted', targetDomain: 'alien-red-landing',
+        landing: { east: 1088, north: -448, height: 259, yaw: Math.PI / 4 } } as const;
+    },
+  });
+  t.after(() => server.close());
+  const cleanup = (socket: WebSocket) => t.after(() => socket.terminate());
+  const first = await join(server.address().port, '断线远征者', cleanup);
+  const initial = first.texts.find(message => message.type === 'join' && message.self);
+  assert.match(initial.worldResumeToken, /^[A-Za-z0-9_-]{43}$/);
+  first.socket.send(pose(12, 12, 0, 1));
+  first.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'resume-transfer-0001', targetDomain: 'alien-red-landing' }));
+  const accepted = await eventually(() => first.texts.find(message =>
+    message.type === 'world-domain-transfer-result' && message.requestId === 'resume-transfer-0001'));
+  assert.equal(accepted.kind, 'accepted');
+  first.socket.terminate();
+  await eventually(() => server.stats().online === 0 ? true : undefined);
+
+  const resumed = await join(server.address().port, '断线远征者', cleanup, initial.worldResumeToken);
+  const resumedJoin = resumed.texts.find(message => message.type === 'join' && message.self);
+  assert.equal(resumed.id, first.id);
+  assert.equal(resumedJoin.worldDomain, 'alien-red-landing');
+  assert.equal(resumedJoin.worldRevision, 1);
+  assert.notEqual(resumedJoin.worldResumeToken, initial.worldResumeToken, 'resume tokens rotate on use');
+  resumed.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
+    requestId: 'resume-transfer-0001', targetDomain: 'alien-red-landing' }));
+  const replayed = await eventually(() => resumed.texts.find(message =>
+    message.type === 'world-domain-transfer-result' && message.requestId === 'resume-transfer-0001'));
+  assert.deepEqual(replayed, accepted);
+  assert.equal(calls, 1, 'the accepted host transition must not execute twice');
 });
 
 test('registry rejects domains that cannot fit the existing unsigned-centimetre frame', async () => {
