@@ -62,11 +62,20 @@ function snapshotHas(client: WireClient, id: number) {
 }
 
 test('world transfer stays locked without a server authority even when the client proposes a landing', async t => {
-  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {} });
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains,
+    worldDomainEndpoints: [{ domainId: 'alien-red-landing', path: '/presence/alien-red-landing' }], connectionLog() {} });
   t.after(() => server.close());
   const client = await join(server.address().port, '未授权请求', socket => t.after(() => socket.terminate()));
   const self = client.texts.find(message => message.type === 'join' && message.self);
-  assert.equal(self.worldResumeToken, undefined, 'legacy/unified-off authority does not issue cross-domain resume tickets');
+  assert.match(self.worldResumeToken, /^[A-Za-z0-9_-]{43}$/);
+  const alias = new WebSocket(`ws://127.0.0.1:${server.address().port}/presence/alien-red-landing`);
+  const aliasResult = await new Promise<string | number>(resolve => {
+    alias.once('open', () => resolve('open'));
+    alias.once('unexpected-response', (_request, response) => resolve(response.statusCode ?? 0));
+    alias.once('error', () => resolve('error'));
+  });
+  assert.notEqual(aliasResult, 'open', 'a resume bearer cannot bypass initial-domain authorization at the alias endpoint');
+  alias.terminate();
   client.socket.send(pose(12, 12, 0, 1));
   client.socket.send(JSON.stringify({ type: 'event', kind: 'world-domain-transfer',
     requestId: 'locked-transfer-0001', targetDomain: 'alien-red-landing',
@@ -75,6 +84,14 @@ test('world transfer stays locked without a server authority even when the clien
   assert.equal(result.kind, 'rejected');
   assert.equal(result.reason, 'locked');
   assert.equal(server.stats().online, 1);
+});
+
+test('legacy single-domain service does not issue cross-domain resume tickets', async t => {
+  const server = await createPresenceServer({ host: '127.0.0.1', port: 0, worldDomains, connectionLog() {} });
+  t.after(() => server.close());
+  const client = await join(server.address().port, '单域旧服务', socket => t.after(() => socket.terminate()));
+  const self = client.texts.find(message => message.type === 'join' && message.self);
+  assert.equal(self.worldResumeToken, undefined);
 });
 
 test('registered host acceptance commits once on the real server and isolates old-domain snapshots', { timeout: 8_000 }, async t => {
