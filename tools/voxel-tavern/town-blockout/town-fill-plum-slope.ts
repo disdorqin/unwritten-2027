@@ -1,4 +1,5 @@
 import { BoxGeometry, Group, Mesh, MeshLambertMaterial } from 'three';
+import {winterBotany} from './town-cj02-winter-botany';
 
 // Blank-fill campaign, lake scene 3 of 3 (zone-2 self-build + self-stage, 暂存):
 // Red plum slope in the hot-spring geothermal belt, EAST of the hot-spring
@@ -91,13 +92,15 @@ export function mountTownFillPlumSlope(parent: Group, heightAt: (east: number, n
       mesh.rotation.set(pitch, partYaw, roll);
       item.add(mesh);
     };
-    BUILDERS[cluster.kind](part);
+    if(cluster.kind==='plumTree'){
+      const plant=winterBotany('plum',2.3,1.2,cluster.east+cluster.north);plant.userData.assetId=cluster.id+'/winter-botany';plant.userData.spaceId=cluster.id;item.add(plant);
+    }else BUILDERS[cluster.kind](part);
     group.add(item);
     placed.push(cluster.id);
   }
   return {
     group,
     placed,
-    dispose() { parent.remove(group); },
+    dispose() { parent.remove(group);group.traverse(o=>{if(o instanceof Mesh&&o.name.startsWith('cj02/winter-botany/')){o.geometry.dispose();(o.material as MeshLambertMaterial).dispose();}});group.clear(); },
   };
 }

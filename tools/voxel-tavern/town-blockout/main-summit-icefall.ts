@@ -25,7 +25,9 @@ export function createMainSummitIcefall(heightAt: HeightAt) {
   let seed = 13;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  const alongSteps = 28, acrossSteps = 4;
+  // Dense terrain samples and outward winding: the old sheet faced into rock.
+  const alongSteps = 140, acrossSteps = 15;
+  const valid:boolean[]=[];
   const positions: number[] = [];
   const colors: number[] = [];
   const tint = new Color();
@@ -33,12 +35,14 @@ export function createMainSummitIcefall(heightAt: HeightAt) {
     const north = northFrom + (northTo - northFrom) * (i / alongSteps);
     for (let j = 0; j <= acrossSteps; j++) {
       const east = centreEast - width / 2 + width * (j / acrossSteps);
-      const height = (heightAt(east, north) ?? 600) + .35;
-      positions.push(east, height, -north);
+      const support=heightAt(east,north);
+      valid.push(support!==undefined&&Number.isFinite(support));
+      positions.push(east,(support??0)+.075,-north);
       // Bubble streaks run downhill: mix by a fixed east streak plus noise.
-      const streak = .5 + .5 * Math.sin(east * 2.1 + north * .05);
-      tint.copy(iceDeep).lerp(iceLight, streak * .7 + rand() * .3);
-      if (rand() > .93) tint.lerp(iceWhite, .6);
+      const streak=.5+.5*Math.sin(east*2.1+north*.05+Math.sin(north*.10)*.64);
+      const edge=Math.min(j,acrossSteps-j)/acrossSteps;
+      tint.copy(iceDeep).lerp(iceLight,streak*.7+rand()*.15).lerp(iceWhite,Math.max(0,.22-edge)*1.8);
+      if(rand()>.95)tint.lerp(iceWhite,.4);
       colors.push(tint.r, tint.g, tint.b);
     }
   }
@@ -47,7 +51,8 @@ export function createMainSummitIcefall(heightAt: HeightAt) {
     for (let j = 0; j < acrossSteps; j++) {
       const here = i * (acrossSteps + 1) + j;
       const next = here + acrossSteps + 1;
-      indices.push(here, next, here + 1, here + 1, next, next + 1);
+      if(valid[here]&&valid[here+1]&&valid[next])indices.push(here,here+1,next);
+      if(valid[here+1]&&valid[next+1]&&valid[next])indices.push(here+1,next+1,next);
     }
   }
   const sheetGeometry = new BufferGeometry();
@@ -55,9 +60,10 @@ export function createMainSummitIcefall(heightAt: HeightAt) {
   sheetGeometry.setAttribute('color', new Float32BufferAttribute(colors, 3));
   sheetGeometry.setIndex(indices);
   sheetGeometry.computeVertexNormals();
-  const sheetMaterial = new MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .94 });
+  const sheetMaterial = new MeshLambertMaterial({vertexColors:true,emissive:0x27454f,emissiveIntensity:.10});
   const sheet = new Mesh(sheetGeometry, sheetMaterial);
   sheet.name = 'icefall-sheet';
+  sheet.userData={owner:'C-J02',assetId:'summit/icefall/surveyed-sheet',spaceId:'summit/icefall',kind:'static',resourceOwner:'summit-icefall',revision:'r2'};
   group.add(sheet);
 
   const toothMaterial = new MeshLambertMaterial({ color: '#cfeef5' });

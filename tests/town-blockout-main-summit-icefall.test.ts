@@ -16,6 +16,14 @@ test('icefall drapes the surveyed face with six rope stakes and a high top ancho
   assert.ok(icefall.topAnchor.north === icefallSpec.northTo);
   const sheet = icefall.group.getObjectByName('icefall-sheet');
   assert.ok(sheet, 'ice sheet mounted');
+  const mesh=sheet as import('three').Mesh;
+  const vertices=mesh.geometry.getAttribute('position'),normals=mesh.geometry.getAttribute('normal');
+  assert.ok(vertices.count>2000);
+  for(let i=0;i<vertices.count;i++){
+    const expected=block.heightAt(vertices.getX(i),-vertices.getZ(i));
+    assert.ok(expected!==undefined&&Math.abs(vertices.getY(i)-expected-.075)<.0001);
+    assert.ok(normals.getY(i)>0,'ice sheet must face the sky, not rock');
+  }
   const rope = icefall.group.getObjectByName('icefall-rope');
   assert.ok(rope, 'rope line mounted');
 });
