@@ -31,6 +31,30 @@ export type PresenceStartOptions = Readonly<{
   resolveWorldDomainTransfer?: PresenceWorldTransferResolver;
 }>;
 
+const legacyPresenceRoomPorts = Object.freeze([
+  'PRESENCE_MOUNTAIN_PORT', 'PRESENCE_WEST_PORT', 'PRESENCE_SUMMIT_PORT',
+  'PRESENCE_SKY_PORT', 'PRESENCE_MINE_PORT', 'PRESENCE_MINE2_PORT',
+] as const);
+
+export const unifiedPresenceDomainEndpoints = Object.freeze([
+  { path: '/presence-mountain', domainId: 'mountain' },
+  { path: '/presence-west', domainId: 'west' },
+  { path: '/presence-summit', domainId: 'summit' },
+  { path: '/presence-sky', domainId: 'sky' },
+  { path: '/presence-mine', domainId: 'mine' },
+  { path: '/presence-mine-2', domainId: 'underground/mine-2' },
+] as const);
+
+/** Explicit opt-in only. One unified authority cannot coexist with legacy room servers. */
+export function unifiedPresenceModeEnabled(env: NodeJS.ProcessEnv = process.env) {
+  if (env.PRESENCE_UNIFIED_DOMAINS !== 'on') return false;
+  const conflictingPorts = legacyPresenceRoomPorts.filter(name => env[name]);
+  if (conflictingPorts.length) {
+    throw new Error(`PRESENCE_UNIFIED_DOMAINS=on cannot be combined with separate room ports: ${conflictingPorts.join(', ')}`);
+  }
+  return true;
+}
+
 // The town night clock is core game canon (one game day = 10 minutes:
 // 6 daylight, 4 night; the thirteenth bell sounds 60 s after dusk), so it
 // defaults ON. TOWN_NIGHT_SCHEDULE / TOWN_NIGHT_BEACON_RECEIPT override it.
@@ -49,6 +73,7 @@ const defaultTownNightBeaconReceipt = '/tmp/town-night-beacon-receipt.json';
 
 export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number,
   options: PresenceStartOptions = {}) {
+  const unifiedDomains = unifiedPresenceModeEnabled();
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
   const townNight = readTownNightOptions(
     process.env.TOWN_NIGHT_SCHEDULE || defaultTownNightSchedule,
@@ -70,6 +95,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
+    ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(options.resolveWorldDomainTransfer
       ? { resolveWorldDomainTransfer: options.resolveWorldDomainTransfer } : {}),
     cableLineAuthority,
@@ -93,7 +119,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   });
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
-    for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
+    if (!unifiedDomains) for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
       [process.env.PRESENCE_WEST_PORT, 'west', westPresenceBounds],
       [process.env.PRESENCE_SUMMIT_PORT, 'summit', summitPresenceBounds],
       [process.env.PRESENCE_SKY_PORT, 'sky', skyCityPresenceBounds],
