@@ -1751,7 +1751,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -1837,6 +1837,15 @@ export async function createPresenceServer(options: Options = {}) {
       if (message.kind === 'summit-passport') {
         const action = 'action' in message ? message.action : undefined;
         if (allowEvent(peer, now()) && isSummitPassportAction(action)) {
+          if(options.anonymousGuest){
+            const principal=peer.guestPrincipal;
+            if(!summitPassport||!options.mountedGuestMotion||!principal||!options.anonymousGuest.principal(principal,peer))return;
+            const room=peer.worldDomain;
+            const position=(room==='mountain'||room==='summit')&&!cableRideStore.get(String(peer.id))?summitGuestPassportPosition(room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose):undefined;
+            return summitPassport.requestProfile('persistent-guest:'+principal,position,action).then(reply=>{
+              if(peers.get(peer.id)===peer&&options.anonymousGuest?.principal(principal,peer))send(peer,JSON.stringify(reply));
+            });
+          }
           const guest = options.summitPassportGuest;
           if (guest) return guest.authority.request(peer.passportProfileKey,summitGuestPassportPosition(guest.room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose),action).then(reply => {
             if (peers.get(peer.id) === peer) send(peer, JSON.stringify(reply));

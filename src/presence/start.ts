@@ -2,7 +2,7 @@ import { createPresenceServer } from './server.js';
 import { createCableLineAuthority } from './cable-line-authority.js';
 import {createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import {createSummitPassportFileStore} from './summit-passport-store.js';
-import {access,stat} from 'node:fs/promises';
+import {access,stat,mkdir} from 'node:fs/promises';
 import {constants} from 'node:fs';
 import type { RequestListener } from 'node:http';
 import { mountainPresenceBounds } from '../shared/za22-mountain-domain.js';
@@ -117,6 +117,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   // No implicit identity from nickname, temporary storage, or client claims.
   let passport:ReturnType<typeof createSummitPassportGuestAuthority>|undefined;
   if(process.env.PRESENCE_SUMMIT_PASSPORT==='on'){
+    if(guestDirectory)throw Error('Legacy passport credentials cannot be combined with unified durable guests.');
     const secret=process.env.PRESENCE_SUMMIT_PASSPORT_SECRET,dir=process.env.PRESENCE_SUMMIT_PASSPORT_DIR;
     if(!secret||!/^([0-9a-fA-F]{64})$/.test(secret)||!dir||!process.env.PRESENCE_SUMMIT_PORT)throw Error('Passport needs persistent 32-byte secret, durable directory and summit room');
     if(!(await stat(dir)).isDirectory())throw Error('Passport storage must be a provisioned directory');
@@ -134,6 +135,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
+  const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
+  if(passportDir)await mkdir(passportDir,{recursive:true});
   server = await createPresenceServer({
     worldDomains: defaultPresenceWorldDomains,
     defaultWorldDomain: 'town',
@@ -145,6 +148,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
+    ...(passportDir?{summitPassportHost:{cloudDeckHeight:347,resolvePosition:()=>undefined,persistence:{resolveProfileKey:()=>undefined,store:createSummitPassportFileStore(passportDir)}}}:{}),
     requireSummitCableRelease:true,
     authorizeCableRepair:authorizeOutdoorCableRepair,
     host,
