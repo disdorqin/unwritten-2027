@@ -75,6 +75,7 @@ export type SnowfightState = {
   captureTeam: number;
   captureProgress: number;
 };
+export type AcceptedPresenceDomainSnapshot = Readonly<{ domainId: string; revision: number }>;
 const queuedEventLimit = 128;
 const eventFrameLimit = 20;
 const eventFrameBudgetMs = 0.2;
@@ -176,6 +177,8 @@ export function createTownPresence(
   const bellEvents: BellEvent[] = [];
   let onBellEvent: ((event: BellEvent) => void) | undefined;
   let onWorldDomainTransferAccepted: ((reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) | undefined;
+  let acceptedDomainSnapshot: AcceptedPresenceDomainSnapshot | undefined;
+  let onAcceptedDomainSnapshotChange: ((snapshot: AcceptedPresenceDomainSnapshot | undefined) => void) | undefined;
   let bellHolderId: number | null = null;
   const local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
   const outgoing = new DataView(new ArrayBuffer(presenceRecordBytes));
@@ -427,6 +430,9 @@ export function createTownPresence(
     socket = undefined;
     socketJoined = false;
     haveId = false;
+    // Resource hosts must release the departed world's scene resources. Keep
+    // the accepted revision in acceptedDomainSnapshot for server recovery.
+    try { onAcceptedDomainSnapshotChange?.(undefined); } catch { /* Observers cannot interrupt teardown. */ }
     cableClockReady=false;cableLease.invalidate();
     cableLineSupported=false;clearCableFrames();
     townNight.disconnect();
@@ -1208,6 +1214,7 @@ export function createTownPresence(
       if (!localLanding) return false;
       domain = reply.domain;
       domainRevision = reply.revision;
+      acceptedDomainSnapshot = Object.freeze({ domainId: reply.domain, revision: reply.revision });
       centralDomainTransfer = true;
       local.east = reply.landing.east;
       local.north = reply.landing.north;
@@ -1218,7 +1225,15 @@ export function createTownPresence(
       actors.clear(); renderList.length = 0; remoteActivityPoses.clear(); pendingActivityPoses.clear();
       lastPosition = lastHeightYaw = -1;
       remaining = 0;
+      try { onAcceptedDomainSnapshotChange?.(acceptedDomainSnapshot); } catch { /* Observers cannot roll back an accepted server transfer. */ }
       return true;
+    },
+    /** Last server-accepted domain and revision; retained across disconnect for recovery checks. */
+    acceptedWorldDomainSnapshot: (): AcceptedPresenceDomainSnapshot | undefined => acceptedDomainSnapshot,
+    /** Accepted state is emitted only after local apply succeeds; undefined means release the prior host. */
+    onAcceptedWorldDomainSnapshotChange(handler: (snapshot: AcceptedPresenceDomainSnapshot | undefined) => void) {
+      onAcceptedDomainSnapshotChange = handler;
+      try { handler(haveId ? acceptedDomainSnapshot : undefined); } catch { /* Observers cannot alter presence state. */ }
     },
     /** Accepted-only observer; receiving an acceptance never changes local room/scene by itself. */
     onWorldDomainTransferAccepted(handler: (reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => void) {
