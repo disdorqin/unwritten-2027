@@ -145,6 +145,11 @@ type Options = {
   /** One server-owned domain catalog. Transfers stay locked unless an authority is wired. */
   worldDomains?: readonly PresenceWorldDomain[];
   defaultWorldDomain?: string;
+  /** Optional WS/POLL endpoint aliases in the same server; /presence remains the default-domain endpoint. */
+  worldDomainEndpoints?: readonly Readonly<{ domainId: string; path: string }>[];
+  /** Restricted initial domains require an explicit server-side permit; omission keeps them closed. */
+  authorizeInitialWorldDomain?: (domainId: string, transport: 'ws' | 'poll',
+    request: IncomingMessage, join?: Readonly<Record<string, unknown>>) => boolean | Promise<boolean>;
   /** Resolves only from the peer's server-accepted source pose; clients cannot submit a landing. */
   resolveWorldDomainTransfer?: (request: Readonly<{
     playerId: string;
@@ -161,6 +166,14 @@ type Options = {
 };
 
 type PollFrame = { t: 'text'; d: string } | { t: 'bin'; d: Uint8Array };
+type PollEndpointAction = 'join' | 'poll' | 'leave';
+type PollEndpointRoute = Readonly<{ domainId: string; action: PollEndpointAction }>;
+
+function requestPath(url: string | undefined) {
+  if (!url) return undefined;
+  try { return new URL(url, 'http://presence.local').pathname; }
+  catch { return undefined; }
+}
 
 type Peer = {
   transport: 'ws' | 'poll';
@@ -375,16 +388,44 @@ export async function createPresenceServer(options: Options = {}) {
     height: Math.min(options.height ?? TOWN_BOUNDS.height, 655.35),
   };
   const worldDomains = validatePresenceWorldDomains(options.worldDomains ?? [fallbackDomain]);
-  const defaultWorldDomain = options.defaultWorldDomain ?? worldDomains.keys().next().value;
-  if (!defaultWorldDomain || !worldDomains.has(defaultWorldDomain)) {
+  const selectedDefaultDomain = options.defaultWorldDomain ?? worldDomains.keys().next().value;
+  if (!selectedDefaultDomain || !worldDomains.has(selectedDefaultDomain)) {
     throw new Error('Default presence world domain is not registered.');
+  }
+  const defaultWorldDomain: string = selectedDefaultDomain;
+  const worldDomainEndpoints = new Map<string, string>([[PRESENCE_PATH, defaultWorldDomain]]);
+  const pollEndpoints = new Map<string, PollEndpointRoute>([
+    [POLL_JOIN_PATH, { domainId: defaultWorldDomain, action: 'join' }],
+    [POLL_PATH, { domainId: defaultWorldDomain, action: 'poll' }],
+    [POLL_LEAVE_PATH, { domainId: defaultWorldDomain, action: 'leave' }],
+  ]);
+  const endpointDomains = new Set([defaultWorldDomain]);
+  const endpointPaths = new Set<string>([PRESENCE_PATH]);
+  const aliasPaths = new Set<string>();
+  for (const entry of options.worldDomainEndpoints ?? []) {
+    if (!entry || typeof entry.domainId !== 'string' || !worldDomains.has(entry.domainId) ||
+        entry.domainId === defaultWorldDomain || endpointDomains.has(entry.domainId) ||
+        typeof entry.path !== 'string' || entry.path.length > 128 ||
+        !/^(?:\/presence\/[a-z0-9][a-z0-9/_-]*|\/presence-[a-z0-9][a-z0-9/_-]*)$/.test(entry.path) ||
+        entry.path.endsWith('/') || entry.path.split('/').includes('poll') || endpointPaths.has(entry.path) ||
+        [...aliasPaths].some(path => entry.path.startsWith(`${path}/`) || path.startsWith(`${entry.path}/`))) {
+      throw new Error('Invalid, duplicate, or ambiguous presence domain endpoint.');
+    }
+    endpointDomains.add(entry.domainId);
+    endpointPaths.add(entry.path);
+    aliasPaths.add(entry.path);
+    worldDomainEndpoints.set(entry.path, entry.domainId);
+    pollEndpoints.set(`${entry.path}/poll/join`, { domainId: entry.domainId, action: 'join' });
+    pollEndpoints.set(`${entry.path}/poll`, { domainId: entry.domainId, action: 'poll' });
+    pollEndpoints.set(`${entry.path}/poll/leave`, { domainId: entry.domainId, action: 'leave' });
   }
   const transferReplies = createIdempotentRequestCache<Readonly<Record<string, unknown>>>({ maxEntriesPerPlayer: 64 });
   const wss = new WebSocketServer({ noServer: true, maxPayload: 512, perMessageDeflate: false });
   const fallbackListener: RequestListener = (_req, res) => { res.writeHead(404).end(); };
   const http = createServer((req, res) => {
-    if (req.url === POLL_JOIN_PATH || req.url === POLL_PATH || req.url === POLL_LEAVE_PATH) {
-      void handlePoll(req, res);
+    const route = pollEndpoints.get(requestPath(req.url) ?? '');
+    if (route) {
+      void handlePoll(req, res, route);
       return;
     }
     (options.requestListener ?? fallbackListener)(req, res);
@@ -501,13 +542,14 @@ export async function createPresenceServer(options: Options = {}) {
     return messages;
   }
 
-  function createPeer(transport: 'ws' | 'poll', socket?: WebSocket): Peer {
+  function createPeer(transport: 'ws' | 'poll', socket?: WebSocket,
+    initialDomain: string = defaultWorldDomain): Peer {
     while (nextId === MASCOT_ACTOR_ID || peers.has(nextId)) nextId = nextId % 65535 + 1;
     const id = nextId;
     nextId = nextId % 65535 + 1;
     const t = now();
     const peer: Peer = {
-      transport, socket, id, worldDomain: defaultWorldDomain!, worldRevision: 0,
+      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,
       visible: [], version: 0, alive: true, tokens: rateBurst,
       tokenAt: t, outbox: [], outboxBytes: 0, lastPollAt: t,
       throws: { tokens: throwBurst, at: t }, chat: { tokens: 2, at: t }, poseRate: { tokens: 5, at: t },
@@ -539,12 +581,12 @@ export async function createPresenceServer(options: Options = {}) {
    * - POST /presence/poll（头 x-presence-session）{state?: base64(12B), events?: [{t,d}]} → {messages}
    * - POST /presence/poll/leave（头 x-presence-session）→ {}
    */
-  async function handlePoll(req: IncomingMessage, res: ServerResponse) {
+  async function handlePoll(req: IncomingMessage, res: ServerResponse, route: PollEndpointRoute) {
     const reply = (status: number, payload: unknown) => {
       res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(payload));
     };
     if (req.method !== 'POST') {
-      if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'method');
+      if (route.action === 'join') connLog('poll', '-', 'attempt', 'method');
       reply(405, { error: 'method' });
       return;
     }
@@ -553,12 +595,12 @@ export async function createPresenceServer(options: Options = {}) {
       try {
         const source = new URL(origin);
         if ((source.protocol !== 'https:' && source.protocol !== 'http:') || source.host !== req.headers.host) {
-          if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'origin');
+          if (route.action === 'join') connLog('poll', '-', 'attempt', 'origin');
           reply(403, { error: 'origin' });
           return;
         }
       } catch {
-        if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'origin');
+        if (route.action === 'join') connLog('poll', '-', 'attempt', 'origin');
         reply(403, { error: 'origin' });
         return;
       }
@@ -566,19 +608,25 @@ export async function createPresenceServer(options: Options = {}) {
     let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown };
     try { body = JSON.parse(await readBody(req) || '{}') as typeof body; }
     catch {
-      if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'body');
+      if (route.action === 'join') connLog('poll', '-', 'attempt', 'body');
       reply(400, { error: 'body' });
       return;
     }
 
-    if (req.url === POLL_JOIN_PATH) {
+    if (route.action === 'join') {
+      if (route.domainId !== defaultWorldDomain) {
+        let authorized = false;
+        try { authorized = await options.authorizeInitialWorldDomain?.(route.domainId, 'poll', req, body) ?? false; }
+        catch { authorized = false; }
+        if (!authorized) { reply(403, { error: 'domain-locked' }); return; }
+      }
       if (closing || peers.size >= MAX_SESSIONS) {
         connLog('poll', '-', 'attempt', 'full');
         reply(503, { error: 'full' });
         return;
       }
       connLog('poll', '-', 'attempt', 'accepted');
-      const peer = createPeer('poll');
+      const peer = createPeer('poll', undefined, route.domainId);
       connLog('poll', peer.id, 'session', 'ok');
       receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,passportCredential:body.passportCredential }), 'utf8'));
       if (!peer.name || !peers.has(peer.id)) { reply(400, { error: 'name' }); return; }
@@ -598,7 +646,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     peer.lastPollAt = now();
 
-    if (req.url === POLL_LEAVE_PATH) {
+    if (route.action === 'leave') {
       peer.dropReason ??= 'leave';
       remove(peer);
       reply(200, {});
@@ -1341,7 +1389,7 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (peer.worldDomain !== defaultWorldDomain &&
-        message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
+        message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
         !(message.type === 'event' && 'kind' in message && message.kind === 'world-domain-transfer')) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind))))return;
@@ -1655,8 +1703,16 @@ export async function createPresenceServer(options: Options = {}) {
     }
   }
 
-  http.on('upgrade', (req, socket, head) => {
-    if (req.url !== PRESENCE_PATH) { connLog('ws', '-', 'attempt', 'path'); refuse(socket, '404 Not Found'); return; }
+  http.on('upgrade', async (req, socket, head) => {
+    const routeDomain = worldDomainEndpoints.get(requestPath(req.url) ?? '');
+    if (!routeDomain) { connLog('ws', '-', 'attempt', 'path'); refuse(socket, '404 Not Found'); return; }
+    if (routeDomain !== defaultWorldDomain) {
+      let authorized = false;
+      try { authorized = await options.authorizeInitialWorldDomain?.(routeDomain, 'ws', req) ?? false; }
+      catch { authorized = false; }
+      if (!authorized) { connLog('ws', '-', 'attempt', 'domain-locked'); refuse(socket, '403 Forbidden'); return; }
+      if (socket.destroyed) return;
+    }
     const origin = req.headers.origin;
     if (origin) {
       try {
@@ -1671,7 +1727,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (closing || peers.size >= MAX_SESSIONS) { connLog('ws', '-', 'attempt', 'full'); refuse(socket, '503 Service Unavailable'); return; }
     connLog('ws', '-', 'attempt', 'accepted');
     wss.handleUpgrade(req, socket, head, ws => {
-      const peer = createPeer('ws', ws);
+      const peer = createPeer('ws', ws, routeDomain);
       connLog('ws', peer.id, 'session', 'ok');
       peer.joinTimer = setTimeout(() => { connLog('ws', peer.id, 'join', 'timeout'); ws.close(1008); }, 5000);
       ws.on('error', () => { peer.dropReason ??= 'socket-error'; remove(peer); ws.terminate(); });
