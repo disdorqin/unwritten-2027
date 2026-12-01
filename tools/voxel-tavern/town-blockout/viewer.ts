@@ -561,6 +561,22 @@ if (reportSummitSkyline||previewOptions.has('profile')) {
 const presence = createTownPresence(scene, camera, announceActivity, resetMovement,
   (east, north) => east < 0 ? westGroundAt(east, north) ?? grid.heightAt(east, north)
     : grid.heightAt(east, north));
+// Underground/world handoffs are committed by the existing Presence owner.
+// The scene adopts only its matched accepted reply; request/timeout/rejection
+// leaves this body and its collision domain untouched.
+presence.onWorldDomainTransferAccepted((reply) => {
+  if (!presence.acceptWorldDomainTransfer(reply, scene)) return;
+  x = reply.landing.east;
+  n = reply.landing.north;
+  ground = reply.landing.height;
+  airHeight = undefined;
+  riseSpeed = 0;
+  resetMovement();
+  landingFeedback.reset();
+  storeWalkView(walkCurrent);
+  walkPrevious.copy(walkCurrent);
+  walkRender.copy(walkCurrent);
+});
 // ZD-05 sky-city domain prep (zone-1 wiring plan, ruling 304c2e38):
 // the island lives in its own scene, hosted at the surveyed approach
 // site (island surface Y750). Tier driving follows the player domain:

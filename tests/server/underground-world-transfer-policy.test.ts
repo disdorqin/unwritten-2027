@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createUndergroundShaftTransferConnections, createUndergroundWorldTransferPolicy, undergroundTransferConnections } from '../../tools/voxel-tavern/town-blockout/underground-world-transfer-policy.js';
+
+const lift = undergroundTransferConnections.find(link => link.id === 'mine1-to-mine2-lift')!;
+const request = Object.freeze({ playerId: 'ephemeral-peer', requestId: 'underground-0001',
+  sourceDomain: lift.fromDomain, sourceRevision: 8,
+  acceptedPose: { ...lift.departure, yaw: 1.2 }, targetDomain: lift.toDomain });
+
+test('underground links are exact canonical thresholds and keep the existing authority fail-closed', async () => {
+  assert.equal(undergroundTransferConnections.length, 6);
+  const policy = createUndergroundWorldTransferPolicy({ authorize: () => ({ accepted: false }), supports: () => true });
+  assert.equal(policy.accepts(request.sourceDomain, request.targetDomain), true);
+  assert.equal((await policy.resolve(request, 'principal-1')).kind, 'rejected');
+});
+
+test('underground transfer uses only an authorized principal receipt and a host-supported fixed landing', async () => {
+  let authorized = 0;
+  const policy = createUndergroundWorldTransferPolicy({
+    authorize: (principal, link, candidate) => {
+      authorized++;
+      assert.equal(principal, 'account-42');
+      assert.equal(link.id, lift.id);
+      assert.equal(candidate.playerId, request.playerId);
+      return { accepted: true };
+    },
+    supports: (domain, foot) => domain === lift.toDomain && foot.east === lift.landing.east &&
+      foot.north === lift.landing.north && foot.height === lift.landing.height,
+  });
+  assert.deepEqual(await policy.resolve(request, 'account-42'), { kind: 'accepted', targetDomain: lift.toDomain,
+    landing: { ...lift.landing, yaw: lift.yaw } });
+  assert.equal(authorized, 1);
+  assert.equal((await policy.resolve({ ...request, acceptedPose: { ...request.acceptedPose, east: request.acceptedPose.east + 4 } }, 'account-42')).kind, 'rejected');
+  assert.equal(authorized, 1, 'wrong source foot never consults the gameplay grant');
+});
+
+test('unsupported receiver rolls back prepared server receipts and never transfers', async () => {
+  let rolledBack = 0;
+  const policy = createUndergroundWorldTransferPolicy({ authorize: () => ({ accepted: true, rollback: () => { rolledBack++; } }),
+    supports: () => false });
+  assert.deepEqual(await policy.resolve(request, 'account-42'), { kind: 'rejected', reason: 'unsafe-landing' });
+  assert.equal(rolledBack, 1);
+});
+
+test('registered routes include both return links and reject duplicate/invalid supplemental links', async () => {
+  assert.ok(undergroundTransferConnections.some(link => link.id === 'palace-to-warrior-city-ramp'));
+  const link = undergroundTransferConnections[0]!;
+  assert.throws(() => createUndergroundWorldTransferPolicy({ authorize: () => ({ accepted: true }), supports: () => true,
+    extraConnections: [link] }), /Invalid or duplicate/);
+});
+
+test('shaft connection is derived from the mounted winch survey and includes a supported return endpoint', () => {
+  const [down, up] = createUndergroundShaftTransferConnections({ east: -8, north: 4, height: -2 }, .5);
+  assert.deepEqual([down?.fromDomain, down?.toDomain, down?.departure], ['west', 'underground/mine', { east: -8, north: 4, height: -2 }]);
+  assert.deepEqual([up?.fromDomain, up?.toDomain, up?.landing], ['underground/mine', 'west', { east: -8, north: 4, height: -2 }]);
+  assert.throws(() => createUndergroundShaftTransferConnections({ east: NaN, north: 0, height: 0 }, 0), /finite mounted/);
+});
