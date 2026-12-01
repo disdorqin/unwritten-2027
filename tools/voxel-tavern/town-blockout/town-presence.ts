@@ -1230,9 +1230,13 @@ export function createTownPresence(
       domainRevision = reply.revision;
       acceptedDomainSnapshot = Object.freeze({ domainId: reply.domain, revision: reply.revision });
       centralDomainTransfer = true;
-      local.east = reply.landing.east;
-      local.north = reply.landing.north;
-      local.height = reply.landing.height;
+      // Resolver replies and accepted-foot telemetry use canonical world
+      // coordinates; viewer physics and the 12-byte Presence record use this
+      // room's independent local frame. Do not leak a 1km/2km sample origin
+      // into local movement or the legacy codec.
+      local.east = localLanding.east;
+      local.north = localLanding.north;
+      local.height = localLanding.height;
       local.yaw = reply.landing.yaw;
       acceptedDomainFoot.seed(reply.domain, reply.revision, reply.landing);
       try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observer cannot undo an accepted server transfer. */ }
@@ -1242,7 +1246,7 @@ export function createTownPresence(
       lastPosition = lastHeightYaw = -1;
       remaining = 0;
       try { onAcceptedDomainSnapshotChange?.(acceptedDomainSnapshot); } catch { /* Observers cannot roll back an accepted server transfer. */ }
-      return true;
+      return Object.freeze({ ...localLanding, yaw: reply.landing.yaw });
     },
     /** Last server-accepted domain and revision; retained across disconnect for recovery checks. */
     acceptedWorldDomainSnapshot: (): AcceptedPresenceDomainSnapshot | undefined => acceptedDomainSnapshot,

@@ -632,13 +632,14 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
       return;
     }
     const destination = target === 'sky' ? skyCityScene : cloudRoute.scene;
-    if (!presence.acceptWorldDomainTransfer(reply, destination)) {
+    const localLanding = presence.acceptWorldDomainTransfer(reply, destination);
+    if (!localLanding) {
       announceActivity('服务器已回复，但当前Presence连接无法安全应用该域状态；未切换场景。');
       return;
     }
     resetMovement();
-    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
-    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    x = localLanding.east; n = localLanding.north; ground = localLanding.height;
+    yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     skyCityViewKind = target === 'sky' ? 'city' : 'summit';
     if (target === 'summit') skyCityHost.update({ kind: 'ground' }, 0);
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
@@ -662,13 +663,14 @@ async function requestWeiyangReturn() {
       announceActivity(reply.reason === 'locked' ? '返航尚未获服务端授权，仍留在未央号。' : '返航未受理，仍留在未央号。');
       return;
     }
-    if (reply.domain !== 'town' || !presence.acceptWorldDomainTransfer(reply, scene)) {
+    const localLanding = reply.domain === 'town' ? presence.acceptWorldDomainTransfer(reply, scene) : false;
+    if (!localLanding) {
       announceActivity('返航回复与当前正式域不匹配；保留原场景等待恢复。');
       return;
     }
     resetMovement();
-    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
-    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    x = localLanding.east; n = localLanding.north; ground = localLanding.height;
+    yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity('服务器已受理，返回原小镇。');
@@ -690,13 +692,14 @@ async function requestWeiyangExpedition(domainId: string) {
       announceActivity(reply.reason === 'locked' ? '远征门尚未获服务端授权，仍留在未央号。' : '远征未受理，仍留在未央号。');
       return;
     }
-    if (reply.domain !== domainId || !presence.acceptWorldDomainTransfer(reply, alienScene)) {
+    const localLanding = reply.domain === domainId ? presence.acceptWorldDomainTransfer(reply, alienScene) : false;
+    if (!localLanding) {
       announceActivity('远征回复与落区注册不匹配；保持当前受理域。');
       return;
     }
     resetMovement();
-    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
-    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    x = localLanding.east; n = localLanding.north; ground = localLanding.height;
+    yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity(`服务器已受理，进入${GOAL_A_DOMAINS.find(domain => domain.id === domainId)?.pois[0]?.id ?? getGoalBExpeditionManifest(domainId)?.pois[0]?.id ?? domainId}。`);
@@ -719,13 +722,14 @@ async function requestAlienReturn() {
       announceActivity(reply.reason === 'locked' ? '返航尚未获服务端授权，仍留在当前落区。' : '返航未受理，仍留在当前落区。');
       return;
     }
-    if (reply.domain !== 'weiyang-hub' || !presence.acceptWorldDomainTransfer(reply, weiyangScene)) {
+    const localLanding = reply.domain === 'weiyang-hub' ? presence.acceptWorldDomainTransfer(reply, weiyangScene) : false;
+    if (!localLanding) {
       announceActivity('返航回复与未央号注册落点不匹配；保持当前受理域。');
       return;
     }
     resetMovement();
-    x = reply.landing.east; n = reply.landing.north; ground = reply.landing.height;
-    yaw = reply.landing.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
+    x = localLanding.east; n = localLanding.north; ground = localLanding.height;
+    yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity('服务器已受理，返回未央号远征港。');

@@ -10,12 +10,23 @@ test('presence snapshots are written only after validated accepted transfer and 
   const accept = source.slice(source.indexOf('acceptWorldDomainTransfer(reply:'), source.indexOf('onAcceptedWorldDomainSnapshotChange(handler:'));
   const disconnect = source.slice(source.indexOf('function disconnect(graceful: boolean)'), source.indexOf('function switchDomain('));
   assert.match(accept, /!haveId[\s\S]*reply\.revision <= domainRevision/);
+  assert.match(accept, /local\.east = localLanding\.east;[\s\S]*local\.north = localLanding\.north;[\s\S]*local\.height = localLanding\.height;/,
+    'canonical resolver coordinates must be converted to room-local movement/codec coordinates');
+  assert.match(accept, /return Object\.freeze\(\{ \.\.\.localLanding, yaw: reply\.landing\.yaw \}\)/,
+    'the viewer must receive the validated room-local landing');
   assert.match(accept, /acceptedDomainSnapshot = Object\.freeze\(\{ domainId: reply\.domain, revision: reply\.revision \}\)/);
   assert.match(accept, /try \{ onAcceptedDomainSnapshotChange\?\.\(acceptedDomainSnapshot\);/);
   assert.match(source, /acceptedWorldDomainSnapshot: \(\): AcceptedPresenceDomainSnapshot \| undefined => acceptedDomainSnapshot/);
   assert.match(disconnect, /onAcceptedDomainSnapshotChange\?\.\(undefined\)/);
   assert.doesNotMatch(disconnect, /acceptedDomainSnapshot\s*=/);
   assert.doesNotMatch(disconnect, /domainRevision\s*=\s*0/);
+});
+
+test('the ordinary viewer applies validated local landings rather than global terrain sample coordinates', async () => {
+  const source = await readFile(new URL('../tools/voxel-tavern/town-blockout/viewer.ts', import.meta.url), 'utf8');
+  assert.equal((source.match(/const localLanding = .*presence\.acceptWorldDomainTransfer\(reply/g) ?? []).length, 4);
+  assert.doesNotMatch(source, /x = reply\.landing\.east; n = reply\.landing\.north; ground = reply\.landing\.height;/);
+  assert.match(source, /x = localLanding\.east; n = localLanding\.north; ground = localLanding\.height;/);
 });
 
 test('an unmatched transfer reply cannot produce an accepted result for the presence adapter', async () => {
