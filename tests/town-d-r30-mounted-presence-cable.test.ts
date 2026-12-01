@@ -20,6 +20,15 @@ test('certify real mounted two-line services, use canonical clocks and support f
  const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch});
  try{
   console.log('mounted authority certificate',policy.certification);
+  console.log('actual starport ground-roll certificate',policy.starport);
+  assert.equal(policy.starport.domain,'mountain');
+  assert.equal(policy.starport.assemblySupported,true);
+  assert.equal(policy.starport.certificate.ok,true,JSON.stringify(policy.starport));
+  const skyFoot={east:-14,north:-35,height:750,yaw:0};
+  assert.ok(policy.sky.landingFoot(skyFoot),'actual sky landing lane');
+  assert.ok(policy.mountedGuestMotion.supportsStep('sky',skyFoot,{...skyFoot,north:-34.5}));
+  assert.equal(policy.mountedGuestMotion.supportsStep('sky',skyFoot,{...skyFoot,height:751}),false);
+  assert.equal(policy.sky.landingFoot({...skyFoot,east:100}),undefined);
   assert.equal(policy.certification.front,true,JSON.stringify(policy.certification));
   assert.equal(policy.certification.rear,true,JSON.stringify(policy.certification));
   const principalId='1'.repeat(32),requestId='fixture-ride-0001';

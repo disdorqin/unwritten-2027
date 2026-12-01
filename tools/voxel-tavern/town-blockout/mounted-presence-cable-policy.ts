@@ -11,6 +11,7 @@ import {mountWestMountainGround,westMountainTrackProtection} from './town-night-
 import {mountWestMountainFootway} from './town-night-a-summit-west-footway';
 import {createMountedPresenceWestWalk} from './mounted-presence-west-walk';
 import {createMountedPresenceUnderground} from './mounted-presence-underground';
+import {createMountedPresenceSky,surveyMountedStarport} from './mounted-presence-sky';
 import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
 import {a31GateFoot} from './town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
@@ -84,8 +85,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
  root.add(rail.group,branch.group,hall,west.group);
  const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:false});
  const rear=createTownD2R30ProductionHost({epochMs:Math.floor(now()),includeRopeway:false,deferDetails:true});
+ const sky=createMountedPresenceSky();
  let disposed=false,underground:ReturnType<typeof createMountedPresenceUnderground>;
- const dispose=()=>{if(disposed)return;disposed=true;underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
+ const dispose=()=>{if(disposed)return;disposed=true;sky.dispose();underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
  try{
   if(water)underground=createMountedPresenceUnderground({road:west,water});
@@ -128,6 +130,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(!finite(from)||!finite(to))return false;
    if(domainId==='west')return westWalk.supportsStep(from,to);
    if(domainId.startsWith('underground/'))return underground?.supportsStep(domainId,from,to)===true;
+   if(domainId==='sky')return sky.supportsStep(from,to);
    const distance=Math.hypot(to.east-from.east,to.north-from.north);
    if(distance>10||Math.abs(to.height-from.height)>10)return false;
    const frontDomain=domainId==='town'||domainId==='mountain';
@@ -187,6 +190,6 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }
   return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[])],dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
-   lines,front,rear,westWalk,underground} satisfies MountedCablePolicy&Record<string,unknown>;
+   lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
 }
