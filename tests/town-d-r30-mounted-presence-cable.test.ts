@@ -12,6 +12,7 @@ import {RECORD_BYTES} from '../src/presence/protocol';
 import {createCableLineAuthority} from '../src/presence/cable-line-authority';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
+import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
 test('certify real mounted two-line services, use canonical clocks and support for board and exit',{timeout:180000},async()=>{
  const dawnEpoch=1795850000000;let now=dawnEpoch+1000;
  const authority=createCableLineAuthority(()=>now);
@@ -66,6 +67,25 @@ test('certify real mounted two-line services, use canonical clocks and support f
   assert.equal(decision.kind,'accepted',JSON.stringify(decision));
   const forged=await transfer.resolve({playerId:'1',principalId,requestId:'fixture-gate-0002',sourceDomain:'mountain',sourceRevision:0,acceptedPose:spawn,targetDomain:'summit'},principalId);
   assert.equal(forged.kind,'rejected');
+  // Genuine E0 handoff: survey the canonical shared carrier, not a fabricated spawn.
+  const terrain=createTerrainGrid();let westSeam:typeof spawn|undefined;
+  for(let n=5;n<530;n+=1){
+   const p={east:0,north:n,height:terrain.heightAt(0,n),yaw:0};
+   if(!motion.supportsStep('town',p,p)||!motion.supportsStep('west',p,p))continue;
+   const w={...p,east:-.5},h=policy.westWalk.floorAt(w,p.height);
+   if(h===undefined||!motion.supportsStep('west',p,{...w,height:h}))continue;
+   westSeam=p;break;
+  }
+  assert.ok(westSeam,'actual west/town seam must have walkable approach');
+  for(const [sourceDomain,targetDomain] of [['town','west'],['west','town']] as const){
+   const result=await transfer.resolve({playerId:'1',principalId,requestId:'west-seam-0001',sourceDomain,sourceRevision:0,acceptedPose:westSeam,targetDomain},principalId);
+   assert.equal(result.kind,'accepted',JSON.stringify(result));
+   if(result.kind==='accepted')assert.deepEqual(result.landing,westSeam);
+   const off=await transfer.resolve({playerId:'1',principalId,requestId:'west-seam-0002',sourceDomain,sourceRevision:0,acceptedPose:{...westSeam,east:sourceDomain==='west'?-.1:.1},targetDomain},principalId);
+   assert.equal(off.kind,'rejected');
+  }
+  assert.equal(motion.supportsStep('west',westSeam,{...westSeam,height:westSeam.height+2}),false);
+  console.log('certified actual town/west seam',westSeam);
   let dock:typeof spawn|undefined;
   for(let t=0;t<1800;t++,now+=1000){
    const p=service.exit(0);

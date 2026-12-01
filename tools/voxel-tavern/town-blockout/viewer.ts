@@ -631,10 +631,10 @@ presence.onPersistentGuestRestore((domainId,revision,foot,ride)=>{
  if(!wire)return;
  // Restore only the original supported hosts; summit/underground must
  // complete their own real owner recovery, not reuse a generic spawn.
- const destination=domainId==='town'||domainId==='mountain'?scene:domainId==='summit'?cloudRoute.scene:domainId==='sky'?skyCityScene:domainId==='weiyang-hub'?weiyangScene:
+ const destination=domainId==='town'||domainId==='mountain'||domainId==='west'?scene:domainId==='summit'?cloudRoute.scene:domainId==='sky'?skyCityScene:domainId==='weiyang-hub'?weiyangScene:
    GOAL_A_DOMAINS.some(d=>d.id===domainId)||gardenViewerHost.supports(domainId)?alienScene:undefined;
  if(!destination)return;
- if((domainId==='town'||domainId==='mountain')&&!ride&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.12)return;
+ if((domainId==='town'||domainId==='mountain'||domainId==='west')&&!ride&&Math.abs((dryTownLandingHeight(foot.east,foot.north,foot.height,true)??Infinity)-foot.height)>.12)return;
  const generation=++summitRestoreGeneration;
  summitRestorePending=domainId==='summit';
  if(summitRestorePending){
@@ -658,7 +658,7 @@ presence.onPersistentGuestRestore((domainId,revision,foot,ride)=>{
  faceFrom(x,n,ground+eye,yaw,pitch);return destination;
 });
 presence.onPersistentGuestCorrection(foot=>{
- if(!['town','mountain','summit'].includes(presence.currentRoom())||presence.cableRideSnapshot()||summitRestorePending)return;
+ if(!['town','mountain','summit','west'].includes(presence.currentRoom())||presence.cableRideSnapshot()||summitRestorePending)return;
  if(gateTransferInFlight||outdoorTransferInFlight)return;
  pendingGateStep=undefined;pendingOutdoorTransfer=undefined;
  resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;airHeight=undefined;riseSpeed=0;
@@ -3862,7 +3862,8 @@ function stepJumpInMine(dt: number) {
 type A31GateFoot={east:number;north:number;height:number};
 let pendingGateStep:{from:A31GateFoot;to:A31GateFoot;entering:boolean}|undefined;
 let gateTransferInFlight=false,outdoorTransferInFlight=false;
-let pendingOutdoorTransfer:{source:'town'|'mountain';target:'town'|'mountain';foot:A31GateFoot}|undefined;
+type OutdoorTransferDomain='town'|'mountain'|'west';
+let pendingOutdoorTransfer:{source:OutdoorTransferDomain;target:OutdoorTransferDomain;foot:A31GateFoot}|undefined;
 function acceptedAt(domain:string,foot:A31GateFoot){
  const accepted=presence.acceptedWorldDomainFoot(),snapshot=presence.acceptedWorldDomainSnapshot();
  return !!accepted&&!!snapshot&&accepted.domainId===domain&&accepted.revision===snapshot.revision&&
@@ -3873,12 +3874,12 @@ function commitOutdoorTransfer(){
  if(!p||outdoorTransferInFlight||presence.currentRoom()!==p.source||!acceptedAt(p.source,p.foot))return;
  outdoorTransferInFlight=true;
  void presence.requestWorldDomainTransfer(p.target).then(reply=>{
-  if(reply.kind!=='accepted'){announceActivity('山域接缝未受理，仍留原路。');return;}
+  if(reply.kind!=='accepted'){announceActivity('地表接缝未受理，仍留原路。');return;}
   const landing=presence.acceptWorldDomainTransfer(reply,scene);
   if(!landing)return;
   x=landing.east;n=landing.north;ground=landing.height;airHeight=undefined;riseSpeed=0;
   storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
- }).catch(()=>announceActivity('山域连接暂不可用。')).finally(()=>{outdoorTransferInFlight=false;if(pendingOutdoorTransfer===p)pendingOutdoorTransfer=undefined;});
+ }).catch(()=>announceActivity('地表连接暂不可用。')).finally(()=>{outdoorTransferInFlight=false;if(pendingOutdoorTransfer===p)pendingOutdoorTransfer=undefined;});
 }
 function queueGateStep(from:A31GateFoot,to:A31GateFoot){
  if(presence.persistentGuestMode()){
@@ -3931,15 +3932,22 @@ let ridgeMoveReject:unknown;
 function tryMove(nextX: number, nextN: number) {
   if(pendingGateStep||pendingOutdoorTransfer||summitRestorePending)return false;
   if (dreamInMine()) return tryMoveInMine(nextX, nextN);
-  let nextOutdoorDomain:'town'|'mountain'|undefined;
+  let nextOutdoorDomain:OutdoorTransferDomain|undefined,sourceOutdoorDomain:OutdoorTransferDomain|undefined;
   if(presence.persistentGuestMode()&&!cloudRoute.active()&&!homeReturn&&airHeight===undefined){
    const current=presence.currentRoom();
-   // Other real outdoor seams still await the actual C geometry port.
-   if(nextX<1)return false;
-   if((current==='town'&&nextN>=a31OutdoorMountainNorth)||(current==='mountain'&&nextN<a31OutdoorMountainNorth)){
+   if(current==='town'||current==='west'){
+    if((current==='town'&&nextX<0)||(current==='west'&&nextX>0)){
+     const t=Math.abs(nextX-x)<1e-9?0:Math.max(0,Math.min(1,-x/(nextX-x)));
+     nextN=n+(nextN-n)*t;nextX=0;
+     if(nextN>=westPresenceBounds.depth-bodyRadius||nextN<1)return false;
+     sourceOutdoorDomain=current;nextOutdoorDomain=current==='town'?'west':'town';
+    }
+    if(current==='west'&&nextN>=westPresenceBounds.depth-bodyRadius)return false;
+   }else if(nextX<1)return false;
+   if(!nextOutdoorDomain&&((current==='town'&&nextN>=a31OutdoorMountainNorth)||(current==='mountain'&&nextN<a31OutdoorMountainNorth))){
     const t=Math.abs(nextN-n)<1e-9?0:Math.max(0,Math.min(1,(a31OutdoorMountainNorth-n)/(nextN-n)));
     nextX=x+(nextX-x)*t;nextN=a31OutdoorMountainNorth;
-    nextOutdoorDomain=current==='town'?'mountain':'town';
+    sourceOutdoorDomain=current as 'town'|'mountain';nextOutdoorDomain=current==='town'?'mountain':'town';
    }
   }
   // At the surveyed same-height seam, both actual support authorities
@@ -3995,8 +4003,8 @@ function tryMove(nextX: number, nextN: number) {
       riseSpeed = 0;
     } else ground = nextHeight;
   }
-  if(nextOutdoorDomain&&airHeight===undefined){
-   pendingOutdoorTransfer={source:nextOutdoorDomain==='town'?'mountain':'town',target:nextOutdoorDomain,foot:{east:x,north:n,height:ground}};
+  if(nextOutdoorDomain&&sourceOutdoorDomain&&airHeight===undefined){
+   pendingOutdoorTransfer={source:sourceOutdoorDomain,target:nextOutdoorDomain,foot:{east:x,north:n,height:ground}};
   }
   return true;
 }

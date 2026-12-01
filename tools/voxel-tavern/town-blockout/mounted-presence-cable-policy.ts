@@ -4,12 +4,17 @@ import type {PresenceStartOptions} from '../../../src/presence/start';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld} from '../../../src/presence/world-domain-registry';
 import {isOrdinaryTownNight} from '../../../src/shared/town-night-window';
 import {summitReleaseApproaches} from '../../../src/shared/za22-summit-presence-domain';
-import {createTerrainGrid,worldBounds,layout,canEnter} from './terrain';
+import {createTerrainGrid,worldBounds,layout,canEnter,isWater} from './terrain';
+import {ar30SurfacePort} from './town-a-r30-surface-port';
+import {assertAR30SurfaceLifecycle,assertAR30SurfaceAttachment} from './town-a-r30-unified-surface-host';
+import {mountWestMountainGround,westMountainTrackProtection} from './town-night-a-summit-west-ground';
+import {mountWestMountainFootway} from './town-night-a-summit-west-footway';
+import {createMountedPresenceWestWalk} from './mounted-presence-west-walk';
 import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
 import {a31GateFoot} from './town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
-import {mountWestCraterRoad} from './town-za22-crater-road';
+import {mountWestCraterRoad,craterWestSurvey} from './town-za22-crater-road';
 import {createTownRailway} from './town-railway';
 import {buildCraterRailExtension} from './town-crater-rail-extension';
 import {mountProductionRidge} from './town-d-r30-production-ridge';
@@ -62,15 +67,24 @@ function disposeTree(root:Object3D){
  * procedural scenery; unrelated remote landmarks are not generated. */
 export async function createMountedPresenceCablePolicy(context:Context){
  const {authority,now,dawnEpoch}=context,root=new Group(),landscape=new Group();root.add(landscape);
- const grid=createTerrainGrid(),west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
+ const grid=createTerrainGrid(),westPort=ar30SurfacePort();
+ const west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:westPort.story});
+ assertAR30SurfaceLifecycle(west,westPort);
  const rail=createTownRailway(grid,now),branch=buildCraterRailExtension(grid,west,rail.route.points);
+ const westMountain=mountWestMountainGround(west.heightAt,{west:craterWestSurvey.west,east:0,south:west.terrainBoundary.renderNorth,north:worldBounds.depth},westMountainTrackProtection([branch.samples,branch.narrowSamples,branch.sidingSamples]));
+ const westGroundAt=(e:number,n:number)=>westMountain.heightAt(e,n)??west.heightAt(e,n);
+ const westFootway=mountWestMountainFootway(westGroundAt);
+ root.add(westMountain.group,westFootway.group);
+ const westAssembly=westPort.attach(west,branch);
+ assertAR30SurfaceAttachment(west,branch);
+ const westWalk=createMountedPresenceWestWalk({road:west,assembly:westAssembly,groups:[west.group,branch.group],groundAt:westGroundAt,readyAt:(e,n)=>west.terrainReadyAt(e,n)||westMountain.readyAt(e,n)});
  const hall=buildRailwayStation(),plot=extensionPlots.find(p=>p.id==='railway-station')!;
  hall.position.set(plot.origin[0],plot.origin[2],-plot.origin[1]);hall.name=plot.id;
  root.add(rail.group,branch.group,hall,west.group);
  const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:false});
  const rear=createTownD2R30ProductionHost({epochMs:Math.floor(now()),includeRopeway:false,deferDetails:true});
  let disposed=false;
- const dispose=()=>{if(disposed)return;disposed=true;rear.dispose();front.dispose();disposeTree(root);};
+ const dispose=()=>{if(disposed)return;disposed=true;rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
  try{
   const pine=buildPineCamp(grid);landscape.add(pine.group);
@@ -102,7 +116,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   // sled/train/race movement and other gameplay owners must supply their
   // own authoritative motion port instead of weakening these checks.
   function outdoorSupport(p:Foot,tolerance=.10){
-   if(!finite(p)||!canEnter(p.east,p.north))return false;
+   if(!finite(p)||p.east<0||!(canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
    const h=bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
    if(h===undefined||Math.abs(h-p.height)>tolerance)return false;
    if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
@@ -110,6 +124,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }
   function supportsStep(domainId:string,from:Foot,to:Foot){
    if(!finite(from)||!finite(to))return false;
+   if(domainId==='west')return westWalk.supportsStep(from,to);
    const distance=Math.hypot(to.east-from.east,to.north-from.north);
    if(distance>10||Math.abs(to.height-from.height)>10)return false;
    const frontDomain=domainId==='town'||domainId==='mountain';
@@ -130,9 +145,14 @@ export async function createMountedPresenceCablePolicy(context:Context){
    return true;
   }
   const walkingTransfer:WorldTransferPolicy={
-   accepts:(s,t)=>(s==='town'&&t==='mountain')||(s==='mountain'&&t==='town')||(s==='mountain'&&t==='summit')||(s==='summit'&&t==='mountain'),
+   accepts:(s,t)=>(s==='town'&&t==='west')||(s==='west'&&t==='town')||(s==='town'&&t==='mountain')||(s==='mountain'&&t==='town')||(s==='mountain'&&t==='summit')||(s==='summit'&&t==='mountain'),
    resolve(r){
     const p=r.acceptedPose;
+    if(r.sourceDomain==='west'||r.targetDomain==='west'){
+     // The only shared wire foot is E0. Do not widen to a teleport strip.
+     const valid=p.east===0&&outdoorSupport(p)&&westWalk.supports(p);
+     return valid?{kind:'accepted',targetDomain:r.targetDomain,landing:{...p}}:{kind:'rejected',reason:'not-at-supported-west-seam'};
+    }
     const crossingSummit=r.sourceDomain==='summit'||r.targetDomain==='summit';
     const valid=crossingSummit?seam&&a31GateFoot(p)&&outdoorSupport(p)&&rearSupport(p):Math.abs(p.north-a31OutdoorMountainNorth)<=.04&&outdoorSupport(p);
     return valid?{kind:'accepted',targetDomain:r.targetDomain,landing:{...p}}:{kind:'rejected',reason:'not-at-supported-seam'};
@@ -164,6 +184,6 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }
   return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer],dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
-   lines,front,rear} satisfies MountedCablePolicy&Record<string,unknown>;
+   lines,front,rear,westWalk} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
 }
