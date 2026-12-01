@@ -143,6 +143,7 @@ const CONFIGS = {
   noBatches: { label: '关视角批次重组', query: 'profile&viewBatches=off' },
   
   staticPkg: { label: '离线静态包候选', query: 'profile&staticPkg=1' },
+  forestImpostor: { label: '前山森林远景替身候选', query: 'profile&perfForestImpostor=1' },
   arrival: { label: '到达即编译候选', query: 'profile&perfArrival=1' },
   lightCap: { label: '灯数封顶候选', query: 'profile&perfLightCap=1' },
   shaderReady: { label: '加载期着色器就绪候选', query: 'profile&perfShaderReady=1', waitEntry: true },
@@ -777,6 +778,7 @@ const __epSample = (now) => {
       gpuMs: __epGpu ? __epGpu.read() : null,
       lights: programChanged ? __ep.lightDigest() : undefined,
       staticPkg: profile && profile.staticPkg,
+    ridgeForestImpostor: profile && profile.ridgeForestImpostor,
       arrival: profile && profile.arrival,
       lightCap: profile && profile.lightCap,
       entry: profile && profile.entry ? profile.entry.phase : null,

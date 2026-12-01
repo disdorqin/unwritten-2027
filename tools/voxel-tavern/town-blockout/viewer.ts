@@ -1,7 +1,8 @@
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, Fog, Group,
-  InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, Frustum, Sphere,
+  InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, Raycaster, Scene, SRGBColorSpace, Texture, TextureLoader, Vector2, Vector3, WebGLRenderer, Frustum, Sphere,
 } from 'three';
+import { createRidgeForestImpostor } from './engine-perf/adapters/ridge-forest-impostor';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
 import { createPineCampActivity } from './town-pine-camp-activity';
@@ -237,6 +238,12 @@ import {ar30HistoricSupport,assertAR30SurfaceLifecycle,assertAR30SurfaceAttachme
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
 const previewOptions = new URLSearchParams(location.search);
+const frontRidgeAtlasBase = new URL('../../../assets-source/impostor/front-ridge/', import.meta.url);
+function loadFrontRidgeAtlas(file: string): Texture {
+  const texture = new TextureLoader().load(new URL(file, frontRidgeAtlasBase).href);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
+}
 const westSurfacePort=ar30SurfacePort();
 let westSurfaceAssembly:AR30SurfaceAssembly|undefined;
 let craterPlay:CraterPlay|undefined;
@@ -1097,6 +1104,20 @@ productionRidge=mountProductionRidge(scene,grid,{loop:railway.route.points,branc
   // field. mountProductionRidge retains the original three roads if its
   // protected-vertex / grade / cable audit rejects the connector.
   rearConnectorCandidate:!(previewOptions.has('mRearConnectorOff')&&['127.0.0.1','localhost'].includes(location.hostname))});
+const ridgeForestImpostor = previewOptions.has('perfForestImpostor') && productionRidge.forest
+  ? createRidgeForestImpostor({
+      forest: productionRidge.forest,
+      parent: scene,
+      kinds: {
+        pine: { texture: loadFrontRidgeAtlas('front-ridge-pine.png'), aspect: 0.436, height: 8.5 },
+        flagpine: { texture: loadFrontRidgeAtlas('front-ridge-flagpine.png'), aspect: 0.374, height: 6.95 },
+        shrub: { texture: loadFrontRidgeAtlas('front-ridge-shrub.png'), aspect: 1.483, height: 1.871 },
+      },
+    })
+  : undefined;
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) ridgeForestImpostor?.dispose();
+});
 if(westSurfacePort){
   westSurfaceAssembly=westSurfacePort.attach(ensureWestCraterRoad(),railExtension);
   try{assertAR30SurfaceAttachment(ensureWestCraterRoad(),railExtension);}
@@ -1193,6 +1214,7 @@ function setNight(night: boolean) {
   scenery.setNight(night);
   westCraterRoad?.craterActions.setNight(night);
   productionRidge?.setNight(night);
+ridgeForestImpostor?.setNight(night);
   frontRidgeCloudBand.setNight(night);
 }
 setNight(updateNightSky().nightSide);
@@ -4211,6 +4233,7 @@ function renderFrontCableFrame(frame: CableRideFrame,dt:number,now:number,frameS
  snowCover.update(dt,nightMode);
  prepareTerrain(f.east,f.north,false,false,visualSnowCover,camera,true);
  productionRidge?.updateView(f.east,f.north,!previewOptions.has('mRidgeDistantOff'));
+ridgeForestImpostor?.update(camera);
  const detailMs=profileTown?performance.now()-detailStart:0;
  element('position').textContent='缆车一线 · 前山'+(frame.synchronized?'':' · 等待同步');
  presence.update(dt);
@@ -4603,6 +4626,7 @@ renderer.setAnimationLoop(now => {
       !previewOptions.has('pPerfCompare')&&!previewOptions.has('mTerrainCullOff');
     prepareTerrain(camera.position.x,-camera.position.z,false,false,visualSnowCover,walkingTerrainCull?camera:cullCamera,walkingTerrainCull);
     productionRidge?.updateView(camera.position.x,-camera.position.z,!previewOptions.has('mRidgeDistantOff'));
+ridgeForestImpostor?.update(camera);
   }
   const terrainMs = profileTown ? performance.now() - detailStartedAt : 0;
   stampMarkers.visible = stampSites.some(site =>
@@ -4890,6 +4914,7 @@ renderer.setAnimationLoop(now => {
         arrival: arrivalCompiler?.stats(),
         lightCap: lightBudget?.stats(),
         staticPkg: staticRegions?.stats(),
+  ridgeForestImpostor: ridgeForestImpostor?.stats() ?? null,
         entry: entryShaderReady?.stats() ?? null,
         entryGate: entryShaderGate,
         weatherMs, weatherTier: weather.tier, snowIntensity: effectiveSnowIntensity, snowCover: visualSnowCover,
