@@ -329,23 +329,26 @@ function ensureWestCraterRoad() {
     undergroundParent.name = 'underground-domain-host';
     undergroundRenderParent=undergroundParent;
     scene.add(undergroundParent);
-    undergroundDomain = mountUndergroundDomainHost({
-      parent: undergroundParent, road: westCraterRoad,
-      readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
-      deepRooms: createTownAR30DeepRoomPort(),
-      ...presence.undergroundRuntime.bridges(point=>{
+    const undergroundCanSee=(point:{east:number;north:number;height:number})=>{
         const delta=new Vector3(point.east,point.height,-point.north).sub(camera.position),distance=delta.length();
         if(distance<.01||distance>3||camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())>.24)return false;
         undergroundParent.updateWorldMatrix(true,true);
         const hit=new Raycaster(camera.position,delta,0,Math.max(0,distance-.12)).intersectObject(undergroundParent,true)
           .find(h=>{for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
         return !hit;
-      },requestFormalUndergroundTransfer),
+    };
+    undergroundDomain = mountUndergroundDomainHost({
+      parent: undergroundParent, road: westCraterRoad,
+      readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
+      deepRooms: createTownAR30DeepRoomPort(),
+      ...presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
       },
       campBridge: {
         now: () => performance.now(),
+        pickaxeReceipt:presence.undergroundRuntime.pickaxeReceipt,
+        legacyPickaxeAllowed:()=>presence.currentRoom()==='mine'&&!presence.acceptedWorldDomainSnapshot(),
         readWorldFoot: () => ({ east: x, north: n, height: airHeight ?? ground }),
         sit: (roomId) => { dreamCampSeated = roomId; return true; },
         stand: (roomId) => {
@@ -354,6 +357,7 @@ function ensureWestCraterRoad() {
         },
         onSeatedChange: (active) => { if (!active) dreamCampSeated = undefined; },
         isAimingAt: (world) => {
+          if(formalUndergroundRoom())return undergroundCanSee(world);
           const target = new Vector3(world.east, world.height, -world.north).sub(camera.position);
           const distance = target.length();
           if (distance > 9 || distance < .01) return false;
@@ -3008,6 +3012,8 @@ function formalUndergroundAction(){
     if(arrival)return {label:'升降笼到站 · 确认下笼',run(){if(host.interlayerArrival(live.playerId,lift.id))requestFormalUndergroundTransfer(lift.toDomain);}};
     return {label:'升降笼运行中 · 等待受理到站',run(){}};
   }
+  const camp=room==='underground/mine'?host.mounted.campPrompt():undefined;
+  if(live?.pickaxe&&camp?.kind==='pickaxe')return {label:camp.label,run(){if(presence.undergroundRuntime.read()?.pickaxe?.claimed===false)void host.mounted.pressCamp(camp.id);}};
   const crystal=host.crystalHost?.prompt();
   if(crystal)return {label:crystal.label,run(){host.crystalHost?.press(crystal.id);}};
   const pump=host.deepHost.mounted?.pumpPrompt();

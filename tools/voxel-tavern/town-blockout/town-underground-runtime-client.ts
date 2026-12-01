@@ -13,6 +13,7 @@ import {validTownC2R30FerryReceipt,type TownC2R30FerryReceipt} from './town-c2-r
 import type {R30CrystalBridge,CrystalRoom} from './town-c-r30-crystal-host';
 import type {CrystalCavernFrame} from './underground-crystal-cavern';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
+import {undergroundCampPickaxe,type UndergroundCampPickaxeResult} from '../../../src/shared/underground-camp-pickaxe';
 export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
@@ -24,6 +25,7 @@ type Snapshot=Readonly<{
  held:'pickaxe'|'other'|null;
  /** Server advertises the exact shared, geometry-restricted automatic posture sweep. */
  automaticCollapsePosture?:true;
+ pickaxe?:Readonly<{siteId:typeof undergroundCampPickaxe.siteId;claimed:boolean}>;
  mining?:Readonly<{targets:readonly UndergroundMiningTargetView[];cores:readonly UndergroundMiningCore[]}>;
  encounters?:Readonly<{rooms:Readonly<Record<string,string>>;actors:readonly Actor[]}>;
  pump?:Readonly<{snapshot:PumpHouseSnapshot;passageOpen:boolean;ferryRunning:boolean;lightBudget:number}>;
@@ -39,7 +41,8 @@ export type UndergroundRuntimeIntent=
  | {action:'forge';operation:FormalForgeAction;expectedRevision:number;socketId:string}
  | {action:'combat';operation:'strike';targetId:string}
  | {action:'ferry';operation:'board'|'pole'|'travel'|'disembark';expectedRevision:number}
- | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number};
+ | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number}
+ | {action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v:unknown):v is number=>Number.isSafeInteger(v)&&Number(v)>=0;
 const nonempty=(v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=256&&v.trim()===v;
@@ -65,6 +68,7 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(!object(v)||!nonempty(v.domainId)||!v.domainId.startsWith('underground/')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
  !['pickaxe','other',null].includes(v.held as never))return false;
  if(v.automaticCollapsePosture!==undefined&&v.automaticCollapsePosture!==true)return false;
+ if(v.pickaxe!==undefined&&(!object(v.pickaxe)||v.domainId!=='underground/mine'||v.pickaxe.siteId!==undergroundCampPickaxe.siteId||typeof v.pickaxe.claimed!=='boolean'))return false;
  if(v.mining!==undefined&&(!object(v.mining)||!Array.isArray(v.mining.targets)||!Array.isArray(v.mining.cores)||v.mining.targets.length>512||v.mining.cores.length>512||
  !v.mining.targets.every(target)||!v.mining.cores.every(core)))return false;
  if(v.encounters!==undefined&&(!object(v.encounters)||!object(v.encounters.rooms)||!Object.values(v.encounters.rooms).every(nonempty)||
@@ -95,6 +99,10 @@ export function createTownUndergroundRuntimeClient(options:{
  readFoot:()=>AcceptedWorldDomainFoot|undefined;send:(frame:string)=>boolean;now:()=>number;
 }){
  let state:Snapshot|undefined,sequence=0,receivedAt=-Infinity;
+ let pickaxePending:Readonly<{playerId:string;revision:number;resolve:(r:UndergroundCampPickaxeResult)=>void;timer:ReturnType<typeof setTimeout>}>|undefined;
+ function finishPickaxe(result:UndergroundCampPickaxeResult){
+  const p=pickaxePending;if(!p)return;pickaxePending=undefined;clearTimeout(p.timer);p.resolve(result);
+ }
  function read(){
   const f=options.readFoot();
   return state&&f&&f.domainId===state.domainId&&f.revision===state.domainRevision&&options.now()-receivedAt<=5000?state:undefined;
@@ -104,7 +112,13 @@ export function createTownUndergroundRuntimeClient(options:{
   const f=options.readFoot();
   if(!f||f.domainId!==input.domainId||f.revision!==input.domainRevision)return false;
   if(state?.domainId===input.domainId&&state.domainRevision===input.domainRevision&&input.version<=state.version)return false;
-  state=structuredClone(input);receivedAt=options.now();return true;
+  state=structuredClone(input);receivedAt=options.now();
+  const p=pickaxePending;
+  if(p){
+   if(state.domainId!=='underground/mine'||state.domainRevision!==p.revision||state.playerId!==p.playerId)finishPickaxe('rejected');
+   else if(state.pickaxe?.claimed===true)finishPickaxe('granted');
+  }
+  return true;
  }
  function send(intent:UndergroundRuntimeIntent){
   const s=read();if(!s)return false;
@@ -112,6 +126,19 @@ export function createTownUndergroundRuntimeClient(options:{
   // D assigns the stable principal and revalidates the current action.
   return options.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:s.domainRevision,sequence:++sequence,intent}));
  }
+ const pickaxeReceipt={
+  read(){const s=read();return s?.domainId==='underground/mine'&&s.pickaxe?{playerId:s.playerId,domainId:s.domainId,claimed:s.pickaxe.claimed}:undefined;},
+  claim(playerId:string,siteId:typeof undergroundCampPickaxe.siteId):Promise<UndergroundCampPickaxeResult>{
+   const s=read();
+   if(!s||s.domainId!=='underground/mine'||s.playerId!==playerId||siteId!==undergroundCampPickaxe.siteId||!s.pickaxe||pickaxePending||transportPending())return Promise.resolve('rejected');
+   if(s.pickaxe.claimed)return Promise.resolve('already-granted');
+   return new Promise(resolve=>{
+    const timer=setTimeout(()=>finishPickaxe('rejected'),5000);
+    pickaxePending={playerId,revision:s.domainRevision,resolve,timer};
+    if(!send({action:'pickaxe',operation:'claim',siteId}))finishPickaxe('rejected');
+   });
+  }
+ };
  function bridges(canSee:(point:Point)=>boolean,requestCrystalTransfer?:(target:'underground/mine'|'underground/crystal')=>void){
   const oreBridge:R30OreBridge={
    acceptsSite:site=>!!read()?.mining?.targets.some(t=>t.id===site.target.id&&near(t.at,site.target.at)),
@@ -157,5 +184,5 @@ export function createTownUndergroundRuntimeClient(options:{
    (!!s.lift?.receipt&&s.lift.receipt.riderId===s.playerId&&s.lift.receipt.fromDomain===s.domainId||
     !!s.ferry?.riderId&&s.ferry.riderId===s.playerId);
  }
- return {receive,read,send,bridges,transportPending,clear(){state=undefined;receivedAt=-Infinity;}};
+ return {receive,read,send,bridges,pickaxeReceipt,transportPending,clear(){finishPickaxe('rejected');state=undefined;receivedAt=-Infinity;}};
 }

@@ -156,6 +156,8 @@ export type UndergroundCampBridge = Readonly<{
   /** The existing per-profile grantToolOnce receipt; no separate inventory.
    * The legacy viewer omits this port until A supplies the presence route. */
   storyReceipts?:R30CampStoryBridge;
+  /** Only the explicitly legacy mine room may use the old session-local tool. */
+  legacyPickaxeAllowed?:()=>boolean;
   pickaxeReceipt?:Readonly<{
     read():Readonly<{playerId:string;domainId:string;claimed:boolean}>|undefined;
     claim(playerId:string,siteId:typeof undergroundCampPickaxe.siteId):Promise<UndergroundCampPickaxeResult>;
@@ -259,6 +261,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
   const recordedRelics = new Set<string>();
   let pickaxeTaken = false;
   const pickaxeReceipt=campBridge?.pickaxeReceipt;
+  const usePickaxeReceipt=()=>!!pickaxeReceipt&&campBridge?.legacyPickaxeAllowed?.()!==true;
   function readPickaxeReceipt(){
     const s=pickaxeReceipt?.read(),f=options.readAcceptedDomainFoot?.();
     if(!s||!f||s.domainId!==undergroundMineLanding.domainId||f.domainId!==s.domainId||
@@ -270,7 +273,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
   // inherit that local presentation suppression.
   let acknowledgedPickaxePlayer:string|undefined;
   function availablePickaxe(){
-    if(!pickaxeReceipt)return !pickaxeTaken;
+    if(!usePickaxeReceipt())return !pickaxeTaken;
     const s=readPickaxeReceipt();if(!s)return false;
     if(acknowledgedPickaxePlayer!==s.playerId)acknowledgedPickaxePlayer=undefined;
     return !s.claimed&&acknowledgedPickaxePlayer!==s.playerId;
@@ -302,6 +305,10 @@ export function mountUndergroundDomainHost(options: Readonly<{
         // an early synchronous sync() must not kill the entire town entry.
         if (!toLocal) return undefined;
         if(storyReceipts){const foot=options.readAcceptedDomainFoot?.();return storyReceipts.read()&&foot?toLocal(foot):undefined}
+        if(usePickaxeReceipt()){
+          const f=options.readAcceptedDomainFoot?.();
+          return f?.domainId===undergroundMineLanding.domainId?toLocal(f):undefined;
+        }
         let foot: Point | undefined;
         try { foot = campBridge.readWorldFoot(); }
         catch (error) {
@@ -349,7 +356,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
       },
       claim: async (siteId: string) => {
         if (siteId !== undergroundCampPickaxe.siteId) return 'rejected' as const;
-        if(pickaxeReceipt){
+        if(pickaxeReceipt&&usePickaxeReceipt()){
           const s=readPickaxeReceipt();
           if(!s)return 'rejected' as const;
           if(s.claimed||acknowledgedPickaxePlayer===s.playerId)return 'already-granted' as const;

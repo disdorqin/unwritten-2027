@@ -42,6 +42,44 @@ test('temporary stale transport receipt locks the source body until a new author
  assert.equal(c.receive({...state,version:3}),true);assert.equal(c.transportPending(),true);
  foot={...foot,domainId:'underground/mine-2',revision:8};assert.equal(c.transportPending(),false);
 });
+test('the actual camp tool waits for a private grant receipt, with no local inventory mutation',async()=>{
+ let foot:AcceptedWorldDomainFoot|undefined,notices=0;
+ const sent:string[]=[];
+ const c=createTownUndergroundRuntimeClient({readFoot:()=>foot,now:()=>1000,send:message=>{sent.push(message);return true}});
+ const parent=new Group(),road=mountWestCraterRoad(260,()=>10.7773);
+ const canSee=(p:{east:number;north:number;height:number})=>{
+  if(!foot)return false;
+  parent.updateMatrixWorld(true);
+  const eye=new Vector3(foot.east,foot.height+1.65,-foot.north),delta=new Vector3(p.east,p.height,-p.north).sub(eye),d=delta.length();
+  return !new Raycaster(eye,delta.normalize(),0,Math.max(0,d-.12)).intersectObject(parent,true)
+   .find(hit=>{for(let o:typeof hit.object|null=hit.object;o;o=o.parent)if(!o.visible)return false;return true});
+ };
+ const h=mountUndergroundDomainHost({parent,road,readAcceptedDomainFoot:()=>foot,
+  campBridge:{now:()=>1000,readWorldFoot:()=>foot,sit:()=>true,stand:()=>true,onSeatedChange(){},isAimingAt:canSee,showPickupNotice(){notices++},onRested(){},pickaxeReceipt:c.pickaxeReceipt}});
+ assert.equal(h.kind,'ready');if(h.kind!=='ready'||!h.pickaxeContract)assert.fail();
+ try{
+  const site=h.pickaxeContract,tool=h.mounted.group.getObjectByName(site.siteId)!;
+  foot={...site.approach,domainId:'underground/mine',revision:1,version:1,yaw:0};
+  const state={domainId:foot.domainId,domainRevision:1,version:1,playerId:'player',held:null,pickaxe:{siteId:site.siteId,claimed:false}};
+  h.mounted.sync();assert.equal(tool.visible,false);assert.notEqual(h.mounted.campPrompt()?.id,site.siteId);
+  assert.equal(c.receive(state),true);h.mounted.sync();assert.equal(tool.visible,true);
+  assert.equal(h.mounted.campPrompt()?.id,site.siteId);
+  const pending=h.mounted.pressCamp(site.siteId);
+  assert.equal(await c.pickaxeReceipt.claim('player',site.siteId),'rejected');
+  assert.equal(tool.visible,true);assert.equal(notices,0);
+  assert.deepEqual(JSON.parse(sent[0]!).intent,{action:'pickaxe',operation:'claim',siteId:site.siteId});
+  assert.equal(c.receive({...state,version:2,domainRevision:2,pickaxe:{...state.pickaxe,claimed:true}}),false);
+  assert.equal(c.receive({...state,version:2,held:'pickaxe',pickaxe:{...state.pickaxe,claimed:true}}),true);
+  assert.equal(await pending,'granted');assert.equal(tool.visible,false);assert.equal(notices,1);
+  assert.equal(await c.pickaxeReceipt.claim('player',site.siteId),'already-granted');assert.equal(sent.length,1);
+  foot={...foot,revision:2};assert.equal(c.receive({...state,playerId:'player2',domainRevision:2}),true);h.mounted.sync();
+  // A second request can be canceled by a disconnect. Nothing is granted.
+  const canceled=c.pickaxeReceipt.claim('player2',site.siteId);
+  assert.equal(sent.length,2);c.clear();
+  assert.equal(await canceled,'rejected');
+  assert.equal(await c.pickaxeReceipt.claim('player2',site.siteId),'rejected');
+ }finally{c.clear();h.mounted.dispose()}
+});
 test('private crystal receipt mounts the canonical room and routes both real gate actions through the sole authority',()=>{
  let now=1000,foot:AcceptedWorldDomainFoot|undefined;
  const sent:string[]=[],transfers:string[]=[];
