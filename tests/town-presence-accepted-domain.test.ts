@@ -29,6 +29,18 @@ test('the ordinary viewer applies validated local landings rather than global te
   assert.match(source, /x = localLanding\.east; n = localLanding\.north; ground = localLanding\.height;/);
 });
 
+test('every cross-domain request releases desktop Pointer Lock before waiting on authority', async () => {
+  const source = await readFile(new URL('../tools/voxel-tavern/town-blockout/viewer.ts', import.meta.url), 'utf8');
+  for (const name of ['requestSkyDomain', 'requestWeiyangReturn', 'requestWeiyangExpedition', 'requestAlienReturn']) {
+    const start = source.indexOf(`async function ${name}(`);
+    assert.notEqual(start, -1, `${name} exists in the canonical viewer`);
+    const next = source.indexOf('\nasync function ', start + 1);
+    const body = source.slice(start, next < 0 ? undefined : next);
+    assert.match(body, /desktopLook\.release\(\)[\s\S]*requestWorldDomainTransfer\(/,
+      `${name} must release pointer lock before waiting for transfer acceptance`);
+  }
+});
+
 test('central-domain pose sync stays in the registered local wire frame while server telemetry stays canonical', async () => {
   const source = await readFile(sourceUrl, 'utf8');
   const sendPose = source.slice(source.indexOf('function sendPose(dt: number)'), source.indexOf('function sendChat('));

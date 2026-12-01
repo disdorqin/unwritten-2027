@@ -623,6 +623,7 @@ function skyEndpointNear(domainId: 'sky' | 'summit') {
 async function requestSkyDomain(target: 'sky' | 'summit') {
   if (skyTransferPending) return;
   skyTransferPending = true;
+  desktopLook.release();
   try {
     const reply = await presence.requestWorldDomainTransfer(target);
     if (reply.kind !== 'accepted') {
@@ -661,6 +662,7 @@ async function requestWeiyangReturn() {
     return;
   }
   weiyangTransferPending = true;
+  desktopLook.release();
   try {
     const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
     if (reply.kind !== 'accepted') {
@@ -690,6 +692,7 @@ async function requestWeiyangExpedition(domainId: string) {
     return;
   }
   weiyangTransferPending = true;
+  desktopLook.release();
   try {
     const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
     if (reply.kind !== 'accepted') {
@@ -720,6 +723,7 @@ async function requestAlienReturn() {
     return;
   }
   weiyangTransferPending = true;
+  desktopLook.release();
   try {
     const reply = await presence.requestWorldDomainTransfer(intent.targetDomain);
     if (reply.kind !== 'accepted') {
