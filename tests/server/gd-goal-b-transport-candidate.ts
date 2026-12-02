@@ -51,7 +51,16 @@ export function wingLedgerCandidate(source:string){
   }
   return out;
  }
- return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,`);
+ function acceptedDomains(){
+  const ids=new Set<string>();
+  if(closed)return ids;
+  for(const file of readdirSync(dir)){
+   if(!/^[a-f0-9]{64}\\.json$/.test(file))continue;
+   const r=read(file.slice(0,-5));if(r&&!r.revoked&&r.expiresAt>now())ids.add(r.checkpoint.domain);
+  }
+  return ids;
+ }
+ return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,`);
  return p.result();
 }
 /** Exact GC server candidate. Hooks only private transport events, existing

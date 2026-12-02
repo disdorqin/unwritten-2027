@@ -1,0 +1,367 @@
+diff --git a/src/presence/anonymous-guest-ledger.ts b/src/presence/anonymous-guest-ledger.ts
+index 66dcd699..e751c9b8 100644
+--- a/src/presence/anonymous-guest-ledger.ts
++++ b/src/presence/anonymous-guest-ledger.ts
+@@ -5,6 +5,8 @@ import type {IncomingMessage,ServerResponse} from 'node:http';
+ import {isCableRideSnapshot,type CableRideSnapshot} from '../shared/cable-ride.js';
+ import type {GoalBFlightState} from '../shared/goal-b-flight-authority.js';
+ import {validGoalBFlightRuntimeSnapshot} from '../shared/goal-b-flight-wire.js';
++import {validSkyWingRecord,type SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
++import {createCommittedGuestRowCache} from './committed-guest-row-cache.js';
+ 
+ export const guestCookieName='unwritten_guest_v1';
+ const ttl=30*24*60*60*1000;
+@@ -13,7 +15,7 @@ const principalPattern=/^[a-f0-9]{32}$/;
+ export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot}>;
+ export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
+ type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
+- flight?:GuestFlightRecord;spentFuelSeconds?:number}>;
++ flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
+ const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
+ const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
+ type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
+@@ -38,14 +40,20 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
+  try{writeFileSync(lock,String(process.pid));fsyncSync(lock);}catch(e){closeSync(lock);unlinkSync(lockPath);throw e;}
+  const active=new Map<string,{hash:string;owner:object}>();
+  const principalIndex=new Map<string,string>();
++ const committed=createCommittedGuestRowCache<GuestRow>();
+  let closed=false;
+  const path=(hash:string)=>join(dir,hash+'.json');
+  function read(hash:string):GuestRow|undefined{
++  if(closed)return;
++  return committed.read(hash,()=>readDisk(hash));
++ }
++ function readDisk(hash:string):GuestRow|undefined{
+   if(closed||!existsSync(path(hash)))return;
+   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
+   if(r.version!==1||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
+    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
+-   r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))throw Error('Invalid guest ledger record');
++   (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
++   (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
+   return r;
+  }
+  function write(hash:string,row:GuestRow){
+@@ -53,6 +61,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
+   const temp=join(dir,hash+'.'+randomBytes(8).toString('hex')+'.tmp');
+   const fd=openSync(temp,'wx',0o600);
+   try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}
++  committed.publish(hash,row);
+  }
+  function verified(req:IncomingMessage){
+   const token=tokenFrom(req);if(!token)return;
+@@ -150,10 +159,44 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
+   if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
+   return structuredClone(row.checkpoint);
+  }
+- return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,
++ function wingFor(id:string,owner:object){
++  const auth=current(id,owner),c=auth?.row.checkpoint;
++  if(!auth||!c||c.domain!=='sky'||c.ride)return;
++  const r=auth.row.wing;
++  return structuredClone(r?.domainRevision===c.revision?r:{domainRevision:c.revision,revision:0,inputSequence:0,checkpoint:null});
++ }
++ function commitWing(id:string,owner:object,expectedCheckpoint:GuestCheckpoint,prior:SkyWingRecord,next:SkyWingRecord,guard:()=>boolean){
++  const auth=current(id,owner);if(!auth)return false;
++  const row=auth.row,c=row.checkpoint,old=wingFor(id,owner);
++  if(c.domain!=='sky'||!c.foot||c.ride||JSON.stringify(c)!==JSON.stringify(expectedCheckpoint)||
++   !old||JSON.stringify(old)!==JSON.stringify(prior)||!validSkyWingRecord(next)||next.domainRevision!==c.revision||
++   next.revision!==old.revision+1||next.inputSequence<old.inputSequence||!next.checkpoint||old.checkpoint?.status==='landed'||!guard())return false;
++  const live=current(id,owner);if(!live||JSON.stringify(live.row)!==JSON.stringify(row))return false;
++  write(auth.entry.hash,{...row,wing:structuredClone(next)});return true;
++ }
++ function contactsForDomain(domain:string){
++  if(closed)return [];
++  const out:{principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[]=[];
++  for(const file of readdirSync(dir)){
++   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
++   const r=read(file.slice(0,-5)),c=r?.checkpoint;
++   if(r&&!r.revoked&&r.expiresAt>now()&&c?.domain===domain&&c.foot)out.push({principalId:r.principal,domainId:domain,foot:structuredClone(c.foot)});
++  }
++  return out;
++ }
++ function acceptedDomains(){
++  const ids=new Set<string>();
++  if(closed)return ids;
++  for(const file of readdirSync(dir)){
++   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
++   const r=read(file.slice(0,-5));if(r&&!r.revoked&&r.expiresAt>now())ids.add(r.checkpoint.domain);
++  }
++  return ids;
++ }
++ return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
+   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
+   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
+   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
+-  close(){if(closed)return;closed=true;active.clear();closeSync(lock);unlinkSync(lockPath);}};
++  close(){if(closed)return;closed=true;active.clear();committed.clear();closeSync(lock);unlinkSync(lockPath);}};
+ }
+ export type AnonymousGuestLedger=ReturnType<typeof createAnonymousGuestLedger>;
+diff --git a/src/presence/server.ts b/src/presence/server.ts
+index aeb5d131..786e8d92 100644
+--- a/src/presence/server.ts
++++ b/src/presence/server.ts
+@@ -34,6 +34,8 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
+ import { createCableRideStore } from './cable-ride-store.js';
+ import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
+ import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
++import type {MountedGoalBTransportFactory,MountedGoalBTransport,GoalBContact} from './mounted-goal-b-transport-port.js';
++import type {SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
+ import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
+ import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
+ import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
+@@ -133,7 +135,12 @@ type Options = {
+   authorizeSummitCableRelease?: (record: Readonly<PresenceRecord>) => boolean;
+   authorizeCableRepair?: (line:Za36CableRepairLine,event:Za36CableRepairEvent,record?:Readonly<PresenceRecord>)=>boolean;
+   /** Optional host-side cable ride authority. Omission keeps board/exit requests locked. */
+-  anonymousGuest?: AnonymousGuestLedger;
++  anonymousGuest?: AnonymousGuestLedger&Partial<{
++    wingFor(id:string,owner:object):SkyWingRecord|undefined;
++    commitWing(id:string,owner:object,checkpoint:GuestCheckpoint,prior:SkyWingRecord,next:SkyWingRecord,guard:()=>boolean):boolean;
++    contactsForDomain(domain:string):readonly {principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[];
++  }>;
++  mountedGoalBTransport?:MountedGoalBTransportFactory;
+   resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
+   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
+   mountedGuestMotion?:MountedGuestMotion;
+@@ -629,6 +636,80 @@ export async function createPresenceServer(options: Options = {}) {
+       return true;
+     },
+   },id=>{const p=flightPeer(id),granted=flightOptions.inventory.fuelSeconds(id);return p&&granted!==undefined?flightLedger.availableFuel(id,p,granted):undefined;});
++  const goalBLedger=options.anonymousGuest;
++  const goalBBusy=new WeakSet<Peer>(),goalBFault=new WeakSet<Peer>(),goalBVersions=new WeakMap<Peer,number>();
++  function goalBPeer(id:string){return [...peers.values()].find(p=>p.name&&p.guestPrincipal===id&&['sky','weiyang-hub'].includes(p.worldDomain)&&goalBLedger?.principal(id,p)===id);}
++  function goalBContext(id:string):GoalBContact|undefined{
++    const p=goalBPeer(id),r=p?.record,d=p&&worldDomains.get(p.worldDomain);
++    if(!p||!r||!d||cableRideStore.get(String(p.id)))return;
++    const f=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
++    if(!f)return;
++    return {principalId:id,domainId:p.worldDomain,domainRevision:p.worldRevision,foot:{...f,yaw:r.yaw*Math.PI*2/65536},fresh:p.recordAt!==undefined&&now()>=p.recordAt&&now()-p.recordAt<=cableRidePoseMaxAgeMs,connected:true};
++  }
++  if(options.mountedGoalBTransport&&(!goalBLedger?.wingFor||!goalBLedger.commitWing||!goalBLedger.contactsForDomain))throw Error('Mounted Goal B needs durable guest writer ports');
++  let mountedGoalB:MountedGoalBTransport|undefined;
++  function goalBBlocked(p:Peer){
++    if(!mountedGoalB||!p.guestPrincipal||!['sky','weiyang-hub'].includes(p.worldDomain))return false;
++    try{return goalBFault.has(p)||goalBBusy.has(p)||mountedGoalB.blocksMotion(p.guestPrincipal);}catch{return true;}
++  }
++  function goalBContacts(){
++    const byId=new Map((goalBLedger?.contactsForDomain?.('weiyang-hub')??[]).map(c=>[c.principalId,c]));
++    for(const p of peers.values())if(p.guestPrincipal&&p.worldDomain==='weiyang-hub'){
++      const c=goalBContext(p.guestPrincipal);if(c)byId.set(c.principalId,{principalId:c.principalId,domainId:c.domainId,foot:c.foot});
++    }
++    return [...byId.values()];
++  }
++  function goalBCorrection(p:Peer,foot:NonNullable<GuestCheckpoint['foot']>){
++    const d=worldDomains.get(p.worldDomain),local=d&&worldFootToPresenceLocal(d,foot);
++    if(!local)throw Error('Unsafe committed transport exit');
++    p.record={id:p.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),
++      yaw:Math.round(((foot.yaw%(2*Math.PI)+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*65536)&65535,seq:((p.record?.seq??0)+1)&65535};
++    p.recordAt=now();p.guestMotionAt=p.recordAt;p.version++;syncWorldResumeTicket(p);
++    send(p,JSON.stringify({type:'world-domain-foot',domain:p.worldDomain,revision:p.worldRevision,version:p.version,foot}));
++  }
++  mountedGoalB=await options.mountedGoalBTransport?.({
++    now,wallNow,context:goalBContext,checkpoint:id=>goalBLedger!.checkpointForPrincipal(id),
++    checkpointWalk(id){const p=goalBPeer(id),c=goalBContext(id);if(!p||!c?.fresh||mountedGoalB?.blocksMotion(id)||!p.guestCheckpoint||p.guestCheckpoint.ride)return false;
++      const cp={domain:c.domainId,revision:c.domainRevision,foot:c.foot};return persistGuest(p,cp);},
++    contacts:goalBContacts,
++    readWing(id){const p=goalBPeer(id);return p&&goalBLedger!.wingFor!(id,p);},
++    commitWing(id,prior,next,guard){const p=goalBPeer(id),cp=p?.guestCheckpoint;if(!p||!cp)return false;
++      return goalBLedger!.commitWing!(id,p,cp,prior,next,()=>goalBPeer(id)===p&&p.guestCheckpoint===cp&&guard());},
++    commitGuest(id,source,target){const p=goalBPeer(id);if(!p||JSON.stringify(p.guestCheckpoint)!==JSON.stringify(source)||!goalBLedger!.commit(id,p,source,target))return false;
++      p.guestCheckpoint=target;return true;},
++  });
++  function publishGoalB(p:Peer,exitFoot?:NonNullable<GuestCheckpoint['foot']>){
++    if(!mountedGoalB||!p.guestPrincipal||!['sky','weiyang-hub'].includes(p.worldDomain)||goalBFault.has(p))return;
++    try{const v=(goalBVersions.get(p)??0)+1,m=mountedGoalB.snapshot(p.guestPrincipal,p.worldRevision,v,exitFoot);
++      if(m){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',...m}));}
++    }catch{goalBFault.add(p);}
++  }
++  async function receiveGoalBAction(p:Peer,m:Record<string,unknown>){
++    if(!mountedGoalB||!p.guestPrincipal||m.domainRevision!==p.worldRevision||goalBBusy.has(p)||goalBFault.has(p)||!allowEvent(p,now()))return;
++    const c=goalBContext(p.guestPrincipal);if(!c?.fresh)return;
++    goalBBusy.add(p);
++    try{
++      const r=await mountedGoalB.action(c.principalId,c.domainRevision,m.kind as 'sky-wing-action'|'weiyang-elevator-action',m.intent);
++      if(peers.get(p.id)!==p||p.worldRevision!==c.domainRevision)return;
++      if(r.accepted&&r.exitFoot)goalBCorrection(p,r.exitFoot);
++      publishGoalB(p,r.accepted?r.exitFoot:undefined);
++    }catch{
++      // If the guest CAS succeeded but journal finalize failed, do not
++      // resume ordinary movement from the obsolete floor. Reconnect/restart
++      // reads the exact durable guest checkpoint and reconciles the journal.
++      goalBFault.add(p);
++    }finally{goalBBusy.delete(p);}
++  }
++  let lastGoalBTick=now(),goalBTickBusy=false;
++  function tickGoalB(time:number){
++    if(!mountedGoalB||goalBTickBusy||time-lastGoalBTick<100)return;
++    lastGoalBTick=time;goalBTickBusy=true;
++    const active=[...peers.values()].filter(p=>p.guestPrincipal&&['sky','weiyang-hub'].includes(p.worldDomain));
++    for(const p of active)if(goalBBlocked(p))p.recordAt=time;
++    void mountedGoalB.tick(active.flatMap(p=>p.guestPrincipal&&!goalBFault.has(p)?[p.guestPrincipal]:[]))
++      .then(()=>{for(const p of active)if(peers.get(p.id)===p)publishGoalB(p);})
++      .catch(()=>{for(const p of active)goalBFault.add(p);}).finally(()=>{goalBTickBusy=false;});
++  }
+   function flightBlocks(p:Peer){
+     if(p.worldDomain!=='mountain'||!p.guestPrincipal)return false;
+     try{const row=flightLedger?.flightFor(p.guestPrincipal,p),f=row?.state.flight;
+@@ -636,6 +717,9 @@ export async function createPresenceServer(options: Options = {}) {
+     }catch{return true;}
+   }
+   function flightAllowsTransfer(p:Peer,target:string){
++    if(goalBBlocked(p)){
++      if(!p.guestPrincipal||goalBFault.has(p)||goalBBusy.has(p)||!mountedGoalB?.allowsTransfer(p.guestPrincipal,target))return false;
++    }
+     return !flightBlocks(p)||!!(p.guestPrincipal&&mountedFlight&&target==='sky'&&mountedFlight.awaitingSky(p.guestPrincipal));
+   }
+   async function publishFlight(p:Peer){
+@@ -1411,7 +1495,7 @@ export async function createPresenceServer(options: Options = {}) {
+     if (!peers.delete(peer.id)) return;
+     // Flush the last server-validated pedestrian foot before releasing the identity.
+     checkpointGuestWalk(peer,true);
+-    if(peer.guestPrincipal){mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
++    if(peer.guestPrincipal){mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
+     const ticket = peer.resumeTicket;
+     const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
+       peer.dropReason !== 'invalid-name';
+@@ -1686,7 +1770,7 @@ export async function createPresenceServer(options: Options = {}) {
+     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
+     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
+     const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
+-    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
++    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+   }
+   function publishZodiac(peer:Peer,force=false){
+     if(!options.mountedZodiac)return;
+@@ -1757,7 +1841,7 @@ export async function createPresenceServer(options: Options = {}) {
+    * checkpoints every five seconds and flush on graceful disconnect. */
+   function checkpointGuestWalk(peer:Peer,flush=false){
+     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
+-       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer))return;
++       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
+     const time=now();
+     if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
+     const d=worldDomains.get(peer.worldDomain),r=peer.record;
+@@ -1899,7 +1983,7 @@ export async function createPresenceServer(options: Options = {}) {
+     }
+     if (peer.worldDomain !== defaultWorldDomain &&
+         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
+-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action'].includes(String(message.kind)))))) return;
++        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action'].includes(String(message.kind)))))) return;
+     // Do not interpret compressed coordinates as old town game positions.
+     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
+     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
+@@ -1957,7 +2041,8 @@ export async function createPresenceServer(options: Options = {}) {
+         return;
+       }
+       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
+-      if(flightBlocks(peer)&&message.kind!=='world-domain-transfer')return;
++      if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
++      if((flightBlocks(peer)||goalBBlocked(peer))&&message.kind!=='world-domain-transfer')return;
+       if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
+       if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
+       if(message.kind==='cable-ride-request'){
+@@ -2235,7 +2320,7 @@ export async function createPresenceServer(options: Options = {}) {
+       record.north = Math.min(record.north, Math.round(domain.depth * 100));
+       record.height = Math.min(record.height, Math.round(domain.height * 100));
+     }
+-    if(flightBlocks(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
++    if(flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
+     if (peer.record?.seq === record.seq) return;
+     if(options.mountedGuestMotion){
+       const previous=peer.record;
+@@ -2393,7 +2478,7 @@ export async function createPresenceServer(options: Options = {}) {
+   const tick = setInterval(() => {
+     const time = now();
+     sweepWorldResumeTickets(time);
+-    tickFlights(time);
++    tickFlights(time);tickGoalB(time);
+     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
+     for (const peer of [...peers.values()]) {
+       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {
+diff --git a/src/presence/mounted-cable-policy.ts b/src/presence/mounted-cable-policy.ts
+index efcf1fb0..3d2bdb23 100644
+--- a/src/presence/mounted-cable-policy.ts
++++ b/src/presence/mounted-cable-policy.ts
+@@ -5,6 +5,7 @@ import type {PresenceCableRideResolver} from './start.js';
+ import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
+ import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
+ import type {MountedFlightFactory} from './mounted-flight-port.js';
++import type {MountedGoalBTransportFactory} from './mounted-goal-b-transport-port.js';
+ import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft-runtime.js';
+ 
+ type Foot=Readonly<{east:number;north:number;height:number}>;
+@@ -31,6 +32,8 @@ export type MountedCablePolicy=Readonly<{
+  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
+  mountedGuestMotion?:MountedGuestMotion;
+  createFlightRuntime?:MountedFlightFactory;
++ createGoalBTransport?:MountedGoalBTransportFactory;
++ prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
+  supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
+  undergroundRuntime?:MountedUndergroundRuntime;
+  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
+diff --git a/src/presence/start.ts b/src/presence/start.ts
+index b687d71f..15370a15 100644
+--- a/src/presence/start.ts
++++ b/src/presence/start.ts
+@@ -54,7 +54,7 @@ export type PresenceStartOptions = Readonly<{
+   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
+   worldTransferPolicies?: readonly WorldTransferPolicy[];
+   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
+-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
++  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+ }>;
+ 
+ const legacyPresenceRoomPorts = Object.freeze([
+@@ -143,14 +143,19 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
+   const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
+   let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
+   const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
+-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
++  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
++  if(guestLedger&&cablePolicy?.prepareAcceptedDomains&&!await cablePolicy.prepareAcceptedDomains(guestLedger.acceptedDomains()))throw Error('Persisted expedition geometry not ready');
+   let mountedFlight:MountedFlightRuntime|undefined;
++  let mountedGoalB:import('./mounted-goal-b-transport-port.js').MountedGoalBTransport|undefined;
++  const goalBFactory=cablePolicy?.createGoalBTransport;
++  const wingTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='sky'&&['town','mountain','west','summit'].includes(t),
++    resolve:(r,id)=>mountedGoalB?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
+   const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
+   const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
+   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
+     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
+-      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
++      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[]),...(goalBFactory?[wingTransfer]:[])],authenticatedPrincipal:true}):undefined;
+   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
+   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
+   if(passportDir)await mkdir(passportDir,{recursive:true});
+@@ -160,6 +165,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
+     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
+     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+     ...(mountedZodiac?{mountedZodiac}:{}),
++    ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
+     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
+     ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
+     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
+diff --git a/tools/start-d-j01-mounted-local.ts b/tools/start-d-j01-mounted-local.ts
+index ba81a00a..e2260453 100644
+--- a/tools/start-d-j01-mounted-local.ts
++++ b/tools/start-d-j01-mounted-local.ts
+@@ -2,7 +2,7 @@ import {createReadStream} from 'node:fs';
+ import {stat,realpath} from 'node:fs/promises';
+ import {extname,resolve,sep} from 'node:path';
+ import {startPresence} from '../src/presence/start';
+-import {createMountedPresenceCablePolicy} from './voxel-tavern/town-blockout/mounted-presence-cable-policy';
++import {createGoalBMountedPolicy} from './voxel-tavern/town-blockout/goal-b-mounted-policy';
+ /** Local candidate entry: serves the existing Vite production root and
+  * installs real cable geometry into the ONE original Presence server.
+  * No public bind, fixture unlock, second room service or browser automation. */
+@@ -25,7 +25,7 @@ const server=await startPresence((req,res)=>{
+   if(req.method==='HEAD')res.end();else createReadStream(file).on('error',()=>res.destroy()).pipe(res);
+  }).catch(()=>{if(!res.headersSent)res.writeHead(404).end();else res.destroy();});
+ },undefined,{createCablePolicy:async context=>{
+- const mounted=await createMountedPresenceCablePolicy(context);
++ const mounted=await createGoalBMountedPolicy(context);
+  console.log('Mounted cable geometry certification:',JSON.stringify(mounted.certification));
+  return mounted;
+ }});
