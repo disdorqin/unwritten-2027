@@ -54,8 +54,8 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
   worldDomainEndpoints:[{domainId:'west',path:'/presence-west'}],anonymousGuest:ledger,
   mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:()=>true},undergroundRuntime:policy.runtime,
   resolveWorldDomainTransfer:resolve,connectionLog(){},wallNow:()=>now});
- let socket:WebSocket|undefined;
- t.after(async()=>{socket?.terminate();await server.close();policy.dispose();ledger.close();await rm(root,{recursive:true,force:true});});
+ let socket:WebSocket|undefined,secondSocket:WebSocket|undefined;
+ t.after(async()=>{socket?.terminate();secondSocket?.terminate();await server.close();policy.dispose();ledger.close();await rm(root,{recursive:true,force:true});});
  const base=`http://127.0.0.1:${server.address().port}`;
  const issue=await fetch(base+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});assert.equal(issue.status,204);
  const cookie=issue.headers.get('set-cookie')!.split(';')[0]!;
@@ -104,6 +104,32 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:transferId,targetDomain:'underground/mine'}));
  const replay=await eventually(()=>frames.filter(x=>x.type==='world-domain-transfer-result'&&x.requestId===transferId)[1]);
  assert.deepEqual(replay,accepted,'same transfer request id is replay-safe');
+ // A second authenticated principal must earn a separate first fall, not
+ // inherit the opener's landing. Direct domain requests remain unauthorized.
+ const issue2=await fetch(base+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+ assert.equal(issue2.status,204);
+ const cookie2=issue2.headers.get('set-cookie')!.split(';')[0]!;
+ const owner2={},binding2=ledger.bind({headers:{cookie:cookie2}} as IncomingMessage,owner2);assert.ok(binding2);
+ assert.notEqual(binding2.principal,binding.principal);
+ assert.equal(ledger.commit(binding2.principal,owner2,binding2.checkpoint,{domain:'west',revision:1,foot:{east:departure.east,north:departure.north,height:departure.height,yaw:0}}),true);ledger.release(binding2.principal,owner2);
+ const frames2:any[]=[];secondSocket=new WebSocket(base.replace('http:','ws:')+'/presence',{headers:{cookie:cookie2}});
+ secondSocket.on('message',(data,binary)=>{if(!binary)frames2.push(JSON.parse(data.toString()));});await once(secondSocket,'open');
+ secondSocket.send(JSON.stringify({type:'join',name:'second-shaft-guest'}));await eventually(()=>frames2.find(x=>x.type==='join'&&x.self));
+ secondSocket.send(pose('west',departure,1));await eventually(()=>frames2.find(x=>x.type==='world-domain-foot'));
+ const secondState=await eventually(()=>frames2.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.firstShaft?.canFirstFall===true&&!s.firstShaft.firstFallPending));
+ assert.equal(secondState.firstShaft.receipt,undefined);
+ const bypass='second-shaft-bypass-0001';secondSocket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:bypass,targetDomain:'underground/mine'}));
+ assert.equal((await eventually(()=>frames2.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===bypass))).kind,'rejected');
+ secondSocket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:1,intent:{action:'first-shaft',operation:'depart',expectedRevision:secondState.firstShaft.revision}}));
+ const secondRide=await eventually(()=>frames2.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.firstShaft?.receipt?.riderId===binding2.principal));
+ assert.equal(secondRide.firstShaft.receipt.travelMs,25000);
+ assert.notEqual(secondRide.firstShaft.receipt.id,state.firstShaft.receipt.id);
+ now+=25001;
+ const secondLand='second-shaft-land-0001';secondSocket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:secondLand,targetDomain:'underground/mine'}));
+ const secondAccepted=await eventually(()=>frames2.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===secondLand));
+ assert.equal(secondAccepted.kind,'accepted');assert.equal(secondAccepted.revision,2);
+ assert.deepEqual(secondAccepted.landing,accepted.landing);
+ await eventually(()=>ledger.checkpointForPrincipal(binding2.principal)?.domain==='underground/mine'?true:undefined);
  // Durable landing is the sole commit; restart reconciliation clears the first-only pending flag.
  const restored=createUndergroundFirstShaftRuntime({
   port:policyPort(),store:createUndergroundFirstShaftFileStore(root),now:()=>now,nightWindowOpen:()=>night,
@@ -118,6 +144,9 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  assert.equal(persisted?.entry?.well.kind==='open'&&persisted.entry.well.firstFallPending,false,
   'landing is reconciled into the original well authority after checkpoint commit/restart');
  assert.equal(persisted?.receipt,undefined);
+ assert.equal(persisted?.entry?.players.filter(p=>p.hasEntered&&p.mode==='survival').length,2);
+ assert.equal(restored.hasMineArrival(binding.principal),true);
+ assert.equal(restored.hasMineArrival(binding2.principal),true);
  assert.equal(restored.runtime.allowsTransfer({principalId:binding.principal,domainId:'underground/mine',domainRevision:2,
   foot:{east:pool.east,north:pool.north,height:pool.height,yaw:0},now},'west'),true,'first-shaft policy does not open uncertified return well');
  restored.dispose();

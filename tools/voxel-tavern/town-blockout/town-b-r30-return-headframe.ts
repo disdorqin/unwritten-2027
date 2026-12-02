@@ -64,7 +64,7 @@ function material(f:Family){
 /** Review-only, sealed surface counterpart to C's relocated return chamber.
  * No live cut, no floor replacement, no action or lift authority. Caller
  * must keep this detached from production until total controller approval. */
-export function buildBR30ReturnHeadframe(road:Road){
+export function buildBR30ReturnHeadframe(road:Road,options:{joinedTrial?:boolean}={}){
  const survey=surveyBR30ReturnHeadframe(road),group=new Group();
  group.name='b-r30-return-headframe-sealed-candidate';
  group.position.set(survey.axis.east,survey.axis.height,-survey.axis.north);group.rotation.y=yaw;
@@ -88,9 +88,12 @@ export function buildBR30ReturnHeadframe(road:Road){
  }
  // The cover is continuous solid iron on top of existing uncut ground.
  // Four stone curb strips and two half doors with a visible bolted seam.
- box('iron',0,.095,0,2.20,.14,2.20);solid(0,.15,0,2.48,.34,2.48);
+ // The detached joined trial uses its own moving safety hatch. The default
+ // remains exactly the original sealed prefab and static collider.
+ if(!options.joinedTrial){box('iron',0,.095,0,2.20,.14,2.20);solid(0,.15,0,2.48,.34,2.48);}
  for(const x of [-1.17,1.17])box('stone',x,.09,0,.14,.18,2.48);
  for(const z of [-1.17,1.17])box('stone',0,.09,z,2.20,.18,.14);
+ if(!options.joinedTrial){
  for(const z of [-.55,0,.55])box('rust',0,.175,z,2.10,.035,.06);
  for(const x of [-.95,.95])for(let z=-.9;z<=.91;z+=.3)box('brass',x,.18,z,.055,.055,.055);
  for(const x of [-.27,.27]){
@@ -103,6 +106,7 @@ export function buildBR30ReturnHeadframe(road:Road){
  box('rust',0,.205,.52,1.85,.055,.13);
  for(const x of [-.87,.87]){box('iron',x,.24,.52,.13,.13,.19);box('brass',x,.305,.52,.065,.045,.065);}
  box('iron',0,.25,.52,.19,.12,.14);box('brass',0,.29,.60,.095,.08,.055);
+ }
  // Two pairs of timber/iron legs with independently fitted stone feet.
  for(const x of [-1.22,.91])for(const z of [-1.32,1.32]){
   const p=point(x,z),y=road.heightAt(p.east,p.north)!-survey.axis.height;
@@ -136,7 +140,7 @@ export function buildBR30ReturnHeadframe(road:Road){
    ctx.strokeStyle='#b69c6f';ctx.lineWidth=6;ctx.strokeRect(9,9,366,126);
    ctx.fillStyle='#ecddbd';ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.font='bold 53px sans-serif';ctx.fillText('返程井',192,49);
-   ctx.fillStyle='#e6af71';ctx.font='bold 34px sans-serif';ctx.fillText('封闭 · 未启用',192,108);
+   ctx.fillStyle='#e6af71';ctx.font='bold 34px sans-serif';ctx.fillText(options.joinedTrial?'联试 · 未启用':'封闭 · 未启用',192,108);
    const map=new CanvasTexture(canvas);map.colorSpace=SRGBColorSpace;map.minFilter=map.magFilter=NearestFilter;map.generateMipmaps=false;
    signMaterial=new MeshStandardMaterial({map,roughness:.96});
    const label=new Mesh(new PlaneGeometry(1.24,.40),signMaterial);label.rotation.y=Math.PI/2;
