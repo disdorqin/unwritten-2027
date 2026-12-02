@@ -22,6 +22,12 @@ const media:Record<string,string>={'.html':'text/html; charset=utf-8','.js':'tex
 const server=await startPresence((req,res)=>{
  if(!['GET','HEAD'].includes(req.method??'')){res.writeHead(405).end();return;}
  let pathname:string;try{pathname=decodeURIComponent(new URL(req.url??'/','http://127.0.0.1').pathname);}catch{res.writeHead(400).end();return;}
+ if(pathname==='/healthz'){
+  const release=process.env.TOWN_RELEASE;
+  if(!release||!(/^[a-f0-9]{40}$/.test(release))){res.writeHead(404).end();return;}
+  res.writeHead(200,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});
+  res.end(req.method==='HEAD'?undefined:'town-preview '+release);return;
+ }
  const mount=publicMounts.find(m=>pathname.startsWith(m.prefix));
  const base=mount?.root??root;
  const path=resolve(base,mount?pathname.slice(mount.prefix.length):pathname==='/'?'town-blockout.html':'.'+pathname);
