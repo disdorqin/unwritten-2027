@@ -5,8 +5,24 @@ import type { UndergroundMiningReward, UndergroundMiningState } from './undergro
 import {mineSnowSiteIds} from '../shared/underground-gameplay-protocol.js';
 import {snowResourceLimit} from '../shared/snow-stock.js';
 
-type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[] };
-type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory> };
+import type {BoosterForgeProfile,BoosterForgeState} from './booster-forge.js';
+import {starportAssemblyParts,type StarportAssemblyPart,type StarportAssemblyState} from '../shared/starport-assembly.js';
+
+type EquipmentReceipt = Readonly<{receiptId:string;part:StarportAssemblyPart;accepted:true}>;
+type StoredAssembly = Pick<StarportAssemblyState,'revision'|'installed'|'ignited'>;
+type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[];
+ boosterReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly };
+type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState };
+const iceShard='ice-crystal-shard',stardust='stardust';
+const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
+const readProfile=(p:Inventory|undefined):BoosterForgeProfile=>({
+ iceCrystalShards:p?.fragments[iceShard]??0,stardustOre:p?.cores[stardust]??0,
+ boosterOwned:!!p?.boosterReceipt,fuelSeconds:p?.fuelSeconds??0,
+});
+const sameProfile=(a:BoosterForgeProfile,b:BoosterForgeProfile)=>a.iceCrystalShards===b.iceCrystalShards&&a.stardustOre===b.stardustOre&&a.boosterOwned===b.boosterOwned&&a.fuelSeconds===b.fuelSeconds;
+const count=(v:number)=>Number.isSafeInteger(v)&&v>=0;
+const validProfile=(p:BoosterForgeProfile)=>count(p.iceCrystalShards)&&count(p.stardustOre)&&typeof p.boosterOwned==='boolean'&&Number.isFinite(p.fuelSeconds)&&p.fuelSeconds>=0;
+const validAssembly=(p:StoredAssembly)=>count(p.revision)&&typeof p.ignited==='boolean'&&Array.isArray(p.installed)&&p.installed.every(x=>starportAssemblyParts.includes(x))&&new Set(p.installed).size===p.installed.length&&(!p.ignited||p.installed.length===3);
 const principal=(id:string)=>/^[a-f0-9]{32}$/.test(id);
 const mineral=(id:string)=>/^[a-z0-9][a-z0-9-]{0,63}$/.test(id);
 const empty=():State=>({version:1,mining:{deposits:[],cores:[],players:[]},players:{}});
@@ -17,7 +33,11 @@ export function createUndergroundInventoryStore(dir:string){
  let state:State=existsSync(file)?JSON.parse(readFileSync(file,'utf8')) as State:empty();
  function valid(s:State){
   return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
+   (!s.forge||s.forge.version===2&&count(s.forge.revision)&&typeof s.forge.coreInstalled==='boolean'&&Array.isArray(s.forge.receipts))&&
    !!s.players&&typeof s.players==='object'&&Object.entries(s.players).every(([id,p])=>principal(id)&&typeof p.pickaxe==='boolean'&&
+    (p.boosterReceipt===undefined||typeof p.boosterReceipt==='string'&&p.boosterReceipt.startsWith('f2/'+id+'/')&&s.forge?.receipts.some(r=>r.playerId===id&&r.action==='collect'&&p.boosterReceipt==='f2/'+id+'/'+r.revision))&&
+    (p.fuelSeconds===undefined||Number.isFinite(p.fuelSeconds)&&p.fuelSeconds>=0)&&
+    (p.assembly===undefined||validAssembly(p.assembly)&&(!p.assembly.installed.includes('booster')||!!p.boosterReceipt))&&
     (p.snowballs===undefined||Number.isInteger(p.snowballs)&&p.snowballs>=0&&p.snowballs<=snowResourceLimit)&&
     (p.collectedSnow===undefined||Array.isArray(p.collectedSnow)&&p.collectedSnow.every(k=>mineSnowSiteIds.includes(k))&&new Set(p.collectedSnow).size===p.collectedSnow.length)&&
     [p.fragments,p.cores].every(b=>!!b&&typeof b==='object'&&Object.entries(b).every(([k,v])=>mineral(k)&&Number.isSafeInteger(v)&&v>=0)));
@@ -32,6 +52,46 @@ export function createUndergroundInventoryStore(dir:string){
  function bag(s:State,id:string){return s.players[id]??(s.players[id]={pickaxe:false,fragments:{},cores:{}});}
  return {
   mining:()=>structuredClone(state.mining),
+  forgeSnapshot:()=>structuredClone(state.forge),
+  forgeProfile(id:string){if(principal(id))return readProfile(state.players[id]);},
+  /** F2 is the only equipment producer here. Materials, station revision,
+   * accepted collect receipt and actual booster ownership share the mining
+   * store's atomic rename. Star dust fragments are never fuel-grade cores. */
+  commitForge(forge:BoosterForgeState,change:Readonly<{playerId:string;prior:BoosterForgeProfile;next:BoosterForgeProfile}>|undefined,priorRevision:number){
+   if((state.forge?.revision??0)!==priorRevision||forge.version!==2||forge.revision!==priorRevision+1)return false;
+   const next=structuredClone(state);next.forge=structuredClone(forge);
+   if(change){
+    const {playerId:id,prior,next:profile}=change;
+    if(!principal(id)||!validProfile(profile)||!sameProfile(readProfile(state.players[id]),prior)||prior.boosterOwned&&!profile.boosterOwned)return false;
+    const b=bag(next,id);
+    if(profile.boosterOwned&&!prior.boosterOwned){
+     const receipt=forge.receipts.find(r=>r.playerId===id&&r.action==='collect'&&r.revision===forge.revision);
+     if(!receipt)return false;
+     b.boosterReceipt='f2/'+id+'/'+receipt.revision;
+    }
+    b.fragments[iceShard]=profile.iceCrystalShards;b.cores[stardust]=profile.stardustOre;b.fuelSeconds=profile.fuelSeconds;
+   }
+   save(next);return true;
+  },
+  /** Exact D receipt shape. No receipt for snow-wing/navigation-core until
+   * their original authorities commit; installed boosters cannot be reused. */
+  equipmentReceipt(id:string,part:StarportAssemblyPart):EquipmentReceipt|undefined{
+   if(!principal(id)||part!=='booster')return;
+   const b=state.players[id];if(b?.boosterReceipt&&!b.assembly?.installed.includes(part))return {receiptId:b.boosterReceipt,part,accepted:true};
+  },
+  readAssembly(id:string){if(principal(id))return structuredClone(state.players[id]?.assembly??emptyAssembly());},
+  fuelSeconds(id:string){if(principal(id))return state.players[id]?.fuelSeconds??0;},
+  commitAssembly(id:string,expectedRevision:number,assembly:StarportAssemblyState,receiptIds:readonly string[],guard:()=>boolean){
+   if(!principal(id)||!validAssembly(assembly)||assembly.revision!==expectedRevision+1)return false;
+   const prior=state.players[id]?.assembly??emptyAssembly(),b=state.players[id];
+   if(prior.revision!==expectedRevision||prior.ignited||prior.installed.some(p=>!assembly.installed.includes(p)))return false;
+   const added=assembly.installed.filter(p=>!prior.installed.includes(p));
+   // Each placement consumes exactly one accepted receipt; ignition may not
+   // add parts. Other equipment producers remain explicitly unavailable.
+   if(assembly.ignited||added.length!==1||added[0]!=='booster'||!b?.boosterReceipt||receiptIds.length!==1||receiptIds[0]!==b.boosterReceipt)return false;
+   if(!guard()||(state.players[id]?.assembly?.revision??0)!==expectedRevision)return false;
+   const next=structuredClone(state);bag(next,id).assembly={revision:assembly.revision,installed:[...assembly.installed],ignited:false};save(next);return true;
+  },
   inventory(id:string){if(!principal(id))return;return structuredClone(state.players[id]??{pickaxe:false,fragments:{},cores:{}});},
   async collectSnowballOnce(id:string,siteId:string){
    if(!principal(id)||!mineSnowSiteIds.includes(siteId))return 'rejected' as const;
