@@ -4,8 +4,9 @@ import {validElevatorIntent,type ElevatorPresentation,type ElevatorPacket} from 
 type Ship=Awaited<ReturnType<typeof createGoalBWeiyangScene>>;
 type Foot=Readonly<WeiyangPassengerFoot&{yaw:number}>;
 type Context=Readonly<{principalId:string;domainId:string;domainRevision:number;foot:Foot;fresh:boolean;connected:boolean}>;
-type Trip=Readonly<{from:WeiyangDeckId;to:WeiyangDeckId;startedAt:number;rider?:Readonly<{id:string;domainRevision:number;foot:Foot}>}>;
-export type WeiyangElevatorReceipt=Readonly<{revision:number;deck:WeiyangDeckId;trip?:Trip}>;
+import type {WeiyangElevatorReceipt} from '../../../src/presence/weiyang-elevator-journal';
+export type {WeiyangElevatorReceipt} from '../../../src/presence/weiyang-elevator-journal';
+type Trip=NonNullable<WeiyangElevatorReceipt['trip']>;
 export type WeiyangElevatorIntent=Readonly<{action:'call'|'ride';target:WeiyangDeckId}|{action:'exit'}>;
 export type WeiyangElevatorHost=Readonly<{
  now():number;
