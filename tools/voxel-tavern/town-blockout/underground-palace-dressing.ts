@@ -445,7 +445,7 @@ export function mountUndergroundPalaceDressing(parent: Group, includeVault=false
   root.name='u11-palace-static';leaves.name='u11-vault-door-leaves';inside.name='u11-vault-original-dressing';
   group.add(root);if(dynamicVault)group.add(leaves,inside);
   const isVault=(p:typeof masonry[number])=>p.zone==='vault-antechamber'||p.zone==='vault-display';
-  const isLeaf=(p:typeof masonry[number])=>/^u11\/arena\/sealed-face\/(leaf-body|facing|chip|border|strap|rivet|ram-relief|ram-body)-/.test(p.id);
+  const isLeaf=(p:typeof masonry[number])=>/^u11\/arena\/sealed-face\/(leaf-body|facing|chip|border|strap|rivet|ram-relief|ram-body)-/.test(p.name);
   const classify=(p:typeof masonry[number])=>!dynamicVault?root:isVault(p)?inside:isLeaf(p)?leaves:root;
   for(const target of dynamicVault?[root,leaves,inside]:[root])for(const [index,family] of allFamilies.entries()){
     const entries=masonry.filter(p=>p.family===family&&(includeVault||!isVault(p))&&classify(p)===target);

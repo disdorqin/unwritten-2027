@@ -15,6 +15,12 @@ export function parseForgeIntent(value:unknown):ForgeIntent|undefined{
   v.socketId!=='warrior-forge/'+v.operation)return;
  return {action:'forge',operation:v.operation as ForgeOperation,expectedRevision:v.expectedRevision,socketId:v.socketId as string};
 }
+export type MaterialStockIntent=Readonly<{action:'material-stock';operation:'store'|'donate';requestId:string}>;
+export function parseMaterialStockIntent(value:unknown):MaterialStockIntent|undefined{
+ if(!value||typeof value!=='object'||Array.isArray(value))return;
+ const v=value as Record<string,unknown>;
+ if(Object.keys(v).length===3&&v.action==='material-stock'&&(v.operation==='store'||v.operation==='donate')&&typeof v.requestId==='string'&&/^[a-z0-9_-]{1,64}$/i.test(v.requestId))return {action:'material-stock',operation:v.operation,requestId:v.requestId};
+}
 export type VaultNavigationIntent=Readonly<{action:'vault';operation:'claim-navigation-core'}>;
 export function parseVaultNavigationIntent(value:unknown):VaultNavigationIntent|undefined{
  if(!value||typeof value!=='object'||Array.isArray(value))return;

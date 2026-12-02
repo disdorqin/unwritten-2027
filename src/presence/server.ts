@@ -34,7 +34,7 @@ import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-p
 import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
-import {parseMineGameplayIntent,parseForgeIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
+import {parseMineGameplayIntent,parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
 import type {createUndergroundInventoryStore} from './underground-inventory-store.js';
@@ -136,6 +136,7 @@ type Options = {
   mountedGuestMotion?:MountedGuestMotion;
   undergroundRuntime?:MountedUndergroundRuntime;
   mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
+  mountedIcePalace?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;supports:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean}>;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
   resolveCableRideRequest?: (request: Readonly<{
     playerId: string;
@@ -517,11 +518,33 @@ export async function createPresenceServer(options: Options = {}) {
   // delegates to policy stores. None of the three stores (ice window, forge
   // inventory, solstice) exists yet, so snapshots honestly report every rite
   // unavailable until its store lands; the transport and pose gate are live.
+  const iceMaterials=options.mountedIcePalace;
+  function icePeer(peerId:number){
+    const p=peers.get(peerId);
+    if(!p?.name||!p.record||p.worldDomain!=='town'||!p.guestPrincipal||!options.anonymousGuest?.principal(p.guestPrincipal,p)||
+       p.recordAt===undefined||now()<p.recordAt||now()-p.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(p.id)))return;
+    return p;
+  }
+  function supportsIce(peerId:number,rite:import('../shared/ice-palace-rites.js').IcePalaceRite,principal?:string){
+    const p=icePeer(peerId),r=p?.record,d=worldDomains.get('town');
+    if(!p||!r||!d||principal&&p.guestPrincipal!==principal)return false;
+    const f=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    return !!f&&iceMaterials?.supports(rite,{...f,yaw:r.yaw*Math.PI*2/65536})===true;
+  }
   const icePalaceRites = createIcePalaceRiteAuthority({
     groundPeer: peerId => {
       const peer = peers.get(peerId);
+      if(iceMaterials){const p=icePeer(peerId);return p?.record?{pose:p.record,profileKey:p.guestPrincipal}:undefined;}
       return peer?.record ? { pose: peer.record } : undefined;
     },
+    ...(iceMaterials?{
+      iceWindow:{read:()=>iceMaterials.inventory.iceWindow(wallNow()),async operate(c){
+       const p=icePeer(c.peerId);return !!p?.guestPrincipal&&supportsIce(c.peerId,'lever')&&iceMaterials.inventory.operateIceWindow(p.guestPrincipal,c.requestId,wallNow(),nightFeed?.snapshot().canEnterRestricted===true);
+      }},
+      forgeInventory:{canHarvest:id=>iceMaterials.inventory.canHarvestIce(id,wallNow()),async harvest(c){
+       return iceMaterials.inventory.harvestIce(c.profileKey,c.requestId,wallNow(),()=>supportsIce(c.peerId,'harvest',c.profileKey));
+      }},
+    }:{}),
   });
   // The palace wreckage fragment is room-local: one per room, consumed by
   // the first admitted pickup, then gone for everyone in the room.
@@ -1679,7 +1702,7 @@ export async function createPresenceServer(options: Options = {}) {
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
-         c.domainId==='underground/warrior-city'&&!!parseForgeIntent(intent)||c.domainId==='underground/palace'&&!!parseVaultNavigationIntent(intent)))return;
+         c.domainId==='underground/warrior-city'&&!!(parseForgeIntent(intent)||parseMaterialStockIntent(intent))||c.domainId==='underground/palace'&&!!parseVaultNavigationIntent(intent)))return;
     peer.undergroundSequence=message.sequence;
     try{
       // A passenger is bound to the server-controlled transport until its
@@ -2353,6 +2376,7 @@ export async function createPresenceServer(options: Options = {}) {
     const epoch = wallNow();
     updateTownNight();
     updateUndergroundWater();
+    try{iceMaterials?.inventory.tickIceWindow(epoch);}catch{/* keep last durable state */}
     updateTownWeather();
     updateCeremony(epoch);
     updateBell(epoch);

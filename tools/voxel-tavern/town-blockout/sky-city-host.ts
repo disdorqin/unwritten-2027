@@ -55,7 +55,19 @@ export function mountSkyCityHost(scene: Object3D, site: SkyCitySite, gardenArtKi
     if (valid) return site.toWorld(valid);
   }
 
-  return { frame, update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
+  // The authored final stair-route foot is 2.10m in front of the
+  // locked ring. Never use the solid gate slab as a landing.
+  function orbitalApproach(){
+    const model=city.footModel(),p=model?.towerRoute.at(-1);
+    if(!p||!model)return;
+    const f={x:p[0],y:p[1],z:p[2]},safe=model.step(f,f.x,f.z);
+    return safe?site.toWorld(safe):undefined;
+  }
+  function atOrbitalApproach(feet:AircraftPoint){
+    const approach=orbitalApproach(),supported=step(feet,feet.east,feet.north);
+    return !!approach&&!!supported&&Math.hypot(feet.east-approach.east,feet.north-approach.north,feet.height-approach.height)<=1.2&&Math.abs(feet.height-supported.height)<=.025;
+  }
+  return { frame, update, surfaceAt, blocked: landing.blocked, disembark, step, orbitalApproach,atOrbitalApproach,tier: city.current,
     dispose() {
       city.dispose();
       frame.removeFromParent();

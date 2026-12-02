@@ -30,6 +30,17 @@ test('certify real mounted two-line services, use canonical clocks and support f
   assert.equal(policy.starport.assemblySupported,true);
   assert.equal(policy.starport.certificate.ok,true,JSON.stringify(policy.starport));
   assert.equal(typeof policy.createFlightRuntime,'function','real mounted flight world and assembly certificate');
+  const iceFoot={east:478.05,north:77.43,height:12.12,yaw:0};
+  assert.equal(policy.supportsIceRite('harvest',iceFoot),true,'real column stand');
+  assert.equal(policy.supportsIceRite('harvest',{...iceFoot,height:14}),false);
+  for(let e=461;e<478.05;e+=.2){
+   const p={east:e,north:72,height:12.12},q={...p,east:Math.min(478.05,e+.2)};
+   assert.ok(policy.mountedGuestMotion.supportsStep('town',p,q),'ice entrance '+e);
+  }
+  for(let n=72;n<77.43;n+=.2){
+   const p={...iceFoot,north:n},q={...p,north:Math.min(77.43,n+.2)};
+   assert.ok(policy.mountedGuestMotion.supportsStep('town',p,q),'ice column approach '+n);
+  }
   const skyFoot={east:-14,north:-35,height:750,yaw:0};
   assert.ok(policy.sky.landingFoot(skyFoot),'actual sky landing lane');
   assert.ok(policy.mountedGuestMotion.supportsStep('sky',skyFoot,{...skyFoot,north:-34.5}));

@@ -31,6 +31,7 @@ export type MountedCablePolicy=Readonly<{
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  mountedGuestMotion?:MountedGuestMotion;
  createFlightRuntime?:MountedFlightFactory;
+ supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;
  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
  firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;

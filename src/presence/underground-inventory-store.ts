@@ -11,8 +11,11 @@ import {starportAssemblyParts,type StarportAssemblyPart,type StarportAssemblySta
 type EquipmentReceipt = Readonly<{receiptId:string;part:StarportAssemblyPart;accepted:true}>;
 type StoredAssembly = Pick<StarportAssemblyState,'revision'|'installed'|'ignited'>;
 type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[];
- boosterReceipt?:string; snowWingReceipt?:string; navigationReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly };
-type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string} };
+ boosterReceipt?:string; snowWingReceipt?:string; navigationReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly; storedIce?:number };
+// Single actual crystal column; 2 game days of open-window regeneration.
+type IceState={open:boolean;lastAt:number;growMs:number;transition?:{toOpen:boolean;endsAt:number};publicStock:number;receipts:Record<string,string>};
+const regrowMs=2*600_000;
+type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState };
 const iceShard='ice-crystal-shard',stardust='stardust';
 const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
 const readProfile=(p:Inventory|undefined):BoosterForgeProfile=>({
@@ -36,6 +39,7 @@ export function createUndergroundInventoryStore(dir:string){
  function valid(s:State){
   return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
    (!s.vault||encounterId(s.vault.encounterId))&&
+   (!s.ice||typeof s.ice.open==='boolean'&&Number.isFinite(s.ice.lastAt)&&s.ice.lastAt>=0&&Number.isFinite(s.ice.growMs)&&s.ice.growMs>=0&&s.ice.growMs<=regrowMs&&count(s.ice.publicStock)&&!!s.ice.receipts&&Object.values(s.ice.receipts).every(x=>typeof x==='string')&&(!s.ice.transition||typeof s.ice.transition.toOpen==='boolean'&&Number.isFinite(s.ice.transition.endsAt)&&s.ice.transition.endsAt>=s.ice.lastAt))&&
    (!s.forge||s.forge.version===2&&count(s.forge.revision)&&typeof s.forge.coreInstalled==='boolean'&&Array.isArray(s.forge.receipts))&&
    !!s.players&&typeof s.players==='object'&&Object.entries(s.players).every(([id,p])=>principal(id)&&typeof p.pickaxe==='boolean'&&
     (p.boosterReceipt===undefined||typeof p.boosterReceipt==='string'&&p.boosterReceipt.startsWith('f2/'+id+'/')&&s.forge?.receipts.some(r=>r.playerId===id&&r.action==='collect'&&p.boosterReceipt==='f2/'+id+'/'+r.revision))&&
@@ -43,6 +47,7 @@ export function createUndergroundInventoryStore(dir:string){
     (p.navigationReceipt===undefined||!!s.vault&&p.navigationReceipt===navReceipt(id,s.vault.encounterId))&&
     (p.fuelSeconds===undefined||Number.isFinite(p.fuelSeconds)&&p.fuelSeconds>=0)&&
     (p.assembly===undefined||validAssembly(p.assembly)&&(!p.assembly.installed.includes('booster')||!!p.boosterReceipt)&&(!p.assembly.installed.includes('snow-wing')||!!p.snowWingReceipt)&&(!p.assembly.installed.includes('navigation-core')||!!p.navigationReceipt))&&
+    (p.storedIce===undefined||count(p.storedIce))&&
     (p.snowballs===undefined||Number.isInteger(p.snowballs)&&p.snowballs>=0&&p.snowballs<=snowResourceLimit)&&
     (p.collectedSnow===undefined||Array.isArray(p.collectedSnow)&&p.collectedSnow.every(k=>mineSnowSiteIds.includes(k))&&new Set(p.collectedSnow).size===p.collectedSnow.length)&&
     [p.fragments,p.cores].every(b=>!!b&&typeof b==='object'&&Object.entries(b).every(([k,v])=>mineral(k)&&Number.isSafeInteger(v)&&v>=0)));
@@ -55,26 +60,94 @@ export function createUndergroundInventoryStore(dir:string){
   catch(e){try{rmSync(tmp,{force:true});}catch{}throw e;}
  }
  function bag(s:State,id:string){return s.players[id]??(s.players[id]={pickaxe:false,fragments:{},cores:{}});}
+ // A transition interrupted by restart returns to the previous stable
+ // window, as specified in the approved ice-palace policy.
+ if(state.ice?.transition){const n=structuredClone(state);delete n.ice!.transition;save(n);}
+ function iceAt(now:number):IceState{
+  if(!Number.isFinite(now)||now<0)throw RangeError('Invalid ice clock');
+  const v=structuredClone(state.ice??{open:true,lastAt:now,growMs:regrowMs,publicStock:0,receipts:{}});
+  if(now<v.lastAt)return v;
+  if(v.transition){
+   const until=v.transition.endsAt;
+   if(now>=until){v.open=v.transition.toOpen;v.lastAt=until;delete v.transition;}
+   else{v.lastAt=now;return v;}
+  }
+  if(v.open)v.growMs=Math.min(regrowMs,v.growMs+now-v.lastAt);
+  v.lastAt=now;return v;
+ }
+ function iceProfile(id:string):BoosterForgeProfile{
+  const b=state.players[id];
+  return {...readProfile(b),iceCrystalShards:(b?.storedIce??0)+(state.ice?.publicStock??0)};
+ }
+ function iceReceiptKey(id:string,request:string){return id+'/'+request;}
  return {
+  iceWindow(now:number){const v=iceAt(now);return {conditions:{frozen:v.open&&!v.transition,showUnderIceGlow:v.open&&!v.transition},leverAvailable:!v.transition};},
+  operateIceWindow(id:string,request:string,now:number,night:boolean){
+   if(!principal(id)||!/^[a-z0-9_-]{1,64}$/i.test(request))return false;
+   const ice=iceAt(now),key=iceReceiptKey(id,request);
+   if(ice.receipts[key])return ice.receipts[key]==='lever';
+   if(ice.transition||now<ice.lastAt)return false;
+   ice.transition={toOpen:!ice.open,endsAt:now+(night?45_000:90_000)};ice.receipts[key]='lever';
+   save({...state,ice});return true;
+  },
+  tickIceWindow(now:number){if(state.ice?.transition&&now>=state.ice.transition.endsAt)save({...state,ice:iceAt(now)});},
+  canHarvestIce(id:string,now:number){return principal(id)&&iceAt(now).growMs===regrowMs;},
+  harvestIce(id:string,request:string,now:number,guard:()=>boolean){
+   if(!principal(id)||!/^[a-z0-9_-]{1,64}$/i.test(request)||!guard())return false;
+   const ice=iceAt(now),key=iceReceiptKey(id,request);
+   if(ice.receipts[key])return ice.receipts[key]==='harvest';
+   if(ice.growMs!==regrowMs||now<ice.lastAt)return false;
+   const next=structuredClone(state),b=bag(next,id);b.fragments[iceShard]=(b.fragments[iceShard]??0)+2;
+   ice.growMs=0;ice.receipts[key]='harvest';next.ice=ice;save(next);return true;
+  },
+  iceStock(id:string){if(principal(id))return {carried:state.players[id]?.fragments[iceShard]??0,stored:state.players[id]?.storedIce??0,publicStock:state.ice?.publicStock??0};},
+  moveIceStock(id:string,request:string,operation:'store'|'donate',now:number,guard:()=>boolean){
+   if(!principal(id)||!/^[a-z0-9_-]{1,64}$/i.test(request)||!guard())return false;
+   const ice=iceAt(now),key=iceReceiptKey(id,request);
+   if(ice.receipts[key])return ice.receipts[key]===operation;
+   const next=structuredClone(state),b=bag(next,id);
+   if(operation==='store'){const amount=b.fragments[iceShard]??0;if(!amount)return false;b.storedIce=(b.storedIce??0)+amount;b.fragments[iceShard]=0;}
+   else if(operation==='donate'){const amount=b.storedIce??0;if(!amount)return false;ice.publicStock+=amount;b.storedIce=0;}
+   else return false;
+   ice.receipts[key]=operation;next.ice=ice;save(next);return true;
+  },
+  materialForgeProfile(id:string){if(principal(id))return iceProfile(id);},
   mining:()=>structuredClone(state.mining),
   forgeSnapshot:()=>structuredClone(state.forge),
   forgeProfile(id:string){if(principal(id))return readProfile(state.players[id]);},
   /** F2 is the only equipment producer here. Materials, station revision,
    * accepted collect receipt and actual booster ownership share the mining
    * store's atomic rename. Star dust fragments are never fuel-grade cores. */
-  commitForge(forge:BoosterForgeState,change:Readonly<{playerId:string;prior:BoosterForgeProfile;next:BoosterForgeProfile}>|undefined,priorRevision:number){
+  commitForge(forge:BoosterForgeState,change:Readonly<{playerId:string;prior:BoosterForgeProfile;next:BoosterForgeProfile}>|undefined,priorRevision:number,materialLedger=false){
    if((state.forge?.revision??0)!==priorRevision||forge.version!==2||forge.revision!==priorRevision+1)return false;
    const next=structuredClone(state);next.forge=structuredClone(forge);
    if(change){
     const {playerId:id,prior,next:profile}=change;
-    if(!principal(id)||!validProfile(profile)||!sameProfile(readProfile(state.players[id]),prior)||prior.boosterOwned&&!profile.boosterOwned)return false;
+    if(!principal(id)||!validProfile(profile)||!sameProfile(materialLedger?iceProfile(id):readProfile(state.players[id]),prior)||prior.boosterOwned&&!profile.boosterOwned)return false;
     const b=bag(next,id);
     if(profile.boosterOwned&&!prior.boosterOwned){
      const receipt=forge.receipts.find(r=>r.playerId===id&&r.action==='collect'&&r.revision===forge.revision);
      if(!receipt)return false;
      b.boosterReceipt='f2/'+id+'/'+receipt.revision;
     }
-    b.fragments[iceShard]=profile.iceCrystalShards;b.cores[stardust]=profile.stardustOre;b.fuelSeconds=profile.fuelSeconds;
+    if(materialLedger){
+     const delta=prior.iceCrystalShards-profile.iceCrystalShards;
+     if(delta>0){const publicDebit=Math.min(delta,next.ice?.publicStock??0);
+      if(next.ice)next.ice.publicStock-=publicDebit;
+      const personal=delta-publicDebit;if(personal>(b.storedIce??0))return false;
+      b.storedIce=(b.storedIce??0)-personal;
+     }else if(delta<0){
+      // Refund the reservation to its original donors before personal stock.
+      // The receipt holds the exact public share of the active reservation.
+      const reserved=state.ice?.receipts['forge-reservation/'+id],publicPart=reserved?Number(reserved):0;
+      const publicRefund=Math.min(-delta,publicPart);
+      if(next.ice)next.ice.publicStock+=publicRefund;
+      b.storedIce=(b.storedIce??0)-delta-publicRefund;
+     }
+     if(next.ice&&delta>0&&forge.owner===id&&state.forge?.owner!==id)next.ice.receipts['forge-reservation/'+id]=String(Math.min(delta,state.ice?.publicStock??0));
+     if(next.ice&&forge.owner!==id)delete next.ice.receipts['forge-reservation/'+id];
+    }else b.fragments[iceShard]=profile.iceCrystalShards;
+    b.cores[stardust]=profile.stardustOre;b.fuelSeconds=profile.fuelSeconds;
    }
    save(next);return true;
   },

@@ -45,6 +45,9 @@ import {mountTownFillEast} from './town-fill-east';
 import {mountTownFillB3} from './town-fill-b3';
 import {mountTownFillPinewood} from './town-fill-pinewood';
 import {readWalkGeometry} from './landmark-kit';
+import {buildIceCastle} from './landmark-ice-castle';
+import {icePalaceBuildingOrigin} from '../../../src/presence/ice-throne-site';
+import {icePalaceRiteSites,icePalaceRiteReach,type IcePalaceRite} from '../../../src/shared/ice-palace-rites';
 import {mountTownFillB1} from './town-fill-b1';
 import {mountTownFillB6} from './town-fill-b6';
 import {mountTownFillB3x} from './town-fill-b3x';
@@ -127,7 +130,27 @@ export async function createMountedPresenceCablePolicy(context:Context){
   // This candidate certifies outdoor pedestrian motion only. Interiors,
   // sled/train/race movement and other gameplay owners must supply their
   // own authoritative motion port instead of weakening these checks.
+  // The ice palace is already a formal landmark. Reuse its exact
+  // floor and collider boxes, not the old plot-wide exclusion.
+  const palace=buildIceCastle(),[iceE,iceN,iceY]=icePalaceBuildingOrigin;
+  palace.position.set(iceE,iceY,-iceN);root.add(palace);
+  const palaceWalk=readWalkGeometry(palace);
+  const palacePlot=extensionPlots.find(p=>p.id==='ice-castle');
+  function palaceSupport(p:Foot,tolerance=.10){
+   if(!finite(p))return false;
+   const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
+   const floor=palaceWalk.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance);
+   if(!floor)return false;
+   return !palaceWalk.colliders.some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
+  }
+  function supportsIceRite(rite:IcePalaceRite,p:Foot){
+   const [e,y,z]=icePalaceRiteSites[rite].stand;
+   return Math.hypot(p.east-iceE-e,p.north-iceN+z)<=icePalaceRiteReach&&Math.abs(p.height-iceY-y)<=.10&&palaceSupport(p);
+  }
   function outdoorSupport(p:Foot,tolerance=.10){
+   if(palaceSupport(p,tolerance))return true;
+   // Never allow the fallback terrain to bypass the castle's actual walls.
+   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
    const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
    if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
@@ -217,7 +240,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

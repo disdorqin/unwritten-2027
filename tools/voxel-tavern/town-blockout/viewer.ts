@@ -3407,7 +3407,18 @@ function formalUndergroundAction(){
     }
   }
   if(room==='underground/warrior-city'&&live?.forge){
-    const f=live.forge,operation=f.core==='unformed'?undefined:f.core==='formed'?'install-core':f.phase==='materials'?(f.boosterOwned?'fuel':'place'):f.ownBatch===false?undefined:f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
+    const f=live.forge;
+    const stock=f.stock,materialSocket=host.deepAssembly.forgeSockets()?.find(s=>s.action==='place');
+    if(stock&&materialSocket&&Math.hypot(accepted.east-materialSocket.foot.east,accepted.north-materialSocket.foot.north,accepted.height-materialSocket.foot.height)<=.85){
+      const delta=new Vector3(materialSocket.aim.east,materialSocket.aim.height,-materialSocket.aim.north).sub(camera.position);
+      if(delta.length()<=2.6&&camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())<.35){
+        const donate=keys.has('ShiftLeft')||keys.has('ShiftRight'),operation=donate?'donate':'store';
+        if(donate?stock.stored>0:stock.carried>0)return {label:donate?'捐入公账 '+stock.stored+' 片':'存入冰晶片 '+stock.carried+'（按住Shift可捐存量）',run(){
+          presence.undergroundRuntime.send({action:'material-stock',operation,requestId:crypto.randomUUID()});
+        }};
+      }
+    }
+    const operation=f.core==='unformed'?undefined:f.core==='formed'?'install-core':f.phase==='materials'?(f.boosterOwned?'fuel':'place'):f.ownBatch===false?undefined:f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
     const socket=operation&&host.deepAssembly.forgeSockets()?.find(s=>s.action===operation);
     if(socket&&Math.hypot(accepted.east-socket.foot.east,accepted.north-socket.foot.north,accepted.height-socket.foot.height)<=.85){
       const delta=new Vector3(socket.aim.east,socket.aim.height,-socket.aim.north).sub(camera.position);
