@@ -64,7 +64,7 @@ function validDurable(v:unknown):v is Durable {
       Number.isSafeInteger(x.receipt.sourceRevision)&&x.receipt.sourceRevision>=0&&Number.isSafeInteger(x.receipt.departedAt)&&
       x.receipt.travelMs===TRAVEL_MS&&x.receipt.fromDomain===SURFACE&&x.receipt.toDomain===MINE&&
       x.receipt.departure.domainId===SURFACE&&[x.receipt.departure.east,x.receipt.departure.north,x.receipt.departure.height].every(Number.isFinite)&&
-      entry?.well.kind==='open'&&entry.well.firstFallPending&&entry.well.openedBy===x.receipt.riderId));
+      entry?.well.kind==='open'&&(entry.well.firstFallPending?entry.well.openedBy===x.receipt.riderId:!entry.players.some(p=>p.playerId===x.receipt!.riderId&&p.hasEntered))));
 }
 const finite=(p:Point)=>[p.east,p.north,p.height].every(Number.isFinite);
 const exact=(a:Point,b:Point,e=.035)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height)<=e;
@@ -82,7 +82,7 @@ export function createUndergroundFirstShaftRuntime(host:Host){
   const readFoot=(principalId:string)=>acceptedFeet.get(principalId);
   const registration={kind:'ready' as const,connection:{shaftFoot:port.shaft,winch:port.winch,firstFallLanding:port.pool,depthLine:port.depthLine}};
   const bridge=createUndergroundWellBridge({
-    registration,now:host.now,maxSampleGapMs:200,
+    registration,now:host.now,maxSampleGapMs:200,perPlayerFirstFall:true,
     readAcceptedFoot:readFoot,
     readConfirmedFirstFallTransfer(principalId){
       const r=durable.receipt,c=host.checkpoint(principalId);
@@ -101,7 +101,7 @@ export function createUndergroundFirstShaftRuntime(host:Host){
     load:()=>durable.entry,
     save(snapshot){
       const completed=durable.receipt&&snapshot.well.kind==='open'&&!snapshot.well.firstFallPending&&
-        snapshot.well.openedBy===durable.receipt.riderId;
+        snapshot.players.some(p=>p.playerId===durable.receipt!.riderId&&p.hasEntered&&p.mode==='survival');
       save({...durable,revision:durable.revision+1,entry:snapshot,...(completed?{receipt:undefined}:{})});
       return undefined;
     },
@@ -131,8 +131,7 @@ export function createUndergroundFirstShaftRuntime(host:Host){
         if(result.kind==='opened')return true;
         return result.kind==='winding'||result.kind==='already-open';
       }
-      const state=entry.snapshot().well;
-      if(state.kind!=='open'||!state.firstFallPending||state.openedBy!==context.principalId||durable.receipt||!port.supportsDeparture(p))return false;
+      if(!entry.pendingFirstFall(context.principalId)||durable.receipt||!port.supportsDeparture(p))return false;
       if(durable.lastTripId===Number.MAX_SAFE_INTEGER)return false;
       save({...durable,revision:durable.revision+1,lastTripId:durable.lastTripId+1,receipt:{id:durable.lastTripId+1,
         riderId:context.principalId,sourceRevision:context.domainRevision,departedAt:host.now(),travelMs:TRAVEL_MS,
@@ -148,8 +147,9 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const ownReceipt=r?.riderId===context.principalId&&r.sourceRevision===context.domainRevision?
         {id:r.id,riderId:r.riderId,departedAt:r.departedAt,travelMs:TRAVEL_MS,fromDomain:SURFACE,toDomain:MINE}:undefined;
       return {held:null,firstShaft:{coverOpen:state.well.kind==='open',firstFallPending:state.well.kind==='open'&&state.well.firstFallPending,
-        revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{})}};
+        canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{})}};
     },
+    tick(){const r=durable.receipt;if(r)reconcile(r.riderId);},
     blocksMotion(context){return context.domainId===SURFACE&&durable.receipt?.riderId===context.principalId;},
     allowsTransfer(context,target){
       if(context.domainId!==SURFACE)return true;

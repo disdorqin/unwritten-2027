@@ -3510,9 +3510,9 @@ function formalFirstShaftAction(){
   if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};
   if(live.receipt)return {label:'入梦升降笼运行中',run(){}};
   if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};
-  if(live.coverOpen&&live.firstFallPending&&atMouth)return {label:'跃入井口',run(){
+  if(live.coverOpen&&(live.canFirstFall??live.firstFallPending)&&atMouth)return {label:'跃入井口',run(){
     const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();
-    if(s?.coverOpen&&s.firstFallPending&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});
+    if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});
   }};
   return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};
 }
