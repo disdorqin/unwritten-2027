@@ -1,0 +1,17 @@
+diff --git a/tools/voxel-tavern/town-blockout/sky-city.ts b/tools/voxel-tavern/town-blockout/sky-city.ts
+--- a/tools/voxel-tavern/town-blockout/sky-city.ts
++++ b/tools/voxel-tavern/town-blockout/sky-city.ts
+@@ -119,3 +119,5 @@
+ 
+   return { show, prepare, prepared:()=>!!full, current: () => current, footModel: () => current === 'full' ? full : undefined,
++    // PF02-B candidate: expose the dream/empty presentation switch for the variant layer.
++    setDreamPresentation(active: boolean) { full?.dreamPresentation(active); },
+     update(seconds: number) {
+diff --git a/tools/voxel-tavern/town-blockout/sky-city-host.ts b/tools/voxel-tavern/town-blockout/sky-city-host.ts
+--- a/tools/voxel-tavern/town-blockout/sky-city-host.ts
++++ b/tools/voxel-tavern/town-blockout/sky-city-host.ts
+@@ -57,3 +57,4 @@
+   return { update, surfaceAt, blocked: landing.blocked, disembark, step, tier: city.current,
++    setDreamPresentation: (active: boolean) => city.setDreamPresentation(active),
+     dispose() {
+       city.dispose();

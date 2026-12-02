@@ -69,6 +69,7 @@ test('closed wall certificate from actual cut terrain excludes hidden exterior o
  const grid=createTerrainGrid(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
  const mesh=road.group.getObjectByName('meteor-crater-walk-mesh') as Mesh;
  const {east,north}=road.anchor,ring=certifyCraterWallRing(mesh,east,north);
+ assert.deepEqual(ring,certifyCraterWallRing(mesh,east,north,52,64,false));
  assert.ok(ring);assert.ok(ring.minHeight>5);
  const eye=new Vector3(east+6,road.heightAt(east+6,north)!+1.65,-north);
  const hidden=new Mesh(new BoxGeometry(2,2,2),new MeshStandardMaterial());hidden.position.set(east+200,0,-north);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UNWRITTEN 2027 · PF04-B lightmap</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0b111a;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      #hud {
+        position: fixed;
+        left: 10px;
+        top: 8px;
+        font: 12px/1.45 ui-monospace, Consolas, monospace;
+        color: #e9eef7;
+        background: rgba(9, 14, 22, 0.66);
+        padding: 6px 9px;
+        border-radius: 5px;
+        white-space: pre;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud">loading…</div>
+    <script type="module" src="./mesh-lightmap.ts"></script>
+  </body>
+</html>

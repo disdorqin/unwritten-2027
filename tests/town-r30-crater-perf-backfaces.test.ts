@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Box3,BoxGeometry,DoubleSide,Group,InstancedMesh,Matrix4,MeshStandardMaterial,PerspectiveCamera,Vector3} from 'three';
+import {Box3,BoxGeometry,DoubleSide,Group,InstancedMesh,Matrix4,MeshStandardMaterial,PerspectiveCamera,Vector3} from './helpers/town-three-r183';
 import {axisAlignedInstance,createCraterBoxBackfaces} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-backfaces';
 import {createCraterInstanceCells} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-instances';
 test('exact box face pruning retains all front-facing triangles and restores source',()=>{

@@ -1,0 +1,37 @@
+{
+  "chunks": [
+    "demo-town/surface/room-a/0/0"
+  ],
+  "report": {
+    "candidates": 23,
+    "sourceDraws": 24,
+    "drawsAfter": 4,
+    "savedDraws": 20,
+    "triangles": 276,
+    "bytes": 20976,
+    "mergeBatches": 2,
+    "instanceBatches": 1,
+    "mergedMembers": 20,
+    "instancedPlacements": 3,
+    "hiddenMembers": 23,
+    "untouchedObjects": 0,
+    "exempt": {
+      "transparent": 1
+    },
+    "chunks": 1,
+    "cellSize": 64,
+    "ao": {
+      "bakedGeometries": 2,
+      "bakedVertices": 720,
+      "skippedVertices": 0,
+      "unsupportedMaterials": 0,
+      "instancedSkipped": 1
+    }
+  },
+  "exemptions": [
+    {
+      "id": "3b6a33e6-d5cb-436b-abfb-067ba88790c4",
+      "reason": "transparent"
+    }
+  ]
+}

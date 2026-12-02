@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Mesh,MeshStandardMaterial,PerspectiveCamera,PlaneGeometry,Scene} from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {Group,Mesh,MeshStandardMaterial,PerspectiveCamera,PlaneGeometry,Scene} from './helpers/town-three-r183';
+// @ts-expect-error Use the host runtime's utility, which ships without declarations.
+const {mergeGeometries}=await import('../tools/voxel-tavern/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js') as typeof import('three/addons/utils/BufferGeometryUtils.js');
 import {createCraterIndexCells} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-index-cells';
 test('industrial index cells reuse exact triangles, one draw, fail open on mutation',()=>{
  const scene=new Scene(),root=new Group(),outer=new Group();outer.name='crater-outer-works';scene.add(root);root.add(outer);

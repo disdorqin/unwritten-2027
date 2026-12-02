@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CylinderGeometry,DoubleSide,Group,InstancedMesh,Matrix4,MeshLambertMaterial,PerspectiveCamera,Quaternion,Vector3} from 'three';
+import {CylinderGeometry,DoubleSide,Group,InstancedMesh,Matrix4,MeshLambertMaterial,PerspectiveCamera,Quaternion,Vector3} from './helpers/town-three-r183';
 import {createCraterCylinderCaps,extendCylinderCapEnvelope} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-cylinder-caps';
 import {createCraterInstanceBatches} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-instance-batches';
 test('directional cylinder cap bound excludes only back-facing cap triangles for every instance',()=>{

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BoxGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial} from 'three';
+import {BoxGeometry,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial} from './helpers/town-three-r183';
 import {instanceWorkshopStateParts} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-state-parts';
 test('accepted state instances preserve source identity, position, material and stale/unknown fallback',()=>{
  const root=new Group(),g=new BoxGeometry(),off=new MeshStandardMaterial({color:0x333333}),on=new MeshStandardMaterial({color:0xffdd99});

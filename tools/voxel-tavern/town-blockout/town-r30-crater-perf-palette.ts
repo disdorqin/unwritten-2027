@@ -17,13 +17,21 @@ function eligible(o:Object3D):o is Mesh<BufferGeometry,MeshLambertMaterial>{
 }
 function visible(o:Object3D){let p:Object3D|null=o;while(p&&p.visible&&p.renderOrder===0)p=p.parent;return !p;}
 export function createCraterPaletteBatches(){
+ const registered=new Set<Object3D>();
  const jobs:Job[]=[],batches:Batch[]=[],active:Batch[]=[];const material=new MeshLambertMaterial({vertexColors:true}),vp=new Matrix4(),frustum=new Frustum();
  let stats={savedDraws:0,batches:0};
  function restore(){for(const b of active){for(const l of b.leaves)l.mesh.layers.mask=l.mask;b.proxy.layers.mask=0;b.proxy.visible=false;}active.length=0;}
- function dispose(){restore();jobs.length=0;for(const b of batches){b.proxy.removeFromParent();b.proxy.geometry.dispose();}batches.length=0;material.dispose();}
+ function dispose(){restore();jobs.length=0;for(const b of batches){b.proxy.removeFromParent();b.proxy.geometry.dispose();}batches.length=0;registered.clear();material.dispose();}
  function register(roots:readonly Object3D[]){
-  dispose();const selected=new Set<Object3D>();for(const r of roots){if(approved.has(r.name))selected.add(r);for(const c of r.children)if(approved.has(c.name))selected.add(c);}
-  for(const root of selected){root.updateWorldMatrix(true,true);const bins=new Map<string,Leaf[]>();
+  const selected=new Set<Object3D>();for(const r of roots){if(approved.has(r.name))selected.add(r);for(const c of r.children)if(approved.has(c.name))selected.add(c);}
+  if(selected.size===registered.size&&[...selected].every(root=>registered.has(root)))return;
+  restore();
+  for(let i=batches.length-1;i>=0;i--)if(!selected.has(batches[i].root)){
+   const [batch]=batches.splice(i,1);batch.proxy.removeFromParent();batch.proxy.geometry.dispose();
+  }
+  for(let i=jobs.length-1;i>=0;i--)if(!selected.has(jobs[i].root))jobs.splice(i,1);
+  for(const root of registered)if(!selected.has(root))registered.delete(root);
+  for(const root of selected){if(registered.has(root))continue;registered.add(root);root.updateWorldMatrix(true,true);const bins=new Map<string,Leaf[]>();
    for(const m of root.children){if(!eligible(m)||!m.layers.mask||!visible(m))continue;
     const g=m.geometry,i=g.index!;g.computeBoundingSphere();if(!g.boundingSphere)continue;
     const key=[m.layers.mask,Object.entries(g.attributes).sort(([a],[b])=>a.localeCompare(b)).map(([n,a])=>n+':'+a.itemSize+':'+a.normalized+':'+a.array.constructor.name).join('|')].join('/');

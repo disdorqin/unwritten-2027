@@ -19,6 +19,7 @@ function uniform(m:Matrix4){
  * collision queries and source state are preserved. No per-frame uploads.
  * A source changed/hidden by a higher-priority pass falls back as a group. */
 export function createCraterInstanceBatches(cell=96,wide=false){
+ const registered=new Set<Object3D>();
  const jobs:Job[]=[],batches:Batch[]=[],masked:{m:InstancedMesh;mask:number}[]=[],active:InstancedMesh[]=[];
  const frustum=new Frustum(),vp=new Matrix4(),inverse=new Matrix4(),relative=new Matrix4(),matrix=new Matrix4(),color=new Color();
  const capSystem=createCraterCylinderCaps(),capCenter=new Vector3(),capInverse=new Matrix4();
@@ -26,10 +27,21 @@ export function createCraterInstanceBatches(cell=96,wide=false){
  let building:{job:Job;proxy:InstancedMesh;source:number;cursor:number;written:number;caps?:CapEnvelope}|undefined;
  const wideName=(o:Object3D)=>/^(Forest trunks and branches|Snow forest pine crowns|Pine bough snow|Forest stones, snow and flowers) \[/.test(o.name)||o.parent?.name==='district-infill'||o.name.startsWith('tour-train-track-');
  function restore(){capSystem.restore();for(const x of masked)x.m.layers.mask=x.mask;masked.length=0;for(const m of active){m.visible=false;m.layers.mask=0;}active.length=0;}
- function dispose(){restore();capSystem.dispose();if(building){building.proxy.dispose();building=undefined;}for(const b of batches){b.proxy.removeFromParent();b.proxy.dispose();}batches.length=0;jobs.length=0;}
+ function dispose(){restore();capSystem.dispose();if(building){building.proxy.dispose();building=undefined;}for(const b of batches){b.proxy.removeFromParent();b.proxy.dispose();}batches.length=0;jobs.length=0;registered.clear();}
  function register(roots:readonly Object3D[]){
-  dispose();
-  for(const root of new Set(roots)){
+  const next=new Set(roots);
+  if(next.size===registered.size&&[...next].every(root=>registered.has(root)))return;
+  restore();
+  if(building&&!next.has(building.job.root)){building.proxy.dispose();building=undefined;}
+  for(let i=batches.length-1;i>=0;i--)if(!next.has(batches[i].root)){
+   const [batch]=batches.splice(i,1);batch.proxy.removeFromParent();batch.proxy.dispose();
+  }
+  for(let i=jobs.length-1;i>=0;i--)if(!next.has(jobs[i].root))jobs.splice(i,1);
+  for(const root of registered)if(!next.has(root))registered.delete(root);
+  capSystem.retain(new Set([...batches.map(b=>b.proxy.geometry),...(building?[building.proxy.geometry]:[])]));
+  for(const root of next){
+   if(registered.has(root))continue;
+   registered.add(root);
    root.updateWorldMatrix(true,true);inverse.copy(root.matrixWorld).invert();const bins=new Map<string,Source[]>();
    root.traverse(o=>{
     if(!eligible(o,wide)||(wide&&!wideName(o))||!visible(o,root)||!o.layers.mask||Array.isArray(o.material))return;

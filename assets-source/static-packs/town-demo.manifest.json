@@ -1,0 +1,74 @@
+{
+  "schema": "town-engine-perf/static-pack@1",
+  "packId": "town-demo",
+  "domainId": "demo-town",
+  "revision": "be120c85",
+  "source": {
+    "scene": "tools/build-static-pack.mjs (plaza-style room)",
+    "compiler": "engine-perf/static-world-compiler",
+    "notes": [
+      "derived static pack for PF06 runtime loading; source high-precision geometry is not stored",
+      "instanced crates stay on the live instanced path",
+      "exempt window keeps its original transparent path"
+    ]
+  },
+  "chunks": [
+    {
+      "chunkId": "demo-town/surface/room-a/0/0#0",
+      "materialKey": "mat:MeshStandardMaterial:b08d63:0.920:0.000:0:1.000:0:1:0:1.000",
+      "layoutKey": "layout:color:3:0,normal:3:0,position:3:0,uv:2:0:idx0:morph0:g",
+      "vertexCount": 576,
+      "triangleCount": 192,
+      "indexCount": 576,
+      "hasColors": true,
+      "byteOffset": 0,
+      "byteLength": 23040
+    },
+    {
+      "chunkId": "demo-town/surface/room-a/0/0#1",
+      "materialKey": "mat:MeshStandardMaterial:d8d2c4:0.850:0.000:0:1.000:0:1:0:1.000",
+      "layoutKey": "layout:color:3:0,normal:3:0,position:3:0,uv:2:0:idx0:morph0:g",
+      "vertexCount": 144,
+      "triangleCount": 48,
+      "indexCount": 144,
+      "hasColors": true,
+      "byteOffset": 23040,
+      "byteLength": 5760
+    }
+  ],
+  "materials": [
+    {
+      "key": "mat:MeshStandardMaterial:b08d63:0.920:0.000:0:1.000:0:1:0:1.000",
+      "type": "MeshStandardMaterial",
+      "color": 11570531,
+      "roughness": 0.92,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "vertexColors": true,
+      "emissive": 0,
+      "emissiveIntensity": 1
+    },
+    {
+      "key": "mat:MeshStandardMaterial:d8d2c4:0.850:0.000:0:1.000:0:1:0:1.000",
+      "type": "MeshStandardMaterial",
+      "color": 14209732,
+      "roughness": 0.85,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "vertexColors": true,
+      "emissive": 0,
+      "emissiveIntensity": 1
+    }
+  ],
+  "totalBytes": 28800,
+  "stats": {
+    "chunks": 2,
+    "draws": 2,
+    "triangles": 240,
+    "vertices": 720
+  }
+}

@@ -10,10 +10,10 @@ if (runtime.REVISION !== '183') {
 }
 
 export const {
-  Box3, BoxGeometry, BufferAttribute, BufferGeometry, Color, DataTexture, DoubleSide, Float32BufferAttribute, Fog, Group,
+  Box3, BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Fog, Group,
   InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial, NearestFilter,
   MeshLambertMaterial, MeshStandardMaterial, Object3D, OrthographicCamera,
-  PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, Sphere, SphereGeometry,
+  PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, Scene, ShaderMaterial, Sphere, SphereGeometry,
   StaticDrawUsage, Texture, Vector3,
 } = runtime;
 
@@ -22,6 +22,8 @@ export type Box3 = ThreeTypes.Box3;
 export type BoxGeometry = ThreeTypes.BoxGeometry;
 export type BufferAttribute = ThreeTypes.BufferAttribute;
 export type Color = ThreeTypes.Color;
+export type CylinderGeometry = ThreeTypes.CylinderGeometry;
+export type Quaternion = ThreeTypes.Quaternion;
 export type DataTexture = ThreeTypes.DataTexture;
 export type Fog = ThreeTypes.Fog;
 export type Group = ThreeTypes.Group;

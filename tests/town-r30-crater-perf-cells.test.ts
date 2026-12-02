@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BoxGeometry,Color,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PerspectiveCamera,PlaneGeometry,Scene,Vector3} from 'three';
+import {BoxGeometry,Color,Group,InstancedMesh,Matrix4,Mesh,MeshStandardMaterial,PerspectiveCamera,PlaneGeometry,Scene,Vector3} from './helpers/town-three-r183';
 import {createCraterInstanceCells} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-instances';
 import {createCraterGroundCells} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-ground';
 import {instanceWorkshopParts} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-workshop';

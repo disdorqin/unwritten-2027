@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BoxGeometry,Group,Mesh,MeshStandardMaterial,PerspectiveCamera,Scene,Vector3} from 'three';
+import {BoxGeometry,Group,Mesh,MeshStandardMaterial,PerspectiveCamera,Scene,Vector3} from './helpers/town-three-r183';
 import {createCraterStaticMeshBatches} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-static-batches';
 test('static mesh consolidation retains transformed geometry and fails open on scene changes',()=>{
  const scene=new Scene(),root=new Group(),g=new BoxGeometry(),mat=new MeshStandardMaterial();scene.add(root);

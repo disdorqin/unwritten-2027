@@ -1,0 +1,15 @@
+diff --git a/tools/voxel-tavern/town-blockout/viewer.ts b/tools/voxel-tavern/town-blockout/viewer.ts
+--- a/tools/voxel-tavern/town-blockout/viewer.ts
++++ b/tools/voxel-tavern/town-blockout/viewer.ts
+@@ -55,4 +55,5 @@
+ import { createZa29GuardDuty, za29GuardDutyForPhase } from './town-za29-guard-duty';
+ import { createTownViewBatches } from './town-view-batches';
++import { createAerialInstanceBatches } from './engine-perf/adapters/aerial-instance-batches.ts';
+ import { createTownViewFaces } from './town-view-faces';
+ import { addDistrictHousing } from './district-layout';
+@@ -501,3 +502,4 @@
+ const landscape = new Group();
+-const viewBatches = createTownViewBatches();
++// PF03-A candidate: persistent instance buffers, dirty-range-only uploads, same warm/update API.
++const viewBatches = createAerialInstanceBatches();
+ const viewFaces = createTownViewFaces();

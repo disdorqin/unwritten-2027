@@ -1456,13 +1456,14 @@ export function createTownPresence(
       sampleLocal(true,p.east,p.north,p.height,yaw,true);
       return true;
     },
-    update(dt: number) {
+    update(dt: number, renderAvatars = true) {
       if (!socket && !poll) return;
       townNight.tick();
       sendPose(dt);
       samplePhotoClock();
       syncActivityPoses();
       drainEvents();
+      if (!renderAvatars) return;
       if (!show || !actors.size) { renderList.length = 0; avatars?.clear(); return; }
       avatars ??= createPresenceAvatars(avatarScene, camera, heightAt);
       avatars.setHighlight(bellHolderId);
