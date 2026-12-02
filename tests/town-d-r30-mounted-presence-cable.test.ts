@@ -19,7 +19,8 @@ test('certify real mounted two-line services, use canonical clocks and support f
  const dawnEpoch=1795850000000;let now=dawnEpoch+1000;
  const authority=createCableLineAuthority(()=>now);
  const inventoryDir=await mkdtemp(join(tmpdir(),'unwritten-flight-mount-'));
- const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch,undergroundInventory:createUndergroundInventoryStore(inventoryDir)});
+ const inventory=createUndergroundInventoryStore(inventoryDir);
+ const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch,undergroundInventory:inventory});
  try{
   console.log('mounted authority certificate',policy.certification);
   console.log('actual starport ground-roll certificate',policy.starport);
@@ -126,7 +127,7 @@ test('certify real mounted two-line services, use canonical clocks and support f
   let ws:WebSocket|undefined;
   const frames:any[]=[];
   const wait=async (f:()=>any)=>{for(let i=0;i<250;i++){const v=f();if(v!==undefined)return v;await new Promise(r=>setTimeout(r,12));}throw Error('mounted frame timeout');};
-  const boot=(initialFoot=dock!)=>createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),cableLineAuthority:authority,resolveCableRideRequest:policy.resolveCableRideRequest,resolveCableRidePose:policy.resolveCableRidePose,mountedGuestMotion:{...motion,initialFoot},resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:policy.worldTransferPolicies})});
+  const boot=(initialFoot=dock!)=>createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),cableLineAuthority:authority,mountedIcePalace:{inventory,supports:policy.supportsIceRite},resolveCableRideRequest:policy.resolveCableRideRequest,resolveCableRidePose:policy.resolveCableRidePose,mountedGuestMotion:{...motion,initialFoot},resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:policy.worldTransferPolicies})});
   const url=()=> 'http://127.0.0.1:'+server!.address().port;
   async function connect(cookie:string){frames.length=0;ws=new WebSocket(url().replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-fixture'}));return wait(()=>frames.find(f=>f.self));}
   function sendPose(p:typeof spawn,seq:number){const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(p.east*100),2);b.writeUInt16LE(Math.round(p.north*100),4);b.writeUInt16LE(Math.round(p.height*100),6);b.writeUInt16LE(seq,10);ws!.send(b);}
@@ -184,6 +185,18 @@ test('certify real mounted two-line services, use canonical clocks and support f
    const returned=await cross('town','mounted-west-return-01');
    assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.domain,'town');assert.equal(returned.revision,entered.revision+1);
    console.log('mounted WS west: certified seam, forged landing ignored, actual west motion, off-seam rejection, restart, return verified');
+   // Isolated starting position at the actual mounted ice column, not a production spawn override.
+   await close();server=await boot(iceFoot);
+   const iceIssue=await fetch(url()+'/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+   assert.equal(iceIssue.status,204);const iceCookie=iceIssue.headers.get('set-cookie')!.split(';')[0]!;
+   await connect(iceCookie);sendPose(iceFoot,1);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
+   ws!.send(JSON.stringify({type:'event',kind:'ice-palace-rite',requestId:'mounted-ice-harvest-01',rite:'harvest'}));
+   const harvest=await wait(()=>frames.find(f=>f.type==='ice-palace-rite-result'&&f.requestId==='mounted-ice-harvest-01'));
+   assert.equal(harvest.accepted,true,JSON.stringify(harvest));
+   ws!.send(JSON.stringify({type:'event',kind:'ice-palace-rite',requestId:'mounted-ice-harvest-02',rite:'harvest'}));
+   const exhausted=await wait(()=>frames.find(f=>f.type==='ice-palace-rite-result'&&f.requestId==='mounted-ice-harvest-02'));
+   assert.equal(exhausted.accepted,false,JSON.stringify(exhausted));
+   console.log('mounted WS ice: actual column harvest accepted and exhausted repeat denied');
   }finally{await close();await rm(dir,{recursive:true,force:true});}
  }finally{policy.dispose();await rm(inventoryDir,{recursive:true,force:true});}
 });
