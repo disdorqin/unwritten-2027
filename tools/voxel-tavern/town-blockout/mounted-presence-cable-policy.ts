@@ -230,8 +230,8 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }
   const horse=underground?.survey.horseSeat;
   if(horse)addStone('horse',horse.domainId,horse.base,horse.stand,'向先民献灯',1);
-  for(const [id,frame,layer,verb] of [['rooster',r30DeepFrames.minus165,'underground/warrior-city','饮秦暖的汤'],['dog',r30DeepFrames.minus190,'underground/palace','俯身取守库石']] as const){
-   const site=undergroundZodiacSites[id],level=id==='rooster'?0:site.base.height;
+  for(const [id,frame,layer,verb] of [['rooster',r30DeepFrames.minus165,'underground/warrior-city','饮秦暖的汤']] as const){
+   const site=undergroundZodiacSites[id],level=0;
    const base=r30LayerWorld(frame,{...site.base,height:level});
    const stand=r30LayerWorld(frame,{...site.stand,height:level});
    addStone(id,layer,base,stand,verb,1);
@@ -242,7 +242,15 @@ export async function createMountedPresenceCablePolicy(context:Context){
   addStone('dragon','mountain',{...dragonStand,east:dragonStand.east+.65},dragonStand,'星港迎风面取龙石');
   const rabbitStand=middleStationWaitingPoints.up;
   addStone('rabbit',rabbitStand.north>=a31OutdoorMountainNorth?'mountain':'town',{...rabbitStand,east:rabbitStand.east+.65},rabbitStand,'拂去观景坪积雪',1);
-  const zodiacGeometry:MountedZodiacGeometry|undefined=supportsZodiac(ring)?{sites,ring,supports:supportsZodiac,approach:(from,to)=>from.layer===to.layer&&supportsStep(from.layer,from,to)}:undefined;
+  const dog=underground?.survey.dogSeat;
+  if(dog&&supportsZodiac({...dog.stand,layer:dog.domainId}))
+   sites.push({id:'dog',origin:{...dog.base,layer:dog.domainId},stand:{...dog.stand,layer:dog.domainId},verb:'俯身向守库者致意',steps:1,reach:.55});
+  const monkey=underground?.survey.monkeySeat;
+  if(monkey&&underground?.crystal&&supportsZodiac({...monkey.stand,layer:monkey.domainId}))
+   sites.push({id:'monkey',origin:{...monkey.base,layer:monkey.domainId},stand:{...monkey.stand,layer:monkey.domainId},verb:'晶簇共鸣中取猴石',steps:0,reach:.35,authoredArt:true});
+  const zodiacGeometry:MountedZodiacGeometry|undefined=supportsZodiac(ring)?{sites,ring,supports:supportsZodiac,approach:(from,to)=>from.layer===to.layer&&supportsStep(from.layer,from,to),
+   available:id=>id==='monkey'?underground?.monkeyAvailable()===true:true,
+   canAcquire:(id,c)=>id==='monkey'?underground?.canAcquireMonkey(c)===true:id==='dog'?underground?.canAcquireDog(c)===true:true}:undefined;
   const inventory=context.undergroundInventory;
   const rearHeight=(e:number,n:number)=>{const q=local({east:e,north:n,height:0});return rear.supportNearFeet(q.east,q.north,800,.27);};
   const flightGround=(e:number,n:number)=>rearHeight(e,n)??(e<0?(west.terrainReadyAt(e,n)||westMountain.readyAt(e,n)?westGroundAt(e,n):undefined):grid.terrainReadyAt(e,n)?grid.heightAt(e,n):undefined);
@@ -290,7 +298,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,createSkyWingRuntime,zodiacGeometry,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,undergroundMineCombatRuntime:underground?.mineCombat?.runtime,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,createSkyWingRuntime,zodiacGeometry,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[]),...(underground?.crystal?[underground.crystal.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,undergroundMineCombatRuntime:underground?.mineCombat?.runtime,undergroundCrystalRuntime:underground?.crystal?.runtime,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,aircraft,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
