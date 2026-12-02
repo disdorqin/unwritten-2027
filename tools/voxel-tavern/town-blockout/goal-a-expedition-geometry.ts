@@ -56,8 +56,24 @@ export function createGoalAExpeditionGeometry() {
     if (foot && canStand(domainId, foot)) return { east: foot.east, north: foot.north, height: foot.height };
   };
 
+  function step(domainId:string,from:{east:number;north:number;height:number},east:number,north:number){
+    const scene=rooms.get(domainId)?.currentScene();
+    if(!scene||!canStand(domainId,from)||![east,north].every(Number.isFinite))return;
+    const distance=Math.hypot(east-from.east,north-from.north);
+    if(distance>.35+1e-8)return;
+    const {minEast,maxEast,minNorth,maxNorth}=scene.domain.bounds;
+    let p=from;const count=Math.max(1,Math.ceil(distance/.04));
+    for(let i=1;i<=count;i++){
+      const e=from.east+(east-from.east)*i/count,n=from.north+(north-from.north)*i/count;
+      if(e<minEast||e>maxEast||n<minNorth||n>maxNorth)return;
+      const s=supportAtRegion(scene,e,n,{footHeight:p.height,maxRise:.22,maxDrop:.35});
+      if(!s||blocked(scene.colliders,{east:e,north:n,height:s.height},.28,1.7,true,.22))return;
+      p={east:e,north:n,height:s.height};
+    }
+    return p;
+  }
   return Object.freeze({
-    prepare, ready: (domainId: string) => rooms.has(domainId), resolvePlanetAnchor, canStand,
+    step,prepare, ready: (domainId: string) => rooms.has(domainId), resolvePlanetAnchor, canStand,
     dispose() {
       disposed = true;
       for (const host of rooms.values()) host.dispose();

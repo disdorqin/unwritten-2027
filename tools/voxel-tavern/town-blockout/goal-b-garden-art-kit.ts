@@ -6,7 +6,7 @@ export const gardenArtNames=['Plant_2','Plant_3','Plant_5','Flower_4','BushBerri
 export type GardenArtName=typeof gardenArtNames[number];
 export type GardenArtKit={models:ReadonlyMap<GardenArtName,Group>;dispose():void};
 
-export async function loadGardenArtKit(base='/models/goal-world/B/garden/quaternius/'):Promise<GardenArtKit>{
+export async function loadGardenArtKit(base='/models/goal-world/B/garden/quaternius/',readEncoded=async(url:string)=>{const response=await fetch(url);if(!response.ok)throw Error('Cannot load '+url);return response.text();}):Promise<GardenArtKit>{
  const loader=new GLTFLoader(),models=new Map<GardenArtName,Group>();
  const dispose=()=>{
   const geometries=new Set<BufferGeometry>(),materials=new Set<Material>(),textures=new Set<Texture>();
@@ -22,9 +22,7 @@ export async function loadGardenArtKit(base='/models/goal-world/B/garden/quatern
  };
  try{
   for(const name of gardenArtNames){
-   const response=await fetch(base+name+'.glb.b64');
-   if(!response.ok)throw Error('Cannot load '+name);
-   const raw=atob((await response.text()).replace(/\s/g,''));
+   const raw=atob((await readEncoded(base+name+'.glb.b64')).replace(/\s/g,''));
    if(raw.slice(0,4)!=='glTF')throw Error('Invalid GLB '+name);
    const model=(await loader.parseAsync(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer,'')).scene;
    models.set(name,model);
