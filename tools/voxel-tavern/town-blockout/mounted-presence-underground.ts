@@ -13,6 +13,7 @@ import {undergroundTransferConnections} from './underground-world-transfer-polic
 import {createUndergroundFirstShaftRuntime,createUndergroundFirstShaftFileStore} from '../../../src/presence/underground-first-shaft-runtime';
 import {createUndergroundGameplayRuntime} from '../../../src/presence/underground-gameplay-runtime';
 import type {createUndergroundInventoryStore} from '../../../src/presence/underground-inventory-store';
+import {createMountedForgeRuntime,type MountedForgePolicy} from '../../../src/presence/mounted-forge-runtime';
 import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
 
 type Foot=R30Point&Readonly<{domainId:string}>;
@@ -28,6 +29,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined;now:()=>number};
  firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};
  inventory?:ReturnType<typeof createUndergroundInventoryStore>;
+ forgePolicy?:MountedForgePolicy;
 }>){
  const parent=new Group();
  let foot:Foot|undefined,contextKey='',disposed=false;
@@ -141,7 +143,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  // Same mounted rock, workfaces and actual item meshes. Accepted yaw is
  // server-owned; legacy 12-byte pose has no pitch, so derive elevation
  // from the registered target and require unobstructed ray + horizontal aim.
- function canSee(c:UndergroundContext,at:R30Point,range=2.5,targetId?:string){
+ function canSee(c:UndergroundContext,at:R30Point,range=2.5,targetId?:string,forgeOperation?:string){
   return withFoot({domainId:c.domainId,...c.foot},()=>{
    host.mounted.sync();parent.updateWorldMatrix(true,true);
    const support=host.domainPassageAt(c.domainId,c.foot.east,c.foot.north);
@@ -159,6 +161,14 @@ export function createMountedPresenceUnderground(options:Readonly<{
    });
    if(!hit)return true;
    for(let o:Object3D|null=hit.object;o;o=o.parent)if(o===intended)return true;
+   if(forgeOperation){
+    const name=hit.object.name;
+    if(forgeOperation==='place'&&name==='forge-stone-table'||forgeOperation==='stoke'&&name==='forge-bellows'||
+     (forgeOperation==='collect'||forgeOperation==='fuel')&&(name==='forge-mouth'||name==='forge-hearth'))return true;
+    // The core recess is small; only a hit immediately at the registered
+    // seat may count. A nearer obstacle cannot be mistaken for the seat.
+    if(forgeOperation==='install-core'&&name.startsWith('forge-dressing/')&&hit.distance>=d-.15)return true;
+   }
    return false;
   })===true;
  }
@@ -194,8 +204,15 @@ export function createMountedPresenceUnderground(options:Readonly<{
    snowballCollected:(id,site)=>inventory.inventory(id)?.collectedSnow?.includes(site)===true,
   });
  }
+ const forge=inventory&&clock&&options.forgePolicy?createMountedForgeRuntime({
+  inventory,now:clock,policy:options.forgePolicy,
+  supportsInteraction(c,operation,socketId){
+   const socket=withFoot({domainId:c.domainId,...c.foot},()=>host.deepAssembly.forgeSockets()?.find(s=>s.action===operation&&s.id===socketId));
+   return !!socket&&distance(socket.foot,c.foot)<=.85&&canSee(c,socket.aim,2.6,undefined,operation);
+  }
+ }):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,
   // Read-only survey for same-host traversal verification; never exposed on wire.
   survey:{pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};

@@ -111,7 +111,13 @@ export function createWarriorForgeHall(site: Position = warriorForgeHallSite) {
   const entry = absolute(0, 0);
   const stand = { place: absolute(-2, 4.09), stoke: absolute(3.46, 5.86), collect: absolute(2, 6.01) };
   const aim={place:{...absolute(-2,5.1),height:site.height+.8},stoke:{...absolute(3.46,6.55),height:site.height+.83},collect:{...absolute(2,6.56),height:site.height+1.1}};
-  const sockets=Object.freeze(Object.fromEntries((['place','stoke','collect'] as const).map(action=>[action,{id:'warrior-forge/'+action,foot:stand[action],aim:aim[action]}])) as Record<'place'|'stoke'|'collect',{id:string;foot:Position;aim:Position}>);
+  const sockets=Object.freeze({
+    place:{id:'warrior-forge/place',foot:stand.place,aim:aim.place},
+    stoke:{id:'warrior-forge/stoke',foot:stand.stoke,aim:aim.stoke},
+    collect:{id:'warrior-forge/collect',foot:stand.collect,aim:aim.collect},
+    fuel:{id:'warrior-forge/fuel',foot:stand.collect,aim:aim.collect},
+    'install-core':{id:'warrior-forge/install-core',foot:absolute(2,5.35),aim:{...absolute(2,6.56),height:site.height+1.97}},
+  });
 
   function floorHeightAt(east: number, north: number) {
     if (Math.abs(east - site.east) <= 5.2 && north - site.north >= -.4 && north - site.north <= 10) return site.height;

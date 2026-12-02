@@ -4,6 +4,17 @@ export type MiningIntent=Readonly<{action:'mining';operation:'strike'|'pickup';t
 export type ClaimPickaxeIntent=Readonly<{action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId}>;
 export type GatherSnowIntent=Readonly<{action:'snow-combat';operation:'gather';siteId:string}>;
 export type MineGameplayIntent=MiningIntent|ClaimPickaxeIntent|GatherSnowIntent;
+export const forgeOperations=['install-core','place','stoke','collect','fuel'] as const;
+export type ForgeOperation=typeof forgeOperations[number];
+export type ForgeIntent=Readonly<{action:'forge';operation:ForgeOperation;expectedRevision:number;socketId:string}>;
+export function parseForgeIntent(value:unknown):ForgeIntent|undefined{
+ if(!value||typeof value!=='object'||Array.isArray(value))return;
+ const v=value as Record<string,unknown>;
+ if(Object.keys(v).length!==4||v.action!=='forge'||typeof v.operation!=='string'||!forgeOperations.includes(v.operation as ForgeOperation)||
+  typeof v.expectedRevision!=='number'||!Number.isSafeInteger(v.expectedRevision)||v.expectedRevision<0||
+  v.socketId!=='warrior-forge/'+v.operation)return;
+ return {action:'forge',operation:v.operation as ForgeOperation,expectedRevision:v.expectedRevision,socketId:v.socketId as string};
+}
 export type PrivateMineInventory=Readonly<{held:'pickaxe'|null;pickaxe?:{siteId:typeof undergroundCampPickaxe.siteId;claimed:boolean};snowCombat?:{ammo:number;gatherSiteIds:readonly string[]}}>;
 /** One canonical narrow wire grammar. The host derives principal, tool,
  * target sight, reward, stock and every receiving foot itself. */

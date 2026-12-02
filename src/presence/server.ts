@@ -32,7 +32,7 @@ import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
-import {parseMineGameplayIntent} from '../shared/underground-gameplay-protocol.js';
+import {parseMineGameplayIntent,parseForgeIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
@@ -1597,7 +1597,8 @@ export async function createPresenceServer(options: Options = {}) {
        !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
-         c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)))return;
+         c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
+         c.domainId==='underground/warrior-city'&&!!parseForgeIntent(intent)))return;
     peer.undergroundSequence=message.sequence;
     try{
       // A passenger is bound to the server-controlled transport until its
@@ -2129,6 +2130,7 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function sendSnapshots() {
+    try{options.undergroundRuntime?.tick?.();}catch{/* storage failure: retry without granting */}
     for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;

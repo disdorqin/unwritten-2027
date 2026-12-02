@@ -222,7 +222,7 @@ export function createR30DeepAssembly(options:Readonly<{
   forgeSockets(){
    const f=scenes.get('minus165')?.forge;if(!f||!layerCurrent('minus165'))return;
    const frame=r30DeepFrames.minus165;
-   return (['place','stoke','collect'] as const).flatMap(action=>{
+   return (['place','stoke','collect','install-core','fuel'] as const).flatMap(action=>{
     const s=f.sockets[action],foot=r30LayerWorld(frame,s.foot),aim=r30LayerWorld(frame,s.aim);
     return supportsLayer('minus165',foot)?[{action,id:s.id,foot,aim}]:[];
    });

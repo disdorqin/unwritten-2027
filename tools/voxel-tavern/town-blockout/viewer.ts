@@ -3389,12 +3389,12 @@ function formalUndergroundAction(){
     }
   }
   if(room==='underground/warrior-city'&&live?.forge){
-    const f=live.forge,operation=f.phase==='materials'?'place':f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
+    const f=live.forge,operation=f.core==='unformed'?undefined:f.core==='formed'?'install-core':f.phase==='materials'?(f.boosterOwned?'fuel':'place'):f.ownBatch===false?undefined:f.phase==='ready'||f.phase==='heating'&&f.acceptsHeatingStoke?'stoke':f.phase==='outlet'?'collect':undefined;
     const socket=operation&&host.deepAssembly.forgeSockets()?.find(s=>s.action===operation);
     if(socket&&Math.hypot(accepted.east-socket.foot.east,accepted.north-socket.foot.north,accepted.height-socket.foot.height)<=.85){
       const delta=new Vector3(socket.aim.east,socket.aim.height,-socket.aim.north).sub(camera.position);
       if(delta.length()<=2.6&&camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())<.35)
-       return {label:operation==='place'?'放入锻造材料':operation==='stoke'?'拉动风箱':'领取锻造结果',run(){
+       return {label:operation==='install-core'?'安装原石炉芯':operation==='fuel'?'补充星尘燃油':operation==='place'?'放入锻造材料':operation==='stoke'?'拉动风箱':'领取锻造结果',run(){
         const latest=presence.undergroundRuntime.read()?.forge,foot=presence.acceptedWorldDomainFoot();
         if(latest?.revision!==f.revision||!foot||foot.domainId!==room||Math.hypot(foot.east-socket.foot.east,foot.north-socket.foot.north,foot.height-socket.foot.height)>.85)return;
         presence.undergroundRuntime.send({action:'forge',operation:socket.action,expectedRevision:f.revision,socketId:socket.id});

@@ -15,13 +15,13 @@ import type {CrystalCavernFrame} from './underground-crystal-cavern';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
 import {undergroundCampPickaxe,type UndergroundCampPickaxeResult} from '../../../src/shared/underground-camp-pickaxe';
 import {snowResourceLimit} from '../../../src/shared/snow-stock';
-import {mineSnowSiteIds,parseMineGameplayIntent,type MineGameplayIntent,type PrivateMineInventory} from '../../../src/shared/underground-gameplay-protocol';
+import {mineSnowSiteIds,parseMineGameplayIntent,parseForgeIntent,type ForgeOperation,type MineGameplayIntent,type PrivateMineInventory} from '../../../src/shared/underground-gameplay-protocol';
 export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
 type PumpRole=Parameters<R30PumpHouseBridge['supportsActionFoot']>[0];
-export type FormalForgeSnapshot=Readonly<{phase:'materials'|'ready'|'heating'|'outlet';revision:number;acceptsHeatingStoke?:boolean;heat?:Readonly<{level:number;min:number;max:number}>}>;
-export type FormalForgeAction='place'|'stoke'|'collect';
+export type FormalForgeSnapshot=Readonly<{phase:'materials'|'ready'|'heating'|'outlet';revision:number;core?:'unformed'|'formed'|'installed';ownBatch?:boolean;boosterOwned?:boolean;acceptsHeatingStoke?:boolean;heat?:Readonly<{level:number;min:number;max:number}>}>;
+export type FormalForgeAction=ForgeOperation;
 export type FormalFirstShaftRide=Readonly<{id:number;riderId:string;departedAt:number;travelMs:number;fromDomain:'west';toDomain:'underground/mine'}>;
 export type FormalFirstShaftSnapshot=Readonly<{coverOpen:boolean;firstFallPending:boolean;revision:number;receipt?:FormalFirstShaftRide}>;
 type Snapshot=Readonly<{
@@ -104,7 +104,9 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(v.ferry!==undefined&&(v.domainId!==secondMineDomainId||!validTownC2R30FerryReceipt(v.ferry)))return false;
  if(v.forge!==undefined){
   const f=v.forge;if(v.domainId!=='underground/warrior-city'||!object(f)||!['materials','ready','heating','outlet'].includes(String(f.phase))||!int(f.revision)||
-  (f.acceptsHeatingStoke!==undefined&&typeof f.acceptsHeatingStoke!=='boolean'))return false;
+  (f.acceptsHeatingStoke!==undefined&&typeof f.acceptsHeatingStoke!=='boolean')||
+  (f.core!==undefined&&!['unformed','formed','installed'].includes(String(f.core)))||
+  (f.ownBatch!==undefined&&typeof f.ownBatch!=='boolean')||(f.boosterOwned!==undefined&&typeof f.boosterOwned!=='boolean'))return false;
   if(f.heat!==undefined&&(!object(f.heat)||![f.heat.level,f.heat.min,f.heat.max].every(Number.isFinite)||Number(f.heat.min)<0||Number(f.heat.max)>1||Number(f.heat.min)>=Number(f.heat.max)||Number(f.heat.level)<0||Number(f.heat.level)>1))return false;
  }
  if(v.lift!==undefined){
@@ -152,6 +154,7 @@ export function createTownUndergroundRuntimeClient(options:{
   }else if(s.domainId==='west'||transportPending()&&
     !(intent.action==='ferry'&&s.ferry?.riderId===s.playerId&&intent.operation!=='board')&&
     !(intent.action==='lift'&&s.lift?.receipt?.riderId===s.playerId&&intent.operation==='arrive'))return false;
+  if(intent.action==='forge'&&(s.domainId!=='underground/warrior-city'||!s.forge||s.forge.revision!==intent.expectedRevision||!parseForgeIntent(intent)))return false;
   if(intent.action==='snow-combat'){
    const stock=s.snowCombat;
    if(!stock||transportPending())return false;

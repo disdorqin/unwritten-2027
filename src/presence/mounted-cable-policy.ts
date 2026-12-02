@@ -34,6 +34,7 @@ export type MountedCablePolicy=Readonly<{
  firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;
  /** Optional original underground gameplay policies installed on this same Presence authority. */
  undergroundGameplayRuntime?:MountedUndergroundRuntime;
+ undergroundForgeRuntime?:MountedUndergroundRuntime;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;
@@ -76,6 +77,7 @@ export function composeMountedUndergroundRuntimes(...items:readonly (MountedUnde
  const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
  return {
   async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
+  tick:()=>{for(const r of runtimes)r.tick?.();},
   snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
   blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
   allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),
