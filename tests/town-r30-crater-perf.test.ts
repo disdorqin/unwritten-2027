@@ -53,6 +53,17 @@ test('pre-render scope excludes only zero-contribution finite lights and restore
  call(scene.onAfterRender);assert.equal(outside.layers.mask,1);assert.equal(dark.layers.mask,1);assert.equal(dark.intensity,0);assert.equal(exterior.layers.mask,1);assert.equal(exterior.intensity,4);
  hook.dispose();assert.equal(scene.onBeforeRender,original);
 });
+test('indexed crater wall proof equals the linear proof on the actual cut terrain',()=>{
+ const grid=createTerrainGrid(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
+ const mesh=road.group.getObjectByName('meteor-crater-walk-mesh') as Mesh;
+ const {east,north}=road.anchor;
+ const indexed=certifyCraterWallRing(mesh,east,north);
+ const linear=certifyCraterWallRing(mesh,east,north,52,64,false);
+ assert.ok(indexed&&linear);
+ assert.ok(indexed.minHeight>5);
+ assert.deepEqual(indexed,linear);
+});
+
 test('closed wall certificate from actual cut terrain excludes hidden exterior only and restores layers',()=>{
  const grid=createTerrainGrid(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
  const mesh=road.group.getObjectByName('meteor-crater-walk-mesh') as Mesh;
