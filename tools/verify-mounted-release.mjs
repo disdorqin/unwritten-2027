@@ -46,6 +46,29 @@ try{
  const saved=JSON.parse(await readFile(join(guest,'cable-lines-v1.json'),'utf8'));
  assert.equal(saved.lines[1].state.stage,'one-station');assert.equal(saved.lines[1].state.impacts,0);assert.equal(saved.lines[1].openedAt,null);checks++;
  assert.equal((await request('/src/presence/start.ts')).status,404);checks++;
+ // Real WS and POLL clients share one mounted authority but never a credential.
+ const issue2=await request('/presence/guest',{method:'POST',headers:{'x-unwritten-guest':'1'}});
+ assert.equal(issue2.status,204);
+ const cookie2=issue2.headers.get('set-cookie').split(';')[0];
+ assert.notEqual(cookie2,cookie.split(';')[0]);
+ const post=(p,credential,body={},session)=>request(p,{method:'POST',headers:{'content-type':'application/json','x-unwritten-guest':'1',...(credential?{cookie:credential}:{}),...(session?{'x-presence-session':session}:{})},body:JSON.stringify(body)});
+ const poll=await post('/presence/poll/join',cookie2,{name:'Release-poll'});
+ assert.equal(poll.status,200);
+ const joined=await poll.json(),second=joined.messages.filter(f=>f.t==='text').map(f=>JSON.parse(f.d)).find(f=>f.type==='join'&&f.self);
+ assert.equal(second?.persistentGuest,true);assert.equal(second?.worldDomain,'town');assert.equal(second?.worldRevision,0);checks++;
+ assert.equal((await post('/presence/poll',cookie.split(';')[0],{},joined.session)).status,401);
+ assert.equal((await post('/presence/poll',undefined,{},joined.session)).status,401);checks++;
+ assert.equal((await post('/presence-sky/poll/join',cookie2,{name:'Forged-sky'})).status,403);checks++;
+ const pollFrame=await post('/presence/poll',cookie2,{},joined.session);
+ assert.equal(pollFrame.status,200);
+ assert.equal((await post('/presence/poll/leave',cookie2,{},joined.session)).status,200);checks++;
+ const reissue=await post('/presence/guest',cookie2);
+ assert.equal(reissue.status,204);assert.equal(reissue.headers.get('set-cookie'),null);checks++;
+ const rejoin=await post('/presence/poll/join',cookie2,{name:'Release-rejoin'});
+ assert.equal(rejoin.status,200);
+ const recovered=await rejoin.json();
+ assert.equal(recovered.messages.filter(f=>f.t==='text').map(f=>JSON.parse(f.d)).find(f=>f.type==='join'&&f.self)?.worldDomain,'town');
+ assert.equal((await post('/presence/poll/leave',cookie2,{},recovered.session)).status,200);checks++;
  console.log(JSON.stringify({status:'PASS',checks,release,mode:'mounted release process on isolated loopback',actualTLS:false,docker:false,rendered:false}));
 }finally{
  if(socket&&socket.readyState!==WebSocket.CLOSED)socket.terminate();

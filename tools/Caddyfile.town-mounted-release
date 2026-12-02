@@ -1,6 +1,8 @@
 {$TOWN_PREVIEW_SITE:town.disdorqin.cn} {
     encode zstd gzip
     root * /srv
+    header /releasez Cache-Control "no-store"
+    respond /releasez "town-preview {$TOWN_RELEASE:local}" 200
     @authority path /healthz /presence /presence/* /presence-mountain /presence-mountain/* /presence-west /presence-west/* /presence-summit /presence-summit/* /presence-sky /presence-sky/* /presence-mine /presence-mine/* /presence-mine-2 /presence-mine-2/*
     handle @authority {
         reverse_proxy 127.0.0.1:8090

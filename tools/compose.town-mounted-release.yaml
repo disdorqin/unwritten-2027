@@ -26,6 +26,7 @@ services:
         TOWN_RELEASE: ${TOWN_RELEASE:?exact release SHA required}
     restart: unless-stopped
     network_mode: "service:web"
+    stop_grace_period: 60s
     environment:
       PRESENCE_HOST: "127.0.0.1"
       PRESENCE_PORT: "8090"
