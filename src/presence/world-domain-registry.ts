@@ -34,7 +34,9 @@ export const defaultPresenceWorldDomains: readonly PresenceWorldDomain[] = Objec
     origin: { east: 195, north: 78, height: -167 } },
   { id: 'underground/link/minus165-to-minus190', width: 121, depth: 31, height: 29,
     origin: { east: 501, north: 17, height: -190 } },
-  { id: 'weiyang-hub', width: 512, depth: 512, height: 512 },
+  // The authored lower/middle/upper decks are Y=-6/0/+6. Keep world
+  // checkpoint heights unchanged and encode all three as unsigned cm.
+  { id: 'weiyang-hub', width: 512, depth: 512, height: 512, origin: { east: 0, north: 0, height: -8 } },
   // Wire coordinates remain 0..512 m in every landing room. These origins
   // bridge each independent frame to its frozen GA21 canonical sample grid;
   // no 1 km/2 km global geometry coordinate enters the legacy uint16 frame.

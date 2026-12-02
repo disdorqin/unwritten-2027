@@ -85,7 +85,12 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
  function step(id:string,from:Foot,east:number,north:number){
   if(!ready(id))return;
   const d=registry.get(id);if(!d)return;
-  const f=worldFootToPresenceLocal(d,from),t=worldFootToPresenceLocal(d,{east,north,height:from.height});if(!f||!t||!canStand(id,f))return;
+  const wireFrom=worldFootToPresenceLocal(d,from),wireTo=worldFootToPresenceLocal(d,{east,north,height:from.height});
+  if(!wireFrom||!wireTo)return;
+  // Hub geometry and its authored deck heights are canonical world metres.
+  // The six planetary owners use room-local terrain coordinates instead.
+  const f=id===hubId?from:wireFrom,t=id===hubId?{east,north,height:from.height}:wireTo;
+  if(!canStand(id,f))return;
   const length=Math.hypot(t.east-f.east,t.north-f.north);
   if(length>4)return;
   let p=f;const count=Math.max(1,Math.ceil(length/.3));
@@ -95,7 +100,7 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
    const next=id===hubId?(deck&&hub?.step(p,e,n,deck)):owner(id).step(id,p,e,n);
    if(!next)return;p=next;
   }
-  return presenceLocalFootToWorld(d,p);
+  return id===hubId?(worldFootToPresenceLocal(d,p)?p:undefined):presenceLocalFootToWorld(d,p);
  }
  function supportsStep(id:string,from:Foot,to:Foot){const p=step(id,from,to.east,to.north);return !!p&&Math.abs(p.height-to.height)<=.025;}
  return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
