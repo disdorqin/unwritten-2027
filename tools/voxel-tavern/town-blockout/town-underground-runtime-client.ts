@@ -14,6 +14,7 @@ import type {R30CrystalBridge,CrystalRoom} from './town-c-r30-crystal-host';
 import type {CrystalCavernFrame} from './underground-crystal-cavern';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
 import {undergroundCampPickaxe,type UndergroundCampPickaxeResult} from '../../../src/shared/underground-camp-pickaxe';
+import {validGuardianView,parseGuardianIntent,type GuardianView,type GuardianIntent} from '../../../src/shared/vault-guardian-protocol';
 import {snowResourceLimit} from '../../../src/shared/snow-stock';
 import {mineSnowSiteIds,parseMineGameplayIntent,parseForgeIntent,parseVaultNavigationIntent,type VaultNavigationIntent,type ForgeOperation,type MineGameplayIntent,type PrivateMineInventory} from '../../../src/shared/underground-gameplay-protocol';
 export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
@@ -39,6 +40,8 @@ type Snapshot=Readonly<{
  lift?:Readonly<{receipt?:R30InterlayerRide;lowerOpeningCertified:boolean}>;
  forge?:FormalForgeSnapshot;
  vault?:Readonly<{open:boolean;navigationClaimed:boolean}>;
+ guardian?:GuardianView;
+ survival?:Readonly<{health:number;maxHealth:number;down?:Readonly<{sequence:number;deadline:number;point:Point&{layer:string}}>;spawn?:Readonly<{ticket:number;kind:'wake'|'reconnect-fire';point:Point&{layer:string}}>}>;
  ferry?:TownC2R30FerryReceipt;
  crystal?:FormalCrystalSnapshot;
 }>;
@@ -46,6 +49,7 @@ export type UndergroundRuntimeIntent=
  | import('../../../src/shared/underground-gameplay-protocol').MaterialStockIntent
  | MineGameplayIntent
  | VaultNavigationIntent
+ | GuardianIntent
  | {action:'pump';role:PumpRole;expectedRevision:number;hold:boolean}
  | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number}
  | {action:'forge';operation:FormalForgeAction;expectedRevision:number;socketId:string}
@@ -79,7 +83,7 @@ function pump(v:unknown){if(!object(v)||!object(v.snapshot))return false;const s
 function validSnapshot(v:unknown):v is Snapshot{
  if(!object(v)||!nonempty(v.domainId)||!(v.domainId.startsWith('underground/')||v.domainId==='west')||!nonempty(v.playerId)||!int(v.domainRevision)||!int(v.version)||v.version===0||
  !['pickaxe','other',null].includes(v.held as never))return false;
- if(v.domainId==='west'&&(v.held!==null||!v.firstShaft||['automaticCollapsePosture','pickaxe','snowCombat','mining','encounters','pump','lift','forge','ferry','crystal','vault'].some(k=>v[k]!==undefined)))return false;
+ if(v.domainId==='west'&&(v.held!==null||!v.firstShaft||['automaticCollapsePosture','pickaxe','snowCombat','mining','encounters','pump','lift','forge','ferry','crystal','vault','guardian'].some(k=>v[k]!==undefined)))return false;
  if(v.firstShaft!==undefined){
   const f=v.firstShaft;
   if(v.domainId!=='west'||!object(f)||typeof f.coverOpen!=='boolean'||typeof f.firstFallPending!=='boolean'||!int(f.revision))return false;
@@ -89,9 +93,9 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(v.automaticCollapsePosture!==undefined&&v.automaticCollapsePosture!==true)return false;
  if(v.snowCombat!==undefined){
   const s=v.snowCombat;
-  if(!['underground/mine','underground/crystal'].includes(String(v.domainId))||!object(s)||!int(s.ammo)||s.ammo>snowResourceLimit||!Array.isArray(s.gatherSiteIds)||s.gatherSiteIds.length>6||
+  if(!['underground/mine','underground/crystal','underground/palace'].includes(String(v.domainId))||!object(s)||!int(s.ammo)||s.ammo>snowResourceLimit||!Array.isArray(s.gatherSiteIds)||s.gatherSiteIds.length>6||
    !s.gatherSiteIds.every(id=>mineSnowSiteIds.includes(id))||new Set(s.gatherSiteIds).size!==s.gatherSiteIds.length||
-   v.domainId==='underground/crystal'&&s.gatherSiteIds.length>0)return false;
+   v.domainId!=='underground/mine'&&s.gatherSiteIds.length>0)return false;
  }
  if(v.pickaxe!==undefined&&(!object(v.pickaxe)||v.domainId!=='underground/mine'||v.pickaxe.siteId!==undergroundCampPickaxe.siteId||typeof v.pickaxe.claimed!=='boolean'))return false;
  if(v.mining!==undefined&&(!object(v.mining)||!Array.isArray(v.mining.targets)||!Array.isArray(v.mining.cores)||v.mining.targets.length>512||v.mining.cores.length>512||
@@ -105,6 +109,12 @@ function validSnapshot(v:unknown):v is Snapshot{
   if(!['width','depth','height'].every(key=>{const n=(c.room as CrystalRoom).bounds[key as keyof CrystalRoom['bounds']];return int(n)&&n>0&&n<=512;}))return false;
  }
  if(v.ferry!==undefined&&(v.domainId!==secondMineDomainId||!validTownC2R30FerryReceipt(v.ferry)))return false;
+ if(v.guardian!==undefined&&(v.domainId!=='underground/palace'||!validGuardianView(v.guardian)))return false;
+ if(v.survival!==undefined){
+  const s=v.survival;if(!object(s)||typeof s.health!=='number'||s.maxHealth!==100||!Number.isFinite(s.health)||s.health<0||s.health>100)return false;
+  if(s.down!==undefined&&(!object(s.down)||!int(s.down.sequence)||!Number.isFinite(s.down.deadline)||!at(s.down.point)))return false;
+  if(s.spawn!==undefined&&(!object(s.spawn)||!int(s.spawn.ticket)||!['wake','reconnect-fire'].includes(String(s.spawn.kind))||!at(s.spawn.point)))return false;
+ }
  if(v.vault!==undefined&&(v.domainId!=='underground/palace'||!object(v.vault)||typeof v.vault.open!=='boolean'||typeof v.vault.navigationClaimed!=='boolean'||v.vault.navigationClaimed&&!v.vault.open))return false;
  if(v.forge!==undefined){
   const f=v.forge;if(v.domainId!=='underground/warrior-city'||!object(f)||!['materials','ready','heating','outlet'].includes(String(f.phase))||!int(f.revision)||
@@ -159,6 +169,8 @@ export function createTownUndergroundRuntimeClient(options:{
   }else if(s.domainId==='west'||transportPending()&&
     !(intent.action==='ferry'&&s.ferry?.riderId===s.playerId&&intent.operation!=='board')&&
     !(intent.action==='lift'&&s.lift?.receipt?.riderId===s.playerId&&intent.operation==='arrive'))return false;
+  if(s.survival?.down||s.survival?.spawn)return false;
+  if(intent.action==='guardian'&&(s.domainId!=='underground/palace'||!s.guardian||!parseGuardianIntent(intent)))return false;
   if(intent.action==='vault'&&(s.domainId!=='underground/palace'||!s.vault?.open||s.vault.navigationClaimed||!parseVaultNavigationIntent(intent)))return false;
   if(intent.action==='material-stock'&&(s.domainId!=='underground/warrior-city'||!s.forge?.stock))return false;
   if(intent.action==='forge'&&(s.domainId!=='underground/warrior-city'||!s.forge||s.forge.revision!==intent.expectedRevision||!parseForgeIntent(intent)))return false;

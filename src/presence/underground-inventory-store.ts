@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import type { UndergroundMiningReward, UndergroundMiningState } from './underground-mining.js';
 import {mineSnowSiteIds} from '../shared/underground-gameplay-protocol.js';
+import type {UndergroundSurvivalSnapshot,UndergroundSurvivalOreChange} from './underground-survival.js';
 import {snowResourceLimit} from '../shared/snow-stock.js';
 
 import type {BoosterForgeProfile,BoosterForgeState} from './booster-forge.js';
@@ -10,12 +11,12 @@ import {starportAssemblyParts,type StarportAssemblyPart,type StarportAssemblySta
 
 type EquipmentReceipt = Readonly<{receiptId:string;part:StarportAssemblyPart;accepted:true}>;
 type StoredAssembly = Pick<StarportAssemblyState,'revision'|'installed'|'ignited'>;
-type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[];
+type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[]; snowReadyAt?:Record<string,number>;
  boosterReceipt?:string; snowWingReceipt?:string; navigationReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly; storedIce?:number };
 // Single actual crystal column; 2 game days of open-window regeneration.
 type IceState={open:boolean;lastAt:number;growMs:number;transition?:{toOpen:boolean;endsAt:number};publicStock:number;receipts:Record<string,string>};
 const regrowMs=2*600_000;
-type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState };
+type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3 };
 const iceShard='ice-crystal-shard',stardust='stardust';
 const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
 const readProfile=(p:Inventory|undefined):BoosterForgeProfile=>({
@@ -38,7 +39,8 @@ export function createUndergroundInventoryStore(dir:string){
  let state:State=existsSync(file)?JSON.parse(readFileSync(file,'utf8')) as State:empty();
  function valid(s:State){
   return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
-   (!s.vault||encounterId(s.vault.encounterId))&&
+   (!s.vault||encounterId(s.vault.encounterId))&&(s.guardianStage===undefined||[1,2,3].includes(s.guardianStage))&&
+   (!s.survival||Array.isArray(s.survival.players)&&Array.isArray(s.survival.drops)&&s.survival.players.every(p=>principal(p.id)&&Number.isFinite(p.health)&&p.health>=0&&p.health<=100&&count(p.lastSequence)&&count(p.spawnSequence)))&&
    (!s.ice||typeof s.ice.open==='boolean'&&Number.isFinite(s.ice.lastAt)&&s.ice.lastAt>=0&&Number.isFinite(s.ice.growMs)&&s.ice.growMs>=0&&s.ice.growMs<=regrowMs&&count(s.ice.publicStock)&&!!s.ice.receipts&&Object.values(s.ice.receipts).every(x=>typeof x==='string')&&(!s.ice.transition||typeof s.ice.transition.toOpen==='boolean'&&Number.isFinite(s.ice.transition.endsAt)&&s.ice.transition.endsAt>=s.ice.lastAt))&&
    (!s.forge||s.forge.version===2&&count(s.forge.revision)&&typeof s.forge.coreInstalled==='boolean'&&Array.isArray(s.forge.receipts))&&
    !!s.players&&typeof s.players==='object'&&Object.entries(s.players).every(([id,p])=>principal(id)&&typeof p.pickaxe==='boolean'&&
@@ -49,6 +51,7 @@ export function createUndergroundInventoryStore(dir:string){
     (p.assembly===undefined||validAssembly(p.assembly)&&(!p.assembly.installed.includes('booster')||!!p.boosterReceipt)&&(!p.assembly.installed.includes('snow-wing')||!!p.snowWingReceipt)&&(!p.assembly.installed.includes('navigation-core')||!!p.navigationReceipt))&&
     (p.storedIce===undefined||count(p.storedIce))&&
     (p.snowballs===undefined||Number.isInteger(p.snowballs)&&p.snowballs>=0&&p.snowballs<=snowResourceLimit)&&
+    (p.snowReadyAt===undefined||Object.entries(p.snowReadyAt).every(([id,at])=>mineSnowSiteIds.includes(id)&&count(at)))&&
     (p.collectedSnow===undefined||Array.isArray(p.collectedSnow)&&p.collectedSnow.every(k=>mineSnowSiteIds.includes(k))&&new Set(p.collectedSnow).size===p.collectedSnow.length)&&
     [p.fragments,p.cores].every(b=>!!b&&typeof b==='object'&&Object.entries(b).every(([k,v])=>mineral(k)&&Number.isSafeInteger(v)&&v>=0)));
  }
@@ -112,6 +115,27 @@ export function createUndergroundInventoryStore(dir:string){
    ice.receipts[key]=operation;next.ice=ice;save(next);return true;
   },
   materialForgeProfile(id:string){if(principal(id))return iceProfile(id);},
+  survivalSnapshot:()=>structuredClone(state.survival),
+  carriedOre(id:string){
+   if(!principal(id))return [];
+   const b=state.players[id];
+   return (['fragments','cores'] as const).flatMap(kind=>Object.entries(b?.[kind]??{}).filter(([,count])=>count>0).map(([mineral,count])=>({id:kind+'/'+mineral,count})));
+  },
+  commitSurvival(snapshot:UndergroundSurvivalSnapshot,change?:UndergroundSurvivalOreChange):undefined{
+   const next=structuredClone(state);next.survival=structuredClone(snapshot);
+   if(change){
+    if(!principal(change.playerId))throw Error('Invalid survival owner');
+    const b=bag(next,change.playerId),stacks=change.kind==='finish-trip'?change.remove:change.credit;
+    for(const stack of stacks){
+     const [kind,id,...rest]=stack.id.split('/');
+     if(rest.length||kind!=='fragments'&&kind!=='cores'||!id||!mineral(id)||!count(stack.count)||stack.count===0)throw Error('Invalid survival ore');
+     const prior=b[kind][id]??0,amount=prior+(change.kind==='finish-trip'?-stack.count:stack.count);
+     if(!count(amount))throw Error('Insufficient survival ore');
+     b[kind][id]=amount;
+    }
+   }
+   save(next);return undefined;
+  },
   mining:()=>structuredClone(state.mining),
   forgeSnapshot:()=>structuredClone(state.forge),
   forgeProfile(id:string){if(principal(id))return readProfile(state.players[id]);},
@@ -166,6 +190,11 @@ export function createUndergroundInventoryStore(dir:string){
    if(state.vault)return 'already-open' as const;
    const next=structuredClone(state);next.vault={encounterId:id};save(next);return 'opened' as const;
   },
+  guardianStage:()=>state.guardianStage??1,
+  commitGuardianStage(stage:1|2|3){
+   if(state.vault||stage!==(state.guardianStage??1)+1)throw Error('Invalid guardian stage transition');
+   save({...state,guardianStage:stage});
+  },
   vaultOpened:()=>!!state.vault,
   /** Caller must validate the actual vault pickup foot and current
    * authorization. The durable gate proof and one-time receipt share
@@ -206,13 +235,22 @@ export function createUndergroundInventoryStore(dir:string){
    const next=structuredClone(state);bag(next,id).assembly={revision:assembly.revision,installed:[...assembly.installed],ignited:assembly.ignited};save(next);return true;
   },
   inventory(id:string){if(!principal(id))return;return structuredClone(state.players[id]??{pickaxe:false,fragments:{},cores:{}});},
-  async collectSnowballOnce(id:string,siteId:string){
+  snowballCollected(id:string,siteId:string,now:number){
+   const p=state.players[id];return p?.collectedSnow?.includes(siteId)===true&&now<(p.snowReadyAt?.[siteId]??0);
+  },
+  spendSnowball(id:string,guard:()=>boolean){
+   if(!principal(id)||!(state.players[id]?.snowballs??0)||!guard())return false;
+   const next=structuredClone(state);bag(next,id).snowballs!--;save(next);return true;
+  },
+  async collectSnowballOnce(id:string,siteId:string,now=Date.now()){
    if(!principal(id)||!mineSnowSiteIds.includes(siteId))return 'rejected' as const;
    const old=state.players[id];
-   if(old?.collectedSnow?.includes(siteId))return 'already-collected' as const;
+   if(!count(now))return 'rejected' as const;
+   if(old?.collectedSnow?.includes(siteId)&&now<(old.snowReadyAt?.[siteId]??0))return 'already-collected' as const;
    if((old?.snowballs??0)>=snowResourceLimit)return 'rejected' as const;
    const next=structuredClone(state),b=bag(next,id);
-   b.snowballs=(b.snowballs??0)+1;b.collectedSnow=[...(b.collectedSnow??[]),siteId];
+   b.snowballs=(b.snowballs??0)+1;b.collectedSnow=[...new Set([...(b.collectedSnow??[]),siteId])];
+   b.snowReadyAt={...b.snowReadyAt,[siteId]:now+10_000};
    save(next);return 'granted' as const;
   },
   async grantPickaxeOnce(id:string){

@@ -21,6 +21,8 @@ import { isIcePalaceThroneRecord } from './ice-throne-site.js';
 import {
   createCableLineAuthority, type CableLineFrame,
 } from './cable-line-authority.js';
+import {parseGuardianIntent} from '../shared/vault-guardian-protocol.js';
+import {parseMineCombatIntent} from './mounted-mine-combat-runtime.js';
 import { createIcePalaceRiteAuthority } from './ice-palace-rite-authority.js';
 import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
@@ -135,6 +137,7 @@ type Options = {
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
   undergroundRuntime?:MountedUndergroundRuntime;
+  mountedZodiac?:ReturnType<typeof import('./mounted-zodiac-runtime.js').createMountedZodiacRuntime>;
   mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
   mountedIcePalace?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;supports:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean}>;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
@@ -1569,11 +1572,12 @@ export async function createPresenceServer(options: Options = {}) {
       reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
         const domain = worldDomains.get(targetDomain);
         if (!domain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'invalid-target' };
-        if (targetDomain === sourceDomain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
+        const recovery=underground&&options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain);
+        if (targetDomain === sourceDomain&&!recovery) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
         if (cableRideStore.get(String(peer.id))) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'riding' };
         }
-        if (!options.resolveWorldDomainTransfer) {
+        if (!options.resolveWorldDomainTransfer&&!recovery) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'locked' };
         }
         const accepted = peer.record;
@@ -1586,7 +1590,7 @@ export async function createPresenceServer(options: Options = {}) {
         }
         let decision;
         try {
-          decision = await options.resolveWorldDomainTransfer({
+          decision = recovery?(options.mountedGuestMotion?.supportsStep(targetDomain,recovery,recovery,0)?{kind:'accepted' as const,targetDomain,landing:recovery}:{kind:'rejected' as const,reason:'unsafe-recovery'}):await options.resolveWorldDomainTransfer!({
             playerId: String(peer.id), principalId:peer.guestPrincipal,requestId, sourceDomain, sourceRevision,
             acceptedPose: { ...acceptedWorldFoot, yaw: accepted.yaw / 65535 * Math.PI * 2 },
             targetDomain,
@@ -1664,13 +1668,33 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function undergroundContext(peer:Peer):UndergroundContext|undefined{
-    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||
-       !(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/')))return;
+    if(!(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/')))return;
+    return authenticatedContact(peer);
+  }
+  function authenticatedContact(peer:Peer):UndergroundContext|undefined{
+    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
     return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
+  }
+  const zodiacPublishedAt=new WeakMap<Peer,number>();
+  function zodiacContact(peer:Peer){
+    const context=authenticatedContact(peer);if(!context)return;
+    const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
+    const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
+    return {peerId:peer.id,context,available:!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+  }
+  function publishZodiac(peer:Peer,force=false){
+    if(!options.mountedZodiac)return;
+    const time=now();if(!force&&time-(zodiacPublishedAt.get(peer)??-Infinity)<1000)return;
+    const c=zodiacContact(peer);if(!c)return;
+    zodiacPublishedAt.set(peer,time);send(peer,JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)}));
+  }
+  function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
+    if(!options.mountedZodiac||!allowEvent(peer,now())||message.domainRevision!==peer.worldRevision||peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return;
+    try{const c=zodiacContact(peer);if(c&&options.mountedZodiac.action(c,message.intent))publishZodiac(peer,true);}catch{/* no grant on failure */}
   }
   function refreshUnderground(peer:Peer,force=false){
     const c=undergroundContext(peer),runtime=options.undergroundRuntime;
@@ -1702,7 +1726,8 @@ export async function createPresenceServer(options: Options = {}) {
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
-         c.domainId==='underground/warrior-city'&&!!(parseForgeIntent(intent)||parseMaterialStockIntent(intent))||c.domainId==='underground/palace'&&!!parseVaultNavigationIntent(intent)))return;
+         c.domainId==='underground/mine'&&!!parseMineCombatIntent(intent)||
+         c.domainId==='underground/warrior-city'&&!!(parseForgeIntent(intent)||parseMaterialStockIntent(intent))||c.domainId==='underground/palace'&&!!(parseVaultNavigationIntent(intent)||parseGuardianIntent(intent))))return;
     peer.undergroundSequence=message.sequence;
     try{
       // A passenger is bound to the server-controlled transport until its
@@ -1930,6 +1955,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
       if(flightBlocks(peer)&&message.kind!=='world-domain-transfer')return;
+      if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='cable-ride-request'){
         void requestCableRide(peer,message);
@@ -2252,8 +2278,9 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function sendSnapshots() {
-    try{options.undergroundRuntime?.tick?.();}catch{/* storage failure: retry without granting */}
-    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);}
+    try{const runtime=options.undergroundRuntime;runtime?.observe?.([...peers.values()].flatMap(p=>{const c=authenticatedContact(p);return c?[c]:[];}));runtime?.tick?.();}catch{/* storage failure: retry without granting */}
+    try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
+    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {

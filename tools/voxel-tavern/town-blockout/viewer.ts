@@ -19,7 +19,8 @@ import type { CastleIceSlideLanding, createCastleIceSlideActivity } from './ice-
 import { createIcePalaceCrown } from './ice-palace-crown';
 import './ice-palace-crown.css';
 import { buildPostLandmark, setPostOpeningReady } from './landmark-post';
-import { buildTownOfficeLandmark } from './landmark-town-office';
+import { buildTownOfficeLandmark,STAR_RING_SOCKETS } from './landmark-town-office';
+import {zodiacStarStoneIds} from '../../../src/shared/zodiac-star-stones';
 import { buildCultureLandmark } from './landmark-culture';
 import { buildMarketLandmark, marketOxSite } from './landmark-market';
 import { buildIcePlayProps, buildLakesideLandmark } from './landmark-lakeside';
@@ -198,6 +199,7 @@ import { createCourtyardSeatSpots, createIceThroneSpots, createRailwayStationSpo
 import { createTownLights } from './town-lights';
 import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
+import {guardianTargets} from '../../../src/shared/vault-guardian-protocol';
 import { mountUndergroundDomainHost } from './underground-domain-host';
 import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
 import { r30DeepTransitContracts } from './town-c-r30-deep-assembly';
@@ -365,7 +367,7 @@ function ensureWestCraterRoad() {
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
-      deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true},
+      deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true,readGuardian:()=>presence.undergroundRuntime.read()?.guardian},
       ...presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
@@ -2903,7 +2905,7 @@ function aimedSnowWall() {
 
 function formalSnowStock(){
   const room=formalUndergroundRoom();
-  if((room!=='underground/mine'&&room!=='underground/crystal')||undergroundTransferPending||presence.undergroundRuntime.transportPending())return;
+  if((room!=='underground/mine'&&room!=='underground/crystal'&&room!=='underground/palace')||undergroundTransferPending||presence.undergroundRuntime.transportPending())return;
   const foot=presence.acceptedWorldDomainFoot();
   if(!foot||foot.domainId!==room||Math.hypot(x-foot.east,n-foot.north,ground-foot.height)>.6)return;
   const stock=presence.undergroundRuntime.read()?.snowCombat;
@@ -3410,6 +3412,15 @@ function formalUndergroundAction(){
   if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
   if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
   const live=presence.undergroundRuntime.read();
+  if(live?.survival?.spawn)return {label:live.survival.spawn.kind==='wake'?'醒来 · 返回小镇':'恢复 · 返回篝火',run(){requestFormalUndergroundTransfer(live.survival!.spawn!.point.layer);}};
+  if(live?.survival?.down)return {label:'倒地 · 等待救援或苏醒',run(){}};
+  if(room==='underground/palace'&&live?.guardian?.pose==='fighting'&&live.held==='pickaxe'&&undergroundRenderParent){
+    const hit=new Raycaster(camera.position,camera.getWorldDirection(new Vector3()),0,2.6).intersectObject(undergroundRenderParent,true).find(h=>{
+      for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;
+    });
+    const target=guardianTargets.find(t=>t.id===hit?.object.name);
+    if(target)return {label:'挥镐 · '+(target.kind==='joint'?'关节':target.kind==='armour'?'冰甲':'核心'),run(){presence.undergroundRuntime.send({action:'guardian',operation:'strike',targetId:target.id});}};
+  }
   if(!live&&presence.undergroundRuntime.transportPending())return {label:'运输回执暂不可用 · 等待重新同步',run(){}};
   const lift=live?.lift?.receipt;
   // During a trip the only action is a server-confirmed arrival request.
@@ -3532,6 +3543,40 @@ function formalFirstShaftAction(){
   }};
   return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};
 }
+const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+function zodiacAction(){
+ const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;
+ const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;
+ const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};
+ if(held)return;
+ for(const stone of s.stones){
+  const site=s.sites.find(p=>p.id===stone.id);
+  if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
+  if(stone.phase==='origin'&&site?.available&&near(site.stand,1)){
+   const prepare=site.prepared<site.steps;
+   return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
+  }
+ }
+}
+const zodiacArt=new Group();zodiacArt.name='server-zodiac-star-stones';
+const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new MeshLambertMaterial({color:0xe8bc65,emissive:0x563100});
+let zodiacArtKey='';
+function syncZodiacArt(){
+ const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
+ if(!s){zodiacArt.removeFromParent();return;}
+ const target=s.domainId==='summit'?cloudRoute.scene:scene;
+ target.add(zodiacArt);
+ const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
+ for(const stone of s.stones){
+  if(stone.phase==='origin'&&stone.origin)add(stone.origin,.55);
+  if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
+  if(stone.phase==='ring'&&s.domainId==='town'){
+   const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
+   if(slot&&plot)add({east:plot.origin[0]+slot[0],height:plot.origin[2]+slot[1],north:plot.origin[1]-slot[2]},0);
+  }
+ }
+}
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;
   const flight=presence.goalBFlight.snapshot();
@@ -3542,6 +3587,7 @@ function currentAction() {
     if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};
     if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};
   }
+  const starAction=zodiacAction();if(starAction)return starAction;
   if(formalUndergroundRoom())return formalUndergroundAction();
   const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;
   if(presence.persistentGuestMode()){
@@ -3803,7 +3849,7 @@ function lookAllowed() {
   return walking && !presence.goalBFlight.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
-function moveAllowed() { return lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
+function moveAllowed() { const s=presence.undergroundRuntime.read()?.survival;return !s?.down&&!s?.spawn&&lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
 function skatesOnIce() {
   return lakeSkating.enabled() && airHeight === undefined && isLakeSkateIce(x, n) &&
     Math.abs(ground - grid.heightAt(x, n)) <= .16;
@@ -4995,6 +5041,7 @@ function renderGoalADomain(frameSeconds: number) {
 }
 
 renderer.setAnimationLoop(now => {
+  syncZodiacArt();
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;
@@ -5201,7 +5248,10 @@ renderer.setAnimationLoop(now => {
       airHeight !== undefined ? '腾空' : skatesOnIce() ? '滑冰' : sprint ? '疾跑' : '行走';
     const mineGuidance=formalUndergroundRoom()==='underground/mine'&&undergroundDomain?.kind==='ready'?
       undergroundDomain.crouchGuidance():undefined;
-    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}`;
+    const combat=formalUndergroundRoom()?presence.undergroundRuntime.read():undefined;
+    const lifeText=combat?.survival?' · 生命 '+Math.ceil(combat.survival.health)+'/'+combat.survival.maxHealth:'';
+    const guardianText=combat?.guardian?.pose==='fighting'?' · 守库 '+['','石躯','冰甲','双核'][combat.guardian.stage]+' '+Math.ceil(combat.guardian.stageRemaining)+'/'+combat.guardian.stageHealth+(combat.guardian.stage===3?' '+({stone:'石核',ice:'冰核',both:'双核',neither:'无'}[combat.guardian.coreWindow]):'')+(combat.guardian.warning?' · '+(combat.guardian.warning.kind==='sweep'?'横扫预警':'冰掷预警'):''):'';
+    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}${lifeText}${guardianText}`;
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
   const poseSession = presence.selfId();
@@ -5239,6 +5289,8 @@ renderer.setAnimationLoop(now => {
       }
     }
   }
+  const life=formalUndergroundRoom()?presence.undergroundRuntime.read()?.survival:undefined;
+  if(life?.spawn&&!undergroundTransferPending)requestFormalUndergroundTransfer(life.spawn.point.layer);
   const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
   const pumpHeld=!!pumpLive&&(dreamEKey||formalPumpTouch!==undefined)&&walking&&moveAllowed()&&!undergroundTransferPending&&!presence.undergroundRuntime.transportPending();
   if(!pumpHeld&&pumpLive?.pump?.snapshot.operator===pumpLive?.playerId&&pumpLive?.pump&&performance.now()-lastFormalPumpAt>=350){
