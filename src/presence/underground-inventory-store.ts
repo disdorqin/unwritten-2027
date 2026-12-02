@@ -16,7 +16,7 @@ type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Recor
 // Single actual crystal column; 2 game days of open-window regeneration.
 type IceState={open:boolean;lastAt:number;growMs:number;transition?:{toOpen:boolean;endsAt:number};publicStock:number;receipts:Record<string,string>};
 const regrowMs=2*600_000;
-type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3 };
+type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3; crystalGateOpen?:true };
 const iceShard='ice-crystal-shard',stardust='stardust';
 const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
 const readProfile=(p:Inventory|undefined):BoosterForgeProfile=>({
@@ -39,6 +39,7 @@ export function createUndergroundInventoryStore(dir:string){
  let state:State=existsSync(file)?JSON.parse(readFileSync(file,'utf8')) as State:empty();
  function valid(s:State){
   return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
+   (s.crystalGateOpen===undefined||s.crystalGateOpen===true)&&
    (!s.vault||encounterId(s.vault.encounterId))&&(s.guardianStage===undefined||[1,2,3].includes(s.guardianStage))&&
    (!s.survival||Array.isArray(s.survival.players)&&Array.isArray(s.survival.drops)&&s.survival.players.every(p=>principal(p.id)&&Number.isFinite(p.health)&&p.health>=0&&p.health<=100&&count(p.lastSequence)&&count(p.spawnSequence)))&&
    (!s.ice||typeof s.ice.open==='boolean'&&Number.isFinite(s.ice.lastAt)&&s.ice.lastAt>=0&&Number.isFinite(s.ice.growMs)&&s.ice.growMs>=0&&s.ice.growMs<=regrowMs&&count(s.ice.publicStock)&&!!s.ice.receipts&&Object.values(s.ice.receipts).every(x=>typeof x==='string')&&(!s.ice.transition||typeof s.ice.transition.toOpen==='boolean'&&Number.isFinite(s.ice.transition.endsAt)&&s.ice.transition.endsAt>=s.ice.lastAt))&&
@@ -190,6 +191,8 @@ export function createUndergroundInventoryStore(dir:string){
    if(state.vault)return 'already-open' as const;
    const next=structuredClone(state);next.vault={encounterId:id};save(next);return 'opened' as const;
   },
+  crystalGateOpened:()=>state.crystalGateOpen===true,
+  commitCrystalGateOpen(){if(!state.crystalGateOpen)save({...state,crystalGateOpen:true});},
   guardianStage:()=>state.guardianStage??1,
   commitGuardianStage(stage:1|2|3){
    if(state.vault||stage!==(state.guardianStage??1)+1)throw Error('Invalid guardian stage transition');

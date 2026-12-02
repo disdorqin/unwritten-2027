@@ -368,7 +368,15 @@ function ensureWestCraterRoad() {
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
       deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true,readGuardian:()=>presence.undergroundRuntime.read()?.guardian},
-      ...presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer),
+      ...(()=>{
+       const bridges=presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer);
+       return {...bridges,crystalBridge:{...bridges.crystalBridge,monkeySeat:{
+        acceptsSite:site=>{const s=presence.zodiacStars.read()?.sites.find(p=>p.id==='monkey');return !!s&&Math.hypot(s.stand.east-site.stand.east,s.stand.north-site.stand.north,s.stand.height-site.stand.height)<.01;},
+        read:()=>{const s=presence.zodiacStars.read(),stone=s?.stones.find(p=>p.id==='monkey'),site=s?.sites.find(p=>p.id==='monkey');return stone&&site?{atOrigin:stone.phase==='origin',resonant:site.available}:undefined;},
+        readPlayerId:()=>presence.undergroundRuntime.read()?.playerId,isAimingAt:undergroundCanSee,
+        dispatch:()=>{const stone=presence.zodiacStars.read()?.stones.find(p=>p.id==='monkey');if(stone)presence.zodiacStars.send({action:'pickup',id:'monkey',revision:stone.revision});}
+       }}};
+      })(),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
       },
@@ -3396,6 +3404,8 @@ function formalUndergroundAction(){
   }
   const camp=room==='underground/mine'?host.mounted.campPrompt():undefined;
   if(live?.pickaxe&&camp?.kind==='pickaxe')return {label:camp.label,run(){if(presence.undergroundRuntime.read()?.pickaxe?.claimed===false)void host.mounted.pressCamp(camp.id);}};
+  const monkey=host.crystalHost?.monkey?.prompt();
+  if(monkey)return {label:monkey.label,run(){host.crystalHost?.monkey?.press(monkey.id);}};
   const crystal=host.crystalHost?.prompt();
   if(crystal)return {label:crystal.label,run(){host.crystalHost?.press(crystal.id);}};
   const pump=host.deepHost.mounted?.pumpPrompt();
@@ -3515,7 +3525,7 @@ function zodiacAction(){
  for(const stone of s.stones){
   const site=s.sites.find(p=>p.id===stone.id);
   if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
-  if(stone.phase==='origin'&&site?.available&&near(site.stand,1)){
+  if(stone.phase==='origin'&&site?.available&&!site.authoredArt&&near(site.stand,site.reach??1)){
    const prepare=site.prepared<site.steps;
    return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
   }
@@ -3532,7 +3542,7 @@ function syncZodiacArt(){
  target.add(zodiacArt);
  const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
  for(const stone of s.stones){
-  if(stone.phase==='origin'&&stone.origin)add(stone.origin,.55);
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,.55);
   if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
   if(stone.phase==='ring'&&s.domainId==='town'){
    const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');

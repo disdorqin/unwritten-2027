@@ -17,6 +17,7 @@ import {createMountedForgeRuntime,type MountedForgePolicy} from '../../../src/pr
 import {createMountedVaultNavigationRuntime} from '../../../src/presence/mounted-vault-navigation-runtime';
 import {createMountedVaultCombatRuntime} from '../../../src/presence/mounted-vault-combat-runtime';
 import {createMountedMineCombatRuntime} from '../../../src/presence/mounted-mine-combat-runtime';
+import {createMountedCrystalRuntime} from '../../../src/presence/mounted-crystal-runtime';
 import {guardianTargets,guardianBody,type GuardianTarget} from '../../../src/shared/vault-guardian-protocol';
 import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
 
@@ -42,12 +43,20 @@ export function createMountedPresenceUnderground(options:Readonly<{
  let gameplay:ReturnType<typeof createUndergroundGameplayRuntime>|undefined;
  let guardian:ReturnType<typeof createMountedVaultCombatRuntime>|undefined;
  let mineCombat:ReturnType<typeof createMountedMineCombatRuntime>|undefined;
+ let crystal:ReturnType<typeof createMountedCrystalRuntime>|undefined;
  const mineRoom=(id:string)=>'mine1/'+id;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
   waterBridge:{readWaterSnapshot:options.water.tonight},
   oreBridge:{acceptsSite:()=>true,readTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,readCores:()=>gameplay?.mining.readLayer('underground/mine').cores},
   readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
   encounterBridge:{acceptGroup:g=>mineRoom(g.id),readActors:()=>mineCombat?.snapshot()},
+  ...(options.inventory&&options.interlayer?{crystalBridge:{
+   acceptsFrame(frame,room){
+    const d=domains.get(frame.domainId);
+    return frame.domainId==='underground/crystal'&&!!d?.origin&&distance(d.origin,room.origin)<.001&&d.width===room.bounds.width&&d.depth===room.bounds.depth&&d.height===room.bounds.height;
+   },
+   readGateStage:()=>crystal?.state()??'closed' as const,readLightBudget:()=>2,
+  }}:{}),
   ...(options.interlayer?{interlayerRide:{read:()=>transport?.ride(),now:options.interlayer.now,lowerOpeningCertified:()=>true}}:{}),
   deepRooms:{
    readVaultOpen:options.inventory?.vaultOpened,
@@ -67,7 +76,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  // C's exact physical port runs on this server-owned crater/mine host; its
  // existence alone does not open the well or authorize a transfer.
  const firstShaft=host.firstShaft;
- const keys=new Set(['underground/mine','underground/mine-2','underground/warrior-city','underground/palace',...r30DepthLinks.map(r30LinkDomain)]);
+ const keys=new Set(['underground/mine','underground/crystal','underground/mine-2','underground/warrior-city','underground/palace',...r30DepthLinks.map(r30LinkDomain)]);
  // A cm wire round-trip can round a shared endpoint slightly outside the
  // mathematically closed ramp interval. Snap only within the maximum
  // centimetre quantization error of the original surveyed endpoint.
@@ -85,7 +94,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
   foot=p;
   try{
    const w=options.water.tonight(),ride=transport?.ride(),phase=ride&&options.interlayer!.now()>=ride.departedAt+ride.travelMs?'arrived':'moving';
-   const key=p.domainId+'/'+w.nightOrdinal+'/'+w.level+'/'+(ride?.id??0)+'/'+phase+'/'+(options.inventory?.vaultOpened()??false);
+   const key=p.domainId+'/'+w.nightOrdinal+'/'+w.level+'/'+(ride?.id??0)+'/'+phase+'/'+(options.inventory?.vaultOpened()??false)+'/'+(crystal?.state()??'closed');
    if(key!==contextKey){host.mounted.sync();contextKey=key;}
    return fn();
   }finally{foot=undefined;}
@@ -333,13 +342,32 @@ export function createMountedPresenceUnderground(options:Readonly<{
    });
   }
  }
+ const crystalHost=host.crystalHost,crystalContract=crystalHost?.contract;
+ if(inventory&&clock&&firstShaftPolicy&&mineCombat&&crystalContract){
+  host.mounted.sync();
+  if(crystalHost.mounted&&host.mounted.hasCrystalMouth()){
+   crystal=createMountedCrystalRuntime({contract:crystalContract,inventory,now:clock,
+    admitted:c=>firstShaftPolicy.hasMineArrival(c.principalId),cleared:()=>mineCombat!.isSectionCleared('mine'),
+    certified:()=>!!crystalHost.mounted&&host.mounted.hasCrystalMouth(),
+    supports:c=>supportsStep(c.domainId,c.foot,c.foot),
+    seesLever:(c,side)=>canSee(c,side==='mine'?crystalContract.winchAim:crystalContract.returnAim,2.6)
+   });
+  }
+ }
+ // Candidate resonance cadence: 4 seconds out of every 10, based on the
+ // common server clock. It cannot be selected by a player or client.
+ const monkeyAvailable=()=>crystal?.state()==='open'&&!!clock&&clock()%10_000<4000;
+ function canAcquireMonkey(c:UndergroundContext){
+  const s=crystalHost?.monkey?.site;
+  return !!s&&c.domainId===s.domainId&&monkeyAvailable()&&distance(c.foot,s.stand)<=.35&&canSee(c,s.aim,2.6);
+ }
  const vault=inventory?createMountedVaultNavigationRuntime({inventory,supportsInteraction(c){
   const s=withFoot({domainId:c.domainId,...c.foot},()=>host.deepAssembly.navigationCoreSocket());
   return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
  }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,
   // Read-only survey for same-host traversal verification; never exposed on wire.
-  survey:{encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
+  survey:{mineFloor:(e:number,n:number)=>host.passageAt(e,n)?.floor,crystal:crystalContract,monkeySeat:crystalHost?.monkey?.site,encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
 }

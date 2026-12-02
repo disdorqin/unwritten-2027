@@ -41,6 +41,7 @@ export type MountedCablePolicy=Readonly<{
  undergroundVaultRuntime?:MountedUndergroundRuntime;
  undergroundCombatRuntime?:MountedUndergroundRuntime;
  undergroundMineCombatRuntime?:MountedUndergroundRuntime;
+ undergroundCrystalRuntime?:MountedUndergroundRuntime;
  zodiacGeometry?:import('./mounted-zodiac-runtime.js').MountedZodiacGeometry;
  supportsSummitWingClaim?:(foot:CableRideLanding)=>boolean;
  worldTransferPolicies?:readonly WorldTransferPolicy[];

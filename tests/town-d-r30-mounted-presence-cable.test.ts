@@ -8,6 +8,7 @@ import {WebSocket} from 'ws';
 import {createPresenceServer} from '../src/presence/server';
 import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
 import {createUndergroundInventoryStore} from '../src/presence/underground-inventory-store';
+import {createUndergroundFirstShaftFileStore} from '../src/presence/underground-first-shaft-runtime';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state';
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/presence/world-domain-registry';
 import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
@@ -21,13 +22,15 @@ test('certify real mounted two-line services, use canonical clocks and support f
  const authority=createCableLineAuthority(()=>now);
  const inventoryDir=await mkdtemp(join(tmpdir(),'unwritten-flight-mount-'));
  const inventory=createUndergroundInventoryStore(inventoryDir);
- const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch,undergroundInventory:inventory,water:createUndergroundWaterState({dawnEpoch,now:()=>now}),interlayer:{store:{load:()=>undefined,save:()=>{}},checkpoint:()=>undefined}});
+ const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch,undergroundInventory:inventory,firstShaft:{store:createUndergroundFirstShaftFileStore(inventoryDir),nightWindowOpen:()=>true},water:createUndergroundWaterState({dawnEpoch,now:()=>now}),interlayer:{store:{load:()=>undefined,save:()=>{}},checkpoint:()=>undefined}});
  try{
   console.log('mounted authority certificate',policy.certification);
   assert.ok(policy.zodiacGeometry,'real office ring');
   console.log('mounted star sites',policy.zodiacGeometry.sites.map(s=>s.id),policy.zodiacGeometry.ring);
   for(const site of policy.zodiacGeometry.sites)assert.ok(policy.zodiacGeometry.supports(site.stand),site.id);
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='snake'));
+  assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='monkey'),'actual crystal stone site is registered');
+  assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
   console.log('actual starport ground-roll certificate',policy.starport);
   const wing={east:366.62,north:1692.10,height:800,yaw:0};
