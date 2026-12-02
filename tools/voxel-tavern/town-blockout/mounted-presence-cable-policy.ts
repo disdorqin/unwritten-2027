@@ -214,7 +214,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
       if(base===undefined||h>base+30)return false;
       if(e<0)return h<=base+1.8&&!westWalk.supports({east:e,north:n,height:base});
       return layout.plots.some(p=>Math.abs(e-p.origin[0])<p.footprint[0]/2+r&&Math.abs(n-p.origin[1])<p.footprint[1]/2+r)||
-        scenery.blocked(e,n)||districts.blocked(e,n)||streets.blocked(e,n)||forest.blocked(e,n)||frontWalk.blocked(e,n,h);
+        scenery.blocked(e,n)||districts.blocked(e,n)||streets.blocked(e,n)||forest.blocked(e,n)||frontWalk.blocked(e,n,h,r);
     },
     waterAt:(e,n)=>e>=0&&grid.terrainReadyAt(e,n)&&isWater(e,n),
   }):undefined;
@@ -242,6 +242,6 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }
   return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
-   lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
+   lines,front,rear,westWalk,underground,sky,aircraft,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
 }

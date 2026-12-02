@@ -4,6 +4,7 @@ import {northRidgeCableAnchors} from './north-ridge-350-terrain';
 import {createNorthRidgeCableClock} from './north-ridge-cable-clock';
 import {STATION_BOARD_TEXTS} from './front-ridge-switchback-road';
 import {finishNightBAudit} from './town-night-b-audit-slices';
+import {createRidgeSpatialIndex} from './town-d-r30-spatial';
 
 type P={east:number;north:number;height:number};
 type Tower=P&{ground:number;station?:boolean};
@@ -352,9 +353,17 @@ export function mountRidgeCableFacilities(owner:Object3D,field:FrontRidgeR30Fiel
  function updateView(e:number,n:number){
   for(const c of tiers){const d=Math.hypot(e-c.east,n-c.north);c.near.visible=c.near.visible?d<150:d<120;if(c.far)c.far.visible=!c.near.visible}
  }
+ // Exact broad phase for static authored OBBs, including the parked cars.
+ // Radius queries still apply the original rotated narrow-phase test.
+ const collision=createRidgeSpatialIndex(solids.map(s=>({...s,c:Math.cos(s.yaw),a:Math.sin(s.yaw)})),s=>{
+  const w=Math.abs(s.c)*s.w/2+Math.abs(s.a)*s.d/2,d=Math.abs(s.a)*s.w/2+Math.abs(s.c)*s.d/2;
+  return {west:s.e-w,east:s.e+w,south:s.n-d,north:s.n+d};
+ });
  return {group,survey,clock,update,presentOperational,updateView,visibleInstances:()=>batches.reduce((n,b)=>n+(b.visible?b.count:0),0),blocked(e:number,n:number,y:number,r=.27){
-  return !disposed&&solids.some(s=>{const dx=e-s.e,dn=n-s.n,c=Math.cos(s.yaw),a=Math.sin(s.yaw),x=dx*c+dn*a,z=-dx*a+dn*c;
-   return y+1.8>s.bottom&&y<s.top&&Math.hypot(Math.max(0,Math.abs(x)-s.w/2),Math.max(0,Math.abs(z)-s.d/2))<r})
+  return !disposed&&collision.some(e,n,r,s=>{
+   if(y+1.8<=s.bottom||y>=s.top)return false;
+   const dx=e-s.e,dn=n-s.n,x=dx*s.c+dn*s.a,z=-dx*s.a+dn*s.c;
+   return Math.hypot(Math.max(0,Math.abs(x)-s.w/2),Math.max(0,Math.abs(z)-s.d/2))<r})
  },setNight(night:boolean){const lit=night&&!operational;lamp.emissive.set(lit?'#e9c58e':'#000000');lamp.emissiveIntensity=lit?.65:0;lights.forEach(l=>l.intensity=lit?8:0)},
  dispose(){if(disposed)return;disposed=true;group.removeFromParent();batches.forEach(b=>b.dispose());geometry.dispose();materials.forEach(m=>m.dispose());lines.forEach(l=>{l.geometry.dispose();(l.material as LineBasicMaterial).dispose()});boards.forEach(b=>{b.geometry.dispose();b.material.map?.dispose();b.material.dispose()})}};
 }

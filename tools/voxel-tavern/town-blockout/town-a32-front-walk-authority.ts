@@ -17,5 +17,13 @@ export function createA32FrontWalkAuthority(groups:readonly Group[],ground:Groun
  const cell=(e:number,n:number)=>cells.get(Math.floor(e/cellSize)+','+Math.floor(n/cellSize));
  const fallback=createNightBFrontFloorSupport(ground,[]);
  return {supportAt(e:number,n:number){const c=cell(e,n);if(!c)return fallback(e,n);c.support??=createNightBFrontFloorSupport(ground,c.floors);return c.support(e,n);},
- blocked(e:number,n:number,h:number,r=.27,body=1.8){return (cell(e,n)?.solids??[]).some(b=>h+.025<b.max[1]!&&h+body-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-e,e-b.max[0]!),Math.max(0,b.min[2]!+n,-n-b.max[2]!))<r);}};
+ blocked(e:number,n:number,h:number,r=.27,body=1.8){
+  if(![e,n,h,r,body].every(Number.isFinite)||r<0)return true;
+  // Aircraft radius is 1.9m, not the walker .27m. Query every touched cell,
+  // retaining exact body/box tests, including adjacent-cell obstacles.
+  for(let x=Math.floor((e-r)/cellSize);x<=Math.floor((e+r)/cellSize);x++)
+   for(let z=Math.floor((n-r)/cellSize);z<=Math.floor((n+r)/cellSize);z++)
+    if((cells.get(x+','+z)?.solids??[]).some(b=>h+.025<b.max[1]!&&h+body-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-e,e-b.max[0]!),Math.max(0,b.min[2]!+n,-n-b.max[2]!))<r))return true;
+  return false;
+ }};
 }
