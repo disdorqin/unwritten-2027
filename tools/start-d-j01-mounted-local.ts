@@ -2,7 +2,7 @@ import {createReadStream} from 'node:fs';
 import {stat,realpath} from 'node:fs/promises';
 import {extname,resolve,sep} from 'node:path';
 import {startPresence} from '../src/presence/start';
-import {createMountedPresenceCablePolicy} from './voxel-tavern/town-blockout/mounted-presence-cable-policy';
+import {createGoalBMountedPolicy} from './voxel-tavern/town-blockout/goal-b-mounted-policy';
 /** Local candidate entry: serves the existing Vite production root and
  * installs real cable geometry into the ONE original Presence server.
  * No public bind, fixture unlock, second room service or browser automation. */
@@ -25,7 +25,7 @@ const server=await startPresence((req,res)=>{
   if(req.method==='HEAD')res.end();else createReadStream(file).on('error',()=>res.destroy()).pipe(res);
  }).catch(()=>{if(!res.headersSent)res.writeHead(404).end();else res.destroy();});
 },undefined,{createCablePolicy:async context=>{
- const mounted=await createMountedPresenceCablePolicy(context);
+ const mounted=await createGoalBMountedPolicy(context);
  console.log('Mounted cable geometry certification:',JSON.stringify(mounted.certification));
  return mounted;
 }});

@@ -32,6 +32,7 @@ function roomOf(frame:CrystalCavernFrame):CrystalRoom{
 }
 export function createR30CrystalHost(options:Readonly<{
  parent:Group;frame?:CrystalCavernFrame;mineThreshold:CrystalCavernPoint;mineWinch:CrystalCavernPoint;
+ mineWinchAim?:CrystalCavernPoint;mineWinchApproach?:CrystalCavernPoint;
  supportsMineThreshold:()=>boolean;installMouth:()=>boolean;
  bridge?:R30CrystalBridge;readAcceptedFoot?:()=>Foot|undefined;
  supportsMineInteractionFoot?:(p:CrystalCavernPoint)=>boolean;
@@ -91,6 +92,9 @@ export function createR30CrystalHost(options:Readonly<{
  const contract=frame&&room&&crystal&&ret?{
   frame,room,mine,crystal,winch:{domainId:mine.domainId,...options.mineWinch,horizontalReach:.7,verticalReach:.3},
   returnSwitch:{...ret,horizontalReach:.9,verticalReach:.3},
+  winchApproach:options.mineWinchApproach,winchAim:options.mineWinchAim??{...options.mineWinch,height:options.mineWinch.height+1.08},
+  returnAim:crystalCavernToWorld(frame,[r30CrystalReturnSwitch.east-.16,r30CrystalReturnSwitch.height+1.08,r30CrystalReturnSwitch.north]),
+  returnApproach:crystalCavernToWorld(frame,[.70,r30CrystalReturnSwitch.height,r30CrystalReturnSwitch.north]),
   isAtThreshold(side:'mine'|'crystal',foot:Foot){
    const p=side==='mine'?mine:crystal;
    return foot.domainId===p.domainId&&Math.hypot(foot.east-p.east,foot.north-p.north)<=.48&&Math.abs(foot.height-p.height)<=.22;
@@ -111,7 +115,7 @@ export function createR30CrystalHost(options:Readonly<{
   if(stage!=='closed')return;
   const p=side==='mine'?contract.winch:contract.returnSwitch;
   if(Math.hypot(p.east-f.east,p.north-f.north)>p.horizontalReach||Math.abs(p.height-f.height)>p.verticalReach||
-    !port.isAimingAt({east:p.east,north:p.north,height:p.height+1.08}))return;
+    !port.isAimingAt(side==='mine'?contract.winchAim:contract.returnAim))return;
   const action=side==='mine'?'open-mine' as const:'open-crystal' as const;
   return {id:'crystal-gate/'+action,action,label:'尝试开启晶门',playerId:id};
  }

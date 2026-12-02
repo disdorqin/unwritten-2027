@@ -88,12 +88,29 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       return deckZones.floorHeightAt(east, north, deck) === height && deckZones.isWalkable(east, north, deck, radius) && !deckZones.blockedAt(east, north, height, deck, radius);
     }
     function step(foot: WeiyangPassengerFoot, east: number, north: number, deck: WeiyangDeckId, radius = .28): WeiyangPassengerFoot | undefined {
-      if (disposed || !ring.decks[deck] || ![foot.east, foot.north, foot.height, east, north, radius].every(Number.isFinite) || radius < 0 || Math.abs(foot.height-ring.decks[deck].height) > .08 || ring.elevatorSnapshot().passengerBoarded) return undefined;
+      if (disposed || !ring.decks[deck] || ![foot.east, foot.north, foot.height, east, north, radius].every(Number.isFinite) || radius < 0 || Math.abs(foot.height-ring.decks[deck].height) > .08 ) return undefined;
+      // The rider is locked by the server receipt. Other players may walk
+      // the ship, but cannot enter the occupied car or its sill.
+      if(ring.elevatorSnapshot().passengerBoarded&&Math.hypot(east-ring.center.east,north-ring.center.north)<2.43)return undefined;
       const distance = Math.hypot(east-foot.east, north-foot.north);
       if (distance > .35 || !walkableAt(foot.east, foot.north, deck, radius)) return undefined;
       const count = Math.max(1, Math.ceil(distance/.04));
       for (let i=1; i<=count; i++) if (!walkableAt(foot.east+(east-foot.east)*i/count, foot.north+(north-foot.north)*i/count, deck, radius)) return undefined;
       return {east, north, height:ring.decks[deck].height};
+    }
+    // The original docking cabin, not the expedition console or town spawn,
+    // is the S-1 airlock arrival/return anchor. Stand 1.2m inside its
+    // certified physical doorway and face the ring.
+    function dockingApproach(){
+      const port=cabins.cabins.find(c=>c.id==='docking')?.port;if(!port)return;
+      const yaw=port.yaw+Math.PI;
+      const p={east:port.east-Math.sin(yaw)*1.2,north:port.north+Math.cos(yaw)*1.2,height:port.height};
+      return walkableAt(p.east,p.north,port.deck)?p:undefined;
+    }
+    function atDockingApproach(p:WeiyangPassengerFoot){
+      const a=dockingApproach();
+      return !!a&&[p.east,p.north,p.height].every(Number.isFinite)&&Math.abs(p.height-a.height)<=.025&&
+       Math.hypot(p.east-a.east,p.north-a.north)<=1.2&&walkableAt(p.east,p.north,'middle');
     }
     function dispose() {
       if (disposed) return;
@@ -120,7 +137,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       decks: ring.decks,
       ports: cabins.cabins,
       walkableAt,
-      step,
+      step,dockingApproach,atDockingApproach,
       ringFloorHeightAt: ring.floorHeightAt,
       ringIsWalkable: ring.isWalkable,
       cabinFloorHeightAt: cabins.floorHeightAt,

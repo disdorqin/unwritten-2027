@@ -12,10 +12,18 @@ type Trip=Readonly<{id:number;fromDomain:string;toDomain:string;departedAt:numbe
 type Row=Readonly<{version:1;lastId:number;dock:string;trip?:Trip}>;
 export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
 export type MountedUndergroundRuntime=Readonly<{
- action(context:UndergroundContext,intent:unknown):boolean;
+ action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
+ tick?():void;
+ /** Full authenticated live contact batch; not client action claims. */
+ observe?(contexts:readonly UndergroundContext[]):void;
+ /** Only a persisted survival spawn ticket may return a recovery foot. */
+ recoveryLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
+ transportLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;
+ /** Optional server-side continuation of the registered mounted geometry sweep. */
+ blocksStep?(principalId:string,domainId:string,from:TransferPose,to:TransferPose):boolean;
 }>;
 const layer=(d:unknown):d is string=>d===interlayerUpper||d===interlayerLower;
 const finite=(p:TransferPose)=>!!p&&[p.east,p.north,p.height,p.yaw].every(Number.isFinite);

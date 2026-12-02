@@ -46,6 +46,7 @@ export type WeiyangKitAssets = Readonly<{
   floorDetailPanel: Object3D;
 }>;
 
+export const weiyangElevatorSpec=Object.freeze({doorSeconds:.75,travelSpeed:1.5,platformHalf:1.5,passengerRadius:.28});
 const tau = Math.PI * 2;
 const deckIds: readonly WeiyangDeckId[] = ['lower', 'middle', 'upper'];
 const deckNames: Record<WeiyangDeckId, string> = { lower: '下层', middle: '中层', upper: '上层' };
@@ -142,11 +143,11 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
   group.name = 'goal-b-weiyang-main-ring';
   group.position.set(center.east, 0, -center.north);
   const elevatorHoleRadius = 2.15;
-  const elevatorPlatformHalf = 1.5;
+  const elevatorPlatformHalf = weiyangElevatorSpec.platformHalf;
   const elevatorDoorWidth = 1.2;
   const elevatorDoorPlane = 1.62;
-  const elevatorDoorDuration = .75;
-  const elevatorTravelSpeed = 1.5;
+  const elevatorDoorDuration = weiyangElevatorSpec.doorSeconds;
+  const elevatorTravelSpeed = weiyangElevatorSpec.travelSpeed;
   let elevatorDeck: WeiyangDeckId | undefined = 'middle';
   let elevatorTarget: WeiyangDeckId | undefined;
   let elevatorFromHeight = deckHeights.middle;
@@ -532,13 +533,31 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     return true;
   }
   function requestElevatorDeck(target: WeiyangDeckId) {
-    if (disposed || !passengerBoarded || elevatorPhase !== 'open' || !deckIds.includes(target) || !elevatorDeck) return false;
+    if (!passengerBoarded) return false;
+    return startElevatorTravel(target);
+  }
+  function callElevatorDeck(target:WeiyangDeckId){
+    if(passengerBoarded)return false;
+    return startElevatorTravel(target);
+  }
+  function startElevatorTravel(target:WeiyangDeckId){
+    if (disposed || elevatorPhase !== 'open' || !deckIds.includes(target) || !elevatorDeck) return false;
     if (target === elevatorDeck) return true;
     elevatorTarget = target;
     elevatorFromHeight = elevatorCarHeight;
     elevatorPhase = 'closing';
     elevatorPhaseElapsed = 0;
     return true;
+  }
+  /** Rebuild the original car from a committed service receipt. This changes
+   * car geometry only; it never changes any player's domain or accepted foot. */
+  function restoreElevatorDock(deckId:WeiyangDeckId){
+    if(disposed||!deckIds.includes(deckId))return false;
+    elevatorDeck=deckId;elevatorTarget=undefined;elevatorFromHeight=deckHeights[deckId];
+    elevatorPhase='open';elevatorPhaseElapsed=0;elevatorCarHeight=deckHeights[deckId];elevatorTravelDuration=0;
+    elevatorPreviousReportedHeight=elevatorCarHeight;passengerBoarded=false;passengerOffsetEast=passengerOffsetNorth=0;
+    for(const id of deckIds)landingDoorFraction.set(id,id===deckId?1:0);
+    syncElevatorVisuals();return true;
   }
   function advanceElevator(seconds: number) {
     if (disposed) throw new Error('Cannot advance a disposed Weiyang ring elevator');
@@ -698,7 +717,7 @@ export function createGoalBWeiyangMainRing(options: WeiyangRingOptions = {}) {
     isWalkable,
     elevatorSnapshot,
     boardPassenger,
-    requestElevatorDeck,
+    requestElevatorDeck,callElevatorDeck,restoreElevatorDock,
     advanceElevator,
     exitPassenger,
     blockedAt,

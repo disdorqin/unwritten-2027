@@ -7,6 +7,7 @@ import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../../../s
 
 /** The logical hub is kept separate from the six room-local planet domains. */
 export const goalBExpeditionHubDomain = 'weiyang-hub' as const;
+export const goalBExpeditionReachMetres = 2.12;
 export type GoalBExpeditionDomain = typeof goalBExpeditionHubDomain | string;
 export type GoalBExpeditionPose = Readonly<{ east: number; north: number; height: number }>;
 export type GoalBExpeditionState = Readonly<{ revision: number; domainId: GoalBExpeditionDomain }>;
@@ -72,7 +73,7 @@ export function createGoalBExpeditionTransferAdapter(
   options: Readonly<{ reachMetres?: number; deferCommit?: boolean }> = {},
 ) {
   const idempotency = createIdempotentRequestCache<GoalBExpeditionTransferResult>();
-  const reach = options.reachMetres ?? 2.12;
+  const reach = options.reachMetres ?? goalBExpeditionReachMetres;
   if (!Number.isFinite(reach) || reach <= 0) throw new RangeError('Transfer reach must be positive and finite.');
 
   async function transferOnce(playerId: string, requestedTarget: unknown): Promise<GoalBExpeditionTransferResult> {

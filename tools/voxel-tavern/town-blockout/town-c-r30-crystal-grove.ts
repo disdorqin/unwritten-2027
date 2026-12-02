@@ -70,8 +70,8 @@ export function mountR30CrystalGrove(parent:Group,existingBlocks:Block){
  const map=makeCampGrain('rock');
  const materials:Record<Family,MeshStandardMaterial>={
   root:new MeshStandardMaterial({map,vertexColors:true,roughness:.95,flatShading:true}),
-  crystal:new MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.08,emissive:0x285d60,emissiveIntensity:.55,flatShading:true}),
-  facet:new MeshStandardMaterial({roughness:.35,emissive:0x63948d,emissiveIntensity:.30,flatShading:true}),
+  crystal:new MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.08,emissive:0x285d60,emissiveIntensity:.78,flatShading:true}),
+  facet:new MeshStandardMaterial({roughness:.35,emissive:0x63948d,emissiveIntensity:.43,flatShading:true}),
  };
  const meshes:InstancedMesh[]=[];
  for(const family of ['root','crystal','facet'] as const){

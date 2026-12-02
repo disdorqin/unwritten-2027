@@ -54,11 +54,15 @@ import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
+import {createTownUndergroundRuntimeClient} from './town-underground-runtime-client';
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal,presenceLocalFootToWorld } from '../../../src/presence/world-domain-registry';
 import {isCableRideSnapshot,type CableRideRequest,type CableRideSnapshot} from '../../../src/shared/cable-ride';
 import {createCableRideClient} from './cable-ride-client';
+import {createGoalBFlightClient} from './goal-b-flight-client';
+import {createGoalBElevatorClient} from './goal-b-elevator-client';
+import {createGoalBSkyWingClient} from './goal-b-sky-wing-client';
 import {createPersistentGuestHandshake} from './persistent-guest-handshake';
 
 type Actor = PresencePose & {
@@ -235,6 +239,8 @@ export function createTownPresence(
   const registeredWorldDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
   let domain: string = 'town';
   let centralDomainTransfer = false;
+  let zodiacRuntimeState:ReturnType<ReturnType<typeof import('../../../src/presence/mounted-zodiac-runtime').createMountedZodiacRuntime>['snapshot']>|undefined;
+  let zodiacAt=-Infinity;
   let domainRevision = 0;
   const acceptedDomainFoot = createWorldDomainFootClient((domainId, foot) => {
     const registration = registeredWorldDomains.get(domainId);
@@ -401,7 +407,8 @@ export function createTownPresence(
       if (poll !== channel) return;
       if (response.status === 401 || response.status === 410) {
         // 会话已被服务端回收（超时/重启）：事件未被处理，塞回队列并重新入镇。
-        requeuePollEvents(channel.outEvents, events);
+        requeuePollEvents(channel.outEvents,retryablePollEvents(events));
+        channel.outEvents=retryablePollEvents(channel.outEvents);goalBFlight.disconnect();goalBElevator.disconnect();goalBSkyWing.disconnect();
         channel.session = '';
         haveId=false;cableClockReady=false;cableLease.invalidate();cableLineSupported=false;clearCableFrames();
         townNight.disconnect();
@@ -417,7 +424,7 @@ export function createTownPresence(
       if (poll === channel&&!feedPollMessages(payload))throw new Error('invalid poll messages');
     } catch {
       // 往返失败：事件塞回队首下轮重发；状态帧只保最新，旧帧直接丢弃。
-      if (poll === channel){cableLease.invalidate();requeuePollEvents(channel.outEvents,retryablePollEvents(events));channel.outEvents=retryablePollEvents(channel.outEvents);}
+      if (poll === channel){cableLease.invalidate();goalBFlight.invalidate();goalBElevator.invalidate();goalBSkyWing.invalidate();requeuePollEvents(channel.outEvents,retryablePollEvents(events));channel.outEvents=retryablePollEvents(channel.outEvents);}
     } finally { channel.inFlight = false; }
   }
 
@@ -439,7 +446,8 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
-    cableRide.disconnect();
+    undergroundRuntime.clear();undergroundWaterSnapshot=undefined;zodiacRuntimeState=undefined;zodiacAt=-Infinity;
+    cableRide.disconnect();goalBFlight.disconnect();goalBElevator.disconnect();goalBSkyWing.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
     stopPoll(graceful);
@@ -578,8 +586,29 @@ export function createTownPresence(
         }
         return;
       }
+      if(message.type==='event'&&message.kind==='sky-wing-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined))goalBSkyWing.receive(message.state);
+        return;
+      }
+      if(message.type==='event'&&message.kind==='weiyang-elevator-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined))goalBElevator.receive(message.state);
+        return;
+      }
+      if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined)&&message.state&&typeof message.state==='object'){
+          const s=message.state as NonNullable<typeof zodiacRuntimeState>;if(s.domainId===domain&&s.domainRevision===domainRevision&&Array.isArray(s.stones)&&Array.isArray(s.sites)&&Array.isArray(s.carried)){zodiacRuntimeState=s;zodiacAt=performance.now();}
+        }return;
+      }
+      if(message.type==='event'&&message.kind==='flight-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined))goalBFlight.receive(message.state);
+        return;
+      }
       if (message.type === 'event' && (message.kind === 'town-outdoor-weather' || message.kind === 'town-outdoor-weather-warning')) {
         if (haveId && (receivingFrom === 'ws' ? socketJoined : !socketJoined)) townWeather.accept(message);
+        return;
+      }
+      if(message.type==='event'&&message.kind==='underground-runtime'){
+        if(haveId&&centralDomainTransfer&&(receivingFrom==='ws'?socketJoined:!socketJoined))undergroundRuntime.receive(message.state);
         return;
       }
       if (message.type === 'event' && message.kind === 'underground-water') {
@@ -802,7 +831,7 @@ export function createTownPresence(
             icePalaceFragmentPresent = true;
             for (const settle of [...icePalacePending.values()]) settle(false);
           }
-          haveId = true;
+          haveId = true;goalBFlight.join(domain,domainRevision);goalBElevator.join(domain,domainRevision);goalBSkyWing.join(domain,domainRevision);
           cableClockReady=Number.isSafeInteger(message.epochMs)&&message.epochMs!>0;cableLease.invalidate();if(cableClockReady)cableLease.renew();
           link.joined(roster.size + 1);
           joinedId = id;
@@ -1021,7 +1050,11 @@ export function createTownPresence(
   }
 
   const worldDomainTransfer = createWorldDomainTransferClient(sendEvent);
+  const undergroundRuntime=createTownUndergroundRuntimeClient({readFoot:()=>haveId&&centralDomainTransfer?acceptedDomainFoot.current():undefined,send:sendEvent,now:clock.now});
   const cableRide=createCableRideClient((message:CableRideRequest)=>{sendEvent(JSON.stringify(message));});
+  const goalBFlight=createGoalBFlightClient(message=>sendEvent(message));
+  const goalBElevator=createGoalBElevatorClient(message=>sendEvent(message));
+  const goalBSkyWing=createGoalBSkyWingClient(message=>sendEvent(message));
 
   /** One ice-palace request/response round trip: the server's result frame
    * (matched by requestId) is the only verdict; a missing reply settles
@@ -1165,6 +1198,8 @@ export function createTownPresence(
 
   return {
     serverNow: clock.now,
+    undergroundRuntime,goalBFlight,goalBElevator,goalBSkyWing,
+    zodiacStars:{read:()=>zodiacRuntimeState?.domainId===domain&&zodiacRuntimeState.domainRevision===domainRevision&&performance.now()-zodiacAt<3500?zodiacRuntimeState:undefined,send:(intent:{action:'prepare'|'pickup'|'deposit'|'handoff';id:string;revision:number})=>{if(haveId&&guestHandshake.mode()==='persistent')sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision,intent}));}},
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */
@@ -1235,8 +1270,8 @@ export function createTownPresence(
     },
     currentRoom:()=>domain,
     summitPassportAvailable: () => haveId && summitPassportSupported,
-    requestSummitPassport(action: SummitPassportAction) {
-      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action }));
+    requestSummitPassport(action: SummitPassportAction, claimWing = false) {
+      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action, ...(claimWing&&action==='status'?{claimWing:true}:{}) }));
     },
     onSummitPassport(handler: (reply: SummitPassportReply) => void) { onSummitPassport = handler; },
     onCeremonyArrival(handler: (landing: CeremonyArrival) => void) {
@@ -1306,7 +1341,7 @@ export function createTownPresence(
       const localLanding = registration && worldFootToPresenceLocal(registration, reply.landing);
       if (!localLanding) return false;
       domain = reply.domain;
-      domainRevision = reply.revision;
+      domainRevision = reply.revision;goalBFlight.join(domain,domainRevision);goalBElevator.join(domain,domainRevision);goalBSkyWing.join(domain,domainRevision);
       acceptedDomainSnapshot = Object.freeze({ domainId: reply.domain, revision: reply.revision });
       centralDomainTransfer = true;
       guestPoseSuspended=false;

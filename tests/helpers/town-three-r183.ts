@@ -13,7 +13,7 @@ export const {
   Box3, BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Fog, Group,
   InstancedMesh, LinearFilter, Matrix4, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, MeshStandardMaterial, Object3D, OrthographicCamera,
-  PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, SphereGeometry,
+  PerspectiveCamera, PlaneGeometry, PointLight, Scene, ShaderMaterial, Sphere, SphereGeometry,
   StaticDrawUsage, Texture, Vector3,
 } = runtime;
 

@@ -119,6 +119,22 @@ test('F-4 runway takes ten seconds and forty metres to lift; real sampled terrai
   assert.equal(landing.usesBothHands, false);
 });
 
+test('flight checkpoint restores physics, home and fuel across authority recreation', () => {
+  const original = createAircraftFlight(surfaceWorld, createFlightThrust(600));
+  assert.equal(original.launchRunway(true, ramp.start, ramp), true);
+  original.advance(.5, { throttle: 'full' });
+  const checkpoint = original.snapshot()!;
+  assert.deepEqual(checkpoint.home, ramp.start);
+
+  const restored = createAircraftFlight(surfaceWorld, createFlightThrust(0));
+  assert.equal(restored.restore(checkpoint), true);
+  assert.deepEqual(restored.snapshot(), checkpoint);
+  assert.deepEqual(restored.advance(1 / 60, { throttle: 'full' }), original.advance(1 / 60, { throttle: 'full' }));
+
+  const invalid = { ...checkpoint, point: { ...checkpoint.point, east: Number.NaN } };
+  assert.equal(restored.restore(invalid), false);
+});
+
 test('F-4 settles wall and late runway failures in at most three seconds without loss', () => {
   let blocked = false;
   const feet = { ...flatNorth, height: 20 };

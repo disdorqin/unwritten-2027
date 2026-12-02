@@ -1,4 +1,4 @@
-import type { Object3D, Scene } from 'three';
+import type { Object3D, Scene, PerspectiveCamera } from 'three';
 import { getGoalBExpeditionManifest } from './goal-b-expedition-manifest.js';
 import { buildGoalBFloatingGardenSharedTerrainRooms } from './goal-b-floating-garden-rooms.js';
 import type { AcceptedDomainSnapshot } from './goal-b-weiyang-runtime.js';
@@ -13,7 +13,7 @@ type GardenScene = Readonly<{
   anchors?: Readonly<{ return: Readonly<{ east: number; north: number; height: number }> }>;
   pois?: Readonly<{ anchors: Readonly<{ return: Readonly<{ east: number; north: number; height: number }> }> }>;
 }>;
-type GardenRoom = Readonly<{ domainId: GardenDomainId; group: Object3D; scene: GardenScene; updateView?: (camera: never) => void }>;
+type GardenRoom = Readonly<{ domainId: GardenDomainId; group: Object3D; scene: GardenScene; updateView?: (camera: PerspectiveCamera) => void }>;
 type GardenRooms = Awaited<ReturnType<typeof buildGoalBFloatingGardenSharedTerrainRooms>>;
 
 export type GoalBFormalGardenViewerHostOptions = Readonly<{
@@ -131,7 +131,7 @@ export function createGoalBFormalGardenViewerHost(target: Scene, options: GoalBF
     disposed = true; transition++; unmount(); failure = undefined;
   }
   return Object.freeze({ supports: isGardenDomain, domainIds: GOAL_B_FORMAL_GARDEN_DOMAIN_IDS,
-    applyAcceptedSnapshot, stepAtFoot, returnIntent, current, readyInfo, dispose });
+    applyAcceptedSnapshot, stepAtFoot, returnIntent, current, readyInfo,updateView:(camera:PerspectiveCamera)=>active?.room.updateView?.(camera), dispose });
 }
 
 function isGardenDomain(domainId: string): domainId is GardenDomainId {

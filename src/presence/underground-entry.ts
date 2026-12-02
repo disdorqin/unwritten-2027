@@ -22,6 +22,9 @@ export type UndergroundEntryOptions = {
   isFirstFallPool(point: UndergroundEntryPoint): boolean;
   /** The current opener entered the actual uncovered shaft from this accepted foot. */
   isFirstFallDeparture?(playerId: string, point: UndergroundEntryPoint): boolean;
+  /** Mounted multiplayer host: each new principal earns their own first fall.
+   * Legacy single-player callers retain the historical global-opening rule. */
+  perPlayerFirstFall?:boolean;
   initial?: UndergroundEntrySnapshot;
   // Commit synchronously through the world's single authority before publishing an event.
   // Throw on failure so the caller can retry the same transition.
@@ -67,7 +70,9 @@ export function createUndergroundEntry(options: UndergroundEntryOptions) {
   }
 
   function pendingFirstFall(playerId: string) {
-    if (well.kind === 'open' && well.openedBy === playerId && well.firstFallPending) return firstFallOrder(playerId);
+    if(well.kind!=='open')return;
+    if(well.firstFallPending)return well.openedBy===playerId?firstFallOrder(playerId):undefined;
+    if(options.perPlayerFirstFall&&!players.get(playerId)?.hasEntered&&modeOf(playerId)==='peace')return firstFallOrder(playerId);
   }
 
   function requestFirstFallFromShaft(playerId: string, point: UndergroundEntryPoint) {
@@ -120,7 +125,7 @@ export function createUndergroundEntry(options: UndergroundEntryOptions) {
     },
     requestCageRide(playerId: string, direction: UndergroundEntryDirection) {
       if (well.kind !== 'open') return { kind: 'locked' } as const;
-      if (well.firstFallPending) return { kind: 'first-fall-required' } as const;
+      if (well.firstFallPending||options.perPlayerFirstFall&&!players.get(playerId)?.hasEntered) return { kind: 'first-fall-required' } as const;
       const boardingMode = direction === 'down' ? 'peace' : 'survival';
       if (modeOf(playerId) !== boardingMode || !options.canBoardCage(playerId, direction)) {
         return { kind: 'denied' } as const;

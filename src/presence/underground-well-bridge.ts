@@ -26,6 +26,7 @@ type WellHost = Readonly<{
   isDepthLineCrossing(point: UndergroundEntryPoint, direction: UndergroundEntryDirection): boolean;
   isFirstFallPool(point: UndergroundEntryPoint): boolean;
   canBoardCage(playerId: string, direction: UndergroundEntryDirection): boolean;
+  perPlayerFirstFall?:boolean;
   load(): UndergroundEntrySnapshot | undefined;
   save(snapshot: UndergroundEntrySnapshot): undefined;
   /**
@@ -72,7 +73,7 @@ export function createUndergroundWellBridge(host: WellHost) {
     isDepthLineCrossing: host.isDepthLineCrossing,
     isFirstFallPool: host.isFirstFallPool,
     isFirstFallDeparture: host.isFirstFallDeparture,
-    initial: host.load(),
+    initial: host.load(),perPlayerFirstFall:host.perPlayerFirstFall,
     save: host.save,
   });
 
@@ -95,6 +96,7 @@ export function createUndergroundWellBridge(host: WellHost) {
     snapshot: entry.snapshot,
     sceneState: entry.sceneState,
     modeOf: entry.modeOf,
+    pendingFirstFall:entry.pendingFirstFall,
     /** This call must originate from one continuously held and movement-authorized E stream. */
     holdWinch(playerId: string) {
       return driveWinch(playerId, () => winding.sample(playerId));

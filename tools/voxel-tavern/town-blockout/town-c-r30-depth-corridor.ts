@@ -15,7 +15,14 @@ export function mountR30DepthCorridor(parent:Group,link:R30DepthLink,acceptsEndp
  // Continuous horizontal mineral strata. The joins vary along the passage
  // but share the same station vertices, keeping the rock skin watertight.
  const strata=(t:number,s:number)=>[-.25,.40+.10*Math.sin(t*.17+s),1.25+.15*Math.sin(t*.11+s*2),2.35+.14*Math.cos(t*.14+s),link.clearance];
- const palette=[0x55545a,0x62615e,0x484b51,0x575a60];
+ const palette=[0x68635c,0x857968,0x505a60,0x656b70];
+ const lamps=r30LinkLanternStations(link);
+ const warm=link.to==='minus165';
+ const reflected=new Color(warm?0xb78c58:0x659baf);
+ function wallTint(base:number,t:number,side:number){
+  let light=0;for(const lamp of lamps)if(side===0||side===lamp.side)light=Math.max(light,Math.exp(-Math.pow((t-lamp.along)/3.8,2)));
+  const c=new Color(base);return c.lerp(reflected,.36*light).getHex();
+ }
  const half=link.width/2;
  function p(t:number,l:number,y=0){const w=r30LinkPoint(link,t,l)!;return [w.east-link.start.east,w.height-link.start.height+y,-w.north+link.start.north] as const;}
  function quad(key:keyof typeof arrays,a:readonly number[],b:readonly number[],c:readonly number[],d:readonly number[],u0:number,u1:number,v0:number,v1:number,tint=0x777777){
@@ -25,13 +32,13 @@ export function mountR30DepthCorridor(parent:Group,link:R30DepthLink,acceptsEndp
  }
  for(let i=1;i<coords.length;i++){
   const a=coords[i-1],b=coords[i];
-  quad('floor',p(a,-half),p(b,-half),p(b,half),p(a,half),0,link.width/2,a/2,b/2,0x8b8986);
+  quad('floor',p(a,-half),p(b,-half),p(b,half),p(a,half),0,link.width/2,a/2,b/2,wallTint(0x8b8986,(a+b)/2,0));
   for(const s of [-1,1]){
    const sa=strata(a,s),sb=strata(b,s);
    for(let k=0;k<4;k++){
     const v=[p(a,s*half,sa[k]),p(b,s*half,sb[k]),p(b,s*half,sb[k+1]),p(a,s*half,sa[k+1])] as const;
-    if(s===-1)quad('rock',...v,sa[k]/2,sa[k+1]/2,a/2,b/2,palette[k]);
-    else quad('rock',v[3],v[2],v[1],v[0],sa[k+1]/2,sa[k]/2,a/2,b/2,palette[k]);
+    if(s===-1)quad('rock',...v,sa[k]/2,sa[k+1]/2,a/2,b/2,wallTint(palette[k],(a+b)/2,s));
+    else quad('rock',v[3],v[2],v[1],v[0],sa[k+1]/2,sa[k]/2,a/2,b/2,wallTint(palette[k],(a+b)/2,s));
    }
   }
   quad('rock',p(a,half,link.clearance),p(b,half,link.clearance),p(b,-half,link.clearance),p(a,-half,link.clearance),0,link.width/2,a/2,b/2,0x55575c);
@@ -42,7 +49,7 @@ export function mountR30DepthCorridor(parent:Group,link:R30DepthLink,acceptsEndp
   const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(Float32Array.from(arrays[key]),3));g.setAttribute('uv',new BufferAttribute(Float32Array.from(uvs[key]),2));g.computeVertexNormals();
   const map=makeCampGrain('rock');map.wrapS=map.wrapT=RepeatWrapping;
   g.setAttribute('color',new BufferAttribute(Float32Array.from(colors[key]),3));
-  const m=new MeshLambertMaterial({map,vertexColors:true,side:DoubleSide});
+  const m=new MeshLambertMaterial({map,vertexColors:true,side:DoubleSide,emissive:warm?0x483526:0x293e4c,emissiveMap:map,emissiveIntensity:key==='floor'?.32:.24});
   const mesh=new Mesh(g,m);mesh.name='depth-link-'+key;group.add(mesh);
   resources.push(()=>{g.dispose();m.dispose();map.dispose()});
  }

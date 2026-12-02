@@ -20,6 +20,8 @@ type Options = Readonly<{
   encounter: Pick<ReturnType<typeof createUndergroundMineEncounter>, 'isSectionCleared'>;
   now(): number;
   revealMs: number;
+  initialOpen?:boolean;
+  saveOpen?():void;
 }>;
 
 function isFiniteLanding(foot: Landing) {
@@ -29,7 +31,7 @@ function isFiniteLanding(foot: Landing) {
 
 /** One gate per mine run. Opening and both directions of traversal use the same leaf state. */
 export function createUndergroundMineGate({
-  winch, crystalSwitch, readAcceptedFoot, passage, encounter, now, revealMs,
+  winch, crystalSwitch, readAcceptedFoot, passage, encounter, now, revealMs, initialOpen, saveOpen,
 }: Options) {
   if (!Number.isFinite(revealMs) || revealMs <= 0) throw new RangeError('The mine gate needs a positive reveal time');
   if (crystalSwitch?.domainId === winch.domainId) {
@@ -43,12 +45,13 @@ export function createUndergroundMineGate({
   }
   const canUseWinch = createUndergroundWinchAccess(winch, readAcceptedFoot);
   const canUseCrystalSwitch = crystalSwitch && createUndergroundWinchAccess(crystalSwitch, readAcceptedFoot);
-  let phase: 'closed' | { opensAt: number } | 'open' = 'closed';
+  let phase: 'closed' | { opensAt: number } | 'open' = initialOpen?'open':'closed';
 
   function state(): UndergroundMineGateStage {
     if (typeof phase === 'string') return phase;
     const time = now();
     if (!Number.isFinite(time) || time < phase.opensAt) return 'ajar';
+    saveOpen?.(); // durable commit before opening collision or issuing a landing
     phase = 'open';
     return phase;
   }

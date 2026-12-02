@@ -22,19 +22,24 @@ export const defaultPresenceWorldDomains: readonly PresenceWorldDomain[] = Objec
   { id: 'sky', width: 640, depth: 540, height: 150, origin: { east: -320, north: -270, height: 750 } },
   { id: 'mine', width: 210, depth: 210, height: 64, origin: { east: -180, north: 70, height: -128 } },
   { id: 'underground/mine', width: 210, depth: 210, height: 64, origin: { east: -180, north: 70, height: -128 } },
+  // Surveyed from the installed R30 crystal frame; only the wire bounds,
+  // not a substitute for the mounted crystal floor/door authority.
+  { id: 'underground/crystal', width: 169, depth: 226, height: 40, origin: { east: -9, north: 35, height: -95.936 } },
   { id: 'underground/mine-2', width: 240, depth: 190, height: 26, origin: { east: -20, north: 30, height: -155 } },
   // These local coordinate rooms use the AABB registration emitted by the
   // R30 layer/link contract. The actual A frames remain world-space geometry;
   // only these registered offsets enter the legacy uint16-centimetre frame.
   { id: 'underground/warrior-city', width: 195, depth: 104, height: 22,
     origin: { east: 318, north: 11, height: -178 } },
-  { id: 'underground/palace', width: 137, depth: 74, height: 23,
+  { id: 'underground/palace', width: 175, depth: 74, height: 23,
     origin: { east: 613, north: -30, height: -202 } },
   { id: 'underground/link/minus140-to-minus165', width: 135, depth: 34, height: 31,
     origin: { east: 195, north: 78, height: -167 } },
   { id: 'underground/link/minus165-to-minus190', width: 121, depth: 31, height: 29,
     origin: { east: 501, north: 17, height: -190 } },
-  { id: 'weiyang-hub', width: 512, depth: 512, height: 512 },
+  // The authored lower/middle/upper decks are Y=-6/0/+6. Keep world
+  // checkpoint heights unchanged and encode all three as unsigned cm.
+  { id: 'weiyang-hub', width: 512, depth: 512, height: 512, origin: { east: 0, north: 0, height: -8 } },
   // Wire coordinates remain 0..512 m in every landing room. These origins
   // bridge each independent frame to its frozen GA21 canonical sample grid;
   // no 1 km/2 km global geometry coordinate enters the legacy uint16 frame.

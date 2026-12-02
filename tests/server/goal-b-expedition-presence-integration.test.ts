@@ -34,7 +34,7 @@ test('Goal-B expedition adapter enters and returns from all six GA21 rooms throu
       authorized: principalId => principalId === 'test-principal',
       hubGate: () => ({ east: 12, north: 5, height: 0 }),
       hubLanding: () => ({ east: 256, north: 256, height: 7 }),
-      resolvePlanetAnchor: (_domainId, anchor) => ({ east: anchor.east, north: anchor.north, height: 20 }),
+      resolvePlanetAnchor: (domainId, anchor) => {const m=goalBExpeditionManifests.find(x=>x.domainId===domainId)!;return {east:anchor.east-m.origin.east,north:anchor.north-m.origin.north,height:20};},
       canStand: () => true,
       prepare: () => true,
     }))],

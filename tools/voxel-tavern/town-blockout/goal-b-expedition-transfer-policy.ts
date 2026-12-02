@@ -46,10 +46,13 @@ export function createGoalBExpeditionTransferWorldPolicy(
       if (!host) return rejected('locked');
 
       const requestState = Object.freeze({ revision: request.sourceRevision, domainId: request.sourceDomain });
+      const sourceOrigin=getGoalBExpeditionManifest(request.sourceDomain)?.origin??{east:0,north:0};
+      const acceptedLocal={east:request.acceptedPose.east-sourceOrigin.east,north:request.acceptedPose.north-sourceOrigin.north,height:request.acceptedPose.height};
+      if(!host.canStand(request.sourceDomain,acceptedLocal))return rejected('unsafe-source');
       const boundHost: GoalBExpeditionTransferHost = {
         read: playerId => playerId === request.playerId ? requestState : undefined,
         pose: (playerId, domainId) => playerId === request.playerId && domainId === request.sourceDomain
-          ? { east: request.acceptedPose.east, north: request.acceptedPose.north, height: request.acceptedPose.height }
+          ? acceptedLocal
           : undefined,
         ready: domainId => host!.ready(domainId),
         authorized: (playerId, source, target) => playerId === request.playerId &&
@@ -74,7 +77,7 @@ export function createGoalBExpeditionTransferWorldPolicy(
       const manifest = getGoalBExpeditionManifest(request.targetDomain);
       const yaw = manifest?.entry.yaw ?? 0;
       return Object.freeze({ kind: 'accepted', targetDomain: request.targetDomain,
-        landing: Object.freeze({ ...result.landing, yaw }),
+        landing: Object.freeze({ ...result.landing, east:result.landing.east+(manifest?.origin.east??0),north:result.landing.north+(manifest?.origin.north??0),yaw }),
         ...(host.discardPrepared ? { rollback: () => host!.discardPrepared?.(request.targetDomain) } : {}),
       });
     },

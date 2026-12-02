@@ -7,12 +7,13 @@ import {
   createAcceptedDomainSceneMount,
   type AcceptedDomainSnapshot,
 } from './goal-b-weiyang-runtime.js';
-import { goalBExpeditionHubDomain } from './goal-b-expedition-transfer-adapter.js';
+import { goalBExpeditionHubDomain, goalBExpeditionReachMetres } from './goal-b-expedition-transfer-adapter.js';
 
 type WeiyangScene = Awaited<ReturnType<typeof createGoalBWeiyangScene>>;
 type WeiyangFoot = Readonly<{ east: number; north: number; height: number }>;
 type WeiyangDeck = keyof WeiyangScene['decks'];
 
+import {validElevatorPresentation,type ElevatorPresentation} from '../../../src/shared/goal-b-elevator-wire';
 export type GoalBWeiyangViewerHostOptions = Readonly<{
   scene?: GoalBWeiyangSceneOptions;
   /** Injection seam for deterministic host tests; production defaults to the canonical scene. */
@@ -62,12 +63,9 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
     if (!scene || ![foot?.east, foot?.north, foot?.height].every(Number.isFinite)) {
       return false;
     }
-    // The console itself is a solid obstacle; select from the clear west-side
-    // approach, not from the overlapping terminal footprint.
-    const consoleFoot = { east: scene.expeditionPort.anchor.east - 1.8, north: scene.expeditionPort.anchor.north - 8.9,
-      height: scene.expeditionPort.anchor.height };
+    const consoleFoot = scene.expeditionPort.consoleApproach;
     return Math.abs(foot.height - consoleFoot.height) <= .08 &&
-      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north) <= 2.65 &&
+      Math.hypot(foot.east - consoleFoot.east, foot.north - consoleFoot.north, foot.height - consoleFoot.height) <= goalBExpeditionReachMetres &&
       scene.walkableAt(foot.east, foot.north, 'middle', .28);
   }
 
@@ -122,6 +120,27 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
       expeditionTargets: liveScene()?.expeditionPort.directory.flatMap(gate => gate.targets).length ?? 0 });
   }
 
-  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, canUseExpeditionConsole, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
+  let presentedScene:WeiyangScene|undefined,frameKey='';
+  function presentElevator(frame:ElevatorPresentation){
+   const scene=liveScene();if(!scene||!validElevatorPresentation(frame))return false;
+   const key=JSON.stringify(frame);if(presentedScene===scene&&frameKey===key)return true;
+   const ring=scene.ring;if(!ring.restoreElevatorDock(frame.deck))return false;
+   if(frame.target){
+    if(frame.occupied){
+     if(!ring.boardPassenger({...ring.center,height:ring.decks[frame.deck].height})||!ring.requestElevatorDeck(frame.target))return false;
+    }else if(!ring.callElevatorDeck(frame.target))return false;
+    for(let s=frame.elapsed;s>1e-8;){const dt=Math.min(.25,s);ring.advanceElevator(dt);s-=dt;}
+   }
+   presentedScene=scene;frameKey=key;return true;
+  }
+  function elevatorApproach(foot:WeiyangFoot){
+   const scene=liveScene();if(!scene)return;
+   const ring=scene.ring,d=(['lower','middle','upper'] as const).find(d=>Math.abs(scene.decks[d].height-foot.height)<=.025);
+   if(!d||!scene.walkableAt(foot.east,foot.north,d))return;
+   const dx=Math.abs(foot.east-ring.center.east),dn=foot.north-ring.center.north;
+   if(dx<=1.22&&Math.abs(dn)<=1.22)return {deck:d,kind:'car' as const};
+   if(dx<=1.3&&dn>=-3.4&&dn<=-2.42)return {deck:d,kind:'call' as const};
+  }
+  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight,presentElevator,elevatorApproach, atDockingApproach:(p:WeiyangFoot)=>liveScene()?.atDockingApproach(p)===true, canUseExpeditionConsole, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
     dispose: () => mount.dispose() });
 }

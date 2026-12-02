@@ -66,6 +66,11 @@ test('front service uses surveyed dual cabins, actual repair authority and termi
  rideSynced=true;host.updateVisuals();
  assert.equal(host.pose()?.synchronized,true,'fresh repair/clock authority resumes the same ride');
  assert.equal(host.exit(),undefined,'resync in flight cannot bypass the terminal stop');
+ // Preserve the root's independent midspan resume assertions.
+ const resumed=createNightBCableRideHost({front:first,frontFacilities:facilities,upperOrigin:{east:300,north:676},domain:()=> 'town',acceptLanding:()=>true});
+ assert.equal(resumed.restore(2,0),false);assert.equal(resumed.riding(),false);
+ assert.equal(resumed.restore(1,0),true);assert.equal(resumed.riding(),true);
+ assert.equal(resumed.pose()?.synchronized,true);assert.equal(resumed.exit(),undefined);
  const car=facilities.group.getObjectByName('d-r30-cable-cabin--1')!;
  assert.ok(Math.hypot(car.position.x-moving.feet.east,car.position.y-moving.feet.height,car.position.z+moving.feet.north)<1e-8);
  t=opened+first.repositionMs+first.clock.oneWayMs+1000;host.updateVisuals();const summitExit=host.exit();assert.ok(summitExit);assert.equal(host.riding(),false);

@@ -35,6 +35,10 @@ type Options = Readonly<{
   armourBreakHits: number;
   transitionMs: number;
   readCoreWindow(): Core;
+  /** Production must exhaust both real core channels; old isolated fixtures may omit this. */
+  requireDualCore?:boolean;
+  initialStage?:Stage;
+  saveStage?(stage:Stage):void;
   /** Commit world vault opening once. Failure leaves the encounter awaiting confirmation. */
   openVault(encounterId: string): 'opened' | 'already-open' | 'rejected';
 }>;
@@ -66,7 +70,9 @@ export function createUndergroundVaultGuardian(options: Options) {
       ![stageHealth, pickDamage, snowDamage, glancingPickDamage, transitionMs].every(v => Number.isFinite(v) && v > 0) ||
       glancingPickDamage >= pickDamage || !Number.isFinite(bornAt)) throw new RangeError('Invalid guardian encounter');
   let pose: Pose = 'kneeling';
-  let stage: Stage = 1;
+  let stage: Stage = options.initialStage??1;
+  if(![1,2,3].includes(stage))throw RangeError('Invalid guardian checkpoint');
+  let stoneRemaining=stageHealth/2,iceRemaining=stageHealth/2;
   let stageRemaining = stageHealth;
   let latest = bornAt;
   let nextPoseAt = Infinity;
@@ -88,6 +94,7 @@ export function createUndergroundVaultGuardian(options: Options) {
   function returnToDoor(restoreFullStage: boolean) {
     pose = 'kneeling';
     stageRemaining = restoreFullStage ? stageHealth : (stageRemaining + stageHealth) / 2;
+    if(stage===3&&options.requireDualCore){stoneRemaining=restoreFullStage?stageHealth/2:(stoneRemaining+stageHealth/2)/2;iceRemaining=restoreFullStage?stageHealth/2:(iceRemaining+stageHealth/2)/2;stageRemaining=stoneRemaining+iceRemaining;}
     warning = undefined;
     handCue = false;
     leftAt = undefined;
@@ -137,8 +144,17 @@ export function createUndergroundVaultGuardian(options: Options) {
     if (pose === 'yielded' || pose === 'yielding') return { kind: 'ignored' } as const;
     damageIds.add(id);
     if (pose !== 'fighting' || leftAt !== undefined) return { kind: 'immune', effect: 'stone-sparks' } as const;
-    const damage = Math.min(stageRemaining, damageFor(hit));
+    let damage = Math.min(stageRemaining, damageFor(hit));
+    if(stage===3&&options.requireDualCore){
+      if(hit.target==='stone-core'){damage=Math.min(damage,stoneRemaining);stoneRemaining-=damage;}
+      else if(hit.target==='ice-core'){damage=Math.min(damage,iceRemaining);iceRemaining-=damage;}
+    }
     if (damage === 0) return { kind: 'ineffective', effect: hit.tool === 'snowball' ? 'snow-puff' : 'stone-sparks' } as const;
+    // Persist only the completed stage edge before publishing it. A failed
+    // stage commit leaves the current stage retryable and never opens the door.
+    if(stageRemaining<=damage&&stage<3){
+      try{options.saveStage?.(stage===1?2:3);}catch(error){damageIds.delete(id);throw error;}
+    }
     stageRemaining = Math.max(0, stageRemaining - damage);
     if (stageRemaining > 0) return { kind: 'damaged', damage } as const;
 
@@ -149,7 +165,7 @@ export function createUndergroundVaultGuardian(options: Options) {
       return { kind: 'yielding', damage } as const;
     }
     stage = stage === 1 ? 2 : 3;
-    stageRemaining = stageHealth;
+    stageRemaining = stageHealth;stoneRemaining=stageHealth/2;iceRemaining=stageHealth/2;
     pose = 'transitioning';
     nextPoseAt = at + transitionMs;
     return { kind: 'transitioning', damage, stage } as const;

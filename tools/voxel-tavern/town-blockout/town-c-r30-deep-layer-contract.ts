@@ -111,9 +111,13 @@ function bounds(frame:R30LayerFrame,local:{minE:number;maxE:number;minN:number;m
  const origin={east:Math.floor(Math.min(...corners.map(p=>p.east)))-2,north:Math.floor(Math.min(...corners.map(p=>p.north)))-2,height:local.minH};
  return {origin,bounds:{width:Math.ceil(Math.max(...corners.map(p=>p.east)))-origin.east+2,depth:Math.ceil(Math.max(...corners.map(p=>p.north)))-origin.north+2,height:local.maxH-local.minH}};
 }
+const palaceBaseRoom=bounds(palaceFrame,{minE:-22,maxE:22,minN:0,maxN:126,minH:-202,maxH:-179});
+const palaceVaultRoom=bounds(palaceFrame,{minE:-10,maxE:10,minN:126,maxN:167,minH:-202,maxH:-179});
+// The old wire origin and all existing feet are unchanged. Only the
+// authored vault reserve extends the already registered palace east edge.
 export const r30DeepRoomProposals=Object.freeze({
  minus165:bounds(cityFrame,{minE:0,maxE:180,minN:-32,maxN:32,minH:-178,maxH:-156}),
- minus190:bounds(palaceFrame,{minE:-22,maxE:22,minN:0,maxN:126,minH:-202,maxH:-179}),
+ minus190:{origin:palaceBaseRoom.origin,bounds:{...palaceBaseRoom.bounds,width:Math.max(palaceBaseRoom.bounds.width,palaceVaultRoom.origin.east+palaceVaultRoom.bounds.width-palaceBaseRoom.origin.east)}},
 });
 /** The coordinates above are C's layout contract, not a live room grant.
  * C2 must use its real shell/collision and A must wire the sole authority.
