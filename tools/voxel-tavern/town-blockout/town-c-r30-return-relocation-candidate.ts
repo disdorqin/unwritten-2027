@@ -45,10 +45,11 @@ export function surveyR30ReturnRelocation(){
 /** Standalone sealed candidate model. It must never be mounted as a
  * production duplicate of the current bay. No opening in the upper roof,
  * including above the proposed dock, before independent certification. */
-export function mountR30ReturnRelocationCandidate(parent:Group){
+export function mountR30ReturnRelocationCandidate(parent:Group,options:{joinedTrial?:boolean}={}){
  const group=new Group();group.name='r30-return-relocation-sealed-candidate';parent.add(group);
  const vertices:number[]=[],uv:number[]=[];
- const xs=[...new Set(plan.rooms.flatMap(r=>[r.minX,r.maxX]))].sort((a,b)=>a-b),zs=[...new Set(plan.rooms.flatMap(r=>[r.minZ,r.maxZ]))].sort((a,b)=>a-b);
+ const aperture={minX:localX-1.1,maxX:localX+1.1,minZ:localZ-1.1,maxZ:localZ+1.1};
+ const xs=[...new Set([...plan.rooms.flatMap(r=>[r.minX,r.maxX]),...(options.joinedTrial?[aperture.minX,aperture.maxX]:[])])].sort((a,b)=>a-b),zs=[...new Set([...plan.rooms.flatMap(r=>[r.minZ,r.maxZ]),...(options.joinedTrial?[aperture.minZ,aperture.maxZ]:[])])].sort((a,b)=>a-b);
  const cells=zs.slice(0,-1).map((z,j)=>xs.slice(0,-1).map((x,i)=>contains((x+xs[i+1])/2,(z+zs[j+1])/2)));
  const quad=(a:Local,b:Local,c:Local,d:Local)=>{
   vertices.push(...a,...b,...c,...a,...c,...d);
@@ -58,8 +59,14 @@ export function mountR30ReturnRelocationCandidate(parent:Group){
  for(let j=0;j<cells.length;j++)for(let i=0;i<cells[j].length;i++){
   if(!cells[j][i])continue;
   const a=xs[i],b=xs[i+1],z=zs[j],n=zs[j+1],f=r30ReturnBayFloor(z),g=r30ReturnBayFloor(n),h=plan.ceiling;
+  // In the joined trial retain the existing old bay floor/ceiling, not a
+  // second coplanar shell. Its west face is removed from the real source
+  // separately; the union still owns support across the shared seam.
+  const mx=(a+b)/2,mz=(z+n)/2;
+  if(options.joinedTrial&&mx>originalBay.minX&&mx<originalBay.maxX&&mz>originalBay.minZ&&mz<originalBay.maxZ)continue;
   quad([a,f,z],[a,g,n],[b,g,n],[b,f,z]);
-  quad([a,f+h,z],[b,f+h,z],[b,g+h,n],[a,g+h,n]);
+  if(!options.joinedTrial||mx<aperture.minX||mx>aperture.maxX||mz<aperture.minZ||mz>aperture.maxZ)
+   quad([a,f+h,z],[b,f+h,z],[b,g+h,n],[a,g+h,n]);
   if(!cells[j][i-1])quad([a,f,z],[a,f+h,z],[a,g+h,n],[a,g,n]);
   if(!cells[j][i+1])quad([b,f,z],[b,g,n],[b,g+h,n],[b,f+h,z]);
   if(!cells[j-1]?.[i])quad([a,f,z],[b,f,z],[b,f+h,z],[a,f+h,z]);
@@ -145,6 +152,6 @@ export function mountR30ReturnRelocationCandidate(parent:Group){
   if(clearance<h)return;
   return {floor,clearance,requiresCrouch:false,waterDepth:0};
  }
- return {group,shell,station,parts:parts.length+station.parts.length,feet,arrows,lamps,passageAt,survey:surveyR30ReturnRelocation(),
+ return {group,shell,station,aperture,parts:parts.length+station.parts.length,feet,arrows,lamps,passageAt,survey:surveyR30ReturnRelocation(),
  dispose(){group.removeFromParent();station.dispose();resources.forEach(r=>{r.mesh.dispose();r.material.dispose();r.map.dispose()});block.dispose();geometry.dispose();rock.dispose();rockMap.dispose();group.clear()}};
 }
