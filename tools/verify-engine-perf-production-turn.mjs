@@ -75,7 +75,12 @@ export async function productionTurnProfile(origin, out) {
       latest={draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs};
     });
     document.addEventListener('town-frame-profile', ({detail})=>{
-      if(latest) Object.assign(latest,{detailMs:detail.detailMs,weatherMs:detail.weatherMs,cameraY:detail.cameraY,east:detail.actualFoot?.east,north:detail.actualFoot?.north});
+      if(latest) Object.assign(latest,{
+        detailMs:detail.detailMs,weatherMs:detail.weatherMs,cameraY:detail.cameraY,
+        domain:detail.domain,domainReady:detail.ready,reportedFrameMs:detail.frameMs,
+        actualFoot:detail.actualFoot?{...detail.actualFoot}:undefined,
+        east:detail.actualFoot?.east,north:detail.actualFoot?.north,
+      });
     },true);
     function frame(t){
       const gl=p.read();
