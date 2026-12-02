@@ -36,5 +36,5 @@ export function createGoalBSkyWingClient(send:(wire:string)=>boolean,now=()=>per
   const t=Math.min(1,Math.max(0,(now()-received)/blend)),d=Math.atan2(Math.sin(b.heading-a.heading),Math.cos(b.heading-a.heading));
   return {...b,east:a.east+(b.east-a.east)*t,north:a.north+(b.north-a.north)*t,height:a.height+(b.height-a.height)*t,heading:a.heading+d*t};
  }
- return {join,disconnect,receive,request,controls,camera,locked,fresh,view:()=>state,snapshot:()=>fresh()?state:undefined,release:()=>active()&&request({action:'release'})};
+ return {join,disconnect,invalidate:()=>{received=-Infinity;previous=undefined;blend=0;},receive,request,controls,camera,locked,fresh,view:()=>state,snapshot:()=>fresh()?state:undefined,release:()=>active()&&request({action:'release'})};
 }

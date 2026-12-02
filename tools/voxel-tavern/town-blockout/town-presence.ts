@@ -424,7 +424,7 @@ export function createTownPresence(
       if (poll === channel&&!feedPollMessages(payload))throw new Error('invalid poll messages');
     } catch {
       // 往返失败：事件塞回队首下轮重发；状态帧只保最新，旧帧直接丢弃。
-      if (poll === channel){cableLease.invalidate();requeuePollEvents(channel.outEvents,retryablePollEvents(events));channel.outEvents=retryablePollEvents(channel.outEvents);}
+      if (poll === channel){cableLease.invalidate();goalBFlight.invalidate();goalBElevator.invalidate();goalBSkyWing.invalidate();requeuePollEvents(channel.outEvents,retryablePollEvents(events));channel.outEvents=retryablePollEvents(channel.outEvents);}
     } finally { channel.inFlight = false; }
   }
 

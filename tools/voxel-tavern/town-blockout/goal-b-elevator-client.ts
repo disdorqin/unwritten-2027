@@ -20,5 +20,5 @@ export function createGoalBElevatorClient(send:(wire:string)=>boolean,now=()=>pe
   if(!send(JSON.stringify({type:'event',kind:'weiyang-elevator-action',domainRevision:revision,intent:i})))return false;
   if(i.action==='ride')pending=now()+5000;return true;
  }
- return {join,disconnect,receive,request,locked,fresh,snapshot:()=>fresh()?state:undefined,view:()=>state};
+ return {join,disconnect,invalidate:()=>{received=-Infinity;},receive,request,locked,fresh,snapshot:()=>fresh()?state:undefined,view:()=>state};
 }

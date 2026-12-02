@@ -45,6 +45,6 @@ export function createGoalBFlightClient(send:(message:string)=>boolean,now=()=>p
   const delta=Math.atan2(Math.sin(air.heading-prior.heading),Math.cos(air.heading-prior.heading));
   return {point:{east:a.east+(b.east-a.east)*t,north:a.north+(b.north-a.north)*t,height:a.height+(b.height-a.height)*t},heading:prior.heading+delta*t};
  }
- return {join,disconnect,receive,request,controls,camera,release:()=>active()&&request({action:'release'}),locked,fresh,
+ return {join,disconnect,invalidate:()=>{received=-Infinity;prior=undefined;blendMs=0;},receive,request,controls,camera,release:()=>active()&&request({action:'release'}),locked,fresh,
   snapshot:()=>fresh()?state:undefined,view:()=>state};
 }

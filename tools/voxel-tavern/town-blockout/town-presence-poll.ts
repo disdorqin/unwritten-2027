@@ -84,10 +84,10 @@ export function parsePollMessages(payload: unknown): PollWireMessage[] | undefin
 
 /** 把待发事件压进有界队列：满了丢最旧（与 WS 侧队列策略一致）。 */
 export function pushPollEvent(queue: (string | Uint8Array)[], event: string | Uint8Array): void {
-  const control=(e:string|Uint8Array)=>{if(typeof e!=='string')return false;try{const m=JSON.parse(e);return m.type==='event'&&m.kind==='flight-action'&&(m.intent?.action==='controls'||m.intent?.action==='release');}catch{return false;}};
+  const control=(e:string|Uint8Array)=>{if(typeof e!=='string')return;try{const m=JSON.parse(e);if(m.type==='event'&&['flight-action','sky-wing-action'].includes(m.kind)&&(m.intent?.action==='controls'||m.intent?.action==='release'))return m.kind+':'+m.domainRevision;}catch{/* not a control */}};
   // Only the newest unsent control is useful. Never apply a burst of obsolete
   // throttle samples after a stalled HTTP response.
-  if(control(event))for(let i=queue.length-1;i>=0;i--)if(control(queue[i]!))queue.splice(i,1);
+  const key=control(event);if(key)for(let i=queue.length-1;i>=0;i--)if(control(queue[i]!)===key)queue.splice(i,1);
   queue.push(event);
   while (queue.length > pollEventQueueLimit) queue.shift();
 }
