@@ -4844,6 +4844,9 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
   }
 }
 
+function profileExpeditionFrame(frameSeconds:number,ready:boolean){
+ if(profileTown)renderer.domElement.dispatchEvent(new CustomEvent('town-frame-profile',{detail:{frameMs:frameSeconds*1000,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,cameraY:camera.position.y,domain:presence.currentRoom(),ready,actualFoot:{east:x,north:n,height:ground}}}));
+}
 function renderAcceptedFlight(frameSeconds:number){
  const dt=Math.min(.25,frameSeconds),state=presence.goalBFlight.view(),air=state?.flight?.flight;
  if(!flightPresented){resetMovement();flightInput.reset();flightPresented=true;}
@@ -4867,7 +4870,7 @@ function renderAcceptedFlight(frameSeconds:number){
  }else element('position').textContent='星港 · 等待服务端受理登机';
  element('help').textContent='W/S 俯仰 · A/D 转向 · 1 滑翔 · 2 巡航 · 3 全功率 · E 停稳后下机';
  crosshair.hidden=true;touchJump.disabled=true;museumMapButton.hidden=true;snowballControls.hidden=true;refreshPlayerControls();
- renderer.render(scene,camera);
+ renderer.render(scene,camera);profileExpeditionFrame(frameSeconds,!!air);
 }
 
 function renderSkyCity(frameSeconds: number) {
@@ -4897,7 +4900,7 @@ function renderSkyCity(frameSeconds: number) {
   museumMapButton.hidden = true;
   snowballControls.hidden = true;
   refreshPlayerControls();
-  renderer.render(skyCityScene, camera);
+  renderer.render(skyCityScene, camera);profileExpeditionFrame(frameSeconds,skyCityHost.tier()==='full'&&!skyArtPending);
 }
 
 function renderWeiyang(frameSeconds: number) {
@@ -4950,7 +4953,7 @@ function renderWeiyang(frameSeconds: number) {
   museumMapButton.hidden = true;
   snowballControls.hidden = true;
   refreshPlayerControls();
-  renderer.render(weiyangScene, camera);
+  renderer.render(weiyangScene, camera);profileExpeditionFrame(frameSeconds,weiyangHostReady);
 }
 
 function renderGoalADomain(frameSeconds: number) {
@@ -4988,7 +4991,7 @@ function renderGoalADomain(frameSeconds: number) {
   museumMapButton.hidden = true;
   snowballControls.hidden = true;
   refreshPlayerControls();
-  renderer.render(alienScene, camera);
+  renderer.render(alienScene, camera);profileExpeditionFrame(frameSeconds,activeGoalA||activeGarden);
 }
 
 renderer.setAnimationLoop(now => {

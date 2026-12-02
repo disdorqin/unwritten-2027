@@ -1,4 +1,4 @@
-import { Group, Texture, type Object3D } from 'three';
+import { Group, LoadingManager, Texture, type Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { GoalACaveDetailTemplates } from './underground-cave-detail-set.js';
 
@@ -31,7 +31,10 @@ function disposeObjectTree(root: Object3D) {
  * loaded source geometries/materials remain owned here until the host unloads.
  */
 export async function loadGoalACaveDetailTemplates(): Promise<LoadedGoalACaveDetails> {
-  const loader = new GLTFLoader();
+  // GLB external images are not rewritten by Vite's asset hashing.
+  const colormap = new URL('../../../assets-source/goal-world/underground/kenney-modular-cave-kit/Textures/colormap.png', import.meta.url).href;
+  const manager = new LoadingManager().setURLModifier(url => /(?:^|\/)Textures\/colormap\.png(?:\?.*)?$/.test(url) ? colormap : url);
+  const loader = new GLTFLoader(manager);
   const [cornerResult, wallResult] = await Promise.allSettled([
     loader.loadAsync(new URL('../../../assets-source/goal-world/underground/kenney-modular-cave-kit/template-detail.glb', import.meta.url).href),
     loader.loadAsync(new URL('../../../assets-source/goal-world/underground/kenney-modular-cave-kit/template-wall-detail-a.glb', import.meta.url).href),
