@@ -13,9 +13,10 @@ import {defaultPresenceWorldDomains,worldFootToPresenceLocal,presenceLocalFootTo
 import {createWorldDomainTransferRouter} from '../../src/presence/world-domain-transfer-router';
 import {createGoalBExpeditionService} from '../../tools/voxel-tavern/town-blockout/goal-b-expedition-service';
 import {createMountedPresenceSky} from '../../tools/voxel-tavern/town-blockout/mounted-presence-sky';
+import {goalBExpeditionManifests} from '../../tools/voxel-tavern/town-blockout/goal-b-expedition-manifest';
 type Foot={east:number;north:number;height:number};
 const hub='weiyang-hub',red='alien-red-landing';
-test('GD02 original tower to ship to Red Landing and back through one persistent Presence WS; entitlement fixture only',{timeout:60000},async()=>{
+test('GD02 original tower to ship and six planetary landings and returns through one persistent Presence WS; entitlement fixture only',{timeout:120000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'gd-expedition-'));
  let principal='',allow=false,now=1000,ws:WebSocket|undefined,server:Awaited<ReturnType<typeof createPresenceServer>>|undefined;
  function makeService(){
@@ -77,20 +78,45 @@ test('GD02 original tower to ship to Red Landing and back through one persistent
   // Same authored annular route certified in the geometry test. Use 5deg
   // chords; every submitted foot remains supported by the mounted server.
   for(let i=5;i<=180;i+=5){const t=i*Math.PI/180;await walk(hub,256-38*Math.sin(t),256+38*Math.cos(t));}
-  const gate=service.expedition.hubGate(red)!;
-  await walk(hub,256,211.4);await walk(hub,gate.east,211.4);await walk(hub,gate.east,gate.north);
-  const entered=await transfer(red,'gd-real-red-enter');assert.equal(entered.kind,'accepted',JSON.stringify(entered));assert.equal(entered.revision,3);seq++;
-  assert.deepEqual({east:entered.landing.east,north:entered.landing.north},{east:64,north:64});
-  assert.equal((await transfer(hub,'gd-real-red-too-far')).kind,'rejected');p=entered.landing;
-  for(let i=1;i<=16;i++)await walk(red,64+i,64);
-  const returned=await transfer(hub,'gd-real-red-return');assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.revision,4);seq++;
-  p=returned.landing;await walk(hub,256,218);
+  let revision=2;
+  for(const manifest of goalBExpeditionManifests){
+   const target=manifest.domainId,gate=service.expedition.hubGate(target)!;
+   await walk(hub,256,211.4);await walk(hub,gate.east,211.4);await walk(hub,gate.east,gate.north);
+   const entered=await transfer(target,'gd-enter-'+target);
+   assert.equal(entered.kind,'accepted',JSON.stringify(entered));assert.equal(entered.revision,++revision);seq++;
+   assert.deepEqual({east:entered.landing.east,north:entered.landing.north},{east:manifest.origin.east+64,north:manifest.origin.north+64});
+   assert.equal((await transfer(hub,'gd-too-far-'+target)).kind,'rejected');p=entered.landing;
+   // Locate a real traversable route to the original return anchor. The
+   // isles have planted obstacles; a straight line is not a walk contract.
+   const goalE=manifest.origin.east+80,goalN=manifest.origin.north+64;
+   type Node={foot:Foot;path:Foot[]};
+   const queue:Node[]=[{foot:p,path:[]}],seen=new Set<string>();
+   let route:Foot[]|undefined;
+   for(let j=0;j<queue.length&&j<2500;j++){
+    const node=queue[j]!,f=node.foot;
+    if(f.east===goalE&&f.north===goalN){route=node.path;break;}
+    for(const [de,dn] of [[1,0],[0,1],[0,-1],[-1,0]] as const){
+     const e=f.east+de,n=f.north+dn;
+     if(e<manifest.origin.east+56||e>manifest.origin.east+88||Math.abs(n-goalN)>12)continue;
+     const key=e+','+n;if(seen.has(key))continue;
+     const next=service.expedition.step(target,f,e,n);if(!next)continue;
+     const foot={...next,height:Math.round(next.height*100)/100};seen.add(key);
+     queue.push({foot,path:[...node.path,foot]});
+    }
+   }
+   assert.ok(route,'no actual entry-to-return route for '+target);
+   for(const foot of route)await walk(target,foot.east,foot.north);
+   const returned=await transfer(hub,'gd-return-'+target);
+   assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.revision,++revision);seq++;
+   p=returned.landing;await walk(hub,256,218);
+   console.log('real WS accepted expedition',target,'entry',entered.landing,'return',returned.landing,'revision',revision);
+  }
   for(let i=175;i>=0;i-=5){const t=i*Math.PI/180;await walk(hub,256-38*Math.sin(t),256+38*Math.cos(t));}
   await walk(hub,arrived.landing.east,arrived.landing.north);
-  const sky=await transfer('sky','gd-real-s1-return');assert.equal(sky.kind,'accepted',JSON.stringify(sky));assert.equal(sky.revision,5);
+  const sky=await transfer('sky','gd-real-s1-return');assert.equal(sky.kind,'accepted',JSON.stringify(sky));assert.equal(sky.revision,++revision);
   assert.deepEqual({east:sky.landing.east,north:sky.landing.north,height:sky.landing.height},{east:tower.east,north:tower.north,height:tower.height});
   await close();service.policy.dispose();service=makeService();await boot();
-  const restored=await connect(cookie);assert.equal(restored.worldDomain,'sky');assert.equal(restored.worldRevision,5);assert.deepEqual(restored.restoredWorldFoot,sky.landing);
+  const restored=await connect(cookie);assert.equal(restored.worldDomain,'sky');assert.equal(restored.worldRevision,revision);assert.deepEqual(restored.restoredWorldFoot,sky.landing);
   console.log('actual WS orbital roundtrip, supported walking metres',metres,'accepted steps',steps);
   // Independent wire/geometry regression: the old negative deck could not
   // be represented by the uint16 height. No elevator ride is implied.
