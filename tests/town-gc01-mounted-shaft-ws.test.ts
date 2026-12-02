@@ -77,7 +77,7 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   const result=await transfer('gc01-shaft-arrive-01','underground/mine');assert.equal(result.kind,'accepted',JSON.stringify(result));assert.equal(result.revision,2);revision=2;
   assert.deepEqual(result.landing,{east:shaft.pool.east,north:shaft.pool.north,height:shaft.pool.height,yaw:0});
   const privateState=await wait(()=>state()?.domainId==='underground/mine'&&state().pickaxe?state():undefined);
-  assert.equal(privateState.held,null);assert.equal(privateState.pickaxe.claimed,false);assert.equal(privateState.snowCombat.gatherSiteIds.length,6);assert.equal(privateState.mining.targets.length,5);
+  assert.equal(privateState.held,null);assert.equal(privateState.pickaxe.claimed,false);assert.equal(privateState.snowCombat.gatherSiteIds.length,6);assert.equal(privateState.mining.targets.length,6);
   assert.equal(host.firstShaftPolicy.hasMineArrival(binding.principal),true);
   seq++;await pose('underground/mine',{...shaft.pool,height:-91.2,yaw:0});
   assert.ok(ledger.checkpointForPrincipal(binding.principal)?.domain==='underground/mine');
@@ -118,12 +118,17 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   const gathered=await action(gather);assert.equal(gathered.snowCombat.ammo,1,JSON.stringify({foot,snow,gathered}));
   assert.ok(!gathered.snowCombat.gatherSiteIds.includes(snow.id));
   now+=400;await pose('underground/mine',foot);assert.equal((await action(gather)).snowCombat.ammo,1);
+  const star=survey.ore.installed.find(s=>s.marker.mineral==='stardust')!;
+  assert.ok(star);await walk(star.foot,star.target.at);
+  for(let i=1;i<=3;i++){now+=400;await pose('underground/mine',foot);const hit=await action({action:'mining',operation:'strike',targetId:star.target.id});assert.equal(hit.mining.targets.find((t:any)=>t.id===star.target.id).hits,i);}
+  const starCore=state().mining.cores.find((c:any)=>c.mineral==='stardust');assert.ok(starCore);assert.equal(starCore.amount,2);
+  now+=400;await pose('underground/mine',foot);assert.equal((await action({action:'mining',operation:'pickup',targetId:starCore.id})).mining.cores.length,0);
   const closed=once(ws,'close');ws.terminate();await closed;
   frames.length=0;ws=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(d,b)=>{if(!b)frames.push(JSON.parse(d.toString()));});
   await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-shaft-reconnect'}));const hello=await wait(()=>frames.find(x=>x.self));assert.equal(hello.worldDomain,'underground/mine');assert.equal(hello.worldRevision,revision);now+=1100;await pose('underground/mine',foot);
   const recovered=await wait(()=>state()?.pickaxe?state():undefined);assert.equal(recovered.held,'pickaxe');assert.equal(recovered.snowCombat.ammo,1);
   const persisted=createUndergroundInventoryStore(dir).inventory(binding.principal)!;assert.equal(persisted.snowballs,1);assert.deepEqual(persisted.collectedSnow,[snow.id]);
-  assert.equal(persisted.pickaxe,true);assert.equal(persisted.fragments['ordinary-ore'],3);assert.equal(persisted.cores['ordinary-ore'],1);
+  assert.equal(persisted.pickaxe,true);assert.equal(persisted.fragments['ordinary-ore'],3);assert.equal(persisted.cores['ordinary-ore'],1);assert.equal(persisted.cores.stardust,2);assert.equal(persisted.fragments.stardust,3);assert.equal(inventory.forgeProfile(binding.principal)?.stardustOre,2);
   console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; actual water settle; '+walked+' validated mine steps, pickaxe, three strikes, core pickup, snow gathering, duplicate denial and persistent reconnect');
  }finally{ws?.terminate();await server.close();host.dispose();assembly.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
 });

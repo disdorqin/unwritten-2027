@@ -179,7 +179,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  if(inventory&&firstShaftPolicy&&clock&&host.oreSurvey.kind==='ready'&&host.pickaxeContract&&host.mineSnow?.sites.length===6){
   const survey=host.oreSurvey,tool=host.pickaxeContract,snow=host.mineSnow;
   gameplay=createUndergroundGameplayRuntime({
-   ores:survey.ordinary,openings:[],pickaxeSite:tool.site,now:clock,strikeDelayMs:()=>350,
+   ores:survey.installed,openings:[],pickaxeSite:tool.site,now:clock,strikeDelayMs:()=>350,
    readInventory:inventory.inventory,
    hasMineArrival:id=>firstShaftPolicy.hasMineArrival(id),
    hasPickaxeSight:c=>canSee(c,tool.aim),

@@ -37,7 +37,7 @@ export function createR30OreActions(options:Readonly<{survey:Survey;art:ReturnTy
    if(point.layer!==domain||!finite(point)||d>2||!interaction.canSee(playerId!,targetId,point))return;
    choices.push({id:'ore/'+action+'/'+targetId,label,action,targetId,playerId:playerId!,distance:d});
   }
-  for(const site of survey.ordinary){
+  for(const site of survey.installed){
    if(bridge.acceptsSite(site)!==true)continue;
    const matches=targets.filter(t=>t.id===site.target.id),present=shown.find(t=>t.id===site.target.id);
    if(matches.length!==1||!present||!sameTarget(matches[0],present))continue;
