@@ -171,7 +171,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
-      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.returnShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime)}:
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.returnShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime,cablePolicy.undergroundPumpRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),
     cableLineAuthority,

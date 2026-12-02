@@ -18,6 +18,7 @@ export type MountedUndergroundRuntime=Readonly<{
  observe?(contexts:readonly UndergroundContext[]):void;
  /** Only a persisted survival spawn ticket may return a recovery foot. */
  recoveryLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
+ transportLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;

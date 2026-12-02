@@ -18,6 +18,10 @@ import {createMountedForgeRuntime,type MountedForgePolicy} from '../../../src/pr
 import {createMountedVaultNavigationRuntime} from '../../../src/presence/mounted-vault-navigation-runtime';
 import {createMountedVaultCombatRuntime} from '../../../src/presence/mounted-vault-combat-runtime';
 import {createMountedMineCombatRuntime} from '../../../src/presence/mounted-mine-combat-runtime';
+import {createMountedPumpFerryRuntime} from '../../../src/presence/mounted-pump-ferry-runtime';
+import {pumpHouseActionFootAt,pumpHouseAimAt} from './underground-pump-house-scene';
+import {c2PumpHouseFixtureSceneSite} from './town-c2-r30-pump-house-adapter';
+import {secondMineToWorld,secondMineWorldFrame,secondMineDomainId} from '../../../src/shared/underground-second-mine-presence-domain';
 import {createMountedCrystalRuntime} from '../../../src/presence/mounted-crystal-runtime';
 import {guardianTargets,guardianBody,type GuardianTarget} from '../../../src/shared/vault-guardian-protocol';
 import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
@@ -47,10 +51,20 @@ export function createMountedPresenceUnderground(options:Readonly<{
  let guardian:ReturnType<typeof createMountedVaultCombatRuntime>|undefined;
  let mineCombat:ReturnType<typeof createMountedMineCombatRuntime>|undefined;
  let crystal:ReturnType<typeof createMountedCrystalRuntime>|undefined;
+ let pumpFerry:ReturnType<typeof createMountedPumpFerryRuntime>|undefined;
+ const pumpSite={...secondMineToWorld(c2PumpHouseFixtureSceneSite),domainId:secondMineDomainId,yaw:secondMineWorldFrame.yaw+c2PumpHouseFixtureSceneSite.yaw};
  const mineRoom=(id:string)=>'mine1/'+id;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
   ...(options.returnShaft&&options.interlayer?{returnShaftRide:{read:()=>({dock:returnShaftPolicy?.dock()??'underground/mine',ride:returnShaftPolicy?.read(),ownRide:false}),now:options.interlayer.now}}:{}),
   waterBridge:{readWaterSnapshot:options.water.tonight},
+  ...(options.inventory&&options.interlayer?{pumpHouseBridge:{
+   supportsSite:s=>s.domainId===pumpSite.domainId&&distance(s,pumpSite)<.001&&Math.abs(s.yaw-pumpSite.yaw)<.001,
+   supportsActionFoot:(r,p)=>distance(p,pumpHouseActionFootAt(pumpSite,r))<.001,
+   readPlayerId:()=>undefined,readPumpSnapshot:()=>pumpFerry?.pumpView()?.snapshot,
+   readPassageOpen:()=>pumpFerry?.pumpView()?.passageOpen===true,
+   readFerryRunning:()=>pumpFerry?.pumpView()?.ferryRunning,readLightBudget:()=>2,
+   canSee:()=>false,dispatch:()=>{}
+  }}:{}),
   oreBridge:{acceptsSite:()=>true,readTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,readCores:()=>gameplay?.mining.readLayer('underground/mine').cores},
   readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
   encounterBridge:{acceptGroup:g=>mineRoom(g.id),readActors:()=>mineCombat?.snapshot()},
@@ -183,15 +197,15 @@ export function createMountedPresenceUnderground(options:Readonly<{
    if(d<.001||d>range)return false;
    const flat=Math.hypot(delta.x,delta.z);
    if(flat>.20&&(delta.x*Math.sin(c.foot.yaw)-delta.z*Math.cos(c.foot.yaw))/flat<Math.cos(.35))return false;
-   const intended=targetId&&(targetId==='vault/navigation-core'?parent.getObjectByName(targetId):host.oreArt?.veins.get(targetId)?.group??host.oreArt?.cores.get(targetId));
-   if(targetId==='vault/navigation-core'&&!intended)return false;
+   const intended=targetId&&(targetId==='vault/navigation-core'||targetId.startsWith('pump-')?parent.getObjectByName(targetId):host.oreArt?.veins.get(targetId)?.group??host.oreArt?.cores.get(targetId));
+   if((targetId==='vault/navigation-core'||targetId?.startsWith('pump-'))&&!intended)return false;
    const ray=new Raycaster(origin,delta.normalize(),0,targetId?d+.02:Math.max(0,d-.12));
    ray.params.Line.threshold=.02;
    const hit=ray.intersectObject(parent,true).find(h=>{
     for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
     return true;
    });
-   if(!hit)return targetId!=='vault/navigation-core';
+   if(!hit)return targetId!=='vault/navigation-core'&&!targetId?.startsWith('pump-');
    for(let o:Object3D|null=hit.object;o;o=o.parent)if(o===intended)return true;
    if(forgeOperation){
     const name=hit.object.name;
@@ -205,6 +219,18 @@ export function createMountedPresenceUnderground(options:Readonly<{
   })===true;
  }
  const inventory=options.inventory;
+ if(inventory&&clock&&firstShaftPolicy&&options.interlayer){
+  pumpFerry=createMountedPumpFerryRuntime({inventory,water:options.water,now:clock,checkpoint:options.interlayer.checkpoint,
+   admitted:c=>firstShaftPolicy.hasMineArrival(c.principalId),
+   supportsPump:(c,r)=>{
+    if(r==='strike-blockage'&&!inventory.inventory(c.principalId)?.pickaxe)return false;
+    const installed=withFoot({domainId:c.domainId,...c.foot},()=>{host.mounted.sync();return host.deepHost.mounted?.pumpStats();});
+    return installed?.mountKind==='ready'&&distance(c.foot,pumpHouseActionFootAt(pumpSite,r))<=1.45&&canSee(c,pumpHouseAimAt(pumpSite,r),3,r==='strike-blockage'?'pump-blockage-stones':r==='reset-lever'?'pump-reset-iron-lever':undefined);
+   },
+   piers:c=>withFoot({domainId:c.domainId,...c.foot},()=>{host.mounted.sync();return host.deepHost.mounted?.ferryPiers();}),
+   supports:p=>supportsStep(secondMineDomainId,p,p)
+  });
+ }
  if(inventory&&firstShaftPolicy&&clock&&host.oreSurvey.kind==='ready'&&host.pickaxeContract&&host.mineSnow?.sites.length===6){
   const survey=host.oreSurvey,tool=host.pickaxeContract,snow=host.mineSnow;
   gameplay=createUndergroundGameplayRuntime({
@@ -388,7 +414,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
   return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
  }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,returnShaftPolicy,returnPort,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,canAcquireDog,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,returnShaftPolicy,returnPort,gameplay,forge,vault,guardian,mineCombat,crystal,pumpFerry,monkeyAvailable,canAcquireMonkey,canAcquireDog,
   // Read-only survey for same-host traversal verification; never exposed on wire.
   survey:{dogSeat,mineFloor:(e:number,n:number)=>host.passageAt(e,n)?.floor,crystal:crystalContract,monkeySeat:crystalHost?.monkey?.site,encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};

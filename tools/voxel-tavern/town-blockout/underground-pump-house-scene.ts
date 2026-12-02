@@ -93,7 +93,7 @@ const roleFeet: Readonly<Record<Role, readonly [number, number, number]>> = {
 const roleAim:Readonly<Record<Role,readonly [number,number,number]>>={
  journal:[3.12,.97,-3.68],pump:[-2.15,1.19,-4.18],
  'open-cover':[-1,.99,-6.18],'strike-blockage':[-1,.8,-6.17],
- 'reset-lever':[-1.25,1.25,-5.3],cross:roleFeet.cross,ore:roleFeet.ore,
+ 'reset-lever':[-.99,1.25,-5.3],cross:roleFeet.cross,ore:roleFeet.ore,
 };
 export const pumpHouseActionRoles=Object.freeze(Object.keys(roleFeet) as Role[]);
 /** Same actual authored feet consumed by the mounted scene and server survey. */
@@ -275,7 +275,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   root.add(blockage);
   const resetLever = new Mesh(leverGeometry, iron);
   resetLever.name = 'pump-reset-iron-lever';
-  resetLever.position.set(-1.25, 1.25, -5.3);
+  resetLever.position.set(-.99, 1.25, -5.3);
   resetLever.scale.set(.16, .76, .14);
   resetLever.rotation.z = -.25;
   root.add(resetLever);

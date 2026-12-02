@@ -1573,7 +1573,7 @@ export async function createPresenceServer(options: Options = {}) {
       reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
         const domain = worldDomains.get(targetDomain);
         if (!domain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'invalid-target' };
-        const recovery=underground&&options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain);
+        const recovery=underground&&(options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain)??options.undergroundRuntime?.transportLanding?.(underground,targetDomain));
         if (targetDomain === sourceDomain&&!recovery) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
         if (cableRideStore.get(String(peer.id))) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'riding' };
@@ -1726,6 +1726,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(!intent||typeof intent!=='object'||
        !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
+         c.domainId==='underground/mine-2'&&(intent.action==='pump'||intent.action==='ferry')||
          intent.action==='return-shaft'&&intent.operation==='depart'&&(c.domainId==='west'||c.domainId==='underground/mine')||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
@@ -1737,7 +1738,7 @@ export async function createPresenceServer(options: Options = {}) {
       // A passenger is bound to the server-controlled transport until its
       // domain commit. Only the transport's own arrival/retry may proceed;
       // a fresh client pose must not authorize inventory or interaction work.
-      if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft')return;
+      if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft'&&intent.action!=='ferry')return;
       // The receipt's source foot must survive restart before its trip is published.
       const old=peer.guestCheckpoint?.foot;
       if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&

@@ -66,6 +66,7 @@ export function mountSecondMineDomain(options:{
    toWorld:(local:MinePoint)=>toWorld(local),getRiverState:()=>available?scene.riverState:undefined,
    pumpStats:()=>scene.pumpHouse?.stats(),
    syncFerryReceipt:(receipt:TownC2R30FerryReceipt|undefined)=>!disposed&&available&&scene.ferry?.syncAccepted(receipt)===true,
+   ferryCamera(){const b=scene.ferry?.stats();return b?.available?toWorld({...b.position,height:b.position.height+.4}):undefined;},
    supportsFerryPassenger(foot:MinePoint){
      if(disposed||!available||scene.riverState!=='middle'||!scene.ferry?.stats().available)return false;
      const local=toLocal(foot),b=scene.ferry.stats().position;
