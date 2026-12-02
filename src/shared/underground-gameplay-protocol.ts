@@ -15,6 +15,12 @@ export function parseForgeIntent(value:unknown):ForgeIntent|undefined{
   v.socketId!=='warrior-forge/'+v.operation)return;
  return {action:'forge',operation:v.operation as ForgeOperation,expectedRevision:v.expectedRevision,socketId:v.socketId as string};
 }
+export type VaultNavigationIntent=Readonly<{action:'vault';operation:'claim-navigation-core'}>;
+export function parseVaultNavigationIntent(value:unknown):VaultNavigationIntent|undefined{
+ if(!value||typeof value!=='object'||Array.isArray(value))return;
+ const v=value as Record<string,unknown>;
+ if(Object.keys(v).length===2&&v.action==='vault'&&v.operation==='claim-navigation-core')return {action:'vault',operation:'claim-navigation-core'};
+}
 export type PrivateMineInventory=Readonly<{held:'pickaxe'|null;pickaxe?:{siteId:typeof undergroundCampPickaxe.siteId;claimed:boolean};snowCombat?:{ammo:number;gatherSiteIds:readonly string[]}}>;
 /** One canonical narrow wire grammar. The host derives principal, tool,
  * target sight, reward, stock and every receiving foot itself. */

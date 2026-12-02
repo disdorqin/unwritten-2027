@@ -364,7 +364,7 @@ function ensureWestCraterRoad() {
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
-      deepRooms: createTownAR30DeepRoomPort(),
+      deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true},
       ...presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
@@ -3393,6 +3393,17 @@ function formalUndergroundAction(){
           presence.undergroundRuntime.send({action:'ferry',operation,expectedRevision:ferry.revision});
       }};
       if(own)return {label:'渡船由服务端运行中',run(){}};
+    }
+  }
+  if(room==='underground/palace'&&live?.vault?.open&&!live.vault.navigationClaimed){
+    const socket=host.deepAssembly.navigationCoreSocket();
+    if(socket&&Math.hypot(accepted.east-socket.foot.east,accepted.north-socket.foot.north,accepted.height-socket.foot.height)<=.85){
+      const delta=new Vector3(socket.aim.east,socket.aim.height,-socket.aim.north).sub(camera.position);
+      if(delta.length()<=2.6&&camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())<.35)return {label:'领取导航芯',run(){
+        const latest=presence.undergroundRuntime.read()?.vault,foot=presence.acceptedWorldDomainFoot();
+        if(latest?.open&&!latest.navigationClaimed&&foot?.domainId===room&&Math.hypot(foot.east-socket.foot.east,foot.north-socket.foot.north,foot.height-socket.foot.height)<=.85)
+          presence.undergroundRuntime.send({action:'vault',operation:'claim-navigation-core'});
+      }};
     }
   }
   if(room==='underground/warrior-city'&&live?.forge){

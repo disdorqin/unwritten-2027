@@ -14,6 +14,7 @@ import {createUndergroundFirstShaftRuntime,createUndergroundFirstShaftFileStore}
 import {createUndergroundGameplayRuntime} from '../../../src/presence/underground-gameplay-runtime';
 import type {createUndergroundInventoryStore} from '../../../src/presence/underground-inventory-store';
 import {createMountedForgeRuntime,type MountedForgePolicy} from '../../../src/presence/mounted-forge-runtime';
+import {createMountedVaultNavigationRuntime} from '../../../src/presence/mounted-vault-navigation-runtime';
 import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
 
 type Foot=R30Point&Readonly<{domainId:string}>;
@@ -41,6 +42,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
   readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
   ...(options.interlayer?{interlayerRide:{read:()=>transport?.ride(),now:options.interlayer.now,lowerOpeningCertified:()=>true}}:{}),
   deepRooms:{
+   readVaultOpen:options.inventory?.vaultOpened,
    acceptsRoom(id,room){
     const d=domains.get(id),o=d?.origin,b=room.bounds;
     return !!d&&!!o&&distance(o,room.origin)<1e-8&&d.width===b.width&&d.depth===b.depth&&d.height===b.height&&
@@ -74,7 +76,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
   foot=p;
   try{
    const w=options.water.tonight(),ride=transport?.ride(),phase=ride&&options.interlayer!.now()>=ride.departedAt+ride.travelMs?'arrived':'moving';
-   const key=p.domainId+'/'+w.nightOrdinal+'/'+w.level+'/'+(ride?.id??0)+'/'+phase;
+   const key=p.domainId+'/'+w.nightOrdinal+'/'+w.level+'/'+(ride?.id??0)+'/'+phase+'/'+(options.inventory?.vaultOpened()??false);
    if(key!==contextKey){host.mounted.sync();contextKey=key;}
    return fn();
   }finally{foot=undefined;}
@@ -152,14 +154,15 @@ export function createMountedPresenceUnderground(options:Readonly<{
    if(d<.001||d>range)return false;
    const flat=Math.hypot(delta.x,delta.z);
    if(flat>.20&&(delta.x*Math.sin(c.foot.yaw)-delta.z*Math.cos(c.foot.yaw))/flat<Math.cos(.35))return false;
-   const intended=targetId&&(host.oreArt?.veins.get(targetId)?.group??host.oreArt?.cores.get(targetId));
+   const intended=targetId&&(targetId==='vault/navigation-core'?parent.getObjectByName(targetId):host.oreArt?.veins.get(targetId)?.group??host.oreArt?.cores.get(targetId));
+   if(targetId==='vault/navigation-core'&&!intended)return false;
    const ray=new Raycaster(origin,delta.normalize(),0,targetId?d+.02:Math.max(0,d-.12));
    ray.params.Line.threshold=.02;
    const hit=ray.intersectObject(parent,true).find(h=>{
     for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
     return true;
    });
-   if(!hit)return true;
+   if(!hit)return targetId!=='vault/navigation-core';
    for(let o:Object3D|null=hit.object;o;o=o.parent)if(o===intended)return true;
    if(forgeOperation){
     const name=hit.object.name;
@@ -211,8 +214,12 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return !!socket&&distance(socket.foot,c.foot)<=.85&&canSee(c,socket.aim,2.6,undefined,operation);
   }
  }):undefined;
+ const vault=inventory?createMountedVaultNavigationRuntime({inventory,supportsInteraction(c){
+  const s=withFoot({domainId:c.domainId,...c.foot},()=>host.deepAssembly.navigationCoreSocket());
+  return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
+ }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,
   // Read-only survey for same-host traversal verification; never exposed on wire.
   survey:{pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};

@@ -436,16 +436,19 @@ function pixelTexture(seed:number) {
 }
 
 /** Mount explicitly as a visual sub-layer; canonical scene host handles physics. */
-export function mountUndergroundPalaceDressing(parent: Group, includeVault=false) {
+export function mountUndergroundPalaceDressing(parent: Group, includeVault=false, dynamicVault=false) {
   const group=new Group();
   group.name='u11-palace-dressing-reviewable';
   const meshes:InstancedMesh[]=[];
   const owned:{geo:BoxGeometry;mat:MeshLambertMaterial;tex:DataTexture}[]=[];
-  const root=new Group();
-  group.add(root);
-  for(const [index,family] of allFamilies.entries()){
-    const entries=masonry.filter(p=>p.family===family &&
-      (includeVault || (p.zone!=='vault-antechamber' && p.zone!=='vault-display')));
+  const root=new Group(),leaves=new Group(),inside=new Group();
+  root.name='u11-palace-static';leaves.name='u11-vault-door-leaves';inside.name='u11-vault-original-dressing';
+  group.add(root);if(dynamicVault)group.add(leaves,inside);
+  const isVault=(p:typeof masonry[number])=>p.zone==='vault-antechamber'||p.zone==='vault-display';
+  const isLeaf=(p:typeof masonry[number])=>/^u11\/arena\/sealed-face\/(leaf-body|facing|chip|border|strap|rivet|ram-relief|ram-body)-/.test(p.id);
+  const classify=(p:typeof masonry[number])=>!dynamicVault?root:isVault(p)?inside:isLeaf(p)?leaves:root;
+  for(const target of dynamicVault?[root,leaves,inside]:[root])for(const [index,family] of allFamilies.entries()){
+    const entries=masonry.filter(p=>p.family===family&&(includeVault||!isVault(p))&&classify(p)===target);
     if(entries.length===0) continue;
     const geo=new BoxGeometry(1,1,1);
     const tex=pixelTexture(index);
@@ -462,13 +465,15 @@ export function mountUndergroundPalaceDressing(parent: Group, includeVault=false
     mesh.instanceColor!.needsUpdate=true;
     mesh.computeBoundingSphere();
     mesh.name='u11-'+family;
-    root.add(mesh);meshes.push(mesh);owned.push({geo,mat,tex});
+    target.add(mesh);meshes.push(mesh);owned.push({geo,mat,tex});
   }
   parent.add(group);
   let disposed=false;
+  function setVaultOpen(open:boolean){if(dynamicVault&&!disposed){leaves.visible=!open;inside.visible=open&&includeVault;}}
+  setVaultOpen(false);
   return {
     group,meshes,visualPieceCount:meshes.reduce((sum,m)=>sum+m.count,0),
-    isVaultPresent:includeVault,
+    isVaultPresent:includeVault,setVaultOpen,
     dispose(){
       if(disposed)return;
       disposed=true; group.removeFromParent();

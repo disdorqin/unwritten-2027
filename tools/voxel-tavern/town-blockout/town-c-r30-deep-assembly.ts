@@ -35,6 +35,7 @@ type ScenePort=Readonly<{
  acceptsMouth(mouth:R30DeepMouth):boolean;
  sync?:()=>void;
  forge?:ReturnType<typeof import('./underground-warrior-forge-hall.js').createWarriorForgeHall>;
+ navigationSocket?:()=>Readonly<{id:string;foot:R30Point;aim:R30Point}>|undefined;
  dispose:()=>void;
 }>;
 export type R30DeepAssemblyBridge=Readonly<{
@@ -226,6 +227,11 @@ export function createR30DeepAssembly(options:Readonly<{
     const s=f.sockets[action],foot=r30LayerWorld(frame,s.foot),aim=r30LayerWorld(frame,s.aim);
     return supportsLayer('minus165',foot)?[{action,id:s.id,foot,aim}]:[];
    });
+  },
+  navigationCoreSocket(){
+   const s=scenes.get('minus190')?.navigationSocket?.();if(!s||!layerCurrent('minus190'))return;
+   const frame=r30DeepFrames.minus190,foot=r30LayerWorld(frame,s.foot),aim=r30LayerWorld(frame,s.aim);
+   if(supportsLayer('minus190',foot))return {id:s.id,foot,aim};
   },
   syncForgeHeat(heat:Parameters<NonNullable<ScenePort['forge']>['updateHeat']>[0]){
    scenes.get('minus165')?.forge?.updateHeat(activeDomain===r30DeepDomains.minus165?heat:undefined);
