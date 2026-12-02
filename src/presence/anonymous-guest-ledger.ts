@@ -3,13 +3,19 @@ import {closeSync,existsSync,fsyncSync,openSync,readFileSync,readdirSync,renameS
 import {join} from 'node:path';
 import type {IncomingMessage,ServerResponse} from 'node:http';
 import {isCableRideSnapshot,type CableRideSnapshot} from '../shared/cable-ride.js';
+import type {GoalBFlightState} from '../shared/goal-b-flight-authority.js';
+import {validGoalBFlightRuntimeSnapshot} from '../shared/goal-b-flight-wire.js';
 
 export const guestCookieName='unwritten_guest_v1';
 const ttl=30*24*60*60*1000;
 const tokenPattern=/^[A-Za-z0-9_-]{43}$/;
 const principalPattern=/^[a-f0-9]{32}$/;
 export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot}>;
-type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint}>;
+export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
+type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
+ flight?:GuestFlightRecord;spentFuelSeconds?:number}>;
+const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
+const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
 type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
 const validCheckpoint=(c:GuestCheckpoint)=>!!c&&typeof c.domain==='string'&&/^[a-z0-9][a-z0-9/-]{0,63}$/.test(c.domain)&&Number.isSafeInteger(c.revision)&&c.revision>=0&&
  (!c.foot||[c.foot.east,c.foot.north,c.foot.height,c.foot.yaw].every(Number.isFinite))&&
@@ -37,7 +43,9 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  function read(hash:string):GuestRow|undefined{
   if(closed||!existsSync(path(hash)))return;
   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
-  if(r.version!==1||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint))throw Error('Invalid guest ledger record');
+  if(r.version!==1||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
+   r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
+   r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))throw Error('Invalid guest ledger record');
   return r;
  }
  function write(hash:string,row:GuestRow){
@@ -67,6 +75,42 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   const auth=current(principal,owner);if(!auth||!validCheckpoint(next)||JSON.stringify(auth.row.checkpoint)!==JSON.stringify(expected))return false;
   if(next.revision<expected.revision||next.revision>expected.revision+1)return false;
   write(auth.entry.hash,{...auth.row,checkpoint:structuredClone(next)});return true;
+ }
+ /** Fuel grants remain monotone in F2's inventory. Only this guest row
+  * records expenditure; the effective balance is grants minus spent.
+  * Flight snapshot, expenditure and mountain touchdown share one rename.
+  * This avoids a two-file debit/landing transaction and survives reconnect. */
+ function flightFor(principal:string,owner:object){
+  const auth=current(principal,owner);if(!auth||auth.row.checkpoint.domain!=='mountain')return;
+  const {checkpoint,flight}=auth.row;
+  return structuredClone(flight?.domainRevision===checkpoint.revision?flight:emptyFlight(checkpoint.revision));
+ }
+ function availableFuel(principal:string,owner:object,granted:number){
+  const auth=current(principal,owner),spent=auth?.row.spentFuelSeconds??0;
+  if(!auth||!Number.isFinite(granted)||granted<spent)return;
+  return granted-spent;
+ }
+ function commitFlight(principal:string,owner:object,expectedCheckpoint:GuestCheckpoint,expected:GuestFlightRecord,
+  next:GuestFlightRecord,granted:number,landing:GuestCheckpoint['foot']|undefined,guard:()=>boolean):GuestCheckpoint|undefined{
+  const auth=current(principal,owner);if(!auth)return;
+  const row=auth.row,c=row.checkpoint,prior=row.flight?.domainRevision===c.revision?row.flight:emptyFlight(c.revision);
+  if(c.domain!=='mountain'||c.ride||JSON.stringify(c)!==JSON.stringify(expectedCheckpoint)||
+   JSON.stringify(prior)!==JSON.stringify(expected)||!validFlight(next)||next.domainRevision!==c.revision||
+   next.state.revision!==prior.state.revision+1||next.state.inputSequence<prior.state.inputSequence||!next.state.flight)return;
+  const spent=row.spentFuelSeconds??0,available=granted-spent,after=next.state.flight.fuelSeconds;
+  if(!Number.isFinite(granted)||available<0||after<0||after>available+1e-7)return;
+  const active=prior.state.flight&&prior.state.flight.phase!=='landed';
+  if(active&&Math.abs(prior.state.flight!.fuelSeconds-available)>1e-6)return;
+  if(!active&&next.state.flight.phase!=='rolling'&&next.state.flight.phase!=='airborne')return;
+  if(!active&&Math.abs(after-available)>1e-6)return;
+  const debit=Math.max(0,available-after);
+  const checkpoint=landing?{...c,foot:{...landing}}:c;
+  if(landing&&(next.state.flight.phase!=='landed'||Math.hypot(landing.east-next.state.flight.point.east,landing.north-next.state.flight.point.north,landing.height-next.state.flight.point.height)>.08)||
+   !validCheckpoint(checkpoint)||!guard())return;
+  // Guard may evaluate the live owner and pose; re-read before the write.
+  const live=current(principal,owner);if(!live||JSON.stringify(live.row)!==JSON.stringify(row))return;
+  write(auth.entry.hash,{...row,checkpoint:structuredClone(checkpoint),flight:structuredClone(next),spentFuelSeconds:spent+debit});
+  return structuredClone(checkpoint);
  }
  function respond(req:IncomingMessage,res:ServerResponse){
   res.setHeader('Cache-Control','no-store');
@@ -106,7 +150,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
   return structuredClone(row.checkpoint);
  }
- return {bind,commit,respond,checkpointForPrincipal,
+ return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},

@@ -110,6 +110,14 @@ export function createWarriorForgeHall(site: Position = warriorForgeHallSite) {
   }
   const entry = absolute(0, 0);
   const stand = { place: absolute(-2, 4.09), stoke: absolute(3.46, 5.86), collect: absolute(2, 6.01) };
+  const aim={place:{...absolute(-2,5.1),height:site.height+.8},stoke:{...absolute(3.46,6.55),height:site.height+.83},collect:{...absolute(2,6.56),height:site.height+1.1}};
+  const sockets=Object.freeze({
+    place:{id:'warrior-forge/place',foot:stand.place,aim:aim.place},
+    stoke:{id:'warrior-forge/stoke',foot:stand.stoke,aim:aim.stoke},
+    collect:{id:'warrior-forge/collect',foot:stand.collect,aim:aim.collect},
+    fuel:{id:'warrior-forge/fuel',foot:stand.collect,aim:aim.collect},
+    'install-core':{id:'warrior-forge/install-core',foot:absolute(2,5.35),aim:{...absolute(2,6.56),height:site.height+1.97}},
+  });
 
   function floorHeightAt(east: number, north: number) {
     if (Math.abs(east - site.east) <= 5.2 && north - site.north >= -.4 && north - site.north <= 10) return site.height;
@@ -123,7 +131,7 @@ export function createWarriorForgeHall(site: Position = warriorForgeHallSite) {
     ) < radius);
   }
   return {
-    group, entry, stand, floorHeightAt, canStand, updateHeat, dressing,
+    group, entry, stand, sockets, floorHeightAt, canStand, updateHeat, dressing,
     colliders: solids.map(box => ({
       min: [site.east + box.e - box.width / 2, site.height + box.y, -site.north - box.n - box.depth / 2],
       max: [site.east + box.e + box.width / 2, site.height + box.y + box.height, -site.north - box.n + box.depth / 2],

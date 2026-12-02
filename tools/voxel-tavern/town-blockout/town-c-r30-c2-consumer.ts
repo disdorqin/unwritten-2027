@@ -10,9 +10,10 @@ export type R30DeepRoomPort=Readonly<{
  acceptsLink(link:R30DepthLink):boolean;
  readNight?:()=>boolean;
  readLightBudget?:()=>number;
+ readVaultOpen?:()=>boolean;
 }>;
 export function createR30C2Consumer(port:R30DeepRoomPort,secondMine:Readonly<{acceptsMouth(mouth:unknown):boolean}>){
- const c2=createTownC2R30DeepBridge({secondMine,readNight:port.readNight,readLightBudget:port.readLightBudget});
+ const c2=createTownC2R30DeepBridge({secondMine,readNight:port.readNight,readLightBudget:port.readLightBudget,readVaultOpen:port.readVaultOpen});
  const bridge:R30DeepAssemblyBridge={
   acceptsLayer(layer,frame,room){
    return port.acceptsFrame(layer,frame)===true&&port.acceptsRoom(r30DeepDomains[layer],room)===true&&c2.acceptsLayer(layer,frame,room);

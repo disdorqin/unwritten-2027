@@ -20,10 +20,13 @@ import { defaultPresenceWorldDomains } from './world-domain-registry.js';
 import {createCableLineFileStore} from './cable-line-file-store.js';
 import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
-import type {MountedCablePolicy} from './mounted-cable-policy.js';
+import {composeMountedUndergroundRuntimes,type MountedCablePolicy} from './mounted-cable-policy.js';
 import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
 import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {MountedFlightRuntime} from './mounted-flight-port.js';
+import {createUndergroundInventoryStore} from './underground-inventory-store.js';
+import {createUndergroundFirstShaftFileStore} from './underground-first-shaft-runtime.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
@@ -32,6 +35,10 @@ export type PresenceCableRideResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
 >;
 export type PresenceStartOptions = Readonly<{
+  /** Explicit, server-owned F2 policy; absent keeps forging closed. */
+  forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
+  /** Original story authority only. Absent is locked, never a default grant. */
+  readFlightKeyOne?:(principal:string)=>boolean;
   /**
    * Optional adapter to an already-existing authenticated server policy.
    * Omitted by every current entry point, so formal transfers remain locked.
@@ -45,7 +52,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -131,9 +138,14 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,...(guestDirectory&&guestLedger?{interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:options.forgePolicy&&{...options.forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  let mountedFlight:MountedFlightRuntime|undefined;
+  const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
+  const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
-    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[])],authenticatedPrincipal:true}):undefined;
+    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
+      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
   if(passportDir)await mkdir(passportDir,{recursive:true});
@@ -142,10 +154,14 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+    ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:options.readFlightKeyOne??(options.forgePolicy?()=>options.forgePolicy!.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
+    ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
-      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,undergroundRuntime:cablePolicy.undergroundRuntime}:
+      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
+    ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     ...(passportDir?{summitPassportHost:{cloudDeckHeight:347,resolvePosition:()=>undefined,persistence:{resolveProfileKey:()=>undefined,store:createSummitPassportFileStore(passportDir)}}}:{}),
@@ -165,7 +181,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     // G-09 reuses the exact ZB-17 dawn origin; no second weather calendar.
     townOutdoorWeather: townWeather,
     ceremonyStartAt,
-  });}catch(e){try{cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
+  });}catch(e){try{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
     if (!unifiedDomains) for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
@@ -199,7 +215,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   console.log(`Town presence listening on ${server.address().port}`);
   const signals=['SIGINT','SIGTERM'] as const;
   let closing:Promise<void>|undefined;
-  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.dispose?.();}})();
+  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}})();
   const onSignal=()=>{void close().catch(error=>{console.error(error);process.exitCode=1;});};
   for(const signal of signals)process.once(signal,onSignal);
   return {address:server.address,stats:server.stats,close};

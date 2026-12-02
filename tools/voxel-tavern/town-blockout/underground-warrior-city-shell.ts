@@ -1,5 +1,7 @@
 import {BoxGeometry,Color,DataTexture,Group,InstancedMesh,MeshLambertMaterial,NearestFilter,Object3D,PointLight,SRGBColorSpace} from 'three';
 import {createStaticFootIndex} from './town-c-static-foot-index.js';
+import {tavernSurfaceTexture} from './goal-a-tavern-surfaces.js';
+import {kaykitShellReplaces,mountGoalAKaykitFurniture} from './goal-a-kaykit-tavern-art.js';
 import {c2R30DeepMouths,type C2R30DeepMouth} from './town-c2-r30-deep-mouths.js';
 import {warriorSafetyPocket} from '../../../src/shared/town-c-warrior-safety-pocket.js';
 /** U10 city ENY local frame. Existing houses, statue, forge, arcade and wall remain separate reusable modules.
@@ -176,13 +178,23 @@ export function createWarriorCityShell(){
  const group=new Group();group.name='u10-city-complete-street-shell';const geo=new BoxGeometry(),pose=new Object3D();
  const resources:{mesh:InstancedMesh;mat:MeshLambertMaterial;map:DataTexture}[]=[];
  for(const f of Object.keys(colors) as Family[]){
-   const rows=pieces.filter(p=>p.family===f);if(!rows.length)continue;const map=texture(f),mat=new MeshLambertMaterial({map,...(f==='crystal'||f==='moon'?{emissive:new Color(colors[f]),emissiveIntensity:.65,emissiveMap:map}:{})});
+   const rows=pieces.filter(p=>p.family===f&&!p.id.startsWith('tavern/'));if(!rows.length)continue;const map=texture(f),mat=new MeshLambertMaterial({map,emissive:new Color(f==='crystal'||f==='moon'?colors[f]:f==='wood'||f==='tan'?0x5f4931:0x37434b),emissiveIntensity:f==='crystal'||f==='moon'?.65:.30,emissiveMap:map});
    // Spatial chunks prevent the entire 180m street from rendering around every corner.
    for(let start=0;start<180;start+=30){
     const chunk=rows.filter(p=>Math.min(179.999,Math.max(0,p.e))>=start&&Math.min(179.999,Math.max(0,p.e))<start+30);if(!chunk.length)continue;
     const mesh=new InstancedMesh(geo,mat,chunk.length);chunk.forEach((p,i)=>{pose.position.set(p.e,p.y,-p.n);pose.scale.set(p.w,p.h,p.d);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix)});mesh.computeBoundingSphere();group.add(mesh);resources.push({mesh,mat,map});
    }
  }
+ // Separate only the existing tavern geometry so the rest of the city
+ // retains its original material and batching. Brick dimensions stay exact.
+ for(const f of Object.keys(colors) as Family[]){
+  const rows=pieces.filter(p=>p.family===f&&p.id.startsWith('tavern/')&&!kaykitShellReplaces(p));if(!rows.length)continue;
+  const map=tavernSurfaceTexture(f==='wood'?'wood':f==='tan'?'wood':'stone'),mat=new MeshLambertMaterial({map,color:f==='shade'?0x8c949b:f==='tan'?0xd6c2a0:0xffffff,emissive:f==='wood'||f==='tan'?0x805638:0x444d52,emissiveMap:map,emissiveIntensity:.40});
+  const mesh=new InstancedMesh(geo,mat,rows.length);mesh.name='warrior-city/tavern-shell/'+f;
+  const c=new Color();rows.forEach((p,i)=>{pose.position.set(p.e,p.y,-p.n);pose.scale.set(p.w,p.h,p.d);pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);const v=.81+.19*((i*13)%17)/16;mesh.setColorAt(i,c.setRGB(v,v,v))});
+  mesh.computeBoundingSphere();group.add(mesh);resources.push({mesh,mat,map});
+ }
+ const furniture=mountGoalAKaykitFurniture(group,pieces);
  const solids=pieces.filter(p=>p.solid),solidBoxes=solids.map(pieceBox);
  const collisionIndex=createStaticFootIndex(solidBoxes);
  function canStand(e:number,n:number,y=0,r=.27){
@@ -217,5 +229,5 @@ export function createWarriorCityShell(){
     !collisionIndex.blocks(expected.at,expected.centre,0,.27,expected.height);
  }
  const lamp=new PointLight(new Color(colors.crystal),13,15,2);lamp.position.set(98.1,1.2,9.65);group.add(lamp);
- return {group,canStand,passageLocal,acceptsMouth,solids,plan:warriorCityShellPlan,count:pieces.length,dispose(){group.removeFromParent();for(const {mesh} of resources)mesh.dispose();for(const mat of new Set(resources.map(r=>r.mat)))mat.dispose();for(const map of new Set(resources.map(r=>r.map)))map.dispose();geo.dispose();}};
+ return {group,canStand,passageLocal,acceptsMouth,solids,plan:warriorCityShellPlan,count:pieces.length,dispose(){furniture.dispose();group.removeFromParent();for(const {mesh} of resources)mesh.dispose();for(const mat of new Set(resources.map(r=>r.mat)))mat.dispose();for(const map of new Set(resources.map(r=>r.map)))map.dispose();geo.dispose();}};
 }

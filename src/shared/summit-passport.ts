@@ -6,6 +6,8 @@ export type SummitPassportProgress = Readonly<{
   summitStamped: boolean;
   summitRegistered: boolean;
   snowWingEligible: boolean;
+  /** Present only on the authenticated, mounted inventory authority. */
+  snowWingClaimed?: boolean;
 }>;
 
 const resultCodes = ['ok', 'unavailable', 'position', 'previous-stamp', 'storage'] as const;
@@ -32,6 +34,7 @@ export function readSummitPassportReply(value: unknown): SummitPassportReply | u
   if (!state || typeof state.cloudStamped !== 'boolean' || typeof state.summitStamped !== 'boolean' ||
       typeof state.summitRegistered !== 'boolean' || typeof state.snowWingEligible !== 'boolean' ||
       (state.summitStamped && !state.cloudStamped) || (state.summitRegistered && !state.summitStamped) ||
-      state.snowWingEligible !== state.summitRegistered) return;
+      state.snowWingEligible !== state.summitRegistered ||
+      (state.snowWingClaimed!==undefined&&(typeof state.snowWingClaimed!=='boolean'||state.snowWingClaimed&&!state.snowWingEligible))) return;
   return frame as SummitPassportReply;
 }

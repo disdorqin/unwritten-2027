@@ -25,7 +25,7 @@ function faceColor(a:Vector3,b:Vector3,c:Vector3,i:number,j:number,part:number){
  const col=new Color(stratum);
  const normal=new Vector3().crossVectors(b.clone().sub(a),c.clone().sub(a)).normalize();
  const irregular=.84+.22*(.5+.5*Math.sin(i*17.19+j*8.7+part*1.3));
- const cold=.09*Math.exp(-Math.pow((mid.x+22)/24,2))*(.6+.4*Math.cos(mid.z*.14));
+ const cold=.14*Math.exp(-Math.pow((mid.x+22)/24,2))*(.6+.4*Math.cos(mid.z*.14));
  col.multiplyScalar(irregular*(.87+.18*Math.abs(normal.y)));
  col.b+=cold;col.g+=cold*.58;
  return col;
@@ -44,7 +44,7 @@ export function mountGoalACrystalVault(parent:Group){
   texels.set([tone,tone,tone,255],(y*size+x)*4);
  }
  const map=new DataTexture(texels,size,size);map.colorSpace=SRGBColorSpace;map.wrapS=map.wrapT=RepeatWrapping;map.minFilter=map.magFilter=NearestFilter;map.needsUpdate=true;
- const material=new MeshLambertMaterial({map,vertexColors:true,flatShading:true});
+ const material=new MeshLambertMaterial({map,vertexColors:true,flatShading:true,emissive:0x293743,emissiveMap:map,emissiveIntensity:.30});
  const meshes:Mesh[]=[];
  for(let start=0;start<bands.length-1;start+=5){
   const pos:number[]=[],colors:number[]=[],uv:number[]=[];

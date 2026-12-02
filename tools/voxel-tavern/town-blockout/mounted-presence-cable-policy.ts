@@ -12,6 +12,10 @@ import {mountWestMountainFootway} from './town-night-a-summit-west-footway';
 import {createMountedPresenceWestWalk} from './mounted-presence-west-walk';
 import {createMountedPresenceUnderground} from './mounted-presence-underground';
 import {createMountedPresenceSky,surveyMountedStarport} from './mounted-presence-sky';
+import {createGoalBMountedAircraftWorld} from './goal-b-mounted-aircraft-world';
+import {createGoalBMountedFlightRuntime} from './goal-b-mounted-flight-runtime';
+import {createGoalBInventoryFlightHost} from './goal-b-flight-inventory-host';
+import type {MountedFlightFactory} from '../../../src/presence/mounted-flight-port';
 import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
 import {a31GateFoot} from './town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
@@ -41,6 +45,9 @@ import {mountTownFillEast} from './town-fill-east';
 import {mountTownFillB3} from './town-fill-b3';
 import {mountTownFillPinewood} from './town-fill-pinewood';
 import {readWalkGeometry} from './landmark-kit';
+import {buildIceCastle} from './landmark-ice-castle';
+import {icePalaceBuildingOrigin} from '../../../src/presence/ice-throne-site';
+import {icePalaceRiteSites,icePalaceRiteReach,type IcePalaceRite} from '../../../src/shared/ice-palace-rites';
 import {mountTownFillB1} from './town-fill-b1';
 import {mountTownFillB6} from './town-fill-b6';
 import {mountTownFillB3x} from './town-fill-b3x';
@@ -91,7 +98,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
  const dispose=()=>{if(disposed)return;disposed=true;sky.dispose();underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
  try{
-  if(water)underground=createMountedPresenceUnderground({road:west,water,...(interlayer?{interlayer:{...interlayer,now}}:{})});
+  if(water)underground=createMountedPresenceUnderground({road:west,water,firstShaft:context.firstShaft,inventory:context.undergroundInventory,forgePolicy:context.forgePolicy,...(interlayer?{interlayer:{...interlayer,now}}:{})});
   const pine=buildPineCamp(grid);landscape.add(pine.group);
   const scenery=addScenery(landscape,grid,pine.keepClear);
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
@@ -123,7 +130,27 @@ export async function createMountedPresenceCablePolicy(context:Context){
   // This candidate certifies outdoor pedestrian motion only. Interiors,
   // sled/train/race movement and other gameplay owners must supply their
   // own authoritative motion port instead of weakening these checks.
+  // The ice palace is already a formal landmark. Reuse its exact
+  // floor and collider boxes, not the old plot-wide exclusion.
+  const palace=buildIceCastle(),[iceE,iceN,iceY]=icePalaceBuildingOrigin;
+  palace.position.set(iceE,iceY,-iceN);root.add(palace);
+  const palaceWalk=readWalkGeometry(palace);
+  const palacePlot=extensionPlots.find(p=>p.id==='ice-castle');
+  function palaceSupport(p:Foot,tolerance=.10){
+   if(!finite(p))return false;
+   const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
+   const floor=palaceWalk.floors.some(b=>over(b)&&Math.abs(p.height-b.max[1]!)<=tolerance);
+   if(!floor)return false;
+   return !palaceWalk.colliders.some(b=>p.height+.025<b.max[1]!&&p.height+1.8-.025>b.min[1]!&&Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27);
+  }
+  function supportsIceRite(rite:IcePalaceRite,p:Foot){
+   const [e,y,z]=icePalaceRiteSites[rite].stand;
+   return Math.hypot(p.east-iceE-e,p.north-iceN+z)<=icePalaceRiteReach&&Math.abs(p.height-iceY-y)<=.10&&palaceSupport(p);
+  }
   function outdoorSupport(p:Foot,tolerance=.10){
+   if(palaceSupport(p,tolerance))return true;
+   // Never allow the fallback terrain to bypass the castle's actual walls.
+   if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
    const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
    if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
@@ -175,6 +202,24 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const spawn={east:spawnEast!,north:spawnNorth!,height:grid.heightAt(spawnEast!,spawnNorth!),yaw:0};
   if(!outdoorSupport(spawn))throw Error('Canonical plaza spawn failed server support.');
   const mountedGuestMotion={initialFoot:spawn,supportsStep};
+  const inventory=context.undergroundInventory;
+  const rearHeight=(e:number,n:number)=>{const q=local({east:e,north:n,height:0});return rear.supportNearFeet(q.east,q.north,800,.27);};
+  const flightGround=(e:number,n:number)=>rearHeight(e,n)??(e<0?(west.terrainReadyAt(e,n)||westMountain.readyAt(e,n)?westGroundAt(e,n):undefined):grid.terrainReadyAt(e,n)?grid.heightAt(e,n):undefined);
+  const aircraft=inventory?createGoalBMountedAircraftWorld(front,sky,{
+    groundAt:flightGround,
+    blocked(e,n,h,r){
+      const q=local({east:e,north:n,height:h});
+      if(rear.blocked(q.east,q.north,q.height,r,1.8))return true;
+      const base=flightGround(e,n);
+      if(base===undefined||h>base+30)return false;
+      if(e<0)return h<=base+1.8&&!westWalk.supports({east:e,north:n,height:base});
+      return layout.plots.some(p=>Math.abs(e-p.origin[0])<p.footprint[0]/2+r&&Math.abs(n-p.origin[1])<p.footprint[1]/2+r)||
+        scenery.blocked(e,n)||districts.blocked(e,n)||streets.blocked(e,n)||forest.blocked(e,n)||frontWalk.blocked(e,n,h);
+    },
+    waterAt:(e,n)=>e>=0&&grid.terrainReadyAt(e,n)&&isWater(e,n),
+  }):undefined;
+  const createFlightRuntime:MountedFlightFactory|undefined=inventory&&aircraft?.certificate.ok&&aircraft.assemblySupported?
+    (tx,fuelSeconds)=>createGoalBMountedFlightRuntime(aircraft,createGoalBInventoryFlightHost({...inventory,fuelSeconds},tx)):undefined;
   const pryAt=new Map<string,number>();
   function authorizeMountedCableRepair(r:MountedRepairRequest){
    const line=lines[r.line],registration=domains.get(r.domainId);
@@ -195,7 +240,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

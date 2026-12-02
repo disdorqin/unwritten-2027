@@ -54,6 +54,7 @@ import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
+import {createTownUndergroundRuntimeClient} from './town-underground-runtime-client';
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal,presenceLocalFootToWorld } from '../../../src/presence/world-domain-registry';
@@ -402,7 +403,7 @@ export function createTownPresence(
       if (poll !== channel) return;
       if (response.status === 401 || response.status === 410) {
         // 会话已被服务端回收（超时/重启）：事件未被处理，塞回队列并重新入镇。
-        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
+        requeuePollEvents(channel.outEvents,retryablePollEvents(events));
         channel.outEvents=retryablePollEvents(channel.outEvents);goalBFlight.disconnect();
         channel.session = '';
         haveId=false;cableClockReady=false;cableLease.invalidate();cableLineSupported=false;clearCableFrames();
@@ -441,6 +442,7 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
+    undergroundRuntime.clear();undergroundWaterSnapshot=undefined;
     cableRide.disconnect();goalBFlight.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
@@ -586,6 +588,10 @@ export function createTownPresence(
       }
       if (message.type === 'event' && (message.kind === 'town-outdoor-weather' || message.kind === 'town-outdoor-weather-warning')) {
         if (haveId && (receivingFrom === 'ws' ? socketJoined : !socketJoined)) townWeather.accept(message);
+        return;
+      }
+      if(message.type==='event'&&message.kind==='underground-runtime'){
+        if(haveId&&centralDomainTransfer&&(receivingFrom==='ws'?socketJoined:!socketJoined))undergroundRuntime.receive(message.state);
         return;
       }
       if (message.type === 'event' && message.kind === 'underground-water') {
@@ -1027,6 +1033,7 @@ export function createTownPresence(
   }
 
   const worldDomainTransfer = createWorldDomainTransferClient(sendEvent);
+  const undergroundRuntime=createTownUndergroundRuntimeClient({readFoot:()=>haveId&&centralDomainTransfer?acceptedDomainFoot.current():undefined,send:sendEvent,now:clock.now});
   const cableRide=createCableRideClient((message:CableRideRequest)=>{sendEvent(JSON.stringify(message));});
   const goalBFlight=createGoalBFlightClient(message=>sendEvent(message));
 
@@ -1172,6 +1179,7 @@ export function createTownPresence(
 
   return {
     serverNow: clock.now,
+    undergroundRuntime,goalBFlight,
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */
@@ -1242,8 +1250,8 @@ export function createTownPresence(
     },
     currentRoom:()=>domain,
     summitPassportAvailable: () => haveId && summitPassportSupported,
-    requestSummitPassport(action: SummitPassportAction) {
-      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action }));
+    requestSummitPassport(action: SummitPassportAction, claimWing = false) {
+      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action, ...(claimWing&&action==='status'?{claimWing:true}:{}) }));
     },
     onSummitPassport(handler: (reply: SummitPassportReply) => void) { onSummitPassport = handler; },
     onCeremonyArrival(handler: (landing: CeremonyArrival) => void) {
@@ -1300,7 +1308,6 @@ export function createTownPresence(
     persistentGuestMode:()=>guestHandshake.mode()==='persistent',
     onPersistentGuestRestore(handler:(domainId:string,revision:number,foot:PresencePose,ride?:CableRideSnapshot)=>Scene|undefined){guestRestore=handler;},
     onPersistentGuestCorrection(handler:(foot:PresencePose)=>void){guestCorrection=handler;},
-    goalBFlight,
     suspendGuestPose(suspended:boolean){if(guestHandshake.mode()==='persistent')guestPoseSuspended=suspended;},
     currentWorldDomain: () => domain,
     onCableRideSnapshot(handler:(snapshot:CableRideSnapshot|undefined,supported:boolean,connected:boolean)=>void) {

@@ -4,6 +4,8 @@ import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
+import type {MountedFlightFactory} from './mounted-flight-port.js';
+import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft-runtime.js';
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Cabin=0|1;
@@ -28,7 +30,16 @@ export type MountedCablePolicy=Readonly<{
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  mountedGuestMotion?:MountedGuestMotion;
+ createFlightRuntime?:MountedFlightFactory;
+ supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;
+ /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
+ firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;
+ /** Optional original underground gameplay policies installed on this same Presence authority. */
+ undergroundGameplayRuntime?:MountedUndergroundRuntime;
+ undergroundForgeRuntime?:MountedUndergroundRuntime;
+ undergroundVaultRuntime?:MountedUndergroundRuntime;
+ supportsSummitWingClaim?:(foot:CableRideLanding)=>boolean;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;
@@ -62,5 +73,19 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
   const local=landing&&line.supported(landing)&&worldFootToPresenceLocal(domain,landing);
   return local?{kind:'accepted',landing:{...local,yaw:r.acceptedFoot.yaw}}:reject('not-at-clear-dock');
  };
+
  return {resolveCableRideRequest,resolveCableRidePose};
+}
+
+/** Compose policies inside the existing Presence authority; no parallel router or server. */
+export function composeMountedUndergroundRuntimes(...items:readonly (MountedUndergroundRuntime|undefined)[]):MountedUndergroundRuntime|undefined{
+ const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
+ return {
+  async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
+  tick:()=>{for(const r of runtimes)r.tick?.();},
+  snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
+  blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
+  allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),
+  blocksStep:(p,d,a,b)=>runtimes.some(r=>r.blocksStep?.(p,d,a,b)===true),
+ };
 }

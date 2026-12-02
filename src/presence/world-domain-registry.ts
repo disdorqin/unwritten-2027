@@ -28,7 +28,7 @@ export const defaultPresenceWorldDomains: readonly PresenceWorldDomain[] = Objec
   // only these registered offsets enter the legacy uint16-centimetre frame.
   { id: 'underground/warrior-city', width: 195, depth: 104, height: 22,
     origin: { east: 318, north: 11, height: -178 } },
-  { id: 'underground/palace', width: 137, depth: 74, height: 23,
+  { id: 'underground/palace', width: 175, depth: 74, height: 23,
     origin: { east: 613, north: -30, height: -202 } },
   { id: 'underground/link/minus140-to-minus165', width: 135, depth: 34, height: 31,
     origin: { east: 195, north: 78, height: -167 } },

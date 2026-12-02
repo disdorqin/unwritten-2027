@@ -4,6 +4,7 @@ import {r30MainlineLocal,r30MainlineFaults,r30MainlineTurnout} from '../../../sr
 import {isMinePresenceFoot} from '../../../src/shared/underground-mine-presence-domain.js';
 import {mountUndergroundMainlineScene} from './underground-mainline-scene.js';
 import {createR30MainlineMotion} from './town-c-r30-mainline-motion.js';
+import {mountR30MinerPrep} from './town-c-r30-miner-prep.js';
 type Route=ReturnType<typeof createUndergroundMainlineTrack>;
 type SceneOptions=Parameters<typeof mountUndergroundMainlineScene>[0];
 export type R30MainlineBridge=Pick<SceneOptions,'readSnapshot'|'readViewer'|'readLightBudget'|'canSee'|'dispatch'|'onNoise'>&Readonly<{
@@ -47,5 +48,6 @@ export function mountR30MainlineHost(options:Readonly<{parent:Group;worldOf:(p:r
  });
  if(scene.kind!=='ready')return {kind:'blocked' as const,reason:scene.kind};
  const motion=createR30MainlineMotion(scene,options.supports);
- return {kind:'ready' as const,route,scene,motion,accepted,sync(){const ok=scene.sync();motion.sync();return ok},dispose(){motion.dispose();scene.dispose()}};
+ const prep=mountR30MinerPrep(scene.group,route.sample(0).position,options.supports);
+ return {kind:'ready' as const,route,scene,motion,prep,accepted,sync(){const ok=scene.sync();motion.sync();return ok},dispose(){if(prep.kind==='ready')prep.dispose();motion.dispose();scene.dispose()}};
 }

@@ -18,6 +18,20 @@ export type TownC2R30FerryState =
   | 'traveling-to-far' | 'far-boarded' | 'far-docked'
   | 'far-ready' | 'traveling-to-near' | 'stopped' | 'grounded';
 
+/** The sole server transport owner publishes this visual receipt. The
+ * browser may neither create nor advance it. Local fixture controls remain
+ * separate and are never called by the production consumer. */
+export type TownC2R30FerryReceipt=Readonly<{
+ revision:number;state:TownC2R30FerryState;progress:number;riderId?:string;
+}>;
+export function validTownC2R30FerryReceipt(v:unknown):v is TownC2R30FerryReceipt{
+ if(!v||typeof v!=='object')return false;
+ const r=v as TownC2R30FerryReceipt;
+ const states=['near-docked','near-boarded','near-ready','traveling-to-far','far-boarded','far-docked','far-ready','traveling-to-near','stopped','grounded'];
+ if(!Number.isSafeInteger(r.revision)||r.revision<0||!states.includes(r.state)||!Number.isFinite(r.progress)||r.progress<0||r.progress>1)return false;
+ const aboard=r.state.endsWith('-boarded')||r.state.endsWith('-ready')||r.state.startsWith('traveling-');
+ return aboard?typeof r.riderId==='string'&&r.riderId.length>0&&r.riderId.length<=256:r.riderId===undefined;
+}
 export type TownC2R30FerryPosition = Readonly<{
   east: number;
   north: number;
@@ -43,6 +57,7 @@ export type TownC2R30FerryScene = Readonly<{
   boat: Group;
   /** Accepts only the existing hydrology level. It never reads a clock or network packet. */
   sync(level: MineRiverState): TownC2R30FerryStats;
+  syncAccepted(receipt:TownC2R30FerryReceipt|undefined):boolean;
   /** All four interactions reject every argument: only direct local calls are accepted. */
   board(input?: unknown): boolean;
   pole(input?: unknown): boolean;
@@ -334,8 +349,29 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
     return stats();
   }
 
+  let acceptedRevision=-1,formalMode=false;
+  function syncAccepted(receipt:TownC2R30FerryReceipt|undefined){
+    if(disposed)return false;
+    formalMode=true;
+    if(!receipt||!validTownC2R30FerryReceipt(receipt)||level!=='middle'||receipt.state==='grounded'||receipt.state==='stopped'){
+      // Never display a locally advanced boat after authority is withdrawn.
+      if(level==='middle'&&state!=='stopped'){resetTrip(level);state='stopped';open=false;for(const notices of noticeMeshes)notices.stop.visible=true;refreshMetadata();}
+      acceptedRevision=-1;return false;
+    }
+    if(receipt.revision<acceptedRevision)return false;
+    acceptedRevision=receipt.revision;state=receipt.state;open=true;travelProgress=receipt.progress;
+    const farSide=state.startsWith('far-'),traveling=state.startsWith('traveling-');
+    const toFar=state==='traveling-to-far';
+    const t=traveling?(toFar?travelProgress:1-travelProgress):farSide?1:0;
+    placeBoat(near.north+(far.north-near.north)*t,FLOAT_HEIGHT);
+    polePivot.rotation.z=(state.endsWith('-ready')||traveling)? .20+Math.sin(t*Math.PI*8)*.13 : .20;
+    docked=farSide?'far':'near';
+    for(const notices of noticeMeshes){notices.stop.visible=false;notices.grounded.visible=false;}
+    refreshMetadata();return true;
+  }
+
   function board(input?: unknown): boolean {
-    if (disposed || input !== undefined || !open || level !== 'middle') return false;
+    if (formalMode || disposed || input !== undefined || !open || level !== 'middle') return false;
     if (state === 'near-docked') state = 'near-boarded';
     else if (state === 'far-docked') state = 'far-boarded';
     else return false;
@@ -344,7 +380,7 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
   }
 
   function pole(input?: unknown): boolean {
-    if (disposed || input !== undefined || !open || level !== 'middle') return false;
+    if (formalMode || disposed || input !== undefined || !open || level !== 'middle') return false;
     if (state === 'near-boarded') state = 'near-ready';
     else if (state === 'far-boarded') state = 'far-ready';
     else return false;
@@ -354,7 +390,7 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
   }
 
   function travel(input?: unknown): boolean {
-    if (disposed || input !== undefined || !open || level !== 'middle') return false;
+    if (formalMode || disposed || input !== undefined || !open || level !== 'middle') return false;
     if (state === 'near-ready') state = 'traveling-to-far';
     else if (state === 'far-ready') state = 'traveling-to-near';
     else return false;
@@ -365,7 +401,7 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
   }
 
   function disembark(input?: unknown): boolean {
-    if (disposed || input !== undefined || !open || level !== 'middle') return false;
+    if (formalMode || disposed || input !== undefined || !open || level !== 'middle') return false;
     if (state === 'near-boarded') {
       state = 'near-docked';
       docked = 'near';
@@ -378,7 +414,7 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
   }
 
   function update(seconds: number): boolean {
-    if (disposed || !Number.isFinite(seconds) || seconds <= 0 || !open || level !== 'middle') {
+    if (formalMode || disposed || !Number.isFinite(seconds) || seconds <= 0 || !open || level !== 'middle') {
       return false;
     }
     if (state !== 'near-ready' && state !== 'far-ready' &&
@@ -405,7 +441,7 @@ export function mountTownC2R30Ferry(options: Readonly<{ parent?: Group }> = {}):
   resetTrip('low');
   options.parent?.add(group);
   return Object.freeze({
-    group, boat, sync, board, pole, travel, disembark, update, stats,
+    group, boat, sync, syncAccepted, board, pole, travel, disembark, update, stats,
     dispose() {
       if (disposed) return;
       disposed = true;
