@@ -5,13 +5,20 @@ import {createTerrainGrid,worldBounds} from '../tools/voxel-tavern/town-blockout
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
 import {createTownRailway} from '../tools/voxel-tavern/town-blockout/town-railway';
 import {buildCraterRailExtension} from '../tools/voxel-tavern/town-blockout/town-crater-rail-extension';
-import {mountProductionRidge} from '../tools/voxel-tavern/town-blockout/town-d-r30-production-ridge';
+import {mountProductionRidge,rearRidgeConnectorPreviewEnabled} from '../tools/voxel-tavern/town-blockout/town-d-r30-production-ridge';
 import {addTerrainMeshes} from '../tools/voxel-tavern/town-blockout/terrain-mesh';
 import {buildExtensionStreets} from '../tools/voxel-tavern/town-blockout/extension-streets';
 import {readWalkGeometry} from '../tools/voxel-tavern/town-blockout/landmark-kit';
 import {buildRailwayStation} from '../tools/voxel-tavern/town-blockout/landmark-station';
 import {auditRidgeCableSweep} from '../tools/voxel-tavern/town-blockout/town-d-r30-cable-facilities';
 import {ridgeCloudHandoff,productionCloudSeam} from '../tools/voxel-tavern/town-blockout/town-d-r30-cloud-terrace';
+test('unaccepted rear road earthwork is excluded by default and preview-gated to localhost',()=>{
+ assert.equal(rearRidgeConnectorPreviewEnabled('','localhost'),false);
+ assert.equal(rearRidgeConnectorPreviewEnabled('?mRearConnectorOn','localhost'),true);
+ assert.equal(rearRidgeConnectorPreviewEnabled('?mRearConnectorOn','127.0.0.1'),true);
+ assert.equal(rearRidgeConnectorPreviewEnabled('?mRearConnectorOn','town.example'),false);
+ assert.equal(rearRidgeConnectorPreviewEnabled('?mRearConnectorOff','localhost'),false);
+});
 for(const candidate of [false,true])test('production ridge consumes real railway mask and replaces only owned terrain cells; rear connector '+candidate,()=>{
  const grid=createTerrainGrid(),before=grid.elevation.slice(),root=new Group();
  const west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));

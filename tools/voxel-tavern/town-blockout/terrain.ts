@@ -3,6 +3,8 @@ import { marketStallLayouts, marketStallLocalPoint } from './market-stall-layout
 import { northernRiver, sampleExtension, worldBounds } from './town-extension';
 import { terrainReliefOffset } from './terrain-undulations';
 import { sampleTerrainEdge } from './town-a-r30-terrain-contract';
+import {mirrorLake,mirrorLakeSignedDistance,isMirrorLakeIce} from '../../../src/shared/mirror-lake';
+import {townOfficeCellarGround} from '../../../src/shared/town-office-cellar';
 
 export { layout, worldBounds };
 
@@ -182,8 +184,13 @@ export function sampleTerrainGrid(options: { relief?: boolean } = {}):TerrainGri
       // separate visual-only mound or an opt-in production flag.
       const relief = options.relief === false || isWater(east, north) || cell.ice
         ? 0 : terrainReliefOffset(east, north);
-      elevation[index] = extension.elevation + relief;
-      surfaces[index] = cell.ice ? 4 : cell.plaza ? 2 : extension.road ? 1 : extension.plot ? 3 : 0;
+      // Permanent frozen mirror lake and smooth shore, shared by worker and server.
+      // Preserve existing road/plot grades outside the approved ellipse.
+      const mirrorDistance=mirrorLakeSignedDistance(east,north),mirrorIce=isMirrorLakeIce(east,north)&&!isWater(east,north);
+      const base=extension.elevation+relief;
+      const mirrorGround=mirrorIce?mirrorLake.height:mirrorDistance<13&&!extension.road&&!extension.plot&&!isWater(east,north)?mix(mirrorLake.height,base,fade(Math.max(0,mirrorDistance)/13)):base;
+      elevation[index] = townOfficeCellarGround(east,north)??mirrorGround;
+      surfaces[index] = (cell.ice||mirrorIce) ? 4 : cell.plaza ? 2 : extension.road ? 1 : extension.plot ? 3 : 0;
     }
   }
   return {elevation,surfaces};

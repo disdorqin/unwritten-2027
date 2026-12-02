@@ -16,7 +16,7 @@ import {auditNightBFrontOpenFacilities} from '../tools/voxel-tavern/town-blockou
 import {createNightBProductionController,nightBProductionAuthority} from '../tools/voxel-tavern/town-blockout/town-night-b-production-controller';
 import {createZa36CableRepair,type Za36CableRepairEvent} from '../src/shared/za36-cable-repair';
 import {installNightBFrontOperation} from '../tools/voxel-tavern/town-blockout/town-night-b-summit-front-install';
-for(const rearConnectorCandidate of [false,true])test(`front production field and actual external sweep (${rearConnectorCandidate?'default four-road':'legacy three-road'} candidate)`,()=>{
+for(const rearConnectorCandidate of [false,true])test(`front production field and actual external sweep (${rearConnectorCandidate?'default four-road':'legacy three-road'} candidate)`,async()=>{
  const grid=createTerrainGrid(),root=new Group(),west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
  const rail=createTownRailway(grid,()=>0),branch=buildCraterRailExtension(grid,west,rail.route.points);
  const ridge=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate});
@@ -123,14 +123,10 @@ assert.equal(closed.group.parent,null);assert.equal(accepted.facilities.group.pa
  assert.equal(authority.snapshot().stage,'full-line');
  now=openedAt!+accepted.service.repositionMs;controller.tick(0);
  const base=accepted.docks[0]!.approach;
- assert.equal(controller.action('board-0',base).accepted,true);
- const firstRideFrame=controller.tick(0)!;assert.ok(firstRideFrame.synchronized&&reported===1);
- now+=20000;assert.equal(controller.tick(0)?.station,null);
- const actual=controller.pose()!.feet;const legacy=accepted.facilities.update(0)[0]!;assert.deepEqual({east:legacy.east,north:legacy.north,height:legacy.height},actual);
- assert.equal(controller.action('exit',base).accepted,false);assert.deepEqual(controller.actions(base),[]);
- const sameDomainFeet=controller.pose()!.feet;domain='summit';assert.equal(controller.pose()?.synchronized,false);assert.deepEqual(controller.pose()?.feet,sameDomainFeet);assert.deepEqual(controller.actions(base),[]);domain='town';
- const held=controller.pose()!.feet;now=undefined;assert.deepEqual(controller.tick(0)?.feet,held);assert.equal(controller.pose()?.synchronized,false);
- now=openedAt!+accepted.service.repositionMs+accepted.service.clock.oneWayMs;const arrived=controller.action('exit',base);assert.ok(arrived.accepted&&arrived.landing);assert.equal(activity,0);
- console.log('six local approach links certified; production controller uses authoritative E and repair events, holds last foot during reconnect');
+ assert.ok(accepted.service.board(base,0));
+ assert.equal(controller.action('board-0',base).accepted,false);
+ assert.equal((await controller.requestRideAction('board-0',base)).accepted,false);
+ assert.deepEqual(controller.actions(base),[]);
+ console.log('six local approach links certified; without a server cable resolver the public controller stays locked even at a valid physical dock');
  accepted.facilities.dispose();facility.dispose();station.dispose();terrace.dispose();
 });

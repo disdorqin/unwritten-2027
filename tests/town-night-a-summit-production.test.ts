@@ -118,8 +118,11 @@ test('full 833m A assembly replaces actual D2 8m tiles and restores them, not ju
      const de=r.east-l.east,dn=r.north-l.north,d=Math.hypot(de,dn);
      return {e:p.east-dn/d*t,n:p.north+de/d*t};
     };
-    for(const t of [-1,0,1])for(const f of actualB?[.125,.375,.625,.875]:[.5]){
-     const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=south.supportAt(e,n),road=south.sector.road!.supportAt(e,n);
+     for(const t of [-1,0,1])for(const f of actualB?[.125,.375,.625,.875]:[.5]){
+      const supportView=south as unknown as {supportAt?:(east:number,north:number)=>number|undefined;sector?:{road?:{supportAt?:(east:number,north:number)=>number|undefined}}};
+      const supportAt=supportView.supportAt??supportView.sector?.road?.supportAt;
+      assert.equal(typeof supportAt,'function','The mounted production cut must expose its real support sampler.');
+      const u=side(a,prev,b,t),v=side(b,a,next,t),e=u.e+(v.e-u.e)*f,n=u.n+(v.n-u.n)*f,h=supportAt!(e,n),road=(supportView.sector?.road?.supportAt??supportAt)!(e,n);
      assert.ok(h!==undefined&&road!==undefined&&Math.abs(h-road)<.001,JSON.stringify({i,e,n,h,road}));
      assert.equal(south.blocked(e,n,h),false,JSON.stringify({i,e,n,h}));samples++;
     }

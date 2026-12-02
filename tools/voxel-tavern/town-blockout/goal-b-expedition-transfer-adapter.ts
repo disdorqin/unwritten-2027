@@ -3,9 +3,11 @@ import {
   goalBAnchorSamplingPoint,
   type GoalBLocalAnchor,
 } from './goal-b-expedition-manifest.js';
+import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../../../src/shared/idempotent-request-cache.js';
 
 /** The logical hub is kept separate from the six room-local planet domains. */
 export const goalBExpeditionHubDomain = 'weiyang-hub' as const;
+export const goalBExpeditionReachMetres = 2.12;
 export type GoalBExpeditionDomain = typeof goalBExpeditionHubDomain | string;
 export type GoalBExpeditionPose = Readonly<{ east: number; north: number; height: number }>;
 export type GoalBExpeditionState = Readonly<{ revision: number; domainId: GoalBExpeditionDomain }>;
@@ -68,12 +70,13 @@ function sampledPoint(host: GoalBExpeditionTransferHost, domainId: string, ancho
  */
 export function createGoalBExpeditionTransferAdapter(
   host: GoalBExpeditionTransferHost,
-  options: Readonly<{ reachMetres?: number }> = {},
+  options: Readonly<{ reachMetres?: number; deferCommit?: boolean }> = {},
 ) {
-  const reach = options.reachMetres ?? 2.12;
+  const idempotency = createIdempotentRequestCache<GoalBExpeditionTransferResult>();
+  const reach = options.reachMetres ?? goalBExpeditionReachMetres;
   if (!Number.isFinite(reach) || reach <= 0) throw new RangeError('Transfer reach must be positive and finite.');
 
-  async function transfer(playerId: string, requestedTarget: unknown): Promise<GoalBExpeditionTransferResult> {
+  async function transferOnce(playerId: string, requestedTarget: unknown): Promise<GoalBExpeditionTransferResult> {
     if (!playerId || typeof requestedTarget !== 'string') return { kind: 'invalid-target' };
     const targetManifest = requestedTarget === goalBExpeditionHubDomain
       ? undefined
@@ -126,14 +129,18 @@ export function createGoalBExpeditionTransferAdapter(
     }
 
     const next = { revision: current.revision + 1, domainId: targetDomain };
+    const guard = () => {
+      const acceptedFeet = host.pose(playerId, sourceDomain);
+      return host.ready(sourceDomain) && host.ready(targetDomain) &&
+        isPose(acceptedFeet) && withinReach(acceptedFeet, sourceAnchor, reach) &&
+        host.authorized(playerId, sourceDomain, targetDomain) && host.canStand(targetDomain, landing);
+    };
     let committed = false;
     try {
-      committed = await host.commit(playerId, current.revision, next, { ...landing }, () => {
-        const acceptedFeet = host.pose(playerId, sourceDomain);
-        return host.ready(sourceDomain) && host.ready(targetDomain) &&
-          isPose(acceptedFeet) && withinReach(acceptedFeet, sourceAnchor, reach) &&
-          host.authorized(playerId, sourceDomain, targetDomain) && host.canStand(targetDomain, landing);
-      });
+      // A presence-server adapter performs only its final read-side guard
+      // here. The one actual write is deferred to createPresenceServer's
+      // source-revision compare-and-swap after this resolver returns.
+      committed = options.deferCommit ? guard() : await host.commit(playerId, current.revision, next, { ...landing }, guard);
     } catch { committed = false; }
 
     if (!committed) {
@@ -143,5 +150,17 @@ export function createGoalBExpeditionTransferAdapter(
     return { kind: fromHub ? 'entered' : 'returned', state: next, landing: { ...landing } };
   }
 
-  return Object.freeze({ request: transfer });
+  async function request(playerId: string, requestedTarget: unknown, requestId?: string) {
+    try {
+      const fingerprint = typeof requestedTarget === 'string'
+        ? `expedition-transfer:${requestedTarget}` : 'expedition-transfer:invalid';
+      return await idempotency.run(playerId, requestId, fingerprint,
+        () => transferOnce(playerId, requestedTarget));
+    } catch (error) {
+      if (error instanceof IdempotencyKeyConflict) return { kind: 'conflict' } as const;
+      if (error instanceof TypeError) return { kind: 'unavailable' } as const;
+      throw error;
+    }
+  }
+  return Object.freeze({ request });
 }

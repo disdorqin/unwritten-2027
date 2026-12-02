@@ -1,4 +1,5 @@
 import { Group } from 'three';
+import {mountR30VaultGuardian} from './town-r30-vault-guardian-art.js';
 import { createStaticFootIndex, type StaticBox } from './town-c-static-foot-index.js';
 import { createWarriorCityCandidate } from './underground-warrior-city-candidate.js';
 import { mountUndergroundPalaceDressing } from './underground-palace-dressing.js';
@@ -33,6 +34,9 @@ export type C2R30BridgeScene = Readonly<{
   group: Group;
   passageLocal(east: number, north: number, radius?: number, height?: number): C2R30BridgePassage | undefined;
   acceptsMouth(mouth: C2R30DeepMouth): boolean;
+  sync?: () => void;
+  forge?: ReturnType<typeof createWarriorCityCandidate>['forge'];
+  navigationSocket?:()=>Readonly<{id:string;foot:C2R30BridgePoint;aim:C2R30BridgePoint}>|undefined;
   dispose(): void;
 }>;
 export type C2R30SecondMinePort = Readonly<{ acceptsMouth(mouth: C2R30DeepMouth): boolean }>;
@@ -104,6 +108,8 @@ export function createTownC2R30DeepBridge(options: Readonly<{
   secondMine?: C2R30SecondMinePort;
   readNight?: () => boolean;
   readLightBudget?: () => number;
+  readVaultOpen?:()=>boolean;
+  readGuardian?:()=>import('../../../src/shared/vault-guardian-protocol.js').GuardianView|undefined;
 }> = {}): C2R30DeepBridge {
   const scenes = new Map<'minus165' | 'minus190', C2R30BridgeScene>();
   const colliderCounts = new Map<'minus165' | 'minus190', number>();
@@ -140,6 +146,8 @@ export function createTownC2R30DeepBridge(options: Readonly<{
     root.userData.certifiedFrame = frame;
     return {
       group: root,
+      sync(){if(!sceneDisposed)tavern.sync();},
+      forge:city.forge,
       passageLocal(east, north, radius = .27, height = 1.8) {
         if (sceneDisposed || ![east, north, radius, height].every(Number.isFinite) || radius < 0 || height <= 0) return;
         return passageWithExtras(city.shell.passageLocal.bind(city.shell), index, east, north, radius, height);
@@ -163,11 +171,12 @@ export function createTownC2R30DeepBridge(options: Readonly<{
 
   function mountPalace(frame: C2CertifiedLayerFrame): C2R30BridgeScene {
     let sceneDisposed = false;
-    const shell = createTownC2R30PalaceShell();
+    const shell = createTownC2R30PalaceShell(options.readVaultOpen);
     const root = shell.group;
+    const guardian=options.readGuardian&&mountR30VaultGuardian(root,options.readGuardian,()=>options.readVaultOpen?.()===true);
     const site = { domainId: DOMAIN_IDS.minus190, east: 0, north: 0, height: 0, yaw: 0 };
     const supportsSite = () => true;
-    const dressing = mountUndergroundPalaceDressing(root, false);
+    const dressing = mountUndergroundPalaceDressing(root, !!options.readVaultOpen,!!options.readVaultOpen);
     const ring = mountTownC2R30RemnantRing({ parent: root,
       site: { ...site, height: -2.4 }, supportsSite });
     const approach = mountTownC2R30VaultApproach({ parent: root,
@@ -182,8 +191,11 @@ export function createTownC2R30DeepBridge(options: Readonly<{
     root.userData.certifiedFrame = frame;
     return {
       group: root,
+      sync(){shell.syncVault();dressing.setVaultOpen(options.readVaultOpen?.()===true);guardian?.sync();},
+      navigationSocket(){const site=shell.vault?.site;return site&&options.readVaultOpen?.()===true&&shell.canStand(site.foot.east,site.foot.north)?site:undefined;},
       passageLocal(east, north, radius = .27, height = 1.8) {
         if (sceneDisposed || ![east, north, radius, height].every(Number.isFinite) || radius < 0 || height <= 0) return;
+        guardian?.sync();if(guardian?.blocks(east,north,radius))return;
         return passageWithExtras(shell.passageLocal.bind(shell), index, east, north, radius, height);
       },
       acceptsMouth(mouth) {
@@ -196,7 +208,7 @@ export function createTownC2R30DeepBridge(options: Readonly<{
       dispose() {
         if (sceneDisposed) return;
         sceneDisposed = true;
-        approach.dispose();
+        guardian?.dispose();approach.dispose();
         ring.dispose();
         dressing.dispose();
         shell.dispose();

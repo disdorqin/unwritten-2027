@@ -31,13 +31,11 @@ function releaseModels(models:Iterable<Object3D>){
 /** Original GLB bytes are losslessly stored as base64, not approximated with boxes.
  * One source/runtime file per model; no external network dependency in the game.
  * The caller owns the kit and disposes it after all room instances are removed. */
-export async function loadWeiyangArtKit(base='/models/goal-world/B/weiyang/quaternius/',loader=new GLTFLoader()):Promise<WeiyangArtKit>{
+export async function loadWeiyangArtKit(base='/models/goal-world/B/weiyang/quaternius/',loader=new GLTFLoader(),readEncoded=async(url:string)=>{const response=await fetch(url);if(!response.ok)throw Error('Cannot load '+url);return response.text();}):Promise<WeiyangArtKit>{
   const models=new Map<WeiyangArtModelName,Group>();
   try{
     for(const name of weiyangArtModelNames){
-      const response=await fetch(base+name+'.glb.b64');
-      if(!response.ok)throw new Error('Weiyang art GLB '+name+': '+response.status);
-      const encoded=(await response.text()).replace(/\s/g,'');
+      const encoded=(await readEncoded(base+name+'.glb.b64')).replace(/\s/g,'');
       const raw=atob(encoded),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
       if(raw.slice(0,4)!=='glTF')throw new Error('Invalid GLB '+name);
       const gltf=await loader.parseAsync(bytes.buffer,'');

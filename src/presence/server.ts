@@ -14,19 +14,33 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
-import { createUndergroundWaterState } from './underground-water-state.js';
+import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
 import { createIceThroneAuthority } from './ice-throne-authority.js';
 import { isIcePalaceThroneRecord } from './ice-throne-site.js';
 import {
   createCableLineAuthority, type CableLineFrame,
 } from './cable-line-authority.js';
+import {parseGuardianIntent} from '../shared/vault-guardian-protocol.js';
+import {parseMineCombatIntent} from './mounted-mine-combat-runtime.js';
+import {parseMountedCrystalIntent} from './mounted-crystal-runtime.js';
 import { createIcePalaceRiteAuthority } from './ice-palace-rite-authority.js';
 import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
   Za36CableRepairEvent, Za36CableRepairLine,
 } from '../shared/za36-cable-repair.js';
+import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
+  type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
+import { createCableRideStore } from './cable-ride-store.js';
+import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
+import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
+import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
+import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
+import {parseMineGameplayIntent,parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
+import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
+import type {createUndergroundInventoryStore} from './underground-inventory-store.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
 import {
@@ -43,6 +57,9 @@ import {
   encodeWallSet,
 } from './snowfight-events.js';
 import { createTestFireworksSchedule } from './test-fireworks.js';
+import { createIdempotentRequestCache, IdempotencyKeyConflict } from '../shared/idempotent-request-cache.js';
+import { validatePresenceWorldDomains, presenceLocalFootToWorld, worldFootToPresenceLocal,
+  type PresenceWorldDomain } from './world-domain-registry.js';
 import { createTownNightBeaconHost } from './town-night-beacon.js';
 import { createTownOutdoorWeatherHost } from './town-outdoor-weather.js';
 import type { TownOutdoorWeatherState } from '../shared/town-outdoor-weather.js';
@@ -115,13 +132,40 @@ type Options = {
   requireSummitCableRelease?: boolean;
   authorizeSummitCableRelease?: (record: Readonly<PresenceRecord>) => boolean;
   authorizeCableRepair?: (line:Za36CableRepairLine,event:Za36CableRepairEvent,record?:Readonly<PresenceRecord>)=>boolean;
+  /** Optional host-side cable ride authority. Omission keeps board/exit requests locked. */
+  anonymousGuest?: AnonymousGuestLedger;
+  resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
+  authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
+  mountedGuestMotion?:MountedGuestMotion;
+  undergroundRuntime?:MountedUndergroundRuntime;
+  mountedZodiac?:ReturnType<typeof import('./mounted-zodiac-runtime.js').createMountedZodiacRuntime>;
+  mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
+  mountedIcePalace?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;supports:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean}>;
+  /** Server-authenticated durable principal, when the guest authority is enabled. */
+  resolveCableRideRequest?: (request: Readonly<{
+    playerId: string;
+    principalId?: string;
+    requestId: string;
+    action: CableRideAction;
+    line: CableRideLine;
+    cabin: 0 | 1;
+    domainId: string;
+    domainRevision: number;
+    acceptedFoot: Readonly<{ east: number; north: number; height: number; yaw: number }>;
+    acceptedAt: number;
+    now: number;
+    ride: CableRideSnapshot | undefined;
+  }>) => Promise<Readonly<{ kind: 'accepted'; rideEpochMs: number } | { kind: 'accepted'; landing: CableRideLanding } | { kind: 'rejected'; reason: string }>> |
+    Readonly<{ kind: 'accepted'; rideEpochMs: number } | { kind: 'accepted'; landing: CableRideLanding } | { kind: 'rejected'; reason: string }>;
+  /** Maximum age of the server-accepted Presence foot used to authorize cable interaction. */
+  cableRidePoseMaxAgeMs?: number;
   summitRoom?: boolean;
   /** Author weather only in the primary room, using the same wall clock and dawn anchor as ZB-17. */
   townOutdoorWeather?: TownWeatherOptions;
   /** Secondary rooms relay primary-town weather rather than running a second schedule. */
   townOutdoorWeatherFeed?: TownWeatherFeed;
   /** Author the underground river state only in the primary room, on the ZB-17 dawn anchor. */
-  undergroundWater?: Readonly<{ dawnEpoch: number }>;
+  undergroundWater?: Readonly<{ dawnEpoch: number; state?: UndergroundWaterState }>;
   /** The mine room follows the primary room's river state rather than running a second one. */
   undergroundWaterFeed?: UndergroundWaterFeed;
   /** Optional G-09 server-authoritative shot-time wind. Leave disabled until clients support relay kind 3. */
@@ -135,13 +179,44 @@ type Options = {
   ceremonyStartAt?: number;
   bellConfig?: Partial<BellConfig>;
   summitPassportHost?: SummitPassportHost;
+  summitWingInventory?:{store:ReturnType<typeof createUndergroundInventoryStore>;supportsFoot:(foot:CableRideLanding)=>boolean};
   /** Optional, explicitly approved location-gated guest passport, shared across outdoor rooms. */
   summitPassportGuest?: {authority:ReturnType<typeof createSummitPassportGuestAuthority>;room:SummitPassportRoom};
   /** S2 结构化连接日志的注入点；默认 console.log。 */
   connectionLog?: PresenceConnectionLog;
+  /** One server-owned domain catalog. Transfers stay locked unless an authority is wired. */
+  worldDomains?: readonly PresenceWorldDomain[];
+  defaultWorldDomain?: string;
+  /** Optional WS/POLL endpoint aliases in the same server; /presence remains the default-domain endpoint. */
+  worldDomainEndpoints?: readonly Readonly<{ domainId: string; path: string }>[];
+  /** Restricted initial domains require an explicit server-side permit; omission keeps them closed. */
+  authorizeInitialWorldDomain?: (domainId: string, transport: 'ws' | 'poll',
+    request: IncomingMessage, join?: Readonly<Record<string, unknown>>) => boolean | Promise<boolean>;
+  /** Resolves only from the peer's server-accepted source pose; clients cannot submit a landing. */
+  resolveWorldDomainTransfer?: (request: Readonly<{
+    playerId: string;
+    principalId?: string;
+    requestId: string;
+    sourceDomain: string;
+    sourceRevision: number;
+    acceptedPose: Readonly<{ east: number; north: number; height: number; yaw: number }>;
+    targetDomain: string;
+  }>) => Promise<Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
+    east: number; north: number; height: number; yaw: number;
+  }>; rollback?: () => void | Promise<void> } | { kind: 'rejected'; reason: string }>> | Readonly<{ kind: 'accepted'; targetDomain: string; landing: Readonly<{
+    east: number; north: number; height: number; yaw: number;
+  }>; rollback?: () => void | Promise<void> } | { kind: 'rejected'; reason: string }>;
 };
 
 type PollFrame = { t: 'text'; d: string } | { t: 'bin'; d: Uint8Array };
+type PollEndpointAction = 'join' | 'poll' | 'leave';
+type PollEndpointRoute = Readonly<{ domainId: string; action: PollEndpointAction }>;
+
+function requestPath(url: string | undefined) {
+  if (!url) return undefined;
+  try { return new URL(url, 'http://presence.local').pathname; }
+  catch { return undefined; }
+}
 
 type Peer = {
   transport: 'ws' | 'poll';
@@ -155,6 +230,19 @@ type Peer = {
   /** S2 连接日志：断开原因码，由各断开路径在回收前置入，remove() 统一记录。 */
   dropReason?: string;
   id: number;
+  worldDomain: string;
+  worldRevision: number;
+  resumeTicket?: PresenceResumeTicket;
+  guestRequest?: IncomingMessage;
+  guestPrincipal?: string;
+  guestCheckpoint?: GuestCheckpoint;
+  guestExpiresAt?: number;
+  guestMotionAt?:number;
+  guestCorrectionAt?:number;
+  guestCheckpointAt?:number;
+  undergroundSequence?:number;
+  undergroundVersion?:number;
+  undergroundSnapshotAt?:number;
   name?: string;
   record?: PresenceRecord;
   recordAt?: number;
@@ -188,6 +276,18 @@ type Peer = {
   ownerRetryAt?: number;
 };
 
+type PresenceResumeTicket = {
+  token: string;
+  guestPrincipal?: string;
+  id: number;
+  name: string;
+  worldDomain: string;
+  worldRevision: number;
+  record?: PresenceRecord;
+  active: boolean;
+  expiresAt: number;
+};
+
 type TokenBucket = { tokens: number; at: number };
 type PendingThrow = { expiresAt: number; recipients: Set<Peer>; confirmed: boolean };
 
@@ -201,6 +301,8 @@ const eventFloodPerSecond = 128;
 const pollOutboxLimitBytes = 512 * 1024;
 const pollBodyLimitBytes = 64 * 1024;
 const pollEventsPerRequest = 64;
+const worldResumeTtlMs = 5 * 60_000;
+const worldResumeTicketLimit = 4096;
 const eventVisibleLimits = [MAX_VISIBLE, 40, 32] as const;
 const fallbackLoadTier = { minOnline: 49, radius: 48, hz: 2.5 } as const;
 
@@ -311,9 +413,9 @@ export async function createPresenceServer(options: Options = {}) {
     throw new Error('Underground water must use the town night dawn anchor.');
   }
   const waterListeners = new Set<(frame: string) => void>();
-  const undergroundWater = waterConfig && createUndergroundWaterState({
+  const undergroundWater = waterConfig && (waterConfig.state ?? createUndergroundWaterState({
     dawnEpoch: waterConfig.dawnEpoch, now: wallNow,
-  });
+  }));
   const ownedWaterFeed: UndergroundWaterFeed | undefined = undergroundWater && {
     snapshot: undergroundWater.tonight,
     subscribe(receive) {
@@ -347,17 +449,67 @@ export async function createPresenceServer(options: Options = {}) {
   const eastLimit = metresToLimit(options.width ?? TOWN_BOUNDS.width);
   const northLimit = metresToLimit(options.depth ?? TOWN_BOUNDS.depth);
   const heightLimit = metresToLimit(options.height ?? TOWN_BOUNDS.height);
+  const fallbackDomain: PresenceWorldDomain = {
+    id: options.defaultWorldDomain ?? 'town',
+    width: Math.min(options.width ?? TOWN_BOUNDS.width, 655.35),
+    depth: Math.min(options.depth ?? TOWN_BOUNDS.depth, 655.35),
+    height: Math.min(options.height ?? TOWN_BOUNDS.height, 655.35),
+  };
+  const worldDomains = validatePresenceWorldDomains(options.worldDomains ?? [fallbackDomain]);
+  const selectedDefaultDomain = options.defaultWorldDomain ?? worldDomains.keys().next().value;
+  if (!selectedDefaultDomain || !worldDomains.has(selectedDefaultDomain)) {
+    throw new Error('Default presence world domain is not registered.');
+  }
+  const defaultWorldDomain: string = selectedDefaultDomain;
+  const worldDomainEndpoints = new Map<string, string>([[PRESENCE_PATH, defaultWorldDomain]]);
+  const pollEndpoints = new Map<string, PollEndpointRoute>([
+    [POLL_JOIN_PATH, { domainId: defaultWorldDomain, action: 'join' }],
+    [POLL_PATH, { domainId: defaultWorldDomain, action: 'poll' }],
+    [POLL_LEAVE_PATH, { domainId: defaultWorldDomain, action: 'leave' }],
+  ]);
+  const endpointDomains = new Set([defaultWorldDomain]);
+  const endpointPaths = new Set<string>([PRESENCE_PATH]);
+  const aliasPaths = new Set<string>();
+  for (const entry of options.worldDomainEndpoints ?? []) {
+    if (!entry || typeof entry.domainId !== 'string' || !worldDomains.has(entry.domainId) ||
+        entry.domainId === defaultWorldDomain || endpointDomains.has(entry.domainId) ||
+        typeof entry.path !== 'string' || entry.path.length > 128 ||
+        !/^(?:\/presence\/[a-z0-9][a-z0-9/_-]*|\/presence-[a-z0-9][a-z0-9/_-]*)$/.test(entry.path) ||
+        entry.path.endsWith('/') || entry.path.split('/').includes('poll') || endpointPaths.has(entry.path) ||
+        [...aliasPaths].some(path => entry.path.startsWith(`${path}/`) || path.startsWith(`${entry.path}/`))) {
+      throw new Error('Invalid, duplicate, or ambiguous presence domain endpoint.');
+    }
+    endpointDomains.add(entry.domainId);
+    endpointPaths.add(entry.path);
+    aliasPaths.add(entry.path);
+    worldDomainEndpoints.set(entry.path, entry.domainId);
+    pollEndpoints.set(`${entry.path}/poll/join`, { domainId: entry.domainId, action: 'join' });
+    pollEndpoints.set(`${entry.path}/poll`, { domainId: entry.domainId, action: 'poll' });
+    pollEndpoints.set(`${entry.path}/poll/leave`, { domainId: entry.domainId, action: 'leave' });
+  }
+  const transferReplies = createIdempotentRequestCache<Readonly<Record<string, unknown>>>({ maxEntriesPerPlayer: 64 });
+  const cableRideStore = createCableRideStore();
+  const cableRideReplies = createIdempotentRequestCache<Readonly<Record<string, unknown>>>({ now, ttlMs: worldResumeTtlMs, maxEntriesPerPlayer: 64 });
+  const cableRideQueues = new Map<string, Promise<unknown>>();
+  const cableRidePoseMaxAgeMs = options.cableRidePoseMaxAgeMs ?? 2_000;
+  if (!Number.isFinite(cableRidePoseMaxAgeMs) || cableRidePoseMaxAgeMs <= 0 || cableRidePoseMaxAgeMs > 10_000) {
+    throw new Error('Invalid cable ride accepted-pose freshness limit.');
+  }
   const wss = new WebSocketServer({ noServer: true, maxPayload: 512, perMessageDeflate: false });
   const fallbackListener: RequestListener = (_req, res) => { res.writeHead(404).end(); };
   const http = createServer((req, res) => {
-    if (req.url === POLL_JOIN_PATH || req.url === POLL_PATH || req.url === POLL_LEAVE_PATH) {
-      void handlePoll(req, res);
+    const path=requestPath(req.url);
+    if(options.anonymousGuest&&(path==='/presence/guest'||path==='/presence/guest/revoke')){options.anonymousGuest.respond(req,res);return;}
+    const route = pollEndpoints.get(requestPath(req.url) ?? '');
+    if (route) {
+      void handlePoll(req, res, route);
       return;
     }
     (options.requestListener ?? fallbackListener)(req, res);
   });
   const peers = new Map<number, Peer>();
   const pollSessions = new Map<string, Peer>();
+  const worldResumeTickets = new Map<string, PresenceResumeTicket>();
   let crownOwner: number | null = null;
   // Cable repair authority (window B's module): one repair state machine
   // per line, this server the only writer. The wire frame is B's
@@ -370,11 +522,33 @@ export async function createPresenceServer(options: Options = {}) {
   // delegates to policy stores. None of the three stores (ice window, forge
   // inventory, solstice) exists yet, so snapshots honestly report every rite
   // unavailable until its store lands; the transport and pose gate are live.
+  const iceMaterials=options.mountedIcePalace;
+  function icePeer(peerId:number){
+    const p=peers.get(peerId);
+    if(!p?.name||!p.record||p.worldDomain!=='town'||!p.guestPrincipal||!options.anonymousGuest?.principal(p.guestPrincipal,p)||
+       p.recordAt===undefined||now()<p.recordAt||now()-p.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(p.id)))return;
+    return p;
+  }
+  function supportsIce(peerId:number,rite:import('../shared/ice-palace-rites.js').IcePalaceRite,principal?:string){
+    const p=icePeer(peerId),r=p?.record,d=worldDomains.get('town');
+    if(!p||!r||!d||principal&&p.guestPrincipal!==principal)return false;
+    const f=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    return !!f&&iceMaterials?.supports(rite,{...f,yaw:r.yaw*Math.PI*2/65536})===true;
+  }
   const icePalaceRites = createIcePalaceRiteAuthority({
     groundPeer: peerId => {
       const peer = peers.get(peerId);
+      if(iceMaterials){const p=icePeer(peerId);return p?.record?{pose:p.record,profileKey:p.guestPrincipal}:undefined;}
       return peer?.record ? { pose: peer.record } : undefined;
     },
+    ...(iceMaterials?{
+      iceWindow:{read:()=>iceMaterials.inventory.iceWindow(wallNow()),async operate(c){
+       const p=icePeer(c.peerId);return !!p?.guestPrincipal&&supportsIce(c.peerId,'lever')&&iceMaterials.inventory.operateIceWindow(p.guestPrincipal,c.requestId,wallNow(),nightFeed?.snapshot().canEnterRestricted===true);
+      }},
+      forgeInventory:{canHarvest:id=>iceMaterials.inventory.canHarvestIce(id,wallNow()),async harvest(c){
+       return iceMaterials.inventory.harvestIce(c.profileKey,c.requestId,wallNow(),()=>supportsIce(c.peerId,'harvest',c.profileKey));
+      }},
+    }:{}),
   });
   // The palace wreckage fragment is room-local: one per room, consumed by
   // the first admitted pickup, then gone for everyone in the room.
@@ -420,6 +594,80 @@ export async function createPresenceServer(options: Options = {}) {
   let lastTick = now();
   let closing = false;
   let stop: Promise<void> | undefined;
+  const flightOptions=options.mountedFlight,flightLedger=options.anonymousGuest;
+  const flightVersion=new WeakMap<Peer,number>(),flightBusy=new WeakSet<Peer>(),flightSnapshotBusy=new WeakSet<Peer>();
+  function flightPeer(id:string){return [...peers.values()].find(p=>p.name&&p.guestPrincipal===id&&p.worldDomain==='mountain'&&flightLedger?.principal(id,p)===id);}
+  function flightContext(id:string):MountedFlightContext|undefined{
+    const p=flightPeer(id),d=worldDomains.get('mountain'),r=p?.record;
+    if(!p||!d||!r||cableRideStore.get(String(p.id)))return;
+    const foot=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;
+    return {principalId:id,domainId:p.worldDomain,domainRevision:p.worldRevision,foot,
+      fresh:p.recordAt!==undefined&&now()>=p.recordAt&&now()-p.recordAt<=cableRidePoseMaxAgeMs,connected:true};
+  }
+  const mountedFlight=flightOptions&&flightLedger&&flightOptions.create({
+    context:flightContext,
+    readFlight(id){const p=flightPeer(id);return p&&flightLedger.flightFor(id,p);},
+    readIgnition:id=>flightPeer(id)?{keyOne:flightOptions.readKeyOne?.(id)===true,layersOverlap:nightFeed?.snapshot().layersOverlap===true}:undefined,
+    flightPermitted:id=>flightOptions.inventory.readAssembly(id)?.ignited===true,
+    canEnterSky:id=>flightOptions.inventory.readAssembly(id)?.ignited===true,
+    now,tickSeconds:()=>.1,
+    commitFlight(id,expected,next,landing,guard){
+      const p=flightPeer(id),c=p?.guestCheckpoint,granted=flightOptions.inventory.fuelSeconds(id);
+      if(!p||!c||granted===undefined||c.domain!=='mountain'||c.revision!==p.worldRevision)return false;
+      const foot=landing&&{...landing.foot,yaw:next.state.flight!.heading};
+      const d=worldDomains.get('mountain'),local=foot&&d&&worldFootToPresenceLocal(d,foot);
+      if(landing&&(landing.domainId!=='mountain'||!foot||!local||!options.mountedGuestMotion?.supportsStep('mountain',foot,foot,0)))return false;
+      const checkpoint=flightLedger.commitFlight(id,p,c,expected,next,granted,foot,()=>guard()&&flightPeer(id)===p&&p.guestCheckpoint===c);
+      if(!checkpoint)return false;
+      p.guestCheckpoint=checkpoint;
+      if(local&&foot){
+        p.record={id:p.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),yaw:Math.round(((foot.yaw%(2*Math.PI)+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*65536)&65535,seq:((p.record?.seq??0)+1)&65535};
+        p.recordAt=now();p.guestMotionAt=p.recordAt;p.version++;syncWorldResumeTicket(p);
+        send(p,JSON.stringify({type:'world-domain-foot',domain:'mountain',revision:p.worldRevision,version:p.version,foot}));
+      }
+      return true;
+    },
+  },id=>{const p=flightPeer(id),granted=flightOptions.inventory.fuelSeconds(id);return p&&granted!==undefined?flightLedger.availableFuel(id,p,granted):undefined;});
+  function flightBlocks(p:Peer){
+    if(p.worldDomain!=='mountain'||!p.guestPrincipal)return false;
+    try{const row=flightLedger?.flightFor(p.guestPrincipal,p),f=row?.state.flight;
+      return !!f&&(f.phase!=='landed'||(mountedFlight?mountedFlight.awaitingSky(p.guestPrincipal):f.touchdown==='roof'));
+    }catch{return true;}
+  }
+  function flightAllowsTransfer(p:Peer,target:string){
+    return !flightBlocks(p)||!!(p.guestPrincipal&&mountedFlight&&target==='sky'&&mountedFlight.awaitingSky(p.guestPrincipal));
+  }
+  async function publishFlight(p:Peer){
+    if(!mountedFlight||p.worldDomain!=='mountain'||!p.guestPrincipal||flightSnapshotBusy.has(p))return;
+    flightSnapshotBusy.add(p);
+    try{const version=(flightVersion.get(p)??0)+1,state=await mountedFlight.snapshot(p.guestPrincipal,version);
+      if(state&&peers.get(p.id)===p&&state.domainRevision===p.worldRevision&&p.worldDomain==='mountain'){
+        flightVersion.set(p,version);send(p,JSON.stringify({type:'event',kind:'flight-runtime',state}));
+      }
+    }catch{/* no uncommitted snapshot */}finally{flightSnapshotBusy.delete(p);}
+  }
+  async function receiveFlightAction(p:Peer,m:Record<string,unknown>){
+    if(!mountedFlight||!p.guestPrincipal||m.domainRevision!==p.worldRevision||!validGoalBFlightIntent(m.intent)||!allowEvent(p,now()))return;
+    const c=flightContext(p.guestPrincipal);if(!c?.fresh)return;
+    if(m.intent.action==='launch'){
+      checkpointGuestWalk(p,true);
+      if(!p.guestCheckpoint?.foot||Math.hypot(p.guestCheckpoint.foot.east-c.foot.east,p.guestCheckpoint.foot.north-c.foot.north,p.guestCheckpoint.foot.height-c.foot.height)>.035)return;
+    }
+    try{await mountedFlight.action(c,m.intent);await publishFlight(p);}catch{/* rejected or failed durable commit */}
+  }
+  let lastFlightTick=now();
+  function tickFlights(time:number){
+    if(!mountedFlight||time-lastFlightTick<100)return;
+    lastFlightTick=time;
+    for(const p of peers.values()){
+      if(!p.guestPrincipal||!flightBlocks(p)||flightBusy.has(p))continue;
+      const id=p.guestPrincipal;
+      if(mountedFlight.awaitingSky(id)){p.recordAt=time;continue;}
+      flightBusy.add(p);p.recordAt=time;
+      void mountedFlight.tick(id).catch(()=>false).finally(()=>{flightBusy.delete(p);});
+    }
+  }
 
   function send(peer: Peer, data: string | Uint8Array) {
     const bytes = typeof data === 'string' ? Buffer.byteLength(data) : data.byteLength;
@@ -445,6 +693,79 @@ export async function createPresenceServer(options: Options = {}) {
     return true;
   }
 
+  function sweepWorldResumeTickets(time = now()) {
+    for (const [token, ticket] of worldResumeTickets) {
+      if (!ticket.active && ticket.expiresAt <= time) {
+        worldResumeTickets.delete(token);
+        transferReplies.clearPlayer(String(ticket.id));
+        cableRideReplies.clearPlayer(String(ticket.id));
+        cableRideStore.clear(String(ticket.id));
+      }
+    }
+  }
+
+  function issueWorldResumeTicket(peer: Peer, prior?: PresenceResumeTicket) {
+    if (!options.worldDomainEndpoints?.length || !peer.name) return undefined;
+    sweepWorldResumeTickets();
+    if (!prior && worldResumeTickets.size >= worldResumeTicketLimit) {
+      // Evict oldest suspended tickets only; never revoke a live peer's credential.
+      const oldest = [...worldResumeTickets].find(([, ticket]) => !ticket.active);
+      if (oldest) {
+        worldResumeTickets.delete(oldest[0]);
+        transferReplies.clearPlayer(String(oldest[1].id));
+        cableRideReplies.clearPlayer(String(oldest[1].id));
+        cableRideStore.clear(String(oldest[1].id));
+      } else return undefined;
+    }
+    const token = randomBytes(32).toString('base64url');
+    if (prior) worldResumeTickets.delete(prior.token);
+    const ticket: PresenceResumeTicket = prior ?? {
+      token, guestPrincipal:peer.guestPrincipal,id: peer.id, name: peer.name!, worldDomain: peer.worldDomain,
+      worldRevision: peer.worldRevision, record: peer.record && { ...peer.record }, active: true, expiresAt: 0,
+    };
+    ticket.token = token;
+    ticket.id = peer.id;
+    ticket.name = peer.name!;
+    ticket.worldDomain = peer.worldDomain;
+    ticket.worldRevision = peer.worldRevision;
+    ticket.record = peer.record && { ...peer.record };
+    ticket.active = true;
+    ticket.expiresAt = 0;
+    peer.resumeTicket = ticket;
+    worldResumeTickets.set(token, ticket);
+    return token;
+  }
+
+  function syncWorldResumeTicket(peer: Peer) {
+    const ticket = peer.resumeTicket;
+    if (!ticket) return;
+    ticket.name = peer.name ?? ticket.name;
+    ticket.worldDomain = peer.worldDomain;
+    ticket.worldRevision = peer.worldRevision;
+    ticket.record = peer.record && { ...peer.record };
+  }
+
+  function resumeWorldPeer(peer: Peer, tokenValue: unknown, name: string) {
+    if (tokenValue === undefined) return { attempted: false as const };
+    if (typeof tokenValue !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(tokenValue) ||
+        peer.worldDomain !== defaultWorldDomain || options.summitRoom) return { attempted: true as const };
+    sweepWorldResumeTickets();
+    const ticket = worldResumeTickets.get(tokenValue);
+    if (!ticket || ticket.active || ticket.expiresAt <= now() || ticket.name !== name || ticket.guestPrincipal!==peer.guestPrincipal || (peer.guestCheckpoint&&(ticket.worldDomain!==peer.guestCheckpoint.domain||ticket.worldRevision!==peer.guestCheckpoint.revision)) || peers.has(ticket.id)) {
+      return { attempted: true as const };
+    }
+    worldResumeTickets.delete(ticket.token);
+    peers.delete(peer.id);
+    peer.id = ticket.id;
+    peer.worldDomain = ticket.worldDomain;
+    peer.worldRevision = ticket.worldRevision;
+    peer.record = ticket.record && { ...ticket.record };
+    peer.recordAt = peer.record ? now() : undefined;
+    peer.resumeTicket = ticket;
+    peers.set(peer.id, peer);
+    return { attempted: true as const, ticket };
+  }
+
   /** 协议错误时断开该对等端：WS 关连接（1008），轮询直接回收会话。 */
   function failPeer(peer: Peer) {
     peer.dropReason ??= 'protocol-error';
@@ -468,13 +789,15 @@ export async function createPresenceServer(options: Options = {}) {
     return messages;
   }
 
-  function createPeer(transport: 'ws' | 'poll', socket?: WebSocket): Peer {
+  function createPeer(transport: 'ws' | 'poll', socket?: WebSocket,
+    initialDomain: string = defaultWorldDomain,guestRequest?:IncomingMessage): Peer {
     while (nextId === MASCOT_ACTOR_ID || peers.has(nextId)) nextId = nextId % 65535 + 1;
     const id = nextId;
     nextId = nextId % 65535 + 1;
     const t = now();
     const peer: Peer = {
-      transport, socket, id, visible: [], version: 0, alive: true, tokens: rateBurst,
+      transport, socket, id, worldDomain: initialDomain, worldRevision: 0,guestRequest,
+      visible: [], version: 0, alive: true, tokens: rateBurst,
       tokenAt: t, outbox: [], outboxBytes: 0, lastPollAt: t,
       throws: { tokens: throwBurst, at: t }, chat: { tokens: 2, at: t }, poseRate: { tokens: 5, at: t },
       snowPlace: { tokens: 6, at: t }, nextSnowfightRequest: 0, pose: 0,
@@ -505,12 +828,12 @@ export async function createPresenceServer(options: Options = {}) {
    * - POST /presence/poll（头 x-presence-session）{state?: base64(12B), events?: [{t,d}]} → {messages}
    * - POST /presence/poll/leave（头 x-presence-session）→ {}
    */
-  async function handlePoll(req: IncomingMessage, res: ServerResponse) {
+  async function handlePoll(req: IncomingMessage, res: ServerResponse, route: PollEndpointRoute) {
     const reply = (status: number, payload: unknown) => {
       res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(payload));
     };
     if (req.method !== 'POST') {
-      if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'method');
+      if (route.action === 'join') connLog('poll', '-', 'attempt', 'method');
       reply(405, { error: 'method' });
       return;
     }
@@ -519,34 +842,41 @@ export async function createPresenceServer(options: Options = {}) {
       try {
         const source = new URL(origin);
         if ((source.protocol !== 'https:' && source.protocol !== 'http:') || source.host !== req.headers.host) {
-          if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'origin');
+          if (route.action === 'join') connLog('poll', '-', 'attempt', 'origin');
           reply(403, { error: 'origin' });
           return;
         }
       } catch {
-        if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'origin');
+        if (route.action === 'join') connLog('poll', '-', 'attempt', 'origin');
         reply(403, { error: 'origin' });
         return;
       }
     }
-    let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown };
+    let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
     try { body = JSON.parse(await readBody(req) || '{}') as typeof body; }
     catch {
-      if (req.url === POLL_JOIN_PATH) connLog('poll', '-', 'attempt', 'body');
+      if (route.action === 'join') connLog('poll', '-', 'attempt', 'body');
       reply(400, { error: 'body' });
       return;
     }
 
-    if (req.url === POLL_JOIN_PATH) {
+    if (route.action === 'join') {
+      if (route.domainId !== defaultWorldDomain) {
+        let authorized = false;
+        try { authorized = await options.authorizeInitialWorldDomain?.(route.domainId, 'poll', req, body) ?? false; }
+        catch { authorized = false; }
+        if (!authorized) { reply(403, { error: 'domain-locked' }); return; }
+      }
       if (closing || peers.size >= MAX_SESSIONS) {
         connLog('poll', '-', 'attempt', 'full');
         reply(503, { error: 'full' });
         return;
       }
       connLog('poll', '-', 'attempt', 'accepted');
-      const peer = createPeer('poll');
+      const peer = createPeer('poll', undefined, route.domainId,req);
       connLog('poll', peer.id, 'session', 'ok');
-      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,passportCredential:body.passportCredential }), 'utf8'));
+      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,
+        passportCredential:body.passportCredential, resumeToken:body.resumeToken }), 'utf8'));
       if (!peer.name || !peers.has(peer.id)) { reply(400, { error: 'name' }); return; }
       const session = randomBytes(16).toString('hex');
       peer.session = session;
@@ -562,9 +892,10 @@ export async function createPresenceServer(options: Options = {}) {
       reply(401, { error: 'session' });
       return;
     }
+    if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.ownsRequest(req,peer.guestPrincipal,peer)||wallNow()>=(peer.guestExpiresAt??0))){reply(401,{error:'guest'});return;}
     peer.lastPollAt = now();
 
-    if (req.url === POLL_LEAVE_PATH) {
+    if (route.action === 'leave') {
       peer.dropReason ??= 'leave';
       remove(peer);
       reply(200, {});
@@ -804,7 +1135,7 @@ export async function createPresenceServer(options: Options = {}) {
     const nearby: { peer: Peer; distance: number }[] = [];
     for (const candidate of peers.values()) {
       const candidateState = candidate.record;
-      if (candidate === peer || !candidateState) continue;
+      if (candidate === peer || !candidateState || candidate.worldDomain !== peer.worldDomain) continue;
       if (heightGate && Math.abs(state.height - candidateState.height) > 1000/verticalWireScale) continue;
       const distance = horizontalDistanceSquared(state, candidateState);
       if (distance <= radiusSquared) nearby.push({ peer: candidate, distance });
@@ -1029,7 +1360,9 @@ export async function createPresenceServer(options: Options = {}) {
     if (!clean || [...clean].length > 100 || !consume(peer.chat, now(), 1 / 1.5, 2)) return;
     const scope = requestedScope === 'town' ? 'town' : 'near';
     const relay = JSON.stringify({ type: 'chat', id: peer.id, name: peer.name, scope, text: clean });
-    if (scope === 'town') broadcast(relay, peer);
+    if (scope === 'town') {
+      for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) send(recipient, relay);
+    }
     else for (const recipient of relevantPeers(peer, 40, MAX_SESSIONS, true)) send(recipient, relay);
   }
 
@@ -1076,6 +1409,22 @@ export async function createPresenceServer(options: Options = {}) {
 
   function remove(peer: Peer) {
     if (!peers.delete(peer.id)) return;
+    // Flush the last server-validated pedestrian foot before releasing the identity.
+    checkpointGuestWalk(peer,true);
+    if(peer.guestPrincipal){mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
+    const ticket = peer.resumeTicket;
+    const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
+      peer.dropReason !== 'invalid-name';
+    if (ticket && resumable) {
+      syncWorldResumeTicket(peer);
+      ticket.active = false;
+      ticket.expiresAt = now() + worldResumeTtlMs;
+    } else {
+      if (ticket) worldResumeTickets.delete(ticket.token);
+      transferReplies.clearPlayer(String(peer.id));
+      cableRideReplies.clearPlayer(String(peer.id));
+      cableRideStore.clear(String(peer.id));
+    }
     cableLine.releaseActor(peer);
     summitPassport?.forget(peer.id);
     if (peer.session) pollSessions.delete(peer.session);
@@ -1092,7 +1441,9 @@ export async function createPresenceServer(options: Options = {}) {
     clearTimeout(peer.joinTimer);
     if (!peer.name) return;
     online--;
-    broadcast(JSON.stringify({ type: 'leave', id: peer.id }), peer);
+    for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) {
+      send(recipient, JSON.stringify({ type: 'leave', id: peer.id }));
+    }
     updateFireworks(now());
   }
 
@@ -1202,7 +1553,345 @@ export async function createPresenceServer(options: Options = {}) {
     publishPhoto(invite);
   }
 
+  async function requestWorldDomainTransfer(peer: Peer, requestId: unknown, targetDomain: unknown) {
+    if (!peer.name || typeof requestId !== 'string' || typeof targetDomain !== 'string' ||
+        !/^[\w:.-]{8,128}$/.test(requestId)) return;
+    if (!allowEvent(peer, now())) return;
+    if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return;
+    const sourceDomain = peer.worldDomain;
+    const sourceRevision = peer.worldRevision;
+    if(!flightAllowsTransfer(peer,targetDomain)){send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'flight-in-transit'}));return;}
+    const underground=undergroundContext(peer);
+    try{
+      if(underground&&options.undergroundRuntime&&!options.undergroundRuntime.allowsTransfer(underground,targetDomain)){
+        send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'lift-in-transit'}));return;
+      }
+    }catch{send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'unavailable'}));return;}
+    const requestKey = String(peer.id);
+    let reply: Readonly<Record<string, unknown>>;
+    try {
+      reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
+        const domain = worldDomains.get(targetDomain);
+        if (!domain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'invalid-target' };
+        const recovery=underground&&(options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain)??options.undergroundRuntime?.transportLanding?.(underground,targetDomain));
+        if (targetDomain === sourceDomain&&!recovery) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
+        if (cableRideStore.get(String(peer.id))) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'riding' };
+        }
+        if (!options.resolveWorldDomainTransfer&&!recovery) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'locked' };
+        }
+        const accepted = peer.record;
+        const sourceRegistration = worldDomains.get(sourceDomain);
+        const acceptedWorldFoot = accepted && sourceRegistration && presenceLocalFootToWorld(sourceRegistration, {
+          east: accepted.east / 100, north: accepted.north / 100, height: accepted.height / 100,
+        });
+        if (!accepted || !acceptedWorldFoot || (options.anonymousGuest&&(peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs))) {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        }
+        let decision;
+        try {
+          decision = recovery?(options.mountedGuestMotion?.supportsStep(targetDomain,recovery,recovery,0)?{kind:'accepted' as const,targetDomain,landing:recovery}:{kind:'rejected' as const,reason:'unsafe-recovery'}):await options.resolveWorldDomainTransfer!({
+            playerId: String(peer.id), principalId:peer.guestPrincipal,requestId, sourceDomain, sourceRevision,
+            acceptedPose: { ...acceptedWorldFoot, yaw: accepted.yaw / 65535 * Math.PI * 2 },
+            targetDomain,
+          });
+        } catch {
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
+        }
+        if (decision.kind !== 'accepted') {
+          const reason = /^[a-z0-9-]{1,48}$/.test(decision.reason) ? decision.reason : 'locked';
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason };
+        }
+        const rollbackPrepared = async () => {
+          try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
+        };
+        if (peers.get(peer.id)!==peer || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
+            peer.record !== accepted || cableRideStore.get(String(peer.id))||!flightAllowsTransfer(peer,targetDomain)) {
+          await rollbackPrepared();
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
+        }
+        const landing = decision.landing;
+        const localLanding = worldFootToPresenceLocal(domain, landing);
+        if (decision.targetDomain !== targetDomain || !localLanding ||
+            !Number.isFinite(landing.yaw) || !Number.isSafeInteger(sourceRevision + 1)) {
+          await rollbackPrepared();
+          return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unsafe-landing' };
+        }
+
+        // This is the sole write boundary: room membership, revision and the
+        // v1-compatible local pose change together only after host acceptance.
+        const nextRecord: PresenceRecord = {
+          id: peer.id,
+          east: Math.round(localLanding.east * 100), north: Math.round(localLanding.north * 100),
+          height: Math.round(localLanding.height * 100),
+          yaw: Math.round(((landing.yaw % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2)) /
+            (Math.PI * 2) * 65536) & 0xffff,
+          seq: (accepted.seq + 1) & 0xffff,
+        };
+        if(options.anonymousGuest){
+          const next:GuestCheckpoint={domain:targetDomain,revision:sourceRevision+1,foot:{...landing}};
+          if(!persistGuest(peer,next)){await rollbackPrepared();return {type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'conflict'};}
+        }
+        for (const recipient of peers.values()) {
+          if (recipient !== peer && recipient.name && recipient.worldDomain === sourceDomain) {
+            send(recipient, JSON.stringify({ type: 'leave', id: peer.id }));
+          }
+        }
+        peer.worldDomain = targetDomain;
+        peer.worldRevision = sourceRevision + 1;
+        peer.record = nextRecord;
+        peer.recordAt = now();peer.guestMotionAt=peer.recordAt;
+        syncWorldResumeTicket(peer);
+        peer.version++;
+        peer.visible = [];
+        for (const recipient of peers.values()) {
+          if (recipient !== peer && recipient.name && recipient.worldDomain === targetDomain) {
+            send(recipient, JSON.stringify({ type: 'join', id: peer.id, name: peer.name }));
+          }
+        }
+        return { type: 'world-domain-transfer-result', requestId, kind: 'accepted',
+          domain: targetDomain, revision: peer.worldRevision,
+          landing: { east: landing.east, north: landing.north, height: landing.height, yaw: landing.yaw } };
+      });
+    } catch (error) {
+      reply = { type: 'world-domain-transfer-result', requestId, kind: 'rejected',
+        reason: error instanceof IdempotencyKeyConflict ? 'conflict' : 'unavailable' };
+    }
+    if(reply.kind==='accepted'&&(reply.domain!==peer.worldDomain||reply.revision!==peer.worldRevision))reply={type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'stale-replay'};
+    if (peers.get(peer.id)===peer){
+      send(peer, JSON.stringify(reply));
+      // Publish after the domain-result frame, never before the client
+      // installs the new accepted revision. Reconcile the durable well
+      // arrival here so the first inventory view is immediately usable.
+      if(reply.kind==='accepted')refreshUnderground(peer,true);
+    }
+  }
+
+  function undergroundContext(peer:Peer):UndergroundContext|undefined{
+    if(!(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/')))return;
+    return authenticatedContact(peer);
+  }
+  function authenticatedContact(peer:Peer):UndergroundContext|undefined{
+    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
+    const d=worldDomains.get(peer.worldDomain),r=peer.record;
+    const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;
+    return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
+      foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
+  }
+  const zodiacPublishedAt=new WeakMap<Peer,number>();
+  function zodiacContact(peer:Peer){
+    const context=authenticatedContact(peer);if(!context)return;
+    const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
+    const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
+    const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
+    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+  }
+  function publishZodiac(peer:Peer,force=false){
+    if(!options.mountedZodiac)return;
+    const time=now();if(!force&&time-(zodiacPublishedAt.get(peer)??-Infinity)<1000)return;
+    const c=zodiacContact(peer);if(!c)return;
+    zodiacPublishedAt.set(peer,time);send(peer,JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)}));
+  }
+  function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
+    if(!options.mountedZodiac||!allowEvent(peer,now())||message.domainRevision!==peer.worldRevision||peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return;
+    try{const c=zodiacContact(peer);if(c&&options.mountedZodiac.action(c,message.intent))publishZodiac(peer,true);}catch{/* no grant on failure */}
+  }
+  function refreshUnderground(peer:Peer,force=false){
+    const c=undergroundContext(peer),runtime=options.undergroundRuntime;
+    if(!c||!runtime)return false;
+    const time=now();
+    try{
+      const riding=runtime.blocksMotion(c);
+      if(riding)peer.recordAt=time; // cabin owns the fixed source pose until dock CAS
+      if(force||time-(peer.undergroundSnapshotAt??-Infinity)>=1000){
+        peer.undergroundSnapshotAt=time;
+        if(options.anonymousGuest?.principal(c.principalId,peer)){
+          const state=runtime.snapshot(c);
+          send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
+           domainRevision:c.domainRevision,playerId:c.principalId,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+        }
+      }
+      return riding;
+    }catch{return true;} // fail closed on storage/geometry errors
+  }
+  async function receiveUndergroundAction(peer:Peer,message:Record<string,unknown>){
+    const c=undergroundContext(peer),runtime=options.undergroundRuntime,time=now();
+    if(!c||!runtime||!options.anonymousGuest?.principal(c.principalId,peer)||cableRideStore.get(String(peer.id))||
+       !allowEvent(peer,time)||message.domainRevision!==peer.worldRevision||
+       typeof message.sequence!=='number'||!Number.isSafeInteger(message.sequence)||message.sequence<1||message.sequence<=(peer.undergroundSequence??0)||
+       peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return;
+    const intent=message.intent as Record<string,unknown>|undefined;
+    if(!intent||typeof intent!=='object'||
+       !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
+         ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
+         c.domainId==='underground/mine-2'&&(intent.action==='pump'||intent.action==='ferry')||
+         intent.action==='return-shaft'&&intent.operation==='depart'&&(c.domainId==='west'||c.domainId==='underground/mine')||
+         intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
+         c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
+         c.domainId==='underground/mine'&&!!parseMineCombatIntent(intent)||
+         ['underground/mine','underground/crystal'].includes(c.domainId)&&!!parseMountedCrystalIntent(intent)||
+         c.domainId==='underground/warrior-city'&&!!(parseForgeIntent(intent)||parseMaterialStockIntent(intent))||c.domainId==='underground/palace'&&!!(parseVaultNavigationIntent(intent)||parseGuardianIntent(intent))))return;
+    peer.undergroundSequence=message.sequence;
+    try{
+      // A passenger is bound to the server-controlled transport until its
+      // domain commit. Only the transport's own arrival/retry may proceed;
+      // a fresh client pose must not authorize inventory or interaction work.
+      if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft'&&intent.action!=='ferry')return;
+      // The receipt's source foot must survive restart before its trip is published.
+      const old=peer.guestCheckpoint?.foot;
+      if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&
+        !persistGuest(peer,{domain:c.domainId,revision:c.domainRevision,foot:{...c.foot}}))return;
+      await runtime.action(c,message.intent,message.sequence);
+      refreshUnderground(peer,true);
+    }catch{/* no grant on failure */}
+  }
+
+  function persistGuest(peer:Peer,next:GuestCheckpoint){
+    if(!options.anonymousGuest)return true;
+    if(!peer.guestPrincipal||!peer.guestCheckpoint)return false;
+    try{if(!options.anonymousGuest.commit(peer.guestPrincipal,peer,peer.guestCheckpoint,next))return false;peer.guestCheckpoint=next;return true;}catch{return false;}
+  }
+
+  /** Persist only server-validated walking records, never an unchecked legacy
+   * pose or the passenger's client position. Bound disk writes to changed
+   * checkpoints every five seconds and flush on graceful disconnect. */
+  function checkpointGuestWalk(peer:Peer,flush=false){
+    if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
+       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer))return;
+    const time=now();
+    if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
+    const d=worldDomains.get(peer.worldDomain),r=peer.record;
+    const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot||peer.guestCheckpoint.domain!==peer.worldDomain||peer.guestCheckpoint.revision!==peer.worldRevision)return;
+    const next={...foot,yaw:r.yaw*Math.PI*2/65536};
+    const old=peer.guestCheckpoint.foot;
+    peer.guestCheckpointAt=time;
+    if(old&&Math.hypot(old.east-next.east,old.north-next.north,old.height-next.height)<.01&&Math.abs(old.yaw-next.yaw)<.01)return;
+    persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:next});
+  }
+
+  /** The mounted car, not the passenger's wire position, owns a durable ride.
+   * Update on the normal snapshot clock even when the passenger sends nothing. */
+  function refreshMountedRide(peer:Peer){
+    if(!options.resolveCableRidePose)return false;
+    const ride=cableRideStore.get(String(peer.id));
+    if(!ride)return false;
+    let foot:CableRideLanding|undefined;
+    try{foot=options.resolveCableRidePose(ride);}catch{/* keep the last valid foot and lock */}
+    const domain=worldDomains.get(peer.worldDomain);
+    if(!foot||!isCableRideLanding(foot)||!domain||ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision||
+        !presenceLocalFootToWorld(domain,foot)){peer.recordAt=undefined;return true;}
+    const old=peer.record,next:PresenceRecord={id:peer.id,east:Math.round(foot.east*100),north:Math.round(foot.north*100),height:Math.round(foot.height*100),
+      yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:((old?.seq??0)+1)&65535};
+    if(!old||old.east!==next.east||old.north!==next.north||old.height!==next.height||old.yaw!==next.yaw){
+      peer.record=next;peer.version++;syncWorldResumeTicket(peer);
+    }
+    peer.recordAt=now();
+    return true;
+  }
+  function acceptMountedRepair(peer:Peer,line:1|2,event:Za36CableRepairEvent){
+    const time=now(),p=peer.record,principalId=peer.guestPrincipal;
+    if(!options.authorizeMountedCableRepair||!principalId||!options.anonymousGuest?.principal(principalId,peer)||!p||peer.recordAt===undefined||
+       time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs||cableRideStore.get(String(peer.id)))return false;
+    try{return options.authorizeMountedCableRepair({principalId,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
+      acceptedFoot:{east:p.east/100,north:p.north/100,height:p.height/100,yaw:p.yaw*Math.PI*2/65536},line,event,now:wallNow()})===true;}catch{return false;}
+  }
+
+  async function requestCableRide(peer: Peer, value: unknown) {
+    if (!isCableRideRequest(value)) return;
+    const {requestId,action,line,cabin}=value,playerId=String(peer.id);
+    const currentRide=()=>cableRideStore.get(playerId)??null;
+    const rejected=(reason:string):Readonly<Record<string,unknown>>=>({type:'cable-ride-result',requestId,action,line,cabin,
+      kind:'rejected',reason:reason.slice(0,64),ride:currentRide()});
+    if(!peer.name||peer.dropReason||!allowEvent(peer,now()))return;
+    const fingerprint=`${action}:${line}:${cabin}`;
+    let reply:Readonly<Record<string,unknown>>;
+    try{
+      const previous=cableRideQueues.get(playerId)??Promise.resolve();
+      const task=previous.catch(()=>undefined).then(()=>cableRideReplies.run(playerId,requestId,fingerprint,async()=>{
+        refreshMountedRide(peer);
+        const time=now(),ride=currentRide();
+        if(!options.resolveCableRideRequest)return rejected('locked');
+        if(options.anonymousGuest&&(!peer.guestPrincipal||!options.anonymousGuest.principal(peer.guestPrincipal,peer)))return rejected('locked');
+        if(peers.get(peer.id)!==peer)return rejected('disconnected');
+        if(!peer.record||peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return rejected('stale-pose');
+        if(action==='board'&&ride)return rejected('already-riding');
+        if(action==='exit'&&!ride)return rejected('not-riding');
+        if(ride&&(ride.line!==line||ride.cabin!==cabin))return rejected('ride-mismatch');
+        if(ride&&(ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision))return rejected('domain-changed');
+        const acceptedRecord=peer.record, acceptedDomain=peer.worldDomain, acceptedRevision=peer.worldRevision;
+        const acceptedFoot=Object.freeze({east:acceptedRecord.east/100,north:acceptedRecord.north/100,
+          height:acceptedRecord.height/100,yaw:acceptedRecord.yaw*Math.PI*2/65_536});
+        let decision:Awaited<ReturnType<NonNullable<Options['resolveCableRideRequest']>>>;
+        try{decision=await options.resolveCableRideRequest({playerId,principalId:peer.guestPrincipal,requestId,action,line,cabin,domainId:peer.worldDomain,
+          domainRevision:acceptedRevision,acceptedFoot,acceptedAt:peer.recordAt,now:wallNow(),ride:ride??undefined});}
+        catch{return rejected('unavailable');}
+        if(peers.get(peer.id)!==peer||peer.dropReason)return rejected('disconnected');
+        if(peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return rejected('stale-pose');
+        // Resolver I/O may yield while a fresh pose or transfer is accepted.
+        // Commit only against the exact server state that was authorized.
+        if(peer.record!==acceptedRecord||peer.worldDomain!==acceptedDomain||peer.worldRevision!==acceptedRevision||currentRide()!==ride) {
+          return rejected('state-changed');
+        }
+        if(decision.kind==='rejected')return rejected(typeof decision.reason==='string'&&decision.reason?decision.reason:'host-rejected');
+        if(action==='board'){
+          if(!('rideEpochMs'in decision)||!Number.isSafeInteger(decision.rideEpochMs))return rejected('unsafe-ride-state');
+          const snapshot: CableRideSnapshot={rideId:randomBytes(16).toString('hex'),line,cabin,domain:peer.worldDomain,
+            domainRevision:peer.worldRevision,boardedAt:wallNow(),rideEpochMs:decision.rideEpochMs};
+          if(!isCableRideSnapshot(snapshot))return rejected('unsafe-ride-state');
+          if(options.anonymousGuest){
+            const domain=worldDomains.get(peer.worldDomain),world=domain&&presenceLocalFootToWorld(domain,acceptedFoot);
+            if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:acceptedFoot.yaw},ride:snapshot}))return rejected('unavailable');
+          }
+          cableRideStore.set(playerId,snapshot);
+          refreshMountedRide(peer);
+          return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:snapshot};
+        }
+        if(!('landing'in decision)||!isCableRideLanding(decision.landing))return rejected('unsafe-landing');
+        const domain=worldDomains.get(peer.worldDomain),landing=decision.landing;
+        if(!domain||landing.east<0||landing.north<0||landing.height<0||landing.east>domain.width||
+           landing.north>domain.depth||landing.height>domain.height)return rejected('unsafe-landing');
+        const accepted=peer.record;
+        const nextRecord:PresenceRecord={id:peer.id,east:Math.round(landing.east*100),north:Math.round(landing.north*100),
+          height:Math.round(landing.height*100),yaw:Math.round(((landing.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65_536)&0xffff,
+          seq:(accepted.seq+1)&0xffff};
+        if(options.anonymousGuest){
+          const world=presenceLocalFootToWorld(domain,landing);
+          if(!world||!persistGuest(peer,{domain:peer.worldDomain,revision:peer.worldRevision,foot:{...world,yaw:landing.yaw}}))return rejected('unavailable');
+        }
+        peer.record=nextRecord;peer.recordAt=time;peer.guestMotionAt=time;peer.version++;syncWorldResumeTicket(peer);cableRideStore.clear(playerId);
+        return {type:'cable-ride-result',requestId,action,line,cabin,kind:'accepted',ride:null,
+          landing:{east:nextRecord.east/100,north:nextRecord.north/100,height:nextRecord.height/100,yaw:nextRecord.yaw*Math.PI*2/65_536}};
+      }));
+      cableRideQueues.set(playerId,task);
+      reply=await task;
+      if(cableRideQueues.get(playerId)===task)cableRideQueues.delete(playerId);
+    }catch(error){
+      cableRideQueues.delete(playerId);
+      reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:error instanceof IdempotencyKeyConflict?'request-conflict':'unavailable',ride:currentRide()};
+    }
+    // Idempotent replay may arrive after the player has already dismounted or
+    // the ride ended. Never replay a stale acceptance that could resurrect a
+    // client-side cabin lock or teleport back to an old server landing.
+    if(reply.kind==='accepted'&&action==='board'){
+      const granted=reply.ride;
+      if(!isCableRideSnapshot(granted)||currentRide()?.rideId!==granted.rideId){
+        reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:'stale-replay',ride:currentRide()};
+      }
+    }else if(reply.kind==='accepted'&&action==='exit'){
+      const landing=isCableRideLanding(reply.landing)?reply.landing:undefined,record=peer.record;
+      const matches=landing&&record&&Math.round(landing.east*100)===record.east&&Math.round(landing.north*100)===record.north&&
+        Math.round(landing.height*100)===record.height&&
+        (Math.round(((landing.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65_536)&0xffff)===record.yaw;
+      if(currentRide()||!matches)reply={type:'cable-ride-result',requestId,action,line,cabin,kind:'rejected',reason:'stale-replay',ride:currentRide()};
+    }
+    if(peers.get(peer.id)===peer)send(peer,JSON.stringify(reply));
+  }
+
   function receiveText(peer: Peer, bytes: Uint8Array) {
+    if(peer.guestExpiresAt!==undefined&&wallNow()>=peer.guestExpiresAt){failPeer(peer);return;}
     let message: unknown;
     try { message = JSON.parse(Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('utf8')); }
     catch { failPeer(peer); return; }
@@ -1210,8 +1899,11 @@ export async function createPresenceServer(options: Options = {}) {
       failPeer(peer);
       return;
     }
+    if (peer.worldDomain !== defaultWorldDomain &&
+        message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
-    if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind))))return;
+    if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
       if ('seed' in message && isFireworksSeed(message.seed) && 'theme' in message && isFireworksTheme(message.theme)) {
         requestFireworks(peer, message.seed, message.theme);
@@ -1260,7 +1952,22 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (message.type === 'event' && 'kind' in message && peer.name) {
+      if (message.kind === 'world-domain-transfer') {
+        const requestId = 'requestId' in message ? message.requestId : undefined;
+        const targetDomain = 'targetDomain' in message ? message.targetDomain : undefined;
+        void requestWorldDomainTransfer(peer, requestId, targetDomain);
+        return;
+      }
+      if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
+      if(flightBlocks(peer)&&message.kind!=='world-domain-transfer')return;
+      if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
+      if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
+      if(message.kind==='cable-ride-request'){
+        void requestCableRide(peer,message);
+        return;
+      }
       if (message.kind === 'cable-release-summit') {
+        if(options.anonymousGuest){if(allowEvent(peer,now())&&acceptMountedRepair(peer,2,{kind:'wake',impact:'night-window'}))cableLine.applyEvent(2,{kind:'wake',impact:'night-window'},peer);return;}
         if (allowEvent(peer, now()) && peer.record && options.authorizeSummitCableRelease?.(peer.record) === true) {
           cableLine.applyEvent(2, {kind:'wake',impact:'night-window'});
         }
@@ -1270,6 +1977,7 @@ export async function createPresenceServer(options: Options = {}) {
         const line = 'line' in message ? message.line : undefined;
         const event = 'event' in message ? message.event : undefined;
         if (allowEvent(peer, now()) && isCableRepairLine(line) && isCableRepairEvent(event)) {
+          if(options.anonymousGuest){if(event.kind!=='wake'&&acceptMountedRepair(peer,line,event))cableLine.applyEvent(line,event,peer);return;}
           // The production summit route must first be released by the verified summit host.
           if (line===2 && event.kind==='wake' && options.requireSummitCableRelease) return;
           if(options.summitRoom&&line!==2)return;
@@ -1282,6 +1990,31 @@ export async function createPresenceServer(options: Options = {}) {
       if (message.kind === 'summit-passport') {
         const action = 'action' in message ? message.action : undefined;
         if (allowEvent(peer, now()) && isSummitPassportAction(action)) {
+          if(options.anonymousGuest){
+            const principal=peer.guestPrincipal;
+            if(!summitPassport||!options.mountedGuestMotion||!principal||!options.anonymousGuest.principal(principal,peer))return;
+            const room=peer.worldDomain;
+            const position=(room==='mountain'||room==='summit')&&!cableRideStore.get(String(peer.id))?summitGuestPassportPosition(room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose):undefined;
+            const claim=action==='status'&&'claimWing' in message&&message.claimWing===true;
+            const equipment=options.summitWingInventory,revision=peer.worldRevision;
+            return summitPassport.requestProfile('persistent-guest:'+principal,position,action).then(reply=>{
+              if(peers.get(peer.id)!==peer||!options.anonymousGuest?.principal(principal,peer))return;
+              if(!equipment)return send(peer,JSON.stringify(claim?{...reply,result:'unavailable'}:reply));
+              const guard=()=>{
+                if(peer.worldDomain!=='summit'||peer.worldRevision!==revision||cableRideStore.get(String(peer.id))||!options.anonymousGuest?.principal(principal,peer))return false;
+                const p=summitGuestPassportPosition('summit',peer.record,now()-(peer.recordAt??-Infinity),peer.pose);
+                return !!p&&p.area==='summit'&&summitWingPickupAvailability(p,false,reply.progress)==='available'&&
+                  equipment.supportsFoot({east:p.east+300,north:p.north+676,height:p.height,yaw:0});
+              };
+              let result=reply.result;
+              if(claim&&result==='ok'){
+                if(!reply.progress.snowWingEligible)result='previous-stamp';
+                else try{if(!equipment.store.claimSummitWing(principal,guard))result='position';}catch{result='storage';}
+              }
+              send(peer,JSON.stringify({...reply,result,progress:{...reply.progress,snowWingClaimed:reply.progress.snowWingEligible&&equipment.store.snowWingClaimed(principal)}}));
+            });
+          }
+          if('claimWing' in message&&message.claimWing===true){send(peer,JSON.stringify(summitPassportUnavailable(action)));return;}
           const guest = options.summitPassportGuest;
           if (guest) return guest.authority.request(peer.passportProfileKey,summitGuestPassportPosition(guest.room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose),action).then(reply => {
             if (peers.get(peer.id) === peer) send(peer, JSON.stringify(reply));
@@ -1369,16 +2102,62 @@ export async function createPresenceServer(options: Options = {}) {
     if((options.summitRoom&&requestedFrame!=='summit-v1')||(!options.summitRoom&&requestedFrame!==undefined)){failPeer(peer);return;}
     const name = validName(message.name);
     if (!name) { peer.dropReason ??= 'invalid-name'; failPeer(peer); return; }
+    if(options.anonymousGuest){
+      if(peer.worldDomain!==defaultWorldDomain||!peer.guestRequest){failPeer(peer);return;}
+      let auth;try{auth=options.anonymousGuest.bind(peer.guestRequest,peer);}catch{failPeer(peer);return;}
+      if(!auth){send(peer,JSON.stringify({type:'world-domain-resume-result',accepted:false}));failPeer(peer);return;}
+      peer.guestPrincipal=auth.principal;peer.guestCheckpoint=auth.checkpoint;peer.guestExpiresAt=auth.expiresAt;
+      // Discard the raw HTTP request, including the cookie, after binding.
+      peer.guestRequest=undefined;
+    }
+    const resumed = resumeWorldPeer(peer, 'resumeToken' in message ? message.resumeToken : undefined, name);
+    if (resumed.attempted && !resumed.ticket && !peer.guestPrincipal) {
+      send(peer, JSON.stringify({ type: 'world-domain-resume-result', accepted: false }));
+      failPeer(peer);
+      return;
+    }
+    if(peer.guestCheckpoint){
+      let checkpoint=peer.guestCheckpoint;
+      if(options.mountedGuestMotion&&!checkpoint.foot){
+        const initial=options.mountedGuestMotion.initialFoot;
+        const registered=worldDomains.get(defaultWorldDomain);
+        if(checkpoint.domain!==defaultWorldDomain||checkpoint.revision!==0||!registered||!worldFootToPresenceLocal(registered,initial)||
+           !persistGuest(peer,{domain:checkpoint.domain,revision:0,foot:{...initial}})){failPeer(peer);return;}
+        checkpoint=peer.guestCheckpoint!;
+      }
+      if(!resumed.ticket){
+        const registration=worldDomains.get(checkpoint.domain),foot=checkpoint.foot;
+        const local=registration&&foot&&worldFootToPresenceLocal(registration,foot);
+        if(!registration||((checkpoint.revision>0||checkpoint.ride)&&!local)){failPeer(peer);return;}
+        peer.worldDomain=checkpoint.domain;peer.worldRevision=checkpoint.revision;
+        if(local&&foot)peer.record={id:peer.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:0};
+        // Durable checkpoint is a committed landing, not a fresh movement pose.
+        peer.recordAt=undefined;
+      }
+      peer.recordAt=undefined;peer.guestMotionAt=now();
+      if(checkpoint.ride){cableRideStore.set(String(peer.id),checkpoint.ride);refreshMountedRide(peer);}
+      else cableRideStore.clear(String(peer.id));
+    }
     clearTimeout(peer.joinTimer);
     peer.name = name;
+    const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
+    const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);
     if(passportGuest)peer.passportProfileKey=passportGuest.profileKey;
     const joinedAt = wallNow();
     peer.joinedAt = joinedAt;
+    peer.guestCheckpointAt = now();
     if (joinedAt < ceremonyEndAt) ceremonyWaiting.add(peer);
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');
+    const resumeRegistration=worldDomains.get(peer.worldDomain);
+    const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
+      worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
+      ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
+      ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
+      cableRideSupported:!!options.resolveCableRideRequest,
+      cableRide:restoredCableRide,
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
       ...(summitPassport || passportGuest ? { summitPassport: true } : {}),
       ...(passportGuest?{passportCredential:passportGuest.credential}:{}),
@@ -1395,10 +2174,14 @@ export async function createPresenceServer(options: Options = {}) {
     send(peer, JSON.stringify({ type: 'ice-palace-rite', state: icePalaceRites.snapshot(peer.id).rites }));
     send(peer, JSON.stringify(icePalaceFragment.frame()));
     for (const other of peers.values()) {
-      if (other !== peer && other.name) send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+      if (other !== peer && other.name && other.worldDomain === peer.worldDomain) {
+        send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+      }
     }
     issueOwnerChallenge(peer);
-    broadcast(JSON.stringify({ type: 'join', id: peer.id, name }), peer);
+    for (const recipient of peers.values()) if (recipient !== peer && recipient.name && recipient.worldDomain === peer.worldDomain) {
+      send(recipient, JSON.stringify({ type: 'join', id: peer.id, name }));
+    }
     if (snowMatch.phase === 'build' || snowMatch.phase === 'battle') {
       snowMatch.addPlayer(peer.id);
       sendSnowfightStateTo(peer);
@@ -1414,8 +2197,10 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function receiveState(peer: Peer, bytes: Uint8Array) {
+    if(peer.guestExpiresAt!==undefined&&wallNow()>=peer.guestExpiresAt){failPeer(peer);return;}
     const record = readRecord(bytes);
     if (!peer.name || !record) { failPeer(peer); return; }
+    const domain = worldDomains.get(peer.worldDomain);
     const time = now();
     if(options.summitRoom&&(record.id===MASCOT_ACTOR_ID||record.east>eastLimit||record.north>northLimit||record.height>heightLimit))return;
     if (record.id === MASCOT_ACTOR_ID) {
@@ -1439,18 +2224,68 @@ export async function createPresenceServer(options: Options = {}) {
     peer.tokenAt = time;
     if (peer.tokens < 1) return;
     peer.tokens--;
+    if(options.anonymousGuest&&(!domain||record.east>Math.min(eastLimit,Math.round(domain.width*100))||record.north>Math.min(northLimit,Math.round(domain.depth*100))||record.height>Math.min(heightLimit,Math.round(domain.height*100))))return;
     record.id = peer.id;
     record.east = Math.min(eastLimit, record.east);
     record.north = Math.min(northLimit, record.north);
     record.height = Math.min(heightLimit, record.height);
+    // Keep the legacy frame's established clamp behavior, but clamp within
+    // this peer's registered local domain as well (never interpret a global
+    // multi-domain coordinate inside the old 12-byte pose frame).
+    if (domain) {
+      record.east = Math.min(record.east, Math.round(domain.width * 100));
+      record.north = Math.min(record.north, Math.round(domain.depth * 100));
+      record.height = Math.min(record.height, Math.round(domain.height * 100));
+    }
+    if(flightBlocks(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
     if (peer.record?.seq === record.seq) return;
+    if(options.mountedGuestMotion){
+      const previous=peer.record;
+      const from=domain&&previous&&presenceLocalFootToWorld(domain,{east:previous.east/100,north:previous.north/100,height:previous.height/100});
+      const to=domain&&presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
+      const elapsed=Math.max(0,Math.min(.6,(time-(peer.guestMotionAt??time))/1000));
+      // An untrusted client can neither choose the initial foot nor bank
+      // elapsed offline time into a teleport. Walking candidate only.
+      let supported=false;
+      if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
+        try{
+          const a={...from,yaw:previous.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
+          supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,a,b,elapsed)===true&&
+            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true;
+        }catch{/* reject */}
+      }
+      if(!supported){
+        peer.recordAt=undefined;
+        if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
+          peer.guestCorrectionAt=time;
+          send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...from,yaw:previous.yaw*Math.PI*2/65536}}));
+        }
+        return;
+      }
+      peer.guestMotionAt=time;
+    }
     peer.record = record;
     peer.recordAt=time;
+    checkpointGuestWalk(peer);
+    syncWorldResumeTicket(peer);
     peer.version++;
+    // Once the sole unified service has accepted a domain transition, echo its
+    // normalized v1 pose to this peer only. This lets existing scene hosts read
+    // the server's current Presence record without changing the 12-byte frame;
+    // it is not a claim that Presence simulates collision or walking physics.
+    if (options.worldDomainEndpoints?.length && (peer.worldRevision > 0||options.anonymousGuest) && domain) {
+      const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
+      if (foot) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
+        revision: peer.worldRevision, version: peer.version,
+        foot: { ...foot, yaw: record.yaw * Math.PI * 2 / 65_536 } }));
+    }
     if(!options.summitRoom)observeIceThrone(peer, time);
   }
 
   function sendSnapshots() {
+    try{const runtime=options.undergroundRuntime;runtime?.observe?.([...peers.values()].flatMap(p=>{const c=authenticatedContact(p);return c?[c]:[];}));runtime?.tick?.();}catch{/* storage failure: retry without granting */}
+    try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
+    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {
@@ -1475,7 +2310,7 @@ export async function createPresenceServer(options: Options = {}) {
       for (let north = minN; north <= maxN; north++) {
         for (let east = minX; east <= maxX; east++) {
           for (const other of grid.get(east + north * cellStride) ?? []) {
-            if (other === peer) continue;
+            if (other === peer || other.worldDomain !== peer.worldDomain) continue;
             const position = other.record!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
             if (distance <= radiusSquared) nearby.push({ peer: other, distance });
@@ -1485,7 +2320,7 @@ export async function createPresenceServer(options: Options = {}) {
       nearby.sort((a, b) => a.distance - b.distance || a.peer.id - b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
         nearby.slice(0, eventVisibleLimits[tierIndex]).map(entry => entry.peer);
-      if (mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
+      if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
           Math.abs(state.height - mascot.record.height) <= 1000) {
         if (visible.length === eventVisibleLimits[tierIndex]) visible.pop();
         visible.push(mascot);
@@ -1503,8 +2338,16 @@ export async function createPresenceServer(options: Options = {}) {
     }
   }
 
-  http.on('upgrade', (req, socket, head) => {
-    if (req.url !== PRESENCE_PATH) { connLog('ws', '-', 'attempt', 'path'); refuse(socket, '404 Not Found'); return; }
+  http.on('upgrade', async (req, socket, head) => {
+    const routeDomain = worldDomainEndpoints.get(requestPath(req.url) ?? '');
+    if (!routeDomain) { connLog('ws', '-', 'attempt', 'path'); refuse(socket, '404 Not Found'); return; }
+    if (routeDomain !== defaultWorldDomain) {
+      let authorized = false;
+      try { authorized = await options.authorizeInitialWorldDomain?.(routeDomain, 'ws', req) ?? false; }
+      catch { authorized = false; }
+      if (!authorized) { connLog('ws', '-', 'attempt', 'domain-locked'); refuse(socket, '403 Forbidden'); return; }
+      if (socket.destroyed) return;
+    }
     const origin = req.headers.origin;
     if (origin) {
       try {
@@ -1519,7 +2362,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (closing || peers.size >= MAX_SESSIONS) { connLog('ws', '-', 'attempt', 'full'); refuse(socket, '503 Service Unavailable'); return; }
     connLog('ws', '-', 'attempt', 'accepted');
     wss.handleUpgrade(req, socket, head, ws => {
-      const peer = createPeer('ws', ws);
+      const peer = createPeer('ws', ws, routeDomain,req);
       connLog('ws', peer.id, 'session', 'ok');
       peer.joinTimer = setTimeout(() => { connLog('ws', peer.id, 'join', 'timeout'); ws.close(1008); }, 5000);
       ws.on('error', () => { peer.dropReason ??= 'socket-error'; remove(peer); ws.terminate(); });
@@ -1551,6 +2394,8 @@ export async function createPresenceServer(options: Options = {}) {
   const stopFollowingWeather = options.townOutdoorWeatherFeed?.subscribe(frame => broadcast(frame));
   const tick = setInterval(() => {
     const time = now();
+    sweepWorldResumeTickets(time);
+    tickFlights(time);
     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
     for (const peer of [...peers.values()]) {
       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {
@@ -1563,6 +2408,7 @@ export async function createPresenceServer(options: Options = {}) {
     const epoch = wallNow();
     updateTownNight();
     updateUndergroundWater();
+    try{iceMaterials?.inventory.tickIceWindow(epoch);}catch{/* keep last durable state */}
     updateTownWeather();
     updateCeremony(epoch);
     updateBell(epoch);
@@ -1614,13 +2460,17 @@ export async function createPresenceServer(options: Options = {}) {
       nightListeners.clear();
       weatherListeners.clear();
       for (const peer of peers.values()) {
+        peer.dropReason ??= 'server-shutdown';
         cableLine.releaseActor(peer);
         clearTimeout(peer.joinTimer);
+        remove(peer);
         peer.socket?.terminate();
       }
+      cableRideStore.clearAll();
+      cableRideQueues.clear();
       wss.close();
       stop = new Promise<void>((resolve, reject) => http.close(error => error ? reject(error) : resolve()))
-        .then(() => summitPassport?.flush()).then(()=>options.summitPassportGuest?.authority.flush());
+        .then(() => summitPassport?.flush()).then(()=>options.summitPassportGuest?.authority.flush()).finally(()=>options.anonymousGuest?.close());
       return stop;
     },
   };

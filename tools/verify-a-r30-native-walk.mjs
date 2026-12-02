@@ -8,7 +8,7 @@ import {fromSummitPresencePose} from '../src/shared/za22-summit-presence-domain.
 const [origin, output, segment = 'all'] = process.argv.slice(2);
 assert.ok(origin && output, 'Use the production-preview loopback URL and an evidence directory');
 const bare = process.env.ZA22_BARE === '1';
-const url = new URL(bare ? '/' : segment==='a31-front-north'?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
+const url = new URL(bare ? '/' : ['a31-front-north','night-r3-entry'].includes(segment)?'/?profile&mRoadSurvey':segment==='r31-turn-audit'?'/?profile&mTurnCacheWide':'/?profile', origin);
 assert.equal(url.protocol, 'http:');
 assert.equal(url.hostname, '127.0.0.1');
 assert.ok(['gate','north','west','supply','instrument','smelter','kengkou','gatehouse','wall','northwalk','west-mountain','supplyinterior','freight','shankou','outcrop','outerclusters','ore-yard','transfer-dock','ore-yard-dock','guard-shed','assembly-registration','cold-furnace','water-tower','western-clusters','eastern-cluster','western-shoulders','industrial-ruins','salvage-pipes','rail-valley','rail-buffer','inscription-access','joint-historic','mobile-review','night-r3-entry','night-r3-bare-weather','night-r3-bare-west','a31-bare-crater-return','a31-front-north','a32-stream','r31-turn-audit'].includes(segment), segment);
@@ -273,14 +273,23 @@ async function walkTo(page, evidence, target, label, precision=.46) {
         const point = new RegExp(pattern).exec(document.querySelector('#position')?.textContent ?? '');
         if (!point) return false;
         const x = Number(point[1]), n = Number(point[2]);
-        if (Math.hypot(x - east, n - north) <= Math.max(.10,precision*.7)) return true;
+        // Match the declared checkpoint tolerance used by walkTo()'s settle
+        // branch below. Tightening it to 0.7× precision can report a blocked
+        // walk after the avatar is already within the requested tolerance.
+        if (Math.hypot(x - east, n - north) <= precision) return true;
         const forward = ((x - start.east) * dx + (n - start.north) * dn) / distance;
         return forward >= distance;
       }, { pattern: positionPattern.source, start: from, east, north, dx, dn, distance, precision },
       { timeout: Math.ceil(30_000 + distance * 1000) });
     } catch (error) {
       const stopped = await readPose(page);
-      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify(stopped)}`, { cause: error });
+      const roadSurvey = await page.evaluate(() => {
+        const frame = window.__za22Frame;
+        return frame ? { frameMs: frame.frameMs, ridge: frame.ridge && { foot: frame.ridge.foot, heading: frame.ridge.heading,
+          support: frame.ridge.support, surface: frame.ridge.surface, movement: frame.ridge.movement, moveReject: frame.ridge.moveReject },
+          moveReject: frame.moveReject } : null;
+      }).catch(() => null);
+      throw new Error(`Native walking stopped before ${label} (${east}, ${north}): ${JSON.stringify({ pose: stopped, roadSurvey })}`, { cause: error });
     } finally {
       await page.keyboard.up(key);
       if (fast) await page.keyboard.up('Shift');

@@ -1,0 +1,100 @@
+import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld,worldFootToPresenceLocal} from './world-domain-registry.js';
+import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
+import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
+import type {PresenceCableRideResolver} from './start.js';
+import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
+import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
+import type {MountedFlightFactory} from './mounted-flight-port.js';
+import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft-runtime.js';
+
+type Foot=Readonly<{east:number;north:number;height:number}>;
+type Cabin=0|1;
+export type MountedLine=Readonly<{
+ domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
+ board:(world:Foot,cabin:Cabin)=>boolean;
+ pose:(cabin:Cabin)=>Foot|undefined;
+ exit:(cabin:Cabin)=>Foot|undefined;
+ // Every receiving foot comes from the original installed dock and is
+ // checked again against the final owner, not a coordinate whitelist.
+ supported:(world:Foot)=>boolean;
+}>;
+export type MountedRepairRequest=Readonly<{principalId:string;domainId:string;domainRevision:number;acceptedFoot:CableRideLanding;line:CableRideLine;event:Za36CableRepairEvent;now:number}>;
+export type MountedGuestMotion=Readonly<{
+ /** A new anonymous visitor starts at the actual authored plaza spawn. */
+ initialFoot:CableRideLanding;
+ /** Server-owned geometry sweep in canonical world coordinates. */
+ supportsStep:(domainId:string,from:CableRideLanding,to:CableRideLanding,elapsedSeconds?:number)=>boolean;
+}>;
+export type MountedCablePolicy=Readonly<{
+ resolveCableRideRequest:PresenceCableRideResolver;
+ resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
+ authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
+ mountedGuestMotion?:MountedGuestMotion;
+ createFlightRuntime?:MountedFlightFactory;
+ supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
+ undergroundRuntime?:MountedUndergroundRuntime;
+ /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
+ firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;
+ returnShaftPolicy?:ReturnType<typeof import('./underground-return-transport.js').createReturnShaftTransport>;
+ /** Optional original underground gameplay policies installed on this same Presence authority. */
+ undergroundGameplayRuntime?:MountedUndergroundRuntime;
+ undergroundForgeRuntime?:MountedUndergroundRuntime;
+ undergroundVaultRuntime?:MountedUndergroundRuntime;
+ undergroundCombatRuntime?:MountedUndergroundRuntime;
+ undergroundMineCombatRuntime?:MountedUndergroundRuntime;
+ undergroundCrystalRuntime?:MountedUndergroundRuntime;
+ undergroundPumpRuntime?:MountedUndergroundRuntime;
+ zodiacGeometry?:import('./mounted-zodiac-runtime.js').MountedZodiacGeometry;
+ supportsSummitWingClaim?:(foot:CableRideLanding)=>boolean;
+ worldTransferPolicies?:readonly WorldTransferPolicy[];
+ dispose?:()=>void;
+}>;
+const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
+const distance=(a:Foot,b:Foot)=>Math.hypot(a.east-b.east,a.north-b.north,a.height-b.height);
+export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRideLine,MountedLine>>>):MountedCablePolicy{
+ function resolveCableRidePose(ride:CableRideSnapshot){
+  const line=lines[ride.line],domain=domains.get(ride.domain);
+  if(!line||!domain||!line.certified()||line.domain!==ride.domain||line.epoch()!==ride.rideEpochMs)return;
+  const world=line.pose(ride.cabin),local=world&&worldFootToPresenceLocal(domain,world);
+  return local?{...local,yaw:0}:undefined;
+ }
+ const resolveCableRideRequest:PresenceCableRideResolver=(r)=>{
+  const line=lines[r.line],domain=domains.get(r.domainId);
+  const reject=(reason:string)=>({kind:'rejected' as const,reason});
+  if(!r.principalId||!(/^[a-f0-9]{32}$/.test(r.principalId))||!line||!domain||line.domain!==r.domainId||!line.certified())return reject('uncertified-line');
+  const epoch=line.epoch(),world=presenceLocalFootToWorld(domain,r.acceptedFoot);
+  if(!world||epoch===undefined||!Number.isSafeInteger(epoch)||epoch>r.now)return reject('unavailable');
+  if(r.action==='board'){
+   if(r.ride||!line.supported(world)||!line.board(world,r.cabin))return reject('not-at-open-dock');
+   const car=line.pose(r.cabin);
+   if(!car||!worldFootToPresenceLocal(domain,car))return reject('unsafe-cabin');
+   return {kind:'accepted',rideEpochMs:epoch};
+  }
+  if(!r.ride||r.ride.line!==r.line||r.ride.cabin!==r.cabin||r.ride.domain!==r.domainId||r.ride.domainRevision!==r.domainRevision||r.ride.rideEpochMs!==epoch)return reject('ride-mismatch');
+  const cabin=line.pose(r.cabin);
+  // This is a check against the server-derived passenger position; a
+  // moving cabin cannot be dismounted even at a forged client coordinate.
+  if(!cabin||distance(world,cabin)>1.5)return reject('not-at-cabin');
+  const landing=line.exit(r.cabin);
+  const local=landing&&line.supported(landing)&&worldFootToPresenceLocal(domain,landing);
+  return local?{kind:'accepted',landing:{...local,yaw:r.acceptedFoot.yaw}}:reject('not-at-clear-dock');
+ };
+
+ return {resolveCableRideRequest,resolveCableRidePose};
+}
+
+/** Compose policies inside the existing Presence authority; no parallel router or server. */
+export function composeMountedUndergroundRuntimes(...items:readonly (MountedUndergroundRuntime|undefined)[]):MountedUndergroundRuntime|undefined{
+ const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
+ return {
+  async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
+  tick:()=>{for(const r of runtimes)r.tick?.();},
+  observe:c=>{for(const r of runtimes)r.observe?.(c);},
+  recoveryLanding(c,t){for(const r of runtimes){const p=r.recoveryLanding?.(c,t);if(p)return p;}},
+  transportLanding(c,t){for(const r of runtimes){const p=r.transportLanding?.(c,t);if(p)return p;}},
+  snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
+  blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
+  allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),
+  blocksStep:(p,d,a,b)=>runtimes.some(r=>r.blocksStep?.(p,d,a,b)===true),
+ };
+}

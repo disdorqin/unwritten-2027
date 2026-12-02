@@ -7,7 +7,7 @@ type Local=readonly [number,number,number];
 /** A physically separate, roof-sealed return station. The top exit has
  * not been surveyed: a station model cannot authorize a new shaft trip. */
 export function mountR30ReturnBay(parent:Group,enabled:boolean,toWorld:(p:Local)=>Point){
- const group=new Group();group.name='r30-independent-return-station';
+ const group=new Group();group.name='r30-independent-return-station';group.userData={owner:'goal-a',assetId:'ga05-return-station',spaceId:'first-mine/return-bay',domainId:'underground/mine',kind:'static',revision:'r2',resourceOwner:'ga05-return-station',supportId:'mine/queryPassage',productionReady:false};
  const parts:Part[]=[];
  const add=(family:Part['family'],x:number,y:number,z:number,w:number,h:number,d:number,color:number,fixture?:number)=>
   parts.push({family,at:[x,r30ReturnBayFloor(z)+y,z],size:[w,h,d],color,fixture});
@@ -36,18 +36,45 @@ export function mountR30ReturnBay(parent:Group,enabled:boolean,toWorld:(p:Local)
   add('rock',x,.12,z,.59,.24,.65,0x53504b,0);
   add('wood',x,.72,z,.42,1.20,.34,0x70543e,0);
   add('iron',x,1.34,z,.59,.13,.46,0x80563d,0);
-  add('iron',x,1.44,z-.09,.18,.17,.18,0x947346,0);
-  add('iron',x,1.22,z-.19,.075,.38,.075,0x505258,0);
-  for(let i=0;i<5;i++)add('iron',x,1.09-i*.115,z-.28,.065,.07,.06,0x947346,0);
-  add('wood',x,.55,z-.28,.17,.14,.13,0x604735,0);
-  // The remaining overhead arch is not a false hole in the rock.
-  for(const xx of [-5.8,-3.6]){
-   add('wood',xx,3.28,15.8,.20,.28,2.18,0x604735);
-   for(let i=0;i<5;i++)add('iron',xx,3.28,14.88+i*.46,.25,.31,.11,0x80563d);
+  // Historical mechanical call bell: attached cast housing, clapper,
+  // bracket and pull chain, all inside the existing lever fixture.
+  // It is still inert in this sealed bay; the original lift owns calls.
+  for(const dx of [-.22,.22]){
+   add('iron',x+dx,1.47,z,.075,.25,.085,0x505258,0);
+   add('iron',x+dx,1.31,z+.12,.12,.09,.12,0x80563d,0);
   }
-  for(const n of [14.75,16.85]){
-   add('wood',-4.7,3.29,n,2.25,.27,.24,0x70543e);
+  add('iron',x,1.57,z,.49,.095,.12,0x505258,0);
+  add('iron',x,1.48,z-.10,.09,.11,.09,0x947346,0);
+  for(let i=0;i<4;i++){
+   const w=.16+i*.06;
+   add('iron',x,1.41-i*.048,z-.12,w,.05,w, i===3?0xad8a51:0x947346,0);
+  }
+  add('iron',x,1.19,z-.12,.055,.12,.055,0x505258,0);
+  add('iron',x,1.13,z-.12,.10,.07,.10,0xad8a51,0);
+  for(let i=0;i<5;i++)add('iron',x,1.05-i*.10,z-.12,.06,.11,.045,0x947346,0);
+  add('wood',x,.57,z-.12,.16,.14,.12,0x604735,0);
+  // Timber housing base, inset bolts and old direction plate.
+  for(const dx of [-.22,.22])for(const dz of [-.23,.23])
+   add('iron',x+dx,.255,z+dz,.07,.045,.07,0x947346,0);
+  add('iron',x,.89,z-.187,.32,.23,.025,0x505258,0);
+  for(let i=0;i<3;i++)add('iron',x-.085+i*.085,.89+(i%2)*.03,z-.204,.058,.035,.015,0xad8a51,0);
+  // The remaining overhead arch is not a false hole in the rock.
+  // Keep the collar OUTSIDE the future 2.2m aperture. The old collar
+  // overlapped the proposed hole; this is a physical correction to the
+  // static trim, NOT a cut in the existing roof.
+  for(const xx of [site.futureAperture.minX-.14,site.futureAperture.maxX+.14]){
+   add('wood',xx,3.28,15.8,.20,.28,2.48,0x604735);
+   for(let i=0;i<5;i++)add('iron',xx,3.28,14.88+i*.46,.25,.31,.11,0x80563d);
+   for(const n of [14.71,16.89])add('rock',xx,3.405,n,.25,.15,.32,0x53504b);
+  }
+  for(const n of [site.futureAperture.minZ-.16,site.futureAperture.maxZ+.16]){
+   add('wood',-4.7,3.29,n,2.48,.27,.24,0x70543e);
    for(const xx of [-5.61,-4.7,-3.79])add('iron',xx,3.29,n,.14,.30,.29,0x80563d);
+  }
+  // Flush warm-metal docking alignment markers: no new floor surface.
+  for(const s of [-1,1])for(let k=0;k<4;k++){
+   add('iron',site.dock.x+s*(.72+k*.10),.007,site.dock.z-.58+k*.10,.095,.014,.09,0x987547);
+   add('iron',site.dock.x+s*(.72+k*.10),.007,site.dock.z+.58-k*.10,.095,.014,.09,0x987547);
   }
   // Flush rim inlays indicate the reserved footprint; the actual sloped
   // rock floor is still the only support, with no fake standing platform.
@@ -62,7 +89,7 @@ export function mountR30ReturnBay(parent:Group,enabled:boolean,toWorld:(p:Local)
   const map=makeCampGrain(family),mat=new MeshLambertMaterial({map}),mesh=new InstancedMesh(geo,mat,list.length);
   const m=new Matrix4(),c=new Color();
   list.forEach((p,i)=>{m.makeScale(...p.size).setPosition(...p.at);mesh.setMatrixAt(i,m);mesh.setColorAt(i,c.setHex(p.color))});
-  mesh.computeBoundingSphere();group.add(mesh);resources.push({mesh,mat,map});
+  mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.name='ga05-return-station/'+family;mesh.userData={...group.userData,kind:'instance',partId:family,prototypeId:'unit-box/'+family,bounds:{min:mesh.boundingBox!.min.toArray(),max:mesh.boundingBox!.max.toArray()}};group.add(mesh);resources.push({mesh,mat,map});
  }
  parent.add(group);
  const point=(p:{x:number;z:number})=>toWorld([p.x,r30ReturnBayFloor(p.z),p.z]);

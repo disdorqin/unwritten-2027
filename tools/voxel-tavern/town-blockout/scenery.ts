@@ -33,6 +33,9 @@ function instances(group: Group, geometry: Geometry, material: Material, items: 
 }
 
 function makeGlows(group: Group, positions: Position[]) {
+  // Node collision certification has no canvas and needs no non-solid glow.
+  // The browser retains the original texture and visual lighting verbatim.
+  if(typeof document==='undefined')return new PointsMaterial({visible:false});
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
   const ctx = canvas.getContext('2d')!;

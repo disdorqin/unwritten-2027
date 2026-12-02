@@ -40,8 +40,8 @@ test('front service uses surveyed dual cabins, actual repair authority and termi
  // First-run production adapter keeps both actual surveyed lanes, but only
  // car zero moves during the initial downhill run and reposition.
  const epoch=Date.UTC(2026,0,1);let wake:number|undefined,opened:number|undefined;
- const partial=createZa36CableRepair(1);
- const first=createNightBFrontService({...input,state:()=>partial.snapshot(),now:()=>t,firstRun:{wokeAt:()=>wake,openedAt:()=>opened,dawnEpoch:()=>epoch}});
+ const partial=createZa36CableRepair(1);let rideSynced=true;
+ const first=createNightBFrontService({...input,state:()=>rideSynced?partial.snapshot():undefined,now:()=>t,firstRun:{wokeAt:()=>wake,openedAt:()=>opened,dawnEpoch:()=>epoch}});
  t=epoch+1000;const initial=first.present();assert.ok(initial.every(c=>c.station==='summit'));assert.equal(first.board(initial[0]!.feet,0),undefined);
  wake=t;partial.apply({kind:'wake',impact:'sled'});
  assert.equal(first.board(initial[0]!.feet,0),undefined);assert.equal(first.board(initial[1]!.feet,1),undefined);
@@ -58,6 +58,19 @@ test('front service uses surveyed dual cabins, actual repair authority and termi
  assert.ok(host.frontBound);host.updateVisuals();assert.ok(host.board(first.present()[0]!.feet,1,0));
  t+=15000;host.updateVisuals();const moving=host.pose()!;
  assert.equal(moving.station,null);assert.equal(host.exit(),undefined);
+ rideSynced=false;
+ assert.deepEqual(host.pose()?.feet,moving.feet,'brief authority loss preserves the last synchronized cabin foot');
+ assert.equal(host.pose()?.synchronized,false,'stale clock/repair lease is not presented as live');
+ assert.equal(host.exit(),undefined,'a rider cannot dismount while the line snapshot is stale');
+ assert.equal(host.riding(),true,'a transient disconnect does not silently drop the rider');
+ rideSynced=true;host.updateVisuals();
+ assert.equal(host.pose()?.synchronized,true,'fresh repair/clock authority resumes the same ride');
+ assert.equal(host.exit(),undefined,'resync in flight cannot bypass the terminal stop');
+ // Preserve the root's independent midspan resume assertions.
+ const resumed=createNightBCableRideHost({front:first,frontFacilities:facilities,upperOrigin:{east:300,north:676},domain:()=> 'town',acceptLanding:()=>true});
+ assert.equal(resumed.restore(2,0),false);assert.equal(resumed.riding(),false);
+ assert.equal(resumed.restore(1,0),true);assert.equal(resumed.riding(),true);
+ assert.equal(resumed.pose()?.synchronized,true);assert.equal(resumed.exit(),undefined);
  const car=facilities.group.getObjectByName('d-r30-cable-cabin--1')!;
  assert.ok(Math.hypot(car.position.x-moving.feet.east,car.position.y-moving.feet.height,car.position.z+moving.feet.north)<1e-8);
  t=opened+first.repositionMs+first.clock.oneWayMs+1000;host.updateVisuals();const summitExit=host.exit();assert.ok(summitExit);assert.equal(host.riding(),false);

@@ -6,12 +6,15 @@ import {readA31FrontCable,readA31UpperCable,type A31FrontCableOwner,type A31Rear
 test('only the installed owner can publish its exact accepted front operation',()=>{
  const root=new Group(),group=new Group();root.add(group);
  const facilities={group} as NonNullable<A31FrontCableOwner['facilities']>;
- const op={ready:true,facilities,service:{physical:true}} as NonNullable<A31FrontCableOwner['frontOperation']>;
+ const service={physical:true,serviceOpen(){return true;},present(){return [];},board(){return {};},exit(){return {};},ridePose(){return {};}};
+ const op={ready:true,facilities,service} as unknown as NonNullable<A31FrontCableOwner['frontOperation']>;
  const p={east:1,north:2};const repair={anchors:{brake:p,cableWheel:p,weightTower:p,weightFrame:p},surfaceAt:()=>347,clear:()=>true};
  const owner={transportReady:true,facilities,frontOperation:op,frontRepair:repair};
  assert.deepEqual(readA31FrontCable({...owner,transportReady:false}),{});
  assert.deepEqual(readA31FrontCable({...owner,facilities:{...facilities}}),{});
  assert.deepEqual(readA31FrontCable({...owner,frontRepair:undefined}),{});
+ const partial={...op,service:{physical:true}} as unknown as typeof op;
+ assert.deepEqual(readA31FrontCable({...owner,frontOperation:partial}),{},'physical-only partial service must not reach the ride controller');
  assert.deepEqual(readA31FrontCable({...owner,frontRepair:{...repair,anchors:{...repair.anchors,brake:{east:NaN,north:2}}}}),{});
  assert.equal(readA31FrontCable(owner).front,op);
  group.removeFromParent();assert.deepEqual(readA31FrontCable(owner),{});

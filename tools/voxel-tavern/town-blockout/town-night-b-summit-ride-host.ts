@@ -54,6 +54,20 @@ export function createNightBCableRideHost(input:Input){
   if(!boardCandidate(feet,line,cabin))return false;
   ride={line,cabin};last=undefined;const p=pose();if(!p?.synchronized){ride=undefined;last=undefined;return false;}return true;
  }
+ /** Rebuild only the local passenger lock from a server-issued ride snapshot.
+  * This deliberately skips boardCandidate: a resumed rider may be mid-span,
+  * while the car is not at a platform. The server has already authorized the
+  * passenger; the actual scene/domain and production cabin must still resolve
+  * synchronously or the snapshot is rejected and walking remains unlocked. */
+ function restore(line:1|2,cabin:Cabin){
+  if(ride||(cabin!==0&&cabin!==1)||input.domain()!==(line===1?'town':'summit')||
+     (line===1?!frontBound:!upperBound))return false;
+  ride={line,cabin};last=undefined;
+  const frame=pose();
+  if(!frame?.synchronized){ride=undefined;last=undefined;return false;}
+  return true;
+ }
+ function clearRide(){ride=undefined;last=undefined;}
  function exitCandidate(){
   if(!ride)return;const p=pose();if(!p?.synchronized||!p.station)return;
   const candidate=ride.line===1?input.front?.exit({cabin:ride.cabin}):input.upper?.exit({cabinIndex:ride.cabin});
@@ -62,5 +76,5 @@ export function createNightBCableRideHost(input:Input){
   return foot;
  }
  function exit(){const foot=exitCandidate();if(!foot)return;ride=undefined;last=undefined;return foot;}
- return {updateVisuals,pose,boardCandidate,board,exitCandidate,exit,riding:()=>!!ride,frontBound,upperBound};
+ return {updateVisuals,pose,boardCandidate,board,restore,clearRide,exitCandidate,exit,riding:()=>!!ride,frontBound,upperBound};
 }

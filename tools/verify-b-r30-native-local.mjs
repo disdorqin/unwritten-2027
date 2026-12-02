@@ -178,7 +178,13 @@ try {
     PRESENCE_MOUNTAIN_PORT: String(ports.mountain), PRESENCE_WEST_PORT: String(ports.west),
     PRESENCE_SKY_PORT: String(ports.sky),
     TOWN_NIGHT_SCHEDULE: JSON.stringify({
-      dawnEpoch: Date.now() - 390_000, beaconOffsetsAfterDusk: Array(12).fill(60_000), cueFreshnessMs: 2_000,
+      // Start in daylight and let the canonical first-night beacon occur
+      // during the real route. The previous near-immediate cue could fire
+      // before the browser subscribed to the west-domain night feed, leaving
+      // a later WS peer without the receipt-backed permission snapshot.
+      dawnEpoch: Date.now() - 300_000,
+      beaconOffsetsAfterDusk: Array.from({length:12},(_,day)=>50_000+day*11_000),
+      cueFreshnessMs: 60_000,
     }),
     TOWN_NIGHT_BEACON_RECEIPT: join(temporary, 'town-night-beacon-receipt.json'),
   });

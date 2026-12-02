@@ -1,8 +1,10 @@
 import { createPresenceServer } from './server.js';
+import {createMountedZodiacRuntime} from './mounted-zodiac-runtime.js';
+import {createZodiacStarStoneFileStore} from './zodiac-star-stone-store.js';
 import { createCableLineAuthority } from './cable-line-authority.js';
 import {createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import {createSummitPassportFileStore} from './summit-passport-store.js';
-import {access,stat} from 'node:fs/promises';
+import {access,stat,mkdir} from 'node:fs/promises';
 import {constants} from 'node:fs';
 import type { RequestListener } from 'node:http';
 import { mountainPresenceBounds } from '../shared/za22-mountain-domain.js';
@@ -16,6 +18,69 @@ import { readTownNightOptions } from './town-night-config.js';
 import { readTownWeatherOptions } from './town-weather-config.js';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { defaultPresenceWorldDomains } from './world-domain-registry.js';
+import {createCableLineFileStore} from './cable-line-file-store.js';
+import {createAnonymousGuestLedger} from './anonymous-guest-ledger.js';
+import {createWorldDomainTransferRouter,type WorldTransferPolicy} from './world-domain-transfer-router.js';
+import {composeMountedUndergroundRuntimes,type MountedCablePolicy} from './mounted-cable-policy.js';
+import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
+import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
+import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {MountedFlightRuntime} from './mounted-flight-port.js';
+import {createUndergroundInventoryStore} from './underground-inventory-store.js';
+import {createReturnShaftFileStore,type ReturnStore} from './underground-return-transport.js';
+import {createUndergroundFirstShaftFileStore} from './underground-first-shaft-runtime.js';
+
+export type PresenceWorldTransferResolver = NonNullable<
+  NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
+>;
+export type PresenceCableRideResolver = NonNullable<
+  NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
+>;
+export type PresenceStartOptions = Readonly<{
+  /** Explicit, server-owned F2 policy; absent keeps forging closed. */
+  forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
+  /** Original story authority only. Absent is locked, never a default grant. */
+  readFlightKeyOne?:(principal:string)=>boolean;
+  /**
+   * Optional adapter to an already-existing authenticated server policy.
+   * Omitted by every current entry point, so formal transfers remain locked.
+   * This resolver is wired only to the primary authority; legacy isolated
+   * ports are intentionally not given a second transfer authority.
+   */
+  resolveWorldDomainTransfer?: PresenceWorldTransferResolver;
+  /** Optional single-server cable policy. The callback must validate the server-accepted pose,
+   * active domain/revision, real station schedule and supported landing; omission stays locked. */
+  resolveCableRideRequest?: PresenceCableRideResolver;
+  /** Server-owned policies only, supplied by the real geometry/receipt owner. */
+  worldTransferPolicies?: readonly WorldTransferPolicy[];
+  /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+}>;
+
+const legacyPresenceRoomPorts = Object.freeze([
+  'PRESENCE_MOUNTAIN_PORT', 'PRESENCE_WEST_PORT', 'PRESENCE_SUMMIT_PORT',
+  'PRESENCE_SKY_PORT', 'PRESENCE_MINE_PORT', 'PRESENCE_MINE2_PORT',
+] as const);
+
+export const unifiedPresenceDomainEndpoints = Object.freeze([
+  { path: '/presence-mountain', domainId: 'mountain' },
+  { path: '/presence-west', domainId: 'west' },
+  { path: '/presence-summit', domainId: 'summit' },
+  { path: '/presence-sky', domainId: 'sky' },
+  { path: '/presence-mine', domainId: 'mine' },
+  { path: '/presence-mine-2', domainId: 'underground/mine-2' },
+] as const);
+
+/** Explicit opt-in only. One unified authority cannot coexist with legacy room servers. */
+export function unifiedPresenceModeEnabled(env: NodeJS.ProcessEnv = process.env) {
+  if (env.PRESENCE_UNIFIED_DOMAINS !== 'on') return false;
+  const conflictingPorts = legacyPresenceRoomPorts.filter(name => env[name]);
+  if (conflictingPorts.length) {
+    throw new Error(`PRESENCE_UNIFIED_DOMAINS=on cannot be combined with separate room ports: ${conflictingPorts.join(', ')}`);
+  }
+  return true;
+}
 
 // The town night clock is core game canon (one game day = 10 minutes:
 // 6 daylight, 4 night; the thirteenth bell sounds 60 s after dusk), so it
@@ -33,28 +98,85 @@ const defaultTownNightSchedule = JSON.stringify({
 });
 const defaultTownNightBeaconReceipt = '/tmp/town-night-beacon-receipt.json';
 
-export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number) {
+export async function startPresence(requestListener?: RequestListener, ceremonyStartAt?: number,
+  options: PresenceStartOptions = {}) {
+  const unifiedDomains = unifiedPresenceModeEnabled();
+  if((options.resolveCableRideRequest||options.createCablePolicy)&&!unifiedDomains){
+    throw new Error('A server cable ride resolver requires the single unified Presence authority.');
+  }
   const host = process.env.PRESENCE_HOST ?? '0.0.0.0';
+  const durableGuests=process.env.PRESENCE_PERSISTENT_GUESTS==='on';
+  if(durableGuests&&(!unifiedDomains||!['127.0.0.1','::1'].includes(host)))throw Error('Persistent guests require explicit unified local-loopback authority.');
+  if(options.createCablePolicy&&!durableGuests)throw Error('Mounted cable policy requires persistent guest authority.');
+  if(durableGuests&&options.resolveCableRideRequest)throw Error('Persistent rides require a certified mounted cable policy factory.');
+  if(durableGuests&&options.resolveWorldDomainTransfer)throw Error('Persistent guests must use the authenticated policy router, not a raw transfer callback.');
+  let guestDirectory:string|undefined;
+  if(durableGuests){
+    guestDirectory=process.env.PRESENCE_GUEST_LEDGER_DIR;
+    if(!guestDirectory||!(await stat(guestDirectory)).isDirectory())throw Error('Persistent guests need a provisioned durable ledger directory.');
+    await access(guestDirectory,constants.R_OK|constants.W_OK);
+  }
   const townNight = readTownNightOptions(
     process.env.TOWN_NIGHT_SCHEDULE || defaultTownNightSchedule,
     process.env.TOWN_NIGHT_BEACON_RECEIPT || defaultTownNightBeaconReceipt,
   );
   const townWeather = readTownWeatherOptions(townNight!.dawnEpoch!,
     process.env.TOWN_WEATHER_WARNING_RECEIPT || join(tmpdir(), 'unwritten-town-weather-warning-receipt.json'));
-  const cableLineAuthority = createCableLineAuthority();
+  // Persistent cable epochs are loaded under the guest-ledger writer lock.
   // Explicit total-control opt-in to location-gated guest passports.
   // No implicit identity from nickname, temporary storage, or client claims.
   let passport:ReturnType<typeof createSummitPassportGuestAuthority>|undefined;
   if(process.env.PRESENCE_SUMMIT_PASSPORT==='on'){
+    if(guestDirectory)throw Error('Legacy passport credentials cannot be combined with unified durable guests.');
     const secret=process.env.PRESENCE_SUMMIT_PASSPORT_SECRET,dir=process.env.PRESENCE_SUMMIT_PASSPORT_DIR;
     if(!secret||!/^([0-9a-fA-F]{64})$/.test(secret)||!dir||!process.env.PRESENCE_SUMMIT_PORT)throw Error('Passport needs persistent 32-byte secret, durable directory and summit room');
     if(!(await stat(dir)).isDirectory())throw Error('Passport storage must be a provisioned directory');
     await access(dir,constants.R_OK|constants.W_OK);
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
-  const server = await createPresenceServer({
+  const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:false}):undefined;
+  let server:Awaited<ReturnType<typeof createPresenceServer>>;
+  let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
+  let cablePolicy:MountedCablePolicy|undefined;
+  try{
+  cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
+  const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
+  const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
+  let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
+  const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,ceremonyStartAt,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
+  let mountedFlight:MountedFlightRuntime|undefined;
+  const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
+  const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
+  const first=cablePolicy?.firstShaftPolicy,returnShaft=cablePolicy?.returnShaftPolicy;
+  const shaftTransfer:WorldTransferPolicy={accepts:(s,t)=>!!(first?.transfer.accepts(s,t)||returnShaft?.transfer.accepts(s,t)),resolve:(r,id)=>{
+   if(returnShaft?.runtime.blocksMotion({principalId:id,domainId:r.sourceDomain,domainRevision:r.sourceRevision,foot:r.acceptedPose,now:Date.now()}))return returnShaft.transfer.resolve(r,id);
+   return first?.transfer.accepts(r.sourceDomain,r.targetDomain)?first.transfer.resolve(r,id):{kind:'rejected',reason:'no-shaft-receipt'};
+  }};
+  const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
+    principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
+      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
+  const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
+  const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
+  if(passportDir)await mkdir(passportDir,{recursive:true});
+  server = await createPresenceServer({
+    worldDomains: defaultPresenceWorldDomains,
+    defaultWorldDomain: 'town',
+    ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
+    ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+    ...(mountedZodiac?{mountedZodiac}:{}),
+    ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
+    ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
+    ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
+    ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
+      authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.returnShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime,cablePolicy.undergroundPumpRuntime)}:
+      options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
+    ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
+    ...(passportDir?{summitPassportHost:{cloudDeckHeight:347,resolvePosition:()=>undefined,persistence:{resolveProfileKey:()=>undefined,store:createSummitPassportFileStore(passportDir)}}}:{}),
     requireSummitCableRelease:true,
     authorizeCableRepair:authorizeOutdoorCableRepair,
     host,
@@ -67,21 +189,22 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     townNight,
     // The underground river state is authored once, on the same dawn
     // anchor as the night clock; the mine room follows it via the feed.
-    undergroundWater: { dawnEpoch: townNight!.dawnEpoch! },
+    undergroundWater: { dawnEpoch: townNight!.dawnEpoch!,state:water },
     // G-09 reuses the exact ZB-17 dawn origin; no second weather calendar.
     townOutdoorWeather: townWeather,
     ceremonyStartAt,
-  });
+  });}catch(e){try{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}finally{guestLedger?.close();}throw e;}
   const separateRooms: Awaited<ReturnType<typeof createPresenceServer>>[] = [];
   try {
-    for (const [port, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, mountainPresenceBounds],
-      [process.env.PRESENCE_WEST_PORT, westPresenceBounds],
-      [process.env.PRESENCE_SUMMIT_PORT, summitPresenceBounds],
-      [process.env.PRESENCE_SKY_PORT, skyCityPresenceBounds],
-      [process.env.PRESENCE_MINE_PORT, minePresenceBounds],
-      [process.env.PRESENCE_MINE2_PORT, secondMinePresenceBounds]] as const) {
+    if (!unifiedDomains) for (const [port, domainId, bounds] of [[process.env.PRESENCE_MOUNTAIN_PORT, 'mountain', mountainPresenceBounds],
+      [process.env.PRESENCE_WEST_PORT, 'west', westPresenceBounds],
+      [process.env.PRESENCE_SUMMIT_PORT, 'summit', summitPresenceBounds],
+      [process.env.PRESENCE_SKY_PORT, 'sky', skyCityPresenceBounds],
+      [process.env.PRESENCE_MINE_PORT, 'mine', minePresenceBounds],
+      [process.env.PRESENCE_MINE2_PORT, 'underground/mine-2', secondMinePresenceBounds]] as const) {
       if (port) separateRooms.push(await createPresenceServer({
-        host, port: Number(port), ...bounds, ceremonyStartAt: 0, townNightFeed: server.townNightFeed,
+        host, port: Number(port), ...bounds, worldDomains: defaultPresenceWorldDomains, defaultWorldDomain: domainId,
+        ceremonyStartAt: 0, townNightFeed: server.townNightFeed,
         townOutdoorWeatherFeed: server.townOutdoorWeatherFeed,
         ...(passport&&bounds===mountainPresenceBounds?{summitPassportGuest:{authority:passport,room:'mountain' as const}}:{}),
         ...(passport&&bounds===summitPresenceBounds?{summitPassportGuest:{authority:passport,room:'summit' as const}}:{}),
@@ -102,10 +225,10 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     throw error;
   }
   console.log(`Town presence listening on ${server.address().port}`);
-  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => {
-    void Promise.all([server, ...separateRooms].map(room => room.close())).catch(error => {
-      console.error(error);
-      process.exitCode = 1;
-    });
-  });
+  const signals=['SIGINT','SIGTERM'] as const;
+  let closing:Promise<void>|undefined;
+  const close=()=>closing??=(async()=>{for(const signal of signals)process.removeListener(signal,onSignal);try{await Promise.all([server,...separateRooms].map(room=>room.close()));}finally{cablePolicy?.firstShaftPolicy?.dispose();cablePolicy?.dispose?.();}})();
+  const onSignal=()=>{void close().catch(error=>{console.error(error);process.exitCode=1;});};
+  for(const signal of signals)process.once(signal,onSignal);
+  return {address:server.address,stats:server.stats,close};
 }

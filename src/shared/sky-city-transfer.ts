@@ -2,6 +2,7 @@ import type { AircraftPoint } from './aircraft-flight.js';
 import { createFittedStarportAssemblySite, starportAssemblyParts,
   type StarportAssemblyState } from './starport-assembly.js';
 import { isSkyCityPresenceFoot } from './sky-city-presence-domain.js';
+import { createIdempotentRequestCache, IdempotencyKeyConflict } from './idempotent-request-cache.js';
 
 /**
  * Accepted summit and sky poses are world coordinates. The host alone owns
@@ -43,6 +44,7 @@ export const skyTransferEndpoints = Object.freeze({
 });
 
 export function createSkyCityTransferAuthority(host: SkyTransferHost) {
+  const idempotency = createIdempotentRequestCache<SkyTransferResult>();
   function atEndpoint(player: string, domain: SkyTransferDomain): boolean {
     const foot = host.pose(player, domain);
     const target = skyTransferEndpoints[domain];
@@ -68,7 +70,7 @@ export function createSkyCityTransferAuthority(host: SkyTransferHost) {
       atEndpoint(player, origin) && (origin === 'sky' || !ignitionBlocker(player));
   }
 
-  async function transfer(player: string, origin: SkyTransferDomain): Promise<SkyTransferResult> {
+  async function transferOnce(player: string, origin: SkyTransferDomain): Promise<SkyTransferResult> {
     if (!player || !host.ready(origin) || !host.ready(origin === 'summit' ? 'sky' : 'summit')) {
       return { kind: 'unavailable' };
     }
@@ -93,9 +95,20 @@ export function createSkyCityTransferAuthority(host: SkyTransferHost) {
       : { kind: 'conflict' };
   }
 
+  async function transfer(player: string, origin: SkyTransferDomain, requestId?: string) {
+    try {
+      return await idempotency.run(player, requestId, `sky-transfer:${origin}`,
+        () => transferOnce(player, origin));
+    } catch (error) {
+      if (error instanceof IdempotencyKeyConflict) return { kind: 'conflict' } as const;
+      if (error instanceof TypeError) return { kind: 'unavailable' } as const;
+      throw error;
+    }
+  }
+
   return {
     /** Client requests carry no position or token; only the caller identity is accepted. */
-    enter: (player: string) => transfer(player, 'summit'),
-    returnToStarport: (player: string) => transfer(player, 'sky'),
+    enter: (player: string, requestId?: string) => transfer(player, 'summit', requestId),
+    returnToStarport: (player: string, requestId?: string) => transfer(player, 'sky', requestId),
   };
 }

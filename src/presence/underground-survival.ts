@@ -39,6 +39,8 @@ export type UndergroundSurvivalOptions = Readonly<{
   reconnectFromZeroHealth: number;
   fires: readonly Fire[];
   defaultWakePoint: UndergroundSurvivalPoint;
+  /** The host may name a certified camp fire for corridor layers without their own fire. */
+  fallbackRecoveryFireId?:string;
   readBoundBed(playerId: string): UndergroundSurvivalPoint | undefined;
   // Read the result of B-01's confirmed physical crossing (or a confirmed host relocation).
   readEntryMode(playerId: string): UndergroundSurvivalMode;
@@ -265,7 +267,7 @@ export function createUndergroundSurvival(options: UndergroundSurvivalOptions) {
         savePlayer({ ...player, connected: true });
         return structuredClone(player.spawn);
       }
-      const fire = player.layer && recoveryFires.get(player.layer);
+      const fire = (player.layer && recoveryFires.get(player.layer)) || (options.fallbackRecoveryFireId && fires.get(options.fallbackRecoveryFireId));
       if (!fire) return;
       const ticket = player.spawnSequence + 1;
       const spawn = { ticket, kind: 'reconnect-fire', point: fire.point } as const;

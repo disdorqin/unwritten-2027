@@ -14,7 +14,7 @@ const { fillNorthClusters, FILL_RADII } = await import('../tools/voxel-tavern/to
 const { fillB3Clusters, B3_RADII } = await import('../tools/voxel-tavern/town-blockout/town-fill-b3.ts');
 const { isWater } = terrain;
 
-test('ancient pinewood clears the town, keeps its distance, and the bridge meets the stream', () => {
+test('ancient pinewood clears the town, keeps its distance, and the bridge meets the stream', async () => {
   const landscape = new Group();
   const grid = terrain.createTerrainGrid();
   const track = createTownRailway(grid);
@@ -60,5 +60,23 @@ test('ancient pinewood clears the town, keeps its distance, and the bridge meets
   const parent = new Group();
   const mounted = mountTownFillPinewood(parent, (e, n) => grid.heightAt(e, n));
   assert.equal(mounted.placed.length, fillPinewoodClusters.length);
+  const {readWalkGeometry}=await import('../tools/voxel-tavern/town-blockout/landmark-kit.ts');
+  const {Raycaster,Vector3}=await import('three');
+  const boxes=readWalkGeometry(mounted.group);
+  assert.equal(boxes.floors.length,1);
+  const deck=boxes.floors[0]!,y=deck.max[1]!;
+  assert.ok(y>terrain.waterHeight);
+  const bridgeMesh=mounted.group.getObjectByName('cj02/pinewood/log-bridge')!;
+  parent.updateMatrixWorld(true);
+  for(let e=224.15;e<254.9;e+=.25){
+    assert.ok(e>=deck.min[0]!&&e<=deck.max[0]!);
+    const hit=new Raycaster(new Vector3(e,y+.2,-470),new Vector3(0,-1,0),0,.4).intersectObject(bridgeMesh,true)[0];
+    assert.ok(hit&&Math.abs(hit.point.y-y)<=.04,'visual deck equals floor support');
+    assert.equal(boxes.colliders.some(b=>y+1.8>b.min[1]!&&y<b.max[1]!&&Math.hypot(Math.max(b.min[0]!-e,e-b.max[0]!,0),Math.max(b.min[2]!+470,-470-b.max[2]!,0))<.27),false);
+  }
+  assert.ok(boxes.colliders.length>=20);
+  assert.equal(isWater(239,470),true,'no new ice-walking authority');
+  for(const e of [224,255])assert.ok(Math.abs(grid.heightAt(e,470)-y)<=.40);
   mounted.dispose();
 });
+

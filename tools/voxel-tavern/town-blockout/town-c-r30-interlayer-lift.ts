@@ -23,7 +23,7 @@ function batch(parent:Group,name:string,parts:Part[]){
   const m=family==='glow'?new MeshBasicMaterial():new MeshLambertMaterial({map});
   const mesh=new InstancedMesh(geometry,m,rows.length),mat=new Matrix4(),color=new Color();
   rows.forEach((p,i)=>{mat.makeScale(...p.size).setPosition(...p.at);mesh.setMatrixAt(i,mat);mesh.setColorAt(i,color.setHex(p.color))});
-  mesh.computeBoundingSphere();g.add(mesh);cleanup.push(()=>{mesh.dispose();m.dispose();map?.dispose()});
+  mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.name=name+'/'+family;mesh.userData={owner:'goal-a',assetId:name,partId:family,prototypeId:'unit-box/'+family,resourceOwner:name,kind:'instance',revision:'r2',bounds:{min:mesh.boundingBox!.min.toArray(),max:mesh.boundingBox!.max.toArray()}};g.add(mesh);cleanup.push(()=>{mesh.dispose();m.dispose();map?.dispose()});
  }
  return {group:g,count:parts.length,dispose(){g.removeFromParent();cleanup.forEach(f=>f());geometry.dispose()}};
 }
@@ -48,9 +48,25 @@ export function sampleR30InterlayerRide(ride:R30InterlayerRide,now:number){
  if(ride.linkId!==r30InterlayerLiftSite.id||!ride.riderId||!Number.isSafeInteger(ride.id)||ride.id<=0||
  ![ride.departedAt,ride.travelMs,now].every(Number.isFinite)||ride.travelMs<20000||ride.travelMs>30000||
  now<ride.departedAt||(!down&&!up))return;
- const progress=Math.min(1,(now-ride.departedAt)/ride.travelMs),smooth=progress*progress*(3-2*progress);
+ const progress=Math.min(1,(now-ride.departedAt)/ride.travelMs);
+ // Door motion is restricted to a stationary dock. Preserve the accepted
+ // travel clock, arrival time and both endpoint anchors.
+ const dwell=650;
+ const moving=Math.max(0,Math.min(1,(now-ride.departedAt-dwell)/(ride.travelMs-2*dwell)));
+ const smooth=moving*moving*(3-2*moving);
  const h=down?top.height+(bottom.height-top.height)*smooth:bottom.height+(top.height-bottom.height)*smooth;
  return {progress,height:h,eye:{east:top.east,north:top.north,height:h+1.6},arrived:progress===1};
+}
+/** A render-only rider view. Accepted foot stays at the departure dock
+ * until the sole server completes the domain transfer. Never send this
+ * interpolated eye or use it as a movement/interaction support. */
+export function r30InterlayerRiderView(ride:R30InterlayerRide|undefined,now:number,playerId:string|undefined,foot:(R30Point&{domainId:string})|undefined,certified:boolean){
+ if(!certified||!ride||!playerId||ride.riderId!==playerId||!foot||foot.domainId!==ride.fromDomain)return;
+ const source=ride.fromDomain===upper?top:ride.fromDomain===lower?bottom:undefined;
+ if(!source||![foot.east,foot.north,foot.height].every(Number.isFinite)||Math.hypot(foot.east-source.east,foot.north-source.north)>.4||Math.abs(foot.height-source.height)>.025)return;
+ const cue=sampleR30InterlayerRide(ride,now);
+ if(!cue)return;
+ return {...cue,tripId:ride.id,fromDomain:ride.fromDomain,toDomain:ride.toDomain};
 }
 function stationParts(isUpper:boolean){
  const rows:Part[]=[];
@@ -61,7 +77,9 @@ function stationParts(isUpper:boolean){
   put('iron',x,1.25,z,.12,2.5,.12,0x6c665d);
   put('iron',x,2.38,z,.25,.23,.23,0x9b794d);
  }
- for(const z of [-1.12,1.12]){
+ // The lower receiving station is a through-bore. Its previous
+ // lintels entered the 2.2m roof aperture by 9cm and crossed the cage.
+ for(const z of (isUpper?[-1.12,1.12]:[-1.25,1.25])){
   put('wood',0,2.55,z,2.63,.23,.22,0x604735);
   for(const x of [-.9,.9])put('iron',x,2.55,z,.15,.26,.25,0x8e6544);
  }
@@ -71,18 +89,27 @@ function stationParts(isUpper:boolean){
   put('iron',x,2.69,0,.18,.22,2.48,0x80563d);
   for(let k=0;k<5;k++)put('iron',x,2.79,-.9+k*.45,.25,.07,.12,0x9b794d);
  }
- put('wood',0,2.77,0,2.6,.28,.38,0x604735);
- for(const x of [-.33,.33]){
-  for(let k=0;k<16;k++){
-   const a=k*Math.PI/8;
-   put('iron',x,3.15+.25*Math.cos(a),.25*Math.sin(a),.10,.125,.125,0x80563d);
-  }
-  put('iron',x,3.15,0,.13,.19,.19,0x947346);
- }
- put('iron',0,3.15,0,.69,.12,.12,0x505258);
  if(isUpper){
+  put('wood',0,2.77,0,2.6,.28,.38,0x604735);
+  for(const x of [-.33,.33]){
+   for(let k=0;k<16;k++){
+    const a=k*Math.PI/8;
+    put('iron',x,3.15+.25*Math.cos(a),.25*Math.sin(a),.10,.125,.125,0x80563d);
+   }
+   put('iron',x,3.15,0,.13,.19,.19,0x947346);
+  }
+  put('iron',0,3.15,0,.69,.12,.12,0x505258);
   put('iron',0,2.94,0,.06,.46,.06,0x80563d);
   for(let k=0;k<5;k++)put('iron',0,2.85+k*.07,.065,.12,.035,.04,0x947346);
+ }else{
+  // No second overhead hoist. Two inset guide collars fixed to the
+  // existing outer columns keep the entire receiving centre clear.
+  for(const x of [-1.24,1.24])for(const z of [-.71,.71]){
+   put('iron',x,2.98,z,.18,.38,.19,0x505258);
+   put('iron',x,3.15,z,.22,.10,.28,0x80563d);
+   put('wood',x,3.31,z,.20,.19,.40,0x604735);
+   for(const d of [-.10,.10])put('iron',x,3.39,z+d,.19,.055,.055,0x947346);
+  }
  }
  for(const x of [-1.2,1.2]){
   put('iron',x,1.08,0,.08,.15,2.18,0x80563d);
@@ -132,7 +159,9 @@ export function mountR30InterlayerLift(parent:Group){
  const cabinRows:Part[]=[];
  for(let i=0;i<7;i++)cabinRows.push({family:'wood',at:[(i-3)*.24,.06,0],size:[.235,.12,1.76],color:0x70543e});
  for(const x of [-.86,.86])for(const z of [-.86,.86])cabinRows.push({family:'iron',at:[x,1.1,z],size:[.10,2.2,.10],color:0x80563d});
- for(const z of [-.86,.86])for(let i=0;i<8;i++)cabinRows.push({family:'iron',at:[-.77+i*.22,1.06,z],size:[.046,1.78,.05],color:0x505258});
+ // Front and back access are articulated leaves, not fixed bars.
+ // Opposite station approaches remain at their original certified feet.
+ for(const z of [-.86,.86])for(const y of [.18,2.15])cabinRows.push({family:'iron',at:[0,y,z],size:[1.77,.09,.08],color:0x80563d});
  for(const x of [-.86,.86]){
   for(let i=0;i<8;i++)cabinRows.push({family:'iron',at:[x,1.06,-.77+i*.22],size:[.05,1.78,.046],color:0x505258});
   cabinRows.push({family:'wood',at:[x,2.15,0],size:[.12,.15,1.85],color:0x604735});
@@ -141,27 +170,60 @@ export function mountR30InterlayerLift(parent:Group){
  for(let i=0;i<7;i++)cabinRows.push({family:'wood',at:[(i-3)*.24,2.24,0],size:[.23,.095,1.78],color:0x604735});
  cabinRows.push({family:'iron',at:[0,2.42,0],size:[.11,.28,.11],color:0x947346},{family:'glow',at:[.74,1.87,.74],size:[.14,.17,.14],color:0xe5a45d});
  const cabin=batch(worldRoot,'r30-lift-traveling-cage',cabinRows);cabin.group.visible=false;
- let disposed=false,hatchOpen=false;
- return {root,upper:a.group,lower:b.group,bore:bore.group,cage:cabin.group,hatch:hatch.group,guard:guard.group,parts:a.count+b.count+bore.count+cabin.count+hatch.count+guard.count,
-  showDomain(domain:string|undefined){if(disposed)return;a.group.visible=domain!==lower;b.group.visible=domain===lower},
+ cabin.group.userData={owner:'goal-a',assetId:'ga10-interlayer-cage',partId:'moving-body',kind:'rigid-interaction',revision:'r2',resourceOwner:'ga10-interlayer-lift',interactionAuthority:'existing-interlayer-ride'};
+ const doors=[-1,1].flatMap(face=>[-1,1].map(side=>{
+  const hinge=new Group();hinge.name='r30-interlayer-door/'+face+'/'+side;
+  hinge.position.set(side*.80,0,face*.80);cabin.group.add(hinge);
+  const parts:Part[]=[];
+  for(const y of [.28,1.1,1.92])parts.push({family:'iron',at:[-side*.39,y,0],size:[.77,.075,.065],color:0x80563d});
+  for(let i=0;i<5;i++)parts.push({family:'iron',at:[-side*(.055+i*.16),1.10,0],size:[.046,1.72,.05],color:0x505258});
+  parts.push({family:'iron',at:[-side*.755,1.1,0],size:[.07,1.78,.065],color:0x80563d});
+  return {face,side,hinge,art:batch(hinge,hinge.name+'/bars',parts)};
+ }));
+ let disposed=false,hatchOpen=false,visibleDomain:string=upper,dockedDomain:string|undefined;
+ return {root,upper:a.group,lower:b.group,bore:bore.group,cage:cabin.group,hatch:hatch.group,guard:guard.group,doors:doors.map(d=>d.hinge),parts:a.count+b.count+bore.count+cabin.count+hatch.count+guard.count+doors.reduce((n,d)=>n+d.art.count,0),
+  showDomain(domain:string|undefined){if(disposed)return;visibleDomain=domain===lower?lower:upper;a.group.visible=visibleDomain===upper;b.group.visible=visibleDomain===lower;cabin.group.visible=hatchOpen||dockedDomain===visibleDomain},
   blocks(domain:string,p:R30Point,radius=.27){
    if(disposed||![p.east,p.north,p.height,radius].every(Number.isFinite)||radius<=0)return false;
    if(domain!==upper&&domain!==lower)return false;
    const target=domain===upper?top:bottom;if(Math.abs(p.height-target.height)>.6)return false;
    const {x,z}=localAt(p),closed=domain===upper?-1.12:1.12;
    if(domain===upper&&hatchOpen&&Math.abs(x)<1.1+radius&&Math.abs(z)<1.23+radius)return true;
+   // The parked cage is visible only with a currently accepted arrival
+   // receipt. Its side bars and opposite closed door share the walk query.
+   if(dockedDomain===domain){
+    const back=domain===upper?-.80:.80;
+    if((Math.abs(z)<.88+radius&&Math.abs(Math.abs(x)-.86)<.05+radius)||
+       (Math.abs(x)<.82+radius&&Math.abs(z-back)<.045+radius))return true;
+   }
    return (Math.abs(z)<1.31+radius&&Math.abs(Math.abs(x)-1.2)<.17+radius)||
     (Math.abs(x)<1.14+radius&&Math.abs(z-closed)<.06+radius);
   },
-  present(ride:R30InterlayerRide|undefined,now:number,openingsCertified:boolean){
+  present(ride:R30InterlayerRide|undefined,now:number,openingsCertified:boolean,localRiderView=false){
    if(disposed)return;
    const cue=openingsCertified&&ride?sampleR30InterlayerRide(ride,now):undefined;
    hatchOpen=!!cue&&!cue.arrived;
    hatch.group.visible=!hatchOpen;guard.group.visible=hatchOpen;
-   bore.group.visible=cabin.group.visible=hatchOpen;
-   if(cue)cabin.group.position.y=cue.height-top.height;
+   bore.group.visible=hatchOpen;
+   dockedDomain=cue?.arrived?ride!.toDomain:undefined;
+   // A local passenger awaiting the atomic domain handoff still sees the
+   // actual receiving cage and station, but cannot walk on either domain.
+   a.group.visible=visibleDomain===upper;b.group.visible=visibleDomain===lower;
+   cabin.group.visible=hatchOpen||dockedDomain===visibleDomain||!!cue&&localRiderView;
+   if(cue&&localRiderView&&cue.arrived){
+    if(ride!.toDomain===lower)b.group.visible=true;
+    else a.group.visible=true;
+   }
+   if(cue){
+    // Deck top (.12m above model origin) matches accepted rider foot.
+    cabin.group.position.y=cue.height-top.height-.12;
+    const open=Math.max(0,1-Math.min(cue.progress,1-cue.progress)*ride!.travelMs/650);
+    const fromFace=ride!.fromDomain===upper?1:-1;
+    const doorFace=cue.progress<.5?fromFace:-fromFace;
+    for(const d of doors)d.hinge.rotation.y=d.face===doorFace?d.face*d.side*-open*Math.PI/2:0;
+   }else for(const d of doors)d.hinge.rotation.y=0;
    return cue;
   },
-  dispose(){if(disposed)return;disposed=true;hatch.dispose();guard.dispose();a.dispose();b.dispose();bore.dispose();cabin.dispose();root.removeFromParent()},
+  dispose(){if(disposed)return;disposed=true;hatch.dispose();guard.dispose();a.dispose();b.dispose();bore.dispose();doors.forEach(d=>{d.art.dispose();d.hinge.removeFromParent()});cabin.dispose();root.removeFromParent()},
  } as const;
 }

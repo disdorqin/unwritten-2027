@@ -50,17 +50,25 @@ export function surveyR30Ore(root:Group,toWorld:(p:Local)=>Point,supports:Suppor
    contains:p=>Math.hypot(p[0]-position[0],p[1]-position[1],p[2]-position[2])<.001});
   points.push({id,anchorId,depth:-90,position,amount:1,mineral:'ordinary-ore',grade:'scatter'});
  }
- const distribution=createUndergroundOreDistribution({anchors,points});
- const ordinary=surveyed.filter(s=>!s.trace).map(s=>{
+ const trace=surveyed.filter(s=>s.trace);
+ // Author the first-find at the actually surveyed pre-gate waterline.
+ // The two measured faces define the local trace band; only the waterline
+ // endpoint grants a fuel-grade core (two pieces). No extra first-find site.
+ const first=trace.find(s=>s.id==='trace-waterline')!;
+ const centreline=trace.map(s=>[s.position.east,s.position.north,s.position.height] as UndergroundOrePosition);
+ const anchorId='mine1/face/trace-waterline',bandId='mine1/trace/waterline';
+ const at=[first.position.east,first.position.north,first.position.height] as const;
+ anchors.push({id:anchorId,depth:-90,region:'pre-gate-waterline',evidence:'R30 measured waterline rock face; local authored trace',
+  contains:p=>Math.hypot(p[0]-at[0],p[1]-at[1],p[2]-at[2])<.001});
+ points.push({id:'mine1/ore/trace-waterline',anchorId,depth:-90,position:at,amount:2,mineral:'stardust',fallTraceBandId:bandId,firstFind:true});
+ const distribution=createUndergroundOreDistribution({anchors,points,fallTraceBands:[{
+  id:bandId,anchorId,centreline,radius:1.2,evidence:'R30 trace-side and trace-waterline mounted rock-ray survey'}]});
+ const installed=[...surveyed.filter(s=>!s.trace),first].map(s=>{
   const id='mine1/ore/'+s.id,marker=distribution.availablePoint(id,new Set())!;
   const target:UndergroundMiningTargetView={id,kind:'ore',at:{layer,...s.position},surface:'rock',mineral:marker.mineral,strikes:3,hits:0,open:false};
   return {marker,layer,coreAt:s.coreAt,surface:'rock' as const,strikes:3 as const,target,normal:s.normal,face:s.face,foot:s.foot};
  });
- const trace=surveyed.filter(s=>s.trace);
- // A surveyed, physically grounded PROPOSAL only. The two end faces do not
- // independently certify the meteor fall trajectory or the first-find yield.
- // Do not include stardust in the installable ore list until total control
- // settles the 1–2-piece first-find vs per-strike fragments rule.
- return {kind:'ready' as const,ordinary,trace:{sites:trace,centreline:trace.map(s=>[s.position.east,s.position.north,s.position.height] as UndergroundOrePosition),
-  radius:1.2,productionReady:false as const},distribution};
+ const ordinary=installed.filter(s=>s.marker.mineral==='ordinary-ore');
+ return {kind:'ready' as const,ordinary,installed,trace:{sites:trace,centreline,
+  radius:1.2,productionReady:true as const},distribution};
 }

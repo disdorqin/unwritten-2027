@@ -1,8 +1,9 @@
 import {
   BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute, IcosahedronGeometry,
-  InstancedMesh, Group, MeshLambertMaterial, Object3D, Quaternion, Vector3,
+  InstancedMesh, Group, Matrix4, MeshLambertMaterial, Object3D, Quaternion, Vector3,
 } from 'three';
 import { isWater, layout, riverX, type createTerrainGrid } from './terrain';
+import { fillNorthClusters, FILL_RADII } from './town-fill-north';
 
 type Terrain = ReturnType<typeof createTerrainGrid>;
 type KeepClear = (x: number, north: number, radius: number) => boolean;
@@ -28,6 +29,20 @@ const stands: Patch[] = [
   { x: 416, north: 56, rx: 42, rn: 49, density: .84, birch: .20 },
   { x: 351, north: 18, rx: 68, rn: 23, density: .65, birch: .28 },
 ];
+
+/** Per-render-cell LOD with a 12m hysteresis band around the near-detail zone. */
+export function forestCellPanoramaWideAt(east:number,north:number,cellEast:number,cellNorth:number,currentlyWide=false){
+  const dx=Math.max(cellEast-east,0,east-(cellEast+forestRenderCell));
+  const dn=Math.max(cellNorth-north,0,north-(cellNorth+forestRenderCell));
+  const distance=Math.hypot(dx,dn);
+  return currentlyWide?distance>=14:distance>26;
+}
+
+/** Legacy stand-level predicate retained for existing callers and regression tests. */
+export function forestPanoramaWideAt(east:number,north:number,currentlyWide=false){
+  const nearest=stands.reduce((best,stand)=>Math.min(best,Math.hypot((east-stand.x)/stand.rx,(north-stand.north)/stand.rn)),Infinity);
+  return currentlyWide?nearest>1.02:nearest>1.18;
+}
 
 const pines = ['#223e37', '#274638', '#2a4944', '#2e5049', '#435854', '#28464b'];
 const needles = ['#d0e2f2', '#bfd2e5', '#aebfd5', '#dce9f4', '#c0d6e5'];
@@ -58,7 +73,7 @@ function shape(rings: [height: number, radius: number, variation: number][], sid
 }
 
 function batch(parent: Group, geometry: BufferGeometry, material: MeshLambertMaterial, items: Instance[], name: string) {
-  if (items.length === 0) return;
+  if (items.length === 0) return undefined;
   const mesh = new InstancedMesh(geometry, material, items.length);
   const dummy = new Object3D();
   const color = new Color();
@@ -75,24 +90,10 @@ function batch(parent: Group, geometry: BufferGeometry, material: MeshLambertMat
   mesh.name = name;
   mesh.computeBoundingSphere();
   parent.add(mesh);
+  return mesh;
 }
 
 const forestRenderCell = 96;
-
-function batchByCell(parent: Group, geometry: BufferGeometry, material: MeshLambertMaterial, items: Instance[], name: string) {
-  const cells = new Map<string, Instance[]>();
-  for (const item of items) {
-    const east = Math.floor(item.at[0] / forestRenderCell);
-    const north = Math.floor(-item.at[2] / forestRenderCell);
-    const key = `${east},${north}`;
-    const cell = cells.get(key);
-    if (cell) cell.push(item);
-    else cells.set(key, [item]);
-  }
-  for (const [key, cell] of cells) {
-    batch(parent, geometry, material, cell, `${name} [${key}]`);
-  }
-}
 
 export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepClear, reserve?: KeepClear) {
   let seed = 47831;
@@ -225,7 +226,12 @@ export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepCl
       const before = layers.map(layer => layer.length);
       if (random() < birchChance) placeBirch(x, y, -n, h * .79, density < .55 && random() < .23);
       else placePine(x, y, -n, h, radius);
-      const reserved = reserve?.(x, n, radius);
+      // The pre-mounted north fill is not part of the terrain/road reserve.
+      // Keep tree crowns and trunks outside its authored footprint so the
+      // forest pass cannot grow through snowmen, mounds, or village props.
+      const fillNorthReserved = fillNorthClusters.some(cluster =>
+        Math.hypot(cluster.east - x, cluster.north - n) < FILL_RADII[cluster.kind] + radius + 1.25);
+      const reserved = fillNorthReserved || reserve?.(x, n, radius) === true;
       // Consume the same seed and spacing even when a new corridor intersects an old tree.
       if (reserved) layers.forEach((layer, index) => { layer.length = before[index]; });
       occupy(x, n, radius, reserved ? 0 : h * .040);
@@ -257,28 +263,90 @@ export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepCl
   }
 
   const material = new MeshLambertMaterial({ color: '#ffffff', flatShading: true });
-  const detailed = new Group();
-  parent.add(detailed);
-  batchByCell(detailed, new CylinderGeometry(.28, .60, 1, 5), material, trunks, 'Forest trunks and branches');
-  batchByCell(detailed, shape([[-.32, .14, .025], [-.27, .96, .065], [-.05, .80, .044], [.38, .15, .014], [.50, 0, 0]], 7), material, crowns, 'Snow forest pine crowns');
-  batchByCell(detailed, shape([[-.17, .86, .067], [-.082, .86, .055], [.38, .173, .013], [.522, 0, 0]], 7), material, snowCaps, 'Pine bough snow');
-  batchByCell(detailed, new IcosahedronGeometry(1, 0), material, [...rocks, ...rockSnow, ...buds], 'Forest stones, snow and flowers');
-  let panorama: Group | undefined;
+  const trunkGeometry = new CylinderGeometry(.28, .60, 1, 5);
+  const crownGeometry = shape([[-.32, .14, .025], [-.27, .96, .065], [-.05, .80, .044], [.38, .15, .014], [.50, 0, 0]], 7);
+  const snowGeometry = shape([[-.17, .86, .067], [-.082, .86, .055], [.38, .173, .013], [.522, 0, 0]], 7);
+  const stoneGeometry = new IcosahedronGeometry(1, 0);
+  type Cell= { key:string; east:number; north:number; detailed:Group; wide:boolean;
+    trunks:Instance[]; crowns:Instance[]; snowCaps:Instance[]; stones:Instance[];
+    indices:{trunks:number[];crowns:number[];snowCaps:number[];stones:number[]} };
+  const cells=new Map<string,Cell>();
+  function cellFor(item:Instance){
+    const east=Math.floor(item.at[0]/forestRenderCell),north=Math.floor(-item.at[2]/forestRenderCell),key=`${east},${north}`;
+    let cell=cells.get(key);
+    if(!cell){
+      const detailed=new Group();detailed.name=`Forest detailed cell [${key}]`;parent.add(detailed);
+      cell={key,east:east*forestRenderCell,north:north*forestRenderCell,detailed,wide:false,
+        trunks:[],crowns:[],snowCaps:[],stones:[],indices:{trunks:[],crowns:[],snowCaps:[],stones:[]}};cells.set(key,cell);
+    }
+    return cell;
+  }
+  const stones=[...rocks,...rockSnow,...buds];
+  trunks.forEach((item,index)=>{const cell=cellFor(item);cell.trunks.push(item);cell.indices.trunks.push(index);});
+  crowns.forEach((item,index)=>{const cell=cellFor(item);cell.crowns.push(item);cell.indices.crowns.push(index);});
+  snowCaps.forEach((item,index)=>{const cell=cellFor(item);cell.snowCaps.push(item);cell.indices.snowCaps.push(index);});
+  stones.forEach((item,index)=>{const cell=cellFor(item);cell.stones.push(item);cell.indices.stones.push(index);});
+  for(const cell of cells.values()){
+    const suffix=` [${cell.key}]`;
+    batch(cell.detailed,trunkGeometry,material,cell.trunks,'Forest trunks and branches'+suffix);
+    batch(cell.detailed,crownGeometry,material,cell.crowns,'Snow forest pine crowns'+suffix);
+    batch(cell.detailed,snowGeometry,material,cell.snowCaps,'Pine bough snow'+suffix);
+    batch(cell.detailed,stoneGeometry,material,cell.stones,'Forest stones, snow and flowers'+suffix);
+  }
+  type PanoramaBatch={mesh:InstancedMesh|undefined; matrices:Matrix4[]};
+  type PanoramaBatches={trunks:PanoramaBatch;crowns:PanoramaBatch;snowCaps:PanoramaBatch;stones:PanoramaBatch};
+  let panorama:Group|undefined,panoramaBatches:PanoramaBatches|undefined;
+  const hiddenMatrix=new Matrix4().makeScale(0,0,0);
+  function makePanoramaBatch(geometry:BufferGeometry,items:Instance[],name:string):PanoramaBatch{
+    const mesh=batch(panorama!,geometry,material,items,name);
+    const matrices:Matrix4[]=[];
+    if(mesh)for(let i=0;i<mesh.count;i++){const matrix=new Matrix4();mesh.getMatrixAt(i,matrix);matrices.push(matrix);mesh.setMatrixAt(i,hiddenMatrix);}
+    if(mesh)mesh.instanceMatrix.needsUpdate=true;
+    return {mesh,matrices};
+  }
+  function setPanoramaCell(cell:Cell,visible:boolean){
+    if(!panoramaBatches)return;
+    for(const key of ['trunks','crowns','snowCaps','stones'] as const){
+      const batch=panoramaBatches[key];if(!batch.mesh)continue;
+      for(const index of cell.indices[key])batch.mesh.setMatrixAt(index,visible?batch.matrices[index]!:hiddenMatrix);
+      if(cell.indices[key].length)batch.mesh.instanceMatrix.needsUpdate=true;
+    }
+  }
+  function ensurePanorama(){
+    if(panoramaBatches)return;
+    panorama=new Group();panorama.name='Snow forest panorama';panorama.visible=false;
+    panoramaBatches={
+      trunks:makePanoramaBatch(new CylinderGeometry(.28,.60,1,4),trunks,'Forest panorama trunks'),
+      crowns:makePanoramaBatch(shape([[-.32,.14,.02],[-.27,.96,.06],[.50,0,0]],5),crowns,'Forest panorama crowns'),
+      snowCaps:makePanoramaBatch(shape([[-.15,.87,.06],[.522,0,0]],5),snowCaps,'Forest panorama snow'),
+      stones:makePanoramaBatch(new IcosahedronGeometry(1,0),stones,'Forest panorama stones'),
+    };
+    parent.add(panorama);
+    for(const cell of cells.values())if(cell.wide)setPanoramaCell(cell,true);
+    panorama.visible=[...cells.values()].some(cell=>cell.wide);
+  }
+  function setCellWide(cell:Cell,wide:boolean){
+    if(cell.wide===wide)return false;
+    cell.wide=wide;cell.detailed.visible=!wide;
+    if(wide)ensurePanorama();
+    if(panoramaBatches)setPanoramaCell(cell,wide);
+    if(panorama)panorama.visible=[...cells.values()].some(item=>item.wide);
+    return true;
+  }
   return {
     count,
-    setPanorama(wide: boolean) {
-      detailed.visible = !wide;
-      if (!panorama && wide) {
-        panorama = new Group();
-        panorama.name = 'Snow forest panorama';
-        batch(panorama, new CylinderGeometry(.28, .60, 1, 4), material, trunks, 'Forest panorama trunks');
-        batch(panorama, shape([[-.32, .14, .02], [-.27, .96, .06], [.50, 0, 0]], 5), material, crowns, 'Forest panorama crowns');
-        batch(panorama, shape([[-.15, .87, .06], [.522, 0, 0]], 5), material, snowCaps, 'Forest panorama snow');
-        batch(panorama, new IcosahedronGeometry(1, 0), material, [...rocks, ...rockSnow, ...buds], 'Forest panorama stones');
-        parent.add(panorama);
+    /** Independently select detailed geometry for camera-near 96m cells. */
+    setPanoramaAt(east:number,north:number){
+      let changed=0,wide=0;
+      for(const cell of cells.values()){
+        const next=forestCellPanoramaWideAt(east,north,cell.east,cell.north,cell.wide);
+        if(setCellWide(cell,next))changed++;
+        if(cell.wide)wide++;
       }
-      if (panorama) panorama.visible = wide;
+      return {changed,wide,detailed:cells.size-wide,cells:cells.size};
     },
+    /** Compatibility control for callers/tests needing one uniform forest LOD. */
+    setPanorama(wide:boolean){for(const cell of cells.values())setCellWide(cell,wide);},
     blocked: (x: number, north: number) => nearby(x, north, 4, (distance, _spacing, collision) => collision > 0 && distance < collision + .24),
   };
 }

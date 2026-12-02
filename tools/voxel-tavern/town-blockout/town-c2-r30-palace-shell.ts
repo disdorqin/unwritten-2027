@@ -1,4 +1,6 @@
 import { BoxGeometry, Color, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshLambertMaterial } from 'three';
+import {mountR30VaultInterior} from './town-c-r30-vault-interior.js';
+import {isCarvedPalaceShaft,mountGoalAPalaceColumns,palaceStoneMap} from './goal-a-palace-masonry.js';
 import { c2R30DeepMouths, type C2R30DeepMouth } from './town-c2-r30-deep-mouths.js';
 
 type PalacePoint = readonly [east: number, north: number];
@@ -15,6 +17,8 @@ export type C2R30PalaceShell = Readonly<{
   acceptsMouth(mouth: unknown): boolean;
   route: readonly PalacePoint[];
   cover: readonly Readonly<{ arc: 'inner' | 'outer'; east: number; north: number }>[];
+  vault?:ReturnType<typeof mountR30VaultInterior>;
+  syncVault():void;
   dispose(): void;
 }>;
 
@@ -98,7 +102,7 @@ function rectangleCovered(solids: readonly Solid[], left: number, right: number,
   return true;
 }
 
-export function createTownC2R30PalaceShell(): C2R30PalaceShell {
+export function createTownC2R30PalaceShell(readVaultOpen?:()=>boolean): C2R30PalaceShell {
   const group = new Group();
   group.name = 'town-c2-r30-palace-shell';
   group.userData.sourceBlob = sourceBlob;
@@ -213,36 +217,49 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
     block([e, palaceFloor, opening.north - .1, 1.2, opening.height + .95, 1.08], palette[4], true);
   }
   block([0, palaceFloor + opening.height, opening.north - .1, 9.6, 1.05, 1.08], palette[4]);
-  block([0, palaceFloor, opening.north + .74, opening.width, opening.height, .36], '#252b36');
+  // The blind backing is a separately owned physical leaf so the trusted
+  // vault proof can remove it without changing the rest of the masonry.
 
   const geometry = new BoxGeometry(1, 1, 1);
-  const material = new MeshLambertMaterial();
-  const mesh = new InstancedMesh(geometry, material, blocks.length);
+  const map=palaceStoneMap();
+  const material = new MeshLambertMaterial({map,emissive:0x455365,emissiveMap:map,emissiveIntensity:.46});
+  const masonry=blocks.filter(b=>!isCarvedPalaceShaft(b.solid));
+  const mesh = new InstancedMesh(geometry, material, masonry.length);
   mesh.name = 'palace-masonry';
   const pose = new Matrix4();
   const tint = new Color();
-  for (const [index, { solid: [e, floor, n, w, h, d], color }] of blocks.entries()) {
+  for (const [index, { solid: [e, floor, n, w, h, d], color }] of masonry.entries()) {
     pose.makeScale(w, h, d).setPosition(e, floor + h / 2, -n);
     mesh.setMatrixAt(index, pose);
     mesh.setColorAt(index, tint.set(color));
   }
-  mesh.computeBoundingSphere();
+  mesh.computeBoundingBox();mesh.computeBoundingSphere();
+  mesh.userData={owner:'goal-a',assetId:'goal-a/palace/masonry',partId:'shell',domainId:'underground/palace',spaceId:'palace',prototypeId:'unit-box/palace-stone',revision:'r1',kind:'instance',state:'S1',resourceOwner:'goal-a/palace-masonry',bounds:{min:mesh.boundingBox!.min.toArray(),max:mesh.boundingBox!.max.toArray()}};
   group.add(mesh);
+  const blindMaterial=new MeshLambertMaterial({color:0x252b36,map});
+  const blind=new Mesh(geometry,blindMaterial);blind.name='palace-vault-blind-backing';
+  blind.position.set(0,palaceFloor+opening.height/2,-opening.north-.74);
+  blind.scale.set(opening.width,opening.height,.36);group.add(blind);
+  const vault=readVaultOpen&&mountR30VaultInterior(group,readVaultOpen);
+  const liveFloorAt=(e:number,n:number)=>floorAt(e,n)??vault?.floorAt(e,n);
+  function syncVault(){blind.visible=readVaultOpen?.()!==true;vault?.sync();}
+  syncVault();
+  const columns=mountGoalAPalaceColumns(group,blocks,map);
   // The exact semicircle supports the irregular last cells of the tiled edge.
   const apronGeometry = new CylinderGeometry(arena.radius + .004, arena.radius + .004, .24, 128, 1, false, -Math.PI / 2, Math.PI);
-  const apronMaterial = new MeshLambertMaterial({ color: palette[1] });
+  const apronMaterial = new MeshLambertMaterial({ color: palette[1],map,emissive:0x35414c,emissiveMap:map,emissiveIntensity:.30 });
   const apron = new Mesh(apronGeometry, apronMaterial);
   apron.name = 'vault-forecourt-slab';
   apron.position.set(0, palaceFloor - .122, -arena.centre[1]);
   group.add(apron);
 
   function supportAt(east: number, north: number, radius: number) {
-    const floor = floorAt(east, north);
+    const floor = liveFloorAt(east, north);
     if (floor === undefined) return;
     let supportFloor = floor;
     for (let index = 0; radius > 0 && index < 64; index++) {
       const angle = Math.PI * index / 32;
-      const sample = floorAt(east + Math.cos(angle) * radius, north + Math.sin(angle) * radius);
+      const sample = liveFloorAt(east + Math.cos(angle) * radius, north + Math.sin(angle) * radius);
       if (sample === undefined) return;
       supportFloor = Math.max(supportFloor, sample);
     }
@@ -254,12 +271,13 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
     const support = supportAt(east, north, radius);
     if (!support) return;
     const { floor, supportFloor } = support;
+    if(north+radius>opening.north&&(!vault||vault.blocks(east,north,radius,height)))return;
     for (const solid of blockers) {
       const bottom = solid[1], top = bottom + solid[4];
       if (top <= floor + geometryEpsilon || bottom >= floor + height - geometryEpsilon) continue;
       if (circleTouches(solid, east, north, radius)) return;
     }
-    let clearance = Infinity;
+    let clearance = north+radius>opening.north&&vault?vault.clearanceAt(north):Infinity;
     for (const { solid } of blocks) {
       const bottom = solid[1], top = bottom + solid[4];
       // Floor courses up to the highest supported step are walking surfaces,
@@ -311,17 +329,17 @@ export function createTownC2R30PalaceShell(): C2R30PalaceShell {
 
   let disposed = false;
   return Object.freeze({
-    group, floorAt, canStand, passageLocal, acceptsMouth, route, cover,
+    group, floorAt:liveFloorAt, canStand, passageLocal, acceptsMouth, route, cover,vault,syncVault,
     dispose() {
       if (disposed) return;
       disposed = true;
       group.removeFromParent();
-      group.clear();
+      vault?.dispose();blindMaterial.dispose();columns.dispose();group.clear();
       mesh.dispose();
       geometry.dispose();
       material.dispose();
       apronGeometry.dispose();
-      apronMaterial.dispose();
+      apronMaterial.dispose();map.dispose();
     },
   });
 }

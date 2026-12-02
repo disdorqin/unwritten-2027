@@ -137,6 +137,14 @@ export function mountC2FrontSeam(heightAt: SeamHeightAt,existingPosts=false) {
   const tint = new Color();
   let index = 0, closed = true;
   const write = () => {
+    // A partial/offset survey is not a walkable seam. Do not render the
+    // default gate/contact or a subset of apron stations when support fails.
+    if (!plan.supported) {
+      mesh.count = 0;
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      return;
+    }
     index = 0;
     for (const piece of plan.pieces) {
       if (piece.family === 'bar' && !closed || piece.family==='post'&&existingPosts) continue;
@@ -159,6 +167,7 @@ export function mountC2FrontSeam(heightAt: SeamHeightAt,existingPosts=false) {
 
   const solids = () => closed ? [...posts, bar] : posts;
   function blocked(east: number, north: number, feet: number, radius = .27, body = 1.8) {
+    if (!plan.supported) return false;
     for (const piece of solids()) {
       const dx = Math.max(Math.abs(east - piece.east) - piece.w / 2, 0);
       const dn = Math.max(Math.abs(north - piece.north) - piece.d / 2, 0);
@@ -166,7 +175,7 @@ export function mountC2FrontSeam(heightAt: SeamHeightAt,existingPosts=false) {
     }
     return false;
   }
-  function open() { if (closed) { closed = false; write(); } }
+  function open() { if (plan.supported && closed) { closed = false; write(); } }
   function close() { if (!closed) { closed = true; write(); } }
   function dispose() {
     group.removeFromParent();

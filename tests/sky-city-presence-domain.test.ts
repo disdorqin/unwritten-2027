@@ -7,6 +7,10 @@ import {
   skyCityPresenceEndpoint,
 } from '../src/shared/sky-city-presence-domain.ts';
 import { visitPresenceSnapshot, writePresencePose } from '../tools/voxel-tavern/town-blockout/town-presence-motion.ts';
+import { skyTransferEndpoints } from '../src/shared/sky-city-transfer.ts';
+import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal } from '../src/presence/world-domain-registry.ts';
+import { readFile } from 'node:fs/promises';
+import { isSkyTransferEndpointNear, skyTransferEndpointLocal } from '../tools/voxel-tavern/town-blockout/sky-city-transfer-entry.ts';
 
 test('sky domain preserves the same websocket and poll paths without touching town', () => {
   assert.equal(skyCityPresenceEndpoint('/presence'), '/presence-sky');
@@ -98,4 +102,24 @@ test('sky wire frame is distinct from town and mountain coordinate frames', () =
   const safe = new DataView(new ArrayBuffer(RECORD_BYTES));
   writePresencePose(sky, 0, safe);
   assert.equal(readRecord(new Uint8Array(safe.buffer))?.height, 4600);
+});
+
+test('formal sky transfer actions compare canonical endpoints in the active room-local viewer frame', async () => {
+  const domains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
+  const summitLocal = worldFootToPresenceLocal(domains.get('summit')!, skyTransferEndpoints.summit)!;
+  assert.ok(Math.abs(summitLocal.east - 281) < 1e-9 && Math.abs(summitLocal.north - 6.66) < .01 &&
+    Math.abs(summitLocal.height - 113.5) < 1e-9);
+  assert.deepEqual(worldFootToPresenceLocal(domains.get('sky')!, skyTransferEndpoints.sky),
+    { east: 306, north: 20, height: 46 });
+  const summit = skyTransferEndpointLocal('summit')!;
+  const sky = skyTransferEndpointLocal('sky')!;
+  assert.equal(isSkyTransferEndpointNear('summit', 'summit', summit), true);
+  assert.equal(isSkyTransferEndpointNear('town', 'summit', summit), false, 'wrong room cannot expose a transfer action');
+  assert.equal(isSkyTransferEndpointNear('sky', 'sky', { ...sky, east: sky.east + 2.13 }), false,
+    'outside authored activation radius stays inert');
+
+  const viewer = await readFile(new URL('../tools/voxel-tavern/town-blockout/viewer.ts', import.meta.url), 'utf8');
+  assert.match(viewer, /function skyEndpointNear\(domainId: 'sky' \| 'summit'\)[\s\S]*isSkyTransferEndpointNear\(presence\.currentRoom\(\), domainId/);
+  assert.match(viewer, /if \(skyEndpointNear\('sky'\)\)/);
+  assert.match(viewer, /if \(skyEndpointNear\('summit'\)\)/);
 });
