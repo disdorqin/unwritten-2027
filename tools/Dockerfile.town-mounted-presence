@@ -18,6 +18,6 @@ COPY public/licenses/ ./public/licenses/
 ARG TOWN_RELEASE
 ENV NODE_ENV=production TOWN_RELEASE=${TOWN_RELEASE}
 LABEL org.opencontainers.image.revision=${TOWN_RELEASE}
-RUN mkdir -p /var/lib/unwritten/guest && chown -R node:node /var/lib/unwritten
+RUN mkdir -p /var/lib/unwritten/guest && chown -R node:node /var/lib/unwritten && chmod -R a+rX /app
 USER node
 CMD ["node","--import","tsx","tools/start-town-mounted-release.ts"]
