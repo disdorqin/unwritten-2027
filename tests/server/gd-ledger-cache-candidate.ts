@@ -8,7 +8,7 @@ import type {createAnonymousGuestLedger} from '../../src/presence/anonymous-gues
  * Checked replacements fail on source drift; runtime source is removed after
  * test. No durability operations, authorization checks, or CAS are replaced.
  */
-export async function loadGDLedgerCacheCandidate(){
+export async function loadGDLedgerCacheCandidate(extra?:(source:string)=>string){
  const file=fileURLToPath(new URL('../../src/presence/anonymous-guest-ledger.ts',import.meta.url));
  const original=(await readFile(file,'utf8')).replace(/\r\n/g,'\n');
  let s=original;
@@ -24,6 +24,7 @@ export async function loadGDLedgerCacheCandidate(){
  edit("  try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}","  try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}\n  committed.publish(hash,row);");
  edit('close(){if(closed)return;closed=true;active.clear();closeSync(lock);unlinkSync(lockPath);}',
  'close(){if(closed)return;closed=true;active.clear();committed.clear();closeSync(lock);unlinkSync(lockPath);}');
+ if(extra)s=extra(s);
  // Explicit source-equivalent candidate. Rewrite only relative module specifiers
  // for the temporary isolated module's directory; tsx resolves local .ts files.
  const root=fileURLToPath(new URL('../../.evidence/',import.meta.url));await mkdir(root,{recursive:true});
