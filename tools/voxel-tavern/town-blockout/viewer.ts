@@ -4,6 +4,8 @@ import {
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
+import {createMirrorLakeSculptureIsland} from './mirror-lake-sculpture-island';
+import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
 import { createPineFireActivities, createRegionalCarry, isPineStoryTime } from './town-pine-camp-fire-activity';
 import { readWalkGeometry, type Box, type Ramp, type TownPlot } from './landmark-kit';
@@ -1516,6 +1518,8 @@ function place(plot: Pick<TownPlot, 'id' | 'origin'>, group: Group) {
   craterExteriorDirty=true;
 }
 for (const plot of layout.plots) place(plot, builders[plot.id](plot));
+const mirrorSculptureIsland=createMirrorLakeSculptureIsland((e,n)=>isMirrorLakeIce(e,n)?grid.heightAt(e,n):undefined);
+if(mirrorSculptureIsland){architecture.set('mirror-lake-sculpture-island',mirrorSculptureIsland.group);scene.add(mirrorSculptureIsland.group);}
 place({ id: 'mascot-sheep-pen', origin: [0, 0, 0] }, buildMascotPen(grid.heightAt));
 addNewYearDecor(scene);
 const museumPlot = layout.plots.find(plot => plot.id === 'memorial')!;
@@ -2111,7 +2115,11 @@ panel => openTavernDice(panel, () => {
 }), {
   now: presence.serverNow,
   groundAt: mascotOutdoorGround,
-  follow: () => presence.ownerFollowsMascot() && walking ? ownedMascot : presence.sampleRemoteMascot(),
+  follow: () => {
+    const story=presence.zodiacStars.read()?.story;
+    if(story)return {x:story.point.east,n:story.point.north,ground:story.point.height,yaw:story.yaw,speed:story.speed};
+    return presence.ownerFollowsMascot() && walking ? ownedMascot : presence.sampleRemoteMascot();
+  },
   visible(east, north, feet) {
     if (Boolean(homeReturn) !== isSharedHomePosition(east, north, feet)) return false;
     mascotBounds.center.set(east, feet + .32, -north);
@@ -3580,6 +3588,7 @@ function zodiacAction(){
  const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;
  const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};
  if(held)return;
+ if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};
  for(const stone of s.stones){
   const site=s.sites.find(p=>p.id===stone.id);
   if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
@@ -3594,6 +3603,7 @@ function zodiacAction(){
   }
   if(stone.phase==='origin'&&site?.available&&!site.authoredArt&&near(site.stand,site.reach??1)){
    const prepare=site.prepared<site.steps;
+   if(prepare&&site.preparationKind==='orbit'&&site.resting)return {label:'沿环道绕行 · '+site.prepared+'/3',run(){}};
    return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
   }
  }
@@ -3603,13 +3613,14 @@ const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new M
 let zodiacArtKey='';
 function syncZodiacArt(){
  const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
  if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
  if(!s){zodiacArt.removeFromParent();return;}
  const target=s.domainId==='summit'?cloudRoute.scene:scene;
  target.add(zodiacArt);
  const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
  for(const stone of s.stones){
-  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:.55);
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:stone.id==='tiger'?.94:.55);
   if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
   if(stone.phase==='ring'&&s.domainId==='town'){
    const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');

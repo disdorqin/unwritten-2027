@@ -18,7 +18,7 @@ import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-block
 import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
 import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
 import {createMountedZodiacRuntime} from '../src/presence/mounted-zodiac-runtime';
-import type {StarStoneLocation,ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
+import {zodiacStarStoneIds,type StarStoneLocation,type ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
 import {townOfficeCellar as cellar,cellarToWorld} from '../src/shared/town-office-cellar';
 import {buildTownOfficeLandmark} from '../tools/voxel-tavern/town-blockout/landmark-town-office';
 import {readWalkGeometry} from '../tools/voxel-tavern/town-blockout/landmark-kit';
@@ -45,6 +45,41 @@ test('certify real mounted two-line services, use canonical clocks and support f
   let ritualAt=dawnEpoch+360000,ritualSave:ZodiacStarStoneSave|undefined;
   const ritual=createMountedZodiacRuntime({geometry:policy.zodiacGeometry,store:{load:()=>ritualSave,save:s=>{ritualSave=structuredClone(s);return undefined}},now:()=>ritualAt,nightOpen:()=>true});
   const contact=(peerId:number,p:StarStoneLocation,yaw=0)=>({peerId,available:true,down:false,context:{principalId:String(peerId).repeat(32),domainId:p.layer,domainRevision:1,foot:{...p,yaw},now:ritualAt}});
+  const tiger=policy.zodiacGeometry.sites.find(s=>s.id==='tiger');assert.ok(tiger?.preparation?.kind==='orbit','all eleven actual sites');
+  assert.equal(policy.zodiacGeometry.sites.length,11);
+  const center=tiger.preparation.center,stand=tiger.stand,radius=Math.hypot(center.east-stand.east,center.north-stand.north);
+  const entryPath=[{layer:'town',east:50,north:195,height:10},{layer:'town',east:50,north:198.7,height:10.4},{layer:'town',east:50,north:199.7,height:10.8},{layer:'town',east:50,north:200.6,height:11.2},stand];
+  // Measure continuous entry against the exact restored island treads.
+  const islandModule=await import('../tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island');
+  const islandFixture=islandModule.createMirrorLakeSculptureIsland(()=>10)!;
+  const islandFloors=readWalkGeometry(islandFixture.group).floors;
+  for(const route of [entryPath,[...entryPath].reverse()]){
+   let p=route[0]!;
+   for(let j=1;j<route.length;j++){
+    const a=route[j-1]!,b=route[j]!,count=Math.ceil(Math.hypot(a.east-b.east,a.north-b.north)/.05);
+    for(let i=1;i<=count;i++){
+     const t=i/count,east=a.east+(b.east-a.east)*t,north=a.north+(b.north-a.north)*t;
+     const height=Math.max(10,...islandFloors.filter(f=>Math.hypot(Math.max(0,f.min[0]!-east,east-f.max[0]!),Math.max(0,f.min[2]!+north,-north-f.max[2]!))<.27).map(f=>f.max[1]!));
+     const next={layer:'town',east,north,height};assert.ok(policy.mountedGuestMotion.supportsStep('town',p,next),'island actual stairs '+JSON.stringify({p,next}));p=next;
+    }
+   }
+  }
+  islandFixture.dispose();
+  const tigerC=contact(5,stand),tigerRevision=ritual.snapshot(tigerC).stones.find(s=>s.id==='tiger')!.revision;
+  const begin={action:'prepare',id:'tiger',revision:tigerRevision},take={...begin,action:'pickup'};
+  assert.equal(ritual.action(tigerC,take),false);assert.ok(ritual.action(tigerC,begin));assert.equal(ritual.action(tigerC,begin),false);
+  ritualAt+=500;ritual.observe([contact(5,{...stand,east:stand.east+10})]);assert.equal(ritual.action(tigerC,take),false);
+  assert.ok(ritual.action(tigerC,begin));
+  let previous=stand;
+  for(let i=1;i<=288;i++){
+   const theta=i*Math.PI/48,p={...center,east:center.east+radius*Math.sin(theta),north:center.north-radius*Math.cos(theta)};
+   assert.ok(policy.mountedGuestMotion.supportsStep('town',previous,p));
+   ritualAt+=100;ritual.observe([contact(5,p)]);previous=p;
+   if(i===192)assert.equal(ritual.action(contact(5,p),take),false,'two laps cannot collect');
+  }
+  assert.equal(ritual.snapshot(tigerC).sites.find(s=>s.id==='tiger')!.prepared,3);
+  assert.ok(ritual.action(tigerC,take));assert.equal(ritual.action(contact(6,stand),take),false);
+  console.log('actual tiger loop: 288 continuous supported samples and unique pickup');
   const ox=policy.zodiacGeometry.sites.find(s=>s.id==='ox')!;
   assert.ok(Math.abs(ox.stand.east-416.5)<.01&&Math.abs(ox.stand.north-229)<.01,'approved pine-camp chop datum');
   assert.equal(policy.zodiacGeometry.supports(ox.origin),false,'chopping prop blocks body at its core');
@@ -112,6 +147,34 @@ test('certify real mounted two-line services, use canonical clocks and support f
   console.log('actual forest rhythm, summit overnight and office cellar verified',cellarSteps);
   assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
+  assert.ok(policy.zodiacGeometry.story,'real continuous plaza-to-ring mascot route');
+  console.log('actual Xiaowei route samples',policy.zodiacGeometry.story.route.length);
+  for(const [i,p] of policy.zodiacGeometry.story.route.entries()){assert.ok(policy.zodiacGeometry.supports(p));if(i)assert.ok(policy.mountedGuestMotion.supportsStep('town',policy.zodiacGeometry.story.route[i-1]!,p));}
+  // Explicitly seeded isolated save: eleven historical deposits, not a claim of collecting them in this test.
+  const ceremonyAt=ritualAt+180000;
+  let finaleAt=ritualAt,finaleNight=false;
+  let finaleSave:ZodiacStarStoneSave={version:1,now:finaleAt,goatRevealed:false,stones:zodiacStarStoneIds.map(id=>({id,revision:id==='goat'?0:2,phase:id==='goat'?'sealed':'in-ring'}))};
+  const makeFinale=()=>createMountedZodiacRuntime({geometry:{...policy.zodiacGeometry!,story:{...policy.zodiacGeometry!.story!,nightAt:()=>finaleNight}},store:{load:()=>finaleSave,save:s=>{finaleSave=structuredClone(s);return undefined}},now:()=>finaleAt,nightOpen:()=>false,ceremonyStartAt:ceremonyAt});
+  const finale=makeFinale(),witness=policy.zodiacGeometry.story.route[0]!,witnessC=contact(4,witness);
+  const handoff={action:'handoff',id:'goat',revision:0};
+  finale.observe([witnessC]);assert.equal(finale.snapshot(witnessC).story,undefined);
+  assert.equal(finale.action(witnessC,handoff),false);
+  finaleNight=true;finale.observe([witnessC]);
+  assert.equal(finale.snapshot(witnessC).story?.phase,'approach');
+  for(let i=0;i<1000&&finale.snapshot(witnessC).story?.phase==='approach';i++){finaleAt+=100;finale.observe([witnessC]);}
+  assert.equal(finale.snapshot(witnessC).story?.phase,'resonance');
+  assert.equal(finale.authority.snapshot().goatRevealed,true);assert.equal(finale.authority.snapshot().firstKeyLit,false);
+  assert.equal(finale.action(witnessC,handoff),false);
+  finaleAt+=4000;finale.observe([witnessC]);assert.equal(finale.snapshot(witnessC).story?.phase,'return');
+  for(let i=0;i<1000&&finale.snapshot(witnessC).story?.phase==='return';i++){finaleAt+=100;finale.observe([witnessC]);}
+  assert.equal(finale.snapshot(witnessC).story?.phase,'witness');
+  assert.equal(finale.action(witnessC,handoff),false,'no early key even after resonance');
+  const recovered=makeFinale();recovered.observe([witnessC]);assert.equal(recovered.snapshot(witnessC).story?.phase,'witness');
+  finaleAt=ceremonyAt;recovered.observe([witnessC]);
+  assert.equal(recovered.action(contact(4,policy.zodiacGeometry.ring),handoff),false,'remote handoff denied');
+  assert.ok(recovered.action(witnessC,handoff));assert.equal(recovered.action(witnessC,handoff),false);
+  assert.equal(recovered.authority.snapshot().ringCount,12);assert.equal(makeFinale().authority.snapshot().firstKeyLit,true);
+  console.log('actual Xiaowei path, seeded eleven-ring reveal, ceremony witness and durable key verified');
   console.log('actual starport ground-roll certificate',policy.starport);
   const wing={east:366.62,north:1692.10,height:800,yaw:0};
   assert.equal(policy.supportsSummitWingClaim(wing),true,'actual mounted summit wing rack standing foot');
