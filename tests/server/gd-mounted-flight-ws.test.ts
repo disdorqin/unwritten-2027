@@ -18,7 +18,10 @@ import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/pr
 import {createWorldDomainTransferRouter,type WorldTransferPolicy} from '../../src/presence/world-domain-transfer-router';
 import type {MountedFlightRuntime} from '../../src/presence/mounted-flight-port';
 import type {GoalBFlightRuntimeSnapshot} from '../../src/shared/goal-b-flight-wire';
+import {loadGDLedgerCacheCandidate} from './gd-ledger-cache-candidate';
 test('GD actual mounted Presence WS launch, scheduled controls and durable rolling restart',{timeout:300000},async()=>{
+ const candidate=process.env.GD_LEDGER_CACHE_CANDIDATE==='1'?await loadGDLedgerCacheCandidate():undefined;
+ const makeLedger=candidate?.createAnonymousGuestLedger??createAnonymousGuestLedger;
  const dir=await mkdtemp(join(tmpdir(),'gd-flight-ws-'));
  let now=1000,wall=1795850001000;
  const inventory=createUndergroundInventoryStore(dir);
@@ -31,7 +34,7 @@ test('GD actual mounted Presence WS launch, scheduled controls and durable rolli
  function profile(){return Object.fromEntries(Object.entries(measurements).map(([k,v])=>{const s=v.slice().sort((a,b)=>a-b);return [k,{count:v.length,totalMs:v.reduce((a,b)=>a+b,0),p95Ms:s[Math.floor(s.length*.95)],maxMs:s.at(-1)}];}));}
  const wait=async<T>(f:()=>T|undefined)=>{for(let i=0;i<1000;i++){const v=f();if(v!==undefined)return v;await delay(2);}throw Error('WS timeout '+JSON.stringify({state,tail:frames.slice(-2)}));};
  const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>runtime?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
- const boot=async()=>{ledger=createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>wall});server=await createPresenceServer({host:'127.0.0.1',port:0,now:()=>now,wallNow:()=>wall,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-flight-fixture',domainId:'mountain'}],anonymousGuest:ledger,cableLineAuthority:authority,mountedGuestMotion:policy.mountedGuestMotion,mountedFlight:{inventory,readKeyOne:()=>false,create:(tx,fuel)=>{
+ const boot=async()=>{ledger=makeLedger(dir,{secureCookie:false,now:()=>wall});server=await createPresenceServer({host:'127.0.0.1',port:0,now:()=>now,wallNow:()=>wall,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-flight-fixture',domainId:'mountain'}],anonymousGuest:ledger,cableLineAuthority:authority,mountedGuestMotion:policy.mountedGuestMotion,mountedFlight:{inventory,readKeyOne:()=>false,create:(tx,fuel)=>{
   const r=policy.createFlightRuntime!({...tx,context:id=>record('context',()=>tx.context(id)),readFlight:id=>record('readFlight',()=>tx.readFlight(id)),commitFlight:(...args)=>record('commitFlight',()=>tx.commitFlight(...args))},id=>record('fuel',()=>fuel(id)));
   return runtime={...r,async tick(id){const t=performance.now();try{return await r.tick(id);}finally{measurements.tick!.push(performance.now()-t);}}};
  }},resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:[...policy.worldTransferPolicies,flightTransfer]}),connectionLog(){}});};
@@ -162,5 +165,5 @@ test('GD actual mounted Presence WS launch, scheduled controls and durable rolli
   const sorted=times.slice().sort((a,b)=>a-b);
   console.log(JSON.stringify({kind:'full-ws-flight',ticks:times.length,wallMs:performance.now()-start,p95RoundTripMs:sorted[Math.floor(sorted.length*.95)],maxRoundTripMs:sorted.at(-1),high,final:last,restored:restored.restoredWorldFoot}));
 
- }finally{await close();policy.dispose();await rm(dir,{recursive:true,force:true});}
+ }finally{await close();policy.dispose();await rm(dir,{recursive:true,force:true});await candidate?.dispose();}
 });
