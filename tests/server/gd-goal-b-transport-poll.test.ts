@@ -75,6 +75,7 @@ test('real HTTP POLL mounted elevator, ambiguous response, private snapshot and 
   assert.ok(client.request({action:'exit'}));
   await poll({events:outgoing.splice(0).map(d=>({t:'text',d}))},true);client.invalidate();
   await until(()=>!client.locked()&&ledger.checkpointForPrincipal(b.principal)?.foot?.height===-6);
+  assert.equal(client.view()?.acceptedFoot?.height,-6,'subsequent state reconstructs a lost exit receipt without any new walking pose');
   await advance();await poll({state:pose({...source,height:-6})});
   assert.equal(acceptedFoot?.height,-6);
   assert.equal((await post('/presence/poll',undefined,session)).status,401);

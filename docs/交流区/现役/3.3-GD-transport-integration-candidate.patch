@@ -98,7 +98,7 @@ index 66dcd699..e751c9b8 100644
  }
  export type AnonymousGuestLedger=ReturnType<typeof createAnonymousGuestLedger>;
 diff --git a/src/presence/server.ts b/src/presence/server.ts
-index aeb5d131..786e8d92 100644
+index cca23f50..dd5a25f9 100644
 --- a/src/presence/server.ts
 +++ b/src/presence/server.ts
 @@ -34,6 +34,8 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
@@ -233,7 +233,7 @@ index aeb5d131..786e8d92 100644
    }
    function publishZodiac(peer:Peer,force=false){
      if(!options.mountedZodiac)return;
-@@ -1757,7 +1841,7 @@ export async function createPresenceServer(options: Options = {}) {
+@@ -1758,7 +1842,7 @@ export async function createPresenceServer(options: Options = {}) {
     * checkpoints every five seconds and flush on graceful disconnect. */
    function checkpointGuestWalk(peer:Peer,flush=false){
      if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
@@ -242,7 +242,7 @@ index aeb5d131..786e8d92 100644
      const time=now();
      if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
      const d=worldDomains.get(peer.worldDomain),r=peer.record;
-@@ -1899,7 +1983,7 @@ export async function createPresenceServer(options: Options = {}) {
+@@ -1900,7 +1984,7 @@ export async function createPresenceServer(options: Options = {}) {
      }
      if (peer.worldDomain !== defaultWorldDomain &&
          message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
@@ -251,7 +251,7 @@ index aeb5d131..786e8d92 100644
      // Do not interpret compressed coordinates as old town game positions.
      if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
      if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
-@@ -1957,7 +2041,8 @@ export async function createPresenceServer(options: Options = {}) {
+@@ -1958,7 +2042,8 @@ export async function createPresenceServer(options: Options = {}) {
          return;
        }
        if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
@@ -261,7 +261,7 @@ index aeb5d131..786e8d92 100644
        if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
        if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
        if(message.kind==='cable-ride-request'){
-@@ -2235,7 +2320,7 @@ export async function createPresenceServer(options: Options = {}) {
+@@ -2236,7 +2321,7 @@ export async function createPresenceServer(options: Options = {}) {
        record.north = Math.min(record.north, Math.round(domain.depth * 100));
        record.height = Math.min(record.height, Math.round(domain.height * 100));
      }
@@ -270,7 +270,7 @@ index aeb5d131..786e8d92 100644
      if (peer.record?.seq === record.seq) return;
      if(options.mountedGuestMotion){
        const previous=peer.record;
-@@ -2393,7 +2478,7 @@ export async function createPresenceServer(options: Options = {}) {
+@@ -2394,7 +2479,7 @@ export async function createPresenceServer(options: Options = {}) {
    const tick = setInterval(() => {
      const time = now();
      sweepWorldResumeTickets(time);
@@ -280,7 +280,7 @@ index aeb5d131..786e8d92 100644
      for (const peer of [...peers.values()]) {
        if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {
 diff --git a/src/presence/mounted-cable-policy.ts b/src/presence/mounted-cable-policy.ts
-index efcf1fb0..3d2bdb23 100644
+index 1ab1aeb2..e8e0904c 100644
 --- a/src/presence/mounted-cable-policy.ts
 +++ b/src/presence/mounted-cable-policy.ts
 @@ -5,6 +5,7 @@ import type {PresenceCableRideResolver} from './start.js';
@@ -301,25 +301,25 @@ index efcf1fb0..3d2bdb23 100644
   undergroundRuntime?:MountedUndergroundRuntime;
   /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
 diff --git a/src/presence/start.ts b/src/presence/start.ts
-index b687d71f..15370a15 100644
+index 136e3d96..106fd683 100644
 --- a/src/presence/start.ts
 +++ b/src/presence/start.ts
-@@ -54,7 +54,7 @@ export type PresenceStartOptions = Readonly<{
+@@ -55,7 +55,7 @@ export type PresenceStartOptions = Readonly<{
    /** Server-owned policies only, supplied by the real geometry/receipt owner. */
    worldTransferPolicies?: readonly WorldTransferPolicy[];
    /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
--  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
-+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
++  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
  }>;
  
  const legacyPresenceRoomPorts = Object.freeze([
-@@ -143,14 +143,19 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
+@@ -144,9 +144,14 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
    const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
    let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
    const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
--  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
-+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
-   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
+-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
++  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,ceremonyStartAt,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
 +  if(guestLedger&&cablePolicy?.prepareAcceptedDomains&&!await cablePolicy.prepareAcceptedDomains(guestLedger.acceptedDomains()))throw Error('Persisted expedition geometry not ready');
    let mountedFlight:MountedFlightRuntime|undefined;
 +  let mountedGoalB:import('./mounted-goal-b-transport-port.js').MountedGoalBTransport|undefined;
@@ -328,14 +328,17 @@ index b687d71f..15370a15 100644
 +    resolve:(r,id)=>mountedGoalB?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
    const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
    const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
+   const first=cablePolicy?.firstShaftPolicy,returnShaft=cablePolicy?.returnShaftPolicy;
+@@ -156,7 +161,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
+   }};
    const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
      principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
--      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
-+      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[]),...(goalBFactory?[wingTransfer]:[])],authenticatedPrincipal:true}):undefined;
+-      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
++      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[]),...(goalBFactory?[wingTransfer]:[])],authenticatedPrincipal:true}):undefined;
    const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
    const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
    if(passportDir)await mkdir(passportDir,{recursive:true});
-@@ -160,6 +165,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
+@@ -166,6 +171,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
      ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
      ...(guestLedger?{anonymousGuest:guestLedger}:{}),
      ...(mountedZodiac?{mountedZodiac}:{}),

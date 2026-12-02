@@ -95,11 +95,12 @@ export function createWeiyangElevatorAuthority(ship:Ship,host:WeiyangElevatorHos
  function tick(){const p=chain.then(async()=>{await settleEmpty();return sync();});chain=p.then(()=>{},()=>{});return p;}
  function packet(id:string,domainRevision:number,version:number,exitFoot?:Foot):ElevatorPacket|undefined{
   const frame=sync();if(!frame)return;
-  const own=frame.rider===id&&frame.domainRevision===domainRevision,c=context(id);
+  const own=frame.rider===id&&frame.domainRevision===domainRevision,c=context(id),stationary=host.context(id);
+  const acceptedFoot=!own&&stationary?.principalId===id&&stationary.connected&&stationary.domainId==='weiyang-hub'&&stationary.domainRevision===domainRevision&&finite(stationary.foot)&&deckAt(stationary.foot)?{...stationary.foot}:undefined;
   const actionReady=!!c&&c.domainRevision===domainRevision&&(own?frame.complete:
    !frame.presentation.target&&!frame.presentation.occupied&&(!!atCar(c.foot)||!!atCall(c.foot)));
   return {domainId:'weiyang-hub',domainRevision,version,frame:frame.presentation,complete:frame.complete,actionReady,
-   ...(own&&frame.passengerFoot?{passengerFoot:frame.passengerFoot}:{}),...(exitFoot?{exitFoot}:{})};
+   ...(own&&frame.passengerFoot?{passengerFoot:frame.passengerFoot}:{}),...(exitFoot?{exitFoot}:{}),...(acceptedFoot?{acceptedFoot}:{})};
  }
  return {action,tick,packet,snapshot:()=>sync(),blocksMotion:(id:string)=>host.read().trip?.rider?.id===id,atCall,atCar};
 }

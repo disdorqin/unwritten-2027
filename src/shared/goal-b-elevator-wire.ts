@@ -7,6 +7,8 @@ export type ElevatorPacket=Readonly<{
  frame:ElevatorPresentation;complete:boolean;actionReady:boolean;passengerFoot?:ElevatorFoot;
  /** Atomic exit acceptance carries the real target deck foot, not client input. */
  exitFoot?:ElevatorFoot;
+ /** Current server-accepted stationary foot, also recovers a lost exit reply. */
+ acceptedFoot?:ElevatorFoot;
 }>;
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const deck=(v:unknown):v is ElevatorDeck=>v==='lower'||v==='middle'||v==='upper';
@@ -27,5 +29,6 @@ export function validElevatorPacket(v:unknown):v is ElevatorPacket{
  return obj(v)&&v.domainId==='weiyang-hub'&&int(v.domainRevision)&&int(v.version)&&Number(v.version)>0&&
   validElevatorPresentation(v.frame)&&typeof v.complete==='boolean'&&typeof v.actionReady==='boolean'&&
   (v.passengerFoot===undefined||v.frame.occupied&&foot(v.passengerFoot))&&
-  (v.exitFoot===undefined||!v.frame.occupied&&foot(v.exitFoot))&&!(v.passengerFoot&&v.exitFoot);
+  (v.exitFoot===undefined||!v.frame.occupied&&foot(v.exitFoot))&&
+  (v.acceptedFoot===undefined||v.passengerFoot===undefined&&foot(v.acceptedFoot))&&!(v.passengerFoot&&v.exitFoot);
 }

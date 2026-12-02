@@ -5056,7 +5056,8 @@ function renderWeiyang(frameSeconds: number) {
    const f=car?.passengerFoot;
    if(f){x=f.east;n=f.north;ground=f.height;}
   }else if(elevatorPresented){
-   if(car?.exitFoot){x=car.exitFoot.east;n=car.exitFoot.north;ground=car.exitFoot.height;yaw=car.exitFoot.yaw;}
+   const landed=car?.exitFoot??car?.acceptedFoot;
+   if(landed){x=landed.east;n=landed.north;ground=landed.height;yaw=landed.yaw;}
    else {
     // Receipt cleared without an exit frame: use last accepted foot,
     // never the locally rendered car height.
