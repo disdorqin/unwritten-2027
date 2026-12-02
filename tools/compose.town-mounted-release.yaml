@@ -1,0 +1,53 @@
+# Explicit 3.5 candidate. Do NOT combine with the legacy per-room overrides.
+services:
+  web:
+    image: unwritten-town-preview:${TOWN_RELEASE:?exact release SHA required}
+    build:
+      context: ..
+      dockerfile: tools/Dockerfile.town-preview
+      args:
+        TOWN_RELEASE: ${TOWN_RELEASE:?exact release SHA required}
+    restart: unless-stopped
+    environment:
+      TOWN_PREVIEW_SITE: ${TOWN_PREVIEW_SITE:-town.disdorqin.cn}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+      - caddy_config:/config
+      - ./Caddyfile.town-mounted-release:/etc/caddy/Caddyfile:ro
+  presence:
+    image: unwritten-town-mounted-presence:${TOWN_RELEASE:?exact release SHA required}
+    build:
+      context: ..
+      dockerfile: tools/Dockerfile.town-mounted-presence
+      args:
+        TOWN_RELEASE: ${TOWN_RELEASE:?exact release SHA required}
+    restart: unless-stopped
+    network_mode: "service:web"
+    environment:
+      PRESENCE_HOST: "127.0.0.1"
+      PRESENCE_PORT: "8090"
+      PRESENCE_UNIFIED_DOMAINS: "on"
+      PRESENCE_PERSISTENT_GUESTS: "on"
+      PRESENCE_GUEST_LEDGER_DIR: /var/lib/unwritten/guest
+      PRESENCE_WAKE_FRONT_ON_START: "on"
+      TOWN_NIGHT_BEACON_RECEIPT: /var/lib/unwritten/guest/night-beacon.json
+      TOWN_WEATHER_WARNING_RECEIPT: /var/lib/unwritten/guest/weather-warning.json
+      TOWN_NIGHT_SCHEDULE: "${TOWN_NIGHT_SCHEDULE:-}"
+      PRESENCE_TIERS: "${PRESENCE_TIERS:-}"
+      TEST_FIREWORKS: "off"
+      OWNER_KEY: "${OWNER_KEY:-}"
+    volumes:
+      - guest_ledger:/var/lib/unwritten/guest
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8090/healthz').then(async r=>{if(!r.ok||(await r.text())!=='town-preview '+process.env.TOWN_RELEASE)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 120s
+volumes:
+  certificates:
+  caddy_config:
+  guest_ledger:

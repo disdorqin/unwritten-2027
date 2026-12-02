@@ -40,6 +40,8 @@ export type PresenceCableRideResolver = NonNullable<
 export type PresenceStartOptions = Readonly<{
   /** Explicit 3.5 operator release exception. Never accepted from clients. */
   wakeFrontOnStart?:boolean;
+  /** Explicit HTTPS reverse-proxy entry, still bound to loopback. */
+  secureGuestCookie?:boolean;
   /** Explicit, server-owned F2 policy; absent keeps forging closed. */
   forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
   /** Original story authority only. Absent is locked, never a default grant. */
@@ -136,7 +138,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     await access(dir,constants.R_OK|constants.W_OK);
     passport=createSummitPassportGuestAuthority(Buffer.from(secret,'hex'),createSummitPassportFileStore(dir));
   }
-  const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:false}):undefined;
+  const guestLedger=guestDirectory?createAnonymousGuestLedger(guestDirectory,{secureCookie:options.secureGuestCookie===true}):undefined;
   let server:Awaited<ReturnType<typeof createPresenceServer>>;
   let cableLineAuthority:ReturnType<typeof createCableLineAuthority>;
   let cablePolicy:MountedCablePolicy|undefined;
