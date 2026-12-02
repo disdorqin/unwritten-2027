@@ -80,7 +80,10 @@ export function createMountedPresenceSky(){
  // Survey the real south perimeter opening along the authored landing lane.
  // The last fully supported walking foot, not an off-island review anchor,
  // is the only permitted snow-wing departure.
+ let cachedDeparture:Readonly<AircraftPoint&{heading:number}>|undefined;
  function wingDeparture(){
+  if(disposed)return;
+  if(cachedDeparture)return cachedDeparture;
   const h=ready();if(!h)return;
   const x=(skyCityLandingLane.xMin+skyCityLandingLane.xMax)/2;
   let p=skyCityApproachSite.toWorld({x,y:0,z:skyCityLandingLane.zMax});
@@ -91,7 +94,7 @@ export function createMountedPresenceSky(){
     // A collision in the opening is not a certified cliff.
     const ahead={...p,north:p.north-2.5};
     if(h.surfaceAt(ahead.east,ahead.north,Math.PI,p.height+.025)||flightBlocked({...ahead,height:p.height},1.9)||flightBlocked(p,1.9))return;
-    return Object.freeze({...p,heading:Math.PI});
+    return cachedDeparture=Object.freeze({...p,heading:Math.PI});
    }
    p=next;
   }

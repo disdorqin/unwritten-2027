@@ -9,6 +9,8 @@ import {createAircraftFlight,type AircraftThrottle,type AircraftWorld} from '../
 import {createFlightThrust} from '../src/shared/flight-thrust';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {createGoalBSkyWingReturn} from '../tools/voxel-tavern/town-blockout/goal-b-sky-wing-return';
+import type {SkyWingRecord} from '../src/shared/goal-b-sky-wing-wire';
+import {createGoalBSkyWingClient} from '../tools/voxel-tavern/town-blockout/goal-b-sky-wing-client';
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v)),angle=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 test('GD full physical route against the actual GC mounted world, measure fixed step cost',{timeout:180000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'gd-flight-profile-'));
@@ -49,6 +51,24 @@ test('GD full physical route against the actual GC mounted world, measure fixed 
   const departure=wing.departure;assert.ok(departure,'real south opening');console.log('real wing departure',departure);
   assert.equal(wing.launch(false,departure),false);assert.equal(wing.launch(true,{...departure,north:departure.north+2}),false);
   assert.ok(wing.launch(true,departure),'physical opening and 15m drop');
+  let wingNow=1000,stored:SkyWingRecord={domainRevision:4,revision:0,inputSequence:0,checkpoint:null},claimed=false;
+  const source={east:departure.east,north:departure.north,height:departure.height,yaw:Math.PI};
+  const id='isolated-authority-rider';
+  const host={
+    now:()=>wingNow,tickSeconds:()=>.1,canUseSnowWing:(p:string)=>p===id&&claimed,
+    context:(p:string)=>p===id?{principalId:id,domainId:'sky',domainRevision:4,foot:source,fresh:true,connected:true}:undefined,
+    read:(p:string)=>p===id?structuredClone(stored):undefined,
+    commit(p:string,prior:SkyWingRecord,next:SkyWingRecord,guard:()=>boolean){if(p!==id||JSON.stringify(prior)!==JSON.stringify(stored)||!guard())return false;stored=structuredClone(next);return true;}
+  };
+  assert.ok(policy.createSkyWingRuntime);
+  let runtime=policy.createSkyWingRuntime(host);
+  assert.equal(await runtime.action(id,{action:'launch'}),false);claimed=true;
+  assert.equal(await runtime.action(id,{action:'launch',height:750}),false);
+  assert.ok(await runtime.action(id,{action:'launch'}));
+  const client=createGoalBSkyWingClient(()=>true,()=>wingNow);
+  client.join('sky',4);assert.ok(client.receive(runtime.snapshot(id,1)));assert.ok(client.locked());
+  assert.equal(runtime.allowsTransfer(id,'town'),false);
+  assert.equal(await runtime.action('foreign',{action:'launch'}),false);
   // Find a real unobstructed ground circle with a conservative landing
   // buffer. No collision owner is bypassed in order to choose a route.
   let clearing:{east:number;north:number}|undefined;
@@ -91,10 +111,28 @@ test('GD full physical route against the actual GC mounted world, measure fixed 
     const desired=tangent+Math.max(-.7,Math.min(.7,(r-18.2)*.08));
     turn=clamp(.95+2*angle(desired-w.heading));
    }
+   wingNow+=100;
+   // Actual mounted geometry, with an explicitly isolated CAS fixture.
+   assert.ok(await runtime.action(id,{action:'controls',controls:{sequence:2*i+1,pitch:0,turn}}));
+   if(i===800){
+    const snap=runtime.snapshot(id,2000);runtime.disconnect(id);runtime=policy.createSkyWingRuntime(host);
+    assert.deepEqual(runtime.snapshot(id,2000),snap);
+    assert.equal(await runtime.action(id,{action:'controls',controls:{sequence:2*i+1,pitch:0,turn}}),false);
+    assert.ok(await runtime.action(id,{action:'controls',controls:{sequence:2*i+2,pitch:0,turn}}));
+   }
+   assert.ok(await runtime.tick(id));
    const r=wing.tick(.1,{turn,pitch:0});peak=Math.max(peak,r.flight!.horizontalMetres);
+   assert.deepEqual(stored.checkpoint?.engine.flight,wing.checkpoint()?.engine.flight);
    if(i%400===0||r.status!=='flying')console.log('wing',i,mode,JSON.stringify(r));
    if(r.status!=='flying')break;
   }
   const returned=wing.snapshot();assert.equal(returned.status,'landed',JSON.stringify(returned));assert.ok(returned.arrival);assert.ok(peak>1000);
+  const packet=runtime.snapshot(id,3000)!;assert.equal(packet.arrivalDomain,'town');assert.ok(client.receive(packet));assert.equal(client.receive({...packet,domainRevision:3,version:3001}),false);
+  const req={principalId:id,playerId:'peer',requestId:'gd-wing-land',sourceDomain:'sky',sourceRevision:4,acceptedPose:source,targetDomain:'town'};
+  assert.equal((await runtime.transfer.resolve({...req,principalId:'foreign'},id)).kind,'rejected');
+  assert.equal((await runtime.transfer.resolve({...req,targetDomain:'west'},id)).kind,'rejected');
+  const accepted=await runtime.transfer.resolve(req,id);assert.equal(accepted.kind,'accepted');
+  if(accepted.kind==='accepted')assert.deepEqual(accepted.landing,{...returned.arrival.foot,yaw:returned.flight!.heading});
+  console.log('sky-wing runtime CAS and private client: actual mounted roundtrip, restored at tick 800, correct landing proposal');
  }finally{policy.dispose();await rm(dir,{recursive:true,force:true});}
 });

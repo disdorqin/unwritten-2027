@@ -653,7 +653,11 @@ const elevatorButtons=(['lower','middle','upper'] as const).map((deck,i)=>{
 });
 document.body.append(elevatorPanel);
 let elevatorPresented=false;
-const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();};
+let skyWingPresented=false;
+const skyWingExit=document.createElement('button');skyWingExit.type='button';skyWingExit.textContent='结束滑翔 · 确认落地';
+Object.assign(skyWingExit.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px'});
+skyWingExit.hidden=true;skyWingExit.addEventListener('click',()=>void requestWingArrival());document.body.append(skyWingExit);
+const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();presence.goalBSkyWing.release();};
 window.addEventListener('blur',releaseFlightControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseFlightControls();});
 window.addEventListener('pagehide',releaseFlightControls);
@@ -814,6 +818,23 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
   } catch {
     announceActivity('转场连接中断，位置保持在服务端最后受理区域。');
   } finally { skyTransferPending = false; }
+}
+async function requestWingArrival(){
+ const packet=presence.goalBSkyWing.snapshot(),target=packet?.arrivalDomain;
+ if(skyTransferPending||presence.currentRoom()!=='sky'||packet?.record.checkpoint?.status!=='landed'||!target)return;
+ skyTransferPending=true;desktopLook.release();
+ try{
+  if(target==='summit'&&!await cloudRoute.prepare())return;
+  const reply=await presence.requestWorldDomainTransfer(target);
+  if(reply.kind!=='accepted'||reply.domain!==target){announceActivity('雪翼落地尚未受理，保持最后服务端状态。');return;}
+  const foot=presence.acceptWorldDomainTransfer(reply,target==='summit'?cloudRoute.scene:scene);
+  if(!foot)return;
+  if(target==='summit'&&!cloudRoute.active()&&!cloudRoute.enterAt({east:300,north:668,height:347},()=>true)){summitRestorePending=true;return;}
+  resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
+  skyCityViewKind='ground';skyCityHost.update({kind:'ground'},0);
+  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
+  announceActivity('雪翼返航 · 服务端已受理真实落地。');
+ }catch{announceActivity('雪翼返航连接中断，保留最后受理状态。');}finally{skyTransferPending=false;}
 }
 // The S-1 gate is a physical, server-authorized transition. No local
 // chapter flag, door animation, or inventory grant can admit a player.
@@ -3579,6 +3600,9 @@ function syncZodiacArt(){
 }
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;
+  const wing=presence.goalBSkyWing.snapshot();
+  if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;
+  if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};
   const flight=presence.goalBFlight.snapshot();
   if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;
   if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){
@@ -3846,7 +3870,7 @@ const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'
 const forwardKey = (code: string) => code === 'KeyW' || code === 'ArrowUp';
 const forwardHeld = () => keys.has('KeyW') || keys.has('ArrowUp');
 function lookAllowed() {
-  return walking && !presence.goalBFlight.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
+  return walking && !presence.goalBFlight.locked() && !presence.goalBSkyWing.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
 function moveAllowed() { const s=presence.undergroundRuntime.read()?.survival;return !s?.down&&!s?.spawn&&lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
@@ -3922,6 +3946,11 @@ touchJump.addEventListener('click', requestJumpAction);
 addEventListener('keydown', e => {
   if (townSettings.open || placeCard.open || museumVisit.dialog.open || presence.chatFocused() ||
       e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
+  if(presence.goalBSkyWing.locked()){
+    if(e.code==='KeyE'&&!e.repeat&&presence.goalBSkyWing.snapshot()?.arrivalDomain){e.preventDefault();void requestWingArrival();}
+    else if(/^Key[AWSD]$/.test(e.code)&&flightInput.keyDown(e.code,e.repeat))e.preventDefault();
+    return;
+  }
   if(presence.goalBFlight.locked()){
     if(e.code==='KeyE'&&!e.repeat&&presence.goalBFlight.snapshot()?.awaitingSky){e.preventDefault();void requestSkyDomain('sky');}
     else if(flightInput.keyDown(e.code,e.repeat))e.preventDefault();
@@ -3971,7 +4000,7 @@ addEventListener('keydown', e => {
   }
 });
 addEventListener('keyup', e => {
-  if(flightInput.keyUp(e.code)&&presence.goalBFlight.locked()){e.preventDefault();return;}
+  if(flightInput.keyUp(e.code)&&(presence.goalBFlight.locked()||presence.goalBSkyWing.locked())){e.preventDefault();return;}
   if (e.code === 'KeyE' && (townSettings.open || placeCard.open || museumVisit.dialog.open || presence.chatFocused())) {
     snowControls.cancel();
   }
@@ -4919,6 +4948,28 @@ function renderAcceptedFlight(frameSeconds:number){
  renderer.render(scene,camera);profileExpeditionFrame(frameSeconds,!!air);
 }
 
+function renderSkyWing(frameSeconds:number){
+ const dt=Math.min(.25,frameSeconds),state=presence.goalBSkyWing.view(),flight=state?.record.checkpoint?.engine.flight;
+ if(!skyWingPresented){resetMovement();flightInput.reset();skyWingPresented=true;}
+ presence.suspendGuestPose(true);presence.update(dt);
+ const live=presence.goalBSkyWing.fresh(),control=live&&state?.record.checkpoint?.status==='flying'&&!document.hidden&&!townSettings.open&&!placeCard.open&&!presence.chatFocused();
+ touchWalk.setAllowed(control);
+ if(control){const input=flightInput.sample();presence.goalBSkyWing.controls(Math.max(-1,Math.min(1,(input.pitch??0)+touchWalk.axes.forward)),Math.max(-1,Math.min(1,(input.turn??0)+touchWalk.axes.right)));}
+ else flightInput.reset();
+ skyWingExit.hidden=!state?.arrivalDomain;skyWingExit.disabled=!live||skyTransferPending;
+ if(flight){
+  const p=presence.goalBSkyWing.camera()??flight;faceFrom(p.east,p.north,p.height+eye,p.heading,0);
+  productionRidge?.updateView(p.east,p.north,true);skyCityHost.update({kind:'aircraft',feet:p},dt);
+  if(skyCityHost.frame.parent&&skyCityHost.frame.parent!==scene)scene.add(skyCityHost.frame);
+  const skyFrame=updateNightSky();applyNightSide(skyFrame);
+  const weather=presence.getTownOutdoorWeather();skyClouds.update(ceremonyClock.now(),{weather,night:nightMode,sky:skyFrame.sample});
+  if(weather)frontRidgeCloudBand.applyOutdoorWeather(weather);frontRidgeCloudBand.update(dt);
+  element('position').textContent=state?.arrivalDomain?'雪翼 · 已停稳，E 确认落地':!live?'雪翼 · 等待连接恢复':`雪翼 · 高度 ${flight.height.toFixed(1)}m · 速度 ${flight.speed.toFixed(1)}m/s`;
+ }
+ element('help').textContent='W/S 俯仰 · A/D 转向 · 无动力滑翔 · E 确认受理落地';
+ crosshair.hidden=true;touchJump.disabled=true;museumMapButton.hidden=true;snowballControls.hidden=true;refreshPlayerControls();
+ renderer.render(scene,camera);profileExpeditionFrame(frameSeconds,!!flight);
+}
 function renderSkyCity(frameSeconds: number) {
   const dt = Math.min(.25, frameSeconds);
   const { forward, right, sprint } = walkingAxes();
@@ -5059,6 +5110,15 @@ renderer.setAnimationLoop(now => {
     skyCityHost.update({kind:'ground'},0);
    }
    presence.suspendGuestPose(false);
+  }
+  if(presence.goalBSkyWing.locked()){renderSkyWing(frameSeconds);return;}
+  if(skyWingPresented){
+   skyWingPresented=false;skyWingExit.hidden=true;flightInput.reset();presence.suspendGuestPose(false);
+   if(presence.currentRoom()==='sky'){
+    const accepted=presence.acceptedWorldDomainFoot();
+    if(accepted?.domainId==='sky'){x=accepted.east;n=accepted.north;ground=accepted.height;yaw=accepted.yaw;}
+    if(presence.goalBSkyWing.snapshot()?.record.checkpoint?.status==='rejected')announceActivity('雪翼路线受阻，恢复服务端最后受理的天空城脚点。');
+   }
   }
   if (presence.currentRoom() === 'sky') {skyCityScene.add(skyCityHost.frame); renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }

@@ -30,7 +30,7 @@ export function createCableTransportLease(now:()=>number=()=>performance.now()){
 /** A lost HTTP response can follow server acceptance. Never replay
  * non-idempotent cable actions automatically after an ambiguous failure. */
 export function retryablePollEvents(events:readonly (string|Uint8Array)[]){
- return events.filter(e=>{if(typeof e!=='string')return true;try{const m=JSON.parse(e);return !(m?.type==='event'&&(m.kind==='cable-repair'||m.kind==='cable-release-summit'||m.kind==='flight-action'||m.kind==='underground-action'||m.kind==='weiyang-elevator-action'));}catch{return true;}});
+ return events.filter(e=>{if(typeof e!=='string')return true;try{const m=JSON.parse(e);return !(m?.type==='event'&&(m.kind==='cable-repair'||m.kind==='cable-release-summit'||m.kind==='flight-action'||m.kind==='underground-action'||m.kind==='weiyang-elevator-action'||m.kind==='sky-wing-action'));}catch{return true;}});
 }
 
 export function bytesToBase64(bytes: Uint8Array): string {

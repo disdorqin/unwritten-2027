@@ -19,6 +19,7 @@ import {createMountedPresenceWestWalk} from './mounted-presence-west-walk';
 import {createMountedPresenceUnderground} from './mounted-presence-underground';
 import {createMountedPresenceSky,surveyMountedStarport} from './mounted-presence-sky';
 import {createGoalBMountedAircraftWorld} from './goal-b-mounted-aircraft-world';
+import {createGoalBSkyWingRuntime,type SkyWingHost} from './goal-b-sky-wing-runtime';
 import {createGoalBMountedFlightRuntime} from './goal-b-mounted-flight-runtime';
 import {createGoalBInventoryFlightHost} from './goal-b-flight-inventory-host';
 import type {MountedFlightFactory} from '../../../src/presence/mounted-flight-port';
@@ -260,6 +261,15 @@ export async function createMountedPresenceCablePolicy(context:Context){
   }):undefined;
   const createFlightRuntime:MountedFlightFactory|undefined=inventory&&aircraft?.certificate.ok&&aircraft.assemblySupported?
     (tx,fuelSeconds)=>createGoalBMountedFlightRuntime(aircraft,createGoalBInventoryFlightHost({...inventory,fuelSeconds},tx)):undefined;
+  const createSkyWingRuntime=aircraft?.certificate.ok&&sky.wingDeparture()?(host:SkyWingHost)=>createGoalBSkyWingRuntime({
+    sky,air:aircraft.world,landing(p){
+     const f=aircraft.world.surfaceAt(p.east,p.north,0,p.height+.03);
+     if(!f||f.kind==='water'||Math.abs(p.height-f.height)>.03)return;
+     for(const domainId of ['town','mountain','west','summit'] as const){
+      const foot={...p,yaw:0};if(supportsStep(domainId,foot,foot,0))return {domainId,foot:{east:p.east,north:p.north,height:p.height}};
+     }
+    }
+   },host):undefined;
   const pryAt=new Map<string,number>();
   function authorizeMountedCableRepair(r:MountedRepairRequest){
    const line=lines[r.line],registration=domains.get(r.domainId);
@@ -280,7 +290,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,zodiacGeometry,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,undergroundMineCombatRuntime:underground?.mineCombat?.runtime,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,createSkyWingRuntime,zodiacGeometry,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,undergroundMineCombatRuntime:underground?.mineCombat?.runtime,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,aircraft,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

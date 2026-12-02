@@ -1,9 +1,10 @@
 import {createSnowWingFlight,snowWingSpec,type SnowWingInput,type SnowWingCheckpoint} from '../../../src/shared/snow-wing';
 import type {AircraftPoint,AircraftWorld} from '../../../src/shared/aircraft-flight';
 import type {createMountedPresenceSky} from './mounted-presence-sky';
-type Landing=Readonly<{domainId:'town'|'mountain'|'west'|'summit';foot:AircraftPoint}>;
-export type SkyWingReturnCheckpoint=Readonly<{status:'flying'|'landed'|'rejected';engine:SnowWingCheckpoint;reason?:string}>;
-type World=Readonly<{
+import type {SkyWingReturnCheckpoint,SkyWingDomain} from '../../../src/shared/goal-b-sky-wing-wire';
+export type {SkyWingReturnCheckpoint} from '../../../src/shared/goal-b-sky-wing-wire';
+type Landing=Readonly<{domainId:SkyWingDomain;foot:AircraftPoint}>;
+export type SkyWingWorld=Readonly<{
  sky:ReturnType<typeof createMountedPresenceSky>;
  air:AircraftWorld;
  /** Real ground and actual mounted walking support, not an arbitrary
@@ -13,7 +14,7 @@ type World=Readonly<{
 /** Original F1 unpowered snow-wing integrator, bounded by actual mounted
  * obstacles, real source/landing support and the existing world envelope.
  * No thrust, inventory grant, server clock or domain commit lives here. */
-export function createGoalBSkyWingReturn(world:World){
+export function createGoalBSkyWingReturn(world:SkyWingWorld){
  const departure=world.sky.wingDeparture();
  const engine=createSnowWingFlight((east,north,previousHeight)=>world.air.surfaceAt(east,north,0,previousHeight)?.height);
  let status:'idle'|'flying'|'landed'|'rejected'='idle',arrival:Landing|undefined,reason:string|undefined;
