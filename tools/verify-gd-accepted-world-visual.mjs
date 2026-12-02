@@ -17,7 +17,8 @@ const root=fileURLToPath(new URL('../',import.meta.url)),viewer=join(root,'tools
 const out=resolve(process.argv[2]??'.evidence/gd-accepted-world-visual'),web=resolve(process.argv[3]??join(out,'dist'));
 const domain=process.argv[4]??'sky',mobile=process.argv.includes('--mobile'),walk=process.argv.includes('--walk'),elevator=process.argv.includes('--elevator');
 if(elevator&&domain!=='weiyang-hub')throw Error('Elevator requires weiyang-hub');
-const suffix=(mobile?'-mobile':'-desktop')+(walk?'-walk':'')+(elevator?'-elevator':'');
+const forcePoll=process.argv.includes('--poll');
+const suffix=(mobile?'-mobile':'-desktop')+(walk?'-walk':'')+(elevator?'-elevator':'')+(forcePoll?'-poll':'');
 const temp=await mkdtemp(join(tmpdir(),'gd-visual-guest-'));
 await mkdir(out,{recursive:true});
 const report={source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),scope:'ordinary built town viewer, isolated accepted-domain fixture; no production story grant, desktop headless WebGL2',domain,mobile,errors:[],status:'failed'};
@@ -84,11 +85,17 @@ try{
   document.addEventListener('town-frame-profile',e=>{if(e.detail.ready&&e.detail.domain){window.gdFrames.push(e.detail);if(window.gdFrames.length>400)window.gdFrames.shift();}},true);
  });
  page=await context.newPage();let joined,poses=0,acceptedFoot,elevatorPacket,actions=[];
+ if(forcePoll){report.scope+='; WS blocked by Playwright, actual HTTP POLL';await page.routeWebSocket('**/presence',ws=>ws.close({code:1008,reason:'isolated fallback test'}));}
  diagnostic=()=>({joined,poses,acceptedFoot,elevatorPacket,actions,checkpoint:ledger.checkpointForPrincipal(binding.principal)});
  page.on('pageerror',e=>report.errors.push(String(e)));
  page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))report.errors.push(r.status()+' '+r.url());});
- page.on('websocket',ws=>{ws.on('framereceived',({payload})=>{if(typeof payload!=='string')return;try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)joined={domain:m.worldDomain,revision:m.worldRevision,persistent:m.persistentGuest};if(m.type==='world-domain-foot'&&m.domain===domain)acceptedFoot=m.foot;if(m.kind==='weiyang-elevator-runtime')elevatorPacket=m.state;}catch{}});ws.on('framesent',({payload})=>{if(Buffer.isBuffer(payload)&&payload.length===12)poses++;else if(typeof payload==='string')try{const m=JSON.parse(payload);if(m.kind==='weiyang-elevator-action')actions.push(m.intent);}catch{}});});
+ const inbound=payload=>{if(typeof payload!=='string')return;try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)joined={domain:m.worldDomain,revision:m.worldRevision,persistent:m.persistentGuest};if(m.type==='world-domain-foot'&&m.domain===domain)acceptedFoot=m.foot;if(m.kind==='weiyang-elevator-runtime')elevatorPacket=m.state;}catch{}};
+ const outbound=payload=>{if(Buffer.isBuffer(payload)&&payload.length===12)poses++;else if(typeof payload==='string')try{const m=JSON.parse(payload);if(m.kind==='weiyang-elevator-action')actions.push(m.intent);}catch{}};
+ if(forcePoll){
+  page.on('request',r=>{if(new URL(r.url()).pathname!=='/presence/poll')return;try{const data=r.postDataJSON();if(data.state)poses++;for(const e of data.events??[])if(e.t==='text')outbound(e.d);}catch{}});
+  page.on('response',async r=>{if(!r.ok()||!['/presence/poll','/presence/poll/join'].includes(new URL(r.url()).pathname))return;try{for(const e of (await r.json()).messages??[])if(e.t==='text')inbound(e.d);}catch{}});
+ }else page.on('websocket',ws=>{ws.on('framereceived',({payload})=>inbound(payload));ws.on('framesent',({payload})=>outbound(payload));});
  await page.goto(base+'/?profile',{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden===true||document.querySelector('#town-entry-continue')?.hidden===false||document.querySelector('#town-entry-error')?.hidden===false,undefined,{timeout:60000});
  assert.equal(await page.locator('#town-entry-error').isVisible(),false);
@@ -96,6 +103,7 @@ try{
  await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
  await page.locator('#scene canvas').click({position:{x:180,y:160}});
  await page.waitForFunction(d=>window.gdFrames.some(f=>f.domain===d&&f.ready&&f.calls>0),domain,{timeout:45000});
+ const joinedUntil=Date.now()+5000;while(!joined&&Date.now()<joinedUntil)await page.waitForTimeout(50);
  assert.deepEqual(joined,{domain,revision:1,persistent:true});
  await page.evaluate(()=>{window.gdFrames=[];});
  if(elevator){
