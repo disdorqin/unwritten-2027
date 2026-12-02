@@ -98,5 +98,5 @@ export function createGoalBAircraftInputSampler() {
     });
   }
 
-  return Object.freeze({ keyDown, keyUp, releaseKeyboard, touch, releaseTouch, releaseAllTouches, sample });
+  return Object.freeze({ keyDown, keyUp, releaseKeyboard, touch, releaseTouch, releaseAllTouches, sample, reset(){heldKeys.clear();touches.clear();keyboardThrottle='off';} });
 }
