@@ -49,7 +49,7 @@ try{
    });
    const page=await ctx.newPage();
    page.on('pageerror',e=>arm.errors.push('PAGE '+e.message));
-   page.on('console',msg=>{if(msg.type()==='error')arm.errors.push('CONSOLE '+msg.text());});
+   page.on('console',msg=>{if(msg.type()==='error')arm.errors.push('CONSOLE '+msg.text()+' '+msg.location().url);});
    page.on('response',r=>{if(r.status()>=400)arm.errors.push('HTTP '+r.status()+' '+new URL(r.url()).pathname);});
    page.on('websocket',ws=>{if(new URL(ws.url()).pathname.startsWith('/presence'))ws.on('framereceived',({payload})=>{
     if(typeof payload!=='string')return;
