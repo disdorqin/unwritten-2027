@@ -77,5 +77,5 @@ export function createMountedPresenceSky(){
   if(Math.hypot(point.east-skyCityApproachSite.origin.east,point.north-skyCityApproachSite.origin.north)>235+radius)return false;
   return ready()?.blocked(point,radius)??true;
  }
- return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
 }

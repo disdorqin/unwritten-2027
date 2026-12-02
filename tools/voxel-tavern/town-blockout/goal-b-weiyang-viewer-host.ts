@@ -119,6 +119,6 @@ export function createGoalBWeiyangViewerHost(hostScene: Scene, options: GoalBWei
       expeditionTargets: liveScene()?.expeditionPort.directory.flatMap(gate => gate.targets).length ?? 0 });
   }
 
-  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, canUseExpeditionConsole, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
+  return Object.freeze({ applyAcceptedDomain, step, stepAtHeight, atDockingApproach:(p:WeiyangFoot)=>liveScene()?.atDockingApproach(p)===true, canUseExpeditionConsole, selectExpeditionTarget, selectReturnTarget, activitySnapshot, status,
     dispose: () => mount.dispose() });
 }

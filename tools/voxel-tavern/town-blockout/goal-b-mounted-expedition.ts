@@ -98,6 +98,6 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
   return presenceLocalFootToWorld(d,p);
  }
  function supportsStep(id:string,from:Foot,to:Foot){const p=step(id,from,to.east,to.north);return !!p&&Math.abs(p.height-to.height)<=.025;}
- return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,
+ return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
   dispose(){disposed=true;a.dispose();b.dispose();hubDispose?.();hub=undefined;hubDispose=undefined;}};
 }

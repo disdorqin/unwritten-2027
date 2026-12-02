@@ -744,6 +744,27 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
     announceActivity('转场连接中断，位置保持在服务端最后受理区域。');
   } finally { skyTransferPending = false; }
 }
+// The S-1 gate is a physical, server-authorized transition. No local
+// chapter flag, door animation, or inventory grant can admit a player.
+async function requestOrbitalGate(target:'sky'|'weiyang-hub'){
+  if(weiyangTransferPending||!presence.persistentGuestMode())return;
+  const foot={east:x,north:n,height:ground};
+  if(target==='weiyang-hub'?(presence.currentRoom()!=='sky'||!skyCityHost.atOrbitalApproach(foot)):
+    (presence.currentRoom()!=='weiyang-hub'||!weiyangViewerHost.atDockingApproach(foot)))return;
+  weiyangTransferPending=true;desktopLook.release();
+  try{
+    const reply=await presence.requestWorldDomainTransfer(target);
+    if(reply.kind!=='accepted'||reply.domain!==target){announceActivity('星台门尚未获得服务端受理，保持当前区域。');return;}
+    if(target==='sky'){skyCityHost.update({kind:'city'},0);skyCityScene.add(skyCityHost.frame);}
+    const foot=presence.acceptWorldDomainTransfer(reply,target==='sky'?skyCityScene:weiyangScene);
+    if(!foot){announceActivity('星台转场回复待恢复。');return;}
+    resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
+    skyCityViewKind=target==='sky'?'city':'ground';
+    if(target==='sky')ensureSkyArt();
+    storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
+  }catch{announceActivity('星台转场连接中断，保留最后受理区域。');}
+  finally{weiyangTransferPending=false;}
+}
 async function requestWeiyangReturn() {
   if (weiyangTransferPending || !weiyangHostReady) return;
   const intent = weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground });
@@ -3247,6 +3268,13 @@ function currentAction() {
     if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};
     if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};
   }
+  if(presence.persistentGuestMode()){
+    const foot={east:x,north:n,height:ground};
+    if(presence.currentRoom()==='sky'&&skyCityHost.atOrbitalApproach(foot))
+      return {label:'星台 · 请求开启太空门',run:()=>void requestOrbitalGate('weiyang-hub')};
+    if(presence.currentRoom()==='weiyang-hub'&&weiyangHostReady&&weiyangViewerHost.atDockingApproach(foot))
+      return {label:'对接环 · 请求返回天空城',run:()=>void requestOrbitalGate('sky')};
+  }
   if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
       weiyangViewerHost.canUseExpeditionConsole({ east: x, north: n, height: ground }))
     return { label: weiyangTransferPending ? '正在申请远征…' : 'E · 打开远征港星图', run: openWeiyangExpeditionMenu };
@@ -3258,7 +3286,7 @@ function currentAction() {
       gardenViewerHost.returnIntent({ east: x, north: n, height: ground }).kind === 'request-transfer') {
     return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回未央号', run: () => { void requestAlienReturn(); } };
   }
-  if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
+  if (!presence.persistentGuestMode() && presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
       weiyangViewerHost.selectReturnTarget({ east: x, north: n, height: ground }).kind === 'request-transfer') {
     return { label: weiyangTransferPending ? '正在申请返航…' : '按 E 请求返回小镇', run: () => { void requestWeiyangReturn(); } };
   }
@@ -4530,7 +4558,7 @@ function renderSkyCity(frameSeconds: number) {
   const dt = Math.min(.25, frameSeconds);
   const { forward, right, sprint } = walkingAxes();
   const magnitude = Math.hypot(forward, right);
-  if (walking && magnitude > .001 && !skyTransferPending) {
+  if (walking && magnitude > .001 && !skyTransferPending&&!weiyangTransferPending) {
     const speed = (sprint ? 11.3 : 7.5) / Math.max(1, magnitude);
     const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
     const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
@@ -4547,7 +4575,7 @@ function renderSkyCity(frameSeconds: number) {
   presence.sample(walking, x, n, ground, playerBodyYaw());
   presence.update(dt);
   element('position').textContent = `天空之城 · 东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m${skyTransferPending ? ' · 转场确认中' : ''}`;
-  touchWalk.setAllowed(walking && !skyTransferPending);
+  touchWalk.setAllowed(walking && !skyTransferPending&&!weiyangTransferPending);
   crosshair.hidden = !lookAllowed();
   touchJump.disabled = true;
   museumMapButton.hidden = true;

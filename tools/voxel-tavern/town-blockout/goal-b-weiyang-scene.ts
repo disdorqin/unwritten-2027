@@ -95,6 +95,20 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       for (let i=1; i<=count; i++) if (!walkableAt(foot.east+(east-foot.east)*i/count, foot.north+(north-foot.north)*i/count, deck, radius)) return undefined;
       return {east, north, height:ring.decks[deck].height};
     }
+    // The original docking cabin, not the expedition console or town spawn,
+    // is the S-1 airlock arrival/return anchor. Stand 1.2m inside its
+    // certified physical doorway and face the ring.
+    function dockingApproach(){
+      const port=cabins.cabins.find(c=>c.id==='docking')?.port;if(!port)return;
+      const yaw=port.yaw+Math.PI;
+      const p={east:port.east-Math.sin(yaw)*1.2,north:port.north+Math.cos(yaw)*1.2,height:port.height};
+      return walkableAt(p.east,p.north,port.deck)?p:undefined;
+    }
+    function atDockingApproach(p:WeiyangPassengerFoot){
+      const a=dockingApproach();
+      return !!a&&[p.east,p.north,p.height].every(Number.isFinite)&&Math.abs(p.height-a.height)<=.025&&
+       Math.hypot(p.east-a.east,p.north-a.north)<=1.2&&walkableAt(p.east,p.north,'middle');
+    }
     function dispose() {
       if (disposed) return;
       disposed = true;
@@ -120,7 +134,7 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       decks: ring.decks,
       ports: cabins.cabins,
       walkableAt,
-      step,
+      step,dockingApproach,atDockingApproach,
       ringFloorHeightAt: ring.floorHeightAt,
       ringIsWalkable: ring.isWalkable,
       cabinFloorHeightAt: cabins.floorHeightAt,
