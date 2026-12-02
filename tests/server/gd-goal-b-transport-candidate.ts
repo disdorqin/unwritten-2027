@@ -167,6 +167,11 @@ export async function loadGDTransportCandidate(){
  const ledger=await loadGDLedgerCacheCandidate(wingLedgerCandidate);
  const file=fileURLToPath(new URL('../../src/presence/server.ts',import.meta.url));
  const original=(await readFile(file,'utf8')).replace(/\r\n/g,'\n');
+ if(original.includes('function goalBBlocked(p:Peer)')&&original.includes('tickFlights(time);tickGoalB(time);')){
+  const m=await import('../../src/presence/server') as {createPresenceServer:(o:CandidateOptions)=>ReturnType<typeof createPresenceServer>};
+  return {createPresenceServer:m.createPresenceServer,createAnonymousGuestLedger:ledger.createAnonymousGuestLedger as (dir:string,o:{secureCookie:boolean;now?:()=>number})=>CandidateLedger,
+   original,candidate:original,ledgerOriginal:ledger.original,ledgerCandidate:ledger.candidate,dispose:ledger.dispose};
+ }
  const candidate=transportServerCandidate(original);
  const root=fileURLToPath(new URL('../../.evidence/',import.meta.url));await mkdir(root,{recursive:true});
  const dir=await mkdtemp(resolve(root,'gd-transport-'));

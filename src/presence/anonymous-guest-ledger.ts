@@ -5,6 +5,8 @@ import type {IncomingMessage,ServerResponse} from 'node:http';
 import {isCableRideSnapshot,type CableRideSnapshot} from '../shared/cable-ride.js';
 import type {GoalBFlightState} from '../shared/goal-b-flight-authority.js';
 import {validGoalBFlightRuntimeSnapshot} from '../shared/goal-b-flight-wire.js';
+import {validSkyWingRecord,type SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
+import {createCommittedGuestRowCache} from './committed-guest-row-cache.js';
 
 export const guestCookieName='unwritten_guest_v1';
 const ttl=30*24*60*60*1000;
@@ -13,7 +15,7 @@ const principalPattern=/^[a-f0-9]{32}$/;
 export type GuestCheckpoint=Readonly<{domain:string;revision:number;foot?:Readonly<{east:number;north:number;height:number;yaw:number}>;ride?:CableRideSnapshot}>;
 export type GuestFlightRecord=Readonly<{domainRevision:number;state:GoalBFlightState}>;
 type GuestRow=Readonly<{version:1;principal:string;expiresAt:number;revoked:boolean;checkpoint:GuestCheckpoint;
- flight?:GuestFlightRecord;spentFuelSeconds?:number}>;
+ flight?:GuestFlightRecord;spentFuelSeconds?:number;wing?:SkyWingRecord}>;
 const validFlight=(r:GuestFlightRecord)=>!!r&&validGoalBFlightRuntimeSnapshot({domainId:'mountain',domainRevision:r.domainRevision,version:1,assembly:null,flight:r.state,launchReady:false,awaitingSky:false});
 const emptyFlight=(revision:number):GuestFlightRecord=>({domainRevision:revision,state:{revision:0,inputSequence:0,flight:null}});
 type Binding=Readonly<{principal:string;checkpoint:GuestCheckpoint;expiresAt:number}>;
@@ -38,14 +40,20 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
  try{writeFileSync(lock,String(process.pid));fsyncSync(lock);}catch(e){closeSync(lock);unlinkSync(lockPath);throw e;}
  const active=new Map<string,{hash:string;owner:object}>();
  const principalIndex=new Map<string,string>();
+ const committed=createCommittedGuestRowCache<GuestRow>();
  let closed=false;
  const path=(hash:string)=>join(dir,hash+'.json');
  function read(hash:string):GuestRow|undefined{
+  if(closed)return;
+  return committed.read(hash,()=>readDisk(hash));
+ }
+ function readDisk(hash:string):GuestRow|undefined{
   if(closed||!existsSync(path(hash)))return;
   const r=JSON.parse(readFileSync(path(hash),'utf8')) as GuestRow;
   if(r.version!==1||!principalPattern.test(r.principal)||!Number.isSafeInteger(r.expiresAt)||typeof r.revoked!=='boolean'||!validCheckpoint(r.checkpoint)||
    r.spentFuelSeconds!==undefined&&(!Number.isFinite(r.spentFuelSeconds)||r.spentFuelSeconds<0)||
-   r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))throw Error('Invalid guest ledger record');
+   (r.flight!==undefined&&(!validFlight(r.flight)||r.flight.domainRevision>r.checkpoint.revision))||
+   (r.wing!==undefined&&(!validSkyWingRecord(r.wing)||r.wing.domainRevision>r.checkpoint.revision)))throw Error('Invalid guest ledger record');
   return r;
  }
  function write(hash:string,row:GuestRow){
@@ -53,6 +61,7 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   const temp=join(dir,hash+'.'+randomBytes(8).toString('hex')+'.tmp');
   const fd=openSync(temp,'wx',0o600);
   try{try{writeFileSync(fd,JSON.stringify(row));fsyncSync(fd);}finally{closeSync(fd);}renameSync(temp,path(hash));}catch(e){try{unlinkSync(temp);}catch{}throw e;}
+  committed.publish(hash,row);
  }
  function verified(req:IncomingMessage){
   const token=tokenFrom(req);if(!token)return;
@@ -150,10 +159,44 @@ export function createAnonymousGuestLedger(dir:string,options:{secureCookie:bool
   if(!row||row.principal!==principal||row.revoked||row.expiresAt<=now())return;
   return structuredClone(row.checkpoint);
  }
- return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,
+ function wingFor(id:string,owner:object){
+  const auth=current(id,owner),c=auth?.row.checkpoint;
+  if(!auth||!c||c.domain!=='sky'||c.ride)return;
+  const r=auth.row.wing;
+  return structuredClone(r?.domainRevision===c.revision?r:{domainRevision:c.revision,revision:0,inputSequence:0,checkpoint:null});
+ }
+ function commitWing(id:string,owner:object,expectedCheckpoint:GuestCheckpoint,prior:SkyWingRecord,next:SkyWingRecord,guard:()=>boolean){
+  const auth=current(id,owner);if(!auth)return false;
+  const row=auth.row,c=row.checkpoint,old=wingFor(id,owner);
+  if(c.domain!=='sky'||!c.foot||c.ride||JSON.stringify(c)!==JSON.stringify(expectedCheckpoint)||
+   !old||JSON.stringify(old)!==JSON.stringify(prior)||!validSkyWingRecord(next)||next.domainRevision!==c.revision||
+   next.revision!==old.revision+1||next.inputSequence<old.inputSequence||!next.checkpoint||old.checkpoint?.status==='landed'||!guard())return false;
+  const live=current(id,owner);if(!live||JSON.stringify(live.row)!==JSON.stringify(row))return false;
+  write(auth.entry.hash,{...row,wing:structuredClone(next)});return true;
+ }
+ function contactsForDomain(domain:string){
+  if(closed)return [];
+  const out:{principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[]=[];
+  for(const file of readdirSync(dir)){
+   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+   const r=read(file.slice(0,-5)),c=r?.checkpoint;
+   if(r&&!r.revoked&&r.expiresAt>now()&&c?.domain===domain&&c.foot)out.push({principalId:r.principal,domainId:domain,foot:structuredClone(c.foot)});
+  }
+  return out;
+ }
+ function acceptedDomains(){
+  const ids=new Set<string>();
+  if(closed)return ids;
+  for(const file of readdirSync(dir)){
+   if(!/^[a-f0-9]{64}\.json$/.test(file))continue;
+   const r=read(file.slice(0,-5));if(r&&!r.revoked&&r.expiresAt>now())ids.add(r.checkpoint.domain);
+  }
+  return ids;
+ }
+ return {bind,commit,respond,checkpointForPrincipal,flightFor,availableFuel,commitFlight,wingFor,commitWing,contactsForDomain,acceptedDomains,
   principal(principal:string,owner:object){return current(principal,owner)?.row.principal;},
   ownsRequest(req:IncomingMessage,principal:string,owner:object){const token=tokenFrom(req),entry=active.get(principal);return !!token&&entry?.owner===owner&&entry.hash===digest(token);},
   release(principal:string,owner:object){if(active.get(principal)?.owner===owner)active.delete(principal);},
-  close(){if(closed)return;closed=true;active.clear();closeSync(lock);unlinkSync(lockPath);}};
+  close(){if(closed)return;closed=true;active.clear();committed.clear();closeSync(lock);unlinkSync(lockPath);}};
 }
 export type AnonymousGuestLedger=ReturnType<typeof createAnonymousGuestLedger>;

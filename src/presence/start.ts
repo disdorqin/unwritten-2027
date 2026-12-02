@@ -55,7 +55,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;guestDirectory?:string;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -144,9 +144,14 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
   let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
   const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,ceremonyStartAt,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
+  if(guestLedger&&cablePolicy?.prepareAcceptedDomains&&!await cablePolicy.prepareAcceptedDomains(guestLedger.acceptedDomains()))throw Error('Persisted expedition geometry not ready');
   let mountedFlight:MountedFlightRuntime|undefined;
+  let mountedGoalB:import('./mounted-goal-b-transport-port.js').MountedGoalBTransport|undefined;
+  const goalBFactory=cablePolicy?.createGoalBTransport;
+  const wingTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='sky'&&['town','mountain','west','summit'].includes(t),
+    resolve:(r,id)=>mountedGoalB?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
   const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
   const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
   const first=cablePolicy?.firstShaftPolicy,returnShaft=cablePolicy?.returnShaftPolicy;
@@ -156,7 +161,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   }};
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
-      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
+      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[]),...(goalBFactory?[wingTransfer]:[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
   if(passportDir)await mkdir(passportDir,{recursive:true});
@@ -166,6 +171,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
     ...(mountedZodiac?{mountedZodiac}:{}),
+    ...(goalBFactory?{mountedGoalBTransport:async ports=>mountedGoalB=await goalBFactory(ports)}:{}),
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),

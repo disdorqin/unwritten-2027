@@ -11,6 +11,13 @@ import type {createAnonymousGuestLedger} from '../../src/presence/anonymous-gues
 export async function loadGDLedgerCacheCandidate(extra?:(source:string)=>string){
  const file=fileURLToPath(new URL('../../src/presence/anonymous-guest-ledger.ts',import.meta.url));
  const original=(await readFile(file,'utf8')).replace(/\r\n/g,'\n');
+ // Once the reviewed transport patch is installed, exercise the actual
+ // ledger instead of overlaying the same patch a second time.
+ if(original.includes('committed.publish(hash,row);')&&original.includes('return committed.read(hash,()=>readDisk(hash));')){
+  if(extra&&!original.includes('function commitWing('))throw Error('Installed ledger is missing the reviewed wing integration');
+  const m=await import('../../src/presence/anonymous-guest-ledger') as {createAnonymousGuestLedger:typeof createAnonymousGuestLedger};
+  return {createAnonymousGuestLedger:m.createAnonymousGuestLedger,original,candidate:original,dispose:async()=>{}};
+ }
  let s=original;
  function edit(old:string,next:string){
   if(s.split(old).length!==2)throw Error('GC ledger changed; re-review proposed cache hunk: '+old);

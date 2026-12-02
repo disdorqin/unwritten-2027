@@ -34,6 +34,8 @@ import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
+import type {MountedGoalBTransportFactory,MountedGoalBTransport,GoalBContact} from './mounted-goal-b-transport-port.js';
+import type {SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
 import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
@@ -133,7 +135,12 @@ type Options = {
   authorizeSummitCableRelease?: (record: Readonly<PresenceRecord>) => boolean;
   authorizeCableRepair?: (line:Za36CableRepairLine,event:Za36CableRepairEvent,record?:Readonly<PresenceRecord>)=>boolean;
   /** Optional host-side cable ride authority. Omission keeps board/exit requests locked. */
-  anonymousGuest?: AnonymousGuestLedger;
+  anonymousGuest?: AnonymousGuestLedger&Partial<{
+    wingFor(id:string,owner:object):SkyWingRecord|undefined;
+    commitWing(id:string,owner:object,checkpoint:GuestCheckpoint,prior:SkyWingRecord,next:SkyWingRecord,guard:()=>boolean):boolean;
+    contactsForDomain(domain:string):readonly {principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[];
+  }>;
+  mountedGoalBTransport?:MountedGoalBTransportFactory;
   resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
@@ -629,6 +636,80 @@ export async function createPresenceServer(options: Options = {}) {
       return true;
     },
   },id=>{const p=flightPeer(id),granted=flightOptions.inventory.fuelSeconds(id);return p&&granted!==undefined?flightLedger.availableFuel(id,p,granted):undefined;});
+  const goalBLedger=options.anonymousGuest;
+  const goalBBusy=new WeakSet<Peer>(),goalBFault=new WeakSet<Peer>(),goalBVersions=new WeakMap<Peer,number>();
+  function goalBPeer(id:string){return [...peers.values()].find(p=>p.name&&p.guestPrincipal===id&&['sky','weiyang-hub'].includes(p.worldDomain)&&goalBLedger?.principal(id,p)===id);}
+  function goalBContext(id:string):GoalBContact|undefined{
+    const p=goalBPeer(id),r=p?.record,d=p&&worldDomains.get(p.worldDomain);
+    if(!p||!r||!d||cableRideStore.get(String(p.id)))return;
+    const f=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!f)return;
+    return {principalId:id,domainId:p.worldDomain,domainRevision:p.worldRevision,foot:{...f,yaw:r.yaw*Math.PI*2/65536},fresh:p.recordAt!==undefined&&now()>=p.recordAt&&now()-p.recordAt<=cableRidePoseMaxAgeMs,connected:true};
+  }
+  if(options.mountedGoalBTransport&&(!goalBLedger?.wingFor||!goalBLedger.commitWing||!goalBLedger.contactsForDomain))throw Error('Mounted Goal B needs durable guest writer ports');
+  let mountedGoalB:MountedGoalBTransport|undefined;
+  function goalBBlocked(p:Peer){
+    if(!mountedGoalB||!p.guestPrincipal||!['sky','weiyang-hub'].includes(p.worldDomain))return false;
+    try{return goalBFault.has(p)||goalBBusy.has(p)||mountedGoalB.blocksMotion(p.guestPrincipal);}catch{return true;}
+  }
+  function goalBContacts(){
+    const byId=new Map((goalBLedger?.contactsForDomain?.('weiyang-hub')??[]).map(c=>[c.principalId,c]));
+    for(const p of peers.values())if(p.guestPrincipal&&p.worldDomain==='weiyang-hub'){
+      const c=goalBContext(p.guestPrincipal);if(c)byId.set(c.principalId,{principalId:c.principalId,domainId:c.domainId,foot:c.foot});
+    }
+    return [...byId.values()];
+  }
+  function goalBCorrection(p:Peer,foot:NonNullable<GuestCheckpoint['foot']>){
+    const d=worldDomains.get(p.worldDomain),local=d&&worldFootToPresenceLocal(d,foot);
+    if(!local)throw Error('Unsafe committed transport exit');
+    p.record={id:p.id,east:Math.round(local.east*100),north:Math.round(local.north*100),height:Math.round(local.height*100),
+      yaw:Math.round(((foot.yaw%(2*Math.PI)+2*Math.PI)%(2*Math.PI))/(2*Math.PI)*65536)&65535,seq:((p.record?.seq??0)+1)&65535};
+    p.recordAt=now();p.guestMotionAt=p.recordAt;p.version++;syncWorldResumeTicket(p);
+    send(p,JSON.stringify({type:'world-domain-foot',domain:p.worldDomain,revision:p.worldRevision,version:p.version,foot}));
+  }
+  mountedGoalB=await options.mountedGoalBTransport?.({
+    now,wallNow,context:goalBContext,checkpoint:id=>goalBLedger!.checkpointForPrincipal(id),
+    checkpointWalk(id){const p=goalBPeer(id),c=goalBContext(id);if(!p||!c?.fresh||mountedGoalB?.blocksMotion(id)||!p.guestCheckpoint||p.guestCheckpoint.ride)return false;
+      const cp={domain:c.domainId,revision:c.domainRevision,foot:c.foot};return persistGuest(p,cp);},
+    contacts:goalBContacts,
+    readWing(id){const p=goalBPeer(id);return p&&goalBLedger!.wingFor!(id,p);},
+    commitWing(id,prior,next,guard){const p=goalBPeer(id),cp=p?.guestCheckpoint;if(!p||!cp)return false;
+      return goalBLedger!.commitWing!(id,p,cp,prior,next,()=>goalBPeer(id)===p&&p.guestCheckpoint===cp&&guard());},
+    commitGuest(id,source,target){const p=goalBPeer(id);if(!p||JSON.stringify(p.guestCheckpoint)!==JSON.stringify(source)||!goalBLedger!.commit(id,p,source,target))return false;
+      p.guestCheckpoint=target;return true;},
+  });
+  function publishGoalB(p:Peer,exitFoot?:NonNullable<GuestCheckpoint['foot']>){
+    if(!mountedGoalB||!p.guestPrincipal||!['sky','weiyang-hub'].includes(p.worldDomain)||goalBFault.has(p))return;
+    try{const v=(goalBVersions.get(p)??0)+1,m=mountedGoalB.snapshot(p.guestPrincipal,p.worldRevision,v,exitFoot);
+      if(m){goalBVersions.set(p,v);send(p,JSON.stringify({type:'event',...m}));}
+    }catch{goalBFault.add(p);}
+  }
+  async function receiveGoalBAction(p:Peer,m:Record<string,unknown>){
+    if(!mountedGoalB||!p.guestPrincipal||m.domainRevision!==p.worldRevision||goalBBusy.has(p)||goalBFault.has(p)||!allowEvent(p,now()))return;
+    const c=goalBContext(p.guestPrincipal);if(!c?.fresh)return;
+    goalBBusy.add(p);
+    try{
+      const r=await mountedGoalB.action(c.principalId,c.domainRevision,m.kind as 'sky-wing-action'|'weiyang-elevator-action',m.intent);
+      if(peers.get(p.id)!==p||p.worldRevision!==c.domainRevision)return;
+      if(r.accepted&&r.exitFoot)goalBCorrection(p,r.exitFoot);
+      publishGoalB(p,r.accepted?r.exitFoot:undefined);
+    }catch{
+      // If the guest CAS succeeded but journal finalize failed, do not
+      // resume ordinary movement from the obsolete floor. Reconnect/restart
+      // reads the exact durable guest checkpoint and reconciles the journal.
+      goalBFault.add(p);
+    }finally{goalBBusy.delete(p);}
+  }
+  let lastGoalBTick=now(),goalBTickBusy=false;
+  function tickGoalB(time:number){
+    if(!mountedGoalB||goalBTickBusy||time-lastGoalBTick<100)return;
+    lastGoalBTick=time;goalBTickBusy=true;
+    const active=[...peers.values()].filter(p=>p.guestPrincipal&&['sky','weiyang-hub'].includes(p.worldDomain));
+    for(const p of active)if(goalBBlocked(p))p.recordAt=time;
+    void mountedGoalB.tick(active.flatMap(p=>p.guestPrincipal&&!goalBFault.has(p)?[p.guestPrincipal]:[]))
+      .then(()=>{for(const p of active)if(peers.get(p.id)===p)publishGoalB(p);})
+      .catch(()=>{for(const p of active)goalBFault.add(p);}).finally(()=>{goalBTickBusy=false;});
+  }
   function flightBlocks(p:Peer){
     if(p.worldDomain!=='mountain'||!p.guestPrincipal)return false;
     try{const row=flightLedger?.flightFor(p.guestPrincipal,p),f=row?.state.flight;
@@ -636,6 +717,9 @@ export async function createPresenceServer(options: Options = {}) {
     }catch{return true;}
   }
   function flightAllowsTransfer(p:Peer,target:string){
+    if(goalBBlocked(p)){
+      if(!p.guestPrincipal||goalBFault.has(p)||goalBBusy.has(p)||!mountedGoalB?.allowsTransfer(p.guestPrincipal,target))return false;
+    }
     return !flightBlocks(p)||!!(p.guestPrincipal&&mountedFlight&&target==='sky'&&mountedFlight.awaitingSky(p.guestPrincipal));
   }
   async function publishFlight(p:Peer){
@@ -1411,7 +1495,7 @@ export async function createPresenceServer(options: Options = {}) {
     if (!peers.delete(peer.id)) return;
     // Flush the last server-validated pedestrian foot before releasing the identity.
     checkpointGuestWalk(peer,true);
-    if(peer.guestPrincipal){mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
+    if(peer.guestPrincipal){mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
     const ticket = peer.resumeTicket;
     const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
       peer.dropReason !== 'invalid-name';
@@ -1686,7 +1770,7 @@ export async function createPresenceServer(options: Options = {}) {
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
     const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
-    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;
@@ -1759,7 +1843,7 @@ export async function createPresenceServer(options: Options = {}) {
    * checkpoints every five seconds and flush on graceful disconnect. */
   function checkpointGuestWalk(peer:Peer,flush=false){
     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
-       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer))return;
+       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
     const time=now();
     if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
@@ -1901,7 +1985,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -1959,7 +2043,8 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
-      if(flightBlocks(peer)&&message.kind!=='world-domain-transfer')return;
+      if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
+      if((flightBlocks(peer)||goalBBlocked(peer))&&message.kind!=='world-domain-transfer')return;
       if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='cable-ride-request'){
@@ -2237,7 +2322,7 @@ export async function createPresenceServer(options: Options = {}) {
       record.north = Math.min(record.north, Math.round(domain.depth * 100));
       record.height = Math.min(record.height, Math.round(domain.height * 100));
     }
-    if(flightBlocks(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
+    if(flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
     if (peer.record?.seq === record.seq) return;
     if(options.mountedGuestMotion){
       const previous=peer.record;
@@ -2395,7 +2480,7 @@ export async function createPresenceServer(options: Options = {}) {
   const tick = setInterval(() => {
     const time = now();
     sweepWorldResumeTickets(time);
-    tickFlights(time);
+    tickFlights(time);tickGoalB(time);
     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
     for (const peer of [...peers.values()]) {
       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {

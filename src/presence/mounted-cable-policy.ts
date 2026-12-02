@@ -5,6 +5,7 @@ import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
 import type {MountedFlightFactory} from './mounted-flight-port.js';
+import type {MountedGoalBTransportFactory} from './mounted-goal-b-transport-port.js';
 import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft-runtime.js';
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
@@ -31,6 +32,8 @@ export type MountedCablePolicy=Readonly<{
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  mountedGuestMotion?:MountedGuestMotion;
  createFlightRuntime?:MountedFlightFactory;
+ createGoalBTransport?:MountedGoalBTransportFactory;
+ prepareAcceptedDomains?:(domains:Iterable<string>)=>Promise<boolean>;
  supportsIceRite?:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean;
  undergroundRuntime?:MountedUndergroundRuntime;
  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
