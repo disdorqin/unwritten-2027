@@ -10,7 +10,7 @@ test('real guest CAS plus one shared car journal, before/after commit interrupti
  const dir=await mkdtemp(join(tmpdir(),'gd-car-journal-'));let now=10000;
  let ledger=createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now});
  let cookie='',owner={},id='',inject:'none'|'before'|'after'='none',failFinalize=false;
- const req={method:'POST',url:'/presence/guest',headers:{'x-unwritten-guest':'1'}} as IncomingMessage;
+ const req={method:'POST',url:'/presence/guest',headers:{'x-unwritten-guest':'1'}} as unknown as IncomingMessage;
  const response={setHeader(k:string,v:string){if(k==='Set-Cookie')cookie=v.split(';')[0]!;},writeHead(){return this;},end(){}} as unknown as ServerResponse;
  const request=()=>({headers:{cookie}} as IncomingMessage);
  const baseStore=createWeiyangElevatorFileStore(dir);

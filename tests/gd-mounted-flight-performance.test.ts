@@ -46,7 +46,7 @@ test('GD full physical route against the actual GC mounted world, measure fixed 
   const wing=createGoalBSkyWingReturn({sky:policy.sky,air:a.world,landing(p){
     const f=a.world.surfaceAt(p.east,p.north,0,p.height+.03);
     if(!f||f.kind==='water'||Math.abs(p.height-f.height)>.03)return;
-    for(const domainId of ['town','mountain','west','summit'] as const)if(policy.mountedGuestMotion.supportsStep(domainId,{...p,yaw:0},{...p,yaw:0}))return {domainId,foot:{east:p.east,north:p.north,height:p.height}};
+    for(const domainId of ['town','mountain','west','summit'] as const)if(policy.mountedGuestMotion.supportsStep(domainId,p,p))return {domainId,foot:{east:p.east,north:p.north,height:p.height}};
   }});
   const departure=wing.departure;assert.ok(departure,'real south opening');console.log('real wing departure',departure);
   assert.equal(wing.launch(false,departure),false);assert.equal(wing.launch(true,{...departure,north:departure.north+2}),false);
