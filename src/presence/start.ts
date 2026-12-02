@@ -28,6 +28,7 @@ import {createInterlayerFileStore,type InterlayerStore} from './underground-inte
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedFlightRuntime} from './mounted-flight-port.js';
 import {createUndergroundInventoryStore} from './underground-inventory-store.js';
+import {createReturnShaftFileStore,type ReturnStore} from './underground-return-transport.js';
 import {createUndergroundFirstShaftFileStore} from './underground-first-shaft-runtime.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
@@ -54,7 +55,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};returnShaft?:{store:ReturnStore};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -143,14 +144,19 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
   let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
   const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,ceremonyStartAt,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
   let mountedFlight:MountedFlightRuntime|undefined;
   const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
   const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
+  const first=cablePolicy?.firstShaftPolicy,returnShaft=cablePolicy?.returnShaftPolicy;
+  const shaftTransfer:WorldTransferPolicy={accepts:(s,t)=>!!(first?.transfer.accepts(s,t)||returnShaft?.transfer.accepts(s,t)),resolve:(r,id)=>{
+   if(returnShaft?.runtime.blocksMotion({principalId:id,domainId:r.sourceDomain,domainRevision:r.sourceRevision,foot:r.acceptedPose,now:Date.now()}))return returnShaft.transfer.resolve(r,id);
+   return first?.transfer.accepts(r.sourceDomain,r.targetDomain)?first.transfer.resolve(r,id):{kind:'rejected',reason:'no-shaft-receipt'};
+  }};
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
-      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
+      ...(first||returnShaft?[shaftTransfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
   if(passportDir)await mkdir(passportDir,{recursive:true});
@@ -165,7 +171,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
-      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime)}:
+      undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.returnShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),
     cableLineAuthority,

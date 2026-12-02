@@ -369,6 +369,7 @@ function ensureWestCraterRoad() {
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
+      returnShaftRide:{read:()=>presence.undergroundRuntime.read()?.returnShaft,now:()=>presence.serverNow()},
       deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true,readGuardian:()=>presence.undergroundRuntime.read()?.guardian},
       ...(()=>{
        const bridges=presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer);
@@ -3013,14 +3014,15 @@ const baseSnowControls = createTownSnowControls({
 const snowControls:typeof baseSnowControls={
   ...baseSnowControls,
   keyDown(code,repeat){
-    if(dreamInMine()||formalFirstShaftAction())return baseSnowControls.keyDown(code,repeat);
+    if(dreamInMine()||formalReturnShaftAction()||formalFirstShaftAction())return baseSnowControls.keyDown(code,repeat);
     if(code==='KeyE'&&cableInput.down(code,repeat)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&!repeat&&craterPlayInput.down(code,code==='KeyQ'?-1:1)){baseSnowControls.cancel();dreamEKey=false;return true;}
     if((code==='KeyE'||code==='KeyQ')&&repeat&&craterPlayInput.target())return true;
     return baseSnowControls.keyDown(code,repeat);
   },
-  keyUp(code){return dreamInMine()||formalFirstShaftAction()?baseSnowControls.keyUp(code):cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
+  keyUp(code){return dreamInMine()||formalReturnShaftAction()||formalFirstShaftAction()?baseSnowControls.keyUp(code):cableInput.up(code)||craterPlayInput.up(code)||baseSnowControls.keyUp(code);},
   pressTouch(pointer){
+    const returnAction=formalReturnShaftAction();if(returnAction){returnAction.run();return true;}
     const shaftAction=formalFirstShaftAction();
     if(shaftAction){
       const accepted=baseSnowControls.pressTouch(pointer);
@@ -3037,7 +3039,7 @@ const snowControls:typeof baseSnowControls={
   },
   releaseTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;if(formalShaftTouch===pointer){formalShaftTouch=undefined;return baseSnowControls.releaseTouch(pointer);}return dreamInMine()?baseSnowControls.releaseTouch(pointer):cableInput.up('touch-'+pointer)||craterPlayInput.up('touch-'+pointer)||baseSnowControls.releaseTouch(pointer);},
   cancelTouch(pointer){if(formalPumpTouch===pointer)formalPumpTouch=undefined;if(formalShaftTouch===pointer)formalShaftTouch=undefined;cableInput.up('touch-'+pointer);craterPlayInput.cancelSource('touch-'+pointer);baseSnowControls.cancelTouch(pointer);},
-  interact(){return dreamInMine()||formalFirstShaftAction()?baseSnowControls.interact():cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
+  interact(){return dreamInMine()||formalReturnShaftAction()||formalFirstShaftAction()?baseSnowControls.interact():cableInput.click()||craterPlayInput.click()||baseSnowControls.interact();},
   cancel(){cableInput.cancel();craterPlayInput.clear();baseSnowControls.cancel();dreamEKey=false;formalPumpTouch=undefined;formalShaftTouch=undefined;},
   update(dt){if(!dreamInMine())craterPlayInput.update();baseSnowControls.update(dt);},
 };
@@ -3444,6 +3446,17 @@ function requestFormalUndergroundTransfer(target:string){
     else if(reply.kind==='rejected')announceActivity('换层未受理：'+reply.reason);
   },()=>{undergroundTransferPending=false;announceActivity('换层请求未应答 · 保持原落脚点');});
 }
+function formalReturnShaftAction(){
+ const host=undergroundDomain,f=presence.acceptedWorldDomainFoot(),r=presence.undergroundRuntime.read()?.returnShaft;
+ if(host?.kind!=='ready'||!host.returnShaft||!f||!r||undergroundTransferPending||airHeight!==undefined)return;
+ if(r.ownRide&&r.ride){
+  if(presence.serverNow()<r.ride.departedAt+r.ride.travelMs)return {label:'返程升降笼运行中',run(){}};
+  return {label:'返程升降笼到站 · 下笼',run(){requestFormalUndergroundTransfer(r.ride!.toDomain);}};
+ }
+ if(!host.returnShaft.supportsDeparture(f)||!r.eligible)return;
+ if(r.ride)return {label:'等待返程升降笼到站',run(){}};
+ if(r.boardReady||r.callReady)return {label:r.boardReady?'乘坐返程升降笼':'呼叫返程升降笼',run(){presence.undergroundRuntime.send({action:'return-shaft',operation:'depart',expectedRevision:r.revision});}};
+}
 function formalUndergroundAction(){
   const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();
   if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
@@ -3641,6 +3654,7 @@ function currentAction() {
     if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};
     if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};
   }
+  const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;
   const starAction=zodiacAction();if(starAction)return starAction;
   if(formalUndergroundRoom())return formalUndergroundAction();
   const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;
@@ -4413,6 +4427,7 @@ function tryMove(nextX: number, nextN: number) {
   if(pendingGateStep||pendingOutdoorTransfer||summitRestorePending)return false;
   if (dreamInMine()) return tryMoveInMine(nextX, nextN);
   if(presence.undergroundRuntime.transportPending())return false;
+  if(presence.currentRoom()==='west'&&undergroundDomain?.kind==='ready'&&undergroundDomain.returnShaft?.blocksSurface({east:x,north:n,height:ground},{east:nextX,north:nextN,height:ground}))return false;
   if(presence.currentRoom()==='west'&&undergroundDomain?.kind==='ready'&&undergroundDomain.firstShaft?.blocksStep({east:x,north:n,height:ground},{east:nextX,north:nextN,height:ground},presence.undergroundRuntime.read()?.firstShaft?.coverOpen===true))return false;
   let nextOutdoorDomain:OutdoorTransferDomain|undefined,sourceOutdoorDomain:OutdoorTransferDomain|undefined;
   if(presence.persistentGuestMode()&&!cloudRoute.active()&&!homeReturn&&airHeight===undefined){
@@ -5357,6 +5372,8 @@ renderer.setAnimationLoop(now => {
     undergroundDomain.mounted.sync();
     const live=presence.undergroundRuntime.read();
     undergroundDomain.deepAssembly.syncForgeHeat(live?.forge?.heat);
+    const returnView=undergroundDomain.returnShaft?.sync();
+    if(walking&&returnView){faceFrom(returnView.eye.east,returnView.eye.north,returnView.eye.height,yaw,pitch);element('position').textContent=returnView.arrived?'返程井 · 已到站':'返程井 · '+Math.round(returnView.progress*100)+'%';}
     const liftView=undergroundDomain.interlayerView();
     if(walking&&formalUndergroundRoom()&&liftView){
       // Camera only: keep x/n/ground, walk interpolation and outgoing
@@ -5462,7 +5479,7 @@ renderer.setAnimationLoop(now => {
   if(undergroundRenderParent){
     const known=undergroundDomain?.kind==='ready'&&!!dreamChain;
     applyCraterUndergroundRenderGate(undergroundRenderParent,{known,inMine:dreamInMine(),
-      transition:dreamControlsLocked||dreamTripActive||dreamActiveTripId!==undefined,
+      transition:dreamControlsLocked||dreamTripActive||dreamActiveTripId!==undefined||presence.undergroundRuntime.read()?.returnShaft?.ownRide===true,
       coverOpen:wellOpen});
   }
   const presenceFoot={

@@ -240,7 +240,7 @@ export function createUndergroundMineLayout(spec: UndergroundMineSpec) {
 
   /** Sweeps the player's footprint across joins and retains the most limiting floor and ceiling. */
   function queryPassage(x: number, z: number, radius: number, bodyHeight: number,
-      gateStage: UndergroundMineGateStage = 'closed',openThinWalls:ReadonlySet<string>=new Set()) {
+      gateStage: UndergroundMineGateStage = 'closed',openThinWalls:ReadonlySet<string>=new Set(),returnRelocated=false) {
     if (![x, z, radius, bodyHeight].every(Number.isFinite) || radius < 0 || bodyHeight <= 0 ||
         z - radius < poolSpan.start) return;
     const touchesExpansion = expansion && z + radius >= campSpan.end;
@@ -272,7 +272,7 @@ export function createUndergroundMineLayout(spec: UndergroundMineSpec) {
     const usableClearance = clearance + 1e-9;
     if (usableClearance < bodyHeight) return;
     const y = floorAt(center, z);
-    if(hasReturnBay&&r30ReturnBayBlocks(x,z,radius,bodyHeight,y))return;
+    if(hasReturnBay&&!returnRelocated&&r30ReturnBayBlocks(x,z,radius,bodyHeight,y))return;
     return {
       zone: center.zone,
       floor: y,

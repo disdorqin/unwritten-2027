@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {createReturnShaftTransport,type ReturnStore} from '../src/presence/underground-return-transport';
+import type {GuestCheckpoint} from '../src/presence/anonymous-guest-ledger';
+test('shared cage serializes two guests and recovers receipts',async()=>{
+ let now=1000,saved:ReturnType<ReturnStore['load']>;
+ const p='a'.repeat(32),q='b'.repeat(32),lower={east:-124,north:177,height:-90,yaw:0},upper={...lower,height:-25};
+ const checkpoints=new Map<string,GuestCheckpoint>([[p,{domain:'underground/mine',revision:2,foot:lower}],[q,{domain:'underground/mine',revision:2,foot:lower}]]);
+ const make=()=>createReturnShaftTransport({store:{load:()=>saved,save:r=>{saved=structuredClone(r)}},now:()=>now,checkpoint:id=>checkpoints.get(id),eligible:()=>true,departure:()=>true,landing:d=>d==='west'?upper:lower,blocksSurface:()=>false});
+ let t=make();const c=(id:string)=>({principalId:id,domainId:'underground/mine',domainRevision:2,foot:lower,now});
+ const depart={action:'return-shaft',operation:'depart',expectedRevision:0};
+ assert.equal(await t.runtime.action(c(p),depart),true);assert.equal(await t.runtime.action(c(q),depart),false);
+ t=make();assert.ok(t.snapshot(c(p))?.ownRide);assert.ok(!t.snapshot(c(q))?.ownRide);
+ const req={playerId:'1',principalId:p,requestId:'return-trip',sourceDomain:'underground/mine',sourceRevision:2,acceptedPose:lower,targetDomain:'west'};
+ assert.equal((await t.transfer.resolve(req,p)).kind,'rejected');now+=25000;
+ assert.equal((await t.transfer.resolve({...req,principalId:q},q)).kind,'rejected');
+ assert.equal((await t.transfer.resolve(req,p)).kind,'accepted');
+ checkpoints.set(p,{domain:'west',revision:3,foot:upper});t.runtime.tick?.();
+ const s=t.snapshot(c(q))!;assert.equal(s.dock,'west');assert.equal(s.callReady,true);
+ assert.equal(await t.runtime.action(c(q),{...depart,expectedRevision:s.revision}),true);
+ now+=25000;t.runtime.tick?.();assert.equal(t.snapshot(c(q))?.boardReady,true);
+ assert.equal(await t.runtime.action(c(q),{...depart,expectedRevision:t.snapshot(c(q))!.revision}),true);
+});
