@@ -102,10 +102,10 @@ export function mountR30CrystalSupport(parent:Group){
  }
  const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(Float32Array.from(vertices),3));g.setAttribute('uv',new BufferAttribute(Float32Array.from(uv),2));g.computeVertexNormals();
  const map=makeCampGrain('rock');map.wrapS=map.wrapT=RepeatWrapping;
- const m=new MeshLambertMaterial({map,color:0x68625b,side:DoubleSide});
+ const m=new MeshLambertMaterial({map,color:0x787970,side:DoubleSide,emissive:0x293c3e,emissiveMap:map,emissiveIntensity:.27});
  const mesh=new Mesh(g,m);mesh.name='r30-crystal-route-floor';group.add(mesh);
  const sg=new BufferGeometry();sg.setAttribute('position',new BufferAttribute(Float32Array.from(subgrade),3));sg.setAttribute('uv',new BufferAttribute(Float32Array.from(subgradeUV),2));sg.computeVertexNormals();
- const sm=new MeshLambertMaterial({map,color:0x505550});
+ const sm=new MeshLambertMaterial({map,color:0x59665f,emissive:0x273935,emissiveMap:map,emissiveIntensity:.18});
  const bed=new Mesh(sg,sm);bed.name='r30-crystal-side-trail-subgrade';group.add(bed);
  // Enclosed short mouth aligned with actual mine end. It opens into the
  // already modeled chamber, rather than leaving a hole into void.

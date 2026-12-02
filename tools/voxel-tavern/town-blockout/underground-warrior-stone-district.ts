@@ -71,19 +71,18 @@ function tex(color: number, accent: number) {
     const g = (Math.imul(x + 31, 15731) ^ Math.imul(y + 17, 4817) ^
       Math.imul(x + y + 7, 3779)) >>> 0;
     const grain = (g ^ (g >>> 9) ^ (g >>> 17)) % 23;
-    const outline = x === 0 || y === 0 || x === 15 || y === 15;
-    const stoneJoint = (y === 5 || y === 11) && (x < 3 || x > 12);
-    const chip = (x + 2 * y) % 17 === 0 || (x * 7 + y * 13) % 47 === 0;
-    const woodGrain = color === stone.wood && (y === 4 || y === 10 || (x % 7 === 3 && y % 4 === 0));
-    const greenMoss = color !== stone.crystal && color !== stone.moon &&
-      ((g >>> 11) % 37 === 0 || (y > 10 && (x + y * 3) % 23 === 0));
-    const rustSpall = color === stone.rust && (grain < 8 || (x % 5 === 2 && y > 7));
-    // Palette lock: all pixel RGB values are one of the nine official swatches.
-    const c = outline || stoneJoint || woodGrain || rustSpall && grain < 3
-      ? stone.shade
-      : rustSpall ? stone.rust
-        : greenMoss ? stone.moss
-          : chip || grain < 4 ? accent : color;
+    // Avoid high-contrast checker noise on the large stone-wall and
+    // furniture faces. Keep the original nine canonical RGB swatches.
+    const isStone=color===stone.wall||color===stone.tan||color===stone.shade;
+    const outline=isStone&&(y===0||x===0&&color!==stone.shade);
+    const stoneJoint=isStone&&color!==stone.shade&&y===Math.floor(9+Math.sin(x*.33))&&x<4;
+    const chip=isStone&&color!==stone.shade&&x>12&&y>12&&x+y>27;
+    const woodGrain=color===stone.wood&&(x+Math.floor(Math.sin(y*.4))+16)%8===0;
+    const greenMoss=color===stone.wall&&y>12&&x<3&&y-x>13;
+    const rustSpall=color===stone.rust&&x>9&&y>10&&grain<8;
+    const mineralAccent=(x===14&&y===14)||(color===stone.shade&&x>=13&&y>=13&&x+y>=29);
+    const c=outline||stoneJoint||woodGrain||(x===0&&y===0)?stone.shade:
+      rustSpall?stone.wood:greenMoss?stone.moss:chip||mineralAccent?accent:color;
     pixels.set([c >>> 16, (c >>> 8) & 255, c & 255, 255], (y * 16 + x) * 4);
   }
   const map = new DataTexture(pixels, 16, 16);

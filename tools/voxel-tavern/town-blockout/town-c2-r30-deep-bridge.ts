@@ -33,6 +33,8 @@ export type C2R30BridgeScene = Readonly<{
   group: Group;
   passageLocal(east: number, north: number, radius?: number, height?: number): C2R30BridgePassage | undefined;
   acceptsMouth(mouth: C2R30DeepMouth): boolean;
+  sync?: () => void;
+  forge?: ReturnType<typeof createWarriorCityCandidate>['forge'];
   dispose(): void;
 }>;
 export type C2R30SecondMinePort = Readonly<{ acceptsMouth(mouth: C2R30DeepMouth): boolean }>;
@@ -140,6 +142,8 @@ export function createTownC2R30DeepBridge(options: Readonly<{
     root.userData.certifiedFrame = frame;
     return {
       group: root,
+      sync(){if(!sceneDisposed)tavern.sync();},
+      forge:city.forge,
       passageLocal(east, north, radius = .27, height = 1.8) {
         if (sceneDisposed || ![east, north, radius, height].every(Number.isFinite) || radius < 0 || height <= 0) return;
         return passageWithExtras(city.shell.passageLocal.bind(city.shell), index, east, north, radius, height);

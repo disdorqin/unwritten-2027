@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CanvasTexture, DataTexture, CylinderGeometry, DoubleSide, Group, InstancedMesh,
+  BoxGeometry, CanvasTexture, DataTexture, CylinderGeometry, TorusGeometry, DoubleSide, Group, InstancedMesh,
   Mesh, MeshBasicMaterial, MeshStandardMaterial, NearestFilter, Object3D, PlaneGeometry, PointLight,
   SRGBColorSpace, Vector3,
 } from 'three';
@@ -21,11 +21,12 @@ type Host = Readonly<{
   readLightBudget(): number;
   /** Player input is forwarded to a host handler which must recheck accepted foot and revision. */
   readViewer(): Readonly<{ id: string; domainId: string; foot: Point }> | undefined;
+  /** Equipment sight anchor, separate from the surveyed action foot. */
   canSee(role: Role, point: Point): boolean;
   dispatch(intent: Readonly<{ playerId: string; revision: number; role: Role; hold?: boolean }>): void;
   onAcceptedSound?(event: 'pump' | 'jam' | 'clear' | 'reset'): void;
 }>;
-type Box = Readonly<{ at: readonly [number, number, number]; scale: readonly [number, number, number] }>;
+type Box = Readonly<{ at: readonly [number, number, number]; scale: readonly [number, number, number]; replaceVisual?:boolean }>;
 type Solid = Readonly<{
   name: string; min: readonly [number, number, number]; max: readonly [number, number, number];
 }>;
@@ -54,10 +55,14 @@ function makePixelMaterial(family: keyof typeof palette) {
   const [base, dark, accent] = textureBand[family];
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
     const grain = (x * 17 + y * 23 + Math.floor(x / 3) * 7 + Math.floor(y / 5) * 11) % 37;
-    const woodStreak = (family === 'timber' || family === 'darkTimber') && y % 4 === 0;
-    const rustPits = family === 'rust' && (x * 3 + y * 5) % 11 <= 2;
-    const cracked = (family === 'slate' || family === 'masonry') && (x + y * 3) % 19 === 0;
-    const color = woodStreak || rustPits || cracked ? dark : grain < 3 ? accent : base;
+    const wood=family==='timber'||family==='darkTimber',stone=family==='slate'||family==='masonry';
+    // Long coherent fibres and broad mineral patches, using only the
+    // original Clay-Factory swatches (rather than dense speckle noise).
+    const woodStreak=wood&&(x+Math.floor(1.4*Math.sin(y*.39))+16)%9===0;
+    const rustPits=family==='rust'&&Math.floor(x/4+Math.sin(y*.5))%3===0&&y<5;
+    const cracked=stone&&y===Math.floor(2*Math.sin(x*.35)+12)&&x>3;
+    const accentPatch=stone?x>9&&y>10&&x+y>24:wood?x===4&&y>6:grain<2;
+    const color=woodStreak||rustPits||cracked?dark:accentPatch?accent:base;
     pixels.set([color >> 16, (color >> 8) & 255, color & 255, 255], (y * 16 + x) * 4);
   }
   const map = new DataTexture(pixels, 16, 16);
@@ -83,6 +88,23 @@ const roleFeet: Readonly<Record<Role, readonly [number, number, number]>> = {
   'reset-lever': [-.45, 0, -4.75], cross: [0, 0, -21.8],
   ore: [1.75, 0, -17.2],
 };
+/** Visible mechanical targets, independent from the surveyed action feet.
+ * Preserve the existing cross/ore owner markers. */
+const roleAim:Readonly<Record<Role,readonly [number,number,number]>>={
+ journal:[3.12,.97,-3.68],pump:[-2.15,1.19,-4.18],
+ 'open-cover':[-1,.99,-6.18],'strike-blockage':[-1,.8,-6.17],
+ 'reset-lever':[-1.25,1.25,-5.3],cross:roleFeet.cross,ore:roleFeet.ore,
+};
+export const pumpHouseActionRoles=Object.freeze(Object.keys(roleFeet) as Role[]);
+/** Same actual authored feet consumed by the mounted scene and server survey. */
+export function pumpHouseActionFootAt(site:PumpHouseSceneSite,role:Role):Point{
+ const p=new Vector3(...roleFeet[role]).applyAxisAngle(new Vector3(0,1,0),site.yaw);
+ return {east:site.east+p.x,north:site.north-p.z,height:site.height+p.y};
+}
+export function pumpHouseAimAt(site:PumpHouseSceneSite,role:Role):Point{
+ const p=new Vector3(...roleAim[role]).applyAxisAngle(new Vector3(0,1,0),site.yaw);
+ return {east:site.east+p.x,north:site.north-p.z,height:site.height+p.y};
+}
 export const pumpHouseStoryText = Object.freeze({
   header: '沉水泵房 · 第六班',
   gate: '晶洞水道 / 漫水止步',
@@ -124,7 +146,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
     return { east: p.x, north: -p.z, height: p.y };
   };
   const feet = Object.fromEntries((Object.keys(roleFeet) as Role[]).map(role =>
-    [role, localToWorld(roleFeet[role])])) as Record<Role, Point>;
+    [role, pumpHouseActionFootAt(installedSite,role)])) as Record<Role, Point>;
   for (const role of Object.keys(roleFeet) as Role[]) {
     if (host.supportsActionFoot(role, feet[role]) !== true) return { kind: 'unsupported-feet' } as const;
   }
@@ -134,7 +156,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   function place(material: keyof typeof palette, x: number, y: number, z: number,
     w: number, h: number, d: number, solid = false, name = '') {
     const parts = groups.get(material) ?? [];
-    parts.push({ at: [x, y, z], scale: [w, h, d] });
+    parts.push({ at: [x, y, z], scale: [w, h, d], replaceVisual:name==='pipe-art' });
     groups.set(material, parts);
     if (solid) solids.push({ name: name || material + '/' + solids.length,
       min: [x - w / 2, y - h / 2, z - d / 2],
@@ -194,17 +216,37 @@ export function mountUndergroundPumpHouseScene(host: Host) {
     place('rust', x, 1.3, z, .18, .22, .20);
   }
   for (let i = 0; i < 13; i++) {
-    place(i % 4 === 0 ? 'rust' : 'copper', -3.48, .98, -8.65 + i * .55, .19, .19, .53);
-    place(i % 4 === 0 ? 'rust' : 'copper', -4.02, 1.75, -8.65 + i * .55, .16, .17, .53);
+    place(i % 4 === 0 ? 'rust' : 'copper', -3.48, .98, -8.65 + i * .55, .19, .19, .53,false,'pipe-art');
+    place(i % 4 === 0 ? 'rust' : 'copper', -4.02, 1.75, -8.65 + i * .55, .16, .17, .53,false,'pipe-art');
   }
   for (let i = 0; i < 16; i++) {
     const a = i / 16 * Math.PI * 2;
     place('steel', -2.15 + Math.cos(a) * .58, 1.19 + Math.sin(a) * .58, -4.36,
-      .17, .17, .17);
+      .17, .17, .17,false,'pipe-art');
   }
+  // Replace the rectangular pipe segments with continuous, faceted copper
+  // conduits and cast collars. The original 502 collision solids and all
+  // revision-controlled machinery remain untouched.
+  const pipeRoot=new Group();pipeRoot.name='goal-a/pump/continuous-pipework';root.add(pipeRoot);
+  const pipeMat=new MeshStandardMaterial({color:0x8b694b,roughness:.78,metalness:.33,flatShading:true});
+  const flangeMat=new MeshStandardMaterial({color:0x3f484d,roughness:.83,metalness:.38,flatShading:true});
+  const pipeMeshes:Mesh[]=[];
+  function pipeMesh(name:string,g:CylinderGeometry|TorusGeometry,mat:MeshStandardMaterial,x:number,y:number,z:number){
+    const mesh=new Mesh(g,mat);mesh.name='goal-a/pump/'+name;mesh.position.set(x,y,z);
+    mesh.userData={assetId:mesh.name,owner:'goal-a',domainId:'underground/mine-2',spaceId:'pump-house',partId:'mesh',kind:'static',state:'S0',revision:'r1',resourceOwner:'goal-a/pump-pipework',supportId:'original-pump-house'};
+    pipeRoot.add(mesh);pipeMeshes.push(mesh);return mesh;
+  }
+  for(const [i,x,y,r] of [[0,-3.48,.98,.095],[1,-4.02,1.75,.08]] as const){
+    pipeMesh('conduit-'+i,new CylinderGeometry(r,r,7.13,12),pipeMat,x,y,-5.35).rotation.x=Math.PI/2;
+    for(const z of [-8.65,-6.45,-4.25,-2.05]){
+      pipeMesh('flange-'+i+'/'+z,new CylinderGeometry(r*1.32,r*1.32,.095,12),flangeMat,x,y,z).rotation.x=Math.PI/2;
+    }
+  }
+  pipeMesh('crank-cast-rim',new TorusGeometry(.58,.081,6,16),flangeMat,-2.15,1.19,-4.36);
+  pipeMesh('crank-bearing',new CylinderGeometry(.15,.15,.12,12),pipeMat,-2.15,1.19,-4.30).rotation.x=Math.PI/2;
   const pumpLever = new Group();
   pumpLever.name = 'pump-mechanical-hand-crank';
-  pumpLever.position.set(-2.15, 1.55, -4.18);
+  pumpLever.position.set(-2.15, 1.19, -4.18);
   root.add(pumpLever);
   const iron = new MeshStandardMaterial({ color: c.midnight, metalness: .24, roughness: .79 });
   const leverGeometry = new BoxGeometry();
@@ -213,10 +255,13 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   lever.position.set(.42, .06, 0);
   lever.scale.set(.84, .12, .16);
   pumpLever.add(lever);
-  const grip = new Mesh(leverGeometry, new MeshStandardMaterial({ color: palette.timber, roughness: .96 }));
+  // Replace the existing grip box with a chamfered wooden handle of the
+  // same envelope; no action foot, crank pivot or owner state changes.
+  const gripGeometry=new CylinderGeometry(.5,.5,1,8,1,false,Math.PI/8);
+  const grip = new Mesh(gripGeometry, new MeshStandardMaterial({ color: palette.timber, roughness: .92, flatShading:true }));
   grip.name = 'pump-crank-wooden-grip';
   grip.position.set(.86, .05, -.1);
-  grip.scale.set(.16, .24, .25);
+  grip.scale.set(.16, .25, .24);grip.rotation.x=Math.PI/2;
   pumpLever.add(grip);
   const cap = new Mesh(leverGeometry, new MeshStandardMaterial({ color: palette.rust, roughness: .94 }));
   cap.name = 'pump-removable-maintenance-lid';
@@ -344,7 +389,8 @@ export function mountUndergroundPumpHouseScene(host: Host) {
   const texMaps: DataTexture[] = [];
   const instances: InstancedMesh[] = [];
   const placement = new Object3D();
-  for (const [family, pieces] of groups) {
+  for (const [family, original] of groups) {
+    const pieces=original.filter(p=>!p.replaceVisual);if(!pieces.length)continue;
     const { map, material: mat } = makePixelMaterial(family);
     mats.push(mat); texMaps.push(map);
     const batch = new InstancedMesh(sharedBox, mat, pieces.length);
@@ -457,7 +503,7 @@ export function mountUndergroundPumpHouseScene(host: Host) {
       (role !== 'cross' && role !== 'ore' || host.readPassageOpen() === true) &&
       Math.hypot(viewer.foot.east - feet[role].east,
         viewer.foot.north - feet[role].north, viewer.foot.height - feet[role].height) <= 1.45 &&
-      host.canSee(role, feet[role]) === true);
+      host.canSee(role, pumpHouseAimAt(installedSite,role)) === true);
     const role = available[0];
     return role ? { id: 'u17/' + role, label: roleNames[role], role,
       revision: snapshot.revision } : undefined;
@@ -482,8 +528,9 @@ export function mountUndergroundPumpHouseScene(host: Host) {
       for (const batch of instances) batch.dispose();
       for (const material of mats) material.dispose();
       for (const map of texMaps) map.dispose();
+      for(const mesh of pipeMeshes)mesh.geometry.dispose();pipeMat.dispose();flangeMat.dispose();pipeRoot.clear();
       sharedBox.dispose();
-      leverGeometry.dispose();
+      leverGeometry.dispose();gripGeometry.dispose();
       lampGeometry.dispose();
       circleGeometry.dispose();
       waterGeometry.dispose();
