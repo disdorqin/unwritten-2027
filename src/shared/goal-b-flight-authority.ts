@@ -44,6 +44,10 @@ export type GoalBFlightAuthorityHost = Readonly<{
   commit(playerId: string, expectedRevision: number, next: GoalBFlightState, guard: () => boolean): boolean | Promise<boolean>;
   /** Server simulation delta, never supplied by the client. */
   tickSeconds(): number;
+  /** Monotonic server clock. A stale/disconnected controller returns to glide. */
+  controlNow?(): number;
+  controlLeaseMs?: number;
+  controlAllowed?(playerId:string):boolean;
   /** A true result means actual registered host support accepted the landed feet. */
   legalLanding(playerId: string, feet: AircraftPoint, flight: GoalBFlightSnapshot): boolean;
 }>;
@@ -68,7 +72,11 @@ function validControls(value: unknown): value is GoalBFlightControls {
  */
 export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
   const engines = new Map<string, ReturnType<typeof createAircraftFlight>>();
-  const latestControls = new Map<string, Omit<GoalBFlightControls, 'sequence'>>();
+  const latestControls = new Map<string, {input:Omit<GoalBFlightControls, 'sequence'>;at:number}>();
+  const controlNow=host.controlNow??(()=>performance.now());
+  const controlLease=host.controlLeaseMs??1800;
+  if(!Number.isFinite(controlLease)||controlLease<=0)throw new RangeError('Invalid flight control lease');
+  const generations=new Map<string,number>();
   const locks = new Map<string, Promise<void>>();
 
   async function exclusive<T>(playerId: string, run: () => Promise<T>): Promise<T> {
@@ -118,16 +126,18 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     { kind: 'accepted'; state: GoalBFlightState } | { kind: GoalBFlightReject }> {
     if (!playerId || !validControls(request)) return { kind: 'bad-request' };
     const current = await host.read(playerId);
-    if (!current || !current.flight || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
+    if (!current || !current.flight || current.flight.phase==='landed' || !Number.isSafeInteger(current.revision) || current.revision < 0 ||
         !Number.isSafeInteger(current.inputSequence) || current.inputSequence < 0) return { kind: 'unavailable' };
+    if (host.controlAllowed?.(playerId)===false)return {kind:'not-authorized'};
+    const generation=generations.get(playerId)??0;
     if (request.sequence <= current.inputSequence) return { kind: 'stale-sequence' };
     if (!host.canOperate(playerId)) return { kind: 'not-authorized' };
     const next = { revision: current.revision + 1, inputSequence: request.sequence, flight: current.flight };
-    const guard = () => host.canOperate(playerId);
+    const guard = () => host.canOperate(playerId)&&host.controlAllowed?.(playerId)!==false&&(generations.get(playerId)??0)===generation;
     if (!await host.commit(playerId, current.revision, next, guard)) {
       return { kind: 'conflict' };
     }
-    latestControls.set(playerId, { throttle: request.throttle, turn: request.turn, pitch: request.pitch });
+    if(guard())latestControls.set(playerId, {input:{ throttle: request.throttle, turn: request.turn, pitch: request.pitch },at:controlNow()});
     return { kind: 'accepted', state: next };
   }
 
@@ -148,7 +158,9 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     }
     const seconds = host.tickSeconds();
     if (!Number.isFinite(seconds) || seconds <= 0 || seconds > .1) return { kind: 'unavailable' };
-    const input = latestControls.get(playerId) ?? { throttle: 'off' as const, turn: 0, pitch: 0 };
+    const controller=latestControls.get(playerId),time=controlNow();
+    const input=controller&&time>=controller.at&&time-controller.at<=controlLease&&host.controlAllowed?.(playerId)!==false
+      ?controller.input:{throttle:'off' as const,turn:0,pitch:0};
     const flight = engine.advance(seconds, input);
     if (!flight) return { kind: 'unavailable' };
     let acceptedFlight = flight;
@@ -177,6 +189,9 @@ export function createGoalBFlightAuthority(host: GoalBFlightAuthorityHost) {
     launch: (playerId: string) => exclusive(playerId, () => launchOnce(playerId)),
     controls: (playerId: string, request: unknown) => exclusive(playerId, () => controlsOnce(playerId, request)),
     tick: (playerId: string) => exclusive(playerId, () => tickOnce(playerId)),
+    releaseControls(playerId:string){latestControls.delete(playerId);generations.set(playerId,(generations.get(playerId)??0)+1);},
+    /** Connection replacement resets input and reconstructs physical state from durable CAS. */
+    forget(playerId:string){latestControls.delete(playerId);generations.set(playerId,(generations.get(playerId)??0)+1);engines.delete(playerId);},
   });
 }
 

@@ -190,6 +190,10 @@ export function createAircraftFlight(world: AircraftWorld, power: AircraftThrust
   function advanceRolling(state: Flight, dt: number, input: AircraftInput) {
     const throttled = power.step(dt, input.throttle ?? 'off', state.point.height);
     const active = throttled.throttle !== 'off';
+    // The server arms the aircraft before the first independently accepted
+    // pilot control arrives. A stationary, unpowered craft is not a crash.
+    // Once it has moved, stopping on the strip uses normal recovery.
+    if(!active&&state.speed===0&&state.rollMetres===0)return;
     const speed = approach(state.speed, active ? aircraftFlightSpec.takeoffSpeed : 0,
       dt * (active ? aircraftFlightSpec.runwayAcceleration : 5));
     const distance = Math.min((state.speed + speed) / 2 * dt, aircraftFlightSpec.runwayMetres - state.rollMetres);
