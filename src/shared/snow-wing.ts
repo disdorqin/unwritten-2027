@@ -50,7 +50,7 @@ const clamp = (value: number, lower: number, upper: number) => Math.max(lower, M
 const approach = (value: number, target: number, amount: number) => value + clamp(target - value, -amount, amount);
 const wrap = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
-export function createSnowWingFlight(groundAt: (east: number, north: number) => number | undefined) {
+export function createSnowWingFlight(groundAt: (east: number, north: number, previousHeight?:number) => number | undefined) {
   let flight: Flight | undefined;
   let launchSpeed = 0;
   let phaseSeconds = 0;
@@ -135,7 +135,7 @@ export function createSnowWingFlight(groundAt: (east: number, north: number) => 
     const inCloud = state.height >= snowWingSpec.cloudLow && state.height <= snowWingSpec.cloudHigh;
     state.unreferencedCloudSeconds =
       inCloud && input.cloudReferenceVisible !== true ? state.unreferencedCloudSeconds + dt : 0;
-    const floor = groundAt(state.east, state.north);
+    const floor = groundAt(state.east, state.north, previousHeight);
     if (floor !== undefined && state.height <= floor) {
       state.height = floor;
       // The low-speed edge assist can still skim the receding ground until

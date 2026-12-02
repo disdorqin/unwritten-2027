@@ -77,5 +77,24 @@ export function createMountedPresenceSky(){
   if(Math.hypot(point.east-skyCityApproachSite.origin.east,point.north-skyCityApproachSite.origin.north)>235+radius)return false;
   return ready()?.blocked(point,radius)??true;
  }
- return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ // Survey the real south perimeter opening along the authored landing lane.
+ // The last fully supported walking foot, not an off-island review anchor,
+ // is the only permitted snow-wing departure.
+ function wingDeparture(){
+  const h=ready();if(!h)return;
+  const x=(skyCityLandingLane.xMin+skyCityLandingLane.xMax)/2;
+  let p=skyCityApproachSite.toWorld({x,y:0,z:skyCityLandingLane.zMax});
+  if(!supportsStep(p,p))return;
+  for(let i=1;i<=200;i++){
+   const next={...p,north:p.north-.1};
+   if(!supportsStep(p,next)){
+    // A collision in the opening is not a certified cliff.
+    const ahead={...p,north:p.north-2.5};
+    if(h.surfaceAt(ahead.east,ahead.north,Math.PI,p.height+.025)||flightBlocked({...ahead,height:p.height},1.9)||flightBlocked(p,1.9))return;
+    return Object.freeze({...p,heading:Math.PI});
+   }
+   p=next;
+  }
+ }
+ return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
 }

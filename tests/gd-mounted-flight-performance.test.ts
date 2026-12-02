@@ -8,6 +8,7 @@ import {createUndergroundInventoryStore} from '../src/presence/underground-inven
 import {createAircraftFlight,type AircraftThrottle,type AircraftWorld} from '../src/shared/aircraft-flight';
 import {createFlightThrust} from '../src/shared/flight-thrust';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
+import {createGoalBSkyWingReturn} from '../tools/voxel-tavern/town-blockout/goal-b-sky-wing-return';
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v)),angle=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
 test('GD full physical route against the actual GC mounted world, measure fixed step cost',{timeout:180000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'gd-flight-profile-'));
@@ -40,5 +41,60 @@ test('GD full physical route against the actual GC mounted world, measure fixed 
   const result=craft.snapshot()!,sorted=[...cost].sort((a,b)=>a-b);
   console.log(JSON.stringify({mountMs:begin-start,totalMs:performance.now()-begin,meanMs:cost.reduce((a,b)=>a+b,0)/cost.length,p95Ms:sorted[Math.floor(sorted.length*.95)],maxMs:sorted.at(-1),ticks:cost.length,timing,high,cloud,above,result}));
   assert.ok(cloud&&above);assert.equal(result.phase,'landed');assert.equal(a.landing(result.point)?.domainId,'sky');
+  const wing=createGoalBSkyWingReturn({sky:policy.sky,air:a.world,landing(p){
+    const f=a.world.surfaceAt(p.east,p.north,0,p.height+.03);
+    if(!f||f.kind==='water'||Math.abs(p.height-f.height)>.03)return;
+    for(const domainId of ['town','mountain','west','summit'] as const)if(policy.mountedGuestMotion.supportsStep(domainId,{...p,yaw:0},{...p,yaw:0}))return {domainId,foot:{east:p.east,north:p.north,height:p.height}};
+  }});
+  const departure=wing.departure;assert.ok(departure,'real south opening');console.log('real wing departure',departure);
+  assert.equal(wing.launch(false,departure),false);assert.equal(wing.launch(true,{...departure,north:departure.north+2}),false);
+  assert.ok(wing.launch(true,departure),'physical opening and 15m drop');
+  // Find a real unobstructed ground circle with a conservative landing
+  // buffer. No collision owner is bypassed in order to choose a route.
+  let clearing:{east:number;north:number}|undefined;
+  outer:for(let n=72;n<=480;n+=32)for(let e=48;e<=592;e+=32){
+   let safe=true;
+   for(let dn=-24;dn<=24&&safe;dn+=6)for(let de=-24;de<=24&&safe;de+=6){
+    if(Math.hypot(de,dn)>29)continue;
+    const east=e+de,north=n+dn,f=a.world.surfaceAt(east,north,0,100);
+    if(!f||f.kind==='water'||f.slopeDegrees>12){safe=false;continue;}
+    const p={east,north,height:f.height,yaw:0};
+    if(!policy.mountedGuestMotion.supportsStep('town',p,p)||a.world.sweep(p,{...p,height:p.height+36},1.9))safe=false;
+   }
+   if(safe){clearing={east:e,north:n};break outer;}
+  }
+  assert.ok(clearing,'supported real landing area');console.log('certified clearing',clearing);
+  let mode='clear',peak=0;
+  for(let i=0;i<6000;i++){
+   const w=wing.snapshot().flight!;
+   let turn=0;
+   if(mode==='clear'&&w.north<-185)mode='turn';
+   if(mode==='turn'){turn=-1;if(Math.abs(angle(w.heading))<.15)mode='cross';}
+   if(mode==='cross'){
+    const target={east:120,north:80};
+    turn=clamp(2*angle(Math.atan2(target.east-w.east,target.north-w.north)-w.heading));
+    if(w.north>=60)mode='town';
+   }
+   if(mode==='town'){
+    const target={east:clearing.east-18.2,north:clearing.north-35};
+    turn=clamp(2*angle(Math.atan2(target.east-w.east,target.north-w.north)-w.heading));
+    if(Math.hypot(w.east-target.east,w.north-target.north)<6)mode='entry';
+   }
+   if(mode==='entry'){
+    const target={east:clearing.east-18.2,north:clearing.north};
+    turn=clamp(2*angle(Math.atan2(target.east-w.east,target.north-w.north)-w.heading));
+    if(Math.hypot(w.east-target.east,w.north-target.north)<3)mode='circle';
+   }
+   if(mode==='circle'){
+    const de=w.east-clearing.east,dn=w.north-clearing.north,r=Math.hypot(de,dn);
+    const tangent=Math.atan2(de,dn)+Math.PI/2;
+    const desired=tangent+Math.max(-.7,Math.min(.7,(r-18.2)*.08));
+    turn=clamp(.95+2*angle(desired-w.heading));
+   }
+   const r=wing.tick(.1,{turn,pitch:0});peak=Math.max(peak,r.flight!.horizontalMetres);
+   if(i%400===0||r.status!=='flying')console.log('wing',i,mode,JSON.stringify(r));
+   if(r.status!=='flying')break;
+  }
+  const returned=wing.snapshot();assert.equal(returned.status,'landed',JSON.stringify(returned));assert.ok(returned.arrival);assert.ok(peak>1000);
  }finally{policy.dispose();await rm(dir,{recursive:true,force:true});}
 });
