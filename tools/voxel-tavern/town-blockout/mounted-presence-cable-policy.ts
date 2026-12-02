@@ -38,6 +38,9 @@ import {createWestSectorInstaller,createEastSectorInstaller} from './town-d2-r30
 import {retireA31LegacySectorOverlays} from './town-a31-summit-visual-ownership';
 import {readA31FrontCable,readA31UpperCable} from './town-a31-cable-binding';
 import {buildPineCamp} from './town-pine-camp';
+import {pineCampfireId} from './town-campfires';
+import {findForestChopSites,forestChopHits,forestChopRange,forestChopPropRadius,minimumRhythmMs,maximumRhythmMs} from './town-forest-campfire';
+import {isLakeSkateIce} from './lake-skate-course';
 import {addScenery} from './scenery';
 import {addDistrictHousing} from './district-layout';
 import {addStreetscape} from './streetscape';
@@ -122,6 +125,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const walkGroups=[rail.group,branch.group,hall,extra.group,pine.group];
   const frontPrepared=await front.preparePublicFrontCable(port(1),walkGroups,{yieldTask:async()=>{}});
   const frontWalk=createA32FrontWalkAuthority(walkGroups,grid.heightAt);
+  // The original front index only covers N290–680; the pine camp is at
+  // N225. Register its already-rendered floor/solid boxes, not flat terrain.
+  const pineWalk=createA32FrontWalkAuthority([pine.group],grid.heightAt,{minEast:395,maxEast:440,minNorth:150,maxNorth:325});
   for(const detail of rear.pendingDetails())rear.mountDetails(detail);
   rear.install('A',createA32SouthSectorInstaller());rear.install('B',createWestSectorInstaller());rear.install('C2',createEastSectorInstaller());retireA31LegacySectorOverlays(rear.group);
   let rearFailure:string|undefined;
@@ -159,7 +165,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const [e,y,z]=icePalaceRiteSites[rite].stand;
    return Math.hypot(p.east-iceE-e,p.north-iceN+z)<=icePalaceRiteReach&&Math.abs(p.height-iceY-y)<=.10&&palaceSupport(p);
   }
+  let pineChopSolid:Foot|undefined;
   function outdoorSupport(p:Foot,tolerance=.10){
+   if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
    if(palaceSupport(p,tolerance)||palaceSupport(p,tolerance,officeWalk))return true;
    if(Math.abs(p.east-officeE)<officePlot.footprint[0]/2+.27&&Math.abs(p.north-officeN)<officePlot.footprint[1]/2+.27)return false;
    // Never allow the fallback terrain to bypass the castle's actual walls.
@@ -168,7 +176,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
    if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
    if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
-   const h=bridge?deck!.max[1]:bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
+   const pineRegion=p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325;
+   if(pineRegion&&pineWalk.blocked(p.east,p.north,p.height))return false;
+   const h=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
    if(h===undefined||Math.abs(h-p.height)>tolerance)return false;
    if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
@@ -247,6 +257,35 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const monkey=underground?.survey.monkeySeat;
   if(monkey&&underground?.crystal&&supportsZodiac({...monkey.stand,layer:monkey.domainId}))
    sites.push({id:'monkey',origin:{...monkey.base,layer:monkey.domainId},stand:{...monkey.stand,layer:monkey.domainId},verb:'晶簇共鸣中取猴石',steps:0,reach:.35,authoredArt:true});
+  // The same survey used by the actual forest-chop activity, not an unrelated
+  // mountain guard or personal zodiac token. Only expose the approved pine-camp
+  // chop point if the mounted walking geometry certifies it.
+  function chopGround(east:number,north:number,fixed?:number){
+   if(isWater(east,north)||isLakeSkateIce(east,north))return;
+   const height=fixed??pine.fireGroundAt(east,north)??grid.heightAt(east,north);
+   return outdoorSupport({east,north,height})?height:undefined;
+  }
+  const [fireE,fireN]=pine.sites.fire;
+  const fireGround=pine.fireGroundAt(fireE,fireN);
+  // The original approved fixed chop offsets depend on the fire datum,
+  // not on every optional seat/wood-pile reservation being available.
+  const chop=fireGround===undefined?undefined:findForestChopSites([{id:pineCampfireId,x:fireE,n:fireN,ground:fireGround,label:'松林火塘',style:'stone',seats:[]}],chopGround).find(s=>s.id===pineCampfireId);
+  if(chop){
+   const stand={layer:'town',east:chop.x,north:chop.n,height:chop.ground};
+   const base={layer:'town',east:chop.props.x,north:chop.props.n,height:chop.props.ground};
+   if(supportsZodiac(stand)){
+    pineChopSolid=base;
+    sites.push({id:'ox',origin:base,stand,verb:'按节奏劈柴',steps:forestChopHits,reach:forestChopRange,preparation:{kind:'chop',minGapMs:minimumRhythmMs,maxGapMs:maximumRhythmMs}});
+   }
+  }
+  const hut=rear.group.getObjectByName('main-summit-hut-and-registration'),furnishings=rear.group.getObjectByName('main-summit-hut-furnishings');
+  if(hut&&furnishings?.getObjectByName('stove-firebox')&&furnishings.getObjectByName('hut-bed-frame')){
+   const toSite=(east:number,north:number)=>({layer:'summit',...world({east,north,height:800})});
+   const bed=toSite(58.15,1009.4),stand=toSite(57.53,1015.55),base=toSite(57.53,1016.42);
+   if(supportsZodiac(bed)&&supportsZodiac(stand))
+    sites.push({id:'pig',origin:base,stand,verb:'在绝顶小屋休息至天亮',steps:1,reach:.65,preparation:{kind:'overnight',bed,
+     nightAt:time=>isOrdinaryTownNight(time,dawnEpoch)===true,stay:p=>p.layer==='summit'&&Math.abs(p.height-800)<.10&&p.east>=origin.east+56.55&&p.east<=origin.east+68.45&&p.north>=origin.north+1007.55&&p.north<=origin.north+1018.45}});
+  }
   const zodiacGeometry:MountedZodiacGeometry|undefined=supportsZodiac(ring)?{sites,ring,supports:supportsZodiac,approach:(from,to)=>from.layer===to.layer&&supportsStep(from.layer,from,to),
    available:id=>id==='monkey'?underground?.monkeyAvailable()===true:true,
    canAcquire:(id,c)=>id==='monkey'?underground?.canAcquireMonkey(c)===true:id==='dog'?underground?.canAcquireDog(c)===true:true}:undefined;

@@ -17,6 +17,8 @@ import {createCableLineAuthority} from '../src/presence/cable-line-authority';
 import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
 import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
+import {createMountedZodiacRuntime} from '../src/presence/mounted-zodiac-runtime';
+import type {StarStoneLocation,ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
 test('certify real mounted two-line services, use canonical clocks and support for board and exit',{timeout:180000},async()=>{
  const dawnEpoch=1795850000000;let now=dawnEpoch+1000;
  const authority=createCableLineAuthority(()=>now);
@@ -31,6 +33,51 @@ test('certify real mounted two-line services, use canonical clocks and support f
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='snake'));
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='monkey'),'actual crystal stone site is registered');
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='dog'),'actual forecourt plinth site is registered');
+  assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='ox'),'actual forest chop point registered');
+  const pig=policy.zodiacGeometry.sites.find(s=>s.id==='pig');assert.ok(pig?.preparation?.kind==='overnight','actual summit hut bed and stove registered');
+  assert.ok(policy.zodiacGeometry.supports(pig.preparation.bed));
+  assert.equal(pig.preparation.stay({...pig.preparation.bed,east:0}),false);
+  // Same actual composed geometry, original single shared stone reducer.
+  let ritualAt=dawnEpoch+360000,ritualSave:ZodiacStarStoneSave|undefined;
+  const ritual=createMountedZodiacRuntime({geometry:policy.zodiacGeometry,store:{load:()=>ritualSave,save:s=>{ritualSave=structuredClone(s);return undefined}},now:()=>ritualAt,nightOpen:()=>true});
+  const contact=(peerId:number,p:StarStoneLocation,yaw=0)=>({peerId,available:true,down:false,context:{principalId:String(peerId).repeat(32),domainId:p.layer,domainRevision:1,foot:{...p,yaw},now:ritualAt}});
+  const ox=policy.zodiacGeometry.sites.find(s=>s.id==='ox')!;
+  assert.ok(Math.abs(ox.stand.east-416.5)<.01&&Math.abs(ox.stand.north-229)<.01,'approved pine-camp chop datum');
+  assert.equal(policy.zodiacGeometry.supports(ox.origin),false,'chopping prop blocks body at its core');
+  const oxYaw=Math.atan2(ox.origin.east-ox.stand.east,ox.origin.north-ox.stand.north),oxC=contact(1,ox.stand,oxYaw);
+  const oxRevision=ritual.snapshot(oxC).stones.find(s=>s.id==='ox')!.revision;
+  const beat={action:'prepare',id:'ox',revision:oxRevision},pickOx={...beat,action:'pickup'};
+  assert.equal(ritual.action(contact(1,ox.stand,oxYaw+Math.PI),beat),false);
+  assert.equal(ritual.action(oxC,pickOx),false);assert.ok(ritual.action(oxC,beat));
+  assert.equal(ritual.action(oxC,beat),false,'spam does not chop');
+  ritualAt+=1000;assert.ok(ritual.action(oxC,beat));
+  assert.equal(ritual.snapshot(oxC).sites.find(s=>s.id==='ox')!.prepared,1,'missed beat resets');
+  for(let i=1;i<ox.steps;i++){ritualAt+=400;assert.ok(ritual.action(oxC,beat));}
+  assert.ok(ritual.action(oxC,pickOx));assert.equal(ritual.action(contact(2,ox.stand,oxYaw),pickOx),false);
+  const bed=pig.preparation.bed,bedC=contact(2,bed),stoveC=contact(2,pig.stand);
+  const pigRevision=ritual.snapshot(bedC).stones.find(s=>s.id==='pig')!.revision;
+  const rest={action:'prepare',id:'pig',revision:pigRevision},pickPig={...rest,action:'pickup'};
+  assert.equal(ritual.action(stoveC,pickPig),false);
+  assert.equal(ritual.action(stoveC,rest),false,'stove cannot manufacture a rest receipt');
+  assert.ok(ritual.action(bedC,rest));
+  ritualAt+=4000;ritual.observe([oxC,bedC]);assert.equal(ritual.snapshot(bedC).sites.find(s=>s.id==='pig')!.resting,false,'missing contact cancels rest');
+  assert.ok(ritual.action(bedC,rest));
+  while(ritualAt<dawnEpoch+600000){ritualAt+=1000;ritual.observe([oxC,contact(2,bed)]);}
+  assert.equal(ritual.snapshot(bedC).sites.find(s=>s.id==='pig')!.prepared,1);
+  // Actual hut path, retaining continuous support between bed and stove.
+  const route=[bed,{...bed,east:bed.east+1.2},{...pig.stand,east:bed.east+1.2},pig.stand];
+  for(let j=1;j<route.length;j++){
+   const a=route[j-1]!,b=route[j]!,count=Math.ceil(Math.hypot(a.east-b.east,a.north-b.north)/.2);
+   let prev=a;
+   for(let i=1;i<=count;i++){
+    const p={...b,east:a.east+(b.east-a.east)*i/count,north:a.north+(b.north-a.north)*i/count};
+    assert.ok(policy.mountedGuestMotion.supportsStep('summit',prev,p),'actual hut walking support '+JSON.stringify(p));
+    ritualAt+=100;ritual.observe([oxC,contact(2,p)]);prev=p;
+   }
+  }
+  assert.ok(ritual.action(stoveC,pickPig));assert.equal(ritual.snapshot(stoveC).carried[0]?.id,'pig');
+  assert.equal(ritual.authority.snapshot().firstKeyLit,false);
+  console.log('actual forest rhythm and summit overnight, walking and unique pickup verified');
   assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
   console.log('actual starport ground-roll certificate',policy.starport);

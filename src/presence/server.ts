@@ -1685,7 +1685,8 @@ export async function createPresenceServer(options: Options = {}) {
     const context=authenticatedContact(peer);if(!context)return;
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
-    return {peerId:peer.id,context,available:!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+    const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
+    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;

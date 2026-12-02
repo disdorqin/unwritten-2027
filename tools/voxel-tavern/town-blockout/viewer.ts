@@ -3525,6 +3525,11 @@ function zodiacAction(){
  for(const stone of s.stones){
   const site=s.sites.find(p=>p.id===stone.id);
   if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
+  if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){
+   if(site.resting)return near(site.prepareStand,1.2)?{label:'小屋休息中 · 等待晨光',run(){}}:undefined;
+   if(near(site.prepareStand,.8))return {label:site.canRest?'在小屋休息至天亮':'入夜后再休息',run:()=>{if(site.canRest)presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});}};
+   continue;
+  }
   if(stone.phase==='origin'&&site?.available&&!site.authoredArt&&near(site.stand,site.reach??1)){
    const prepare=site.prepared<site.steps;
    return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
