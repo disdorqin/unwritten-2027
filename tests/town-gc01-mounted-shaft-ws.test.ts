@@ -24,7 +24,7 @@ import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/prese
 import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
 import {RECORD_BYTES} from '../src/presence/protocol';
 type P={east:number;north:number;height:number;yaw:number};
-test('GC01 actual mounted shaft, original geometry, durable WS transfer and private inventory snapshot',{timeout:90000},async()=>{
+test('GC01 actual mounted shaft, original geometry, durable WS transfer and private inventory snapshot',{timeout:180000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'unwritten-gc01-'));
  let now=1795850000000,night=false;
  const grid=createTerrainGrid(),port=ar30SurfacePort(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:port.story});
@@ -81,6 +81,39 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   assert.equal(host.firstShaftPolicy.hasMineArrival(binding.principal),true);
   seq++;await pose('underground/mine',{...shaft.pool,height:-91.2,yaw:0});
   assert.ok(ledger.checkpointForPrincipal(binding.principal)?.domain==='underground/mine');
-  console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; five ore targets, six snow sites; actual water settle');
+  const survey=host.survey;assert.ok(survey.pickaxe&&survey.ore.kind==='ready'&&survey.mineSnow?.length===6);
+  let foot:P={...shaft.pool,height:-91.2,yaw:0},walked=0;
+  function yawToward(p:P,target:{east:number;north:number}){return Math.atan2(target.east-p.east,target.north-p.north);}
+  async function walk(target:{east:number;north:number;height:number},aim:{east:number;north:number}){
+   type Node={x:number;z:number;p:{east:number;north:number;height:number};cost:number;priority:number;prev?:Node};
+   const from=survey.toLocal(foot)!,to=survey.toLocal(target)!;
+   const root:Node={x:from[0],z:from[2],p:foot,cost:0,priority:0},queue=[root],best=new Map<string,number>();let goal:Node|undefined;
+   const edge=(a:Node,p:{east:number;north:number})=>survey.resolveMineStep(a.p,p,'standing')??survey.resolveMineStep(a.p,p,'crouching');
+   for(let i=0;queue.length&&i<18000;i++){
+    queue.sort((a,b)=>b.priority-a.priority);const a=queue.pop()!,d=Math.hypot(a.x-to[0],a.z-to[2]);
+    if(d<=.82){const last=edge(a,target);if(last){goal={x:to[0],z:to[2],p:last.foot,cost:a.cost+d,priority:0,prev:a};break;}}
+    const gx=Math.round(a.x/.5),gz=Math.round(a.z/.5);
+    for(const [dx,dz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+     const x=(gx+dx)*.5,z=(gz+dz)*.5,step=Math.hypot(x-a.x,z-a.z);if(step<.0001||step>.86)continue;
+     const cost=a.cost+step,key=x+'/'+z;if(cost>=(best.get(key)??Infinity)-1e-9)continue;
+     const p=survey.toWorld([x,-91,z]);if(!p)continue;const m=edge(a,p);if(!m)continue;best.set(key,cost);
+     queue.push({x,z,p:m.foot,cost,priority:cost+Math.hypot(x-to[0],z-to[2]),prev:a});
+    }
+   }
+   assert.ok(goal,'no actual route '+JSON.stringify({from,to}));const path:Node[]=[];for(let n:Node|undefined=goal;n?.prev;n=n.prev)path.push(n);
+   for(const n of path.reverse()){
+    now+=300;const f={...n.p,yaw:yawToward(foot,n.p)};const accepted=await pose('underground/mine',f);foot=accepted.foot;walked++;
+   }
+   now+=300;const aimed=await pose('underground/mine',{...foot,yaw:yawToward(foot,aim)});foot=aimed.foot;
+  }
+  await walk(survey.pickaxe.approach,survey.pickaxe.aim);
+  const picked=await action({action:'pickaxe',operation:'claim',siteId:survey.pickaxe.siteId});assert.equal(picked.held,'pickaxe',JSON.stringify({foot,pickaxe:survey.pickaxe,picked}));assert.equal(picked.pickaxe.claimed,true);
+  const ore=survey.ore.ordinary[0];await walk(ore.foot,ore.target.at);
+  for(let i=1;i<=3;i++){now+=400;await pose('underground/mine',foot);const hit=await action({action:'mining',operation:'strike',targetId:ore.target.id});assert.equal(hit.mining.targets.find((t:any)=>t.id===ore.target.id).hits,i,JSON.stringify({foot,ore,hit}));}
+  const core=state().mining.cores[0];assert.ok(core);now+=400;await pose('underground/mine',foot);
+  const collected=await action({action:'mining',operation:'pickup',targetId:core.id});assert.equal(collected.mining.cores.length,0);
+  const persisted=createUndergroundInventoryStore(dir).inventory(binding.principal)!;
+  assert.equal(persisted.pickaxe,true);assert.equal(persisted.fragments['ordinary-ore'],3);assert.equal(persisted.cores['ordinary-ore'],1);
+  console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; actual water settle; '+walked+' validated mine steps, pickaxe, three strikes, core pickup and disk credits');
  }finally{ws?.terminate();await server.close();host.dispose();assembly.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
 });

@@ -141,7 +141,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  // Same mounted rock, workfaces and actual item meshes. Accepted yaw is
  // server-owned; legacy 12-byte pose has no pitch, so derive elevation
  // from the registered target and require unobstructed ray + horizontal aim.
- function canSee(c:UndergroundContext,at:R30Point,range=2.5){
+ function canSee(c:UndergroundContext,at:R30Point,range=2.5,targetId?:string){
   return withFoot({domainId:c.domainId,...c.foot},()=>{
    host.mounted.sync();parent.updateWorldMatrix(true,true);
    const support=host.domainPassageAt(c.domainId,c.foot.east,c.foot.north);
@@ -150,10 +150,16 @@ export function createMountedPresenceUnderground(options:Readonly<{
    if(d<.001||d>range)return false;
    const flat=Math.hypot(delta.x,delta.z);
    if(flat>.20&&(delta.x*Math.sin(c.foot.yaw)-delta.z*Math.cos(c.foot.yaw))/flat<Math.cos(.35))return false;
-   return !new Raycaster(origin,delta.normalize(),0,Math.max(0,d-.12)).intersectObject(parent,true).find(h=>{
+   const intended=targetId&&(host.oreArt?.veins.get(targetId)?.group??host.oreArt?.cores.get(targetId));
+   const ray=new Raycaster(origin,delta.normalize(),0,targetId?d+.02:Math.max(0,d-.12));
+   ray.params.Line.threshold=.02;
+   const hit=ray.intersectObject(parent,true).find(h=>{
     for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
     return true;
    });
+   if(!hit)return true;
+   for(let o:Object3D|null=hit.object;o;o=o.parent)if(o===intended)return true;
+   return false;
   })===true;
  }
  const inventory=options.inventory;
@@ -170,7 +176,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
     if(c.domainId!=='underground/mine'||!firstShaftPolicy.hasMineArrival(c.principalId))return;
     const bag=inventory.inventory(c.principalId),read=gameplay?.mining.readLayer(c.domainId);
     const target=intent.operation==='strike'?read?.targets.find(t=>t.id===intent.targetId&&!t.open):read?.cores.find(t=>t.id===intent.targetId);
-    if(!target||intent.operation==='strike'&&!bag?.pickaxe||distance(c.foot,target.at)>2||!canSee(c,intent.operation==='pickup'?{...target.at,height:target.at.height+.14}:target.at))return;
+    if(!target||intent.operation==='strike'&&!bag?.pickaxe||distance(c.foot,target.at)>2||!canSee(c,intent.operation==='pickup'?{...target.at,height:target.at.height+.14}:target.at,2.5,target.id))return;
     return {sequence,action:intent.operation,targetId:intent.targetId,feet:{layer:c.domainId,east:c.foot.east,north:c.foot.north,height:c.foot.height},active:true,held:bag?.pickaxe?'pickaxe':null};
    },
    snowballSites:snow.sites.map(s=>({id:s.id,at:{layer:s.domainId,...s.center}})),
@@ -189,5 +195,8 @@ export function createMountedPresenceUnderground(options:Readonly<{
   });
  }
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,
+  // Read-only survey for same-host traversal verification; never exposed on wire.
+  survey:{pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
+  contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
 }

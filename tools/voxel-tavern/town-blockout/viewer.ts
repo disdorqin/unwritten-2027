@@ -345,13 +345,20 @@ function ensureWestCraterRoad() {
     undergroundParent.name = 'underground-domain-host';
     undergroundRenderParent=undergroundParent;
     scene.add(undergroundParent);
-    const undergroundCanSee=(point:{east:number;north:number;height:number})=>{
-        const delta=new Vector3(point.east,point.height,-point.north).sub(camera.position),distance=delta.length();
+    const undergroundCanSee=(point:{east:number;north:number;height:number},targetId?:string)=>{
+        const art=undergroundDomain?.kind==='ready'?undergroundDomain.oreArt:undefined;
+        const core=targetId?art?.cores.get(targetId):undefined;
+        const intended=targetId?(art?.veins.get(targetId)?.group??core):undefined;
+        const delta=new Vector3(point.east,point.height+(core?.14:0),-point.north).sub(camera.position),distance=delta.length();
         if(distance<.01||distance>3||camera.getWorldDirection(new Vector3()).angleTo(delta.normalize())>.24)return false;
         undergroundParent.updateWorldMatrix(true,true);
-        const hit=new Raycaster(camera.position,delta,0,Math.max(0,distance-.12)).intersectObject(undergroundParent,true)
+        const ray=new Raycaster(camera.position,delta,0,targetId?distance+.02:Math.max(0,distance-.12));
+        ray.params.Line.threshold=.02;
+        const hit=ray.intersectObject(undergroundParent,true)
           .find(h=>{for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;});
-        return !hit;
+        if(!hit)return true;
+        for(let o:Object3D|null=hit.object;o;o=o.parent)if(o===intended)return true;
+        return false;
     };
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,

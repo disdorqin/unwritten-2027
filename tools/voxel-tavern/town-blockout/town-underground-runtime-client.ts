@@ -176,12 +176,12 @@ export function createTownUndergroundRuntimeClient(options:{
    });
   }
  };
- function bridges(canSee:(point:Point)=>boolean,requestCrystalTransfer?:(target:'underground/mine'|'underground/crystal')=>void){
+ function bridges(canSee:(point:Point,targetId?:string)=>boolean,requestCrystalTransfer?:(target:'underground/mine'|'underground/crystal')=>void){
   const oreBridge:R30OreBridge={
    acceptsSite:site=>!!read()?.mining?.targets.some(t=>t.id===site.target.id&&near(t.at,site.target.at)),
    readTargets:()=>read()?.mining?.targets,readCores:()=>read()?.mining?.cores,
    interaction:{readPlayerId:()=>read()?.playerId,readHeld:()=>read()?.held,
-    canSee:(_player,_target,p)=>canSee(p),dispatch:i=>{send({action:'mining',operation:i.action,targetId:i.targetId});}},
+    canSee:(_player,target,p)=>canSee(p,target),dispatch:i=>{send({action:'mining',operation:i.action,targetId:i.targetId});}},
   };
   const encounterBridge:R30EncounterBridge={acceptGroup:g=>read()?.encounters?.rooms[g.id],readActors:()=>read()?.encounters?.actors};
   const pumpHouseBridge:R30PumpHouseBridge={
