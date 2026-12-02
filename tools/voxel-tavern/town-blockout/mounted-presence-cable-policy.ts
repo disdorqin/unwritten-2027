@@ -1,5 +1,6 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
 import {buildTownOfficeLandmark} from './landmark-town-office';
+import {townOfficeCellar as cellar,cellarToWorld} from '../../../src/shared/town-office-cellar';
 import {ridgeCloudHandoff} from './town-d-r30-cloud-terrace';
 import {middleStationWaitingPoints} from './north-ridge-middle-station';
 import {r30DeepFrames,r30LayerWorld} from './town-c-r30-deep-layer-contract';
@@ -166,10 +167,19 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const [e,y,z]=icePalaceRiteSites[rite].stand;
    return Math.hypot(p.east-iceE-e,p.north-iceN+z)<=icePalaceRiteReach&&Math.abs(p.height-iceY-y)<=.10&&palaceSupport(p);
   }
+  // The original office is now genuinely multi-level. Evaluate the actual
+  // mounted floor at its real top, including stair treads, rather than the
+  // old flat plot or a client-provided height. Include slabs in body tests.
+  function officeSupport(p:Foot,tolerance=.10){
+   if(!finite(p))return false;
+   const overlap=(b:{min:number[];max:number[]})=>Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27;
+   const floors=officeWalk.floors.filter(b=>overlap(b)&&Math.abs(b.max[1]!-p.height)<=tolerance);
+   return floors.some(f=>!officeWalk.colliders.concat(officeWalk.floors).some(b=>overlap(b)&&f.max[1]!+.025<b.max[1]!&&f.max[1]!+1.8-.025>b.min[1]!));
+  }
   let pineChopSolid:Foot|undefined;
   function outdoorSupport(p:Foot,tolerance=.10){
    if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
-   if(palaceSupport(p,tolerance)||palaceSupport(p,tolerance,officeWalk))return true;
+   if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
    if(Math.abs(p.east-officeE)<officePlot.footprint[0]/2+.27&&Math.abs(p.north-officeN)<officePlot.footprint[1]/2+.27)return false;
    // Never allow the fallback terrain to bypass the castle's actual walls.
    if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
@@ -233,6 +243,10 @@ export async function createMountedPresenceCablePolicy(context:Context){
    const p={...stand,layer};if(!supportsZodiac(p))return;
    sites.push({id,origin:{...base,layer},stand:p,verb,steps,nightOnly});
   }
+  const mouseGuide={...cellarToWorld(cellar.guide),layer:'town'},mouseStand={...cellarToWorld(cellar.stand),layer:'town'};
+  if(office.userData.cellar&&supportsZodiac(mouseGuide)&&supportsZodiac(mouseStand))
+   sites.push({id:'mouse',origin:{...cellarToWorld(cellar.stone),layer:'town'},stand:mouseStand,verb:'何守仁 · 问地窖旧登记簿',steps:1,reach:.65,preparation:{kind:'guide',entry:mouseGuide,
+    stay:p=>p.layer==='town'&&p.east>=officeE-9.7&&p.east<=officeE+9.7&&p.north>=officeN-7.7&&p.north<=officeN+7.7&&p.height>=officeY-3.1&&p.height<=officeY+.5}});
   const snake=west.winch?.survey.snakeStoneReservation;
   if(snake){
    const stand=[...Array.from({length:16},(_,i)=>{const t=i*Math.PI/8,east=snake.east+Math.cos(t)*1.3,north=snake.north+Math.sin(t)*1.3;return {east,north,height:westGroundAt(east,north)};}),snake].find(p=>p.height!==undefined&&westWalk.supports(p as Foot));

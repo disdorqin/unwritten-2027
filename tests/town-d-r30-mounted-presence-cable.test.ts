@@ -19,6 +19,10 @@ import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
 import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
 import {createMountedZodiacRuntime} from '../src/presence/mounted-zodiac-runtime';
 import type {StarStoneLocation,ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
+import {townOfficeCellar as cellar,cellarToWorld} from '../src/shared/town-office-cellar';
+import {buildTownOfficeLandmark} from '../tools/voxel-tavern/town-blockout/landmark-town-office';
+import {readWalkGeometry} from '../tools/voxel-tavern/town-blockout/landmark-kit';
+import {layout} from '../tools/voxel-tavern/town-blockout/terrain';
 test('certify real mounted two-line services, use canonical clocks and support for board and exit',{timeout:180000},async()=>{
  const dawnEpoch=1795850000000;let now=dawnEpoch+1000;
  const authority=createCableLineAuthority(()=>now);
@@ -77,7 +81,35 @@ test('certify real mounted two-line services, use canonical clocks and support f
   }
   assert.ok(ritual.action(stoveC,pickPig));assert.equal(ritual.snapshot(stoveC).carried[0]?.id,'pig');
   assert.equal(ritual.authority.snapshot().firstKeyLit,false);
-  console.log('actual forest rhythm and summit overnight, walking and unique pickup verified');
+  const mouse=policy.zodiacGeometry.sites.find(s=>s.id==='mouse');
+  assert.ok(mouse?.preparation?.kind==='guide','real cellar registered');
+  const guide=mouse.preparation.entry,cellarContact=contact(3,mouse.stand);
+  const mouseRevision=ritual.snapshot(contact(3,guide)).stones.find(s=>s.id==='mouse')!.revision;
+  const ask={action:'prepare',id:'mouse',revision:mouseRevision},pickMouse={...ask,action:'pickup'};
+  assert.equal(ritual.action(cellarContact,pickMouse),false);
+  assert.equal(ritual.action(cellarContact,ask),false);
+  assert.ok(ritual.action(contact(3,guide),ask));
+  const officePlot=layout.plots.find(p=>p.id==='town-office')!,office=buildTownOfficeLandmark(officePlot);
+  office.position.set(officePlot.origin[0],officePlot.origin[2],-officePlot.origin[1]);
+  const floors=readWalkGeometry(office).floors,grid=createTerrainGrid();
+  const cellarRoute=[cellar.guide,{x:6.3,y:.36,z:-6.8},{x:cellar.stair.x,y:.36,z:-6.8},{x:cellar.stair.x,y:-3,z:-1.9},{x:6.25,y:-3,z:-1.9},{x:6.25,y:-3,z:-5.3},cellar.stand].map(p=>({...cellarToWorld(p),layer:'town'}));
+  let prev=guide,cellarSteps=0;
+  for(const points of [cellarRoute,[...cellarRoute].reverse()]){
+   for(let j=1;j<points.length;j++){
+    const a=points[j-1]!,b=points[j]!,count=Math.ceil(Math.hypot(a.east-b.east,a.north-b.north)/.05);
+    for(let i=1;i<=count;i++){
+     const t=i/count,east=a.east+(b.east-a.east)*t,north=a.north+(b.north-a.north)*t;
+     let height=grid.heightAt(east,north);
+     for(const f of floors)if(f.max[1]!<=prev.height+.43&&Math.hypot(Math.max(0,f.min[0]!-east,east-f.max[0]!),Math.max(0,f.min[2]!+north,-north-f.max[2]!))<.27)height=Math.max(height,f.max[1]!);
+     const p={layer:'town',east,north,height};
+     assert.ok(policy.mountedGuestMotion.supportsStep('town',prev,p),'mounted cellar path '+JSON.stringify({prev,p}));
+     ritualAt+=100;ritual.observe([oxC,stoveC,contact(3,p)]);prev=p;cellarSteps++;
+    }
+   }
+   if(points===cellarRoute)assert.ok(ritual.action(cellarContact,pickMouse));
+  }
+  assert.equal(ritual.snapshot(contact(3,guide)).carried[0]?.id,'mouse');
+  console.log('actual forest rhythm, summit overnight and office cellar verified',cellarSteps);
   assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
   console.log('actual starport ground-roll certificate',policy.starport);

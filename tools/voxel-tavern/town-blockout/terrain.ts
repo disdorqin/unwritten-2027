@@ -3,6 +3,7 @@ import { marketStallLayouts, marketStallLocalPoint } from './market-stall-layout
 import { northernRiver, sampleExtension, worldBounds } from './town-extension';
 import { terrainReliefOffset } from './terrain-undulations';
 import { sampleTerrainEdge } from './town-a-r30-terrain-contract';
+import {townOfficeCellarGround} from '../../../src/shared/town-office-cellar';
 
 export { layout, worldBounds };
 
@@ -182,7 +183,7 @@ export function sampleTerrainGrid(options: { relief?: boolean } = {}):TerrainGri
       // separate visual-only mound or an opt-in production flag.
       const relief = options.relief === false || isWater(east, north) || cell.ice
         ? 0 : terrainReliefOffset(east, north);
-      elevation[index] = extension.elevation + relief;
+      elevation[index] = townOfficeCellarGround(east,north)??(extension.elevation + relief);
       surfaces[index] = cell.ice ? 4 : cell.plaza ? 2 : extension.road ? 1 : extension.plot ? 3 : 0;
     }
   }

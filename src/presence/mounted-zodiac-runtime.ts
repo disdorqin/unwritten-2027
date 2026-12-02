@@ -2,7 +2,8 @@ import {createZodiacStarStoneAuthority} from './zodiac-star-stone-authority.js';
 import {zodiacStarStoneIds,type ScatteredStarStoneId,type StarStoneLocation,type ZodiacStarStoneStore} from '../shared/zodiac-star-stones.js';
 import type {UndergroundContext} from './underground-interlayer-transport.js';
 
-export type MountedStoneSite=Readonly<{id:ScatteredStarStoneId;origin:StarStoneLocation;stand:StarStoneLocation;verb:string;steps:number;nightOnly?:boolean;reach?:number;authoredArt?:boolean;preparation?:Readonly<{kind:'chop';minGapMs:number;maxGapMs:number}|{kind:'overnight';bed:StarStoneLocation;nightAt:(time:number)=>boolean;stay:(p:StarStoneLocation)=>boolean}>}>;
+export type MountedStoneSite=Readonly<{id:ScatteredStarStoneId;origin:StarStoneLocation;stand:StarStoneLocation;verb:string;steps:number;nightOnly?:boolean;reach?:number;authoredArt?:boolean;preparation?:Readonly<{kind:'chop';minGapMs:number;maxGapMs:number}|{kind:'overnight';bed:StarStoneLocation;nightAt:(time:number)=>boolean;stay:(p:StarStoneLocation)=>boolean}|{kind:'guide';entry:StarStoneLocation;stay:(p:StarStoneLocation)=>boolean}>}>;
+export type MountedStoneSiteView=Omit<MountedStoneSite,'preparation'>&Readonly<{prepared:number;available:boolean;prepareStand?:StarStoneLocation;preparationKind?:'guide'|'overnight';resting?:boolean;canRest?:boolean}>;
 export type MountedZodiacGeometry=Readonly<{sites:readonly MountedStoneSite[];ring:StarStoneLocation;supports:(p:StarStoneLocation)=>boolean;approach?:(from:StarStoneLocation,to:StarStoneLocation)=>boolean;available?:(id:ScatteredStarStoneId)=>boolean;canAcquire?:(id:ScatteredStarStoneId,c:UndergroundContext)=>boolean}>;
 type Contact=Readonly<{peerId:number;context:UndergroundContext;available:boolean;down:boolean}>;
 const near=(a:StarStoneLocation,b:StarStoneLocation,r:number)=>a.layer===b.layer&&Math.abs(a.height-b.height)<=.55&&Math.hypot(a.east-b.east,a.north-b.north)<=r;
@@ -41,7 +42,7 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
    if(!c.down)authority.trackCarrier(c.peerId);
    advanceRest(c);
    const s=prepared.get(c.peerId),r=resting.get(c.peerId),q=s&&sites.get(s.id)?.preparation;
-   if(s&&(q?.kind==='overnight'?(!r?.complete||!q.stay(position(c.context))):!near(position(c.context),sites.get(s.id)!.stand,1.2)))clear(c.peerId);
+   if(s&&(q?.kind==='overnight'?(!r?.complete||!q.stay(position(c.context))):q?.kind==='guide'?!q.stay(position(c.context)):!near(position(c.context),sites.get(s.id)!.stand,1.2)))clear(c.peerId);
   }
   authority.tick();
  }
@@ -63,6 +64,10 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
   }
   const q=site.preparation;
   if(state.phase!=='origin'||site.nightOnly&&!o.nightOpen()||o.geometry.available?.(id)===false||o.geometry.canAcquire?.(id,c.context)===false)return false;
+  if(q?.kind==='guide'&&i.action==='prepare'){
+   if(!near(p,q.entry,.8)||o.geometry.approach?.(p,q.entry)===false)return false;
+   prepared.set(c.peerId,{id,revision,count:site.steps,at:o.now()});return true;
+  }
   if(q?.kind==='overnight'&&i.action==='prepare'){
    const now=o.now(),old=resting.get(c.peerId);
    if(old||!q.nightAt(now)||!near(p,q.bed,.8)||o.geometry.approach?.(p,q.bed)===false)return false;
@@ -89,7 +94,7 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
  function snapshot(c:Contact){
   const p=position(c.context),prep=prepared.get(c.peerId);
   return {...authority.snapshot(p.layer),domainId:p.layer,domainRevision:c.context.domainRevision,carried:authority.carriedBy(c.peerId),
-   ring:o.geometry.ring,sites:o.geometry.sites.filter(s=>s.origin.layer===p.layer).map(({preparation:q,...s})=>({...s,prepared:prep?.id===s.id?prep.count:0,available:(!s.nightOnly||o.nightOpen())&&o.geometry.available?.(s.id)!==false,...(q?.kind==='overnight'?{prepareStand:q.bed,resting:resting.get(c.peerId)?.id===s.id&&!resting.get(c.peerId)?.complete,canRest:q.nightAt(o.now())}: {})}))};
+   ring:o.geometry.ring,sites:o.geometry.sites.filter(s=>s.origin.layer===p.layer).map(({preparation:q,...s}):MountedStoneSiteView=>({...s,prepared:prep?.id===s.id?prep.count:0,available:(!s.nightOnly||o.nightOpen())&&o.geometry.available?.(s.id)!==false,...(q?.kind==='overnight'?{prepareStand:q.bed,resting:resting.get(c.peerId)?.id===s.id&&!resting.get(c.peerId)?.complete,canRest:q.nightAt(o.now()),preparationKind:'overnight' as const}:q?.kind==='guide'?{prepareStand:q.entry,preparationKind:'guide' as const}: {})}))};
  }
  return {authority,observe,action,snapshot};
 }
