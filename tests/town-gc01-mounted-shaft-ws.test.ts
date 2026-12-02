@@ -112,8 +112,18 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   for(let i=1;i<=3;i++){now+=400;await pose('underground/mine',foot);const hit=await action({action:'mining',operation:'strike',targetId:ore.target.id});assert.equal(hit.mining.targets.find((t:any)=>t.id===ore.target.id).hits,i,JSON.stringify({foot,ore,hit}));}
   const core=state().mining.cores[0];assert.ok(core);now+=400;await pose('underground/mine',foot);
   const collected=await action({action:'mining',operation:'pickup',targetId:core.id});assert.equal(collected.mining.cores.length,0);
-  const persisted=createUndergroundInventoryStore(dir).inventory(binding.principal)!;
+  const snow=[...survey.mineSnow!].sort((a,b)=>Math.hypot(a.center.east-foot.east,a.center.north-foot.north)-Math.hypot(b.center.east-foot.east,b.center.north-foot.north))[0];
+  await walk({...snow.center,height:snow.center.height-.018},snow.center);
+  const gather={action:'snow-combat',operation:'gather',siteId:snow.id};
+  const gathered=await action(gather);assert.equal(gathered.snowCombat.ammo,1,JSON.stringify({foot,snow,gathered}));
+  assert.ok(!gathered.snowCombat.gatherSiteIds.includes(snow.id));
+  now+=400;await pose('underground/mine',foot);assert.equal((await action(gather)).snowCombat.ammo,1);
+  const closed=once(ws,'close');ws.terminate();await closed;
+  frames.length=0;ws=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(d,b)=>{if(!b)frames.push(JSON.parse(d.toString()));});
+  await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-shaft-reconnect'}));const hello=await wait(()=>frames.find(x=>x.self));assert.equal(hello.worldDomain,'underground/mine');assert.equal(hello.worldRevision,revision);now+=1100;await pose('underground/mine',foot);
+  const recovered=await wait(()=>state()?.pickaxe?state():undefined);assert.equal(recovered.held,'pickaxe');assert.equal(recovered.snowCombat.ammo,1);
+  const persisted=createUndergroundInventoryStore(dir).inventory(binding.principal)!;assert.equal(persisted.snowballs,1);assert.deepEqual(persisted.collectedSnow,[snow.id]);
   assert.equal(persisted.pickaxe,true);assert.equal(persisted.fragments['ordinary-ore'],3);assert.equal(persisted.cores['ordinary-ore'],1);
-  console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; actual water settle; '+walked+' validated mine steps, pickaxe, three strikes, core pickup and disk credits');
+  console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; actual water settle; '+walked+' validated mine steps, pickaxe, three strikes, core pickup, snow gathering, duplicate denial and persistent reconnect');
  }finally{ws?.terminate();await server.close();host.dispose();assembly.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
 });
