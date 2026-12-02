@@ -108,7 +108,7 @@ try{
   await page.screenshot({path:join(out,domain+suffix+'-moving.png')});
   report.stage='complete-frame';await page.waitForFunction(()=>document.getElementById('position')?.textContent.includes('已停稳'),undefined,{timeout:15000});
   assert.equal(elevatorPacket?.complete,true);await page.keyboard.press('e');
-  const until=Date.now()+12000;while(Date.now()<until&&ledger.checkpointForPrincipal(binding.principal)?.foot?.height!==-6)await page.waitForTimeout(80);
+  const until=Date.now()+12000;while(Date.now()<until&&(ledger.checkpointForPrincipal(binding.principal)?.foot?.height!==-6||acceptedFoot?.height!==-6))await page.waitForTimeout(80);
   const cp=ledger.checkpointForPrincipal(binding.principal);assert.equal(cp?.foot?.height,-6);assert.equal(acceptedFoot?.height,-6);
   assert.deepEqual(actions.map(i=>i.action),['ride','exit']);
   await page.waitForTimeout(1200);
