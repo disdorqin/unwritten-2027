@@ -30,7 +30,7 @@ export function createCableTransportLease(now:()=>number=()=>performance.now()){
 /** A lost HTTP response can follow server acceptance. Never replay
  * non-idempotent cable actions automatically after an ambiguous failure. */
 export function retryablePollEvents(events:readonly (string|Uint8Array)[]){
- return events.filter(e=>{if(typeof e!=='string')return true;try{const m=JSON.parse(e);return !(m?.type==='event'&&(m.kind==='cable-repair'||m.kind==='cable-release-summit'));}catch{return true;}});
+ return events.filter(e=>{if(typeof e!=='string')return true;try{const m=JSON.parse(e);return !(m?.type==='event'&&(m.kind==='cable-repair'||m.kind==='cable-release-summit'||m.kind==='flight-action'));}catch{return true;}});
 }
 
 export function bytesToBase64(bytes: Uint8Array): string {
@@ -84,6 +84,10 @@ export function parsePollMessages(payload: unknown): PollWireMessage[] | undefin
 
 /** 把待发事件压进有界队列：满了丢最旧（与 WS 侧队列策略一致）。 */
 export function pushPollEvent(queue: (string | Uint8Array)[], event: string | Uint8Array): void {
+  const control=(e:string|Uint8Array)=>{if(typeof e!=='string')return false;try{const m=JSON.parse(e);return m.type==='event'&&m.kind==='flight-action'&&(m.intent?.action==='controls'||m.intent?.action==='release');}catch{return false;}};
+  // Only the newest unsent control is useful. Never apply a burst of obsolete
+  // throttle samples after a stalled HTTP response.
+  if(control(event))for(let i=queue.length-1;i>=0;i--)if(control(queue[i]!))queue.splice(i,1);
   queue.push(event);
   while (queue.length > pollEventQueueLimit) queue.shift();
 }
