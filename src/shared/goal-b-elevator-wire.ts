@@ -4,7 +4,7 @@ export type ElevatorIntent=Readonly<{action:'call'|'ride';target:ElevatorDeck}|{
 export type ElevatorPresentation=Readonly<{deck:ElevatorDeck;target?:ElevatorDeck;elapsed:number;occupied:boolean}>;
 export type ElevatorPacket=Readonly<{
  domainId:'weiyang-hub';domainRevision:number;version:number;
- frame:ElevatorPresentation;complete:boolean;passengerFoot?:ElevatorFoot;
+ frame:ElevatorPresentation;complete:boolean;actionReady:boolean;passengerFoot?:ElevatorFoot;
  /** Atomic exit acceptance carries the real target deck foot, not client input. */
  exitFoot?:ElevatorFoot;
 }>;
@@ -25,7 +25,7 @@ export function validElevatorPresentation(v:unknown):v is ElevatorPresentation{
 }
 export function validElevatorPacket(v:unknown):v is ElevatorPacket{
  return obj(v)&&v.domainId==='weiyang-hub'&&int(v.domainRevision)&&int(v.version)&&Number(v.version)>0&&
-  validElevatorPresentation(v.frame)&&typeof v.complete==='boolean'&&
+  validElevatorPresentation(v.frame)&&typeof v.complete==='boolean'&&typeof v.actionReady==='boolean'&&
   (v.passengerFoot===undefined||v.frame.occupied&&foot(v.passengerFoot))&&
   (v.exitFoot===undefined||!v.frame.occupied&&foot(v.exitFoot))&&!(v.passengerFoot&&v.exitFoot);
 }

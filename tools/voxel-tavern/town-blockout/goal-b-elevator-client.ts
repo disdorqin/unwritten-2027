@@ -15,7 +15,7 @@ export function createGoalBElevatorClient(send:(wire:string)=>boolean,now=()=>pe
  }
  const locked=()=>!!state?.passengerFoot||now()<pending;
  function request(i:ElevatorIntent){
-  if(!fresh()||!state||!validElevatorIntent(i))return false;
+  if(!fresh()||!state?.actionReady||!validElevatorIntent(i))return false;
   if(i.action==='exit'?(!state.passengerFoot||!state.complete):locked()||state.frame.occupied||state.frame.target!==undefined)return false;
   if(!send(JSON.stringify({type:'event',kind:'weiyang-elevator-action',domainRevision:revision,intent:i})))return false;
   if(i.action==='ride')pending=now()+5000;return true;

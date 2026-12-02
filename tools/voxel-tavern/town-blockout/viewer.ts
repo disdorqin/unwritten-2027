@@ -3633,9 +3633,9 @@ function currentAction() {
     const foot={east:x,north:n,height:ground};
     if(presence.currentRoom()==='weiyang-hub'){
       const car=presence.goalBElevator.snapshot();
-      if(presence.goalBElevator.locked())return car?.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;
+      if(presence.goalBElevator.locked())return car?.actionReady&&car.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;
       const near=weiyangViewerHost.elevatorApproach(foot);
-      if(car&&near&&!car.frame.occupied&&!car.frame.target){
+      if(car?.actionReady&&near&&!car.frame.occupied&&!car.frame.target){
         if(near.kind==='call'&&car.frame.deck!==near.deck)return {label:'E · 呼叫电梯到本层',run:()=>{presence.goalBElevator.request({action:'call',target:near.deck});}};
         if(near.kind==='car')return {label:'电梯 · 选择目标楼层',run:()=>{elevatorPanel.hidden=false;desktopLook.release();}};
       }
@@ -5036,8 +5036,8 @@ function renderWeiyang(frameSeconds: number) {
    elevatorPresented=false;resetMovement();
   }
   const approach=weiyangViewerHost.elevatorApproach({east:x,north:n,height:ground});
-  elevatorPanel.hidden=!(fresh&&approach?.kind==='car'&&!riding&&!fresh.frame.occupied&&!fresh.frame.target);
-  for(const {button,deck} of elevatorButtons)button.disabled=!fresh||deck===fresh.frame.deck||riding;
+  elevatorPanel.hidden=!(fresh?.actionReady&&approach?.kind==='car'&&!riding&&!fresh.frame.occupied&&!fresh.frame.target);
+  for(const {button,deck} of elevatorButtons)button.disabled=!fresh?.actionReady||deck===fresh.frame.deck||riding;
   if (weiyangHostReady && walking && !weiyangTransferPending && !riding && magnitude > .001) {
     const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
     const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
