@@ -237,6 +237,8 @@ export function createTownPresence(
   const registeredWorldDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
   let domain: string = 'town';
   let centralDomainTransfer = false;
+  let zodiacRuntimeState:ReturnType<ReturnType<typeof import('../../../src/presence/mounted-zodiac-runtime').createMountedZodiacRuntime>['snapshot']>|undefined;
+  let zodiacAt=-Infinity;
   let domainRevision = 0;
   const acceptedDomainFoot = createWorldDomainFootClient((domainId, foot) => {
     const registration = registeredWorldDomains.get(domainId);
@@ -442,7 +444,7 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
-    undergroundRuntime.clear();undergroundWaterSnapshot=undefined;
+    undergroundRuntime.clear();undergroundWaterSnapshot=undefined;zodiacRuntimeState=undefined;zodiacAt=-Infinity;
     cableRide.disconnect();goalBFlight.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
@@ -585,6 +587,11 @@ export function createTownPresence(
       if (message.type === 'event' && (message.kind === 'town-outdoor-weather' || message.kind === 'town-outdoor-weather-warning')) {
         if (haveId && (receivingFrom === 'ws' ? socketJoined : !socketJoined)) townWeather.accept(message);
         return;
+      }
+      if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined)&&message.state&&typeof message.state==='object'){
+          const s=message.state as NonNullable<typeof zodiacRuntimeState>;if(s.domainId===domain&&s.domainRevision===domainRevision&&Array.isArray(s.stones)&&Array.isArray(s.sites)&&Array.isArray(s.carried)){zodiacRuntimeState=s;zodiacAt=performance.now();}
+        }return;
       }
       if(message.type==='event'&&message.kind==='flight-runtime'){
         if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined))goalBFlight.receive(message.state);
@@ -1180,6 +1187,7 @@ export function createTownPresence(
   return {
     serverNow: clock.now,
     undergroundRuntime,goalBFlight,
+    zodiacStars:{read:()=>zodiacRuntimeState?.domainId===domain&&zodiacRuntimeState.domainRevision===domainRevision&&performance.now()-zodiacAt<3500?zodiacRuntimeState:undefined,send:(intent:{action:'prepare'|'pickup'|'deposit';id:string;revision:number})=>{if(haveId&&guestHandshake.mode()==='persistent')sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision,intent}));}},
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */

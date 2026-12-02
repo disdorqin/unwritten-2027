@@ -136,6 +136,7 @@ type Options = {
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
   undergroundRuntime?:MountedUndergroundRuntime;
+  mountedZodiac?:ReturnType<typeof import('./mounted-zodiac-runtime.js').createMountedZodiacRuntime>;
   mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
   mountedIcePalace?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;supports:(rite:import('../shared/ice-palace-rites.js').IcePalaceRite,foot:CableRideLanding)=>boolean}>;
   /** Server-authenticated durable principal, when the guest authority is enabled. */
@@ -1677,6 +1678,23 @@ export async function createPresenceServer(options: Options = {}) {
     return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
   }
+  const zodiacPublishedAt=new WeakMap<Peer,number>();
+  function zodiacContact(peer:Peer){
+    const context=authenticatedContact(peer);if(!context)return;
+    const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
+    const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
+    return {peerId:peer.id,context,available:!blocked&&!flightBlocks(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+  }
+  function publishZodiac(peer:Peer,force=false){
+    if(!options.mountedZodiac)return;
+    const time=now();if(!force&&time-(zodiacPublishedAt.get(peer)??-Infinity)<1000)return;
+    const c=zodiacContact(peer);if(!c)return;
+    zodiacPublishedAt.set(peer,time);send(peer,JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)}));
+  }
+  function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
+    if(!options.mountedZodiac||!allowEvent(peer,now())||message.domainRevision!==peer.worldRevision||peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return;
+    try{const c=zodiacContact(peer);if(c&&options.mountedZodiac.action(c,message.intent))publishZodiac(peer,true);}catch{/* no grant on failure */}
+  }
   function refreshUnderground(peer:Peer,force=false){
     const c=undergroundContext(peer),runtime=options.undergroundRuntime;
     if(!c||!runtime)return false;
@@ -1935,6 +1953,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
       if(flightBlocks(peer)&&message.kind!=='world-domain-transfer')return;
+      if(message.kind==='zodiac-star-action'){receiveZodiacAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='underground-action'){void receiveUndergroundAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='cable-ride-request'){
         void requestCableRide(peer,message);
@@ -2258,7 +2277,8 @@ export async function createPresenceServer(options: Options = {}) {
 
   function sendSnapshots() {
     try{const runtime=options.undergroundRuntime;runtime?.observe?.([...peers.values()].flatMap(p=>{const c=authenticatedContact(p);return c?[c]:[];}));runtime?.tick?.();}catch{/* storage failure: retry without granting */}
-    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);}
+    try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
+    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {

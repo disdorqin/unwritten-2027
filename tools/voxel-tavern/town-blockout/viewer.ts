@@ -19,7 +19,8 @@ import type { CastleIceSlideLanding, createCastleIceSlideActivity } from './ice-
 import { createIcePalaceCrown } from './ice-palace-crown';
 import './ice-palace-crown.css';
 import { buildPostLandmark, setPostOpeningReady } from './landmark-post';
-import { buildTownOfficeLandmark } from './landmark-town-office';
+import { buildTownOfficeLandmark,STAR_RING_SOCKETS } from './landmark-town-office';
+import {zodiacStarStoneIds} from '../../../src/shared/zodiac-star-stones';
 import { buildCultureLandmark } from './landmark-culture';
 import { buildMarketLandmark, marketOxSite } from './landmark-market';
 import { buildIcePlayProps, buildLakesideLandmark } from './landmark-lakeside';
@@ -3505,6 +3506,40 @@ function formalFirstShaftAction(){
   }};
   return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};
 }
+const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+function zodiacAction(){
+ const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;
+ const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;
+ const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};
+ if(held)return;
+ for(const stone of s.stones){
+  const site=s.sites.find(p=>p.id===stone.id);
+  if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
+  if(stone.phase==='origin'&&site?.available&&near(site.stand,1)){
+   const prepare=site.prepared<site.steps;
+   return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
+  }
+ }
+}
+const zodiacArt=new Group();zodiacArt.name='server-zodiac-star-stones';
+const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new MeshLambertMaterial({color:0xe8bc65,emissive:0x563100});
+let zodiacArtKey='';
+function syncZodiacArt(){
+ const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
+ if(!s){zodiacArt.removeFromParent();return;}
+ const target=s.domainId==='summit'?cloudRoute.scene:scene;
+ target.add(zodiacArt);
+ const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
+ for(const stone of s.stones){
+  if(stone.phase==='origin'&&stone.origin)add(stone.origin,.55);
+  if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
+  if(stone.phase==='ring'&&s.domainId==='town'){
+   const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
+   if(slot&&plot)add({east:plot.origin[0]+slot[0],height:plot.origin[2]+slot[1],north:plot.origin[1]-slot[2]},0);
+  }
+ }
+}
 function currentAction() {
   if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;
   const flight=presence.goalBFlight.snapshot();
@@ -3515,6 +3550,7 @@ function currentAction() {
     if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};
     if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};
   }
+  const starAction=zodiacAction();if(starAction)return starAction;
   if(formalUndergroundRoom())return formalUndergroundAction();
   const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;
   if (presence.currentRoom() === 'weiyang-hub' && weiyangHostReady &&
@@ -4917,6 +4953,7 @@ function renderGoalADomain(frameSeconds: number) {
 }
 
 renderer.setAnimationLoop(now => {
+  syncZodiacArt();
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;
