@@ -32,6 +32,7 @@ export type UndergroundGameplayHost = Readonly<{
   collectSnowballOnce?(principalId:string,siteId:string):Promise<'granted'|'already-collected'|'rejected'>;
   readSnowballCount?(principalId:string):number;
   snowballCollected?(principalId:string,siteId:string):boolean;
+  noteAcceptedNoise?(context:UndergroundContext,action:'mine'|'scoop-snow'):void;
 }>;
 
 const pointEqual=(a:UndergroundMiningPoint,b:UndergroundMiningPoint)=>a.layer===b.layer&&
@@ -73,7 +74,8 @@ export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
       if(intent.action==='snow-combat'){
         const site=host.snowballSites?.find(s=>s.id===intent.siteId);
         if(!site||site.at.layer!==context.domainId||host.supportsSnowballPickup?.(context,site)!==true)return false;
-        return await host.collectSnowballOnce?.(context.principalId,site.id)==='granted';
+        const granted=await host.collectSnowballOnce?.(context.principalId,site.id)==='granted';
+        if(granted)host.noteAcceptedNoise?.(context,'scoop-snow');return granted;
       }
       if(!Number.isSafeInteger(sequence)||!sequence||sequence<1)return false;
       // WS sequence is session-local. The inventory transaction owns the
@@ -83,7 +85,8 @@ export function createUndergroundGameplayRuntime(host:UndergroundGameplayHost) {
       if(!action||action.sequence!==durableSequence||action.action!==intent.operation||action.targetId!==intent.targetId||
           !action.active||!pointEqual(action.feet,mapPoint(context))||!['pickaxe','other',null].includes(action.held))return false;
       acceptedActions.set(context.principalId,action);
-      return !!mining.apply(context.principalId,action.sequence);
+      const result=!!mining.apply(context.principalId,action.sequence);
+      if(result&&intent.operation==='strike')host.noteAcceptedNoise?.(context,'mine');return result;
     },
     snapshot(context){
       if(!validContext(context))return {};

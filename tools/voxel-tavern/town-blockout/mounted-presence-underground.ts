@@ -1,4 +1,4 @@
-import {Group,Raycaster,Vector3,type Object3D} from 'three';
+import {Group,Box3,Raycaster,Vector3,type Object3D} from 'three';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import type {UndergroundWaterState} from '../../../src/presence/underground-water-state';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
@@ -16,6 +16,7 @@ import type {createUndergroundInventoryStore} from '../../../src/presence/underg
 import {createMountedForgeRuntime,type MountedForgePolicy} from '../../../src/presence/mounted-forge-runtime';
 import {createMountedVaultNavigationRuntime} from '../../../src/presence/mounted-vault-navigation-runtime';
 import {createMountedVaultCombatRuntime} from '../../../src/presence/mounted-vault-combat-runtime';
+import {createMountedMineCombatRuntime} from '../../../src/presence/mounted-mine-combat-runtime';
 import {guardianTargets,guardianBody,type GuardianTarget} from '../../../src/shared/vault-guardian-protocol';
 import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
 
@@ -40,10 +41,13 @@ export function createMountedPresenceUnderground(options:Readonly<{
  let transport:ReturnType<typeof createInterlayerTransport>|undefined;
  let gameplay:ReturnType<typeof createUndergroundGameplayRuntime>|undefined;
  let guardian:ReturnType<typeof createMountedVaultCombatRuntime>|undefined;
+ let mineCombat:ReturnType<typeof createMountedMineCombatRuntime>|undefined;
+ const mineRoom=(id:string)=>'mine1/'+id;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
   waterBridge:{readWaterSnapshot:options.water.tonight},
   oreBridge:{acceptsSite:()=>true,readTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,readCores:()=>gameplay?.mining.readLayer('underground/mine').cores},
   readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
+  encounterBridge:{acceptGroup:g=>mineRoom(g.id),readActors:()=>mineCombat?.snapshot()},
   ...(options.interlayer?{interlayerRide:{read:()=>transport?.ride(),now:options.interlayer.now,lowerOpeningCertified:()=>true}}:{}),
   deepRooms:{
    readVaultOpen:options.inventory?.vaultOpened,
@@ -210,6 +214,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
    },
    collectSnowballOnce:(id,site)=>inventory.collectSnowballOnce(id,site,clock()),readSnowballCount:id=>inventory.inventory(id)?.snowballs??0,
    snowballCollected:(id,site)=>inventory.snowballCollected(id,site,clock()),
+   noteAcceptedNoise:(c,action)=>mineCombat?.noteAccepted(c,action),
   });
  }
  const forge=inventory&&clock&&options.forgePolicy?createMountedForgeRuntime({
@@ -267,13 +272,74 @@ export function createMountedPresenceUnderground(options:Readonly<{
    canReach(a,b){return a.layer===b.layer&&(a.layer==='town'?distance(a,b)<=.25:supportsStep(a.layer,a,b));},
   });
  }
+ const survey=host.encounterSurvey;
+ if(inventory&&clock&&guardian&&firstShaftPolicy&&survey?.ready&&host.encounterArt){
+  const domainId='underground/mine',spawns=survey.buildSpawns(g=>mineRoom(g.id));
+  if(spawns){
+   const rooms=Object.fromEntries(survey.groups.map(g=>[g.id,mineRoom(g.id)]));
+   const horizontal=(a:{east:number;north:number},b:{east:number;north:number})=>Math.hypot(a.east-b.east,a.north-b.north);
+   const safe=(p:{east:number;north:number})=>horizontal(p,host.campFireWorld)<=4;
+   const supported=(p:{east:number;north:number})=>host.passageAt(p.east,p.north);
+   function clear(a:{east:number;north:number},b:{east:number;north:number}){
+    const len=horizontal(a,b);if(len>18)return false;
+    const count=Math.max(1,Math.ceil(len/.35));
+    let prior=supported(a);if(!prior)return false;
+    for(let j=1;j<=count;j++){
+     const next=supported({east:a.east+(b.east-a.east)*j/count,north:a.north+(b.north-a.north)*j/count});
+     if(!next||Math.abs(next.floor-prior.floor)>.5)return false;prior=next;
+    }return true;
+   }
+   function firstRay(c:UndergroundContext,d:Vector3,range:number){
+    const origin=new Vector3(c.foot.east,c.foot.height+1.65,-c.foot.north);
+    return new Raycaster(origin,d.normalize(),0,range).intersectObject(parent,true).find(h=>{
+     for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
+     return true;
+    });
+   }
+   function actorId(object:Object3D|undefined){
+    for(let o:Object3D|null|undefined=object;o;o=o.parent)if(host.encounterArt?.models.has(o.name))return o.name;
+   }
+   mineCombat=createMountedMineCombatRuntime({spawns,rooms,inventory,survival:guardian.survival,now:clock,
+    admitted:c=>firstShaftPolicy.hasMineArrival(c.principalId),
+    host:{
+     hasSpawnSite(section,room,habitat,p){return section==='mine'&&spawns.some(s=>s.room===room&&s.habitat===habitat&&horizontal(s.at,p)<.001);},
+     moveAllowed(id,room,from,to){
+      const origin=spawns.find(s=>s.id===id&&s.room===room),a=supported(from),b=supported(to);
+      return !!origin&&!!a&&!!b&&horizontal(origin.at,to)<=18&&Math.abs(a.floor-b.floor)<=.5&&
+       (origin.species==='rock-snake'||b.waterDepth===0)&&clear(from,to);
+     },
+     seesPlayer(id,p){const a=mineCombat?.snapshot().find(s=>s.id===id);return !!a&&clear(a.at,p.at);},
+     hearsMining(id,p){const a=mineCombat?.snapshot().find(s=>s.id===id);return !!a&&horizontal(a.at,p.at)<=12&&clear(a.at,p.at);},
+     insideCampfire(_room,p){return safe(p);},
+    },
+    pickTarget(c,actor){
+     return withFoot({domainId,...c.foot},()=>{
+      host.mounted.sync();parent.updateWorldMatrix(true,true);
+      const model=host.encounterArt?.models.get(actor.id)?.group;if(!model?.visible)return false;
+      const box=new Box3().setFromObject(model),center=box.getCenter(new Vector3());
+      for(const y of [center.y,box.min.y+(box.max.y-box.min.y)*.25,box.min.y+(box.max.y-box.min.y)*.75]){
+       const d=new Vector3(center.x-c.foot.east,y-c.foot.height-1.65,center.z+c.foot.north),r=d.length(),flat=Math.hypot(d.x,d.z);
+       if(r>.01&&r<=2.6&&(flat<.1||(d.x*Math.sin(c.foot.yaw)-d.z*Math.cos(c.foot.yaw))/flat>=Math.cos(.35))&&actorId(firstRay(c,d,r+.2)?.object)===actor.id)return true;
+      }return false;
+     })===true;
+    },
+    throwTarget(c,d){
+     return withFoot({domainId,...c.foot},()=>{
+      host.mounted.sync();parent.updateWorldMatrix(true,true);
+      const hit=firstRay(c,new Vector3(d.east,d.height,-d.north),18);
+      return hit?{target:actorId(hit.object),landing:{east:hit.point.x,north:-hit.point.z}}:{};
+     })??{};
+    }
+   });
+  }
+ }
  const vault=inventory?createMountedVaultNavigationRuntime({inventory,supportsInteraction(c){
   const s=withFoot({domainId:c.domainId,...c.foot},()=>host.deepAssembly.navigationCoreSocket());
   return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
  }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,
   // Read-only survey for same-host traversal verification; never exposed on wire.
-  survey:{horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
+  survey:{encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
 }

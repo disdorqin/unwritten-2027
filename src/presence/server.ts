@@ -22,6 +22,7 @@ import {
   createCableLineAuthority, type CableLineFrame,
 } from './cable-line-authority.js';
 import {parseGuardianIntent} from '../shared/vault-guardian-protocol.js';
+import {parseMineCombatIntent} from './mounted-mine-combat-runtime.js';
 import { createIcePalaceRiteAuthority } from './ice-palace-rite-authority.js';
 import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
@@ -1725,6 +1726,7 @@ export async function createPresenceServer(options: Options = {}) {
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
+         c.domainId==='underground/mine'&&!!parseMineCombatIntent(intent)||
          c.domainId==='underground/warrior-city'&&!!(parseForgeIntent(intent)||parseMaterialStockIntent(intent))||c.domainId==='underground/palace'&&!!(parseVaultNavigationIntent(intent)||parseGuardianIntent(intent))))return;
     peer.undergroundSequence=message.sequence;
     try{

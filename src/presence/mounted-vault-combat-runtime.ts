@@ -56,7 +56,7 @@ export function createMountedVaultCombatRuntime(o:Readonly<{
   for(const c of rows)if(valid(c))contacts.set(c.principalId,c);
   for(const id of previous.keys())if(tracked.has(id)&&!contacts.has(id)){survival.disconnect(id);stillSince.delete(id);lastHeal.delete(id);lastHit.delete(id);}
   for(const c of contacts.values()){
-   const id=c.principalId;if(c.domainId===palace)tracked.add(id);if(!tracked.has(id))continue;
+   const id=c.principalId;if(deep(c.domainId))tracked.add(id);if(!tracked.has(id))continue;
    const prior=previous.get(id);
    if(!prior||prior.domainId!==c.domainId||distance(prior.foot,c.foot)>.025)stillSince.set(id,now);
    if(!survival.status(id).connected)survival.reconnect(id);
