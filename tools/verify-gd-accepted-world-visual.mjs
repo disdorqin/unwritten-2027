@@ -15,7 +15,7 @@ import {createMountedPresenceSky} from './voxel-tavern/town-blockout/mounted-pre
 import {getGoalBExpeditionManifest,goalBAnchorSamplingPoint} from './voxel-tavern/town-blockout/goal-b-expedition-manifest.ts';
 const root=fileURLToPath(new URL('../',import.meta.url)),viewer=join(root,'tools','voxel-tavern');
 const out=resolve(process.argv[2]??'.evidence/gd-accepted-world-visual'),web=resolve(process.argv[3]??join(out,'dist'));
-const domain=process.argv[4]??'sky',mobile=process.argv.includes('--mobile');
+const domain=process.argv[4]??'sky',mobile=process.argv.includes('--mobile'),walk=process.argv.includes('--walk');
 const temp=await mkdtemp(join(tmpdir(),'gd-visual-guest-'));
 await mkdir(out,{recursive:true});
 const report={source:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),scope:'ordinary built town viewer, isolated accepted-domain fixture; no production story grant, desktop headless WebGL2',domain,mobile,errors:[],status:'failed'};
@@ -68,11 +68,11 @@ try{
   HTMLCanvasElement.prototype.getContext=function(...args){const gl=get.apply(this,args);if(gl&&args[0]==='webgl2'&&!window.gdGPU){const ext=gl.getExtension('WEBGL_debug_renderer_info');window.gdGPU={renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),vendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):gl.getParameter(gl.VENDOR),version:gl.getParameter(gl.VERSION)};}return gl;};
   document.addEventListener('town-frame-profile',e=>{if(e.detail.ready&&e.detail.domain){window.gdFrames.push(e.detail);if(window.gdFrames.length>400)window.gdFrames.shift();}},true);
  });
- const page=await context.newPage();let joined,poses=0;
+ const page=await context.newPage();let joined,poses=0,acceptedFoot;
  page.on('pageerror',e=>report.errors.push(String(e)));
  page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))report.errors.push(r.status()+' '+r.url());});
- page.on('websocket',ws=>{ws.on('framereceived',({payload})=>{if(typeof payload!=='string')return;try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)joined={domain:m.worldDomain,revision:m.worldRevision,persistent:m.persistentGuest};}catch{}});ws.on('framesent',({payload})=>{if(Buffer.isBuffer(payload)&&payload.length===12)poses++;});});
+ page.on('websocket',ws=>{ws.on('framereceived',({payload})=>{if(typeof payload!=='string')return;try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)joined={domain:m.worldDomain,revision:m.worldRevision,persistent:m.persistentGuest};if(m.type==='world-domain-foot'&&m.domain===domain)acceptedFoot=m.foot;}catch{}});ws.on('framesent',({payload})=>{if(Buffer.isBuffer(payload)&&payload.length===12)poses++;});});
  await page.goto(base+'/?profile',{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden===true||document.querySelector('#town-entry-continue')?.hidden===false||document.querySelector('#town-entry-error')?.hidden===false,undefined,{timeout:60000});
  assert.equal(await page.locator('#town-entry-error').isVisible(),false);
@@ -82,7 +82,21 @@ try{
  await page.waitForFunction(d=>window.gdFrames.some(f=>f.domain===d&&f.ready&&f.calls>0),domain,{timeout:45000});
  assert.deepEqual(joined,{domain,revision:1,persistent:true});
  await page.evaluate(()=>{window.gdFrames=[];});
- await page.waitForTimeout(3000);
+ if(walk){
+  const before=await page.evaluate(()=>window.gdFrames.at(-1)?.actualFoot??null);
+  await page.waitForFunction(()=>window.gdFrames.length>2);
+  const start=before??await page.evaluate(()=>window.gdFrames.at(-1).actualFoot);
+  try{
+   await page.keyboard.down('w');
+   await page.waitForFunction(start=>{const f=window.gdFrames.at(-1)?.actualFoot;return f&&Math.hypot(f.east-start.east,f.north-start.north)>3;},start,{timeout:10000});
+  }finally{await page.keyboard.up('w');}
+  await page.waitForTimeout(1200);
+  const end=await page.evaluate(()=>window.gdFrames.at(-1).actualFoot);
+  assert.ok(acceptedFoot,'real Presence accepted foot');
+  assert.ok(Math.hypot(acceptedFoot.east-start.east,acceptedFoot.north-start.north)>2.5,'server accepted actual movement');
+  assert.ok(Math.hypot(acceptedFoot.east-end.east,acceptedFoot.north-end.north,acceptedFoot.height-end.height)<.75,'camera/accepted feet agree');
+  report.walk={start,end,accepted:acceptedFoot,metres:Math.hypot(end.east-start.east,end.north-start.north)};
+ }else await page.waitForTimeout(3000);
  const snapshot=await page.evaluate(()=>({gpu:window.gdGPU,frames:window.gdFrames,position:document.getElementById('position')?.textContent}));
  const frames=snapshot.frames.filter(f=>f.domain===domain&&f.ready&&f.frameMs>0&&f.frameMs<1000);
  assert.ok(frames.length>=3,'actual frames in accepted scene');
@@ -90,7 +104,7 @@ try{
  report.joined=joined;report.poses=poses;report.gpu=snapshot.gpu;report.frames=frames.length;
  report.fps=1000/(times.reduce((a,b)=>a+b,0)/times.length);report.p95Ms=times[Math.floor(times.length*.95)];
  report.calls=frames.at(-1).calls;report.triangles=frames.at(-1).triangles;report.foot=frames.at(-1).actualFoot;report.position=snapshot.position;
- await page.screenshot({path:join(out,domain+(mobile?'-mobile':'-desktop')+'.png')});
+ await page.screenshot({path:join(out,domain+(mobile?'-mobile':'-desktop')+(walk?'-walk':'')+'.png')});
  assert.ok(report.gpu?.version?.includes('WebGL 2'));assert.deepEqual(report.errors,[]);report.status='passed';
 }catch(e){report.failure=String(e);process.exitCode=1;}
-finally{await browser?.close();await server?.close();if(!server)ledger?.close();service.policy.dispose();await writeFile(join(out,domain+(mobile?'-mobile':'-desktop')+'.json'),JSON.stringify(report,null,2));await rm(temp,{recursive:true,force:true,maxRetries:3,retryDelay:200});console.log(JSON.stringify(report));}
+finally{await browser?.close();await server?.close();if(!server)ledger?.close();service.policy.dispose();await writeFile(join(out,domain+(mobile?'-mobile':'-desktop')+(walk?'-walk':'')+'.json'),JSON.stringify(report,null,2));await rm(temp,{recursive:true,force:true,maxRetries:3,retryDelay:200});console.log(JSON.stringify(report));}
