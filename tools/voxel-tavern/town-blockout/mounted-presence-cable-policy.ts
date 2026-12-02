@@ -98,7 +98,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
  const dispose=()=>{if(disposed)return;disposed=true;sky.dispose();underground?.dispose();rear.dispose();front.dispose();westAssembly.dispose();westMountain.dispose();disposeTree(root);};
  const port=(line:1|2)=>({state:()=>authority.snapshot(line),now,daylight:()=>isOrdinaryTownNight(now(),dawnEpoch)===false,firstRun:{wokeAt:()=>authority.hello(line).wokeAt??undefined,openedAt:()=>authority.hello(line).openedAt??undefined,dawnEpoch:()=>dawnEpoch}});
  try{
-  if(water)underground=createMountedPresenceUnderground({road:west,water,firstShaft:context.firstShaft,inventory:context.undergroundInventory,forgePolicy:context.forgePolicy,...(interlayer?{interlayer:{...interlayer,now}}:{})});
+  const [wakeEast,wakeNorth]=layout.plaza.spawn;
+  const wakePoint={east:wakeEast!,north:wakeNorth!,height:grid.heightAt(wakeEast!,wakeNorth!)};
+  if(water)underground=createMountedPresenceUnderground({road:west,water,wakePoint,firstShaft:context.firstShaft,inventory:context.undergroundInventory,forgePolicy:context.forgePolicy,...(interlayer?{interlayer:{...interlayer,now}}:{})});
   const pine=buildPineCamp(grid);landscape.add(pine.group);
   const scenery=addScenery(landscape,grid,pine.keepClear);
   const districts=addDistrictHousing(landscape,grid,scenery.placementBlocked,rail.keepClear);
@@ -240,7 +242,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

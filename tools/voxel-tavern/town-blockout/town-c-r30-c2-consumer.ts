@@ -11,9 +11,10 @@ export type R30DeepRoomPort=Readonly<{
  readNight?:()=>boolean;
  readLightBudget?:()=>number;
  readVaultOpen?:()=>boolean;
+ readGuardian?:()=>import('../../../src/shared/vault-guardian-protocol.js').GuardianView|undefined;
 }>;
 export function createR30C2Consumer(port:R30DeepRoomPort,secondMine:Readonly<{acceptsMouth(mouth:unknown):boolean}>){
- const c2=createTownC2R30DeepBridge({secondMine,readNight:port.readNight,readLightBudget:port.readLightBudget,readVaultOpen:port.readVaultOpen});
+ const c2=createTownC2R30DeepBridge({secondMine,readNight:port.readNight,readLightBudget:port.readLightBudget,readVaultOpen:port.readVaultOpen,readGuardian:port.readGuardian});
  const bridge:R30DeepAssemblyBridge={
   acceptsLayer(layer,frame,room){
    return port.acceptsFrame(layer,frame)===true&&port.acceptsRoom(r30DeepDomains[layer],room)===true&&c2.acceptsLayer(layer,frame,room);

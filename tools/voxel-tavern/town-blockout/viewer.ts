@@ -198,6 +198,7 @@ import { createCourtyardSeatSpots, createIceThroneSpots, createRailwayStationSpo
 import { createTownLights } from './town-lights';
 import { createTownWater, shoreJumpDepth } from './town-water';
 import { craterWestSurvey, mountWestCraterRoad } from './town-za22-crater-road';
+import {guardianTargets} from '../../../src/shared/vault-guardian-protocol';
 import { mountUndergroundDomainHost } from './underground-domain-host';
 import { createTownAR30DeepRoomPort } from './town-a-r30-deep-room-port';
 import { r30DeepTransitContracts } from './town-c-r30-deep-assembly';
@@ -365,7 +366,7 @@ function ensureWestCraterRoad() {
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
-      deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true},
+      deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true,readGuardian:()=>presence.undergroundRuntime.read()?.guardian},
       ...presence.undergroundRuntime.bridges(undergroundCanSee,requestFormalUndergroundTransfer),
       waterBridge: {
         readWaterSnapshot: () => presence.getUndergroundWater(),
@@ -2866,7 +2867,7 @@ function aimedSnowWall() {
 
 function formalSnowStock(){
   const room=formalUndergroundRoom();
-  if((room!=='underground/mine'&&room!=='underground/crystal')||undergroundTransferPending||presence.undergroundRuntime.transportPending())return;
+  if((room!=='underground/mine'&&room!=='underground/crystal'&&room!=='underground/palace')||undergroundTransferPending||presence.undergroundRuntime.transportPending())return;
   const foot=presence.acceptedWorldDomainFoot();
   if(!foot||foot.domainId!==room||Math.hypot(x-foot.east,n-foot.north,ground-foot.height)>.6)return;
   const stock=presence.undergroundRuntime.read()?.snowCombat;
@@ -3373,6 +3374,15 @@ function formalUndergroundAction(){
   if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;
   if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
   const live=presence.undergroundRuntime.read();
+  if(live?.survival?.spawn)return {label:live.survival.spawn.kind==='wake'?'醒来 · 返回小镇':'恢复 · 返回篝火',run(){requestFormalUndergroundTransfer(live.survival!.spawn!.point.layer);}};
+  if(live?.survival?.down)return {label:'倒地 · 等待救援或苏醒',run(){}};
+  if(room==='underground/palace'&&live?.guardian?.pose==='fighting'&&live.held==='pickaxe'&&undergroundRenderParent){
+    const hit=new Raycaster(camera.position,camera.getWorldDirection(new Vector3()),0,2.6).intersectObject(undergroundRenderParent,true).find(h=>{
+      for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;return true;
+    });
+    const target=guardianTargets.find(t=>t.id===hit?.object.name);
+    if(target)return {label:'挥镐 · '+(target.kind==='joint'?'关节':target.kind==='armour'?'冰甲':'核心'),run(){presence.undergroundRuntime.send({action:'guardian',operation:'strike',targetId:target.id});}};
+  }
   if(!live&&presence.undergroundRuntime.transportPending())return {label:'运输回执暂不可用 · 等待重新同步',run(){}};
   const lift=live?.lift?.receipt;
   // During a trip the only action is a server-confirmed arrival request.
@@ -3750,7 +3760,7 @@ function lookAllowed() {
   return walking && !presence.goalBFlight.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
-function moveAllowed() { return lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
+function moveAllowed() { const s=presence.undergroundRuntime.read()?.survival;return !s?.down&&!s?.spawn&&lookAllowed() && !summitRestorePending && !pendingOutdoorTransfer && !pendingGateStep && !seated && !boardingGround && !cableController.riding() && !cableController.rideRequestPending() && !plazaPhoto.locked() && !dreamControlsLocked && !dreamCampSeated; }
 function skatesOnIce() {
   return lakeSkating.enabled() && airHeight === undefined && isLakeSkateIce(x, n) &&
     Math.abs(ground - grid.heightAt(x, n)) <= .16;
@@ -5112,7 +5122,10 @@ renderer.setAnimationLoop(now => {
       airHeight !== undefined ? '腾空' : skatesOnIce() ? '滑冰' : sprint ? '疾跑' : '行走';
     const mineGuidance=formalUndergroundRoom()==='underground/mine'&&undergroundDomain?.kind==='ready'?
       undergroundDomain.crouchGuidance():undefined;
-    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}`;
+    const combat=formalUndergroundRoom()?presence.undergroundRuntime.read():undefined;
+    const lifeText=combat?.survival?' · 生命 '+Math.ceil(combat.survival.health)+'/'+combat.survival.maxHealth:'';
+    const guardianText=combat?.guardian?.pose==='fighting'?' · 守库 '+['','石躯','冰甲','双核'][combat.guardian.stage]+' '+Math.ceil(combat.guardian.stageRemaining)+'/'+combat.guardian.stageHealth+(combat.guardian.stage===3?' '+({stone:'石核',ice:'冰核',both:'双核',neither:'无'}[combat.guardian.coreWindow]):'')+(combat.guardian.warning?' · '+(combat.guardian.warning.kind==='sweep'?'横扫预警':'冰掷预警'):''):'';
+    element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}${lifeText}${guardianText}`;
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
   const poseSession = presence.selfId();
@@ -5150,6 +5163,8 @@ renderer.setAnimationLoop(now => {
       }
     }
   }
+  const life=formalUndergroundRoom()?presence.undergroundRuntime.read()?.survival:undefined;
+  if(life?.spawn&&!undergroundTransferPending)requestFormalUndergroundTransfer(life.spawn.point.layer);
   const pumpLive=formalUndergroundRoom()==='underground/mine-2'?presence.undergroundRuntime.read():undefined;
   const pumpHeld=!!pumpLive&&(dreamEKey||formalPumpTouch!==undefined)&&walking&&moveAllowed()&&!undergroundTransferPending&&!presence.undergroundRuntime.transportPending();
   if(!pumpHeld&&pumpLive?.pump?.snapshot.operator===pumpLive?.playerId&&pumpLive?.pump&&performance.now()-lastFormalPumpAt>=350){
