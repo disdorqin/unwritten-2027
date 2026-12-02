@@ -35,8 +35,8 @@ const dist=(a:AircraftPoint,b:AircraftPoint)=>Math.hypot(a.east-b.east,a.north-b
  * or authority over domain membership are created by this adapter. */
 export function createGoalBMountedFlightRuntime(geometry:ReturnType<typeof createGoalBMountedAircraftWorld>,host:GoalBMountedFlightHost){
  function context(id:string){const c=host.context(id);return valid(c,id)?c:undefined;}
- function current(id:string):GoalBBoundFlight|undefined{
-  const c=context(id),row=host.readFlight(id);
+ function current(id:string,c=context(id)):GoalBBoundFlight|undefined{
+  const row=c&&host.readFlight(id);
   return c&&row?.domainRevision===c.domainRevision?row:undefined;
  }
  function foot(id:string){const c=context(id);return c?.connected&&c.fresh?c.foot:undefined;}
@@ -68,14 +68,13 @@ export function createGoalBMountedFlightRuntime(geometry:ReturnType<typeof creat
    if(next.flight?.phase==='landed'&&!landing)return false;
    return host.commitFlight(id,previous,{domainRevision:previous.domainRevision,state:next},
      landing?.domainId==='mountain'?landing:undefined,
-     ()=>guard()&&current(id)?.state.revision===expectedRevision&&current(id)?.domainRevision===previous.domainRevision);
+     ()=>{if(!guard())return false;const live=current(id);return live?.state.revision===expectedRevision&&live.domainRevision===previous.domainRevision;});
   }
  });
- function awaitingSky(id:string){const p=current(id)?.state.flight;return !!p&&p.phase==='landed'&&!p.recovery&&p.touchdown==='roof'&&geometry.landing(p.point)?.domainId==='sky';}
- function blocksMotion(id:string){
-  const p=current(id)?.state.flight;
-  return !!p&&(p.phase!=='landed'||awaitingSky(id));
- }
+ function rowAwaitingSky(row:GoalBBoundFlight|undefined){const p=row?.state.flight;return !!p&&p.phase==='landed'&&!p.recovery&&p.touchdown==='roof'&&geometry.landing(p.point)?.domainId==='sky';}
+ function awaitingSky(id:string){return rowAwaitingSky(current(id));}
+ function rowBlocks(row:GoalBBoundFlight|undefined){const p=row?.state.flight;return !!p&&(p.phase!=='landed'||rowAwaitingSky(row));}
+ function blocksMotion(id:string){return rowBlocks(current(id));}
  async function action(c:GoalBFlightContext,intent:unknown){
   const live=context(c.principalId),id=c.principalId;
   if(!live?.connected||!live.fresh||live.domainRevision!==c.domainRevision||c.domainId!=='mountain'||!validGoalBFlightIntent(intent))return false;
@@ -92,14 +91,17 @@ export function createGoalBMountedFlightRuntime(geometry:ReturnType<typeof creat
   return false;
  }
  async function snapshot(id:string,version:number):Promise<GoalBFlightRuntimeSnapshot|undefined>{
-  const c=context(id),row=current(id);if(!c||!row)return;
+  const before=context(id);if(!before)return;
   const state=await assembly.snapshot(id);
-  if(context(id)?.domainRevision!==c.domainRevision)return;
-  const load=host.loadout(id);
-  const launchReady=!!state?.ignited&&!!load?.snowWingClaimed&&!!load.boosterOwned&&!!load.aircraftAssembled&&authorized(id)&&
-   (host.fuelSeconds(id)??0)>0&&!blocksMotion(id)&&!!foot(id)&&dist(c.foot,geometry.runway.start)<=1;
+  // Refresh after the only await, then reuse that accepted row for all
+  // presentation predicates. Never cache a ledger row across requests.
+  const c=context(id),row=c&&current(id,c);if(!c||!row||c.domainRevision!==before.domainRevision)return;
+  const waiting=rowAwaitingSky(row),locked=!!row.state.flight&&(row.state.flight.phase!=='landed'||waiting);
+  const eligible=!locked&&c.connected&&c.fresh&&dist(c.foot,geometry.runway.start)<=1&&!!state?.ignited;
+  const load=eligible?host.loadout(id):undefined;
+  const launchReady=eligible&&!!load?.snowWingClaimed&&!!load.boosterOwned&&!!load.aircraftAssembled&&geometry.certificate.ok&&host.flightPermitted(id)&&(host.fuelSeconds(id)??0)>0;
   return {domainId:'mountain',domainRevision:c.domainRevision,version,assembly:state??null,
-   flight:row.state,launchReady,awaitingSky:awaitingSky(id)};
+   flight:row.state,launchReady,awaitingSky:waiting};
  }
  async function tick(id:string){
   const row=current(id);
@@ -122,7 +124,7 @@ export function createGoalBMountedFlightRuntime(geometry:ReturnType<typeof creat
   }
  };
  return Object.freeze({action,snapshot,tick,blocksMotion,awaitingSky,transfer,
-  allowsTransfer:(id:string,target:string)=>!blocksMotion(id)||target==='sky'&&awaitingSky(id),
+  allowsTransfer:(id:string,target:string)=>{const row=current(id);return !rowBlocks(row)||target==='sky'&&rowAwaitingSky(row);},
   disconnect(id:string){flight.forget(id);},
  });
 }
