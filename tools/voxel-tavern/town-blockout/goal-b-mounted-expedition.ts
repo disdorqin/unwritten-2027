@@ -7,6 +7,7 @@ import {loadGardenArtKit} from './goal-b-garden-art-kit';
 import {loadWeiyangArtKit} from './goal-b-weiyang-art-kit';
 import {createGoalBWeiyangScene} from './goal-b-weiyang-scene';
 import {getGoalBExpeditionManifest} from './goal-b-expedition-manifest';
+import {createWeiyangElevatorAuthority,type WeiyangElevatorHost} from './goal-b-weiyang-elevator-authority';
 import {createGoalBExpeditionTransferWorldPolicy} from './goal-b-expedition-transfer-policy';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal,presenceLocalFootToWorld} from '../../../src/presence/world-domain-registry';
 type Foot={east:number;north:number;height:number};
@@ -103,6 +104,6 @@ export function createGoalBMountedExpedition(authorized:(principal:string,from:s
   return id===hubId?(worldFootToPresenceLocal(d,p)?p:undefined):presenceLocalFootToWorld(d,p);
  }
  function supportsStep(id:string,from:Foot,to:Foot){const p=step(id,from,to.east,to.north);return !!p&&Math.abs(p.height-to.height)<=.025;}
- return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
+ return {ready,prepare,canStand,failure:()=>failure,hubGate,hubLanding,resolvePlanetAnchor,policy,step,supportsStep,createElevator:(host:WeiyangElevatorHost)=>hub&&!disposed?createWeiyangElevatorAuthority(hub,host):undefined,dockingApproach:()=>hub?.dockingApproach(),atDockingApproach:(p:Foot)=>hub?.atDockingApproach(p)===true,
   dispose(){disposed=true;a.dispose();b.dispose();hubDispose?.();hub=undefined;hubDispose=undefined;}};
 }

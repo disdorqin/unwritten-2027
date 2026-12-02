@@ -641,6 +641,16 @@ for(const [code,label] of [['Digit1','滑翔'],['Digit2','巡航'],['Digit3','�
 }
 const flightExit=document.createElement('button');flightExit.type='button';flightExit.textContent='下机';flightExit.addEventListener('click',()=>{if(presence.goalBFlight.snapshot()?.awaitingSky)void requestSkyDomain('sky');});flightPanel.append(flightExit);document.body.append(flightPanel);
 let flightPresented=false;
+const elevatorPanel=document.createElement('div');
+elevatorPanel.hidden=true;elevatorPanel.setAttribute('aria-label','未央号电梯');
+Object.assign(elevatorPanel.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px',background:'#182b3be8',borderRadius:'8px',color:'#fff'});
+const elevatorButtons=(['lower','middle','upper'] as const).map((deck,i)=>{
+ const button=document.createElement('button');button.type='button';button.textContent=['下层','中层','上层'][i]!;
+ button.addEventListener('click',()=>{if(presence.currentRoom()==='weiyang-hub')presence.goalBElevator.request({action:'ride',target:deck});});
+ elevatorPanel.append(button);return {button,deck};
+});
+document.body.append(elevatorPanel);
+let elevatorPresented=false;
 const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();};
 window.addEventListener('blur',releaseFlightControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseFlightControls();});
@@ -3536,6 +3546,15 @@ function currentAction() {
   const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;
   if(presence.persistentGuestMode()){
     const foot={east:x,north:n,height:ground};
+    if(presence.currentRoom()==='weiyang-hub'){
+      const car=presence.goalBElevator.snapshot();
+      if(presence.goalBElevator.locked())return car?.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;
+      const near=weiyangViewerHost.elevatorApproach(foot);
+      if(car&&near&&!car.frame.occupied&&!car.frame.target){
+        if(near.kind==='call'&&car.frame.deck!==near.deck)return {label:'E · 呼叫电梯到本层',run:()=>{presence.goalBElevator.request({action:'call',target:near.deck});}};
+        if(near.kind==='car')return {label:'电梯 · 选择目标楼层',run:()=>{elevatorPanel.hidden=false;desktopLook.release();}};
+      }
+    }
     if(presence.currentRoom()==='sky'&&skyCityHost.atOrbitalApproach(foot))
       return {label:'星台 · 请求开启太空门',run:()=>void requestOrbitalGate('weiyang-hub')};
     if(presence.currentRoom()==='weiyang-hub'&&weiyangHostReady&&weiyangViewerHost.atDockingApproach(foot))
@@ -4885,7 +4904,26 @@ function renderWeiyang(frameSeconds: number) {
   const dt = Math.min(.25, frameSeconds);
   const { forward, right, sprint } = walkingAxes();
   const magnitude = Math.hypot(forward, right);
-  if (weiyangHostReady && walking && !weiyangTransferPending && magnitude > .001) {
+  const car=presence.goalBElevator.view(),fresh=presence.goalBElevator.snapshot(),riding=presence.goalBElevator.locked();
+  if(car)weiyangViewerHost.presentElevator(car.frame);
+  if(riding){
+   if(!elevatorPresented){resetMovement();elevatorPresented=true;}
+   const f=car?.passengerFoot;
+   if(f){x=f.east;n=f.north;ground=f.height;}
+  }else if(elevatorPresented){
+   if(car?.exitFoot){x=car.exitFoot.east;n=car.exitFoot.north;ground=car.exitFoot.height;yaw=car.exitFoot.yaw;}
+   else {
+    // Receipt cleared without an exit frame: use last accepted foot,
+    // never the locally rendered car height.
+    const accepted=presence.acceptedWorldDomainFoot();
+    if(accepted?.domainId==='weiyang-hub'){x=accepted.east;n=accepted.north;ground=accepted.height;yaw=accepted.yaw;}
+   }
+   elevatorPresented=false;resetMovement();
+  }
+  const approach=weiyangViewerHost.elevatorApproach({east:x,north:n,height:ground});
+  elevatorPanel.hidden=!(fresh&&approach?.kind==='car'&&!riding&&!fresh.frame.occupied&&!fresh.frame.target);
+  for(const {button,deck} of elevatorButtons)button.disabled=!fresh||deck===fresh.frame.deck||riding;
+  if (weiyangHostReady && walking && !weiyangTransferPending && !riding && magnitude > .001) {
     const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
     const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
     const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
@@ -4899,13 +4937,14 @@ function renderWeiyang(frameSeconds: number) {
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
   presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
-  presence.suspendGuestPose(!weiyangHostReady);
-  presence.sample(walking, x, n, ground, playerBodyYaw(),walking&&weiyangHostReady);
+  presence.suspendGuestPose(!weiyangHostReady||riding);
+  if(!riding)presence.sample(walking, x, n, ground, playerBodyYaw(),walking&&weiyangHostReady);
   presence.update(dt);
   element('position').textContent = weiyangHostReady
     ? `未央号 · ${x.toFixed(1)} m / ${n.toFixed(1)} m · 域修订 ${weiyangHostRevision}${weiyangTransferPending ? ' · 返航受理中' : ''}`
     : '未央号 · 正在恢复服务器已受理场景';
-  touchWalk.setAllowed(walking && weiyangHostReady && !weiyangTransferPending);
+  if(riding)element('position').textContent=fresh?.complete?'未央号 · 电梯已停稳，E 下车':fresh?'未央号 · 电梯运行中':'未央号 · 电梯连接恢复中';
+  touchWalk.setAllowed(walking && weiyangHostReady && !weiyangTransferPending&&!riding);
   crosshair.hidden = !lookAllowed();
   touchJump.disabled = true;
   museumMapButton.hidden = true;
@@ -4973,6 +5012,7 @@ renderer.setAnimationLoop(now => {
   }
   if (presence.currentRoom() === 'sky') {skyCityScene.add(skyCityHost.frame); renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
+  elevatorPanel.hidden=true;elevatorPresented=false;
   if (presence.currentRoom().startsWith('alien-')) { renderGoalADomain(frameSeconds); return; }
   commitOutdoorTransfer();commitGateStep();
   if(summitRestorePending){

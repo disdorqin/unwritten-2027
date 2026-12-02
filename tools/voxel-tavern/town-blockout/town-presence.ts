@@ -61,6 +61,7 @@ import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWo
 import {isCableRideSnapshot,type CableRideRequest,type CableRideSnapshot} from '../../../src/shared/cable-ride';
 import {createCableRideClient} from './cable-ride-client';
 import {createGoalBFlightClient} from './goal-b-flight-client';
+import {createGoalBElevatorClient} from './goal-b-elevator-client';
 import {createPersistentGuestHandshake} from './persistent-guest-handshake';
 
 type Actor = PresencePose & {
@@ -404,7 +405,7 @@ export function createTownPresence(
       if (response.status === 401 || response.status === 410) {
         // 会话已被服务端回收（超时/重启）：事件未被处理，塞回队列并重新入镇。
         requeuePollEvents(channel.outEvents,retryablePollEvents(events));
-        channel.outEvents=retryablePollEvents(channel.outEvents);goalBFlight.disconnect();
+        channel.outEvents=retryablePollEvents(channel.outEvents);goalBFlight.disconnect();goalBElevator.disconnect();
         channel.session = '';
         haveId=false;cableClockReady=false;cableLease.invalidate();cableLineSupported=false;clearCableFrames();
         townNight.disconnect();
@@ -443,7 +444,7 @@ export function createTownPresence(
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
     undergroundRuntime.clear();undergroundWaterSnapshot=undefined;
-    cableRide.disconnect();goalBFlight.disconnect();
+    cableRide.disconnect();goalBFlight.disconnect();goalBElevator.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
     stopPoll(graceful);
@@ -580,6 +581,10 @@ export function createTownPresence(
         if (haveId && centralDomainTransfer && acceptedDomainFoot.receive(message)) {
           try { onAcceptedDomainFootChange?.(acceptedDomainFoot.current()); } catch { /* Observers cannot affect presence state. */ }
         }
+        return;
+      }
+      if(message.type==='event'&&message.kind==='weiyang-elevator-runtime'){
+        if(haveId&&guestHandshake.mode()==='persistent'&&(receivingFrom==='ws'?socketJoined:!socketJoined))goalBElevator.receive(message.state);
         return;
       }
       if (message.type === 'event' && message.kind === 'flight-runtime') {
@@ -814,7 +819,7 @@ export function createTownPresence(
             icePalaceFragmentPresent = true;
             for (const settle of [...icePalacePending.values()]) settle(false);
           }
-          haveId = true;goalBFlight.join(domain,domainRevision);
+          haveId = true;goalBFlight.join(domain,domainRevision);goalBElevator.join(domain,domainRevision);
           cableClockReady=Number.isSafeInteger(message.epochMs)&&message.epochMs!>0;cableLease.invalidate();if(cableClockReady)cableLease.renew();
           link.joined(roster.size + 1);
           joinedId = id;
@@ -1036,6 +1041,7 @@ export function createTownPresence(
   const undergroundRuntime=createTownUndergroundRuntimeClient({readFoot:()=>haveId&&centralDomainTransfer?acceptedDomainFoot.current():undefined,send:sendEvent,now:clock.now});
   const cableRide=createCableRideClient((message:CableRideRequest)=>{sendEvent(JSON.stringify(message));});
   const goalBFlight=createGoalBFlightClient(message=>sendEvent(message));
+  const goalBElevator=createGoalBElevatorClient(message=>sendEvent(message));
 
   /** One ice-palace request/response round trip: the server's result frame
    * (matched by requestId) is the only verdict; a missing reply settles
@@ -1179,7 +1185,7 @@ export function createTownPresence(
 
   return {
     serverNow: clock.now,
-    undergroundRuntime,goalBFlight,
+    undergroundRuntime,goalBFlight,goalBElevator,
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */
@@ -1321,7 +1327,7 @@ export function createTownPresence(
       const localLanding = registration && worldFootToPresenceLocal(registration, reply.landing);
       if (!localLanding) return false;
       domain = reply.domain;
-      domainRevision = reply.revision;goalBFlight.join(domain,domainRevision);
+      domainRevision = reply.revision;goalBFlight.join(domain,domainRevision);goalBElevator.join(domain,domainRevision);
       acceptedDomainSnapshot = Object.freeze({ domainId: reply.domain, revision: reply.revision });
       centralDomainTransfer = true;
       guestPoseSuspended=false;

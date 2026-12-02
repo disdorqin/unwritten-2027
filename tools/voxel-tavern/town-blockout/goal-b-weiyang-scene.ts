@@ -88,7 +88,10 @@ export async function createGoalBWeiyangScene(options: GoalBWeiyangSceneOptions 
       return deckZones.floorHeightAt(east, north, deck) === height && deckZones.isWalkable(east, north, deck, radius) && !deckZones.blockedAt(east, north, height, deck, radius);
     }
     function step(foot: WeiyangPassengerFoot, east: number, north: number, deck: WeiyangDeckId, radius = .28): WeiyangPassengerFoot | undefined {
-      if (disposed || !ring.decks[deck] || ![foot.east, foot.north, foot.height, east, north, radius].every(Number.isFinite) || radius < 0 || Math.abs(foot.height-ring.decks[deck].height) > .08 || ring.elevatorSnapshot().passengerBoarded) return undefined;
+      if (disposed || !ring.decks[deck] || ![foot.east, foot.north, foot.height, east, north, radius].every(Number.isFinite) || radius < 0 || Math.abs(foot.height-ring.decks[deck].height) > .08 ) return undefined;
+      // The rider is locked by the server receipt. Other players may walk
+      // the ship, but cannot enter the occupied car or its sill.
+      if(ring.elevatorSnapshot().passengerBoarded&&Math.hypot(east-ring.center.east,north-ring.center.north)<2.43)return undefined;
       const distance = Math.hypot(east-foot.east, north-foot.north);
       if (distance > .35 || !walkableAt(foot.east, foot.north, deck, radius)) return undefined;
       const count = Math.max(1, Math.ceil(distance/.04));

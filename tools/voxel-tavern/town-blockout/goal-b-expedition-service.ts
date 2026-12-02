@@ -4,6 +4,7 @@ import {goalBExpeditionManifests} from './goal-b-expedition-manifest';
 import type {MountedCablePolicy,MountedGuestMotion} from '../../../src/presence/mounted-cable-policy';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
 import type {createMountedPresenceSky} from './mounted-presence-sky';
+import type {WeiyangElevatorHost} from './goal-b-weiyang-elevator-authority';
 type MountedOutdoor=MountedCablePolicy&Readonly<{sky:ReturnType<typeof createMountedPresenceSky>}>;
 type StoryReadPort=Readonly<{
  orbital(id:string,direction:'enter'|'return'):boolean;
@@ -20,6 +21,7 @@ export function createGoalBExpeditionService<T extends MountedOutdoor>(base:T,st
  const expedition=createGoalBMountedExpedition((id,s,t)=>granted(()=>story?.expedition(id,s,t)===true));
  const orbital=createGoalBMountedOrbitalGate(base.sky,expedition,(id,d)=>granted(()=>story?.orbital(id,d)===true));
  let disposed=false;
+ let elevator:ReturnType<typeof expedition.createElevator>;
  const motion=base.mountedGuestMotion;
  if(!motion)throw Error('Expedition requires the existing mounted walking authority');
  const policies=[...(base.worldTransferPolicies??[]),orbital,expedition.policy];
@@ -28,6 +30,7 @@ export function createGoalBExpeditionService<T extends MountedOutdoor>(base:T,st
   worldTransferPolicies:policies,
   mountedGuestMotion:{...motion,supportsStep(d,f,t,elapsed){
    if(disposed)return false;
+   if(d===hub&&elevator&&!elevator.snapshot())return false;
    return rooms.has(d)?expedition.supportsStep(d,f,t):motion.supportsStep(d,f,t,elapsed);
   }},
   dispose(){if(disposed)return;disposed=true;try{expedition.dispose();}finally{base.dispose?.();}},
@@ -39,5 +42,11 @@ export function createGoalBExpeditionService<T extends MountedOutdoor>(base:T,st
   for(const d of new Set(domains))if(rooms.has(d)&&!await expedition.prepare(d))return false;
   return true;
  }
- return Object.freeze({policy,expedition,prepareAcceptedDomains});
+ async function installElevator(host:WeiyangElevatorHost){
+  if(disposed||elevator)return undefined;
+  if(!await prepareAcceptedDomains([hub])||disposed||elevator)return undefined;
+  const authority=expedition.createElevator(host);if(!authority?.snapshot())return undefined;
+  elevator=authority;return elevator;
+ }
+ return Object.freeze({policy,expedition,prepareAcceptedDomains,installElevator});
 }
