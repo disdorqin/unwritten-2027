@@ -1550,7 +1550,13 @@ export async function createPresenceServer(options: Options = {}) {
         reason: error instanceof IdempotencyKeyConflict ? 'conflict' : 'unavailable' };
     }
     if(reply.kind==='accepted'&&(reply.domain!==peer.worldDomain||reply.revision!==peer.worldRevision))reply={type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'stale-replay'};
-    if (peers.get(peer.id)===peer) send(peer, JSON.stringify(reply));
+    if (peers.get(peer.id)===peer){
+      send(peer, JSON.stringify(reply));
+      // Publish after the domain-result frame, never before the client
+      // installs the new accepted revision. Reconcile the durable well
+      // arrival here so the first inventory view is immediately usable.
+      if(reply.kind==='accepted')refreshUnderground(peer,true);
+    }
   }
 
   function undergroundContext(peer:Peer):UndergroundContext|undefined{
