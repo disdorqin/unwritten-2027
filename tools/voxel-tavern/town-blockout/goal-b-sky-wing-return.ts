@@ -1,7 +1,8 @@
-import {createSnowWingFlight,snowWingSpec,type SnowWingInput} from '../../../src/shared/snow-wing';
+import {createSnowWingFlight,snowWingSpec,type SnowWingInput,type SnowWingCheckpoint} from '../../../src/shared/snow-wing';
 import type {AircraftPoint,AircraftWorld} from '../../../src/shared/aircraft-flight';
 import type {createMountedPresenceSky} from './mounted-presence-sky';
 type Landing=Readonly<{domainId:'town'|'mountain'|'west'|'summit';foot:AircraftPoint}>;
+export type SkyWingReturnCheckpoint=Readonly<{status:'flying'|'landed'|'rejected';engine:SnowWingCheckpoint;reason?:string}>;
 type World=Readonly<{
  sky:ReturnType<typeof createMountedPresenceSky>;
  air:AircraftWorld;
@@ -46,5 +47,18 @@ export function createGoalBSkyWingReturn(world:World){
   return snapshot();
  }
  function snapshot(){return {status,flight:engine.snapshot(),arrival,reason,departure};}
- return {launch,tick,snapshot,departure};
+ function checkpoint():SkyWingReturnCheckpoint|undefined{
+  const saved=engine.checkpoint();return status==='idle'||!saved?undefined:{status,engine:saved,...(reason?{reason}:{})};
+ }
+ function restore(saved:SkyWingReturnCheckpoint){
+  if(!departure||!saved?.engine?.flight||!['flying','landed','rejected'].includes(saved.status))return false;
+  const point=saved.engine.flight;
+  if(saved.status!=='rejected'&&!world.air.contains(point))return false;
+  if(saved.status==='flying'&&point.phase==='landed'||saved.status==='landed'&&point.phase!=='landed')return false;
+  const landing=saved.status==='landed'?world.landing(point):undefined;
+  if(saved.status==='landed'&&!landing)return false;
+  if(!engine.restore(saved.engine))return false;
+  status=saved.status;arrival=landing;reason=saved.status==='rejected'?(saved.reason??'rejected'):undefined;return true;
+ }
+ return {launch,tick,snapshot,departure,checkpoint,restore};
 }

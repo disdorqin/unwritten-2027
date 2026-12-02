@@ -27,6 +27,20 @@ test('approved P-4 registration claims once from the summit lodge and gates laun
   assert.equal(flight.launch(summit), false);
 });
 
+test('persisted snow-wing engine resumes exact physics in lift, assisted, glide and stall phases', () => {
+  const live=createSnowWingFlight(()=>0);
+  assert.ok(live.launch({...summit,speed:3}));
+  for(const [seconds,pitch] of [[.1,0],[.4,0],[.9,0],[1,0],[1,1],[1,1],[1,1],[1,-1]] as const){
+    live.advance(seconds,{pitch,turn:.3});
+    const saved=JSON.parse(JSON.stringify(live.checkpoint()));
+    const restored=createSnowWingFlight(()=>0);
+    assert.ok(restored.restore(saved));assert.deepEqual(restored.snapshot(),live.snapshot());
+    assert.equal(restored.restore({...saved,phaseSeconds:-1}),false);
+    assert.equal(restored.restore({...saved,flight:{...saved.flight,height:NaN}}),false);
+    assert.deepEqual(restored.advance(.1,{pitch,turn:-.3}),live.advance(.1,{pitch,turn:-.3}));
+  }
+});
+
 test('mountain edge lift has a 0.3 s half-metre drop and slower starts get a 1 s wing beat', () => {
   const flight = createSnowWingFlight(() => 0);
   assert.ok(flight.launch({ ...summit, speed: 3 }));

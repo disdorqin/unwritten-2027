@@ -26,6 +26,8 @@ type Flight = Point & {
   unreferencedCloudSeconds: number;
 };
 
+export type SnowWingCheckpoint = Readonly<{ flight: Readonly<Flight>; launchSpeed: number; phaseSeconds: number; diveHeld: number; takeoffProtected: boolean }>;
+
 // Same summit-only claim guard as candidate-F1. The world host resolves lodge
 // interaction reach and supplies the approved P-4 profile.
 export function claimSnowWing(claimed: boolean, station: string, profile: Readonly<{ snowWingEligible: boolean }>) {
@@ -178,5 +180,18 @@ export function createSnowWingFlight(groundAt: (east: number, north: number, pre
     return snapshot();
   }
 
-  return { launch, advance, snapshot };
+  function checkpoint(): SnowWingCheckpoint | undefined {
+    return flight && {flight:{...flight},launchSpeed,phaseSeconds,diveHeld,takeoffProtected};
+  }
+  // Server-owned persisted state only. Never use this to accept client poses.
+  function restore(saved: SnowWingCheckpoint): boolean {
+    const f=saved?.flight;
+    if (!f || ![f.east,f.north,f.height,f.heading,f.speed,f.bank,f.elapsed,f.horizontalMetres,f.unreferencedCloudSeconds,saved.launchSpeed,saved.phaseSeconds,saved.diveHeld].every(Number.isFinite)) return false;
+    if (!['lift-off','flap-assist','glide','settling','landed'].includes(f.phase)||f.speed<0||f.speed>snowWingSpec.diveSpeed||Math.abs(f.bank)>snowWingSpec.maximumBank+epsilon||f.elapsed<0||f.horizontalMetres<0||f.unreferencedCloudSeconds<0||saved.launchSpeed<0||saved.launchSpeed>snowWingSpec.diveSpeed||saved.phaseSeconds<0||saved.diveHeld<0||typeof saved.takeoffProtected!=='boolean') return false;
+    if (f.phase==='lift-off'&&saved.phaseSeconds>=snowWingSpec.liftSeconds || f.phase==='flap-assist'&&saved.phaseSeconds>=snowWingSpec.flapSeconds) return false;
+    if (f.phase==='landed' ? !['soft','seated'].includes(f.touchdown??'')||f.speed!==0||f.bank!==0 : f.touchdown!==null) return false;
+    flight={...f};launchSpeed=saved.launchSpeed;phaseSeconds=saved.phaseSeconds;diveHeld=saved.diveHeld;takeoffProtected=saved.takeoffProtected;
+    return true;
+  }
+  return { launch, advance, snapshot, checkpoint, restore };
 }
