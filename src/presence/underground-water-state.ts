@@ -45,7 +45,8 @@ export function createUndergroundWaterState(host: Readonly<{
     return tonight().level;
   }
 
-  return { tonight, shiftPump };
+  function setPumpOffset(value:0|-1){tonight();offset=value;return tonight().level;}
+  return { tonight, shiftPump, setPumpOffset };
 }
 
 export type UndergroundWaterState = ReturnType<typeof createUndergroundWaterState>;

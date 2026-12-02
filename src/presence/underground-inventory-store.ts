@@ -16,7 +16,8 @@ type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Recor
 // Single actual crystal column; 2 game days of open-window regeneration.
 type IceState={open:boolean;lastAt:number;growMs:number;transition?:{toOpen:boolean;endsAt:number};publicStock:number;receipts:Record<string,string>};
 const regrowMs=2*600_000;
-type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3; crystalGateOpen?:true };
+type PumpLedger=Readonly<{snapshot:import('./underground-pump-house.js').PumpHouseSnapshot;night:number}>;
+type State = { pump?:PumpLedger; undergroundStamina?:Record<string,{value:number;at:number}>; ferry?:import('./mounted-pump-ferry-runtime.js').FerryRow; version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3; crystalGateOpen?:true };
 const iceShard='ice-crystal-shard',stardust='stardust';
 const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
 const readProfile=(p:Inventory|undefined):BoosterForgeProfile=>({
@@ -116,6 +117,26 @@ export function createUndergroundInventoryStore(dir:string){
    ice.receipts[key]=operation;next.ice=ice;save(next);return true;
   },
   materialForgeProfile(id:string){if(principal(id))return iceProfile(id);},
+  pumpSnapshot:()=>structuredClone(state.pump),
+  undergroundStamina(id:string,now:number){
+   const s=state.undergroundStamina?.[id];return principal(id)&&Number.isFinite(now)?s?Math.min(100,s.value+Math.max(0,now-s.at-5000)*.004):100:0;
+  },
+  commitPump(snapshot:PumpLedger['snapshot'],night:number,debit?:import('./underground-pump-house.js').PumpHouseStaminaDebit){
+   if(snapshot.revision!==(state.pump?.snapshot.revision??0)+1||!Number.isSafeInteger(night))throw Error('Pump revision mismatch');
+   const next=structuredClone(state);
+   if(debit){
+    const id=debit.playerId,s=state.undergroundStamina?.[id],at=snapshot.lastAtMs;
+    const value=s?Math.min(100,s.value+Math.max(0,at-s.at-5000)*.004):100;
+    if(!principal(id)||!Number.isFinite(debit.stamina)||debit.stamina<0||debit.stamina>value)throw Error('Insufficient underground stamina');
+    (next.undergroundStamina??={})[id]={value:value-debit.stamina,at};
+   }
+   next.pump={snapshot,night};save(next);
+  },
+  ferrySnapshot:()=>structuredClone(state.ferry),
+  commitFerry(row:import('./mounted-pump-ferry-runtime.js').FerryRow){
+   if(row.revision!==(state.ferry?.revision??0)+1)throw Error('Ferry revision mismatch');
+   save({...state,ferry:structuredClone(row)});
+  },
   survivalSnapshot:()=>structuredClone(state.survival),
   carriedOre(id:string){
    if(!principal(id))return [];

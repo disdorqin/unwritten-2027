@@ -43,6 +43,7 @@ export type MountedCablePolicy=Readonly<{
  undergroundCombatRuntime?:MountedUndergroundRuntime;
  undergroundMineCombatRuntime?:MountedUndergroundRuntime;
  undergroundCrystalRuntime?:MountedUndergroundRuntime;
+ undergroundPumpRuntime?:MountedUndergroundRuntime;
  zodiacGeometry?:import('./mounted-zodiac-runtime.js').MountedZodiacGeometry;
  supportsSummitWingClaim?:(foot:CableRideLanding)=>boolean;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
@@ -90,6 +91,7 @@ export function composeMountedUndergroundRuntimes(...items:readonly (MountedUnde
   tick:()=>{for(const r of runtimes)r.tick?.();},
   observe:c=>{for(const r of runtimes)r.observe?.(c);},
   recoveryLanding(c,t){for(const r of runtimes){const p=r.recoveryLanding?.(c,t);if(p)return p;}},
+  transportLanding(c,t){for(const r of runtimes){const p=r.transportLanding?.(c,t);if(p)return p;}},
   snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
   blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
   allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),

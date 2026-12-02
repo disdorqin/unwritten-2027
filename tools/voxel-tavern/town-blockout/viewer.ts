@@ -3498,9 +3498,10 @@ function formalUndergroundAction(){
       const nearPier=Math.hypot(accepted.east-pier.east,accepted.north-pier.north,accepted.height-pier.height)<=1.45;
       const own=ferry.riderId===live.playerId;
       const action=(!ferry.riderId&&nearPier&&ferry.state.endsWith('-docked'))?'board':
-        own&&ferry.state.endsWith('-boarded')&&nearPier?'pole':
+        own&&ferry.state.endsWith('-boarded')?'pole':
         own&&ferry.state.endsWith('-ready')?'travel':undefined;
-      const disembark=own&&ferry.state.endsWith('-boarded')&&nearPier&&ferry.progress===1;
+      if(own&&live.ferryExitReady)return {label:'确认靠岸下船',run(){requestFormalUndergroundTransfer(room);}};
+      const disembark=own&&ferry.state.endsWith('-boarded')&&ferry.progress===1;
       const operation=disembark?'disembark':action;
       if(operation)return {label:operation==='board'?'登渡船':operation==='pole'?'撑篙准备':operation==='travel'?'渡河':'离船上岸',run(){
         if(presence.undergroundRuntime.read()?.ferry?.revision===ferry.revision)
@@ -5385,15 +5386,14 @@ renderer.setAnimationLoop(now => {
     }
     if(formalUndergroundRoom()==='underground/mine-2'){
       const m=undergroundDomain.deepHost.mounted;
-      const ferry=live?.pump?.ferryRunning===true?live.ferry:undefined;
+      const acceptedFerry=live?.pump?.ferryRunning===true?live.ferry:undefined;
+      // Interpolate only the original receipt's six-second animation; arrival
+      // and camera-to-world foot commit still require the server's exit ticket.
+      const ferry=acceptedFerry?.state.startsWith('traveling-')&&live?.ferryDepartedAt!==undefined?
+        {...acceptedFerry,progress:Math.max(acceptedFerry.progress,Math.min(1,(presence.serverNow()-live.ferryDepartedAt)/6000))}:acceptedFerry;
       if(m?.syncFerryReceipt(ferry)&&ferry?.riderId&&ferry.riderId===live?.playerId){
-        const foot=presence.acceptedWorldDomainFoot();
-        // Follow only the already accepted server foot inside the actual
-        // hull envelope. The visual boat itself never transports the player.
-        if(foot?.domainId==='underground/mine-2'&&m.supportsFerryPassenger(foot)){
-          x=foot.east;n=foot.north;ground=foot.height;airHeight=undefined;
-          storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);
-        }
+        const p=m.ferryCamera();
+        if(walking&&p)faceFrom(p.east,p.north,p.height+1.65,yaw,pitch);
       }
     }
   }

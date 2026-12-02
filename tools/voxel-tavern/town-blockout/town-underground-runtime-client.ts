@@ -44,6 +44,9 @@ type Snapshot=Readonly<{
  guardian?:GuardianView;
  survival?:Readonly<{health:number;maxHealth:number;down?:Readonly<{sequence:number;deadline:number;point:Point&{layer:string}}>;spawn?:Readonly<{ticket:number;kind:'wake'|'reconnect-fire';point:Point&{layer:string}}>}>;
  ferry?:TownC2R30FerryReceipt;
+ ferryExitReady?:boolean;
+ ferryDepartedAt?:number;
+ undergroundStamina?:number;
  crystal?:FormalCrystalSnapshot;
 }>;
 export type UndergroundRuntimeIntent=
@@ -117,6 +120,9 @@ function validSnapshot(v:unknown):v is Snapshot{
   if(!['width','depth','height'].every(key=>{const n=(c.room as CrystalRoom).bounds[key as keyof CrystalRoom['bounds']];return int(n)&&n>0&&n<=512;}))return false;
  }
  if(v.ferry!==undefined&&(v.domainId!==secondMineDomainId||!validTownC2R30FerryReceipt(v.ferry)))return false;
+ if(v.ferryExitReady!==undefined&&(v.domainId!==secondMineDomainId||typeof v.ferryExitReady!=='boolean'))return false;
+ if(v.ferryDepartedAt!==undefined&&(v.domainId!==secondMineDomainId||!int(v.ferryDepartedAt)))return false;
+ if(v.undergroundStamina!==undefined&&(v.domainId!==secondMineDomainId||!Number.isFinite(v.undergroundStamina)||Number(v.undergroundStamina)<0||Number(v.undergroundStamina)>100))return false;
  if(v.guardian!==undefined&&(v.domainId!=='underground/palace'||!validGuardianView(v.guardian)))return false;
  if(v.survival!==undefined){
   const s=v.survival;if(!object(s)||typeof s.health!=='number'||s.maxHealth!==100||!Number.isFinite(s.health)||s.health<0||s.health>100)return false;
