@@ -3,6 +3,8 @@ import {
   Object3D, PlaneGeometry, PointLight, SRGBColorSpace, type Material,
 } from 'three';
 import type { TownPlot } from './landmark-kit';
+import {townOfficeCellar as cellar,officeCellarSteps} from '../../../src/shared/town-office-cellar';
+import {voxelPersonParts} from './town-voxel-person';
 
 type Point = [number, number, number];
 type Solid = { min: Point; max: Point };
@@ -77,12 +79,25 @@ export function buildTownOfficeLandmark(_plot: TownPlot): Group {
   const halfW = 10, halfD = 8, wallTop = 4.4, wallT = .36;
 
   // Plinth, floor and door steps.
-  box('stoneDark', 0, .15, 0, 20.7, .3, 16.7);
-  box('stone', 0, .31, 0, 20.2, .05, 16.2);
-  for (let plank = -9; plank <= 9; plank++) {
-    box(plank % 3 ? 'timberWarm' : 'timber', plank * 1.05, .345, 0, .98, .03, 15.6);
+  // Cut the same rectangular stair aperture through each real slab/plank
+  // layer and its floor channel. The terrain worker lowers only the interior
+  // under these slabs, so the exterior building footprint remains untouched.
+  function slab(tint:string,x:number,y:number,z:number,w:number,h:number,d:number,support=false){
+   const a=x-w/2,b=x+w/2,c=z-d/2,e=z+d/2,H=cellar.hole;
+   const l=Math.max(a,H.minX),r=Math.min(b,H.maxX),f=Math.max(c,H.minZ),g=Math.min(e,H.maxZ);
+   const rects=l<r&&f<g?[[a,l,c,e],[r,b,c,e],[l,r,c,f],[l,r,g,e]]:[[a,b,c,e]];
+   for(const [x0,x1,z0,z1] of rects){
+    if(x1<=x0||z1<=z0)continue;
+    const at:Point=[(x0+x1)/2,y,(z0+z1)/2],size:Point=[x1-x0,h,z1-z0];
+    if(support)floors.push(bounds(at,size));else box(tint,...at,...size);
+   }
   }
-  floors.push(bounds([0, .30, 0], [20.2, .06, 16.2]));
+  slab('stoneDark',0,.15,0,20.7,.3,16.7);
+  slab('stone',0,.31,0,20.2,.05,16.2);
+  for(let plank=-9;plank<=9;plank++)slab(plank%3?'timberWarm':'timber',plank*1.05,.345,0,.98,.03,15.6);
+  // The original .36m top is retained; its complete slab thickness also
+  // serves as the cellar ceiling collision for players underneath.
+  slab('stoneDark',0,.18,0,20.2,.36,16.2,true);
   for (let i = 0; i < 2; i++) {
     box('stoneTrim', 0, .075 * (i + 1), 8.85 - i * .34, 3.6, .15 * (i + 1), .34);
     floors.push(bounds([0, .075 * (i + 1), 8.85 - i * .34], [3.6, .15 * (i + 1), .36]));
@@ -334,13 +349,61 @@ export function buildTownOfficeLandmark(_plot: TownPlot): Group {
   box('crystal', rcx - .1, 1.02, rcz, .3, .1, .3); // a faint crystal glint set into the base plate
   box('stoneDark', rcx - .3, 1.6, rcz, .08, .8, 1.1); // blank inscription plate (text pending review)
   lantern(rcx - 1.6, 1.9, rcz + 2.6);
-  // Cellar hatch: the rat-stone cellar interface — stone rim, timber door, rust iron ring. Locked.
-  const [hx, , hz] = CELLAR_HATCH_LOCAL;
-  box('stoneTrim', hx, .38, hz, 1.7, .1, 1.7);
-  box('timber', hx, .44, hz, 1.35, .07, 1.35);
-  box('timber', hx, .485, hz, 1.35, .02, .18);
-  for (const dx of [-.18, 0, .18]) box('rust', hx + dx, .5, hz + .3, .05, .05, .05);
-  box('rust', hx, .52, hz - .3, .22, .05, .22);
+  // Real cellar: the original hatch is replaced by a safe open stairwell,
+  // not a teleporter. The lifted timber leaf remains above the north end.
+  const H=cellar.hole,R=cellar.room,S=cellar.stair;
+  const floor=(tint:string,x:number,top:number,z:number,w:number,d:number,thickness=.18)=>{
+   box(tint,x,top-thickness/2,z,w,thickness,d);floors.push(bounds([x,top-thickness/2,z],[w,thickness,d]));
+  };
+  floor('stone',(R.minX+R.maxX)/2,R.floor,(R.minZ+R.maxZ)/2,R.maxX-R.minX,R.maxZ-R.minZ,.28);
+  const wallHeight=R.ceiling-R.floor;
+  for(const x of [R.minX-.12,R.maxX+.12])solid('stoneDark',x,R.floor+wallHeight/2,(R.minZ+R.maxZ)/2,.24,wallHeight,R.maxZ-R.minZ+.48);
+  for(const z of [R.minZ-.12,R.maxZ+.12])solid('stone', (R.minX+R.maxX)/2,R.floor+wallHeight/2,z,R.maxX-R.minX,wallHeight,.24);
+  // Original top landing and 12 true treads, each .28m rise.
+  floor('timberWarm',S.x,S.top,(H.minZ+S.topZ)/2,S.width,S.topZ-H.minZ,.19);
+  for(const step of officeCellarSteps()){
+   floor('timber',step.x,step.top,step.z,step.width,step.depth,.19);
+   box('stoneTrim',step.x,step.top-.028,step.z+step.depth/2-.035,step.width,.055,.07);
+  }
+  // Rail around all open edges except the real west entry and lower exit.
+  for(const x of [H.minX-.07,H.maxX+.07]){
+   const start=x<H.minX?S.topZ+.20:H.minZ;
+   const end=H.maxZ;
+   for(let z=start+.15;z<end;z+=.58)solid('timber',x,.88,z,.09,1.04,.09);
+   solid('timberWarm',x,1.32,(start+end)/2,.14,.12,end-start);
+  }
+  solid('timber',S.x,.94,H.maxZ+.08,S.width,1.16,.10);
+  box('timber',S.x,1.09,H.minZ-.04,1.55,1.42,.10);
+  for(const y of [.63,1.52])box('rust',S.x,y,H.minZ+.023,1.42,.09,.035);
+  box('rust',S.x,1.1,H.minZ+.03,.20,.22,.045);
+  // Old barrel row, registry chest, lamp, wall shelf and stacked ledgers.
+  for(let i=0;i<4;i++){
+   const x=4.55+i*.72,z=-6.58;
+   solid('timber',x,-2.58,z,.57,.84,.55);
+   for(const y of [-2.86,-2.38])box('rust',x,y,z,.61,.075,.59);
+   box('timberWarm',x,-2.145,z,.52,.035,.51);
+  }
+  const C=cellar.stone;
+  solid('timber',C.x,-2.74,C.z,.73,.52,.66);
+  box('timberWarm',C.x,-2.465,C.z,.78,.06,.71);
+  for(const x of [C.x-.27,C.x+.27])box('rust',x,-2.72,C.z+.34,.085,.43,.035);
+  box('paper',C.x+.1,-2.42,C.z-.1,.34,.035,.27);
+  solid('timber',4.48,-2.69,-2.65,.55,.62,1.3);
+  for(let i=0;i<5;i++)box(i%2?'paper':'rust',4.48,-2.34,-3.12+i*.19,.43,.09,.16);
+  for(let i=0;i<4;i++){
+   box('timber',4.22,-1.65,-4.0+i*.55,.24,.08,.49);
+   box('paper',4.25,-1.49,-4.0+i*.55,.17,.23,.35);
+  }
+  const cellarLight=new PointLight('#ffc18a',27,7,2);
+  cellarLight.position.set(5.4,-.45,-4.6);model.add(cellarLight);
+  box('rust',5.4,-.57,-4.6,.20,.16,.2);
+  box('glass',5.4,-.42,-4.6,.16,.17,.16);
+  // 何守仁 shares the town's actual voxel person anatomy and art palette.
+  const npc=cellar.guideNpc;
+  const npcColors=['paper','dark','timber','timberWarm','roof','stoneTrim','rust','dark'];
+  for(const [at,size,index] of voxelPersonParts)box(npcColors[index]??'timber',npc.x+at[0],npc.y+at[1],npc.z+at[2],...size);
+  colliders.push(bounds([npc.x,npc.y+.9,npc.z],[.80,1.8,.52]));
+  model.userData.cellar={guide:cellar.guide,stone:cellar.stone,stand:cellar.stand,steps:officeCellarSteps().length};
 
   // ---- 留言板 (outside front wall, west of the door): posts, board, blank note papers, awning ----
   for (const px of [-6.1, -3.1]) solid('timber', px, 1.5, 8.75, .18, 3.0, .18);
