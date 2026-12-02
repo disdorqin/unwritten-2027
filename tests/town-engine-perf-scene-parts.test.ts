@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BoxGeometry, Color, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial} from 'three';
+import {BoxGeometry, Color, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial} from './helpers/town-three-r183.ts';
 import {describeSceneAssetParts} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-world-compiler';
 import {AssetRegistry, assetPartKey} from '../tools/voxel-tavern/town-blockout/engine-perf/assets/asset-descriptor';
 

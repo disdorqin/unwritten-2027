@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from 'three';
+import * as THREE from './helpers/town-three-r183.ts';
 import {auditScene} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/scene-audit.ts';
 
 function box(): THREE.BoxGeometry {

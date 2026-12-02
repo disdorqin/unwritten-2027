@@ -1,6 +1,6 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BoxGeometry, Group, InstancedMesh, MeshBasicMaterial, Matrix4, PerspectiveCamera} from 'three';
+import {BoxGeometry, Group, InstancedMesh, MeshBasicMaterial, Matrix4, PerspectiveCamera} from './helpers/town-three-r183.ts';
 import {createAerialInstanceBatches} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/aerial-instance-batches';
 import {createTownViewBatches} from '../tools/voxel-tavern/town-blockout/town-view-batches';
 

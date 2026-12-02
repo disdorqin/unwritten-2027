@@ -10,7 +10,7 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-} from 'three';
+} from './helpers/town-three-r183.ts';
 import {
   addBox,
   aoBrightness,

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Box3, OrthographicCamera, PerspectiveCamera, Vector3} from 'three';
+import {Box3, OrthographicCamera, PerspectiveCamera, Vector3} from './helpers/town-three-r183.ts';
 import {ThreeVisibility} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/three-visibility';
 
 function box(cx: number, cy: number, cz: number, hx: number, hy: number, hz: number): Box3 {

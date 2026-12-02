@@ -17,7 +17,7 @@ import {
   MeshStandardMaterial,
   PerspectiveCamera,
   StaticDrawUsage,
-} from 'three';
+} from './helpers/town-three-r183.ts';
 import {createAerialInstanceBatches} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/aerial-instance-batches';
 import {loadStaticPack} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-pack-loader';
 import {

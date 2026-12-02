@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {BoxGeometry, Group, Mesh, MeshStandardMaterial} from 'three';
+import {BoxGeometry, Group, Mesh, MeshStandardMaterial} from './helpers/town-three-r183.ts';
 import {compileStaticWorld} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-world-compiler.ts';
 import {exportStaticPack, serializePackMaterial} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-pack-export.ts';
 import {loadStaticPack} from '../tools/voxel-tavern/town-blockout/engine-perf/adapters/static-pack-loader.ts';
