@@ -589,17 +589,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseFlig
 window.addEventListener('pagehide',releaseFlightControls);
 const skyCityScene = new Scene();
 skyCityScene.background = new Color('#adc2dd');
-skyCityScene.fog = weatherFog;
+skyCityScene.fog = weatherFog.clone();
+const skyCityAmbient=new AmbientLight('#8aaee5',1.02),skyCitySun=new DirectionalLight('#a9bde9',1.45);
+skyCityScene.add(skyCityAmbient,skyCitySun);
+const skyCityLighting=createTownNightWeatherSky({scene:skyCityScene,ambient:skyCityAmbient,sun:skyCitySun,fog:skyCityScene.fog});
 let skyCityHost = mountSkyCityHost(skyCityScene, skyCityApproachSite);
-let skyArtKit:GardenArtKit|undefined,skyArtPending:Promise<void>|undefined,skyArtDisposed=false;
+let skyArtKit:GardenArtKit|undefined,skyArtPending:Promise<void>|undefined,skyArtDisposed=false,skyArtGeneration=0;
+function releaseSkyArt(){skyArtGeneration++;skyArtPending=undefined;skyCityHost.dispose();skyArtKit?.dispose();skyArtKit=undefined;skyCityHost=mountSkyCityHost(skyCityScene,skyCityApproachSite);}
 function ensureSkyArt(){
  if(skyArtKit||skyArtPending||skyArtDisposed)return;
+ const generation=++skyArtGeneration;
  skyArtPending=loadGardenArtKit().then(kit=>{
-  if(skyArtDisposed){kit.dispose();return;}
+  if(skyArtDisposed||generation!==skyArtGeneration){kit.dispose();return;}
   const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
   skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
   skyCityHost.update({kind:skyCityViewKind},0);
- }).catch(()=>announceActivity('天空城美术资源加载失败，保留原实体场景。')).finally(()=>{skyArtPending=undefined;});
+ }).catch(()=>{if(generation===skyArtGeneration)announceActivity('天空城美术资源加载失败，保留原实体场景。');}).finally(()=>{if(generation===skyArtGeneration)skyArtPending=undefined;});
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted){skyArtDisposed=true;skyCityHost.dispose();skyArtKit?.dispose();}});
 // The accepted-domain Weiyang host is rendered by the same ordinary viewer,
@@ -679,6 +684,7 @@ presence.onPersistentGuestCorrection(foot=>{
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
+  if(snapshot&&snapshot.domainId!=='sky'&&(skyArtKit||skyArtPending||skyCityViewKind==='city')){releaseSkyArt();skyCityViewKind='ground';}
   void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
     weiyangHostReady = weiyangApplied && weiyangViewerHost.status().ready;
     goalAHostReady = goalAApplied && goalAViewerHost.current().ready;
@@ -4507,7 +4513,8 @@ function renderAcceptedFlight(frameSeconds:number){
  flightPanel.hidden=!air;flightExit.hidden=!state?.awaitingSky;flightExit.disabled=!live||skyTransferPending;
  if(air){
   const p=air.point;
-  faceFrom(p.east,p.north,p.height+eye,air.heading,0);
+  const cameraPose=presence.goalBFlight.camera()??{point:p,heading:air.heading};
+  faceFrom(cameraPose.point.east,cameraPose.point.north,cameraPose.point.height+eye,cameraPose.heading,0);
   productionRidge?.updateView(p.east,p.north,true);
   skyCityHost.update({kind:'aircraft',feet:p},dt);if(skyCityHost.frame.parent&&skyCityHost.frame.parent!==scene)scene.add(skyCityHost.frame);
   const skyFrame=updateNightSky();applyNightSide(skyFrame);
@@ -4533,6 +4540,9 @@ function renderSkyCity(frameSeconds: number) {
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
   skyCityHost.update({ kind: 'city' }, dt);
+  weatherDawnEpoch=presence.getTownWeatherDawnEpoch()??weatherDawnEpoch;
+  const skyFrame=skyCityLighting.update(presence.serverNow(),weatherDawnEpoch,{dim:ceremonyDim});
+  applyNightSide(skyFrame);
   presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
   presence.sample(walking, x, n, ground, playerBodyYaw());
   presence.update(dt);
@@ -4554,8 +4564,12 @@ function renderWeiyang(frameSeconds: number) {
     const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
     const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
     const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
-    const moved = weiyangViewerHost.stepAtHeight({ east: x, north: n, height: ground }, x + east, n + north);
-    if (moved) { x = moved.east; n = moved.north; ground = moved.height; }
+    const steps=Math.max(1,Math.ceil(Math.hypot(east,north)/.3));
+    for(let i=0;i<steps;i++){
+      const moved=weiyangViewerHost.stepAtHeight({east:x,north:n,height:ground},x+east/steps,n+north/steps);
+      if(!moved)break;
+      x=moved.east;n=moved.north;ground=moved.height;
+    }
   }
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
@@ -4586,13 +4600,18 @@ function renderGoalADomain(frameSeconds: number) {
     const speed = (sprint ? 8.2 : 5.4) / Math.max(1, magnitude);
     const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed * dt;
     const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed * dt;
-    const foot = { east: x, north: n, height: ground };
-    const moved = activeGarden ? gardenViewerHost.stepAtFoot(foot, x + east, n + north) : goalAViewerHost.stepAtFoot(foot, x + east, n + north);
-    if (moved) { x = moved.east; n = moved.north; ground = moved.height; }
+    const steps=Math.max(1,Math.ceil(Math.hypot(east,north)/.3));
+    for(let i=0;i<steps;i++){
+      const foot={east:x,north:n,height:ground};
+      const moved=activeGarden?gardenViewerHost.stepAtFoot(foot,x+east/steps,n+north/steps):goalAViewerHost.stepAtFoot(foot,x+east/steps,n+north/steps);
+      if(!moved)break;
+      x=moved.east;n=moved.north;ground=moved.height;
+    }
   }
   storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
   faceFrom(x, n, ground + eye, yaw, pitch);
   presence.setActivityPose(effectiveTownAvatarPose(false, false, false, false, 0, false, false));
+  if(activeGarden)gardenViewerHost.updateView(camera);
   presence.suspendGuestPose(!activeGoalA&&!activeGarden);
   presence.sample(walking, x, n, ground, playerBodyYaw(),walking&&(activeGoalA||activeGarden));
   presence.update(dt);
