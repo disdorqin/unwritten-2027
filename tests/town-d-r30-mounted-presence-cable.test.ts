@@ -30,6 +30,7 @@ test('certify real mounted two-line services, use canonical clocks and support f
   for(const site of policy.zodiacGeometry.sites)assert.ok(policy.zodiacGeometry.supports(site.stand),site.id);
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='snake'));
   assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='monkey'),'actual crystal stone site is registered');
+  assert.ok(policy.zodiacGeometry.sites.some(s=>s.id==='dog'),'actual forecourt plinth site is registered');
   assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
   console.log('actual starport ground-roll certificate',policy.starport);

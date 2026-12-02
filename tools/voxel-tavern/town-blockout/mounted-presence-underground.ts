@@ -361,13 +361,24 @@ export function createMountedPresenceUnderground(options:Readonly<{
   const s=crystalHost?.monkey?.site;
   return !!s&&c.domainId===s.domainId&&monkeyAvailable()&&distance(c.foot,s.stand)<=.35&&canSee(c,s.aim,2.6);
  }
+ // The original dog plinth remains at E-3.20/N112.30. Its old approach
+ // intersected the 2.1m wide pedestal, so certify a new foot at its edge,
+ // on the forecourt side of the N115 guardian combat trigger.
+ const dogBase=palaceWorld({east:-3.20,north:112.30,height:-2.4});
+ const dogAim=palaceWorld({east:-3.20,north:112.30,height:-1.43});
+ const dogStand=guardian&&[{east:-1.72,north:112.30,height:-2.4},{east:-3.2,north:110.65,height:-2.4},{east:-1.8,north:111.35,height:-2.4}]
+  .map(palaceWorld).find(p=>supportsStep(palace,p,p)&&canSee({principalId:'0'.repeat(32),domainId:palace,domainRevision:0,foot:{...p,yaw:Math.atan2(dogAim.east-p.east,dogAim.north-p.north)},now:clock!()},dogAim,2.6));
+ const dogSeat=dogStand?{base:dogBase,stand:dogStand,aim:dogAim,domainId:palace}:undefined;
+ function canAcquireDog(c:UndergroundContext){
+  return !!dogSeat&&c.domainId===palace&&localGuardian(c.foot).north<115&&distance(c.foot,dogSeat.stand)<=.55&&canSee(c,dogSeat.aim,2.6);
+ }
  const vault=inventory?createMountedVaultNavigationRuntime({inventory,supportsInteraction(c){
   const s=withFoot({domainId:c.domainId,...c.foot},()=>host.deepAssembly.navigationCoreSocket());
   return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
  }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,canAcquireDog,
   // Read-only survey for same-host traversal verification; never exposed on wire.
-  survey:{mineFloor:(e:number,n:number)=>host.passageAt(e,n)?.floor,crystal:crystalContract,monkeySeat:crystalHost?.monkey?.site,encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
+  survey:{dogSeat,mineFloor:(e:number,n:number)=>host.passageAt(e,n)?.floor,crystal:crystalContract,monkeySeat:crystalHost?.monkey?.site,encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
 }

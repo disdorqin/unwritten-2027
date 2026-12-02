@@ -3542,7 +3542,7 @@ function syncZodiacArt(){
  target.add(zodiacArt);
  const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
  for(const stone of s.stones){
-  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,.55);
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:.55);
   if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
   if(stone.phase==='ring'&&s.domainId==='town'){
    const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
