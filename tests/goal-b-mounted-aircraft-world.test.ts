@@ -5,6 +5,7 @@ import {createAircraftFlight,type AircraftPoint,type AircraftThrottle} from '../
 import {createFlightThrust} from '../src/shared/flight-thrust';
 import {createGoalBMountedFlightRuntime,type GoalBBoundFlight,type GoalBFlightContext} from '../tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime';
 import {createGoalBFlightClient} from '../tools/voxel-tavern/town-blockout/goal-b-flight-client';
+import {createGoalBInventoryFlightHost} from '../tools/voxel-tavern/town-blockout/goal-b-flight-inventory-host';
 import {starportAssemblyParts,type StarportAssemblyState} from '../src/shared/starport-assembly';
 import {createTerrainGrid,worldBounds,isWater} from '../tools/voxel-tavern/town-blockout/terrain';
 import {createTownRailway} from '../tools/voxel-tavern/town-blockout/town-railway';
@@ -34,19 +35,19 @@ test('GD01 actual 41m runway, continuous cloud climb and island support', {timeo
   let row:GoalBBoundFlight={domainRevision:5,state:{revision:0,inputSequence:0,flight:null}};
   let stored:StarportAssemblyState={revision:0,carried:[],installed:[],ignited:false};
   const receipts=new Set<string>();
-  const runtime=createGoalBMountedFlightRuntime(mounted,{
-   context:id=>id===principal?context:undefined,
-   assembly:{
-    read:id=>id===principal?stored:undefined,
-    receipt:(id,part)=>id===principal&&receipts.has(part)?{receiptId:part,part,accepted:true}:undefined,
-    readIgnition:id=>id===principal?{keyOne,layersOverlap:overlap}:undefined,
-    commit(id,rev,next,consume,guard){
-     if(id!==principal||rev!==stored.revision||!guard()||consume.some(x=>!receipts.has(x)))return false;
-     for(const x of consume)receipts.delete(x);stored=structuredClone(next);return true;
-    }
+  const inventoryHost=createGoalBInventoryFlightHost({
+   readAssembly:id=>id===principal?stored:undefined,
+   equipmentReceipt:(id,part)=>id===principal&&receipts.has(part)?{receiptId:part,part,accepted:true}:undefined,
+   commitAssembly(id,rev,next,consume,guard){
+    if(id!==principal||rev!==stored.revision||!guard()||consume.some(x=>!receipts.has(x)))return false;
+    for(const x of consume)receipts.delete(x);stored=structuredClone(next);return true;
    },
-   readFlight:id=>id===principal?row:undefined,fuelSeconds:()=>fuel,flightPermitted:()=>stored.ignited,
-   loadout:()=>({snowWingClaimed:stored.installed.includes('snow-wing'),boosterOwned:stored.installed.includes('booster'),aircraftAssembled:stored.ignited}),
+   fuelSeconds:id=>id===principal?fuel:undefined,
+   loadout:id=>id===principal?({snowWingClaimed:stored.installed.includes('snow-wing'),boosterOwned:stored.installed.includes('booster'),aircraftAssembled:stored.installed.length===3}):undefined,
+  },{
+   context:id=>id===principal?context:undefined,
+   readIgnition:id=>id===principal?{keyOne,layersOverlap:overlap}:undefined,
+   readFlight:id=>id===principal?row:undefined,flightPermitted:()=>stored.ignited,
    commitFlight(id,expected,next,landing,guard){
     if(id!==principal||expected.state.revision!==row.state.revision||!guard())return false;
     const nextFuel=next.state.flight?.fuelSeconds??fuel;
@@ -56,6 +57,8 @@ test('GD01 actual 41m runway, continuous cloud climb and island support', {timeo
     return true;
    },canEnterSky:()=>stored.ignited,now:()=>now,tickSeconds:()=>.1,
   });
+  const runtime=createGoalBMountedFlightRuntime(mounted,inventoryHost);
+  assert.equal(inventoryHost.loadout('other'),undefined);
   const request=(intent:unknown)=>runtime.action(context,intent);
   assert.equal(await request({action:'launch'}),false);
   for(const part of starportAssemblyParts){
