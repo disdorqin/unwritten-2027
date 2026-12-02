@@ -10,6 +10,7 @@ import type {mountWestCraterRoad} from './town-za22-crater-road';
 import {r30DeepFrames,r30DepthLinks,type R30Point} from './town-c-r30-deep-layer-contract';
 import {r30DeepTransitContracts,r30LinkDomain} from './town-c-r30-deep-assembly';
 import {undergroundTransferConnections} from './underground-world-transfer-policy';
+import {createR30FirstShaftPort} from './town-c-r30-first-shaft';
 
 type Foot=R30Point&Readonly<{domainId:string}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
@@ -42,6 +43,9 @@ export function createMountedPresenceUnderground(options:Readonly<{
   }});
  if(mounted.kind!=='ready')return;
  const host=mounted;
+ // C's exact physical port runs on this server-owned crater/mine host; its
+ // existence alone does not open the well or authorize a transfer.
+ const firstShaft=createR30FirstShaftPort(options.road,host.registration);
  const keys=new Set(['underground/mine','underground/mine-2','underground/warrior-city','underground/palace',...r30DepthLinks.map(r30LinkDomain)]);
  // A cm wire round-trip can round a shared endpoint slightly outside the
  // mathematically closed ramp interval. Snap only within the maximum
@@ -112,5 +116,5 @@ export function createMountedPresenceUnderground(options:Readonly<{
   }
  };
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return {...transport!.runtime.snapshot(c),automaticCollapsePosture:true};}};
- return {supportsStep,transfer,transport,runtime,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;host.mounted.dispose();parent.clear();}};
+ return {supportsStep,transfer,transport,runtime,firstShaft,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaft?.dispose();host.mounted.dispose();parent.clear();}};
 }
