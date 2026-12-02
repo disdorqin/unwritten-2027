@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DataTexture, Group, InstancedMesh, MeshLambertMaterial, NearestFilter } from 'three';
+import { DataTexture, Group, InstancedMesh, MeshLambertMaterial, NearestFilter } from './helpers/town-three-r183';
 import {
   buildTownC2R30WaterworksTrace, c2R30WaterworksDrainBankGap,
   c2R30WaterworksPalette, c2R30WaterworksPipePath,

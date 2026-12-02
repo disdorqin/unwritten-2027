@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DataTexture, Group, InstancedMesh, NearestFilter, PointLight } from 'three';
+import { DataTexture, Group, InstancedMesh, NearestFilter, PointLight } from './helpers/town-three-r183';
 import {
   c2PumpHouseFixtureDatum, c2PumpHouseFixtureSceneSite, c2PumpHouseNineColorPalette,
   mountTownC2PumpHouseAdapter, type C2PumpHouseActionRole, type C2PumpHouseAdapterHost,

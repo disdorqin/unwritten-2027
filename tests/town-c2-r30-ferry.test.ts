@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import {
   DataTexture, Group, InstancedMesh, Mesh, MeshBasicMaterial, NearestFilter,
   PointLight, Texture,
-} from 'three';
+} from './helpers/town-three-r183';
 import {
   createTownC2R30Ferry, mountTownC2R30Ferry, townC2R30FerryPalette,
 } from '../tools/voxel-tavern/town-blockout/town-c2-r30-ferry.js';
