@@ -6,6 +6,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY docs/p0-layout-draft.json /app/docs/p0-layout-draft.json
 COPY tools/fixtures/main-summit-snow-belt-survey.json /app/tools/fixtures/main-summit-snow-belt-survey.json
 COPY tools/voxel-tavern/ ./
+COPY assets-source/goal-world/ /app/assets-source/goal-world/
 COPY src/presence/ /app/src/presence/
 COPY src/shared/ /app/src/shared/
 ARG TOWN_REHEARSAL_BUILD=off
@@ -19,5 +20,7 @@ ARG TOWN_RELEASE=local
 ENV TOWN_RELEASE=${TOWN_RELEASE}
 LABEL org.opencontainers.image.revision=${TOWN_RELEASE}
 COPY --from=build /app/tools/voxel-tavern/dist/ /srv/
-COPY public/models/post-office.glb public/models/clocktower.glb public/models/tavern.glb /srv/models/
+COPY public/models/ /srv/models/
+COPY public/images/goal-world/ /srv/images/goal-world/
+COPY public/licenses/ /srv/licenses/
 COPY tools/Caddyfile.town-preview /etc/caddy/Caddyfile
