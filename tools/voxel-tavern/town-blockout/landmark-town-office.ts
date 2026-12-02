@@ -243,9 +243,10 @@ export function buildTownOfficeLandmark(_plot: TownPlot): Group {
   box('timber', -.5, 1.3, 2.6, .16, .5, .16); // miniature clock tower
   box('roof', -.5, 1.6, 2.6, .24, .12, .24);
   box('crystal', .7, 1.1, 1.8, .2, .08, .2); // miniature lake glint
+  // Keep the actual partition door gaps clear for players and the mascot.
   for (const bx of [-2.7, 2.7]) {
-    solid('timber', bx, .62, 2.2, .5, .12, 3.4);
-    for (const bz of [.8, 3.6]) solid('timber', bx, .3, bz, .44, .55, .14);
+    solid('timber', bx, .62, -2.2, .5, .12, 3.4);
+    for (const bz of [-3.6, -.8]) solid('timber', bx, .3, bz, .44, .55, .14);
   }
   // Tea corner (front-east of the hall): stove, pot, cups — 热茶氛围件.
   solid('dark', 2.55, .75, 6.7, .8, .85, .8);

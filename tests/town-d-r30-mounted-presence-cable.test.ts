@@ -18,7 +18,7 @@ import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-block
 import {toSummitPresencePose} from '../src/shared/za22-summit-presence-domain';
 import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
 import {createMountedZodiacRuntime} from '../src/presence/mounted-zodiac-runtime';
-import type {StarStoneLocation,ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
+import {zodiacStarStoneIds,type StarStoneLocation,type ZodiacStarStoneSave} from '../src/shared/zodiac-star-stones';
 import {townOfficeCellar as cellar,cellarToWorld} from '../src/shared/town-office-cellar';
 import {buildTownOfficeLandmark} from '../tools/voxel-tavern/town-blockout/landmark-town-office';
 import {readWalkGeometry} from '../tools/voxel-tavern/town-blockout/landmark-kit';
@@ -112,6 +112,34 @@ test('certify real mounted two-line services, use canonical clocks and support f
   console.log('actual forest rhythm, summit overnight and office cellar verified',cellarSteps);
   assert.equal(policy.zodiacGeometry.available?.('monkey'),false,'closed crystal gate cannot resonate');
   assert.ok(policy.zodiacGeometry.supports(policy.zodiacGeometry.ring));
+  assert.ok(policy.zodiacGeometry.story,'real continuous plaza-to-ring mascot route');
+  console.log('actual Xiaowei route samples',policy.zodiacGeometry.story.route.length);
+  for(const [i,p] of policy.zodiacGeometry.story.route.entries()){assert.ok(policy.zodiacGeometry.supports(p));if(i)assert.ok(policy.mountedGuestMotion.supportsStep('town',policy.zodiacGeometry.story.route[i-1]!,p));}
+  // Explicitly seeded isolated save: eleven historical deposits, not a claim of collecting them in this test.
+  const ceremonyAt=ritualAt+180000;
+  let finaleAt=ritualAt,finaleNight=false;
+  let finaleSave:ZodiacStarStoneSave={version:1,now:finaleAt,goatRevealed:false,stones:zodiacStarStoneIds.map(id=>({id,revision:id==='goat'?0:2,phase:id==='goat'?'sealed':'in-ring'}))};
+  const makeFinale=()=>createMountedZodiacRuntime({geometry:{...policy.zodiacGeometry!,story:{...policy.zodiacGeometry!.story!,nightAt:()=>finaleNight}},store:{load:()=>finaleSave,save:s=>{finaleSave=structuredClone(s);return undefined}},now:()=>finaleAt,nightOpen:()=>false,ceremonyStartAt:ceremonyAt});
+  const finale=makeFinale(),witness=policy.zodiacGeometry.story.route[0]!,witnessC=contact(4,witness);
+  const handoff={action:'handoff',id:'goat',revision:0};
+  finale.observe([witnessC]);assert.equal(finale.snapshot(witnessC).story,undefined);
+  assert.equal(finale.action(witnessC,handoff),false);
+  finaleNight=true;finale.observe([witnessC]);
+  assert.equal(finale.snapshot(witnessC).story?.phase,'approach');
+  for(let i=0;i<1000&&finale.snapshot(witnessC).story?.phase==='approach';i++){finaleAt+=100;finale.observe([witnessC]);}
+  assert.equal(finale.snapshot(witnessC).story?.phase,'resonance');
+  assert.equal(finale.authority.snapshot().goatRevealed,true);assert.equal(finale.authority.snapshot().firstKeyLit,false);
+  assert.equal(finale.action(witnessC,handoff),false);
+  finaleAt+=4000;finale.observe([witnessC]);assert.equal(finale.snapshot(witnessC).story?.phase,'return');
+  for(let i=0;i<1000&&finale.snapshot(witnessC).story?.phase==='return';i++){finaleAt+=100;finale.observe([witnessC]);}
+  assert.equal(finale.snapshot(witnessC).story?.phase,'witness');
+  assert.equal(finale.action(witnessC,handoff),false,'no early key even after resonance');
+  const recovered=makeFinale();recovered.observe([witnessC]);assert.equal(recovered.snapshot(witnessC).story?.phase,'witness');
+  finaleAt=ceremonyAt;recovered.observe([witnessC]);
+  assert.equal(recovered.action(contact(4,policy.zodiacGeometry.ring),handoff),false,'remote handoff denied');
+  assert.ok(recovered.action(witnessC,handoff));assert.equal(recovered.action(witnessC,handoff),false);
+  assert.equal(recovered.authority.snapshot().ringCount,12);assert.equal(makeFinale().authority.snapshot().firstKeyLit,true);
+  console.log('actual Xiaowei path, seeded eleven-ring reveal, ceremony witness and durable key verified');
   console.log('actual starport ground-roll certificate',policy.starport);
   const wing={east:366.62,north:1692.10,height:800,yaw:0};
   assert.equal(policy.supportsSummitWingClaim(wing),true,'actual mounted summit wing rack standing foot');

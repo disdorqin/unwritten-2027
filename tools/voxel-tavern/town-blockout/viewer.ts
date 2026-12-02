@@ -2053,7 +2053,11 @@ panel => openTavernDice(panel, () => {
 }), {
   now: presence.serverNow,
   groundAt: mascotOutdoorGround,
-  follow: () => presence.ownerFollowsMascot() && walking ? ownedMascot : presence.sampleRemoteMascot(),
+  follow: () => {
+    const story=presence.zodiacStars.read()?.story;
+    if(story)return {x:story.point.east,n:story.point.north,ground:story.point.height,yaw:story.yaw,speed:story.speed};
+    return presence.ownerFollowsMascot() && walking ? ownedMascot : presence.sampleRemoteMascot();
+  },
   visible(east, north, feet) {
     if (Boolean(homeReturn) !== isSharedHomePosition(east, north, feet)) return false;
     mascotBounds.center.set(east, feet + .32, -north);
@@ -3522,6 +3526,7 @@ function zodiacAction(){
  const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;
  const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};
  if(held)return;
+ if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};
  for(const stone of s.stones){
   const site=s.sites.find(p=>p.id===stone.id);
   if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};
@@ -3545,6 +3550,7 @@ const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new M
 let zodiacArtKey='';
 function syncZodiacArt(){
  const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
  if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
  if(!s){zodiacArt.removeFromParent();return;}
  const target=s.domainId==='summit'?cloudRoute.scene:scene;

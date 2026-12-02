@@ -1187,7 +1187,7 @@ export function createTownPresence(
   return {
     serverNow: clock.now,
     undergroundRuntime,goalBFlight,
-    zodiacStars:{read:()=>zodiacRuntimeState?.domainId===domain&&zodiacRuntimeState.domainRevision===domainRevision&&performance.now()-zodiacAt<3500?zodiacRuntimeState:undefined,send:(intent:{action:'prepare'|'pickup'|'deposit';id:string;revision:number})=>{if(haveId&&guestHandshake.mode()==='persistent')sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision,intent}));}},
+    zodiacStars:{read:()=>zodiacRuntimeState?.domainId===domain&&zodiacRuntimeState.domainRevision===domainRevision&&performance.now()-zodiacAt<3500?zodiacRuntimeState:undefined,send:(intent:{action:'prepare'|'pickup'|'deposit'|'handoff';id:string;revision:number})=>{if(haveId&&guestHandshake.mode()==='persistent')sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision,intent}));}},
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */

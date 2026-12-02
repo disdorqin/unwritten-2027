@@ -1,5 +1,6 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
 import {buildTownOfficeLandmark} from './landmark-town-office';
+import {surveyXiaoweiStoryRoute} from './town-xiaowei-story-route';
 import {townOfficeCellar as cellar,cellarToWorld} from '../../../src/shared/town-office-cellar';
 import {ridgeCloudHandoff} from './town-d-r30-cloud-terrace';
 import {middleStationWaitingPoints} from './north-ridge-middle-station';
@@ -300,7 +301,12 @@ export async function createMountedPresenceCablePolicy(context:Context){
     sites.push({id:'pig',origin:base,stand,verb:'在绝顶小屋休息至天亮',steps:1,reach:.65,preparation:{kind:'overnight',bed,
      nightAt:time=>isOrdinaryTownNight(time,dawnEpoch)===true,stay:p=>p.layer==='summit'&&Math.abs(p.height-800)<.10&&p.east>=origin.east+56.55&&p.east<=origin.east+68.45&&p.north>=origin.north+1007.55&&p.north<=origin.north+1018.45}});
   }
+  const xiaoweiRoute=surveyXiaoweiStoryRoute(ring,{...spawn,layer:'town'},(east,north)=>{
+   const hs=[officeY+.36,...officeWalk.floors.filter(b=>b.max[1]!>=officeY&&b.max[1]!<=officeY+.5&&east>=b.min[0]!-.27&&east<=b.max[0]!+.27&&-north>=b.min[2]!-.27&&-north<=b.max[2]!+.27).map(b=>b.max[1]!),grid.heightAt(east,north)];
+   return hs.find(height=>supportsZodiac({layer:'town',east,north,height}));
+  },supportsZodiac,(from,to)=>supportsStep('town',from,to));
   const zodiacGeometry:MountedZodiacGeometry|undefined=supportsZodiac(ring)?{sites,ring,supports:supportsZodiac,approach:(from,to)=>from.layer===to.layer&&supportsStep(from.layer,from,to),
+   story:xiaoweiRoute?{route:xiaoweiRoute,nightAt:time=>isOrdinaryTownNight(time,dawnEpoch)===true}:undefined,
    available:id=>id==='monkey'?underground?.monkeyAvailable()===true:true,
    canAcquire:(id,c)=>id==='monkey'?underground?.canAcquireMonkey(c)===true:id==='dog'?underground?.canAcquireDog(c)===true:true}:undefined;
   const inventory=context.undergroundInventory;
