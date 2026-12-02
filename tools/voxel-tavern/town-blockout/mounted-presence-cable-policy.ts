@@ -1,5 +1,7 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
 import {buildTownOfficeLandmark} from './landmark-town-office';
+import {createMirrorLakeSculptureIsland,mirrorTigerCircle,mirrorTigerStand} from './mirror-lake-sculpture-island';
+import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import {surveyXiaoweiStoryRoute} from './town-xiaowei-story-route';
 import {townOfficeCellar as cellar,cellarToWorld} from '../../../src/shared/town-office-cellar';
 import {ridgeCloudHandoff} from './town-d-r30-cloud-terrace';
@@ -156,6 +158,15 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const office=buildTownOfficeLandmark(officePlot),[officeE,officeN,officeY]=officePlot.origin;
   office.position.set(officeE,officeY,-officeN);root.add(office);
   const officeWalk=readWalkGeometry(office);
+  const island=createMirrorLakeSculptureIsland((e,n)=>isMirrorLakeIce(e,n)?grid.heightAt(e,n):undefined);
+  if(island)root.add(island.group);
+  const islandWalk=island?readWalkGeometry(island.group):undefined;
+  function islandSupport(p:Foot,tolerance:number){
+   if(!islandWalk||!finite(p))return false;
+   const overlap=(b:{min:number[];max:number[]})=>Math.hypot(Math.max(0,b.min[0]!-p.east,p.east-b.max[0]!),Math.max(0,b.min[2]!+p.north,-p.north-b.max[2]!))<.27;
+   const h=Math.max(grid.heightAt(p.east,p.north),...islandWalk.floors.filter(overlap).map(b=>b.max[1]!));
+   return Math.abs(h-p.height)<=tolerance&&!islandWalk.colliders.some(b=>overlap(b)&&h+.025<b.max[1]!&&h+1.775>b.min[1]!);
+  }
   function palaceSupport(p:Foot,tolerance=.10,geometry=palaceWalk){
    if(!finite(p))return false;
    const over=(b:{min:number[];max:number[]})=>p.east>=b.min[0]!-1e-7&&p.east<=b.max[0]!+1e-7&&-p.north>=b.min[2]!-1e-7&&-p.north<=b.max[2]!+1e-7;
@@ -179,6 +190,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   let pineChopSolid:Foot|undefined;
   function outdoorSupport(p:Foot,tolerance=.10){
    if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
+   if(island&&isMirrorLakeIce(p.east,p.north)&&Math.hypot(p.east-50,p.north-207)<10)return islandSupport(p,tolerance);
    if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
    if(Math.abs(p.east-officeE)<officePlot.footprint[0]/2+.27&&Math.abs(p.north-officeN)<officePlot.footprint[1]/2+.27)return false;
    // Never allow the fallback terrain to bypass the castle's actual walls.
@@ -242,6 +254,12 @@ export async function createMountedPresenceCablePolicy(context:Context){
   function addStone(id:MountedStoneSite['id'],layer:string,base:Foot,stand:Foot,verb:string,steps=0,nightOnly=false){
    const p={...stand,layer};if(!supportsZodiac(p))return;
    sites.push({id,origin:{...base,layer},stand:p,verb,steps,nightOnly});
+  }
+  if(island){
+   const stand={...mirrorTigerStand,layer:'town'},center={east:mirrorTigerCircle.east,north:mirrorTigerCircle.north,height:mirrorTigerCircle.height,layer:'town'};
+   const loop=Array.from({length:96},(_,i)=>({...center,east:center.east+mirrorTigerCircle.radius*Math.sin(i*Math.PI/48),north:center.north-mirrorTigerCircle.radius*Math.cos(i*Math.PI/48)}));
+   if(loop.every((p,i)=>supportsZodiac(p)&&supportsStep('town',p,loop[(i+1)%loop.length]!))&&supportsZodiac(stand))
+    sites.push({id:'tiger',origin:{...stand,north:stand.north+1.20},stand,verb:'沿冰雕环道绕行三匝',steps:3,reach:.65,preparation:{kind:'orbit',center,minRadius:mirrorTigerCircle.minRadius,maxRadius:mirrorTigerCircle.maxRadius}});
   }
   const mouseGuide={...cellarToWorld(cellar.guide),layer:'town'},mouseStand={...cellarToWorld(cellar.stand),layer:'town'};
   if(office.userData.cellar&&supportsZodiac(mouseGuide)&&supportsZodiac(mouseStand))

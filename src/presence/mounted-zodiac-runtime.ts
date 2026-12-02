@@ -3,8 +3,8 @@ import {zodiacStarStoneIds,type ScatteredStarStoneId,type StarStoneLocation,type
 import type {UndergroundContext} from './underground-interlayer-transport.js';
 import {townCeremonyMidnight,ceremonyLandingLeadMs,ceremonyLateWindowMs} from './ceremony-arrival.js';
 
-export type MountedStoneSite=Readonly<{id:ScatteredStarStoneId;origin:StarStoneLocation;stand:StarStoneLocation;verb:string;steps:number;nightOnly?:boolean;reach?:number;authoredArt?:boolean;preparation?:Readonly<{kind:'chop';minGapMs:number;maxGapMs:number}|{kind:'overnight';bed:StarStoneLocation;nightAt:(time:number)=>boolean;stay:(p:StarStoneLocation)=>boolean}|{kind:'guide';entry:StarStoneLocation;stay:(p:StarStoneLocation)=>boolean}>}>;
-export type MountedStoneSiteView=Omit<MountedStoneSite,'preparation'>&Readonly<{prepared:number;available:boolean;prepareStand?:StarStoneLocation;preparationKind?:'guide'|'overnight';resting?:boolean;canRest?:boolean}>;
+export type MountedStoneSite=Readonly<{id:ScatteredStarStoneId;origin:StarStoneLocation;stand:StarStoneLocation;verb:string;steps:number;nightOnly?:boolean;reach?:number;authoredArt?:boolean;preparation?:Readonly<{kind:'chop';minGapMs:number;maxGapMs:number}|{kind:'overnight';bed:StarStoneLocation;nightAt:(time:number)=>boolean;stay:(p:StarStoneLocation)=>boolean}|{kind:'guide';entry:StarStoneLocation;stay:(p:StarStoneLocation)=>boolean}|{kind:'orbit';center:StarStoneLocation;minRadius:number;maxRadius:number}>}>;
+export type MountedStoneSiteView=Omit<MountedStoneSite,'preparation'>&Readonly<{prepared:number;available:boolean;prepareStand?:StarStoneLocation;preparationKind?:'guide'|'overnight'|'orbit';resting?:boolean;canRest?:boolean}>;
 export type XiaoweiStoryGeometry=Readonly<{route:readonly StarStoneLocation[];nightAt:(time:number)=>boolean}>;
 export type XiaoweiStoryView=Readonly<{phase:'approach'|'resonance'|'return'|'witness'|'complete';point:StarStoneLocation;yaw:number;speed:number;canHandoff:boolean}>;
 export type MountedZodiacGeometry=Readonly<{story?:XiaoweiStoryGeometry;sites:readonly MountedStoneSite[];ring:StarStoneLocation;supports:(p:StarStoneLocation)=>boolean;approach?:(from:StarStoneLocation,to:StarStoneLocation)=>boolean;available?:(id:ScatteredStarStoneId)=>boolean;canAcquire?:(id:ScatteredStarStoneId,c:UndergroundContext)=>boolean}>;
@@ -16,7 +16,19 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
  const prepared=new Map<number,{id:ScatteredStarStoneId;revision:number;count:number;at:number}>();
  const sites=new Map(o.geometry.sites.map(s=>[s.id,s]));
  const resting=new Map<number,{id:ScatteredStarStoneId;revision:number;startedAt:number;lastAt:number;complete:boolean}>();
- const clear=(id:number)=>{prepared.delete(id);resting.delete(id);};
+ const orbits=new Map<number,{revision:number;last:StarStoneLocation;angle:number;travel:number;at:number}>();
+ const clear=(id:number)=>{prepared.delete(id);resting.delete(id);orbits.delete(id);};
+ function advanceOrbit(c:Contact){
+  const s=sites.get('tiger'),q=s?.preparation,r=orbits.get(c.peerId);
+  if(!s||q?.kind!=='orbit'||!r)return;
+  const p=position(c.context),now=o.now(),radius=Math.hypot(p.east-q.center.east,p.north-q.center.north);
+  if(!c.available||c.down||p.layer!==q.center.layer||Math.abs(p.height-q.center.height)>.12||radius<q.minRadius||radius>q.maxRadius||!o.geometry.supports(p)||now-r.at>3000||now<r.at){clear(c.peerId);return;}
+  const angle=Math.atan2(p.east-q.center.east,p.north-q.center.north);
+  const delta=Math.atan2(Math.sin(angle-r.angle),Math.cos(angle-r.angle)),distance=Math.hypot(p.east-r.last.east,p.north-r.last.north);
+  if(Math.abs(delta)>.55||distance>1.5||distance>Math.max(.08,6*(now-r.at)/1000)||!(o.geometry.approach?.(r.last,p)??false)){clear(c.peerId);return;}
+  r.travel+=delta;r.angle=angle;r.last=p;r.at=now;
+  prepared.set(c.peerId,{id:'tiger',revision:r.revision,count:Math.min(s.steps,Math.floor((Math.abs(r.travel)+1e-6)/(2*Math.PI))),at:now});
+ }
  function advanceRest(c:Contact){
   const r=resting.get(c.peerId);if(!r||r.complete)return;
   const q=sites.get(r.id)?.preparation,p=position(c.context),now=o.now();
@@ -86,9 +98,9 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
    if(c.down){authority.releaseCarrier(c.peerId,position(prior?.context??c.context));clear(c.peerId);}
    contacts.set(c.peerId,c);
    if(!c.down)authority.trackCarrier(c.peerId);
-   advanceRest(c);
+   advanceRest(c);advanceOrbit(c);
    const s=prepared.get(c.peerId),r=resting.get(c.peerId),q=s&&sites.get(s.id)?.preparation;
-   if(s&&(q?.kind==='overnight'?(!r?.complete||!q.stay(position(c.context))):q?.kind==='guide'?!q.stay(position(c.context)):!near(position(c.context),sites.get(s.id)!.stand,1.2)))clear(c.peerId);
+   if(s&&(q?.kind==='overnight'?(!r?.complete||!q.stay(position(c.context))):q?.kind==='guide'?!q.stay(position(c.context)):q?.kind==='orbit'?!orbits.has(c.peerId):!near(position(c.context),sites.get(s.id)!.stand,1.2)))clear(c.peerId);
   }
   authority.tick();advanceStory();
  }
@@ -114,6 +126,13 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
   }
   const q=site.preparation;
   if(state.phase!=='origin'||site.nightOnly&&!o.nightOpen()||o.geometry.available?.(id)===false||o.geometry.canAcquire?.(id,c.context)===false)return false;
+  if(q?.kind==='orbit'&&i.action==='prepare'){
+   if(orbits.has(c.peerId)||!near(p,site.stand,site.reach??.65)||!(o.geometry.approach?.(p,site.stand)??false))return false;
+   const radius=Math.hypot(p.east-q.center.east,p.north-q.center.north);
+   if(radius<q.minRadius||radius>q.maxRadius)return false;
+   clear(c.peerId);
+   orbits.set(c.peerId,{revision,last:p,angle:Math.atan2(p.east-q.center.east,p.north-q.center.north),travel:0,at:o.now()});return true;
+  }
   if(q?.kind==='guide'&&i.action==='prepare'){
    if(!near(p,q.entry,.8)||o.geometry.approach?.(p,q.entry)===false)return false;
    prepared.set(c.peerId,{id,revision,count:site.steps,at:o.now()});return true;
@@ -139,12 +158,13 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
   const prep=prepared.get(c.peerId);
   if(site.steps>0&&(!prep||prep.id!==id||prep.revision!==revision||prep.count<site.steps))return false;
   if(q?.kind==='overnight'&&(!resting.get(c.peerId)?.complete||!q.stay(p)))return false;
+  if(q?.kind==='orbit'&&(!orbits.has(c.peerId)||Math.abs(orbits.get(c.peerId)!.travel)+1e-6<site.steps*2*Math.PI))return false;
   const ok=authority.pickup(c.peerId,id,revision);if(ok)clear(c.peerId);return ok;
  }
  function snapshot(c:Contact){
   const p=position(c.context),prep=prepared.get(c.peerId);
   return {...authority.snapshot(p.layer),domainId:p.layer,domainRevision:c.context.domainRevision,carried:authority.carriedBy(c.peerId),
-   story:p.layer==='town'?storyView():undefined,ring:o.geometry.ring,sites:o.geometry.sites.filter(s=>s.origin.layer===p.layer).map(({preparation:q,...s}):MountedStoneSiteView=>({...s,prepared:prep?.id===s.id?prep.count:0,available:(!s.nightOnly||o.nightOpen())&&o.geometry.available?.(s.id)!==false,...(q?.kind==='overnight'?{prepareStand:q.bed,resting:resting.get(c.peerId)?.id===s.id&&!resting.get(c.peerId)?.complete,canRest:q.nightAt(o.now()),preparationKind:'overnight' as const}:q?.kind==='guide'?{prepareStand:q.entry,preparationKind:'guide' as const}: {})}))};
+   story:p.layer==='town'?storyView():undefined,ring:o.geometry.ring,sites:o.geometry.sites.filter(s=>s.origin.layer===p.layer).map(({preparation:q,...s}):MountedStoneSiteView=>({...s,prepared:prep?.id===s.id?prep.count:0,available:(!s.nightOnly||o.nightOpen())&&o.geometry.available?.(s.id)!==false,...(q?.kind==='overnight'?{prepareStand:q.bed,resting:resting.get(c.peerId)?.id===s.id&&!resting.get(c.peerId)?.complete,canRest:q.nightAt(o.now()),preparationKind:'overnight' as const}:q?.kind==='guide'?{prepareStand:q.entry,preparationKind:'guide' as const}:q?.kind==='orbit'?{preparationKind:'orbit' as const,resting:orbits.has(c.peerId)}: {})}))};
  }
  return {authority,observe,action,snapshot};
 }

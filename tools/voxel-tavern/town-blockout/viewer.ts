@@ -4,6 +4,8 @@ import {
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
+import {createMirrorLakeSculptureIsland} from './mirror-lake-sculpture-island';
+import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
 import { createPineFireActivities, createRegionalCarry, isPineStoryTime } from './town-pine-camp-fire-activity';
 import { readWalkGeometry, type Box, type Ramp, type TownPlot } from './landmark-kit';
@@ -1458,6 +1460,8 @@ function place(plot: Pick<TownPlot, 'id' | 'origin'>, group: Group) {
   craterExteriorDirty=true;
 }
 for (const plot of layout.plots) place(plot, builders[plot.id](plot));
+const mirrorSculptureIsland=createMirrorLakeSculptureIsland((e,n)=>isMirrorLakeIce(e,n)?grid.heightAt(e,n):undefined);
+if(mirrorSculptureIsland){architecture.set('mirror-lake-sculpture-island',mirrorSculptureIsland.group);scene.add(mirrorSculptureIsland.group);}
 place({ id: 'mascot-sheep-pen', origin: [0, 0, 0] }, buildMascotPen(grid.heightAt));
 addNewYearDecor(scene);
 const museumPlot = layout.plots.find(plot => plot.id === 'memorial')!;
@@ -3541,6 +3545,7 @@ function zodiacAction(){
   }
   if(stone.phase==='origin'&&site?.available&&!site.authoredArt&&near(site.stand,site.reach??1)){
    const prepare=site.prepared<site.steps;
+   if(prepare&&site.preparationKind==='orbit'&&site.resting)return {label:'沿环道绕行 · '+site.prepared+'/3',run(){}};
    return {label:prepare?site.verb+' ('+site.prepared+'/'+site.steps+')':'拾取'+zodiacNames[zodiacStarStoneIds.indexOf(stone.id)]+'石',run:()=>presence.zodiacStars.send({action:prepare?'prepare':'pickup',id:stone.id,revision:stone.revision})};
   }
  }
@@ -3557,7 +3562,7 @@ function syncZodiacArt(){
  target.add(zodiacArt);
  const add=(p:{east:number;north:number;height:number},lift:number)=>{const mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);};
  for(const stone of s.stones){
-  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:.55);
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:stone.id==='tiger'?.94:.55);
   if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
   if(stone.phase==='ring'&&s.domainId==='town'){
    const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
