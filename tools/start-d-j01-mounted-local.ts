@@ -32,7 +32,7 @@ const server=await startPresence((req,res)=>{
   res.writeHead(200,{'content-type':media[extname(file)]??'application/octet-stream','content-length':info.size});
   if(req.method==='HEAD')res.end();else createReadStream(file).on('error',()=>res.destroy()).pipe(res);
  }).catch(()=>{if(!res.headersSent)res.writeHead(404).end();else res.destroy();});
-},undefined,{createCablePolicy:async context=>{
+},undefined,{wakeFrontOnStart:process.env.PRESENCE_WAKE_FRONT_ON_START==='on',createCablePolicy:async context=>{
  const mounted=await createGoalBMountedPolicy(context);
  console.log('Mounted cable geometry certification:',JSON.stringify(mounted.certification));
  return mounted;

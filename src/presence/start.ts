@@ -1,7 +1,7 @@
 import { createPresenceServer } from './server.js';
 import {createMountedZodiacRuntime} from './mounted-zodiac-runtime.js';
 import {createZodiacStarStoneFileStore} from './zodiac-star-stone-store.js';
-import { createCableLineAuthority } from './cable-line-authority.js';
+import { createCableLineAuthority,releaseWakeFront } from './cable-line-authority.js';
 import {createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import {createSummitPassportFileStore} from './summit-passport-store.js';
 import {access,stat,mkdir} from 'node:fs/promises';
@@ -38,6 +38,8 @@ export type PresenceCableRideResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveCableRideRequest']
 >;
 export type PresenceStartOptions = Readonly<{
+  /** Explicit 3.5 operator release exception. Never accepted from clients. */
+  wakeFrontOnStart?:boolean;
   /** Explicit, server-owned F2 policy; absent keeps forging closed. */
   forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
   /** Original story authority only. Absent is locked, never a default grant. */
@@ -145,6 +147,10 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   let mountedZodiac:ReturnType<typeof createMountedZodiacRuntime>|undefined;
   const forgePolicy=options.forgePolicy??(guestDirectory&&options.createCablePolicy?{recipe:{iceCrystalShards:2,stardustOre:2},heating:{durationMs:8000,min:.25,max:.9,initialLevel:.62,heatPerStoke:.26,decayPerSecond:.075,orePerStoke:1,refundRounding:'down' as const},ring:{snapshot:(area?:string)=>mountedZodiac?.authority.snapshot(area)??{ringCount:0,goatRevealed:false,firstKeyLit:false,stones:[]}}}:undefined);
   cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,guestDirectory,water,forgePolicy:forgePolicy&&{...forgePolicy,materialLedger:true},...(guestDirectory&&guestLedger?{undergroundInventory,returnShaft:{store:createReturnShaftFileStore(guestDirectory)},firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  if(options.wakeFrontOnStart){
+    if(!guestLedger)throw Error('Front release wake requires durable guest authority');
+    if(releaseWakeFront(cableLineAuthority,cablePolicy?.frontReleaseReady===true))console.info('Operator release: front cable woken to one-station; repair remains required.');
+  }
   if(guestDirectory&&cablePolicy?.zodiacGeometry)mountedZodiac=createMountedZodiacRuntime({geometry:cablePolicy.zodiacGeometry,store:createZodiacStarStoneFileStore(join(guestDirectory,'zodiac-star-stones-v1.json')),now:Date.now,ceremonyStartAt,nightOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true});
   if(guestLedger&&cablePolicy?.prepareAcceptedDomains&&!await cablePolicy.prepareAcceptedDomains(guestLedger.acceptedDomains()))throw Error('Persisted expedition geometry not ready');
   let mountedFlight:MountedFlightRuntime|undefined;

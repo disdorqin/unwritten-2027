@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createCableLineAuthority } from '../../src/presence/cable-line-authority';
+import { createCableLineAuthority, releaseWakeFront } from '../../src/presence/cable-line-authority';
+import { createCableLineFileStore } from '../../src/presence/cable-line-file-store';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 function repairFully(authority: ReturnType<typeof createCableLineAuthority>, line: 1 | 2) {
   const frames = [];
@@ -15,6 +19,30 @@ function repairFully(authority: ReturnType<typeof createCableLineAuthority>, lin
   }
   return frames;
 }
+
+test('explicit certified release wakes line one once, persists across restart, and grants no repair or line two', () => {
+ const dir=mkdtempSync(join(tmpdir(),'unwritten-v35-cable-release-'));
+ try{
+  const storage=createCableLineFileStore(dir);
+  const a=createCableLineAuthority(()=>1000,storage);
+  assert.throws(()=>releaseWakeFront(a,false),/certified/);
+  assert.equal(a.snapshot(1).stage,'dormant');
+  assert.equal(releaseWakeFront(a,true),true);
+  assert.equal(a.snapshot(1).stage,'one-station');
+  assert.equal(a.snapshot(1).impacts,0);
+  assert.equal(a.hello(1).wokeAt,1000);
+  assert.equal(a.hello(1).openedAt,null);
+  assert.equal(a.snapshot(2).stage,'dormant');
+  assert.deepEqual(a.flags(),{cableLine1Open:false,cableLine2Open:false});
+  const b=createCableLineAuthority(()=>2000,storage);
+  assert.equal(releaseWakeFront(b,true),false);
+  assert.equal(b.hello(1).wokeAt,1000);
+  assert.deepEqual(b.snapshot(1),a.snapshot(1));
+  assert.equal(b.snapshot(2).stage,'dormant');
+  assert.ok(b.applyEvent(1,{kind:'strike-rust'}));
+  assert.equal(b.snapshot(1).impacts,1);
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
 
 test('flags stay closed through wake and partial repairs; one-station is not open', () => {
   const authority = createCableLineAuthority();

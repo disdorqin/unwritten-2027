@@ -30,6 +30,8 @@ export type MountedCablePolicy=Readonly<{
  resolveCableRideRequest:PresenceCableRideResolver;
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
+ /** Actual front cable service certification, never a client-supplied wake. */
+ frontReleaseReady?:boolean;
  mountedGuestMotion?:MountedGuestMotion;
  createFlightRuntime?:MountedFlightFactory;
  createGoalBTransport?:MountedGoalBTransportFactory;

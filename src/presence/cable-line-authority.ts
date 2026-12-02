@@ -107,6 +107,19 @@ export function createCableLineAuthority(now:()=>number=Date.now,storage?:CableL
 }
 
 /**
+ * Explicit operator release exception: use the original durable transition
+ * once, after actual line-one certification. Does not claim a sled collision,
+ * repair a fault, open the full line, or change line two.
+ */
+export function releaseWakeFront(authority:ReturnType<typeof createCableLineAuthority>,certified:boolean){
+  if(!certified)throw Error('Front release wake requires certified mounted service');
+  const state=authority.snapshot(1);
+  if(state.stage!=='dormant')return false;
+  if(!authority.applyEvent(1,{kind:'wake',impact:'sled'}))throw Error('Front release wake could not be persisted');
+  return true;
+}
+
+/**
  * Service gate (总包 B2 canon): the cable car does not run at night —
  * even a fully repaired line is out of service inside the night
  * window, the mirror image of the night train that runs empty and on
