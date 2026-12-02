@@ -9,6 +9,7 @@ import {WebSocket} from 'ws';
 import {createPresenceServer} from '../src/presence/server';
 import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
 import {createInterlayerFileStore} from '../src/presence/underground-interlayer-transport';
+import {createReturnShaftFileStore} from '../src/presence/underground-return-transport';
 import {createUndergroundFirstShaftFileStore} from '../src/presence/underground-first-shaft-runtime';
 import {createUndergroundInventoryStore} from '../src/presence/underground-inventory-store';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state';
@@ -33,14 +34,16 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
  const water=createUndergroundWaterState({dawnEpoch:now,now:()=>now});
  const ledger=createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now});
  const inventory=createUndergroundInventoryStore(dir);
- const host=createMountedPresenceUnderground({road,water,inventory,interlayer:{store:createInterlayerFileStore(dir),checkpoint:ledger.checkpointForPrincipal,now:()=>now},firstShaft:{store:createUndergroundFirstShaftFileStore(dir),nightWindowOpen:()=>night}});
+ const host=createMountedPresenceUnderground({road,water,inventory,returnShaft:{store:createReturnShaftFileStore(dir),supportsWest:west.supports},interlayer:{store:createInterlayerFileStore(dir),checkpoint:ledger.checkpointForPrincipal,now:()=>now},firstShaft:{store:createUndergroundFirstShaftFileStore(dir),nightWindowOpen:()=>night}});
  assert.ok(host?.firstShaftPolicy&&host.firstShaft&&host.gameplay&&host.transport,'real installation must include all authority ports');
+ assert.ok(host.returnShaftPolicy&&host.returnPort,'real return shaft installed');
+ const returnPolicy=host.returnShaftPolicy,returnPort=host.returnPort;
  const shaft=host.firstShaft;
- const runtime=composeMountedUndergroundRuntimes(host.runtime,host.firstShaftPolicy.runtime,host.gameplay.runtime)!;
+ const runtime=composeMountedUndergroundRuntimes(host.runtime,host.firstShaftPolicy.runtime,returnPolicy.runtime,host.gameplay.runtime)!;
  const server=await createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',
   worldDomainEndpoints:[{path:'/presence-west',domainId:'west'}],now:()=>now,wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:ledger,
   mountedGuestMotion:{initialFoot:{...shaft.winch,yaw:0},supportsStep:(d,a,b,elapsed)=>d==='west'?west.supportsStep(a,b):host.supportsStep(d,a,b,elapsed)},
-  undergroundRuntime:runtime,resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:[host.transfer,host.transport.transfer,host.firstShaftPolicy.transfer]})});
+  undergroundRuntime:runtime,resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:[host.transfer,host.transport.transfer,{accepts:(s,t)=>host.firstShaftPolicy!.transfer.accepts(s,t)||returnPolicy.transfer.accepts(s,t),resolve:(r,id)=>returnPolicy.runtime.blocksMotion({principalId:id,domainId:r.sourceDomain,domainRevision:r.sourceRevision,foot:r.acceptedPose,now})?returnPolicy.transfer.resolve(r,id):host.firstShaftPolicy!.transfer.resolve(r,id)}]})});
  let ws:WebSocket|undefined;
  const frames:any[]=[];const url='http://127.0.0.1:'+server.address().port;
  const wait=async(f:()=>any)=>{for(let i=0;i<400;i++){const v=f();if(v!==undefined)return v;await new Promise(r=>setTimeout(r,8));}throw Error('event timeout '+JSON.stringify(frames.slice(-4)));};
@@ -73,7 +76,7 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   for(let i=1;i<=steps;i++){const t=i/steps;await pose('west',{east:initial.east+(ring.east-initial.east)*t,north:initial.north+(ring.north-initial.north)*t,height:initial.height+(ring.height-initial.height)*t,yaw:0});}
   const depart=await action({action:'first-shaft',operation:'depart',expectedRevision:state().firstShaft.revision});assert.ok(depart.firstShaft.receipt,JSON.stringify(depart));
   assert.equal((await transfer('gc01-shaft-early-01','underground/mine')).kind,'rejected');
-  now+=25000;
+  now+=25000;await new Promise(r=>setTimeout(r,120));
   const result=await transfer('gc01-shaft-arrive-01','underground/mine');assert.equal(result.kind,'accepted',JSON.stringify(result));assert.equal(result.revision,2);revision=2;
   assert.deepEqual(result.landing,{east:shaft.pool.east,north:shaft.pool.north,height:shaft.pool.height,yaw:0});
   const privateState=await wait(()=>state()?.domainId==='underground/mine'&&state().pickaxe?state():undefined);
@@ -88,7 +91,11 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
    type Node={x:number;z:number;p:{east:number;north:number;height:number};cost:number;priority:number;prev?:Node};
    const from=survey.toLocal(foot)!,to=survey.toLocal(target)!;
    const root:Node={x:from[0],z:from[2],p:foot,cost:0,priority:0},queue=[root],best=new Map<string,number>();let goal:Node|undefined;
-   const edge=(a:Node,p:{east:number;north:number})=>survey.resolveMineStep(a.p,p,'standing')??survey.resolveMineStep(a.p,p,'crouching');
+   const edge=(a:Node,p:{east:number;north:number})=>{
+    const m=survey.resolveMineStep(a.p,p,'standing')??survey.resolveMineStep(a.p,p,'crouching');
+    if(!m)return;const q={east:Math.round(m.foot.east*100)/100,north:Math.round(m.foot.north*100)/100,height:Math.round(m.foot.height*100)/100};
+    return host!.supportsStep('underground/mine',a.p,q,.4)?{...m,foot:q}:undefined;
+   };
    for(let i=0;queue.length&&i<18000;i++){
     queue.sort((a,b)=>b.priority-a.priority);const a=queue.pop()!,d=Math.hypot(a.x-to[0],a.z-to[2]);
     if(d<=.82){const last=edge(a,target);if(last){goal={x:to[0],z:to[2],p:last.foot,cost:a.cost+d,priority:0,prev:a};break;}}
@@ -129,6 +136,19 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   const recovered=await wait(()=>state()?.pickaxe?state():undefined);assert.equal(recovered.held,'pickaxe');assert.equal(recovered.snowCombat.ammo,1);
   const persisted=createUndergroundInventoryStore(dir).inventory(binding.principal)!;assert.equal(persisted.snowballs,1);assert.deepEqual(persisted.collectedSnow,[snow.id]);
   assert.equal(persisted.pickaxe,true);assert.equal(persisted.fragments['ordinary-ore'],3);assert.equal(persisted.cores['ordinary-ore'],1);assert.equal(persisted.cores.stardust,2);assert.equal(persisted.fragments.stardust,3);assert.equal(inventory.forgeProfile(binding.principal)?.stardustOre,2);
+  actionSeq=0;const lower=returnPort.foot('underground/mine'),upper=returnPort.foot('west');
+  await walk(lower,upper);
+  const atLower=await action({action:'return-shaft',operation:'depart',expectedRevision:state().returnShaft.revision});
+  assert.ok(atLower.returnShaft.ownRide,JSON.stringify({foot,lower,state:atLower.returnShaft}));
+  assert.equal((await transfer('gc01-return-too-early','west')).kind,'rejected');
+  now+=25000;await new Promise(r=>setTimeout(r,120));const up=await transfer('gc01-return-up','west');assert.equal(up.kind,'accepted',JSON.stringify(up));revision=up.revision;
+  assert.ok(Math.hypot(up.landing.east-upper.east,up.landing.north-upper.north,up.landing.height-upper.height)<.02);
+  await wait(()=>state()?.domainId==='west'&&state()?.returnShaft?.boardReady?state():undefined);
+  const down=await action({action:'return-shaft',operation:'depart',expectedRevision:state().returnShaft.revision});assert.ok(down.returnShaft.ownRide);
+  now+=25000;await new Promise(r=>setTimeout(r,120));const back=await transfer('gc01-return-down','underground/mine');assert.equal(back.kind,'accepted',JSON.stringify(back));revision=back.revision;
+  assert.ok(Math.hypot(back.landing.east-lower.east,back.landing.north-lower.north,back.landing.height-lower.height)<.02);
+  assert.equal(host.firstShaftPolicy.hasMineArrival(binding.principal),true);
+  console.log('actual return shaft up/down WS verified');
   console.log('mounted shaft: real rim walk '+steps+' steps; 25s server-clock receipt; canonical pool CAS; actual water settle; '+walked+' validated mine steps, pickaxe, three strikes, core pickup, snow gathering, duplicate denial and persistent reconnect');
  }finally{ws?.terminate();await server.close();host.dispose();assembly.dispose();ledger.close();await rm(dir,{recursive:true,force:true});}
 });

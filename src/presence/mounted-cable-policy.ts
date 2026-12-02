@@ -35,6 +35,7 @@ export type MountedCablePolicy=Readonly<{
  undergroundRuntime?:MountedUndergroundRuntime;
  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
  firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;
+ returnShaftPolicy?:ReturnType<typeof import('./underground-return-transport.js').createReturnShaftTransport>;
  /** Optional original underground gameplay policies installed on this same Presence authority. */
  undergroundGameplayRuntime?:MountedUndergroundRuntime;
  undergroundForgeRuntime?:MountedUndergroundRuntime;

@@ -1726,6 +1726,7 @@ export async function createPresenceServer(options: Options = {}) {
     if(!intent||typeof intent!=='object'||
        !(intent.action==='lift'&&['depart','arrive'].includes(String(intent.operation))&&
          ['underground/mine','underground/mine-2'].includes(String(intent.targetDomain))||
+         intent.action==='return-shaft'&&intent.operation==='depart'&&(c.domainId==='west'||c.domainId==='underground/mine')||
          intent.action==='first-shaft'&&['crank','release','depart'].includes(String(intent.operation))&&c.domainId==='west'||
          c.domainId.startsWith('underground/')&&!!parseMineGameplayIntent(intent)||
          c.domainId==='underground/mine'&&!!parseMineCombatIntent(intent)||

@@ -10,6 +10,7 @@ import type {mountWestCraterRoad} from './town-za22-crater-road';
 import {r30DeepFrames,r30DepthLinks,r30LayerLocal,r30LayerWorld,type R30Point} from './town-c-r30-deep-layer-contract';
 import {r30DeepTransitContracts,r30LinkDomain} from './town-c-r30-deep-assembly';
 import {undergroundTransferConnections} from './underground-world-transfer-policy';
+import {createReturnShaftTransport,type ReturnStore} from '../../../src/presence/underground-return-transport';
 import {createUndergroundFirstShaftRuntime,createUndergroundFirstShaftFileStore} from '../../../src/presence/underground-first-shaft-runtime';
 import {createUndergroundGameplayRuntime} from '../../../src/presence/underground-gameplay-runtime';
 import type {createUndergroundInventoryStore} from '../../../src/presence/underground-inventory-store';
@@ -33,6 +34,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  road:ReturnType<typeof mountWestCraterRoad>;water:UndergroundWaterState;
  interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined;now:()=>number};
  firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};
+ returnShaft?:{store:ReturnStore;supportsWest:(p:R30Point)=>boolean};
  inventory?:ReturnType<typeof createUndergroundInventoryStore>;
  forgePolicy?:MountedForgePolicy;
  wakePoint?:R30Point;
@@ -40,12 +42,14 @@ export function createMountedPresenceUnderground(options:Readonly<{
  const parent=new Group();
  let foot:Foot|undefined,contextKey='',disposed=false;
  let transport:ReturnType<typeof createInterlayerTransport>|undefined;
+ let returnShaftPolicy:ReturnType<typeof createReturnShaftTransport>|undefined;
  let gameplay:ReturnType<typeof createUndergroundGameplayRuntime>|undefined;
  let guardian:ReturnType<typeof createMountedVaultCombatRuntime>|undefined;
  let mineCombat:ReturnType<typeof createMountedMineCombatRuntime>|undefined;
  let crystal:ReturnType<typeof createMountedCrystalRuntime>|undefined;
  const mineRoom=(id:string)=>'mine1/'+id;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
+  ...(options.returnShaft&&options.interlayer?{returnShaftRide:{read:()=>({dock:returnShaftPolicy?.dock()??'underground/mine',ride:returnShaftPolicy?.read(),ownRide:false}),now:options.interlayer.now}}:{}),
   waterBridge:{readWaterSnapshot:options.water.tonight},
   oreBridge:{acceptsSite:()=>true,readTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,readCores:()=>gameplay?.mining.readLayer('underground/mine').cores},
   readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
@@ -160,6 +164,13 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return Math.hypot(p.east-a.east-dx*t,p.north-a.north-dn*t)<=firstShaft.ringRadius+.35;
   }
  }):undefined;
+ const returnPort=host.returnShaft;
+ if(returnPort&&firstShaftPolicy&&options.returnShaft&&options.interlayer){
+  const supports=(d:string,p:R30Point)=>d==='west'?options.returnShaft!.supportsWest(p)&&!returnPort.blocksSurface(p,p):d==='underground/mine'&&Math.abs((host.passageAt(p.east,p.north)?.floor??Infinity)-p.height)<=.035;
+  returnShaftPolicy=createReturnShaftTransport({store:options.returnShaft.store,now:options.interlayer.now,checkpoint:options.interlayer.checkpoint,eligible:firstShaftPolicy.hasMineArrival,
+   departure:c=>returnPort.supportsDeparture({...c.foot,domainId:c.domainId})&&supports(c.domainId,c.foot),
+   landing:(d,yaw)=>{const p=returnPort.foot(d);return supports(d,p)?{...p,yaw}:undefined;},blocksSurface:returnPort.blocksSurface});
+ }
  // Same mounted rock, workfaces and actual item meshes. Accepted yaw is
  // server-owned; legacy 12-byte pose has no pitch, so derive elevation
  // from the registered target and require unobstructed ray + horizontal aim.
@@ -377,7 +388,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
   return !!s&&distance(s.foot,c.foot)<=.85&&canSee(c,s.aim,2.6,s.id);
  }}):undefined;
  const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,canAcquireDog,
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,returnShaftPolicy,returnPort,gameplay,forge,vault,guardian,mineCombat,crystal,monkeyAvailable,canAcquireMonkey,canAcquireDog,
   // Read-only survey for same-host traversal verification; never exposed on wire.
   survey:{dogSeat,mineFloor:(e:number,n:number)=>host.passageAt(e,n)?.floor,crystal:crystalContract,monkeySeat:crystalHost?.monkey?.site,encounters:host.encounterSurvey,horseSeat:host.horseSeat?.site,pickaxe:host.pickaxeContract,ore:host.oreSurvey,mineSnow:host.mineSnow?.sites,toLocal:host.toLocal,toWorld:host.mounted.toWorld,resolveMineStep:host.resolveMineStep},
   contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};

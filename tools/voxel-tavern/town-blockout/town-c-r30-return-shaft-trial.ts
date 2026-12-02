@@ -139,7 +139,7 @@ export function mountR30ReturnShaftTrial(o:{road:ReturnType<typeof mountWestCrat
   // Retract the safety cover before the 2.28m cabin roof reaches it.
   // Keep the upper entrance physically guarded until the deck is docked.
   hatch.mesh.visible=y<span-2.6;guard.mesh.visible=y<span-.025;
-  for(const d of doors)d.gate.visible=progress>0&&progress<1;
+  for(const d of doors)d.gate.visible=progress*25000>650&&progress*25000<24350;
   return {height:bottom.height+y,arrived:progress===1};
  }
  present('up',0);

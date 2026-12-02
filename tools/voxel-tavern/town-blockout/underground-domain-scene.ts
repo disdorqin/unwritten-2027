@@ -287,6 +287,16 @@ export function mountUndergroundMineDomain(host: Host) {
       previous.dispose();campRock?.dispose();campRock=next;
       rockVertices=cut.vertices;upperLiftAperture=true;return true;
     },
+    installReturnBayCut(vertices:Float32Array){
+      if(disposed||!rockMesh||upperLiftAperture||crystalMouth)return false;
+      const previous=rockMesh.geometry,g=new BufferGeometry();
+      g.setAttribute('position',new BufferAttribute(vertices,3));g.computeVertexNormals();
+      const campStart=mine.route.at(-2)?.from[2];
+      const next=campStart!==undefined?applyR30CampRock(g,materials.rock,campStart,campStart+campSpec.length,mine.expansion?.deepWorks===true):undefined;
+      const index=geometries.indexOf(previous);if(index>=0)geometries[index]=g;else geometries.push(g);
+      rockMesh.geometry=g;rockMesh.material=next?.materials??materials.rock;
+      previous.dispose();campRock?.dispose();campRock=next;rockVertices=Float32Array.from(vertices);return true;
+    },
     hasUpperLiftAperture:()=>upperLiftAperture,
     installCrystalMouth(){
       if(disposed||!rockMesh)return false;

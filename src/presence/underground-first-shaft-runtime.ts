@@ -155,6 +155,7 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       if(context.domainId!==SURFACE)return true;
       const r=durable.receipt;
       if(target!==MINE)return r?.riderId!==context.principalId;
+      if(target===MINE&&r?.riderId!==context.principalId&&entry.snapshot().players.some(p=>p.playerId===context.principalId&&p.hasEntered))return true;
       return target===MINE&&!!r&&r.riderId===context.principalId&&r.sourceRevision===context.domainRevision&&
         exact(context.foot,r.departure)&&host.now()>=r.departedAt+TRAVEL_MS;
     },
