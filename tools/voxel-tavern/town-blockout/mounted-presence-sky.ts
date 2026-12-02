@@ -31,7 +31,9 @@ export function surveyMountedStarport(front:ReturnType<typeof mountProductionRid
  const certificate=surveyAircraftRunway(runway,world);
  const assembly=ridgeCloudHandoff.assemblyVisitor;
  const assemblySupported=front.terrace?.footAt(assembly.east,assembly.north)===assembly.height&&!front.blocked(assembly.east,assembly.north,assembly.height);
- return {runway,certificate,assemblySupported,domain:'mountain' as const};
+ // Expose this exact surveyed host to the single server adapter. Do not create
+ // a parallel world from the visual-only starport review candidate.
+ return {runway,world,certificate,assemblySupported,domain:'mountain' as const};
 }
 /** Lazy mount of the very same island collision host used by the ordinary
  * viewer. This is movement and landing geometry only. No teleport or story
@@ -64,5 +66,16 @@ export function createMountedPresenceSky(){
   const candidate={east:point.east,north:point.north,height:support.height};
   return supportsStep(candidate,candidate)?candidate:undefined;
  }
- return {supportsStep,landingFoot,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ // For the aircraft, expose the actual island surface and body obstruction
+ // independently of walking membership. No flight or story grant here.
+ function flightSurfaceAt(east:number,north:number,heading:number,previousHeight:number){
+  if(![east,north,heading,previousHeight].every(Number.isFinite)||Math.hypot(east-skyCityApproachSite.origin.east,north-skyCityApproachSite.origin.north)>235)return;
+  return ready()?.surfaceAt(east,north,heading,previousHeight);
+ }
+ function flightBlocked(point:AircraftPoint,radius:number){
+  if(![point.east,point.north,point.height,radius].every(Number.isFinite)||radius<0)return true;
+  if(Math.hypot(point.east-skyCityApproachSite.origin.east,point.north-skyCityApproachSite.origin.north)>235+radius)return false;
+  return ready()?.blocked(point,radius)??true;
+ }
+ return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
 }

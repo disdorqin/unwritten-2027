@@ -24,6 +24,7 @@ import {composeMountedUndergroundRuntimes,type MountedCablePolicy} from './mount
 import {createUndergroundWaterState,type UndergroundWaterState} from './underground-water-state.js';
 import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {MountedFlightRuntime} from './mounted-flight-port.js';
 import {createUndergroundInventoryStore} from './underground-inventory-store.js';
 import {createUndergroundFirstShaftFileStore} from './underground-first-shaft-runtime.js';
 
@@ -36,6 +37,8 @@ export type PresenceCableRideResolver = NonNullable<
 export type PresenceStartOptions = Readonly<{
   /** Explicit, server-owned F2 policy; absent keeps forging closed. */
   forgePolicy?:import('./mounted-forge-runtime.js').MountedForgePolicy;
+  /** Original story authority only. Absent is locked, never a default grant. */
+  readFlightKeyOne?:(principal:string)=>boolean;
   /**
    * Optional adapter to an already-existing authenticated server policy.
    * Omitted by every current entry point, so formal transfers remain locked.
@@ -137,9 +140,12 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
   const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
   cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:options.forgePolicy,...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  let mountedFlight:MountedFlightRuntime|undefined;
+  const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;
+  const flightTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='mountain'&&t==='sky',resolve:(r,id)=>mountedFlight?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
-      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[])],authenticatedPrincipal:true}):undefined;
+      ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[]),...(flightFactory?[flightTransfer]:[])],authenticatedPrincipal:true}):undefined;
   const resolveWorldDomainTransfer=guestRouter??options.resolveWorldDomainTransfer;
   const passportDir=guestDirectory&&cablePolicy?.mountedGuestMotion?join(guestDirectory,'summit-passports'):undefined;
   if(passportDir)await mkdir(passportDir,{recursive:true});
@@ -148,6 +154,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     defaultWorldDomain: 'town',
     ...(unifiedDomains ? { worldDomainEndpoints: unifiedPresenceDomainEndpoints } : {}),
     ...(guestLedger?{anonymousGuest:guestLedger}:{}),
+    ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:options.readFlightKeyOne,create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,

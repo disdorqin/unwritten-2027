@@ -4,6 +4,7 @@ import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
+import type {MountedFlightFactory} from './mounted-flight-port.js';
 import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft-runtime.js';
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
@@ -29,6 +30,7 @@ export type MountedCablePolicy=Readonly<{
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  mountedGuestMotion?:MountedGuestMotion;
+ createFlightRuntime?:MountedFlightFactory;
  undergroundRuntime?:MountedUndergroundRuntime;
  /** C-J03's server-mounted host.firstShaft geometry port; absent means the first well stays closed. */
  firstShaftPolicy?:ReturnType<typeof createUndergroundFirstShaftRuntime>;

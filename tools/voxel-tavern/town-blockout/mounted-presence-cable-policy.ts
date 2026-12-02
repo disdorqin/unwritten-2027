@@ -12,6 +12,10 @@ import {mountWestMountainFootway} from './town-night-a-summit-west-footway';
 import {createMountedPresenceWestWalk} from './mounted-presence-west-walk';
 import {createMountedPresenceUnderground} from './mounted-presence-underground';
 import {createMountedPresenceSky,surveyMountedStarport} from './mounted-presence-sky';
+import {createGoalBMountedAircraftWorld} from './goal-b-mounted-aircraft-world';
+import {createGoalBMountedFlightRuntime} from './goal-b-mounted-flight-runtime';
+import {createGoalBInventoryFlightHost} from './goal-b-flight-inventory-host';
+import type {MountedFlightFactory} from '../../../src/presence/mounted-flight-port';
 import {createA32FrontWalkAuthority} from './town-a32-front-walk-authority';
 import {a31GateFoot} from './town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from './town-a31-outdoor-presence';
@@ -175,6 +179,24 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const spawn={east:spawnEast!,north:spawnNorth!,height:grid.heightAt(spawnEast!,spawnNorth!),yaw:0};
   if(!outdoorSupport(spawn))throw Error('Canonical plaza spawn failed server support.');
   const mountedGuestMotion={initialFoot:spawn,supportsStep};
+  const inventory=context.undergroundInventory;
+  const rearHeight=(e:number,n:number)=>{const q=local({east:e,north:n,height:0});return rear.supportNearFeet(q.east,q.north,800,.27);};
+  const flightGround=(e:number,n:number)=>rearHeight(e,n)??(e<0?(west.terrainReadyAt(e,n)||westMountain.readyAt(e,n)?westGroundAt(e,n):undefined):grid.terrainReadyAt(e,n)?grid.heightAt(e,n):undefined);
+  const aircraft=inventory?createGoalBMountedAircraftWorld(front,sky,{
+    groundAt:flightGround,
+    blocked(e,n,h,r){
+      const q=local({east:e,north:n,height:h});
+      if(rear.blocked(q.east,q.north,q.height,r,1.8))return true;
+      const base=flightGround(e,n);
+      if(base===undefined||h>base+30)return false;
+      if(e<0)return h<=base+1.8&&!westWalk.supports({east:e,north:n,height:base});
+      return layout.plots.some(p=>Math.abs(e-p.origin[0])<p.footprint[0]/2+r&&Math.abs(n-p.origin[1])<p.footprint[1]/2+r)||
+        scenery.blocked(e,n)||districts.blocked(e,n)||streets.blocked(e,n)||forest.blocked(e,n)||frontWalk.blocked(e,n,h);
+    },
+    waterAt:(e,n)=>e>=0&&grid.terrainReadyAt(e,n)&&isWater(e,n),
+  }):undefined;
+  const createFlightRuntime:MountedFlightFactory|undefined=inventory&&aircraft?.certificate.ok&&aircraft.assemblySupported?
+    (tx,fuelSeconds)=>createGoalBMountedFlightRuntime(aircraft,createGoalBInventoryFlightHost({...inventory,fuelSeconds},tx)):undefined;
   const pryAt=new Map<string,number>();
   function authorizeMountedCableRepair(r:MountedRepairRequest){
    const line=lines[r.line],registration=domains.get(r.domainId);
@@ -195,7 +217,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
-  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
+  return {...policy,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,dispose,
    certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}

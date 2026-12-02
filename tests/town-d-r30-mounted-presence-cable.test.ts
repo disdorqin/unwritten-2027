@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {WebSocket} from 'ws';
 import {createPresenceServer} from '../src/presence/server';
 import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
+import {createUndergroundInventoryStore} from '../src/presence/underground-inventory-store';
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/presence/world-domain-registry';
 import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
 import {RECORD_BYTES} from '../src/presence/protocol';
@@ -17,7 +18,8 @@ import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
 test('certify real mounted two-line services, use canonical clocks and support for board and exit',{timeout:180000},async()=>{
  const dawnEpoch=1795850000000;let now=dawnEpoch+1000;
  const authority=createCableLineAuthority(()=>now);
- const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch});
+ const inventoryDir=await mkdtemp(join(tmpdir(),'unwritten-flight-mount-'));
+ const policy=await createMountedPresenceCablePolicy({authority,now:()=>now,dawnEpoch,undergroundInventory:createUndergroundInventoryStore(inventoryDir)});
  try{
   console.log('mounted authority certificate',policy.certification);
   console.log('actual starport ground-roll certificate',policy.starport);
@@ -27,6 +29,7 @@ test('certify real mounted two-line services, use canonical clocks and support f
   assert.equal(policy.starport.domain,'mountain');
   assert.equal(policy.starport.assemblySupported,true);
   assert.equal(policy.starport.certificate.ok,true,JSON.stringify(policy.starport));
+  assert.equal(typeof policy.createFlightRuntime,'function','real mounted flight world and assembly certificate');
   const skyFoot={east:-14,north:-35,height:750,yaw:0};
   assert.ok(policy.sky.landingFoot(skyFoot),'actual sky landing lane');
   assert.ok(policy.mountedGuestMotion.supportsStep('sky',skyFoot,{...skyFoot,north:-34.5}));
@@ -171,5 +174,5 @@ test('certify real mounted two-line services, use canonical clocks and support f
    assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.domain,'town');assert.equal(returned.revision,entered.revision+1);
    console.log('mounted WS west: certified seam, forged landing ignored, actual west motion, off-seam rejection, restart, return verified');
   }finally{await close();await rm(dir,{recursive:true,force:true});}
- }finally{policy.dispose();}
+ }finally{policy.dispose();await rm(inventoryDir,{recursive:true,force:true});}
 });

@@ -16,6 +16,17 @@ export function createFlightThrust(fuelSeconds = 0) {
 
   function snapshot() { return { throttle, fuelSeconds, thrust }; }
 
+  function restore(state: ReturnType<typeof snapshot>) {
+    if (!state || !['off', 'cruise', 'full'].includes(state.throttle) ||
+        !Number.isFinite(state.fuelSeconds) || state.fuelSeconds < 0 ||
+        !Number.isFinite(state.thrust) || state.thrust < 0 || state.thrust > 1 ||
+        (state.throttle === 'off' && state.thrust !== 0)) return false;
+    throttle = state.throttle;
+    fuelSeconds = state.fuelSeconds;
+    thrust = state.thrust;
+    return true;
+  }
+
   function step(seconds: number, requested: FlightThrottle, height: number, diving = false) {
     if (!Number.isFinite(seconds) || seconds < 0 || !Number.isFinite(height) || !Object.hasOwn(burnRate, requested)) {
       throw new RangeError('Invalid powered flight step');
@@ -44,5 +55,5 @@ export function createFlightThrust(fuelSeconds = 0) {
     return { ...snapshot(), poweredSeconds, liftMetres, speedLimit, depleted };
   }
 
-  return { step, snapshot };
+  return { step, snapshot, restore };
 }
