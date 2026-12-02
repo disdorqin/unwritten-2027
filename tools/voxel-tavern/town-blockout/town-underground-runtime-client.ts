@@ -15,6 +15,7 @@ import type {CrystalCavernFrame} from './underground-crystal-cavern';
 import type {UndergroundMineGateStage} from '../../../src/presence/underground-mine-gate';
 import {undergroundCampPickaxe,type UndergroundCampPickaxeResult} from '../../../src/shared/underground-camp-pickaxe';
 import {snowResourceLimit} from '../../../src/shared/snow-stock';
+import {mineSnowSiteIds,parseMineGameplayIntent,type MineGameplayIntent,type PrivateMineInventory} from '../../../src/shared/underground-gameplay-protocol';
 export type FormalCrystalSnapshot=Readonly<{frame:CrystalCavernFrame;room:CrystalRoom;stage:UndergroundMineGateStage;revision:number;lightBudget:number}>;
 type Actor=ReturnType<ReturnType<typeof createMineBestiaryEncounter>['snapshot']>[number];
 type Point=Readonly<{east:number;north:number;height:number}>;
@@ -41,15 +42,14 @@ type Snapshot=Readonly<{
  crystal?:FormalCrystalSnapshot;
 }>;
 export type UndergroundRuntimeIntent=
- | {action:'mining';operation:'strike'|'pickup';targetId:string}
+ | MineGameplayIntent
  | {action:'pump';role:PumpRole;expectedRevision:number;hold:boolean}
  | {action:'lift';operation:'depart'|'arrive';targetDomain:string;tripId?:number}
  | {action:'forge';operation:FormalForgeAction;expectedRevision:number;socketId:string}
  | {action:'combat';operation:'strike';targetId:string}
  | {action:'ferry';operation:'board'|'pole'|'travel'|'disembark';expectedRevision:number}
  | {action:'crystal-gate';operation:'open-mine'|'open-crystal';expectedRevision:number}
- | {action:'pickaxe';operation:'claim';siteId:typeof undergroundCampPickaxe.siteId}
- | {action:'snow-combat';operation:'gather';siteId:string}
+
  | {action:'snow-combat';operation:'throw';direction:Point}
  | {action:'first-shaft';operation:'crank'|'release'|'depart';expectedRevision:number};
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -87,7 +87,7 @@ function validSnapshot(v:unknown):v is Snapshot{
  if(v.snowCombat!==undefined){
   const s=v.snowCombat;
   if(!['underground/mine','underground/crystal'].includes(String(v.domainId))||!object(s)||!int(s.ammo)||s.ammo>snowResourceLimit||!Array.isArray(s.gatherSiteIds)||s.gatherSiteIds.length>6||
-   !s.gatherSiteIds.every(id=>Array.from({length:6},(_,i)=>'mine1/snow/90-A-0'+(i+1)).includes(id))||new Set(s.gatherSiteIds).size!==s.gatherSiteIds.length||
+   !s.gatherSiteIds.every(id=>mineSnowSiteIds.includes(id))||new Set(s.gatherSiteIds).size!==s.gatherSiteIds.length||
    v.domainId==='underground/crystal'&&s.gatherSiteIds.length>0)return false;
  }
  if(v.pickaxe!==undefined&&(!object(v.pickaxe)||v.domainId!=='underground/mine'||v.pickaxe.siteId!==undergroundCampPickaxe.siteId||typeof v.pickaxe.claimed!=='boolean'))return false;
@@ -144,6 +144,7 @@ export function createTownUndergroundRuntimeClient(options:{
  }
  function send(intent:UndergroundRuntimeIntent){
   const s=read();if(!s)return false;
+  if((intent.action==='mining'||intent.action==='pickaxe'||intent.action==='snow-combat'&&intent.operation==='gather')&&!parseMineGameplayIntent(intent))return false;
   if(intent.action==='first-shaft'){
    const f=s.firstShaft;
    if(s.domainId!=='west'||!f||f.revision!==intent.expectedRevision||f.receipt)return false;

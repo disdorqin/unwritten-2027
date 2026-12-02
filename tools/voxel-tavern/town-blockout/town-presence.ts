@@ -54,6 +54,7 @@ import {
   fromMinePresencePose, minePresenceEndpoint, toMinePresencePose,
 } from '../../../src/shared/underground-mine-presence-domain';
 import { createWorldDomainTransferClient, type WorldDomainTransferReply } from './world-domain-transfer-client';
+import {createTownUndergroundRuntimeClient} from './town-underground-runtime-client';
 import { createWorldDomainFootClient, type AcceptedWorldDomainFoot } from './world-domain-foot-client';
 import { defaultPresenceWorldDomains, validLocalPresenceFoot, validatePresenceWorldDomains,
   worldFootToPresenceLocal,presenceLocalFootToWorld } from '../../../src/presence/world-domain-registry';
@@ -439,6 +440,7 @@ export function createTownPresence(
 
   function disconnect(graceful: boolean) {
     worldDomainTransfer.disconnect();
+    undergroundRuntime.clear();undergroundWaterSnapshot=undefined;
     cableRide.disconnect();
     if (timeout !== undefined) window.clearTimeout(timeout);
     timeout = undefined;
@@ -580,6 +582,10 @@ export function createTownPresence(
       }
       if (message.type === 'event' && (message.kind === 'town-outdoor-weather' || message.kind === 'town-outdoor-weather-warning')) {
         if (haveId && (receivingFrom === 'ws' ? socketJoined : !socketJoined)) townWeather.accept(message);
+        return;
+      }
+      if(message.type==='event'&&message.kind==='underground-runtime'){
+        if(haveId&&centralDomainTransfer&&(receivingFrom==='ws'?socketJoined:!socketJoined))undergroundRuntime.receive(message.state);
         return;
       }
       if (message.type === 'event' && message.kind === 'underground-water') {
@@ -1021,6 +1027,7 @@ export function createTownPresence(
   }
 
   const worldDomainTransfer = createWorldDomainTransferClient(sendEvent);
+  const undergroundRuntime=createTownUndergroundRuntimeClient({readFoot:()=>haveId&&centralDomainTransfer?acceptedDomainFoot.current():undefined,send:sendEvent,now:clock.now});
   const cableRide=createCableRideClient((message:CableRideRequest)=>{sendEvent(JSON.stringify(message));});
 
   /** One ice-palace request/response round trip: the server's result frame
@@ -1165,6 +1172,7 @@ export function createTownPresence(
 
   return {
     serverNow: clock.now,
+    undergroundRuntime,
     cableServerNow:()=>cableReady()?clock.now():undefined,
     /** Latest server-authored cable repair state for a line, or undefined
      * when the room predates the cable authority or no frame arrived yet. */

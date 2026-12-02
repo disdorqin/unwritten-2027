@@ -1,4 +1,4 @@
-import {Group} from 'three';
+import {Group,Raycaster,Vector3,type Object3D} from 'three';
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,worldFootToPresenceLocal} from '../../../src/presence/world-domain-registry';
 import type {UndergroundWaterState} from '../../../src/presence/underground-water-state';
 import type {WorldTransferPolicy} from '../../../src/presence/world-domain-transfer-router';
@@ -10,7 +10,10 @@ import type {mountWestCraterRoad} from './town-za22-crater-road';
 import {r30DeepFrames,r30DepthLinks,type R30Point} from './town-c-r30-deep-layer-contract';
 import {r30DeepTransitContracts,r30LinkDomain} from './town-c-r30-deep-assembly';
 import {undergroundTransferConnections} from './underground-world-transfer-policy';
-import {createR30FirstShaftPort} from './town-c-r30-first-shaft';
+import {createUndergroundFirstShaftRuntime,createUndergroundFirstShaftFileStore} from '../../../src/presence/underground-first-shaft-runtime';
+import {createUndergroundGameplayRuntime} from '../../../src/presence/underground-gameplay-runtime';
+import type {createUndergroundInventoryStore} from '../../../src/presence/underground-inventory-store';
+import type {UndergroundMiningPoint} from '../../../src/shared/underground-mining';
 
 type Foot=R30Point&Readonly<{domainId:string}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
@@ -23,12 +26,17 @@ const walkingLinks=undergroundTransferConnections.filter(c=>c.id.includes('/ramp
 export function createMountedPresenceUnderground(options:Readonly<{
  road:ReturnType<typeof mountWestCraterRoad>;water:UndergroundWaterState;
  interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined;now:()=>number};
+ firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};
+ inventory?:ReturnType<typeof createUndergroundInventoryStore>;
 }>){
  const parent=new Group();
  let foot:Foot|undefined,contextKey='',disposed=false;
  let transport:ReturnType<typeof createInterlayerTransport>|undefined;
+ let gameplay:ReturnType<typeof createUndergroundGameplayRuntime>|undefined;
  const mounted=mountUndergroundDomainHost({parent,road:options.road,readAcceptedDomainFoot:()=>foot,
   waterBridge:{readWaterSnapshot:options.water.tonight},
+  oreBridge:{acceptsSite:()=>true,readTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,readCores:()=>gameplay?.mining.readLayer('underground/mine').cores},
+  readAcceptedMiningTargets:()=>gameplay?.mining.readLayer('underground/mine').targets,
   ...(options.interlayer?{interlayerRide:{read:()=>transport?.ride(),now:options.interlayer.now,lowerOpeningCertified:()=>true}}:{}),
   deepRooms:{
    acceptsRoom(id,room){
@@ -45,7 +53,7 @@ export function createMountedPresenceUnderground(options:Readonly<{
  const host=mounted;
  // C's exact physical port runs on this server-owned crater/mine host; its
  // existence alone does not open the well or authorize a transfer.
- const firstShaft=createR30FirstShaftPort(options.road,host.registration);
+ const firstShaft=host.firstShaft;
  const keys=new Set(['underground/mine','underground/mine-2','underground/warrior-city','underground/palace',...r30DepthLinks.map(r30LinkDomain)]);
  // A cm wire round-trip can round a shared endpoint slightly outside the
  // mathematically closed ramp interval. Snap only within the maximum
@@ -115,6 +123,71 @@ export function createMountedPresenceUnderground(options:Readonly<{
    return {kind:'accepted',targetDomain:r.targetDomain,landing:{east:result.to.east,north:result.to.north,height:result.to.height,yaw:link.yaw}};
   }
  };
- const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return {...transport!.runtime.snapshot(c),automaticCollapsePosture:true};}};
- return {supportsStep,transfer,transport,runtime,firstShaft,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaft?.dispose();host.mounted.dispose();parent.clear();}};
+ const clock=options.interlayer?.now;
+ const firstShaftPolicy=firstShaft&&options.firstShaft&&options.interlayer&&clock?createUndergroundFirstShaftRuntime({
+  port:firstShaft,store:options.firstShaft.store,now:clock,nightWindowOpen:options.firstShaft.nightWindowOpen,checkpoint:options.interlayer.checkpoint,
+  isFirstFallPool:p=>{
+   if(distance(p,firstShaft.pool)>.025)return false;
+   const q=host.passageAt(p.east,p.north);
+   return !!q&&q.zone==='pool'&&q.waterDepth>0&&Math.abs(q.floor+q.waterDepth-p.height)<.025;
+  },
+  isDepthLineCrossing(p,direction){
+   if(direction!=='down'||Math.abs(p.height-firstShaft.depthLine)>.025)return false;
+   const a=firstShaft.shaft,b=firstShaft.pool,dx=b.east-a.east,dn=b.north-a.north;
+   const t=Math.max(0,Math.min(1,((p.east-a.east)*dx+(p.north-a.north)*dn)/(dx*dx+dn*dn)));
+   return Math.hypot(p.east-a.east-dx*t,p.north-a.north-dn*t)<=firstShaft.ringRadius+.35;
+  }
+ }):undefined;
+ // Same mounted rock, workfaces and actual item meshes. Accepted yaw is
+ // server-owned; legacy 12-byte pose has no pitch, so derive elevation
+ // from the registered target and require unobstructed ray + horizontal aim.
+ function canSee(c:UndergroundContext,at:R30Point,range=2.5){
+  return withFoot({domainId:c.domainId,...c.foot},()=>{
+   host.mounted.sync();parent.updateWorldMatrix(true,true);
+   const support=host.domainPassageAt(c.domainId,c.foot.east,c.foot.north);
+   if(!support||Math.abs(support.floor-c.foot.height)>.035)return false;
+   const origin=new Vector3(c.foot.east,c.foot.height+1.65,-c.foot.north),delta=new Vector3(at.east,at.height,-at.north).sub(origin),d=delta.length();
+   if(d<.001||d>range)return false;
+   const flat=Math.hypot(delta.x,delta.z);
+   if(flat>.20&&(delta.x*Math.sin(c.foot.yaw)-delta.z*Math.cos(c.foot.yaw))/flat<Math.cos(.35))return false;
+   return !new Raycaster(origin,delta.normalize(),0,Math.max(0,d-.12)).intersectObject(parent,true).find(h=>{
+    for(let o:Object3D|null=h.object;o;o=o.parent)if(!o.visible)return false;
+    return true;
+   });
+  })===true;
+ }
+ const inventory=options.inventory;
+ if(inventory&&firstShaftPolicy&&clock&&host.oreSurvey.kind==='ready'&&host.pickaxeContract&&host.mineSnow?.sites.length===6){
+  const survey=host.oreSurvey,tool=host.pickaxeContract,snow=host.mineSnow;
+  gameplay=createUndergroundGameplayRuntime({
+   ores:survey.ordinary,openings:[],pickaxeSite:tool.site,now:clock,strikeDelayMs:()=>350,
+   readInventory:inventory.inventory,
+   hasMineArrival:id=>firstShaftPolicy.hasMineArrival(id),
+   hasPickaxeSight:c=>canSee(c,tool.aim),
+   grantPickaxeOnce:inventory.grantPickaxeOnce,initialMiningState:inventory.mining(),
+   commitMiningAndInventory:inventory.commitMiningAndInventory,
+   acceptMining(c,sequence,intent){
+    if(c.domainId!=='underground/mine'||!firstShaftPolicy.hasMineArrival(c.principalId))return;
+    const bag=inventory.inventory(c.principalId),read=gameplay?.mining.readLayer(c.domainId);
+    const target=intent.operation==='strike'?read?.targets.find(t=>t.id===intent.targetId&&!t.open):read?.cores.find(t=>t.id===intent.targetId);
+    if(!target||intent.operation==='strike'&&!bag?.pickaxe||distance(c.foot,target.at)>2||!canSee(c,intent.operation==='pickup'?{...target.at,height:target.at.height+.14}:target.at))return;
+    return {sequence,action:intent.operation,targetId:intent.targetId,feet:{layer:c.domainId,east:c.foot.east,north:c.foot.north,height:c.foot.height},active:true,held:bag?.pickaxe?'pickaxe':null};
+   },
+   snowballSites:snow.sites.map(s=>({id:s.id,at:{layer:s.domainId,...s.center}})),
+   supportsSnowballPickup(c,site){
+    if(!firstShaftPolicy.hasMineArrival(c.principalId))return false;
+    return withFoot({domainId:c.domainId,...c.foot},()=>{
+     if(!snow.supportsGather({domainId:c.domainId,...c.foot},site.id))return false;
+     const o=new Vector3(c.foot.east,c.foot.height+1.65,-c.foot.north),d=new Vector3(site.at.east,site.at.height,-site.at.north).sub(o),f=Math.hypot(d.x,d.z);
+     if(f>.2&&(d.x*Math.sin(c.foot.yaw)-d.z*Math.cos(c.foot.yaw))/f<Math.cos(.35))return false;
+     host.mounted.sync();
+     return snow.aimedSite({domainId:c.domainId,...c.foot},o,d.normalize())?.site.id===site.id;
+    })===true;
+   },
+   collectSnowballOnce:inventory.collectSnowballOnce,readSnowballCount:id=>inventory.inventory(id)?.snowballs??0,
+   snowballCollected:(id,site)=>inventory.inventory(id)?.collectedSnow?.includes(site)===true,
+  });
+ }
+ const runtime=transport&&{...transport.runtime,snapshot(c:UndergroundContext){return c.domainId.startsWith('underground/')?{...transport!.runtime.snapshot(c),automaticCollapsePosture:true}:{};}};
+ return {supportsStep,transfer,transport,runtime,firstShaft,firstShaftPolicy,gameplay,contracts:r30DeepTransitContracts,dispose(){if(disposed)return;disposed=true;firstShaftPolicy?.dispose();host.mounted.dispose();parent.clear();}};
 }

@@ -2,8 +2,10 @@ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'nod
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import type { UndergroundMiningReward, UndergroundMiningState } from './underground-mining.js';
+import {mineSnowSiteIds} from '../shared/underground-gameplay-protocol.js';
+import {snowResourceLimit} from '../shared/snow-stock.js';
 
-type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number> };
+type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[] };
 type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory> };
 const principal=(id:string)=>/^[a-f0-9]{32}$/.test(id);
 const mineral=(id:string)=>/^[a-z0-9][a-z0-9-]{0,63}$/.test(id);
@@ -16,6 +18,8 @@ export function createUndergroundInventoryStore(dir:string){
  function valid(s:State){
   return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
    !!s.players&&typeof s.players==='object'&&Object.entries(s.players).every(([id,p])=>principal(id)&&typeof p.pickaxe==='boolean'&&
+    (p.snowballs===undefined||Number.isInteger(p.snowballs)&&p.snowballs>=0&&p.snowballs<=snowResourceLimit)&&
+    (p.collectedSnow===undefined||Array.isArray(p.collectedSnow)&&p.collectedSnow.every(k=>mineSnowSiteIds.includes(k))&&new Set(p.collectedSnow).size===p.collectedSnow.length)&&
     [p.fragments,p.cores].every(b=>!!b&&typeof b==='object'&&Object.entries(b).every(([k,v])=>mineral(k)&&Number.isSafeInteger(v)&&v>=0)));
  }
  if(!valid(state))throw Error('Invalid underground inventory state');
@@ -29,6 +33,15 @@ export function createUndergroundInventoryStore(dir:string){
  return {
   mining:()=>structuredClone(state.mining),
   inventory(id:string){if(!principal(id))return;return structuredClone(state.players[id]??{pickaxe:false,fragments:{},cores:{}});},
+  async collectSnowballOnce(id:string,siteId:string){
+   if(!principal(id)||!mineSnowSiteIds.includes(siteId))return 'rejected' as const;
+   const old=state.players[id];
+   if(old?.collectedSnow?.includes(siteId))return 'already-collected' as const;
+   if((old?.snowballs??0)>=snowResourceLimit)return 'rejected' as const;
+   const next=structuredClone(state),b=bag(next,id);
+   b.snowballs=(b.snowballs??0)+1;b.collectedSnow=[...(b.collectedSnow??[]),siteId];
+   save(next);return 'granted' as const;
+  },
   async grantPickaxeOnce(id:string){
    if(!principal(id))return 'rejected' as const;
    if(state.players[id]?.pickaxe)return 'already-granted' as const;

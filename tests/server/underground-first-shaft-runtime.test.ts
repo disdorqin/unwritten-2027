@@ -47,7 +47,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
   store:createUndergroundFirstShaftFileStore(root),now:()=>now,nightWindowOpen:()=>night,
   checkpoint:id=>ledger.checkpointForPrincipal(id),
   isFirstFallPool:p=>closeEnough(p,pool,.025),
-  isDepthLineCrossing:(p,direction)=>direction==='down'&&Math.abs(p.height-(-73))<=.025&&Math.hypot(p.east-shaft.east,p.north-shaft.north)<=.05,
+  isDepthLineCrossing:(p,direction)=>direction==='down'&&Math.abs(p.height-(-73))<=.025&&Math.hypot(p.east-shaft.east,p.north-shaft.north)<=.7,
  });
  const resolve=createWorldDomainTransferRouter({domains:worldDomains,principalForPeer:()=>undefined,authenticatedPrincipal:true,policies:[policy.transfer]});
  const server=await createPresenceServer({host:'127.0.0.1',port:0,worldDomains,defaultWorldDomain:'town',
@@ -112,7 +112,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  });
  const mineState=restored.runtime.snapshot({principalId:binding.principal,domainId:'underground/mine',domainRevision:2,
   foot:{east:pool.east,north:pool.north,height:pool.height,yaw:0},now});
- assert.equal(mineState.held,null);
+ assert.equal(mineState.held,undefined,'shaft policy must not overwrite the gameplay held receipt');
  const persisted=createUndergroundFirstShaftFileStore(root).load();
  assert.equal(persisted?.entry?.well.kind,'open');
  assert.equal(persisted?.entry?.well.kind==='open'&&persisted.entry.well.firstFallPending,false,

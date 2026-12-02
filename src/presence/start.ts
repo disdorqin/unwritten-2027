@@ -25,6 +25,7 @@ import {createUndergroundWaterState,type UndergroundWaterState} from './undergro
 import {createInterlayerFileStore,type InterlayerStore} from './underground-interlayer-transport.js';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
 import {createUndergroundInventoryStore} from './underground-inventory-store.js';
+import {createUndergroundFirstShaftFileStore} from './underground-first-shaft-runtime.js';
 
 export type PresenceWorldTransferResolver = NonNullable<
   NonNullable<Parameters<typeof createPresenceServer>[0]>['resolveWorldDomainTransfer']
@@ -46,7 +47,7 @@ export type PresenceStartOptions = Readonly<{
   /** Server-owned policies only, supplied by the real geometry/receipt owner. */
   worldTransferPolicies?: readonly WorldTransferPolicy[];
   /** Trusted mounted service factory, using the same durable reducer and dawn epoch. */
-  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
+  createCablePolicy?: (context:Readonly<{authority:ReturnType<typeof createCableLineAuthority>;now:()=>number;dawnEpoch:number;water?:UndergroundWaterState;undergroundInventory?:ReturnType<typeof createUndergroundInventoryStore>;firstShaft?:{store:ReturnType<typeof createUndergroundFirstShaftFileStore>;nightWindowOpen:()=>boolean};interlayer?:{store:InterlayerStore;checkpoint:(id:string)=>GuestCheckpoint|undefined}}>)=>MountedCablePolicy|Promise<MountedCablePolicy>;
 }>;
 
 const legacyPresenceRoomPorts = Object.freeze([
@@ -132,7 +133,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,...(guestDirectory&&guestLedger?{undergroundInventory:createUndergroundInventoryStore(guestDirectory),interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,...(guestDirectory&&guestLedger?{undergroundInventory:createUndergroundInventoryStore(guestDirectory),firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
       ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[])],authenticatedPrincipal:true}):undefined;

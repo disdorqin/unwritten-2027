@@ -29,10 +29,11 @@ test('the original pickaxe and ore authorities execute only through one authenti
  const ledger=createAnonymousGuestLedger(root,{secureCookie:false});
  const inventory=createUndergroundInventoryStore(root);
  let miningState:UndergroundMiningState|undefined,now=Date.now();
- const snowballSites=Array.from({length:6},(_,i)=>({id:`mine-snow-${i+1}`,at:{...target,east:target.east+i*.1}}));
+ const snowballSites=Array.from({length:6},(_,i)=>({id:`mine1/snow/90-A-0${i+1}`,at:{...target,east:target.east+i*.1}}));
  const collectedSnowballs=new Set<string>();
  const host={ores:ore,openings:[],pickaxeSite:{domainId:layer,east:target.east,north:target.north,height:target.height},now:()=>now,
   strikeDelayMs:()=>100,
+  readInventory:inventory.inventory,
   acceptMining(context:any,sequence:number,intent:any){
    const bag=inventory.inventory(context.principalId);if(!bag?.pickaxe||intent.operation!=='strike'||intent.targetId!=='qb-vein')return;
    // The fixture's server sight test is deliberately independent of client-provided feet/held/ray fields.
@@ -73,14 +74,14 @@ test('the original pickaxe and ore authorities execute only through one authenti
  const sendAction=async(intent:Record<string,unknown>)=>{const v=frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.version??0;
   socket!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent}));
   return eventually(()=>frames.filter(x=>x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>v));};
- await sendPose();await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});
+ await sendPose();const picked=await sendAction({action:'pickaxe',operation:'claim',siteId:'mine-camp-old-pickaxe'});assert.equal(picked.held,'pickaxe');assert.equal(picked.pickaxe.claimed,true);
  assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
- await sendAction({action:'claim-pickaxe',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
- await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
- await sendAction({action:'collect-snowball',siteId:'mine-snow-1',count:999});
+ await sendAction({action:'pickaxe',operation:'claim',siteId:'mine-camp-old-pickaxe'});assert.equal(inventory.inventory(binding.principal)?.pickaxe,true);
+ await sendAction({action:'snow-combat',operation:'gather',siteId:'mine1/snow/90-A-01',count:999});
+ const gathered=await sendAction({action:'snow-combat',operation:'gather',siteId:'mine1/snow/90-A-01',count:999});assert.equal(gathered.snowCombat.ammo,1);
  assert.equal(collectedSnowballs.size,1,'one real registered snowball site grants at most one durable receipt');
  inTransit=true;
- socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'collect-snowball',siteId:'mine-snow-2'}}));
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'snow-combat',operation:'gather',siteId:'mine1/snow/90-A-02'}}));
  await delay(100);assert.equal(collectedSnowballs.size,1,'transport blocks inventory actions even at a previously accepted foot');
  inTransit=false;
  // Claims embedded in a mining message (position, held slot, reward) are ignored; the host derives all three.
