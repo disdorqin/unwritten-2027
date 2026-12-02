@@ -1243,8 +1243,8 @@ export function createTownPresence(
     },
     currentRoom:()=>domain,
     summitPassportAvailable: () => haveId && summitPassportSupported,
-    requestSummitPassport(action: SummitPassportAction) {
-      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action }));
+    requestSummitPassport(action: SummitPassportAction, claimWing = false) {
+      return summitPassportSupported && sendEvent(JSON.stringify({ type: 'event', kind: 'summit-passport', action, ...(claimWing&&action==='status'?{claimWing:true}:{}) }));
     },
     onSummitPassport(handler: (reply: SummitPassportReply) => void) { onSummitPassport = handler; },
     onCeremonyArrival(handler: (landing: CeremonyArrival) => void) {

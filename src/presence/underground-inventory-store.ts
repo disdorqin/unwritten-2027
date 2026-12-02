@@ -11,7 +11,7 @@ import {starportAssemblyParts,type StarportAssemblyPart,type StarportAssemblySta
 type EquipmentReceipt = Readonly<{receiptId:string;part:StarportAssemblyPart;accepted:true}>;
 type StoredAssembly = Pick<StarportAssemblyState,'revision'|'installed'|'ignited'>;
 type Inventory = { pickaxe:boolean; fragments:Record<string,number>; cores:Record<string,number>; snowballs?:number; collectedSnow?:string[];
- boosterReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly };
+ boosterReceipt?:string; snowWingReceipt?:string; fuelSeconds?:number; assembly?:StoredAssembly };
 type State = { version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState };
 const iceShard='ice-crystal-shard',stardust='stardust';
 const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
@@ -36,8 +36,9 @@ export function createUndergroundInventoryStore(dir:string){
    (!s.forge||s.forge.version===2&&count(s.forge.revision)&&typeof s.forge.coreInstalled==='boolean'&&Array.isArray(s.forge.receipts))&&
    !!s.players&&typeof s.players==='object'&&Object.entries(s.players).every(([id,p])=>principal(id)&&typeof p.pickaxe==='boolean'&&
     (p.boosterReceipt===undefined||typeof p.boosterReceipt==='string'&&p.boosterReceipt.startsWith('f2/'+id+'/')&&s.forge?.receipts.some(r=>r.playerId===id&&r.action==='collect'&&p.boosterReceipt==='f2/'+id+'/'+r.revision))&&
+    (p.snowWingReceipt===undefined||p.snowWingReceipt==='summit-wing/'+id)&&
     (p.fuelSeconds===undefined||Number.isFinite(p.fuelSeconds)&&p.fuelSeconds>=0)&&
-    (p.assembly===undefined||validAssembly(p.assembly)&&(!p.assembly.installed.includes('booster')||!!p.boosterReceipt))&&
+    (p.assembly===undefined||validAssembly(p.assembly)&&(!p.assembly.installed.includes('booster')||!!p.boosterReceipt)&&(!p.assembly.installed.includes('snow-wing')||!!p.snowWingReceipt)&&!p.assembly.installed.includes('navigation-core'))&&
     (p.snowballs===undefined||Number.isInteger(p.snowballs)&&p.snowballs>=0&&p.snowballs<=snowResourceLimit)&&
     (p.collectedSnow===undefined||Array.isArray(p.collectedSnow)&&p.collectedSnow.every(k=>mineSnowSiteIds.includes(k))&&new Set(p.collectedSnow).size===p.collectedSnow.length)&&
     [p.fragments,p.cores].every(b=>!!b&&typeof b==='object'&&Object.entries(b).every(([k,v])=>mineral(k)&&Number.isSafeInteger(v)&&v>=0)));
@@ -73,11 +74,19 @@ export function createUndergroundInventoryStore(dir:string){
    }
    save(next);return true;
   },
-  /** Exact D receipt shape. No receipt for snow-wing/navigation-core until
-   * their original authorities commit; installed boosters cannot be reused. */
+  /** Only the authenticated summit rack handler calls this after the
+   * original persistent passport has confirmed registration. */
+  claimSummitWing(id:string,guard:()=>boolean){
+   if(!principal(id)||!guard())return false;
+   if(state.players[id]?.snowWingReceipt)return true;
+   const next=structuredClone(state);bag(next,id).snowWingReceipt='summit-wing/'+id;save(next);return true;
+  },
+  snowWingClaimed:(id:string)=>principal(id)&&!!state.players[id]?.snowWingReceipt,
+  /** Installed equipment remains owned but its receipt cannot be reused. */
   equipmentReceipt(id:string,part:StarportAssemblyPart):EquipmentReceipt|undefined{
-   if(!principal(id)||part!=='booster')return;
-   const b=state.players[id];if(b?.boosterReceipt&&!b.assembly?.installed.includes(part))return {receiptId:b.boosterReceipt,part,accepted:true};
+   if(!principal(id))return;
+   const b=state.players[id],receipt=part==='booster'?b?.boosterReceipt:part==='snow-wing'?b?.snowWingReceipt:undefined;
+   if(receipt&&!b?.assembly?.installed.includes(part))return {receiptId:receipt,part,accepted:true};
   },
   readAssembly(id:string){if(principal(id))return structuredClone(state.players[id]?.assembly??emptyAssembly());},
   fuelSeconds(id:string){if(principal(id))return state.players[id]?.fuelSeconds??0;},
@@ -88,7 +97,8 @@ export function createUndergroundInventoryStore(dir:string){
    const added=assembly.installed.filter(p=>!prior.installed.includes(p));
    // Each placement consumes exactly one accepted receipt; ignition may not
    // add parts. Other equipment producers remain explicitly unavailable.
-   if(assembly.ignited||added.length!==1||added[0]!=='booster'||!b?.boosterReceipt||receiptIds.length!==1||receiptIds[0]!==b.boosterReceipt)return false;
+   const receipt=added[0]==='booster'?b?.boosterReceipt:added[0]==='snow-wing'?b?.snowWingReceipt:undefined;
+   if(assembly.ignited||added.length!==1||!receipt||receiptIds.length!==1||receiptIds[0]!==receipt)return false;
    if(!guard()||(state.players[id]?.assembly?.revision??0)!==expectedRevision)return false;
    const next=structuredClone(state);bag(next,id).assembly={revision:assembly.revision,installed:[...assembly.installed],ignited:false};save(next);return true;
   },

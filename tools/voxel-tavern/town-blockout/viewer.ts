@@ -43,6 +43,7 @@ import {certifyR31FrontTrail,mountR31FrontTrailGuides} from './town-r31-front-tr
 import {finishNightBAuditAsync} from './town-night-b-audit-slices';
 import {hikingProgress,type HikingSurface} from './town-a32-summit-hiking';
 import {createA32PassportInput} from './town-a32-passport-input';
+import {isWithinSummitWingRackReach} from '../../../src/shared/summit-wing-pickup';
 import {takeTownTerrain,townTerrainPreloadStats} from './town-a32-terrain-preload';
 import {warmA32SummitMeshes} from './town-a32-gpu-warmup';
 import {createNightBCablePresentation,createNightBCableAudio} from './town-night-b-cable-presentation';
@@ -1931,6 +1932,12 @@ function summitPassportAction(){
  if(!walking||homeReturn||seated||boardingGround||airHeight!==undefined||sledRide.active()||cableController.riding()||houseDoorTravel||dreamInMine())return;
  const rear=cloudRoute.active(),foot={east:x-(rear?300:0),north:n-(rear?676:0),height:ground};
  const valid=()=>walking&&!homeReturn&&!seated&&!boardingGround&&airHeight===undefined&&!sledRide.active()&&!cableController.riding()&&!houseDoorTravel&&!dreamInMine()&&rear===cloudRoute.active()&&Math.hypot(x-(rear?300:0)-foot.east,n-(rear?676:0)-foot.north)<.15&&Math.abs(ground-foot.height)<.08;
+ const wingClaim=summitPassportInput.claimAction(()=>{
+  if(!rear||!valid()||!isWithinSummitWingRackReach(foot))return false;
+  const rack=cloudRoute.scene.getObjectByName('main-summit-wing-rack');if(!rack)return false;
+  for(let p:typeof rack|null=rack;p;p=p.parent)if(!p.visible)return false;
+  const h=cloudRoute.surveyedSupport(x,n);return h!==undefined&&Math.abs(h-ground)<=.08&&!cloudRoute.surveyedBlocked(x,n,ground);
+ });if(wingClaim)return wingClaim;
  return summitPassportInput.action(rear?'rear':'front',foot,stamp=>{
   const root=rear?cloudRoute.scene:scene,name=stamp==='cloud-stamp'?'cloud-deck-registration-monument':'main-summit-hut-and-registration';
   const model=root.getObjectByName(name);if(!model)return false;
@@ -1949,7 +1956,7 @@ function showSummitStatus(now:number){
  const s=cloudRoute.state();
  summitPassportInput.tick(presence.currentRoom());
  const progress=summitPassportInput.progress();
- const passportText=progress?`主峰护照 ${Number(progress.cloudStamped)+Number(progress.summitStamped)}/2 · ${progress.summitRegistered?'已登记（雪翼领取资格）':'未登记'}`:'主峰护照 · 未连接权威';
+ const passportText=progress?`主峰护照 ${Number(progress.cloudStamped)+Number(progress.summitStamped)}/2 · ${progress.snowWingClaimed?'雪翼已领取':progress.summitRegistered?'已登记（雪翼领取资格）':'未登记'}`:'主峰护照 · 未连接权威';
  if(summitPassportStatus.textContent!==passportText)summitPassportStatus.textContent=passportText;
  summitStatus.hidden=!!cableFrame?.whiteout;
  summitStatus.style.display=cableFrame?.whiteout?'none':'block';

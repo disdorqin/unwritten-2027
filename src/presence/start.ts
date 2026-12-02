@@ -135,7 +135,8 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
   try{
   cableLineAuthority=createCableLineAuthority(Date.now,guestDirectory?createCableLineFileStore(guestDirectory):undefined);
   const water=createUndergroundWaterState({dawnEpoch:townNight!.dawnEpoch!,now:Date.now});
-  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:options.forgePolicy,...(guestDirectory&&guestLedger?{undergroundInventory:createUndergroundInventoryStore(guestDirectory),firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
+  const undergroundInventory=guestDirectory&&guestLedger?createUndergroundInventoryStore(guestDirectory):undefined;
+  cablePolicy=await options.createCablePolicy?.({authority:cableLineAuthority,now:Date.now,dawnEpoch:townNight!.dawnEpoch!,water,forgePolicy:options.forgePolicy,...(guestDirectory&&guestLedger?{undergroundInventory,firstShaft:{store:createUndergroundFirstShaftFileStore(guestDirectory),nightWindowOpen:()=>server?.townNightFeed?.snapshot().canEnterRestricted===true},interlayer:{store:createInterlayerFileStore(guestDirectory),checkpoint:guestLedger.checkpointForPrincipal}}:{})});
   const guestRouter=guestLedger?createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,
     principalForPeer:()=>undefined,policies:[...(options.worldTransferPolicies??[]),...(cablePolicy?.worldTransferPolicies??[]),
       ...(cablePolicy?.firstShaftPolicy?[cablePolicy.firstShaftPolicy.transfer]:[])],authenticatedPrincipal:true}):undefined;
@@ -152,6 +153,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
       undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
+    ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),
     cableLineAuthority,
     ...(passport?{summitPassportGuest:{authority:passport,room:'town' as const}}:{}),
     ...(passportDir?{summitPassportHost:{cloudDeckHeight:347,resolvePosition:()=>undefined,persistence:{resolveProfileKey:()=>undefined,store:createSummitPassportFileStore(passportDir)}}}:{}),

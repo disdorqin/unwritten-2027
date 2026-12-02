@@ -63,4 +63,19 @@ test('F2 reducer persists material debit, accepted booster receipt, fuel, and as
  assert.deepEqual(store.readAssembly(owner),{revision:1,installed:['booster'],ignited:false});
  assert.equal(store.commitAssembly(owner,0,assembly,[receipt.receiptId],()=>true),false);
  assert.equal(store.commitAssembly(owner,1,{revision:2,carried:[],installed:['booster','snow-wing','navigation-core'],ignited:true},[],()=>true),false);
+ // The trusted claim boundary is tested via the real passport WS suite.
+ assert.equal(store.claimSummitWing(owner,()=>false),false);
+ assert.equal(store.claimSummitWing(owner,()=>true),true);
+ const wing=store.equipmentReceipt(owner,'snow-wing')!;
+ assert.equal(wing.part,'snow-wing');
+ assert.equal(store.equipmentReceipt(other,'snow-wing'),undefined);
+ const both={revision:2,carried:[],installed:['booster','snow-wing'] as const,ignited:false};
+ assert.equal(store.commitAssembly(owner,1,both,[receipt.receiptId],()=>true),false);
+ assert.equal(store.commitAssembly(owner,1,both,[wing.receiptId],()=>true),true);
+ store=createUndergroundInventoryStore(dir);
+ assert.equal(store.snowWingClaimed(owner),true);
+ assert.equal(store.equipmentReceipt(owner,'snow-wing'),undefined);
+ assert.equal(store.claimSummitWing(owner,()=>true),true);
+ assert.equal(store.equipmentReceipt(owner,'snow-wing'),undefined);
+ assert.deepEqual(store.readAssembly(owner)?.installed,['booster','snow-wing']);
 });

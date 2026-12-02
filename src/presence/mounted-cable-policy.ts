@@ -35,6 +35,7 @@ export type MountedCablePolicy=Readonly<{
  /** Optional original underground gameplay policies installed on this same Presence authority. */
  undergroundGameplayRuntime?:MountedUndergroundRuntime;
  undergroundForgeRuntime?:MountedUndergroundRuntime;
+ supportsSummitWingClaim?:(foot:CableRideLanding)=>boolean;
  worldTransferPolicies?:readonly WorldTransferPolicy[];
  dispose?:()=>void;
 }>;

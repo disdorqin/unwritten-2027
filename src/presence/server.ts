@@ -34,6 +34,8 @@ import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-poli
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
 import {parseMineGameplayIntent,parseForgeIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
+import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
+import type {createUndergroundInventoryStore} from './underground-inventory-store.js';
 import {summitGuestPassportPosition,type SummitPassportRoom,type createSummitPassportGuestAuthority} from './summit-passport-guest.js';
 import { snowWallBuildLayers } from '../shared/snow-stock.js';
 import {
@@ -169,6 +171,7 @@ type Options = {
   ceremonyStartAt?: number;
   bellConfig?: Partial<BellConfig>;
   summitPassportHost?: SummitPassportHost;
+  summitWingInventory?:{store:ReturnType<typeof createUndergroundInventoryStore>;supportsFoot:(foot:CableRideLanding)=>boolean};
   /** Optional, explicitly approved location-gated guest passport, shared across outdoor rooms. */
   summitPassportGuest?: {authority:ReturnType<typeof createSummitPassportGuestAuthority>;room:SummitPassportRoom};
   /** S2 结构化连接日志的注入点；默认 console.log。 */
@@ -1858,10 +1861,26 @@ export async function createPresenceServer(options: Options = {}) {
             if(!summitPassport||!options.mountedGuestMotion||!principal||!options.anonymousGuest.principal(principal,peer))return;
             const room=peer.worldDomain;
             const position=(room==='mountain'||room==='summit')&&!cableRideStore.get(String(peer.id))?summitGuestPassportPosition(room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose):undefined;
+            const claim=action==='status'&&'claimWing' in message&&message.claimWing===true;
+            const equipment=options.summitWingInventory,revision=peer.worldRevision;
             return summitPassport.requestProfile('persistent-guest:'+principal,position,action).then(reply=>{
-              if(peers.get(peer.id)===peer&&options.anonymousGuest?.principal(principal,peer))send(peer,JSON.stringify(reply));
+              if(peers.get(peer.id)!==peer||!options.anonymousGuest?.principal(principal,peer))return;
+              if(!equipment)return send(peer,JSON.stringify(claim?{...reply,result:'unavailable'}:reply));
+              const guard=()=>{
+                if(peer.worldDomain!=='summit'||peer.worldRevision!==revision||cableRideStore.get(String(peer.id))||!options.anonymousGuest?.principal(principal,peer))return false;
+                const p=summitGuestPassportPosition('summit',peer.record,now()-(peer.recordAt??-Infinity),peer.pose);
+                return !!p&&p.area==='summit'&&summitWingPickupAvailability(p,false,reply.progress)==='available'&&
+                  equipment.supportsFoot({east:p.east+300,north:p.north+676,height:p.height,yaw:0});
+              };
+              let result=reply.result;
+              if(claim&&result==='ok'){
+                if(!reply.progress.snowWingEligible)result='previous-stamp';
+                else try{if(!equipment.store.claimSummitWing(principal,guard))result='position';}catch{result='storage';}
+              }
+              send(peer,JSON.stringify({...reply,result,progress:{...reply.progress,snowWingClaimed:reply.progress.snowWingEligible&&equipment.store.snowWingClaimed(principal)}}));
             });
           }
+          if('claimWing' in message&&message.claimWing===true){send(peer,JSON.stringify(summitPassportUnavailable(action)));return;}
           const guest = options.summitPassportGuest;
           if (guest) return guest.authority.request(peer.passportProfileKey,summitGuestPassportPosition(guest.room,peer.record,now()-(peer.recordAt??-Infinity),peer.pose),action).then(reply => {
             if (peers.get(peer.id) === peer) send(peer, JSON.stringify(reply));

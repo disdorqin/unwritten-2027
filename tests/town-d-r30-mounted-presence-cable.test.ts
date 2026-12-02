@@ -21,6 +21,9 @@ test('certify real mounted two-line services, use canonical clocks and support f
  try{
   console.log('mounted authority certificate',policy.certification);
   console.log('actual starport ground-roll certificate',policy.starport);
+  const wing={east:366.62,north:1692.10,height:800,yaw:0};
+  assert.equal(policy.supportsSummitWingClaim(wing),true,'actual mounted summit wing rack standing foot');
+  assert.equal(policy.supportsSummitWingClaim({...wing,height:802}),false);
   assert.equal(policy.starport.domain,'mountain');
   assert.equal(policy.starport.assemblySupported,true);
   assert.equal(policy.starport.certificate.ok,true,JSON.stringify(policy.starport));
