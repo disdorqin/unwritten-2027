@@ -77,6 +77,100 @@ test('GD actual mounted Presence WS launch, scheduled controls and durable rolli
   assert.ok(inventory.commitAssembly(id,3,{revision:4,carried:[],installed,ignited:true},[],()=>true));
   const foot={...policy.starport.runway.start,yaw:Math.PI/2};
   assert.ok(ledger!.commit(id,owner,auth.checkpoint,{domain:'mountain',revision:1,foot}));ledger!.release(id,owner);
+  if(process.env.GD_FULL_FLIGHT_POLL==='1'){
+   let session='';
+   const feed=(data:any)=>{
+    for(const m of data.messages??[]){if(m.t!=='text')continue;const f=JSON.parse(m.d);
+     if(f.kind==='flight-runtime')state=f.state;else{frames.push(f);if(frames.length>100)frames.shift();}
+    }
+   };
+   async function post(path:string,body:unknown={}){
+    const r=await fetch(base()+path,{method:'POST',headers:{'content-type':'application/json',cookie,...(session?{'x-presence-session':session}:{})},body:JSON.stringify(body)});
+    assert.equal(r.status,200);return r.json() as Promise<any>;
+   }
+   async function joinPoll(){state=undefined;frames=[];const data=await post('/presence/poll/join',{name:'GD-flight-poll'});session=data.session;feed(data);return frames.find(f=>f.self);}
+   const poll=async(events:unknown[]=[],pose?:Buffer)=>feed(await post('/presence/poll',{...(pose?{state:pose.toString('base64')}:{}),events:events.map(e=>({t:'text',d:JSON.stringify(e)}))}));
+   const intent=(i:unknown)=>({type:'event',kind:'flight-action',domainRevision:1,intent:i});
+   // Initialization waits for accepted pedestrian position before launch.
+   assert.equal((await joinPoll()).worldDomain,'mountain');
+   const local=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(x=>x.id==='mountain')!,foot)!;
+   const pose=Buffer.alloc(12);[0,Math.round(local.east*100),Math.round(local.north*100),Math.round(local.height*100),16384,1].forEach((v,i)=>pose.writeUInt16LE(v,i*2));
+   now+=100;await poll([],pose);
+   for(let i=0;i<20&&!state?.launchReady;i++){now+=100;await delay(15);await poll([],pose);}
+   assert.ok(state?.launchReady);
+   await poll([intent({action:'launch'})]);
+   // Frozen-clock startup acknowledgements; flight time has not advanced.
+   for(let i=0;i<40&&!state?.flight?.flight;i++){await delay(15);await poll();}
+   assert.ok(state?.flight?.flight);
+   await poll([{type:'event',kind:'world-domain-transfer',targetDomain:'sky',requestId:'gd-poll-flight-premature'}]);
+   for(let i=0;i<30&&!frames.some(f=>f.requestId==='gd-poll-flight-premature');i++){await delay(15);await poll();}
+   assert.equal(frames.find(f=>f.requestId==='gd-poll-flight-premature')?.kind,'rejected');
+   const clamp=(v:number)=>Math.max(-1,Math.min(1,v)),angle=(v:number)=>Math.atan2(Math.sin(v),Math.cos(v));
+   let sequence=0,stage='climb',high=347,cloud=false,above=false,steps=0,lastTurn=0;
+   const start=performance.now(),roundTrips:number[]=[];
+   for(let j=0;j<800;j++){
+    const p=state!.flight!.flight!;
+    if(p.phase==='landed')break;
+    // Low-rate test pilot estimates the age of its last received sample
+    // for steering only. It never publishes an estimated pose or changes
+    // server collision/integration. Normal 2Hz round trips remain intact.
+    const at={...p.point};let heading=p.heading,bank=p.bank;
+    const age=Math.max(0,Math.min(.7,steps*.1-p.elapsed));
+    if(p.phase==='airborne')for(let left=age;left>1e-8;){
+     const dt=Math.min(left,.05);left-=dt;
+     bank+=Math.max(-2.1*dt,Math.min(2.1*dt,lastTurn*Math.PI*35/180-bank));
+     heading=angle(heading+bank*Math.min(1.6,18/Math.max(8,p.speed))*dt);
+     at.east+=Math.sin(heading)*p.speed*dt;at.north+=Math.cos(heading)*p.speed*dt;
+    }
+    let throttle:'full'|'off'='full',pitch=1,turn=0;
+    if(p.phase==='airborne'){
+     high=Math.max(high,at.height);cloud||=p.airspace==='cloud-belt';above||=p.airspace==='above-clouds';
+     if(stage==='climb'&&at.height>=810)stage='southwest';
+     if(stage==='southwest'&&Math.hypot(at.east-170,at.north+175)<25)stage='west';
+     if(stage==='west'&&Math.hypot(at.east+14,at.north+175)<30)stage='approach';
+     if(stage==='climb')turn=1;
+     else if(stage==='southwest'||stage==='west'){
+      const t=stage==='southwest'?{east:170,north:-175}:{east:-14,north:-175};
+      turn=clamp(1.6*angle(Math.atan2(t.east-at.east,t.north-at.north)-heading));throttle=at.height>776.5?'off':'full';pitch=.4;
+     }else{turn=clamp(1.4*angle(Math.atan2(clamp((-14-at.east)/25)*.7,1)-heading));pitch=0;throttle='off';}
+    }
+    // One real HTTP control each 500ms of simulated flight. The harness
+    // only observes the runtime to pace the existing fixed timer; all
+    // navigation/control/landing decisions use the actual HTTP snapshots.
+    lastTurn=turn;
+    const t=performance.now();await poll([intent({action:'controls',controls:{sequence:++sequence,throttle,pitch,turn}})]);roundTrips.push(performance.now()-t);
+    let committed=await runtime!.snapshot(id,1);
+    for(let i=0;i<100&&committed?.flight?.inputSequence!==sequence;i++){await delay(2);committed=await runtime!.snapshot(id,1);}
+    assert.equal(committed?.flight?.inputSequence,sequence,'POLL control durably accepted');
+    for(let k=0;k<5;k++){
+     if(committed?.flight?.flight?.phase==='landed')break;
+     const previous=committed?.flight?.flight?.elapsed??-1;
+     now+=100;
+     for(let i=0;i<100;i++){
+      await delay(3);committed=await runtime!.snapshot(id,1);
+      if(committed?.flight?.flight&&committed.flight.flight.elapsed>previous+1e-5)break;
+     }
+     assert.ok(committed?.flight?.flight&&committed.flight.flight.elapsed>previous+1e-5,'fixed server tick committed');
+     assert.equal(committed.flight.flight.recovery,null,JSON.stringify(committed.flight.flight));steps++;
+    }
+    // No extra HTTP reads between control requests: the next control
+    // is based on the previous poll response, as in the real 2Hz client.
+    if(j%80===0)console.log('POLL route',j,steps,state?.flight?.flight?.phase,state?.flight?.flight?.point);
+    if(committed?.flight?.flight?.phase==='landed'){
+     now+=100;await delay(15);await poll();break;
+    }
+   }
+   assert.equal(state?.flight?.flight?.phase,'landed',JSON.stringify(state));
+   assert.ok(state?.awaitingSky&&cloud&&above);assert.ok(state.flight!.flight!.fuelSeconds>0);
+   await poll([{type:'event',kind:'world-domain-transfer',targetDomain:'sky',requestId:'gd-poll-flight-complete'}]);
+   for(let i=0;i<30&&!frames.some(f=>f.requestId==='gd-poll-flight-complete');i++){await delay(15);await poll();}
+   const done=frames.find(f=>f.requestId==='gd-poll-flight-complete');assert.equal(done?.kind,'accepted',JSON.stringify(done));assert.equal(done.revision,2);
+   const final=state.flight.flight;
+   await post('/presence/poll/leave');session='';await close();await boot();
+   const restored=await joinPoll();assert.equal(restored.worldDomain,'sky');assert.equal(restored.worldRevision,2);assert.ok(Math.abs(restored.restoredWorldFoot.height-750)<.03);
+   const sorted=roundTrips.sort((a,b)=>a-b);
+   console.log(JSON.stringify({kind:'full-poll-aircraft',steps,controls:sequence,high,wallMs:performance.now()-start,p95ControlRequestMs:sorted[Math.floor(sorted.length*.95)],final,restored:restored.restoredWorldFoot}));return;
+  }
   assert.equal((await connect(cookie)).worldDomain,'mountain');
   const local=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(x=>x.id==='mountain')!,foot)!;
   const b=Buffer.alloc(12);[0,Math.round(local.east*100),Math.round(local.north*100),Math.round(local.height*100),16384,1].forEach((v,i)=>b.writeUInt16LE(v,i*2));
