@@ -66,6 +66,8 @@ export function createGoalBMountedAircraftWorld(front:ReturnType<typeof mountPro
   recoveryAt:()=>runway.start,
  };
  const certificate=surveyAircraftRunway(runway,world);
+ // Construct collision geometry during mounted-world installation, not the first airborne tick.
+ if(certificate.ok&&surveyed.assemblySupported&&!sky.prepareFlightCollision())throw new Error('Sky flight collision preparation failed');
  function landing(point:AircraftPoint){
   const foot=sky.landingFoot(point);
   if(foot)return {domainId:'sky' as const,foot};

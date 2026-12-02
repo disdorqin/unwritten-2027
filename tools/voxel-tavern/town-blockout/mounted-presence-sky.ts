@@ -96,5 +96,5 @@ export function createMountedPresenceSky(){
    p=next;
   }
  }
- return {supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
+ return {prepareFlightCollision:()=>!!ready(),supportsStep,landingFoot,flightSurfaceAt,flightBlocked,wingDeparture,orbitalApproach:()=>ready()?.orbitalApproach(),atOrbitalApproach:(p:AircraftPoint)=>ready()?.atOrbitalApproach(p)===true,dispose(){if(disposed)return;disposed=true;host?.dispose();host=undefined;root.clear();}};
 }

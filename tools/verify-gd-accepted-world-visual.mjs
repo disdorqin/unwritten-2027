@@ -27,7 +27,7 @@ const media={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'
 function serve(req,res){
  const name=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
  if(name==='/healthz'){res.writeHead(200,{'content-type':'text/plain','cache-control':'no-store'}).end('town-preview '+report.source+'\n');return;}
- const base=name.startsWith('/models/')?join(root,'public'):web;
+ const base=/^\/(?:models|images)\//.test(name)?join(root,'public'):web;
  const path=resolve(base,name==='/'?'town-blockout.html':name.slice(1));
  if(!path.startsWith(base+sep)){res.writeHead(404).end();return;}
  stat(path).then(s=>{if(!s.isFile()){res.writeHead(404).end();return;}res.writeHead(200,{'content-type':media[extname(path)]??'application/octet-stream','content-length':s.size});createReadStream(path).on('error',()=>res.destroy()).pipe(res);}).catch(()=>{res.writeHead(name==='/favicon.ico'?204:404).end();});
