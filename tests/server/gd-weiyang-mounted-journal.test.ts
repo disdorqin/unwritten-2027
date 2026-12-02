@@ -32,7 +32,7 @@ test('original ship geometry + real disk guest and car receipts + private wire, 
   }
  };
  try{
-  const req={method:'POST',url:'/presence/guest',headers:{'x-unwritten-guest':'1'}} as IncomingMessage;
+  const req={method:'POST',url:'/presence/guest',headers:{'x-unwritten-guest':'1'}} as unknown as IncomingMessage;
   const res={setHeader(k:string,v:string){if(k==='Set-Cookie')cookie=v.split(';')[0]!;},writeHead(){return this;},end(){}} as unknown as ServerResponse;
   ledger.respond(req,res);const request=()=>({headers:{cookie}} as IncomingMessage);
   const binding=ledger.bind(request(),owner)!;id=binding.principal;

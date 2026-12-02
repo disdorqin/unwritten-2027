@@ -27,7 +27,7 @@ test('GD isolated source-equivalent GC server: actual durable elevator WS and co
  const inventory=createUndergroundInventoryStore(dir),authority=createCableLineAuthority(()=>wall);
  const basePolicy=await createMountedPresenceCablePolicy({authority,now:()=>wall,dawnEpoch:wall-1000,undergroundInventory:inventory});
  const service=createGoalBExpeditionService(basePolicy);
- let ledger:ReturnType<typeof candidate.createAnonymousGuestLedger>,server:Awaited<ReturnType<typeof candidate.createPresenceServer>>|undefined;
+ let ledger!:ReturnType<typeof candidate.createAnonymousGuestLedger>,server:Awaited<ReturnType<typeof candidate.createPresenceServer>>|undefined;
  let runtime:MountedGoalBTransport|undefined,ws:WebSocket|undefined,frames:any[]=[],wing:SkyWingPacket|undefined,car:ElevatorPacket|undefined;
  const wait=async<T>(f:()=>T|undefined)=>{for(let i=0;i<1500;i++){const v=f();if(v!==undefined)return v;await delay(2);}throw Error('WS timeout '+JSON.stringify({wing,car,tail:frames.slice(-4)}));};
  const wingTransfer:WorldTransferPolicy={accepts:(s,t)=>s==='sky'&&['town','mountain','west','summit'].includes(t),resolve:(r,id)=>runtime?.transfer.resolve(r,id)??{kind:'rejected',reason:'locked'}};

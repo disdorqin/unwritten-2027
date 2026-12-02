@@ -19,7 +19,7 @@ test('real optimized ledger still checks owner, expected checkpoint, revocation,
  const candidate=await loadGDLedgerCacheCandidate(),dir=await mkdtemp(join(tmpdir(),'gd-cache-identity-'));
  let now=1000,ledger=candidate.createAnonymousGuestLedger(dir,{secureCookie:false,now:()=>now}),owner={},cookie='',status=0;
  function respond(url:string,old?:string){
-  const req={method:'POST',url,headers:{'x-unwritten-guest':'1',...(old?{cookie:old}:{})}} as IncomingMessage;
+  const req={method:'POST',url,headers:{'x-unwritten-guest':'1',...(old?{cookie:old}:{})}} as unknown as IncomingMessage;
   const res={setHeader(k:string,v:string){if(k==='Set-Cookie')cookie=v.split(';')[0]!;},writeHead(code:number){status=code;return this;},end(){}} as unknown as ServerResponse;
   ledger.respond(req,res);return status;
  }

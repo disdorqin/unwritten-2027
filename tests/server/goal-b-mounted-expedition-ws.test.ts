@@ -127,7 +127,7 @@ test('GD02 original tower to ship and six planetary landings and returns through
   assert.deepEqual(presenceLocalFootToWorld(registration,wire),lower);
   const next=service.expedition.step(hub,lower,259.2,256)!;
   assert.deepEqual(next,{east:259.2,north:256,height:-6});
-  assert.equal(service.policy.mountedGuestMotion!.supportsStep(hub,lower,next,0.2),true);
-  assert.equal(service.policy.mountedGuestMotion!.supportsStep(hub,lower,{...next,height:0},0.2),false);
+  assert.equal(service.policy.mountedGuestMotion!.supportsStep(hub,{...lower,yaw:0},{...next,yaw:0},0.2),true);
+  assert.equal(service.policy.mountedGuestMotion!.supportsStep(hub,{...lower,yaw:0},{...next,height:0,yaw:0},0.2),false);
  }finally{await close();service.policy.dispose();await rm(dir,{recursive:true,force:true});}
 });
