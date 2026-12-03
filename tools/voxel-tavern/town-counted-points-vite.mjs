@@ -53,6 +53,7 @@ const eligibility=(prefix)=>`
 import {Material as TownCountedMaterial} from '${prefix}materials/Material.js';
 import {isBrandedCountedCraterMaterial,isBrandedCountedLanternMaterial,isBrandedCountedTerrainMaterial} from '${craterRegistryId}';
 const townQaLanPreview=${process.env.TOWN_QA_LAN_BUILD==='1'};
+const townCountedRelease=${process.env.TOWN_COUNTED_POINT_RELEASE==='1'};
 function townQaPrivateHost(host){
  const octets=host.split('.');
  if(octets.length!==4||octets.some(x=>!/^\\d{1,3}$/.test(x)||+x>255))return false;
@@ -62,10 +63,10 @@ function townQaPrivateHost(host){
 const townCountedRequested=typeof location!=='undefined'&&
  (['127.0.0.1','localhost'].includes(location.hostname)||townQaLanPreview&&townQaPrivateHost(location.hostname))&&
  new URLSearchParams(location.search).get('pCountedPoints')==='1';
-const townCountedCraterRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1';
-const townCountedLanternRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedLantern')==='1';
-const townCountedTerrainRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedTerrain')==='1';
-const townCountedWideRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedWideLights')==='1';
+const townCountedCraterRequested=townCountedRelease||(townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1');
+const townCountedLanternRequested=townCountedRelease||(townCountedRequested&&new URLSearchParams(location.search).get('pCountedLantern')==='1');
+const townCountedTerrainRequested=townCountedRelease||(townCountedRequested&&new URLSearchParams(location.search).get('pCountedTerrain')==='1');
+const townCountedWideRequested=townCountedRelease||(townCountedRequested&&new URLSearchParams(location.search).get('pCountedWideLights')==='1');
 const townNavigator=globalThis.navigator;
 const townMobile=townNavigator?.userAgentData?.mobile===true||
  /Android|iPhone|iPad|iPod|Mobile/i.test(townNavigator?.userAgent??'')||
@@ -74,7 +75,8 @@ function townCountedPointCapacity(renderer){
  return townCountedWideRequested&&!townMobile&&renderer.capabilities.maxFragmentUniforms>=512?${wideCap}:${cap};
 }
 function townCountedCanUse(renderer,material,lights){
- return townCountedRequested&&renderer.getRenderTarget()===null&&!renderer.xr.isPresenting&&
+ const desktopRelease=townCountedRelease&&!townMobile&&renderer.capabilities.maxFragmentUniforms>=512;
+ return (townCountedRequested||desktopRelease)&&renderer.getRenderTarget()===null&&!renderer.xr.isPresenting&&
   renderer.capabilities.maxFragmentUniforms>=256&&
   (material.type==='MeshStandardMaterial'||material.type==='MeshLambertMaterial')&&
   material.customProgramCacheKey===TownCountedMaterial.prototype.customProgramCacheKey&&
@@ -171,15 +173,16 @@ export function transformTownCountedThree(rel,raw){
 /** Import from the voxel-tavern Vite config with the config's import.meta.url.
  * Environment is build-time opt-in, URL flag is separate runtime opt-in. */
 export function townCountedPointsVite(configUrl){
- if(process.env.TOWN_COUNTED_POINT_TRIAL!=='1')return null;
+ const useRelease=process.env.TOWN_COUNTED_POINT_RELEASE==='1';
+ if(!useRelease&&process.env.TOWN_COUNTED_POINT_TRIAL!=='1')return null;
  const req=createRequire(configUrl), pkg=resolve(dirname(req.resolve('three/src/Three.js')),'../package.json');
  if(JSON.parse(readFileSync(pkg,'utf8')).version!=='0.183.2')throw Error('counted-points requires Three 0.183.2');
  const root=resolve(dirname(pkg),'src'), seen=new Set();
- const craterEnabled=process.env.TOWN_COUNTED_CRATER_TRIAL==='1';
+ const craterEnabled=useRelease||process.env.TOWN_COUNTED_CRATER_TRIAL==='1';
  const craterOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/meteor-crater-surface.ts'));
- const lanternEnabled=process.env.TOWN_COUNTED_LANTERN_TRIAL==='1';
+ const lanternEnabled=useRelease||process.env.TOWN_COUNTED_LANTERN_TRIAL==='1';
  const lanternOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/landmark-market.ts'));
- const terrainEnabled=process.env.TOWN_COUNTED_TERRAIN_TRIAL==='1';
+ const terrainEnabled=useRelease||process.env.TOWN_COUNTED_TERRAIN_TRIAL==='1';
  const terrainOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/terrain-mesh.ts'));
  let craterLinked=false,lanternLinked=false,terrainLinked=false;
  for(const name of Object.keys(hashes))transformTownCountedThree(name,readFileSync(resolve(root,'renderers',name),'utf8'));

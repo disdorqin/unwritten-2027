@@ -7,7 +7,7 @@ services:
       dockerfile: tools/Dockerfile.town-preview
       args:
         TOWN_RELEASE: ${TOWN_RELEASE:?exact release SHA required}
-        TOWN_COUNTED_POINT_RELEASE: "${TOWN_COUNTED_POINT_RELEASE:-0}"
+        TOWN_COUNTED_POINT_RELEASE: "${TOWN_COUNTED_POINT_RELEASE:-1}"
     restart: unless-stopped
     environment:
       TOWN_PREVIEW_SITE: ${TOWN_PREVIEW_SITE:-town.disdorqin.cn}

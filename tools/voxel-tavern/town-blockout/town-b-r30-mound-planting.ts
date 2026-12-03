@@ -1,4 +1,4 @@
-import {BoxGeometry,CylinderGeometry,Color,DataTexture,Group,InstancedMesh,Matrix4,MeshStandardMaterial,NearestFilter,Quaternion,SRGBColorSpace,Vector3} from 'three';
+import {BoxGeometry,CylinderGeometry,Color,DataTexture,Group,InstancedMesh,Matrix4,MeshLambertMaterial,MeshStandardMaterial,NearestFilter,Quaternion,SRGBColorSpace,Vector3} from 'three';
 import type {Box} from './landmark-kit';
 import type {mountWestCraterRoad} from './town-za22-crater-road';
 import {moundCentre,slopeTreeCount,summitTreeCount,windFlagCount} from './town-mound-planting';
@@ -96,7 +96,9 @@ export function surveyBR30MoundPlanting(road:Road){
 type Family='bark'|'scar'|'iron'|'cloth'|'stone';
 type Part={family:Family;shape:'block'|'trunk';at:Vector3;size:Vector3;q:Quaternion;color:number};
 const palette:Record<Family,number>={bark:0x382d28,scar:0x69513d,iron:0x55514b,cloth:0x925944,stone:0x73675b};
-function surface(family:Family){
+type MoundMaterial=MeshStandardMaterial|MeshLambertMaterial;
+const moundLambertTrial=(import.meta.env?.VITE_TOWN_COUNTED_RELEASE==='1'&&typeof navigator!=='undefined'&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+function surface(family:Family):MoundMaterial{
  const size=16,rgba=new Uint8Array(size*size*4),rgb=palette[family];
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const grain=family==='bark'||family==='scar'?Math.sin(x*2.1+.2*Math.sin(y*.5)):.55*Math.sin(x*.7+y*.37);
@@ -104,6 +106,7 @@ function surface(family:Family){
   rgba.set([Math.round((rgb>>16&255)*v),Math.round((rgb>>8&255)*v),Math.round((rgb&255)*v),255],(y*size+x)*4);
  }
  const map=new DataTexture(rgba,size,size);map.colorSpace=SRGBColorSpace;map.magFilter=map.minFilter=NearestFilter;map.generateMipmaps=false;map.needsUpdate=true;
+ if(moundLambertTrial)return new MeshLambertMaterial({map,flatShading:true,vertexColors:false});
  return new MeshStandardMaterial({map,roughness:.98,flatShading:true,vertexColors:false,side:family==='cloth'?2:0});
 }
 /** Replace the old cone-only trees and bare poles inside the same LOD
@@ -115,7 +118,7 @@ export function installBR30MoundPlanting(road:Road){
  const group=new Group();group.name='b-r30-mound-planting';
  const parts:Part[]=[],boxes:Box[]=[],random=seeded(0xb1234),up=new Vector3(0,1,0);
  const unit=new BoxGeometry(1,1,1),taper=new CylinderGeometry(.65,1,1,6);
- const resources:{mesh:InstancedMesh;material:MeshStandardMaterial}[]=[];
+ const resources:{mesh:InstancedMesh;material:MoundMaterial}[]=[];
  function beam(family:Family,shape:Part['shape'],a:Vector3,b:Vector3,w:number,d:number,color=0xffffff){
   const dir=b.clone().sub(a),q=new Quaternion().setFromUnitVectors(up,dir.clone().normalize()),at=a.clone().add(b).multiplyScalar(.5);
   parts.push({family,shape,at,size:new Vector3(w,dir.length(),d),q,color});
@@ -172,7 +175,7 @@ export function installBR30MoundPlanting(road:Road){
   }
  }
  const audit=survey.routeAudit([...road.group.userData.colliders,...boxes]);
- const materials=new Map<Family,MeshStandardMaterial>();
+ const materials=new Map<Family,MoundMaterial>();
  for(const family of Object.keys(palette) as Family[])for(const shape of ['block','trunk'] as const){
   const items=parts.filter(p=>p.family===family&&p.shape===shape);if(!items.length)continue;
   let material=materials.get(family);if(!material){material=surface(family);materials.set(family,material);}

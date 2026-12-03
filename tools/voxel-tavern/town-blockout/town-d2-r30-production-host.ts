@@ -1016,6 +1016,14 @@ export function createTownD2R30ProductionHost(options: TownD2ProductionHostOptio
       if (detailFocus) setDetailFocus(detailFocus.east, detailFocus.north);
       return timings;
     },
+    async mountSummitFacilitiesAsync(yieldTask:()=>Promise<void>,cancelled:()=>boolean){
+      if(disposed||sectorInstalling)throw Error("Production host is not available for facilities");
+      await assembly.mountSummitFacilitiesAsync(yieldTask,()=>disposed||cancelled());
+      if(disposed||cancelled())throw Error("Summit facilities staging cancelled");
+      refreshRegistrationBoxes();
+      collectSleepers();
+      if(detailFocus)setDetailFocus(detailFocus.east,detailFocus.north);
+    },
     pendingDetails: () => assembly.pendingDetails(),
     setDetailFocus,
     windAt,

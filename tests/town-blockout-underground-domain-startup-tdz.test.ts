@@ -10,7 +10,7 @@ import type {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town
 const liveAnchor={east:-120,north:185,rimHeight:10.7773,yaw:0}as const;
 function actualSurfaceRoad():ReturnType<typeof mountWestCraterRoad>{
   const terrain=mountMeteorCraterSurface(liveAnchor);
-  return {anchor:liveAnchor,heightAt:(e:number,n:number)=>terrain.heightAt(e,n)} as unknown as ReturnType<typeof mountWestCraterRoad>;
+  return {group:terrain.group,anchor:liveAnchor,heightAt:(e:number,n:number)=>terrain.heightAt(e,n)} as unknown as ReturnType<typeof mountWestCraterRoad>;
 }
 
 test('default-viewer early mine mount must NOT read TDZ x/n/ground before startup finishes',context=>{

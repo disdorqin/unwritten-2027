@@ -111,6 +111,7 @@ if (typeof document !== 'undefined') {
         hint.textContent='正在提前准备常见视角的渲染。';
       });
       await viewer.warmTownAudioDriver?.();
+      await viewer.drainFirstTownFrames?.(()=>reportPhase('正在准备进入后的画面…', .97));
       reportPhase('小镇准备好了。', 1);
     }finally{
       // Optional disk progress never decides when control becomes available.
