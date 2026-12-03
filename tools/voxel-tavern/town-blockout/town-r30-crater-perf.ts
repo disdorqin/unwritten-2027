@@ -9,6 +9,8 @@ import {createCraterPropBatches} from './town-r30-crater-perf-prop-batches';
 import {createCraterIndexCells} from './town-r30-crater-perf-index-cells';
 import {createCraterPaletteBatches} from './town-r30-crater-perf-palette';
 import {pointLightPadding} from './engine-perf/adapters/point-light-padding';
+import {createLateMeshShaderWarmup} from './engine-perf/adapters/late-mesh-shader-warmup';
+const lateShaderRegister=new WeakMap<Group,(roots:readonly Object3D[])=>void>();
 const exteriorPalettes=new WeakMap<Group,ReturnType<typeof createCraterPaletteBatches>>();
 const localWallRoots=new Set(['crater-outer-works','crater-mouth-works','za31-crater-camp','za31-crater-rim-clusters','za36-crater-ejecta-landmarks','za36-crater-midground','crater-density-a2','meteor-crater-west-ground','za31-crater-entrance','b-r30-crater-workstations']);
 const exteriorProps=new WeakMap<Group,ReturnType<typeof createCraterPropBatches>>();
@@ -32,6 +34,7 @@ export function setCraterExteriorRenderRoots(root:Group,roots:readonly Object3D[
  const certificationMs=before?performance.now()-certifyStart:0;
  exteriorCells.get(root)?.replaceRoots(roots);coalescer?.register(roots);props?.register(roots);palettes?.register(roots);
  sceneLightRefresh.get(root)?.();
+ lateShaderRegister.get(root)?.(roots);
  if(before)document.dispatchEvent(new CustomEvent('town-p-proxy-refresh',{detail:{ms:performance.now()-start,certificationMs,before,ready:ready(),ringHeight:session.ring?.minHeight??null}}));
  return !!session.ring;
 }
@@ -135,10 +138,13 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  let started=0,gpu:WebGL2RenderingContext|undefined,ext:TimerExtension|null|undefined,active:WebGLQuery|null=null,pending:GPUQuery[]=[],lastGpu:number|null=null,generation=0;
  function resetQueries(){
   // The lost context invalidates all old handles; never poll them on restore.
-  active=null;pending=[];ext=undefined;lastGpu=null;generation++;
+  active=null;pending=[];ext=undefined;lastGpu=null;generation++;lateShaderWarmup?.clear();
  }
  let breakdown:ReturnType<typeof renderBreakdown>|undefined;
  const stableLights=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pStablePointLights');
+ const lateShaderWarmup=proxyRefreshReview&&!compare&&!stableLights&&new URLSearchParams(location.search).has('pLateShaderWarm')
+  ? createLateMeshShaderWarmup():undefined;
+ if(lateShaderWarmup)lateShaderRegister.set(root,lateShaderWarmup.register);
  const profile=compare||(typeof location!=='undefined'&&new URLSearchParams(location.search).has('profile')&&new URLSearchParams(location.search).has('pPerfMeasure'));
  let externalExcluded=0,consideredLights=0,smallInstances=true,coalesceInstances=exteriorCoalescers.has(root),propBatches=true,localWall=true,compactCells=true,indexCells=true,paletteBatches=true,boxFaces=true,boxFacesSaved=0,tightWall=true,capFaces=true,capFacesSaved=0;
  function refreshSceneLights(){
@@ -214,6 +220,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  }
  function after(renderer:WebGLRenderer,s:Scene,camera:Camera){
   if(active&&gpu&&ext){gpu.endQuery(ext.TIME_ELAPSED_EXT);pending.push({query:active,generation});active=null;}
+  if(enabled)lateShaderWarmup?.tick(renderer,s,camera,masked);
   const excluded=masked.length,undergroundHidden=!!undergroundProbe;restoreLights();restorePresentation();
   if(profile){
    const info=renderer.info;
@@ -226,7 +233,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   (previousAfter as ((...args:unknown[])=>void)|undefined)?.call(s,renderer,s,camera);
  }
  function detach(){
-  restoreLights();restorePresentation();indices.dispose();
+  restoreLights();restorePresentation();indices.dispose();lateShaderWarmup?.clear();
   if(scene){if(scene.onBeforeRender===before)scene.onBeforeRender=previousBefore!;if(scene.onAfterRender===after)scene.onAfterRender=previousAfter!;}
   scene=undefined;lights.length=0;externalLights.length=0;
   queryCanvas?.removeEventListener('webglcontextlost',resetQueries);queryCanvas=undefined;
@@ -241,5 +248,5 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   scene.onBeforeRender=before;scene.onAfterRender=after;
  }
  root.addEventListener('added',attach);root.addEventListener('removed',detach);attach();
- return {batch,enabled:()=>enabled,refreshSceneLights,dispose(){detach();palettes.dispose();exteriorPalettes.delete(root);props.dispose();exteriorProps.delete(root);coalescer.dispose();exteriorCoalescers.delete(root);localCells.dispose();externalCells.dispose();localStatic.dispose();externalStatic.dispose();groundCells?.dispose();exteriorSessions.delete(root);exteriorCells.delete(root);sceneLightRefresh.delete(root);root.removeEventListener('added',attach);root.removeEventListener('removed',detach);if(profile)document.removeEventListener('town-p1-perf-control',onControl);}};
+ return {batch,enabled:()=>enabled,refreshSceneLights,dispose(){detach();palettes.dispose();exteriorPalettes.delete(root);props.dispose();exteriorProps.delete(root);coalescer.dispose();exteriorCoalescers.delete(root);localCells.dispose();externalCells.dispose();localStatic.dispose();externalStatic.dispose();groundCells?.dispose();exteriorSessions.delete(root);exteriorCells.delete(root);lateShaderRegister.delete(root);sceneLightRefresh.delete(root);root.removeEventListener('added',attach);root.removeEventListener('removed',detach);if(profile)document.removeEventListener('town-p1-perf-control',onControl);}};
 }

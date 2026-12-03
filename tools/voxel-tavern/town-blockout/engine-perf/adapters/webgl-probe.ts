@@ -2,7 +2,7 @@
  * Low-level WebGL accounting for hosts that cannot instrument their renderer.
  *
  * The probe wraps a context prototype's upload and draw entry points and keeps
- * per-frame counters: draw calls, submitted triangles, buffer bytes uploaded,
+ * per-frame counters: draw calls, submitted triangles, buffer bytes requested,
  * texture bytes estimated, shader compiles and links. It is intentionally
  * conservative: unknown shapes are counted as zero rather than guessed.
  *
@@ -38,6 +38,32 @@ function byteLengthOf(value: unknown): number {
     if (typeof view.buffer?.byteLength === 'number') return view.buffer.byteLength;
   }
   return 0;
+}
+
+// WebGL2 source offsets/lengths are typed elements (bytes for DataView).
+// A length of zero, including the omitted default, copies the remaining view.
+function bufferSourceBytes(source: unknown, sourceOffset: unknown, length: unknown, ranged: boolean): number {
+  if (!ranged) return typeof source === 'number' ? 0 : byteLengthOf(source);
+  if (!ArrayBuffer.isView(source)) return 0;
+  const offset = sourceOffset === undefined ? 0 : sourceOffset;
+  const count = length === undefined ? 0 : length;
+  if (typeof offset !== 'number' || !Number.isSafeInteger(offset) || offset < 0 ||
+      typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) return 0;
+  const elementBytes = 'BYTES_PER_ELEMENT' in source ? source.BYTES_PER_ELEMENT : 1;
+  if (typeof elementBytes !== 'number' || elementBytes <= 0) return 0;
+  const remaining = source.byteLength / elementBytes - offset;
+  if (remaining < 0 || count > remaining) return 0;
+  return (count || remaining) * elementBytes;
+}
+
+function bufferRequestBytes(name: string, args: unknown[]): number {
+  // bufferData(target, sizeOrData, usage, [srcOffset, [length]])
+  // bufferSubData(target, dstByteOffset, srcData, [srcOffset, [length]])
+  // Retain the size-only bufferData allocation in the requested-byte metric.
+  if (name === 'bufferData' && typeof args[1] === 'number') {
+    return args.length === 3 ? byteLengthOf(args[1]) : 0;
+  }
+  return bufferSourceBytes(args[name === 'bufferData' ? 1 : 2], args[3], args[4], args.length >= 4);
 }
 
 function emptyFrame(): WebGLProbeFrame {
@@ -90,12 +116,12 @@ export class WebGLProbe {
         const original = proto[name];
         if (typeof original !== 'function') continue;
         probe.originals.set(name, original);
-        proto[name] = function patchedUpload(this: unknown, target: number, data: unknown, ...rest: unknown[]): unknown {
+        proto[name] = function patchedUpload(this: unknown, ...args: unknown[]): unknown {
           if (!probe.closed) {
-            probe.frame.bufferBytes += byteLengthOf(data);
+            probe.frame.bufferBytes += bufferRequestBytes(name, args);
             probe.frame.uploadCalls += 1;
           }
-          return original.call(this, target, data, ...rest);
+          return original.apply(this, args);
         };
       }
       for (const name of TEXTURE_METHODS) {
