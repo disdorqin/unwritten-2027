@@ -82,10 +82,19 @@ if (typeof document !== 'undefined') {
 
   const enter = createTownEntry(embedded, async () => {
     reportPhase('正在读取地图与地形…', .1);
+    // Opt-in on staging loopback; normal entry never waits on this experiment.
+    const cacheMode=new URL(location.href).searchParams.get('pTownDiskCache');
+    const diskJob=(cacheMode==='entry'||cacheMode==='full')&&['localhost','127.0.0.1'].includes(location.hostname)
+      ? import('./town-static-cache-entry').then(({prepareTownDiskAssets})=>
+        prepareTownDiskAssets(import.meta.env.VITE_TOWN_RELEASE??'local',cacheMode,({cached,total})=>{
+          if(!entry.hidden)hint.textContent='已缓存本版静态文件 '+cached+' / '+total+'。';
+        })).catch(()=>{})
+      : undefined;
     const [{preloadTownTerrain}]=await Promise.all([import('./town-a32-terrain-preload'),import('./town-panel')]);
     await preloadTownTerrain();
     reportPhase('正在搭起街道、房屋和灯光…', .34);
     const viewer=await import('./viewer');
+    await diskJob;
     // Rear construction is triggered by the viewer's real approach.
     viewer.preparePublicSummit();
     await viewer.warmTownEntryViews(({done,total})=>{
