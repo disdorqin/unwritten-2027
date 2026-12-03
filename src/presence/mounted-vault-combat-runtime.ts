@@ -51,10 +51,18 @@ export function createMountedVaultCombatRuntime(o:Readonly<{
   return o.inventory.vaultOpened()?{...v,pose:'yielded',stage:3,stageRemaining:0,warning:undefined,vaultDoorOpen:true,coreWindow:'neither'}:v;
  }
  function inside(c:UndergroundContext){const p=o.local(c.foot);return c.domainId===palace&&Math.abs(p.height-guardianBody.height)<.12&&p.north>=104&&p.north<=126&&Math.hypot(p.east,p.north-126)<=22;}
- function observe(rows:readonly UndergroundContext[]){
+ let previouslyAttached:ReadonlySet<string>=new Set();
+ function observe(rows:readonly UndergroundContext[],connectedPrincipals?:ReadonlySet<string>){
   const now=o.now(),previous=new Map(contacts);contacts.clear();
   for(const c of rows)if(valid(c))contacts.set(c.principalId,c);
-  for(const id of previous.keys())if(tracked.has(id)&&!contacts.has(id)){survival.disconnect(id);stillSince.delete(id);lastHeal.delete(id);lastHit.delete(id);}
+  // A visual-only step can temporarily lose certified contact without losing
+  // its authenticated session. It remains ineligible for gameplay contact,
+  // but must not acquire a reconnect-fire ticket while the socket is alive.
+  const connected=connectedPrincipals??new Set(contacts.keys());
+  for(const id of previouslyAttached)if(tracked.has(id)&&!connected.has(id)&&survival.status(id).connected){
+   survival.disconnect(id);stillSince.delete(id);lastHeal.delete(id);lastHit.delete(id);
+  }
+  previouslyAttached=connected;
   for(const c of contacts.values()){
    const id=c.principalId;if(deep(c.domainId))tracked.add(id);if(!tracked.has(id))continue;
    const prior=previous.get(id);
@@ -124,8 +132,12 @@ export function createMountedVaultCombatRuntime(o:Readonly<{
   const hit=guardian.hit({id:'hit-'+(++hitSequence),actorId:id,tool:i.action==='guardian'?'pickaxe':'snowball',target:target.kind,plateId:'plateId'in target?target.plateId:undefined});
   return hit.kind!=='ignored'&&hit.kind!=='duplicate';
  }
+ function disconnect(id:string){
+  if(!tracked.has(id)||!survival.status(id).connected)return;
+  survival.disconnect(id);contacts.delete(id);stillSince.delete(id);lastHeal.delete(id);lastHit.delete(id);
+ }
  const runtime:MountedUndergroundRuntime={
-  observe,tick,action,
+  observe,disconnect,tick,action,
   snapshot(c){
    const id=c.principalId,s=survival.status(id);
    const status=tracked.has(id)?{survival:{health:s.health??maxHealth,maxHealth,down:s.down,spawn:s.spawn}}:{};

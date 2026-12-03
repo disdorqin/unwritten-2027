@@ -96,7 +96,8 @@ export function composeMountedUndergroundRuntimes(...items:readonly (MountedUnde
  return {
   async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
   tick:()=>{for(const r of runtimes)r.tick?.();},
-  observe:c=>{for(const r of runtimes)r.observe?.(c);},
+  observe:(c,connected)=>{for(const r of runtimes)r.observe?.(c,connected);},
+  disconnect:p=>{for(const r of runtimes)r.disconnect?.(p);},
   recoveryLanding(c,t){for(const r of runtimes){const p=r.recoveryLanding?.(c,t);if(p)return p;}},
   transportLanding(c,t){for(const r of runtimes){const p=r.transportLanding?.(c,t);if(p)return p;}},
   snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),

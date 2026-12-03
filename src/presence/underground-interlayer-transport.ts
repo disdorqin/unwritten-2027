@@ -14,8 +14,11 @@ export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
 export type MountedUndergroundRuntime=Readonly<{
  action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
  tick?():void;
- /** Full authenticated live contact batch; not client action claims. */
- observe?(contexts:readonly UndergroundContext[]):void;
+ /** Certified contact batch; the separate session set includes authenticated
+  * guests who temporarily lack geometry-certified contact. */
+ observe?(contexts:readonly UndergroundContext[],connectedPrincipals?:ReadonlySet<string>):void;
+ /** The authenticated transport closed, even if the last peer left. */
+ disconnect?(principalId:string):void;
  /** Only a persisted survival spawn ticket may return a recovery foot. */
  recoveryLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
  transportLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
