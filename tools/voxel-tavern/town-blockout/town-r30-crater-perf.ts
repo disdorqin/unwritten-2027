@@ -10,12 +10,25 @@ import {createCraterIndexCells} from './town-r30-crater-perf-index-cells';
 import {createCraterPaletteBatches} from './town-r30-crater-perf-palette';
 import {pointLightPadding} from './engine-perf/adapters/point-light-padding';
 import {createLateMeshShaderWarmup} from './engine-perf/adapters/late-mesh-shader-warmup';
+import {createNamedCraterPrewarm} from './town-r30-named-crater-prewarm.js';
 const lateShaderRegister=new WeakMap<Group,(roots:readonly Object3D[])=>void>();
 const exteriorPalettes=new WeakMap<Group,ReturnType<typeof createCraterPaletteBatches>>();
 const localWallRoots=new Set(['crater-outer-works','crater-mouth-works','za31-crater-camp','za31-crater-rim-clusters','za36-crater-ejecta-landmarks','za36-crater-midground','crater-density-a2','meteor-crater-west-ground','za31-crater-entrance','b-r30-crater-workstations']);
 const exteriorProps=new WeakMap<Group,ReturnType<typeof createCraterPropBatches>>();
 const exteriorCoalescers=new WeakMap<Group,ReturnType<typeof createCraterInstanceBatches>>();
 const sceneLightRefresh=new WeakMap<Group,()=>void>();
+const namedCraterPrewarm=new WeakMap<Group,(renderer:WebGLRenderer,camera:Camera,budgetMs:number)=>Promise<unknown>>();
+export function prepareNamedCraterShaders(root:Group,renderer:WebGLRenderer,camera:Camera,budgetMs=2500){
+ return namedCraterPrewarm.get(root)?.(renderer,camera,budgetMs);
+}
+function isCullablePoint(l:PointLight,s:Scene,camera:Camera){
+ let p:Object3D|null=l;while(p&&p!==s&&p.visible)p=p.parent;
+ return p===s&&camera.layers.test(l.layers)&&!l.castShadow&&l.distance>0&&Number.isFinite(l.distance);
+}
+function excludedPoint(l:PointLight,frustum:Frustum,sphere:Sphere){
+ sphere.center.setFromMatrixPosition(l.matrixWorld);sphere.radius=l.distance+.10;
+ return l.intensity===0||!frustum.intersectsSphere(sphere);
+}
 const exteriorCells=new WeakMap<Group,ReturnType<typeof createCraterInstanceCells>>();
 const exteriorSessions=new WeakMap<Group,ReturnType<typeof createCraterExteriorOcclusion>>();
 /** D registers explicitly approved exterior roots after normal scene assembly. */
@@ -141,10 +154,11 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  let probe:Profile['camera'],savedPosition:Vector3|undefined,savedQuaternion:Camera['quaternion']|undefined;
  const frustum=new Frustum(),matrix=new Matrix4(),sphere=new Sphere(),lights:PointLight[]=[],externalLights:PointLight[]=[],masked:{light:PointLight;mask:number;intensity?:number}[]=[];
  let queryCanvas: HTMLCanvasElement | undefined;
+ const namedWarm=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('pTargetCraterShaders')==='1'?createNamedCraterPrewarm():undefined;
  let started=0,gpu:WebGL2RenderingContext|undefined,ext:TimerExtension|null|undefined,active:WebGLQuery|null=null,pending:GPUQuery[]=[],lastGpu:number|null=null,generation=0;
  function resetQueries(){
   // The lost context invalidates all old handles; never poll them on restore.
-  active=null;pending=[];ext=undefined;lastGpu=null;generation++;lateShaderWarmup?.clear();
+  active=null;pending=[];ext=undefined;lastGpu=null;generation++;lateShaderWarmup?.clear();namedWarm?.clear();
  }
  let breakdown:ReturnType<typeof renderBreakdown>|undefined;
  const stableLights=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pStablePointLights');
@@ -159,6 +173,20 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   scene.traverse(o=>{if(o instanceof PointLight&&!local.has(o))externalLights.push(o);});
  }
  sceneLightRefresh.set(root,refreshSceneLights);
+ if(namedWarm)namedCraterPrewarm.set(root,(renderer,camera,budgetMs)=>{
+  const targetScene=scene;
+  if(!targetScene||!enabled||compare||stableLights||lateShaderWarmup||!globalLights)return Promise.resolve({reason:'incompatible-arm'});
+  if(targetScene.matrixWorldAutoUpdate)targetScene.updateMatrixWorld();
+  if(camera.parent===null&&camera.matrixWorldAutoUpdate)camera.updateMatrixWorld();
+  const view=new Frustum().setFromProjectionMatrix(new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  const bound=new Sphere(), exclusions:{light:PointLight;mask:number;owner:string}[]=[];
+  for(const [set,owner] of [[lights,'local'],[externalLights,'external']] as const){
+   for(const light of set)if(isCullablePoint(light,targetScene,camera)&&excludedPoint(light,view,bound)){
+    exclusions.push({light,mask:light.layers.mask,owner});
+   }
+  }
+  return namedWarm.attempt({renderer,scene:targetScene,camera,exclusions,budgetMs});
+ });
  const onControl=(event:Event)=>{
   const d=(event as CustomEvent<Profile>).detail;
   if(!d||typeof d.enabled!=='boolean')return;
@@ -210,12 +238,9 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
    // Verify the light still belongs to this scene, and don't touch hidden
    // ancestors, shadow sources or unbounded lights. Three's finite
    // point-light attenuation is exactly zero outside its cutoff sphere.
-   let p:Object3D|null=l;
-   while(p&&p!==s&&p.visible)p=p.parent;
-   if(p!==s||!camera.layers.test(l.layers)||l.castShadow||l.distance<=0||!Number.isFinite(l.distance))return;
+   if(!isCullablePoint(l,s,camera))return;
    consideredLights++;
-   sphere.center.setFromMatrixPosition(l.matrixWorld);sphere.radius=l.distance+.10;
-   if(l.intensity===0||!frustum.intersectsSphere(sphere)){masked.push({light:l,mask:l.layers.mask});l.layers.mask=0;if(external)externalExcluded++;}
+   if(excludedPoint(l,frustum,sphere)){masked.push({light:l,mask:l.layers.mask});l.layers.mask=0;if(external)externalExcluded++;}
   }
   for(const l of lights)cullLight(l,false);
   if(globalLights)for(const l of externalLights)cullLight(l,true);
@@ -239,7 +264,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   (previousAfter as ((...args:unknown[])=>void)|undefined)?.call(s,renderer,s,camera);
  }
  function detach(){
-  restoreLights();restorePresentation();indices.dispose();lateShaderWarmup?.clear();
+  restoreLights();restorePresentation();indices.dispose();lateShaderWarmup?.clear();namedWarm?.clear();
   if(scene){if(scene.onBeforeRender===before)scene.onBeforeRender=previousBefore!;if(scene.onAfterRender===after)scene.onAfterRender=previousAfter!;}
   scene=undefined;lights.length=0;externalLights.length=0;
   queryCanvas?.removeEventListener('webglcontextlost',resetQueries);queryCanvas=undefined;

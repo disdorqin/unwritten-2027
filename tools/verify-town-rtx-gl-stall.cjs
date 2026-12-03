@@ -17,7 +17,7 @@ const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
 const tagOwners=process.env.TOWN_GL_TAG_OWNERS==='1';
 const entryMode=process.env.TOWN_GL_ENTRY_WARMUP;
-const entryWarmup=entryMode==='1'||entryMode==='live'||entryMode==='settled';
+const entryWarmup=entryMode==='1'||entryMode==='live'||entryMode==='settled'||entryMode==='parity';
 const viewport={width:1280,height:720};
 function install({quality,tagPrograms}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
@@ -51,9 +51,10 @@ function install({quality,tagPrograms}){
   }
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
-  let warmup=null;
+  let warmup=null, craterPrewarm=null;
   const slowOwners=[];
   document.addEventListener('town-slow-draw-owner',e=>{if(slowOwners.length<256)slowOwners.push({...e.detail,phase});});
+  window.addEventListener('town-entry-target-crater-report',({detail})=>{craterPrewarm=detail;});
   window.addEventListener('town-entry-warmup-report',({detail})=>{warmup=detail;});
   let callbackSeq=0, activeCallback=null;
   const nativeRaf=window.requestAnimationFrame;
@@ -104,7 +105,7 @@ function install({quality,tagPrograms}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,slowOwners};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -174,6 +175,7 @@ async function main(){
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
         if(tagOwners)target.searchParams.set('pDrawOwners','1');
+        if(process.env.TOWN_GL_TARGET_CRATER_SHADERS==='1')target.searchParams.set('pTargetCraterShaders','1');
         await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
@@ -208,13 +210,16 @@ async function main(){
         arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
         arm.summary=analyze(arm.raw);
         arm.entryWarmup=arm.raw.warmup;
+        arm.craterPrewarm=arm.raw.craterPrewarm;
+        const physicalHeadings=arm.raw.headings.filter(h=>h.phase==='firstTurn'&&Number.isFinite(h.heading));
+        arm.firstTurnHeading=physicalHeadings.length?{atStart:physicalHeadings[0].heading,atEnd:physicalHeadings.at(-1).heading,samples:physicalHeadings.length}:null;
         arm.slowOwners=(arm.raw.slowOwners??[]).filter(o=>!o.duringEntry&&o.phase==='firstTurn').sort((a,b)=>b.ms-a.ms).slice(0,30);
         if(entryWarmup)assert.ok(arm.entryWarmup,'requested entry treatment did not run');
         arm.postEntryFrames=['firstTurn','repeatTurn'].map(phase=>{
           const gaps=arm.raw.raf.slice(1).map((row,i)=>({row,previous:arm.raw.raf[i]}))
             .filter(({row,previous})=>row.phase===phase&&previous.phase===phase)
             .map(({row,previous})=>row.t-previous.t).filter(Number.isFinite).sort((a,b)=>a-b);
-          return {phase,n:gaps.length,p95:gaps[Math.ceil(gaps.length*.95)-1],max:gaps.at(-1)};
+          return {phase,n:gaps.length,mean:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:null,p95:gaps[Math.ceil(gaps.length*.95)-1],p99:gaps[Math.ceil(gaps.length*.99)-1],max:gaps.at(-1)};
         });
         assert(arm.raw.renders.length&&arm.summary[2].frames,'no town render data');
         assert(!arm.raw.dropped,'call ledger capped; rerun with fewer steps');

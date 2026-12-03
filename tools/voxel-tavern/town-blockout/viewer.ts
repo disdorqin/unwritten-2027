@@ -86,7 +86,7 @@ import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
 import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
 import {installRenderLifecycle} from './engine-perf/adapters/render-lifecycle';
-import {setCraterExteriorRenderRoots} from './town-r30-crater-perf';
+import {prepareNamedCraterShaders,setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
 
@@ -595,7 +595,8 @@ if(traceSlowDrafts){
     for(let i=0;i<8&&node;i++,node=node.parent){if(node.name)owners.push(node.name);}
     renderer.domElement.dispatchEvent(new CustomEvent('town-slow-draw-owner',{bubbles:true,detail:{
       startedAt,ms,duringEntry,owners,objectType:args[4].type,material:material.name||material.type,
-      materialId:material.id,key:key?.slice(0,240),warmed:!!key&&warmDrawProgramKeys.has(key)
+      materialId:(material as typeof material & {id?:number}).id,key:key?.slice(0,768),warmed:!!key&&warmDrawProgramKeys.has(key),
+      camera:{position:args[0].position.toArray(),quaternion:args[0].quaternion.toArray()},heading:yaw,pitch
     }}));
    }
   }
@@ -1028,7 +1029,7 @@ let liveEntrySweeping = false;
 export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
   const mode=previewOptions.get('pEntryTurnWarmup');
   const dense=mode==='settled';
-  const live=mode==='live'||dense;
+  const live=mode==='live'||dense||mode==='parity';
   if (!['localhost','127.0.0.1'].includes(location.hostname) ||
       (mode!=='1'&&!live) || document.hidden) return;
   const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
@@ -1051,7 +1052,7 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
     const budget=live?(dense?110000:75000):45000;
     const planned=dense?48:live?24:12;
     const rendererPass=(angle:number)=>{
-      if(live)drawTownFrame(performance.now(),angle);
+      if(live)drawTownFrame(performance.now(),angle,mode==='parity');
       else {updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera);}
     };
     const runYawPass=(offset:number,remaining:number,completed:number,headings:number)=>
@@ -1059,6 +1060,24 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
         render:(angle:number)=>rendererPass(angle+offset),
         onProgress:(step:{completed:number})=>onProgress({done:completed+step.completed,total:planned})});
     const first=await runYawPass(0,budget,0,live?24:12);
+    if(mode==='parity'&&westCraterRoad&&previewOptions.get('pTargetCraterShaders')==='1'&&ownEntry()){
+      let targetReceipt:unknown;
+      const [e,n0]=layout.plaza.spawn;
+      const deadline=Math.min(started+budget,performance.now()+4500);
+      // Try actual spawn poses; one real seven-point light configuration is
+      // enough for this narrow program-key experiment. Never await inside drawing.
+      const offsets=first.passes.flatMap(p=>[p.yawRad,p.yawRad+Math.PI/24]);
+      for(const angle of offsets){
+        if(!ownEntry()||performance.now()+100>=deadline)break;
+        faceFrom(e,n0,foot+eye,yaw+angle,pitch);
+        camera.updateMatrixWorld(true);
+        const trial=await prepareNamedCraterShaders(westCraterRoad.group,renderer,camera,Math.min(2500,deadline-performance.now()));
+        if(!trial||typeof trial!=='object'||!('reason' in trial))break;
+        targetReceipt=trial;
+        if(trial.reason!=='not-seven-point-mask')break;
+      }
+      dispatchEvent(new CustomEvent('town-entry-target-crater-report',{detail:targetReceipt}));
+    }
     const remaining=budget-(performance.now()-started);
     // The second sweep covers the intervals BETWEEN the ordinary first samples,
     // and uses the scene that real frames have grown since the trial began.
@@ -5260,7 +5279,7 @@ function renderGoalADomain(frameSeconds: number) {
 
 const renderLifecycle = installRenderLifecycle(document, window, renderer.domElement,
   () => presence.update(0, false), () => { previous = performance.now(); });
-function drawTownFrame(now:number,entryYaw?:number){
+function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
   if (entryYaw===undefined&&!renderLifecycle.active()) return;
   syncZodiacArt(now);
   const frameSeconds = Math.max(0, now - previous) / 1000;
@@ -5475,7 +5494,7 @@ function drawTownFrame(now:number,entryYaw?:number){
     const dip = landingPose === 'prone' ? 1.21 : reduceSnowEffects.matches ? 0 : .22 * landingFeedback.compression();
     const landingTilt = landingPose === 'prone' && !reduceSnowEffects.matches ? Math.min(pitch, -.24) : pitch;
     const dreamDip = dreamMotion.wakeProgress === undefined ? 0 : (1 - dreamMotion.wakeProgress) * 1.2;
-    faceFrom(walkRender.x, -walkRender.z, walkRender.y - dip - dreamDip, yaw + dreamMotion.yaw, landingTilt + dreamMotion.pitch);
+    faceFrom(walkRender.x, -walkRender.z, walkRender.y - dip - dreamDip, yaw + dreamMotion.yaw + (entryCameraParity ? entryYaw ?? 0 : 0), landingTilt + dreamMotion.pitch);
     const dreamSway = dreamTripActive && dreamChain
       ? dreamChain.swayRoll((now - dreamTripStartedAt) / 1000) : 0;
     const dreamRoll = dreamMotion.roll + dreamSway;
@@ -5493,7 +5512,7 @@ function drawTownFrame(now:number,entryYaw?:number){
   }
   // After ordinary camera placement and before geometry/visibility decisions.
   // This only changes a hidden render camera, never the player yaw sent to Presence.
-  if(entryYaw!==undefined) {
+  if(entryYaw!==undefined&&!entryCameraParity) {
     faceFrom(camera.position.x,-camera.position.z,camera.position.y,yaw+entryYaw,pitch);
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
