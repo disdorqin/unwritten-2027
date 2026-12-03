@@ -14,7 +14,7 @@ import { createTownD2R30Ropeway } from './town-d2-r30-ropeway';
 import { createTownD2R30SledGateSupport } from './town-d2-r30-sled-gate-support';
 import { createTownD2R30SnowRockHost } from './town-d2-r30-snow-rock-host';
 import { createTownD2R30Strata } from './town-d2-r30-strata';
-import { createTownD2R30SummitFacilities } from './town-d2-r30-summit-facilities';
+import { createTownD2R30SummitFacilities, createTownD2R30SummitFacilitiesAsync } from './town-d2-r30-summit-facilities';
 import { createTownD2R30TrailSupport } from './town-d2-r30-trail-support';
 
 /**
@@ -72,6 +72,7 @@ export type TownD2R30Assembly = Readonly<{
   group: Group;
   /** Mount pending detail packages (all, or one by name) and report each cost. */
   mountDetails(only?: string): { name: string; ms: number }[];
+  mountSummitFacilitiesAsync(yieldTask:()=>Promise<void>,cancelled:()=>boolean): Promise<void>;
   pendingDetails(): readonly string[];
   heightAt(east: number, north: number): number | undefined;
   /** Canonical near TOP tiles (identity transform, summit-local frame), so a
@@ -259,17 +260,14 @@ export function createTownD2R30Assembly(options: TownD2R30AssemblyOptions = {}):
     });
   }
 
-  if (includeSummitFacilities) {
-    addDetail('summit-facilities', () => {
-      const facilities = createTownD2R30SummitFacilities({ heightAt, arrivalHeight,trailPoints,includeLegacyMachineRoom:options.includeLegacyMachineRoom });
-      children.push(facilities.group);
-      disposers.push(() => facilities.dispose());
-      // The canonical facility bodies carry no night response of their own,
-      // so the R07 package owns the darkening of every lit surface it mounts.
-      nightHooks.push(value => facilities.setNight(value));
-      nightLightsHost = facilities.group;
-    });
+  const facilityOptions={heightAt,arrivalHeight,trailPoints,includeLegacyMachineRoom:options.includeLegacyMachineRoom};
+  function attachFacilities(facilities:ReturnType<typeof createTownD2R30SummitFacilities>) {
+    children.push(facilities.group);
+    disposers.push(() => facilities.dispose());
+    nightHooks.push(value => facilities.setNight(value));
+    nightLightsHost = facilities.group;
   }
+  if (includeSummitFacilities) addDetail('summit-facilities',()=>attachFacilities(createTownD2R30SummitFacilities(facilityOptions)));
 
   if (includeNightLights) {
     addDetail('night-lights', () => {
@@ -314,10 +312,12 @@ export function createTownD2R30Assembly(options: TownD2R30AssemblyOptions = {}):
   const deferDetails = options.deferDetails === true;
   const mounted = new Set<string>();
   let night = false;
+  let facilityInFlight=false;
 
   /** Mount the pending detail packages (all, or one by name). Returns the real
    * cost of each so a streaming caller can budget a frame. */
   function mountDetails(only?: string): { name: string; ms: number }[] {
+    if(facilityInFlight)throw Error("Summit facilities already staging");
     const timings: { name: string; ms: number }[] = [];
     for (const entry of [...pending]) {
       if (only !== undefined && entry.name !== only) continue;
@@ -373,6 +373,24 @@ export function createTownD2R30Assembly(options: TownD2R30AssemblyOptions = {}):
   // the drawing measure exist; deferred mode leaves them in `pending`.
   if (!deferDetails) mountDetails();
 
+  async function mountSummitFacilitiesAsync(yieldTask:()=>Promise<void>,cancelled:()=>boolean){
+    if(disposed||facilityInFlight)throw Error("Summit facilities unavailable for staging");
+    const entry=pending.find(value=>value.name==="summit-facilities");
+    if(!entry)return;
+    facilityInFlight=true;
+    try{
+      const facilities=await createTownD2R30SummitFacilitiesAsync(facilityOptions,yieldTask,()=>disposed||cancelled());
+      if(disposed||cancelled()){facilities.dispose();throw Error("Summit facilities staging cancelled");}
+      attachFacilities(facilities);
+      pending.splice(pending.indexOf(entry),1);
+      mounted.add(entry.name);
+      if(night)facilities.setNight(true);
+      group.add(facilities.group);
+      group.userData.subPackages=Object.freeze(children.map(child=>child.name));
+      recomputeBudget();
+    }finally{facilityInFlight=false;}
+  }
+
   const collision = createTownD2R30Collision({
     heightAt: (east, north) => heightAt(east, north),preparedHeights:options.preparedCollision,
   });
@@ -399,6 +417,7 @@ export function createTownD2R30Assembly(options: TownD2R30AssemblyOptions = {}):
     get northWall(){return northWall;},
     get cableTowers(){return cableTowers;},
     mountDetails,
+    mountSummitFacilitiesAsync,
     pendingDetails: () => Object.freeze(pending.map(entry => entry.name)),
     update(east: number, north: number, nowMs?: number) {
       if (disposed) return;

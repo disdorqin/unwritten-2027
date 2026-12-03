@@ -69,7 +69,10 @@ export function createA31PublicSummitRoute(input:Input){
     // No partially dressed terrain is traversable: mount each real package
     // in an independently measured frame before sector/cable certification.
     host.setNight(night);
-    for(const name of host.pendingDetails())await stageRun('detail-'+name,()=>host.mountDetails(name));
+    for(const name of host.pendingDetails())await stageRun('detail-'+name,async()=>{
+      if(name==='summit-facilities')await host.mountSummitFacilitiesAsync(yieldFrame,()=>stagingAbort.signal.aborted);
+      else host.mountDetails(name);
+    });
     const south=await stageRun('south-prepare',()=>prepareA32SouthSectorInstaller(host.port,stagingAbort.signal));preparedSouth=south;
     await stageRun('south',()=>host.installAsync('A',(port,valid)=>south.installAsync(port,{budgetMs:6,valid,yieldTask:yieldFrame,onSlice:ms=>southSlices.push(ms)})));preparedSouth=undefined;
     await stageRun('west',()=>host.installAsync('B',(port,valid)=>installWestSectorAsync(port,{budgetMs:6,signal:stagingAbort.signal,valid,yieldTask:yieldFrame,onSlice:ms=>westSlices.push(ms)})));

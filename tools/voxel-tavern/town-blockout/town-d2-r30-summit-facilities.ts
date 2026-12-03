@@ -448,7 +448,7 @@ function buildTerracePolish(terrace: PolishAnchor) {
   };
 }
 
-export function createTownD2R30SummitFacilities(
+function* createTownD2R30SummitFacilitiesSteps(
   options: TownD2R30SummitFacilitiesOptions = {},
 ) {
   const arrivalHeight = options.arrivalHeight ?? 347;
@@ -468,6 +468,8 @@ export function createTownD2R30SummitFacilities(
   const group = new Group();
   group.name = 'town-d2-r30-summit-facilities';
   const disposers: (() => void)[] = [];
+  let complete=false;
+  try {
   const reports: TownD2R30SummitFacilityReport[] = [];
   let culledPaintQuads = 0;
   // The canonical facility bodies carry no night response of their own, so
@@ -541,6 +543,7 @@ export function createTownD2R30SummitFacilities(
     record('registration-hut', 'building', summit.hut.east + (summit.hut.east - summit.hut.west) / 2,
       summit.hut.north + (summit.hut.north - summit.hut.south) / 2, summit.hut.height);
 
+    yield 'registration';
     const furnishings = createMainSummitHutFurnishings();
     group.add(furnishings.group);
     disposers.push(() => furnishings.dispose());
@@ -566,6 +569,7 @@ export function createTownD2R30SummitFacilities(
     disposers.push(() => hutPolish.dispose());
   }
 
+  if (includeHut) yield 'hut-polish';
   if (includeGeology) {
     const icefall = createMainSummitIcefall(heightAt);
     group.add(icefall.group);
@@ -573,6 +577,7 @@ export function createTownD2R30SummitFacilities(
     record('icefall', 'terrain', icefall.topAnchor.east, icefall.topAnchor.north,
       icefall.topAnchor.height);
 
+    yield 'icefall';
     const rockTowers = createMainSummitRockTowers(trailPoints, heightAt);
     group.add(rockTowers.group);
     disposers.push(() => rockTowers.dispose());
@@ -584,13 +589,17 @@ export function createTownD2R30SummitFacilities(
     }
   }
 
+  if (includeGeology) yield 'rock-towers';
   if (includeRouteProps) {
     const markers = createTrailMarkers(trailPoints, heightAt);
     group.add(markers.group);
     disposers.push(() => markers.dispose());
     record('trail-markers', 'prop', 0, 0, arrivalHeight, 'walkway');
 
+    yield 'trail-markers';
     const paint = buildMainSummitPaint(heightAt);
+    disposers.push(() => paint.dispose());
+    yield 'terrain-paint';
     // The R30 massif paints its own four-band grammar natively, so the
     // overlay's empty cells carry no picture — only triangles and depth
     // writes. Trim them here; the visible band grammar is untouched.
@@ -600,7 +609,7 @@ export function createTownD2R30SummitFacilities(
     (paint.mesh.material as Material).userData.noNightTint = true;
     paintSetNight = paint.setNight;
     group.add(paint.mesh);
-    disposers.push(() => paint.dispose());
+    yield 'terrain-paint-cull';
 
     const bellPosts = createMainSummitBellPosts(trailPoints);
     group.add(bellPosts.group);
@@ -612,6 +621,7 @@ export function createTownD2R30SummitFacilities(
       record(`bell-post-${post.index}`, 'prop', post.east, post.north, post.height, 'walkway');
     }
 
+    yield 'bell-posts';
     const icefall = createMainSummitIcefall(heightAt);
     const survey = createMainSummitSurveyStations({
       cloudTerrace: { east: 0, north: -8, height: arrivalHeight },
@@ -628,6 +638,7 @@ export function createTownD2R30SummitFacilities(
 
     // The sky-watch relic sits 80 m radially off the surveyed 640 m trail
     // point, exactly as the canonical field-site module derives it.
+    yield 'survey';
     const watchAnchor = trailPoints.reduce((best, point) =>
       Math.abs(point.height - 640) < Math.abs(best.height - 640) ? point : best, trailPoints[0]!);
     const skyWatch = createSkyWatchRelic(watchAnchor, heightAt);
@@ -644,6 +655,7 @@ export function createTownD2R30SummitFacilities(
     record('wind-shelter-trail-mid', 'prop', shelterMid.east, shelterMid.north, shelterMid.base);
   }
 
+  if (includeRouteProps) yield 'route-props';
   if (includeFlight) {
     const wingRack = mountMainSummitWingRack(group);
     disposers.push(() => wingRack.dispose());
@@ -671,6 +683,7 @@ export function createTownD2R30SummitFacilities(
     disposers.push(() => bannerCloud.dispose());
     record('banner-cloud', 'prop', 62.5, 1010, 800);
 
+    yield 'flight-pad';
     const launchGround = heightAt(DEFAULTS.glideLaunch.east, DEFAULTS.glideProbeNorth);
     const launch = launchGround === undefined ? undefined : {
       ...DEFAULTS.glideLaunch,
@@ -698,6 +711,7 @@ export function createTownD2R30SummitFacilities(
     }
   }
 
+  if (includeFlight) yield 'flight-course';
   let meshes = 0;
   let triangles = 0;
   group.traverse(object => {
@@ -737,6 +751,7 @@ export function createTownD2R30SummitFacilities(
 
   let disposed = false;
   let night = false;
+  complete=true;
   return {
     group,
     reports: () => Object.freeze(reports.map(report => ({ ...report }))),
@@ -764,4 +779,35 @@ export function createTownD2R30SummitFacilities(
       group.userData.disposed = true;
     },
   };
+  } finally {
+    if (!complete) {
+      for (const dispose of disposers) dispose();
+      group.removeFromParent();
+      group.clear();
+    }
+  }
+}
+
+/** Existing synchronous constructor: same geometry, order, and support queries. */
+export function createTownD2R30SummitFacilities(options:TownD2R30SummitFacilitiesOptions={}) {
+  const steps=createTownD2R30SummitFacilitiesSteps(options);
+  let step=steps.next();
+  while(!step.done)step=steps.next();
+  return step.value;
+}
+
+/** Hidden construction only. No group is published until all slices finish. */
+export async function createTownD2R30SummitFacilitiesAsync(options:TownD2R30SummitFacilitiesOptions,
+  yieldTask:()=>Promise<void>,cancelled:()=>boolean) {
+  const steps=createTownD2R30SummitFacilitiesSteps(options);
+  try {
+    while(true){
+      if(cancelled())throw Error("Summit facilities staging cancelled");
+      const step=steps.next();
+      if(step.done)return step.value;
+      await yieldTask();
+    }
+  } finally {
+    steps.return(undefined as never);
+  }
 }
