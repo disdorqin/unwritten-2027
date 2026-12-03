@@ -25,7 +25,11 @@ export function mountTownOpeningArtwork(vista:HTMLElement,loading:HTMLElement,pr
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),data=matchMedia('(prefers-reduced-data: reduce)');
   const connection=(navigator as Navigator&{connection?:Connection}).connection;
   const saveData=()=>!!(data.matches||connection?.saveData||/^(?:slow-)?2g$/.test(connection?.effectiveType??''));
-  const bad=new Set<number>(),used=new Set<number>();
+  const bad=new Set<number>();
+  // Visit all six places before showing a second angle. The sequence
+  // keeps advancing when real loading progress is between milestones.
+  const indices=frames.map((_,i)=>i);
+  const reel=[...indices.filter(i=>i%2===0),...indices.filter(i=>i%2===1)];
   let timer:number|undefined,cleanup:number|undefined;
   let pending:HTMLImageElement|undefined,displayed:HTMLImageElement|undefined,leaving:HTMLImageElement|undefined;
   let previous=-1;
@@ -43,7 +47,7 @@ export function mountTownOpeningArtwork(vista:HTMLElement,loading:HTMLElement,pr
     cleanup=undefined;discard(leaving);leaving=undefined;
   }
   function clearArt(){
-    cancelPending();cancelFade();discard(displayed);displayed=undefined;previous=-1;used.clear();
+    cancelPending();cancelFade();discard(displayed);displayed=undefined;previous=-1;
     vista.classList.remove('town-opening-has-image');
   }
   function schedule(delay:number){
@@ -52,7 +56,11 @@ export function mountTownOpeningArtwork(vista:HTMLElement,loading:HTMLElement,pr
   }
   function next(){
     if(!active()||pending||leaving||(motion.matches&&displayed))return;
-    const index=openingFrameOrder(progress.value,motion.matches,previous,frames.length).find(i=>i!==previous&&!bad.has(i)&&!used.has(i));
+    const j=reel.indexOf(previous);
+    const choices=motion.matches?[0]:j<0?
+      [...openingFrameOrder(progress.value,false,-1,frames.length),...reel]:
+      [...reel.slice(j+1),...reel.slice(0,j)];
+    const index=choices.find(i=>i!==previous&&!bad.has(i));
     if(index===undefined)return;
     const row=frames[index];
     const image=new Image(row.width,row.height);
@@ -62,7 +70,7 @@ export function mountTownOpeningArtwork(vista:HTMLElement,loading:HTMLElement,pr
       if(pending!==image)return;
       pending=undefined;
       if(!active()||(motion.matches&&displayed)){discard(image);return;}
-      leaving=displayed;displayed=image;previous=index;used.add(index);
+      leaving=displayed;displayed=image;previous=index;
       vista.classList.add('town-opening-has-image');
       vista.append(image);
       if(motion.matches||!leaving){cancelFade();schedule(3600);return;}
