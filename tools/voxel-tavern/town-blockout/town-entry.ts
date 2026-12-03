@@ -1,4 +1,15 @@
 type TownEntryState = 'guide' | 'loading' | 'failed' | 'ready';
+type TownEntryFailure = { kind: 'webgl' | 'resource' | 'startup'; message: string; retry: boolean };
+
+export function describeTownEntryFailure(error: unknown): TownEntryFailure {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/^Error creating WebGL context(?: with your selected attributes)?\.?$/i.test(message))
+    return {kind: 'webgl', message: '当前浏览器未能启用 WebGL 2，无法启动 3D 小镇。请复制链接，在支持 WebGL 2 的系统浏览器中打开。', retry: false};
+  if (/^Failed to fetch dynamically imported module(?:\b|:)|^Importing a module script failed\.?$|^error loading dynamically imported module(?:\b|:)|^Unable to preload CSS for\b|^ChunkLoadError\b/i.test(message) ||
+      (error instanceof Error && error.name === 'ChunkLoadError'))
+    return {kind: 'resource', message: '有小镇资源没有加载成功。请检查网络后重试。', retry: true};
+  return {kind: 'startup', message: '小镇启动时遇到异常。请复制链接在系统浏览器中打开；若仍失败，请截图反馈。', retry: false};
+}
 
 export function isMobileChatBrowser(userAgent: string, touchPoints = 0): boolean {
   return (touchPoints > 0 || /Android|iPhone|iPad|iPod|Mobile/i.test(userAgent)) &&
@@ -8,13 +19,16 @@ export function isMobileChatBrowser(userAgent: string, touchPoints = 0): boolean
 export function createTownEntry(
   guideFirst: boolean,
   loadTown: () => Promise<unknown>,
-  show: (state: TownEntryState) => void,
+  show: (state: TownEntryState, detail?: TownEntryFailure) => void,
 ) {
   let loading: Promise<void> | undefined;
   function enter() {
     if (!loading) {
       show('loading');
-      loading = Promise.resolve().then(loadTown).then(() => show('ready'), () => show('failed'));
+      loading = Promise.resolve().then(loadTown).then(() => show('ready'), error => {
+        console.error('Town entry startup failed', error);
+        show('failed', describeTownEntryFailure(error));
+      });
     }
     return loading;
   }
@@ -64,13 +78,17 @@ if (typeof document !== 'undefined') {
     const viewer=await import('./viewer');
     // Rear construction is triggered by the viewer's real approach.
     viewer.preparePublicSummit();
-  }, state => {
+  }, (state, detail) => {
     guide.hidden = state !== 'guide';
     loading.hidden = state !== 'loading';
     failure.hidden = state !== 'failed';
     copy.hidden = state !== 'guide' && state !== 'failed';
     continueButton.hidden = state !== 'guide';
-    retry.hidden = state !== 'failed';
+    retry.hidden = state !== 'failed' || !detail?.retry;
+    if (state === 'failed' && detail) {
+      failure.dataset.townFailure = detail.kind;
+      failure.textContent = detail.message;
+    }
     link.hidden = true;
     copyStatus.hidden = true;
     if (state === 'ready') {

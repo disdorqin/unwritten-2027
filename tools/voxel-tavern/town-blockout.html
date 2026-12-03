@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>UNWRITTEN 2027 · 未写镇 3.5 体验版</title>
+  <title>UNWRITTEN 2027 · 未写镇 3.6 热修候选</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23243e52'/%3E%3Cpath d='M32 9v46M12 20l40 24M12 44l40-24' stroke='%23d9f2ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./town-blockout/style.css">
   <link rel="stylesheet" href="./town-blockout/town-panel.css">
@@ -16,9 +16,12 @@
       if (!moduleFailure && !startupError) return;
       const showFailure = () => {
         if (!document.body.classList.contains('town-entry-pending')) return;
+        const failure = document.getElementById('town-entry-error');
+        if (failure.dataset.townFailure) return;
         document.getElementById('town-entry-loading').hidden = true;
-        document.getElementById('town-entry-error').hidden = false;
-        document.getElementById('town-entry-retry').hidden = false;
+        failure.hidden = false;
+        if (moduleFailure) failure.textContent = '有小镇资源没有加载成功。请检查网络后重试。';
+        document.getElementById('town-entry-retry').hidden = !moduleFailure;
       };
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', showFailure, { once: true });
@@ -30,10 +33,10 @@
 <body class="town-entry-pending">
   <section id="town-entry" aria-labelledby="town-entry-title">
     <div class="town-entry-content">
-      <h1 id="town-entry-title">进入未写镇 3.5</h1>
+      <h1 id="town-entry-title">进入未写镇 3.6</h1>
       <p id="town-entry-loading" role="status">正在加载小镇…</p>
       <p id="town-entry-guide" hidden>内置浏览器可能限制转向。请点右上角菜单，选择「在浏览器中打开」，也可以继续进入并拖动转向。</p>
-      <p id="town-entry-error" role="alert" hidden>小镇没有加载成功。请重试，或在系统浏览器中打开。</p>
+      <p id="town-entry-error" role="alert" hidden>小镇启动时遇到异常。请复制链接在系统浏览器中打开。</p>
       <div class="town-entry-actions">
         <button type="button" id="town-entry-copy" hidden>复制链接</button>
         <button type="button" id="town-entry-continue" hidden>继续进入</button>
