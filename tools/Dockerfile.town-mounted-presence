@@ -8,6 +8,7 @@ RUN cd tools/voxel-tavern && npm ci --ignore-scripts --no-audit --no-fund
 COPY src/presence/ ./src/presence/
 COPY src/shared/ ./src/shared/
 COPY tools/voxel-tavern/town-blockout/ ./tools/voxel-tavern/town-blockout/
+COPY tools/voxel-tavern/build-grand-clocktower.mjs ./tools/voxel-tavern/
 COPY tools/start-town-mounted-release.ts ./tools/
 COPY tools/fixtures/main-summit-snow-belt-survey.json ./tools/fixtures/
 COPY docs/p0-layout-draft.json ./docs/
