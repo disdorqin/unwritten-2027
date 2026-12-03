@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const [, , input, output='town-rtx-gl-stall.json', expected]=process.argv;
+assert(/^[0-9a-f]{40}$/.test(expected??''),'supply the expected full built SHA');
+const origin=new URL(input??'http://127.0.0.1:8787');
+assert(origin.protocol==='http:'&&['127.0.0.1','localhost'].includes(origin.hostname),'loopback host only');
+const cache=process.env.TOWN_GL_CACHE==='normal-repeat';
+const steps=Number(process.env.TOWN_GL_STEPS??24);
+assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
+const quality=process.env.TOWN_GL_QUALITY??'balanced';
+const viewport={width:1280,height:720};
+function install({quality}){
+  localStorage.setItem('unwritten.quality.tier.v1',quality);
+  Object.defineProperty(Element.prototype,'requestPointerLock',{value:undefined,configurable:true});
+  const methods=['linkProgram','getProgramInfoLog','getProgramParameter','getActiveUniform','getActiveAttrib','getUniformLocation','bufferData','bufferSubData','texImage2D','texSubImage2D','texImage3D','texSubImage3D','compressedTexImage2D','compressedTexSubImage2D','texStorage2D','texStorage3D','compileShader'];
+  const api=WebGL2RenderingContext.prototype,contexts=new WeakMap(),programs=new WeakMap();
+  let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
+  const calls=[],renders=[],raf=[];
+  let callbackSeq=0, activeCallback=null;
+  const nativeRaf=window.requestAnimationFrame;
+  window.requestAnimationFrame=function(cb){return Reflect.apply(nativeRaf,this,[function(t){
+    const previous=activeCallback;
+    activeCallback={id:++callbackSeq,stamp:t,startedAt:performance.now()};
+    try{return Reflect.apply(cb,this,[t]);}finally{activeCallback=previous;}
+  }]);};
+  function id(map,key,next){if(!key||typeof key!=='object')return null; if(!map.has(key))map.set(key,next());return map.get(key);}
+  for(const name of methods){
+    const original=api[name]; if(typeof original!=='function')continue;
+    Object.defineProperty(api,name,{configurable:true,writable:true,value:function(...args){
+      const start=performance.now();
+      try{return Reflect.apply(original,this,args);}
+      finally{
+        const end=performance.now();
+        if(calls.length>=100000){dropped++;}
+        else{
+          const pid=/Program|Uniform|Attrib/.test(name)?id(programs,args[0],()=>++programCount):null;
+          let bytes=null;
+          if(name==='bufferData'||name==='bufferSubData'){
+            const v=args[name==='bufferData'?1:2];
+            if(typeof v==='number')bytes=v;
+            else if(v?.byteLength!==undefined){
+              const divisor=v.BYTES_PER_ELEMENT??1,offset=args[3]??0,len=args[4]??0;
+              bytes=Math.max(0,len>0?len*divisor:v.byteLength-offset*divisor);
+            }
+          }
+          calls.push({name,start,end,phase,pid,bytes,callbackId:activeCallback?.id??null,param:name==='getProgramParameter'?args[1]:null,
+            ctx:id(contexts,this,()=>++contextCount),town:this.canvas?.matches?.('#scene canvas')??false});
+        }
+      }
+    }});
+  }
+  document.addEventListener('town-p1-render-profile',({detail:d})=>{
+    const end=performance.now();
+    renders.push({phase,end,callback:activeCallback,estimatedStart:end-d.renderCpuMs,renderCpuMs:d.renderCpuMs,
+      gpuMs:d.gpuMs,draws:d.draws,tris:d.tris,programs:d.programs,globalLights:d.globalLights,externalExcluded:d.externalExcluded});
+  });
+  document.addEventListener('town-frame-profile',({detail:d})=>{
+    headings.push({t:performance.now(),phase,heading:d.ridge?.heading,frameMs:d.frameMs});
+    if(headings.length>4096)headings.shift();
+  },true);
+  function sample(t){
+    if(raf.length<20000)raf.push({t,cb:performance.now(),phase});
+    requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+  window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount};}};
+}
+function analyze(cap){
+  // The profile records its CPU end just before dispatch, but first-frame breakdown
+  // can introduce lag. Window is an estimate, not an exact renderer entry stamp.
+  // Work outside these monotonic intervals stays in the raw ledger, not the next rAF bucket.
+  const callbacks=new Map();
+  for(const c of cap.calls){if(c.callbackId==null||!c.town)continue; const g=callbacks.get(c.callbackId)??{}; if(!callbacks.has(c.callbackId))callbacks.set(c.callbackId,g);
+    const t=g[c.name]??={count:0,ms:0}; t.count++;t.ms+=c.end-c.start;}
+  let j=0;
+  for(const row of cap.renders){
+    row.callbackGl=callbacks.get(row.callback?.id)??{};
+    row.gl={}; row.links=[]; row.slowPrograms=[];
+    while(j<cap.calls.length && cap.calls[j].start<=row.end){
+      const c=cap.calls[j++];
+      if(c.start<row.estimatedStart||c.end>row.end||!c.town)continue;
+      const t=row.gl[c.name]??={count:0,ms:0,maxMs:0,bytes:0};
+      const ms=c.end-c.start;
+      t.count++; t.ms+=ms; t.maxMs=Math.max(t.maxMs,ms); t.bytes+=c.bytes??0;
+      if(c.name==='linkProgram')row.links.push(c.pid);
+      if(c.pid!=null&&ms>=5)row.slowPrograms.push({pid:c.pid,name:c.name,ms,param:c.param});
+    }
+  }
+  // RAF callbacks do not by themselves establish which render blocked it. Join only
+  // interval membership by monotonic performance.now timestamps; preserve raw clocks.
+  let k=0;
+  for(let i=1;i<cap.raf.length;i++){
+    const a=cap.raf[i-1], b=cap.raf[i];
+    while(k<cap.renders.length&&cap.renders[k].end<=a.cb)k++;
+    b.followingPreviousRafRenders=[];
+    for(let m=k;m<cap.renders.length&&cap.renders[m].end<=b.cb;m++)b.followingPreviousRafRenders.push(m);
+  }
+  return ['entry','still','firstTurn','repeatTurn'].map(phase=>{
+    const watched=cap.renders.filter(x=>x.phase===phase);
+    const all=cap.calls.filter(x=>x.phase===phase&&x.town);
+    const sums={};
+    for(const x of all){const t=sums[x.name]??={n:0,ms:0,maxMs:0};const dt=x.end-x.start;t.n++;t.ms+=dt;t.maxMs=Math.max(t.maxMs,dt);}
+    return {phase,frames:watched.length,method:sums,slowFrames:watched.sort((a,b)=>b.renderCpuMs-a.renderCpuMs).slice(0,10)};
+  });
+}
+async function main(){
+  const {chromium}=require('playwright');
+  const health=await fetch(new URL('/healthz',origin),{redirect:'error',signal:AbortSignal.timeout(10000)});
+  assert.equal(health.status,200);
+  assert.equal((await health.text()).trim(),'town-preview '+expected);
+  const args=['--use-gl=angle','--use-angle=d3d11'];
+  if(!cache)args.push('--disable-gpu-shader-disk-cache','--disable-gpu-program-cache');
+  const shared=cache?fs.mkdtempSync(path.join(os.tmpdir(),'town-gl-cache-')):undefined;
+  const result={origin:origin.origin,sha:expected,mode:cache?'fresh isolated profile then restart with same browser profile':'forced-cold',args,viewport,quality,steps,arms:[]};
+  try{
+    for(const label of cache?['normal-unprimed','normal-revisit']:['forced-cold']){
+      const ctx=await chromium.launchPersistentContext(shared??'',{headless:process.env.TOWN_GL_HEADED!=='1',
+        executablePath:process.env.CHROMIUM_PATH||undefined,args,viewport,deviceScaleFactor:1,locale:'zh-CN'});
+      const arm={label,errors:[]};result.arms.push(arm);
+      try {
+        const page=ctx.pages()[0]??await ctx.newPage();
+        page.on('pageerror',e=>arm.errors.push(e.message));
+        page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
+        await page.addInitScript(install,{quality});
+        await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure',origin).href,{waitUntil:'domcontentloaded',timeout:120000});
+        await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
+        if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
+        if(await page.locator('#town-entry-continue').isVisible())await page.locator('#town-entry-continue').click();
+        await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden&&window.__townGLStall?.ready(),null,{timeout:120000});
+        arm.badge=(await page.locator('#town-release-status').textContent()).trim();
+        const short=expected.slice(0,8);
+        assert.equal(arm.badge,'客户端 '+short+' · 服务器 '+short+' · 版本一致');
+        arm.renderer=await page.evaluate(()=>{
+          const gl=document.querySelector('#scene canvas')?.getContext('webgl2');
+          const ext=gl?.getExtension('WEBGL_debug_renderer_info');
+          return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null;
+        });
+        assert.match(arm.renderer??'',/NVIDIA.*RTX\s*4060\b/i,'physical RTX 4060 required');
+        arm.controlAt=await page.evaluate(()=>performance.now());
+        arm.positionBefore=await page.locator('#position').textContent();
+        const raf=async n=>page.evaluate(n=>new Promise(done=>{function x(){if(--n<=0)done();else requestAnimationFrame(x)}requestAnimationFrame(x)}),n);
+        const mark=async name=>page.evaluate(name=>window.__townGLStall.mark(name),name);
+        async function drag(){
+          const stepX=2*Math.PI/.003/steps;
+          const group=Math.max(1,Math.min(6,Math.floor((viewport.width-400)/stepX)));
+          for(let i=0;i<steps;){
+            await page.mouse.move(360,380);await page.mouse.down();
+            try{for(let n=1;n<=group&&i<steps;n++,i++){await page.mouse.move(360+n*stepX,380);await raf(4);}}
+            finally{await page.mouse.up();}
+          }
+        }
+        arm.marks={still:await mark('still')};await raf(12);
+        arm.marks.firstTurn=await mark('firstTurn');await drag();
+        arm.marks.repeatTurn=await mark('repeatTurn');await drag();await raf(2);
+        arm.positionAfter=await page.locator('#position').textContent();
+        arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
+        arm.summary=analyze(arm.raw);
+        assert(arm.raw.renders.length&&arm.summary[2].frames,'no town render data');
+        assert(!arm.raw.dropped,'call ledger capped; rerun with fewer steps');
+      }catch(err){arm.failure=String(err.stack??err);throw err;}
+      finally{await ctx.close();}
+    }
+  }finally{
+    fs.writeFileSync(output,JSON.stringify(result),{flag:'wx'});
+    if(shared)fs.rmSync(shared,{recursive:true,force:true});
+  }
+}
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={install,analyze};
