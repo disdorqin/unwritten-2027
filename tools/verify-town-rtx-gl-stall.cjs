@@ -13,6 +13,7 @@ const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
+const tagOwners=process.env.TOWN_GL_TAG_OWNERS==='1';
 const entryMode=process.env.TOWN_GL_ENTRY_WARMUP;
 const entryWarmup=entryMode==='1'||entryMode==='live';
 const viewport={width:1280,height:720};
@@ -49,6 +50,8 @@ function install({quality,tagPrograms}){
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
   let warmup=null;
+  const slowOwners=[];
+  document.addEventListener('town-slow-draw-owner',e=>{if(slowOwners.length<256)slowOwners.push({...e.detail,phase});});
   window.addEventListener('town-entry-warmup-report',({detail})=>{warmup=detail;});
   let callbackSeq=0, activeCallback=null;
   const nativeRaf=window.requestAnimationFrame;
@@ -99,7 +102,7 @@ function install({quality,tagPrograms}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,slowOwners};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -168,6 +171,7 @@ async function main(){
         await page.addInitScript(install,{quality,tagPrograms});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
+        if(tagOwners)target.searchParams.set('pDrawOwners','1');
         await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
@@ -202,6 +206,7 @@ async function main(){
         arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
         arm.summary=analyze(arm.raw);
         arm.entryWarmup=arm.raw.warmup;
+        arm.slowOwners=(arm.raw.slowOwners??[]).filter(o=>!o.duringEntry&&o.phase==='firstTurn').sort((a,b)=>b.ms-a.ms).slice(0,30);
         if(entryWarmup)assert.ok(arm.entryWarmup,'requested entry treatment did not run');
         arm.postEntryFrames=['firstTurn','repeatTurn'].map(phase=>{
           const gaps=arm.raw.raf.slice(1).map((row,i)=>({row,previous:arm.raw.raf[i]}))

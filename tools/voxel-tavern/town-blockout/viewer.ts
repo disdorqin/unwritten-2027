@@ -572,6 +572,36 @@ const summitSkylineFar = 2400;
 const reportSummitSkyline = previewOptions.get('summitSkyline') === 'on';
 const camera = new PerspectiveCamera(58, innerWidth / innerHeight, .1, summitSkylineFar);
 const renderer = new WebGLRenderer({ antialias: true });
+// Loopback-only ownership evidence: identify which actual draw paid a long
+// first-use cost. No extra native GL queries and no per-draw event on fast draws.
+const traceSlowDrafts=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pDrawOwners')==='1';
+const warmDrawProgramKeys=new Set<string>();
+if(traceSlowDrafts){
+ const direct=renderer.renderBufferDirect;
+ let emitted=0;
+ renderer.renderBufferDirect=(...args:Parameters<WebGLRenderer['renderBufferDirect']>)=>{
+  const startedAt=performance.now();
+  try{return direct.apply(renderer,args);}
+  finally{
+   const material=args[3];
+   const program=(renderer.properties.get(material) as {currentProgram?:{cacheKey?:string}}).currentProgram;
+   const key=program?.cacheKey;
+   const duringEntry=document.body.classList.contains('town-entry-pending');
+   if(duringEntry&&key&&warmDrawProgramKeys.size<2048)warmDrawProgramKeys.add(key);
+   const ms=performance.now()-startedAt;
+   if(ms>=12&&emitted<256){
+    emitted++;
+    const owners:string[]=[];let node:Object3D|null=args[4];
+    for(let i=0;i<8&&node;i++,node=node.parent){if(node.name)owners.push(node.name);}
+    renderer.domElement.dispatchEvent(new CustomEvent('town-slow-draw-owner',{bubbles:true,detail:{
+      startedAt,ms,duringEntry,owners,objectType:args[4].type,material:material.name||material.type,
+      materialId:material.id,key:key?.slice(0,240),warmed:!!key&&warmDrawProgramKeys.has(key)
+    }}));
+   }
+  }
+ };
+}
+
 renderer.setPixelRatio(Math.min(devicePixelRatio, qualityPixelRatioCap()));
 renderer.setSize(innerWidth, innerHeight);
 element('scene').append(renderer.domElement);
