@@ -128,6 +128,7 @@ export function createTownPresence(
   const getName = presenceName();
   const guestHandshake=createPersistentGuestHandshake();
   let connectingGuest=false,guestPoseSuspended=false;
+  let clientLedGuestMotion=false;
   let guestRestore:((domainId:string,revision:number,foot:PresencePose,ride?:CableRideSnapshot)=>Scene|undefined)|undefined;
   let guestCorrection:((foot:PresencePose)=>void)|undefined;
   // Private guest-passport capability only; never include it in chat or actor frames.
@@ -552,7 +553,7 @@ export function createTownPresence(
         fireworks?: boolean; firecrackers?: boolean; bell?: boolean; theme?: FireworksTheme; from?: number; waitMs?: number; totalMs?: unknown; at?: unknown;
         nonce?: string; accepted?: boolean; iceThrone?: boolean; crowned?: boolean; summitPassport?: boolean;
         worldDomain?: unknown; worldRevision?: unknown; worldResumeToken?: unknown;
-        persistentGuest?:unknown;restoredWorldFoot?:unknown;
+        persistentGuest?:unknown;restoredWorldFoot?:unknown;clientLedGuestMotion?:unknown;
         cableLine?: boolean; line?: unknown; flags?: unknown; openedAt?: unknown; wokeAt?: unknown; presenceFrame?:unknown; passportCredential?:unknown;
         icePalaceRites?: boolean; present?: unknown; requestId?: unknown;
         townNightWindow?: unknown; townOutdoorWeather?: unknown; townOutdoorWeatherDawnEpoch?: unknown; state?: unknown;
@@ -571,6 +572,9 @@ export function createTownPresence(
         return;
       }
       if(message.type==='world-domain-motion-correction'){
+        // The negotiated ordinary-motion policy disables snapbacks; never
+        // apply a correction queued by a superseded transport either.
+        if(clientLedGuestMotion||(receivingFrom==='ws'?!socketJoined:socketJoined))return;
         const correction=message as unknown as {domain:string;revision:number;foot:PresencePose};
         const p=correction.foot,registration=registeredWorldDomains.get(domain);
         if(haveId&&guestHandshake.mode()==='persistent'&&!cableRide.snapshot()&&correction.domain===domain&&correction.revision===domainRevision&&p&&registration&&Number.isFinite(p.yaw)&&worldFootToPresenceLocal(registration,p)){
@@ -782,6 +786,7 @@ export function createTownPresence(
       const id = message.id!;
       if (message.type === 'join' && typeof message.name === 'string') {
         if (message.self) {
+          clientLedGuestMotion=message.clientLedGuestMotion===true;
           if(guestHandshake.mode()==='persistent'){
             if(message.persistentGuest!==true||typeof message.worldDomain!=='string'||!registeredWorldDomains.has(message.worldDomain)||!Number.isSafeInteger(message.worldRevision)||Number(message.worldRevision)<0){connectionLost();return;}
             const restored=message.restoredWorldFoot as PresencePose|undefined;
