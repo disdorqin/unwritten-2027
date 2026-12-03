@@ -21,7 +21,7 @@ function yawOrder(count){
 
 /**
  * @param {{
- *   camera:any, render:()=>void, canRender?:()=>boolean, isVisible?:()=>boolean,
+ *   camera:any, render:(yawRadians:number)=>void, canRender?:()=>boolean, isVisible?:()=>boolean,
  *   onProgress?:(state:any)=>void, signal?:AbortSignal, budgetMs?:number, headings?:number,
  *   now?:()=>number, requestFrame?:(cb:FrameRequestCallback)=>number, cancelFrame?:(id:number)=>void,
  *   delay?:(cb:()=>void,ms:number)=>any, clearDelay?:(id:any)=>void
@@ -36,7 +36,7 @@ export function runTownPrecontrolYawWarmup(options){
     cancelFrame=id=>window.cancelAnimationFrame(id),
     delay=(cb,ms)=>window.setTimeout(cb,ms),clearDelay=id=>window.clearTimeout(id),
   }=options;
-  if(!Number.isFinite(budgetMs)||budgetMs<=0||budgetMs>50000)throw new RangeError('budgetMs must be within 1 to 50000 ms');
+  if(!Number.isFinite(budgetMs)||budgetMs<=0||budgetMs>120000)throw new RangeError('budgetMs must be within 1 to 120000 ms');
   if(!Number.isInteger(headings)||headings<1||headings>24)throw new RangeError('headings must be within 1 to 24');
   const started=now(),order=yawOrder(headings),passes=[];
   let raf=null,timer=null,done=false;
@@ -88,7 +88,7 @@ export function runTownPrecontrolYawWarmup(options){
         yaw.set(0,Math.sin(angle*.5),0,Math.cos(angle*.5));
         camera.quaternion.copy(yaw).multiply(baseQuaternion);
         camera.updateMatrixWorld(true);
-        render();
+        render(angle);
       }catch(error){failure=String(error);}
       finally{
         camera.position.copy(oldPosition);camera.quaternion.copy(oldQuaternion);

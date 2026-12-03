@@ -994,11 +994,16 @@ let frontTrailGuides:ReturnType<typeof mountR31FrontTrailGuides>|undefined;
 let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
+let liveEntrySweeping = false;
 export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
+  const mode=previewOptions.get('pEntryTurnWarmup');
+  const live=mode==='live';
   if (!['localhost','127.0.0.1'].includes(location.hostname) ||
-      previewOptions.get('pEntryTurnWarmup')!=='1' || document.hidden) return;
+      (mode!=='1'&&!live) || document.hidden) return;
   const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
-  const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost();
+  const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost()&&
+    (!live||walking&&presence.currentRoom()==='town'&&!homeReturn&&!boardingGround&&!cloudRoute.active()&&
+      Math.hypot(x-layout.plaza.spawn[0],n-layout.plaza.spawn[1])<18);
   if(!ownEntry()) return;
   const previousPosition=camera.position.clone(),previousQuaternion=camera.quaternion.clone();
   const previousMatrix=camera.matrix.clone(),previousWorld=camera.matrixWorld.clone(),previousInverse=camera.matrixWorldInverse.clone();
@@ -1009,15 +1014,20 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
   const foot=grid.heightAt(east,north);
   faceFrom(east,north,foot+eye,0,0);
   const countBefore=renderer.info.programs?.length??0;
+  if(live){stopTravel();liveEntrySweeping=true;}
   try {
-    const report=await runTownPrecontrolYawWarmup({camera,budgetMs:45000,headings:12,
+    const report=await runTownPrecontrolYawWarmup({camera,budgetMs:live?75000:45000,headings:live?24:12,
       canRender:ownEntry,
-      render:()=>{ updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera); },
+      render:(angle:number)=>{
+        if(live)drawTownFrame(performance.now(),angle);
+        else {updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera);}
+      },
       onProgress:(step:{completed:number;planned:number})=>onProgress({done:step.completed,total:step.planned})});
     dispatchEvent(new CustomEvent('town-entry-warmup-report',{
-      detail:{...report,programsAdded:(renderer.info.programs?.length??0)-countBefore}
+      detail:{...report,mode,programsAdded:(renderer.info.programs?.length??0)-countBefore}
     }));
   } finally {
+    liveEntrySweeping=false;
     camera.position.copy(previousPosition);camera.quaternion.copy(previousQuaternion);
     camera.matrix.copy(previousMatrix);camera.matrixWorld.copy(previousWorld);camera.matrixWorldInverse.copy(previousInverse);
     camera.matrixWorldNeedsUpdate=previousDirty;
@@ -3974,6 +3984,7 @@ const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'
 const forwardKey = (code: string) => code === 'KeyW' || code === 'ArrowUp';
 const forwardHeld = () => keys.has('KeyW') || keys.has('ArrowUp');
 function lookAllowed() {
+  if(liveEntrySweeping)return false;
   return walking && !presence.goalBFlight.locked() && !presence.goalBSkyWing.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
@@ -4048,6 +4059,7 @@ touchJump.addEventListener('pointerdown', event => {
 });
 touchJump.addEventListener('click', requestJumpAction);
 addEventListener('keydown', e => {
+  if(liveEntrySweeping)return;
   if (townSettings.open || placeCard.open || museumVisit.dialog.open || presence.chatFocused() ||
       e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
   if(presence.goalBSkyWing.locked()){
@@ -5199,15 +5211,15 @@ function renderGoalADomain(frameSeconds: number) {
 
 const renderLifecycle = installRenderLifecycle(document, window, renderer.domElement,
   () => presence.update(0, false), () => { previous = performance.now(); });
-renderer.setAnimationLoop(now => {
-  if (!renderLifecycle.active()) return;
+function drawTownFrame(now:number,entryYaw?:number){
+  if (entryYaw===undefined&&!renderLifecycle.active()) return;
   syncZodiacArt(now);
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;
   // The root entry awaits the real D2 staging behind the existing loading
   // screen. Do not render or accept movement into a half-built world.
-  if(document.body.classList.contains('town-entry-pending'))return;
+  if(entryYaw===undefined&&document.body.classList.contains('town-entry-pending'))return;
   const flightState=presence.goalBFlight.snapshot();
   if(flightState?.assembly)productionRidge?.terrace?.starport.show(flightState.assembly);
   if(presence.goalBFlight.locked()){renderAcceptedFlight(frameSeconds);return;}
@@ -5429,6 +5441,11 @@ renderer.setAnimationLoop(now => {
     const lifeText=combat?.survival?' · 生命 '+Math.ceil(combat.survival.health)+'/'+combat.survival.maxHealth:'';
     const guardianText=combat?.guardian?.pose==='fighting'?' · 守库 '+['','石躯','冰甲','双核'][combat.guardian.stage]+' '+Math.ceil(combat.guardian.stageRemaining)+'/'+combat.guardian.stageHealth+(combat.guardian.stage===3?' '+({stone:'石核',ice:'冰核',both:'双核',neither:'无'}[combat.guardian.coreWindow]):'')+(combat.guardian.warning?' · '+(combat.guardian.warning.kind==='sweep'?'横扫预警':'冰掷预警'):''):'';
     element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}${lifeText}${guardianText}`;
+  }
+  // After ordinary camera placement and before geometry/visibility decisions.
+  // This only changes a hidden render camera, never the player yaw sent to Presence.
+  if(entryYaw!==undefined) {
+    faceFrom(camera.position.x,-camera.position.z,camera.position.y,yaw+entryYaw,pitch);
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
   const poseSession = presence.selfId();
@@ -5899,5 +5916,5 @@ renderer.setAnimationLoop(now => {
     photoFilename = undefined;
     downloadTownCanvas(renderer.domElement, filename);
   }
-});
-
+}
+renderer.setAnimationLoop(now=>drawTownFrame(now));

@@ -13,7 +13,8 @@ const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
-const entryWarmup=process.env.TOWN_GL_ENTRY_WARMUP==='1';
+const entryMode=process.env.TOWN_GL_ENTRY_WARMUP;
+const entryWarmup=entryMode==='1'||entryMode==='live';
 const viewport={width:1280,height:720};
 function install({quality,tagPrograms}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
@@ -166,7 +167,7 @@ async function main(){
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
         await page.addInitScript(install,{quality,tagPrograms});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
-        if(entryWarmup)target.searchParams.set('pEntryTurnWarmup','1');
+        if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
         await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
