@@ -39,11 +39,14 @@ const trackCoverPerPilingSecond = .01;
 const fieldStepSeconds = .25;
 
 export type SnowFieldTrack = {
+  /** Stable for the lifetime of the segment, including capacity eviction. */
+  id: number;
   x1: number; n1: number; x2: number; n2: number;
   strength: number; alpha: number; drifting?: boolean;
 };
 
 type TrackRecord = {
+  id: number;
   x1: number; n1: number; x2: number; n2: number;
   strength: number; born: number; cover: number; drifting?: boolean;
 };
@@ -87,6 +90,8 @@ export function createTownSnowField(grid: Ground) {
   let fieldTime = 0;
   let pendingSeconds = 0;
   const tracks: TrackRecord[] = [];
+  let nextTrackId = 1;
+  let trackRevision = 0;
 
   function cellIndex(x: number, north: number) {
     const col = Math.round(x / gridStep);
@@ -127,6 +132,7 @@ export function createTownSnowField(grid: Ground) {
         if (track.cover >= 1 || fieldTime - track.born > snowFieldTrackLifeSeconds) {
           tracks[i] = tracks[tracks.length - 1];
           tracks.pop();
+          trackRevision++;
         }
       }
     }
@@ -214,7 +220,8 @@ export function createTownSnowField(grid: Ground) {
     addTrack(x1: number, n1: number, x2: number, n2: number, strength: number, drifting = false) {
       if (![x1, n1, x2, n2, strength].every(Number.isFinite) || strength <= 0) return;
       if (tracks.length >= snowFieldTrackCapacity) tracks.shift();
-      tracks.push({ x1, n1, x2, n2, strength: Math.min(1, strength), born: fieldTime, cover: 0, ...(drifting ? { drifting } : {}) });
+      tracks.push({ id: nextTrackId++, x1, n1, x2, n2, strength: Math.min(1, strength), born: fieldTime, cover: 0, ...(drifting ? { drifting } : {}) });
+      trackRevision++;
     },
     trackSegments(): SnowFieldTrack[] {
       const life = snowFieldTrackLifeSeconds;
@@ -222,6 +229,7 @@ export function createTownSnowField(grid: Ground) {
         const age = fieldTime - track.born;
         const fade = age <= life * .7 ? 1 : Math.max(0, 1 - (age - life * .7) / (life * .3));
         return {
+          id: track.id,
           x1: track.x1, n1: track.n1, x2: track.x2, n2: track.n2,
           strength: track.strength, alpha: track.strength * (1 - track.cover) * fade,
           ...(track.drifting ? { drifting: true } : {}),
@@ -229,6 +237,7 @@ export function createTownSnowField(grid: Ground) {
       });
     },
     trackCount() { return tracks.length; },
+    trackRevision() { return trackRevision; },
     /** 原始格雪量（未扣挖坑），供测试与回执核账。 */
     cellAmountAt(x: number, north: number) {
       const index = cellIndex(x, north);
