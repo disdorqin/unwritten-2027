@@ -245,6 +245,7 @@ type Peer = {
   guestCheckpoint?: GuestCheckpoint;
   guestExpiresAt?: number;
   guestMotionAt?:number;
+  guestMotionCarry?:{record:PresenceRecord;at:number;domain:string;revision:number;metres:number};
   guestAir?:{startedAt:number;firstElapsed:number;ground:PresenceRecord};
   guestCorrectionAt?:number;
   guestCheckpointAt?:number;
@@ -2333,10 +2334,18 @@ export async function createPresenceServer(options: Options = {}) {
       const from=domain&&previous&&presenceLocalFootToWorld(domain,{east:previous.east/100,north:previous.north/100,height:previous.height/100});
       const to=domain&&presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
       const elapsed=Math.max(0,Math.min(.6,(time-(peer.guestMotionAt??time))/1000));
-      // An untrusted client can neither choose the initial foot nor bank
-      // elapsed offline time into a teleport. Walking candidate only.
+      // A short network bunching interval is not the player's simulation
+      // interval. Carry only unused server-earned distance from the last
+      // accepted moving ground sample, never from idle or another domain.
+      // Preserve the original maximum per packet, geometry and air rules.
+      const oldCarry=peer.guestMotionCarry;
+      const groundedOutdoor=!peer.guestAir&&['town','mountain','west','summit'].includes(peer.worldDomain);
+      const carry=groundedOutdoor&&oldCarry&&oldCarry.record===previous&&oldCarry.at===peer.guestMotionAt&&
+        oldCarry.domain===peer.worldDomain&&oldCarry.revision===peer.worldRevision?oldCarry.metres:0;
+      const budget=Math.min(9,15*elapsed+carry);
+      const distance=from&&to?Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height):Infinity;
       let supported=false;
-      if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
+      if(from&&to&&previous&&distance<=budget+.06){
         try{
           const a={...from,yaw:previous.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
           const motion=options.mountedGuestMotion,air=peer.guestAir;
@@ -2345,7 +2354,7 @@ export async function createPresenceServer(options: Options = {}) {
           supported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true&&
             options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,base,b)!==true;
           if(supported)peer.guestAir=undefined;
-          else if(motion.supportsAirStep){
+          else if(motion.supportsAirStep&&distance<=15*elapsed+.06){
             // Idle heartbeat time before the first observed airborne sample
             // is a movement budget, not time spent in the air.
             const startedAt=air?.startedAt??time,firstElapsed=air?.firstElapsed??elapsed;
@@ -2360,6 +2369,7 @@ export async function createPresenceServer(options: Options = {}) {
         }catch{/* reject */}
       }
       if(!supported){
+        peer.guestMotionCarry=undefined;
         peer.recordAt=undefined;
         if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
           peer.guestCorrectionAt=time;
@@ -2372,6 +2382,9 @@ export async function createPresenceServer(options: Options = {}) {
         }
         return;
       }
+      peer.guestMotionCarry=groundedOutdoor&&!peer.guestAir&&distance>.06
+        ?{record,at:time,domain:peer.worldDomain,revision:peer.worldRevision,metres:Math.min(1.5,Math.max(0,budget-distance))}
+        :undefined;
       peer.guestMotionAt=time;
     }
     peer.record = record;

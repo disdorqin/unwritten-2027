@@ -101,6 +101,23 @@ test('actual WS: exact dropped vertical steps avoid consecutive 417/450ms jump t
   });
 });
 
+test('actual WS: two ordinary walking samples bunched by the network retain their earned movement budget', { timeout: 15000 }, async () => {
+  await withGuest(async guest => {
+    await guest.pose(100, 180, 12);
+    // Two 100ms client samples at 7.5m/s. The first is delayed, then
+    // the second arrives just 10ms later. No client clock is trusted.
+    await guest.pose(190, 180.75, 12);
+    await guest.pose(10, 181.50, 12);
+    assert.equal(guest.frames.filter(f => f.type === 'world-domain-motion-correction').length, 0);
+    assert.ok(guest.frames.some(f => f.type === 'world-domain-foot' && f.foot?.north === 181.50));
+    // The remaining credit cannot authorize a second unearned burst.
+    // Allow the independent packet-rate limiter to replenish one token.
+    // 3m in 100ms still exceeds the elapsed plus remaining carry budget.
+    await guest.pose(100, 184.5, 12);
+    assert.ok(guest.frames.some(f => f.type === 'world-domain-motion-correction' && f.foot?.north === 181.50));
+  });
+});
+
 test('actual WS: a visual sled pose alone does not authorize sled speed for an unmounted guest', { timeout: 15000 }, async () => {
   await withGuest(async guest => {
     await guest.pose(100, 180, 12);
