@@ -52,8 +52,16 @@ const once=(s,from,to)=>{
 const eligibility=(prefix)=>`
 import {Material as TownCountedMaterial} from '${prefix}materials/Material.js';
 import {isBrandedCountedCraterMaterial,isBrandedCountedLanternMaterial,isBrandedCountedTerrainMaterial} from '${craterRegistryId}';
+const townQaLanPreview=${process.env.TOWN_QA_LAN_BUILD==='1'};
+function townQaPrivateHost(host){
+ const octets=host.split('.');
+ if(octets.length!==4||octets.some(x=>!/^\\d{1,3}$/.test(x)||+x>255))return false;
+ const [a,b]=octets.map(Number);
+ return a===10||a===192&&b===168||a===172&&b>=16&&b<=31;
+}
 const townCountedRequested=typeof location!=='undefined'&&
- ['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('pCountedPoints')==='1';
+ (['127.0.0.1','localhost'].includes(location.hostname)||townQaLanPreview&&townQaPrivateHost(location.hostname))&&
+ new URLSearchParams(location.search).get('pCountedPoints')==='1';
 const townCountedCraterRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1';
 const townCountedLanternRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedLantern')==='1';
 const townCountedTerrainRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedTerrain')==='1';

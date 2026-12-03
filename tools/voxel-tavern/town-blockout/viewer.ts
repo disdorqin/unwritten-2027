@@ -1,3 +1,4 @@
+import {townQaPreviewOrigin} from './town-preview-origin';
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, Fog, Group,
   InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, Frustum, Sphere,
@@ -720,9 +721,19 @@ function ensureSkyArt(){
  const generation=++skyArtGeneration;
  skyArtPending=loadGardenArtKit().then(kit=>{
   if(skyArtDisposed||generation!==skyArtGeneration){kit.dispose();return;}
-  const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
-  skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
-  skyCityHost.update({kind:skyCityViewKind},0);
+  if(townQaPreviewOrigin()&&previewOptions.has('pSkyStageArt')){
+   if(!skyCityHost.stageArt(kit,()=>{
+    if(generation===skyArtGeneration){
+     kit.dispose();skyArtKit=undefined;
+     announceActivity('天空城美术资源加载失败，保留原实体场景。');
+    }
+   })){kit.dispose();return;}
+   skyArtKit=kit;
+  }else{
+   const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
+   skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
+   skyCityHost.update({kind:skyCityViewKind},0);
+  }
  }).catch(()=>{if(generation===skyArtGeneration)announceActivity('天空城美术资源加载失败，保留原实体场景。');}).finally(()=>{if(generation===skyArtGeneration)skyArtPending=undefined;});
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted){skyArtDisposed=true;skyCityHost.dispose();skyArtKit?.dispose();}});
@@ -862,7 +873,7 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
     yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     skyCityViewKind = target === 'sky' ? 'city' : 'summit';
     if (target === 'summit') skyCityHost.update({ kind: 'ground' }, 0);
-    else {skyCityScene.add(skyCityHost.frame);ensureSkyArt();}
+    else {skyCityHost.attach(skyCityScene);ensureSkyArt();}
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity(target === 'sky' ? '服务器已受理，抵达天空之城。' : '服务器已受理，返回星港坪。');
@@ -898,7 +909,7 @@ async function requestOrbitalGate(target:'sky'|'weiyang-hub'){
   try{
     const reply=await presence.requestWorldDomainTransfer(target);
     if(reply.kind!=='accepted'||reply.domain!==target){announceActivity('星台门尚未获得服务端受理，保持当前区域。');return;}
-    if(target==='sky'){skyCityHost.update({kind:'city'},0);skyCityScene.add(skyCityHost.frame);}
+    if(target==='sky'){skyCityHost.update({kind:'city'},0);skyCityHost.attach(skyCityScene);}
     const foot=presence.acceptWorldDomainTransfer(reply,target==='sky'?skyCityScene:weiyangScene);
     if(!foot){announceActivity('星台转场回复待恢复。');return;}
     resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
@@ -1030,7 +1041,7 @@ let liveEntrySweeping = false;
 /** Optional first-load prep for one authored area. Builds ordinary resources only;
  * it does not move the player, mutate Presence or install a second host. */
 export async function warmTownEastStreets(){
-  if(!['localhost','127.0.0.1'].includes(location.hostname)||previewOptions.get('pEastExtensionEntry')!=='1'||
+  if(!townQaPreviewOrigin()||previewOptions.get('pEastExtensionEntry')!=='1'||
      document.hidden||!document.body.classList.contains('town-entry-pending'))return false;
   const before=performance.now();
   await prepareExtensionStreets();
@@ -1049,7 +1060,7 @@ export async function warmTownEastStreets(){
 
 /** No audio is started. A normal trusted input still owns the browser unlock. */
 export async function warmTownAudioDriver(){
-  if(!['localhost','127.0.0.1'].includes(location.hostname)||previewOptions.get('pAudioDriverWarm')!=='1'||
+  if(!townQaPreviewOrigin()||previewOptions.get('pAudioDriverWarm')!=='1'||
      document.hidden||!document.body.classList.contains('town-entry-pending'))return;
   await a32YieldFrame();
   if(document.hidden||!document.body.classList.contains('town-entry-pending'))return;
@@ -1059,7 +1070,8 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
   const mode=previewOptions.get('pEntryTurnWarmup');
   const dense=mode==='settled';
   const live=mode==='live'||dense||mode==='parity';
-  if (!['localhost','127.0.0.1'].includes(location.hostname) ||
+  if (!townQaPreviewOrigin() ||
+      (!['localhost','127.0.0.1'].includes(location.hostname)&&live) ||
       (mode!=='1'&&!live) || document.hidden) return;
   const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
   const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost()&&
@@ -5378,7 +5390,7 @@ function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
     if(presence.goalBSkyWing.snapshot()?.record.checkpoint?.status==='rejected')announceActivity('雪翼路线受阻，恢复服务端最后受理的天空城脚点。');
    }
   }
-  if (presence.currentRoom() === 'sky') {skyCityScene.add(skyCityHost.frame); renderSkyCity(frameSeconds); return; }
+  if (presence.currentRoom() === 'sky') {skyCityHost.attach(skyCityScene); renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
   elevatorPanel.hidden=true;elevatorPresented=false;
   if (presence.currentRoom().startsWith('alien-')) { renderGoalADomain(frameSeconds); return; }
