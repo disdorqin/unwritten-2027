@@ -1,5 +1,6 @@
 import {Group,type Object3D,type Mesh,type Material} from 'three';
 import {buildTownOfficeLandmark} from './landmark-town-office';
+import {mountOriginalTownWalk} from './mounted-original-town-walk';
 import {createMirrorLakeSculptureIsland,mirrorTigerCircle,mirrorTigerStand} from './mirror-lake-sculpture-island';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import {surveyXiaoweiStoryRoute} from './town-xiaowei-story-route';
@@ -91,7 +92,9 @@ function disposeTree(root:Object3D){
  * procedural scenery; unrelated remote landmarks are not generated. */
 export async function createMountedPresenceCablePolicy(context:Context){
  const {authority,now,dawnEpoch,water,interlayer}=context,root=new Group(),landscape=new Group();root.add(landscape);
+ const started=Date.now();
  const grid=createTerrainGrid(),westPort=ar30SurfacePort();
+ if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted terrain',Date.now()-started);
  const west=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n),{unifiedStory:westPort.story});
  assertAR30SurfaceLifecycle(west,westPort);
  const rail=createTownRailway(grid,now),branch=buildCraterRailExtension(grid,west,rail.route.points);
@@ -129,6 +132,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   root.add(extra.group);
   const walkGroups=[rail.group,branch.group,hall,extra.group,pine.group];
   const frontPrepared=await front.preparePublicFrontCable(port(1),walkGroups,{yieldTask:async()=>{}});
+  if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted front',Date.now()-started);
   const frontWalk=createA32FrontWalkAuthority(walkGroups,grid.heightAt);
   // The original front index only covers N290–680; the pine camp is at
   // N225. Register its already-rendered floor/solid boxes, not flat terrain.
@@ -159,6 +163,8 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const office=buildTownOfficeLandmark(officePlot),[officeE,officeN,officeY]=officePlot.origin;
   office.position.set(officeE,officeY,-officeN);root.add(office);
   const officeWalk=readWalkGeometry(office);
+  const originalTownWalk=mountOriginalTownWalk(root,grid.heightAt);
+  if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted original town geometry',Date.now()-started);
   const island=createMirrorLakeSculptureIsland((e,n)=>isMirrorLakeIce(e,n)?grid.heightAt(e,n):undefined);
   if(island)root.add(island.group);
   const islandWalk=island?readWalkGeometry(island.group):undefined;
@@ -189,7 +195,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    return floors.some(f=>!officeWalk.colliders.concat(officeWalk.floors).some(b=>overlap(b)&&f.max[1]!+.025<b.max[1]!&&f.max[1]!+1.8-.025>b.min[1]!));
   }
   let pineChopSolid:Foot|undefined;
-  function outdoorSupport(p:Foot,tolerance=.10){
+  function outdoorSupport(p:Foot,tolerance=.10,originalLandmarks=true){
    if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
    if(island&&isMirrorLakeIce(p.east,p.north)&&Math.hypot(p.east-50,p.north-207)<10)return islandSupport(p,tolerance);
    if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
@@ -202,12 +208,14 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
    const pineRegion=p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325;
    if(pineRegion&&pineWalk.blocked(p.east,p.north,p.height))return false;
-   const h=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
-   if(h===undefined||Math.abs(h-p.height)>tolerance)return false;
-   if(layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
+   const base=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
+   if(base===undefined)return false;
+   const h=originalLandmarks?originalTownWalk.supportAt(p.east,p.north,p.height,tolerance,base):base;
+   if(Math.abs(h-p.height)>tolerance||(originalLandmarks&&originalTownWalk.blocked(p.east,p.north,h)))return false;
+   if(!originalLandmarks&&layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
   }
-  function supportsStep(domainId:string,from:Foot,to:Foot,elapsedSeconds?:number){
+  function supportsStep(domainId:string,from:Foot,to:Foot,elapsedSeconds?:number,originalLandmarks=true){
    if(!finite(from)||!finite(to))return false;
    if(domainId==='west')return westWalk.supportsStep(from,to);
    if(domainId.startsWith('underground/'))return underground?.supportsStep(domainId,from,to,elapsedSeconds)===true;
@@ -221,7 +229,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
    for(let i=1;i<=checks;i++){
     const t=i/checks,p={east:from.east+(to.east-from.east)*t,north:from.north+(to.north-from.north)*t,height:from.height+(to.height-from.height)*t};
     if(frontDomain){
-     if(!outdoorSupport(p,i===checks?.10:.30)||!front.allowsUphill(last,p))return false;
+     if(!outdoorSupport(p,i===checks?.10:.30,originalLandmarks)||!front.allowsUphill(last,p))return false;
     }else{
      const q=local(p),h=rear.supportNearFeet(q.east,q.north,q.height,.27);
      if(h===undefined||Math.abs(h-q.height)>(i===checks?.10:.30)||rear.blocked(q.east,q.north,q.height,.27,1.8))return false;
@@ -248,8 +256,23 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const [spawnEast,spawnNorth]=layout.plaza.spawn;
   const spawn={east:spawnEast!,north:spawnNorth!,height:grid.heightAt(spawnEast!,spawnNorth!),yaw:0};
   if(!outdoorSupport(spawn))throw Error('Canonical plaza spawn failed server support.');
-  const mountedGuestMotion={initialFoot:spawn,supportsStep};
-  const supportsZodiac=(p:import('../../../src/shared/zodiac-star-stones').StarStoneLocation)=>supportsStep(p.layer,p,p,0);
+  function supportsAirStep(domainId:string,from:Foot,to:Foot,ground:Foot){
+   // Ordinary outdoor jump on an actual supported horizontal route. Do
+   // not use an air sample to cross a locked seam, building or fence.
+   if(domainId!=='town'&&domainId!=='mountain')return false;
+   if(!finite(from)||!finite(to)||!finite(ground))return false;
+   const count=Math.max(1,Math.ceil(Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)/.10));
+   for(let i=0;i<=count;i++){
+    const t=i/count,p={east:from.east+(to.east-from.east)*t,north:from.north+(to.north-from.north)*t,height:from.height+(to.height-from.height)*t};
+    const foot={...p,height:ground.height};
+    if(!outdoorSupport(foot,.10)||originalTownWalk.blocked(p.east,p.north,p.height)||frontWalk.blocked(p.east,p.north,p.height)||front.blocked(p.east,p.north,p.height)||
+      (p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325&&pineWalk.blocked(p.east,p.north,p.height)))return false;
+    if(p.height<ground.height-.03||p.height>ground.height+1.36)return false;
+   }
+   return true;
+  }
+  const mountedGuestMotion={initialFoot:spawn,supportsStep,supportsAirStep};
+  const supportsZodiac=(p:import('../../../src/shared/zodiac-star-stones').StarStoneLocation)=>supportsStep(p.layer,p,p,0,false);
   const ring={layer:'town',east:officeE+5.9,north:officeN-2,height:officeY+.33};
   const sites:MountedStoneSite[]=[];
   function addStone(id:MountedStoneSite['id'],layer:string,base:Foot,stand:Foot,verb:string,steps=0,nightOnly=false){
@@ -323,7 +346,8 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const xiaoweiRoute=surveyXiaoweiStoryRoute(ring,{...spawn,layer:'town'},(east,north)=>{
    const hs=[officeY+.36,...officeWalk.floors.filter(b=>b.max[1]!>=officeY&&b.max[1]!<=officeY+.5&&east>=b.min[0]!-.27&&east<=b.max[0]!+.27&&-north>=b.min[2]!-.27&&-north<=b.max[2]!+.27).map(b=>b.max[1]!),grid.heightAt(east,north)];
    return hs.find(height=>supportsZodiac({layer:'town',east,north,height}));
-  },supportsZodiac,(from,to)=>supportsStep('town',from,to));
+  },supportsZodiac,(from,to)=>supportsStep('town',from,to,undefined,false));
+  if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted zodiac survey',Date.now()-started);
   const zodiacGeometry:MountedZodiacGeometry|undefined=supportsZodiac(ring)?{sites,ring,supports:supportsZodiac,approach:(from,to)=>from.layer===to.layer&&supportsStep(from.layer,from,to),
    story:xiaoweiRoute?{route:xiaoweiRoute,nightAt:time=>isOrdinaryTownNight(time,dawnEpoch)===true}:undefined,
    available:id=>id==='monkey'?underground?.monkeyAvailable()===true:true,

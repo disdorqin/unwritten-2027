@@ -575,8 +575,9 @@ export function createTownPresence(
         const p=correction.foot,registration=registeredWorldDomains.get(domain);
         if(haveId&&guestHandshake.mode()==='persistent'&&!cableRide.snapshot()&&correction.domain===domain&&correction.revision===domainRevision&&p&&registration&&Number.isFinite(p.yaw)&&worldFootToPresenceLocal(registration,p)){
           const localFoot=domain.startsWith('alien-')?worldFootToPresenceLocal(registration,p)!:p;
-          Object.assign(local,localFoot,{yaw:p.yaw});
-          guestCorrection?.({...localFoot,yaw:p.yaw});
+          Object.assign(local,localFoot,{yaw:local.yaw});
+          lastPosition=lastHeightYaw=-1;remaining=0;
+          guestCorrection?.({...localFoot,yaw:local.yaw});
         }
         return;
       }

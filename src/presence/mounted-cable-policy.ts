@@ -25,6 +25,8 @@ export type MountedGuestMotion=Readonly<{
  initialFoot:CableRideLanding;
  /** Server-owned geometry sweep in canonical world coordinates. */
  supportsStep:(domainId:string,from:CableRideLanding,to:CableRideLanding,elapsedSeconds?:number)=>boolean;
+ /** Optional actual body sweep for bounded ordinary jumps over certified ground. */
+ supportsAirStep?:(domainId:string,from:CableRideLanding,to:CableRideLanding,ground:CableRideLanding)=>boolean;
 }>;
 export type MountedCablePolicy=Readonly<{
  resolveCableRideRequest:PresenceCableRideResolver;

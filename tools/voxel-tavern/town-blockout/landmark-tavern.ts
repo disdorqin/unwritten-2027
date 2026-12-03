@@ -40,6 +40,8 @@ const sides: { normal: Vec3; points: Vec3[] }[] = [
 ];
 
 function makeMaterial(name: string, hex: string) {
+  // Server mounts the same authored collision geometry, without DOM textures.
+  if (typeof document === 'undefined') return new MeshLambertMaterial({color:hex,vertexColors:true,flatShading:true});
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 16;
   const context = canvas.getContext('2d')!;
