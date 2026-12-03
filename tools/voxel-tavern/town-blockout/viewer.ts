@@ -767,7 +767,9 @@ presence.onPersistentGuestCorrection(foot=>{
  if((!['town','mountain','summit','west'].includes(presence.currentRoom())&&!formalUndergroundRoom())||presence.cableRideSnapshot()||summitRestorePending)return;
  if(gateTransferInFlight||outdoorTransferInFlight)return;
  pendingGateStep=undefined;pendingOutdoorTransfer=undefined;
- resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;airHeight=undefined;riseSpeed=0;
+ // Reconcile the position only. Ordinary corrections must not release the
+ // mouse, clear held WASD/touch input, or snap the view back to an old yaw.
+ landingFeedback.reset();walkClock.reset();x=foot.east;n=foot.north;ground=foot.height;airHeight=undefined;riseSpeed=0;
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {

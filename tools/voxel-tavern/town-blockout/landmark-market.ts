@@ -134,6 +134,9 @@ function snowRoof({ put }: Workshop, x: number, z: number, width: number, depth:
 }
 
 export function makeSign(text: string, width: number, height: number, x: number, y: number, z: number) {
+  if(typeof document==='undefined'){
+    const sign=new Mesh(new PlaneGeometry(width,height),new MeshStandardMaterial({color:'#441d1d'}));sign.position.set(x,y,z);return sign;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 384;
   canvas.height = 112;

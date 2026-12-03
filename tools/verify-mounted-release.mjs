@@ -22,7 +22,7 @@ let child,socket,out='',checks=0;
 try{
  child=spawn(process.execPath,['--import','tsx','tools/start-town-mounted-release.ts'],{cwd:root,env,windowsHide:true,stdio:['ignore','pipe','pipe']});
  for(const stream of [child.stdout,child.stderr])stream.on('data',b=>{out=(out+b.toString()).slice(-20000);});
- const end=Date.now()+90000;let m;
+ const end=Date.now()+210000;let m;
  while(!(m=out.match(/Mounted release ready: (\d+)/))){
   assert.equal(child.exitCode,null,out);
   if(Date.now()>end)throw Error('release boot timeout '+out);

@@ -245,6 +245,7 @@ type Peer = {
   guestCheckpoint?: GuestCheckpoint;
   guestExpiresAt?: number;
   guestMotionAt?:number;
+  guestAir?:{startedAt:number;firstElapsed:number;ground:PresenceRecord};
   guestCorrectionAt?:number;
   guestCheckpointAt?:number;
   undergroundSequence?:number;
@@ -826,7 +827,7 @@ export async function createPresenceServer(options: Options = {}) {
     ticket.name = peer.name ?? ticket.name;
     ticket.worldDomain = peer.worldDomain;
     ticket.worldRevision = peer.worldRevision;
-    ticket.record = peer.record && { ...peer.record };
+    ticket.record = peer.record && { ...(peer.guestAir?.ground??peer.record) };
   }
 
   function resumeWorldPeer(peer: Peer, tokenValue: unknown, name: string) {
@@ -1757,7 +1758,7 @@ export async function createPresenceServer(options: Options = {}) {
     return authenticatedContact(peer);
   }
   function authenticatedContact(peer:Peer):UndergroundContext|undefined{
-    if(!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
+    if(peer.guestAir||!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
@@ -1843,7 +1844,7 @@ export async function createPresenceServer(options: Options = {}) {
    * checkpoints every five seconds and flush on graceful disconnect. */
   function checkpointGuestWalk(peer:Peer,flush=false){
     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
-       !peer.record||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
+       !peer.record||peer.guestAir||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
     const time=now();
     if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
@@ -2036,6 +2037,9 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (message.type === 'event' && 'kind' in message && peer.name) {
+      // Airborne samples cannot grant grounded action or transfer authority.
+      if(peer.guestAir&&message.kind==='world-domain-transfer'){send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId:'requestId' in message?message.requestId:undefined,kind:'rejected',reason:'airborne'}));return;}
+      if(peer.guestAir&&['flight-action','sky-wing-action','weiyang-elevator-action','zodiac-star-action','underground-action','cable-ride-request','cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind)))return;
       if (message.kind === 'world-domain-transfer') {
         const requestId = 'requestId' in message ? message.requestId : undefined;
         const targetDomain = 'targetDomain' in message ? message.targetDomain : undefined;
@@ -2335,15 +2339,36 @@ export async function createPresenceServer(options: Options = {}) {
       if(from&&to&&previous&&Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)<=15*elapsed+.06){
         try{
           const a={...from,yaw:previous.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
-          supported=options.mountedGuestMotion.supportsStep(peer.worldDomain,a,b,elapsed)===true&&
-            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true;
+          const motion=options.mountedGuestMotion,air=peer.guestAir;
+          const shadow=air&&domain?presenceLocalFootToWorld(domain,{east:air.ground.east/100,north:air.ground.north/100,height:air.ground.height/100}):undefined;
+          const base=shadow?{...shadow,yaw:a.yaw}:a;
+          supported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true&&
+            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,base,b)!==true;
+          if(supported)peer.guestAir=undefined;
+          else if(motion.supportsAirStep){
+            // Idle heartbeat time before the first observed airborne sample
+            // is a movement budget, not time spent in the air.
+            const startedAt=air?.startedAt??time,firstElapsed=air?.firstElapsed??elapsed;
+            const rise=b.height-base.height;
+            if(rise>.10&&rise<=1.36&&time-startedAt<=1050&&Math.abs(b.height-a.height)<=9*elapsed+.08&&
+              Math.hypot(b.east-base.east,b.north-base.north)<=15*((time-startedAt)/1000+firstElapsed)+.08&&
+              motion.supportsAirStep(peer.worldDomain,a,b,base)){
+              peer.guestAir=air??{startedAt,firstElapsed,ground:{...previous}};
+              supported=true;
+            }
+          }
         }catch{/* reject */}
       }
       if(!supported){
         peer.recordAt=undefined;
         if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
           peer.guestCorrectionAt=time;
-          send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...from,yaw:previous.yaw*Math.PI*2/65536}}));
+          const safe=peer.guestAir?.ground??previous;
+          const safeFoot=domain&&presenceLocalFootToWorld(domain,{east:safe.east/100,north:safe.north/100,height:safe.height/100});
+          if(safeFoot){
+            if(peer.guestAir){peer.record={...safe};peer.guestAir=undefined;peer.guestMotionAt=time;peer.version++;syncWorldResumeTicket(peer);}
+            send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...safeFoot,yaw:safe.yaw*Math.PI*2/65536}}));
+          }
         }
         return;
       }
@@ -2360,7 +2385,7 @@ export async function createPresenceServer(options: Options = {}) {
     // it is not a claim that Presence simulates collision or walking physics.
     if (options.worldDomainEndpoints?.length && (peer.worldRevision > 0||options.anonymousGuest) && domain) {
       const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
-      if (foot) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
+      if (foot&&!peer.guestAir) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
         revision: peer.worldRevision, version: peer.version,
         foot: { ...foot, yaw: record.yaw * Math.PI * 2 / 65_536 } }));
     }
