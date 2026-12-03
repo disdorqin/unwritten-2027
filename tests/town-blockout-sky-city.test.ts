@@ -408,3 +408,31 @@ test('flight below the translated island crosses the projected runway without to
   assert.ok(flight.feet.height < 800);
   t.diagnostic(JSON.stringify(flight.feet));
 });
+
+test('mounted runway landing can walk the signed west bypass to the tower and back to the wing notch', () => {
+  const city=mountSkyCity(new Group());
+  try {
+    city.show('full');
+    const model=city.footModel()!;
+    let foot:SkyCityFoot={x:-13.97,y:0,z:29.15};
+    const walk=(route:readonly (readonly [number,number])[])=>{
+      for (const [x,z] of route) {
+        const start=foot,n=Math.max(1,Math.ceil(Math.hypot(x-start.x,z-start.z)/.22));
+        for(let i=1;i<=n;i++){
+          const step=model.step(foot,start.x+(x-start.x)*i/n,start.z+(z-start.z)*i/n);
+          assert.ok(step,'blocked on certified west bypass towards '+x+','+z);
+          foot=step;
+        }
+      }
+    };
+    const tower=model.towerRoute.map(([x,,z])=>[x,z] as const);
+    walk([[-14,-11],[0,-25],...tower]);
+    assert.ok(Math.hypot(foot.x,foot.z+34.65)<.03);
+    assert.ok(Math.abs(foot.y-13.8)<.03);
+    walk([...tower].reverse()); walk([[0,-25],[-14,-11],[-14,29],[-14,62.7]]);
+    assert.ok(Math.hypot(foot.x+14,foot.z-62.7)<.03);
+    assert.ok(Math.abs(foot.y)<.03);
+    const paving=model.group.getObjectsByProperty('name','spring-road-and-landing-lane');
+    assert.equal(paving.length,1,'the route markings must reuse the single paving mesh');
+  } finally {city.dispose();}
+});
