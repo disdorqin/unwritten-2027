@@ -1027,6 +1027,34 @@ let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
 let liveEntrySweeping = false;
+/** Optional first-load prep for one authored area. Builds ordinary resources only;
+ * it does not move the player, mutate Presence or install a second host. */
+export async function warmTownEastStreets(){
+  if(!['localhost','127.0.0.1'].includes(location.hostname)||previewOptions.get('pEastExtensionEntry')!=='1'||
+     document.hidden||!document.body.classList.contains('town-entry-pending'))return false;
+  const before=performance.now();
+  await prepareExtensionStreets();
+  const ready=!!extensionStreets;
+  let coasterReady=false;
+  if(ready&&previewOptions.get('pEastLandmarkEntry')==='1'){
+    const plot=extensionPlots.find(p=>p.id==='coaster-station');
+    if(plot){
+      try{await loadExtensionLandmark(plot);coasterReady=architecture.has(plot.id);}
+      catch{/* the ordinary lazy path can retry this optional resource */}
+    }
+  }
+  dispatchEvent(new CustomEvent('town-entry-east-streets',{detail:{ready,coasterReady,ms:performance.now()-before}}));
+  return ready;
+}
+
+/** No audio is started. A normal trusted input still owns the browser unlock. */
+export async function warmTownAudioDriver(){
+  if(!['localhost','127.0.0.1'].includes(location.hostname)||previewOptions.get('pAudioDriverWarm')!=='1'||
+     document.hidden||!document.body.classList.contains('town-entry-pending'))return;
+  await a32YieldFrame();
+  if(document.hidden||!document.body.classList.contains('town-entry-pending'))return;
+  dispatchEvent(new CustomEvent('town-entry-audio-prime',{detail:festival.primeAudioDriver()}));
+}
 export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
   const mode=previewOptions.get('pEntryTurnWarmup');
   const dense=mode==='settled';

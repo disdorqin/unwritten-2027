@@ -105,10 +105,12 @@ if (typeof document !== 'undefined') {
       renderingWarmStage=true;
       // Rear construction is triggered by the viewer's real approach.
       viewer.preparePublicSummit();
+      await viewer.warmTownEastStreets?.();
       await viewer.warmTownEntryViews(({done,total})=>{
         reportPhase('正在提前准备附近视角… '+done+' / '+total, .55 + .4 * done / total);
         hint.textContent='正在提前准备常见视角的渲染。';
       });
+      await viewer.warmTownAudioDriver?.();
       reportPhase('小镇准备好了。', 1);
     }finally{
       // Optional disk progress never decides when control becomes available.

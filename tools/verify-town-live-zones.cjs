@@ -11,7 +11,12 @@ const path=[
  ['extensionRoadBend',315,199,'bridge-corridor'],
  ['extension',322,201,'east-extension'],
  ['eastExtensionInner',335,200.75,'east-neighborhood'],
- ['terrainCellEdge',374,200,'east-neighborhood'],
+ ['eastRoadForestBend',347,200.8,'east-neighborhood'],
+ ['walkAroundMachiya',354,199.5,'east-neighborhood'],
+ ['machiyaSafeNorthEdge',360,199,'east-neighborhood'],
+ ['terrainCellEdge',374,199,'east-neighborhood'],
+ ['coasterRoadWest',380,199,'east-neighborhood'],
+ ['coasterRoadBend',398,207,'east-neighborhood'],
  ['coasterApproach',405,207,'coaster-approach'],
 ];
 function zone([e,n]){
@@ -193,28 +198,33 @@ async function runLiveRoute({page,mark,clock='unchanged',position,maxMs=210000})
     await turn('firstTurn',false,true);
     await stage('continuousNearToFar',async()=>{
       for(const [name,e,n,expected] of path){
-        const cursor=await read('cursor');let z,err;
+        await mark?.('liveRoute/enter/'+name);const cursor=await read('cursor');let z,err;
         try{z=await goto(name,e,n);}catch(e){err=e;}
         const samples=await collect('enter/'+name,cursor);
         if(err){out.windows['enter/'+name].routeError=err.message;throw err;}
         if(z!==expected||samples.filter(s=>zone(s.pose)===z).length<2)throw Error('typed physical traversed zone not confirmed at '+name);
         for(let n=1;n<samples.length;n++) if(Math.hypot(samples[n].pose[0]-samples[n-1].pose[0],samples[n].pose[1]-samples[n-1].pose[1])>8)throw Error('discontinuous reported foot path at '+name);
         out.typedZones.push(z);
+        if(name==='extension'){
+          await hold(null);
+          const jumpRows=await stage('afterCrossingMovingJump',async()=>{
+            const a=await pose();
+            const k=move(a.pose,a.heading,330,a.pose[1])||'d';
+            try{
+              await hold(k);await wait(320);
+              await page.keyboard.press('Space');
+              await wait(1050);
+            }finally{await hold(null);}
+          });
+          out.jump=checkJump(jumpRows);
+          if(!out.jump.verified)out.jump.note='actual moving ground-air-land was not verified';
+        }
+
       }
     });
     await hold(null);
     await turn('afterCrossingTurn',true);
-    const jumpRows=await stage('afterCrossingMovingJump',async()=>{
-      const a=await pose();
-      const k=move(a.pose,a.heading,a.pose[0]+8,192)||'w';
-      try{
-        await hold(k);await wait(260);
-        await page.keyboard.press('Space');
-        await wait(1250);
-      }finally{await hold(null);}
-    });
-    out.jump=checkJump(jumpRows);
-    if(!out.jump.verified)throw Error('moving jump lacked visible ground→air→land plus sustained displacement');
+    if(!out.jump?.verified)throw Error('moving jump lacked visible ground→air→land plus sustained displacement');
     const meta=await read('meta');if(meta.hidden||meta.dropped)throw Error('visibility changed or samples dropped');
     const verdict=Object.values(out.windows).map(x=>x.status);
     out.status=verdict.includes('FAIL')?'FAIL':verdict.includes('HOLD')?'HOLD':'PASS';

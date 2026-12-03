@@ -1,3 +1,4 @@
+import {createTownAudioDriverPrime} from './town-audio-driver-prime';
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Points, ShaderMaterial,
   type ColorRepresentation, type Scene,
@@ -218,6 +219,7 @@ export function createFestival(
   const personalTint = new Color();
   let message = '';
   let audio: AudioContext | undefined;
+  const audioDriver=createTownAudioDriverPrime(()=>new AudioContext());
   let nextManualBell = 0;
   const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -231,7 +233,7 @@ export function createFestival(
   }
 
   function getAudioContext() {
-    return audio ??= new AudioContext();
+    return audio ??= audioDriver.get();
   }
 
   function tryEnableAudio() {
@@ -348,6 +350,7 @@ export function createFestival(
     showActive() { return elapsed >= 0 || hasMainTrack(); },
     mountAudioSettings: showAudio.mountSettings,
     getAudioContext,
+    primeAudioDriver:audioDriver.prime,
     enableAudio() { void tryEnableAudio(); },
     playCeremonyBell(kind: 'tick' | 'hourly' | 'grand', distance: number) {
       if (audio) playTowerBell(audio, kind === 'hourly' ? 'small' : kind, distance, kind === 'hourly' ? 3 : 1);

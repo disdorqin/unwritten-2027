@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const cap=16;
+const cap=16,wideCap=48;
 const craterSourceSha='272d702cc56bd1faa47c2e1517ed7899c0cafc02192e06b0b9e5c9de5dfad66d';
 const lanternSourceSha='8da5224884f0c665aa46070859d92b401421e57489ca99dae06dcf84e16d5700';
 const craterRegistryId='virtual:town-counted-crater-brand-r1';
@@ -47,6 +47,14 @@ const townCountedRequested=typeof location!=='undefined'&&
  ['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('pCountedPoints')==='1';
 const townCountedCraterRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1';
 const townCountedLanternRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedLantern')==='1';
+const townCountedWideRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedWideLights')==='1';
+const townNavigator=globalThis.navigator;
+const townMobile=townNavigator?.userAgentData?.mobile===true||
+ /Android|iPhone|iPad|iPod|Mobile/i.test(townNavigator?.userAgent??'')||
+ (townNavigator?.platform==='MacIntel'&&townNavigator?.maxTouchPoints>1);
+function townCountedPointCapacity(renderer){
+ return townCountedWideRequested&&!townMobile&&renderer.capabilities.maxFragmentUniforms>=512?${wideCap}:${cap};
+}
 function townCountedCanUse(renderer,material,lights){
  return townCountedRequested&&renderer.getRenderTarget()===null&&!renderer.xr.isPresenting&&
   renderer.capabilities.maxFragmentUniforms>=256&&
@@ -55,7 +63,7 @@ function townCountedCanUse(renderer,material,lights){
   (material.onBeforeCompile===TownCountedMaterial.prototype.onBeforeCompile||
    (townCountedCraterRequested&&isBrandedCountedCraterMaterial(material))||
    (townCountedLanternRequested&&isBrandedCountedLanternMaterial(material)))&&
-  lights.pointShadowMap.length===0&&lights.pointShadow.length===0&&lights.point.length<=${cap};
+  lights.pointShadowMap.length===0&&lights.pointShadow.length===0&&lights.point.length<=townCountedPointCapacity(renderer);
 }
 `;
 
@@ -103,7 +111,7 @@ export function transformTownCountedThree(rel,raw){
   const body='function getParameters( material, lights, shadows, scene, object ) {';
   s=once(s,body,body+'\n\t\tconst countedTownPoints = townCountedCanUse( renderer, material, lights );');
   s=once(s,'numPointLights: lights.point.length,',
-   'townCountedPoints: countedTownPoints,\n\t\t\tnumPointLights: countedTownPoints ? '+cap+' : lights.point.length,');
+   'townCountedPoints: countedTownPoints,\n\t\t\tnumPointLights: countedTownPoints ? townCountedPointCapacity( renderer ) : lights.point.length,');
   s=once(s,'array.push( parameters.numPointLights );','array.push( parameters.numPointLights );\n\t\tif ( parameters.townCountedPoints ) array.push( "town-counted-points-v1" );');
  }else if(rel==='webgl/WebGLProgram.js'){
   s=once(s,'function WebGLProgram( renderer',rewriteTownPointShader.toString()+'\nfunction WebGLProgram( renderer');
@@ -125,8 +133,8 @@ export function transformTownCountedThree(rel,raw){
   s=once(s,use,`if ( program.townCountedPoints && townPointProgramEpoch.get( program ) !== townPointViewEpoch ) {
     // setupLightsView already generated the exact stock view-space point data for this pass.
     if ( townPointPackedEpoch !== townPointViewEpoch ) {
-     townPointPosRadius ??= new Float32Array(${cap} * 4);
-     townPointColorDecay ??= new Float32Array(${cap} * 4);
+     townPointPosRadius ??= new Float32Array(townCountedPointCapacity( _this ) * 4);
+     townPointColorDecay ??= new Float32Array(townCountedPointCapacity( _this ) * 4);
      townPointPackedCount=packTownPointUniforms(lights.state.point,townPointPosRadius,townPointColorDecay);
      townPointPackedEpoch=townPointViewEpoch;
     }

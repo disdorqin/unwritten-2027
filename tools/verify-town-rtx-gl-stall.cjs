@@ -55,7 +55,7 @@ function install({quality,tagPrograms,tagMainThread}){
   }
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
-  let warmup=null, craterPrewarm=null;
+  let warmup=null, craterPrewarm=null, audioPrime=null,eastStreets=null;
   const slowOwners=[],warmBudgets=[];
   const longAnimationFrames=[];
   if(tagMainThread&&PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')){
@@ -74,6 +74,12 @@ function install({quality,tagPrograms,tagMainThread}){
     if(warmBudgets.length<2048)warmBudgets.push({phase,...e.detail});
   });
   document.addEventListener('town-slow-draw-owner',e=>{if(slowOwners.length<256)slowOwners.push({...e.detail,phase});});
+  const collisionIndexes=[];
+  document.addEventListener('town-collision-index-profile',({detail})=>{
+    if(collisionIndexes.length<256)collisionIndexes.push({phase,...detail});
+  });
+  window.addEventListener('town-entry-east-streets',({detail})=>{eastStreets=detail;});
+  window.addEventListener('town-entry-audio-prime',({detail})=>{audioPrime=detail;});
   window.addEventListener('town-entry-target-crater-report',({detail})=>{craterPrewarm=detail;});
   window.addEventListener('town-entry-warmup-report',({detail})=>{warmup=detail;});
   let callbackSeq=0, activeCallback=null;
@@ -125,7 +131,7 @@ function install({quality,tagPrograms,tagMainThread}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners,warmBudgets,longAnimationFrames};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,audioPrime,eastStreets,collisionIndexes,slowOwners,warmBudgets,longAnimationFrames};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -157,7 +163,8 @@ function analyze(cap){
     b.followingPreviousRafRenders=[];
     for(let m=k;m<cap.renders.length&&cap.renders[m].end<=b.cb;m++)b.followingPreviousRafRenders.push(m);
   }
-  return ['entry','still','firstTurn','repeatTurn'].map(phase=>{
+  const livePhases=[...new Set(cap.renders.map(x=>x.phase).filter(x=>x.startsWith('liveRoute/')))];
+  return ['entry','still','firstTurn','repeatTurn',...livePhases].map(phase=>{
     const watched=cap.renders.filter(x=>x.phase===phase);
     const all=cap.calls.filter(x=>x.phase===phase&&x.town);
     const sums={};
@@ -199,7 +206,12 @@ async function main(){
         if(['day','night'].includes(process.env.TOWN_GL_LIGHT_CLOCK))target.searchParams.set('pAuditLightClock',process.env.TOWN_GL_LIGHT_CLOCK);
         if(process.env.TOWN_GL_COUNTED_LIGHTS==='1')target.searchParams.set('pCountedPoints','1');
         if(process.env.TOWN_GL_COUNTED_CRATER==='1')target.searchParams.set('pCountedCrater','1');
+        if(process.env.TOWN_GL_EAST_STREETS==='1')target.searchParams.set('pEastExtensionEntry','1');
+        if(process.env.TOWN_GL_EAST_LANDMARK==='1')target.searchParams.set('pEastLandmarkEntry','1');
+        if(liveRoute)target.searchParams.set('profileCollisionIndex','1');
+        if(process.env.TOWN_GL_AUDIO_PRIME==='1')target.searchParams.set('pAudioDriverWarm','1');
         if(process.env.TOWN_GL_COUNTED_LANTERN==='1')target.searchParams.set('pCountedLantern','1');
+        if(process.env.TOWN_GL_COUNTED_WIDE==='1')target.searchParams.set('pCountedWideLights','1');
         if(process.env.TOWN_GL_CRATER_PALETTE_SLICED==='1')target.searchParams.set('pCraterPaletteSliced','1');
         if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');
         if(tagOwners||gpuUploadTrace)target.searchParams.set('pDrawOwners','1');
@@ -250,6 +262,10 @@ async function main(){
         arm.turnGates=['firstTurn','repeatTurn'].map(phase=>({phase,...verifyWindow(arm.raw.headings.filter(x=>x.phase===phase),{require360:true})}));
         arm.entryWarmup=arm.raw.warmup;
         arm.craterPrewarm=arm.raw.craterPrewarm;
+        arm.audioPrime=arm.raw.audioPrime;
+        arm.eastStreets=arm.raw.eastStreets;
+        arm.routeOwners=(arm.raw.slowOwners??[]).filter(o=>!o.duringEntry&&o.phase.startsWith('liveRoute/')).sort((a,b)=>b.ms-a.ms).slice(0,20);
+
         const physicalHeadings=arm.raw.headings.filter(h=>h.phase==='firstTurn'&&Number.isFinite(h.heading));
         arm.firstTurnHeading=physicalHeadings.length?{atStart:physicalHeadings[0].heading,atEnd:physicalHeadings.at(-1).heading,samples:physicalHeadings.length}:null;
         arm.slowOwners=(arm.raw.slowOwners??[]).filter(o=>!o.duringEntry&&o.phase==='firstTurn').sort((a,b)=>b.ms-a.ms).slice(0,30);
