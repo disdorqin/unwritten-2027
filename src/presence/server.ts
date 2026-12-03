@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage, type RequestListener, type ServerRe
 import type { AddressInfo } from 'node:net';
 import type { Duplex } from 'node:stream';
 import { performance } from 'node:perf_hooks';
+import { sledMaximumSpeed } from '../shared/sled-speed.js';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
 import { createTownNightWindow, type TownNightSchedule, type TownNightWindowState } from '../shared/town-night-window.js';
 import {
@@ -144,6 +145,8 @@ type Options = {
   resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
+  /** Opt-in relaxed locomotion for a cooperative visitor build. */
+  clientLedGuestMotion?:boolean;
   undergroundRuntime?:MountedUndergroundRuntime;
   mountedZodiac?:ReturnType<typeof import('./mounted-zodiac-runtime.js').createMountedZodiacRuntime>;
   mountedFlight?:Readonly<{inventory:ReturnType<typeof createUndergroundInventoryStore>;create:MountedFlightFactory;readKeyOne?:(principal:string)=>boolean}>;
@@ -245,6 +248,7 @@ type Peer = {
   guestCheckpoint?: GuestCheckpoint;
   guestExpiresAt?: number;
   guestMotionAt?:number;
+  guestPresentation?:{anchor:PresenceRecord;record:PresenceRecord;at:number;domain:string;revision:number};
   guestMotionCarry?:{record:PresenceRecord;at:number;domain:string;revision:number;metres:number};
   guestAir?:{startedAt:number;firstElapsed:number;ground:PresenceRecord};
   guestCorrectionAt?:number;
@@ -373,6 +377,12 @@ export async function createPresenceServer(options: Options = {}) {
   const tiers = checkTiers(options.tiers ?? [BASE_TIER]);
   const now = options.now ?? (() => performance.now());
   const wallNow = options.wallNow ?? Date.now;
+  // Presentation never confers an action, transfer or durable checkpoint.
+  function pendingPresentation(p:Peer){
+    const s=p.guestPresentation;
+    return s&&s.anchor===p.record&&s.domain===p.worldDomain&&s.revision===p.worldRevision?s:undefined;
+  }
+  function displayedRecord(p:Peer){return pendingPresentation(p)?.record??p.record;}
   const nightConfig = options.townNight;
   if (nightConfig && options.townNightFeed) throw new Error('A presence room cannot author and follow the same night clock.');
   const nightListeners = new Set<(frame: string) => void>();
@@ -1462,7 +1472,7 @@ export async function createPresenceServer(options: Options = {}) {
 
   function observeIceThrone(peer: Peer, time: number) {
     if (!peer.record || !peer.name) return;
-    iceThrone.observe(time, peer.id, peer.name, peer.pose === 1 && isIcePalaceThroneRecord(peer.record));
+    iceThrone.observe(time, peer.id, peer.name, !pendingPresentation(peer)&&peer.pose === 1 && isIcePalaceThroneRecord(peer.record));
   }
 
   function receivePose(peer: Peer, pose: unknown) {
@@ -1758,8 +1768,8 @@ export async function createPresenceServer(options: Options = {}) {
     if(!(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/')))return;
     return authenticatedContact(peer);
   }
-  function authenticatedContact(peer:Peer):UndergroundContext|undefined{
-    if(peer.guestAir||!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
+  function authenticatedContact(peer:Peer,lockCheckOnly=false):UndergroundContext|undefined{
+    if(peer.guestAir||(!lockCheckOnly&&pendingPresentation(peer))||!options.undergroundRuntime||!peer.name||!peer.guestPrincipal||!peer.record||options.anonymousGuest?.principal(peer.guestPrincipal,peer)!==peer.guestPrincipal)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
     const foot=d&&presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
@@ -1785,11 +1795,13 @@ export async function createPresenceServer(options: Options = {}) {
     try{const c=zodiacContact(peer);if(c&&options.mountedZodiac.action(c,message.intent))publishZodiac(peer,true);}catch{/* no grant on failure */}
   }
   function refreshUnderground(peer:Peer,force=false){
-    const c=undergroundContext(peer),runtime=options.undergroundRuntime;
+    const pending=pendingPresentation(peer);
+    const c=pending&&(peer.worldDomain==='west'||peer.worldDomain.startsWith('underground/'))?authenticatedContact(peer,true):undergroundContext(peer),runtime=options.undergroundRuntime;
     if(!c||!runtime)return false;
     const time=now();
     try{
       const riding=runtime.blocksMotion(c);
+      if(pending)return riding; // Check existing locks without granting a new contact.
       if(riding)peer.recordAt=time; // cabin owns the fixed source pose until dock CAS
       if(force||time-(peer.undergroundSnapshotAt??-Infinity)>=1000){
         peer.undergroundSnapshotAt=time;
@@ -1845,7 +1857,7 @@ export async function createPresenceServer(options: Options = {}) {
    * checkpoints every five seconds and flush on graceful disconnect. */
   function checkpointGuestWalk(peer:Peer,flush=false){
     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
-       !peer.record||peer.guestAir||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
+       !peer.record||peer.guestAir||pendingPresentation(peer)||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
     const time=now();
     if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
@@ -2038,6 +2050,12 @@ export async function createPresenceServer(options: Options = {}) {
       return;
     }
     if (message.type === 'event' && 'kind' in message && peer.name) {
+      // A presentation-only foot is never authority for a position-dependent
+      // event. Chat and visual pose messages have their own handlers.
+      if(pendingPresentation(peer)||(options.clientLedGuestMotion&&options.anonymousGuest&&peer.recordAt===undefined)){
+        if(message.kind==='world-domain-transfer')send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId:'requestId' in message?message.requestId:undefined,kind:'rejected',reason:'unconfirmed-foot'}));
+        return;
+      }
       // Airborne samples cannot grant grounded action or transfer authority.
       if(peer.guestAir&&message.kind==='world-domain-transfer'){send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId:'requestId' in message?message.requestId:undefined,kind:'rejected',reason:'airborne'}));return;}
       if(peer.guestAir&&['flight-action','sky-wing-action','weiyang-elevator-action','zodiac-star-action','underground-action','cable-ride-request','cable-release-summit','cable-repair','summit-passport'].includes(String(message.kind)))return;
@@ -2328,8 +2346,50 @@ export async function createPresenceServer(options: Options = {}) {
       record.height = Math.min(record.height, Math.round(domain.height * 100));
     }
     if(flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
-    if (peer.record?.seq === record.seq) return;
-    if(options.mountedGuestMotion){
+    if (displayedRecord(peer)?.seq === record.seq) return;
+    if(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion&&peer.record&&domain){
+      const certified=peer.record, pending=pendingPresentation(peer);
+      const last=pending?.record??certified;
+      const decode=(r:PresenceRecord)=>{
+        const p=presenceLocalFootToWorld(domain,{east:r.east/100,north:r.north/100,height:r.height/100});
+        return p&&{...p,yaw:r.yaw*Math.PI*2/65536};
+      };
+      const a=decode(certified),b=decode(record),previous=decode(last);
+      const elapsed=Math.max(0,(time-(pending?.at??peer.guestMotionAt??time))/1000);
+      // Cooperative local locomotion uses its real physics, not a pedestrian
+      // 3D speed gate. Limit presentation bursts and preserve domain bounds.
+      // A visual sled pose is NOT a board/transport permission.
+      const plausible=!!a&&!!b&&!!previous&&
+        Math.hypot(b.east-previous.east,b.north-previous.north)<=sledMaximumSpeed*Math.min(3,elapsed)+1.5;
+      let supported=false;
+      if(plausible&&a&&b){
+        try{
+          const motion=options.mountedGuestMotion;
+          // The outdoor client has the complete locally rendered walking
+          // geometry and its own collision engine. On these open domains
+          // certify actual landed support, not an imaginary straight line
+          // from a stale airborne anchor. Preserve special gate sweeps.
+          // Underground and expedition interiors keep their path policy.
+          const open=['town','mountain','summit','sky'].includes(peer.worldDomain);
+          supported=motion.supportsStep(peer.worldDomain,open?b:a,b,open?0:Math.min(3,elapsed))===true&&
+            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true;
+        }catch{/* keep a presentation-only foot; never grant on exception */}
+      }
+      if(!supported){
+        peer.recordAt=undefined;
+        if(plausible){
+          peer.guestPresentation={anchor:certified,record,at:time,domain:peer.worldDomain,revision:peer.worldRevision};
+          peer.version++;
+          if(!pending&&!options.summitRoom)observeIceThrone(peer,time);
+        }
+        if(!pending||!plausible)send(peer,JSON.stringify({type:'world-domain-motion-status',domain:peer.worldDomain,revision:peer.worldRevision,seq:record.seq,certified:false,reason:plausible?'awaiting-ground-support':'presentation-budget'}));
+        return;
+      }
+      peer.guestPresentation=undefined;
+      peer.guestAir=undefined;
+      peer.guestMotionCarry=undefined;
+      peer.guestMotionAt=time;
+    }else if(options.mountedGuestMotion){
       const previous=peer.record;
       const from=domain&&previous&&presenceLocalFootToWorld(domain,{east:previous.east/100,north:previous.north/100,height:previous.height/100});
       const to=domain&&presenceLocalFootToWorld(domain,{east:record.east/100,north:record.north/100,height:record.height/100});
@@ -2428,7 +2488,7 @@ export async function createPresenceServer(options: Options = {}) {
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {
-      const state = peer.record;
+      const state = displayedRecord(peer);
       if (!state) continue;
       const key = Math.floor(state.east / wireCell) + Math.floor(state.north / wireCell) * cellStride;
       const bucket = grid.get(key);
@@ -2439,7 +2499,7 @@ export async function createPresenceServer(options: Options = {}) {
     const radius = tier.radius * 100 / horizontalWireScale;
     const radiusSquared = radius * radius;
     for (const peer of peers.values()) {
-      const state = peer.record;
+      const state = displayedRecord(peer);
       if (!state) continue;
       const nearby: { peer: Peer; distance: number }[] = [];
       const minX = Math.floor(Math.max(0, state.east - radius) / wireCell);
@@ -2450,7 +2510,7 @@ export async function createPresenceServer(options: Options = {}) {
         for (let east = minX; east <= maxX; east++) {
           for (const other of grid.get(east + north * cellStride) ?? []) {
             if (other === peer || other.worldDomain !== peer.worldDomain) continue;
-            const position = other.record!;
+            const position = displayedRecord(other)!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
             if (distance <= radiusSquared) nearby.push({ peer: other, distance });
           }
@@ -2458,7 +2518,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       nearby.sort((a, b) => a.distance - b.distance || a.peer.id - b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
-        nearby.slice(0, eventVisibleLimits[tierIndex]).map(entry => entry.peer);
+        nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayedRecord(p),version:p.version,pose:p.pose}));
       if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
           Math.abs(state.height - mascot.record.height) <= 1000) {
         if (visible.length === eventVisibleLimits[tierIndex]) visible.pop();
