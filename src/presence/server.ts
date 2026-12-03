@@ -2372,7 +2372,12 @@ export async function createPresenceServer(options: Options = {}) {
           // from a stale airborne anchor. Preserve special gate sweeps.
           // Underground and expedition interiors keep their path policy.
           const open=['town','mountain','summit','sky'].includes(peer.worldDomain);
-          supported=motion.supportsStep(peer.worldDomain,open?b:a,b,open?0:Math.min(3,elapsed))===true&&
+          // West's walk sweep models steps and gates, not a natural fall.
+          // Recover a pending descent but still certify the landing and
+          // retain the original protected underground sweep below.
+          const westFall=peer.worldDomain==='west'&&pending&&previous&&a.height-b.height>.43&&a.height-previous.height>.10;
+          supported=(motion.supportsStep(peer.worldDomain,open?b:a,b,open?0:Math.min(3,elapsed))===true||
+            !!westFall&&motion.supportsStep(peer.worldDomain,b,b,0)===true)&&
             options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,a,b)!==true;
         }catch{/* keep a presentation-only foot; never grant on exception */}
       }
