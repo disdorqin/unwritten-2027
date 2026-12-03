@@ -131,7 +131,13 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  const compare=comparison(),batch=room?batchCraterLampRoom(room,compare):undefined;
  if(!compare&&exterior)exteriorCoalescers.set(root,coalescer);
  if(!compare&&exterior){exteriorProps.set(root,props);exteriorPalettes.set(root,palettes);}
- let enabled=!compare,p2Enabled=!compare,p3Enabled=!compare,globalLights=!compare,scene:Scene|undefined,previousBefore:Scene['onBeforeRender']|undefined,previousAfter:Scene['onAfterRender']|undefined;
+ // Fixed local cold A/B arm: choose before the first draw, never from a production URL.
+ const fixedExternalLightArm=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)
+  ? new URLSearchParams(location.search) : undefined;
+ const skipExternalFrustum=!compare&&fixedExternalLightArm?.get('pExternalLightFrustum')==='off'
+  &&fixedExternalLightArm.has('profile')&&fixedExternalLightArm.has('pPerfMeasure')
+  &&!fixedExternalLightArm.has('pStablePointLights')&&!fixedExternalLightArm.has('pLateShaderWarm');
+ let enabled=!compare,p2Enabled=!compare,p3Enabled=!compare,globalLights=!compare&&!skipExternalFrustum,scene:Scene|undefined,previousBefore:Scene['onBeforeRender']|undefined,previousAfter:Scene['onAfterRender']|undefined;
  let probe:Profile['camera'],savedPosition:Vector3|undefined,savedQuaternion:Camera['quaternion']|undefined;
  const frustum=new Frustum(),matrix=new Matrix4(),sphere=new Sphere(),lights:PointLight[]=[],externalLights:PointLight[]=[],masked:{light:PointLight;mask:number;intensity?:number}[]=[];
  let queryCanvas: HTMLCanvasElement | undefined;
@@ -157,7 +163,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   const d=(event as CustomEvent<Profile>).detail;
   if(!d||typeof d.enabled!=='boolean')return;
   smallInstances=d.smallInstances??true;coalesceInstances=exteriorCoalescers.has(root)&&(d.coalesceInstances??true);propBatches=d.propBatches??true;localWall=d.localWall??true;compactCells=d.compactCells??true;indexCells=d.indexCells??true;paletteBatches=d.paletteBatches??true;boxFaces=d.boxFaces??true;tightWall=d.tightWall??true;capFaces=d.capFaces??true;
-  if(!compare){probe=d.camera;globalLights=d.globalLights??true;generation++;breakdown=undefined;lastGpu=null;return;}
+  if(!compare){probe=d.camera;globalLights=!skipExternalFrustum&&(d.globalLights??true);generation++;breakdown=undefined;lastGpu=null;return;}
   enabled=d.enabled;p2Enabled=d.p2Enabled??d.enabled;p3Enabled=d.p3Enabled??p2Enabled;globalLights=d.globalLights??p3Enabled;if(globalLights&&!externalLights.length)refreshSceneLights();batch?.enable(enabled);probe=d.camera;crosslineProbe=!!d.crosslineProbe&&!!probe;
   if(compare&&exterior&&scene){const roots=crosslineProbe?scene.children.filter(o=>o!==root&&o.name!=='underground-domain-host'):[];exterior.refresh(roots);externalCells.replaceRoots(roots);if(crosslineProbe){exterior.prepare();if(p2Enabled)externalCells.register(roots);}if(p3Enabled&&crosslineProbe){externalStatic.register(roots);externalStatic.warmAll();}else externalStatic.dispose();}
   generation++;breakdown=undefined;lastGpu=null;
