@@ -12,6 +12,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 
 const [revision, mode='play'] = process.argv.slice(2);
+const sourceGit=process.env.TOWN_RTX_SOURCE_GIT;
 assert.match(revision??'', /^[0-9a-f]{40}$/, 'Pass the full GitHub commit SHA explicitly');
 assert.ok(['play','lights'].includes(mode),'Mode must be play or lights');
 const directory=await mkdtemp(join(tmpdir(),'unwritten-rtx-'));
@@ -46,12 +47,19 @@ for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>{
 });
 try{
   await Promise.all([mkdir(source),mkdir(ledger)]);
-  console.log('Fetching pinned candidate into a disposable temp directory:',revision);
-  const resp=await fetch('https://codeload.github.com/disdorqin/unwritten-2027/tar.gz/'+revision,
-    {signal:AbortSignal.any([abort.signal,AbortSignal.timeout(180_000)])});
-  assert.ok(resp.ok&&resp.body,'GitHub archive request failed: '+resp.status);
-  await pipeline(resp.body,createWriteStream(archive,{flags:'wx'}),{signal:abort.signal});
-  await successful(launch('tar',['-xzf',archive,'--strip-components','1','-C',source],directory,localEnv),'extract');
+  if(sourceGit){
+    const {makePinnedRtxSource}=await import('./town-rtx-pinned-source.mjs');
+    console.log('Reconstructing an exact pinned source tree in temp:',revision);
+    const verified=await makePinnedRtxSource({revision,repo:sourceGit,directory,env:localEnv,signal:abort.signal});
+    await successful(launch('tar',['-xf',verified,'-C',source],directory,localEnv),'extract verified tree');
+  }else{
+    console.log('Fetching pinned candidate into a disposable temp directory:',revision);
+    const resp=await fetch('https://codeload.github.com/disdorqin/unwritten-2027/tar.gz/'+revision,
+      {signal:AbortSignal.any([abort.signal,AbortSignal.timeout(180_000)])});
+    assert.ok(resp.ok&&resp.body,'GitHub archive request failed: '+resp.status);
+    await pipeline(resp.body,createWriteStream(archive,{flags:'wx'}),{signal:abort.signal});
+    await successful(launch('tar',['-xzf',archive,'--strip-components','1','-C',source],directory,localEnv),'extract');
+  }
   // Only constant npm commands are passed through the Windows cmd shim.
   for(const cwd of [source,appDir]){
     abort.signal.throwIfAborted();
