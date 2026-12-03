@@ -9,6 +9,7 @@ const townEntry: Record<string, string> = { townBlockout };
 const fullEntry: Record<string, string> = { tavern, townBlockout };
 
 export default defineConfig(({ mode }) => ({
+  define: {'import.meta.env.VITE_TOWN_COUNTED_RELEASE': JSON.stringify(mode==='town-preview'&&process.env.TOWN_COUNTED_POINT_RELEASE==='1'?'1':'0')},
   plugins: mode==='town-preview' ? [townStaticCacheManifest(process.env.VITE_TOWN_RELEASE),townCountedPointsVite(import.meta.url)] : [],
   server: {
     host: '0.0.0.0',

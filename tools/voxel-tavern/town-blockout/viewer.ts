@@ -1071,11 +1071,20 @@ export async function warmTownAudioDriver(){
   dispatchEvent(new CustomEvent('town-entry-audio-prime',{detail:festival.primeAudioDriver()}));
 }
 export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
-  const mode=previewOptions.get('pEntryTurnWarmup');
+  const requestedMode=previewOptions.get('pEntryTurnWarmup');
+  const qaMode=townQaPreviewOrigin() ? requestedMode : null;
+  const releaseWarm=import.meta.env.VITE_TOWN_COUNTED_RELEASE==='1'&&
+    !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&
+    !(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)&&
+    renderer.capabilities.maxFragmentUniforms>=512&&presence.currentRoom()==='town'&&
+    !homeReturn&&!boardingGround&&!cloudRoute.active()&&
+    Math.hypot(x-layout.plaza.spawn[0],n-layout.plaza.spawn[1])<18;
+  // Release arm uses only the direct render branch, not the diagnostic game
+  // frame which can advance movement, gates, audio, or Presence state.
+  const mode=qaMode??(releaseWarm?'1':null);
   const dense=mode==='settled';
   const live=mode==='live'||dense||mode==='parity';
-  if (!townQaPreviewOrigin() ||
-      (!['localhost','127.0.0.1'].includes(location.hostname)&&live) ||
+  if ((!['localhost','127.0.0.1'].includes(location.hostname)&&live) ||
       (mode!=='1'&&!live) || document.hidden) return;
   const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
   const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost()&&
