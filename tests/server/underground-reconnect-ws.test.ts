@@ -14,8 +14,11 @@ import {createMountedVaultCombatRuntime} from '../../src/presence/mounted-vault-
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../../src/presence/world-domain-registry';
 import {RECORD_BYTES} from '../../src/presence/protocol';
 type Frame={type?:string; self?:boolean; requestId?:string; kind?:string; reason?:string;revision?:number;foot?:{north:number}};
-const mine='underground/mine', domain=defaultPresenceWorldDomains.find(d=>d.id===mine)!;
-const start={east:7.49,north:149.07,height:-91,yaw:0},fire={...start,north:154,layer:mine};
+// Exercise the same session/recovery contract on both registered mine domains.
+// Floor heights here are controlled protocol fixtures, not a map survey.
+for(const mine of ['underground/mine','underground/mine-2']){
+const domain=defaultPresenceWorldDomains.find(d=>d.id===mine)!;
+const start={east:7.49,north:149.07,height:mine==='underground/mine'?-91:-140,yaw:0},fire={...start,north:154,layer:mine};
 async function withMine(run:(f:{
  wait:(p:()=>boolean)=>Promise<void>; status:()=>ReturnType<ReturnType<typeof createMountedVaultCombatRuntime>['survival']['status']>;
  open:()=>Promise<void>; close:()=>Promise<void>; pose:(n:number,h:number)=>Promise<void>;
@@ -31,7 +34,7 @@ async function withMine(run:(f:{
  const server=await createPresenceServer({host:'127.0.0.1',port:0,now:clock,wallNow:clock,
   defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mine',domainId:mine}],worldDomains:defaultPresenceWorldDomains,
   anonymousGuest:ledger,clientLedGuestMotion:true,undergroundRuntime:runtime,
-  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,_a,b)=>d===mine&&Math.abs(b.height+91)<.08},
+  mountedGuestMotion:{initialFoot:{east:223,north:180,height:12,yaw:0},supportsStep:(d,_a,b)=>d===mine&&Math.abs(b.height-start.height)<.08},
   resolveWorldDomainTransfer:()=>({kind:'rejected',reason:'fixture-locked'}),
  });
  const frames:Frame[]=[],base='http://127.0.0.1:'+server.address().port;
@@ -61,7 +64,7 @@ async function withMine(run:(f:{
   await run({wait,status,open,close,pose,setObserve:v=>{obs=v;},transfer,frames});
  }finally{await close();await server.close();await rm(dir,{recursive:true,force:true});}
 }
-test('mine WS: presentation-only pose is not a disconnect or an automatic fire trip',{timeout:15000},async()=>{
+test(mine+' WS: presentation-only pose is not a disconnect or an automatic fire trip',{timeout:15000},async()=>{
  await withMine(async f=>{
   await f.pose(start.north+.2,start.height+.9);
   await f.wait(()=>f.frames.some(j=>j.type==='world-domain-motion-status'&&j.reason==='awaiting-ground-support'));
@@ -71,7 +74,7 @@ test('mine WS: presentation-only pose is not a disconnect or an automatic fire t
   await delay(250);assert.equal(f.status().spawn,undefined,'must not issue a recovery ticket into the live room');
  });
 });
-test('mine WS: actual reconnect offers one recovery; repeat requests before observation cannot bump revision',{timeout:15000},async()=>{
+test(mine+' WS: actual reconnect offers one recovery; repeat requests before observation cannot bump revision',{timeout:15000},async()=>{
  await withMine(async f=>{
   await f.close();await f.wait(()=>!f.status().connected);
   await f.open();await f.wait(()=>f.status().spawn?.kind==='reconnect-fire');
@@ -85,3 +88,4 @@ test('mine WS: actual reconnect offers one recovery; repeat requests before obse
   const next=await f.transfer('mine-recovery-next');assert.equal(next.kind,'accepted');assert.equal(next.revision,3);
  });
 });
+}
