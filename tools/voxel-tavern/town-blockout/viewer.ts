@@ -1042,6 +1042,7 @@ let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
 let liveEntrySweeping = false;
+let entryCurtainDrain: {done:(why:string)=>void; last:number; good:number; frames:number} | undefined;
 /** Optional first-load prep for one authored area. Builds ordinary resources only;
  * it does not move the player, mutate Presence or install a second host. */
 export async function warmTownEastStreets(){
@@ -4143,7 +4144,7 @@ const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'
 const forwardKey = (code: string) => code === 'KeyW' || code === 'ArrowUp';
 const forwardHeld = () => keys.has('KeyW') || keys.has('ArrowUp');
 function lookAllowed() {
-  if(liveEntrySweeping)return false;
+  if(liveEntrySweeping||entryCurtainDrain)return false;
   return walking && !presence.goalBFlight.locked() && !presence.goalBSkyWing.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
@@ -4218,7 +4219,7 @@ touchJump.addEventListener('pointerdown', event => {
 });
 touchJump.addEventListener('click', requestJumpAction);
 addEventListener('keydown', e => {
-  if(liveEntrySweeping)return;
+  if(liveEntrySweeping||entryCurtainDrain)return;
   if (townSettings.open || placeCard.open || museumVisit.dialog.open || presence.chatFocused() ||
       e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
   if(presence.goalBSkyWing.locked()){
@@ -5396,7 +5397,7 @@ function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
   previous = now;
   // The root entry awaits the real D2 staging behind the existing loading
   // screen. Do not render or accept movement into a half-built world.
-  if(entryYaw===undefined&&document.body.classList.contains('town-entry-pending'))return;
+  if(entryYaw===undefined&&!entryCurtainDrain&&document.body.classList.contains('town-entry-pending'))return;
   const flightState=presence.goalBFlight.snapshot();
   if(flightState?.assembly)productionRidge?.terrace?.starport.show(flightState.assembly);
   if(presence.goalBFlight.locked()){renderAcceptedFlight(frameSeconds);return;}
@@ -6098,13 +6099,44 @@ function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
     downloadTownCanvas(renderer.domElement, filename);
   }
 }
+export async function drainFirstTownFrames(onActive:()=>void){
+ if(import.meta.env.VITE_TOWN_COUNTED_RELEASE!=='1'||entryCurtainDrain||document.hidden||renderer.getContext().isContextLost()||
+   /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||
+   renderer.capabilities.maxFragmentUniforms<512||presence.currentRoom()!=='town'||homeReturn||boardingGround||cloudRoute.active()||
+   Math.hypot(x-layout.plaza.spawn[0],n-layout.plaza.spawn[1])>=18||
+   !document.body.classList.contains('town-entry-pending'))return;
+ onActive();
+ const began=performance.now();
+ await new Promise<void>(resolve=>{
+  const state={last:NaN,good:0,frames:0,done(why:string){
+   if(entryCurtainDrain!==state)return;
+   entryCurtainDrain=undefined;clearTimeout(timeout);
+   dispatchEvent(new CustomEvent('town-entry-drain-report',{detail:{why,frames:state.frames,good:state.good,elapsedMs:performance.now()-began}}));
+   resolve();
+  }};
+  const timeout=window.setTimeout(()=>state.done('bounded-fallback'),3200);
+  entryCurtainDrain=state;
+ });
+}
 const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
 renderer.setAnimationLoop(now=>{
-  if(!stageTimeTrace){drawTownFrame(now);return;}
+  const drain=entryCurtainDrain;
+  if(drain&&(document.hidden||renderer.getContext().isContextLost()||presence.currentRoom()!=='town'||homeReturn||boardingGround||cloudRoute.active())){
+    drain.done('changed-presentation');
+    return;
+  }
+  if(!stageTimeTrace&&!drain){drawTownFrame(now);return;}
   const start=performance.now();
-  try{drawTownFrame(now);}
+  let rendered=false;
+  try{drawTownFrame(now);rendered=true;}
   finally{
     const ms=performance.now()-start;
-    if(ms>=12)document.dispatchEvent(new CustomEvent('town-cpu-stage-trace',{detail:{kind:'whole-town-frame',start,ms}}));
+    if(stageTimeTrace&&ms>=12)document.dispatchEvent(new CustomEvent('town-cpu-stage-trace',{detail:{kind:'whole-town-frame',start,ms}}));
+    if(drain&&entryCurtainDrain===drain){
+      drain.frames++;
+      drain.good=rendered&&renderer.info.render.calls>0&&ms<=24&&start-drain.last<=50?drain.good+1:0;
+      drain.last=start;
+      if(drain.good>=3)drain.done('three-ready-frames');
+    }
   }
 });
