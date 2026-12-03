@@ -8,14 +8,16 @@ const [, , input, output='town-rtx-gl-stall.json', expected]=process.argv;
 assert(/^[0-9a-f]{40}$/.test(expected??''),'supply the expected full built SHA');
 const origin=new URL(input??'http://127.0.0.1:8787');
 assert(origin.protocol==='http:'&&['127.0.0.1','localhost'].includes(origin.hostname),'loopback host only');
-const cache=process.env.TOWN_GL_CACHE==='normal-repeat';
+const cacheMode=process.env.TOWN_GL_CACHE;
+const reenter=cacheMode==='normal-repeat';
+const cache=reenter||cacheMode==='normal-fresh';
 const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
 const tagOwners=process.env.TOWN_GL_TAG_OWNERS==='1';
 const entryMode=process.env.TOWN_GL_ENTRY_WARMUP;
-const entryWarmup=entryMode==='1'||entryMode==='live';
+const entryWarmup=entryMode==='1'||entryMode==='live'||entryMode==='settled';
 const viewport={width:1280,height:720};
 function install({quality,tagPrograms}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
@@ -158,9 +160,9 @@ async function main(){
   const args=['--use-gl=angle','--use-angle=d3d11'];
   if(!cache)args.push('--disable-gpu-shader-disk-cache','--disable-gpu-program-cache');
   const shared=cache?fs.mkdtempSync(path.join(os.tmpdir(),'town-gl-cache-')):undefined;
-  const result={origin:origin.origin,sha:expected,mode:cache?'fresh isolated profile then restart with same browser profile':'forced-cold',args,viewport,quality,steps,arms:[]};
+  const result={origin:origin.origin,sha:expected,mode:reenter?'fresh isolated profile then restart with same browser profile':cache?'fresh normal browser cache':'forced-cold',args,viewport,quality,steps,arms:[]};
   try{
-    for(const label of cache?['normal-unprimed','normal-revisit']:['forced-cold']){
+    for(const label of reenter?['normal-unprimed','normal-revisit']:cache?['normal-unprimed']:['forced-cold']){
       const ctx=await chromium.launchPersistentContext(shared??'',{headless:process.env.TOWN_GL_HEADED!=='1',
         executablePath:process.env.CHROMIUM_PATH||undefined,args,viewport,deviceScaleFactor:1,locale:'zh-CN'});
       const arm={label,errors:[]};result.arms.push(arm);

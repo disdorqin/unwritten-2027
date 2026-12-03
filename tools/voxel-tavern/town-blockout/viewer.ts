@@ -1027,7 +1027,8 @@ export const preparePublicSummit=()=>{/* Town entry is independent of the rear m
 let liveEntrySweeping = false;
 export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
   const mode=previewOptions.get('pEntryTurnWarmup');
-  const live=mode==='live';
+  const dense=mode==='settled';
+  const live=mode==='live'||dense;
   if (!['localhost','127.0.0.1'].includes(location.hostname) ||
       (mode!=='1'&&!live) || document.hidden) return;
   const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
@@ -1046,13 +1047,30 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
   const countBefore=renderer.info.programs?.length??0;
   if(live){stopTravel();liveEntrySweeping=true;}
   try {
-    const report=await runTownPrecontrolYawWarmup({camera,budgetMs:live?75000:45000,headings:live?24:12,
-      canRender:ownEntry,
-      render:(angle:number)=>{
-        if(live)drawTownFrame(performance.now(),angle);
-        else {updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera);}
-      },
-      onProgress:(step:{completed:number;planned:number})=>onProgress({done:step.completed,total:step.planned})});
+    const started=performance.now();
+    const budget=live?(dense?110000:75000):45000;
+    const planned=dense?48:live?24:12;
+    const rendererPass=(angle:number)=>{
+      if(live)drawTownFrame(performance.now(),angle);
+      else {updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera);}
+    };
+    const runYawPass=(offset:number,remaining:number,completed:number,headings:number)=>
+      runTownPrecontrolYawWarmup({camera,budgetMs:remaining,headings,canRender:ownEntry,
+        render:(angle:number)=>rendererPass(angle+offset),
+        onProgress:(step:{completed:number})=>onProgress({done:completed+step.completed,total:planned})});
+    const first=await runYawPass(0,budget,0,live?24:12);
+    const remaining=budget-(performance.now()-started);
+    // The second sweep covers the intervals BETWEEN the ordinary first samples,
+    // and uses the scene that real frames have grown since the trial began.
+    // No fixed pause; any aborted/expired/context-lost first pass exits normally.
+    const second=dense&&first.reason==='complete'&&remaining>=3000&&ownEntry()
+      ?await runYawPass(Math.PI/24,remaining,first.completed,24)
+      :undefined;
+    const elapsedMs=performance.now()-started;
+    const report={...first,reason:second?.reason??(dense&&first.reason==='complete'?'budget-reserve':first.reason),
+      completed:first.completed+(second?.completed??0),planned,elapsedMs,budgetMs:budget,
+      overrunMs:Math.max(0,elapsedMs-budget),
+      passes:[...first.passes,...(second?.passes??[])],passProgramsAfter:renderer.info.programs?.length??0};
     dispatchEvent(new CustomEvent('town-entry-warmup-report',{
       detail:{...report,mode,programsAdded:(renderer.info.programs?.length??0)-countBefore}
     }));
