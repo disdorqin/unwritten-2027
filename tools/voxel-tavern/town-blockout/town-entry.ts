@@ -1,3 +1,5 @@
+import { mountTownOpeningArtwork } from './town-opening-artwork';
+
 type TownEntryState = 'guide' | 'loading' | 'failed' | 'ready';
 type TownEntryFailure = { kind: 'webgl' | 'resource' | 'startup'; message: string; retry: boolean };
 
@@ -64,6 +66,7 @@ if (typeof document !== 'undefined') {
   const progress = document.querySelector<HTMLProgressElement>('#town-entry-progress')!;
   const hint = document.getElementById('town-entry-hint')!;
   const vista = document.getElementById('town-entry-vista')!;
+  mountTownOpeningArtwork(vista, loading, progress);
   function reportPhase(message: string, value: number) {
     if (loading.textContent !== message) loading.textContent = message;
     progress.value = Math.max(0, Math.min(1, value));
