@@ -80,6 +80,7 @@ export function createSledRide(world: SledWorld) {
   const spot: Spot = { x: 0, n: 0, y: 0, yaw: 0 };
   const lastGrounded: Spot = { ...spot };
   let active = false;
+  let correctionHeld = false;
   let parked: Readonly<Spot> | undefined;
   let recovery = 0, recoveryDuration = 0, rollTurns = 0;
   let snowTime = 0, curbCooldown = 0, wasStalled = false;
@@ -96,6 +97,7 @@ export function createSledRide(world: SledWorld) {
     Object.assign(lastGrounded, spot);
     motion.reset(yaw);
     active = true;
+    correctionHeld = false;
     parked = undefined;
     recovery = recoveryDuration = rollTurns = landingCompression = 0;
     snowTime = curbCooldown = turnRate = flightSeconds = 0;
@@ -137,6 +139,23 @@ export function createSledRide(world: SledWorld) {
     return Number.isFinite(yaw) && canRelocateMounted(x, n, y) && mountAt({ x, n, y, yaw });
   }
 
+  function supportedCorrection() {
+    const floor = world.height(spot.x, spot.n);
+    return Number.isFinite(floor) && Math.abs(floor - spot.y) <= .10 && canMountAt(spot);
+  }
+
+  // Only called for an accepted server correction, not a local movement input.
+  // Reconcile both owners of the foot; never allow the old predicted sled
+  // to overwrite the corrected player foot on the next simulation tick.
+  function reconcileAcceptedFoot(x: number, n: number, y: number) {
+    if (!active || ![x, n, y].every(Number.isFinite)) return false;
+    mountAt({ x, n, y, yaw: spot.yaw });
+    // A pedestrian-safe server foot need not yet be a locally loaded,
+    // sled-safe floor. Stop prediction until the real support is available.
+    correctionHeld = !supportedCorrection();
+    return true;
+  }
+
   function leave() {
     if (!active) return false;
     if (motion.state.airborne) {
@@ -145,6 +164,7 @@ export function createSledRide(world: SledWorld) {
     }
     parked = { ...spot };
     active = false;
+    correctionHeld = false;
     recovery = recoveryDuration = rollTurns = landingCompression = 0;
     motion.reset(spot.yaw);
     return true;
@@ -186,6 +206,10 @@ export function createSledRide(world: SledWorld) {
 
   function step(dt: number, controls: SledControls, boost = 0) {
     if (!active || recovery > 0 || dt <= 0) return;
+    if (correctionHeld) {
+      if (!supportedCorrection()) return;
+      correctionHeld = false;
+    }
     const state = motion.state;
     const incomingSpeed = state.speed;
     const from = world.height(spot.x, spot.n);
@@ -289,6 +313,8 @@ export function createSledRide(world: SledWorld) {
 
   return {
     spot, mount, leave, canRemount, remount, canRelocateMounted, relocateMounted, step, finishFrame,
+    reconcileAcceptedFoot,
+    correctionHeld: () => correctionHeld,
     interrupt() {
       if (active) leave();
       recovery = recoveryDuration = rollTurns = landingCompression = 0;
@@ -306,6 +332,6 @@ export function createSledRide(world: SledWorld) {
     faceDown: () => recovery > 0 && recoveryDuration >= .65 && !rollTurns ? Math.sin(Math.PI * recovery / recoveryDuration) : 0,
     roll() { return recovery > 0 && rollTurns ? 2 * Math.PI * rollTurns * (1 - recovery / recoveryDuration) : 0; },
     compression() { return recovery > 0 && !rollTurns ? .4 * Math.min(1, recovery * 4) : landingCompression; },
-    jump(speed: number) { if (active && recovery === 0 && !motion.state.airborne) motion.takeOff(speed); },
+    jump(speed: number) { if (active && !correctionHeld && recovery === 0 && !motion.state.airborne) motion.takeOff(speed); },
   };
 }

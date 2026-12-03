@@ -27,6 +27,46 @@ test('sled motion respects the speed cap and brakes to a stop on the road', () =
   assert.ok(position > 7 && position < 9);
 });
 
+test('an accepted correction reconciles the occupied sled and the subsequent manual exit', () => {
+  const ride = createSledRide({
+    height: () => 12, surface: () => ({ surface: 4, deepSnow: false }),
+    blocked: () => false, snow() {}, stopped() {},
+  });
+  assert.ok(ride.mount(0, 0, 12, 0));
+  for (let i = 0; i < 600; i++) ride.step(1/60, { forward: 1, turn: 0 });
+  assert.ok(ride.spot.n > 20);
+  assert.ok(ride.reconcileAcceptedFoot(0, 4, 12));
+  assert.equal(ride.active(), true, 'a correction must not force a dismount');
+  assert.equal(ride.speed(), 0);
+  assert.equal(ride.spot.n, 4);
+  ride.step(1/60, { forward: 0, turn: 0 });
+  assert.equal(ride.spot.n, 4, 'the next simulation must not overwrite the accepted foot');
+  assert.ok(ride.leave());
+  assert.equal(ride.parked()?.n, 4, 'manual exit uses the reconciled spot');
+});
+
+test('a corrected sled waits for real local support rather than resuming stale prediction', () => {
+  let ready = true;
+  const ride = createSledRide({
+    height: () => ready ? 12 : NaN, surface: () => ({ surface: 0, deepSnow: false }),
+    blocked: () => !ready, snow() {}, stopped() {},
+  });
+  assert.ok(ride.mount(0, 0, 12, 0));
+  ready = false;
+  assert.ok(ride.reconcileAcceptedFoot(5, 6, 12));
+  assert.equal(ride.correctionHeld(), true);
+  ride.jump(8);
+  for (let i = 0; i < 60; i++) ride.step(1/60, { forward: 1, turn: 0 });
+  assert.equal(ride.airborne(), false);
+  assert.deepEqual([ride.spot.x, ride.spot.n, ride.spot.y], [5, 6, 12]);
+  assert.equal(ride.active(), true);
+  ready = true;
+  ride.step(1/60, { forward: 1, turn: 0 });
+  assert.equal(ride.correctionHeld(), false);
+  assert.ok(ride.leave());
+  assert.ok(!ride.reconcileAcceptedFoot(5, 6, 12), 'a correction does not mount an unmounted player');
+});
+
 test('a fast collision tumbles twice without ejecting the rider or moving through the wall', () => {
   assert.equal(sledCrashKind(6), 'fall');
   assert.equal(sledCrashKind(6.01), 'tumble');

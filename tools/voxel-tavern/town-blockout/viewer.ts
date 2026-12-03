@@ -770,6 +770,10 @@ presence.onPersistentGuestCorrection(foot=>{
  // Reconcile the position only. Ordinary corrections must not release the
  // mouse, clear held WASD/touch input, or snap the view back to an old yaw.
  landingFeedback.reset();walkClock.reset();x=foot.east;n=foot.north;ground=foot.height;airHeight=undefined;riseSpeed=0;
+ if(sledRide.active()){
+  sledRide.reconcileAcceptedFoot(foot.east,foot.north,foot.height);
+  sledDrift.reset();cancelSledBrake();
+ }
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
@@ -1228,7 +1232,7 @@ function leaveSled() {
 function alignPlayerWithSled() {
   const spot = sledRide.spot;
   ({ x, n } = spot);
-  ground = sledGroundAt(x, n);
+  ground = sledRide.correctionHeld() ? spot.y : sledGroundAt(x, n);
   airHeight = spot.y > ground + .02 ? spot.y : undefined;
 }
 function playerBodyYaw() {
