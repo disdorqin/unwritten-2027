@@ -2345,28 +2345,38 @@ export async function createPresenceServer(options: Options = {}) {
       const budget=Math.min(9,15*elapsed+carry);
       const distance=from&&to?Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height):Infinity;
       let supported=false;
+      let rejection=from&&to&&previous?'distance-budget':'invalid-foot';
+      let groundRejection: string|undefined;
+      let airAnchor=from;
+      const airAge=peer.guestAir?time-peer.guestAir.startedAt:undefined;
+      const elapsedRawMs=time-(peer.guestMotionAt??time);
       if(from&&to&&previous&&distance<=budget+.06){
         try{
           const a={...from,yaw:previous.yaw*Math.PI*2/65536},b={...to,yaw:record.yaw*Math.PI*2/65536};
           const motion=options.mountedGuestMotion,air=peer.guestAir;
           const shadow=air&&domain?presenceLocalFootToWorld(domain,{east:air.ground.east/100,north:air.ground.north/100,height:air.ground.height/100}):undefined;
           const base=shadow?{...shadow,yaw:a.yaw}:a;
-          supported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true&&
-            options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,base,b)!==true;
+          airAnchor=base;
+          const groundSupported=motion.supportsStep(peer.worldDomain,base,b,elapsed)===true;
+          supported=groundSupported&&options.undergroundRuntime?.blocksStep?.(peer.guestPrincipal??'',peer.worldDomain,base,b)!==true;
+          rejection=groundRejection=groundSupported?'underground-block':'ground-support';
           if(supported)peer.guestAir=undefined;
           else if(motion.supportsAirStep&&distance<=15*elapsed+.06){
             // Idle heartbeat time before the first observed airborne sample
             // is a movement budget, not time spent in the air.
             const startedAt=air?.startedAt??time,firstElapsed=air?.firstElapsed??elapsed;
             const rise=b.height-base.height;
-            if(rise>.10&&rise<=1.36&&time-startedAt<=1050&&Math.abs(b.height-a.height)<=9*elapsed+.08&&
-              Math.hypot(b.east-base.east,b.north-base.north)<=15*((time-startedAt)/1000+firstElapsed)+.08&&
-              motion.supportsAirStep(peer.worldDomain,a,b,base)){
+            if(!(rise>.10&&rise<=1.36))rejection='air-height';
+            else if(time-startedAt>1050)rejection='air-expired';
+            else if(Math.abs(b.height-a.height)>9*elapsed+.08)rejection='air-vertical-speed';
+            else if(Math.hypot(b.east-base.east,b.north-base.north)>15*((time-startedAt)/1000+firstElapsed)+.08)rejection='air-horizontal-budget';
+            else if(!motion.supportsAirStep(peer.worldDomain,a,b,base))rejection='air-sweep';
+            else{
               peer.guestAir=air??{startedAt,firstElapsed,ground:{...previous}};
               supported=true;
             }
           }
-        }catch{/* reject */}
+        }catch{rejection='motion-policy-exception';}
       }
       if(!supported){
         peer.guestMotionCarry=undefined;
@@ -2377,7 +2387,13 @@ export async function createPresenceServer(options: Options = {}) {
           const safeFoot=domain&&presenceLocalFootToWorld(domain,{east:safe.east/100,north:safe.north/100,height:safe.height/100});
           if(safeFoot){
             if(peer.guestAir){peer.record={...safe};peer.guestAir=undefined;peer.guestMotionAt=time;peer.version++;syncWorldResumeTicket(peer);}
-            send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...safeFoot,yaw:safe.yaw*Math.PI*2/65536}}));
+            // Isolated QA only: expose the exact server decision to the same
+            // guest so the browser can pair a correction with its sent seq.
+            const diagnostic=process.env.PRESENCE_MOTION_TRACE==='1'?{
+              rejection,groundRejection,seq:record.seq,previousSeq:previous.seq,
+              elapsedRawMs,elapsed,carry,budget,distance,airAge,airAnchor,from,candidate:to,pose:peer.pose,
+            }:undefined;
+            send(peer,JSON.stringify({type:'world-domain-motion-correction',domain:peer.worldDomain,revision:peer.worldRevision,foot:{...safeFoot,yaw:safe.yaw*Math.PI*2/65536},...(diagnostic?{diagnostic}:{})}));
           }
         }
         return;

@@ -13,7 +13,7 @@ import { RECORD_BYTES } from '../../src/presence/protocol';
 import { createTownPhysicsClock, townPhysicsDelta } from '../../tools/voxel-tavern/town-blockout/town-physics-clock';
 import { createSledMotion } from '../../tools/voxel-tavern/town-blockout/sled-motion';
 
-type Frame = { type?: string; self?: boolean; foot?: { east: number; north: number; height: number } };
+type Frame = { type?: string; self?: boolean; foot?: { east: number; north: number; height: number }; diagnostic?: { rejection: string; seq: number; elapsedRawMs: number } };
 async function withGuest(run: (guest: {
   frames: Frame[];
   pose: (ms: number, north: number, height: number) => Promise<void>;
@@ -113,8 +113,19 @@ test('actual WS: two ordinary walking samples bunched by the network retain thei
     // The remaining credit cannot authorize a second unearned burst.
     // Allow the independent packet-rate limiter to replenish one token.
     // 3m in 100ms still exceeds the elapsed plus remaining carry budget.
-    await guest.pose(100, 184.5, 12);
-    assert.ok(guest.frames.some(f => f.type === 'world-domain-motion-correction' && f.foot?.north === 181.50));
+    const originalTrace = process.env.PRESENCE_MOTION_TRACE;
+    try {
+      process.env.PRESENCE_MOTION_TRACE = '1';
+      await guest.pose(100, 184.5, 12);
+      const correction = guest.frames.find(f => f.type === 'world-domain-motion-correction');
+      assert.equal(correction?.foot?.north, 181.50);
+      assert.equal(correction?.diagnostic?.rejection, 'distance-budget');
+      assert.equal(correction?.diagnostic?.seq, 4);
+      assert.equal(correction?.diagnostic?.elapsedRawMs, 100);
+    } finally {
+      if (originalTrace === undefined) delete process.env.PRESENCE_MOTION_TRACE;
+      else process.env.PRESENCE_MOTION_TRACE = originalTrace;
+    }
   });
 });
 
@@ -131,6 +142,7 @@ test('actual WS: a visual sled pose alone does not authorize sled speed for an u
     await guest.pose(100, north, 12);
     const correction = guest.frames.find(f => f.type === 'world-domain-motion-correction');
     assert.equal(correction?.foot?.north, 180);
+    if (process.env.PRESENCE_MOTION_TRACE !== '1') assert.equal(correction?.diagnostic, undefined);
     assert.equal(guest.groundChecks(), before, 'pedestrian speed gate rejects before geometry sweep');
   });
 });
