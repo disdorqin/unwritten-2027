@@ -5343,6 +5343,16 @@ renderer.setAnimationLoop(now => {
         if (!sledRide.active() && !sledRide.recovering()) stepJump(townPhysicsDelta);
         if (lakeSkating.enabled()) lakeSkating.onPosition(x, n, townPhysicsDelta, isLakeSkateIce(x, n));
         storeWalkView(walkCurrent);
+      }, dropped => {
+        const room = presence.currentRoom();
+        // Do not retroactively simulate a jump just requested after the stall.
+        // Only an already rising/falling ordinary visitor can use this debt.
+        if (!presence.persistentGuestMode() || (room !== 'town' && room !== 'mountain') ||
+            homeReturn || dreamInMine() || sledRide.active() || sledRide.recovering() ||
+            airHeight === undefined || airHeight <= ground + .10) return;
+        for (let i = 0; i < dropped && airHeight !== undefined; i++) stepJump(townPhysicsDelta);
+        storeWalkView(walkCurrent);
+        walkPrevious.copy(walkCurrent);
       });
     } else {
       walkPrevious.copy(walkCurrent);
