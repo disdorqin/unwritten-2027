@@ -1013,7 +1013,7 @@ function preparePublicTransport(foot:{east:number;north:number;height:number}){
   }catch(error){frontPreparationError=error instanceof Error?error.message:String(error);}
   frontPreparationMs=performance.now()-start;
   const front=readA31FrontCable(productionRidge),upper=ready?cloudRoute.upperOperation():undefined;
-  if(front.front)walkGeometry=geometry();
+  if(front.front)walkGeometry=geometry('front-cable');
   if(front.front||upper)cableController=makePublicCableController({...front,upper});
   rearSeamCertificate=ready?cloudRoute.seamCertificate():undefined;
   if(ready&&rearSeamCertificate?.open)productionRidge?.certifyPublicSeam((e,n)=>{const h=cloudRoute.surveyedSupport(e,n);return h!==undefined&&!cloudRoute.surveyedBlocked(e,n,h)?h:undefined;});
@@ -1628,7 +1628,11 @@ let sharedHome: ReturnType<typeof buildSharedHome> | undefined;
 let sharedHomeGeometry: WalkGeometry | undefined;
 
 const ridgeGeometryOwners=new WeakMap<Box,string>();
-function geometry() {
+function geometry(reason: string) {
+  // Keep this separate from render timings: delayed landmark promises can rebuild
+  // the complete collision index between frames, outside the movement timer.
+  const startedAt = previewOptions.has('profileCollisionIndex') && ['localhost','127.0.0.1'].includes(location.hostname) ? performance.now() : undefined;
+  let boxesIndexed = 0, cellReferences = 0, readMs = 0;
   const chunks = new Map<number, (WalkGeometry | undefined)[]>();
   function index<T extends Box>(boxes: T[], append: (cell: WalkGeometry, box: T) => void) {
     for (const box of boxes) {
@@ -1637,6 +1641,10 @@ function geometry() {
       const x1 = Math.floor((box.max[0] + bodyRadius) / collisionCellSize);
       const n0 = Math.floor((-box.max[2] - bodyRadius) / collisionCellSize);
       const n1 = Math.floor((-box.min[2] + bodyRadius) / collisionCellSize);
+      if (startedAt !== undefined) {
+        boxesIndexed++;
+        cellReferences += (x1 - x0 + 1) * (n1 - n0 + 1);
+      }
       for (let n = n0; n <= n1; n++) {
         for (let x = x0; x <= x1; x++) {
           const id = chunkAtCell(x, n);
@@ -1654,15 +1662,25 @@ function geometry() {
   if (extensionStreets) groups.push(extensionStreets.group);
   if (productionRidge?.facilities) groups.push(productionRidge.facilities.group);
   for (const group of groups) {
+    const readStartedAt = startedAt === undefined ? undefined : performance.now();
     const { colliders, floors, ramps } = readWalkGeometry(group);
+    if (readStartedAt !== undefined) readMs += performance.now() - readStartedAt;
     if(previewOptions.has('mRoadSurvey'))for(const box of [...colliders,...floors,...ramps])ridgeGeometryOwners.set(box,group.name||group.children[0]?.name||group.type);
     index(colliders, (cell, box) => cell.colliders.push(box));
     index(floors, (cell, box) => cell.floors.push(box));
     index(ramps, (cell, ramp) => cell.ramps.push(ramp));
   }
+  if (startedAt !== undefined) {
+    const endedAt = performance.now();
+    renderer.domElement.dispatchEvent(new CustomEvent('town-collision-index-profile', {
+      detail: { reason, startedAt, endedAt, totalMs: endedAt - startedAt, readMs,
+        groups: groups.length, boxesIndexed, cellReferences, chunks: chunks.size },
+      bubbles: true,
+    }));
+  }
   return chunks;
 }
-let walkGeometry = geometry();
+let walkGeometry = geometry('initial');
 // S-1 (分支窗 A): buildWestGeometry fills the west index declared beside
 // westCraterRoad above (the declaration must sit early: ensureWestCraterRoad
 // runs during module init, before this point in the file is reached).
@@ -1720,7 +1738,7 @@ function loadExtensionLandmark(plot:typeof extensionPlots[number]):Promise<void>
     ? Promise.all([import('./ice-palace-landmark-activity'), import('./ice-palace-slide')]) : undefined;
   const task=Promise.all([extensionBuilders[plot.id](), palaceModule]).then(([group, palace]) => {
     place(plot, group);
-    walkGeometry = geometry();
+    walkGeometry = geometry('landmark:'+plot.id);
     registerLandmarkActivities(plot.id, group);
     if (palace) registerIcePalaceActivities(group, palace[0].createIcePalaceLandmarkActivity, palace[1].createCastleIceSlideActivity);
   }).catch(error => {
@@ -1753,7 +1771,7 @@ async function loadBuildings() {
     group.userData = model;
     place(plot, group);
   }));
-  walkGeometry = geometry();
+  walkGeometry = geometry('building-models');
   const failed = results.filter(result => result.status === 'rejected').length;
   if (failed) console.warn(`${failed} 栋替换模型加载失败`);
 }
@@ -2351,7 +2369,7 @@ function prepareExtensionStreets() {
     extensionStreets = buildExtensionStreets(grid,(e,n,r)=>railway.keepClear(e,n,r)||!!productionRidge?.reserveRoad(e,n,r),districts.keepClear);
     scene.add(extensionStreets.group);
     craterExteriorDirty=true;
-    walkGeometry = geometry();
+    walkGeometry = geometry('extension-streets');
     activitySpots.push(...createCourtyardSeatSpots(extensionStreets, activityContext, canStandAtActivity));
     registerHomeDoors(extensionStreets.housePortals);
     const dogMailbox = extensionStreets.dogMailbox;
