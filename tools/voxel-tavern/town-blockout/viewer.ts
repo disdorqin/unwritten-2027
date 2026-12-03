@@ -220,7 +220,7 @@ import { createTownSnowField } from './town-snow-field';
 import { createPlazaInformationActivity } from './plaza-information-activity';
 import { createPlazaSnowSupply, type PlazaSnowSupplySite } from './plaza-snow-supply';
 import { advanceWeatherCover, townSnowWeatherAt, townSnowWeatherForFrame } from './town-weather';
-import { sampleSouthRegionalWeather, applySouthWeatherPresentation, createSouthWeatherVisual, southWeatherWalkingScale } from './town-night-a-summit-weather-field';
+import { sampleSouthRegionalWeather, applySouthWeatherPresentation, createSouthWeatherVisual, southWeatherWalkingScale, regionalWeatherFrostScale } from './town-night-a-summit-weather-field';
 import { southWeatherStatus, southWeatherProfile } from './town-night-a-summit-weather-status';
 import {createSouthWeatherAudioHost} from './town-night-a-summit-audio-host';
 import { createTownNightWeatherSky, type TownNightWeatherSkyFrame } from './town-night-weather-sky';
@@ -5017,7 +5017,8 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
   const actualSnow=mountainAssembly&&!roof&&!cabin&&walking&&airHeight===undefined&&support!==undefined&&Math.abs(support-ground)<.18
     ?mountainAssembly.summitSnowAt(x-mountainAssembly.group.position.x,n+mountainAssembly.group.position.z):undefined;
   const coldDepth=actualSnow!==undefined&&Number.isFinite(actualSnow)?Math.max(0,Math.min(1,actualSnow)):0;
-  ceremonyFrost.setExposure(weather.intensity,coldDepth,coldDepth>=.25?'dark-snow':'none',hasFrostCeremonyRelief(ceremonyState),1,sledRide.active());
+  ceremonyFrost.setExposure(weather.intensity,coldDepth,coldDepth>=.25?'dark-snow':'none',hasFrostCeremonyRelief(ceremonyState),
+    regionalWeatherFrostScale(weatherState,local?.weather.severity,roof||!!cabin,ceremonyState.phase==='ordinary'),sledRide.active());
   ceremonyFrost.update(summitDt);
   const fog=cloudRoute.scene.fog as Fog;
   applySouthWeatherPresentation(cloudRoute.scene,fog,weather,skyFrame,particleDensityScale(),local?.weather);
@@ -5784,7 +5785,8 @@ function drawTownFrame(now:number,entryYaw?:number){
   }
   // H1 sledding exemption: mobility factor stays 1; while sledding the frost
   // tracker pauses exposure growth and thaws (town-frost sledding parameter).
-  ceremonyFrost.setExposure(effectiveSnowIntensity, coldDepth, coldSurface, hasFrostCeremonyRelief(ceremonyState), 1, sledRide.active());
+  ceremonyFrost.setExposure(effectiveSnowIntensity, coldDepth, coldSurface, hasFrostCeremonyRelief(ceremonyState),
+    regionalWeatherFrostScale(outdoorWeather,regionalWeather?.weather.severity,indoors||!!boardingGround,ordinaryBellHours),sledRide.active());
   ceremonyFrost.update(dt);
   stageActivity.syncCeremony(ceremonyState.now, walking ? x : Infinity, n);
   if (hourlyBellsRemaining && ceremonyState.now >= nextHourlyBell) {

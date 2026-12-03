@@ -1,5 +1,5 @@
 import {Color,Fog,type Scene} from 'three';
-import type {TownOutdoorWeatherState} from '../../../src/shared/town-outdoor-weather';
+import {townOutdoorWeatherEffects,type TownOutdoorWeatherState} from '../../../src/shared/town-outdoor-weather';
 import type {TownNightWeatherSkyFrame} from './town-night-weather-sky';
 import type {TownSnowWeather} from './town-weather';
 import type {TownOutdoorWeatherFieldSample} from './town-weather-field-outdoor';
@@ -66,4 +66,13 @@ export function createSouthWeatherVisual(snowfall:SnowfallHandle,quality:()=>num
 export function southWeatherWalkingScale(state:TownOutdoorWeatherState|undefined,east:number,north:number,moveEast:number,moveNorth:number,mountain:boolean,ordinary:boolean,sheltered:boolean){
  if(!state||!ordinary||sheltered)return 1;
  return townAreaWindWalkingScale(state,mountain?'summit':townWeatherAreaAt(east,north),moveEast,moveNorth);
+}
+
+/** Existing authoritative storm exposure, graded by the local field. No new
+ * weather scheduler or geometry query. Shelter/ceremony retain their rules. */
+export function regionalWeatherFrostScale(state:TownOutdoorWeatherState|undefined,severity:number|undefined,sheltered:boolean,ordinary:boolean){
+ if(!state||sheltered||!ordinary||typeof severity!=='number'||!Number.isFinite(severity))return 1;
+ const amount=Math.max(0,Math.min(1,severity));
+ const scale=townOutdoorWeatherEffects[state.weather].exposureScale;
+ return 1+amount*(scale-1);
 }
