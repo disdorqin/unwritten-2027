@@ -1507,7 +1507,11 @@ export async function createPresenceServer(options: Options = {}) {
     if (!peers.delete(peer.id)) return;
     // Flush the last server-validated pedestrian foot before releasing the identity.
     checkpointGuestWalk(peer,true);
-    if(peer.guestPrincipal){mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);options.anonymousGuest?.release(peer.guestPrincipal,peer);}
+    if(peer.guestPrincipal){
+      mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);
+      try{if(peer.name&&options.anonymousGuest?.principal(peer.guestPrincipal,peer)===peer.guestPrincipal)options.undergroundRuntime?.disconnect?.(peer.guestPrincipal);}catch{/* preserve transport cleanup */}
+      options.anonymousGuest?.release(peer.guestPrincipal,peer);
+    }
     const ticket = peer.resumeTicket;
     const resumable = !!ticket && !!peer.name && peer.dropReason !== 'leave' && peer.dropReason !== 'protocol-error' &&
       peer.dropReason !== 'invalid-name';
@@ -1669,7 +1673,8 @@ export async function createPresenceServer(options: Options = {}) {
       reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
         const domain = worldDomains.get(targetDomain);
         if (!domain) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'invalid-target' };
-        const recovery=underground&&(options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain)??options.undergroundRuntime?.transportLanding?.(underground,targetDomain));
+        const survivalRecovery=underground&&options.undergroundRuntime?.recoveryLanding?.(underground,targetDomain);
+        const recovery=survivalRecovery??(underground&&options.undergroundRuntime?.transportLanding?.(underground,targetDomain));
         if (targetDomain === sourceDomain&&!recovery) return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'wrong-domain' };
         if (cableRideStore.get(String(peer.id))) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'riding' };
@@ -1685,6 +1690,12 @@ export async function createPresenceServer(options: Options = {}) {
         if (!accepted || !acceptedWorldFoot || (options.anonymousGuest&&(peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs))) {
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'unavailable' };
         }
+        // A survival ticket can still be visible until the next contact tick.
+        // Do not commit the same accepted landing as another domain revision.
+        const alreadyAtRecovery=survivalRecovery&&targetDomain===sourceDomain&&worldFootToPresenceLocal(domain,survivalRecovery);
+        if(alreadyAtRecovery&&accepted.east===Math.round(alreadyAtRecovery.east*100)&&
+          accepted.north===Math.round(alreadyAtRecovery.north*100)&&accepted.height===Math.round(alreadyAtRecovery.height*100))
+          return {type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'recovery-already-arrived'};
         let decision;
         try {
           decision = recovery?(options.mountedGuestMotion?.supportsStep(targetDomain,recovery,recovery,0)?{kind:'accepted' as const,targetDomain,landing:recovery}:{kind:'rejected' as const,reason:'unsafe-recovery'}):await options.resolveWorldDomainTransfer!({
@@ -2488,7 +2499,18 @@ export async function createPresenceServer(options: Options = {}) {
   }
 
   function sendSnapshots() {
-    try{const runtime=options.undergroundRuntime;runtime?.observe?.([...peers.values()].flatMap(p=>{const c=authenticatedContact(p);return c?[c]:[];}));runtime?.tick?.();}catch{/* storage failure: retry without granting */}
+    try{
+      const runtime=options.undergroundRuntime;
+      if(runtime?.observe){
+        const contacts:UndergroundContext[]=[],connected=new Set<string>();
+        for(const p of peers.values()){
+          if(p.name&&p.guestPrincipal&&options.anonymousGuest?.principal(p.guestPrincipal,p)===p.guestPrincipal)connected.add(p.guestPrincipal);
+          const c=authenticatedContact(p);if(c)contacts.push(c);
+        }
+        runtime.observe(contacts,connected);
+      }
+      runtime?.tick?.();
+    }catch{/* storage failure: retry without granting */}
     try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
     for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
