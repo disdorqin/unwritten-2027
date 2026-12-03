@@ -372,6 +372,9 @@ function ensureWestCraterRoad() {
     undergroundDomain = mountUndergroundDomainHost({
       parent: undergroundParent, road: westCraterRoad,
       readAcceptedDomainFoot: () => presence.acceptedWorldDomainFoot(),
+      deferRemoteHostsUntil: (import.meta.env?.VITE_TOWN_COUNTED_RELEASE==='1'&&typeof navigator!=='undefined'&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)) ? () =>
+        presence.acceptedWorldDomainFoot()?.domainId.startsWith("underground/")===true ||
+        !!presence.undergroundRuntime.read()?.firstShaft?.receipt || presence.currentRoom()==="mine" : undefined,
       returnShaftRide:{read:()=>presence.undergroundRuntime.read()?.returnShaft,now:()=>presence.serverNow()},
       deepRooms: {...createTownAR30DeepRoomPort(),readVaultOpen:()=>presence.undergroundRuntime.read()?.vault?.open===true,readGuardian:()=>presence.undergroundRuntime.read()?.guardian},
       ...(()=>{
@@ -1065,7 +1068,7 @@ export async function warmTownEastStreets(){
 
 /** No audio is started. A normal trusted input still owns the browser unlock. */
 export async function warmTownAudioDriver(){
-  if(!townQaPreviewOrigin()||previewOptions.get('pAudioDriverWarm')!=='1'||
+  if((!(import.meta.env?.VITE_TOWN_COUNTED_RELEASE==='1'&&typeof navigator!=='undefined'&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&(!townQaPreviewOrigin()||previewOptions.get('pAudioDriverWarm')!=='1'))||
      document.hidden||!document.body.classList.contains('town-entry-pending'))return;
   await a32YieldFrame();
   if(document.hidden||!document.body.classList.contains('town-entry-pending'))return;
