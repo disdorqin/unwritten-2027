@@ -1,0 +1,205 @@
+diff --git a/tools/voxel-tavern/town-blockout/town-railway.ts b/tools/voxel-tavern/town-blockout/town-railway.ts
+--- a/tools/voxel-tavern/town-blockout/town-railway.ts
++++ b/tools/voxel-tavern/town-blockout/town-railway.ts
+@@ -1,3 +1,4 @@
++import {registerStationRailTreads} from './town-station-rail-steps';
+ import {
+   Box3, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, DoubleSide, Float32BufferAttribute,
+   Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, Quaternion, SRGBColorSpace, Vector3,
+@@ -446,6 +447,7 @@
+   orderedPlatforms: readonly RailPlatform[],
+ ) {
+   const floors: Box[] = [];
++  const stationStairFloors: Box[] = [];
+   const parts: Part[] = [];
+   const cardHeight = 128;
+   const canvas = typeof document === 'undefined' ? undefined : document.createElement('canvas');
+@@ -459,7 +461,9 @@
+   }
+   function floor(x: number, y: number, n: number, w: number, d: number, tint: string) {
+     box(x, y - .14, n, w, .28, d, tint);
+-    floors.push({ min: [x - w / 2, y - .28, -n - d / 2], max: [x + w / 2, y, -n + d / 2] });
++    const floor = { min: [x - w / 2, y - .28, -n - d / 2], max: [x + w / 2, y, -n + d / 2] };
++    floors.push(floor);
++    return floor;
+   }
+   function solid(x: number, y: number, n: number, w: number, h: number, d: number, tint: string) {
+     box(x, y + h / 2, n, w, h, d, tint);
+@@ -484,7 +488,8 @@
+     }
+ 
+     if (platform.id !== 'coaster-station') {
+-      floor(x, ground, n, alongEast ? 18 : 2.6, alongEast ? 2.6 : 18, timber);
++      const deck = floor(x, ground, n, alongEast ? 18 : 2.6, alongEast ? 2.6 : 18, timber);
++      if (platform.id === 'railway-station') stationStairFloors.push(deck);
+       for (let plank = -8.5; plank < 8.6; plank++) {
+         localBox(plank, 0, ground + .012, .95, .024, 2.5, plank % 2 > 0 ? '#a38871' : '#987a66');
+       }
+@@ -519,7 +524,8 @@
+           const px = sx + (ex - sx) * ratio, pn = sn + (en - sn) * ratio;
+           const y = ground + (landing - ground) * (step + 1) / steps;
+           const stepLength = run / steps + .025;
+-          floor(px, y, pn, stepEast ? stepLength : 2.18, stepEast ? 2.18 : stepLength, timber);
++          const tread = floor(px, y, pn, stepEast ? stepLength : 2.18, stepEast ? 2.18 : stepLength, timber);
++          if (platform.id === 'railway-station') stationStairFloors.push(tread);
+           if (step % 4 === 0 && y - grid.heightAt(px, pn) > .6) {
+             const side = stepEast ? [0, 1.02] : [1.02, 0];
+             for (const sign of [-1, 1]) {
+@@ -589,6 +595,7 @@
+     group.add(new Mesh(faces, new MeshBasicMaterial({ map, side: DoubleSide })));
+   }
+   parent.add(group);
++  registerStationRailTreads(parent, stationStairFloors);
+   return floors;
+ }
+ 
+diff --git a/tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts b/tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts
+--- a/tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts
++++ b/tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts
+@@ -1,3 +1,4 @@
++import {createStationRailSteps} from './town-station-rail-steps';
+ import {Group,type Object3D,type Mesh,type Material} from 'three';
+ import {buildTownOfficeLandmark} from './landmark-town-office';
+ import {mountOriginalTownWalk} from './mounted-original-town-walk';
+@@ -195,7 +196,10 @@
+    return floors.some(f=>!officeWalk.colliders.concat(officeWalk.floors).some(b=>overlap(b)&&f.max[1]!+.025<b.max[1]!&&f.max[1]!+1.8-.025>b.min[1]!));
+   }
+   let pineChopSolid:Foot|undefined;
+-  function outdoorSupport(p:Foot,tolerance=.10,originalLandmarks=true){
++  function frontSupportHeight(east:number,north:number){
++   return bindings.frontRepair?.surfaceAt(east,north)??frontWalk.supportAt(east,north);
++  }
++  function outdoorSupport(p:Foot,tolerance=.10,originalLandmarks=true,railTreadHeight?:number){
+    if(pineChopSolid&&Math.abs(p.height-pineChopSolid.height)<.9&&Math.hypot(p.east-pineChopSolid.east,p.north-pineChopSolid.north)<forestChopPropRadius)return false;
+    if(island&&isMirrorLakeIce(p.east,p.north)&&Math.hypot(p.east-50,p.north-207)<10)return islandSupport(p,tolerance);
+    if(palaceSupport(p,tolerance)||officeSupport(p,tolerance))return true;
+@@ -208,13 +212,15 @@
+    if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
+    const pineRegion=p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325;
+    if(pineRegion&&pineWalk.blocked(p.east,p.north,p.height))return false;
+-   const base=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north);
++   const base=bridge?deck!.max[1]:pineRegion?pine.fireGroundAt(p.east,p.north)??pineWalk.supportAt(p.east,p.north):(railTreadHeight??frontSupportHeight(p.east,p.north));
+    if(base===undefined)return false;
+    const h=originalLandmarks?originalTownWalk.supportAt(p.east,p.north,p.height,tolerance,base):base;
+    if(Math.abs(h-p.height)>tolerance||(originalLandmarks&&originalTownWalk.blocked(p.east,p.north,h)))return false;
+    if(!originalLandmarks&&layout.plots.some(plot=>Math.abs(p.east-plot.origin[0])<plot.footprint[0]/2+.27&&Math.abs(p.north-plot.origin[1])<plot.footprint[1]/2+.27))return false;
+    return !scenery.blocked(p.east,p.north)&&!scenery.plazaCoverBlocks(p.east,p.north,.27)&&!districts.blocked(p.east,p.north)&&!streets.blocked(p.east,p.north)&&!forest.blocked(p.east,p.north)&&!frontWalk.blocked(p.east,p.north,p.height)&&!front.blocked(p.east,p.north,p.height);
+   }
++  const railSteps=process.env.TOWN_RAIL_STAIR_STEPS==='1'?createStationRailSteps(rail.group,frontSupportHeight,
++   (p,height)=>outdoorSupport(p,height===undefined?.10:.025,true,height),front.allowsUphill):undefined;
+   function supportsStep(domainId:string,from:Foot,to:Foot,elapsedSeconds?:number,originalLandmarks=true){
+    if(!finite(from)||!finite(to))return false;
+    if(domainId==='west')return westWalk.supportsStep(from,to);
+@@ -222,6 +228,7 @@
+    if(domainId==='sky')return sky.supportsStep(from,to);
+    const distance=Math.hypot(to.east-from.east,to.north-from.north);
+    if(distance>10||Math.abs(to.height-from.height)>10)return false;
++   if(originalLandmarks&&railSteps?.supports(domainId,from,to))return true;
+    const frontDomain=domainId==='town'||domainId==='mountain';
+    if(!frontDomain&&domainId!=='summit')return false;
+    const checks=Math.max(1,Math.ceil(distance/.20));
+diff --git a/tools/voxel-tavern/town-blockout/town-station-rail-steps.ts b/tools/voxel-tavern/town-blockout/town-station-rail-steps.ts
+new file mode 100644
+--- /dev/null
++++ b/tools/voxel-tavern/town-blockout/town-station-rail-steps.ts
+@@ -0,0 +1,47 @@
++import type {Group} from 'three';
++import {offsetBox,type Box} from './landmark-kit';
++
++type Foot=Readonly<{east:number;north:number;height:number}>;
++const decks=new WeakMap<Group,readonly Box[]>();
++const radius=.27,epsilon=.025,step=.43;
++export function registerStationRailTreads(owner:Group,boxes:readonly Box[]){
++ decks.set(owner,[...boxes]);
++}
++const overlap=(east:number,north:number,b:Box)=>Math.hypot(Math.max(0,b.min[0]!-east,east-b.max[0]!),Math.max(0,b.min[2]!+north,-north-b.max[2]!));
++/** Exact station deck/tread boxes captured from the rail author's original floor calls.
++ * No player-provided geometry, route bypass, speed allowance or remote toggle. */
++export function createStationRailSteps(owner:Group,ground:(e:number,n:number)=>number|undefined,
++ clear:(foot:Foot,brandedHeight?:number)=>boolean,allowsGrade:(from:Foot,to:Foot)=>boolean){
++ const boxes=(decks.get(owner)??[]).map(b=>offsetBox(b,owner.position));
++ // The first branded floor is the deck; require passage through a real tread
++ // so the new lane never changes standing/walking on the deck by itself.
++ const treads=boxes.slice(1);
++ const insideTread=(e:number,n:number)=>treads.some(b=>overlap(e,n,b)<radius);
++ const branded=(e:number,n:number)=>boxes.filter(b=>overlap(e,n,b)<radius).map(b=>b.max[1]!);
++ function supports(domain:string,from:Foot,to:Foot){
++  if(domain!=='town'||boxes.length<2||![from.east,from.north,from.height,to.east,to.north,to.height].every(Number.isFinite))return false;
++  if(!insideTread(from.east,from.north)&&!insideTread(to.east,to.north))return false;
++  const distance=Math.hypot(to.east-from.east,to.north-from.north);
++  if(distance>10)return false;
++  const fromAuthored=branded(from.east,from.north).find(h=>Math.abs(h-from.height)<=epsilon&&clear({...from,height:h},h));
++  if(fromAuthored===undefined&&!clear(from))return false;
++  let last={...from,height:fromAuthored??from.height};
++  let usedTread=fromAuthored!==undefined&&insideTread(from.east,from.north);
++  const steps=Math.max(1,Math.ceil(distance/.05));
++  for(let i=1;i<=steps;i++){
++   const t=i/steps,east=from.east+(to.east-from.east)*t,north=from.north+(to.north-from.north)*t;
++   const local=branded(east,north).filter(s=>s<=last.height+step+1e-7);
++   // Mirror the viewer's highest reachable surface first, then check its
++   // full clearance. A lower support may not bypass an obstructed riser.
++   const base=ground(east,north);
++   const height=Math.max(base??-Infinity,...local);
++   const foot={east,north,height},brandedHeight=local.includes(height)?height:undefined;
++   if(!Number.isFinite(height)||Math.abs(height-last.height)>step+1e-7||
++     !clear(foot,brandedHeight)||!allowsGrade(last,foot))return false;
++   usedTread ||= brandedHeight!==undefined&&insideTread(east,north);
++   last=foot;
++  }
++  return usedTread&&Math.abs(last.height-to.height)<=epsilon;
++ }
++ return {supports};
++}
+diff --git a/tests/town-station-rail-steps.test.ts b/tests/town-station-rail-steps.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/town-station-rail-steps.test.ts
+@@ -0,0 +1,48 @@
++import assert from 'node:assert/strict';
++import {test} from 'node:test';
++import {createCableLineAuthority} from '../src/presence/cable-line-authority';
++import {createMountedPresenceCablePolicy} from '../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
++import {buildRailwayStation} from '../tools/voxel-tavern/town-blockout/landmark-station';
++import {createTerrainGrid} from '../tools/voxel-tavern/town-blockout/terrain';
++import {createTownRailway} from '../tools/voxel-tavern/town-blockout/town-railway';
++import {createStationRailSteps} from '../tools/voxel-tavern/town-blockout/town-station-rail-steps';
++import {createA32FrontWalkAuthority} from '../tools/voxel-tavern/town-blockout/town-a32-front-walk-authority';
++
++const foot=(east:number,height:number,north=320)=>({east,north,height});
++const lower=foot(499.5,26.275945945945946),upper=foot(499.25,26.49189189189189);
++test('actual rail stair forwards the normal obstruction callback',()=>{
++ const grid=createTerrainGrid(),hall=buildRailwayStation(),rail=createTownRailway(grid,()=>0);
++ hall.position.set(526,26,-329);
++ const walk=createA32FrontWalkAuthority([hall,rail.group],grid.heightAt);
++ const clear=(p:ReturnType<typeof foot>)=>!walk.blocked(p.east,p.north,p.height);
++ const real=createStationRailSteps(rail.group,walk.supportAt,clear,()=>true);
++ assert.equal(real.supports('town',lower,upper),true);
++ const blocked=createStationRailSteps(rail.group,walk.supportAt,p=>clear(p)&&p.east>499.38,()=>true);
++ assert.equal(blocked.supports('town',lower,upper),false);
++ const noGrade=createStationRailSteps(rail.group,walk.supportAt,clear,()=>false);
++ assert.equal(noGrade.supports('town',lower,upper),false);
++});
++test('actual mounted station stair is an opt-in authority lane with no bypass', {timeout:180_000},async()=>{
++ const old=process.env.TOWN_RAIL_STAIR_STEPS;
++ process.env.TOWN_RAIL_STAIR_STEPS='1';
++ const now=()=>1795850001000;
++ try {
++  const policy=await createMountedPresenceCablePolicy({authority:createCableLineAuthority(now),now,dawnEpoch:now()-1000});
++  try{
++   assert.equal(policy.frontReleaseReady,true);
++   const m=policy.mountedGuestMotion;
++   assert.equal(m.supportsStep('town',lower,upper,.05),true);
++   for(const f of [foot(498.5,26.707837837837836),foot(496.5,27.57162162162162),foot(495.5,28.00351351351351)]){
++    assert.equal(m.supportsStep('town',f,f,0),true);
++   }
++   assert.equal(m.supportsStep('town',lower,{...upper,height:28.25},.05),false);
++   assert.equal(m.supportsStep('town',{...lower,north:321.6},{...upper,north:321.6},.05),false);
++   assert.equal(m.supportsStep('west',lower,upper,.05),false);
++   assert.equal(m.supportsStep('summit',lower,upper,.05),false);
++   assert.equal(m.supportsStep('town',foot(527.01,26.14,345.53),foot(527.01,26.14,345.43),.05),true);
++  }finally{policy.dispose();}
++ } finally {
++  if(old===undefined)delete process.env.TOWN_RAIL_STAIR_STEPS;
++  else process.env.TOWN_RAIL_STAIR_STEPS=old;
++ }
++});
