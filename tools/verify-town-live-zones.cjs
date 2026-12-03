@@ -4,24 +4,23 @@
 const deg=x=>Math.atan2(Math.sin(x),Math.cos(x));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const path=[
- ['plazaEastRoad',249,192,'bridge-corridor'],
- ['riverWestLip',276,192,'bridge-corridor'],
+ ['plazaNortheastRoad',222.49,192,'bridge-corridor'],
+ ['plazaEastRoad',251,192,'bridge-corridor'],
+ ['riverWestLip',278,192,'bridge-corridor'],
  ['centralBridgeEast',304,192,'bridge-corridor'],
- ['extensionRoadBend',315,198,'bridge-corridor'],
+ ['extensionRoadBend',315,199,'bridge-corridor'],
  ['extension',322,201,'east-extension'],
- ['coaster',335,192,'coaster-side'],
- ['hotSpring',405,192,'hot-spring-side'],
- ['outerTile',450,192,'outer-terrain-tile'],
+ ['eastExtensionInner',335,200.75,'east-neighborhood'],
+ ['terrainCellEdge',374,200,'east-neighborhood'],
+ ['coasterApproach',405,207,'coaster-approach'],
 ];
 function zone([e,n]){
-  if(n<184||n>206)return 'outside-corridor';
+  if(n<184||n>212)return 'outside-corridor';
   if(e<320)return 'bridge-corridor';
   if(e<333)return 'east-extension';
-  if(e<403)return 'coaster-side';
-  if(e<448)return 'hot-spring-side';
-  return 'outer-terrain-tile';
+  if(e<403)return 'east-neighborhood';
+  return 'coaster-approach';
 }
-
 function move([x,n],h,e,nn){
   const u=e-x,v=nn-n;
   if(Math.hypot(u,v)<=1.2)return null;
