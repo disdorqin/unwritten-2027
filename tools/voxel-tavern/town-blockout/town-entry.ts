@@ -61,6 +61,14 @@ if (typeof document !== 'undefined') {
   const embedded = isMobileChatBrowser(navigator.userAgent, navigator.maxTouchPoints);
   const entry = document.getElementById('town-entry')!;
   const loading = document.getElementById('town-entry-loading')!;
+  const progress = document.querySelector<HTMLProgressElement>('#town-entry-progress')!;
+  const hint = document.getElementById('town-entry-hint')!;
+  const vista = document.getElementById('town-entry-vista')!;
+  function reportPhase(message: string, value: number) {
+    if (loading.textContent !== message) loading.textContent = message;
+    progress.value = Math.max(0, Math.min(1, value));
+  }
+
   const guide = document.getElementById('town-entry-guide')!;
   const failure = document.getElementById('town-entry-error')!;
   const copy = document.getElementById('town-entry-copy')!;
@@ -73,14 +81,24 @@ if (typeof document !== 'undefined') {
   const dismissBanner = document.getElementById('env-banner-dismiss')!;
 
   const enter = createTownEntry(embedded, async () => {
+    reportPhase('正在读取地图与地形…', .1);
     const [{preloadTownTerrain}]=await Promise.all([import('./town-a32-terrain-preload'),import('./town-panel')]);
     await preloadTownTerrain();
+    reportPhase('正在搭起街道、房屋和灯光…', .34);
     const viewer=await import('./viewer');
     // Rear construction is triggered by the viewer's real approach.
     viewer.preparePublicSummit();
+    await viewer.warmTownEntryViews(({done,total})=>{
+      reportPhase('正在提前准备附近视角… '+done+' / '+total, .55 + .4 * done / total);
+      hint.textContent='让常见视角先过一遍渲染，进镇后转身不用等这一批。';
+    });
+    reportPhase('小镇准备好了。', 1);
   }, (state, detail) => {
     guide.hidden = state !== 'guide';
     loading.hidden = state !== 'loading';
+    progress.hidden = state !== 'loading';
+    hint.hidden = state !== 'loading';
+    vista.hidden = state === 'failed';
     failure.hidden = state !== 'failed';
     copy.hidden = state !== 'guide' && state !== 'failed';
     continueButton.hidden = state !== 'guide';

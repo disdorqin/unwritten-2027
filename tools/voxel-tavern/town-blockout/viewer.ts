@@ -994,6 +994,36 @@ let frontTrailGuides:ReturnType<typeof mountR31FrontTrailGuides>|undefined;
 let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
+export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
+  if (!['localhost','127.0.0.1'].includes(location.hostname) ||
+      previewOptions.get('pEntryTurnWarmup')!=='1' || document.hidden) return;
+  const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
+  const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost();
+  if(!ownEntry()) return;
+  const previousPosition=camera.position.clone(),previousQuaternion=camera.quaternion.clone();
+  const previousMatrix=camera.matrix.clone(),previousWorld=camera.matrixWorld.clone(),previousInverse=camera.matrixWorldInverse.clone();
+  const previousDirty=camera.matrixWorldNeedsUpdate;
+  const [east,north]=layout.plaza.spawn;
+  // Pin the real new-guest spawn. No player pose, settlement, or Presence traffic
+  // is mutated; this warmup does not claim later streamed districts are ready.
+  const foot=grid.heightAt(east,north);
+  faceFrom(east,north,foot+eye,0,0);
+  const countBefore=renderer.info.programs?.length??0;
+  try {
+    const report=await runTownPrecontrolYawWarmup({camera,budgetMs:45000,headings:12,
+      canRender:ownEntry,
+      render:()=>{ updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera); },
+      onProgress:(step:{completed:number;planned:number})=>onProgress({done:step.completed,total:step.planned})});
+    dispatchEvent(new CustomEvent('town-entry-warmup-report',{
+      detail:{...report,programsAdded:(renderer.info.programs?.length??0)-countBefore}
+    }));
+  } finally {
+    camera.position.copy(previousPosition);camera.quaternion.copy(previousQuaternion);
+    camera.matrix.copy(previousMatrix);camera.matrixWorld.copy(previousWorld);camera.matrixWorldInverse.copy(previousInverse);
+    camera.matrixWorldNeedsUpdate=previousDirty;
+    previous=performance.now();
+  }
+}
 function preparePublicTransport(foot:{east:number;north:number;height:number}){
  if(publicTransportBound||publicTransportPreparing||(!a32SummitPrefetch(foot)&&presence.currentRoom()!=='summit'&&!presence.cableRideSnapshot()))return;
  publicTransportPreparing=true;

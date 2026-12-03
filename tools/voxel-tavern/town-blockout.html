@@ -34,7 +34,10 @@
   <section id="town-entry" aria-labelledby="town-entry-title">
     <div class="town-entry-content">
       <h1 id="town-entry-title">进入未写镇 3.6</h1>
-      <p id="town-entry-loading" role="status">正在加载小镇…</p>
+      <div id="town-entry-vista" class="town-entry-vista" aria-hidden="true"><span></span><i></i><b></b></div>
+      <p id="town-entry-loading" role="status">正在准备小镇地图…</p>
+      <progress id="town-entry-progress" max="1" aria-label="小镇准备阶段"></progress>
+      <p id="town-entry-hint" class="town-entry-hint">雪地、街灯和远山正在就位。准备好后就能走进未写镇。</p>
       <p id="town-entry-guide" hidden>内置浏览器可能限制转向。请点右上角菜单，选择「在浏览器中打开」，也可以继续进入并拖动转向。</p>
       <p id="town-entry-error" role="alert" hidden>小镇启动时遇到异常。请复制链接在系统浏览器中打开。</p>
       <div class="town-entry-actions">

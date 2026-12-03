@@ -13,6 +13,7 @@ const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
+const entryWarmup=process.env.TOWN_GL_ENTRY_WARMUP==='1';
 const viewport={width:1280,height:720};
 function install({quality,tagPrograms}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
@@ -46,6 +47,8 @@ function install({quality,tagPrograms}){
   }
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
+  let warmup=null;
+  window.addEventListener('town-entry-warmup-report',({detail})=>{warmup=detail;});
   let callbackSeq=0, activeCallback=null;
   const nativeRaf=window.requestAnimationFrame;
   window.requestAnimationFrame=function(cb){return Reflect.apply(nativeRaf,this,[function(t){
@@ -95,7 +98,7 @@ function install({quality,tagPrograms}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -162,7 +165,9 @@ async function main(){
         page.on('pageerror',e=>arm.errors.push(e.message));
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
         await page.addInitScript(install,{quality,tagPrograms});
-        await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure',origin).href,{waitUntil:'domcontentloaded',timeout:120000});
+        const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
+        if(entryWarmup)target.searchParams.set('pEntryTurnWarmup','1');
+        await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
         if(await page.locator('#town-entry-continue').isVisible())await page.locator('#town-entry-continue').click();
@@ -195,6 +200,14 @@ async function main(){
         arm.positionAfter=await page.locator('#position').textContent();
         arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
         arm.summary=analyze(arm.raw);
+        arm.entryWarmup=arm.raw.warmup;
+        if(entryWarmup)assert.ok(arm.entryWarmup,'requested entry treatment did not run');
+        arm.postEntryFrames=['firstTurn','repeatTurn'].map(phase=>{
+          const gaps=arm.raw.raf.slice(1).map((row,i)=>({row,previous:arm.raw.raf[i]}))
+            .filter(({row,previous})=>row.phase===phase&&previous.phase===phase)
+            .map(({row,previous})=>row.t-previous.t).filter(Number.isFinite).sort((a,b)=>a-b);
+          return {phase,n:gaps.length,p95:gaps[Math.ceil(gaps.length*.95)-1],max:gaps.at(-1)};
+        });
         assert(arm.raw.renders.length&&arm.summary[2].frames,'no town render data');
         assert(!arm.raw.dropped,'call ledger capped; rerun with fewer steps');
       }catch(err){arm.failure=String(err.stack??err);throw err;}
