@@ -256,7 +256,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const [spawnEast,spawnNorth]=layout.plaza.spawn;
   const spawn={east:spawnEast!,north:spawnNorth!,height:grid.heightAt(spawnEast!,spawnNorth!),yaw:0};
   if(!outdoorSupport(spawn))throw Error('Canonical plaza spawn failed server support.');
-  function supportsAirStep(domainId:string,from:Foot,to:Foot,ground:Foot){
+  function supportsAirStepLegacy(domainId:string,from:Foot,to:Foot,ground:Foot){
    // Ordinary outdoor jump on an actual supported horizontal route. Do
    // not use an air sample to cross a locked seam, building or fence.
    if(domainId!=='town'&&domainId!=='mountain')return false;
@@ -271,6 +271,62 @@ export async function createMountedPresenceCablePolicy(context:Context){
    }
    return true;
   }
+  type AirPoint=Pick<Foot,'east'|'north'|'height'>;
+  function airClear(p:AirPoint){
+   return !originalTownWalk.blocked(p.east,p.north,p.height)&&!frontWalk.blocked(p.east,p.north,p.height)&&
+     !front.blocked(p.east,p.north,p.height)&&
+     (!(p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325)||!pineWalk.blocked(p.east,p.north,p.height));
+  }
+  function supportsContinuousFrontSlopeAir(domainId:string,from:Foot,to:Foot,ground:Foot){
+   // Conservative fallback for certified outdoor terrain only. The same
+   // walking support still certifies each actual surveyed surface sample.
+   const sample=(east:number,north:number):AirPoint|undefined=>{
+    if(east<1||Math.abs(north-a31OutdoorMountainNorth)<=.04||
+       (domainId==='town'?north>=a31OutdoorMountainNorth:north<a31OutdoorMountainNorth)||
+       (island&&isMirrorLakeIce(east,north)&&Math.hypot(east-50,north-207)<10)||
+       (east>=395&&east<=440&&north>=150&&north<=325)||
+       bridgeFloors.some(b=>east>=b.min[0]!-.27&&east<=b.max[0]!+.27&&-north>=b.min[2]!-.27&&-north<=b.max[2]!+.27)||
+       [...layout.plots,...extensionPlots].some(p=>Math.abs(east-p.origin[0]!)<p.footprint[0]!/2+.27&&
+         Math.abs(north-p.origin[1]!)<p.footprint[1]!/2+.27))return;
+    const height=bindings.frontRepair?.surfaceAt(east,north)??frontWalk.supportAt(east,north);
+    if(height===undefined||!Number.isFinite(height))return;
+    const foot={east,north,height};
+    if(outdoorSupport(foot,.025,false))return foot;
+   };
+   const planar=(a:AirPoint,b:AirPoint)=>Math.hypot(b.east-a.east,b.north-a.north);
+   if(planar(from,ground)>15||planar(to,ground)>15)return false;
+   let support=sample(ground.east,ground.north);
+   if(!support||Math.abs(support.height-ground.height)>.025)return false;
+   const sweep=(a:AirPoint,b:AirPoint,airborne:boolean)=>{
+    const n=Math.max(1,Math.ceil((airborne?Math.hypot(planar(a,b),b.height-a.height):planar(a,b))/.10));
+    for(let i=1;i<=n;i++){
+     const t=i/n,p={east:a.east+(b.east-a.east)*t,north:a.north+(b.north-a.north)*t,
+       height:a.height+(b.height-a.height)*t};
+     const next=sample(p.east,p.north),prev=support;
+     if(!prev||!next||Math.abs(next.height-prev.height)>.55*planar(prev,next)+1e-6||!front.allowsUphill(prev,next))return false;
+     if(airborne&&(!airClear(p)||p.height<next.height-.03||p.height<ground.height-.03||p.height>ground.height+1.36))return false;
+     support=next;
+    }
+    return true;
+   };
+   // Keep continuity anchored at the last authoritative grounded sample;
+   // it must not reset at the start of every network packet.
+   return sweep(ground,from,false)&&airClear(from)&&from.height>=support!.height-.03&&
+     from.height>=ground.height-.03&&from.height<=ground.height+1.36&&sweep(from,to,true);
+  }
+  function supportsAirStepCandidate(domainId:string,from:Foot,to:Foot,ground:Foot){
+   if(domainId!=='town'&&domainId!=='mountain')return false;
+   if(!finite(from)||!finite(to)||!finite(ground))return false;
+   const count=Math.max(1,Math.ceil(Math.hypot(to.east-from.east,to.north-from.north,to.height-from.height)/.10));
+   for(let i=0;i<=count;i++){
+    const t=i/count,p={east:from.east+(to.east-from.east)*t,north:from.north+(to.north-from.north)*t,height:from.height+(to.height-from.height)*t};
+    const foot={...p,height:ground.height};
+    if(!airClear(p)||p.height<ground.height-.03||p.height>ground.height+1.36)return false;
+    if(!outdoorSupport(foot,.10))return supportsContinuousFrontSlopeAir(domainId,from,to,ground);
+   }
+   return true;
+  }
+  const supportsAirStep=process.env.PRESENCE_TRIAL_CERTIFIED_SLOPE_AIR==='on'?supportsAirStepCandidate:supportsAirStepLegacy;
   const mountedGuestMotion={initialFoot:spawn,supportsStep,supportsAirStep};
   const supportsZodiac=(p:import('../../../src/shared/zodiac-star-stones').StarStoneLocation)=>supportsStep(p.layer,p,p,0,false);
   const ring={layer:'town',east:officeE+5.9,north:officeN-2,height:officeY+.33};

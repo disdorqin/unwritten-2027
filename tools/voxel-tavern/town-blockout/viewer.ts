@@ -4576,6 +4576,13 @@ let pendingGateStep:{from:A31GateFoot;to:A31GateFoot;entering:boolean}|undefined
 let gateTransferInFlight=false,outdoorTransferInFlight=false;
 type OutdoorTransferDomain='town'|'mountain'|'west';
 let pendingOutdoorTransfer:{source:OutdoorTransferDomain;target:OutdoorTransferDomain;foot:A31GateFoot}|undefined;
+function outdoorSeamFraction(from:number,to:number,boundary:number):number|undefined {
+ const d=to-from;
+ if(!Number.isFinite(from)||!Number.isFinite(to)||!Number.isFinite(boundary)||Math.abs(d)<1e-9)return;
+ if(from===boundary)return 0;
+ const t=(boundary-from)/d;
+ return t>=0&&t<=1?t:undefined;
+}
 function acceptedAt(domain:string,foot:A31GateFoot){
  const accepted=presence.acceptedWorldDomainFoot(),snapshot=presence.acceptedWorldDomainSnapshot();
  return !!accepted&&!!snapshot&&accepted.domainId===domain&&accepted.revision===snapshot.revision&&
@@ -4652,7 +4659,9 @@ function tryMove(nextX: number, nextN: number) {
    const current=presence.currentRoom();
    if(current==='town'||current==='west'){
     if((current==='town'&&nextX<0)||(current==='west'&&nextX>0)){
-     const t=Math.abs(nextX-x)<1e-9?0:Math.max(0,Math.min(1,-x/(nextX-x)));
+     // A stale west/town domain must not project a distant local foot onto E0.
+     const t=outdoorSeamFraction(x,nextX,0);
+     if(t===undefined)return false;
      nextN=n+(nextN-n)*t;nextX=0;
      if(nextN>=westPresenceBounds.depth-bodyRadius||nextN<1)return false;
      sourceOutdoorDomain=current;nextOutdoorDomain=current==='town'?'west':'town';
@@ -4660,7 +4669,9 @@ function tryMove(nextX: number, nextN: number) {
     if(current==='west'&&nextN>=westPresenceBounds.depth-bodyRadius)return false;
    }else if(nextX<1)return false;
    if(!nextOutdoorDomain&&((current==='town'&&nextN>=a31OutdoorMountainNorth)||(current==='mountain'&&nextN<a31OutdoorMountainNorth))){
-    const t=Math.abs(nextN-n)<1e-9?0:Math.max(0,Math.min(1,(a31OutdoorMountainNorth-n)/(nextN-n)));
+    // Only a segment actually crossing the mountain boundary can start a transfer.
+    const t=outdoorSeamFraction(n,nextN,a31OutdoorMountainNorth);
+    if(t===undefined)return false;
     nextX=x+(nextX-x)*t;nextN=a31OutdoorMountainNorth;
     sourceOutdoorDomain=current as 'town'|'mountain';nextOutdoorDomain=current==='town'?'mountain':'town';
    }
