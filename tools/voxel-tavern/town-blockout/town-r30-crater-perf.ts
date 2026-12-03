@@ -10,6 +10,8 @@ import {createCraterIndexCells} from './town-r30-crater-perf-index-cells';
 import {createCraterPaletteBatches} from './town-r30-crater-perf-palette';
 import {pointLightPadding} from './engine-perf/adapters/point-light-padding';
 import {createLateMeshShaderWarmup} from './engine-perf/adapters/late-mesh-shader-warmup';
+import {prepareCraterWideSnapshot} from './town-r30-crater-wide-prewarm';
+import {createCraterWarmScheduler,type CraterWarmTask} from './town-r30-crater-warm-scheduler';
 import {createNamedCraterPrewarm} from './town-r30-named-crater-prewarm.js';
 const lateShaderRegister=new WeakMap<Group,(roots:readonly Object3D[])=>void>();
 const exteriorPalettes=new WeakMap<Group,ReturnType<typeof createCraterPaletteBatches>>();
@@ -17,6 +19,9 @@ const localWallRoots=new Set(['crater-outer-works','crater-mouth-works','za31-cr
 const exteriorProps=new WeakMap<Group,ReturnType<typeof createCraterPropBatches>>();
 const exteriorCoalescers=new WeakMap<Group,ReturnType<typeof createCraterInstanceBatches>>();
 const sceneLightRefresh=new WeakMap<Group,()=>void>();
+const craterInteractiveFrameStart=new WeakMap<Group,number>();
+export function markCraterInteractiveFrameStart(root:Group,at:number){craterInteractiveFrameStart.set(root,at);}
+
 const namedCraterPrewarm=new WeakMap<Group,(renderer:WebGLRenderer,camera:Camera,budgetMs:number)=>Promise<unknown>>();
 export function prepareNamedCraterShaders(root:Group,renderer:WebGLRenderer,camera:Camera,budgetMs=2500){
  return namedCraterPrewarm.get(root)?.(renderer,camera,budgetMs);
@@ -154,6 +159,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  let probe:Profile['camera'],savedPosition:Vector3|undefined,savedQuaternion:Camera['quaternion']|undefined;
  const frustum=new Frustum(),matrix=new Matrix4(),sphere=new Sphere(),lights:PointLight[]=[],externalLights:PointLight[]=[],masked:{light:PointLight;mask:number;intensity?:number}[]=[];
  let queryCanvas: HTMLCanvasElement | undefined;
+ const wideWarm=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('pTargetCraterShaders')==='wide';
  const namedWarm=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('pTargetCraterShaders')==='1'?createNamedCraterPrewarm():undefined;
  let started=0,gpu:WebGL2RenderingContext|undefined,ext:TimerExtension|null|undefined,active:WebGLQuery|null=null,pending:GPUQuery[]=[],lastGpu:number|null=null,generation=0;
  function resetQueries(){
@@ -173,7 +179,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   scene.traverse(o=>{if(o instanceof PointLight&&!local.has(o))externalLights.push(o);});
  }
  sceneLightRefresh.set(root,refreshSceneLights);
- if(namedWarm)namedCraterPrewarm.set(root,(renderer,camera,budgetMs)=>{
+ if(namedWarm||wideWarm)namedCraterPrewarm.set(root,(renderer,camera,budgetMs)=>{
   const targetScene=scene;
   if(!targetScene||!enabled||compare||stableLights||lateShaderWarmup||!globalLights)return Promise.resolve({reason:'incompatible-arm'});
   if(targetScene.matrixWorldAutoUpdate)targetScene.updateMatrixWorld();
@@ -185,7 +191,14 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
     exclusions.push({light,mask:light.layers.mask,owner});
    }
   }
-  return namedWarm.attempt({renderer,scene:targetScene,camera,exclusions,budgetMs});
+  if(wideWarm){
+   let pointLights=0;
+   const skipped=new Set(exclusions.map(v=>v.light));
+   targetScene.traverseVisible(o=>{if(o instanceof PointLight&&camera.layers.test(o.layers)&&!skipped.has(o))pointLights++;});
+   if(pointLights!==7)return Promise.resolve({reason:'not-seven-point-mask',pointLights});
+   return prepareCraterWideSnapshot(renderer,targetScene,camera,view,exclusions,budgetMs).then(r=>({...r,pointLights,reason:r.status}));
+  }
+  return namedWarm!.attempt({renderer,scene:targetScene,camera,exclusions,budgetMs});
  });
  const onControl=(event:Event)=>{
   const d=(event as CustomEvent<Profile>).detail;
@@ -199,7 +212,31 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  if(profile)document.addEventListener('town-p1-perf-control',onControl);
  let paddedLights=0;
  function restoreLights(){for(const p of masked){p.light.layers.mask=p.mask;if(p.intensity!==undefined)p.light.intensity=p.intensity;}masked.length=0;}
+ const sharedWarmBudget=!compare&&typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pCraterSharedWarmBudget');
+ const warmScheduler=sharedWarmBudget?createCraterWarmScheduler():undefined;
+ let warmFrameUsed=false,warmBeforeAt=0;
+ const cellsPending=()=>localCells.pendingSources+externalCells.pendingSources;
+ const measured=(run:(ms:number)=>unknown,count:()=>number,ms:number)=>{
+  const before=count(),work=run(ms);return {work:typeof work==='number'?work:0,finished:Math.max(0,count()-before)};
+ };
+ const warmTasks:CraterWarmTask[]=[
+  {id:'local-cells',pending:()=>localCells.pendingSources,maxSliceMs:.64,run:ms=>measured(t=>localCells.warmStep(256,t),()=>localCells.sourceCount,ms)},
+  {id:'external-cells',pending:()=>externalCells.pendingSources,maxSliceMs:.64,run:ms=>measured(t=>externalCells.warmStep(384,t),()=>externalCells.sourceCount,ms)},
+  {id:'exterior-bounds',pending:()=>exterior?.pendingBounds??0,maxSliceMs:.54,run:ms=>{exterior?.warmBounds(12,ms);}},
+  {id:'coalescer',pending:()=>coalescer.pending,maxSliceMs:.65,run:ms=>measured(t=>coalescer.warmStep(1,t),()=>coalescer.count,ms)},
+  {id:'props',pending:()=>props.pending,maxSliceMs:.65,atomic:true,run:ms=>measured(t=>props.warmStep(1,t),()=>props.count,ms)},
+  {id:'palette',pending:()=>palettes.pending,maxSliceMs:.65,atomic:true,run:ms=>measured(()=>palettes.warmStep(),()=>palettes.count,ms)},
+  {id:'index-build',pending:()=>indices.pending,maxSliceMs:.65,atomic:true,
+  run:ms=>measured(t=>indices.warmStep(128,t),()=>indices.count,ms)},
+ {id:'index-selection',pending:()=>!indices.pending&&indexCells&&indices.selectionPending?1:0,maxSliceMs:.65,atomic:true,
+  run:()=>{indices.warmSelection();return {work:indices.stats.uploads,finished:indices.stats.uploads};}},
+ {id:'compact-local',pending:()=>compactCells&&!cellsPending()?localCells.sourceCount:0,maxSliceMs:.52,
+   run:ms=>({work:localCells.warmCompacts(96,ms),finished:0})},
+  {id:'compact-external',pending:()=>compactCells&&!cellsPending()?externalCells.sourceCount:0,maxSliceMs:.52,
+   run:ms=>({work:externalCells.warmCompacts(128,ms),finished:0})},
+ ];
  function before(renderer:WebGLRenderer,s:Scene,camera:Camera,target:unknown){
+  if(warmScheduler&&!warmFrameUsed)warmBeforeAt=craterInteractiveFrameStart.get(root)??performance.now();
   (previousBefore as ((...args:unknown[])=>void)|undefined)?.call(s,renderer,s,camera,target);
   if(probe&&probe.position.length===3&&probe.target.length===3&&[...probe.position,...probe.target].every(Number.isFinite)){
    savedPosition=camera.position.clone();savedQuaternion=camera.quaternion.clone();
@@ -260,7 +297,15 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
    document.dispatchEvent(new CustomEvent('town-p1-render-profile',{detail:{enabled,p2Enabled,p3Enabled,localStatic:p3Enabled?localStatic.stats:null,externalStatic:p3Enabled&&(!compare||crosslineProbe)?externalStatic.stats:null,localCells:p2Enabled?localCells.stats:null,externalCells:p2Enabled&&(!compare||crosslineProbe)?externalCells.stats:null,pendingCells:localCells.pendingSources+externalCells.pendingSources,pendingOcclusionBounds:exterior?.pendingBounds??0,pendingCoalesced:coalescer.pending,coalesced:coalesceInstances?coalescer.stats:null,coalescedReady:coalescer.count,pendingProps:props.pending,propsReady:props.count,props:propBatches?props.stats:null,groundSaved:p2Enabled?groundCells?.savedTriangles:0,renderCpuMs,gpuMs:lastGpu,breakdown:breakdown.groups,breakdownDetails:breakdown.details,draws:info.render.calls,tris:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??null,excludedLights:excluded-paddedLights,paddedLights,externalExcluded,consideredLights,globalLights,externalLightCount:externalLights.length,culledExterior,localWall,compactCells,indexCells,boxFacesSaved,boxFaces,tightWall,capFacesSaved,capFaces,paletteStats:palettes.stats,pendingPalettes:palettes.pending,paletteReady:palettes.count,indexStats:indices.stats,pendingIndices:indices.pending,indexSources:indices.count,smallInstances,smallInstanceCulled:exterior?.smallInstanceCulled??0,undergroundHidden,crosslineProbe,ringHeight:exterior?.ring?.minHeight,lightCount:lights.length,roomBefore:batch?.before,roomAfter:batch?.after,probe:!!probe,canvas:[renderer.domElement.width,renderer.domElement.height]}}));
   }
   if(savedPosition&&savedQuaternion){camera.position.copy(savedPosition);camera.quaternion.copy(savedQuaternion);camera.updateMatrixWorld(true);savedPosition=undefined;savedQuaternion=undefined;}
-  if(!compare){if(localCells.pendingSources)localCells.warmStep(800,1);else if(externalCells.pendingSources)externalCells.warmStep(1400,2);if(exterior?.pendingBounds)exterior.warmBounds(48,1);if(coalescer.pending)coalescer.warmStep(1,1);if(props.pending)props.warmStep(2,1);if(palettes.pending)palettes.warmStep();if(indices.pending)indices.warmStep(512,1);else if(indexCells)indices.warmSelection();if(compactCells&&!localCells.pendingSources&&!externalCells.pendingSources){localCells.warmCompacts(128,.5);externalCells.warmCompacts(256,1);}}
+  if(warmScheduler){
+   if(!warmFrameUsed){
+    warmFrameUsed=true;
+    requestAnimationFrame(()=>{warmFrameUsed=false;});
+    const deadline=Math.min(warmBeforeAt+14,performance.now()+1.8);
+    const trace=warmScheduler.run(deadline,warmTasks,profile);
+    if(trace)document.dispatchEvent(new CustomEvent('town-crater-warm-budget',{detail:trace}));
+   }
+  }else if(!compare){if(localCells.pendingSources)localCells.warmStep(800,1);else if(externalCells.pendingSources)externalCells.warmStep(1400,2);if(exterior?.pendingBounds)exterior.warmBounds(48,1);if(coalescer.pending)coalescer.warmStep(1,1);if(props.pending)props.warmStep(2,1);if(palettes.pending)palettes.warmStep();if(indices.pending)indices.warmStep(512,1);else if(indexCells)indices.warmSelection();if(compactCells&&!localCells.pendingSources&&!externalCells.pendingSources){localCells.warmCompacts(128,.5);externalCells.warmCompacts(256,1);}}
   (previousAfter as ((...args:unknown[])=>void)|undefined)?.call(s,renderer,s,camera);
  }
  function detach(){

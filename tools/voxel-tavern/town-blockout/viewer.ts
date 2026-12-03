@@ -86,7 +86,7 @@ import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
 import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
 import {installRenderLifecycle} from './engine-perf/adapters/render-lifecycle';
-import {prepareNamedCraterShaders,setCraterExteriorRenderRoots} from './town-r30-crater-perf';
+import {markCraterInteractiveFrameStart,prepareNamedCraterShaders,setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
 
@@ -603,6 +603,7 @@ if(traceSlowDrafts){
  };
 }
 
+if(traceSlowDrafts)Reflect.get(window,'__townGPUUploadTrace')?.trackRenderer(renderer);
 renderer.setPixelRatio(Math.min(devicePixelRatio, qualityPixelRatioCap()));
 renderer.setSize(innerWidth, innerHeight);
 element('scene').append(renderer.domElement);
@@ -1060,18 +1061,19 @@ export async function warmTownEntryViews(onProgress: (info: {done:number;total:n
         render:(angle:number)=>rendererPass(angle+offset),
         onProgress:(step:{completed:number})=>onProgress({done:completed+step.completed,total:planned})});
     const first=await runYawPass(0,budget,0,live?24:12);
-    if(mode==='parity'&&westCraterRoad&&previewOptions.get('pTargetCraterShaders')==='1'&&ownEntry()){
+    const targetMode=previewOptions.get('pTargetCraterShaders');
+    if(mode==='parity'&&westCraterRoad&&(targetMode==='1'||targetMode==='wide')&&ownEntry()){
       let targetReceipt:unknown;
       const [e,n0]=layout.plaza.spawn;
-      const deadline=Math.min(started+budget,performance.now()+4500);
+      const deadline=Math.min(started+budget,performance.now()+(targetMode==='wide'?13000:4500));
       // Try actual spawn poses; one real seven-point light configuration is
       // enough for this narrow program-key experiment. Never await inside drawing.
-      const offsets=first.passes.flatMap(p=>[p.yawRad,p.yawRad+Math.PI/24]);
+      const offsets=[Math.PI*1.5,...first.passes.flatMap(p=>[p.yawRad,p.yawRad+Math.PI/24])];
       for(const angle of offsets){
         if(!ownEntry()||performance.now()+100>=deadline)break;
         faceFrom(e,n0,foot+eye,yaw+angle,pitch);
         camera.updateMatrixWorld(true);
-        const trial=await prepareNamedCraterShaders(westCraterRoad.group,renderer,camera,Math.min(2500,deadline-performance.now()));
+        const trial=await prepareNamedCraterShaders(westCraterRoad.group,renderer,camera,Math.min(targetMode==='wide'?12000:2500,deadline-performance.now()));
         if(!trial||typeof trial!=='object'||!('reason' in trial))break;
         targetReceipt=trial;
         if(trial.reason!=='not-seven-point-mask')break;
@@ -5279,7 +5281,9 @@ function renderGoalADomain(frameSeconds: number) {
 
 const renderLifecycle = installRenderLifecycle(document, window, renderer.domElement,
   () => presence.update(0, false), () => { previous = performance.now(); });
+const craterSharedBudgetTrial=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.has('pCraterSharedWarmBudget');
 function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
+  if(craterSharedBudgetTrial&&westCraterRoad)markCraterInteractiveFrameStart(westCraterRoad.group,performance.now());
   if (entryYaw===undefined&&!renderLifecycle.active()) return;
   syncZodiacArt(now);
   const frameSeconds = Math.max(0, now - previous) / 1000;

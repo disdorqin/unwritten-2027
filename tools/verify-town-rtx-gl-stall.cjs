@@ -4,6 +4,8 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const assert=require('node:assert/strict');
+const {verifyWindow}=require('./town-rtx-route-gate.cjs');
+const gpuUploadTrace=process.env.TOWN_GL_TAG_UPLOADS==='1'?require('./town-gpu-upload-trace.cjs'):undefined;
 const [, , input, output='town-rtx-gl-stall.json', expected]=process.argv;
 assert(/^[0-9a-f]{40}$/.test(expected??''),'supply the expected full built SHA');
 const origin=new URL(input??'http://127.0.0.1:8787');
@@ -52,7 +54,10 @@ function install({quality,tagPrograms}){
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
   let warmup=null, craterPrewarm=null;
-  const slowOwners=[];
+  const slowOwners=[],warmBudgets=[];
+  document.addEventListener('town-crater-warm-budget',e=>{
+    if(warmBudgets.length<2048)warmBudgets.push({phase,...e.detail});
+  });
   document.addEventListener('town-slow-draw-owner',e=>{if(slowOwners.length<256)slowOwners.push({...e.detail,phase});});
   window.addEventListener('town-entry-target-crater-report',({detail})=>{craterPrewarm=detail;});
   window.addEventListener('town-entry-warmup-report',({detail})=>{warmup=detail;});
@@ -96,7 +101,7 @@ function install({quality,tagPrograms}){
       gpuMs:d.gpuMs,draws:d.draws,tris:d.tris,programs:d.programs,globalLights:d.globalLights,externalExcluded:d.externalExcluded});
   });
   document.addEventListener('town-frame-profile',({detail:d})=>{
-    headings.push({t:performance.now(),phase,heading:d.ridge?.heading,frameMs:d.frameMs});
+    headings.push({t:performance.now(),stamp:activeCallback?.stamp,phase,heading:d.ridge?.heading,foot:d.ridge?.foot,hidden:document.hidden,frameMs:d.frameMs});
     if(headings.length>4096)headings.shift();
   },true);
   function sample(t){
@@ -105,7 +110,7 @@ function install({quality,tagPrograms}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners,warmBudgets};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -171,11 +176,13 @@ async function main(){
         const page=ctx.pages()[0]??await ctx.newPage();
         page.on('pageerror',e=>arm.errors.push(e.message));
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
+        if(gpuUploadTrace)await page.addInitScript(gpuUploadTrace.installTownGPUUploadTrace,{});
         await page.addInitScript(install,{quality,tagPrograms});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
-        if(tagOwners)target.searchParams.set('pDrawOwners','1');
-        if(process.env.TOWN_GL_TARGET_CRATER_SHADERS==='1')target.searchParams.set('pTargetCraterShaders','1');
+        if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');
+        if(tagOwners||gpuUploadTrace)target.searchParams.set('pDrawOwners','1');
+        if(['1','wide'].includes(process.env.TOWN_GL_TARGET_CRATER_SHADERS))target.searchParams.set('pTargetCraterShaders',process.env.TOWN_GL_TARGET_CRATER_SHADERS);
         await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
@@ -193,7 +200,7 @@ async function main(){
         arm.controlAt=await page.evaluate(()=>performance.now());
         arm.positionBefore=await page.locator('#position').textContent();
         const raf=async n=>page.evaluate(n=>new Promise(done=>{function x(){if(--n<=0)done();else requestAnimationFrame(x)}requestAnimationFrame(x)}),n);
-        const mark=async name=>page.evaluate(name=>window.__townGLStall.mark(name),name);
+        const mark=async name=>page.evaluate(name=>{window.__townGPUUploadTrace?.mark(name);return window.__townGLStall.mark(name);},name);
         async function drag(){
           const stepX=2*Math.PI/.003/steps;
           const group=Math.max(1,Math.min(6,Math.floor((viewport.width-400)/stepX)));
@@ -209,6 +216,12 @@ async function main(){
         arm.positionAfter=await page.locator('#position').textContent();
         arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
         arm.summary=analyze(arm.raw);
+        if(gpuUploadTrace){
+          arm.gpuUploads=await page.evaluate(()=>window.__townGPUUploadTrace?.snapshot());
+          arm.gpuUploadSummary=gpuUploadTrace.summarizeTownGPUUploadTrace(arm.gpuUploads);
+          arm.gpuUploadOwners=gpuUploadTrace.identifyTownGPUUploadOwners(arm.gpuUploads);
+        }
+        arm.turnGates=['firstTurn','repeatTurn'].map(phase=>({phase,...verifyWindow(arm.raw.headings.filter(x=>x.phase===phase),{require360:true})}));
         arm.entryWarmup=arm.raw.warmup;
         arm.craterPrewarm=arm.raw.craterPrewarm;
         const physicalHeadings=arm.raw.headings.filter(h=>h.phase==='firstTurn'&&Number.isFinite(h.heading));
