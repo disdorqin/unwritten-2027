@@ -293,7 +293,9 @@ export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepCl
     batch(cell.detailed,snowGeometry,material,cell.snowCaps,'Pine bough snow'+suffix);
     batch(cell.detailed,stoneGeometry,material,cell.stones,'Forest stones, snow and flowers'+suffix);
   }
-  type PanoramaBatch={mesh:InstancedMesh|undefined; matrices:Matrix4[]};
+  const panoramaPartialRanges=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&
+    new URLSearchParams(location.search).has('pForestMatrixRanges');
+  type PanoramaBatch={mesh:InstancedMesh|undefined; matrices:Matrix4[]; dirtyStart:number; dirtyEnd:number; uploaded:boolean};
   type PanoramaBatches={trunks:PanoramaBatch;crowns:PanoramaBatch;snowCaps:PanoramaBatch;stones:PanoramaBatch};
   let panorama:Group|undefined,panoramaBatches:PanoramaBatches|undefined;
   const hiddenMatrix=new Matrix4().makeScale(0,0,0);
@@ -301,15 +303,41 @@ export function addForestDensity(parent: Group, grid: Terrain, keepClear: KeepCl
     const mesh=batch(panorama!,geometry,material,items,name);
     const matrices:Matrix4[]=[];
     if(mesh)for(let i=0;i<mesh.count;i++){const matrix=new Matrix4();mesh.getMatrixAt(i,matrix);matrices.push(matrix);mesh.setMatrixAt(i,hiddenMatrix);}
+    const result:PanoramaBatch={mesh,matrices,dirtyStart:Infinity,dirtyEnd:0,uploaded:false};
+    if(mesh&&panoramaPartialRanges){
+      const attribute=mesh.instanceMatrix;
+      attribute.onUpload(()=>{
+        // Initial creation writes the full array. Subsequent uploads consume
+        // all pending CPU edits, including edits made while not visible.
+        attribute.clearUpdateRanges();
+        result.dirtyStart=Infinity;
+        result.dirtyEnd=0;
+        result.uploaded=true;
+      });
+    }
     if(mesh)mesh.instanceMatrix.needsUpdate=true;
-    return {mesh,matrices};
+    return result;
   }
   function setPanoramaCell(cell:Cell,visible:boolean){
     if(!panoramaBatches)return;
     for(const key of ['trunks','crowns','snowCaps','stones'] as const){
       const batch=panoramaBatches[key];if(!batch.mesh)continue;
-      for(const index of cell.indices[key])batch.mesh.setMatrixAt(index,visible?batch.matrices[index]!:hiddenMatrix);
-      if(cell.indices[key].length)batch.mesh.instanceMatrix.needsUpdate=true;
+      const indices=cell.indices[key];if(!indices.length)continue;
+      for(const index of indices)batch.mesh.setMatrixAt(index,visible?batch.matrices[index]!:hiddenMatrix);
+      const attribute=batch.mesh.instanceMatrix;
+      if(batch.uploaded){
+        // Indices were appended in ascending order. Keep a single containing
+        // component span, including all pending cells, to avoid many GL calls.
+        const from=indices[0]!*attribute.itemSize;
+        const to=Math.min(attribute.array.length,(indices.at(-1)!+1)*attribute.itemSize);
+        const start=Math.min(from,batch.dirtyStart),end=Math.max(to,batch.dirtyEnd);
+        if(start>=0&&end>start&&(start!==batch.dirtyStart||end!==batch.dirtyEnd)){
+          batch.dirtyStart=start;batch.dirtyEnd=end;
+          attribute.clearUpdateRanges();
+          attribute.addUpdateRange(start,end-start);
+        }
+      }
+      attribute.needsUpdate=true;
     }
   }
   function ensurePanorama(){

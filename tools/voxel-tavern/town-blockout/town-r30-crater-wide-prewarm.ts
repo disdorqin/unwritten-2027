@@ -63,7 +63,7 @@ export async function prepareCraterWideSnapshot(
     await new Promise(resolve=>window.setTimeout(resolve,16));
   }
   const ready=gl.isContextLost()?[]:[...issued].filter(p=>p.isReady());
-  return {status:issueError?'error':ready.length===issued.size?'prepared':'deadline',sceneMatches:ranked.length,
+  return {status:issueError?'error':issued.size===0?'no-new-programs':ready.length===issued.size?'prepared':'deadline',sceneMatches:ranked.length,
     planned:candidates.children.length,issued:issued.size,ready:ready.length,issueMs,elapsedMs:performance.now()-started,
     issueError};
 }

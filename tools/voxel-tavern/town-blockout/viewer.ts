@@ -1540,7 +1540,8 @@ if(!localLightingReview)timeOfDay.setAttribute('aria-label','当前服务器昼�
 timeOfDay.title = localLightingReview ? '本地验收：昼夜机位切换' : '昼夜随服务器时钟连续变化';
 if(localLightingReview)timeOfDay.onclick = () => {reviewNight=!nightMode;setNight(updateNightSky().nightSide);};
 
-const prepareTerrain = addTerrainMeshes(scene, grid, productionRidge.ownsCell,previewOptions.has('profile')&&previewOptions.has('mTurnCacheWide'));
+const prepareTerrain = addTerrainMeshes(scene,grid,productionRidge.ownsCell,previewOptions.has('profile')&&previewOptions.has('mTurnCacheWide'),
+  ['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.has('pTerrainDetailSlices'));
 
 const stone = new MeshLambertMaterial({ color: '#647382' });
 const timber = new MeshLambertMaterial({ color: '#865f46' });
@@ -3760,6 +3761,41 @@ function zodiacAction(){
 }
 const zodiacArt=new Group();zodiacArt.name='server-zodiac-star-stones';
 const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new MeshLambertMaterial({color:0xe8bc65,emissive:0x563100});
+let zodiacArtTrialKey='';
+let previousZodiacArtState:ReturnType<typeof presence.zodiacStars.read>;
+const zodiacStonePool:Mesh<BoxGeometry,MeshLambertMaterial>[]=[];
+function syncZodiacArtResident(){
+ const s=presence.zodiacStars.read();
+ zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
+ // Presence keeps the parsed snapshot object unchanged until a wire update,
+ // expiry, or disconnect. Keep pulsing every frame, but compare shape only on change.
+ if(s===previousZodiacArtState)return;
+ previousZodiacArtState=s;
+ const key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ if(key===zodiacArtTrialKey)return;zodiacArtTrialKey=key;zodiacArt.clear();
+ if(!s){zodiacArt.removeFromParent();return;}
+ const target=s.domainId==='summit'?cloudRoute.scene:scene;
+ target.add(zodiacArt);
+ let used=0;
+ const add=(p:{east:number;north:number;height:number},lift:number)=>{
+  const slot=used++;
+  let mesh=zodiacStonePool[slot];
+  if(!mesh){
+   mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);
+   // Only retain the bounded canonical roster; oversized, unexpected snapshots can GC.
+   if(slot<zodiacStarStoneIds.length)zodiacStonePool[slot]=mesh;
+  }
+  mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);
+ };
+ for(const stone of s.stones){
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:stone.id==='tiger'?.94:.55);
+  if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
+  if(stone.phase==='ring'&&s.domainId==='town'){
+   const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
+   if(slot&&plot)add({east:plot.origin[0]+slot[0],height:plot.origin[2]+slot[1],north:plot.origin[1]-slot[2]},0);
+  }
+ }
+}
 let zodiacArtKey='';
 function syncZodiacArt(now:number){
  const s=presence.zodiacStars.read();

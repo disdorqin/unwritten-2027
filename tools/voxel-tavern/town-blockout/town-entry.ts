@@ -87,24 +87,33 @@ if (typeof document !== 'undefined') {
     reportPhase('正在读取地图与地形…', .1);
     // Opt-in on staging loopback; normal entry never waits on this experiment.
     const cacheMode=new URL(location.href).searchParams.get('pTownDiskCache');
-    const diskJob=(cacheMode==='entry'||cacheMode==='full')&&['localhost','127.0.0.1'].includes(location.hostname)
-      ? import('./town-static-cache-entry').then(({prepareTownDiskAssets})=>
+    const diskAbort=(cacheMode==='entry'||cacheMode==='full')&&['localhost','127.0.0.1'].includes(location.hostname)
+      ? new AbortController() : undefined;
+    let renderingWarmStage=false;
+    if(diskAbort&&(cacheMode==='entry'||cacheMode==='full')){
+      void import('./town-static-cache-entry').then(({prepareTownDiskAssets})=>
         prepareTownDiskAssets(import.meta.env.VITE_TOWN_RELEASE??'local',cacheMode,({cached,total})=>{
-          if(!entry.hidden)hint.textContent='已缓存本版静态文件 '+cached+' / '+total+'。';
-        })).catch(()=>{})
-      : undefined;
-    const [{preloadTownTerrain}]=await Promise.all([import('./town-a32-terrain-preload'),import('./town-panel')]);
-    await preloadTownTerrain();
-    reportPhase('正在搭起街道、房屋和灯光…', .34);
-    const viewer=await import('./viewer');
-    await diskJob;
-    // Rear construction is triggered by the viewer's real approach.
-    viewer.preparePublicSummit();
-    await viewer.warmTownEntryViews(({done,total})=>{
-      reportPhase('正在提前准备附近视角… '+done+' / '+total, .55 + .4 * done / total);
-      hint.textContent='让常见视角先过一遍渲染，进镇后转身不用等这一批。';
-    });
-    reportPhase('小镇准备好了。', 1);
+          if(!diskAbort.signal.aborted&&!renderingWarmStage&&!entry.hidden)
+            hint.textContent='已缓存本版静态文件 '+cached+' / '+total+'。';
+        },diskAbort.signal)).catch(()=>{});
+    }
+    try{
+      const [{preloadTownTerrain}]=await Promise.all([import('./town-a32-terrain-preload'),import('./town-panel')]);
+      await preloadTownTerrain();
+      reportPhase('正在搭起街道、房屋和灯光…', .34);
+      const viewer=await import('./viewer');
+      renderingWarmStage=true;
+      // Rear construction is triggered by the viewer's real approach.
+      viewer.preparePublicSummit();
+      await viewer.warmTownEntryViews(({done,total})=>{
+        reportPhase('正在提前准备附近视角… '+done+' / '+total, .55 + .4 * done / total);
+        hint.textContent='正在提前准备常见视角的渲染。';
+      });
+      reportPhase('小镇准备好了。', 1);
+    }finally{
+      // Optional disk progress never decides when control becomes available.
+      diskAbort?.abort();
+    }
   }, (state, detail) => {
     guide.hidden = state !== 'guide';
     loading.hidden = state !== 'loading';

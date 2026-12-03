@@ -18,11 +18,12 @@ const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
 const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
+const tagMainThread=process.env.TOWN_GL_TAG_MAIN_THREAD==='1';
 const tagOwners=process.env.TOWN_GL_TAG_OWNERS==='1';
 const entryMode=process.env.TOWN_GL_ENTRY_WARMUP;
 const entryWarmup=entryMode==='1'||entryMode==='live'||entryMode==='settled'||entryMode==='parity';
 const viewport={width:1280,height:720};
-function install({quality,tagPrograms}){
+function install({quality,tagPrograms,tagMainThread}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
   Object.defineProperty(Element.prototype,'requestPointerLock',{value:undefined,configurable:true});
   const methods=['linkProgram','getProgramInfoLog','getProgramParameter','getActiveUniform','getActiveAttrib','getUniformLocation','bufferData','bufferSubData','texImage2D','texSubImage2D','texImage3D','texSubImage3D','compressedTexImage2D','compressedTexSubImage2D','texStorage2D','texStorage3D','compileShader'];
@@ -56,6 +57,19 @@ function install({quality,tagPrograms}){
   const calls=[],renders=[],raf=[];
   let warmup=null, craterPrewarm=null;
   const slowOwners=[],warmBudgets=[];
+  const longAnimationFrames=[];
+  if(tagMainThread&&PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')){
+    new PerformanceObserver(list=>{
+      for(const e of list.getEntries()){
+        if(longAnimationFrames.length>=256)break;
+        longAnimationFrames.push({t:e.startTime,duration:e.duration,blocking:e.blockingDuration,
+          render:e.renderStart,layout:e.styleAndLayoutStart,uiEvent:e.firstUIEventTimestamp,
+          scripts:e.scripts?.slice(0,8).map(x=>({url:x.sourceURL,fn:x.sourceFunctionName,
+            ms:x.duration,layoutMs:x.forcedStyleAndLayoutDuration,invoker:x.invokerType}))??[]});
+      }
+    }).observe({type:'long-animation-frame',buffered:true});
+  }
+
   document.addEventListener('town-crater-warm-budget',e=>{
     if(warmBudgets.length<2048)warmBudgets.push({phase,...e.detail});
   });
@@ -102,7 +116,7 @@ function install({quality,tagPrograms}){
       gpuMs:d.gpuMs,draws:d.draws,tris:d.tris,programs:d.programs,countedPrograms:d.countedPrograms,globalLights:d.globalLights,externalExcluded:d.externalExcluded});
   });
   document.addEventListener('town-frame-profile',({detail:d})=>{
-    headings.push({t:performance.now(),stamp:activeCallback?.stamp,phase,heading:d.ridge?.heading,foot:d.ridge?.foot,hidden:document.hidden,frameMs:d.frameMs});
+    headings.push({t:performance.now(),stamp:activeCallback?.stamp,phase,heading:d.ridge?.heading,foot:d.ridge?.foot,hidden:document.hidden,frameMs:d.frameMs,detailMs:d.detailMs,weatherMs:d.weatherMs,movementMs:d.movementMs});
     if(headings.length>4096)headings.shift();
   },true);
   function sample(t){
@@ -111,7 +125,7 @@ function install({quality,tagPrograms}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners,warmBudgets};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,slowOwners,warmBudgets,longAnimationFrames};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -179,12 +193,13 @@ async function main(){
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
         if(liveRoute)await page.addInitScript(liveRoute.installLiveRoute);
         if(gpuUploadTrace)await page.addInitScript(gpuUploadTrace.installTownGPUUploadTrace,{});
-        await page.addInitScript(install,{quality,tagPrograms});
+        await page.addInitScript(install,{quality,tagPrograms,tagMainThread});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
         if(['day','night'].includes(process.env.TOWN_GL_LIGHT_CLOCK))target.searchParams.set('pAuditLightClock',process.env.TOWN_GL_LIGHT_CLOCK);
         if(process.env.TOWN_GL_COUNTED_LIGHTS==='1')target.searchParams.set('pCountedPoints','1');
         if(process.env.TOWN_GL_COUNTED_CRATER==='1')target.searchParams.set('pCountedCrater','1');
+        if(process.env.TOWN_GL_COUNTED_LANTERN==='1')target.searchParams.set('pCountedLantern','1');
         if(process.env.TOWN_GL_CRATER_PALETTE_SLICED==='1')target.searchParams.set('pCraterPaletteSliced','1');
         if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');
         if(tagOwners||gpuUploadTrace)target.searchParams.set('pDrawOwners','1');
