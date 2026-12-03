@@ -773,14 +773,18 @@ presence.onPersistentGuestCorrection(foot=>{
  landingFeedback.reset();walkClock.reset();x=foot.east;n=foot.north;ground=foot.height;airHeight=undefined;riseSpeed=0;
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
+let acceptedWorldDomainHostsGeneration = 0;
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
+  const generation = ++acceptedWorldDomainHostsGeneration;
   if(snapshot&&snapshot.domainId!=='sky'&&(skyArtKit||skyArtPending||skyCityViewKind==='city')){releaseSkyArt();skyCityViewKind='ground';}
   void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
+    if (generation !== acceptedWorldDomainHostsGeneration) return;
     weiyangHostReady = weiyangApplied && weiyangViewerHost.status().ready;
     goalAHostReady = goalAApplied && goalAViewerHost.current().ready;
     gardenHostReady = gardenApplied && gardenViewerHost.current().ready;
     weiyangHostRevision = weiyangHostReady && snapshot?.domainId === 'weiyang-hub' ? snapshot.revision : -1;
   }).catch(() => {
+    if (generation !== acceptedWorldDomainHostsGeneration) return;
     weiyangHostReady = false;
     goalAHostReady = false;
     gardenHostReady = false;

@@ -72,7 +72,8 @@ const saved = new Map(['ZA22_HARDWARE', 'P_TURN_THREE', 'P_TURN_PERSISTENT', 'P_
   'P_TURN_ARMS', 'P_TURN_STEPS', 'P_TURN_TRACE', 'P_TURN_LIFECYCLE', 'P_TURN_WARM', 'CHROMIUM_PATH']
   .map(key => [key, process.env[key]]));
 try {
-  const deadline = Date.now() + 90_000;
+  // The real mounted town builds terrain and certifies routes on startup.
+  const deadline = Date.now() + 210_000;
   let origin;
   while (!origin && Date.now() < deadline) {
     if (server.exitCode !== null) throw new Error(`Mounted Presence exited ${server.exitCode}: ${serverOutput}`);
