@@ -13,13 +13,15 @@ import { RECORD_BYTES } from '../../src/presence/protocol';
 import { createTownPhysicsClock, townPhysicsDelta } from '../../tools/voxel-tavern/town-blockout/town-physics-clock';
 import { createSledMotion } from '../../tools/voxel-tavern/town-blockout/sled-motion';
 
-type Frame = { type?: string; self?: boolean; foot?: { east: number; north: number; height: number }; diagnostic?: { rejection: string; seq: number; elapsedRawMs: number } };
+type Frame = { type?: string; self?: boolean; reason?: string; requestId?: string; restoredWorldFoot?: {east:number;north:number;height:number}; foot?: { east: number; north: number; height: number }; diagnostic?: { rejection: string; seq: number; elapsedRawMs: number } };
 async function withGuest(run: (guest: {
   frames: Frame[];
   pose: (ms: number, north: number, height: number) => Promise<void>;
   setVisualPose: (pose: number) => Promise<void>;
   groundChecks: () => number;
-}) => Promise<void>) {
+  transfer: (id: string) => Promise<void>;
+  reconnect: () => Promise<Frame>;
+}) => Promise<void>, config: {clientLed?:boolean; floor?:(n:number)=>number} = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'unwritten-motion-regression-'));
   let time = 1000, checks = 0;
   const server = await createPresenceServer({
@@ -27,9 +29,11 @@ async function withGuest(run: (guest: {
     anonymousGuest: createAnonymousGuestLedger(dir, { secureCookie: false }),
     worldDomains: defaultPresenceWorldDomains, defaultWorldDomain: 'town',
     worldDomainEndpoints: [{ path: '/presence-mountain', domainId: 'mountain' }],
+    clientLedGuestMotion:config.clientLed,
+    resolveWorldDomainTransfer:()=>({kind:'rejected',reason:'fixture-locked'}),
     mountedGuestMotion: {
       initialFoot: { east: 223, north: 180, height: 12, yaw: 0 },
-      supportsStep(_d, _a, b) { checks++; return Math.abs(b.height - 12) <= .10; },
+      supportsStep(_d, _a, b) { checks++; return Math.abs(b.height - (config.floor?.(b.north)??12)) <= .10; },
       supportsAirStep(_d, _a, b, ground) { return b.height > ground.height + .10 && b.height <= ground.height + 1.36; },
     },
   });
@@ -60,6 +64,16 @@ async function withGuest(run: (guest: {
       },
       async setVisualPose(pose) { ws!.send(JSON.stringify({type:'pose', pose})); await delay(40); },
       groundChecks: () => checks,
+      async transfer(id){ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:id,targetDomain:'mountain'}));await delay(80);},
+      async reconnect(){
+        const closed=once(ws!,'close');ws!.close();await closed;await delay(100);
+        const start=frames.length;
+        ws=new WebSocket(base.replace('http:', 'ws:') + '/presence', { headers: { cookie } });
+        ws.on('message',(data,binary)=>{if(!binary)frames.push(JSON.parse(data.toString()));});
+        await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'motion-regression'}));
+        for(let i=0;i<200;i++){const f=frames.slice(start).find(f=>f.self);if(f)return f;await delay(10);}
+        throw Error('reconnect failed');
+      },
     });
   } finally {
     if (ws) { const closed = once(ws, 'close'); ws.terminate(); await closed; }
@@ -127,6 +141,43 @@ test('actual WS: two ordinary walking samples bunched by the network retain thei
       else process.env.PRESENCE_MOTION_TRACE = originalTrace;
     }
   });
+});
+
+test('client-led WS: natural descent resynchronizes on landing, saves the landed foot and blocks pending transfer', {timeout:15000},async()=>{
+ await withGuest(async g=>{
+   await g.pose(100,180,12);
+   await g.pose(100,180.65,11.89);
+   assert.ok(g.frames.some(f=>f.type==='world-domain-motion-status'&&f.reason==='awaiting-ground-support'));
+   await g.transfer('pending-foot-01');
+   assert.equal(g.frames.find(f=>f.requestId==='pending-foot-01')?.reason,'unconfirmed-foot');
+   await g.pose(100,181.3,11.55);
+   await g.pose(100,182,11.2);
+   assert.ok(g.frames.some(f=>f.type==='world-domain-foot'&&f.foot?.north===182&&f.foot.height===11.2));
+   await g.transfer('landed-foot-01');
+   assert.equal(g.frames.find(f=>f.requestId==='landed-foot-01')?.reason,'fixture-locked');
+   assert.equal(g.frames.filter(f=>f.type==='world-domain-motion-correction').length,0);
+   const restored=await g.reconnect();
+   assert.equal(restored.restoredWorldFoot?.north,182);
+   assert.equal(restored.restoredWorldFoot?.height,11.2);
+ },{clientLed:true,floor:n=>n<180.3?12:11.2});
+});
+
+test('client-led WS: shared fast movement syncs grounded foot, but arbitrary far packet cannot certify', {timeout:15000},async()=>{
+ await withGuest(async g=>{
+   await g.pose(100,180,12);
+   await g.pose(100,182.26,12);
+   await g.pose(100,186.78,12);
+   await g.pose(1212,200.38,12);
+   assert.ok(g.frames.some(f=>f.type==='world-domain-foot'&&f.foot?.north===200.38));
+   await g.pose(100,400,12);
+   assert.ok(g.frames.some(f=>f.type==='world-domain-motion-status'&&f.reason==='presentation-budget'));
+   assert.ok(!g.frames.some(f=>f.type==='world-domain-foot'&&f.foot?.north===400));
+   await g.transfer('far-foot-01');
+   assert.equal(g.frames.find(f=>f.requestId==='far-foot-01')?.reason,'unconfirmed-foot');
+   assert.equal(g.frames.filter(f=>f.type==='world-domain-motion-correction').length,0);
+   const restored=await g.reconnect();
+   assert.equal(restored.restoredWorldFoot?.north,200.38);
+ },{clientLed:true});
 });
 
 test('actual WS: a visual sled pose alone does not authorize sled speed for an unmounted guest', { timeout: 15000 }, async () => {
