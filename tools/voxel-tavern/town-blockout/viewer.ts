@@ -4,7 +4,8 @@ import {
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
-import {createMirrorLakeSculptureIsland} from './mirror-lake-sculpture-island';
+import {createMirrorLakeSculptureIsland,mirrorTigerCircle} from './mirror-lake-sculpture-island';
+import {resolveMirrorTigerCue} from './mirror-lake-tiger-cue';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
 import { createPineFireActivities, createRegionalCarry, isPineStoryTime } from './town-pine-camp-fire-activity';
@@ -3628,8 +3629,11 @@ function zodiacAction(){
 const zodiacArt=new Group();zodiacArt.name='server-zodiac-star-stones';
 const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new MeshLambertMaterial({color:0xe8bc65,emissive:0x563100});
 let zodiacArtKey='';
-function syncZodiacArt(){
- const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+function syncZodiacArt(now:number){
+ const s=presence.zodiacStars.read();
+ const seesTiger=Math.abs(x-mirrorTigerCircle.east)<35 && Math.abs(n-mirrorTigerCircle.north)<35;
+ mirrorSculptureIsland?.updateTigerCue(seesTiger?resolveMirrorTigerCue(s,nightMode):'none',now);
+ const key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
  zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
  if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
  if(!s){zodiacArt.removeFromParent();return;}
@@ -5145,7 +5149,7 @@ const renderLifecycle = installRenderLifecycle(document, window, renderer.domEle
   () => presence.update(0, false), () => { previous = performance.now(); });
 renderer.setAnimationLoop(now => {
   if (!renderLifecycle.active()) return;
-  syncZodiacArt();
+  syncZodiacArt(now);
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;
