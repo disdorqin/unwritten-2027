@@ -213,7 +213,7 @@ import { mountUndergroundDescent } from './underground-descent';
 import type { UndergroundLiftCameraMotion } from './underground-lift-cinematic-effects';
 import { buildCraterRailExtension } from './town-crater-rail-extension';
 import { buildShankouNodeScenery } from './town-shankou-node-scenery';
-import { createTownPhysicsClock, townPhysicsDelta } from './town-physics-clock';
+import { advanceStalledJumpVertical, createTownPhysicsClock, townPhysicsDelta } from './town-physics-clock';
 import { findNearestLegalSpawn } from './town-spawn';
 import { approachTownSnowScale } from './town-snow-cover';
 import { createTownSnowField } from './town-snow-field';
@@ -5295,6 +5295,14 @@ renderer.setAnimationLoop(now => {
         Math.max(1, Math.hypot(forward, right));
       const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed;
       const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed;
+      // Finish overdue outdoor jump physics in place before publishing a pose.
+      // The walking clock still drops backlog, so held input cannot add distance.
+      const room = presence.currentRoom();
+      if (presence.persistentGuestMode() && (room === 'town' || room === 'mountain') &&
+          !homeReturn && !dreamInMine() && !sledRide.active() && !sledRide.recovering() &&
+          airHeight !== undefined && airHeight > ground + .10) {
+        advanceStalledJumpVertical(frameSeconds, () => airHeight !== undefined, stepJump);
+      }
       interpolation = walkClock.advance(frameSeconds, () => {
         walkPrevious.copy(walkCurrent);
         if (sledRide.active()) { sledWasRiding = true; sledSpeedBeforeStop = sledRide.speed(); }

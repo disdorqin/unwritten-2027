@@ -19,3 +19,16 @@ export function createTownPhysicsClock() {
     },
   };
 }
+
+// Visible main-thread stalls may leave a predicted jump in the air after its
+// server-side lifetime. Reuse vertical collision steps, never horizontal input.
+export function advanceStalledJumpVertical(
+  seconds: number,
+  stillAirborne: () => boolean,
+  stepVertical: (seconds: number) => void,
+) {
+  if (!Number.isFinite(seconds) || seconds <= .60) return;
+  const omitted = Math.min(.75, seconds - maximumSteps * townPhysicsDelta);
+  const steps = Math.floor((omitted + timeEpsilon) / townPhysicsDelta);
+  for (let i = 0; i < steps && stillAirborne(); i++) stepVertical(townPhysicsDelta);
+}
