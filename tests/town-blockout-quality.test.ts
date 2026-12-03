@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  initialQualityTier, parseQualityTier, particleDensityScale, qualityPixelRatioCap, qualityTier,
+  initialQualityTier, isMobileQualityDevice, parseQualityTier, particleDensityScale, qualityPixelRatioCap, qualityTier,
   qualityTierKey, qualityTierOrder, qualityTierParams, scaledDrawCount,
   scaledParticleCount, setQualityTier,
 } from '../tools/voxel-tavern/town-blockout/town-quality.ts';
@@ -22,6 +22,18 @@ test('first visit uses smooth on mobile and preserves saved choices', () => {
   assert.equal(initialQualityTier(undefined, false), 'balanced');
   assert.equal(initialQualityTier('fine', true), 'fine');
   assert.equal(initialQualityTier('smooth', false), 'smooth');
+  assert.equal(initialQualityTier('obsolete', true), 'smooth');
+  assert.equal(initialQualityTier('obsolete', false), 'balanced');
+});
+
+test('desktop-style iPadOS uses the mobile default without changing touch PCs', () => {
+  const appleDesktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Safari/605.1.15';
+  const desktopChrome = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0';
+  assert.equal(isMobileQualityDevice(appleDesktop, 'MacIntel', 5), true);
+  assert.equal(isMobileQualityDevice(appleDesktop, 'MacIntel', 0), false);
+  assert.equal(isMobileQualityDevice(desktopChrome, 'Win32', 10), false);
+  assert.equal(isMobileQualityDevice('Mozilla/5.0 (Linux; Android 13) Chrome/130 Mobile Safari/537.36'), true);
+  assert.equal(isMobileQualityDevice('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'), true);
 });
 
 test('quality tiers: both knobs rise monotonically across the tiers', () => {
