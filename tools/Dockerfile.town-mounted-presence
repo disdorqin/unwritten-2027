@@ -8,6 +8,10 @@ RUN cd tools/voxel-tavern && npm ci --ignore-scripts --no-audit --no-fund
 COPY src/presence/ ./src/presence/
 COPY src/shared/ ./src/shared/
 COPY tools/voxel-tavern/town-blockout/ ./tools/voxel-tavern/town-blockout/
+# town-blockout modules import sibling builder files that live directly in
+# tools/voxel-tavern/ (outside town-blockout/). Every runtime file outside the
+# directories copied above must be COPYed here explicitly, or presence dies at
+# startup with ERR_MODULE_NOT_FOUND (971a1089 incident, 2026-12-03).
 COPY tools/voxel-tavern/build-grand-clocktower.mjs ./tools/voxel-tavern/
 COPY tools/start-town-mounted-release.ts ./tools/
 COPY tools/fixtures/main-summit-snow-belt-survey.json ./tools/fixtures/
