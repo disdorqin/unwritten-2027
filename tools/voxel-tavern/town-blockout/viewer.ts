@@ -1,10 +1,12 @@
+import {townQaPreviewOrigin} from './town-preview-origin';
 import {
   AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, Fog, Group,
   InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, Frustum, Sphere,
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
-import {createMirrorLakeSculptureIsland} from './mirror-lake-sculpture-island';
+import {createMirrorLakeSculptureIsland,mirrorTigerCircle} from './mirror-lake-sculpture-island';
+import {resolveMirrorTigerCue} from './mirror-lake-tiger-cue';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
 import { createPineFireActivities, createRegionalCarry, isPineStoryTime } from './town-pine-camp-fire-activity';
@@ -85,7 +87,7 @@ import { mountTownFillPlumSlope } from './town-fill-plum-slope';
 import { mountTownFillNorthWest } from './town-fill-north-west';
 import { mountProductionRidge, rearRidgeConnectorPreviewEnabled } from './town-d-r30-production-ridge';
 import {installRenderLifecycle} from './engine-perf/adapters/render-lifecycle';
-import {setCraterExteriorRenderRoots} from './town-r30-crater-perf';
+import {markCraterInteractiveFrameStart,prepareNamedCraterShaders,setCraterExteriorRenderRoots} from './town-r30-crater-perf';
 import {applyCraterUndergroundRenderGate} from './town-r30-crater-perf-occlusion';
 import { createTownSkyClouds } from './town-sky-clouds';
 
@@ -219,7 +221,7 @@ import { createTownSnowField } from './town-snow-field';
 import { createPlazaInformationActivity } from './plaza-information-activity';
 import { createPlazaSnowSupply, type PlazaSnowSupplySite } from './plaza-snow-supply';
 import { advanceWeatherCover, townSnowWeatherAt, townSnowWeatherForFrame } from './town-weather';
-import { sampleSouthRegionalWeather, applySouthWeatherPresentation, createSouthWeatherVisual, southWeatherWalkingScale } from './town-night-a-summit-weather-field';
+import { sampleSouthRegionalWeather, applySouthWeatherPresentation, createSouthWeatherVisual, southWeatherWalkingScale, regionalWeatherFrostScale } from './town-night-a-summit-weather-field';
 import { southWeatherStatus, southWeatherProfile } from './town-night-a-summit-weather-status';
 import {createSouthWeatherAudioHost} from './town-night-a-summit-audio-host';
 import { createTownNightWeatherSky, type TownNightWeatherSkyFrame } from './town-night-weather-sky';
@@ -571,6 +573,38 @@ const summitSkylineFar = 2400;
 const reportSummitSkyline = previewOptions.get('summitSkyline') === 'on';
 const camera = new PerspectiveCamera(58, innerWidth / innerHeight, .1, summitSkylineFar);
 const renderer = new WebGLRenderer({ antialias: true });
+// Loopback-only ownership evidence: identify which actual draw paid a long
+// first-use cost. No extra native GL queries and no per-draw event on fast draws.
+const traceSlowDrafts=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pDrawOwners')==='1';
+const warmDrawProgramKeys=new Set<string>();
+if(traceSlowDrafts){
+ const direct=renderer.renderBufferDirect;
+ let emitted=0;
+ renderer.renderBufferDirect=(...args:Parameters<WebGLRenderer['renderBufferDirect']>)=>{
+  const startedAt=performance.now();
+  try{return direct.apply(renderer,args);}
+  finally{
+   const material=args[3];
+   const program=(renderer.properties.get(material) as {currentProgram?:{cacheKey?:string}}).currentProgram;
+   const key=program?.cacheKey;
+   const duringEntry=document.body.classList.contains('town-entry-pending');
+   if(duringEntry&&key&&warmDrawProgramKeys.size<2048)warmDrawProgramKeys.add(key);
+   const ms=performance.now()-startedAt;
+   if(ms>=12&&emitted<256){
+    emitted++;
+    const owners:string[]=[];let node:Object3D|null=args[4];
+    for(let i=0;i<8&&node;i++,node=node.parent){if(node.name)owners.push(node.name);}
+    renderer.domElement.dispatchEvent(new CustomEvent('town-slow-draw-owner',{bubbles:true,detail:{
+      startedAt,ms,duringEntry,owners,objectType:args[4].type,material:material.name||material.type,
+      materialId:(material as typeof material & {id?:number}).id,key:key?.slice(0,768),warmed:!!key&&warmDrawProgramKeys.has(key),
+      camera:{position:args[0].position.toArray(),quaternion:args[0].quaternion.toArray()},heading:yaw,pitch
+    }}));
+   }
+  }
+ };
+}
+
+if(traceSlowDrafts)Reflect.get(window,'__townGPUUploadTrace')?.trackRenderer(renderer);
 renderer.setPixelRatio(Math.min(devicePixelRatio, qualityPixelRatioCap()));
 renderer.setSize(innerWidth, innerHeight);
 element('scene').append(renderer.domElement);
@@ -687,9 +721,19 @@ function ensureSkyArt(){
  const generation=++skyArtGeneration;
  skyArtPending=loadGardenArtKit().then(kit=>{
   if(skyArtDisposed||generation!==skyArtGeneration){kit.dispose();return;}
-  const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
-  skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
-  skyCityHost.update({kind:skyCityViewKind},0);
+  if(townQaPreviewOrigin()&&previewOptions.has('pSkyStageArt')){
+   if(!skyCityHost.stageArt(kit,()=>{
+    if(generation===skyArtGeneration){
+     kit.dispose();skyArtKit=undefined;
+     announceActivity('天空城美术资源加载失败，保留原实体场景。');
+    }
+   })){kit.dispose();return;}
+   skyArtKit=kit;
+  }else{
+   const next=mountSkyCityHost(skyCityScene,skyCityApproachSite,kit);
+   skyCityHost.dispose();skyCityHost=next;skyArtKit=kit;
+   skyCityHost.update({kind:skyCityViewKind},0);
+  }
  }).catch(()=>{if(generation===skyArtGeneration)announceActivity('天空城美术资源加载失败，保留原实体场景。');}).finally(()=>{if(generation===skyArtGeneration)skyArtPending=undefined;});
 }
 window.addEventListener('pagehide',event=>{if(!event.persisted){skyArtDisposed=true;skyCityHost.dispose();skyArtKit?.dispose();}});
@@ -776,14 +820,18 @@ presence.onPersistentGuestCorrection(foot=>{
  }
  storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);walkRender.copy(walkCurrent);faceFrom(x,n,ground+eye,yaw,pitch);
 });
+let acceptedWorldDomainHostsGeneration = 0;
 presence.onAcceptedWorldDomainSnapshotChange(snapshot => {
+  const generation = ++acceptedWorldDomainHostsGeneration;
   if(snapshot&&snapshot.domainId!=='sky'&&(skyArtKit||skyArtPending||skyCityViewKind==='city')){releaseSkyArt();skyCityViewKind='ground';}
   void Promise.all([weiyangViewerHost.applyAcceptedDomain(snapshot), goalAViewerHost.applyAcceptedSnapshot(snapshot), gardenViewerHost.applyAcceptedSnapshot(snapshot)]).then(([weiyangApplied, goalAApplied, gardenApplied]) => {
+    if (generation !== acceptedWorldDomainHostsGeneration) return;
     weiyangHostReady = weiyangApplied && weiyangViewerHost.status().ready;
     goalAHostReady = goalAApplied && goalAViewerHost.current().ready;
     gardenHostReady = gardenApplied && gardenViewerHost.current().ready;
     weiyangHostRevision = weiyangHostReady && snapshot?.domainId === 'weiyang-hub' ? snapshot.revision : -1;
   }).catch(() => {
+    if (generation !== acceptedWorldDomainHostsGeneration) return;
     weiyangHostReady = false;
     goalAHostReady = false;
     gardenHostReady = false;
@@ -829,7 +877,7 @@ async function requestSkyDomain(target: 'sky' | 'summit') {
     yaw = localLanding.yaw; pitch = 0; airHeight = undefined; riseSpeed = 0; walking = true;
     skyCityViewKind = target === 'sky' ? 'city' : 'summit';
     if (target === 'summit') skyCityHost.update({ kind: 'ground' }, 0);
-    else {skyCityScene.add(skyCityHost.frame);ensureSkyArt();}
+    else {skyCityHost.attach(skyCityScene);ensureSkyArt();}
     storeWalkView(walkCurrent); walkPrevious.copy(walkCurrent); walkRender.copy(walkCurrent);
     faceFrom(x, n, ground + eye, yaw, pitch);
     announceActivity(target === 'sky' ? '服务器已受理，抵达天空之城。' : '服务器已受理，返回星港坪。');
@@ -865,7 +913,7 @@ async function requestOrbitalGate(target:'sky'|'weiyang-hub'){
   try{
     const reply=await presence.requestWorldDomainTransfer(target);
     if(reply.kind!=='accepted'||reply.domain!==target){announceActivity('星台门尚未获得服务端受理，保持当前区域。');return;}
-    if(target==='sky'){skyCityHost.update({kind:'city'},0);skyCityScene.add(skyCityHost.frame);}
+    if(target==='sky'){skyCityHost.update({kind:'city'},0);skyCityHost.attach(skyCityScene);}
     const foot=presence.acceptWorldDomainTransfer(reply,target==='sky'?skyCityScene:weiyangScene);
     if(!foot){announceActivity('星台转场回复待恢复。');return;}
     resetMovement();x=foot.east;n=foot.north;ground=foot.height;yaw=foot.yaw;pitch=0;airHeight=undefined;riseSpeed=0;walking=true;
@@ -993,6 +1041,112 @@ let frontTrailGuides:ReturnType<typeof mountR31FrontTrailGuides>|undefined;
 let frontTrailFailure:string|undefined;
 let frontTrailStatusAt=0;
 export const preparePublicSummit=()=>{/* Town entry is independent of the rear massif. */};
+let liveEntrySweeping = false;
+/** Optional first-load prep for one authored area. Builds ordinary resources only;
+ * it does not move the player, mutate Presence or install a second host. */
+export async function warmTownEastStreets(){
+  if(!townQaPreviewOrigin()||previewOptions.get('pEastExtensionEntry')!=='1'||
+     document.hidden||!document.body.classList.contains('town-entry-pending'))return false;
+  const before=performance.now();
+  await prepareExtensionStreets();
+  const ready=!!extensionStreets;
+  let coasterReady=false;
+  if(ready&&previewOptions.get('pEastLandmarkEntry')==='1'){
+    const plot=extensionPlots.find(p=>p.id==='coaster-station');
+    if(plot){
+      try{await loadExtensionLandmark(plot);coasterReady=architecture.has(plot.id);}
+      catch{/* the ordinary lazy path can retry this optional resource */}
+    }
+  }
+  dispatchEvent(new CustomEvent('town-entry-east-streets',{detail:{ready,coasterReady,ms:performance.now()-before}}));
+  return ready;
+}
+
+/** No audio is started. A normal trusted input still owns the browser unlock. */
+export async function warmTownAudioDriver(){
+  if(!townQaPreviewOrigin()||previewOptions.get('pAudioDriverWarm')!=='1'||
+     document.hidden||!document.body.classList.contains('town-entry-pending'))return;
+  await a32YieldFrame();
+  if(document.hidden||!document.body.classList.contains('town-entry-pending'))return;
+  dispatchEvent(new CustomEvent('town-entry-audio-prime',{detail:festival.primeAudioDriver()}));
+}
+export async function warmTownEntryViews(onProgress: (info: {done:number;total:number})=>void) {
+  const mode=previewOptions.get('pEntryTurnWarmup');
+  const dense=mode==='settled';
+  const live=mode==='live'||dense||mode==='parity';
+  if (!townQaPreviewOrigin() ||
+      (!['localhost','127.0.0.1'].includes(location.hostname)&&live) ||
+      (mode!=='1'&&!live) || document.hidden) return;
+  const [{runTownPrecontrolYawWarmup}]=await Promise.all([import('./town-precontrol-yaw-warmup.js')]);
+  const ownEntry=()=>document.body.classList.contains('town-entry-pending')&&!renderer.getContext().isContextLost()&&
+    (!live||walking&&presence.currentRoom()==='town'&&!homeReturn&&!boardingGround&&!cloudRoute.active()&&
+      Math.hypot(x-layout.plaza.spawn[0],n-layout.plaza.spawn[1])<18);
+  if(!ownEntry()) return;
+  const previousPosition=camera.position.clone(),previousQuaternion=camera.quaternion.clone();
+  const previousMatrix=camera.matrix.clone(),previousWorld=camera.matrixWorld.clone(),previousInverse=camera.matrixWorldInverse.clone();
+  const previousDirty=camera.matrixWorldNeedsUpdate;
+  const [east,north]=layout.plaza.spawn;
+  // Pin the real new-guest spawn. No player pose, settlement, or Presence traffic
+  // is mutated; this warmup does not claim later streamed districts are ready.
+  const foot=grid.heightAt(east,north);
+  faceFrom(east,north,foot+eye,0,0);
+  const countBefore=renderer.info.programs?.length??0;
+  if(live){stopTravel();liveEntrySweeping=true;}
+  try {
+    const started=performance.now();
+    const budget=live?(dense?110000:75000):45000;
+    const planned=dense?48:live?24:12;
+    const rendererPass=(angle:number)=>{
+      if(live)drawTownFrame(performance.now(),angle,mode==='parity');
+      else {updateTavernInteriorVisibility(tavern,camera.position,false);renderer.render(scene,camera);}
+    };
+    const runYawPass=(offset:number,remaining:number,completed:number,headings:number)=>
+      runTownPrecontrolYawWarmup({camera,budgetMs:remaining,headings,canRender:ownEntry,
+        render:(angle:number)=>rendererPass(angle+offset),
+        onProgress:(step:{completed:number})=>onProgress({done:completed+step.completed,total:planned})});
+    const first=await runYawPass(0,budget,0,live?24:12);
+    const targetMode=previewOptions.get('pTargetCraterShaders');
+    if(mode==='parity'&&westCraterRoad&&(targetMode==='1'||targetMode==='wide')&&ownEntry()){
+      let targetReceipt:unknown;
+      const [e,n0]=layout.plaza.spawn;
+      const deadline=Math.min(started+budget,performance.now()+(targetMode==='wide'?13000:4500));
+      // Try actual spawn poses; one real seven-point light configuration is
+      // enough for this narrow program-key experiment. Never await inside drawing.
+      const offsets=[Math.PI*1.5,...first.passes.flatMap(p=>[p.yawRad,p.yawRad+Math.PI/24])];
+      for(const angle of offsets){
+        if(!ownEntry()||performance.now()+100>=deadline)break;
+        faceFrom(e,n0,foot+eye,yaw+angle,pitch);
+        camera.updateMatrixWorld(true);
+        const trial=await prepareNamedCraterShaders(westCraterRoad.group,renderer,camera,Math.min(targetMode==='wide'?12000:2500,deadline-performance.now()));
+        if(!trial||typeof trial!=='object'||!('reason' in trial))break;
+        targetReceipt=trial;
+        if(trial.reason!=='not-seven-point-mask')break;
+      }
+      dispatchEvent(new CustomEvent('town-entry-target-crater-report',{detail:targetReceipt}));
+    }
+    const remaining=budget-(performance.now()-started);
+    // The second sweep covers the intervals BETWEEN the ordinary first samples,
+    // and uses the scene that real frames have grown since the trial began.
+    // No fixed pause; any aborted/expired/context-lost first pass exits normally.
+    const second=dense&&first.reason==='complete'&&remaining>=3000&&ownEntry()
+      ?await runYawPass(Math.PI/24,remaining,first.completed,24)
+      :undefined;
+    const elapsedMs=performance.now()-started;
+    const report={...first,reason:second?.reason??(dense&&first.reason==='complete'?'budget-reserve':first.reason),
+      completed:first.completed+(second?.completed??0),planned,elapsedMs,budgetMs:budget,
+      overrunMs:Math.max(0,elapsedMs-budget),
+      passes:[...first.passes,...(second?.passes??[])],passProgramsAfter:renderer.info.programs?.length??0};
+    dispatchEvent(new CustomEvent('town-entry-warmup-report',{
+      detail:{...report,mode,programsAdded:(renderer.info.programs?.length??0)-countBefore}
+    }));
+  } finally {
+    liveEntrySweeping=false;
+    camera.position.copy(previousPosition);camera.quaternion.copy(previousQuaternion);
+    camera.matrix.copy(previousMatrix);camera.matrixWorld.copy(previousWorld);camera.matrixWorldInverse.copy(previousInverse);
+    camera.matrixWorldNeedsUpdate=previousDirty;
+    previous=performance.now();
+  }
+}
 function preparePublicTransport(foot:{east:number;north:number;height:number}){
  if(publicTransportBound||publicTransportPreparing||(!a32SummitPrefetch(foot)&&presence.currentRoom()!=='summit'&&!presence.cableRideSnapshot()))return;
  publicTransportPreparing=true;
@@ -1012,7 +1166,7 @@ function preparePublicTransport(foot:{east:number;north:number;height:number}){
   }catch(error){frontPreparationError=error instanceof Error?error.message:String(error);}
   frontPreparationMs=performance.now()-start;
   const front=readA31FrontCable(productionRidge),upper=ready?cloudRoute.upperOperation():undefined;
-  if(front.front)walkGeometry=geometry();
+  if(front.front)walkGeometry=geometry('front-cable');
   if(front.front||upper)cableController=makePublicCableController({...front,upper});
   rearSeamCertificate=ready?cloudRoute.seamCertificate():undefined;
   if(ready&&rearSeamCertificate?.open)productionRidge?.certifyPublicSeam((e,n)=>{const h=cloudRoute.surveyedSupport(e,n);return h!==undefined&&!cloudRoute.surveyedBlocked(e,n,h)?h:undefined;});
@@ -1395,7 +1549,8 @@ const summitNightSky = createSouthSummitWeatherHost(cloudRoute.scene);
 // clock: all samples still come from the existing Presence server clock.
 let weatherDawnEpoch = presence.getTownWeatherDawnEpoch() ?? townNightWeatherDefaultDawnEpoch;
 const localLightingReview = previewOptions.has('profile') && ['127.0.0.1','localhost'].includes(location.hostname);
-let reviewNight: boolean | undefined;
+const fixedVisualClock=localLightingReview?previewOptions.get('pAuditLightClock'):null;
+let reviewNight:boolean|undefined=fixedVisualClock==='day'?false:fixedVisualClock==='night'?true:undefined;
 function updateNightSky(dim=ceremonyDim) {
   weatherDawnEpoch = presence.getTownWeatherDawnEpoch() ?? weatherDawnEpoch;
   const now = localLightingReview && reviewNight !== undefined
@@ -1429,7 +1584,8 @@ if(!localLightingReview)timeOfDay.setAttribute('aria-label','当前服务器昼�
 timeOfDay.title = localLightingReview ? '本地验收：昼夜机位切换' : '昼夜随服务器时钟连续变化';
 if(localLightingReview)timeOfDay.onclick = () => {reviewNight=!nightMode;setNight(updateNightSky().nightSide);};
 
-const prepareTerrain = addTerrainMeshes(scene, grid, productionRidge.ownsCell,previewOptions.has('profile')&&previewOptions.has('mTurnCacheWide'));
+const prepareTerrain = addTerrainMeshes(scene,grid,productionRidge.ownsCell,previewOptions.has('profile')&&previewOptions.has('mTurnCacheWide'),
+  ['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.has('pTerrainDetailSlices'));
 
 const stone = new MeshLambertMaterial({ color: '#647382' });
 const timber = new MeshLambertMaterial({ color: '#865f46' });
@@ -1627,7 +1783,11 @@ let sharedHome: ReturnType<typeof buildSharedHome> | undefined;
 let sharedHomeGeometry: WalkGeometry | undefined;
 
 const ridgeGeometryOwners=new WeakMap<Box,string>();
-function geometry() {
+function geometry(reason: string) {
+  // Keep this separate from render timings: delayed landmark promises can rebuild
+  // the complete collision index between frames, outside the movement timer.
+  const startedAt = previewOptions.has('profileCollisionIndex') && ['localhost','127.0.0.1'].includes(location.hostname) ? performance.now() : undefined;
+  let boxesIndexed = 0, cellReferences = 0, readMs = 0;
   const chunks = new Map<number, (WalkGeometry | undefined)[]>();
   function index<T extends Box>(boxes: T[], append: (cell: WalkGeometry, box: T) => void) {
     for (const box of boxes) {
@@ -1636,6 +1796,10 @@ function geometry() {
       const x1 = Math.floor((box.max[0] + bodyRadius) / collisionCellSize);
       const n0 = Math.floor((-box.max[2] - bodyRadius) / collisionCellSize);
       const n1 = Math.floor((-box.min[2] + bodyRadius) / collisionCellSize);
+      if (startedAt !== undefined) {
+        boxesIndexed++;
+        cellReferences += (x1 - x0 + 1) * (n1 - n0 + 1);
+      }
       for (let n = n0; n <= n1; n++) {
         for (let x = x0; x <= x1; x++) {
           const id = chunkAtCell(x, n);
@@ -1653,15 +1817,25 @@ function geometry() {
   if (extensionStreets) groups.push(extensionStreets.group);
   if (productionRidge?.facilities) groups.push(productionRidge.facilities.group);
   for (const group of groups) {
+    const readStartedAt = startedAt === undefined ? undefined : performance.now();
     const { colliders, floors, ramps } = readWalkGeometry(group);
+    if (readStartedAt !== undefined) readMs += performance.now() - readStartedAt;
     if(previewOptions.has('mRoadSurvey'))for(const box of [...colliders,...floors,...ramps])ridgeGeometryOwners.set(box,group.name||group.children[0]?.name||group.type);
     index(colliders, (cell, box) => cell.colliders.push(box));
     index(floors, (cell, box) => cell.floors.push(box));
     index(ramps, (cell, ramp) => cell.ramps.push(ramp));
   }
+  if (startedAt !== undefined) {
+    const endedAt = performance.now();
+    renderer.domElement.dispatchEvent(new CustomEvent('town-collision-index-profile', {
+      detail: { reason, startedAt, endedAt, totalMs: endedAt - startedAt, readMs,
+        groups: groups.length, boxesIndexed, cellReferences, chunks: chunks.size },
+      bubbles: true,
+    }));
+  }
   return chunks;
 }
-let walkGeometry = geometry();
+let walkGeometry = geometry('initial');
 // S-1 (分支窗 A): buildWestGeometry fills the west index declared beside
 // westCraterRoad above (the declaration must sit early: ensureWestCraterRoad
 // runs during module init, before this point in the file is reached).
@@ -1719,7 +1893,7 @@ function loadExtensionLandmark(plot:typeof extensionPlots[number]):Promise<void>
     ? Promise.all([import('./ice-palace-landmark-activity'), import('./ice-palace-slide')]) : undefined;
   const task=Promise.all([extensionBuilders[plot.id](), palaceModule]).then(([group, palace]) => {
     place(plot, group);
-    walkGeometry = geometry();
+    walkGeometry = geometry('landmark:'+plot.id);
     registerLandmarkActivities(plot.id, group);
     if (palace) registerIcePalaceActivities(group, palace[0].createIcePalaceLandmarkActivity, palace[1].createCastleIceSlideActivity);
   }).catch(error => {
@@ -1752,7 +1926,7 @@ async function loadBuildings() {
     group.userData = model;
     place(plot, group);
   }));
-  walkGeometry = geometry();
+  walkGeometry = geometry('building-models');
   const failed = results.filter(result => result.status === 'rejected').length;
   if (failed) console.warn(`${failed} 栋替换模型加载失败`);
 }
@@ -2350,7 +2524,7 @@ function prepareExtensionStreets() {
     extensionStreets = buildExtensionStreets(grid,(e,n,r)=>railway.keepClear(e,n,r)||!!productionRidge?.reserveRoad(e,n,r),districts.keepClear);
     scene.add(extensionStreets.group);
     craterExteriorDirty=true;
-    walkGeometry = geometry();
+    walkGeometry = geometry('extension-streets');
     activitySpots.push(...createCourtyardSeatSpots(extensionStreets, activityContext, canStandAtActivity));
     registerHomeDoors(extensionStreets.housePortals);
     const dogMailbox = extensionStreets.dogMailbox;
@@ -3631,9 +3805,47 @@ function zodiacAction(){
 }
 const zodiacArt=new Group();zodiacArt.name='server-zodiac-star-stones';
 const zodiacStoneGeometry=new BoxGeometry(.25,.34,.14),zodiacStoneMaterial=new MeshLambertMaterial({color:0xe8bc65,emissive:0x563100});
+let zodiacArtTrialKey='';
+let previousZodiacArtState:ReturnType<typeof presence.zodiacStars.read>;
+const zodiacStonePool:Mesh<BoxGeometry,MeshLambertMaterial>[]=[];
+function syncZodiacArtResident(){
+ const s=presence.zodiacStars.read();
+ zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
+ // Presence keeps the parsed snapshot object unchanged until a wire update,
+ // expiry, or disconnect. Keep pulsing every frame, but compare shape only on change.
+ if(s===previousZodiacArtState)return;
+ previousZodiacArtState=s;
+ const key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+ if(key===zodiacArtTrialKey)return;zodiacArtTrialKey=key;zodiacArt.clear();
+ if(!s){zodiacArt.removeFromParent();return;}
+ const target=s.domainId==='summit'?cloudRoute.scene:scene;
+ target.add(zodiacArt);
+ let used=0;
+ const add=(p:{east:number;north:number;height:number},lift:number)=>{
+  const slot=used++;
+  let mesh=zodiacStonePool[slot];
+  if(!mesh){
+   mesh=new Mesh(zodiacStoneGeometry,zodiacStoneMaterial);
+   // Only retain the bounded canonical roster; oversized, unexpected snapshots can GC.
+   if(slot<zodiacStarStoneIds.length)zodiacStonePool[slot]=mesh;
+  }
+  mesh.position.set(p.east,p.height+lift,-p.north);zodiacArt.add(mesh);
+ };
+ for(const stone of s.stones){
+  if(stone.phase==='origin'&&stone.origin&&!s.sites.find(p=>p.id===stone.id)?.authoredArt)add(stone.origin,stone.id==='dog'?.97:stone.id==='tiger'?.94:.55);
+  if(stone.phase==='dropped'&&stone.dropPosition)add(stone.dropPosition,.16);
+  if(stone.phase==='ring'&&s.domainId==='town'){
+   const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');
+   if(slot&&plot)add({east:plot.origin[0]+slot[0],height:plot.origin[2]+slot[1],north:plot.origin[1]-slot[2]},0);
+  }
+ }
+}
 let zodiacArtKey='';
-function syncZodiacArt(){
- const s=presence.zodiacStars.read(),key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
+function syncZodiacArt(now:number){
+ const s=presence.zodiacStars.read();
+ const seesTiger=Math.abs(x-mirrorTigerCircle.east)<35 && Math.abs(n-mirrorTigerCircle.north)<35;
+ mirrorSculptureIsland?.updateTigerCue(seesTiger?resolveMirrorTigerCue(s,nightMode):'none',now);
+ const key=s?JSON.stringify([s.domainId,s.stones,s.sites.map(p=>p.id)]):'';
  zodiacStoneMaterial.emissiveIntensity=s?.story?.phase==='resonance'?1.5+Math.sin(performance.now()/150)*.9:s?.firstKeyLit?1.4:1;
  if(key===zodiacArtKey)return;zodiacArtKey=key;zodiacArt.clear();
  if(!s){zodiacArt.removeFromParent();return;}
@@ -3922,6 +4134,7 @@ const moveKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown'
 const forwardKey = (code: string) => code === 'KeyW' || code === 'ArrowUp';
 const forwardHeld = () => keys.has('KeyW') || keys.has('ArrowUp');
 function lookAllowed() {
+  if(liveEntrySweeping)return false;
   return walking && !presence.goalBFlight.locked() && !presence.goalBSkyWing.locked() && !houseDoorTravel && !presence.chatFocused() && !museumOverlay() &&
     !townSettings.open && !placeCard.open && !museumVisit.dialog.open;
 }
@@ -3996,6 +4209,7 @@ touchJump.addEventListener('pointerdown', event => {
 });
 touchJump.addEventListener('click', requestJumpAction);
 addEventListener('keydown', e => {
+  if(liveEntrySweeping)return;
   if (townSettings.open || placeCard.open || museumVisit.dialog.open || presence.chatFocused() ||
       e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
   if(presence.goalBSkyWing.locked()){
@@ -4366,6 +4580,13 @@ let pendingGateStep:{from:A31GateFoot;to:A31GateFoot;entering:boolean}|undefined
 let gateTransferInFlight=false,outdoorTransferInFlight=false;
 type OutdoorTransferDomain='town'|'mountain'|'west';
 let pendingOutdoorTransfer:{source:OutdoorTransferDomain;target:OutdoorTransferDomain;foot:A31GateFoot}|undefined;
+function outdoorSeamFraction(from:number,to:number,boundary:number):number|undefined {
+ const d=to-from;
+ if(!Number.isFinite(from)||!Number.isFinite(to)||!Number.isFinite(boundary)||Math.abs(d)<1e-9)return;
+ if(from===boundary)return 0;
+ const t=(boundary-from)/d;
+ return t>=0&&t<=1?t:undefined;
+}
 function acceptedAt(domain:string,foot:A31GateFoot){
  const accepted=presence.acceptedWorldDomainFoot(),snapshot=presence.acceptedWorldDomainSnapshot();
  return !!accepted&&!!snapshot&&accepted.domainId===domain&&accepted.revision===snapshot.revision&&
@@ -4438,11 +4659,17 @@ function tryMove(nextX: number, nextN: number) {
   if(presence.currentRoom()==='west'&&undergroundDomain?.kind==='ready'&&undergroundDomain.returnShaft?.blocksSurface({east:x,north:n,height:ground},{east:nextX,north:nextN,height:ground}))return false;
   if(presence.currentRoom()==='west'&&undergroundDomain?.kind==='ready'&&undergroundDomain.firstShaft?.blocksStep({east:x,north:n,height:ground},{east:nextX,north:nextN,height:ground},presence.undergroundRuntime.read()?.firstShaft?.coverOpen===true))return false;
   let nextOutdoorDomain:OutdoorTransferDomain|undefined,sourceOutdoorDomain:OutdoorTransferDomain|undefined;
-  if(presence.persistentGuestMode()&&!cloudRoute.active()&&!homeReturn&&airHeight===undefined){
+  if(presence.persistentGuestMode()&&!cloudRoute.active()&&!homeReturn){
    const current=presence.currentRoom();
+   // Airborne input must remain in its accepted source domain until landing.
+   // Do not project a distant or wrong-domain foot onto a seam.
+   if(airHeight!==undefined&&((current==='town'&&(nextX<0||nextN>=a31OutdoorMountainNorth))||
+      (current==='west'&&nextX>0)||(current==='mountain'&&(nextN<a31OutdoorMountainNorth||nextX<1))))return false;
    if(current==='town'||current==='west'){
     if((current==='town'&&nextX<0)||(current==='west'&&nextX>0)){
-     const t=Math.abs(nextX-x)<1e-9?0:Math.max(0,Math.min(1,-x/(nextX-x)));
+     // A stale west/town domain must not project a distant local foot onto E0.
+     const t=outdoorSeamFraction(x,nextX,0);
+     if(t===undefined)return false;
      nextN=n+(nextN-n)*t;nextX=0;
      if(nextN>=westPresenceBounds.depth-bodyRadius||nextN<1)return false;
      sourceOutdoorDomain=current;nextOutdoorDomain=current==='town'?'west':'town';
@@ -4450,7 +4677,9 @@ function tryMove(nextX: number, nextN: number) {
     if(current==='west'&&nextN>=westPresenceBounds.depth-bodyRadius)return false;
    }else if(nextX<1)return false;
    if(!nextOutdoorDomain&&((current==='town'&&nextN>=a31OutdoorMountainNorth)||(current==='mountain'&&nextN<a31OutdoorMountainNorth))){
-    const t=Math.abs(nextN-n)<1e-9?0:Math.max(0,Math.min(1,(a31OutdoorMountainNorth-n)/(nextN-n)));
+    // Only a segment actually crossing the mountain boundary can start a transfer.
+    const t=outdoorSeamFraction(n,nextN,a31OutdoorMountainNorth);
+    if(t===undefined)return false;
     nextX=x+(nextX-x)*t;nextN=a31OutdoorMountainNorth;
     sourceOutdoorDomain=current as 'town'|'mountain';nextOutdoorDomain=current==='town'?'mountain':'town';
    }
@@ -4953,7 +5182,8 @@ function renderCloudRoute(frameSeconds: number,skyFrame:TownNightWeatherSkyFrame
   const actualSnow=mountainAssembly&&!roof&&!cabin&&walking&&airHeight===undefined&&support!==undefined&&Math.abs(support-ground)<.18
     ?mountainAssembly.summitSnowAt(x-mountainAssembly.group.position.x,n+mountainAssembly.group.position.z):undefined;
   const coldDepth=actualSnow!==undefined&&Number.isFinite(actualSnow)?Math.max(0,Math.min(1,actualSnow)):0;
-  ceremonyFrost.setExposure(weather.intensity,coldDepth,coldDepth>=.25?'dark-snow':'none',hasFrostCeremonyRelief(ceremonyState),1,sledRide.active());
+  ceremonyFrost.setExposure(weather.intensity,coldDepth,coldDepth>=.25?'dark-snow':'none',hasFrostCeremonyRelief(ceremonyState),
+    regionalWeatherFrostScale(weatherState,local?.weather.severity,roof||!!cabin,ceremonyState.phase==='ordinary'),sledRide.active());
   ceremonyFrost.update(summitDt);
   const fog=cloudRoute.scene.fog as Fog;
   applySouthWeatherPresentation(cloudRoute.scene,fog,weather,skyFrame,particleDensityScale(),local?.weather);
@@ -5147,15 +5377,17 @@ function renderGoalADomain(frameSeconds: number) {
 
 const renderLifecycle = installRenderLifecycle(document, window, renderer.domElement,
   () => presence.update(0, false), () => { previous = performance.now(); });
-renderer.setAnimationLoop(now => {
-  if (!renderLifecycle.active()) return;
-  syncZodiacArt();
+const craterSharedBudgetTrial=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.has('pCraterSharedWarmBudget');
+function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
+  if(craterSharedBudgetTrial&&westCraterRoad)markCraterInteractiveFrameStart(westCraterRoad.group,performance.now());
+  if (entryYaw===undefined&&!renderLifecycle.active()) return;
+  syncZodiacArt(now);
   const frameSeconds = Math.max(0, now - previous) / 1000;
   const dt = Math.min(.25, frameSeconds);
   previous = now;
   // The root entry awaits the real D2 staging behind the existing loading
   // screen. Do not render or accept movement into a half-built world.
-  if(document.body.classList.contains('town-entry-pending'))return;
+  if(entryYaw===undefined&&document.body.classList.contains('town-entry-pending'))return;
   const flightState=presence.goalBFlight.snapshot();
   if(flightState?.assembly)productionRidge?.terrace?.starport.show(flightState.assembly);
   if(presence.goalBFlight.locked()){renderAcceptedFlight(frameSeconds);return;}
@@ -5177,7 +5409,7 @@ renderer.setAnimationLoop(now => {
     if(presence.goalBSkyWing.snapshot()?.record.checkpoint?.status==='rejected')announceActivity('雪翼路线受阻，恢复服务端最后受理的天空城脚点。');
    }
   }
-  if (presence.currentRoom() === 'sky') {skyCityScene.add(skyCityHost.frame); renderSkyCity(frameSeconds); return; }
+  if (presence.currentRoom() === 'sky') {skyCityHost.attach(skyCityScene); renderSkyCity(frameSeconds); return; }
   if (presence.currentRoom() === 'weiyang-hub') { renderWeiyang(frameSeconds); return; }
   elevatorPanel.hidden=true;elevatorPresented=false;
   if (presence.currentRoom().startsWith('alien-')) { renderGoalADomain(frameSeconds); return; }
@@ -5291,6 +5523,7 @@ renderer.setAnimationLoop(now => {
         Math.max(1, Math.hypot(forward, right));
       const east = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed;
       const north = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed;
+      // Dropped vertical time is recovered once by walkClock below.
       interpolation = walkClock.advance(frameSeconds, () => {
         walkPrevious.copy(walkCurrent);
         if (sledRide.active()) { sledWasRiding = true; sledSpeedBeforeStop = sledRide.speed(); }
@@ -5349,7 +5582,7 @@ renderer.setAnimationLoop(now => {
         // Only an already rising/falling ordinary visitor can use this debt.
         if (!presence.persistentGuestMode() || (room !== 'town' && room !== 'mountain') ||
             homeReturn || dreamInMine() || sledRide.active() || sledRide.recovering() ||
-            airHeight === undefined || airHeight <= ground + .10) return;
+            airHeight === undefined) return;
         for (let i = 0; i < dropped && airHeight !== undefined; i++) stepJump(townPhysicsDelta);
         storeWalkView(walkCurrent);
         walkPrevious.copy(walkCurrent);
@@ -5364,7 +5597,7 @@ renderer.setAnimationLoop(now => {
     const dip = landingPose === 'prone' ? 1.21 : reduceSnowEffects.matches ? 0 : .22 * landingFeedback.compression();
     const landingTilt = landingPose === 'prone' && !reduceSnowEffects.matches ? Math.min(pitch, -.24) : pitch;
     const dreamDip = dreamMotion.wakeProgress === undefined ? 0 : (1 - dreamMotion.wakeProgress) * 1.2;
-    faceFrom(walkRender.x, -walkRender.z, walkRender.y - dip - dreamDip, yaw + dreamMotion.yaw, landingTilt + dreamMotion.pitch);
+    faceFrom(walkRender.x, -walkRender.z, walkRender.y - dip - dreamDip, yaw + dreamMotion.yaw + (entryCameraParity ? entryYaw ?? 0 : 0), landingTilt + dreamMotion.pitch);
     const dreamSway = dreamTripActive && dreamChain
       ? dreamChain.swayRoll((now - dreamTripStartedAt) / 1000) : 0;
     const dreamRoll = dreamMotion.roll + dreamSway;
@@ -5379,6 +5612,11 @@ renderer.setAnimationLoop(now => {
     const lifeText=combat?.survival?' · 生命 '+Math.ceil(combat.survival.health)+'/'+combat.survival.maxHealth:'';
     const guardianText=combat?.guardian?.pose==='fighting'?' · 守库 '+['','石躯','冰甲','双核'][combat.guardian.stage]+' '+Math.ceil(combat.guardian.stageRemaining)+'/'+combat.guardian.stageHealth+(combat.guardian.stage===3?' '+({stone:'石核',ice:'冰核',both:'双核',neither:'无'}[combat.guardian.coreWindow]):'')+(combat.guardian.warning?' · '+(combat.guardian.warning.kind==='sweep'?'横扫预警':'冰掷预警'):''):'';
     element('position').textContent = `东 ${x.toFixed(1)} m · 北 ${n.toFixed(1)} m · ${mineGuidance?.mode==='keep-crouched'?'蹲行':movement}${mineGuidance?' · '+mineGuidance.label:''}${lifeText}${guardianText}`;
+  }
+  // After ordinary camera placement and before geometry/visibility decisions.
+  // This only changes a hidden render camera, never the player yaw sent to Presence.
+  if(entryYaw!==undefined&&!entryCameraParity) {
+    faceFrom(camera.position.x,-camera.position.z,camera.position.y,yaw+entryYaw,pitch);
   }
   if (!walking || !moveAllowed() || !skatesOnIce()) presenceSkateSpeed = 0;
   const poseSession = presence.selfId();
@@ -5717,7 +5955,8 @@ renderer.setAnimationLoop(now => {
   }
   // H1 sledding exemption: mobility factor stays 1; while sledding the frost
   // tracker pauses exposure growth and thaws (town-frost sledding parameter).
-  ceremonyFrost.setExposure(effectiveSnowIntensity, coldDepth, coldSurface, hasFrostCeremonyRelief(ceremonyState), 1, sledRide.active());
+  ceremonyFrost.setExposure(effectiveSnowIntensity, coldDepth, coldSurface, hasFrostCeremonyRelief(ceremonyState),
+    regionalWeatherFrostScale(outdoorWeather,regionalWeather?.weather.severity,indoors||!!boardingGround,ordinaryBellHours),sledRide.active());
   ceremonyFrost.update(dt);
   stageActivity.syncCeremony(ceremonyState.now, walking ? x : Infinity, n);
   if (hourlyBellsRemaining && ceremonyState.now >= nextHourlyBell) {
@@ -5849,5 +6088,14 @@ renderer.setAnimationLoop(now => {
     photoFilename = undefined;
     downloadTownCanvas(renderer.domElement, filename);
   }
+}
+const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
+renderer.setAnimationLoop(now=>{
+  if(!stageTimeTrace){drawTownFrame(now);return;}
+  const start=performance.now();
+  try{drawTownFrame(now);}
+  finally{
+    const ms=performance.now()-start;
+    if(ms>=12)document.dispatchEvent(new CustomEvent('town-cpu-stage-trace',{detail:{kind:'whole-town-frame',start,ms}}));
+  }
 });
-

@@ -39,7 +39,7 @@ const source = {
 };
 await writeFile(join(out, 'source.json'), JSON.stringify(source, null, 2));
 const build = spawn(process.execPath, [vite, 'build', '--mode', 'town-preview', '--outDir', web], {
-  cwd: viewer, windowsHide: true, stdio: 'inherit', env: process.env,
+  cwd: viewer, windowsHide: true, stdio: 'inherit', env: {...process.env, VITE_TOWN_RELEASE: source.commit},
 });
 const buildCode = await new Promise((resolveBuild, reject) => {
   build.once('error', reject);
@@ -47,7 +47,7 @@ const buildCode = await new Promise((resolveBuild, reject) => {
 });
 assert.equal(buildCode, 0);
 
-const childEnv = {...process.env,
+const childEnv = {...process.env, TOWN_RELEASE: source.commit,
   PRESENCE_HOST: '127.0.0.1', PRESENCE_PORT: '0', PRESENCE_UNIFIED_DOMAINS: 'on',
   PRESENCE_PERSISTENT_GUESTS: 'on', PRESENCE_GUEST_LEDGER_DIR: ledger,
   PRESENCE_LOCAL_WEB_DIR: web, TEST_FIREWORKS: 'off',
@@ -72,7 +72,8 @@ const saved = new Map(['ZA22_HARDWARE', 'P_TURN_THREE', 'P_TURN_PERSISTENT', 'P_
   'P_TURN_ARMS', 'P_TURN_STEPS', 'P_TURN_TRACE', 'P_TURN_LIFECYCLE', 'P_TURN_WARM', 'CHROMIUM_PATH']
   .map(key => [key, process.env[key]]));
 try {
-  const deadline = Date.now() + 90_000;
+  // The real mounted town builds terrain and certifies routes on startup.
+  const deadline = Date.now() + 210_000;
   let origin;
   while (!origin && Date.now() < deadline) {
     if (server.exitCode !== null) throw new Error(`Mounted Presence exited ${server.exitCode}: ${serverOutput}`);

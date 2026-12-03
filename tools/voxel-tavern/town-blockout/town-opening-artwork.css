@@ -1,0 +1,48 @@
+.town-opening-keyframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  animation: town-opening-in 580ms ease-out both;
+}
+.town-opening-keyframe-leaving {
+  z-index: 1;
+  animation: none;
+}
+.town-entry-vista.town-opening-has-image b,
+.town-entry-vista.town-opening-no-motion b { animation: none; }
+.town-opening-no-motion .town-opening-keyframe { animation: none; }
+@keyframes town-opening-in { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .town-opening-keyframe { animation: none; }
+}
+
+/* Cover the loading screen, not the game. The foreground controls stay usable
+   on narrow screens and when the optional image cannot be loaded. */
+#town-entry {
+  isolation: isolate;
+  align-items: end;
+  padding: max(24px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) max(32px, 8vh, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+#town-entry .town-entry-content { width: min(100%, 520px); }
+#town-entry .town-entry-content > :not(.town-entry-vista) { position: relative; z-index: 1; }
+#town-entry .town-entry-vista {
+  position: absolute; inset: 0; z-index: 0;
+  height: auto; margin: 0; border: 0; border-radius: 0;
+  pointer-events: none;
+}
+#town-entry .town-opening-keyframe { object-fit: cover; }
+#town-entry .town-entry-vista::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(180deg, transparent 40%, #0a122180 62%, #0a1221f2 91%);
+}
+#town-entry:has(.town-entry-vista[hidden]) { align-items: center; }
+@media (max-height: 480px) {
+  #town-entry { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}

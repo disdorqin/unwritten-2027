@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>UNWRITTEN 2027 · 未写镇 3.5 体验版</title>
+  <title>UNWRITTEN 2027 · 未写镇 3.6 热修候选</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23243e52'/%3E%3Cpath d='M32 9v46M12 20l40 24M12 44l40-24' stroke='%23d9f2ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./town-blockout/style.css">
   <link rel="stylesheet" href="./town-blockout/town-panel.css">
@@ -16,31 +16,85 @@
       if (!moduleFailure && !startupError) return;
       const showFailure = () => {
         if (!document.body.classList.contains('town-entry-pending')) return;
-        document.getElementById('town-entry-loading').hidden = true;
-        document.getElementById('town-entry-error').hidden = false;
-        document.getElementById('town-entry-retry').hidden = false;
+        const failure = document.getElementById('town-entry-error');
+        if (failure.dataset.townFailure) return;
+        failure.dataset.townFailure = moduleFailure ? 'resource' : 'startup';
+        for (const id of ['town-entry-loading','town-entry-progress','town-entry-hint','town-entry-vista']) {
+          document.getElementById(id).hidden = true;
+        }
+        failure.hidden = false;
+        if (moduleFailure) {
+          failure.textContent = '有小镇资源没有加载成功。请检查网络后重试。';
+          // This works even when the app module (and copy handler) never ran.
+          const link = document.getElementById('town-entry-link');
+          link.value = location.href;
+          link.hidden = false;
+        }
+        document.getElementById('town-entry-retry').hidden = !moduleFailure;
       };
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', showFailure, { once: true });
       } else showFailure();
     }, true);
+    // Do not retry a module in the same document after partial evaluation.
+    // A manual, version-checked navigation gives it a fresh module map.
+    let townEntryReloadPending = false;
+    addEventListener('click', async event => {
+      const button = document.getElementById('town-entry-retry');
+      const failure = document.getElementById('town-entry-error');
+      const status = document.getElementById('town-entry-retry-status');
+      if (event.target !== button || button.hidden || failure.dataset.townFailure !== 'resource' ||
+          !document.body.classList.contains('town-entry-pending') || townEntryReloadPending) return;
+      townEntryReloadPending = true;
+      button.disabled = true;
+      status.hidden = false;
+      status.textContent = '正在核对服务器版本…';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      let navigating = false;
+      try {
+        const healthURL = new URL('/healthz', location.origin);
+        const health = await fetch(healthURL, { cache: 'no-store', redirect: 'error', signal: controller.signal });
+        const contentType = health.headers.get('content-type') || '';
+        if (!health.ok || health.url !== healthURL.href || !/^text\/plain\b/i.test(contentType)
+            || Number(health.headers.get('content-length')) > 128) throw Error('Unverified server response');
+        if (!/^town-preview [a-f0-9]{40}$/.test((await health.text()).trim())) throw Error('Unverified server release');
+        if (button.hidden || failure.dataset.townFailure !== 'resource' ||
+            !document.body.classList.contains('town-entry-pending')) return;
+        status.textContent = '服务器版本已确认，正在重新加载…';
+        location.reload();
+        navigating = true;
+      } catch {
+        status.textContent = '暂时未能确认服务器版本。请检查网络，或复制链接到系统浏览器打开。';
+      } finally {
+        clearTimeout(timer);
+        if (!navigating) {
+          townEntryReloadPending = false;
+          button.disabled = false;
+        }
+      }
+    });
   </script>
   <script type="module" src="./town-blockout/town-entry.ts"></script>
 </head>
 <body class="town-entry-pending">
   <section id="town-entry" aria-labelledby="town-entry-title">
     <div class="town-entry-content">
-      <h1 id="town-entry-title">进入未写镇 3.5</h1>
-      <p id="town-entry-loading" role="status">正在加载小镇…</p>
+      <h1 id="town-entry-title">进入未写镇 3.6</h1>
+      <div id="town-entry-vista" class="town-entry-vista" aria-hidden="true"><span></span><i></i><b></b></div>
+      <p id="town-entry-loading" role="status">正在准备小镇地图…</p>
+      <progress id="town-entry-progress" max="1" aria-label="小镇准备阶段"></progress>
+      <p id="town-entry-hint" class="town-entry-hint">雪地、街灯和远山正在就位。准备好后就能走进未写镇。</p>
       <p id="town-entry-guide" hidden>内置浏览器可能限制转向。请点右上角菜单，选择「在浏览器中打开」，也可以继续进入并拖动转向。</p>
-      <p id="town-entry-error" role="alert" hidden>小镇没有加载成功。请重试，或在系统浏览器中打开。</p>
+      <p id="town-entry-error" role="alert" hidden>小镇启动时遇到异常。请复制链接在系统浏览器中打开。</p>
       <div class="town-entry-actions">
         <button type="button" id="town-entry-copy" hidden>复制链接</button>
         <button type="button" id="town-entry-continue" hidden>继续进入</button>
-        <button type="button" id="town-entry-retry" onclick="location.reload()" hidden>重试加载</button>
+        <button type="button" id="town-entry-retry" hidden>核对版本并重新加载</button>
       </div>
       <input id="town-entry-link" aria-label="小镇链接" readonly hidden>
       <output id="town-entry-copy-status" role="status" hidden></output>
+      <output id="town-entry-retry-status" role="status" hidden></output>
     </div>
   </section>
   <main id="scene" aria-label="雪镇三维场景"></main>

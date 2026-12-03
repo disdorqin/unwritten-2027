@@ -56,8 +56,12 @@ test('Goal-B expedition adapter enters and returns from all six GA21 rooms throu
   socket.send(JSON.stringify({ type: 'join', name: 'ga21-test' }));
   await eventually(() => messages.find(message => message.type === 'join' && message.self));
 
+  const hubGate = { east: 12, north: 5, height: 0 };
+  const hubRegistration=defaultPresenceWorldDomains.find(domain=>domain.id==='weiyang-hub')!;
+  const hubLocal=worldFootToPresenceLocal(hubRegistration,hubGate);
+  assert.ok(hubLocal,'the gate must fit the hub wire-coordinate frame');
   let revision = 0, acceptedSequence = 1;
-  socket.send(pose(12, 5, 0, acceptedSequence));
+  socket.send(pose(hubLocal.east,hubLocal.north,hubLocal.height,acceptedSequence));
   // The production ingress is token-bucket limited to 10 accepted poses/s.
   // Pace this server-level traversal like a real client instead of relying on
   // the two-packet burst and accidentally testing packet drops.
@@ -96,8 +100,7 @@ test('Goal-B expedition adapter enters and returns from all six GA21 rooms throu
       { east: 256, north: 256, height: 7 });
     acceptedSequence = (acceptedSequence + 2) & 0xffff; // return pose plus server landing each advance one sequence
 
-    const hubGate = { east: 12, north: 5, height: 0 };
-    socket.send(pose(hubGate.east, hubGate.north, hubGate.height, (acceptedSequence + 1) & 0xffff));
+    socket.send(pose(hubLocal.east,hubLocal.north,hubLocal.height,(acceptedSequence+1)&0xffff));
     await delay(120);
     await eventually(() => messages.find(message => message.type === 'world-domain-foot' && message.domain === 'weiyang-hub' &&
       Math.hypot(message.foot.east - hubGate.east, message.foot.north - hubGate.north, message.foot.height - hubGate.height) < .02));

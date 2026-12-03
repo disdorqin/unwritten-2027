@@ -66,13 +66,14 @@ export async function productionTurnProfile(origin, out) {
     localStorage.setItem('unwritten.quality.tier.v1','smooth');
     const p = WebGLProbe.install(WebGL2RenderingContext.prototype);
     const d = ShaderDigest.install(WebGL2RenderingContext.prototype);
-    const rows = [], longTasks = [], refresh=[];
+    const rows = [], longTasks = [], refresh=[], lateShaderWarm=[];
+    document.addEventListener('town-p-late-shader-warm', ({detail})=>lateShaderWarm.push(detail));
     document.addEventListener('town-p-proxy-refresh', ({detail})=>refresh.push(detail));
     new PerformanceObserver(list => longTasks.push(...list.getEntries().map(({startTime,duration})=>({startTime,duration})))).observe({entryTypes:['longtask']});
     let latest, last;
     document.addEventListener('town-p1-render-profile', ({detail})=>{
-      const {draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs} = detail;
-      latest={draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs};
+      const {draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,externalExcluded,externalLightCount,globalLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs} = detail;
+      latest={draws,tris,renderCpuMs,gpuMs,excludedLights,paddedLights,consideredLights,externalExcluded,externalLightCount,globalLights,geometries,textures,pendingCells,pendingIndices,pendingProps,programs};
     });
     document.addEventListener('town-frame-profile', ({detail})=>{
       if(latest) Object.assign(latest,{
@@ -88,10 +89,10 @@ export async function productionTurnProfile(origin, out) {
       latest=undefined; last=t; p.beginFrame(); d.reset(); requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    window.__turnCapture={rows,longTasks,refresh};
+    window.__turnCapture={rows,longTasks,refresh,lateShaderWarm};
   `},bundle:true,write:false,format:'iife',platform:'browser'});
   for(const mode of arms){
-    assert.ok(['baseline','stable','legacy-refresh','legacy-ring'].includes(mode));
+    assert.ok(['baseline','stable','legacy-refresh','legacy-ring','late-shader-warm'].includes(mode));
     const args=hardware?['--use-gl=angle','--use-angle=d3d11']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
     if(cold) args.push('--disable-gpu-shader-disk-cache','--disable-gpu-program-cache');
     const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args});
@@ -110,7 +111,7 @@ export async function productionTurnProfile(origin, out) {
         if(typeof payload==='string'){try{const m=JSON.parse(payload);if(m.type==='join'&&m.self)arm.join={persistent:m.persistentGuest===true,domain:m.worldDomain};}catch{}}
       });});
       const start=Date.now();
-      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure&pProxyRefreshReview'+(mode==='stable'?'&pStablePointLights':mode==='legacy-refresh'?'&pLegacyProxyRefresh':mode==='legacy-ring'?'&pLegacyCraterRing':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
+      await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure&pProxyRefreshReview'+(mode==='stable'?'&pStablePointLights':mode==='legacy-refresh'?'&pLegacyProxyRefresh':mode==='legacy-ring'?'&pLegacyCraterRing':mode==='late-shader-warm'?'&pLateShaderWarm':''),origin).href,{timeout:120000,waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,{},{timeout:120000});
       assert.ok(await page.locator('#town-entry-error').evaluate(e=>e.hidden),'Entry failed');
       if(await page.locator('#town-entry-continue').isVisible())await page.locator('#town-entry-continue').click();
@@ -175,6 +176,7 @@ export async function productionTurnProfile(origin, out) {
       await page.evaluate(()=>document.dispatchEvent(new CustomEvent('town-p1-perf-control',{detail:{enabled:true}})));
       if(process.env.P_TURN_LIFECYCLE==='1'&&arm===report.arms.at(-1)&&report.arms.length===arms.length)arm.lifecycle=await verifyLifecycle(page);
       arm.proxyRefresh=await page.evaluate(()=>window.__turnCapture.refresh);
+      arm.lateShaderWarm=await page.evaluate(()=>window.__turnCapture.lateShaderWarm);
       assert.ok(arm.presenceFrames>0,'No real Presence frames');
       if(report.persistent)assert.equal(arm.join?.persistent,true,'No persistent guest acceptance');
     }catch(e){arm.failure=String(e.stack??e);throw e;}

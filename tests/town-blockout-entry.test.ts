@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { createTownEntry, isMobileChatBrowser } from '../tools/voxel-tavern/town-blockout/town-entry';
+import { createTownEntry, describeTownEntryFailure, isMobileChatBrowser } from '../tools/voxel-tavern/town-blockout/town-entry';
 
 test('the entry guide identifies mobile WeChat and message-app QQ', () => {
   assert.equal(isMobileChatBrowser('Mozilla/5.0 (Linux; Android 14) Mobile MicroMessenger/8.0.50'), true);
@@ -50,7 +50,7 @@ test('a failed module request displays the static retry before any module can ru
   assert.ok(code);
   class ScriptElement { type = 'module'; }
   const loading = { hidden: false };
-  const error = { hidden: true };
+  const error = { hidden: true, textContent: '', dataset: {} as Record<string, string> };
   const retry = { hidden: true };
   const elements: Record<string, { hidden: boolean }> = {
     'town-entry-loading': loading, 'town-entry-error': error, 'town-entry-retry': retry,
@@ -81,6 +81,14 @@ test('a failed module request displays the static retry before any module can ru
   onError!({ target: new ScriptElement() });
   onDocumentReady!();
   assert.deepEqual([loading.hidden, error.hidden, retry.hidden], [true, false, false]);
+  error.dataset.townFailure = 'webgl';
+  error.textContent = 'WebGL 2';
+  retry.hidden = true;
+  onError!({ target: new ScriptElement() });
+  onDocumentReady!();
+  assert.equal(error.textContent, 'WebGL 2');
+  assert.equal(retry.hidden, true);
+  delete error.dataset.townFailure;
   pending = false;
   error.hidden = true;
   onError!({ target: new ScriptElement() });
@@ -92,4 +100,21 @@ test('a failed module request displays the static retry before any module can ru
   let reloads = 0;
   runInNewContext(retryClick, { location: { reload: () => { reloads++; } } });
   assert.equal(reloads, 1);
+});
+
+
+test('WebGL errors do not present a pointless network retry', () => {
+  for (const message of ['Error creating WebGL context.', 'Error creating WebGL context with your selected attributes.']) {
+    const detail = describeTownEntryFailure(new Error(message));
+    assert.equal(detail.kind, 'webgl');
+    assert.equal(detail.retry, false);
+    assert.match(detail.message, /WebGL 2/);
+  }
+});
+
+test('resource fetch errors are retryable; other startup errors remain distinct', () => {
+  assert.equal(describeTownEntryFailure(new TypeError('Failed to fetch dynamically imported module: town.js')).kind, 'resource');
+  assert.equal(describeTownEntryFailure(new Error('Unable to preload CSS for town.css')).retry, true);
+  assert.equal(describeTownEntryFailure(new Error('unexpected renderer state')).kind, 'startup');
+  assert.equal(describeTownEntryFailure(new Error('unexpected renderer state')).retry, false);
 });

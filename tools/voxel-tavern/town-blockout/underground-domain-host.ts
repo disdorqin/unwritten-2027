@@ -27,6 +27,7 @@ import {mountR30HorseSeat,type R30HorseSeatBridge} from './town-c-r30-horse-seat
 import {createR30DeepAssembly,type R30DeepAssemblyBridge,r30LinkDomain} from './town-c-r30-deep-assembly.js';
 import {mountR30ThinWallArt} from './town-c-r30-thin-wall-art.js';
 import {mountR30ReturnBay} from './town-c-r30-return-bay.js';
+import {mountU36FirstMineDressing} from './town-c-r36-first-mine-dressing';
 import {mountProductionReturnShaft} from './town-c-r30-return-shaft-production';
 import {r30ReturnRelocationCandidate as returnPlan} from './town-c-r30-return-relocation-candidate';
 import {mountR30MainlineHost,type R30MainlineBridge} from './town-c-r30-mainline-host.js';
@@ -488,6 +489,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
   const basisZW = mounted.toWorld([0, 0, 1]);
   const thinWalls=mountR30ThinWallArt(mounted.group,worldOf,mine.expansion?.hasThinWalls===true);
   const returnShaft=options.returnShaftRide&&mine.hasReturnBay?mountProductionReturnShaft({road,mine:mounted.group,parent,installMineCut:mounted.installReturnBayCut,...options.returnShaftRide}):undefined;
+  const disposeU36Art=options.enableCaveDetails!==false ? mountU36FirstMineDressing(mounted.group,!!returnShaft) : undefined;
   const returnBay=mountR30ReturnBay(mounted.group,mine.hasReturnBay&&!returnShaft,worldOf);
   let openThinWalls:ReadonlySet<string>=new Set();
   let interlayerLift:ReturnType<typeof mountR30InterlayerLift>|undefined;
@@ -786,7 +788,7 @@ export function mountUndergroundDomainHost(options: Readonly<{
       lowerApertureOpen=!!cue&&!cue.arrived;
       deepHost.mounted?.syncLiftAperture();
     }
-  },dispose(){returnShaft?.dispose();firstShaft?.dispose();caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();mineSnow?.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
+  },dispose(){disposeU36Art?.();returnShaft?.dispose();firstShaft?.dispose();caveDisposed=true;caveDetails.dispose();for(const entry of caveUnregister.values())entry.unregister();caveUnregister.clear();caveAssets?.dispose();caveAssets=undefined;horseSeat?.dispose();acoustics?.dispose();approachStory?.dispose();if(tutorialCart?.kind==='ready')tutorialCart.dispose();deepRetreat.dispose();mineSnow?.dispose();waterReadout?.dispose();crouchRoute.dispose();deepBank?.dispose();shallowWayfinding?.dispose();shallowGallery?.dispose();encounterArt?.dispose();oreArt?.dispose();workfaceDressing?.kind==='ready'&&workfaceDressing.dispose();if(mainline?.kind==='ready')mainline.dispose();returnBay.dispose();thinWalls.dispose();deepAssembly.dispose();c2Consumer?.dispose();crystalHost?.dispose();interlayerLift?.dispose();deepHost.dispose();mounted.dispose()}};
   return {
     kind: 'ready', registration, mounted:composed, passageAt, shaftContract,firstShaft,returnShaft,deepHost,interlayerLift,crystalHost,deepAssembly,thinWalls,returnBay,mainline,tutorialCart,approachStory,acoustics,soundSites,oreSurvey,oreArt,oreActions,encounterSurvey,encounterArt,mineSnow,shallowGallery,shallowWayfinding,deepBank,crouchRoute,waterReadout,deepRetreat,workfaceDressing,caveDetails:caveDetails.status,
     crouchGuidance(){const foot=options.readAcceptedDomainFoot?.();if(foot?.domainId!==undergroundMineLanding.domainId)return;const local=toLocal?.(foot);if(!local)return;const q=passageAt(foot.east,foot.north,'crouching');if(!q||Math.abs(q.floor-foot.height)>.25)return;return crouchRoute.guidance(local[0],local[2])},

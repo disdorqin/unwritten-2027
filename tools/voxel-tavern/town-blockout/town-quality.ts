@@ -25,14 +25,25 @@ export const qualityTierParams: Record<QualityTier, QualityTierParams> = {
 
 export const qualityTierOrder: readonly QualityTier[] = ['smooth', 'balanced', 'fine'];
 
+function isQualityTier(value: unknown): value is QualityTier {
+  return value === 'smooth' || value === 'balanced' || value === 'fine';
+}
+
 export function parseQualityTier(value: unknown): QualityTier {
-  return value === 'smooth' || value === 'balanced' || value === 'fine' ? value : qualityTierDefault;
+  return isQualityTier(value) ? value : qualityTierDefault;
+}
+
+export function isMobileQualityDevice(userAgent: string, platform = '', touchPoints = 0): boolean {
+  // iPadOS may expose a desktop Macintosh user agent (and MacIntel platform).
+  // Touch-capable Windows/Linux laptops keep the existing desktop default.
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(userAgent) ||
+    (platform === 'MacIntel' && touchPoints > 1 && /\bMacintosh\b/i.test(userAgent));
 }
 
 // On a first visit from a touch-first mobile device, prefer the lower GPU budget.
 // Explicit saved choices always win; desktop keeps the existing default.
 export function initialQualityTier(stored: unknown, mobile: boolean): QualityTier {
-  return stored === null || stored === undefined ? (mobile ? 'smooth' : qualityTierDefault) : parseQualityTier(stored);
+  return isQualityTier(stored) ? stored : (mobile ? 'smooth' : qualityTierDefault);
 }
 
 let current: QualityTier = qualityTierDefault;
@@ -41,7 +52,8 @@ let loaded = false;
 export function qualityTier(): QualityTier {
   if (!loaded) {
     loaded = true;
-    const mobile = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const mobile = typeof navigator !== 'undefined' &&
+      isMobileQualityDevice(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
     current = initialQualityTier(undefined, mobile);
     try {
       current = initialQualityTier(globalThis.localStorage?.getItem(qualityTierKey), mobile);

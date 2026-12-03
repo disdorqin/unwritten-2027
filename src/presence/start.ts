@@ -185,7 +185,9 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
     ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
-      clientLedGuestMotion:process.env.PRESENCE_CLIENT_LED_MOTION==='1',
+      // Casual world: ordinary movement must not snap back to a pedestrian
+      // prediction anchor. Strict mode remains an explicit rollback option.
+      clientLedGuestMotion:process.env.PRESENCE_CLIENT_LED_MOTION!=='0',
       undergroundRuntime:composeMountedUndergroundRuntimes(cablePolicy.undergroundRuntime,cablePolicy.firstShaftPolicy?.runtime,cablePolicy.returnShaftPolicy?.runtime,cablePolicy.undergroundGameplayRuntime,cablePolicy.undergroundForgeRuntime,cablePolicy.undergroundVaultRuntime,cablePolicy.undergroundCombatRuntime,cablePolicy.undergroundMineCombatRuntime,cablePolicy.undergroundCrystalRuntime,cablePolicy.undergroundPumpRuntime)}:
       options.resolveCableRideRequest?{resolveCableRideRequest:options.resolveCableRideRequest}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsSummitWingClaim?{summitWingInventory:{store:undergroundInventory,supportsFoot:cablePolicy.supportsSummitWingClaim}}:{}),

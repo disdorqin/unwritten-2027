@@ -127,6 +127,20 @@ function paths() {
   strip([[-31,-18],[-32,-19.9]],2.25,671);
   strip([[8,29],[12,33]],2.5,701);
   strip([[15,20],[15,12],[15,7],[16,1],[16,-2]],2.6,741);
+  // Inlay signs in the existing paving buffer: no separate draw or collider.
+  const towerInk = new Color('#c1d7d4'), wingInk = new Color('#dbc18b');
+  for (const [x, z, dx, dz] of [
+    [-14, 25, 0, -1], [-14, 12, 0, -1], [-14, -4, 0, -1],
+    [-9, -16, 1, -1], [-4, -21, 1, -1],
+    [-14, 46, 0, 1], [-14, 56, 0, 1],
+  ] as const) {
+    const n = Math.hypot(dx, dz), fx = dx/n, fz = dz/n;
+    const point = (forward: number, side: number): Point =>
+      [x + fx*forward - fz*side, .045, z + fz*forward + fx*side];
+    const ink = dz < 0 ? towerInk : wingInk;
+    path.triangle(point(.65, 0), point(.05, -.40), point(.05, .40), ink);
+    path.panel(point(.05, -.13), point(-.36, -.13), point(-.36, .13), point(.05, .13), ink);
+  }
   return path.mesh('spring-road-and-landing-lane');
 }
 

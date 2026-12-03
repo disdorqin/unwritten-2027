@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "kind": "illustrated-keyframes-not-motion-frames",
+  "totalBytes": 539454,
+  "frames": [
+    {
+      "file": "01-town-01-e1f84af924e2.webp",
+      "scene": "town",
+      "width": 810,
+      "height": 298,
+      "bytes": 47126
+    },
+    {
+      "file": "01-town-04-9a3db5183d1f.webp",
+      "scene": "town",
+      "width": 810,
+      "height": 298,
+      "bytes": 53034
+    },
+    {
+      "file": "02-crater-01-7a8b19b263d5.webp",
+      "scene": "crater",
+      "width": 810,
+      "height": 298,
+      "bytes": 47084
+    },
+    {
+      "file": "02-crater-04-1b4b1c78fe1c.webp",
+      "scene": "crater",
+      "width": 810,
+      "height": 298,
+      "bytes": 55084
+    },
+    {
+      "file": "03-mountain-01-94569ecabacc.webp",
+      "scene": "mountain",
+      "width": 810,
+      "height": 297,
+      "bytes": 37438
+    },
+    {
+      "file": "03-mountain-04-94656c4f791d.webp",
+      "scene": "mountain",
+      "width": 810,
+      "height": 297,
+      "bytes": 38080
+    },
+    {
+      "file": "04-crystal-01-1dd805bbddcd.webp",
+      "scene": "crystal",
+      "width": 810,
+      "height": 297,
+      "bytes": 42852
+    },
+    {
+      "file": "04-crystal-04-1b53d65bf183.webp",
+      "scene": "crystal",
+      "width": 810,
+      "height": 297,
+      "bytes": 45524
+    },
+    {
+      "file": "05-sky-01-c8d760c78dc4.webp",
+      "scene": "sky",
+      "width": 810,
+      "height": 298,
+      "bytes": 47512
+    },
+    {
+      "file": "05-sky-04-35c43e2c9001.webp",
+      "scene": "sky",
+      "width": 810,
+      "height": 298,
+      "bytes": 51912
+    },
+    {
+      "file": "06-space-01-d92200fe6ecc.webp",
+      "scene": "space",
+      "width": 810,
+      "height": 298,
+      "bytes": 32592
+    },
+    {
+      "file": "06-space-04-ee293d2dcf3c.webp",
+      "scene": "space",
+      "width": 810,
+      "height": 298,
+      "bytes": 41216
+    }
+  ]
+}

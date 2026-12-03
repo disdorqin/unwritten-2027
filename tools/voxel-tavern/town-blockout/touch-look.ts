@@ -66,12 +66,19 @@ export function createTouchLook(
   }
 
   canvas.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || gesture || !allowed()) return;
+    if (event.pointerType !== 'touch' || !allowed()) return;
     const { left, width } = canvas.getBoundingClientRect();
+    const inZone = event.clientX - left >= width / 2;
+    // A left-side tap-only touch must not take the right thumb's camera.
+    // Keep an existing right drag or a deliberate hold with its own pointer.
+    if (gesture) {
+      if (!inZone || gesture.inZone || hold || gesture.pointer === event.pointerId) return;
+      reset();
+    }
     gesture = {
       pointer: event.pointerId, startX: event.clientX, startY: event.clientY,
       x: event.clientX, y: event.clientY, started: event.timeStamp, dragged: false, holdCancelled: false,
-      inZone: event.clientX - left >= width / 2, lastAt: event.timeStamp,
+      inZone, lastAt: event.timeStamp,
     };
     canvas.setPointerCapture(event.pointerId);
     hold?.start();

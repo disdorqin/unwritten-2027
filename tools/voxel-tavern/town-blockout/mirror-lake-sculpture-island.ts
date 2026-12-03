@@ -1,5 +1,6 @@
-import { BoxGeometry, Color, Group, InstancedMesh, MeshLambertMaterial, Object3D } from 'three';
+import { BoxGeometry, Color, Group, InstancedMesh, MeshBasicMaterial, MeshLambertMaterial, Object3D } from 'three';
 import type { Box } from './landmark-kit';
+import type { MirrorTigerCue } from './mirror-lake-tiger-cue';
 
 const east = 50;
 const north = 207;
@@ -153,11 +154,55 @@ export function createMirrorLakeSculptureIsland(iceHeightAt: IceHeightAt) {
   mesh.name = 'ice-body-steps-rails-and-exhibits';
   mesh.computeBoundingSphere();
   group.add(mesh);
+  // Cosmetic only: use the already allocated box geometry, never add a light
+  // or move the tiger's support/collision geometry. Allocate on first use.
+  let tigerCue: InstancedMesh | undefined;
+  let tigerCueMaterial: MeshBasicMaterial | undefined;
+  let lastCue: MirrorTigerCue = 'none';
+  const cuePart = (index: number, x: number, y: number, z: number,
+    width: number, height: number, depth: number, rotation: number) => {
+    tile.position.set(x, y, z);
+    tile.scale.set(width, height, depth);
+    tile.rotation.set(0, 0, rotation);
+    tile.updateMatrix();
+    tigerCue!.setMatrixAt(index, tile.matrix);
+  };
   let disposed = false;
   return {
     group,
     tigerStoneFootpoint: mirrorTigerStand,
     rotatingDisplay: { east, north, height: iceHeight + 1.57 },
+    updateTigerCue(state: MirrorTigerCue, now: number) {
+      if (disposed) return;
+      if (state === 'none') {
+        if (tigerCue) tigerCue.visible = false;
+        lastCue = state;
+        return;
+      }
+      if (!tigerCue) {
+        tigerCueMaterial = new MeshBasicMaterial({ color: ice.lamp });
+        tigerCue = new InstancedMesh(geometry, tigerCueMaterial, 2);
+        tigerCue.name = 'mirror-tiger-visual-cue';
+        // The viewer only enables this small cue within sight of the island.
+        tigerCue.frustumCulled = false;
+        group.add(tigerCue);
+      }
+      tigerCue.visible = true;
+      if (state === 'ring-glow') {
+        if (lastCue === state) return;
+        for (const [i, x] of [-.29, .29].entries()) {
+          cuePart(i, x, 2.49, 1.318, .094, .095, .009, 0);
+        }
+      } else {
+        // Two ice splinters gently shift at the open belly after the
+        // server certifies the three laps. This does not grant pickup.
+        const drift = Math.sin(now / 245);
+        cuePart(0, -.21, 1.96 + .025 * drift, .74, .12, .09, .055, .34 + .19 * drift);
+        cuePart(1, .21, 1.90 - .020 * drift, .72, .09, .07, .05, -.23 + .19 * drift);
+      }
+      tigerCue.instanceMatrix.needsUpdate = true;
+      lastCue = state;
+    },
     onWalkingSurface(playerEast: number, playerNorth: number, feet: number) {
       const x = playerEast - east;
       const z = north - playerNorth;
@@ -170,6 +215,9 @@ export function createMirrorLakeSculptureIsland(iceHeightAt: IceHeightAt) {
       group.removeFromParent();
       mesh.removeFromParent();
       mesh.dispose();
+      tigerCue?.removeFromParent();
+      tigerCue?.dispose();
+      tigerCueMaterial?.dispose();
       geometry.dispose();
       material.dispose();
       floors.length = colliders.length = 0;

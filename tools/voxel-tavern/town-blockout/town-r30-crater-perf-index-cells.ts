@@ -52,5 +52,5 @@ export function createCraterIndexCells(root:Object3D,cellSize=24){
  }
  function warmSelection(){for(const s of sources){const r=s.request;if(!r||r.key===s.ready||!valid(s))continue;let offset=0;for(const c of r.cells){s.buffer.array.set(c.ids,offset);offset+=c.ids.length;}s.buffer.clearUpdateRanges();s.buffer.addUpdateRange(0,r.count);s.buffer.needsUpdate=true;s.proxy.geometry.setDrawRange(0,r.count);s.ready=r.key;stats.uploads++;return;}}
  function dispose(){restore();build=undefined;queue.length=0;for(const s of sources){s.proxy.removeFromParent();for(const n of Object.keys(s.proxy.geometry.attributes))s.proxy.geometry.deleteAttribute(n);s.proxy.geometry.dispose();}sources.length=0;}
- return {register,warmStep,warmSelection,begin,restore,dispose,get pending(){return queue.length+Number(!!build);},get count(){return sources.length;},get stats(){return stats;}};
+ return {register,warmStep,warmSelection,begin,restore,dispose,get pending(){return queue.length+Number(!!build);},get selectionPending(){return sources.some(s=>!!s.request&&s.request.key!==s.ready);},get count(){return sources.length;},get stats(){return stats;}};
 }

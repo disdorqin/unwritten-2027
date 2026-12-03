@@ -11,7 +11,7 @@ type TerrainSpan = { start: number; count: number; bounds: Box3 };
 type WalkingChunk={mesh:Mesh;first:number;count:number;spans:TerrainSpan[];bounds:Box3;index?:BufferAttribute;selection?:TerrainSpan[]};
 const palette = ['#d8e1ef', '#9a887c', '#bcac97', '#c7b795', '#78b8d9'].map(value => new Color(value));
 
-export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof createTerrainGrid>, ridgeOwnsCell?: (east:number,north:number)=>boolean, wideTurnCache=false) {
+export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof createTerrainGrid>, ridgeOwnsCell?: (east:number,north:number)=>boolean, wideTurnCache=false, sliceInitialDetail=false) {
   const angleCache=wideTurnCache?.13:.065,planePad=wideTurnCache?.18:.11;
   const { elevation, surfaces, gridWidth, gridDepth } = grid;
   const cellWidth = gridWidth - 1;
@@ -31,7 +31,9 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
       `);
   };
 
-  const pending: { east: number; north: number; fallback: Mesh }[] = [];
+  type Pending={east:number;north:number;fallback:Mesh;initial:boolean};
+  const pending:Pending[]=[];
+  let building:{item:Pending;work:Generator<void,Mesh>}|undefined;
   const resident = new Group();resident.name='Continuous outer terrain coverage';parent.add(resident);
   const detailed = new Group();
   detailed.name = 'Walkable terrain';
@@ -53,13 +55,13 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
   const previousProjection = new Matrix4();
   let processedVertices = -1;
 
-  function createChunk(east: number, north: number, eastEnd: number, northEnd: number, stride = 1) {
+  function* buildChunk(east: number, north: number, eastEnd: number, northEnd: number, stride = 1) {
     const length = Math.ceil((eastEnd - east) / stride) * Math.ceil((northEnd - north) / stride) * 18;
     const position = new Float32Array(length);
     const colors = new Float32Array(length);
     const retention = new Uint8Array(length / 3);
     let offset = 0;
-    const firstTile=aerialTiles.length;
+    const localTiles:TerrainSpan[]=[];
 
     function vertex(index: number, color: Color, shade: number, snow: number) {
       position[offset] = (index % gridWidth) * gridStep;
@@ -110,8 +112,9 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
             bounds.min.y = Math.min(bounds.min.y, position[y]);
             bounds.max.y = Math.max(bounds.max.y, position[y]);
           }
-          aerialTiles.push({ bounds, start: nextVertex + first / 3, count: (offset - first) / 3 });
+          localTiles.push({bounds,start:first/3,count:(offset-first)/3});
         }
+        if(sliceInitialDetail&&stride===1)yield;
       }
     }
 
@@ -140,13 +143,20 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
     }
     const mesh = new Mesh(geometry, material);
     mesh.name = `Terrain ${east * gridStep},${north * gridStep}`;
-    if(stride===1&&offset){const spans=aerialTiles.slice(firstTile),bounds=new Box3();for(const span of spans)bounds.union(span.bounds);walkingChunks.push({mesh,first:nextVertex-offset/3,count:offset/3,spans,bounds});}
+    if(stride===1&&offset){const first=nextVertex-offset/3,bounds=new Box3();const spans=localTiles.map(span=>({...span,start:first+span.start}));for(const span of spans)bounds.union(span.bounds);aerialTiles.push(...spans);walkingChunks.push({mesh,first,count:offset/3,spans,bounds});}
     return mesh;
   }
 
+  function createChunk(east:number,north:number,eastEnd:number,northEnd:number,stride=1){
+    const job=buildChunk(east,north,eastEnd,northEnd,stride);
+    for(;;){const step=job.next();if(step.done)return step.value;}
+  }
+
+  function publishChunk(mesh:Mesh){if(mesh.geometry.getAttribute('position').count)detailed.add(mesh);else mesh.geometry.dispose();}
+
   function addChunk(east: number, north: number) {
     const mesh=createChunk(east, north, Math.min(east + terrainChunkCells, cellWidth), Math.min(north + terrainChunkCells, cellDepth));
-    if(mesh.geometry.getAttribute('position').count)detailed.add(mesh);else mesh.geometry.dispose();
+    publishChunk(mesh);
   }
 
   // Keep real coverage on every pending cell. Shared metre-spaced
@@ -195,8 +205,9 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
 
   for (let north = 0; north < cellDepth; north += terrainChunkCells) {
     for (let east = 0; east < cellWidth; east += terrainChunkCells) {
-      if (east * gridStep < layout.width && north * gridStep < layout.depth) addChunk(east, north);
-      else pending.push({ east, north, fallback:createResident(east,north) });
+      const initial=east*gridStep<layout.width&&north*gridStep<layout.depth;
+      if(initial&&!sliceInitialDetail)addChunk(east,north);
+      else pending.push({east,north,initial,fallback:createResident(east,north)});
     }
   }
 
@@ -383,11 +394,12 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
     prevPrefetch={x,n,at};
     const buildStarted=performance.now();
     for (let count = 0; count < (overview ? 3 : 1); count++) {
+      if(sliceInitialDetail&&building)break;
       if(count&&performance.now()-buildStarted>=4)break;
       let nearest = -1;
-      let distance = overview ? Infinity : 128;
+      let distance = overview||sliceInitialDetail ? Infinity : 128;
       for (let i = 0; i < pending.length; i++) {
-        const { east, north } = pending[i];
+        const { east, north,initial } = pending[i]!;
         const dx = Math.max(east * gridStep - x, x - (east + terrainChunkCells) * gridStep, 0);
         const dn = Math.max(north * gridStep - n, n - (north + terrainChunkCells) * gridStep, 0);
         const current = Math.hypot(dx, dn);
@@ -395,14 +407,28 @@ export function addTerrainMeshes(parent: Object3D, grid: ReturnType<typeof creat
           Math.max(north*gridStep-aheadN,aheadN-(north+terrainChunkCells)*gridStep,0));
         // A chunk under or immediately beside the feet always wins.
         const candidate=current<16?current:Math.min(current,forward+16);
-        if (candidate >= distance) continue;
+        if(candidate>=distance||(!overview&&!initial&&candidate>=128))continue;
         nearest = i;
         distance = candidate;
       }
       if (nearest < 0) break;
-      const {east,north,fallback}=pending[nearest];
+      const item=pending[nearest]!,{east,north,fallback}=item;
+      if(sliceInitialDetail){
+        building={item,work:buildChunk(east,north,Math.min(east+terrainChunkCells,cellWidth),Math.min(north+terrainChunkCells,cellDepth))};
+        break;
+      }
       addChunk(east,north); // retire coverage only after fine geometry exists
       pending.splice(nearest,1);fallback.removeFromParent();fallback.geometry.dispose();
+    }
+    if(building){
+      const deadline=performance.now()+1.2;
+      for(let i=0;i<64&&performance.now()<deadline;i++){
+        const result=building.work.next();if(!result.done)continue;
+        publishChunk(result.value);
+        pending.splice(pending.indexOf(building.item),1);
+        building.item.fallback.removeFromParent();building.item.fallback.geometry.dispose();building=undefined;
+        break;
+      }
     }
     if (overview && camera) renderAerialTerrain(camera);
     else if(walkingCull&&camera)renderWalkingTerrain(camera);

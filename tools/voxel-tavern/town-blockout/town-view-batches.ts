@@ -157,14 +157,49 @@ export function createTownViewBatches() {
       item.material.onBeforeCompile === Material.prototype.onBeforeCompile;
   }
 
+  const boundedStationWarm=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&
+    new URLSearchParams(location.search).get('pStationWarmBudget')==='1';
+  let warmRoots:readonly Object3D[]=[];
+  let warmStacks:{item:Object3D;nextChild:number}[][]=[];
+  let warmCursor=0;
+  let warmRemaining=0;
   function warm(roots: readonly Object3D[]) {
     const deadline = performance.now() + 1;
-    for (const root of roots) {
-      root.updateMatrixWorld();
-      root.traverse(item => {
-        if (performance.now() < deadline && eligible(item) && !sources.has(item)) collect(item);
-      });
-      if (performance.now() >= deadline) return;
+    if(!boundedStationWarm){
+      for (const root of roots) {
+        root.updateMatrixWorld();
+        root.traverse(item => {
+          if (performance.now() < deadline && eligible(item) && !sources.has(item)) collect(item);
+        });
+        if (performance.now() >= deadline) return;
+      }
+      return;
+    }
+    if (roots.length!==warmRoots.length||roots.some((root,i)=>root!==warmRoots[i])) {
+      warmRoots=[...roots];
+      warmStacks=warmRoots.map(item=>[{item,nextChild:-1}]);
+      warmCursor=0;
+      warmRemaining=warmRoots.length;
+    }
+    // Bound the actual traversal, not just the visitor callback.
+    for(let remaining=128;warmRemaining&&remaining>0&&performance.now()<deadline;remaining--){
+      const stack=warmStacks[warmCursor]!;
+      warmCursor=(warmCursor+1)%warmStacks.length;
+      const top=stack.at(-1);
+      if(!top)continue;
+      if(top.nextChild<0){
+        top.nextChild=0;
+        const item=top.item;
+        if(eligible(item)&&item.count<=128&&!sources.has(item)){
+          item.updateWorldMatrix(true,false);
+          collect(item);
+        }
+      }else if(top.nextChild<top.item.children.length){
+        stack.push({item:top.item.children[top.nextChild++]!,nextChild:-1});
+      }else{
+        stack.pop();
+        if(!stack.length)warmRemaining--;
+      }
     }
   }
 
