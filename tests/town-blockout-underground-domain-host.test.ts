@@ -15,6 +15,7 @@ const liveAnchor = { east: -120, north: 185, rimHeight: 10.7773, yaw: 0 };
 function fakeRoad(anchorOverrides: Partial<typeof liveAnchor> = {}, heightAnchor = liveAnchor): Road {
   const surface = mountMeteorCraterSurface(heightAnchor);
   return {
+    group: surface.group,
     anchor: { ...liveAnchor, ...anchorOverrides },
     heightAt: (east: number, north: number) => surface.heightAt(east, north),
   } as unknown as Road;
