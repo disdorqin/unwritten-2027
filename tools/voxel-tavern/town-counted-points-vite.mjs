@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 const cap=16,wideCap=48;
 const craterSourceSha='272d702cc56bd1faa47c2e1517ed7899c0cafc02192e06b0b9e5c9de5dfad66d';
 const lanternSourceSha='8da5224884f0c665aa46070859d92b401421e57489ca99dae06dcf84e16d5700';
+const terrainSourceSha='402f718064460bfb3ee17507b28ae6b4c12c9a739cc2d9419772a5c484862060';
 const craterRegistryId='virtual:town-counted-crater-brand-r1';
-export const craterRegistrySource=`const exactCraterMaterials=new WeakMap(),exactLanternMaterials=new WeakMap();
+export const craterRegistrySource=`const exactCraterMaterials=new WeakMap(),exactLanternMaterials=new WeakMap(),exactTerrainMaterials=new WeakMap();
 export function brandCountedCraterMaterial(m,callback,keyMethod){
  if(m.onBeforeCompile!==callback||m.customProgramCacheKey!==keyMethod)throw Error('crater brand callback mismatch');
  exactCraterMaterials.set(m,{callback,keyMethod});
@@ -19,6 +20,14 @@ export function brandCountedLanternMaterial(m,callback,keyMethod){
 }
 export function isBrandedCountedLanternMaterial(m){
  const saved=exactLanternMaterials.get(m);
+ return !!saved&&saved.callback===m.onBeforeCompile&&saved.keyMethod===m.customProgramCacheKey;
+}
+export function brandCountedTerrainMaterial(m,callback,keyMethod){
+ if(m.onBeforeCompile!==callback||m.customProgramCacheKey!==keyMethod)throw Error('terrain brand callback mismatch');
+ exactTerrainMaterials.set(m,{callback,keyMethod});
+}
+export function isBrandedCountedTerrainMaterial(m){
+ const saved=exactTerrainMaterials.get(m);
  return !!saved&&saved.callback===m.onBeforeCompile&&saved.keyMethod===m.customProgramCacheKey;
 }
 export function isBrandedCountedCraterMaterial(m){
@@ -42,11 +51,12 @@ const once=(s,from,to)=>{
 };
 const eligibility=(prefix)=>`
 import {Material as TownCountedMaterial} from '${prefix}materials/Material.js';
-import {isBrandedCountedCraterMaterial,isBrandedCountedLanternMaterial} from '${craterRegistryId}';
+import {isBrandedCountedCraterMaterial,isBrandedCountedLanternMaterial,isBrandedCountedTerrainMaterial} from '${craterRegistryId}';
 const townCountedRequested=typeof location!=='undefined'&&
  ['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('pCountedPoints')==='1';
 const townCountedCraterRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1';
 const townCountedLanternRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedLantern')==='1';
+const townCountedTerrainRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedTerrain')==='1';
 const townCountedWideRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedWideLights')==='1';
 const townNavigator=globalThis.navigator;
 const townMobile=townNavigator?.userAgentData?.mobile===true||
@@ -62,7 +72,8 @@ function townCountedCanUse(renderer,material,lights){
   material.customProgramCacheKey===TownCountedMaterial.prototype.customProgramCacheKey&&
   (material.onBeforeCompile===TownCountedMaterial.prototype.onBeforeCompile||
    (townCountedCraterRequested&&isBrandedCountedCraterMaterial(material))||
-   (townCountedLanternRequested&&isBrandedCountedLanternMaterial(material)))&&
+   (townCountedLanternRequested&&isBrandedCountedLanternMaterial(material))||
+   (townCountedTerrainRequested&&isBrandedCountedTerrainMaterial(material)))&&
   lights.pointShadowMap.length===0&&lights.pointShadow.length===0&&lights.point.length<=townCountedPointCapacity(renderer);
 }
 `;
@@ -160,7 +171,9 @@ export function townCountedPointsVite(configUrl){
  const craterOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/meteor-crater-surface.ts'));
  const lanternEnabled=process.env.TOWN_COUNTED_LANTERN_TRIAL==='1';
  const lanternOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/landmark-market.ts'));
- let craterLinked=false,lanternLinked=false;
+ const terrainEnabled=process.env.TOWN_COUNTED_TERRAIN_TRIAL==='1';
+ const terrainOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/terrain-mesh.ts'));
+ let craterLinked=false,lanternLinked=false,terrainLinked=false;
  for(const name of Object.keys(hashes))transformTownCountedThree(name,readFileSync(resolve(root,'renderers',name),'utf8'));
  return {
   name:'town-counted-points-r1832',apply:'build',enforce:'pre',
@@ -169,6 +182,15 @@ export function townCountedPointsVite(configUrl){
   transform(source,id){
    const pre=norm(resolve(root,'renderers'))+'/';
    const name=norm(id).split('?')[0];
+   if(terrainEnabled&&name===terrainOwner){
+    const clean=source.replace(/\r\n/g,'\n');
+    if(sha(clean)!==terrainSourceSha)throw Error('terrain snow-retention shader owner changed; audit again before branding');
+    terrainLinked=true;
+    const marker='\n  };\n\n  type Pending={east:number;north:number;fallback:Mesh;initial:boolean};';
+    const brand='brandCountedTerrainMaterial(material,material.onBeforeCompile,material.customProgramCacheKey);';
+    const after='\n  };\n  '+brand+'\n\n  type Pending={east:number;north:number;fallback:Mesh;initial:boolean};';
+    return {code:'import {brandCountedTerrainMaterial} from '+JSON.stringify(craterRegistryId)+';\n'+once(clean,marker,after),map:null};
+   }
    if(lanternEnabled&&name===lanternOwner){
     const clean=source.replace(/\r\n/g,'\n');
     if(sha(clean)!==lanternSourceSha)throw Error('lantern-workshop riddle effect changed; audit again before branding');
@@ -193,6 +215,7 @@ export function townCountedPointsVite(configUrl){
   },
   buildEnd(err){if(!err&&seen.size!==transforms.size)throw Error('counted-points did not link all pinned Three renderer modules');
    if(!err&&craterEnabled&&!craterLinked)throw Error('counted-points did not link the one pinned crater color/roughness owner');
-   if(!err&&lanternEnabled&&!lanternLinked)throw Error('counted-points did not link the one pinned lantern-workshop riddle owner');},
+   if(!err&&lanternEnabled&&!lanternLinked)throw Error('counted-points did not link the one pinned lantern-workshop riddle owner');
+   if(!err&&terrainEnabled&&!terrainLinked)throw Error('counted-points did not link the one pinned terrain snow-retention owner');},
  };
 }

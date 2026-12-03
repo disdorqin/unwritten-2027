@@ -74,7 +74,10 @@ function install({quality,tagPrograms,tagMainThread}){
     if(warmBudgets.length<2048)warmBudgets.push({phase,...e.detail});
   });
   document.addEventListener('town-slow-draw-owner',e=>{if(slowOwners.length<256)slowOwners.push({...e.detail,phase});});
-  const collisionIndexes=[];
+  const collisionIndexes=[],cpuStages=[];
+  document.addEventListener('town-cpu-stage-trace',({detail})=>{
+    if(cpuStages.length<1024)cpuStages.push({phase,...detail});
+  });
   document.addEventListener('town-collision-index-profile',({detail})=>{
     if(collisionIndexes.length<256)collisionIndexes.push({phase,...detail});
   });
@@ -131,7 +134,7 @@ function install({quality,tagPrograms,tagMainThread}){
   }
   requestAnimationFrame(sample);
   window.__townGLStall={mark(s){phase=s;return performance.now();},ready(){return renders.length>0;},
-    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,audioPrime,eastStreets,collisionIndexes,slowOwners,warmBudgets,longAnimationFrames};}};
+    snapshot(){return {calls,renders,raf,dropped,headings,programCount,contextCount,warmup,craterPrewarm,audioPrime,eastStreets,collisionIndexes,cpuStages,slowOwners,warmBudgets,longAnimationFrames};}};
 }
 function analyze(cap){
   // The profile records its CPU end just before dispatch, but first-frame breakdown
@@ -208,9 +211,10 @@ async function main(){
         if(process.env.TOWN_GL_COUNTED_CRATER==='1')target.searchParams.set('pCountedCrater','1');
         if(process.env.TOWN_GL_EAST_STREETS==='1')target.searchParams.set('pEastExtensionEntry','1');
         if(process.env.TOWN_GL_EAST_LANDMARK==='1')target.searchParams.set('pEastLandmarkEntry','1');
-        if(liveRoute)target.searchParams.set('profileCollisionIndex','1');
+        if(liveRoute){target.searchParams.set('profileCollisionIndex','1');target.searchParams.set('pStageTimeTrace','1');}
         if(process.env.TOWN_GL_AUDIO_PRIME==='1')target.searchParams.set('pAudioDriverWarm','1');
         if(process.env.TOWN_GL_COUNTED_LANTERN==='1')target.searchParams.set('pCountedLantern','1');
+        if(process.env.TOWN_GL_COUNTED_TERRAIN==='1')target.searchParams.set('pCountedTerrain','1');
         if(process.env.TOWN_GL_COUNTED_WIDE==='1')target.searchParams.set('pCountedWideLights','1');
         if(process.env.TOWN_GL_CRATER_PALETTE_SLICED==='1')target.searchParams.set('pCraterPaletteSliced','1');
         if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');

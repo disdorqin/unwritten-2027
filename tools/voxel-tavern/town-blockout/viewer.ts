@@ -6055,4 +6055,13 @@ function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
     downloadTownCanvas(renderer.domElement, filename);
   }
 }
-renderer.setAnimationLoop(now=>drawTownFrame(now));
+const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
+renderer.setAnimationLoop(now=>{
+  if(!stageTimeTrace){drawTownFrame(now);return;}
+  const start=performance.now();
+  try{drawTownFrame(now);}
+  finally{
+    const ms=performance.now()-start;
+    if(ms>=12)document.dispatchEvent(new CustomEvent('town-cpu-stage-trace',{detail:{kind:'whole-town-frame',start,ms}}));
+  }
+});

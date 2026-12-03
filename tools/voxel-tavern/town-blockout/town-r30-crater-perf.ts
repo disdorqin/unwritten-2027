@@ -218,6 +218,18 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  function restoreLights(){for(const p of masked){p.light.layers.mask=p.mask;if(p.intensity!==undefined)p.light.intensity=p.intensity;}masked.length=0;}
  const sharedWarmBudget=!compare&&typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('pCraterSharedWarmBudget');
  const warmScheduler=sharedWarmBudget?createCraterWarmScheduler():undefined;
+ const timeWarmStages=typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&
+  new URLSearchParams(location.search).get('pStageTimeTrace')==='1';
+ function measureLegacyStage(name:string,job:()=>void){
+  if(!timeWarmStages){job();return;}
+  const start=performance.now();
+  try{job();}
+  finally{
+   const ms=performance.now()-start;
+   if(ms>=4)document.dispatchEvent(new CustomEvent('town-cpu-stage-trace',{detail:{kind:name,start,ms}}));
+  }
+ }
+
  let warmFrameUsed=false,warmBeforeAt=0;
  const cellsPending=()=>localCells.pendingSources+externalCells.pendingSources;
  const measured=(run:(ms:number)=>unknown,count:()=>number,ms:number)=>{
@@ -309,7 +321,19 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
     const trace=warmScheduler.run(deadline,warmTasks,profile);
     if(trace)document.dispatchEvent(new CustomEvent('town-crater-warm-budget',{detail:trace}));
    }
-  }else if(!compare){if(localCells.pendingSources)localCells.warmStep(800,1);else if(externalCells.pendingSources)externalCells.warmStep(1400,2);if(exterior?.pendingBounds)exterior.warmBounds(48,1);if(coalescer.pending)coalescer.warmStep(1,1);if(props.pending)props.warmStep(2,1);if(palettes.pending)palettes.warmStep();if(indices.pending)indices.warmStep(512,1);else if(indexCells)indices.warmSelection();if(compactCells&&!localCells.pendingSources&&!externalCells.pendingSources){localCells.warmCompacts(128,.5);externalCells.warmCompacts(256,1);}}
+  }else if(!compare&&!timeWarmStages){if(localCells.pendingSources)localCells.warmStep(800,1);else if(externalCells.pendingSources)externalCells.warmStep(1400,2);if(exterior?.pendingBounds)exterior.warmBounds(48,1);if(coalescer.pending)coalescer.warmStep(1,1);if(props.pending)props.warmStep(2,1);if(palettes.pending)palettes.warmStep();if(indices.pending)indices.warmStep(512,1);else if(indexCells)indices.warmSelection();if(compactCells&&!localCells.pendingSources&&!externalCells.pendingSources){localCells.warmCompacts(128,.5);externalCells.warmCompacts(256,1);}}
+  else if(!compare){if(localCells.pendingSources)measureLegacyStage('local-cells',()=>{localCells.warmStep(800,1);});
+    else if(externalCells.pendingSources)measureLegacyStage('external-cells',()=>{externalCells.warmStep(1400,2);});
+    if(exterior?.pendingBounds)measureLegacyStage('exterior-bounds',()=>{exterior.warmBounds(48,1);});
+    if(coalescer.pending)measureLegacyStage('coalescer',()=>{coalescer.warmStep(1,1);});
+    if(props.pending)measureLegacyStage('props',()=>{props.warmStep(2,1);});
+    if(palettes.pending)measureLegacyStage('palettes',()=>{palettes.warmStep();});
+    if(indices.pending)measureLegacyStage('index-build',()=>{indices.warmStep(512,1);});
+    else if(indexCells)measureLegacyStage('index-selection',()=>{indices.warmSelection();});
+    if(compactCells&&!localCells.pendingSources&&!externalCells.pendingSources){
+      measureLegacyStage('compact-local',()=>{localCells.warmCompacts(128,.5);});
+      measureLegacyStage('compact-external',()=>{externalCells.warmCompacts(256,1);});
+    }}
   (previousAfter as ((...args:unknown[])=>void)|undefined)?.call(s,renderer,s,camera);
  }
  function detach(){
