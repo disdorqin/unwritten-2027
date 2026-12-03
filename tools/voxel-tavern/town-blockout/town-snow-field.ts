@@ -51,30 +51,32 @@ type TrackRecord = {
 export function createTownSnowField(grid: Ground) {
   const { gridWidth, gridDepth, surfaces } = grid;
   const cellCount = gridWidth * gridDepth;
-  const base = new Float32Array(cellCount);
-  const spill = new Float32Array(cellCount);
-  const amount = new Float32Array(cellCount);
+  // Equal baseline classes obey the same Float32 recurrence. Local digging
+  // is separate, so one value per class is exactly equivalent to a full grid.
+  const snowClass = new Uint8Array(cellCount);
+  const factors = new Float32Array([0, 1, .5, spillDepthCap]);
+  const amount = new Float32Array(factors.length);
   const dug = new Float32Array(cellCount);
   const dugCells = new Set<number>();
-  const liveCells: number[] = [];
   for (let index = 0; index < cellCount; index++) {
     const surface = surfaces[index];
-    base[index] = surface === 0 ? 1 : surface === 3 ? .5 : 0;
+    snowClass[index] = surface === 0 ? 1 : surface === 3 ? 2 : 0;
   }
   for (let row = 0; row < gridDepth; row++) {
     for (let col = 0; col < gridWidth; col++) {
       const index = row * gridWidth + col;
-      if (base[index] > 0) { liveCells.push(index); continue; }
+      if (snowClass[index] !== 0) continue;
       // 扩围源：与任一基线雪格相邻（含斜邻）才可能被雪线漫延。
       let near = 0;
       for (let dr = -1; dr <= 1 && !near; dr++) {
         for (let dc = -1; dc <= 1; dc++) {
           const r = row + dr, c = col + dc;
           if (r < 0 || c < 0 || r >= gridDepth || c >= gridWidth) continue;
-          if (base[r * gridWidth + c] > 0) { near = 1; break; }
+          const neighbour = snowClass[r * gridWidth + c];
+          if (neighbour === 1 || neighbour === 2) { near = 1; break; }
         }
       }
-      if (near) { spill[index] = spillDepthCap; liveCells.push(index); }
+      if (near) snowClass[index] = 3;
     }
   }
 
@@ -103,13 +105,12 @@ export function createTownSnowField(grid: Ground) {
       (weather.targetCover - spillStartTarget) / (spillFullTarget - spillStartTarget)));
     const upPerCoverage = weather.pilingRate / 55;
     const downPerCoverage = 1 / 150;
-    for (const index of liveCells) {
-      const b = base[index];
-      const factor = b > 0 ? b : spill[index];
-      const target = b > 0 ? b * cover : spill[index] * cover * heavyFactor;
-      const current = amount[index];
-      if (target > current) amount[index] = Math.min(target, current + seconds * factor * upPerCoverage);
-      else if (target < current) amount[index] = Math.max(target, current - seconds * factor * downPerCoverage);
+    for (let kind = 1; kind < factors.length; kind++) {
+      const factor = factors[kind];
+      const target = kind === 3 ? factor * cover * heavyFactor : factor * cover;
+      const current = amount[kind];
+      if (target > current) amount[kind] = Math.min(target, current + seconds * factor * upPerCoverage);
+      else if (target < current) amount[kind] = Math.max(target, current - seconds * factor * downPerCoverage);
     }
     if (dugCells.size) {
       const refill = seconds * (1 + weather.pilingRate) / digRefillSeconds;
@@ -135,7 +136,7 @@ export function createTownSnowField(grid: Ground) {
     if (!active || intensity <= 1 || cover < .25) return 0;
     const index = cellIndex(x, north);
     if (index < 0) return 0;
-    const depth = amount[index] - dug[index];
+    const depth = amount[snowClass[index]] - dug[index];
     if (depth < .25 || !hasSnowAtFeet(x, north, ground) || bridgeMouthKeepClear(x, north, 0) ||
       extensionRoadClearance(x, north, 0) || extensionStreetClearance(x, north, 0) ||
       isCleared?.(x, north, ground)) return 0;
@@ -157,18 +158,16 @@ export function createTownSnowField(grid: Ground) {
     },
     /**
      * Join/reconnect fast-forward from a server-calendar snow snapshot.
-     * Only active snow cells are touched and no extra mesh, draw or frame
+     * Update only the three class states; no extra mesh, draw or frame
      * simulation is created. Local digging and existing tracks are preserved.
      */
     restoreWeatherSnapshot(snapshot: TownG09SnowSnapshot) {
       if (!Number.isFinite(snapshot.cover) || snapshot.cover < 0 || snapshot.cover > 1 ||
           !Number.isFinite(snapshot.spillDepth) || snapshot.spillDepth < 0 || snapshot.spillDepth > .45) return false;
       cover = snapshot.cover;
-      for (const index of liveCells) {
-        amount[index] = base[index] > 0
-          ? base[index] * cover
-          : Math.min(spill[index], snapshot.spillDepth);
-      }
+      amount[1] = factors[1] * cover;
+      amount[2] = factors[2] * cover;
+      amount[3] = Math.min(factors[3], snapshot.spillDepth);
       return true;
     },
     movementScale(x: number, north: number, ground: number, isCleared?: GroundMask, sprint = false) {
@@ -200,7 +199,7 @@ export function createTownSnowField(grid: Ground) {
     digAt(x: number, north: number, depth = .18) {
       const index = cellIndex(x, north);
       if (index < 0 || !(depth > 0)) return 0;
-      const available = amount[index] - dug[index];
+      const available = amount[snowClass[index]] - dug[index];
       const taken = Math.min(depth, Math.max(0, available));
       if (taken <= 0) return 0;
       dug[index] += taken;
@@ -233,7 +232,7 @@ export function createTownSnowField(grid: Ground) {
     /** 原始格雪量（未扣挖坑），供测试与回执核账。 */
     cellAmountAt(x: number, north: number) {
       const index = cellIndex(x, north);
-      return index < 0 ? 0 : amount[index];
+      return index < 0 ? 0 : amount[snowClass[index]];
     },
   };
 }

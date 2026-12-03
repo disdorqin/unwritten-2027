@@ -5,6 +5,48 @@ import {
   createTownSnowField, snowFieldTrackCapacity,
 } from '../tools/voxel-tavern/town-blockout/town-snow-field.ts';
 
+import { advanceWeatherCover } from '../tools/voxel-tavern/town-blockout/town-weather.ts';
+
+test('class compression preserves each old Float32 cell across weather and restore', () => {
+  const width = 9, depth = 8;
+  const surfaces = Uint8Array.from({ length: width * depth }, (_, i) =>
+    i === 10 || i === 54 ? 0 : i === 22 || i === 38 ? 3 : 1);
+  const field = createTownSnowField({ gridWidth: width, gridDepth: depth, surfaces, heightAt: () => 0 });
+  const base = Float32Array.from(surfaces, s => s === 0 ? 1 : s === 3 ? .5 : 0);
+  const spill = new Float32Array(base.length), amount = new Float32Array(base.length);
+  for (let i = 0; i < base.length; i++) {
+    if (base[i]) continue;
+    const row = Math.floor(i / width), col = i % width;
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      const r = row + dr, c = col + dc;
+      if (r >= 0 && r < depth && c >= 0 && c < width && base[r * width + c] > 0) spill[i] = .45;
+    }
+  }
+  let cover = 0;
+  for (let step = 0; step < 1600; step++) {
+    const weather = step < 400 ? { targetCover: 1, pilingRate: 1.25 } :
+      step < 800 ? { targetCover: .18, pilingRate: .25 } :
+      step < 1200 ? { targetCover: .64, pilingRate: .65 } : { targetCover: .96, pilingRate: 1.1 };
+    if (step === 731) {
+      cover = .63;
+      assert.equal(field.restoreWeatherSnapshot({ cover, spillDepth: .12 } as Parameters<typeof field.restoreWeatherSnapshot>[0]), true);
+      for (let i = 0; i < base.length; i++) amount[i] = base[i] > 0 ? base[i] * cover : Math.min(spill[i], .12);
+    }
+    field.setWeather(weather);
+    field.update(.25, step % 2 === 0);
+    cover = advanceWeatherCover(cover, .25, weather);
+    const heavy = Math.max(0, Math.min(1, (weather.targetCover - .8) / (1 - .8)));
+    for (let i = 0; i < base.length; i++) {
+      const factor = base[i] || spill[i];
+      const target = base[i] > 0 ? base[i] * cover : spill[i] * cover * heavy;
+      if (target > amount[i]) amount[i] = Math.min(target, amount[i] + .25 * factor * (weather.pilingRate / 55));
+      else if (target < amount[i]) amount[i] = Math.max(target, amount[i] - .25 * factor * (1 / 150));
+      assert.equal(field.cellAmountAt(i % width, Math.floor(i / width)), amount[i], 'cell ' + i + ' step ' + step);
+    }
+    assert.equal(field.amount(), cover);
+  }
+});
+
 const grid = createTerrainGrid();
 const wild = [8, 31, grid.heightAt(8, 31)] as const;
 const courtyard = [159, 230, grid.heightAt(159, 230)] as const;
