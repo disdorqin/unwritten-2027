@@ -1,0 +1,73 @@
+diff --git a/tools/voxel-tavern/town-blockout/viewer.ts b/tools/voxel-tavern/town-blockout/viewer.ts
+--- a/tools/voxel-tavern/town-blockout/viewer.ts
++++ b/tools/voxel-tavern/town-blockout/viewer.ts
+@@ -3203,7 +3203,7 @@
+     const shaftAction=formalFirstShaftAction();
+     if(shaftAction){
+       const accepted=baseSnowControls.pressTouch(pointer);
+-      if(accepted&&shaftAction.label==='长按 E 转绞盘')formalShaftTouch=pointer;
++      if(accepted&&shaftAction.shaftCrank)formalShaftTouch=pointer;
+       return accepted;
+     }
+     if(dreamInMine()){
+@@ -3756,21 +3756,47 @@
+     }};
+   }
+ }
+-function formalFirstShaftAction(){
++type FirstShaftAction = {label:string;run():void;shaftCrank?:true};
++type FirstShaftUiFoot = {domainId:string;revision:number;east:number;north:number;height:number};
++type FirstShaftUiPort = {supportsWinch(foot:FirstShaftUiFoot):boolean;supportsDeparture(foot:FirstShaftUiFoot):boolean};
++let firstShaftUiProbe: {
++ host:object; port:FirstShaftUiPort; foot:FirstShaftUiFoot; atWinch:boolean; atMouth:boolean; checkedAt:number;
++}|undefined;
++function readFirstShaftUiProbe(host:object,port:FirstShaftUiPort,foot:FirstShaftUiFoot){
++ const old=firstShaftUiProbe,now=performance.now();
++ // Only the static geometry part of the local prompt is cached. Session,
++ // accepted foot, open/receipt/revision and actual E checks stay live.
++ // A positive registered static support is reused until host or pose
++ // changes; negative/unready geometry is retried after a short interval.
++ if(old?.host===host&&old.port===port&&(old.atWinch||old.atMouth||now-old.checkedAt<400)&&old.foot.domainId===foot.domainId&&old.foot.revision===foot.revision&&
++  old.foot.east===foot.east&&old.foot.north===foot.north&&old.foot.height===foot.height)return old;
++ return firstShaftUiProbe={host,port,foot:{...foot},atWinch:port.supportsWinch(foot),atMouth:port.supportsDeparture(foot),checkedAt:now};
++}
++function formalFirstShaftAction():FirstShaftAction|undefined{
+   const host=undergroundDomain;
+-  if(!usesFormalPresence()||presence.currentRoom()!=='west'||host?.kind!=='ready'||!host.firstShaft||airHeight!==undefined)return;
++  if(!usesFormalPresence()||presence.currentRoom()!=='west'||host?.kind!=='ready'||!host.firstShaft){firstShaftUiProbe=undefined;return;}
++  if(airHeight!==undefined)return;
+   const port=host.firstShaft,accepted=presence.acceptedWorldDomainFoot();
+   if(!accepted||accepted.domainId!=='west'||Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;
+   const live=presence.undergroundRuntime.read()?.firstShaft;
+-  const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted);
++  const {atWinch,atMouth}=readFirstShaftUiProbe(host,port,accepted);
+   if(!atWinch&&!atMouth)return;
+   if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};
+   if(live.receipt)return {label:'入梦升降笼运行中',run(){}};
+-  if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};
++  if(!live.coverOpen){
++    if(!atWinch)return {label:'井盖未开 · 到绞盘',run(){announceActivity('先沿井圈走到绞盘一侧，不要直接跳入。');}};
++    const phase=presence.getTownNightWindow()?.phase;
++    const hint=phase==='day'?' · 等第十三声':phase==='awaiting-beacon'?' · 等灯阵回执':'';
++    return {label:'长按 E 转绞盘'+hint,shaftCrank:true,run(){
++      announceActivity(hint?'当前正式夜窗还没开 · 最终由服务器判定':'保持长按 · 由服务端确认开井');
++    }};
++  }
+   if(live.coverOpen&&(live.canFirstFall??live.firstFallPending)&&atMouth)return {label:'跃入井口',run(){
+     const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();
+     if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});
+   }};
++  if(live.canFirstFall===true&&!atMouth)return {label:'井盖已开 · 走到圈梁',run(){announceActivity('走到井口外圈，出现「跃入井口」后按 E。');}};
++  if(live.firstFallPending)return {label:'井盖已开 · 等首位下井者',run(){announceActivity('首趟升降尚未完成；不会获准直接跳井。');}};
+   return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};
+ }
+ const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+@@ -5659,7 +5685,7 @@
+     startDreamTrip({id:firstRide.id,first:true,direction:'down',departedAt:now-(presence.serverNow()-firstRide.departedAt),travelMs:firstRide.travelMs},true);
+   }
+   const firstState=firstLive?.firstShaft;
+-  const crank=!!firstState&&!firstState.coverOpen&&!firstState.receipt&&(dreamEKey||formalShaftTouch!==undefined)&&moveAllowed()&&formalFirstShaftAction()?.label==='长按 E 转绞盘';
++  const crank=!!firstState&&!firstState.coverOpen&&!firstState.receipt&&(dreamEKey||formalShaftTouch!==undefined)&&moveAllowed()&&formalFirstShaftAction()?.shaftCrank===true;
+   if(firstState&&performance.now()-lastFormalShaftCrank>=150&&(crank||formalShaftHolding)){
+     lastFormalShaftCrank=performance.now();
+     presence.undergroundRuntime.send({action:'first-shaft',operation:crank?'crank':'release',expectedRevision:firstState.revision});
