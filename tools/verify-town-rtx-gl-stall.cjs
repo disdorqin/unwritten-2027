@@ -12,12 +12,38 @@ const cache=process.env.TOWN_GL_CACHE==='normal-repeat';
 const steps=Number(process.env.TOWN_GL_STEPS??24);
 assert(Number.isInteger(steps)&&steps>=4&&steps<=48);
 const quality=process.env.TOWN_GL_QUALITY??'balanced';
+const tagPrograms=process.env.TOWN_GL_TAG_PROGRAMS==='1';
 const viewport={width:1280,height:720};
-function install({quality}){
+function install({quality,tagPrograms}){
   localStorage.setItem('unwritten.quality.tier.v1',quality);
   Object.defineProperty(Element.prototype,'requestPointerLock',{value:undefined,configurable:true});
   const methods=['linkProgram','getProgramInfoLog','getProgramParameter','getActiveUniform','getActiveAttrib','getUniformLocation','bufferData','bufferSubData','texImage2D','texSubImage2D','texImage3D','texSubImage3D','compressedTexImage2D','compressedTexSubImage2D','texStorage2D','texStorage3D','compileShader'];
   const api=WebGL2RenderingContext.prototype,contexts=new WeakMap(),programs=new WeakMap();
+  const shaderTags=new WeakMap(), programTags=new WeakMap();
+  if(tagPrograms){
+    const source=api.shaderSource, attach=api.attachShader;
+    api.shaderSource=function(shader,code){
+      if(typeof code==='string'){
+        shaderTags.set(shader,{
+          type:/^[\t ]*#define SHADER_TYPE[\t ]+([^\r\n]+)/m.exec(code)?.[1]?.trim()??'unknown',
+          name:/^[\t ]*#define SHADER_NAME[\t ]+([^\r\n]*)/m.exec(code)?.[1]?.trim().slice(0,90)??'',
+          points:Number(/uniform\s+PointLight\s+pointLights\s*\[\s*(\d+)\s*\]/.exec(code)?.[1]??0),
+          instanced:/^\s*#define USE_INSTANCING\b/m.test(code),
+          chars:code.length
+        });
+      }
+      return Reflect.apply(source,this,[shader,code]);
+    };
+    api.attachShader=function(program,shader){
+      const tag=shaderTags.get(shader);
+      if(tag){
+        const set=programTags.get(program)??[];
+        if(!programTags.has(program))programTags.set(program,set);
+        if(set.length<2)set.push(tag);
+      }
+      return Reflect.apply(attach,this,[program,shader]);
+    };
+  }
   let contextCount=0,programCount=0,phase='entry',dropped=0; const headings=[];
   const calls=[],renders=[],raf=[];
   let callbackSeq=0, activeCallback=null;
@@ -48,7 +74,8 @@ function install({quality}){
             }
           }
           calls.push({name,start,end,phase,pid,bytes,callbackId:activeCallback?.id??null,param:name==='getProgramParameter'?args[1]:null,
-            ctx:id(contexts,this,()=>++contextCount),town:this.canvas?.matches?.('#scene canvas')??false});
+            ctx:id(contexts,this,()=>++contextCount),town:this.canvas?.matches?.('#scene canvas')??false,
+            tags:tagPrograms&&name==='getProgramInfoLog'?programTags.get(args[0]):undefined});
         }
       }
     }});
@@ -105,7 +132,15 @@ function analyze(cap){
     const all=cap.calls.filter(x=>x.phase===phase&&x.town);
     const sums={};
     for(const x of all){const t=sums[x.name]??={n:0,ms:0,maxMs:0};const dt=x.end-x.start;t.n++;t.ms+=dt;t.maxMs=Math.max(t.maxMs,dt);}
-    return {phase,frames:watched.length,method:sums,slowFrames:watched.sort((a,b)=>b.renderCpuMs-a.renderCpuMs).slice(0,10)};
+    const groups=new Map();
+    for(const x of all){
+      if(x.name!=='getProgramInfoLog'||!x.tags?.length)continue;
+      const tag=[...x.tags].sort((a,b)=>b.points-a.points||b.chars-a.chars)[0];
+      const key=[tag.type,tag.name,tag.points,tag.instanced?'instances':'direct'].join('|');
+      const g=groups.get(key)??{key,n:0,totalMs:0,maxMs:0};
+      g.n++;g.totalMs+=x.end-x.start;g.maxMs=Math.max(g.maxMs,x.end-x.start);groups.set(key,g);
+    }
+    return {phase,frames:watched.length,method:sums,programFamilies:[...groups.values()].sort((a,b)=>b.totalMs-a.totalMs).slice(0,16),slowFrames:watched.sort((a,b)=>b.renderCpuMs-a.renderCpuMs).slice(0,10)};
   });
 }
 async function main(){
@@ -126,7 +161,7 @@ async function main(){
         const page=ctx.pages()[0]??await ctx.newPage();
         page.on('pageerror',e=>arm.errors.push(e.message));
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
-        await page.addInitScript(install,{quality});
+        await page.addInitScript(install,{quality,tagPrograms});
         await page.goto(new URL('/town-blockout.html?profile&pPerfMeasure',origin).href,{waitUntil:'domcontentloaded',timeout:120000});
         await page.waitForFunction(()=>document.querySelector('#town-entry')?.hidden||!document.querySelector('#town-entry-continue')?.hidden||!document.querySelector('#town-entry-error')?.hidden,null,{timeout:120000});
         if(await page.locator('#town-entry-error').isVisible())throw Error(await page.locator('#town-entry-error').innerText());
