@@ -182,7 +182,9 @@ async function main(){
         await page.addInitScript(install,{quality,tagPrograms});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
+        if(['day','night'].includes(process.env.TOWN_GL_LIGHT_CLOCK))target.searchParams.set('pAuditLightClock',process.env.TOWN_GL_LIGHT_CLOCK);
         if(process.env.TOWN_GL_COUNTED_LIGHTS==='1')target.searchParams.set('pCountedPoints','1');
+        if(process.env.TOWN_GL_COUNTED_CRATER==='1')target.searchParams.set('pCountedCrater','1');
         if(process.env.TOWN_GL_CRATER_PALETTE_SLICED==='1')target.searchParams.set('pCraterPaletteSliced','1');
         if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');
         if(tagOwners||gpuUploadTrace)target.searchParams.set('pDrawOwners','1');

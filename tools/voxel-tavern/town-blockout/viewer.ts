@@ -1505,7 +1505,8 @@ const summitNightSky = createSouthSummitWeatherHost(cloudRoute.scene);
 // clock: all samples still come from the existing Presence server clock.
 let weatherDawnEpoch = presence.getTownWeatherDawnEpoch() ?? townNightWeatherDefaultDawnEpoch;
 const localLightingReview = previewOptions.has('profile') && ['127.0.0.1','localhost'].includes(location.hostname);
-let reviewNight: boolean | undefined;
+const fixedVisualClock=localLightingReview?previewOptions.get('pAuditLightClock'):null;
+let reviewNight:boolean|undefined=fixedVisualClock==='day'?false:fixedVisualClock==='night'?true:undefined;
 function updateNightSky(dim=ceremonyDim) {
   weatherDawnEpoch = presence.getTownWeatherDawnEpoch() ?? weatherDawnEpoch;
   const now = localLightingReview && reviewNight !== undefined

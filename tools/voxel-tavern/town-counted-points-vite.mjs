@@ -2,8 +2,21 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const cap=16;
+const craterSourceSha='272d702cc56bd1faa47c2e1517ed7899c0cafc02192e06b0b9e5c9de5dfad66d';
+const craterRegistryId='virtual:town-counted-crater-brand-r1';
+export const craterRegistrySource=`const exactCraterMaterials=new WeakMap();
+export function brandCountedCraterMaterial(m,callback,keyMethod){
+ if(m.onBeforeCompile!==callback||m.customProgramCacheKey!==keyMethod)throw Error('crater brand callback mismatch');
+ exactCraterMaterials.set(m,{callback,keyMethod});
+}
+export function isBrandedCountedCraterMaterial(m){
+ const saved=exactCraterMaterials.get(m);
+ return !!saved&&saved.callback===m.onBeforeCompile&&saved.keyMethod===m.customProgramCacheKey;
+}
+`;
 const hashes={
  'WebGLRenderer.js':'2aa58bd0857d8fa30f7dae9c5fcf7789e896ddd029f9468a5363788efe134d83',
  'webgl/WebGLPrograms.js':'c31c59a8bb853b657ad4cac1c6e8f6b4896e904b6c096bd229f291b46b6b950c',
@@ -20,14 +33,17 @@ const once=(s,from,to)=>{
 };
 const eligibility=(prefix)=>`
 import {Material as TownCountedMaterial} from '${prefix}materials/Material.js';
+import {isBrandedCountedCraterMaterial} from '${craterRegistryId}';
 const townCountedRequested=typeof location!=='undefined'&&
  ['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('pCountedPoints')==='1';
+const townCountedCraterRequested=townCountedRequested&&new URLSearchParams(location.search).get('pCountedCrater')==='1';
 function townCountedCanUse(renderer,material,lights){
  return townCountedRequested&&renderer.getRenderTarget()===null&&!renderer.xr.isPresenting&&
   renderer.capabilities.maxFragmentUniforms>=256&&
   (material.type==='MeshStandardMaterial'||material.type==='MeshLambertMaterial')&&
-  material.onBeforeCompile===TownCountedMaterial.prototype.onBeforeCompile&&
   material.customProgramCacheKey===TownCountedMaterial.prototype.customProgramCacheKey&&
+  (material.onBeforeCompile===TownCountedMaterial.prototype.onBeforeCompile||
+   (townCountedCraterRequested&&isBrandedCountedCraterMaterial(material)))&&
   lights.pointShadowMap.length===0&&lights.pointShadow.length===0&&lights.point.length<=${cap};
 }
 `;
@@ -121,18 +137,31 @@ export function townCountedPointsVite(configUrl){
  const req=createRequire(configUrl), pkg=resolve(dirname(req.resolve('three/src/Three.js')),'../package.json');
  if(JSON.parse(readFileSync(pkg,'utf8')).version!=='0.183.2')throw Error('counted-points requires Three 0.183.2');
  const root=resolve(dirname(pkg),'src'), seen=new Set();
+ const craterEnabled=process.env.TOWN_COUNTED_CRATER_TRIAL==='1';
+ const craterOwner=norm(resolve(dirname(fileURLToPath(configUrl)),'town-blockout/meteor-crater-surface.ts'));
+ let craterLinked=false;
  for(const name of Object.keys(hashes))transformTownCountedThree(name,readFileSync(resolve(root,'renderers',name),'utf8'));
  return {
   name:'town-counted-points-r1832',apply:'build',enforce:'pre',
-  resolveId(id){if(id==='three')return resolve(root,'Three.js');},
+  resolveId(id){if(id==='three')return resolve(root,'Three.js');if(id===craterRegistryId)return '\0'+id;},
+  load(id){if(id==='\0'+craterRegistryId)return craterRegistrySource;},
   transform(source,id){
    const pre=norm(resolve(root,'renderers'))+'/';
    const name=norm(id).split('?')[0];
+   if(craterEnabled&&name===craterOwner){
+    const clean=source.replace(/\r\n/g,'\n');
+    if(sha(clean)!==craterSourceSha)throw Error('crater color/roughness owner changed; audit again before branding');
+    craterLinked=true;
+    const marker='registerCraterOpaqueWallShader(groundMaterial);';
+    const brand='brandCountedCraterMaterial(groundMaterial,groundMaterial.onBeforeCompile,groundMaterial.customProgramCacheKey);';
+    return {code:'import {brandCountedCraterMaterial} from '+JSON.stringify(craterRegistryId)+';\n'+once(clean,marker,brand+'\n  '+marker),map:null};
+   }
    if(!name.startsWith(pre))return null;
    const rel=name.slice(pre.length);
    if(!transforms.has(rel))return null;
    seen.add(rel);return {code:transformTownCountedThree(rel,source),map:null};
   },
-  buildEnd(err){if(!err&&seen.size!==transforms.size)throw Error('counted-points did not link all pinned Three renderer modules');},
+  buildEnd(err){if(!err&&seen.size!==transforms.size)throw Error('counted-points did not link all pinned Three renderer modules');
+   if(!err&&craterEnabled&&!craterLinked)throw Error('counted-points did not link the one pinned crater color/roughness owner');},
  };
 }
