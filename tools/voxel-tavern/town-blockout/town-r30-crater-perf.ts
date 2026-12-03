@@ -141,12 +141,15 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
  const exterior=ground?createCraterExteriorOcclusion(ground.mesh,ground.anchor,ground.heightAt,!linearRing):undefined;
  const localCells=createCraterInstanceCells(24,8),externalCells=createCraterInstanceCells(32,24);
  const localStatic=createCraterStaticMeshBatches(16),externalStatic=createCraterStaticMeshBatches(20);
- const coalescer=createCraterInstanceBatches(192,true),props=createCraterPropBatches(48),indices=createCraterIndexCells(root),palettes=createCraterPaletteBatches();
+ const compare=comparison();
+ const slicedPalette=!compare&&typeof location!=='undefined'&&['localhost','127.0.0.1'].includes(location.hostname)&&
+  new URLSearchParams(location.search).has('pCraterSharedWarmBudget')&&new URLSearchParams(location.search).has('pCraterPaletteSliced');
+ const coalescer=createCraterInstanceBatches(192,true),props=createCraterPropBatches(48),indices=createCraterIndexCells(root),palettes=createCraterPaletteBatches({sliced:slicedPalette});
  let groundCells:ReturnType<typeof createCraterGroundCells>;
  if(exterior){exteriorSessions.set(root,exterior);exteriorCells.set(root,externalCells);}
  let crosslineProbe=false,culledExterior=0,undergroundProbe:{object:Object3D;visible:boolean}|undefined;
  function restorePresentation(){palettes.restore();indices.restore();props.restore();coalescer.restore();localStatic.restore();externalStatic.restore();localCells.restore();externalCells.restore();groundCells?.restore();exterior?.restore();if(undergroundProbe){undergroundProbe.object.visible=undergroundProbe.visible;undergroundProbe=undefined;}}
- const compare=comparison(),batch=room?batchCraterLampRoom(room,compare):undefined;
+ const batch=room?batchCraterLampRoom(room,compare):undefined;
  if(!compare&&exterior)exteriorCoalescers.set(root,coalescer);
  if(!compare&&exterior){exteriorProps.set(root,props);exteriorPalettes.set(root,palettes);}
  // Fixed local cold A/B arm: choose before the first draw, never from a production URL.
@@ -172,6 +175,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   ? createLateMeshShaderWarmup():undefined;
  if(lateShaderWarmup)lateShaderRegister.set(root,lateShaderWarmup.register);
  const profile=compare||(typeof location!=='undefined'&&new URLSearchParams(location.search).has('profile')&&new URLSearchParams(location.search).has('pPerfMeasure'));
+ const traceCounted=profile&&typeof location!=='undefined'&&new URLSearchParams(location.search).has('pCountedPoints');
  let externalExcluded=0,consideredLights=0,smallInstances=true,coalesceInstances=exteriorCoalescers.has(root),propBatches=true,localWall=true,compactCells=true,indexCells=true,paletteBatches=true,boxFaces=true,boxFacesSaved=0,tightWall=true,capFaces=true,capFacesSaved=0;
  function refreshSceneLights(){
   externalLights.length=0;if(!scene)return;
@@ -225,7 +229,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
   {id:'exterior-bounds',pending:()=>exterior?.pendingBounds??0,maxSliceMs:.54,run:ms=>{exterior?.warmBounds(12,ms);}},
   {id:'coalescer',pending:()=>coalescer.pending,maxSliceMs:.65,run:ms=>measured(t=>coalescer.warmStep(1,t),()=>coalescer.count,ms)},
   {id:'props',pending:()=>props.pending,maxSliceMs:.65,atomic:true,run:ms=>measured(t=>props.warmStep(1,t),()=>props.count,ms)},
-  {id:'palette',pending:()=>palettes.pending,maxSliceMs:.65,atomic:true,run:ms=>measured(()=>palettes.warmStep(),()=>palettes.count,ms)},
+  {id:'palette',pending:()=>palettes.pending,maxSliceMs:.65,atomic:!slicedPalette,run:(ms,deadline)=>measured(()=>palettes.warmStep(1024,deadline),()=>palettes.count,ms)},
   {id:'index-build',pending:()=>indices.pending,maxSliceMs:.65,atomic:true,
   run:ms=>measured(t=>indices.warmStep(128,t),()=>indices.count,ms)},
  {id:'index-selection',pending:()=>!indices.pending&&indexCells&&indices.selectionPending?1:0,maxSliceMs:.65,atomic:true,
@@ -294,7 +298,7 @@ export function installCraterRenderPerf(root:Group,lod:Lod,room?:Group,ground?:G
    const info=renderer.info;
    const renderCpuMs=performance.now()-started;
    breakdown??=renderBreakdown(renderer,s,root);
-   document.dispatchEvent(new CustomEvent('town-p1-render-profile',{detail:{enabled,p2Enabled,p3Enabled,localStatic:p3Enabled?localStatic.stats:null,externalStatic:p3Enabled&&(!compare||crosslineProbe)?externalStatic.stats:null,localCells:p2Enabled?localCells.stats:null,externalCells:p2Enabled&&(!compare||crosslineProbe)?externalCells.stats:null,pendingCells:localCells.pendingSources+externalCells.pendingSources,pendingOcclusionBounds:exterior?.pendingBounds??0,pendingCoalesced:coalescer.pending,coalesced:coalesceInstances?coalescer.stats:null,coalescedReady:coalescer.count,pendingProps:props.pending,propsReady:props.count,props:propBatches?props.stats:null,groundSaved:p2Enabled?groundCells?.savedTriangles:0,renderCpuMs,gpuMs:lastGpu,breakdown:breakdown.groups,breakdownDetails:breakdown.details,draws:info.render.calls,tris:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??null,excludedLights:excluded-paddedLights,paddedLights,externalExcluded,consideredLights,globalLights,externalLightCount:externalLights.length,culledExterior,localWall,compactCells,indexCells,boxFacesSaved,boxFaces,tightWall,capFacesSaved,capFaces,paletteStats:palettes.stats,pendingPalettes:palettes.pending,paletteReady:palettes.count,indexStats:indices.stats,pendingIndices:indices.pending,indexSources:indices.count,smallInstances,smallInstanceCulled:exterior?.smallInstanceCulled??0,undergroundHidden,crosslineProbe,ringHeight:exterior?.ring?.minHeight,lightCount:lights.length,roomBefore:batch?.before,roomAfter:batch?.after,probe:!!probe,canvas:[renderer.domElement.width,renderer.domElement.height]}}));
+   document.dispatchEvent(new CustomEvent('town-p1-render-profile',{detail:{enabled,p2Enabled,p3Enabled,localStatic:p3Enabled?localStatic.stats:null,externalStatic:p3Enabled&&(!compare||crosslineProbe)?externalStatic.stats:null,localCells:p2Enabled?localCells.stats:null,externalCells:p2Enabled&&(!compare||crosslineProbe)?externalCells.stats:null,pendingCells:localCells.pendingSources+externalCells.pendingSources,pendingOcclusionBounds:exterior?.pendingBounds??0,pendingCoalesced:coalescer.pending,coalesced:coalesceInstances?coalescer.stats:null,coalescedReady:coalescer.count,pendingProps:props.pending,propsReady:props.count,props:propBatches?props.stats:null,groundSaved:p2Enabled?groundCells?.savedTriangles:0,renderCpuMs,gpuMs:lastGpu,breakdown:breakdown.groups,breakdownDetails:breakdown.details,draws:info.render.calls,tris:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??null,countedPrograms:traceCounted?info.programs?.filter(p=>Reflect.get(p,'townCountedPoints')===true).length:null,excludedLights:excluded-paddedLights,paddedLights,externalExcluded,consideredLights,globalLights,externalLightCount:externalLights.length,culledExterior,localWall,compactCells,indexCells,boxFacesSaved,boxFaces,tightWall,capFacesSaved,capFaces,paletteStats:palettes.stats,pendingPalettes:palettes.pending,paletteReady:palettes.count,indexStats:indices.stats,pendingIndices:indices.pending,indexSources:indices.count,smallInstances,smallInstanceCulled:exterior?.smallInstanceCulled??0,undergroundHidden,crosslineProbe,ringHeight:exterior?.ring?.minHeight,lightCount:lights.length,roomBefore:batch?.before,roomAfter:batch?.after,probe:!!probe,canvas:[renderer.domElement.width,renderer.domElement.height]}}));
   }
   if(savedPosition&&savedQuaternion){camera.position.copy(savedPosition);camera.quaternion.copy(savedQuaternion);camera.updateMatrixWorld(true);savedPosition=undefined;savedQuaternion=undefined;}
   if(warmScheduler){

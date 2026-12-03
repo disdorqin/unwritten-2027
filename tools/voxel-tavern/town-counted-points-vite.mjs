@@ -1,0 +1,138 @@
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+
+const cap=16;
+const hashes={
+ 'WebGLRenderer.js':'2aa58bd0857d8fa30f7dae9c5fcf7789e896ddd029f9468a5363788efe134d83',
+ 'webgl/WebGLPrograms.js':'c31c59a8bb853b657ad4cac1c6e8f6b4896e904b6c096bd229f291b46b6b950c',
+ 'webgl/WebGLProgram.js':'bf6a1fdb78ac80526be198248ce23c44905b347bd9c64e81e226da9d0e2d838e',
+ 'shaders/ShaderChunk/lights_fragment_begin.glsl.js':'b2b18c0bffbab7c29e9f3a52a53c00f92d4d66b2e0dbbf811d6c54b6d7f8bc65',
+ 'shaders/ShaderChunk/lights_pars_begin.glsl.js':'cebde39ab2b24d5a2c059ad869743464ab2470624a492f57d2a07b1ea88cfa78',
+};
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const norm=s=>s.replaceAll('\\','/');
+const transforms=new Set(['WebGLRenderer.js','webgl/WebGLPrograms.js','webgl/WebGLProgram.js']);
+const once=(s,from,to)=>{
+ if(s.split(from).length!==2)throw Error('counted-points pin: expected one source anchor '+from);
+ return s.replace(from,to);
+};
+const eligibility=(prefix)=>`
+import {Material as TownCountedMaterial} from '${prefix}materials/Material.js';
+const townCountedRequested=typeof location!=='undefined'&&
+ ['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('pCountedPoints')==='1';
+function townCountedCanUse(renderer,material,lights){
+ return townCountedRequested&&renderer.getRenderTarget()===null&&!renderer.xr.isPresenting&&
+  renderer.capabilities.maxFragmentUniforms>=256&&
+  (material.type==='MeshStandardMaterial'||material.type==='MeshLambertMaterial')&&
+  material.onBeforeCompile===TownCountedMaterial.prototype.onBeforeCompile&&
+  material.customProgramCacheKey===TownCountedMaterial.prototype.customProgramCacheKey&&
+  lights.pointShadowMap.length===0&&lights.pointShadow.length===0&&lights.point.length<=${cap};
+}
+`;
+
+export function packTownPointUniforms(points,posRadius,colorDecay){
+ if(points.length>posRadius.length/4||points.length>colorDecay.length/4)throw Error('point uniform overflow (not a clamp)');
+ for(let i=0;i<points.length;i++){
+  const {position,color,distance,decay}=points[i],j=i*4;
+  posRadius[j]=position.x;posRadius[j+1]=position.y;posRadius[j+2]=position.z;posRadius[j+3]=distance;
+  colorDecay[j]=color.r;colorDecay[j+1]=color.g;colorDecay[j+2]=color.b;colorDecay[j+3]=decay;
+ }
+ return points.length;
+}
+
+export function rewriteTownPointShader(shader){
+ const uniformMarker='uniform PointLight pointLights[ NUM_POINT_LIGHTS ];';
+ const startMarker='#if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )';
+ const endMarker='#if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )';
+ const start=shader.indexOf(startMarker),end=shader.indexOf(endMarker,start+startMarker.length);
+ if(start===-1||end===-1||shader.indexOf(startMarker,start+1)!==-1||
+  shader.split(uniformMarker).length!==2||!shader.slice(start,end).includes('getPointShadow('))throw Error('counted-points GLSL pin: unexpected stock chunk');
+ const use=`#if defined( RE_Direct )
+ for ( int townI = 0; townI < townPointCount; townI ++ ) {
+  PointLight townPoint;
+  townPoint.position = townPointPosRadius[ townI ].xyz;
+  townPoint.distance = townPointPosRadius[ townI ].w;
+  townPoint.color = townPointColorDecay[ townI ].rgb;
+  townPoint.decay = townPointColorDecay[ townI ].w;
+  getPointLightInfo( townPoint, geometryPosition, directLight );
+  RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+ }
+#endif
+
+`;
+ return (shader.slice(0,start)+use+shader.slice(end)).replace(
+  uniformMarker,
+  'uniform int townPointCount;\n uniform vec4 townPointPosRadius[ NUM_POINT_LIGHTS ];\n uniform vec4 townPointColorDecay[ NUM_POINT_LIGHTS ];');
+}
+
+export function transformTownCountedThree(rel,raw){
+ // Accept Git checkout CRLF only if normalized source exactly matches published bytes.
+ let s=raw.replace(/\r\n/g,'\n');
+ if(hashes[rel]&&sha(s)!==hashes[rel])throw Error('counted-points Three source mismatch: '+rel);
+ if(rel==='webgl/WebGLPrograms.js'){
+  s=once(s,'function WebGLPrograms( renderer',eligibility('../../')+'function WebGLPrograms( renderer');
+  const body='function getParameters( material, lights, shadows, scene, object ) {';
+  s=once(s,body,body+'\n\t\tconst countedTownPoints = townCountedCanUse( renderer, material, lights );');
+  s=once(s,'numPointLights: lights.point.length,',
+   'townCountedPoints: countedTownPoints,\n\t\t\tnumPointLights: countedTownPoints ? '+cap+' : lights.point.length,');
+  s=once(s,'array.push( parameters.numPointLights );','array.push( parameters.numPointLights );\n\t\tif ( parameters.townCountedPoints ) array.push( "town-counted-points-v1" );');
+ }else if(rel==='webgl/WebGLProgram.js'){
+  s=once(s,'function WebGLProgram( renderer',rewriteTownPointShader.toString()+'\nfunction WebGLProgram( renderer');
+  s=once(s,'fragmentShader = resolveIncludes( fragmentShader );',
+   'fragmentShader = resolveIncludes( fragmentShader );\n\tif ( parameters.townCountedPoints ) fragmentShader = rewriteTownPointShader( fragmentShader );');
+  s=once(s,'this.cacheKey = cacheKey;','this.cacheKey = cacheKey;\n\tthis.townCountedPoints = parameters.townCountedPoints === true;');
+ }else if(rel==='WebGLRenderer.js'){
+  s=once(s,'class WebGLRenderer',eligibility('../')+'\n'+packTownPointUniforms.toString()+'\nclass WebGLRenderer');
+  s=once(s,'let _currentMaterialId = - 1;',`let _currentMaterialId = - 1;
+  let townPointViewEpoch=0,townPointPackedEpoch=-1,townPointPackedCount=0;
+  let townPointPosRadius,townPointColorDecay;
+  const townPointProgramEpoch=new WeakMap();`);
+  const setup='currentRenderState.setupLightsView( camera );';
+  if(s.split(setup).length!==3)throw Error('counted-points pin: expected both lighting passes');
+  s=s.replaceAll(setup,setup+'\n\t\t\ttownPointViewEpoch++;');
+  s=once(s,'let program = materialProperties.currentProgram;',`let program = materialProperties.currentProgram;
+   if ( program && program.townCountedPoints !== townCountedCanUse( _this, material, lights.state ) ) needsProgramChange = true;`);
+  const use='if ( material.id !== _currentMaterialId ) {';
+  s=once(s,use,`if ( program.townCountedPoints && townPointProgramEpoch.get( program ) !== townPointViewEpoch ) {
+    // setupLightsView already generated the exact stock view-space point data for this pass.
+    if ( townPointPackedEpoch !== townPointViewEpoch ) {
+     townPointPosRadius ??= new Float32Array(${cap} * 4);
+     townPointColorDecay ??= new Float32Array(${cap} * 4);
+     townPointPackedCount=packTownPointUniforms(lights.state.point,townPointPosRadius,townPointColorDecay);
+     townPointPackedEpoch=townPointViewEpoch;
+    }
+    p_uniforms.setValue(_gl,'townPointCount',townPointPackedCount);
+    p_uniforms.setValue(_gl,'townPointPosRadius',townPointPosRadius);
+    p_uniforms.setValue(_gl,'townPointColorDecay',townPointColorDecay);
+    townPointProgramEpoch.set(program,townPointViewEpoch);
+   }
+
+   `+use);
+ }
+ return s;
+}
+
+/** Import from the voxel-tavern Vite config with the config's import.meta.url.
+ * Environment is build-time opt-in, URL flag is separate runtime opt-in. */
+export function townCountedPointsVite(configUrl){
+ if(process.env.TOWN_COUNTED_POINT_TRIAL!=='1')return null;
+ const req=createRequire(configUrl), pkg=resolve(dirname(req.resolve('three/src/Three.js')),'../package.json');
+ if(JSON.parse(readFileSync(pkg,'utf8')).version!=='0.183.2')throw Error('counted-points requires Three 0.183.2');
+ const root=resolve(dirname(pkg),'src'), seen=new Set();
+ for(const name of Object.keys(hashes))transformTownCountedThree(name,readFileSync(resolve(root,'renderers',name),'utf8'));
+ return {
+  name:'town-counted-points-r1832',apply:'build',enforce:'pre',
+  resolveId(id){if(id==='three')return resolve(root,'Three.js');},
+  transform(source,id){
+   const pre=norm(resolve(root,'renderers'))+'/';
+   const name=norm(id).split('?')[0];
+   if(!name.startsWith(pre))return null;
+   const rel=name.slice(pre.length);
+   if(!transforms.has(rel))return null;
+   seen.add(rel);return {code:transformTownCountedThree(rel,source),map:null};
+  },
+  buildEnd(err){if(!err&&seen.size!==transforms.size)throw Error('counted-points did not link all pinned Three renderer modules');},
+ };
+}

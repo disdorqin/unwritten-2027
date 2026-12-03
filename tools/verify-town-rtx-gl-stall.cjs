@@ -5,6 +5,7 @@ const os=require('node:os');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const {verifyWindow}=require('./town-rtx-route-gate.cjs');
+const liveRoute=process.env.TOWN_GL_LIVE_ROUTE==='1'?require('./verify-town-live-zones.cjs'):undefined;
 const gpuUploadTrace=process.env.TOWN_GL_TAG_UPLOADS==='1'?require('./town-gpu-upload-trace.cjs'):undefined;
 const [, , input, output='town-rtx-gl-stall.json', expected]=process.argv;
 assert(/^[0-9a-f]{40}$/.test(expected??''),'supply the expected full built SHA');
@@ -98,7 +99,7 @@ function install({quality,tagPrograms}){
   document.addEventListener('town-p1-render-profile',({detail:d})=>{
     const end=performance.now();
     renders.push({phase,end,callback:activeCallback,estimatedStart:end-d.renderCpuMs,renderCpuMs:d.renderCpuMs,
-      gpuMs:d.gpuMs,draws:d.draws,tris:d.tris,programs:d.programs,globalLights:d.globalLights,externalExcluded:d.externalExcluded});
+      gpuMs:d.gpuMs,draws:d.draws,tris:d.tris,programs:d.programs,countedPrograms:d.countedPrograms,globalLights:d.globalLights,externalExcluded:d.externalExcluded});
   });
   document.addEventListener('town-frame-profile',({detail:d})=>{
     headings.push({t:performance.now(),stamp:activeCallback?.stamp,phase,heading:d.ridge?.heading,foot:d.ridge?.foot,hidden:document.hidden,frameMs:d.frameMs});
@@ -176,10 +177,13 @@ async function main(){
         const page=ctx.pages()[0]??await ctx.newPage();
         page.on('pageerror',e=>arm.errors.push(e.message));
         page.on('console',m=>{if(m.type()==='error')arm.errors.push(m.text());});
+        if(liveRoute)await page.addInitScript(liveRoute.installLiveRoute);
         if(gpuUploadTrace)await page.addInitScript(gpuUploadTrace.installTownGPUUploadTrace,{});
         await page.addInitScript(install,{quality,tagPrograms});
         const target=new URL('/town-blockout.html?profile&pPerfMeasure',origin);
         if(entryWarmup)target.searchParams.set('pEntryTurnWarmup',entryMode);
+        if(process.env.TOWN_GL_COUNTED_LIGHTS==='1')target.searchParams.set('pCountedPoints','1');
+        if(process.env.TOWN_GL_CRATER_PALETTE_SLICED==='1')target.searchParams.set('pCraterPaletteSliced','1');
         if(process.env.TOWN_GL_CRATER_SHARED_BUDGET==='1')target.searchParams.set('pCraterSharedWarmBudget','1');
         if(tagOwners||gpuUploadTrace)target.searchParams.set('pDrawOwners','1');
         if(['1','wide'].includes(process.env.TOWN_GL_TARGET_CRATER_SHADERS))target.searchParams.set('pTargetCraterShaders',process.env.TOWN_GL_TARGET_CRATER_SHADERS);
@@ -210,9 +214,14 @@ async function main(){
             finally{await page.mouse.up();}
           }
         }
-        arm.marks={still:await mark('still')};await raf(12);
-        arm.marks.firstTurn=await mark('firstTurn');await drag();
-        arm.marks.repeatTurn=await mark('repeatTurn');await drag();await raf(2);
+        if(liveRoute)arm.liveRoute=await liveRoute.runLiveRoute({
+          page,mark,clock:process.env.TOWN_NIGHT_SCHEDULE?'loopback-day-fixture':'unchanged',
+        });
+        else{
+          arm.marks={still:await mark('still')};await raf(12);
+          arm.marks.firstTurn=await mark('firstTurn');await drag();
+          arm.marks.repeatTurn=await mark('repeatTurn');await drag();await raf(2);
+        }
         arm.positionAfter=await page.locator('#position').textContent();
         arm.raw=await page.evaluate(()=>window.__townGLStall.snapshot());
         arm.summary=analyze(arm.raw);
@@ -227,6 +236,7 @@ async function main(){
         const physicalHeadings=arm.raw.headings.filter(h=>h.phase==='firstTurn'&&Number.isFinite(h.heading));
         arm.firstTurnHeading=physicalHeadings.length?{atStart:physicalHeadings[0].heading,atEnd:physicalHeadings.at(-1).heading,samples:physicalHeadings.length}:null;
         arm.slowOwners=(arm.raw.slowOwners??[]).filter(o=>!o.duringEntry&&o.phase==='firstTurn').sort((a,b)=>b.ms-a.ms).slice(0,30);
+        if(process.env.TOWN_GL_COUNTED_LIGHTS==='1')assert.ok(arm.raw.renders.some(r=>r.countedPrograms>0),'counted-light program never ran');
         if(entryWarmup)assert.ok(arm.entryWarmup,'requested entry treatment did not run');
         arm.postEntryFrames=['firstTurn','repeatTurn'].map(phase=>{
           const gaps=arm.raw.raf.slice(1).map((row,i)=>({row,previous:arm.raw.raf[i]}))
@@ -234,7 +244,7 @@ async function main(){
             .map(({row,previous})=>row.t-previous.t).filter(Number.isFinite).sort((a,b)=>a-b);
           return {phase,n:gaps.length,mean:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:null,p95:gaps[Math.ceil(gaps.length*.95)-1],p99:gaps[Math.ceil(gaps.length*.99)-1],max:gaps.at(-1)};
         });
-        assert(arm.raw.renders.length&&arm.summary[2].frames,'no town render data');
+        assert(arm.raw.renders.length&&(liveRoute||arm.summary[2].frames),'no town render data');
         assert(!arm.raw.dropped,'call ledger capped; rerun with fewer steps');
       }catch(err){arm.failure=String(err.stack??err);throw err;}
       finally{await ctx.close();}
