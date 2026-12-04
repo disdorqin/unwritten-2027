@@ -19,7 +19,7 @@
  * position comes from the local walk sim and the server's own frames.
  */
 import { test, expect } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const EVIDENCE = resolve('.evidence/ja02-formal-dual-client');
@@ -145,6 +145,56 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // --- Rejected request: fireworks away from any launch site. ---
   await pageA.evaluate(() => (window as any).__uw4Presence.fireworks());
   await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('fireworks-rejected');
+
+  // Walk from the actual spawn to the existing plaza bell venue with short,
+  // feedback-driven keyboard steps. No debug jump, direct pose mutation, or
+  // server-side permission change: the only accepted start is server-issued.
+  const bellVenue = { east: 224, north: 190 };
+  const walkToBell = async () => {
+    const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
+    const endAt = Date.now() + 70000;
+    while (Date.now() < endAt) {
+      const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      if (Math.hypot(before.east - bellVenue.east, before.north - bellVenue.north) < 7) return legs;
+      const bearing = Math.atan2(bellVenue.east - before.east, bellVenue.north - before.north);
+      let rel = bearing - before.yaw;
+      while (rel > Math.PI) rel -= 2 * Math.PI;
+      while (rel < -Math.PI) rel += 2 * Math.PI;
+      const octant = Math.round(rel / (Math.PI / 4));
+      const keyMap: Record<number, string[]> = {
+        [-4]: ['s'], [-3]: ['s', 'a'], [-2]: ['a'], [-1]: ['w', 'a'],
+        [0]: ['w'], [1]: ['w', 'd'], [2]: ['d'], [3]: ['s', 'd'], [4]: ['s'],
+      };
+      const keys = keyMap[octant] ?? ['s'];
+      for (const key of keys) await pageA.keyboard.down(key);
+      await pageA.waitForTimeout(850);
+      for (const key of keys) await pageA.keyboard.up(key);
+      await pageA.waitForTimeout(100);
+      const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      legs.push({ before, after, keys });
+      expect(after.grounded || after.height < before.height + 0.2).toBeTruthy();
+    }
+    throw new Error(`real keyboard route to bell venue timed out: ${JSON.stringify(legs.slice(-5))}`);
+  };
+  const bellWalk = await walkToBell();
+  expect(bellWalk.length).toBeGreaterThan(0);
+  const bellPose = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(Math.hypot(bellPose.east - bellVenue.east, bellPose.north - bellVenue.north)).toBeLessThan(7);
+  expect(bellPose.grounded).toBe(true);
+  expect(await pageA.evaluate(() => (window as any).__uw4Presence.bell())).toBe(true);
+  await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
+  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
+  const bellStatus = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { status: s.presence.currentStatus, transport: s.presence.transportKind, domain: s.presence.currentDomain,
+      online: s.presence.onlineCount, id: s.presence.id, resumeHeld: Boolean(s.presence.resumeToken), pose: { ...s.sim.pose } };
+  });
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-bell-authority.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-bell-authority.jpg'), type: 'jpeg', quality: 85 });
+  await writeFile(resolve(EVIDENCE, 'g1-bell-authority.json'), JSON.stringify({
+    verifiedAt: new Date().toISOString(), venue: bellVenue, walkLegs: bellWalk, visitorA: bellStatus,
+    visitorBObserved: true, acceptedEvent: 'bell-state', rejectedFallback: 'fireworks-rejected',
+  }, null, 2));
 
   // --- Transport loss: the proxied WS is cut; the client recovers through
   // its resume token (WS rejoin OR the formal POLL promotion — under the
