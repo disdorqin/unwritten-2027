@@ -1,0 +1,238 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1290,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 9570,
+    "byType": {
+      "support": 1914,
+      "headroom": 1914,
+      "sweep": 5742
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.lamps.i00"
+    ],
+    "market-furniture": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.market-furniture.i00",
+      "uw.c.native-fusion.r3-city-west-trade.native.002",
+      "uw.c.native-fusion.r3-city-west-trade.native.003",
+      "uw.c.native-fusion.r3-city-west-trade.native.004",
+      "uw.c.native-fusion.r3-city-west-trade.native.005"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-city-west-trade.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-city-west-trade.native.000",
+      "uw.c.native-fusion.r3-city-west-trade.native.001"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/floor-lod0-ef7a4e616a22.glb",
+          "file": "floor-lod0-ef7a4e616a22.glb",
+          "sha256": "ef7a4e616a22d9104ab83d3fa9f0568ee7f7e085c5cbf3124d74193d74834ce6",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17680
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/floor-lod0-ef7a4e616a22.glb",
+          "file": "floor-lod0-ef7a4e616a22.glb",
+          "sha256": "ef7a4e616a22d9104ab83d3fa9f0568ee7f7e085c5cbf3124d74193d74834ce6",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17680
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "market-furniture",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/market-furniture-lod0-ccc6f12e7615.glb",
+          "file": "market-furniture-lod0-ccc6f12e7615.glb",
+          "sha256": "ccc6f12e7615325bd8913fec15a21c1503fde5334826ef040b137f0f5ec179dc",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/market-furniture-lod0-ccc6f12e7615.glb",
+          "file": "market-furniture-lod0-ccc6f12e7615.glb",
+          "sha256": "ccc6f12e7615325bd8913fec15a21c1503fde5334826ef040b137f0f5ec179dc",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-N-lod0-0d694748b169.glb",
+          "file": "wall-N-lod0-0d694748b169.glb",
+          "sha256": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-N-lod0-0d694748b169.glb",
+          "file": "wall-N-lod0-0d694748b169.glb",
+          "sha256": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-W-lod0-e0b3bd06b87e.glb",
+          "file": "wall-W-lod0-e0b3bd06b87e.glb",
+          "sha256": "e0b3bd06b87ecf1e8f6a38a128895ad19b3ed08d9170a9c2f800fb49e00e835a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-west-trade/wall-W-lod0-e0b3bd06b87e.glb",
+          "file": "wall-W-lod0-e0b3bd06b87e.glb",
+          "sha256": "e0b3bd06b87ecf1e8f6a38a128895ad19b3ed08d9170a9c2f800fb49e00e835a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 6,
+  "nativeInstanceTriangles": 4008,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

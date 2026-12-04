@@ -228,7 +228,11 @@ def write_world(group,domain,cells,base=None,extras=(),seams=(),extra_data=None)
             if ch is None:continue
             native=(F.OUT/name/(name+'.chunk.json')).exists()
             _,_,r,c=L.load_pack(name,native)
+            # Retain the unique placed-instance alias as well as the source
+            # pack name. Repeated dwelling prototypes have different offsets.
             placed[name]=(ch,c,off,r)
+            alias=p['chunkId'].removeprefix('uw.c.connected.')
+            placed[alias]=(ch,c,off,r)
     cellsxy={tuple(c['xy']):c for c in cells if 'xy'in c}
     pairs=[]
     for (x,y),a in cellsxy.items():
