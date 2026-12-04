@@ -1,0 +1,3525 @@
+{
+  "baseline": "53992122f72afcbb0922f275f969bb5f4e229fbf",
+  "assetContractReadOnly": "d4eea5d496f38441581e8b7d57a69713932eae84",
+  "status": "offline review candidate only",
+  "packages": {
+    "sky/main-island-r2": [
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1--1-0.chunk.json",
+        "sha256": "b6eefe4553891e6e72d8c2eb53e34a139bf6e92592c88db501d8981b3581b153",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1--2-0.chunk.json",
+        "sha256": "9ae70dc4d545bc8c98cbe6c291ca8201093afa568b2b793e5ab06847efb1eb57",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1--3-0.chunk.json",
+        "sha256": "fddb6f4cb2ada5082508402544bd3365008823534727023493cfbbb7ec9b2eec",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1--4-0.chunk.json",
+        "sha256": "d4e4dc27d782860d130fec578dd42c8a3500438fcdefc48d0d85f8c3052e69dc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1-0-0.chunk.json",
+        "sha256": "0c44df65f27361f11bca5293f8c8568c87d6c40db31edeadf84dc906c2b6a0df",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1-1-0.chunk.json",
+        "sha256": "2a38a88fc290286ceb208d61b7389f1a49a2fdc77fa6d94f7272601868fb6144",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1-2-0.chunk.json",
+        "sha256": "78ce44a9aa77419ac7b762b4970b0c8a136ce33dfdc2d9995a04460b2c2d6d9b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--1-3-0.chunk.json",
+        "sha256": "c1a388b42bd1f8dad9495620d0d3a696689a4daee6c965634926072379cb7a3c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--10--1-0.chunk.json",
+        "sha256": "a5f6e509846f418e52ba183c28fca1b065e6df7021bbcad0bde273faaa52da68",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--10--2-0.chunk.json",
+        "sha256": "210bf5d9f95d159e39b980c7b70913d615b6162f2bc959b797ea29fd7dd459bb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--10-0-0.chunk.json",
+        "sha256": "85c258881b49f83dc2eb247049400218eb2583086f9b4fd8023e91f281749ce0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--11--1-0.chunk.json",
+        "sha256": "288288db6f6aa13ae18aa26784519cb79ce7780022bdf24cb8f6fb0f436830d7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--11--2-0.chunk.json",
+        "sha256": "b1c7423efe40a8050f5ca3d06b5101340f0b886c72b8cd5f57e9beced27edd2d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--11-0-0.chunk.json",
+        "sha256": "3d5ef9e73e0e01cb87dd043bf3c24076782b43bbc54f02b3433ba5c7f0dfdede",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--12--1-0.chunk.json",
+        "sha256": "b2c4ff769bb2f874334b70ea4228e8f4cb8fcf7dfb3ebb540c4eb34d7fb87519",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--12--2-0.chunk.json",
+        "sha256": "1f4e680fcbd91a0632df5e61c705e510ec5d5b2d42d4f7b940814be1bc641ab9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--12-0-0.chunk.json",
+        "sha256": "7f89d600d2054a47f6977f5fc4e057fb37d7e499c6872c3bf58cf8b4fc858ab9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2--1-0.chunk.json",
+        "sha256": "a855457741588598cd86e8f2761608f8c57331d14f9477bd723810e0bee17a4a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2--2-0.chunk.json",
+        "sha256": "a31e4d7fdc2f4cfc2c4f32f54a8134350b073d09f34d75c703fa3312dd354c29",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2--3-0.chunk.json",
+        "sha256": "f897e8571a172a8490dc1d86cce6fb8a43aaf1c7d5392823c1ace4bc9abf1999",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2--4-0.chunk.json",
+        "sha256": "a7ff2e20f2507eae58568a9a61e26dd31ac23d9ad038fd22ff779a40beb1292d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2-0-0.chunk.json",
+        "sha256": "38503b0b53fbb79943672f885bd87ebb6d525ed8bb39bea13373672a91934d81",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2-1-0.chunk.json",
+        "sha256": "ac452a61a588b7089b60516ea5e9c9963aad84ab9330d1d26b2599ee83c83048",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2-2-0.chunk.json",
+        "sha256": "986c6cad9c0566559b32f7ac33707de01138978c35bd5f5163cb81337a92f8cd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--2-3-0.chunk.json",
+        "sha256": "c5f14bd66ea378367200cb6c09a0c66efcad6538a4da86a47edbd1e2a0254997",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3--1-0.chunk.json",
+        "sha256": "ec9d860130164a0144cd4b49135cebb78adfcf0c6fd3814b401dd18e2a4066d6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3--2-0.chunk.json",
+        "sha256": "ee5a979fd2d013f0552ebebfa12ff23d05702de5ea555e0ecfd778486427c50b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3--3-0.chunk.json",
+        "sha256": "78411373cac29e4cee742b9caea8421611640ceef74fef4e40d5fe2248c0c29a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3--4-0.chunk.json",
+        "sha256": "854acf276f0afcd9525cc6cd0ff1daecf4b4a956bb5245a068d4c22909373d84",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3-0-0.chunk.json",
+        "sha256": "68c2fe858ea002a0a50058a58da525eafde7828275c5800a955158c62e5ebe41",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3-1-0.chunk.json",
+        "sha256": "15a83e436e48e9e8bf34a68047ece4f61e70e93ac21327eb04d6ac044da2ba0f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3-2-0.chunk.json",
+        "sha256": "5d09b034c1fe5645efa1f1e58502d98193b9343bc5b4f38f7cceed517ff84ec9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--3-3-0.chunk.json",
+        "sha256": "6b74759a943e6f2dcc0f8b5ae9ac1085c2091c0943b667d9b47d9e1d5d166149",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4--1-0.chunk.json",
+        "sha256": "299db7c12ce286b9d1bfe7ca2e58b51809c6021f7b806ffc2695a10c39302890",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4--2-0.chunk.json",
+        "sha256": "11ccab5a4b833ebdf0052d18babb66f7c09e480ce95cad7372cc820330ac84b6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4--3-0.chunk.json",
+        "sha256": "e4b2cd39f6e846dc16f20daa1a47b49aa8a8fd3d569cfa5e8c8eddcf1f0cce28",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4--4-0.chunk.json",
+        "sha256": "6ef411959225f953ed9019bc962f610d05f2dd951b2ecb7e89a1dfcb85cc4862",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4-0-0.chunk.json",
+        "sha256": "823f1e2e6da0ef821ff21e7963fc361025d3f85666162e503a64528effe88511",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4-1-0.chunk.json",
+        "sha256": "ae6694fe025c9d46e0f172b88e26351c7f4330aedeb2b7fe616435b4226df41a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4-2-0.chunk.json",
+        "sha256": "bee905744c70bc6a90a5b215fccf68d2516b551491dc8cb6ed8035d7415f1a7b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--4-3-0.chunk.json",
+        "sha256": "037700653d2c04225c223f5764b465f59dc9168981709e44acf8c561afd2552b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5--1-0.chunk.json",
+        "sha256": "0969f7a91d14f7fe2c38142fb805034477d65db0d6f1fbd40f1dfb83805923da",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5--2-0.chunk.json",
+        "sha256": "ba984301e4b50b7ba884460a8a1eae3aa0c0968dbdf3f41bbe8f23acb368bc95",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5--3-0.chunk.json",
+        "sha256": "937b277d8d32543cf512908e2c6c7c2db100fb3a20c681e19022a439e43d7475",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5--4-0.chunk.json",
+        "sha256": "50122b5d40095960b565c7e8491b5363b6a355070f083a30b9e41fe84c43d852",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5-0-0.chunk.json",
+        "sha256": "d46c400876ea49bd718569b9b4463d343187fabe89d1f79767239c8842c89c1a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5-1-0.chunk.json",
+        "sha256": "ec9e6be827b1cd3415f2070b4a46cd68def45640749baed50065f77e1051cbd1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5-2-0.chunk.json",
+        "sha256": "7070f16af04e34e142973ae7dc755fcce288da0e84834e65196e78d7e5b0f949",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5-3-0.chunk.json",
+        "sha256": "26c624292145634826aba811fea6246f4c67dbbd4b8c7e4dcee76b8981094d01",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6--1-0.chunk.json",
+        "sha256": "6ecfc1aee29fc865bdc5a75c2024fe3691abb4a3545ee5de2d2c74322ce2367d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6--2-0.chunk.json",
+        "sha256": "5f1916b7711fac54724c22391b1589ccc2aca565d2c2f33ef24e0dd05524ceab",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6--3-0.chunk.json",
+        "sha256": "1ae98c9bbbe1590da735483d2c2df5dfdd3d00a660b9c88a9beb016117e7e42e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6--4-0.chunk.json",
+        "sha256": "e1fbf22dfc2af2c42bb85fe7113a7a0b2562fb85c2a2e60000e7430fd398df70",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6-0-0.chunk.json",
+        "sha256": "1e5f5744a2609aae594e0244bcf491b9aa2bfdf9360c11eac9cd66b608c9a2da",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6-1-0.chunk.json",
+        "sha256": "fb9d3b193cd98fdc1ae40bc435fbbd40c73ed67956666f30366aaf6a6bf3dfd3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6-2-0.chunk.json",
+        "sha256": "e743e7f4c0e7fa37196fb387f742abd6ca80ed0b602771d12e7facc49caa7ab7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6-3-0.chunk.json",
+        "sha256": "110fdc3b02c9f3ac1f8f0e2b932f4e843e050990ad841e640f56b4fb61f86e0d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7--1-0.chunk.json",
+        "sha256": "f0897a3f002bdfa0f321372439441bf47ae14750ea28f6f03fd3d7798a59b0b3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7--2-0.chunk.json",
+        "sha256": "e5e57375971ffc126268ece8f8ec7f9c24899fba22b9ef552056ea961a1aca2d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7--3-0.chunk.json",
+        "sha256": "54238614152fe13eb144bb49491549d2dba0b43b8acb3022d253d09a6007ae81",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7--4-0.chunk.json",
+        "sha256": "68aaa66417c635a3615d76bb3e5616647ad7d42809100ce9a5718962db3b5364",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7-0-0.chunk.json",
+        "sha256": "82e6018965573b6afc783b50126f5d0757907222f8dc3c28287128db9d0c1c22",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7-1-0.chunk.json",
+        "sha256": "80a25581bb182ea3b587350c89106975e868a263c22c79a763b69a54e64bde04",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7-2-0.chunk.json",
+        "sha256": "1ad93212152c00c0616bdebbb3a98fa4776811ccddff3b7bf9e5c3d589ea1809",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7-3-0.chunk.json",
+        "sha256": "99ebf59b43cc3302f1380ca75d486dbec7f56a444f7f58f2023a35f216b59c9e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8--1-0.chunk.json",
+        "sha256": "84d4741bb9528c0b0340db32926ffb85f87a32299868f7eaa765e1a3662a7ce5",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8--2-0.chunk.json",
+        "sha256": "c84aedf78ad90929de7ced3264756932deb5d40ae9369963a919b958b73571c8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8--3-0.chunk.json",
+        "sha256": "c335ba0b24736aaa7d07bc1e82888ead5e75c07efc550c83583b3b98a2062c75",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8--4-0.chunk.json",
+        "sha256": "eab45767d88970695286ddd9eaa5d6b849b097a1fca6b0167b2ebd215e3656a3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8-0-0.chunk.json",
+        "sha256": "98fe7a980517021512a0a502e2ab49e3b9742e1eafaf9c0b6705a21a08d79dbf",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8-1-0.chunk.json",
+        "sha256": "6af09cc427a1caf753e939b0facaf5399b621e796d68fe588b8d6871179cd2ef",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8-2-0.chunk.json",
+        "sha256": "1b86c2942a4ee58ec1ee7be4d36efe23001a943e8942b5570dbeb4a97888f422",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--8-3-0.chunk.json",
+        "sha256": "20e84b6ebcbb329bb2ba2ef8d4c7d30a19903167f49d8fe3e9c1aa3ac331165f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9--1-0.chunk.json",
+        "sha256": "b756ae14a07453d60feac57400ce4f5c704ce1933745e47013b6644e1bad9a90",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9--2-0.chunk.json",
+        "sha256": "074c7046097a949cc3914e04e031471d70f3a2894c634868a720631c38b4a692",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9--3-0.chunk.json",
+        "sha256": "68b6f91de7eda3085825f3e05a5b5d02bffd7b7a471bb4efc85377a01d36490e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9--4-0.chunk.json",
+        "sha256": "c9a745d95bcea0dc4656165d8773e02d697d0a6c2e2d7a5f68388b7ac519b80e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9-0-0.chunk.json",
+        "sha256": "ea4bb32baa995fa817edb1ff41d71e8c2cbfd098e08f3d3fbc757d553bea4421",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9-1-0.chunk.json",
+        "sha256": "ca61f4b939da058a31fd01709f299a65940359f38bd273a19ecb1a184a7d49cf",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9-2-0.chunk.json",
+        "sha256": "5ff7a776c21ca46df23b0dc7f2606e33fa98509631e38df30bc872be03176017",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--9-3-0.chunk.json",
+        "sha256": "6754ea1ea895fa2717be11d8b4181b29afdef47d5d63dceabbb03c70fc039ac5",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0--1-0.chunk.json",
+        "sha256": "2ee541e2225052de8ecdef5ed857a3f27614b4aa4146e2ab8a0568e0b359a167",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0--2-0.chunk.json",
+        "sha256": "9127032b30b6614833f06b74ab258fac73c4cccceaa7dae80262756187175ab3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0--3-0.chunk.json",
+        "sha256": "6a7dc79bc1fc01ccc9600e09d5678f9e8d7e59cc98399cd9690ffbe949004042",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0--4-0.chunk.json",
+        "sha256": "4732cb7ce7ef56091b3b5194a6882e0ce6183883ed52f8d2a95a2b9deceff300",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0-0-0.chunk.json",
+        "sha256": "2ca745d82f354cc4c5af831996a932b93d1cf0d75e88b42ebf314b52c413b7d4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0-1-0.chunk.json",
+        "sha256": "ea07d52770204afa2268458c88f87c6da33df496495b73e7ebfdd018de3934ed",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0-2-0.chunk.json",
+        "sha256": "0aae8a6b34d3457681cb446d090cfba41b7b2142b1515f2329eade65af220d1f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-0-3-0.chunk.json",
+        "sha256": "729528820455d35cd02f4ca55753f44d981e738011dbeeb142b03ef4c9824728",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1--1-0.chunk.json",
+        "sha256": "ba107181ec893a44e238ff38254d2a79664fca9aabd93523a93090a9cc9f13ec",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1--2-0.chunk.json",
+        "sha256": "118780c047e95cc3266b6c6cb9d355a55dae0d8eeaa4e7955f7d10a09a434d64",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1--3-0.chunk.json",
+        "sha256": "5fabd962095cb79f06a28f62ccd458b100bc63c32de3fd4552f42102775bba4c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1--4-0.chunk.json",
+        "sha256": "5c73d7d1a0bd80d4db880158ccfd8bdfd408c52b73a9a6fa33a5f13205230556",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1-0-0.chunk.json",
+        "sha256": "216aac741031e0db4a4697e480cb85958b47396366aac31bfb200ea8d16a80fc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1-1-0.chunk.json",
+        "sha256": "edd675606b4dedb74013bb1662f90c7ba16ec98d68da644b58f76b8374517fd5",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1-2-0.chunk.json",
+        "sha256": "b35888a96bfe0cb06e8b217bcba1fa91fca8b5b1cddca05b3c23683c091ea9e2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2-1-3-0.chunk.json",
+        "sha256": "56b5e19f2f22e8ea45ad6202bc5f6bd1a4ae756d38e2f2807928aa4801009b77",
+        "includedInstances": "all"
+      }
+    ],
+    "sky/residential-island-main-link-v2": [
+      {
+        "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-0-0.chunk.json",
+        "sha256": "23ae704fbaa460077a84cbb269aa6a594e10e149e8a182ad9c3e794c3b6bd374",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-0-1.chunk.json",
+        "sha256": "cd8bf7cc5f5d414b6880ef3fdb46103e2d004fab02f4e4b2fd785979bab851c0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-0.chunk.json",
+        "sha256": "159d1d538bb44e0ad3437a0036a9ce96bb64dc1af66f3c52f7dd7002f568a68c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json",
+        "sha256": "95328c01fb048005512e88ab4fd5825b2e2d167843e545adc2fe7737be22be0c",
+        "includedInstances": "all"
+      }
+    ],
+    "sky/functional-islands-v1": [
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-ecology-terrain-0-0.chunk.json",
+        "sha256": "fbbbbe92100f091690e77fd157bb9360428921a3b2641af66978546f8998c009",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-ecology-terrain-0-1.chunk.json",
+        "sha256": "51bf39265c1e228888762d2e2deb30682056c9a2b598bf40aa940e5aa9b399ae",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-ecology-terrain-1-0.chunk.json",
+        "sha256": "f4bfa5e55a6e779bb0089e4cfea04714efb5623cf9896347831c2c7a56ecd95c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-ecology-terrain-1-1.chunk.json",
+        "sha256": "7dc19db7baafddfe8e9c19ca1e658a71cec9f64305867ac7585fcb555873f07e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-craft-terrain-0-0.chunk.json",
+        "sha256": "336343d41b220cc966ee7959abbb3256407dfd75f4870569a715f674a663db22",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-craft-terrain-0-1.chunk.json",
+        "sha256": "b09f5f26f9dbb7ea0748810bec2bb27f3b154dd0aaad2fc60a8373606de9ab61",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-craft-terrain-1-0.chunk.json",
+        "sha256": "16c09303b9041f7ae886f299f50d59974616f66aa4aae012f4bf86295e2274dd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-craft-terrain-1-1.chunk.json",
+        "sha256": "15391221c04e382db5aa950b1c2417af3a35a975ef7e9bda86511e5cb1ae35a9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-bridge-residential-craft.chunk.json",
+        "sha256": "a921dd9977a0c92bcdc47e1c23fb1118cf42380eddcd240a84afefa8d9cdfdda",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-bridge-residential-ecology.chunk.json",
+        "sha256": "5fb4962a88b7e92dd533b8b0e7bf79aedf67a6149b5884dfbd946138019dc6b0",
+        "includedInstances": "all"
+      }
+    ],
+    "sky/core-link-r3": [
+      {
+        "path": "assets-source/world-v4/sky/core-link-r3/core-link-r3-0--1-0.chunk.json",
+        "sha256": "1ed1580e95ec8263b880b37469261b881e0ed086dd080aa4fddf8882c1146cdc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/core-link-r3/core-link-r3-1--1-0.chunk.json",
+        "sha256": "267ea10f1a4726c2778f5a669afc336d55e10954a3aaee19bd8223963f5b0396",
+        "includedInstances": "all"
+      }
+    ],
+    "sky/civic-r3": [
+      {
+        "path": "assets-source/world-v4/sky/civic-r3/civic-r3--11-0-0.chunk.json",
+        "sha256": "2786e3c74bcc0a781d470f7786615f7fd59fc540a2468471fd5501465a1efe8b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/civic-r3/civic-r3--2--1-0.chunk.json",
+        "sha256": "ec0286767baabfcbbe78dd16b710bd5cbf54ce1456476fa6e2923335aed6c75e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/civic-r3/civic-r3--2-0-0.chunk.json",
+        "sha256": "fe8047c6ebfb49781f31cf5bf232281d1f541c7779816dbb6009344df7db0619",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/civic-r3/civic-r3-0-2-0.chunk.json",
+        "sha256": "9431ed6e5c82ac3a7fcd112372b462e31bca5b84153dd0a0e1b28d5fd2cee28a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/sky/civic-r3/civic-r3-3-1-0.chunk.json",
+        "sha256": "8e1a44c708162d829561e0858a8a09112d7b6751dee538cea6d2a35f2153c0fe",
+        "includedInstances": "all"
+      }
+    ],
+    "space/weiyang-tremor-r2": [
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--1--1.chunk.json",
+        "sha256": "88ffe04e70f8dfbe27081964976f587eca2edb2ef5a11efc31ae6811fb46e081",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--1--2.chunk.json",
+        "sha256": "abefa7c0808c5eef561de15d652f5119c8b4e9fb526cde61c177e33447233e63",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--1-0.chunk.json",
+        "sha256": "600758784bb2e8ed265aea86ac55903b5490af0085f25e759f0e86ac34f59fa7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--1-1.chunk.json",
+        "sha256": "858298f07e1c9e06fb0a417115a7d39d769789584ef4d2d28be2d48aba1408f2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--1-2.chunk.json",
+        "sha256": "14d688a1518435cb574eace2b346b6d3d4ed83a5cd0b0ccfe833e586c91ab041",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--2--1.chunk.json",
+        "sha256": "7228075a95fe8acdbb12254e8d37817e381e93d4bee70dee2f2bff38ccfd471b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--2--2.chunk.json",
+        "sha256": "cd6854271b93f9e941f05c06f8d2be7ec0a0061dd1a06bf022cb60021c44c931",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--2-0.chunk.json",
+        "sha256": "a05b296b674dd58a69c37681366b9eb5768313a862e9507de0654cbd0dd6a313",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--2-1.chunk.json",
+        "sha256": "1c566d99d2d6a9667c631ecf2d545ca769d09d04d2e7ea6443141c8133d9279b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--2-2.chunk.json",
+        "sha256": "36d94e3ddc70d7d0d9b1ebf2cc3ec6e12581f1b389c0112b166695b6835fa4be",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--3-0.chunk.json",
+        "sha256": "dd392c2e640985078805712bbd3dc75e02e857f4c8907d054e45ad7d9d81c20b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--3-1.chunk.json",
+        "sha256": "edc9cf8830742d6e7fcbf64a20cc12e02a1f2189ca3c1b751ae3e5bc5e7fd13e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1--3-2.chunk.json",
+        "sha256": "f40fda0d934c0336fe24b5c5bc70db703aa4f2e03972302d6f0c86c6b1ac2cda",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-0--1.chunk.json",
+        "sha256": "bf16b933be5ab4f152f1e1d6412c620f0016265ec312d80ea826f70a992ee598",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-0-0.chunk.json",
+        "sha256": "87d75afc44e0c85ed040d3cb0bfd508cabaca49598f713a4ce0024470a7d49b1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-0-1.chunk.json",
+        "sha256": "02f417a9f007a0a0ec9f630392a19b2a4917569c50c40c0bc56c4935d92a4b69",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-0-2.chunk.json",
+        "sha256": "8844e99ab31025ec341269646f1d52b4cb6ced188977683a84b11f196679d225",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-1--1.chunk.json",
+        "sha256": "4e98bf0c5197d67871ce7874991db58171eeada6c0483feb5f67b6e94620f99d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-1--2.chunk.json",
+        "sha256": "c171945dbb0f4a0db96035f12ab0de79c1a0254d4ec8aceca1bbe9ffababce76",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-1-0.chunk.json",
+        "sha256": "ad81f0695a8af5deb442b8c5120f5bef457d8dc2f60bdbca18702a0c30528939",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2--1-1-1.chunk.json",
+        "sha256": "45cdcbb3d1084f25797b35cd94b1013867744e5603594baa86ff27c7116bb778",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--1--1.chunk.json",
+        "sha256": "f4d3f79e89c47878349f4a92b484dcaaab4276a8d0778f89df871f6e170e4e4c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--1--2.chunk.json",
+        "sha256": "0db38b9a9bebdecd1da1046bcf341fdc2404a7b2ef81cd58e7a12ca2a8b83f5f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--1-0.chunk.json",
+        "sha256": "d7f999c129a2a8e494ff6ac67bec5f2f9a7ade6083b6fdb20bb5a52d6839ffbe",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--1-1.chunk.json",
+        "sha256": "0479b224ab25c9f1e616bf6bffa1b336cd82199d190fd522e6009b81c54d9ae7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--2--1.chunk.json",
+        "sha256": "9db40a1b5f5a07b08ac37bcc7735850ec91dba6ea122fe4e546609d8bd9180f3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--2--2.chunk.json",
+        "sha256": "baf8d65cbc8d3186bf619773b971e10e58b9f3c9f7d704fffee5c1c97792a937",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--2-0.chunk.json",
+        "sha256": "746d7d8c13de48afe21aceeebdf67a6e4ca2f478ebb458ac5eafb58c658b5332",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--2-1.chunk.json",
+        "sha256": "edae64331d5bd4f3e0abd1502d0cb655e509451a5a3b74da690dbe7363fe34dc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--2-2.chunk.json",
+        "sha256": "fe94ab27173695d9489111042b537f65d3e5d92fb713f2e67b2afeeb8caafaff",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--3-2.chunk.json",
+        "sha256": "a209a78e698419920d3c0912e1b815dd33fe26196661674211326d6d1a39a0df",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0--3-3.chunk.json",
+        "sha256": "1eafa99ecfaa1eb6c3e2507f3fcfd1e5a394c3f0aea61a7f291ffc343deb2078",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0-0--1.chunk.json",
+        "sha256": "959fabf4652616faba98d8ab62c2b93e6cbb70aafaf79f3e5833ea6d6a3fad0f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0-0--2.chunk.json",
+        "sha256": "7a29dd5740bf8124b17b90dae7f6cec677e0bdacb80c056e34dff515a1ec095c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0-0-0.chunk.json",
+        "sha256": "264074c29e22b447452da163bddb79e9e89dbe2fda3f589269075d1be6514440",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-0-1-0.chunk.json",
+        "sha256": "ed00dd74fcdb9a073c048df1ab56a1b7c80c77833acaf8076ec54d51a479a85f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-1--1--1.chunk.json",
+        "sha256": "81017f37014f69d6c10634d9c55e4b621248b7116be13a7b25502b4a779ddc8d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-1--1-0.chunk.json",
+        "sha256": "fc7c0780895d3789ddeb01c2d8265ad1ede42ac2dc8d00bf39cdd6f8a93b4e74",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-1-0--1.chunk.json",
+        "sha256": "e06dc2761f81bef5035ae3e9ad28bb83f417d6c083105cec90dd87ff1a967739",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-tremor-r2/weiyang-tremor-r2-1-0-0.chunk.json",
+        "sha256": "99ae0fcacd21c399818674698d86830aedcfcfb6a5efb3742e1dac4524621fad",
+        "includedInstances": "all"
+      }
+    ],
+    "space/weiyang-service-r2": [
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0--1--6.chunk.json",
+        "sha256": "eba8c4cca762f6aced2d11537aebf809612cfaa193906f5c337f3e3f17e49866",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0--1-0.chunk.json",
+        "sha256": "902d192608182293b0b08c091c52fd8aa888b8510a7a70190db62515dea66a59",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0--1-6.chunk.json",
+        "sha256": "9c3f353a86e5c7bb690e03b5156608dac76217d7cd73ac745608cc4b97ef9cdc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-0--6.chunk.json",
+        "sha256": "2ecad8fb6df5f1923ca978f051b1b3badeec3ce15b5ee85bdce40ee1e061d387",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-0-0.chunk.json",
+        "sha256": "65d495e4379968ca74125e329cb482fc1963e6485959a2ddf372a86256c702d9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-0-6.chunk.json",
+        "sha256": "e1fac8999e524057bae178fbe9bde2d3e379f7578aca4aa7ace1ce94bbf3a368",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-1--6.chunk.json",
+        "sha256": "5a451e17ea5b7f2e41c193701fd8050bf5f5085fcb064075bd712f4a608e9936",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-1-0.chunk.json",
+        "sha256": "48d011db2ee4f035de32923d285c70962a3c0655f2028f15ce3c5c6613efe57c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-0-1-6.chunk.json",
+        "sha256": "232796e64c5c3f9631f515a71c9b423c977c1b167614b3a7891ceab0a1425085",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-1-0--6.chunk.json",
+        "sha256": "4a76aeeb8b069e538fe3678fb81401acc6e3cfc5b708cf4dda3d715d70255732",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-1-0-0.chunk.json",
+        "sha256": "76cad8f523145a568fdbd7d2be3b347987046c1c08d927d03bb0f2f234ba4cc0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-service-r2/weiyang-service-r2-1-0-6.chunk.json",
+        "sha256": "e7d2c9a4ac7a8e7923c28e4d8f9ddbb8f6443549f697d62e63d97c90fe9708dd",
+        "includedInstances": "all"
+      }
+    ],
+    "space/weiyang-expedition-r3": [
+      {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0--6.chunk.json",
+        "sha256": "ab311817b8b00ab249581c5133d354298e0215db569c2b70c85a004225598d6e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0-0.chunk.json",
+        "sha256": "8fdb6d59066a068e690d7902adc667c62ef16c7429d0962d6b6f113a0963eb85",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0-6.chunk.json",
+        "sha256": "74f2ecee6b646c0a52cc5100a630d515c08b1676ec471ca94a84aceb7cfbacfa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-1--1--6.chunk.json",
+        "sha256": "f7577b71df8ce79a889702265eb556d67063feebbc61e528e959d92bd03a0581",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-1-0--6.chunk.json",
+        "sha256": "82861e8a64ed5435bdd6bd8639dd3828efe5765059e10b22a40413f3da45f92e",
+        "includedInstances": "all"
+      }
+    ],
+    "space/fleet-r3": [
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--1-11-0.chunk.json",
+        "sha256": "b2f434769d113f345fafbc96b54cf79b6230526520dd9917870f78bc57401991",
+        "includedInstances": [
+          "asteroid-34",
+          "asteroid-45"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--1-19-0.chunk.json",
+        "sha256": "450735c1ee681ae4901892854d785f58add4c3d6b0eb71a16e173fd91a4d5138",
+        "includedInstances": [
+          "asteroid-39"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-11-0.chunk.json",
+        "sha256": "1484830bac974e880ddd4557337f68796b8e55b82f68fd87ad9d44eba94244ee",
+        "includedInstances": [
+          "asteroid-10"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-12-0.chunk.json",
+        "sha256": "440b3bf0d7f474c8126c077596469b47be4069137208992c27fa84365f666adb",
+        "includedInstances": [
+          "asteroid-53"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-18-0.chunk.json",
+        "sha256": "3a8a4aaf6a30898ef2d7aa109b77171aa23fae2c4152d6c7141055cfebda5dd4",
+        "includedInstances": [
+          "asteroid-18"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-19-0.chunk.json",
+        "sha256": "98e5e7c1646c0f5100d79c68acce81124df7b0ec53ff49efc31a7f8b7ce3c979",
+        "includedInstances": [
+          "asteroid-7",
+          "asteroid-57"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-20-0.chunk.json",
+        "sha256": "368e7ac6c392d2fbde2cde6dd8010f365a4e343f208120756f1682c3eaf0c93e",
+        "includedInstances": [
+          "asteroid-67"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-21-0.chunk.json",
+        "sha256": "165e25ca6dafa1cf6454b8e36605d37a44bdf390577e7cc427dbb34cd9c930a9",
+        "includedInstances": [
+          "asteroid-76"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--10-22-0.chunk.json",
+        "sha256": "9d25957d427d56b19946309250996dfea7a4ccda7fb151999673f5779e80e6a8",
+        "includedInstances": [
+          "asteroid-12"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--11-10-0.chunk.json",
+        "sha256": "414276305b6feb3076ed8533dff9aa5032bb1b12276fba9e01f2d0bdfeb5f215",
+        "includedInstances": [
+          "asteroid-8"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--11-11-0.chunk.json",
+        "sha256": "1a0fac8a326d0fddb5211885d5fa6dd59868b540e7e226407bc549648a53b4ac",
+        "includedInstances": [
+          "asteroid-15"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--11-15-0.chunk.json",
+        "sha256": "84cc99bff535c4565047551f9504c07aa4f2ba5ef10e1559d90ca763abbf50be",
+        "includedInstances": [
+          "asteroid-17"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--11-20-0.chunk.json",
+        "sha256": "e51816bbf9d26707948b809e4cf6d4ae656d61d906fbb10f5c3eff7f5aabfe15",
+        "includedInstances": [
+          "asteroid-61",
+          "asteroid-71"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--11-9-0.chunk.json",
+        "sha256": "574d05b479faefddcc4688f12757715b5bc31e4fab0a96af679c89a606d710fc",
+        "includedInstances": [
+          "asteroid-21"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--12-10-0.chunk.json",
+        "sha256": "2fca53c8e0e81ae1eb22f7600eb47590a5f1abb7c59315663dbeb955408ad905",
+        "includedInstances": [
+          "asteroid-13"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--12-20-0.chunk.json",
+        "sha256": "3a453b28fbec15ab2708ce78862e4de1e3b7d8de9880352e6de0dbc676075eca",
+        "includedInstances": [
+          "asteroid-78"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--12-23-0.chunk.json",
+        "sha256": "92f3ca2003e9da1559d1913c8611ba4038f60a0f9de55a30c9cfc087142f17be",
+        "includedInstances": [
+          "asteroid-50"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--2-19-0.chunk.json",
+        "sha256": "95a8a831d039a160d908eae2ec7036731f306f1fe493ff439a87c83ef976cd52",
+        "includedInstances": [
+          "asteroid-9"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--2-23-0.chunk.json",
+        "sha256": "bcd4de227e8cd3f1ac35521a9fda54f2e8fc1bb0fcd5b742d48a29cedf274562",
+        "includedInstances": [
+          "asteroid-0"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-10-0.chunk.json",
+        "sha256": "ed3393ad66535173e88343d89e60908aaca146107b17d1b72dd6517a8b764a5e",
+        "includedInstances": [
+          "formation-expedition-0",
+          "formation-expedition-0-nose",
+          "formation-expedition-0-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-11-0.chunk.json",
+        "sha256": "08bfa40729661bc33831ccca48e96c26cdda3d25b0fd04f8f50040306adc7406",
+        "includedInstances": [
+          "formation-transport-engineering-0",
+          "formation-transport-engineering-0-nose",
+          "formation-transport-engineering-0-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-13-0.chunk.json",
+        "sha256": "88477e580bee7222b9d60521b2880f41b19ce7f9c4cd57d84ce197cec10eb10b",
+        "includedInstances": [
+          "asteroid-30"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-15-0.chunk.json",
+        "sha256": "9351a9879551e162e3c92e7687d502260fae0bfef26b653adb4d44122281dbe0",
+        "includedInstances": [
+          "asteroid-70"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-20-0.chunk.json",
+        "sha256": "eb5ab1c65c324ed1a548186f693d0ee0e01ab9d2564ff93bc6f0a73d824200d0",
+        "includedInstances": [
+          "asteroid-52"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-21-0.chunk.json",
+        "sha256": "30e1000316c457679cfe8ff8eb8d864ef976fce54b355c3dd00c97ec0103eb2a",
+        "includedInstances": [
+          "asteroid-3"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-6-0.chunk.json",
+        "sha256": "3e5520121811c06ab36597c1ebec79be4fe20ebe757227e1822454a8851f49c3",
+        "includedInstances": [
+          "formation-interceptor-0",
+          "formation-interceptor-0-nose",
+          "formation-interceptor-0-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-8-0.chunk.json",
+        "sha256": "c1a521e5439ffd0e7a5a1719e5c79f15cd619385f0763349ed22a4be330c29df",
+        "includedInstances": [
+          "formation-escort-0",
+          "formation-escort-0-nose",
+          "formation-escort-0-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-9-0.chunk.json",
+        "sha256": "c5a41c5bb893df31c890090c0217137e29809660562c256e1106d2b391077d34",
+        "includedInstances": [
+          "asteroid-54"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-10-0.chunk.json",
+        "sha256": "cd6f1605f4991d47e31f42ff607735be8091c3903e2897981dfe355f00058931",
+        "includedInstances": [
+          "formation-expedition-1",
+          "formation-expedition-1-nose",
+          "formation-expedition-1-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-11-0.chunk.json",
+        "sha256": "6a9b6ab2ae8517ef6980ba8393dd632fcc7321d7567506feb192c7ce9ebab9c8",
+        "includedInstances": [
+          "formation-transport-engineering-1",
+          "formation-transport-engineering-1-nose",
+          "formation-transport-engineering-1-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-17-0.chunk.json",
+        "sha256": "7571335026df432061d1c4ba7d8c98f32e2eb18a34000367124bcaa84fc6f4b9",
+        "includedInstances": [
+          "asteroid-35"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-19-0.chunk.json",
+        "sha256": "190b240b93a08e4a2e27304a40d5c88537afebb810dc8d1e876e271a859ec038",
+        "includedInstances": [
+          "asteroid-25"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-21-0.chunk.json",
+        "sha256": "40fb5c8b70ee304affc0fe0ca85d789d06f2a86eca845c013a713868cfb5bd1f",
+        "includedInstances": [
+          "asteroid-22"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-23-0.chunk.json",
+        "sha256": "13bdfe7d60dacad4022f3055b2c09b6f5bd0ae7cdf032028703583fc86c3b6d5",
+        "includedInstances": [
+          "asteroid-11"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-6-0.chunk.json",
+        "sha256": "398a95859de6d181fbc93ebc686facb5880866c777bab47d4522f7a53e0119db",
+        "includedInstances": [
+          "formation-interceptor-1",
+          "formation-interceptor-1-nose",
+          "formation-interceptor-1-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-8-0.chunk.json",
+        "sha256": "5c410c7d44facd779553d69eb4f9c76c7ab0db1f8a30e07e125c46dde7777d43",
+        "includedInstances": [
+          "formation-escort-1",
+          "formation-escort-1-nose",
+          "formation-escort-1-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-10-0.chunk.json",
+        "sha256": "3350166ec9db0fb4bf3e5f669810c6d61a3647eca3980aff8f3ef3587309a91d",
+        "includedInstances": [
+          "formation-expedition-2",
+          "formation-expedition-2-nose",
+          "formation-expedition-2-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-11-0.chunk.json",
+        "sha256": "7bf7f6eba257174468db48e3663a47c12fde5a125adc302062a8e2a7ede67595",
+        "includedInstances": [
+          "formation-transport-engineering-2",
+          "formation-transport-engineering-2-nose",
+          "formation-transport-engineering-2-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-19-0.chunk.json",
+        "sha256": "c98d7003d8b3cd3063ff7a8f85c71f05cb4ed15914e7d1632f574e54d16eb7dc",
+        "includedInstances": [
+          "asteroid-79"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-21-0.chunk.json",
+        "sha256": "fa7ba292d9768b2060c27fc3ba34174c2ffbfca5933a7323d2e13cb8e1e4d985",
+        "includedInstances": [
+          "asteroid-74"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-22-0.chunk.json",
+        "sha256": "7eaaa8e25afd96b985236f498e473702b1eca29080e84ea12495b6801caa0b9b",
+        "includedInstances": [
+          "asteroid-26"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-6-0.chunk.json",
+        "sha256": "563f8c4f7e25a5bd296a753e26e0cf69d75f4191301a1dece97594d62399b24f",
+        "includedInstances": [
+          "formation-interceptor-2",
+          "formation-interceptor-2-nose",
+          "formation-interceptor-2-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-8-0.chunk.json",
+        "sha256": "13d5d973f93ccf69979ae37397957d2869e642a75821883f8ba375937b17fecf",
+        "includedInstances": [
+          "formation-escort-2",
+          "formation-escort-2-nose",
+          "formation-escort-2-glazing"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--6-11-0.chunk.json",
+        "sha256": "4e2b7ae1740dba5cfd48f505f8f8674de690432e12659c91b012a1ab56f75a43",
+        "includedInstances": [
+          "asteroid-37",
+          "asteroid-59"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--6-14-0.chunk.json",
+        "sha256": "2a589300408537c32995a133ec57a5e60b9f8a44630d0488dabc7393143e498b",
+        "includedInstances": [
+          "asteroid-29"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--6-21-0.chunk.json",
+        "sha256": "a6d1596fe21860d03668f27c3a10b7d3b4e430bf38ecc2af75266654b6799e22",
+        "includedInstances": [
+          "asteroid-20"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--7-10-0.chunk.json",
+        "sha256": "6d6edfb4a17a158ce41fd290ede684ec47a030b217330517daf7fbff9682dfc5",
+        "includedInstances": [
+          "asteroid-72",
+          "asteroid-77"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--7-12-0.chunk.json",
+        "sha256": "b8ef70ee2a2ccdeedc9030f50c7f2f61a3743de4b3b315fee31a3d656b7a880f",
+        "includedInstances": [
+          "asteroid-41"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--8-10-0.chunk.json",
+        "sha256": "ffa193e2f7f985072ae158b725ad241e025fcf89b57e503491e317ba2e40ab14",
+        "includedInstances": [
+          "asteroid-47"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--8-16-0.chunk.json",
+        "sha256": "4874044ac3040195f2333cfc5bec327be029e4ab0e247d3b902c0274d7eeb2bc",
+        "includedInstances": [
+          "asteroid-19"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--8-21-0.chunk.json",
+        "sha256": "78a294f869866ea7ccb6772e9a7e8945a3a3de840148b6d13d20a4e0f85ad74f",
+        "includedInstances": [
+          "asteroid-73"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--9-10-0.chunk.json",
+        "sha256": "61a68b05b03f7145399b2c67afc21c57db2fc67afa7eb5e9be0b3b987774befa",
+        "includedInstances": [
+          "asteroid-49"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--9-11-0.chunk.json",
+        "sha256": "632f7960a5c6a502d3339f86e91b3ca866a02e98fdde296a51b5c28c74b79c0b",
+        "includedInstances": [
+          "asteroid-62"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--9-15-0.chunk.json",
+        "sha256": "5a2da7c329c79ec4cbcec74fcc5371d56a62557624251db5f4c382fccca5b6a4",
+        "includedInstances": [
+          "asteroid-75"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-0-18-0.chunk.json",
+        "sha256": "b4ef66611addf7a652fd7d8d8bc4208275befd24405a1ecbd7a2f0b1c074618f",
+        "includedInstances": [
+          "asteroid-63"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-0-3-0.chunk.json",
+        "sha256": "4409b302b3e0d7c4feb92e34dcdd4c4c2a117b40f499c81c37b8e57ca2426186",
+        "includedInstances": [
+          "station-exterior"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-1-11-0.chunk.json",
+        "sha256": "861e468fa94e35fcd6d7ef3fab0ef19ff52c39faca094c805d6a23a5fc203126",
+        "includedInstances": [
+          "asteroid-36"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-1-16-0.chunk.json",
+        "sha256": "68bbb7de4b573800cbfb82d8ee9faf38154580cdfc4b65eb2984a7b63a5419f5",
+        "includedInstances": [
+          "asteroid-32"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-1-21-0.chunk.json",
+        "sha256": "50bcf84930f15d20867ae318c6a44f45749f28652a7834e45edb2c83265dfd69",
+        "includedInstances": [
+          "asteroid-23",
+          "asteroid-66"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-1-23-0.chunk.json",
+        "sha256": "6da9eecc7e6a764898a095aaf59c43eaf2d358d51f627a48e4c9df4f26d51de1",
+        "includedInstances": [
+          "asteroid-38"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-1-9-0.chunk.json",
+        "sha256": "e8eeec20b7f13d3367650a7cdcc3767811b3bdf0082860c87d165db9d1afe6b0",
+        "includedInstances": [
+          "asteroid-31"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-10-23-0.chunk.json",
+        "sha256": "f40bf92f793ed953e9b08a0b7425aec3a8a0c7bd982106f2c00e7e90eca2fd5e",
+        "includedInstances": [
+          "asteroid-56"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-10-9-0.chunk.json",
+        "sha256": "2d732636ab4402a0597d1beb4412887358734e3598b06b3e21678ad399fc9fc0",
+        "includedInstances": [
+          "asteroid-14"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-2-12-0.chunk.json",
+        "sha256": "04aea3553497340bad36a55723b6ffa40159360d3690f22b3f60250c5cdf8675",
+        "includedInstances": [
+          "asteroid-5"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-2-13-0.chunk.json",
+        "sha256": "3383046666806036570316666762f4589638482563ba7e6ebb0238517b778ffc",
+        "includedInstances": [
+          "asteroid-24"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-2-22-0.chunk.json",
+        "sha256": "831bc65a691459552ec398082fa41cfb795518ab20d6fe0a3c04f88337c2cd1d",
+        "includedInstances": [
+          "asteroid-58"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-3-12-0.chunk.json",
+        "sha256": "e7c9b2c96174f3e9f3d0c4810e324ba113fc0910a25c04da35c5fb4caabcd3fe",
+        "includedInstances": [
+          "asteroid-4"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-3-18-0.chunk.json",
+        "sha256": "5e7fffdc8bd73fd84cfb1556263c564376459e655555f2ec2d57e01229c7882b",
+        "includedInstances": [
+          "asteroid-48"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-3-23-0.chunk.json",
+        "sha256": "2ebbb1be5ba3c571269db9c55ee27f3f42f8f0a95c5f3bfda33e79203818b38a",
+        "includedInstances": [
+          "asteroid-1"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-4-18-0.chunk.json",
+        "sha256": "55dafb1b26adf8e31aad6628eb61f0d848d1e030546c99a1231bbfcb25f8feb2",
+        "includedInstances": [
+          "asteroid-68"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-4-19-0.chunk.json",
+        "sha256": "0d35265c306f83833f8d66de17d8094b68f81def7851748bc2431a6f41e0b4b3",
+        "includedInstances": [
+          "asteroid-64"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-5-11-0.chunk.json",
+        "sha256": "48f7e887b62764e437b02ee025a123a45197aec5ad311ef9dcfe467a1a3649cc",
+        "includedInstances": [
+          "asteroid-44"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-5-17-0.chunk.json",
+        "sha256": "ea2392b2c7dc89c4bea1db35b70b54001df48caf9cf810d48804ccaa5fdc3eb0",
+        "includedInstances": [
+          "asteroid-43"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-5-19-0.chunk.json",
+        "sha256": "efc659c63a037e014b9202c0030567f4816c7ab44dbfb25ab193f7055984ad72",
+        "includedInstances": [
+          "asteroid-28"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-10-0.chunk.json",
+        "sha256": "75ae5eab26ae51b150e50ec06635cb14afb6544bb9461c914d103cceec3dab0c",
+        "includedInstances": [
+          "asteroid-60"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-15-0.chunk.json",
+        "sha256": "547abb5e96af31d9041dbdc05c26952ebaeb364f38c6b462981f38b0a8d8b3d6",
+        "includedInstances": [
+          "asteroid-51"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-16-0.chunk.json",
+        "sha256": "040805e5d76935dcca7153921e174fb66ac39bc2448a7c0efd4046863958a7ab",
+        "includedInstances": [
+          "asteroid-55"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-17-0.chunk.json",
+        "sha256": "f3496a3b9960b9f8806e45c2d91298b7340bdae398e6146fc56a4c38a792bbbf",
+        "includedInstances": [
+          "asteroid-16"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-18-0.chunk.json",
+        "sha256": "e3b029e8a0cc42fc595b590786068bd680a8bfdaefbd1e1aac5591595297db1e",
+        "includedInstances": [
+          "asteroid-65"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-6-23-0.chunk.json",
+        "sha256": "0da054bcdeed79785d7fa00ac9b0e58331b4113d3c3f44d6296817048e1082dc",
+        "includedInstances": [
+          "asteroid-46"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-7-10-0.chunk.json",
+        "sha256": "fbec9de45e86d290cf3466b7ece948a265955050bc3d76826b52b145c6ffe250",
+        "includedInstances": [
+          "asteroid-40"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-8-11-0.chunk.json",
+        "sha256": "9cdae2420013e0b2e0bce800b3c16296ea7a33c651844612fd5178c89f50852b",
+        "includedInstances": [
+          "asteroid-2"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-8-13-0.chunk.json",
+        "sha256": "c272f5b9a68a45f40946eaa95188523e497767ba9f96707fe0aa3ac94395777f",
+        "includedInstances": [
+          "asteroid-33"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-8-16-0.chunk.json",
+        "sha256": "468cbbb5fafdd789d1fd246a2a0062bbfc79833410bac817b13f5992fad2d19d",
+        "includedInstances": [
+          "asteroid-6",
+          "asteroid-27"
+        ]
+      },
+      {
+        "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-9-11-0.chunk.json",
+        "sha256": "2993b056e369d5b5c47d2a16a00faa02cddec25f0680ee3789981bd40e8e3872",
+        "includedInstances": [
+          "asteroid-69"
+        ]
+      }
+    ],
+    "alien/x01-red-canyon-mining": [
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-0-0.chunk.json",
+        "sha256": "2f86b6799196540a323d5e1cb52a05d7d5b44a5b9b515d66f9dd5382e0927760",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-1-0.chunk.json",
+        "sha256": "edd9f624f84a437074e6d0c0bb65e09a5723111a24c98a8da2667697513c6b4f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-2-0.chunk.json",
+        "sha256": "d5b17ca6bd379198622253323b028eed11e3c61c480ebbe5ea4aae7b5fa25b4d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-3-0.chunk.json",
+        "sha256": "e3dd6977b4aae4499f30098a2f33834a2b92f5dc9f95e62c72a2e1d8a07229a4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-4-0.chunk.json",
+        "sha256": "77f8b290bbb85c01368d687c4d78703f6ae0f81faf6f256158ed1238782dabec",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-5-0.chunk.json",
+        "sha256": "0e9cfad35278d0bb870e95e9f58d9952679be47fd9eb2cca246e12d0b172ecc9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-6-0.chunk.json",
+        "sha256": "991b2a488a0b71b4d899e15cc40965349ffa48b002195dd19939acd839e79e42",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-0-7-0.chunk.json",
+        "sha256": "9e59d6934cd0f997c85255cc74464db61a985fbe1a0ecddea7f41d9fe2016dab",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-0-0.chunk.json",
+        "sha256": "65cb3cf9072e26b318ddba773be60e13721d87242e065f206b0eff9f5e516966",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-1-0.chunk.json",
+        "sha256": "4ee23d497c4725d82be53a128eee4f51dacc237159c63ec94b5ec2cd3ca8767f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-2-0.chunk.json",
+        "sha256": "e8c4f0f386ab0c971bf210c7cfdedaa5fb04046add66694860be52687862d4f3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-3-0.chunk.json",
+        "sha256": "97822268d7315aefb6988cdf1529d52fa6767e5ba4aed744e007e4c58d205756",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-4-0.chunk.json",
+        "sha256": "20cbbb3d88f14c2314e865aed8a033c245c3eb2d082749b70300420283a7307d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-5-0.chunk.json",
+        "sha256": "e4bf2a9a4f5a6fad46932be449df2a35bef9eb93716370f1eb5d441fa117a039",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-6-0.chunk.json",
+        "sha256": "ddc7ae7de0e5e7e2d2d4d48aba3fb7b0eb85e886e4855dfc177609d9a6df52fa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-1-7-0.chunk.json",
+        "sha256": "f9327ee7da650e62ced31bf2b670978b76fae70a7d3bbe1f50a2a93e8a99f92b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-0-0.chunk.json",
+        "sha256": "10f22828558d68925035f8267d785f78e25f408ec05c8c6745a4cd90c563558d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-1-0.chunk.json",
+        "sha256": "ec2e0c814c2fad0e61d5b509dd39c521bc92c556abc2b77c9cd68493ab04be28",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-2-0.chunk.json",
+        "sha256": "cec31030ca0c12a45aeda936e1aed1346614b1c1090a9e05f22f919a684460b1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-3-0.chunk.json",
+        "sha256": "2ad9fe81a38bdd7f8708177faf6725a24e11947dc8c34c9ea4167969c9f63f0b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-4-0.chunk.json",
+        "sha256": "1f84ece40f9671d4e5a6af9ed749f8223c66df3c9795700147cd3d4254c04809",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-5-0.chunk.json",
+        "sha256": "061d64460435ef65fc9d7c7ee774f217ffbb2aed441e76af8049548ca2f6715d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-6-0.chunk.json",
+        "sha256": "2eab6e553a6a2bcff8d6a4bde0b78b336dfc928d21607f083d59d1d57bcb182d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-2-7-0.chunk.json",
+        "sha256": "e704940f223c0fcebbd2ee40c7e1cbe651e1594159f2cfb2ab437dd585b7832e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-0-0.chunk.json",
+        "sha256": "873b836b4f2e6a41f9c9c8222dfabc63e70e87b873b8da9bd3d836294a611169",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-1-0.chunk.json",
+        "sha256": "81bfd4220760d5b1a815cbde5bb64a5e26d6ccb6810d47a9ef3974fd24e1710d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-2-0.chunk.json",
+        "sha256": "def11debb8faeae51c127384dd17d6756b19a8910616d4b4849c81d7c198ed1d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-3-0.chunk.json",
+        "sha256": "c01ade75dff8704cacf1137269fad30d15d71137000bfbd59a5f6f5b88d58058",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-4-0.chunk.json",
+        "sha256": "00389d9441ae87486d94592ef3a8732fb2df66ee25a198607c195fd8318067ed",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-5-0.chunk.json",
+        "sha256": "b506da9c0f1fefc0fbd98f37f11b95319cd9360a863ffe64f99ee89f5c5bbdff",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-6-0.chunk.json",
+        "sha256": "35ed17e4f659eca69cfab4af93fd24ad07d92cd15e0589c1c7dfe548a2ad5754",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-3-7-0.chunk.json",
+        "sha256": "8d53e06296dcdbc4209dd95c8552a1081538b0664388f2a9cbf388c1a9f5e34c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-0-0.chunk.json",
+        "sha256": "c7e7239a12e8e110ead2a3ab5703fe73b5185b1c2f7bf17f0ac33e5f1c326272",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-1-0.chunk.json",
+        "sha256": "7cb3c2a9b9acf4a38d19e177a665886e5f2165006fe0d6e385504d66277f90d2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-2-0.chunk.json",
+        "sha256": "4da35361a729eed1d960d99801329a7e69324fb22b3394de60f20fc6adecb0ea",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-3-0.chunk.json",
+        "sha256": "3c240ee118eb4852a80d17de52a328c78b3fa8a78cbde0de391040f0cc3c9943",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-4-0.chunk.json",
+        "sha256": "2882b6b9fd16734a25fb7c78b68f67891743b6868d78a65d6118a21d62bac8e7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-5-0.chunk.json",
+        "sha256": "6a88be1ca6e41d10e250318490779ba518efc10764e1444d90c8420d43567be9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-6-0.chunk.json",
+        "sha256": "f34fdc1831236d7390aa40a2a846eda1adccfdc4d2b0e2a0a4c745e95aaee4e9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-4-7-0.chunk.json",
+        "sha256": "abdd8da2977f24e3409c7d1b1790330fc47ce5f34cb96446a0aebb129dfa2cc6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-0-0.chunk.json",
+        "sha256": "8ce1f40a63456aeff397f0add7fd6f5913ae1af3d68b7dd81a3968a6c90e825b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-1-0.chunk.json",
+        "sha256": "3ff42e12e4ff4c7e24b25107c0916f715301e83cbe81c608e9ea2c5fd2aa8199",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-2-0.chunk.json",
+        "sha256": "02b5524fdf350f14b00ece09f96a5c25781be7ea6d4193a591512caaf1a43a64",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-3-0.chunk.json",
+        "sha256": "a2228c15108b1ae4d40d4e16acc8a0127bf3f2f04a920100746cc25100719436",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-4-0.chunk.json",
+        "sha256": "c2d0b2349a5f897be1089f2d0a79fbe0b3bb2159fbd9abd3ca1e549728c01e7b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-5-0.chunk.json",
+        "sha256": "37215b64870111d7ba26533b696be715b1a957f4eb0a7b14c8b33dbb1b3c53df",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-6-0.chunk.json",
+        "sha256": "2d4f7b68884e76e811ad48aa01da32c10a8343bf0fdeb7d2736ef55ba057ebb9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-7-0.chunk.json",
+        "sha256": "12a556b276a8d40881069d5691b913c2fe5e81e6cf238e5c7f16bb17a1df9590",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-0-0.chunk.json",
+        "sha256": "d3537eb07c21da133138f330ab10c2ecbfa6173f2aa97ed336a8673c51f1e51e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-1-0.chunk.json",
+        "sha256": "1936640c506cbec1e71a94118b6449ac6bcea19d2135fa8aaa982df889675044",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-2-0.chunk.json",
+        "sha256": "f955a06af2b7a0c4007bff9b4551780b9e6d2a32c77da4b062024c8688f0d16a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-3-0.chunk.json",
+        "sha256": "5a28b6f81ce737d3677f1b11127b938530c0b50a65213b562ba87d2b1668b71a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-4-0.chunk.json",
+        "sha256": "aba0f98c176bd3bb2943a065f09d29df3ba668b1eea8f08fd9c21882237891be",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-5-0.chunk.json",
+        "sha256": "43492b54e37a60122e617ead0a51b6bcfd2487cae7d30dbc4729ebb00536869c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-6-0.chunk.json",
+        "sha256": "6cd338dc902e3899fd23d6bc003f58d88085c21bc58815f4947f4b0fccbe4b7d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-7-0.chunk.json",
+        "sha256": "f3148c0bef01f50dc094a45ab72bb22717a0f112148e2935f08914fbab8c3af6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-0-0.chunk.json",
+        "sha256": "0a5ab37a8e1ddbfe2ba1d341d9db4d8871ae27e62b56fb13ba474a3ba2a1eec2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-1-0.chunk.json",
+        "sha256": "b7e6fc380e2372380e0c08e3708835b66d3569aa3f5c6b8fbe453ff6c197dd5c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-2-0.chunk.json",
+        "sha256": "c73a597d1198d6a8cacb616a7c47757143b37098ed10277062385489c6c22ccb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-3-0.chunk.json",
+        "sha256": "e3a59296349b9a8584293c7d65bc9409f971b3a0731264d879bf28d27d5a7e83",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-4-0.chunk.json",
+        "sha256": "39fc8322f63825f4c0ebe7f8c1fe091bbc879a847dc77868a8565b8c361aae26",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-5-0.chunk.json",
+        "sha256": "3fda80a4c805f32f4e0048762940a6883e5c4e0a9797486661e7b6e57c072562",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-6-0.chunk.json",
+        "sha256": "e443d6652cb4f8c49fd35c23725d969a3240d05d1b98f9c0bf8afcc6ee876bbe",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-7-7-0.chunk.json",
+        "sha256": "d7a60ce6183041756218714d925b390c2db35727745207678c06bc0af54e1186",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x02-red-plateau-power": [
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-0-0.chunk.json",
+        "sha256": "c5872b87eb65f0862cfbb90c49349be5d80e15a3fca5e2c2cbb58a092506b385",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-1-0.chunk.json",
+        "sha256": "437a5e9cd88ff512426e489edf9b3639586208746fa70027e9e0e75d3f0be454",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-2-0.chunk.json",
+        "sha256": "d3a7efdc17c09daf8ab9eb9a7888541f96ee81e56ee4a3a53a5b6b4735a36840",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-3-0.chunk.json",
+        "sha256": "8cfbaac81429121db10271c287b3c901ff90579f775ce4e7f25eb1fa3a97c8f1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-4-0.chunk.json",
+        "sha256": "93fd9ffb302d1653e05f4a1bb7a24f3106ac393fd9c5838df7a1d0d2fa144f9a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-5-0.chunk.json",
+        "sha256": "211ffffcc51a984c1a61f38c3dc5cb1116d434de5bd4c8efc6268f736878a498",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-6-0.chunk.json",
+        "sha256": "1c9bf4c61a78b3c246ac49f99866f582b53e948bfadf214f6a3c11ac6eb8453d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-0-7-0.chunk.json",
+        "sha256": "e0ffdd2cc7761eb9e393b052f3cc9fabb84cd34d31eed6a50361252aae04841e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-0-0.chunk.json",
+        "sha256": "57d723bb063a0baee23380f043c835d42f12869b75f6cd69bd2c73e7bce4a579",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-1-0.chunk.json",
+        "sha256": "ec17a462e0bf05f5bcfebbfe3212cc87d2cedc39c034b58d68724905548ad91a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-2-0.chunk.json",
+        "sha256": "e362197edac50683e4434a8829a4814323354e6977f1cb0716c05460e54a2901",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-3-0.chunk.json",
+        "sha256": "afba6d1b2514b123ab73cf2970b197220372cde940607692567ad5c77f032b9f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-4-0.chunk.json",
+        "sha256": "641ba88ef4c791875c9688b1d25d2a6791014e5d300365ef3ff2ebba7bd72da0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-5-0.chunk.json",
+        "sha256": "48c678a1a608acba4f27cd5cb1d312037a39bf891e7e9313566df6bad743e464",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-6-0.chunk.json",
+        "sha256": "4efa502229598e10f68800b37731e457b53443f97854a3c0bb779bf087f078b3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-1-7-0.chunk.json",
+        "sha256": "f97c5e4fbcfaa71bd15bcbd3ceb2d3662f3ec5e93afc4cc5f967cd04ec12e6f9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-0-0.chunk.json",
+        "sha256": "de1fd9b156ba0d716b4deb49354b281b75de3c2cdd3efc24a3c53aa531f4e94a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-1-0.chunk.json",
+        "sha256": "4cb1ad10e7885344a38892c722cf24a3ae1a32144f78afef131ff50cd5d3a7b3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-2-0.chunk.json",
+        "sha256": "53354c748ea4e7e96f94a18c88e1cd3d08c70df50b43f2c5a1bc81a814198142",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-3-0.chunk.json",
+        "sha256": "75851211578dbfc11b31d70a6c18e3beca7bb509b309bbf8b4bd07eda517c50b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-4-0.chunk.json",
+        "sha256": "bb03050756f4e10142bd59e811651ee84d0fa3a16e2a1afb8557dcbb55218bed",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-5-0.chunk.json",
+        "sha256": "a2de310b94ad7a99cda854d5af77e433ae9e65e6cf2b57125d5de0b3ea9ff653",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-6-0.chunk.json",
+        "sha256": "39bb4908d09f755ececf3dfaded5d9e9d52846171471b0d0d8b54dfb031aaf67",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-2-7-0.chunk.json",
+        "sha256": "b8f3cbf9451a587f343a96592f3d1fc74d73b76463d3be700ba1cc97b789932a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-0-0.chunk.json",
+        "sha256": "8f9a2751f2eb1de409c6bab98ec4b52ed9560f88118ffac7ef5e1fa2a1c3dbf1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-1-0.chunk.json",
+        "sha256": "66dd4200102bbf5f731aeaabc3d81ee27084359a2363e8a041a17872ecada827",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-2-0.chunk.json",
+        "sha256": "be858b21f5f9707b65b039b83f4d387b311521d19dedf801db8b0d38788b1bc9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-3-0.chunk.json",
+        "sha256": "23709f730de77a058c1e96b3aad63d0f910d3c52016af04f09aaa619cd590765",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-4-0.chunk.json",
+        "sha256": "b4803a105016a24f5aee2395c05090f16c4877d1ce15faa1b6cfda717c005609",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-5-0.chunk.json",
+        "sha256": "b932492903113f0ec1a7e3394b46cd8c8e4ff5e4967d1656a12ee94e40c47113",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-6-0.chunk.json",
+        "sha256": "a44370e0458d0b9a441d7aaf6d765e3ef5c28e388efc22b578fedee258919c7a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-7-0.chunk.json",
+        "sha256": "407fa100eb5a3a10a3eed1744ab36017452cfc4dd85f04bda9c8df8cdcb768f3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-0-0.chunk.json",
+        "sha256": "039ccc81ba39741f4d0c46b85e1d7b9d151a518af6ff14c10c9fa1cbb092098d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-1-0.chunk.json",
+        "sha256": "da2510d0a0882f6741ffc007a8ffa12d78a85070422559d8e007af5a590bffb9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-2-0.chunk.json",
+        "sha256": "fd6d5943719b13660d9e5dd4716d89af300ff5ae25522bee777bbbc45ac77b76",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-3-0.chunk.json",
+        "sha256": "8dc0c639962ddb1549b5ecd4306dbee0347a3f873573c106add05acb3e46f963",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-4-0.chunk.json",
+        "sha256": "5ee8b64acf73a25ae7ffc0c48c06a992cdda36d0f6b805e3acf7e70e52168b52",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-5-0.chunk.json",
+        "sha256": "6024ffba8f5b09edb4e6578da504acb820e9c12f150c174b8135d678b76cc467",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-6-0.chunk.json",
+        "sha256": "42c3933008dae1b381c08f7b0fc89a200922d11048beb9f1b20c1a219346a37c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-4-7-0.chunk.json",
+        "sha256": "574dc2c8eb1e65dabd3c0e984fd9a258be67907f24b563132a3987e19adfa028",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-0-0.chunk.json",
+        "sha256": "bb08d4bf3ca41845de7b841f3c7a48b0aa631df768217135175d3c98a90ff10b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-1-0.chunk.json",
+        "sha256": "6fdc8a4caec20bb4bdfe2aa065435f390daf15108c9a57c453a5eaca2bb958bc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-2-0.chunk.json",
+        "sha256": "745296401b18be467526c079c8790d995fc217dad63d0b000d05d642d92ee516",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-3-0.chunk.json",
+        "sha256": "c1272920869904218e642c939eeb704ef7086d8f7588ac7cc3ed6f972b3f7444",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-4-0.chunk.json",
+        "sha256": "5f7d37985fa49f7a90eb999faf319cfcb223e7ed94e6206a418519971831c9dc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-5-0.chunk.json",
+        "sha256": "991859b4519c65e30e6080bc215cf590c550e2f287ab576c0f1c7cd020027249",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-6-0.chunk.json",
+        "sha256": "91144699199b21f7ba26e21e8a7069782e2b6cf15f49df6acd8b49c031cc6a96",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-5-7-0.chunk.json",
+        "sha256": "8669e123185cc1ad23ac066b7180faaa8f3311d96f03b4f035443856cb7feeca",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-0-0.chunk.json",
+        "sha256": "87a95b39a054c9e3ac8254513af63a89609496082477b0e1462252ef48dcebbd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-1-0.chunk.json",
+        "sha256": "f4d19705deb47e563869ae9765e0ff905b1f51f7d0c66d0d8580538446b21e8c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-2-0.chunk.json",
+        "sha256": "498541300ce0cabaa3319fdbf3566d5173fa8d6753427a8a466e870026fc2f89",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-3-0.chunk.json",
+        "sha256": "5d9747e0a76eb8410bb3b4ebc41852f7384de5b91731ad144b9b37220d3f13a7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-4-0.chunk.json",
+        "sha256": "6c169332b65b78850a5637423f6f2e5d9e47a346f4f602c4ba253a03c493e241",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-5-0.chunk.json",
+        "sha256": "d30fe53521bf6c4f6af90bce3e1f90a6aa31c1f9fe8ad6615836d37ba924c5aa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-6-0.chunk.json",
+        "sha256": "efec330813c76e82d46a279b8673967e88082730c4a3f7746c1f52c2fe7af8f3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-6-7-0.chunk.json",
+        "sha256": "87adbc5277df5209c6374700113d041809db85e8e107f78ea7e5160a0ba2b578",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-0-0.chunk.json",
+        "sha256": "dd9d054718a275ce0881d30a256193ebec04067cdfccd14a82637ea1a1f0f814",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-1-0.chunk.json",
+        "sha256": "af68f8eda0354d19211f88fb48defe1eb98c62abf73aa6014a64660ef154aeea",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-2-0.chunk.json",
+        "sha256": "c53c83de6aeda6faef5631a2401bc228adec9aabbb9725320b13279872429527",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-3-0.chunk.json",
+        "sha256": "888954d0203ed31ec23494bee55d6da51c59173e38781de4b64379e702d07d53",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-4-0.chunk.json",
+        "sha256": "e0ab4a92a934ae909551bcd463fb325b16e176910a7240ae80cb9e149d969b41",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-5-0.chunk.json",
+        "sha256": "661b8f6a5a5c0c34fc59e7831b59bd77ea2e69f546c5e0da6b6389da455b0ffc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-6-0.chunk.json",
+        "sha256": "12b25e301c90b0ca99dfb95d5a73abe1e90e1970ae2f5ba5255939e679520a3f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-7-7-0.chunk.json",
+        "sha256": "26da566eceac15b67d3ed7f08b023d2c71535c8a40eeefadd65eda46a4fde6c7",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x03-garden-lakeside-ecology": [
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-0-0.chunk.json",
+        "sha256": "d086af43aacdccbfef284cc493721f4ea3f09ff40a2ef187be41b3146823313c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-1-0.chunk.json",
+        "sha256": "04665f5fac87dfa6303ca4dd927eb6afcdab9be2d7544d17e2ab51e130952ed5",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-2-0.chunk.json",
+        "sha256": "3b947ed7bddf44ee6194f7c0bc1b4e15e4797e57468795c7db6bba5c1b7cf684",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-3-0.chunk.json",
+        "sha256": "f91dc24a0bda2f7aee425fc7a280d1766206c47788fd513abcd0d2b99267f172",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-4-0.chunk.json",
+        "sha256": "17a53d8d607a3a64656379567d422e9e4b08ed058fd95c25ad5c7555c483cec1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-5-0.chunk.json",
+        "sha256": "c385ba0a4ae4e9e0a3e78e896fb87e5f063700d86bafac6106d4ec05661a4708",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-6-0.chunk.json",
+        "sha256": "0d941c9bc72b14646763333728bde8fe82f2deaa99f9e7444c202f78d6912744",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-0-7-0.chunk.json",
+        "sha256": "296a069f2871c3e8cd8d414ca74e4f81020c9abd1664f5b69e3e3dbd50b5e13b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-0-0.chunk.json",
+        "sha256": "8af8c13f751c7c116ca4f7a3374b398f8b1d4af1d83cb3c7b878abb3b2197898",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-1-0.chunk.json",
+        "sha256": "5587ad22af0104c0313fe6cbcca88a1434038f2ec6812ff27ea4b3bc7a84dc0e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-2-0.chunk.json",
+        "sha256": "4794883af6fc5c33636a3e3254c9f4986687f77e12b4b3ff36ee0b1851b09cdf",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-3-0.chunk.json",
+        "sha256": "90a429cbd748c480961df0fffa5adfcbd79eb4be824c9da336dd5a221cfd2aa7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-4-0.chunk.json",
+        "sha256": "b965d4868d67c8ea6af2b47094429e73904d19b012a39f303ddad3bcedcfc022",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-5-0.chunk.json",
+        "sha256": "91e21cd2f8584145ff035470b3a40d8b4a314f6e4a552ad674d74af6fe378c37",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-6-0.chunk.json",
+        "sha256": "cbc3d24c563cd851b5f0e89c5a6f6c3d826650c32871ae737806f8196540e913",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-1-7-0.chunk.json",
+        "sha256": "d4b717c40654d839f24577b43fe714edd4968ddd11fc7599a0428e470d810ecd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-0-0.chunk.json",
+        "sha256": "7197aabb1a4b23e7a131caf41b5bfbeed51a0a11cc3c050e1397a0f75aecb9bf",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-1-0.chunk.json",
+        "sha256": "3865c1445e8d31ce0a7c46e0bf9b72128328b7a548ba0e5236876204fa15fcb3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-2-0.chunk.json",
+        "sha256": "98b9aed28812205d0e1ae03b9cd5c79839bf87c2a32a628a9b54494f79e073a6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-3-0.chunk.json",
+        "sha256": "d221f7d48738c7447aa36cc6d38ce51b333c8e045bebabc3c6fc41066a333821",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-4-0.chunk.json",
+        "sha256": "08b6f8639e91a70505261512ad21ff34793d37804624840df47cfea4126aa355",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-5-0.chunk.json",
+        "sha256": "be33ea432075596dc2a7965355f115560c7aa3c52570fe859069aeeb4536293a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-6-0.chunk.json",
+        "sha256": "f9a03fc7cc5ec6949cbd5ae0487a1970043333d38a4b969979c5c1a7099fa062",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-2-7-0.chunk.json",
+        "sha256": "bc8c063d372fd1c5c9586ea9310ff9a49be7e2bd4cfe09b59d507b99bea46a34",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-0-0.chunk.json",
+        "sha256": "acaa05d3d4a971ab28fd6554034650c021cc326e860032c5e822aeee781230a6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-1-0.chunk.json",
+        "sha256": "3063ed761d6deb14dbb384dee9e71aa84bcacc3c22ff5dacd70e44a4948962c0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-2-0.chunk.json",
+        "sha256": "c5799532b55831b94a1e1792c6f46433a95e20e904c98d0e6d609e6cc9ac9c88",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-3-0.chunk.json",
+        "sha256": "d3880c21be4b3eb5bec32f8e345aa7355ff85f91d3113d9bd36b7ffad106443b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-4-0.chunk.json",
+        "sha256": "2a4283e2e08a07d359be10703b5de3034baa2cc1804e7bb92311f54c51eb1b9d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-5-0.chunk.json",
+        "sha256": "63fffdf06a4d9fdfe1b8ab5bee70a65e126fb64bda5b78ddb62b2213e0dfea62",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-6-0.chunk.json",
+        "sha256": "1561c544136dc8759bbac54a6e47a42c3be07b04e9f18dfb1feff149cac22bc4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-7-0.chunk.json",
+        "sha256": "24e655fc173b28a0ce3b796d05e9b9c8794d722b57e7da6ca8953ba833ebff5f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-0-0.chunk.json",
+        "sha256": "19ed569893077be833650b3ab2117233fd3ebc0c5f2fc32185fa27f6c26db238",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-1-0.chunk.json",
+        "sha256": "19d497feed7f412c13f857cebd14ff3e56aebe13353922ea2a53251589a1e86a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-2-0.chunk.json",
+        "sha256": "96b2dbb41d7bf775242262fb9e6326b53c41d5aea8688487dfefa6bca9039837",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-3-0.chunk.json",
+        "sha256": "176fea3d9e2b9b50cf019fd9a7e587d16170a9bc4611ff7ecbfffd08463f58f1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-4-0.chunk.json",
+        "sha256": "57451367453f3b2462331eb6eba4c19364f15f71abc5a0bc8387c70b3512237c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-5-0.chunk.json",
+        "sha256": "468fe40e6b82d998d517f09791d49e733291faebfc2011f81058e839864a963a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-6-0.chunk.json",
+        "sha256": "c0a4abed2dbd8a95f13546cc913b765b08e203fbb4edb5a3e7448d3f54ccdd80",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-4-7-0.chunk.json",
+        "sha256": "dbe574c0b1ae830f3c1b01fb7c177c81951c8881c4c3cddb1ed9ef3fb6f24de0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-0-0.chunk.json",
+        "sha256": "57fc9511419149d121acea80a3cc4073c2b5006c2ab35d2de31fdb20ba236be7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-1-0.chunk.json",
+        "sha256": "e7d491697183f7fdba65dec28c23a7b50a086c0af0f9ca798525f09670ec158e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-2-0.chunk.json",
+        "sha256": "2d2e366899be0389fccc52324cdce22a846a31313b0c77010c3c3895d560f8bc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-3-0.chunk.json",
+        "sha256": "131a4004fb8d10f12bb291908264a934dc1ec452b2a05cfb55b8195d20857474",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-4-0.chunk.json",
+        "sha256": "e3dac3caf057eedb886fb5c15749bb67d229460e189f091af64a234c22e240fa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-5-0.chunk.json",
+        "sha256": "86d166b513abc94c198b0639e240f05d998853bf0e73c0bb916c6d4d9f25116b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-6-0.chunk.json",
+        "sha256": "be257dd68575e0c2352fa2f9659648394b2fc856d74cbd093f87b9a7e1e72c3e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-5-7-0.chunk.json",
+        "sha256": "44dcd22cfe605be8c7bc156cc8acd686f46dded34c643bcd1975bad717dfb451",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-0-0.chunk.json",
+        "sha256": "7216b9d8fde290c0fdb460a1950b97d78323855622533ed624e6f6899e0c0153",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-1-0.chunk.json",
+        "sha256": "56d77f3dabf9b8b79c35f77e3b0632c38e46223c0878f8aa130cbc5e95c818ca",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-2-0.chunk.json",
+        "sha256": "ccfebfcf93ff789f5762bc3d88d35c0fd40c5956a8ac82d14c93c73ed0cbfa7b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-3-0.chunk.json",
+        "sha256": "7ce5a00b542b6074644c59eb08c1a10de03c958eba221c01bb6153492fe1d8b0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-4-0.chunk.json",
+        "sha256": "8e1dc3700abdd29eddd02cbd6e80c9d32054dfd086f3333d1ae856319282657f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-5-0.chunk.json",
+        "sha256": "e95bd252edc466c499c6fa0cfad2618f41986b3802a36597b9f1eb7b04877fbe",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-6-0.chunk.json",
+        "sha256": "5281e41c4ae2104d7c2facd22e0a39c443c3ec1c0c34007c6b199a08ddb07cb4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-6-7-0.chunk.json",
+        "sha256": "915628f947bc61b1b8393d6854acab9668a1f4ba10b0a2b0f3f446fe9d4843d8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-0-0.chunk.json",
+        "sha256": "8d93ed30e13a7e0f063ea8d75ffd40e251782983e3b93a34020255da2a61d164",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-1-0.chunk.json",
+        "sha256": "88e230762ffe0ce943875b53eed48d829167b0556b53f2491cd0e691fa5d38ae",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-2-0.chunk.json",
+        "sha256": "36179f9c9fa03823fe345ffb7f84f1603aac8d029cf00cf43caf0a136888c1fc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-3-0.chunk.json",
+        "sha256": "a31538f84ac288e99e97fb90f928ae29b972d1fd7a3a4554f385c1bca902edf3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-4-0.chunk.json",
+        "sha256": "c1944b7106a3422d204672d852f4198aee1ed7b30fbbf72a8cde999231ed7ec2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-5-0.chunk.json",
+        "sha256": "ea03b4f91978a457af2a8c1ceb885a935f0cd6c278657b583d590938858af68a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-6-0.chunk.json",
+        "sha256": "fe5dcf58d2b104a2a851286c3a8be31d112b7bc3385d9ce0e71529f9e8b045e4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-7-7-0.chunk.json",
+        "sha256": "3703a90725fdf0e35fe948e9050cef58a6d1c0416eedea04ce92e04714901bcf",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x04-garden-pillar-sanctuary": [
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-0-0.chunk.json",
+        "sha256": "1c70fa22c6ee09ec649523e219f78e947628d74de36b3da5d1a612f62dbe01da",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-1-0.chunk.json",
+        "sha256": "99b07e51cedd47c9d87ec474d34c9ce64ed4b6502225f6bee8bcef86ff73a085",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-2-0.chunk.json",
+        "sha256": "a718edb15c0c5ee60bb5bb61e6c8af128582482a81560c1344729e80e953bfac",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-3-0.chunk.json",
+        "sha256": "a429c3ee6bd588b7dde25a8e708a5be240434b4fccf22018f8a720ecbc0506e8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-4-0.chunk.json",
+        "sha256": "fb45c659c0dba8abcfbd04087c8d0244121637b1c588294146bf7b9d68f373b4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-5-0.chunk.json",
+        "sha256": "3daff9f6e77dbd29db80550726107fc998a4f6ea18b01be77862523c6512e9f8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-6-0.chunk.json",
+        "sha256": "40512d5124dd5e07f150c991a457094a82f17297f3d1e311114995d45955280a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-0-7-0.chunk.json",
+        "sha256": "2e253d42a05a60464d897142ed2bb0d4f164eec7fd4d67e8b5c735cb4c97d08c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-0-0.chunk.json",
+        "sha256": "08baf272a6e7ab62887f5c845e9c97060497cf011b5c94a7fac230be6c332d9c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-1-0.chunk.json",
+        "sha256": "3a77d2c697838a76d995b844f2ce16233bec7e08c4d5e6a825227a3a80f6838e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-2-0.chunk.json",
+        "sha256": "d50d209286e3bfa796d54996cd5a4c7f80cf20a5b243da6a25ac9c6e64596687",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-3-0.chunk.json",
+        "sha256": "9870ddd78bb0686b018aa0d5974be2334afffdf0b4ec1ddbcf2944efbb4b5a60",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-4-0.chunk.json",
+        "sha256": "b383766887bbf6f10985ee48b546f9975d75097e33dbbbf8aa2d05658ae80728",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-5-0.chunk.json",
+        "sha256": "f436edbe88a090d6d573657809731264e1d1e78d794a1c2b2f8941eaf102300b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-6-0.chunk.json",
+        "sha256": "e30c55758e1983ce9b46cf4d522dd2ef5df34dae46cdae62a21c6470c8d207bb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-1-7-0.chunk.json",
+        "sha256": "5b351a1ca19ddf732ee0efe559bb221a56cae03ef1c7f87516f5c9e82ef91373",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-0-0.chunk.json",
+        "sha256": "82a99de4465a557477c9f8e87cf4eaef4a65ed62c1332a1d7261955f588f9608",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-1-0.chunk.json",
+        "sha256": "6c5f8c73c937919bf44e0bd133526986301cabc3aee75c8b8cdedb6b7d1a7f5a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-2-0.chunk.json",
+        "sha256": "47c51486af526653831b301bcdec1a91f74aa9404123acfdff4c20d9d0e7c236",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-3-0.chunk.json",
+        "sha256": "d64e0cbabb8c6170d0e9a118a564b6b44f1bc9807f28b071cfbdb417e4341f0b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-4-0.chunk.json",
+        "sha256": "99270e487212af880e455c14dd72857c1edc5db9caef2baf717891d64e6326ce",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-5-0.chunk.json",
+        "sha256": "f09411e60d8ce1e74102f774d606ce0968ac5fcaaa87d9559e0f3c8c59e837dc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-6-0.chunk.json",
+        "sha256": "4e1feaaa30ebad0f80c570a8fc21bf4d5c26d6bace41960f41b8ca7dfa5354eb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-7-0.chunk.json",
+        "sha256": "a2b287a1828f0b2fed71f365da008986bed2ec67d5ae024523c39d785968a251",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-0-0.chunk.json",
+        "sha256": "b5b01277b066c3acf38f1f4a0445eb500214c75e4311335fabc738542c22cd03",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-1-0.chunk.json",
+        "sha256": "19ff50a493583220647f1f82839780013552e09f9399b571b4d2547207b3321c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-2-0.chunk.json",
+        "sha256": "8da60df7203dcd5e97c8c738eb3e039ad35385772ba9640a7d861a52383d11f1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-3-0.chunk.json",
+        "sha256": "d63b4810d1d05623ee76050437efd635ba889944ac5071a0d2c88c8772202742",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-4-0.chunk.json",
+        "sha256": "a8b8933b225a4018b33fd493f88b4f5b2f8458348bcc5fa22d1e4fc39305cc74",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-5-0.chunk.json",
+        "sha256": "b17bf1847a0fef13be5c70b6d5984d45790371ffc4c5b8e7b26e6dc2da806dcd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-6-0.chunk.json",
+        "sha256": "9585582712ee0dec82a89b212f514ca4a136f27aed6c417fecafdde99dab0c1b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-7-0.chunk.json",
+        "sha256": "ec103af507f18326bd6d237ac65c8f9e1859eb1c41c38f5239bea603e7f45099",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-0-0.chunk.json",
+        "sha256": "b95c2d5412273ec06fb20bdc31e469580ae85d625e6ddb089749a4733679e8d6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-1-0.chunk.json",
+        "sha256": "f2ecdca5c89e8392542a77dc4b14d29fcbcef2dc2290e9a369dfab588e947542",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-2-0.chunk.json",
+        "sha256": "6eb1f693986fb35cf0926f872eda0e8babb1fcf4b6c6cc6615ecd1d42420cabe",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-3-0.chunk.json",
+        "sha256": "5c019c217d3f51cf77559146283d9070de0dc05670756903104dc2800029d7df",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-4-0.chunk.json",
+        "sha256": "ee58fa33e3eefda6d390635d467edd72eea32f4b16c8b47f01a53ddb07b356dd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-5-0.chunk.json",
+        "sha256": "b98ae4c00440bd55d549ade56d00639f760a32883f35b45a6d93cf042273c2e1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-6-0.chunk.json",
+        "sha256": "bff5943226e5f31ec7503cdae364b55f9bc32c3c3cd320a0d2ec22bfb2e7734e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-7-0.chunk.json",
+        "sha256": "722dddade6e9d07f90c09e9a16d307efc1802f3f8654f2bd8fc58ff5aad71743",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-0-0.chunk.json",
+        "sha256": "d5e62b89f0668a905e04e3757d025b60bc80b7b4fa8863ced7335ef3a897ef6e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-1-0.chunk.json",
+        "sha256": "3030a00a39766ae046229edbe41b4bc7d8cdffca651ea8768b1e284c0fbfa752",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-2-0.chunk.json",
+        "sha256": "f06c8259183196fd3c5bed1efbf5321f25dd6e54e42c0a551acead283cbe6726",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-3-0.chunk.json",
+        "sha256": "38f4c45665bf6ee38c7269221852a96a6f8d1bfa97e6e001b3ab7c41992370bb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-4-0.chunk.json",
+        "sha256": "2e0e8e02ff148a3d5e03cafbc5c9f7b018d332a59a91a4fbb10edefa07d9dcfd",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-5-0.chunk.json",
+        "sha256": "1ef86319f65b9c65eb746b230d28bad2a4adead0a45f5c37092554d1d9dec668",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-6-0.chunk.json",
+        "sha256": "4506d2c18d1279f4811841e4f756e99b3f3c86e226355758284ab2f533c7a2d3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-5-7-0.chunk.json",
+        "sha256": "9380ded2552b3b6e3f6f7e5f240b17a9aac3940f64ac23fd2b0b6fff22aa96ef",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-0-0.chunk.json",
+        "sha256": "c28ef3ba5cf1ec97f2360549fb919ac00b486c54892316f61dd18c1aaffdb458",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-1-0.chunk.json",
+        "sha256": "62e847ff0f1db41158c23c44cf3df51dae51b97532f8e5db7994370cabfe3a1e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-2-0.chunk.json",
+        "sha256": "0dfc633afa7c858dd1e14eaa4ada03cefaa8e3ae2e0d1a5ca90e4f32cd7853ca",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-3-0.chunk.json",
+        "sha256": "248a6a7e44b57836ef0987acdcbdc0db1f88122d0333c5e0b937463cfa5a2ddb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-4-0.chunk.json",
+        "sha256": "58f1228b5e997e5ae15b21c713a4a6d7ba1739c52c07bf6bbed5d3b89548bd70",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-5-0.chunk.json",
+        "sha256": "b86cc790df5ee34d87290cf374e238c4b8516e86f079df817d2e95f3448bed4c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-6-0.chunk.json",
+        "sha256": "63eb582a8eaa7d784651b4a4c5e54f000dcb68e41f23a426427c9d0718e4af59",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-6-7-0.chunk.json",
+        "sha256": "9a7a313915a6a059cda65b7f5fdae0b53e7800a8c53f59f5bd66e81910351a28",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-0-0.chunk.json",
+        "sha256": "f9600b81d6b3ae04b2ebc84c9aab470bffa43bae4a2d63aae17a9590df5eb908",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-1-0.chunk.json",
+        "sha256": "2a7ef6fcf84f7a90ad0cebffe521ca22c4186344b4e25ba89a0470dabb6c015f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-2-0.chunk.json",
+        "sha256": "738518682bef94a9594c0c032d738f28d1d0a11bceef0d7bd8efd05deddd07ae",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-3-0.chunk.json",
+        "sha256": "b35b76397e7ff482e28a5e52f5f562f728ea3e02252f91bef855db15188452de",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-4-0.chunk.json",
+        "sha256": "7c6c2f1528ce838192cfa5684129998078095466b88b716a7a6325d7e3261b68",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-5-0.chunk.json",
+        "sha256": "41de6ed700c973c4feb1d3ccf5aacc9ca0c88c8b5a4d7c0a59e68fefdf78f227",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-6-0.chunk.json",
+        "sha256": "b8afed9293247472712731d42cfb0b1f7636469d4299b3ecea9f562c951a6ecb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-7-7-0.chunk.json",
+        "sha256": "28d50588451e6b842387111c44d8b8e86eb834f339423a9fc6b3a86476380197",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x05-silent-rift-antenna": [
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-0-0.chunk.json",
+        "sha256": "7ee59e695b807ddef022e524a28b86039a6aed8be806c64d36c79a8ace2aa2c6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-1-0.chunk.json",
+        "sha256": "852b253ef17e68d8e4742d345022e68ba0f3b0cb7ea9182e0c75c4088d8500d4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-2-0.chunk.json",
+        "sha256": "3b3ca210f52e7533ee041798dfcee290a168c05dc5cc3e4dc7fb7088f5e8e7f0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-3-0.chunk.json",
+        "sha256": "79ff5053822a9b11849372083af3e690551dedc65d79a6299935a3a4a1c27364",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-4-0.chunk.json",
+        "sha256": "5f46a0b115a9be12d586e1c0618b9b4e14c41149fa5f5b633ba536d61eacf9d3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-5-0.chunk.json",
+        "sha256": "bbd959e61fc3395a1123c52f0bf15ab699793f9a1d98da145b739f6d1cd95a93",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-6-0.chunk.json",
+        "sha256": "ee6e20ebe4eeb7ca9ca04c792a99e8247eb1f13734409ae9b2c575b910fbae48",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-0-7-0.chunk.json",
+        "sha256": "437944433d4c9ad9f6a78552226c2d514681847f018737e3a57ad620e85715ce",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-0-0.chunk.json",
+        "sha256": "00c3f0100ba5fe3d3c123a2d0e6f5ac27178f50b39e0d6cd67bcb9fda4c31239",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-1-0.chunk.json",
+        "sha256": "f03e46aaa01ce80e2ef5c43904f33e979109cc908ad2179e72e55cb2680b20b2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-2-0.chunk.json",
+        "sha256": "7dcf13040a90ca5b3b7fef86441c3f09d5f16c3c8edc2ab5b8c26f37753d23a1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-3-0.chunk.json",
+        "sha256": "37ab3f7e6d824bc2a1c51291ccd1f10bc446ac31302dd637306452c78b7de256",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-4-0.chunk.json",
+        "sha256": "6bdaf49db7a2d7e44c757849ca9076a655010c996df4f021d5c507492c7a3412",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-5-0.chunk.json",
+        "sha256": "0e0c9583728fff594bab8cd474d40507509c35d455a71e7688afc9cc3c34612d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-6-0.chunk.json",
+        "sha256": "768aa8ca0225ec001ba106cfc850b0b5a0798bd55648359b839cbf8d3015c77d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-1-7-0.chunk.json",
+        "sha256": "35fbf91621350fc37fa92630488b6e142cd0f2cfd7b4335981b7dcfdf7d3f56d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-0-0.chunk.json",
+        "sha256": "0a20f657ff6d825bc31b4b0a9e9dcdf28745c3e6d7b08fb492ab2fa40318f7ca",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-1-0.chunk.json",
+        "sha256": "50e437a4e65ea3c2748f6a7901726bd93e671863600e8d5fbd086d7e50820a17",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-2-0.chunk.json",
+        "sha256": "647b069291b0b21521acc67ac06811a0ccaaf912136f46b611af404ffab1ecc6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-3-0.chunk.json",
+        "sha256": "aec7249dc83bd52e7de561b900ed4bb9f345a92d693502d18f6c98a0d1ee70f1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-4-0.chunk.json",
+        "sha256": "5f5e327c6dd144e1bffc7b7e8a73bb06d904270397dd4d5b336cf263003b182a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-5-0.chunk.json",
+        "sha256": "7f9c8f9638546fbdf5293eda882bb1dcbb3eb0d546d6f83a7e48635e15250d67",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-6-0.chunk.json",
+        "sha256": "da604b6acb70b43bb2d747aa6c89a19c7afca9ad21fe76fdb3a3136c3368f38b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-7-0.chunk.json",
+        "sha256": "3ae8bb019c174b68ee28066e143c418405e0661778605c1096ac97492f9f7ae2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-0-0.chunk.json",
+        "sha256": "80002b668689aa4bbfedbe5043d91f6efb1613098d07e18386af7512fc1e6ff9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-1-0.chunk.json",
+        "sha256": "c890c47a4c382999f927f0c188c827f6a0eed6e09fd2f74bc5f924f72cc1a805",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-2-0.chunk.json",
+        "sha256": "c44337f299d0e518f9a2a6dc63749db41db24e6e693c20850d93418b0c798011",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-3-0.chunk.json",
+        "sha256": "9fbf4ea635f39f14dc5d4c9312e6a5a4ee0b75aa7f4b074fce99a18b86713729",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-4-0.chunk.json",
+        "sha256": "b414629b750ae5db92d832bc151fe7dc410aeb5691a41d45c4646b6bbe34e5f0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-5-0.chunk.json",
+        "sha256": "17aed51f80f123e9ddc7555f7b9be4fa5e0d3943eb3fe9be5b790e52ae11784d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-6-0.chunk.json",
+        "sha256": "a458bd409cd7a72dde8a2020611c671be8dd820cd58ef5db64c50ba99a93a01c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-3-7-0.chunk.json",
+        "sha256": "cba8bf33528e3a746863dc857b0cc85cbe04dee4b6bec5a80341076e96bad912",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-0-0.chunk.json",
+        "sha256": "e265dc5200ae988e1ac2041718dc2c4f8b123d276ca3e3eb4078024713d64eff",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-1-0.chunk.json",
+        "sha256": "1e95954439ca273fbbf04c44dc2552bd4a1ba924b8968f6aae10f6fb62630133",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-2-0.chunk.json",
+        "sha256": "9f1d6be5e2a25da10be8d5bdcd9450d63d9a4b50a10ab387a3c678149c2d2dd0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-3-0.chunk.json",
+        "sha256": "6e668dd97c591aaf51038b12a802583731981cac6577c159f4cf5084fa66339f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-4-0.chunk.json",
+        "sha256": "3cde94ebfd3febc822f1c6abdf567665d9fb3cfbd82a911fd6c63e8230af2563",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-5-0.chunk.json",
+        "sha256": "f0746aab6225ace4609ee98d004955bceff3214473387f0e12c5245f8810b1af",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-6-0.chunk.json",
+        "sha256": "693db7831fd58fd7ad34e58cf474f49ac8e9fbcbc3be511a33757f1d4ef254fe",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-4-7-0.chunk.json",
+        "sha256": "346645f05026da9ae539e1c059d8f5d21c873a0dc15fe8c1afa6add4722d1b05",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-0-0.chunk.json",
+        "sha256": "3bd1cb7c09182f57a474e925ae0b3b2749aefbe17be5d8793c5c6865a5c2178f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-1-0.chunk.json",
+        "sha256": "beb0210c58dd48a93ba53f0153b1ccdbc9c63521ae4622838db61b0aca478bdc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-2-0.chunk.json",
+        "sha256": "ecdb49090fde72e857f38f36ffe360721d7ed2087685688a5b78c9ea01c169a0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-3-0.chunk.json",
+        "sha256": "09dccf57452b01a3bb14cb34712840b69bbc148a168151cacd78991ef963ce64",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-4-0.chunk.json",
+        "sha256": "dd87eaf84b56dc76dca75551b01e97283a81be1249ab4903e324bc0dd337b85c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-5-0.chunk.json",
+        "sha256": "963dad1e333b027e3d4418d979fa532cc1e6103fee408e9c049d743e267f95a2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-6-0.chunk.json",
+        "sha256": "84834eac490aad14b131fc4d2784064013d07bdd184f9bfb5337d1fab8128a5e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-5-7-0.chunk.json",
+        "sha256": "ba0ff0c34ab630c75a38b1fbcb9ffe68b3521bff44aa0757e0d02260ce99da7a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-0-0.chunk.json",
+        "sha256": "79e8c1ded69772cf909525a1ee90b9ed6ccee5db67eda9b8d511c771f4f34eb2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-1-0.chunk.json",
+        "sha256": "b021ce4e36164421b001c81258d17006bc451b9f56e46d83223cc7a998e3f317",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-2-0.chunk.json",
+        "sha256": "fc2c83d08cddc49a28a077cc83fc845fb3272e549db57262a33e369be4f6e254",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-3-0.chunk.json",
+        "sha256": "26ea4a6733345e1b2a58fe006bf9755681a6b9c76f7dc85ec2f69691b2dc8be0",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-4-0.chunk.json",
+        "sha256": "4ac988aa41bc2d3ba355664a07fe1dad681c327cf1f6faa20b2ab4e1b3e7d037",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-5-0.chunk.json",
+        "sha256": "45d37b8ce6ba17cd94a8c5fecf3b14cd6ed06ef363613c7b8653ba507be2fdd9",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-6-0.chunk.json",
+        "sha256": "998963aec673e7b6f2b0484e50e82361b10f91f349f29ecb94d089a59a3b1fed",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-6-7-0.chunk.json",
+        "sha256": "2581b33d64cb8406fb62a7301097cbb8006a17c0b91a10e874837b4f4b1cd321",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-0-0.chunk.json",
+        "sha256": "fe9c48a75b6aea2f9601201416cb23a645388689824b0901cd0f4a215e12f96f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-1-0.chunk.json",
+        "sha256": "b1b9ebfe95eecbef5e4cf9497a21cb55bd8402d85026d9bfe6389e9a024a3e78",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-2-0.chunk.json",
+        "sha256": "362dbfe1a99995bda97dbfa8764338c8f3e68a5baa3222eb0465fa0c2b7c042f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-3-0.chunk.json",
+        "sha256": "0df44bb85f3ff428fe3670c97351b39953d923dd864b4c81438bd63223a4e7fc",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-4-0.chunk.json",
+        "sha256": "3da12878ea6261d71e341dec6f2db1d1ab1b20935ec338034ef78f3bbe198c94",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-5-0.chunk.json",
+        "sha256": "783e232f9ae525aebd8ff70ff6845675d1fdafcfebd02005d5904d288d738daa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-6-0.chunk.json",
+        "sha256": "c57f5158b54927262f79ac6921c1840c301abe2cf9bb127cb49ebec478efca1d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-7-7-0.chunk.json",
+        "sha256": "9033b9eafdd4dad9e4cf0c891ca5dd208884e42393ca653b819cfce71c972b8d",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x06-silent-crater-archive": [
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-0-0.chunk.json",
+        "sha256": "53234418bceb3215da8ea48cac02d8871c6c958a57c96bd2d03121b72d4d1071",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-1-0.chunk.json",
+        "sha256": "ab2d161582f14b19d68b1d74c1209d274114968f8b57d1538ce7f93bc2a0f454",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-2-0.chunk.json",
+        "sha256": "30a25cb60e2ac2d42c35b00c63d598c29169ef2b0a23780f113fb7a46f0239fa",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-3-0.chunk.json",
+        "sha256": "97dff4484c779b080c1a2d6714c8a8a4b967fb530a1ad6ba97b5e33ed40afe9a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-4-0.chunk.json",
+        "sha256": "4cd732a726c517771cc2d1c0ce7daea377860406c8e0f501b18c70db84d0b90c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-5-0.chunk.json",
+        "sha256": "3b4599c9eadd5bb81cffd1b513a43e3938db245763ffe7b0c5b780c5ebdc83e6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-6-0.chunk.json",
+        "sha256": "4d7d508eb20af148068c96befc482897a684d6d6329c783c5353d8a23a2346f4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-0-7-0.chunk.json",
+        "sha256": "9dda2cda09bda1282dc5c1b9af07c9155aa939b11c988dd605a8f4bae304a678",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-0-0.chunk.json",
+        "sha256": "7fc59a628d3dbb670bdb47d7663e4200e6e504532ec2c3d36b8f9679036c06d8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-1-0.chunk.json",
+        "sha256": "794d098f06b9720795b75511cf0ec7c0e87bfd9537f277c555066446a9a38218",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-2-0.chunk.json",
+        "sha256": "5d170f374be83470b3dc276f6b4d76d8e451089fc14fd5e2e226ee3e161307b1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-3-0.chunk.json",
+        "sha256": "06ad40077f68e0e658bbba174b5221c651759830bf0225eb1390d9f01d40fea4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-4-0.chunk.json",
+        "sha256": "11facd65c3b694438a73106df0fcc1f10a9cc304b5824b61ecb76a8bc5ea29e8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-5-0.chunk.json",
+        "sha256": "baad921183b5ed057494b3fb73cd84afaa0429b7132520581255d1d69feb846d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-6-0.chunk.json",
+        "sha256": "2112dfe8f99cf8e5dd2051eb59b2b0aa903d5dc4860d8f4ad3630c9eb979497a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-1-7-0.chunk.json",
+        "sha256": "775d93359bed02a90da0610ac4da4244ba9cec29f791e4fb4bf6a569093f6a12",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-0-0.chunk.json",
+        "sha256": "11e1d05caaad5c359e4f5568c9c3a2be8c7a513f4a016aada7b4c7e077ddf97d",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-1-0.chunk.json",
+        "sha256": "43dcbd9de4328b2651a665339dd72ef352975b11d6612d24d7ccfa1d35f17790",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-2-0.chunk.json",
+        "sha256": "50077da50f20132591dba443d3062743b348c354e6745bda9bca65dc8c9bb413",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-3-0.chunk.json",
+        "sha256": "7b5c4a944222d60de9750eb20e6d307460859da8dd1870f1ed1e319d253f435b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-4-0.chunk.json",
+        "sha256": "7f8180a4e2496d393af2252dde4f659f9e4fff8af3944b7c8d79a75ab1956f49",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-5-0.chunk.json",
+        "sha256": "dd06129faca61fee857b33dd22d20e338f43897d6a6ef5a15e9e0f0a72cacfc6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-6-0.chunk.json",
+        "sha256": "74e1d9cda463d97498842fab40ffa63be8ab4f11a13bb21fc2a200a9fc2d70d6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-7-0.chunk.json",
+        "sha256": "cf0307e88acf49ca1d9499cd65b56eb03119e2b11972a8156c446dd8b2d4314f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-0-0.chunk.json",
+        "sha256": "64c019b8b88abde1a661ab5d5eddf3b60b2283326352bad6ed5676a07b158b14",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-1-0.chunk.json",
+        "sha256": "d73066634f6ddf186adbc200b280a924307030fc09573b79769ec714a54f4faf",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-2-0.chunk.json",
+        "sha256": "4a5708677aa8354d8b16b70996cf7c16db38d9732eeac92abb1f3f48ceb63c8f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-3-0.chunk.json",
+        "sha256": "a69d2f941d07e18c63e3e103e77d3625af17f312588123ce40d5c7ae6518da73",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-4-0.chunk.json",
+        "sha256": "f69140bb885d2e05c7dd5b2edafed569c8cc39d46b980b40c80dc91a233b7a9a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-5-0.chunk.json",
+        "sha256": "7de9c51c2a97347b2e0d5e0fbe12957541e6dee35526f50420b3e52063132634",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-6-0.chunk.json",
+        "sha256": "b3d134e126caf4d691f5b2df5052c7d478247a725c2312bc6af25efd7a816156",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-3-7-0.chunk.json",
+        "sha256": "52089014a913167c2b1ed85fda9b7882587d8a9a23b9ce085cdf7f9ec7eb93ee",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-0-0.chunk.json",
+        "sha256": "4c07a16e0d738665fb250ac96e7c6ff627dd332305f214d0b54d7300047071ef",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-1-0.chunk.json",
+        "sha256": "fb15ab8ff5351454d56e1b6daa601584fbd845862c0f77ef71e341d6beb49e56",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-2-0.chunk.json",
+        "sha256": "755c001e39cf4abb2127946c8a00f054db4eca92cb5a78404cd4fb605345992f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-3-0.chunk.json",
+        "sha256": "2eb2251b76ccc5fe932932c4fd7f73b2db5242e247db897dab5a1598bd9773a1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-4-0.chunk.json",
+        "sha256": "c3d73aba25e6e7b48f1e55a65a325617f7ecf8dde4e3992586e1cb27a227794a",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-5-0.chunk.json",
+        "sha256": "d0c27c38093280c2a31f924353be117002f62d3c36b7acf0a19172c74c2d79b1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-6-0.chunk.json",
+        "sha256": "7d6601d1db4e88b911794407af5166fc088c49c67a7f1f825ccb1b425126d0be",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-4-7-0.chunk.json",
+        "sha256": "19c7ffea755773d1904b44b1bd790c0c230f1af83cbb666e3fce2408dec8c877",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-0-0.chunk.json",
+        "sha256": "c6493d94d199c68dbca609f8c7946ad6cf2369bdad17695f016f243b08da6fd3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-1-0.chunk.json",
+        "sha256": "bbf803b9de327acb66dfc42f379778b883aa5f8c2bc44daa34ed755c5c47fa77",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-2-0.chunk.json",
+        "sha256": "191a1074e4e8992b3a16e76cc67a6c4aad200d66f4d170f0944ec3face9bb71f",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-3-0.chunk.json",
+        "sha256": "9fb590760a6788138b3a1b63d33c95111fa01fdda85f14826c7a23fd10cfcfe7",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-4-0.chunk.json",
+        "sha256": "5e8c19bb000972bd52148dc5003612b63222a4ec0228d144a5207bcd33105807",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-5-0.chunk.json",
+        "sha256": "4b950917ff38f3bf63c96644955bb647fe6398f284015b277f87b8efd7a6f146",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-6-0.chunk.json",
+        "sha256": "b726f74d47b9d227981407fb8b5f3cd72a29d3fdd395316a8fa4669d6d995268",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-7-0.chunk.json",
+        "sha256": "87bf86647b3828017c9070098248551d01d6046e4e43c4d1cb52ecb6926540d2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-0-0.chunk.json",
+        "sha256": "56837d6f9b2b4622180aef3aaa0d8ad945ec355996c9763387c855c4626be3fb",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-1-0.chunk.json",
+        "sha256": "cbe0ca503ae8db627ca9a0078f026bbd9f113259814eb22e41786c940e6b3cd1",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-2-0.chunk.json",
+        "sha256": "b6df4051b3f374c9435432ca61d3f5578b5b5d0796c1875adcdaf8b8da692cd3",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-3-0.chunk.json",
+        "sha256": "f753f46e775394181751366aa8c3bac5144f675115e6e4d4f62ea5b397cd52a2",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-4-0.chunk.json",
+        "sha256": "b66725f3e499ae04bb832e361f2d2738aa90f5b18a10675ceb186d2dfe1e2685",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-5-0.chunk.json",
+        "sha256": "71cb11b482358465328acebee1bbc8fffe3826645a31388635c7873c975211b4",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-6-0.chunk.json",
+        "sha256": "6639e5ad84b8bd18f2a423348eac2958bf8a0875f5f480270292e10b4f40b807",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-6-7-0.chunk.json",
+        "sha256": "eafc3916b02c533fc068d83ad7aa6dfb6a7c6decd08eb8b91b7a06f7cd2d01e8",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-0-0.chunk.json",
+        "sha256": "300b503397565c779d510dead1e2bef9d7e77bee7fc7c10dd73d96b55a7de6c5",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-1-0.chunk.json",
+        "sha256": "a75516819138f30a4be5d2645d65e2a4f47e9747a2a579a59b77bf016ba5fe15",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-2-0.chunk.json",
+        "sha256": "e4125fc3701885d5c2e5d9bc22c7467e7d65b44b1a9566f612950f0ece1d2935",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-3-0.chunk.json",
+        "sha256": "80a3d5bb7baee6b8071934e6698ad5d7ed356bb48609a02780a3358993c08ca6",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-4-0.chunk.json",
+        "sha256": "ca4d399d2e06c18d755ce58bbb7265eb270012097a5002f47999b07fc663cd1e",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-5-0.chunk.json",
+        "sha256": "005522232e488af84884b538c0c4b254ab0b5a587793eebd709c01242c08245b",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-6-0.chunk.json",
+        "sha256": "bdd6b5969a92e32b242256142d25298186e1443a49505a592ab67e578ab5f41c",
+        "includedInstances": "all"
+      },
+      {
+        "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-7-7-0.chunk.json",
+        "sha256": "6f133dbbbc035fbb245ec26f0954f4d0c1cdd3486fc8d96c8ecc8837276ab0d8",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x01-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x01-parent-r3/x01-parent-r3-0-0-0.chunk.json",
+        "sha256": "6513c9f1b5129b9b5aac194739afe18b87b8f8eab6a9d489c707e2ba39fd62db",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x02-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x02-parent-r3/x02-parent-r3-0-0-0.chunk.json",
+        "sha256": "907b7c8152b439e84b37a4c71492baa2a2f84eac390deb1b0ea0b89806a1eb49",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x03-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x03-parent-r3/x03-parent-r3-0-0-0.chunk.json",
+        "sha256": "3f2c80d530eb9b7c266f4b41282ea3a6ab82c4a8b6cc8d1c0701ebe713985e78",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x04-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x04-parent-r3/x04-parent-r3-0-0-0.chunk.json",
+        "sha256": "f946a64e1b2f80d5f339f46392ed1ba7f082606ac4943168525cb9e96e3d20d0",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x05-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x05-parent-r3/x05-parent-r3-0-0-0.chunk.json",
+        "sha256": "adfe153a0657c1c32f1e4a599072ef4a4b4e4228098aeaae3f4e463e2ff00d40",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/x06-parent-r3": [
+      {
+        "path": "assets-source/world-v4/alien/x06-parent-r3/x06-parent-r3-0-0-0.chunk.json",
+        "sha256": "eaa523508cf1c92b9521e2b93c29898c59a3b68215956886fad812f694bdaba9",
+        "includedInstances": "all"
+      }
+    ],
+    "alien/orbital-proxies-r3": [
+      {
+        "path": "assets-source/world-v4/alien/orbital-proxies-r3/orbital-proxies-r3-0-0-0.chunk.json",
+        "sha256": "90a365d4e2ff910f44956dcf5d34f4ed3ad54db0c950636da98becdc91d7abde",
+        "includedInstances": "all"
+      }
+    ]
+  },
+  "exclusions": [
+    "sky/three-source-v1/street-p01 duplicate fixture",
+    "sky/residential-island-v1 superseded",
+    "old academy cutaway",
+    "space/hangar-lift-r3 rejected interface, do not mount",
+    "space/fleet-r3 original standalone dock/cabins (selected port-* in expansion wing instead)",
+    "visual parent not simultaneously drawn over fully ready child coverage"
+  ],
+  "domainRules": {
+    "sky": "select all five sky groups atomically; old core separate unchanged",
+    "station": "Tremor and service-wing frames remain distinct; no canonical link/registry permission",
+    "planet": "new candidate-xNN labels only; never replace old six domains",
+    "fleet": "only listed formation/asteroid/exterior instances; separate visual space",
+    "orbit": "visual-only unit radius models, shared presentation assets"
+  },
+  "stateVariants": "assets-source/world-v4/sky/state-variants-r3.json",
+  "parentPolicy": "parent visible until all required children ready; never collision or support",
+  "legacyAuthorityUnchanged": true
+}

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "hangar-lift-r3-1-0-0",
+  "domainId": "candidate-weiyang-tremor",
+  "bounds": {
+    "min": [
+      79.91,
+      1.9100000000000001,
+      -2.0
+    ],
+    "max": [
+      83.17412375030749,
+      4.908938618260169,
+      1.16
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.hangar-lift-r3.car",
+      "owner": "D",
+      "revision": "d43ea3d4621cb456",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "hangar-lift-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/hangar-lift-r3/car-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/hangar-lift-r3/car-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.59,
+            -0.59,
+            -0.12
+          ],
+          "max": [
+            0.59,
+            0.59,
+            0.9650000000000001
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/hangar-lift-r3/car.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.hangar-lift-r3.leaf-1",
+      "owner": "D",
+      "revision": "49d8834d6124f252",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "hangar-lift-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/hangar-lift-r3/leaf-1-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.58,
+            -0.05
+          ],
+          "max": [
+            0.88,
+            0.58,
+            0.012
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/hangar-lift-r3/leaf-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.hangar-lift-r3.leaf-2",
+      "owner": "D",
+      "revision": "49d8834d6124f252",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "hangar-lift-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/hangar-lift-r3/leaf-2-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.58,
+            -0.05
+          ],
+          "max": [
+            0.8799999999999999,
+            0.58,
+            0.012
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/hangar-lift-r3/leaf-2.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.hangar-lift-r3.leaf-3",
+      "owner": "D",
+      "revision": "aa0a691dc62bcf53",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "hangar-lift-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/hangar-lift-r3/leaf-3-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.58,
+            -0.05
+          ],
+          "max": [
+            0.7248861143232215,
+            0.58,
+            0.012
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/hangar-lift-r3/leaf-3.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.hangar-lift-r3.upper-barrier",
+      "owner": "D",
+      "revision": "cbc048aaec373eff",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "hangar-lift-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/hangar-lift-r3/upper-barrier-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.06,
+            -0.64,
+            0.0
+          ],
+          "max": [
+            0.06,
+            0.64,
+            1.16
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/hangar-lift-r3/upper-barrier.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "hangar-car",
+      "assetId": "uw.space.hangar-lift-r3.car",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "transform": {
+        "position": [
+          80.5,
+          2.5,
+          -1.88
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.tremor.hangar.car"
+    },
+    {
+      "instanceId": "upper-leaf-1",
+      "assetId": "uw.space.hangar-lift-r3.leaf-1",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "transform": {
+        "position": [
+          82.12851894362156,
+          3.895873380247045,
+          0.06
+        ],
+        "rotation": [
+          0,
+          0.34694624773493615,
+          0,
+          0.9378850149046248
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.tremor.hangar.upper-leaf-1"
+    },
+    {
+      "instanceId": "upper-leaf-2",
+      "assetId": "uw.space.hangar-lift-r3.leaf-2",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "transform": {
+        "position": [
+          82.12851894362156,
+          3.895873380247045,
+          0.11499999999999999
+        ],
+        "rotation": [
+          0,
+          0.34694624773493615,
+          0,
+          0.9378850149046248
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.tremor.hangar.upper-leaf-2"
+    },
+    {
+      "instanceId": "upper-leaf-3",
+      "assetId": "uw.space.hangar-lift-r3.leaf-3",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "transform": {
+        "position": [
+          82.12851894362156,
+          3.895873380247045,
+          0.16999999999999998
+        ],
+        "rotation": [
+          0,
+          0.34694624773493615,
+          0,
+          0.9378850149046248
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.tremor.hangar.upper-leaf-3"
+    },
+    {
+      "instanceId": "upper-barrier",
+      "assetId": "uw.space.hangar-lift-r3.upper-barrier",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "transform": {
+        "position": [
+          82.05259328338502,
+          3.8307942429014483,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.34694624773493615,
+          0,
+          0.9378850149046248
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.tremor.hangar.barrier"
+    }
+  ]
+}

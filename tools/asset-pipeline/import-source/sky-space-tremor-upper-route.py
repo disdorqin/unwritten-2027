@@ -5,7 +5,10 @@ The lattice is only a search aid; a path must also pass exact swept checks.
 from pathlib import Path
 from collections import defaultdict
 import json,math,hashlib,heapq,itertools,time,sys
-R2='--r2' in sys.argv
+R3_SURVEY='--lift-survey-r3' in sys.argv
+R3_LIFT_B='--lift-r3-b' in sys.argv
+R3_LIFT='--lift-r3' in sys.argv or R3_LIFT_B
+R2='--r2' in sys.argv or R3_LIFT
 ADAPT='--adapt' in sys.argv or R2
 import numpy as np
 import trimesh
@@ -195,6 +198,12 @@ def floor_at(p):
     hit=query(np.array(p)+[0,0,.24],[0,0,-1],.48,True)
     if not len(hit):return None
     h=p[2]+.24-hit
+    # At a raised adapter overlap, choosing the closest old floor
+    # incorrectly places feet below the new deck and reports its top as
+    # a head obstacle. For R3 choose the highest reachable support in
+    # the same bounded step window; still enforce exact brush and sweep.
+    if R3_LIFT and any(all(r['boundsENH']['min'][j]-.00001<=p[j]<=r['boundsENH']['max'][j]+.00001 for j in range(2)) for r in globals().get('adapters',[])):
+        return float(h.max())
     return float(h[np.argmin(abs(h-p[2]))])
 def brush_clear(p):
     c=np.array(p)+[0,0,H/2+.025]
@@ -226,10 +235,70 @@ def edge_check(a,b):
             for h in [.22,.95,1.7]:
                 if len(query(p+side*o+[0,0,h],dx/L,L)):return None
     return out
+if R3_SURVEY:
+    # Seek an additive lift at the REAL open upper ledge adjacent to the
+    # lower hangar, without removing original solids or visual triangles.
+    # Prior ramp crossed a guard/pipe. Here the upper docking plate and
+    # car must fit an uninterrupted swept vertical prism.
+    loid=int(labels[anchors['hangar']])
+    low=P[components[loid]];up=P[(abs(P[:,2])<.10)&(P[:,0]>=43)&(P[:,1]>=-6)&(P[:,1]<=14)]
+    tree=cKDTree(up)
+    delta,nearest=tree.query(low,k=1)
+    rows=[]
+    def standing(q,check_floor=False,radius=.28):
+        q=np.asarray(q,float)
+        if not brush_clear(q):return False
+        for dx,dy in [(0,0),(-radius,0),(radius,0),(0,-radius),(0,radius)]:
+            z=q+[dx,dy,0]
+            if check_floor:
+                f=floor_at(z)
+                if f is None or abs(f-q[2])>.10:return False
+            if len(query(z+[0,0,.035],[0,0,1],H-.035)):return False
+        return True
+    # Prefer low node adjacent to upper deck, >=0.65m from upper floor.
+    candidates=np.flatnonzero((delta>.65)&(delta<4.2)&(abs(low[:,2]+2)<.08))
+    # Retest only previously measured six clear vertical prisms,
+    # rather than enumerate the entire lattice a second time.
+    prior={(80.5,2.5),(80.5,2.0),(64.5,1.0),(82.,1.0),(65.,1.0),(81.5,1.0)}
+    candidates=[k for k in candidates if tuple(low[k,:2]) in prior]
+    tested=0
+    for k in candidates:
+        q=low[k].copy();q[2]=-2
+        if (round(q[0]*4)%2 or round(q[1]*4)%2):continue
+        tested+=1
+        # Car at low stop must be in clear volume, and the car footprint
+        # must not intersect a source floor/ceiling anywhere in travel.
+        if not standing(q,True):continue
+        top=q.copy();top[2]=0
+        ok=True
+        for h in np.linspace(-2,0,17):
+            for e,n in [(0,0),(-.6,-.6),(-.6,.6),(.6,-.6),(.6,.6),(-.6,0),(.6,0),(0,-.6),(0,.6)]:
+                v=np.array([q[0]+e,q[1]+n,h])
+                if not standing(v,False,.04):ok=False;break
+                if h> -1.96 and len(query(v+[0,0,.004],[0,0,-1],.12)):ok=False;break
+            if not ok:break
+        if not ok:continue
+        # Seek a true full-footprint upper landing, not a lattice node
+        # right on the upper catwalk's narrow outer rim.
+        for j in sorted(tree.query_ball_point(top,4.0),key=lambda j:np.linalg.norm(up[j]-top))[:80]:
+            a=up[j].copy();L=float(np.linalg.norm(top-a))
+            if not 1.0<=L<=4.0 or not standing(a,True):continue
+            dv=top-a
+            side=np.array([-dv[1],dv[0],0])/max(L,1e-8)
+            # An actual 1.2m plate, including lateral clearance.
+            if any(not standing(a+dv*t,False) for t in np.linspace(0,1,max(2,int(L/.12)))):continue
+            if any(len(query(a+dv*t+side*s+[0,0,.065],[0,0,1],1.15)) for t in np.linspace(0,1,max(2,int(L/.12))) for s in [-.56,.56]):continue
+            if any(len(query(a+side*s+[0,0,h],dv/L,L)) for s in [-.28,0,.28] for h in [.22,.95,1.7]):continue
+            rows.append({'upper':a.tolist(),'carLow':q.tolist(),'carHigh':top.tolist(),'distance':L,'carWidth':1.2,'sourcePrism':'clear sampled; actual full foot support at source upper stop'})
+            break
+        if len(rows)>=6:break
+    print('R3 lift survey',tested,'tested',json.dumps(rows),flush=True)
+    dump(SP/'hangar-lift-survey-r3-tight.json',{'sourceBspSha256':idx['bspSha256'],'tested':tested,'candidates':rows,'status':'survey only; no new platform or permission'})
+    sys.exit(0)
 # A* initially on cheap brush-clear floor lattice, then lazy validate each
 # edge. Invalid edges are permanently blacklisted and replan, rather than
 # accept a route based on a proxy.
-bad=set();checked={}
+bad=set();checked={};bad_examples=[]
 def astar(start,end):
     if start is None or end is None:return None,0
     queue=[(float(np.linalg.norm(P[start]-P[end])),0.,start)];cost={start:0.};parent={};pop=0
@@ -296,8 +365,9 @@ if ADAPT:
         extra.append(build_adapter('hangar-door-sill',42.55,43.95,3.0,5.0,.155,.155,.06,'group 10 fully open before deploy; stow before motion'))
         # Hangar lower deck is 2m below the upper ledge. A real wide
         # descending ramp begins beyond the original solid ledge.
-        extra.append(build_adapter('hangar-ramp-lip',51.4,52.8,-1.05,1.05,.035,.035,.16,'fixed upper approach, source ledge retained'))
-        extra.append(build_adapter('hangar-descent',52.8,60.8,-1.05,1.05,.035,-1.98,.16,'fixed ramp, candidate only'))
+        if not R3_LIFT:
+            extra.append(build_adapter('hangar-ramp-lip',51.4,52.8,-1.05,1.05,.035,.035,.16,'fixed upper approach, source ledge retained'))
+            extra.append(build_adapter('hangar-descent',52.8,60.8,-1.05,1.05,.035,-1.98,.16,'fixed ramp, candidate only'))
     # Re-index exact adapter meshes into the same geometry queries. Source
     # brush solids still apply; no collision suppression.
     old_len=len(T);new=np.concatenate(extra);T=np.concatenate([T,new])
@@ -352,7 +422,11 @@ if ADAPT:
     if R2:
         certify('central-trench-bridge',[10.25,25,0],[17.75,25,0],[[10.25,25,0],[17.75,25,0]])
         certify('hangar-door-sill',[42.5,4,0],[44,4,0],[[42.5,4,0],[42.55,4,.155],[43.95,4,.155],[44,4,0]])
-        certify('hangar-descent',[51.5,0,0],[61,-.25,-2],[[51.5,0,.035],[52.8,0,.035],[60.8,0,-1.98],[61,-.25,-2]])
+        if not R3_LIFT:
+            certify('hangar-descent',[51.5,0,0],[61,-.25,-2],[[51.5,0,.035],[52.8,0,.035],[60.8,0,-1.98],[61,-.25,-2]])
+        else:
+            anchors['lift-upper']=nearest_node([82.25,4,0] if R3_LIFT_B else [64.5,3.75,0])
+            anchors['lift-lower']=nearest_node([80.5,2.5,-2] if R3_LIFT_B else [64.5,1,-2])
     # Permit only verified adapter edges, rather than modifying the
     # original search lattice or granting jump/teleport.
     original_neighbors=neighbors
@@ -360,7 +434,7 @@ if ADAPT:
         yield from original_neighbors(i)
         yield from extra_edges.get(i,[])
 results=[]
-for a,b in ([('airlock','central'),('airlock','plant'),('plant','hangar')] if ADAPT else [('airlock','plant'),('plant','hangar')]):
+for a,b in ([('airlock','lift-upper'),('lift-lower','hangar')] if R3_LIFT else [('airlock','central'),('airlock','plant'),('plant','hangar')] if ADAPT else [('airlock','plant'),('plant','hangar')]):
     tries=0;found=None;expanded_nodes=0
     while tries<30:
         tries+=1;path,pops=astar(anchors[a],anchors[b]);expanded_nodes+=pops
@@ -370,7 +444,9 @@ for a,b in ([('airlock','central'),('airlock','plant'),('plant','hangar')] if AD
             k=(min(i,j),max(i,j))
             if k not in checked:checked[k]=edge_check(k[0],k[1])
             x=checked[k]
-            if x is None:bad.add(k);fail+=1;continue
+            if x is None:
+                if k not in bad:bad_examples.append({'a':P[k[0]].tolist(),'b':P[k[1]].tolist()})
+                bad.add(k);fail+=1;continue
             out.extend((x if i==k[0] else x[::-1])[:-1])
         print(a,b,'attempt',tries,'nodes',len(path),'failed edges',fail,'blacklisted',len(bad),flush=True)
         if not fail:
@@ -379,4 +455,4 @@ for a,b in ([('airlock','central'),('airlock','plant'),('plant','hangar')] if AD
     if found is not None:
         rec.update(status='offline-actual-mesh-brush-witness',distanceMetres=float(np.linalg.norm(np.diff(found,axis=0),axis=1).sum()),samples=found.tolist(),sampleCount=len(found))
     results.append(rec);print(a,b,rec['status'],rec.get('distanceMetres'),flush=True)
-dump(SP/('upper-route-r2.json' if R2 else 'upper-route-adapted.json' if ADAPT else 'upper-route-search.json'),{'sourceBspSha256':idx['bspSha256'],'latticeSpacing':S,'radius':R,'height':H,'sourceMeshes':sources,'clearLatticeNodes':len(P),'anchors':{k:None if i is None else P[i].tolist() for k,i in anchors.items()},'routes':results,'blockedEdges':len(bad),'componentDiagnostics':diagnostics,'nearestComponentGaps':gaps,'substantialComponents':large_records,'adjacentComponentPairs':links,'interfaceSurveys':surveys,'adapters':adapters,'adaptedInterfaces':links_exact,'state':'offline candidate; no controller/authority'})
+dump(SP/('hangar-lift-r3-b-routes.json' if R3_LIFT_B else 'hangar-lift-r3-routes.json' if R3_LIFT else 'upper-route-r2.json' if R2 else 'upper-route-adapted.json' if ADAPT else 'upper-route-search.json'),{'sourceBspSha256':idx['bspSha256'],'latticeSpacing':S,'radius':R,'height':H,'sourceMeshes':sources,'clearLatticeNodes':len(P),'anchors':{k:None if i is None else P[i].tolist() for k,i in anchors.items()},'routes':results,'blockedEdges':len(bad),'blockedEdgeExamples':bad_examples[:250],'componentDiagnostics':diagnostics,'nearestComponentGaps':gaps,'substantialComponents':large_records,'adjacentComponentPairs':links,'interfaceSurveys':surveys,'adapters':adapters,'adaptedInterfaces':links_exact,'state':'offline candidate; no controller/authority'})

@@ -1,0 +1,155 @@
+{
+  "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "selectedSurvey": "assets-source/world-v4/space/usstremor-v1/spatial-v1/hangar-lift-survey-r3-tight.json",
+  "sourceRoutes": "assets-source/world-v4/space/usstremor-v1/spatial-v1/hangar-lift-r3-b-routes.json",
+  "routeMetres": [
+    165.20849562304198,
+    18.5
+  ],
+  "car": {
+    "id": "hangar-car",
+    "lowENH": [
+      80.5,
+      2.5,
+      -1.88
+    ],
+    "highENH": [
+      80.5,
+      2.5,
+      0.0
+    ],
+    "riderRadius": 0.28,
+    "oneOccupantCandidate": true,
+    "travelMetres": 1.88
+  },
+  "upperApproachENH": [
+    82.25,
+    4.0,
+    0.0
+  ],
+  "lowerApproachENH": [
+    80.5,
+    2.5,
+    -2.0
+  ],
+  "leaves": [
+    {
+      "id": "upper-leaf-1",
+      "deployedENH": [
+        80.62148105637844,
+        2.604126619752955,
+        0.04
+      ],
+      "stowedENH": [
+        82.12851894362156,
+        3.895873380247045,
+        0.06
+      ],
+      "yawRadians": 0.7086262721276703,
+      "length": 0.88,
+      "travel": "horizontal; stacked stow height +0.17m; motion not authorized"
+    },
+    {
+      "id": "upper-leaf-2",
+      "deployedENH": [
+        81.2592566023653,
+        3.1507913734559683,
+        0.07500000000000001
+      ],
+      "stowedENH": [
+        82.12851894362156,
+        3.895873380247045,
+        0.11499999999999999
+      ],
+      "yawRadians": 0.7086262721276703,
+      "length": 0.8799999999999999,
+      "travel": "horizontal; stacked stow height +0.17m; motion not authorized"
+    },
+    {
+      "id": "upper-leaf-3",
+      "deployedENH": [
+        81.89703214835214,
+        3.697456127158982,
+        0.11000000000000001
+      ],
+      "stowedENH": [
+        82.12851894362156,
+        3.895873380247045,
+        0.16999999999999998
+      ],
+      "yawRadians": 0.7086262721276703,
+      "length": 0.7248861143232215,
+      "travel": "horizontal; stacked stow height +0.17m; motion not authorized"
+    }
+  ],
+  "barrier": {
+    "closedENH": [
+      82.05259328338502,
+      3.8307942429014483,
+      0.0
+    ],
+    "openENH": [
+      81.10894579187386,
+      4.931716316331128,
+      0.0
+    ],
+    "yawRadians": 0.7086262721276703,
+    "status": "candidate clearance must pass; closed by default"
+  },
+  "upperBoardRouteENH": [
+    [
+      82.25,
+      4.0,
+      0.0
+    ],
+    [
+      82.09814867952694,
+      3.869841725308806,
+      0.06
+    ],
+    [
+      80.68222158456767,
+      2.6561899296294325,
+      0.06
+    ],
+    [
+      80.5,
+      2.5,
+      0.0
+    ]
+  ],
+  "lowerExitRouteENH": [
+    [
+      80.5,
+      2.5,
+      -1.88
+    ],
+    [
+      79.82,
+      2.5,
+      -2.0
+    ],
+    [
+      79.5,
+      2.5,
+      -2.0
+    ]
+  ],
+  "interlocks": [
+    "at upper stop deploy leaves before open barrier",
+    "close barrier and stow all leaves before motion",
+    "retain passenger local car offset during travel",
+    "lower stop release only at actual support"
+  ],
+  "selection": "REJECTED experimental interface; preserve evidence only; do not mount car, leaves, barrier or rejected hangar ramps until positive clearance and motion checks pass",
+  "runtime": "no implementation; source paths independently certified; actual new car and plate geometry to verify",
+  "schemaVersion": 1,
+  "domainId": "candidate-weiyang-tremor",
+  "chunks": [
+    "hangar-lift-r3-1-0-0.chunk.json"
+  ],
+  "instanceCount": 5,
+  "uniqueAssets": 5,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

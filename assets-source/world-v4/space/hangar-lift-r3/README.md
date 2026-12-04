@@ -1,0 +1,8 @@
+# R3 hangar lift experiment — REJECTED / NOT SELECTED
+Do not mount any asset or dynamic state from this folder. Both original source-side route segments are verified: airlock to upper candidate 165.208495623 m, lower candidate to hangar 18.5 m. Proposed upper stop [82.25,4,0], lower [80.5,2.5,-2] in source ENH; physical platform swept mesh passed the initial source check. New telescopic deck did NOT pass combined boarding clearance; source-head ray hits at approximately [82.0678,4.2126,0.11], [82.0981,3.8698,0.11], [82.1034,3.5055,0.11] ENH. A fixed raised bridge alternative also found zero clear candidates in the sampled search. Do not delete original railings, pipes, source brushes or substitute teleport.
+The whole combined rider/actuator test is not passed: verify-hangar-lift-r3.py intentionally stops at failed upper boarding. Earlier route candidates and all negative evidence remain preserved. These experimental GLBs are excluded by review-d-r3/selection.json; original working cargo lift and original five source adapters are unchanged. No gameplay authority, no new door/lift permission. The actual connected three-deck auxiliary wing and four-ship port are independent accepted-for-review candidates in weiyang-service-r2 + weiyang-expedition-r3.
+Reproduce negative evidence (expect failure at upper source head clearance):
+- python tests/world-v4/space/verify-hangar-lift-r3.py
+- python tests/world-v4/space/survey-hangar-lift-interface-r3.py
+- python tests/world-v4/space/survey-hangar-fixed-overpass-r3.py
+Positive source routes: ../usstremor-v1/spatial-v1/hangar-lift-r3-b-routes.json; compare rejected prior route and two surveys. Not counted as a completed hangar interface.
