@@ -11,7 +11,7 @@
     "max": [
       -275.4459998512268,
       762.5499996566773,
-      75.22
+      75.26
     ]
   },
   "assets": [
@@ -101,7 +101,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.transport-engineering-hull",
       "owner": "D",
-      "revision": "d770b857c78b84c5",
+      "revision": "08911ea421f6e34a",
       "kind": "fixed-static",
       "source": {
         "path": "TLS actual outboard triangles + project-authored exterior shell",
@@ -132,7 +132,7 @@
           "max": [
             12.549999656677247,
             9.930403938293457,
-            3.22
+            3.2600000000000002
           ]
         },
         "materialFamily": "fleet-hull"
@@ -160,12 +160,116 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "owner": "D",
+      "revision": "378ad9251d5ed507",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -5.943,
+            -6.77,
+            0.1570000000000002
+          ],
+          "max": [
+            5.943,
+            -3.5700000000000003,
+            3.062
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -4.9799999999999995,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            4.9799999999999995,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-2",
+          "position": [
+            -4.9799999999999995,
+            -6.640000000000001,
+            2.46
+          ]
+        },
+        {
+          "id": "thruster-3",
+          "position": [
+            4.9799999999999995,
+            -6.640000000000001,
+            2.46
+          ]
+        }
+      ],
+      "dependencies": []
     }
   ],
   "instances": [
     {
       "instanceId": "formation-transport-engineering-2",
       "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--5-11-0",
+      "transform": {
+        "position": [
+          -290.0,
+          750.0,
+          72.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "formation-transport-engineering-2-r4-engines",
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
       "domainId": "candidate-fleet",
       "chunkId": "fleet-r3--5-11-0",
       "transform": {

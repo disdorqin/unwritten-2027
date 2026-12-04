@@ -11,7 +11,7 @@
     "max": [
       -225.93599990844726,
       427.9999997923109,
-      55.22
+      55.26
     ]
   },
   "assets": [
@@ -101,7 +101,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.interceptor-hull",
       "owner": "D",
-      "revision": "fc39fba31619a2ba",
+      "revision": "6916e851cae2ffd4",
       "kind": "fixed-static",
       "source": {
         "path": "TLS actual outboard triangles + project-authored exterior shell",
@@ -132,7 +132,7 @@
           "max": [
             7.999999792310927,
             6.003325500488281,
-            3.22
+            3.2600000000000002
           ]
         },
         "materialFamily": "fleet-hull"
@@ -160,12 +160,100 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "owner": "D",
+      "revision": "3a56f18aff03f586",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.46,
+            -6.77,
+            0.2900000000000001
+          ],
+          "max": [
+            4.46,
+            -3.7,
+            1.9500000000000002
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -3.63,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            3.63,
+            -6.77,
+            1.12
+          ]
+        }
+      ],
+      "dependencies": []
     }
   ],
   "instances": [
     {
       "instanceId": "formation-interceptor-1",
       "assetId": "uw.space.fleet-r3.interceptor-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--4-6-0",
+      "transform": {
+        "position": [
+          -235.0,
+          420.0,
+          52.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "formation-interceptor-1-r4-engines",
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
       "domainId": "candidate-fleet",
       "chunkId": "fleet-r3--4-6-0",
       "transform": {

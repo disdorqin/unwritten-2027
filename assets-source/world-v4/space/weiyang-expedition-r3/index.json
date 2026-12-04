@@ -983,8 +983,8 @@
     "weiyang-expedition-r3-1--1--6.chunk.json",
     "weiyang-expedition-r3-1-0--6.chunk.json"
   ],
-  "instanceCount": 106,
-  "uniqueAssets": 29,
+  "instanceCount": 110,
+  "uniqueAssets": 33,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission"
 }

@@ -82,9 +82,9 @@
   "uw.space.fleet-r3.interceptor-hull": [
     {
       "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
-      "sha256": "7642e2f02dab3429549e1fc0f59f5a18b47fa04222ddbb3f7dfe03aa28f5489b",
-      "bytes": 274320,
-      "triangles": 10786,
+      "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+      "bytes": 281392,
+      "triangles": 11098,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -95,15 +95,15 @@
         "max": [
           7.999999792310927,
           6.003325500488281,
-          3.22
+          3.2600000000000002
         ]
       }
     },
     {
       "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
-      "sha256": "6c095a5e0c9267c87a90f2425f2729757a21c2a2287ea94a01728e08790b22bb",
-      "bytes": 147352,
-      "triangles": 5166,
+      "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+      "bytes": 151704,
+      "triangles": 5358,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -114,7 +114,7 @@
         "max": [
           8.004487953186036,
           6.003325500488281,
-          3.22
+          3.2275
         ]
       }
     },
@@ -141,9 +141,9 @@
   "uw.space.fleet-r3.escort-hull": [
     {
       "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
-      "sha256": "18e265b59ccde0a671bb13d1c25a07da9a96295a3fc37d307329ffa8f5e59016",
-      "bytes": 274352,
-      "triangles": 10786,
+      "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+      "bytes": 281424,
+      "triangles": 11098,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -154,15 +154,15 @@
         "max": [
           10.19999971601698,
           9.9213777923584,
-          3.22
+          3.2600000000000002
         ]
       }
     },
     {
       "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
-      "sha256": "38f144448934db9cbe063c9e370b6d8b4bee056530fea344ae207f426800b29a",
-      "bytes": 147356,
-      "triangles": 5166,
+      "sha256": "b8301258fabb20e8fcfc3aea74bd571907876967381bba09c0042742eb4eb5b3",
+      "bytes": 151708,
+      "triangles": 5358,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -173,7 +173,7 @@
         "max": [
           10.206136589050292,
           9.9213777923584,
-          3.22
+          3.2275
         ]
       }
     },
@@ -200,9 +200,9 @@
   "uw.space.fleet-r3.expedition-hull": [
     {
       "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
-      "sha256": "bea88b19510b55fab3cd0ad700cc8da7e47083f26c8b6dc0df1997e30a16f114",
-      "bytes": 274348,
-      "triangles": 10786,
+      "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+      "bytes": 281420,
+      "triangles": 11098,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -213,15 +213,15 @@
         "max": [
           9.199999771118165,
           12.806651000976563,
-          3.22
+          3.2600000000000002
         ]
       }
     },
     {
       "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
-      "sha256": "f693ad69285dd6e49cf6a73a9e6a0956a9ea493bc10849714981f62e67c23e45",
-      "bytes": 147348,
-      "triangles": 5166,
+      "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4",
+      "bytes": 151700,
+      "triangles": 5358,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -232,7 +232,7 @@
         "max": [
           9.204945907592773,
           12.806651000976563,
-          3.22
+          3.2275
         ]
       }
     },
@@ -259,9 +259,9 @@
   "uw.space.fleet-r3.transport-engineering-hull": [
     {
       "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
-      "sha256": "f461b3a12c5d1ac96673b61cf696a3314c2bbe6154fdb2403d5b4c83914f097d",
-      "bytes": 275440,
-      "triangles": 10834,
+      "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+      "bytes": 282512,
+      "triangles": 11146,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -272,15 +272,15 @@
         "max": [
           12.549999656677247,
           9.930403938293457,
-          3.22
+          3.2600000000000002
         ]
       }
     },
     {
       "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
-      "sha256": "ad270106eaceac9710166b13658bfd590da581a2aa16ad7d6539dcc49eb10a01",
-      "bytes": 148444,
-      "triangles": 5214,
+      "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375",
+      "bytes": 152796,
+      "triangles": 5406,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -291,7 +291,7 @@
         "max": [
           12.55741886138916,
           9.930403938293457,
-          3.22
+          3.2275
         ]
       }
     },
@@ -391,6 +391,242 @@
           72.0,
           3.0,
           0.0
+        ]
+      }
+    }
+  ],
+  "uw.space.fleet-r3.interceptor-r4-engines": [
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "sha256": "06384f4571bdc202899eca9fb1b9d99e93e06c48f05b9ee5cb6a615a59771caa",
+      "bytes": 22936,
+      "triangles": 528,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.46,
+          -6.77,
+          0.2900000000000001
+        ],
+        "max": [
+          4.46,
+          -3.7,
+          1.9500000000000002
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "sha256": "0ec88b676762622b28466610a869d675b9ce5a5ef34deaf08b64bb16d47581da",
+      "bytes": 10868,
+      "triangles": 216,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.43,
+          -6.77,
+          0.32000000000000006
+        ],
+        "max": [
+          4.43,
+          -3.7,
+          1.9200000000000002
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "sha256": "11e96fe61f340d142c83b3d6da798a5c4a3fb0a170b050bcabf462eccaf0dfa0",
+      "bytes": 7572,
+      "triangles": 144,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.43,
+          -6.77,
+          0.32000000000000006
+        ],
+        "max": [
+          4.43,
+          -3.7,
+          1.9200000000000002
+        ]
+      }
+    }
+  ],
+  "uw.space.fleet-r3.escort-r4-engines": [
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "sha256": "53a75b0ec2a2e65c2d0b541032305f86472cfec362945be9a06e3720eed01cdd",
+      "bytes": 44892,
+      "triangles": 1056,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.993,
+          -6.77,
+          0.1570000000000002
+        ],
+        "max": [
+          4.993,
+          -3.5700000000000003,
+          3.062
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "sha256": "0e0132bac38357d2e03feb77667a4cfe2a14cf9781d1d0d492cd6838d592a79c",
+      "bytes": 20756,
+      "triangles": 432,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.970000000000001,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          4.970000000000001,
+          -3.5700000000000003,
+          3.02
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "sha256": "0f66745ca3ab08c45e00ce41df98aa56084d44d9476a3b050ec508d4ac8038ff",
+      "bytes": 14164,
+      "triangles": 288,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.970000000000001,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          4.970000000000001,
+          -3.5700000000000003,
+          3.02
+        ]
+      }
+    }
+  ],
+  "uw.space.fleet-r3.expedition-r4-engines": [
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "sha256": "75e91f5c31c8c9fe333cb5ff7cfea76e93bd701ce451a49a0b2d6b6746be3a59",
+      "bytes": 22936,
+      "triangles": 528,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.293,
+          -6.77,
+          0.1570000000000002
+        ],
+        "max": [
+          5.293,
+          -3.7,
+          2.0829999999999997
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "sha256": "d2b73a2cdd1b3d2e8636523b64c69e62722f39c3e7f27df2fe082961302c7049",
+      "bytes": 10868,
+      "triangles": 216,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.27,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          5.27,
+          -3.7,
+          2.06
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "sha256": "2bfdefad1cb18427e8e343090debe7f74446ca3fac6b950ff9ebcead6b0a740f",
+      "bytes": 7572,
+      "triangles": 144,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.27,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          5.27,
+          -3.7,
+          2.06
+        ]
+      }
+    }
+  ],
+  "uw.space.fleet-r3.transport-engineering-r4-engines": [
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "sha256": "bbc8d00b0cd75f878c86543cddb1c2fd4c05dbddeb13dc0ab53043f972fc12be",
+      "bytes": 44892,
+      "triangles": 1056,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.943,
+          -6.77,
+          0.1570000000000002
+        ],
+        "max": [
+          5.943,
+          -3.5700000000000003,
+          3.062
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "sha256": "c2befc4b28bdb8f84d290a890954e419f215ee384bcbe59ee7f5677a27316785",
+      "bytes": 20760,
+      "triangles": 432,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.92,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          5.92,
+          -3.5700000000000003,
+          3.02
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "sha256": "5282a470ea972812ac86f85d445e529d2b6cfea8ad263fc23566ef70f4dca26f",
+      "bytes": 14164,
+      "triangles": 288,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.92,
+          -6.77,
+          0.18000000000000016
+        ],
+        "max": [
+          5.92,
+          -3.5700000000000003,
+          3.02
         ]
       }
     }

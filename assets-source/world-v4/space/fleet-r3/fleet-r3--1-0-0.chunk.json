@@ -11,7 +11,7 @@
     "max": [
       -3.0,
       20.0,
-      3.22
+      3.2600000000000002
     ]
   },
   "assets": [
@@ -62,7 +62,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.escort-hull",
       "owner": "D",
-      "revision": "ceef6c87aa963fec",
+      "revision": "1a82874cb6866473",
       "kind": "fixed-static",
       "source": {
         "path": "TLS actual outboard triangles + project-authored exterior shell",
@@ -93,7 +93,7 @@
           "max": [
             10.19999971601698,
             9.9213777923584,
-            3.22
+            3.2600000000000002
           ]
         },
         "materialFamily": "fleet-hull"
@@ -124,9 +124,89 @@
     },
     {
       "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "owner": "D",
+      "revision": "d69c2ee7b4f32c5e",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.993,
+            -6.77,
+            0.1570000000000002
+          ],
+          "max": [
+            4.993,
+            -3.5700000000000003,
+            3.062
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -4.03,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            4.03,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-2",
+          "position": [
+            -4.03,
+            -6.640000000000001,
+            2.46
+          ]
+        },
+        {
+          "id": "thruster-3",
+          "position": [
+            4.03,
+            -6.640000000000001,
+            2.46
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.interceptor-hull",
       "owner": "D",
-      "revision": "fc39fba31619a2ba",
+      "revision": "6916e851cae2ffd4",
       "kind": "fixed-static",
       "source": {
         "path": "TLS actual outboard triangles + project-authored exterior shell",
@@ -157,7 +237,7 @@
           "max": [
             7.999999792310927,
             6.003325500488281,
-            3.22
+            3.2600000000000002
           ]
         },
         "materialFamily": "fleet-hull"
@@ -181,6 +261,70 @@
             0,
             5.26,
             1.34
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "owner": "D",
+      "revision": "3a56f18aff03f586",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.46,
+            -6.77,
+            0.2900000000000001
+          ],
+          "max": [
+            4.46,
+            -3.7,
+            1.9500000000000002
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -3.63,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            3.63,
+            -6.77,
+            1.12
           ]
         }
       ],
@@ -237,6 +381,30 @@
       }
     },
     {
+      "instanceId": "interceptor-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--1-0-0",
+      "transform": {
+        "position": [
+          -54.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
       "instanceId": "dock-escort",
       "assetId": "uw.space.fleet-r3.dock-deck",
       "domainId": "candidate-fleet",
@@ -263,6 +431,30 @@
     {
       "instanceId": "escort-exterior",
       "assetId": "uw.space.fleet-r3.escort-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--1-0-0",
+      "transform": {
+        "position": [
+          -18.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "escort-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
       "domainId": "candidate-fleet",
       "chunkId": "fleet-r3--1-0-0",
       "transform": {

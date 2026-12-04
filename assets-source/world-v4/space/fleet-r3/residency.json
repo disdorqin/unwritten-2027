@@ -9,12 +9,16 @@
       "V": [
         "uw.space.fleet-r3.dock-deck",
         "uw.space.fleet-r3.escort-hull",
-        "uw.space.fleet-r3.interceptor-hull"
+        "uw.space.fleet-r3.escort-r4-engines",
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
         "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
-        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json"
       ],
       "P": [
         "fleet-r3-0--1-0",
@@ -25,8 +29,8 @@
         "fleet-r3-3-0-1"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 555584,
-      "farUniqueBytes": 114024
+      "nearUniqueBytes": 637556,
+      "farUniqueBytes": 135760
     },
     {
       "chunkId": "fleet-r3--1-11-0",
@@ -300,34 +304,38 @@
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286752,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316760,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--3-11-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.transport-engineering-hull"
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 287844,
-      "farUniqueBytes": 68412
+      "nearUniqueBytes": 339808,
+      "farUniqueBytes": 82576
     },
     {
       "chunkId": "fleet-r3--3-13-0",
@@ -392,34 +400,38 @@
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.interceptor-hull"
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286724,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316732,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--3-8-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286756,
-      "farUniqueBytes": 67324
+      "nearUniqueBytes": 338720,
+      "farUniqueBytes": 81488
     },
     {
       "chunkId": "fleet-r3--3-9-0",
@@ -439,34 +451,38 @@
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286752,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316760,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--4-11-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.transport-engineering-hull"
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 287844,
-      "farUniqueBytes": 68412
+      "nearUniqueBytes": 339808,
+      "farUniqueBytes": 82576
     },
     {
       "chunkId": "fleet-r3--4-17-0",
@@ -529,68 +545,76 @@
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.interceptor-hull"
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286724,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316732,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--4-8-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286756,
-      "farUniqueBytes": 67324
+      "nearUniqueBytes": 338720,
+      "farUniqueBytes": 81488
     },
     {
       "chunkId": "fleet-r3--5-10-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286752,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316760,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--5-11-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.transport-engineering-hull"
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 287844,
-      "farUniqueBytes": 68412
+      "nearUniqueBytes": 339808,
+      "farUniqueBytes": 82576
     },
     {
       "chunkId": "fleet-r3--5-19-0",
@@ -640,34 +664,38 @@
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.fleet-distant-nose",
-        "uw.space.fleet-r3.interceptor-hull"
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
-        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286724,
-      "farUniqueBytes": 67320
+      "nearUniqueBytes": 316732,
+      "farUniqueBytes": 74892
     },
     {
       "chunkId": "fleet-r3--5-8-0",
       "V": [
         "uw.alien.shared-r2.cockpit-glazing",
         "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines",
         "uw.space.fleet-r3.fleet-distant-nose"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
         "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 286756,
-      "farUniqueBytes": 67324
+      "nearUniqueBytes": 338720,
+      "farUniqueBytes": 81488
     },
     {
       "chunkId": "fleet-r3--6-11-0",
@@ -856,12 +884,16 @@
       "V": [
         "uw.space.fleet-r3.dock-deck",
         "uw.space.fleet-r3.expedition-hull",
-        "uw.space.fleet-r3.transport-engineering-hull"
+        "uw.space.fleet-r3.expedition-r4-engines",
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
         "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
-        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
       ],
       "P": [
         "fleet-r3--1-0-0",
@@ -872,8 +904,8 @@
         "fleet-r3-3-0-1"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 556700,
-      "farUniqueBytes": 115112
+      "nearUniqueBytes": 638672,
+      "farUniqueBytes": 136848
     },
     {
       "chunkId": "fleet-r3-0-0-1",

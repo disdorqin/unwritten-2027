@@ -66,6 +66,16 @@ def hull(c,level):
         q[:,1]=q[:,1]*ns+c['nacelleN'];q[:,2]=q[:,2]*hs+.8
         qmesh=trimesh.Trimesh(vertices=pc(q),faces=f,process=False);qmesh.remove_unreferenced_vertices()
         m.mesh(qmesh,colors.get(name,shell))
+    # R5: segmented access plating, ribs and identification strip on
+    # the exterior skin, never extrude into the common cabin.
+    if level<2:
+        for s in [-1,1]:
+            for n in [-4.45,-3.0,-1.55,-.1,1.35]:
+                m.box([s*(c['section']-.39),n,3.205],[.58,1.22,.045],trim,obstacle=False)
+                if level==0:
+                    m.box([s*(c['section']-.39),n,3.24],[.36,.09,.04],[78,93,104,255],obstacle=False)
+            for n in [-4.7,-2.0,.7]:
+                m.box([s*(c['section']+.07),n,2.55],[.12,1.45,.12],dark,obstacle=False)
     if c['tail']>4:
         for s in [-1,1]:
             m.box([s*3.85,-4.4,1.3],[1.1,5.2,2.6],trim,obstacle=False)
@@ -97,10 +107,51 @@ near=pad(0);dock=p.make('dock-deck',near,pad(1),{'kind':'independent planar dock
 m=Mesh();m.box([0,0,-.2],[144,6,.4],[95,113,128,255],obstacle=False)
 spine=p.make('hangar-approach-spine',m,m,{'kind':'planar support','polygon':[[-72,-3,0],[72,-3,0],[72,3,0],[-72,3,0]]},True)
 p.place(spine,'dock-spine',[0,-22,0])
+# R4: separate propulsion units are real external mesh components,
+# source-datum attachments with independent damage/FX/hardpoint metadata.
+# No weapon/fire logic, projectile, pressure seal or flight authority.
+def engine_layout(key,c):
+    x=c['section']+1.18
+    # paired nacelles; heavy craft have a second higher nozzle per side.
+    units=[(s*x,-5.25,1.12,.80 if key=='interceptor' else .94) for s in [-1,1]]
+    if key in ['escort','transport-engineering']:
+        units += [(s*x,-5.12,2.46,.56) for s in [-1,1]]
+    return units
+def engines(key,c,lod):
+    m=Mesh();n=24 if lod==0 else 12 if lod==1 else 8
+    for x,y,z,r in engine_layout(key,c):
+        # Flared end ring and recessed throat are visible geometry, not
+        # a bounding box or an always-on particle effect.
+        rings=[(y+1.55,r*.68),(y+.4,r),(y-1.35,r*.92),(y-1.52,r*.73),(y-.98,r*.49)]
+        for k in range(len(rings)-1):
+            a,ra=rings[k];b,rb=rings[k+1]
+            for j in range(n):
+                t=j*math.tau/n;u=(j+1)*math.tau/n
+                m.face([[x+ra*math.cos(t),a,z+ra*math.sin(t)],[x+ra*math.cos(u),a,z+ra*math.sin(u)],[x+rb*math.cos(u),b,z+rb*math.sin(u)],[x+rb*math.cos(t),b,z+rb*math.sin(t)]],(DARK if k==3 else c['accent'] if k==1 else [130,146,158,255]))
+        for j in range(n):
+            t=j*math.tau/n;u=(j+1)*math.tau/n;a=y-.98;rr=r*.49
+            m.face([[x,a,z],[x+rr*math.cos(t),a,z+rr*math.sin(t)],[x+rr*math.cos(u),a,z+rr*math.sin(u)]],[90,173,199,255])
+        if lod==0:
+            for j in range(4):
+                t=j*math.pi/2;xx=x+r*.95*math.cos(t);zz=z+r*.95*math.sin(t)
+                m.box([xx,y-.45,zz],[.14,1.1,.14],[68,82,92,255],obstacle=False)
+    return m
+DARK=[49,64,76,255]
+engine_ids={};engine_data={}
+for key,c in CFG.items():
+    rr=[engines(key,c,lod).export(p.pub/(key+'-r4-engines-lod'+str(lod)+'.glb')) for lod in range(3)]
+    anchors=[];zones=[]
+    for j,(x,y,z,r) in enumerate(engine_layout(key,c)):
+        anchors.append({'id':'thruster-'+str(j),'position':[x,y-1.52,z],'directionENH':[0,-1,0],'radiusMetres':r*.73,'role':'exhaust FX anchor only'})
+        zones.append({'id':'engine-'+str(j),'boundsLocalENH':[[x-r,y-1.52,z-r],[x+r,y+1.55,z+r]],'visualAsset':'separate engine bank, not independently destructible at present'})
+    hardpoints=[{'id':'equipment-hardpoint-'+str(j),'position':[s*(c['section']+.75),-1.0,2.72],'directionENH':[0,1,0],'status':'empty fictional equipment attachment; no weapon mesh, payload or fire system'} for j,s in enumerate([-1,1])]
+    engine_data[key]={'frame':'same hull/cockpit ENH metres','thrusters':anchors,'damageZones':zones,'equipmentHardpoints':hardpoints,'effectsPolicy':'off by default; no particle, weapon or damage runtime'}
+    engine_ids[key]=p.register(key+'-r4-engines',rr,{'kind':'actual external nozzle-bank geometry reference','geometryUri':rr[0]['uri'],'support':False,'damageZones':zones,'role':'candidate exterior obstacle mesh'},source='D-authored external refit on retained TLS datum',license='Project-authored',family='fleet-propulsion',kind='repeated-static',anchors=[{'id':x['id'],'position':x['position']} for x in anchors])
 openposes={};ships=[];routes=[]
 for k,key in enumerate(CFG):
     e=(-54,-18,18,54)[k];origin=np.array([e,0,0]);p.place(dock,'dock-'+key,origin)
     p.place(hulls[key],key+'-exterior',origin)
+    engine_name=key+'-r4-engine-bank';p.place(engine_ids[key],engine_name,origin)
     group=[]
     for j,r in enumerate(donor['instances']):
         name=key+'-cabin-'+str(j);pos=origin+r['positionENH'];state='candidate.fleet.'+key+'.hatch' if r['role']=='dynamic-entry-leaf' else None
@@ -111,7 +162,7 @@ for k,key in enumerate(CFG):
             q=donor['openLeafPose'];openposes[name]={'position':(origin+q['positionENH']).tolist(),'rotation':yawq(q['yawRadians']),'scale':[1,1,1]}
     route=[[e,-22,0]]+[(origin+[x,y,0]).tolist() for x,y in donor['report']['routeEN']]
     routes.append({'id':key,'pointsENH':route,'return':'reverse same actual hatch and apron'})
-    ships.append({'id':key,'originENH':origin.tolist(),'hull':hulls[key],'interiorInstances':group,'interiorRoom':'ship-cabin','pilotEyeENH':(origin+seat['seatEyeENH']).tolist(),'boardingAnchorENH':(origin+seat['boardAnchorENH']).tolist(),'screenAnchors':seat['screenAnchors'],'dockAnchorENH':[e,-22,0],'role':'candidate; no gameplay authority','outerSourceTriangles':[sum(len(f) for _,v,f in x) for x in ext]})
+    ships.append({'id':key,'originENH':origin.tolist(),'hull':hulls[key],'interiorInstances':group,'externalModules':[engine_name],'propulsionAndEquipment':engine_data[key],'interiorRoom':'ship-cabin','pilotEyeENH':(origin+seat['seatEyeENH']).tolist(),'boardingAnchorENH':(origin+seat['boardAnchorENH']).tolist(),'screenAnchors':seat['screenAnchors'],'dockAnchorENH':[e,-22,0],'role':'candidate; no gameplay authority','outerSourceTriangles':[sum(len(f) for _,v,f in x) for x in ext]})
 # Exterior fleet silhouettes in genuinely separate space positions. Reuse
 # far hull LOD and companion cockpit body/glass only; no duplicate interiors.
 # Distant cockpit exterior-only proxy, shares actual glazing profile.
@@ -128,6 +179,7 @@ for k,key in enumerate(CFG):
     for i in range(3):
         x=[-180-55*i,420+110*k,32+20*i]
         p.place(hulls[key],f'formation-{key}-{i}',x,math.pi/2)
+        p.place(engine_ids[key],f'formation-{key}-{i}-r4-engines',x,math.pi/2)
         p.place(nose,f'formation-{key}-{i}-nose',x,math.pi/2)
         p.place(ids['cockpit-glazing'],f'formation-{key}-{i}-glazing',x,math.pi/2)
 # Large station exterior candidate with structural ring, hub and radial
@@ -156,7 +208,7 @@ for k in range(80):
     e=float(rng.uniform(-720,720));n=float(rng.uniform(580,1550));h=float(rng.uniform(-160,160))
     if abs(e)<65 and abs(h)<65:continue
     s=float(rng.uniform(8,38));p.place(rocks[k%len(rocks)],'asteroid-'+str(k),[e,n,h],float(rng.uniform(0,6.28)),[s,s,s]);rock_positions.append([e,n,h,s])
-p.finish({'ships':ships,'routes':routes,'openLeafPoses':openposes,'sourceHullDatum':'original exterior not used as central shell; source outboard geometry transformed around shared interior ENH','fleetFormationCount':12,'asteroidCount':len(rock_positions),'battleCandidateBoundsENH':[[-750,350,-200],[750,1600,200]],'escortRouteCandidateENH':[[0,290,0],[0,550,0],[0,900,0],[0,1450,0]],'safeReturnCandidateENH':[0,290,0],'stationExterior':'visual-only, no alternate canonical ship','runtime':'none; authority, flights, damage, AI, spawn/return permissions unbound','lodPolicy':'hull 3 authored levels; distant fleet uses lightweight nose and original glazing, never full interior; docked ships room group requires common loader'})
+p.finish({'ships':ships,'routes':routes,'openLeafPoses':openposes,'sourceHullDatum':'original exterior not used as central shell; source outboard geometry transformed around shared interior ENH','fleetFormationCount':12,'asteroidCount':len(rock_positions),'battleCandidateBoundsENH':[[-750,350,-200],[750,1600,200]],'escortRouteCandidateENH':[[0,290,0],[0,550,0],[0,900,0],[0,1450,0]],'safeReturnCandidateENH':[0,290,0],'stationExterior':'visual-only, no alternate canonical ship','runtime':'none; authority, flights, damage, AI, spawn/return permissions unbound','r4ExternalModules':'same ship datum, one actual engine bank per ship; formation reuses far LOD; equipment and FX anchors unbound','lodPolicy':'hull 3 authored levels; distant fleet uses lightweight nose and original glazing, never full interior; docked ships room group requires common loader'})
 im=Image.new('RGB',(1000,560),(23,34,48));d=ImageDraw.Draw(im)
 # Read back the actual hull triangle surfaces and use an orthographic
 # depth-sorted top view; no invented silhouettes.

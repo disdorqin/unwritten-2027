@@ -11,7 +11,7 @@
     "max": [
       -168.57599987030028,
       540.199999716017,
-      35.22
+      35.26
     ]
   },
   "assets": [
@@ -58,7 +58,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.escort-hull",
       "owner": "D",
-      "revision": "ceef6c87aa963fec",
+      "revision": "1a82874cb6866473",
       "kind": "fixed-static",
       "source": {
         "path": "TLS actual outboard triangles + project-authored exterior shell",
@@ -89,7 +89,7 @@
           "max": [
             10.19999971601698,
             9.9213777923584,
-            3.22
+            3.2600000000000002
           ]
         },
         "materialFamily": "fleet-hull"
@@ -113,6 +113,86 @@
             0,
             5.26,
             1.34
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "owner": "D",
+      "revision": "d69c2ee7b4f32c5e",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.993,
+            -6.77,
+            0.1570000000000002
+          ],
+          "max": [
+            4.993,
+            -3.5700000000000003,
+            3.062
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -4.03,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            4.03,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-2",
+          "position": [
+            -4.03,
+            -6.640000000000001,
+            2.46
+          ]
+        },
+        {
+          "id": "thruster-3",
+          "position": [
+            4.03,
+            -6.640000000000001,
+            2.46
           ]
         }
       ],
@@ -166,6 +246,30 @@
     {
       "instanceId": "formation-escort-0",
       "assetId": "uw.space.fleet-r3.escort-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--3-8-0",
+      "transform": {
+        "position": [
+          -180.0,
+          530.0,
+          32.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "formation-escort-0-r4-engines",
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
       "domainId": "candidate-fleet",
       "chunkId": "fleet-r3--3-8-0",
       "transform": {

@@ -78,8 +78,10 @@ def verify(r,reverse=False):
         z=ray(m,O,V,L);bad=np.flatnonzero(np.isfinite(z));assert not len(bad),(r['id'],reverse,id,'sweep',enh(O[bad[:8]]).tolist())
     print('PASS',r['id'],'reverse' if reverse else 'out',len(q),'floor/head',len(O),'sweeps',flush=True)
     return len(q),len(O)
+import sys
 counts=[]
 for r in [*D['routes'],*D['stairRoutes']]:
+    if len(sys.argv)>1 and r['id'] not in sys.argv[1:]:continue
     for rev in [False,True]:counts.append(verify(r,rev))
 # Closed leaf must stop an actual body-height movement across doorway.
 for r in D['airlockLeaves']:

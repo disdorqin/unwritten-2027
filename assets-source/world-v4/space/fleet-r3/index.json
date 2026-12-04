@@ -28,6 +28,109 @@
         "interceptor-cabin-16",
         "interceptor-cabin-17"
       ],
+      "externalModules": [
+        "interceptor-r4-engine-bank"
+      ],
+      "propulsionAndEquipment": {
+        "frame": "same hull/cockpit ENH metres",
+        "thrusters": [
+          {
+            "id": "thruster-0",
+            "position": [
+              -3.63,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.584,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-1",
+            "position": [
+              3.63,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.584,
+            "role": "exhaust FX anchor only"
+          }
+        ],
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -4.43,
+                -6.77,
+                0.32000000000000006
+              ],
+              [
+                -2.83,
+                -3.7,
+                1.9200000000000002
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                2.83,
+                -6.77,
+                0.32000000000000006
+              ],
+              [
+                4.43,
+                -3.7,
+                1.9200000000000002
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ],
+        "equipmentHardpoints": [
+          {
+            "id": "equipment-hardpoint-0",
+            "position": [
+              -3.2,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          },
+          {
+            "id": "equipment-hardpoint-1",
+            "position": [
+              3.2,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          }
+        ],
+        "effectsPolicy": "off by default; no particle, weapon or damage runtime"
+      },
       "interiorRoom": "ship-cabin",
       "pilotEyeENH": [
         -54.0,
@@ -161,6 +264,171 @@
         "escort-cabin-16",
         "escort-cabin-17"
       ],
+      "externalModules": [
+        "escort-r4-engine-bank"
+      ],
+      "propulsionAndEquipment": {
+        "frame": "same hull/cockpit ENH metres",
+        "thrusters": [
+          {
+            "id": "thruster-0",
+            "position": [
+              -4.03,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-1",
+            "position": [
+              4.03,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-2",
+            "position": [
+              -4.03,
+              -6.640000000000001,
+              2.46
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.40880000000000005,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-3",
+            "position": [
+              4.03,
+              -6.640000000000001,
+              2.46
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.40880000000000005,
+            "role": "exhaust FX anchor only"
+          }
+        ],
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -4.970000000000001,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -3.0900000000000003,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                3.0900000000000003,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                4.970000000000001,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-2",
+            "boundsLocalENH": [
+              [
+                -4.59,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                -3.47,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-3",
+            "boundsLocalENH": [
+              [
+                3.47,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                4.59,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ],
+        "equipmentHardpoints": [
+          {
+            "id": "equipment-hardpoint-0",
+            "position": [
+              -3.6,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          },
+          {
+            "id": "equipment-hardpoint-1",
+            "position": [
+              3.6,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          }
+        ],
+        "effectsPolicy": "off by default; no particle, weapon or damage runtime"
+      },
       "interiorRoom": "ship-cabin",
       "pilotEyeENH": [
         -18.0,
@@ -294,6 +562,109 @@
         "expedition-cabin-16",
         "expedition-cabin-17"
       ],
+      "externalModules": [
+        "expedition-r4-engine-bank"
+      ],
+      "propulsionAndEquipment": {
+        "frame": "same hull/cockpit ENH metres",
+        "thrusters": [
+          {
+            "id": "thruster-0",
+            "position": [
+              -4.33,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-1",
+            "position": [
+              4.33,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          }
+        ],
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -5.27,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -3.39,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                3.39,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                5.27,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ],
+        "equipmentHardpoints": [
+          {
+            "id": "equipment-hardpoint-0",
+            "position": [
+              -3.9,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          },
+          {
+            "id": "equipment-hardpoint-1",
+            "position": [
+              3.9,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          }
+        ],
+        "effectsPolicy": "off by default; no particle, weapon or damage runtime"
+      },
       "interiorRoom": "ship-cabin",
       "pilotEyeENH": [
         18.0,
@@ -427,6 +798,171 @@
         "transport-engineering-cabin-16",
         "transport-engineering-cabin-17"
       ],
+      "externalModules": [
+        "transport-engineering-r4-engine-bank"
+      ],
+      "propulsionAndEquipment": {
+        "frame": "same hull/cockpit ENH metres",
+        "thrusters": [
+          {
+            "id": "thruster-0",
+            "position": [
+              -4.9799999999999995,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-1",
+            "position": [
+              4.9799999999999995,
+              -6.77,
+              1.12
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.6861999999999999,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-2",
+            "position": [
+              -4.9799999999999995,
+              -6.640000000000001,
+              2.46
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.40880000000000005,
+            "role": "exhaust FX anchor only"
+          },
+          {
+            "id": "thruster-3",
+            "position": [
+              4.9799999999999995,
+              -6.640000000000001,
+              2.46
+            ],
+            "directionENH": [
+              0,
+              -1,
+              0
+            ],
+            "radiusMetres": 0.40880000000000005,
+            "role": "exhaust FX anchor only"
+          }
+        ],
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -5.92,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -4.039999999999999,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                4.039999999999999,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                5.92,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-2",
+            "boundsLocalENH": [
+              [
+                -5.539999999999999,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                -4.42,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-3",
+            "boundsLocalENH": [
+              [
+                4.42,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                5.539999999999999,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ],
+        "equipmentHardpoints": [
+          {
+            "id": "equipment-hardpoint-0",
+            "position": [
+              -4.55,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          },
+          {
+            "id": "equipment-hardpoint-1",
+            "position": [
+              4.55,
+              -1.0,
+              2.72
+            ],
+            "directionENH": [
+              0,
+              1,
+              0
+            ],
+            "status": "empty fictional equipment attachment; no weapon mesh, payload or fire system"
+          }
+        ],
+        "effectsPolicy": "off by default; no particle, weapon or damage runtime"
+      },
       "interiorRoom": "ship-cabin",
       "pilotEyeENH": [
         54.0,
@@ -797,6 +1333,7 @@
   ],
   "stationExterior": "visual-only, no alternate canonical ship",
   "runtime": "none; authority, flights, damage, AI, spawn/return permissions unbound",
+  "r4ExternalModules": "same ship datum, one actual engine bank per ship; formation reuses far LOD; equipment and FX anchors unbound",
   "lodPolicy": "hull 3 authored levels; distant fleet uses lightweight nose and original glazing, never full interior; docked ships room group requires common loader",
   "schemaVersion": 1,
   "domainId": "candidate-fleet",
@@ -894,8 +1431,8 @@
     "fleet-r3-8-16-0.chunk.json",
     "fleet-r3-9-11-0.chunk.json"
   ],
-  "instanceCount": 197,
-  "uniqueAssets": 28,
+  "instanceCount": 213,
+  "uniqueAssets": 32,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission"
 }

@@ -127,7 +127,7 @@ yaw=-math.pi/2;off=np.array([100.,0.,-6.])
 def trans(v):return (rot(v,yaw)+off).tolist()
 selected={'dock-spine'}
 for ship in fleet['ships']:
-    key=ship['id'];selected|={key+'-exterior','dock-'+key,*ship['interiorInstances']}
+    key=ship['id'];selected|={key+'-exterior','dock-'+key,*ship['interiorInstances'],*ship.get('externalModules',[])}
 assert selected<=I.keys()
 for key in sorted(selected):
     i=I[key];t=i['transform'];q=t['rotation'];a=2*math.atan2(q[1],q[3])+yaw

@@ -186,8 +186,10 @@
         "uw.space.fleet-r3.cabin-props-refit",
         "uw.space.fleet-r3.dock-deck",
         "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines",
         "uw.space.fleet-r3.hangar-approach-spine",
-        "uw.space.fleet-r3.transport-engineering-hull"
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
       ],
       "S": [
         "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
@@ -201,8 +203,10 @@
         "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
         "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
         "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
-        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
       ],
       "P": [
         "weiyang-expedition-r3-0-0--6",
@@ -210,8 +214,8 @@
         "weiyang-expedition-r3-1-0--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 21646036,
-      "farUniqueBytes": 21204448
+      "nearUniqueBytes": 21728008,
+      "farUniqueBytes": 21226184
     },
     {
       "chunkId": "weiyang-expedition-r3-1-0--6",
@@ -227,7 +231,9 @@
         "uw.space.fleet-r3.cabin-props-refit",
         "uw.space.fleet-r3.dock-deck",
         "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines",
         "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines",
         "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
         "uw.space.weiyang-expedition-r3.port-connector"
       ],
@@ -243,7 +249,9 @@
         "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
         "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
         "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
         "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
         "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json",
         "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json"
       ],
@@ -253,8 +261,8 @@
         "weiyang-expedition-r3-1--1--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 21654928,
-      "farUniqueBytes": 21209016
+      "nearUniqueBytes": 21736900,
+      "farUniqueBytes": 21230752
     }
   ]
 }

@@ -41,11 +41,17 @@ def ray(m,o,d,L):
 reports=[]
 for ship,r in zip(D['ships'],D['routes']):
     key=ship['id'];assert r['id']==key
-    items=[I[k] for k in [key+'-exterior','dock-'+key,'dock-spine',*ship['interiorInstances']]]
+    items=[I[k] for k in [key+'-exterior','dock-'+key,'dock-spine',*ship['interiorInstances'],*ship.get('externalModules',[])]]
     ms=[(i['instanceId'],mesh(i),A[i['assetId']]['collision']['supportRequired']) for i in items]
     assert len(ship['interiorInstances'])==18
     H=ms[0][1];v=enh(H.vertices)-ship['originENH']
     assert np.max(abs(v[:,0]))<13.3 and v[:,1].min()>-18 and v[:,1].max()<20
+    for name in ship.get('externalModules',[]):
+        m=mesh(I[name]);u=enh(m.vertices)-ship['originENH']
+        assert np.min(abs(u[:,0]))>2.2 and np.max(abs(u[:,0]))<13.3
+        assert u[:,1].min()>-18 and u[:,1].max()<20
+        assert len(A[I[name]['assetId']]['visual']['lods'])==3
+        assert len(ship['propulsionAndEquipment']['thrusters'])>=2
     # No exterior ship shell faces inside the cabin's actual player corridor.
     # Verify floor + head and horizontal sweeps for the actual exported route.
     pts=[];sides=[];P0=np.array(r['pointsENH'],float)
