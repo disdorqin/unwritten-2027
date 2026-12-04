@@ -11,6 +11,8 @@ const mode = process.argv[2] ?? 'catalog';
 const selectArg = process.argv.find(arg => arg.startsWith('--select='))?.slice('--select='.length);
 const url = new URL('/tools/voxel-tavern/town-blockout.html', BASE);
 url.searchParams.set('bCapture', '1');
+url.searchParams.set('profile', '1');
+url.searchParams.set('mRoadSurvey', '1');
 
 mkdirSync(OUT, { recursive: true });
 
@@ -85,6 +87,258 @@ try {
       renderer,
       runtime: { room: runtime.room, foot: runtime.foot, renderCalls: runtime.renderCalls },
     }));
+  } else if (mode === 'path-scan') {
+    // J-B02 P0-R01 forensics: scan the real support chain along a straight path.
+    const from = (process.argv.find(arg => arg.startsWith('--from='))?.slice('--from='.length) ?? '290,300').split(',').map(Number);
+    const to = (process.argv.find(arg => arg.startsWith('--to='))?.slice('--to='.length) ?? '393,393').split(',').map(Number);
+    const step = Number(process.argv.find(arg => arg.startsWith('--step='))?.slice('--step='.length) ?? 4);
+    const rows = await page.evaluate(([fx, fy, tx, ty, stepSize]) => {
+      const capture = globalThis.__bLegacyCapture;
+      const out = [];
+      const dist = Math.hypot(tx - fx, ty - fy);
+      const steps = Math.ceil(dist / stepSize);
+      for (let i = 0; i <= steps; i++) {
+        const east = fx + (tx - fx) * (i / steps);
+        const north = fy + (ty - fy) * (i / steps);
+        const s = capture.support(east, north);
+        out.push({
+          east: Number(east.toFixed(2)), north: Number(north.toFixed(2)),
+          terrain: s.terrain, supportAt: s.supportAt, canEnter: s.canEnter,
+          sceneryBlocked: s.sceneryBlocked, districtsBlocked: s.districtsBlocked,
+          forestBlocked: s.forestBlocked, streetscapeBlocked: s.streetscapeBlocked,
+          ridgeSupport: s.domain?.ridgeSupport, ridgeBlocked: s.domain?.ridgeBlocked,
+          surface: s.domain?.surface, westReady: s.domain?.westReady,
+        });
+      }
+      return out;
+    }, [from[0], from[1], to[0], to[1], step]);
+    const firstUnsupported = rows.findIndex(r => r.supportAt === undefined || r.supportAt === null);
+    const unsupported = rows.filter(r => r.supportAt === undefined || r.supportAt === null);
+    const blockedRows = rows.filter(r => r.sceneryBlocked || r.districtsBlocked || r.forestBlocked || r.streetscapeBlocked);
+    const payload = {
+      capturedAt: new Date().toISOString(), url: url.href, from, to, step,
+      points: rows.length,
+      firstUnsupportedIndex: firstUnsupported,
+      unsupportedCount: unsupported.length,
+      blockedCount: blockedRows.length,
+      unsupportedSample: unsupported.slice(0, 12),
+      rows,
+    };
+    mkdirSync(resolve('assets-source/world-v4/legacy/runtime'), { recursive: true });
+    writeFileSync(resolve('assets-source/world-v4/legacy/runtime/j-b02-path-scan.json'), JSON.stringify(payload, null, 2));
+    console.log('B_PATH_SCAN', JSON.stringify({
+      points: rows.length, firstUnsupportedIndex: firstUnsupported,
+      unsupportedCount: unsupported.length, blockedCount: blockedRows.length,
+      firstUnsupported: unsupported[0] ?? null,
+      diagnostics: { seamReady: (runtime.diagnostics)?.summit?.seamReady, domainReady: (runtime.diagnostics)?.summit?.cloudSeamDomainReady,
+        frontPreparationError: (runtime.diagnostics)?.summit?.frontPreparationError },
+    }));
+  } else if (mode === 'route') {
+    // J-B02 P0-R01: reactive climb navigation with genuine drag-look + keyboard
+    // input (no teleport, no install flags). Waits for summit preparation,
+    // then reads the seam certificate and the domain-transfer acceptance.
+    const maxMs = Number(process.argv.find(arg => arg.startsWith('--max='))?.slice('--max='.length) ?? 900000);
+    const GOAL = [300, 666.5];
+    await page.locator('#town-panel-toggle').click();
+    await page.selectOption('#jump', { label: '山口' });
+    await page.waitForTimeout(1500);
+
+    const diag = () => page.evaluate(() => globalThis.__bLegacyCapture.runtime());
+    const snap = await diag();
+    console.log('B_START', JSON.stringify({ rearConnected: snap.diagnostics?.ridge?.rearConnected, roadCount: snap.diagnostics?.ridge?.roadCount, routes: (snap.diagnostics?.ridge?.routes ?? []).map(r => r.length) }));
+
+    // Pre-scan the climb transect: support + walkability on an 8 m grid.
+    const grid = await page.evaluate(() => {
+      const capture = globalThis.__bLegacyCapture;
+      const out = [];
+      for (let e = 275; e <= 370; e += 8) {
+        for (let n = 300; n <= 676; n += 8) {
+          const o = capture.obstructedAt(e, n);
+          out.push({ e, n, h: o?.ground, ok: Boolean(o?.supported) && !o?.obstructed });
+        }
+      }
+      return out;
+    });
+
+    const nearest = (e, n) => grid.reduce((best, g) => {
+      const d = Math.hypot(g.e - e, g.n - n);
+      return d < best.d ? { d, g } : best;
+    }, { d: Infinity, g: null });
+    const passable = (e, n) => { const q = nearest(e, n); return q.g && q.g.ok && Number.isFinite(q.g.h) ? q.g : null; };
+
+    // Preferred chain: the certified front hiking trail (legal route).
+    let trail = [];
+    for (let i = 0; i < 30; i++) {
+      const snap2 = await diag();
+      trail = snap2.diagnostics?.ridge?.frontTrailPath ?? [];
+      if (trail.length > 2) break;
+      await page.waitForTimeout(4000);
+    }
+    console.log('B_TRAIL', JSON.stringify({ ready: trail.length > 2, points: trail.length }));
+    const RAD_PER_PX = 0.003;
+    const samples = [];
+    let elapsed = 0;
+    let stuck = 0;
+    let sideFlip = 1;
+    const t0 = Date.now();
+    const follow = async () => {
+      const state = await diag();
+      const foot = state.foot;
+      const dGoal = Math.hypot(GOAL[0] - foot.east, GOAL[1] - foot.north);
+      if (dGoal < 2.5) return true;
+      const goalBearing = Math.atan2(GOAL[0] - foot.east, GOAL[1] - foot.north);
+      let chosen = null;
+      outer:
+      for (const d of [20, 14, 9]) {
+        for (const offDeg of [0, 20, -20, 40, -40, 65, -65, 90, -90]) {
+          const bearing = goalBearing + offDeg * Math.PI / 180;
+          const te = foot.east + Math.sin(bearing) * d;
+          const tn = foot.north + Math.cos(bearing) * d;
+          const g1 = passable(te, tn);
+          if (!g1) continue;
+          const gHalf = passable((foot.east + te) / 2, (foot.north + tn) / 2);
+          if (!gHalf) continue;
+          const rise = g1.h - foot.height;
+          if (Math.abs(rise) > 0.8 * d) continue;
+          chosen = { e: te, n: tn };
+          break outer;
+        }
+      }
+      if (!chosen) {
+        sideFlip = -sideFlip;
+        const bearing = goalBearing + sideFlip * Math.PI / 2;
+        chosen = { e: foot.east + Math.sin(bearing) * 6, n: foot.north + Math.cos(bearing) * 6 };
+        stuck++;
+      }
+      const desired = Math.atan2(chosen.e - foot.east, chosen.n - foot.north);
+      let delta = desired - foot.yaw;
+      while (delta > Math.PI) delta -= 2 * Math.PI;
+      while (delta < -Math.PI) delta += 2 * Math.PI;
+      if (Math.abs(delta) > 0.03) {
+        const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+        await page.mouse.move(640, 400);
+        await page.mouse.down();
+        await page.mouse.move(640 + px, 400, { steps: 6 });
+        await page.mouse.up();
+        await page.waitForTimeout(110);
+      }
+      const before = foot;
+      await page.keyboard.down('KeyW');
+      await page.waitForTimeout(2600);
+      await page.keyboard.up('KeyW');
+      elapsed += 2600;
+      const after = await diag();
+      const moved = Math.hypot(after.foot.east - before.east, after.foot.north - before.north);
+      stuck = moved < 0.4 ? stuck + 1 : 0;
+      const record = {
+        elapsedMs: elapsed,
+        foot: { e: +after.foot.east.toFixed(1), n: +after.foot.north.toFixed(1), h: +after.foot.height.toFixed(1) },
+        moved: +moved.toFixed(1), stuck, dGoal: +dGoal.toFixed(1),
+        summit: { status: after.diagnostics?.summit?.status, seamReady: after.diagnostics?.summit?.seamReady, domainReady: after.diagnostics?.summit?.cloudSeamDomainReady },
+        ridge: { rearConnected: after.diagnostics?.ridge?.rearConnected, reject: after.diagnostics?.ridge?.moveReject?.reason ?? null },
+        rearSeamOpen: after.diagnostics?.summit?.rearSeam?.open ?? null,
+        room: after.room,
+      };
+      samples.push(record);
+      if (samples.length % 8 === 0 || stuck >= 2) console.log('B_CLIMB', JSON.stringify(record).slice(0, 300));
+      if (stuck >= 10) { console.log('B_CLIMB_STUCK', JSON.stringify(record).slice(0, 400)); return false; }
+      return false;
+    };
+    // If the certified trail exists, follow it exactly with real input.
+    if (trail.length > 2) {
+      for (const wp of trail) {
+        if (Date.now() - t0 > maxMs) break;
+        const wpDeadline = Date.now() + 90000;
+        // walk until this waypoint is reached (or it is clearly passed)
+        for (;;) {
+        if (Date.now() - t0 > maxMs || Date.now() > wpDeadline) break;
+        const state = await diag();
+        const foot = state.foot;
+        const d = Math.hypot(wp[0] - foot.east, wp[1] - foot.north);
+        if (d < 3) { stuck = 0; break; }
+        const desired = Math.atan2(wp[0] - foot.east, wp[1] - foot.north);
+        let delta = desired - foot.yaw;
+        while (delta > Math.PI) delta -= 2 * Math.PI;
+        while (delta < -Math.PI) delta += 2 * Math.PI;
+        if (Math.abs(delta) > 0.03) {
+          const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+          await page.mouse.move(640, 400);
+          await page.mouse.down();
+          await page.mouse.move(640 + px, 400, { steps: 6 });
+          await page.mouse.up();
+          await page.waitForTimeout(110);
+        }
+        const before = foot;
+        await page.keyboard.down('KeyW');
+        await page.waitForTimeout(2400);
+        await page.keyboard.up('KeyW');
+        elapsed += 2400;
+        const after = await diag();
+        const moved = Math.hypot(after.foot.east - before.east, after.foot.north - before.north);
+        stuck = moved < 0.4 ? stuck + 1 : 0;
+        if (stuck === 3 || stuck === 6) {
+          const side = stuck === 3 ? 'KeyD' : 'KeyA';
+          await page.keyboard.down(side);
+          await page.waitForTimeout(600);
+          await page.keyboard.up(side);
+          elapsed += 600;
+        }
+        if (stuck >= 9) { console.log('B_TRAIL_STUCK at', JSON.stringify(wp), 'foot', JSON.stringify(after.foot)); break; }
+        samples.push({ elapsedMs: elapsed, wp, foot: { e: +after.foot.east.toFixed(1), n: +after.foot.north.toFixed(1), h: +after.foot.height.toFixed(1) }, moved: +moved.toFixed(1), room: after.room, summit: { status: after.diagnostics?.summit?.status, seamReady: after.diagnostics?.summit?.seamReady } });
+        if (samples.length % 8 === 0) console.log('B_TRAIL_WALK', JSON.stringify(samples.at(-1)).slice(0, 300));
+        }
+      }
+    } else {
+      while (Date.now() - t0 < maxMs) { if (await follow()) break; }
+    }
+    // Corridor crossing: aim through the certified band to the summit side.
+    const corridor = [[300, 664], [300, 666.5], [300, 668.5], [300, 671], [300, 674]];
+    for (const target of corridor) {
+      const state = await diag();
+      const foot = state.foot;
+      const desired = Math.atan2(target[0] - foot.east, target[1] - foot.north);
+      let delta = desired - foot.yaw;
+      while (delta > Math.PI) delta -= 2 * Math.PI;
+      while (delta < -Math.PI) delta += 2 * Math.PI;
+      if (Math.abs(delta) > 0.03) {
+        const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+        await page.mouse.move(640, 400);
+        await page.mouse.down();
+        await page.mouse.move(640 + px, 400, { steps: 6 });
+        await page.mouse.up();
+        await page.waitForTimeout(110);
+      }
+      await page.keyboard.down('KeyW');
+      await page.waitForTimeout(3200);
+      await page.keyboard.up('KeyW');
+      elapsed += 3200;
+      const after = await diag();
+      samples.push({ elapsedMs: elapsed, corridor: target, foot: { e: +after.foot.east.toFixed(1), n: +after.foot.north.toFixed(1), h: +after.foot.height.toFixed(1) }, room: after.room, seamReady: after.diagnostics?.summit?.seamReady, domainReady: after.diagnostics?.summit?.cloudSeamDomainReady });
+      console.log('B_CORRIDOR', JSON.stringify({ target, foot: after.foot, room: after.room }));
+    }
+    const finalDiag = await diag();
+    const payload = {
+      capturedAt: new Date().toISOString(), url: url.href, maxMs, elapsedMs: elapsed,
+      gridPoints: grid.length, samples,
+      final: {
+        foot: finalDiag.foot, room: finalDiag.room,
+        summit: finalDiag.diagnostics?.summit ?? null,
+        ridge: finalDiag.diagnostics?.ridge ?? null,
+        rearSeam: finalDiag.diagnostics?.summit?.rearSeam ?? null,
+      },
+      errors,
+    };
+    writeFileSync(resolve('assets-source/world-v4/legacy/runtime/j-b02-route-walk.json'), JSON.stringify(payload, null, 2));
+    console.log('B_ROUTE_DONE', JSON.stringify({
+      elapsedMs: elapsed, finalFoot: finalDiag.foot, room: finalDiag.room,
+      summitStatus: finalDiag.diagnostics?.summit?.status,
+      seamReady: finalDiag.diagnostics?.summit?.seamReady,
+      domainReady: finalDiag.diagnostics?.summit?.cloudSeamDomainReady,
+      rearSeamOpen: finalDiag.diagnostics?.summit?.rearSeam?.open,
+      frontStripMetres: finalDiag.diagnostics?.summit?.rearSeam?.frontStripMetres,
+      rearConnected: finalDiag.diagnostics?.ridge?.rearConnected,
+    }));
+
   } else if (mode === 'p0') {
     const diagnostics = runtime.diagnostics ?? {};
     const scan = (points) => page.evaluate(entries =>

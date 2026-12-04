@@ -23,6 +23,7 @@ export type LegacyCaptureContext = {
   diagnostics?: () => unknown;
   domainSupport?: (east: number, north: number) => unknown;
   terrainAt?: (east: number, north: number) => { height: number; walkable: boolean; ready: boolean };
+  obstructedAt?: (east: number, north: number) => { supported: boolean; obstructed: boolean; ground?: number };
 };
 
 export type CaptureSelector = {
@@ -233,6 +234,9 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
     },
     terrainAt(east: number, north: number) {
       return context.terrainAt?.(east, north) ?? null;
+    },
+    obstructedAt(east: number, north: number) {
+      return context.obstructedAt?.(east, north) ?? null;
     },
     supportData(selector: CaptureSelector = {}) {
       type Box = { min: number[]; max: number[] };
