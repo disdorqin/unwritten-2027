@@ -23,7 +23,8 @@
     "world:inventory": "node --import tsx tools/asset-pipeline/cli.ts inventory",
     "world:validate": "node --import tsx tools/asset-pipeline/cli.ts validate",
     "world:compile": "node --import tsx tools/asset-pipeline/cli.ts compile",
-    "world:report": "node --import tsx tools/asset-pipeline/cli.ts report"
+    "world:report": "node --import tsx tools/asset-pipeline/cli.ts report",
+    "world:integrate-check": "node --import tsx tools/asset-pipeline/integrate-check.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.19.0",

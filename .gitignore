@@ -19,3 +19,6 @@ demo-content/
 /data/
 
 .codex_tmp/
+
+# world-v4 test artifacts
+tests/world-v4/.tmp-registry/
