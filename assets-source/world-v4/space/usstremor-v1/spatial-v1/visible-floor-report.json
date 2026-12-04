@@ -1,0 +1,37 @@
+{
+  "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "routeResults": [
+    {
+      "from": "machine-entry",
+      "to": "machine-west",
+      "samples": 121,
+      "finiteVisibleFloor": 0,
+      "within25cm": 0,
+      "maxAbsFloorDelta": null,
+      "missingOrOffset": 121,
+      "status": "needs-visible-floor-repair"
+    },
+    {
+      "from": "machine-west",
+      "to": "machine-east",
+      "samples": 126,
+      "finiteVisibleFloor": 0,
+      "within25cm": 0,
+      "maxAbsFloorDelta": null,
+      "missingOrOffset": 126,
+      "status": "needs-visible-floor-repair"
+    },
+    {
+      "from": "machine-west",
+      "to": "machine-north",
+      "samples": 181,
+      "finiteVisibleFloor": 0,
+      "within25cm": 0,
+      "maxAbsFloorDelta": null,
+      "missingOrOffset": 181,
+      "status": "needs-visible-floor-repair"
+    }
+  ],
+  "pass": false,
+  "method": "downward rays from clip top +25cm, real visible GLB; <=25cm allowed as clip witness, not automatic floor acceptance"
+}

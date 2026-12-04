@@ -142,7 +142,7 @@ def export(name,groups,origin):
     f=PUB/(name+'.glb');f.write_bytes(data)
     return {'id':name,'uri':'/models/world-v4/space/usstremor-v1/'+f.name,'originENH':origin.tolist(),'boundsENH':{'min':lo.tolist(),'max':hi.tolist()},'triangles':triangle_count,'primitives':len(prims),'bytes':len(data),'sha256':hashbytes(data)}
 
-static=defaultdict(lambda:defaultdict(list));dynamic=[];source_face_counts=Counter();source_model_counts=Counter()
+static=defaultdict(lambda:defaultdict(list));static_face_ids=defaultdict(list);dynamic=[];source_face_counts=Counter();source_model_counts=Counter()
 for m,model in enumerate(models):
     entity=ent_by_model.get(m,{})
     if m and entity.get('classname') not in ['func_door','func_train','func_button']:continue
@@ -159,7 +159,7 @@ for m,model in enumerate(models):
             # 64m horizontal and 16m vertical cells, preserving entire face.
             # Bounds can cross cell boundaries: keep neighbor dependency.
             c=arr[:,:3].mean(axis=0);key=tuple(np.floor(c/[64,64,16]).astype(int))
-            static[key][(shader,light)].append((arr,tri))
+            static[key][(shader,light)].append((arr,tri));static_face_ids[key].append(i)
     if m:
         name=f'model-{m:02d}'
         result=export(name,group,origin)
@@ -167,7 +167,7 @@ for m,model in enumerate(models):
 chunks=[]
 for k,g in sorted(static.items()):
     result=export('cell-'+'-'.join(str(i) for i in k),g,np.array(k)*[64.,64.,16.])
-    if result:chunks.append({**result,'cell':[int(v) for v in k]})
+    if result:chunks.append({**result,'cell':[int(v) for v in k],'sourceFaceIds':static_face_ids[k]})
 # Solid brush planes and brush/model associations are entirely independent
 # of visualization; player-clip remains present. No broad visual AABB support.
 collision_models=[]
