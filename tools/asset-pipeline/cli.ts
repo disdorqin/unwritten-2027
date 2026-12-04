@@ -18,7 +18,7 @@ Commands:
   inventory --source <legacy|fixtures> [--out <file>]   List discovered chunk manifests
   validate  --domain <id> --fixtures <dir>              Validate chunk(s), print report, exit 1 on errors
   compile   --domain <id> --fixtures <dir> --out <dir>  Deterministically compile chunk registry
-  report    --fixtures <dir> [--out <file>]             Aggregate validation report (JSON)
+  report    --fixtures <dir> [--world-id <id>] [--out <file>]  Aggregate validation report (JSON)
 
 Options:
   --help    Show this help
@@ -124,9 +124,10 @@ function main(): void {
       if (!fixtures) throw new Error('report requires --fixtures');
       const chunks = loadChunks(fixtures);
       const domains = [...new Set(chunks.map((c) => c.domainId))];
+      const worldId = typeof args['world-id'] === 'string' ? args['world-id'] : 'uw.world-v4.local';
       const world: WorldManifest = {
         schemaVersion: 1,
-        worldId: 'uw.world-v4.fixture',
+        worldId,
         domains: domains.map((d) => ({ domainId: d, legacyDomainId: d, chunks: chunks.filter((c) => c.domainId === d).map((c) => c.chunkId) })),
       };
       const report = validateWorld(world, chunks);
