@@ -1,0 +1,154 @@
+[
+  {
+    "id": "academy-wing",
+    "sourceObject": "BuildingB-sides.003",
+    "nodeGroup": "GenerateChurchBuildingB",
+    "sourceRevision": "b49b3c1dca15a57f3696e23c6f3ba8badf1fa6a3",
+    "license": "MIT",
+    "vertices": 38286,
+    "triangles": 62875,
+    "sourceDimensions": [
+      29.68682098388672,
+      28.62332534790039,
+      29.986501693725586
+    ],
+    "boundsENH": {
+      "min": [
+        -14.84341049194336,
+        -14.311662673950195,
+        0.0
+      ],
+      "max": [
+        14.84341049194336,
+        14.311662673950195,
+        29.986501693725586
+      ]
+    },
+    "uri": "/models/world-v4/sky/magic-school-v1/academy-wing.glb",
+    "sha256": "eb307b0f7fcb3c57e28a8fc2376f55f0a3b9ececabfc3a5e680a7e5595fa0b67",
+    "bytes": 5508932,
+    "materialSlots": [
+      "GroundFloorWalls",
+      null,
+      "RoundWindwos",
+      "GroundFloorWalls.006",
+      "FakeRoof"
+    ],
+    "classification": "P2 visual prototype; no playable interior or support",
+    "shaderStatus": "native glTF translation; procedural bake pending"
+  },
+  {
+    "id": "gothic-tower",
+    "sourceObject": "TowerOne.002",
+    "nodeGroup": "Generate Square Tower",
+    "sourceRevision": "b49b3c1dca15a57f3696e23c6f3ba8badf1fa6a3",
+    "license": "MIT",
+    "vertices": 57997,
+    "triangles": 96854,
+    "sourceDimensions": [
+      13.782538414001465,
+      12.150222778320312,
+      9.609281539916992
+    ],
+    "boundsENH": {
+      "min": [
+        -6.891269207000732,
+        -6.075111389160156,
+        0.0
+      ],
+      "max": [
+        6.891269207000732,
+        6.075111389160156,
+        9.609281539916992
+      ]
+    },
+    "uri": "/models/world-v4/sky/magic-school-v1/gothic-tower.glb",
+    "sha256": "5f0fa346f73a5a2d5218d8d590064ef7e41f2e2cec00a0446f24deeae984b369",
+    "bytes": 9438372,
+    "materialSlots": [
+      null,
+      "Copper",
+      "Stone.001",
+      "GroundFloorWalls",
+      "UpperFloorsPaint",
+      "FakeRoof",
+      "Beam",
+      "Greenery",
+      "WindowGlass",
+      "VertexColor"
+    ],
+    "classification": "P2 visual prototype; no playable interior or support",
+    "shaderStatus": "native glTF translation; procedural bake pending"
+  },
+  {
+    "id": "wooden-bridge",
+    "sourceObject": "Wooden Bridge",
+    "nodeGroup": "Wooden Bridge",
+    "sourceRevision": "b49b3c1dca15a57f3696e23c6f3ba8badf1fa6a3",
+    "license": "MIT",
+    "vertices": 1592,
+    "triangles": 2388,
+    "sourceDimensions": [
+      15.392847061157227,
+      13.104345321655273,
+      3.1628260612487793
+    ],
+    "boundsENH": {
+      "min": [
+        -7.696423530578613,
+        -6.552172660827637,
+        0.0
+      ],
+      "max": [
+        7.696423530578613,
+        6.552172660827637,
+        3.1628260612487793
+      ]
+    },
+    "uri": "/models/world-v4/sky/magic-school-v1/wooden-bridge.glb",
+    "sha256": "b52d332c4f7e03017532e3453409392801673c975fd9c2ad86ce7bcb4da05098",
+    "bytes": 187600,
+    "materialSlots": [
+      "Beam",
+      null
+    ],
+    "classification": "P2 visual prototype; no playable interior or support",
+    "shaderStatus": "native glTF translation; procedural bake pending"
+  },
+  {
+    "id": "terrace-rock",
+    "sourceObject": "Landscape.043",
+    "nodeGroup": "GenerateTerrace",
+    "sourceRevision": "b49b3c1dca15a57f3696e23c6f3ba8badf1fa6a3",
+    "license": "MIT",
+    "vertices": 1293,
+    "triangles": 1918,
+    "sourceDimensions": [
+      5.186471939086914,
+      5.50545597076416,
+      7.148405075073242
+    ],
+    "boundsENH": {
+      "min": [
+        -2.593235969543457,
+        -2.75272798538208,
+        0.0
+      ],
+      "max": [
+        2.593235969543457,
+        2.75272798538208,
+        7.148405075073242
+      ]
+    },
+    "uri": "/models/world-v4/sky/magic-school-v1/terrace-rock.glb",
+    "sha256": "80f4bed9df27914b39d0cd8a5dbf31ba35d0c0a8b6ef2bc1eee70535deb32f16",
+    "bytes": 215760,
+    "materialSlots": [
+      "GroundFloorWalls",
+      "Stone",
+      null
+    ],
+    "classification": "P2 visual prototype; no playable interior or support",
+    "shaderStatus": "native glTF translation; procedural bake pending"
+  }
+]
