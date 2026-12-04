@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r2-palace-ship-approach-0-2.shell.relic-vault",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        9.0,
+        0.0,
+        -45.5
+      ],
+      "max": [
+        15.0,
+        2.4,
+        -42.5
+      ]
+    }
+  ]
+}

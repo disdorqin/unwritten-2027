@@ -1,6 +1,6 @@
 # CR2–CR3 fixed 100-point content budget (offline only)
 Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/partial/full according to actual scope, source, physical connection, entry/activity/return, manifest and preview. A/B live integration remains out of scope. Historical prototypes and capacity fixtures are not additional production areas. Scores are conservative C self-assessment, not total-control approval.
-|Group / subitem|Fixed points|Current evidence points after CR2-3|
+|Group / subitem|Fixed points|Current evidence points after CR2-4|
 |---|---:|---:|
 |U01 existing furnished camp and expansion|6|4|
 |U02 actual mining ring, two faces, sorting, warehouses, spur|9|7|
@@ -14,10 +14,11 @@ Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/part
 |U10 12–24 mixed buildings, 6+ additional accessible|9|8|
 |U11 services and actual source reuse|6|5|
 |U12 wall ring, upper plaza, palace approach|6|4|
-|U13 processional hall, wings, return routes|8|4|
-|U14 guard exterior and treasury|7|3|
-|U15 locked ship exterior/interior candidate|5|1|
-|Total|100|67|
+|U13 processional hall, wings, return routes|8|6|
+|U14 guard exterior and treasury|7|5|
+|U15 locked ship exterior/interior candidate|5|2|
+|Total|100|72|
 CR2-1: 9 new 48m cells, 19 selected chunks including old mine/camp/station and connected crystal hall, 14 independently checked actual seams, extent 241.39 x 144.47m. New native rail tiles form a candidate visual grid loop, not cart operation or certified wheel-rail switch topology. Room-level shell preview and actual mesh rays; detailed textured views pending. 320x260m design extent not fully built. New local positions unmounted. Short/long alternative graph routes exist; actual old authority unchanged.
 CR2-2: 6 new 48m cells plus original river-transfer and cave-falls, 8 selected chunks, 11 real seams (both banks), actual 124.41 x 192.47m bounds. Separate water, real riverbed and bank barriers, three bridges per new river cell, dry bypass, distinct docking stands, pump maintenance and industrial wing. Ferry dynamics, continuous hydraulic behavior, old depth interfaces, and remaining design extent not complete.
 CR2-3: 6 new function districts with 8 new full accessible buildings (2 bath, 2 guard, 2 workshop, 2 two-storey residence), 9 prior C buildings and 2 D threshold-proven donor homes retained. 27 selected chunks, 17 actual seams incl each new house, real dwarf-column-hall and original city entry. Actual bounds 187.56 x 166.34m. Prior three terraces and double-stair wall retained; not yet the full 360x300m design or actual palace layer interface.
+CR2-4: 9 new functional halls, 12 selected chunks including actual prior processional/guard connection, 13 physical seams, bounds 144.36 x 234.34m. Archives, ritual halls, guard staging, treasury exterior, sealed ship relic exterior; original locked core and barrier unchanged. Actual ship inner geometry and further wings remain.

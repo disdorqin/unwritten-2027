@@ -1,0 +1,25 @@
+{
+  "key": "12256d26b996963af11e9607292e065fa301a8ddeac7e7d028cdb880edd8c0dd",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling.collider.json": "da7e817a427468ed18fe6a52833f46343a9504b75893f6a290455fc6a939f0e3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor.collider.json": "23a8d8195f77b7614946a3716f1e27b5d6b23df95253933d84c937ca9074f875",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps.collider.json": "168ba5e764cad96af99ea8a797625f6d3ceb5efe7a9f748cecf6b27d2e96d66b",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod0-f3e62b243b39.glb": "f3e62b243b39b0e7f463606e1ecda4eaf52bca16063c8d2daff77731ac1cf540",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod1-6135e46dcfed.glb": "6135e46dcfed47f3c5bec1668414e6324bf58f097073dbd654ecbfc1376cb36f",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest.collider.json": "be450efdbcbe4d8587da4451eca167c3f776951bdeb7a28064d291a3896af9c1",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E-lod0-8320f8ecb0b8.glb": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E.collider.json": "e16dc4d836eacbbf5f485ce582c2acb85c21000cfdd9543b945c9111e14d6131",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N-lod0-9a3099167623.glb": "9a3099167623e367b0a1b78e4b934e72df96e8fb70c3bdc7333c39158220a1d9",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N.collider.json": "15d528f063d45ae7ed437df19d8389ace26b66c73d7a8b75512f4a0f3a7d8c61",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S-lod0-50d70e526dda.glb": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S.collider.json": "912e1cf0687babfb5a226467813d70c80565dc8db8863bf71c19a86dc688941e",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W-lod0-c894fedd0397.glb": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W.collider.json": "e7b602d6c4d45d8776af2d35b165a02ab8ccaba51d5f2615cd97ba968e33e29d",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

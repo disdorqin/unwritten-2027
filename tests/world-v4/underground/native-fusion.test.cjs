@@ -167,7 +167,7 @@ test('actual 32/64/128 dwelling capacity manifests reference shared validated ce
   assert.ok(r.farRoute.some(p=>p[0]>60*(n/8-1)+48));assert.deepEqual(r.farRoute[0],r.farRoute.at(-1));
  }
 });
-for(const group of ['mine','river','city']){
+for(const group of ['mine','river','city','palace']){
  test('R2 scaled actual '+group+' rooms and physical seams',()=>{
   const dir=path.join(src,'scale-r2',group),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'audit.json'));
   const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
