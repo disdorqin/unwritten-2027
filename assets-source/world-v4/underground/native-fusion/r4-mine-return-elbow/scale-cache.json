@@ -1,0 +1,14 @@
+{
+  "key": "b2d9aa84bdb80d335f5c4963b07f0eb83de8360e267cb1d3a0b64a334b72aed0",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod0-fc186a098a57.glb": "fc186a098a57c82612c45594236b99bd1ca4c0e5dd7cd50fab7086ceb8a76201",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod1-1580be6e43b6.glb": "1580be6e43b650a9f51c48b4d9d3fc437bd8918dc9f01cd5686e4534235c0ac4",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps.collider.json": "e5cabdab840de02f40a3194f682848810675e7c115836fecd3c9e2f3eff7b165",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof-lod0-8a3693fbe81e.glb": "8a3693fbe81e02951304026f6710279c7f618d6ae1224f82a1d3bec97d753ad6",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof.collider.json": "6d3a5f082a0ceb094f721211abb50594337a9314406772e7937a4222f446bcaa",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk-lod0-70acb5bca805.glb": "70acb5bca805258d0844e52efb3503f981dc2f024e2420d2576412f0da5aae51",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk.collider.json": "56a15ed37c8d4c8e2d2899e9efb8f06ada83c2d0a00b73e65484e260d988f09b",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls-lod0-645e8f6e13f5.glb": "645e8f6e13f558e28760e746ace405de06f630074d68689ff2a35d1d6c16af9c",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls.collider.json": "9b24551575078ec37cb7f3a84272b1e76b52b42c86314a568e3d41f635f03a8f"
+  }
+}

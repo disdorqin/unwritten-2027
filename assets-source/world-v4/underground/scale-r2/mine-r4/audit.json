@@ -1,0 +1,218 @@
+{
+  "candidateOnly": true,
+  "newCells": 5,
+  "newChunks": 5,
+  "seams": [
+    {
+      "a": "r3-mine-crystal-2-2-rail-reviewed",
+      "b": "r4-crystal-return-linked",
+      "point": [
+        0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          58.5,
+          0
+        ],
+        [
+          1.3,
+          58.5,
+          0
+        ],
+        [
+          -1.3,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r4-crystal-return-linked",
+      "b": "r4-mine-return-west",
+      "point": [
+        24,
+        58.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          22.7,
+          58.5,
+          0
+        ],
+        [
+          25.3,
+          58.5,
+          0
+        ],
+        [
+          22.7,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r4-mine-return-west",
+      "b": "r4-mine-return-east",
+      "point": [
+        56,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          54.7,
+          58.5,
+          0
+        ],
+        [
+          57.3,
+          58.5,
+          0
+        ],
+        [
+          54.7,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r4-mine-return-east",
+      "b": "r4-mine-return-elbow",
+      "point": [
+        86.3,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          85.0,
+          58.5,
+          0
+        ],
+        [
+          87.6,
+          58.5,
+          0
+        ],
+        [
+          85.0,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r4-return-station-rear-linked",
+      "b": "r4-mine-return-elbow",
+      "point": [
+        88,
+        56,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          88.0,
+          54.7,
+          0
+        ],
+        [
+          88.0,
+          57.3,
+          0
+        ],
+        [
+          88.0,
+          54.7,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -192.2325,
+      -109.7325,
+      -5.0
+    ],
+    "max": [
+      97.16,
+      82.7325,
+      8.4
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 406,
+    "uniqueBytes": 11081230,
+    "instances": 1710,
+    "triangleInstances": 387392,
+    "primitiveInstances": 3731
+  },
+  "cellCosts": [
+    {
+      "pack": "r4-crystal-return-linked",
+      "uniqueResources": 31,
+      "uniqueBytes": 2778751,
+      "instances": 18,
+      "triangleInstances": 2852,
+      "primitiveInstances": 31
+    },
+    {
+      "pack": "r4-return-station-rear-linked",
+      "uniqueResources": 39,
+      "uniqueBytes": 2912079,
+      "instances": 18,
+      "triangleInstances": 3716,
+      "primitiveInstances": 46
+    },
+    {
+      "pack": "r4-mine-return-west",
+      "uniqueResources": 19,
+      "uniqueBytes": 2704728,
+      "instances": 5,
+      "triangleInstances": 468,
+      "primitiveInstances": 7
+    },
+    {
+      "pack": "r4-mine-return-east",
+      "uniqueResources": 19,
+      "uniqueBytes": 2695533,
+      "instances": 5,
+      "triangleInstances": 384,
+      "primitiveInstances": 7
+    },
+    {
+      "pack": "r4-mine-return-elbow",
+      "uniqueResources": 14,
+      "uniqueBytes": 1960435,
+      "instances": 4,
+      "triangleInstances": 84,
+      "primitiveInstances": 5
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 19,
+  "actualNewOrChangedCells": 5,
+  "newPhysicalCells": 3,
+  "selectedNativeSupportRecords": 26
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-mine-return-elbow",
+  "source": "full local ENH assembly transformed to XYZ, offline only",
+  "floors": [
+    {
+      "min": [
+        0.0,
+        -0.22,
+        -4.2
+      ],
+      "max": [
+        3.4,
+        0.0,
+        -0.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        3.4,
+        0.0,
+        -4.2
+      ],
+      "max": [
+        3.72,
+        3.8,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        0.0,
+        0.0,
+        -4.52
+      ],
+      "max": [
+        3.4,
+        3.8,
+        -4.2
+      ]
+    },
+    {
+      "min": [
+        -0.32,
+        0.0,
+        -0.8
+      ],
+      "max": [
+        0.0,
+        3.8,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -0.16,
+        3.8,
+        -4.2
+      ],
+      "max": [
+        3.56,
+        4.2,
+        -0.0
+      ]
+    }
+  ]
+}

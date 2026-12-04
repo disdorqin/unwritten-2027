@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-mine-return-west.shell.roof",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        3.8,
+        -1.86
+      ],
+      "max": [
+        32.0,
+        4.2,
+        1.86
+      ]
+    }
+  ]
+}

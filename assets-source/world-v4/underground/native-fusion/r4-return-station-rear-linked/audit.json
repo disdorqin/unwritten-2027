@@ -1,0 +1,340 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 719,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 5310,
+    "byType": {
+      "support": 1062,
+      "headroom": 1062,
+      "sweep": 3186
+    },
+    "failed": 0
+  },
+  "regions": {
+    "cage": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.cage.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.ceiling.i00"
+    ],
+    "east-bay": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.east-bay.i00",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.005"
+    ],
+    "hoist": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.hoist.i00"
+    ],
+    "landing-gate": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate.i00"
+    ],
+    "rear-service": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.rear-service.i00"
+    ],
+    "recall-post": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.recall-post.i00"
+    ],
+    "shaft-rail": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-rail.i00"
+    ],
+    "shaft-well": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-well.i00"
+    ],
+    "shell": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shell.i00"
+    ],
+    "waiting": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.waiting.i00",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.000",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.001",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.003",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.004"
+    ],
+    "west-bay": [
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.west-bay.i00",
+      "uw.c.native-fusion.r4-return-station-rear-linked.native.002"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "cage",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/cage-lod0-98edba9e6aa1.glb",
+          "file": "cage-lod0-98edba9e6aa1.glb",
+          "sha256": "98edba9e6aa1a3aeb90ffe8b1c58172fac85add4889cf2ff75ca588a247f19e8",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13888
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/cage-lod0-98edba9e6aa1.glb",
+          "file": "cage-lod0-98edba9e6aa1.glb",
+          "sha256": "98edba9e6aa1a3aeb90ffe8b1c58172fac85add4889cf2ff75ca588a247f19e8",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13888
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/ceiling-lod0-a530fd60ffee.glb",
+          "file": "ceiling-lod0-a530fd60ffee.glb",
+          "sha256": "a530fd60ffeec1dc44d94a420f0b5a670cca9a48c8d2074106c110f59473b135",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/ceiling-lod0-a530fd60ffee.glb",
+          "file": "ceiling-lod0-a530fd60ffee.glb",
+          "sha256": "a530fd60ffeec1dc44d94a420f0b5a670cca9a48c8d2074106c110f59473b135",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9280
+        }
+      ]
+    },
+    {
+      "region": "east-bay",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/east-bay-lod0-724eb43dfcfa.glb",
+          "file": "east-bay-lod0-724eb43dfcfa.glb",
+          "sha256": "724eb43dfcfa1e900fa6cacb18d82f9f6cce9cf5a059a043131b7cb92348996e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/east-bay-lod0-724eb43dfcfa.glb",
+          "file": "east-bay-lod0-724eb43dfcfa.glb",
+          "sha256": "724eb43dfcfa1e900fa6cacb18d82f9f6cce9cf5a059a043131b7cb92348996e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "hoist",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/hoist-lod0-0b199ca9c14e.glb",
+          "file": "hoist-lod0-0b199ca9c14e.glb",
+          "sha256": "0b199ca9c14ef7d5465b149e74222622e5236fcfb1a8ff07035248ad88f947a0",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6652
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/hoist-lod0-0b199ca9c14e.glb",
+          "file": "hoist-lod0-0b199ca9c14e.glb",
+          "sha256": "0b199ca9c14ef7d5465b149e74222622e5236fcfb1a8ff07035248ad88f947a0",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6652
+        }
+      ]
+    },
+    {
+      "region": "landing-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/landing-gate-lod0-c42f0848f9df.glb",
+          "file": "landing-gate-lod0-c42f0848f9df.glb",
+          "sha256": "c42f0848f9df98f6e4b11ccc7ecf8d3a591963b2922f1516e7c3278b42b2e192",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/landing-gate-lod0-c42f0848f9df.glb",
+          "file": "landing-gate-lod0-c42f0848f9df.glb",
+          "sha256": "c42f0848f9df98f6e4b11ccc7ecf8d3a591963b2922f1516e7c3278b42b2e192",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        }
+      ]
+    },
+    {
+      "region": "rear-service",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/rear-service-lod0-35425a92b1a1.glb",
+          "file": "rear-service-lod0-35425a92b1a1.glb",
+          "sha256": "35425a92b1a13b08db8f568ca1a6c955419f0ada922ac51dd48562e534ebbffb",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/rear-service-lod0-35425a92b1a1.glb",
+          "file": "rear-service-lod0-35425a92b1a1.glb",
+          "sha256": "35425a92b1a13b08db8f568ca1a6c955419f0ada922ac51dd48562e534ebbffb",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "recall-post",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/recall-post-lod0-80971de8e357.glb",
+          "file": "recall-post-lod0-80971de8e357.glb",
+          "sha256": "80971de8e3576fe7fe6aefe222fb9e529e63f6304bee9f96edaaf6c39ee77400",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 5584
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/recall-post-lod0-80971de8e357.glb",
+          "file": "recall-post-lod0-80971de8e357.glb",
+          "sha256": "80971de8e3576fe7fe6aefe222fb9e529e63f6304bee9f96edaaf6c39ee77400",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 5584
+        }
+      ]
+    },
+    {
+      "region": "shaft-rail",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-rail-lod0-52d3601e8b8f.glb",
+          "file": "shaft-rail-lod0-52d3601e8b8f.glb",
+          "sha256": "52d3601e8b8ffdb67a87750bf5651fd7fc0ca509dd9e7ead0995d45ae5d0a3f4",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 7428
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-rail-lod0-52d3601e8b8f.glb",
+          "file": "shaft-rail-lod0-52d3601e8b8f.glb",
+          "sha256": "52d3601e8b8ffdb67a87750bf5651fd7fc0ca509dd9e7ead0995d45ae5d0a3f4",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 7428
+        }
+      ]
+    },
+    {
+      "region": "shaft-well",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-well-lod0-61820841e560.glb",
+          "file": "shaft-well-lod0-61820841e560.glb",
+          "sha256": "61820841e560bd15fa4c4399b9b5c7b709f6fa4c33514d445934491d64b48338",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-well-lod0-61820841e560.glb",
+          "file": "shaft-well-lod0-61820841e560.glb",
+          "sha256": "61820841e560bd15fa4c4399b9b5c7b709f6fa4c33514d445934491d64b48338",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        }
+      ]
+    },
+    {
+      "region": "shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shell-lod0-215925289693.glb",
+          "file": "shell-lod0-215925289693.glb",
+          "sha256": "215925289693eec52545635aa6a7a672b541f17ba46cade7b6aba6fb5d69e5c8",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11684
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shell-lod0-215925289693.glb",
+          "file": "shell-lod0-215925289693.glb",
+          "sha256": "215925289693eec52545635aa6a7a672b541f17ba46cade7b6aba6fb5d69e5c8",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11684
+        }
+      ]
+    },
+    {
+      "region": "waiting",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/waiting-lod0-db0ca0614612.glb",
+          "file": "waiting-lod0-db0ca0614612.glb",
+          "sha256": "db0ca0614612f51e6a069a23a0ef0f50ff8799f68927a27f49833f8b81bbe12e",
+          "triangles": 132,
+          "materials": 4,
+          "bytes": 18460
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/waiting-lod1-20d9f8a37665.glb",
+          "file": "waiting-lod1-20d9f8a37665.glb",
+          "sha256": "20d9f8a37665cd6faa0bf3521881c10361a83ca686a3d5c934f88ce820f061fa",
+          "triangles": 108,
+          "materials": 3,
+          "bytes": 15072
+        }
+      ]
+    },
+    {
+      "region": "west-bay",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/west-bay-lod0-cbb2073e9872.glb",
+          "file": "west-bay-lod0-cbb2073e9872.glb",
+          "sha256": "cbb2073e9872bde7e1bd5f39dad50f9932f34f71d4637f260e3b50c471de150f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/west-bay-lod0-cbb2073e9872.glb",
+          "file": "west-bay-lod0-cbb2073e9872.glb",
+          "sha256": "cbb2073e9872bde7e1bd5f39dad50f9932f34f71d4637f260e3b50c471de150f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 6,
+  "nativeInstanceTriangles": 3092,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
