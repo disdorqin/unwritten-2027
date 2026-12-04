@@ -579,7 +579,7 @@
     "sky/civic-r3": [
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--10--1-0.chunk.json",
-        "sha256": "265987684467230d5ec63ea9aa519c87a56b6c6823e3248c22c69402de177dc5",
+        "sha256": "d526dd2acc3df4e7199a9fa6562ee3090c94ee96fcbda850447b34f55c28ac41",
         "includedInstances": "all"
       },
       {
@@ -589,117 +589,117 @@
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--11-0-0.chunk.json",
-        "sha256": "63c9b82b561e4d0176e6faa96abc64297d7c52086d35d9802673212b4821b258",
+        "sha256": "8e11ba8372ee9a628a72e309654bf5c7f1407084f1c2a906bef74c5841a2e5ce",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--12-0-0.chunk.json",
-        "sha256": "b5698dfed130ce58636969292859ef09e9acd319210e1715e627932c33b65640",
+        "sha256": "55ea8dc113e7917f51be5647032cb02610c107d5f8568acbb5ae2738736b7c81",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--2--1-0.chunk.json",
-        "sha256": "adda2701b5b3dab39f9b89630e40a7677510cbdf99e95308012a7282864188c5",
+        "sha256": "55d7472197781de7795eeb58a6b1c6cb1c9a2281c6d0942b8e4882d87606acf7",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--2--4-0.chunk.json",
-        "sha256": "52a62c0f3783fb5a96d6453b0b2e1edc1c01cd62e8ce32bd8deeaf95b9401d09",
+        "sha256": "0219608ac8093acd46c693a0fe41fa1bc7890c79f567b1067b300f493e0df8e9",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--2-0-0.chunk.json",
-        "sha256": "fe8047c6ebfb49781f31cf5bf232281d1f541c7779816dbb6009344df7db0619",
+        "sha256": "84080cc161e91496f1288b62ec244f0c2be4e1f85a07fcfbf1a7e2be71c96d0b",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--3--3-0.chunk.json",
-        "sha256": "693cc1a59e18fec97a4ea13f7da8a74174d2bc83839e659eae9d9b2f8ef7941c",
+        "sha256": "9f2228fdf048e30c907f63123ebf7722fc5f10bd1cbe8b065dd1bd73639a99e3",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--4--3-0.chunk.json",
-        "sha256": "263c6646367114cf790ad25041115b65ef2b871d42717bccda3f8b19b1cca9ad",
+        "sha256": "e194420c6c6c9e7e64edb741e1a0a314380ff849a016467e6acc81b8cb7ee539",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--4-3-0.chunk.json",
-        "sha256": "0f1b856623d309c060e6cf4f4efebaad079f662d8071dc37165b8c407626a4da",
+        "sha256": "d3c5b462c123af22a1f72340198e602c9da661fb04d659cf2794612998c0f02e",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--5--3-0.chunk.json",
-        "sha256": "b94e9bb71c234000746a36dfe086d2a1b1eb120062055c11310a3fb790b7fd54",
+        "sha256": "a4c848a0846d5c69e95ba510bb53d49c17b5135ed00d4da6ebddd3a818936ddd",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--6--1-0.chunk.json",
-        "sha256": "401437eaa0204ce9d3b83bb19be589db9d2bdf67433c932c27c2eb7939466c14",
+        "sha256": "d9ca3cf1278b0f067d2b9d90ef138b947b922954fc6c9a8c45f2feae7abe7e93",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--6--3-0.chunk.json",
-        "sha256": "62981434926000070d8b7d73347584db7d1990a0c88e1187e8720a8012adedbc",
+        "sha256": "34ba579b31893f485ddcdc5ad1afc0dcc08c1810cf62be8c6456c19b100054a1",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--6-3-0.chunk.json",
-        "sha256": "8517c7110c721ee0c4e7c7d7fa0b99d161948cb4f3f64a80b0b50fb38e00a8ef",
+        "sha256": "796d0c024c630bf18b66348881b88d043d5af7fd4b9d7b2a3c5dd4a96a569072",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--7--1-0.chunk.json",
-        "sha256": "b9f3a7d25b11aacee00404f0ab56dec1ea56b51ed5cf1691135439bdb69c69ce",
+        "sha256": "329703d87b80539463296a63f0d7031cb3f21bc3ef9d0ae1e1d786746587ba66",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--7--3-0.chunk.json",
-        "sha256": "7cdb6de1797e61c79e89514f09032044780afc2a26a1cccc419990fc92dbf1be",
+        "sha256": "80550fd9029bbe840c024f4f227afa82916ac35c48972f69619b300811fe69aa",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--7--4-0.chunk.json",
-        "sha256": "f20360a71dd8cdabd7447ef78f382913c1a3e896ae8122de933102279f7598cb",
+        "sha256": "b491b3a294b17070aa0ae423ec125faf44d3ebf58e9d7b898a977aa00c7c2785",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--8--3-0.chunk.json",
-        "sha256": "5fe06c35830d99c1fbdd9bf0e1998b9347626fc4165476ce10cf63a6bb95a70a",
+        "sha256": "2880d4ffb1dcf986134df28a6d2adb03f7efada40193e22ac549a54d9681af5e",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--9--2-0.chunk.json",
-        "sha256": "37f0fb9e88419a94c5b2444d9f2ba98baec6746aa37faead937b069e155e7b25",
+        "sha256": "c76efcd12172095cdc34b2db25f296b983bc8d1fee7ee744f2a1d2eb26e096d7",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3--9-1-0.chunk.json",
-        "sha256": "8afe9172a28b07059a2010dfd57999eecf66ed12ec53e02f6fd5737b85029310",
+        "sha256": "860aad1abb6d76834e1c59a768969b9c8a0703d9451675de05d678f93a716075",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3-0-2-0.chunk.json",
-        "sha256": "65426f26ce9a412bbd549fe0df89edf1dd150280f06ec8c6d1ed7455931a09e6",
+        "sha256": "cefa01cd0ff36f26c73398c3d9ea84a7bfb7e6a6d4b7505ddd0bcdb4c55e1a8b",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3-1--3-0.chunk.json",
-        "sha256": "dfd21edef334eee956bca1c7f936090b66ec7cfc147654f8aa79665c8f10ffd8",
+        "sha256": "3bdcaaef171e790f9c672cf4d5b53b97bacd746902e1d1320632d8819918d802",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3-1-1-0.chunk.json",
-        "sha256": "ff772fd334f71be611b7b6eba8e7ba617e8a2ec4ffb07b9507dc317237d6e1a7",
+        "sha256": "d619cfe2114d2aa477cdab72c18d9d4819040cbaaa04555d653e9387868ad194",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3-1-2-0.chunk.json",
-        "sha256": "6c3a42485fa74c1dd6b4b49139f4486c6acbb83857503f854d55e28248551a8c",
+        "sha256": "ef3199adca2c1bcf766537968d4c4639977d1c1fba8f69294090ed53cc300bad",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/civic-r3/civic-r3-3-1-0.chunk.json",
-        "sha256": "a808d128cc0ec4c9aed2caeff1aa42e758a2fb7b1ce0c8695da0fdf0dd55436d",
+        "sha256": "f8096666c9343c33bf2912a3ed57113f822bdaebf7a52e69611cab64c4371585",
         "includedInstances": "all"
       }
     ],
@@ -970,52 +970,52 @@
     "space/weiyang-expedition-r3": [
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1--1-0.chunk.json",
-        "sha256": "9b604d0e3ea31d090aa7bf78d85ac0d8d62a4804b06fd447a945a47dc78b054e",
+        "sha256": "224fdf5b3b017f079f6582b85ca0a6c2a3d07afad0516f0ad2f71092950bf2b4",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1--2-0.chunk.json",
-        "sha256": "e822c9ec48415e5daa9b4d9025dfa4208dc5a36515d23c56e6e4d5d8d0b93e78",
+        "sha256": "78f05a21e47314c1ecaaeafd826bd5f382cf17fd85e6d615e4e49f2a5a579d9c",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1--3-0.chunk.json",
-        "sha256": "e410c940a0d3fc55b4d484b2c61af4591ecc4fcd08d6c31f8f54fdda14f86305",
+        "sha256": "e869838bfc35e38ed4badb9671d6cf0f0db518e73ea17a8940e5d2cf6042753d",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1-0--6.chunk.json",
-        "sha256": "ce6e5566fd9e4375f5731d048121b5ebe94ec8305855d5dd692135ebb16b40ca",
+        "sha256": "a71585f7ae209acd11b360bfa30f64f9cc631b7cfbcdb06e4854b93d5ca574e0",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3--1-0-0.chunk.json",
-        "sha256": "657d843a07231f82d7c82ccf9d56d4231c019f91af4e192fac2f70d16f65bc76",
+        "sha256": "bc4a45b9c722e4d8b16d70ab3a93b1800d365e1d3b6780a5a54868164463e6eb",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0--6.chunk.json",
-        "sha256": "d7a7e207c2b6d1775a5dacda7c883affe3a7bfeddea71de4afb9a55c48f9bde2",
+        "sha256": "5d23e5c68a8de6b33b6a0bbfb17200531bd318efb501084d28c081d5c5ff29d5",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0-0.chunk.json",
-        "sha256": "3c9b80067eeb8cb3dcdcc0cf1350436806eff912dcb83cbfd9c405a157dcde66",
+        "sha256": "a41c941eab9646432a32d8735551036dac19874b4c648105fa36f4c76103a2e5",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-0-0-6.chunk.json",
-        "sha256": "6be178b353afb846745294015a5b0f2c4fdf2941193698fa1addcc96cd4c7f81",
+        "sha256": "175fac780361ace229d2cdfe65176929a463231843eb54e5b132e7b4eb3b4ea3",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-1--1--6.chunk.json",
-        "sha256": "09d372fc66404cca853d8fa5bebd37a1a1b281ad0da6e6a4225c8b66d67575f6",
+        "sha256": "9a420219687b953515ba045cbfc35ceb1f79e1dd854ebd354df02cfeb5eed190",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-1-0--6.chunk.json",
-        "sha256": "21f06fce69e1c89a5c50e88cc97e4c9b170ac912713bf905030cf2016297d9df",
+        "sha256": "60eac8a0557fdd73b2b00c5569394d6f29851868e9261102efc7b0c8dff31501",
         "includedInstances": "all"
       }
     ],
@@ -1158,7 +1158,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-10-0.chunk.json",
-        "sha256": "e9a2135bc9ca674aca10daad95afeb3a08415ad1f06f3b965ccb45bb4981b9e3",
+        "sha256": "ee2ed6c48152c5a8f999181f45579e4c09e31069b93d31f251c1fdef2e960f11",
         "includedInstances": [
           "formation-expedition-0",
           "formation-expedition-0-r4-engines",
@@ -1168,7 +1168,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-11-0.chunk.json",
-        "sha256": "ffebe6f379ed6ed9159495033261329910ac83c0a3b56b23994e2e0c050b0da3",
+        "sha256": "9ca83d85fac389e2c44cc61c04a0de194b9a9ea90d33aba1d029500962128e33",
         "includedInstances": [
           "formation-transport-engineering-0",
           "formation-transport-engineering-0-r4-engines",
@@ -1206,7 +1206,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-6-0.chunk.json",
-        "sha256": "dc9f6c39d6edc281fa92470a4b14719161377a3c9fbde01e7d46d966d5319f68",
+        "sha256": "7c0d5fbff0c1c30aa4ee8dbf2624d276cf0d10197b58c75541788ae6d7cd71bf",
         "includedInstances": [
           "formation-interceptor-0",
           "formation-interceptor-0-r4-engines",
@@ -1216,7 +1216,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--3-8-0.chunk.json",
-        "sha256": "2898fd1f8020b5d1a02d5257ede3e8d43a1763d099583142c2095032ed3a0dbc",
+        "sha256": "d48954ab5d35f63f90a65a33733ea8bcba105148a3c2da0501840f538b0a97fe",
         "includedInstances": [
           "formation-escort-0",
           "formation-escort-0-r4-engines",
@@ -1233,7 +1233,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-10-0.chunk.json",
-        "sha256": "7edc3fd82b6655b6c9fcff3b258d0bc20cdac4987564dea7e43b39e766609d4e",
+        "sha256": "82024266fdb4d7f431295da52d8b347c025c62701053b1d0f6909e7e5442af0e",
         "includedInstances": [
           "formation-expedition-1",
           "formation-expedition-1-r4-engines",
@@ -1243,7 +1243,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-11-0.chunk.json",
-        "sha256": "f3ade0c5c11c5e3970bbdf78c6bcf349e30f846ff2f7c1d5253fec9cc9b44c11",
+        "sha256": "074055be9661878c62f0855458b25e11c8802fd9783087e8048e15ce1efd413d",
         "includedInstances": [
           "formation-transport-engineering-1",
           "formation-transport-engineering-1-r4-engines",
@@ -1281,7 +1281,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-6-0.chunk.json",
-        "sha256": "d21650268c08e054d3b9b310d207d93b8fb1ad159e0558994529caa13a6d47dc",
+        "sha256": "e827da12744b8d4528e9ad54ff60b72528f11a71a2dc765944c4c8751a2d447a",
         "includedInstances": [
           "formation-interceptor-1",
           "formation-interceptor-1-r4-engines",
@@ -1291,7 +1291,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--4-8-0.chunk.json",
-        "sha256": "4822719a5cdf1d8c461d909de90ae41877d217fd97a94f8d4937cf52d0241619",
+        "sha256": "8c5519939d8288c1921dd7510823ba14487709f55fa8981bb17c71963ec6736f",
         "includedInstances": [
           "formation-escort-1",
           "formation-escort-1-r4-engines",
@@ -1301,7 +1301,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-10-0.chunk.json",
-        "sha256": "d8315db27c50d292dc00820f454c50f0b928053281cc8de4237f3855bf30932d",
+        "sha256": "fe7072d6580eea840d9410dcc3e9f3aa82470f38fb3c7824a96aa956cde05ac4",
         "includedInstances": [
           "formation-expedition-2",
           "formation-expedition-2-r4-engines",
@@ -1311,7 +1311,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-11-0.chunk.json",
-        "sha256": "21f757578266e5569871070464a43d6a03b9ce03576a9565198d475463ab3f3c",
+        "sha256": "46857eea8844ec17a5cdcc804d7502b95b02325c49adc2e556b4f821a50a9d54",
         "includedInstances": [
           "formation-transport-engineering-2",
           "formation-transport-engineering-2-r4-engines",
@@ -1342,7 +1342,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-6-0.chunk.json",
-        "sha256": "1f6999d9efb1d5e499680ea444361ea080550220bb54c269d46a29ee5e047095",
+        "sha256": "b41af31aa81192c5d2d9f655c3635da8a5a440f6cd4e9f5149030b90b0be34f7",
         "includedInstances": [
           "formation-interceptor-2",
           "formation-interceptor-2-r4-engines",
@@ -1352,7 +1352,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3--5-8-0.chunk.json",
-        "sha256": "a0859b62891ca3fcbe14858c876213c3feeb9caa9ed48011e5c06e32c51953c0",
+        "sha256": "d98d38187a7d4b19c3007b07e7fee82a1500d2aa8b17a32b2e52b66aafd35122",
         "includedInstances": [
           "formation-escort-2",
           "formation-escort-2-r4-engines",
@@ -1448,7 +1448,7 @@
       },
       {
         "path": "assets-source/world-v4/space/fleet-r3/fleet-r3-0-3-0.chunk.json",
-        "sha256": "4409b302b3e0d7c4feb92e34dcdd4c4c2a117b40f499c81c37b8e57ca2426186",
+        "sha256": "eeba9332471d069a4ef77601780163f9040aef0c3c4c4a287b621d85888f216c",
         "includedInstances": [
           "station-exterior"
         ]
@@ -1877,7 +1877,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-5-3-0.chunk.json",
-        "sha256": "2b36b57304cde82e30bb5df0e97b6124aac0508ba535951a13e1f415fb0cedbd",
+        "sha256": "2385809a7f643c2658a1902e9cf5cf512092c5677e7fc6f67d93bc0f7353b306",
         "includedInstances": "all"
       },
       {
@@ -1917,7 +1917,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x01-red-canyon-mining/x01-red-canyon-mining-6-3-0.chunk.json",
-        "sha256": "6459d2b53e57c6205b6f4a774bd431d34b787ba03af68c8697f137a60b0f995e",
+        "sha256": "326ab23ed412c1038380b66df295e6d8bb3cfb2e0335ee9cb696b24e49561c5a",
         "includedInstances": "all"
       },
       {
@@ -2114,7 +2114,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x02-red-plateau-power/x02-red-plateau-power-3-2-0.chunk.json",
-        "sha256": "09dee745f230dcdac8012cdad7d351a2d4cdbbfba14d9ad02c1a9e2a9dd35a70",
+        "sha256": "c80f47b383be930a792b7f444993d6eec441c65c3b637b44c4aa9f833164353d",
         "includedInstances": "all"
       },
       {
@@ -2436,7 +2436,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/x03-garden-lakeside-ecology-3-2-0.chunk.json",
-        "sha256": "8ca3cb9a2bfa40d3c6aa788bf14fb3ffe781db2c1957d7c3dc043dc63a516e43",
+        "sha256": "a3f027bee290eb5d9c54db890bbac38b3d72c877a9459a1299d32ebb0676e8f6",
         "includedInstances": "all"
       },
       {
@@ -2798,7 +2798,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-2-0.chunk.json",
-        "sha256": "7e1cdcc603e08861222fedd5d55d4432a4d8f43bc83a472467684dbd25172ccf",
+        "sha256": "1568715745b855f2712d200c20130a1129814a4b6fc2bae24ee65d111a02c344",
         "includedInstances": "all"
       },
       {
@@ -2808,7 +2808,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-4-0.chunk.json",
-        "sha256": "eb88ba0ab995a5e5d9057adab3c1044cf852a7b5a7bbe494b170e521b8b8a0b5",
+        "sha256": "378ea5311c575923a741f44007c084fe27a76269bdd86b2441d3cf786c1e0296",
         "includedInstances": "all"
       },
       {
@@ -3050,12 +3050,12 @@
       },
       {
         "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-4-0.chunk.json",
-        "sha256": "09d72cf930cbeca3fd0dff5ad3cb1322fff434278ef47be849f43302db02d6f6",
+        "sha256": "f340279170701977fd8b6b0e20f516bde565ebe2c5e2c105865696717c94f709",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/alien/x05-silent-rift-antenna/x05-silent-rift-antenna-2-5-0.chunk.json",
-        "sha256": "edd41f2c0bf6454ae1b07e9f132d6b145022057b0b0741678e2d18113251d5c3",
+        "sha256": "96878f97e049f242bd53d44a568f6faf731d24b35736eb6c9b15136f6d6b4d2a",
         "includedInstances": "all"
       },
       {
@@ -3377,7 +3377,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-2-5-0.chunk.json",
-        "sha256": "95e46d328dec230c4341479ff830c3b0b4268b6b6ff6362ce15cf49f7e9930a2",
+        "sha256": "847dcca5d19a90c17159519641ac4de171747583063485749bf590252d7114bf",
         "includedInstances": "all"
       },
       {
@@ -3502,7 +3502,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x06-silent-crater-archive/x06-silent-crater-archive-5-6-0.chunk.json",
-        "sha256": "bd541951e834d9f08a36ec61f694f4bb90805d38c4f7e1f55cd65d7aaa80be91",
+        "sha256": "fcb7487f353cd8a85e973c46226da4bb80809401729118c03b66b40252ba3fb0",
         "includedInstances": "all"
       },
       {

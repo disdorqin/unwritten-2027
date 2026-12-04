@@ -29,8 +29,8 @@
         "fleet-r3-3-0-1"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 637556,
-      "farUniqueBytes": 135760
+      "nearUniqueBytes": 800804,
+      "farUniqueBytes": 156160
     },
     {
       "chunkId": "fleet-r3--1-11-0",
@@ -315,8 +315,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316760,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371472,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--3-11-0",
@@ -334,8 +334,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 339808,
-      "farUniqueBytes": 82576
+      "nearUniqueBytes": 448308,
+      "farUniqueBytes": 95820
     },
     {
       "chunkId": "fleet-r3--3-13-0",
@@ -411,8 +411,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316732,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371480,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--3-8-0",
@@ -430,8 +430,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 338720,
-      "farUniqueBytes": 81488
+      "nearUniqueBytes": 447220,
+      "farUniqueBytes": 94728
     },
     {
       "chunkId": "fleet-r3--3-9-0",
@@ -462,8 +462,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316760,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371472,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--4-11-0",
@@ -481,8 +481,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 339808,
-      "farUniqueBytes": 82576
+      "nearUniqueBytes": 448308,
+      "farUniqueBytes": 95820
     },
     {
       "chunkId": "fleet-r3--4-17-0",
@@ -556,8 +556,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316732,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371480,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--4-8-0",
@@ -575,8 +575,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 338720,
-      "farUniqueBytes": 81488
+      "nearUniqueBytes": 447220,
+      "farUniqueBytes": 94728
     },
     {
       "chunkId": "fleet-r3--5-10-0",
@@ -594,8 +594,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316760,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371472,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--5-11-0",
@@ -613,8 +613,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 339808,
-      "farUniqueBytes": 82576
+      "nearUniqueBytes": 448308,
+      "farUniqueBytes": 95820
     },
     {
       "chunkId": "fleet-r3--5-19-0",
@@ -675,8 +675,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 316732,
-      "farUniqueBytes": 74892
+      "nearUniqueBytes": 371480,
+      "farUniqueBytes": 82052
     },
     {
       "chunkId": "fleet-r3--5-8-0",
@@ -694,8 +694,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 338720,
-      "farUniqueBytes": 81488
+      "nearUniqueBytes": 447220,
+      "farUniqueBytes": 94728
     },
     {
       "chunkId": "fleet-r3--6-11-0",
@@ -904,8 +904,8 @@
         "fleet-r3-3-0-1"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 638672,
-      "farUniqueBytes": 136848
+      "nearUniqueBytes": 801884,
+      "farUniqueBytes": 157252
     },
     {
       "chunkId": "fleet-r3-0-0-1",
@@ -964,8 +964,8 @@
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 28604,
-      "farUniqueBytes": 12340
+      "nearUniqueBytes": 105064,
+      "farUniqueBytes": 22864
     },
     {
       "chunkId": "fleet-r3-1-0-1",

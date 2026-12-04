@@ -2922,8 +2922,8 @@
   "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island": [
     {
       "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb",
-      "sha256": "6c95e2a4bc4117a372eb5ebd43cfe4dd596c7759dee6a3ac342b2a4139b42b9e",
-      "bytes": 8416,
+      "sha256": "59025f9c4301c39b3b91fb32db1b288f77bfec89ae11f56c6404f954ecff251c",
+      "bytes": 40288,
       "triangles": 264,
       "primitives": 1,
       "bounds": {
@@ -2941,8 +2941,8 @@
     },
     {
       "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb",
-      "sha256": "4b465c4a79a0c8a2f1eeca21f13472623c17e827a3376f925e5e349d35d943a1",
-      "bytes": 7360,
+      "sha256": "4fa5da7e055d3a6f122c3b08dd80f71d93e216b3e10a1d70de23073b5f8f0d2f",
+      "bytes": 12924,
       "triangles": 240,
       "primitives": 1,
       "bounds": {

@@ -42,8 +42,8 @@
   "uw.space.weiyang-expedition-r3.expedition-room": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
-      "sha256": "2648253e168f0f01e681812ef5a02d134842098b864a85c4b019c101087b7224",
-      "bytes": 43684,
+      "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e",
+      "bytes": 301644,
       "triangles": 1884,
       "primitives": 1,
       "bounds": {
@@ -61,8 +61,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
-      "sha256": "d4c8b6709bcb8d8def65ab2852b36bf9bcac89477538a5a126c10fe6607b21e3",
-      "bytes": 12672,
+      "sha256": "815245eaaa7fbbe455cc2a013373bca80ba1341089fd8511fa16d088ce4bd8c0",
+      "bytes": 20632,
       "triangles": 516,
       "primitives": 1,
       "bounds": {
@@ -82,8 +82,8 @@
   "uw.space.weiyang-expedition-r3.comms-room": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
-      "sha256": "9d92e40ae61a5ff9b68d9077067399440d7a2533f1e1a0bf66e5a55612365a04",
-      "bytes": 58100,
+      "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1",
+      "bytes": 383892,
       "triangles": 2520,
       "primitives": 1,
       "bounds": {
@@ -101,8 +101,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
-      "sha256": "78b0bfd67b9ae3646b7ebde8f57bd7ad40b10905a0332d06b73030d66942ae01",
-      "bytes": 14032,
+      "sha256": "f297fa87615e6678f7081c31b14a09ca60811bb85b0d9d9c36cdedbdb5887a27",
+      "bytes": 22792,
       "triangles": 576,
       "primitives": 1,
       "bounds": {
@@ -122,8 +122,8 @@
   "uw.space.weiyang-expedition-r3.observation-room": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
-      "sha256": "dcd6051293dd5852034ad0bd2921d96ff4b2aaeb2f47b55fab41dddc2fce774b",
-      "bytes": 27100,
+      "sha256": "08553021c0c52efbfa4d502fb7dd7fbab19d32eea9e1cf9601e8948e7e292ae3",
+      "bytes": 184420,
       "triangles": 1152,
       "primitives": 1,
       "bounds": {
@@ -141,8 +141,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
-      "sha256": "5dfdb0e89ddf9dc5ab9118b0dec395c9d68befeed26de0b90f08b4a8d7e84701",
-      "bytes": 15128,
+      "sha256": "eaeb5f238b21ee8e00ae4fbed80b79405fe3ff33dd1919c884d4d5391d289503",
+      "bytes": 24532,
       "triangles": 624,
       "primitives": 1,
       "bounds": {
@@ -204,8 +204,8 @@
   "uw.space.weiyang-expedition-r3.port-connector": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
-      "sha256": "49dd433bb304557ca6eaf682cc7902cda9a1f1a633af97fa8dd296b3e8dd8ac6",
-      "bytes": 9384,
+      "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89",
+      "bytes": 62924,
       "triangles": 372,
       "primitives": 1,
       "bounds": {
@@ -223,8 +223,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
-      "sha256": "5e83794a2bed81fd7a57f13458d1389502d5965ad0ec0e394601a6d98bdd5b8e",
-      "bytes": 5032,
+      "sha256": "9c4fa811b8df3332ac88b3a08da544459eef2ed283122a2e62fb0daab7293e74",
+      "bytes": 8512,
       "triangles": 180,
       "primitives": 1,
       "bounds": {
@@ -244,8 +244,8 @@
   "uw.space.weiyang-expedition-r3.r4-corridor-24m": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
-      "sha256": "b6c4a923e522d43efb1f404757aba0341fc35075cc64fcbd2ae1d60cf33d5a7e",
-      "bytes": 27616,
+      "sha256": "6a50082a2e1d93aaef6265352f76088d0895edfdaaf37de575be479ff09ac1cb",
+      "bytes": 183340,
       "triangles": 1176,
       "primitives": 1,
       "bounds": {
@@ -263,8 +263,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
-      "sha256": "562060649d8f70d00de0140d9438c5b501961946790c4bfee872e59e8aeb08ac",
-      "bytes": 5304,
+      "sha256": "a5f7ff6ed20da4815dced704d3906a8fa4ae9c0d1cbee9de1332f43d1edbd798",
+      "bytes": 8944,
       "triangles": 192,
       "primitives": 1,
       "bounds": {
@@ -284,8 +284,8 @@
   "uw.space.weiyang-expedition-r3.r4-west-vestibule": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
-      "sha256": "b920c09cc52dad299116d81fbd2224de79c66fc7ec61429c40a4392698b1a2c8",
-      "bytes": 3136,
+      "sha256": "97bb78af1ab347b78e66521cdcff98bfa9a384d4074b5b5a22e81fc5c6d3b559",
+      "bytes": 16868,
       "triangles": 96,
       "primitives": 1,
       "bounds": {
@@ -303,8 +303,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
-      "sha256": "b920c09cc52dad299116d81fbd2224de79c66fc7ec61429c40a4392698b1a2c8",
-      "bytes": 3136,
+      "sha256": "15289fc23035fb370249074c49e37f992a3fa747b503197d2570534c32660bf5",
+      "bytes": 5492,
       "triangles": 96,
       "primitives": 1,
       "bounds": {
@@ -484,8 +484,8 @@
   "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap": [
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
-      "sha256": "2c507ad2dc6584dff3c7b27983f484f7a8ab52dbeae3171a4a671a81f3f6eb92",
-      "bytes": 3956,
+      "sha256": "d69651fc31a17f521b6e24b23d1c2ab4de4f32a6a72c3b96f4d6d437ee9a76e6",
+      "bytes": 21352,
       "triangles": 132,
       "primitives": 1,
       "bounds": {
@@ -503,8 +503,8 @@
     },
     {
       "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
-      "sha256": "2c507ad2dc6584dff3c7b27983f484f7a8ab52dbeae3171a4a671a81f3f6eb92",
-      "bytes": 3956,
+      "sha256": "88815ad85e25df892d9ec4da0f87a52b3b881c8383dab929fb81ce70cb5547e5",
+      "bytes": 6792,
       "triangles": 132,
       "primitives": 1,
       "bounds": {

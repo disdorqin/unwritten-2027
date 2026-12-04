@@ -22,8 +22,8 @@
         "weiyang-expedition-r3-0-0-6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 27616,
-      "farUniqueBytes": 5304
+      "nearUniqueBytes": 183340,
+      "farUniqueBytes": 8944
     },
     {
       "chunkId": "weiyang-expedition-r3--1--2-0",
@@ -38,8 +38,8 @@
         "weiyang-expedition-r3--1--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 27616,
-      "farUniqueBytes": 5304
+      "nearUniqueBytes": 183340,
+      "farUniqueBytes": 8944
     },
     {
       "chunkId": "weiyang-expedition-r3--1--3-0",
@@ -56,8 +56,8 @@
         "weiyang-expedition-r3--1--2-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 22592,
-      "farUniqueBytes": 8444
+      "nearUniqueBytes": 39988,
+      "farUniqueBytes": 11280
     },
     {
       "chunkId": "weiyang-expedition-r3--1-0--6",
@@ -78,8 +78,8 @@
         "weiyang-expedition-r3-0-0-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 31728,
-      "farUniqueBytes": 12140
+      "nearUniqueBytes": 62856,
+      "farUniqueBytes": 17332
     },
     {
       "chunkId": "weiyang-expedition-r3--1-0-0",
@@ -101,8 +101,8 @@
         "weiyang-expedition-r3-0-0-6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 15400,
-      "farUniqueBytes": 9412
+      "nearUniqueBytes": 29132,
+      "farUniqueBytes": 11768
     },
     {
       "chunkId": "weiyang-expedition-r3-0-0--6",
@@ -124,8 +124,8 @@
         "weiyang-expedition-r3-1-0--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 48716,
-      "farUniqueBytes": 17704
+      "nearUniqueBytes": 306676,
+      "farUniqueBytes": 25664
     },
     {
       "chunkId": "weiyang-expedition-r3-0-0-0",
@@ -147,8 +147,8 @@
         "weiyang-expedition-r3-1-0--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 63132,
-      "farUniqueBytes": 19064
+      "nearUniqueBytes": 388924,
+      "farUniqueBytes": 27824
     },
     {
       "chunkId": "weiyang-expedition-r3-0-0-6",
@@ -169,8 +169,8 @@
         "weiyang-expedition-r3-0-0-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 35580,
-      "farUniqueBytes": 23608
+      "nearUniqueBytes": 192900,
+      "farUniqueBytes": 33012
     },
     {
       "chunkId": "weiyang-expedition-r3-1--1--6",
@@ -214,8 +214,8 @@
         "weiyang-expedition-r3-1-0--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 21728008,
-      "farUniqueBytes": 21226184
+      "nearUniqueBytes": 21891220,
+      "farUniqueBytes": 21246588
     },
     {
       "chunkId": "weiyang-expedition-r3-1-0--6",
@@ -261,8 +261,8 @@
         "weiyang-expedition-r3-1--1--6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 21736900,
-      "farUniqueBytes": 21230752
+      "nearUniqueBytes": 21953688,
+      "farUniqueBytes": 21254632
     }
   ]
 }

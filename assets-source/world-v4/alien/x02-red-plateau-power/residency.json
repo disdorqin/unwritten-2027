@@ -854,8 +854,8 @@
         "x02-red-plateau-power-5-4-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 64012,
-      "farUniqueBytes": 20240
+      "nearUniqueBytes": 168480,
+      "farUniqueBytes": 29376
     },
     {
       "chunkId": "x02-red-plateau-power-3-3-0",

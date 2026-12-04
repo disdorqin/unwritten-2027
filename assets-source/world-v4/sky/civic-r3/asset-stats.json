@@ -2,8 +2,8 @@
   "uw.sky.civic-r3.crystal-court": [
     {
       "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod0.glb",
-      "sha256": "219b7c63e65c3abec7f92eff1f34f660b8e2248e9686798893ba794631f68fea",
-      "bytes": 33788,
+      "sha256": "eb8fb077f516b904c10f2a201d51862dc14c504994819713d11d2b2eb04f8948",
+      "bytes": 145972,
       "triangles": 1044,
       "primitives": 1,
       "bounds": {
@@ -21,8 +21,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod1.glb",
-      "sha256": "1b79fbb0076e0a977223b1e15d0330af5d4e7803ec5605f16ae05d75491279f7",
-      "bytes": 25272,
+      "sha256": "b0b9504bd9b6f7f42ba56df13075af62fedcd2aed7f29abaef19848f55bc1635",
+      "bytes": 44744,
       "triangles": 804,
       "primitives": 1,
       "bounds": {
@@ -63,8 +63,8 @@
   "uw.sky.civic-r3.repair-hangar": [
     {
       "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb",
-      "sha256": "50cc43f19b25deb93570cf8fbed5aee207015a5e6f165f1a9c5c5de364da9ede",
-      "bytes": 21460,
+      "sha256": "3f5f5153c451660f3dbaac34a15f66003434eb798171d35779774d172b4b692a",
+      "bytes": 127640,
       "triangles": 896,
       "primitives": 1,
       "bounds": {
@@ -82,8 +82,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb",
-      "sha256": "55175d5b2780e3ca849d66e5206db57811d084b3a3424b386b1e4e97a3f829d4",
-      "bytes": 17104,
+      "sha256": "7dea9e7aa1885d869ab60efd7c5cc17c65a476db9af923bad435907b166b128e",
+      "bytes": 27856,
       "triangles": 704,
       "primitives": 1,
       "bounds": {
@@ -103,8 +103,8 @@
   "uw.sky.civic-r3.cloud-watchtower": [
     {
       "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb",
-      "sha256": "931a6884683d0540c8fa41f7329326bd390ceb7518f6955fafbceaa904409359",
-      "bytes": 16920,
+      "sha256": "416a5756e4148eefe643693484e36990f401d2b6d99bb5c5a0e90c2d861a17d2",
+      "bytes": 102644,
       "triangles": 700,
       "primitives": 1,
       "bounds": {
@@ -122,8 +122,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb",
-      "sha256": "e7d18861dff911ea8ec0c9dcaa3ccaa7cb3bdff0ebe0d859afdf01a2e7a9f5d3",
-      "bytes": 13112,
+      "sha256": "545fe78c19fa678d108b4634fe5f517ee22a10b0a5acfe1e276e62b87ce4bae0",
+      "bytes": 21384,
       "triangles": 532,
       "primitives": 1,
       "bounds": {
@@ -143,8 +143,8 @@
   "uw.sky.civic-r3.academy-entry-court": [
     {
       "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod0.glb",
-      "sha256": "a7a92464e0350f2505cf7cd77e0ac50154142d9356b9acc4b52e2d2f25087245",
-      "bytes": 2864,
+      "sha256": "a6b9397cd3ea76a6eacf8dfe0c3f1de84289e5c40f772272e4b6f5dc2a58e0cb",
+      "bytes": 14996,
       "triangles": 84,
       "primitives": 1,
       "bounds": {
@@ -162,8 +162,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod1.glb",
-      "sha256": "a7a92464e0350f2505cf7cd77e0ac50154142d9356b9acc4b52e2d2f25087245",
-      "bytes": 2864,
+      "sha256": "1862bcfd09e8f1bff927e2ecbdebf7b67903d202b1d38dae53ff19612b974a4b",
+      "bytes": 5048,
       "triangles": 84,
       "primitives": 1,
       "bounds": {
@@ -263,8 +263,8 @@
   "uw.sky.civic-r3.r4-apron-service": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb",
-      "sha256": "55aad56fb3abbac738c35bf5ea56453a29758fa0bd1eded8af0917f033897fd5",
-      "bytes": 4504,
+      "sha256": "d96b96258e13dbaf60e1ae2d86b07341ef1df7c4de101a4d98d3ff05c73a6129",
+      "bytes": 25612,
       "triangles": 156,
       "primitives": 1,
       "bounds": {
@@ -282,8 +282,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod1.glb",
-      "sha256": "140661ca4aee7d37533ceb3517bba50e65f51c949b1f536a3942883b7bcaf76c",
-      "bytes": 3412,
+      "sha256": "346e8e0b18f98b07c6bcff6e18fe3f8919ae3fa304f3960c1464a9e93ac871cc",
+      "bytes": 5916,
       "triangles": 108,
       "primitives": 1,
       "bounds": {
@@ -303,8 +303,8 @@
   "uw.sky.civic-r3.r5-street-lantern": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb",
-      "sha256": "5f4292e96adc4f460d0c118ef3739b4b512ca96b1b465cc5e9498885ce6be917",
-      "bytes": 4472,
+      "sha256": "a635ccd247d7c5ea09096474cb0a397bfd33f621eeab52fbbe601c69630debe3",
+      "bytes": 24732,
       "triangles": 148,
       "primitives": 1,
       "bounds": {
@@ -322,8 +322,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb",
-      "sha256": "9688722f6487dd99a66cd350ed09af01606c1070c5fa8a004b435aa075795f67",
-      "bytes": 3924,
+      "sha256": "92b502bebc1e2cefb7517981f71eec444a89ad60887d79224929187a764a34fa",
+      "bytes": 6832,
       "triangles": 124,
       "primitives": 1,
       "bounds": {
@@ -343,8 +343,8 @@
   "uw.sky.civic-r3.r5-hangar-roof-ribs": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb",
-      "sha256": "8f63e380e7e00df34e3fbe09e913f60bb216cc660fcfe4c6094e7065db595a4f",
-      "bytes": 11592,
+      "sha256": "12880b0aada023fade879b078a1aa4c0f5549cc467be4c53c902760c39e77126",
+      "bytes": 66444,
       "triangles": 468,
       "primitives": 1,
       "bounds": {
@@ -362,8 +362,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod1.glb",
-      "sha256": "0c06c13b83924c3a797980895f0175b2940365df4b50457adf350b305d446c43",
-      "bytes": 6148,
+      "sha256": "3089cb7339bd6dd3c60e2c82cae73431802e64b19977e4c9ad1077f34caf6689",
+      "bytes": 10256,
       "triangles": 228,
       "primitives": 1,
       "bounds": {
@@ -383,8 +383,8 @@
   "uw.sky.civic-r3.r5-clock-face": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
-      "sha256": "87a3c5fe3b7770480998101fd42294868744e8d2f595534df235fd4ea04e3b8f",
-      "bytes": 9968,
+      "sha256": "af7ec3f0fe1c6d37e63c1c5d599b0fe6808b151b513c3d837591593cebd79e19",
+      "bytes": 63512,
       "triangles": 424,
       "primitives": 1,
       "bounds": {
@@ -402,8 +402,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb",
-      "sha256": "5bd1752fd80bb2f545993badbc99c8d88fc6180b68d1b81330ba33cfb87ed371",
-      "bytes": 4592,
+      "sha256": "37972e2355dd572990dfbcaa83820fa74c224d42a0763d710f29f33b7d725430",
+      "bytes": 7660,
       "triangles": 168,
       "primitives": 1,
       "bounds": {
@@ -423,8 +423,8 @@
   "uw.sky.civic-r3.r5-rock-root-bundle": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb",
-      "sha256": "1b6a33a750f53cbdef264b3e013b37d975a570275e477036474e6dee558242ce",
-      "bytes": 12872,
+      "sha256": "40dc941bb66825b2eec1be69f5ac4808762a1a00778d4b992613361ae93876d1",
+      "bytes": 45052,
       "triangles": 300,
       "primitives": 1,
       "bounds": {
@@ -442,8 +442,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb",
-      "sha256": "92fbb96be0d39b9401ddd2c2f3df75db8657abb809d200ce70aa213781838cda",
-      "bytes": 5728,
+      "sha256": "3519f9e058c5abfe1e777c5bdcd5d9d81c9a7dec8d3b6b3e015c486ce932ec54",
+      "bytes": 10880,
       "triangles": 126,
       "primitives": 1,
       "bounds": {
@@ -463,8 +463,8 @@
   "uw.sky.civic-r3.r5-cloudfall": [
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod0.glb",
-      "sha256": "7874ab58f933bbf4c3d0080fcdd224b44a1f5e3c7a8d4393af765055a7bd0223",
-      "bytes": 2680,
+      "sha256": "eb38379047761af8a106974d15445b95357d1121ef2e5dac345ddb8efc9f8249",
+      "bytes": 3164,
       "triangles": 40,
       "primitives": 1,
       "bounds": {
@@ -482,8 +482,8 @@
     },
     {
       "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod1.glb",
-      "sha256": "0ded85ff880ec0b61cb350f08096a070dce6714026997de66088633db956abe4",
-      "bytes": 1624,
+      "sha256": "cd9df9afbbed8eba846315a5ce6bdaddeaa3437ea8c25942e41a15986e496477",
+      "bytes": 2108,
       "triangles": 16,
       "primitives": 1,
       "bounds": {

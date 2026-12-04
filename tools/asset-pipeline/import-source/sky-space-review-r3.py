@@ -41,7 +41,7 @@ for name in packages:
     included[name]=paths
     summary.append({'package':name,'sourceIndexSha256':sha(folder/'index.json'),'selectedChunks':len(paths),'selectedInstances':count,'directAssets':len(seen)})
 # Actual bytes, source provenance, independent support URI and GLB header.
-files={};support={}
+files={};support={};externalTextures={}
 for aid,a in assets.items():
     assert a['source']['licenseId'] and a['source']['sourceRevision'],aid
     p=ROOT/a['collision']['uri'];assert p.is_file(),(aid,p)
@@ -49,9 +49,21 @@ for aid,a in assets.items():
     for lod in a['visual']['lods']:
         uri=lod['uri'];p=PUBLIC/uri.lstrip('/');assert p.is_file(),(aid,p)
         if uri in files:continue
-        with p.open('rb') as f:head=f.read(12)
-        magic,version,length=struct.unpack('<4sII',head)
-        assert magic==b'glTF' and version==2 and length==p.stat().st_size,(uri,magic,length)
+        with p.open('rb') as f:
+            head=f.read(12)
+            magic,version,length=struct.unpack('<4sII',head)
+            assert magic==b'glTF' and version==2 and length==p.stat().st_size,(uri,magic,length)
+            n,k=struct.unpack('<I4s',f.read(8));assert k==b'JSON'
+            document=json.loads(f.read(n))
+        for image in document.get('images',[]):
+            imageUri=image.get('uri')
+            if not imageUri or imageUri.startswith('data:'):continue
+            # D uses external relative shared textures; resolve exactly once.
+            assert ':' not in imageUri and not imageUri.startswith('/'),(uri,imageUri)
+            tex=(p.parent/imageUri).resolve()
+            assert tex.is_relative_to(PUBLIC.resolve()) and tex.is_file(),(uri,imageUri)
+            key='/'+tex.relative_to(PUBLIC.resolve()).as_posix()
+            externalTextures[key]={'sha256':sha(tex),'bytes':tex.stat().st_size}
         files[uri]={'sha256':sha(p),'bytes':length}
 assert all(not assets[k]['collision']['supportRequired'] for k in parent_assets)
 # Explicit presentation-only data for shared geometry. Existing original
@@ -67,6 +79,6 @@ for fam,ids in groups.items():
 state={'default':'ruin','activation':'accepted original sky dream event only; mapping to old dreamPresentation(bool) remains host-owned','sameGeometry':True,'sameCollision':True,'sameInstanceIds':True,'geometrySha256':hashlib.sha256(json.dumps({k:assets[k]['visual']['lods'] for k in sorted(sky_assets)},sort_keys=True).encode()).hexdigest(),'variants':variants,'noPermissionChange':True}
 dump(B/'sky/state-variants-r3.json',state)
 dump(R/'selection.json',{'baseline':'53992122f72afcbb0922f275f969bb5f4e229fbf','assetContractReadOnly':'d4eea5d496f38441581e8b7d57a69713932eae84','status':'offline review candidate only','packages':included,'exclusions':['sky/three-source-v1/street-p01 duplicate fixture','sky/residential-island-v1 superseded','old academy cutaway','space/hangar-lift-r3 rejected interface, do not mount','space/fleet-r3 original standalone dock/cabins (selected port-* in expansion wing instead)','visual parent not simultaneously drawn over fully ready child coverage'],'domainRules':{'sky':'select all five sky groups atomically; old core separate unchanged','station':'Tremor and service-wing frames remain distinct; no canonical link/registry permission','planet':'new candidate-xNN labels only; never replace old six domains','fleet':'only listed formation/asteroid/exterior instances; separate visual space','orbit':'visual-only unit radius models, shared presentation assets'},'stateVariants':'assets-source/world-v4/sky/state-variants-r3.json','parentPolicy':'parent visible until all required children ready; never collision or support','legacyAuthorityUnchanged':True})
-dump(R/'integrity.json',{'groups':summary,'selectedUniqueAssets':len(assets),'selectedInstances':len(instances),'selectedChunkCount':sum(x['selectedChunks'] for x in summary),'uniqueGlbFiles':len(files),'uniqueGlbBytes':sum(x['bytes'] for x in files.values()),'uniqueSupportFiles':len(support),'visualFiles':files,'supportFiles':support,'sourcePolicy':'source declarations retained; source license notices in original pack; no external fetch/AGPL copy','state':'hash/manifest selection check; not measured memory, GPU, FPS or runtime'})
+dump(R/'integrity.json',{'groups':summary,'selectedUniqueAssets':len(assets),'selectedInstances':len(instances),'selectedChunkCount':sum(x['selectedChunks'] for x in summary),'uniqueGlbFiles':len(files),'uniqueGlbBytes':sum(x['bytes'] for x in files.values()),'uniqueSupportFiles':len(support),'visualFiles':files,'supportFiles':support,'externalTextureFiles':externalTextures,'uniqueExternalTextureBytes':sum(x['bytes'] for x in externalTextures.values()),'sourcePolicy':'source declarations retained; source license notices in original pack; no external fetch/AGPL copy','state':'hash/manifest selection check; not measured memory, GPU, FPS or runtime'})
 print('PASS selection',len(packages),'packages',sum(x['selectedChunks'] for x in summary),'chunks',len(instances),'instances',len(assets),'unique assets',len(files),'GLBs',sum(x['bytes'] for x in files.values()),'bytes',flush=True)
 print('shared sky state',len(sky_assets),'assets',len(groups),'material families, same geometry and support',flush=True)

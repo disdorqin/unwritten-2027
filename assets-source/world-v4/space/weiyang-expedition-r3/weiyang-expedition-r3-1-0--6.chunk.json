@@ -477,7 +477,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.escort-r4-engines",
       "owner": "D",
-      "revision": "d69c2ee7b4f32c5e",
+      "revision": "546a7162c3482cd1",
       "kind": "repeated-static",
       "source": {
         "path": "D-authored external refit on retained TLS datum",
@@ -621,7 +621,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
       "owner": "D",
-      "revision": "3a56f18aff03f586",
+      "revision": "e78f5a55d1e58a1f",
       "kind": "repeated-static",
       "source": {
         "path": "D-authored external refit on retained TLS datum",
@@ -724,7 +724,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.weiyang-expedition-r3.port-connector",
       "owner": "D",
-      "revision": "93b3adff7de9c438",
+      "revision": "8fec4ec552da864b",
       "kind": "fixed-static",
       "source": {
         "path": "D authored",

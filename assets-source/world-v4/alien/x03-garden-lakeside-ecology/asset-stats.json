@@ -2663,8 +2663,8 @@
   "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail": [
     {
       "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
-      "sha256": "d06c75a563284de044f2ffaa9b53f553b4c8492fb9a2819b2be82ea3a9cb2335",
-      "bytes": 10364,
+      "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+      "bytes": 50908,
       "triangles": 330,
       "primitives": 1,
       "bounds": {
@@ -2682,8 +2682,8 @@
     },
     {
       "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
-      "sha256": "64840e51be914072fe3fee01716e2e5e9113e7d2078266d909053e00ad6b092e",
-      "bytes": 4744,
+      "sha256": "a869e646e944e113ed79a979d579b67b580bda42f403c75eef400997e577c93c",
+      "bytes": 8388,
       "triangles": 144,
       "primitives": 1,
       "bounds": {

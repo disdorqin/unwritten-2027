@@ -1468,8 +1468,8 @@
         "x01-red-canyon-mining-7-5-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 52068,
-      "farUniqueBytes": 14280
+      "nearUniqueBytes": 76020,
+      "farUniqueBytes": 16904
     },
     {
       "chunkId": "x01-red-canyon-mining-5-4-0",
@@ -1753,8 +1753,8 @@
         "x01-red-canyon-mining-7-5-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 47872,
-      "farUniqueBytes": 10080
+      "nearUniqueBytes": 71824,
+      "farUniqueBytes": 12704
     },
     {
       "chunkId": "x01-red-canyon-mining-6-4-0",

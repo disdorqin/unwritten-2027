@@ -1148,8 +1148,8 @@
         "x04-garden-pillar-sanctuary-6-4-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 76884,
-      "farUniqueBytes": 34776
+      "nearUniqueBytes": 117428,
+      "farUniqueBytes": 38420
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
@@ -1236,8 +1236,8 @@
         "x04-garden-pillar-sanctuary-6-6-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 62344,
-      "farUniqueBytes": 24800
+      "nearUniqueBytes": 94216,
+      "farUniqueBytes": 30364
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-5-0",

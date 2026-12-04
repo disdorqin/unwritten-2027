@@ -2682,8 +2682,8 @@
   "uw.alien.x02-red-plateau-power.r4-ore-conveyor": [
     {
       "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod0.glb",
-      "sha256": "10e0085375f1393b4b5714f023f56ff34287a031985991c1fb90d2ac1294b676",
-      "bytes": 16144,
+      "sha256": "b9a33f78e67f6ad490f61af8a61b299c59f302ffe512db31679e1028e9ba30f4",
+      "bytes": 96660,
       "triangles": 672,
       "primitives": 1,
       "bounds": {
@@ -2701,8 +2701,8 @@
     },
     {
       "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod1.glb",
-      "sha256": "92f82dd9ca3d84ed6a7fe79bc501d97e7b291ba346cbe812205b0fa95b30037b",
-      "bytes": 10160,
+      "sha256": "4556e492a641e824d001361af95ef89096a04896cf22902bed54973bf259b5df",
+      "bytes": 16672,
       "triangles": 408,
       "primitives": 1,
       "bounds": {

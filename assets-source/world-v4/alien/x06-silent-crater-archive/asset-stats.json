@@ -3682,8 +3682,8 @@
   "uw.alien.x06-silent-crater-archive.r4-rim-instruments": [
     {
       "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod0.glb",
-      "sha256": "cb4d40656e201f7119e613e98b0ef87ab3b9e5946ed3995df1cd61c02efe5723",
-      "bytes": 3680,
+      "sha256": "9dd937b5c816af3cca627fa13500a8871f7389f9aa98703a10485459a25c53cf",
+      "bytes": 19800,
       "triangles": 120,
       "primitives": 1,
       "bounds": {
@@ -3701,8 +3701,8 @@
     },
     {
       "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod1.glb",
-      "sha256": "10daf144f32f383e111063da5db3e89c1204e4946c655561fc96bf22d428ab60",
-      "bytes": 3136,
+      "sha256": "44f039d9c89ebfa971636fd09ce6c7ad0350c9f1f39597af40e6ea74f59523e7",
+      "bytes": 5496,
       "triangles": 96,
       "primitives": 1,
       "bounds": {

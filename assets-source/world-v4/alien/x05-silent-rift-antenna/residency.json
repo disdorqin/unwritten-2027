@@ -646,8 +646,8 @@
         "x05-silent-rift-antenna-4-6-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 46320,
-      "farUniqueBytes": 9288
+      "nearUniqueBytes": 61636,
+      "farUniqueBytes": 11484
     },
     {
       "chunkId": "x05-silent-rift-antenna-2-5-0",
@@ -686,8 +686,8 @@
         "x05-silent-rift-antenna-4-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 46320,
-      "farUniqueBytes": 9288
+      "nearUniqueBytes": 61636,
+      "farUniqueBytes": 11484
     },
     {
       "chunkId": "x05-silent-rift-antenna-2-6-0",

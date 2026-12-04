@@ -122,7 +122,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.expedition-r4-engines",
       "owner": "D",
-      "revision": "04bd9ca110795c3f",
+      "revision": "1592884c134487ad",
       "kind": "repeated-static",
       "source": {
         "path": "D-authored external refit on retained TLS datum",

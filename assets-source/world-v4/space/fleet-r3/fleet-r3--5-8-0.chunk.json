@@ -122,7 +122,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.fleet-r3.escort-r4-engines",
       "owner": "D",
-      "revision": "d69c2ee7b4f32c5e",
+      "revision": "546a7162c3482cd1",
       "kind": "repeated-static",
       "source": {
         "path": "D-authored external refit on retained TLS datum",

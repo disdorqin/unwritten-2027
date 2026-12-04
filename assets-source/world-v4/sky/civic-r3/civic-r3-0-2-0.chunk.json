@@ -19,7 +19,7 @@
       "schemaVersion": 1,
       "assetId": "uw.sky.civic-r3.cloud-watchtower",
       "owner": "D",
-      "revision": "f62d1db925fba44e",
+      "revision": "d30d9854484d57e1",
       "kind": "fixed-static",
       "source": {
         "path": "D authored",
@@ -62,7 +62,7 @@
       "schemaVersion": 1,
       "assetId": "uw.sky.civic-r3.r5-clock-face",
       "owner": "D",
-      "revision": "f4ef3740597823d0",
+      "revision": "6e7421d7e29bd548",
       "kind": "fixed-static",
       "source": {
         "path": "D authored",

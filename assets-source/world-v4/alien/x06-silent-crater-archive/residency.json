@@ -704,8 +704,8 @@
         "x06-silent-crater-archive-4-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 50296,
-      "farUniqueBytes": 13260
+      "nearUniqueBytes": 66416,
+      "farUniqueBytes": 15620
     },
     {
       "chunkId": "x06-silent-crater-archive-2-6-0",
@@ -1615,8 +1615,8 @@
         "x06-silent-crater-archive-7-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 46320,
-      "farUniqueBytes": 9288
+      "nearUniqueBytes": 61636,
+      "farUniqueBytes": 11484
     },
     {
       "chunkId": "x06-silent-crater-archive-5-7-0",

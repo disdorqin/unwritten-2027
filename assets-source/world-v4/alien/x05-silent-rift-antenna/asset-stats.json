@@ -2682,8 +2682,8 @@
   "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail": [
     {
       "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod0.glb",
-      "sha256": "967eeb73378c63818f39cadda1f48fe38d5400e0205025d404e7f6858138d951",
-      "bytes": 3384,
+      "sha256": "e6d928557faae93a6e46c0158f8383c01b4b3a73eb4b8b640dccd704d3a9efe6",
+      "bytes": 18700,
       "triangles": 108,
       "primitives": 1,
       "bounds": {
@@ -2701,8 +2701,8 @@
     },
     {
       "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod1.glb",
-      "sha256": "29eecb5f51748b5161e43ef18502c9af177dff1e824289510e93da67ea4ad92c",
-      "bytes": 2840,
+      "sha256": "cc4d99c3d23b1ceca644a7d15d0cb82514a05c46ea2e5b9e79d1650da4449771",
+      "bytes": 5036,
       "triangles": 84,
       "primitives": 1,
       "bounds": {
