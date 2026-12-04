@@ -39,6 +39,67 @@
       }
     }
   ],
+  "uw.space.weiyang-service-r2.deck-spine-west-port-r4": [
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+      "bytes": 10492,
+      "triangles": 420,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -24.299999999999997,
+          -4.36,
+          -0.3
+        ],
+        "max": [
+          24.0,
+          4.36,
+          3.6
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb",
+      "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+      "bytes": 10492,
+      "triangles": 420,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -24.299999999999997,
+          -4.36,
+          -0.3
+        ],
+        "max": [
+          24.0,
+          4.36,
+          3.6
+        ]
+      }
+    }
+  ],
+  "uw.space.weiyang-service-r2.west-pressure-leaf-r4": [
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+      "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7",
+      "bytes": 1792,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.1625,
+          -0.94,
+          0.040000000000000036
+        ],
+        "max": [
+          0.1,
+          0.94,
+          2.54
+        ]
+      }
+    }
+  ],
   "uw.space.weiyang-service-r2.switchback-6m": [
     {
       "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",

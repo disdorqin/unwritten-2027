@@ -11,7 +11,7 @@
     "max": [
       120.0,
       69.0,
-      -2.78
+      -2.4
     ]
   },
   "assets": [
@@ -580,7 +580,7 @@
       "schemaVersion": 1,
       "assetId": "uw.space.weiyang-expedition-r3.port-connector",
       "owner": "D",
-      "revision": "08bfa4000a5de62a",
+      "revision": "93b3adff7de9c438",
       "kind": "fixed-static",
       "source": {
         "path": "D authored",
@@ -607,7 +607,7 @@
           "max": [
             13.0,
             4.15,
-            2.6999999999999997
+            3.6
           ]
         },
         "materialFamily": "space"
@@ -694,6 +694,56 @@
           1.0
         ]
       }
+    },
+    {
+      "instanceId": "dock-outer-airlock-left",
+      "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-1-0--6",
+      "transform": {
+        "position": [
+          75.34,
+          -0.93,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.weiyang.port.dock-outer-airlock-left"
+    },
+    {
+      "instanceId": "dock-outer-airlock-right",
+      "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-1-0--6",
+      "transform": {
+        "position": [
+          75.34,
+          0.93,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.weiyang.port.dock-outer-airlock-right"
     },
     {
       "instanceId": "port-dock-escort",

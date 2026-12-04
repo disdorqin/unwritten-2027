@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-expedition-r3--1--1-0",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -36.2,
+      -74.0,
+      -0.3
+    ],
+    "max": [
+      -31.799999999999997,
+      -1.9999999999999998,
+      3.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "owner": "D",
+      "revision": "78a0056e9e4f63ea",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -2.2,
+            -0.3
+          ],
+          "max": [
+            24.0,
+            2.2,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r4-tremor-tube-0",
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3--1--1-0",
+      "transform": {
+        "position": [
+          -34.0,
+          -2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-tremor-tube-1",
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3--1--1-0",
+      "transform": {
+        "position": [
+          -34.0,
+          -26.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-tremor-tube-2",
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3--1--1-0",
+      "transform": {
+        "position": [
+          -34.0,
+          -50.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

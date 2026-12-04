@@ -834,6 +834,42 @@
     }
   ],
   "openLeafPoses": {
+    "west-leaf--6--1": {
+      "position": [
+        -24.46,
+        -2.95,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "west-leaf--6-1": {
+      "position": [
+        -24.46,
+        2.95,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
     "cargo-sorting-15": {
       "position": [
         -11.2,
@@ -899,6 +935,42 @@
         0.7071067811865476,
         0,
         0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "west-leaf-0--1": {
+      "position": [
+        -24.46,
+        -2.95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "west-leaf-0-1": {
+      "position": [
+        -24.46,
+        2.95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
       ],
       "scale": [
         1,
@@ -1407,7 +1479,15 @@
   ],
   "oldLifeSpaces": "13 preserved in canonical map, not duplicated in manifests",
   "candidateRoomTotal": 17,
-  "placementStatus": "auxiliary wing itself complete at open pose; no verified link to Tremor or old ring",
+  "westInterfaceR4": {
+    "decks": [
+      -6,
+      0
+    ],
+    "default": "closed",
+    "requires": "weiyang-expedition-r3 R4 sealed interface extension; do not open without approved mounted geometry"
+  },
+  "placementStatus": "auxiliary wing complete at open pose; R4 west frames fitted; canonical and original source endpoints remain sealed",
   "return": "same physical door and corridor; stair geometry only; runtime interaction unbound",
   "schemaVersion": 1,
   "domainId": "candidate-weiyang-service",
@@ -1425,8 +1505,8 @@
     "weiyang-service-r2-1-0-0.chunk.json",
     "weiyang-service-r2-1-0-6.chunk.json"
   ],
-  "instanceCount": 195,
-  "uniqueAssets": 13,
+  "instanceCount": 199,
+  "uniqueAssets": 15,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission"
 }

@@ -37,9 +37,12 @@ p.reuse(load(BASE/'alien/shared-r2/assets.json'))
 assembly=load(BASE/'space/tls-v1/interiors-v1/assembly.json')
 donors={x['id']:x for x in assembly['packs']}
 metal=[69,85,100,255];floor=[116,135,146,255];edge=[162,180,185,255];trim=[190,140,61,255]
-def corridor():
+def corridor(west_port=False):
     m=Mesh();m.box([0,0,-.15],[48,8,.3],floor);m.box([0,0,3.45],[48,8,.3],metal)
-    m.box([-24.15,0,1.65],[.3,8,3.3],metal)
+    if west_port:
+        for s in [-1,1]:m.box([-24.15,s*2.95,1.65],[.3,2.1,3.3],metal)
+        m.box([-24.15,0,2.95],[.3,3.8,.7],metal)
+    else:m.box([-24.15,0,1.65],[.3,8,3.3],metal)
     for n in [-4.15,4.15]:
         for a,b in [(-24,-11.6),(-8.4,8.4),(11.6,24)]:
             m.box([(a+b)/2,n,1.65],[b-a,.3,3.3],metal)
@@ -50,6 +53,11 @@ def corridor():
         m.box([e,0,3.22],[.12,6,.08],edge,obstacle=False)
     return m
 m=corridor();co=p.make('deck-spine',m,m,{'kind':'explicit-structure','boxes':m.boxes,'floorPolygonENH':[[-24,-4,0],[24,-4,0],[24,4,0],[-24,4,0]]},True)
+m=corridor(True);cw=p.make('deck-spine-west-port-r4',m,m,{'kind':'explicit-structure','boxes':m.boxes,'floorPolygonENH':[[-24,-4,0],[24,-4,0],[24,4,0],[-24,4,0]],'portal':{'localENH':[-24,0,0],'clearWidth':3.8,'clearHeight':2.6,'required':'independent two-leaf door, vestibule and sealed adapter'}},True)
+# Original upper spine is unchanged. Lower and middle share the real open-frame revision.
+m=Mesh();m.box([0,0,1.29],[.2,1.88,2.5],metal)
+for s in [-1,1]:m.box([-.13,s*.68,1.25],[.065,.12,.62],trim)
+wl=p.make('west-pressure-leaf-r4',m,None,{'kind':'solid sliding leaf','boxes':m.boxes,'closedByDefault':True,'supports':False},False,kind='dynamic-interactive')
 # Two switchback stairs each 6m rise. 17 treads per flight, real landing; 0.17647m rises.
 m=Mesh();steps=[];rise=3/17;tread=.33;x0=3.0
 for k in range(17):
@@ -76,7 +84,13 @@ layouts=[
 (6,[('nav-backup','research'),('charts-archive','research'),('comms-backup','industrial'),('observation-lab','research')])]
 rooms=[];routes=[];openposes={};stairProbes=[]
 for h,deck in layouts:
-    p.place(co,'spine-'+str(h),[0,0,h],cell=(0,0,int(h)))
+    p.place(cw if h in [-6,0] else co,'spine-'+str(h),[0,0,h],cell=(0,0,int(h)))
+    if h in [-6,0]:
+        for s in [-1,1]:
+            name=f'west-leaf-{h}-{s}';pos=[-24.46,s*.945,h];op=[-24.46,s*2.95,h]
+            p.place(wl,name,pos,state='candidate.service.'+name,cell=(0,0,int(h)))
+            # The default manifest remains closed. Open pose for offline test only.
+            openposes[name]={'position':op,'rotation':[0,0,0,1],'scale':[1,1,1]}
     p.place(la,'landing-'+str(h),[24,0,h],cell=(1,0,int(h)))
     for k,(name,kind) in enumerate(deck):
         x=-10 if k%2==0 else 10;n=7.35 if k<2 else -7.35;yaw=0 if k<2 else math.pi;origin=np.array([x,n,h])
@@ -92,7 +106,7 @@ for h,deck in layouts:
 for h in [-6,0]:
     p.place(st,'stairs-'+str(h),[24,0,h],cell=(1,0,int(h)))
     stairProbes.extend([(np.array(a)+[24,0,h]).tolist() for a in steps])
-p.finish({'decks':[-6,0,6],'rooms':rooms,'routes':routes,'openLeafPoses':openposes,'stairTreadProbesENH':stairProbes,'proposedRigidOffsetENH':[100,360,0],'oldFiveCabins':['docking','bridge','broadcast','captain','reactor'],'oldLifeSpaces':'13 preserved in canonical map, not duplicated in manifests','candidateRoomTotal':17,'placementStatus':'auxiliary wing itself complete at open pose; no verified link to Tremor or old ring','return':'same physical door and corridor; stair geometry only; runtime interaction unbound'})
+p.finish({'decks':[-6,0,6],'rooms':rooms,'routes':routes,'openLeafPoses':openposes,'stairTreadProbesENH':stairProbes,'proposedRigidOffsetENH':[100,360,0],'oldFiveCabins':['docking','bridge','broadcast','captain','reactor'],'oldLifeSpaces':'13 preserved in canonical map, not duplicated in manifests','candidateRoomTotal':17,'westInterfaceR4':{'decks':[-6,0],'default':'closed','requires':'weiyang-expedition-r3 R4 sealed interface extension; do not open without approved mounted geometry'},'placementStatus':'auxiliary wing complete at open pose; R4 west frames fitted; canonical and original source endpoints remain sealed','return':'same physical door and corridor; stair geometry only; runtime interaction unbound'})
 im=Image.new('RGB',(1000,700),(20,29,40));d=ImageDraw.Draw(im)
 for k,h in enumerate([-6,0,6]):
     yy=30+k*225

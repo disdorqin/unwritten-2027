@@ -123,10 +123,12 @@
     {
       "chunkId": "weiyang-service-r2-0-0--6",
       "V": [
-        "uw.space.weiyang-service-r2.deck-spine"
+        "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
       ],
       "S": [
-        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
       ],
       "P": [
         "weiyang-service-r2-0--1--6",
@@ -138,16 +140,18 @@
         "weiyang-service-r2-1-0-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 9948,
-      "farUniqueBytes": 9948
+      "nearUniqueBytes": 12284,
+      "farUniqueBytes": 12284
     },
     {
       "chunkId": "weiyang-service-r2-0-0-0",
       "V": [
-        "uw.space.weiyang-service-r2.deck-spine"
+        "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
       ],
       "S": [
-        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
       ],
       "P": [
         "weiyang-service-r2-0--1--6",
@@ -163,8 +167,8 @@
         "weiyang-service-r2-1-0-6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 9948,
-      "farUniqueBytes": 9948
+      "nearUniqueBytes": 12284,
+      "farUniqueBytes": 12284
     },
     {
       "chunkId": "weiyang-service-r2-0-0-6",

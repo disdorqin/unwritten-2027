@@ -83,7 +83,7 @@ for r in [*D['routes'],*D['stairRoutes']]:
     for rev in [False,True]:counts.append(verify(r,rev))
 # Closed leaf must stop an actual body-height movement across doorway.
 for r in D['airlockLeaves']:
-    i=I[r['id']];m=mesh(i,i['transform']);p=np.array(r['closedENH']);o=pc(np.array([[64.7,p[1],-5.2],[64.7,p[1],-4.8]]));v=np.tile([1,0,0],(len(o),1))
+    i=I[r['id']];m=mesh(i,i['transform']);p=np.array(r['closedENH']);o=pc(np.array([[p[0]-.54,p[1],-5.2],[p[0]-.54,p[1],-4.8]]));v=np.tile([1,0,0],(len(o),1))
     assert np.isfinite(ray(m,o,v,1.0)).all()
     # Exact linear motion through the source frame, not inside it.
     a=np.array(r['closedENH']);b=np.array(r['openENH']);vv=enh(m.vertices);o=pc(vv);direction=pc((b-a)/np.linalg.norm(b-a))
@@ -92,4 +92,4 @@ for r in D['airlockLeaves']:
 # Actual GLB transparent material (not just blue opaque face colors).
 f=ROOT/'public/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb';b=f.read_bytes();l=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+l])
 assert any(x.get('alphaMode')=='BLEND' and x['pbrMetallicRoughness']['baseColorFactor'][3]<.5 for x in j['materials'])
-print('PASS new wing, port and real stairs:',np.sum(counts,axis=0).tolist(),'floor/head pairs and sweeps; 2 closed leaf blockers; actual alpha glazing',flush=True)
+print('PASS new wing, port and real stairs:',np.sum(counts,axis=0).tolist(),'floor/head pairs and sweeps;',len(D['airlockLeaves']),'closed leaf blockers; actual alpha glazing',flush=True)

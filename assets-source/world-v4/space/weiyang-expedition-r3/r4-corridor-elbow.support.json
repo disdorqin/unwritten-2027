@@ -1,0 +1,79 @@
+{
+  "kind": "local-enclosed-elbow",
+  "floorPolygonENH": [
+    [
+      -2,
+      -2,
+      0
+    ],
+    [
+      2,
+      -2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      -2,
+      2,
+      0
+    ]
+  ],
+  "obstacles": [
+    {
+      "centerENH": [
+        0,
+        0,
+        3.45
+      ],
+      "sizeENH": [
+        4.3,
+        4.3,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -2.1,
+        0,
+        1.65
+      ],
+      "sizeENH": [
+        0.2,
+        4.2,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        2.1,
+        1.65
+      ],
+      "sizeENH": [
+        4.2,
+        0.2,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -0.9,
+        1.8,
+        1.0
+      ],
+      "sizeENH": [
+        0.9,
+        0.18,
+        1.8
+      ],
+      "yawRadians": 0
+    }
+  ]
+}

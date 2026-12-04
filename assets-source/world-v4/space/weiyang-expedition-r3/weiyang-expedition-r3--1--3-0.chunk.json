@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-expedition-r3--1--3-0",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -36.2,
+      -137.15,
+      -0.3
+    ],
+    "max": [
+      -31.799999999999997,
+      -122.0,
+      3.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+      "owner": "D",
+      "revision": "0fd5baa82fc02b14",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.15,
+            -2.1,
+            0.0
+          ],
+          "max": [
+            0.29,
+            2.1,
+            3.3
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.r4-tremor-tail",
+      "owner": "D",
+      "revision": "318a63daeb8197f1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -2.2,
+            -0.3
+          ],
+          "max": [
+            15.0,
+            2.2,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r4-tremor-tail",
+      "assetId": "uw.space.weiyang-expedition-r3.r4-tremor-tail",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3--1--3-0",
+      "transform": {
+        "position": [
+          -34.0,
+          -122.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-tremor-cap",
+      "assetId": "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3--1--3-0",
+      "transform": {
+        "position": [
+          -34.0,
+          -137.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

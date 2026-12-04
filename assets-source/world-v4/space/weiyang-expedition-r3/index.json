@@ -1,4 +1,69 @@
 {
+  "r4InterfaceRoutes": [
+    {
+      "id": "r4-canonical-sealed-approach",
+      "pointsENH": [
+        [
+          -20,
+          0,
+          -6
+        ],
+        [
+          -24,
+          0,
+          -6
+        ],
+        [
+          -27,
+          0,
+          -6
+        ],
+        [
+          -46.35,
+          0,
+          -6
+        ]
+      ],
+      "return": "same path to service spine; sealed cap not crossed"
+    },
+    {
+      "id": "r4-tremor-sealed-approach",
+      "pointsENH": [
+        [
+          -20,
+          0,
+          0
+        ],
+        [
+          -24,
+          0,
+          0
+        ],
+        [
+          -27,
+          0,
+          0
+        ],
+        [
+          -34,
+          0,
+          0
+        ],
+        [
+          -34,
+          -2,
+          0
+        ],
+        [
+          -34,
+          -136.1,
+          0
+        ]
+      ],
+      "return": "same path to service spine; sealed cap not crossed"
+    }
+  ],
+  "r4JointFrames": "r4-joint-frames.json",
   "serviceDependency": "weiyang-service-r2 (12 rooms and old stair mesh)",
   "fleetDockSelection": "use selected port-* instances instead of fleet-r3 dock/interior instances; retain fleet exterior formations/asteroids only",
   "rigidDockTransform": {
@@ -39,6 +104,42 @@
     "outfit-airlock-right": {
       "position": [
         65.24,
+        3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "dock-outer-airlock-left": {
+      "position": [
+        75.34,
+        -3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "dock-outer-airlock-right": {
+      "position": [
+        75.34,
         3.02,
         -6
       ],
@@ -155,6 +256,34 @@
         -6
       ],
       "motion": "slide sideways into frame pocket; actuator authority unbound"
+    },
+    {
+      "id": "dock-outer-airlock-left",
+      "closedENH": [
+        75.34,
+        -0.93,
+        -6
+      ],
+      "openENH": [
+        75.34,
+        -3.02,
+        -6
+      ],
+      "motion": "slide sideways outside outer frame; independent interlock unbound"
+    },
+    {
+      "id": "dock-outer-airlock-right",
+      "closedENH": [
+        75.34,
+        0.93,
+        -6
+      ],
+      "openENH": [
+        75.34,
+        3.02,
+        -6
+      ],
+      "motion": "slide sideways outside outer frame; independent interlock unbound"
     }
   ],
   "routes": [
@@ -826,19 +955,36 @@
     "sharedRenderAssets": "alien/orbital-proxies-r3",
     "perWindowCamera": false
   },
-  "placementStatus": "service wing + port integrated in candidate frame only; canonical ring/Tremor junction not installed; unpressurized dock boundary pending",
+  "placementStatus": "service wing + port integrated and sealed west approaches built; canonical ring/Tremor bulkheads not penetrated; unpressurized dock boundary pending",
+  "pressureVestibule": {
+    "innerPair": [
+      "outfit-airlock-left",
+      "outfit-airlock-right"
+    ],
+    "outerPair": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right"
+    ],
+    "closedByDefault": true,
+    "interlock": "both-open only in offline geometry witness; production pressure/authorization/occupancy and sequenced door motion must be approved separately"
+  },
   "runtime": "no gameplay/authority/registry",
   "schemaVersion": 1,
   "domainId": "candidate-weiyang-service",
   "chunks": [
+    "weiyang-expedition-r3--1--1-0.chunk.json",
+    "weiyang-expedition-r3--1--2-0.chunk.json",
+    "weiyang-expedition-r3--1--3-0.chunk.json",
+    "weiyang-expedition-r3--1-0--6.chunk.json",
+    "weiyang-expedition-r3--1-0-0.chunk.json",
     "weiyang-expedition-r3-0-0--6.chunk.json",
     "weiyang-expedition-r3-0-0-0.chunk.json",
     "weiyang-expedition-r3-0-0-6.chunk.json",
     "weiyang-expedition-r3-1--1--6.chunk.json",
     "weiyang-expedition-r3-1-0--6.chunk.json"
   ],
-  "instanceCount": 91,
-  "uniqueAssets": 22,
+  "instanceCount": 106,
+  "uniqueAssets": 29,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission"
 }

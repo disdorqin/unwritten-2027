@@ -4,7 +4,7 @@
   "domainId": "candidate-weiyang-service",
   "bounds": {
     "min": [
-      -24.299999999999997,
+      -24.622500000000002,
       -4.36,
       -6.3
     ],
@@ -17,9 +17,9 @@
   "assets": [
     {
       "schemaVersion": 1,
-      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
       "owner": "D",
-      "revision": "816ff5e242297cf5",
+      "revision": "4d187c4d47284278",
       "kind": "fixed-static",
       "source": {
         "path": "D authored",
@@ -30,11 +30,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb"
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb"
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb"
           }
         ],
         "bounds": {
@@ -52,8 +52,47 @@
         "materialFamily": "space"
       },
       "collision": {
-        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
         "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "owner": "D",
+      "revision": "fe5c111532be269a",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.1625,
+            -0.94,
+            0.040000000000000036
+          ],
+          "max": [
+            0.1,
+            0.94,
+            2.54
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -62,7 +101,7 @@
   "instances": [
     {
       "instanceId": "spine--6",
-      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
       "domainId": "candidate-weiyang-service",
       "chunkId": "weiyang-service-r2-0-0--6",
       "transform": {
@@ -83,6 +122,56 @@
           1.0
         ]
       }
+    },
+    {
+      "instanceId": "west-leaf--6--1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -24.46,
+          -0.945,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf--6--1"
+    },
+    {
+      "instanceId": "west-leaf--6-1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -24.46,
+          0.945,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf--6-1"
     }
   ]
 }
