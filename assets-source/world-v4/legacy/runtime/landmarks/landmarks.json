@@ -1,0 +1,184 @@
+{
+  "capturedAt": "2026-12-04T05:21:18.623Z",
+  "errors": [],
+  "results": [
+    {
+      "name": "sky-city",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/sky-city-review.html?bCapture=1&artInspect=panorama",
+      "diagnostics": {},
+      "nodes": 365,
+      "meshes": 1697,
+      "instances": 41772,
+      "canvasTextures": 39,
+      "exported": {
+        "bytes": 9576076,
+        "nodes": 64
+      }
+    },
+    {
+      "name": "weiyang-lower",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "diagnostics": {
+        "deck": "middle",
+        "foot": {
+          "east": 294,
+          "north": 256,
+          "height": 0
+        },
+        "yaw": 1.5707963267948966,
+        "rooms": [
+          "observation",
+          "berth",
+          "dining",
+          "medical",
+          "hydroponics",
+          "cargo",
+          "engine",
+          "airlock",
+          "escape",
+          "cold-storage",
+          "corridor",
+          "memorial",
+          "antenna-watch"
+        ]
+      },
+      "nodes": 4000,
+      "meshes": 23135,
+      "instances": 27559,
+      "exported": {
+        "bytes": 254164,
+        "nodes": 64
+      }
+    },
+    {
+      "name": "weiyang-middle",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "diagnostics": {
+        "deck": "middle",
+        "foot": {
+          "east": 294,
+          "north": 256,
+          "height": 0
+        },
+        "yaw": 1.5707963267948966,
+        "rooms": [
+          "observation",
+          "berth",
+          "dining",
+          "medical",
+          "hydroponics",
+          "cargo",
+          "engine",
+          "airlock",
+          "escape",
+          "cold-storage",
+          "corridor",
+          "memorial",
+          "antenna-watch"
+        ]
+      },
+      "nodes": 4000,
+      "meshes": 23135,
+      "instances": 27559,
+      "exported": {
+        "bytes": 254536,
+        "nodes": 64
+      }
+    },
+    {
+      "name": "weiyang-upper",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "diagnostics": {
+        "deck": "middle",
+        "foot": {
+          "east": 294,
+          "north": 256,
+          "height": 0
+        },
+        "yaw": 1.5707963267948966,
+        "rooms": [
+          "observation",
+          "berth",
+          "dining",
+          "medical",
+          "hydroponics",
+          "cargo",
+          "engine",
+          "airlock",
+          "escape",
+          "cold-storage",
+          "corridor",
+          "memorial",
+          "antenna-watch"
+        ]
+      },
+      "nodes": 4000,
+      "meshes": 23135,
+      "instances": 27559,
+      "exported": {
+        "bytes": 253724,
+        "nodes": 64
+      }
+    },
+    {
+      "name": "weiyang-cabin-observation",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "path": "goal-b-weiyang-cabin-bridge",
+      "nodes": 8,
+      "meshes": 359,
+      "instances": 359,
+      "exported": {
+        "bytes": 2283684,
+        "nodes": 8
+      }
+    },
+    {
+      "name": "weiyang-cabin-berth",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "path": "goal-b-weiyang-cabin-captain",
+      "nodes": 8,
+      "meshes": 496,
+      "instances": 496,
+      "exported": {
+        "bytes": 297260,
+        "nodes": 8
+      }
+    },
+    {
+      "name": "weiyang-cabin-dining",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "path": "weiyang-life-room-dining",
+      "nodes": 8,
+      "meshes": 158,
+      "instances": 206,
+      "exported": {
+        "bytes": 198108,
+        "nodes": 8
+      }
+    },
+    {
+      "name": "weiyang-cabin-medical",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "path": "weiyang-life-room-medical",
+      "nodes": 8,
+      "meshes": 166,
+      "instances": 214,
+      "exported": {
+        "bytes": 203752,
+        "nodes": 8
+      }
+    },
+    {
+      "name": "weiyang-cabin-hydroponics",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-weiyang-review.html?bCapture=1",
+      "path": "weiyang-life-room-hydroponics",
+      "nodes": 8,
+      "meshes": 49,
+      "instances": 97,
+      "exported": {
+        "bytes": 31508,
+        "nodes": 8
+      }
+    }
+  ]
+}

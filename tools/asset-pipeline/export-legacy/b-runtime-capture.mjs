@@ -175,6 +175,132 @@ try {
       destination, before: before.foot, landed: landed.foot, after: after.foot,
       room: after.room, diagnostics: after.diagnostics?.summit, errors: errors.slice(0, 10),
     }));
+  } else if (mode === 'legacy') {
+    const outDir = resolve('assets-source/world-v4/legacy/runtime/landmarks');
+    mkdirSync(outDir, { recursive: true });
+    const results = [];
+    const capture = async (url, name, selector) => {
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 180000 });
+      await page.waitForTimeout(2200);
+      if (selector) { await page.locator(selector).click(); await page.waitForTimeout(1800); }
+      const diagnostics = await page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics);
+      const catalog = await page.evaluate(() => globalThis.__bLegacyCapture.catalog({ limit: 4000 }));
+      let exported = null;
+      try {
+        const result = await page.evaluate(() => globalThis.__bLegacyCapture.exportGLB({ limit: 64 }));
+        writeFileSync(resolve(outDir, `${name}.glb`), Buffer.from(result.glb, 'base64'));
+        exported = { bytes: result.bytes, nodes: result.nodes.length };
+      } catch (error) { exported = { error: String(error) }; }
+      return { name, url, diagnostics, nodes: catalog.length,
+        meshes: catalog.reduce((sum, node) => sum + node.meshes, 0),
+        instances: catalog.reduce((sum, node) => sum + node.instances, 0),
+        canvasTextures: catalog.reduce((sum, node) => sum + node.canvasTextures, 0), exported };
+    };
+    const skyUrl = new URL('/tools/voxel-tavern/sky-city-review.html', BASE);
+    skyUrl.searchParams.set('bCapture', '1');
+    // Existing review flag: artInspect=panorama loads the full sky-city tier, not the silhouette.
+    skyUrl.searchParams.set('artInspect', 'panorama');
+    results.push(await capture(skyUrl.href, 'sky-city', null));
+    const weiyangUrl = new URL('/tools/voxel-tavern/goal-b-weiyang-review.html', BASE);
+    weiyangUrl.searchParams.set('bCapture', '1');
+    await page.goto(weiyangUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 180000 });
+    for (const deck of ['lower', 'middle', 'upper']) {
+      await page.locator(`[data-deck="${deck}"]`).click();
+      await page.waitForTimeout(1200);
+      const diagnostics = await page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics);
+      const catalog = await page.evaluate(() => globalThis.__bLegacyCapture.catalog({ limit: 4000 }));
+      let exported = null;
+      try {
+        const result = await page.evaluate(path => globalThis.__bLegacyCapture.exportGLB({ path, limit: 64 }), `weiyang-${deck}-deck-level`);
+        writeFileSync(resolve(outDir, `weiyang-${deck}.glb`), Buffer.from(result.glb, 'base64'));
+        exported = { bytes: result.bytes, nodes: result.nodes.length };
+      } catch (error) { exported = { error: String(error) }; }
+      results.push({ name: `weiyang-${deck}`, url: weiyangUrl.href, diagnostics, nodes: catalog.length,
+        meshes: catalog.reduce((sum, node) => sum + node.meshes, 0),
+        instances: catalog.reduce((sum, node) => sum + node.instances, 0), exported });
+    }
+    // Legacy Weiyang five cabins: bridge/observation, captain/berth, dining, medical, hydroponics.
+    for (const [name, path] of [
+      ['weiyang-cabin-observation', 'goal-b-weiyang-cabin-bridge'],
+      ['weiyang-cabin-berth', 'goal-b-weiyang-cabin-captain'],
+      ['weiyang-cabin-dining', 'weiyang-life-room-dining'],
+      ['weiyang-cabin-medical', 'weiyang-life-room-medical'],
+      ['weiyang-cabin-hydroponics', 'weiyang-life-room-hydroponics'],
+    ]) {
+      const result = await page.evaluate(selector => globalThis.__bLegacyCapture.exportGLB({ path: selector, limit: 8 }), path);
+      writeFileSync(resolve(outDir, `${name}.glb`), Buffer.from(result.glb, 'base64'));
+      results.push({ name, url: weiyangUrl.href, path, nodes: result.nodes.length,
+        meshes: result.nodes.reduce((sum, node) => sum + node.meshes, 0),
+        instances: result.nodes.reduce((sum, node) => sum + node.instances, 0),
+        exported: { bytes: result.bytes, nodes: result.nodes.length } });
+    }
+    writeFileSync(resolve(outDir, 'landmarks.json'), JSON.stringify({ capturedAt: new Date().toISOString(), errors, results }, null, 2));
+    console.log('B_LEGACY_CAPTURE', JSON.stringify({ results: results.map(({ name, nodes, meshes, instances, exported }) =>
+      ({ name, nodes, meshes, instances, bytes: exported.bytes ?? null, error: exported.error ?? null })), errors: errors.slice(0, 10) }));
+  } else if (mode === 'garden') {
+    const outDir = resolve('assets-source/world-v4/legacy/runtime/garden');
+    mkdirSync(outDir, { recursive: true });
+    const results = [];
+    for (const [domain, query] of [
+      ['alien-garden-dome', 'bCapture=1&terrain=ga21'],
+      ['alien-garden-isles', 'bCapture=1&terrain=ga21&room=isles'],
+    ]) {
+      const gardenUrl = new URL('/tools/voxel-tavern/goal-b-floating-garden-review.html', BASE);
+      gardenUrl.search = query;
+      await page.goto(gardenUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 180000 });
+      await page.waitForTimeout(2200);
+      const diagnostics = await page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics);
+      const catalog = await page.evaluate(() => globalThis.__bLegacyCapture.catalog({ limit: 4000 }));
+      let exported = null;
+      try {
+        const result = await page.evaluate(() => globalThis.__bLegacyCapture.exportGLB({ limit: 48 }));
+        writeFileSync(resolve(outDir, `${domain}.glb`), Buffer.from(result.glb, 'base64'));
+        exported = { bytes: result.bytes, nodes: result.nodes.length };
+      } catch (error) { exported = { error: String(error) }; }
+      results.push({ domain, url: gardenUrl.href, diagnostics,
+        nodes: catalog.length, meshes: catalog.reduce((sum, node) => sum + node.meshes, 0),
+        instances: catalog.reduce((sum, node) => sum + node.instances, 0), exported });
+    }
+    writeFileSync(resolve(outDir, 'garden-domains.json'), JSON.stringify({ capturedAt: new Date().toISOString(), errors, results }, null, 2));
+    console.log('B_GARDEN_CAPTURE', JSON.stringify({ results: results.map(({ domain, nodes, meshes, instances, exported }) =>
+      ({ domain, nodes, meshes, instances, bytes: exported.bytes ?? null, error: exported.error ?? null })), errors: errors.slice(0, 10) }));
+  } else if (mode === 'alien') {
+    const previewUrl = new URL('/tools/voxel-tavern/town-blockout/alien-world/preview.html', BASE);
+    previewUrl.searchParams.set('bCapture', '1');
+    await page.goto(previewUrl.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 180000 });
+    const domains = await page.evaluate(() => Array.from(document.querySelector('#domain').options).map(option => option.value));
+    const results = [];
+    const outDir = resolve('assets-source/world-v4/legacy/runtime/alien');
+    mkdirSync(outDir, { recursive: true });
+    for (const domain of domains) {
+      await page.selectOption('#domain', domain);
+      await page.waitForTimeout(3200);
+      const diagnostics = await page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics);
+      const catalog = await page.evaluate(() => globalThis.__bLegacyCapture.catalog({ limit: 4000 }));
+      let exportResult = null;
+      try {
+        exportResult = await page.evaluate(path => globalThis.__bLegacyCapture.exportGLB({ path, limit: 32 }), domain);
+        const safeName = domain.replace(/[^a-zA-Z0-9_-]/g, '_');
+        writeFileSync(resolve(outDir, `${safeName}.glb`), Buffer.from(exportResult.glb, 'base64'));
+      } catch (error) {
+        exportResult = { error: String(error) };
+      }
+      results.push({
+        domain, diagnostics,
+        nodes: catalog.length,
+        meshes: catalog.reduce((sum, node) => sum + node.meshes, 0),
+        instances: catalog.reduce((sum, node) => sum + node.instances, 0),
+        canvasTextures: catalog.reduce((sum, node) => sum + node.canvasTextures, 0),
+        export: exportResult?.error ? { error: exportResult.error } : { bytes: exportResult.bytes, nodes: exportResult.nodes.length },
+      });
+    }
+    writeFileSync(resolve(outDir, 'alien-domains.json'), JSON.stringify({ capturedAt: new Date().toISOString(), url: previewUrl.href, errors, results }, null, 2));
+    console.log('B_ALIEN_CAPTURE', JSON.stringify({ domains: results.map(({ domain, nodes, meshes, instances, export: exported }) =>
+      ({ domain, nodes, meshes, instances, bytes: exported.bytes ?? null, error: exported.error ?? null })), errors: errors.slice(0, 10) }));
   } else if (mode === 'export') {
     const selectors = (selectArg ?? '').split(',').map(item => item.trim()).filter(Boolean);
     if (!selectors.length) throw new Error('export mode requires --select=<path substring[,path...]>');

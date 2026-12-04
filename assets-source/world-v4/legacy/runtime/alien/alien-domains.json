@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-12-04T05:15:26.796Z",
+  "url": "http://127.0.0.1:3187/tools/voxel-tavern/town-blockout/alien-world/preview.html?bCapture=1",
+  "errors": [],
+  "results": [
+    {
+      "domain": "alien-red-landing",
+      "diagnostics": {
+        "domain": "alien-red-landing",
+        "lod": "8",
+        "domainId": "alien-red-landing",
+        "disposed": false
+      },
+      "nodes": 455,
+      "meshes": 1695,
+      "instances": 1695,
+      "canvasTextures": 0,
+      "export": {
+        "bytes": 1353304,
+        "nodes": 32
+      }
+    },
+    {
+      "domain": "alien-red-quarry",
+      "diagnostics": {
+        "domain": "alien-red-quarry",
+        "lod": "8",
+        "domainId": "alien-red-quarry",
+        "disposed": false
+      },
+      "nodes": 237,
+      "meshes": 849,
+      "instances": 849,
+      "canvasTextures": 0,
+      "export": {
+        "bytes": 936172,
+        "nodes": 32
+      }
+    },
+    {
+      "domain": "alien-signal-relay",
+      "diagnostics": {
+        "domain": "alien-signal-relay",
+        "lod": "8",
+        "domainId": "alien-signal-relay",
+        "disposed": false
+      },
+      "nodes": 189,
+      "meshes": 666,
+      "instances": 666,
+      "canvasTextures": 0,
+      "export": {
+        "bytes": 896632,
+        "nodes": 32
+      }
+    },
+    {
+      "domain": "alien-signal-observatory",
+      "diagnostics": {
+        "domain": "alien-signal-observatory",
+        "lod": "8",
+        "domainId": "alien-signal-observatory",
+        "disposed": false
+      },
+      "nodes": 247,
+      "meshes": 887,
+      "instances": 887,
+      "canvasTextures": 0,
+      "export": {
+        "bytes": 883344,
+        "nodes": 32
+      }
+    }
+  ]
+}
