@@ -1,14 +1,14 @@
 # CR2–CR3 fixed 100-point content budget (offline only)
 Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/partial/full according to actual scope, source, physical connection, entry/activity/return, manifest and preview. A/B live integration remains out of scope. Historical prototypes and capacity fixtures are not additional production areas. Scores are conservative C self-assessment, not total-control approval.
-|Group / subitem|Fixed points|Current evidence points after CR2-1|
+|Group / subitem|Fixed points|Current evidence points after CR2-2|
 |---|---:|---:|
 |U01 existing furnished camp and expansion|6|4|
 |U02 actual mining ring, two faces, sorting, warehouses, spur|9|7|
 |U03 connected crystal pillar hall, side cave, bridge|6|4|
 |U04 return station and two evacuation routes|4|3|
-|U05 upstream canyon, falls, banks and dry return|9|2|
-|U06 pump/maintenance and dual docks|6|3|
-|U07 industrial transfer, garages, safety facilities|6|2|
+|U05 upstream canyon, falls, banks and dry return|9|7|
+|U06 pump/maintenance and dual docks|6|5|
+|U07 industrial transfer, garages, safety facilities|6|4|
 |U08 depth link geometry and actual candidate interfaces|4|2|
 |U09 city gate, main road, three distinct districts|9|3|
 |U10 12–24 mixed buildings, 6+ additional accessible|9|4|
@@ -17,5 +17,6 @@ Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/part
 |U13 processional hall, wings, return routes|8|4|
 |U14 guard exterior and treasury|7|3|
 |U15 locked ship exterior/interior candidate|5|1|
-|Total|100|49|
+|Total|100|58|
 CR2-1: 9 new 48m cells, 19 selected chunks including old mine/camp/station and connected crystal hall, 14 independently checked actual seams, extent 241.39 x 144.47m. New native rail tiles form a candidate visual grid loop, not cart operation or certified wheel-rail switch topology. Room-level shell preview and actual mesh rays; detailed textured views pending. 320x260m design extent not fully built. New local positions unmounted. Short/long alternative graph routes exist; actual old authority unchanged.
+CR2-2: 6 new 48m cells plus original river-transfer and cave-falls, 8 selected chunks, 11 real seams (both banks), actual 124.41 x 192.47m bounds. Separate water, real riverbed and bank barriers, three bridges per new river cell, dry bypass, distinct docking stands, pump maintenance and industrial wing. Ferry dynamics, continuous hydraulic behavior, old depth interfaces, and remaining design extent not complete.

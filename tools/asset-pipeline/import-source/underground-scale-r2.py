@@ -276,5 +276,79 @@ def mine():
     # Original M1 entry apron extends west .75m; physical seam inspected.
     extras=[('crystal-hall',[0,53.5,0],None)]
     return write_world('mine',domain,cells,select('mine-camp-return-connected'),extras,[(lookup[(2,1)],'mine-m1',[0,10.5,0],'E'),(lookup[(2,2)],'crystal-hall',[0,58.5,0],'E')],dict(railGraph='new connected grid with native rails; original cart movement and switch authority unbound',candidateRailLoop=[lookup[p] for p in [(0,0),(1,0),(2,0),(2,1),(2,2),(1,2),(0,2),(0,1),(0,0)]]))
+def river_cell(name,kind,side_ports):
+    domain='underground/mine-2';m=model(name,domain,'vki_rooms_water.py')
+    # Actual channel void: independent banks, riverbed below water and
+    # physical dry bridges. Never use water visual bounds as walkable floor.
+    shell(m,side_ports,8.2,holes=[(18,0,30,48)])
+    m.box('river-bed','rock',24,24,-2.8,12,48,.5,'blocker')
+    m.box('water','water',24,24,-.85,12,48,.08,'decor')
+    for e in (18,30):
+        m.wall('bank-revetment',e,24,-2.55,.3,48,2.55,'rock')
+        for a,b in ((0,5),(9,21),(27,39),(43,48)):
+            m.box('bank-rail','iron',e,(a+b)/2,.52,.12,b-a,1.04,'blocker')
+    for n in (7,24,41):
+        m.slab('dry-bridges',17.5,30.5,n-2,n+2,0,'stone')
+        for y in (n-1.94,n+1.94):m.box('dry-bridges','iron',24,y,.55,12,.12,1.1,'blocker')
+    # Original waterfalls sit off the navigable bridge surfaces.
+    if kind=='upstream':
+        for n in (13,33):attach(m,'water','Prop_Waterfall_Rock',24,n,-1.0,0,(2.,1.4,2.4),tag='waterfall')
+    elif kind=='gorge':
+        for e in (12,36):
+            for n in (13,34):attach(m,'banks','Prop_Crystals',e,n,0,0,(1.9,1.9,2.1),tag='crystal')
+    elif kind=='docks':
+        for e in (15.2,32.8):
+            for n in (15,33):
+                m.box('dock','wood',e,n,.15,3.2,2.8,.3,'blocker')
+                m.box('mooring','iron',e,n-1.8,.45,.22,.22,.9,'blocker')
+        m.box('ferry-hull','wood',24,16,-.75,4.5,7,.6,'decor')
+        m.box('ferry-deck','wood',24,16,-.36,4.3,6.4,.16,'decor')
+        m.extra['kinds']={'ferry-hull':'dynamic-interactive','ferry-deck':'dynamic-interactive'}
+        m.anchor('dock-west',[12.9,15,0]);m.anchor('dock-east',[35.1,15,0])
+        m.route('west-dock-return',[[8,24,0],[8,15,0],[12.9,15,0],[8,15,0],[8,24,0]])
+        m.route('east-dock-return',[[40,24,0],[40,15,0],[35.1,15,0],[40,15,0],[40,24,0]])
+    elif kind=='downstream':
+        for e in (12,36):
+            for n in (13,34):attach(m,'banks','Prop_Mine_Cart_Ore',e,n,0,0,tag='cart')
+    # Two independent bank routes join each other at actual bridges.
+    # Each north/south aperture has its own matching physical bank.
+    m.anchor('bridge',[24,24,0]);m.route('bank-to-bank-return',[[8,24,0],[40,24,0],[8,24,0]])
+    m.route('dry-bypass-return',[[8,24,0],[8,7,0],[40,7,0],[40,41,0],[8,41,0],[8,24,0]])
+    for side,ports in side_ports.items():
+        for k,(axis,w) in enumerate(ports):
+            p=portalpoint(side,.65,axis)
+            if side in 'NS':
+                q=[[axis,24,0],p]
+            else:q=[[8 if side=='W' else 40,24,0],p]
+            m.anchor(side+str(k),p);m.route('bank-port-'+side+str(k),q+q[-2::-1])
+    m.extra.update(function=kind,localPorts=side_ports,waterIndependent=True,authority='unbound; existing water/ferry/pump unchanged')
+    emit(m);return m
+def river():
+    domain='underground/mine-2';cells=[]
+    # 4 connected 48m channel clusters, two functional wings and original
+    # falls/transfer sections. Both banks cross every longitudinal seam.
+    for y,kind in enumerate(['downstream','docks','gorge','upstream']):
+        opens={}
+        if y>0:opens['S']=[(8,5),(40,5)]
+        if y<3:opens['N']=[(8,5),(40,5)]
+        if y in (0,1):opens['W']=[(24,5)]
+        if y in (1,3):opens['E']=[(24,5)]
+        m=river_cell('river-'+kind,kind,opens)
+        cells.append(dict(pack=m.name,offset=[0,48*y,0],xy=[0,y],kind=kind,opens=opens))
+    for y,kind in [(0,'industrial'),(1,'repair')]:
+        opens=plain_open(['E']+(['N'] if y==0 else ['S']))
+        m=model('river-'+kind,domain,'vki_rooms_water.py')
+        shell(m,opens,7.5);furnishing(m,kind);open_routes(m,opens)
+        if kind=='repair':
+            for e in (14,34):
+                m.box('pump','iron',e,31,1.05,2.2,1.5,2.1,'blocker')
+                m.box('pump','iron',e,32.8,1.8,.34,3.5,.34,'decor')
+            for j,p in enumerate(([24,30,0],[24,33,0],[24,36,0])):
+                m.anchor('maintenance-'+str(j+1),p);m.route('maintenance-'+str(j+1),[[24,24,0],p,[24,24,0]])
+        m.extra.update(function=kind,localPorts=opens,authority='unbound')
+        emit(m);cells.append(dict(pack=m.name,offset=[-48,48*y,0],xy=[-1,y],kind=kind,opens=opens))
+    lookup={tuple(c['xy']):c['pack'] for c in cells}
+    extras=[('river-transfer',[48,66.5,0],None),('cave-falls',[48,162.75,0],None)]
+    return write_world('river',domain,cells,None,extras,[(lookup[(0,1)],'river-transfer',[48,72,0],'E'),(lookup[(0,3)],'cave-falls',[48,168,0],'E')],dict(originalDepthCandidates=['native-assembly/depth-minus140-to-minus165','native-assembly/depth-minus165-to-minus190'],depthAuthority='not mounted; original analytic slopes untouched'))
 if __name__=='__main__':
     globals()[sys.argv[1]]()
