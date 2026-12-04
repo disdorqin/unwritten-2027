@@ -7,7 +7,7 @@
     "uw.c.connected.r3-city-west-trade-house-1"
   ],
   "packs": [
-    "r5-city-west-trade",
+    "r5b-city-west-trade",
     "r5-city-house-bath",
     "r5-city-house-workshop"
   ],
@@ -21,10 +21,10 @@
     34,
     3.4
   ],
-  "actualImportedMeshes": 65,
+  "actualImportedMeshes": 80,
   "previewOnlyFill": true,
-  "sha256": "9eff9363a0bf4ed2026c43aa7d16d42a99d622400eb5040a3227404a6bb20fdf",
-  "mean": 26.639719618055555,
-  "std": 20.00375731089863,
+  "sha256": "478502bdd5e142fc2b94b451781b0aadbd9dc123f58bd3eb55ce2a39f0640b71",
+  "mean": 42.944813368055556,
+  "std": 32.58317112211693,
   "scope": "real CPU GLB render; not game screenshot"
 }

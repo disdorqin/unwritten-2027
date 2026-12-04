@@ -53,7 +53,11 @@ def render(name,phase):
 def pair(name):
     for phase in ('r4','r5'):
         p=OUT/name/(phase+'.png');r=p.with_suffix('.json')
-        if p.is_file() and r.is_file() and L.read(r)['sha256']==L.sha(p.read_bytes()):continue
+        group,tags,eye,target=SHOTS[name];m=L.read(S/(group+'-'+phase)/'assembly.json')
+        places={x['chunkId']:x['pack'] for x in m['placements']};packs=[places['uw.c.connected.'+t] for t in tags]
+        if p.is_file() and r.is_file():
+            old=L.read(r)
+            if old['sha256']==L.sha(p.read_bytes()) and old['packs']==packs and old['cameraEyeLocal']==eye and old['cameraTargetLocal']==target:continue
         render(name,phase)
     dest=OUT/name;im=Image.new('RGB',(1600,522),(28,30,34));d=ImageDraw.Draw(im)
     for i,p in enumerate(('r4','r5')):

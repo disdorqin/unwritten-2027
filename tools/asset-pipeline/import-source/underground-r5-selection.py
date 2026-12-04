@@ -10,7 +10,11 @@ PREFIX='uw.c.connected.'
 GROUPS={'mine':('mine-r4','mine-r3-reviewed'),'river':('river-r4','river-r3'),'city':('city-r4','city-r3'),'palace':('palace-r4','palace-r3')}
 def read(g,f='assembly.json'):return C.read(S/g/f)
 def variants():
-    return {C.read(p)['extra']['r5Previous']:p.parent.name for p in F.SRC.glob('r5-*/recipe.json')}
+    result={C.read(p)['extra']['r5Previous']:p.parent.name for p in F.SRC.glob('r5-*/recipe.json')}
+    for p in sorted(F.SRC.glob('r5b-*/recipe.json')):
+        r=C.read(p);assert r['extra']['visualRevision']>=2
+        result[r['extra']['r5Previous']]=p.parent.name
+    return result
 def main(group):
     g,old=GROUPS[group];m=read(g);prior=read(old,'review-index.json')
     repl=variants();changed=set();places={p['chunkId']:p for p in m['placements']}

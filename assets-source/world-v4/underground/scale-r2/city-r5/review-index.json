@@ -9257,7 +9257,7 @@
     },
     {
       "chunkId": "uw.c.connected.r3-city-west-trade",
-      "pack": "r5-city-west-trade",
+      "pack": "r5b-city-west-trade",
       "bounds": {
         "min": [
           -99.68,
@@ -9281,16 +9281,28 @@
         0
       ],
       "V": [
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling-lod0-f0fcf12d4dcf.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor-lod0-a4cd0be48be7.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod0-7e2eb699341c.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod1-12e83a6055ca.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture-lod0-82c71ba0ec5d.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb-lod0-75f5dddc34e5.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E-lod0-ecbb4c40c928.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N-lod0-f3be276ca384.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S-lod0-ccc6960d016a.glb",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W-lod0-72b098e1c544.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod0-6751d3831984.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod1-d4c857f157ed.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb",
         "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
         "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
         "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
@@ -9307,26 +9319,39 @@
         "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
         "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
         "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb",
         "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
         "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
       ],
       "S": [
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/placement-support.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S.collider.json",
-        "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W.collider.json",
         "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json",
         "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
         "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json"
       ],
       "P": {
-        "recipe": "native-fusion/r5-city-west-trade/recipe.json",
+        "recipe": "native-fusion/r5b-city-west-trade/recipe.json",
         "routes": [
           {
             "id": "walk-E0",
@@ -9417,6 +9442,116 @@
                 0
               ]
             ]
+          },
+          {
+            "id": "market-arcade-return",
+            "points": [
+              [
+                -75.5,
+                -72,
+                0
+              ],
+              [
+                -75.5,
+                -65,
+                0
+              ],
+              [
+                -75.5,
+                -55.1,
+                0
+              ],
+              [
+                -75.5,
+                -65,
+                0
+              ],
+              [
+                -75.5,
+                -72,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "merchant-approach-15.8",
+            "points": [
+              [
+                -75.5,
+                -72,
+                0
+              ],
+              [
+                -75.5,
+                -66.3,
+                0
+              ],
+              [
+                -83.7,
+                -66.3,
+                0
+              ],
+              [
+                -83.7,
+                -63.9,
+                0
+              ],
+              [
+                -83.7,
+                -66.3,
+                0
+              ],
+              [
+                -75.5,
+                -66.3,
+                0
+              ],
+              [
+                -75.5,
+                -72,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "merchant-approach-32.2",
+            "points": [
+              [
+                -75.5,
+                -72,
+                0
+              ],
+              [
+                -75.5,
+                -66.3,
+                0
+              ],
+              [
+                -67.3,
+                -66.3,
+                0
+              ],
+              [
+                -67.3,
+                -63.9,
+                0
+              ],
+              [
+                -67.3,
+                -66.3,
+                0
+              ],
+              [
+                -75.5,
+                -66.3,
+                0
+              ],
+              [
+                -75.5,
+                -72,
+                0
+              ]
+            ]
           }
         ],
         "rooms": [
@@ -9434,6 +9569,21 @@
                 9.0
               ]
             ]
+          },
+          {
+            "id": "market-arcade",
+            "bounds": [
+              [
+                -85.5,
+                -66,
+                0
+              ],
+              [
+                -65.5,
+                -49,
+                8.8
+              ]
+            ]
           }
         ]
       },
@@ -9448,6 +9598,21 @@
           "E0": [
             -52.15,
             -72.0,
+            0
+          ],
+          "merchant-15.8": [
+            -83.7,
+            -63.9,
+            0
+          ],
+          "merchant-32.2": [
+            -67.3,
+            -63.9,
+            0
+          ],
+          "well-view": [
+            -75.5,
+            -55.1,
             0
           ]
         }
@@ -15100,106 +15265,6 @@
       "sha256": "382a98b5a7a790b10fec47a4db0eadc0c419255c8e55cf50d91acf427a43f0ca"
     },
     {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling-lod0-f0fcf12d4dcf.glb",
-      "bytes": 21292,
-      "sha256": "f0fcf12d4dcf525acb2e4e4fe59ca006efa6ea2292f598f029299291d9af2823"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling.collider.json",
-      "bytes": 2646,
-      "sha256": "969611c3de589a05ed80ea8b566b858f38ae26b027fd984548007c3e969b91c6"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor-lod0-a4cd0be48be7.glb",
-      "bytes": 17680,
-      "sha256": "a4cd0be48be77e81cdd69330eee0925cb7086c3284e711df538367777fa395d2"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor.collider.json",
-      "bytes": 2203,
-      "sha256": "79e1fb0ec140a89b9eb9177de8d65df32aebc3c37c25b420b5699fd42033ff0e"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod0-7e2eb699341c.glb",
-      "bytes": 11968,
-      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod1-12e83a6055ca.glb",
-      "bytes": 6192,
-      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps.collider.json",
-      "bytes": 185,
-      "sha256": "d508111e39214cb7a874f8d4fa3fcc6a65fd2f9e7a317d4113d97b340d19bd82"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture-lod0-82c71ba0ec5d.glb",
-      "bytes": 26008,
-      "sha256": "82c71ba0ec5dec9fcd5da28ac570fbb4239842ac2ec71bb5936406a83fca7f24"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture.collider.json",
-      "bytes": 3357,
-      "sha256": "57a970474d80db02ea79e6be6886d5c2b13c89fe67cb3e871054d75512897f8f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/placement-support.json",
-      "bytes": 12007,
-      "sha256": "9f7bc8b7e8ca887f9e2abf14272f8bc8915e5958556916addbf0c92128cf5c36"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb-lod0-75f5dddc34e5.glb",
-      "bytes": 11684,
-      "sha256": "75f5dddc34e50bcf0de5100a02b4d0428bc2e0c5148460d44047b8dc5c0ff5a0"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb.collider.json",
-      "bytes": 191,
-      "sha256": "e83ede9bb0f88694f22922252f8f5b3027fea998cd84307c2fbf560544509c1f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E-lod0-ecbb4c40c928.glb",
-      "bytes": 8080,
-      "sha256": "ecbb4c40c92838744b56e148e02385b80d2d98ddb8c303b79c1ff848abdb14f7"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E.collider.json",
-      "bytes": 972,
-      "sha256": "2868b9ece1fee0c96b1ff21e8db6b3cd4bc158fb408d0b208a8473f74494615f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N-lod0-f3be276ca384.glb",
-      "bytes": 3268,
-      "sha256": "f3be276ca384719c99bb289b1d763415de8ff9e55e46eaaf8b30ab94368eeb8f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N.collider.json",
-      "bytes": 344,
-      "sha256": "69182594dd4959918130ff323dc2c72c72b79ee3137d7228bb48cecb24c96531"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S-lod0-ccc6960d016a.glb",
-      "bytes": 3268,
-      "sha256": "ccc6960d016ab69258beee27ccf6bf592fc26f1d77f7c69a2244e6bcaeafbd0f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S.collider.json",
-      "bytes": 341,
-      "sha256": "2364356ddb9f3e4bcaae341b2794a97978bb7f8962cfe97b6e10eb44f98c616b"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W-lod0-72b098e1c544.glb",
-      "bytes": 3268,
-      "sha256": "72b098e1c544831f0a24aea5fc306f8bffe9dd540609bdcd739377003280a18f"
-    },
-    {
-      "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W.collider.json",
-      "bytes": 343,
-      "sha256": "2322218fb8a499a1ccb0ba906d4b66896a4f413ff135aa23d5b7995b78f00603"
-    },
-    {
       "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-lod0-ae8272866ffa.glb",
       "bytes": 3208,
       "sha256": "ae8272866ffa41e96e90f1f494fcb21a6d8ff76f535891274234f35109ea5bf3"
@@ -15865,6 +15930,221 @@
       "sha256": "03254a8509dd5e1df5a34a503c124cdf5afa1467acd1e053c79b1733b157c5da"
     },
     {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb",
+      "bytes": 6832,
+      "sha256": "0735293480bcf09f0573a2c862296c132ddec847c04405f4cf333c1e97ab6f42"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases.collider.json",
+      "bytes": 842,
+      "sha256": "59e6d0a945110302a5613766bc021048716565845634357ca6b777c45b6ca929"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb",
+      "bytes": 6832,
+      "sha256": "6cc3f1434451bda1eb5d0d8cbb269b25f33e3500f2b751a27d607a4ff043191b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals.collider.json",
+      "bytes": 845,
+      "sha256": "251c4d579266c83c75b45770f77ddd2a24b22af20e5b83ab9565a03a79c0b566"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb",
+      "bytes": 21292,
+      "sha256": "815262553b30730a417d1c5b5e1dbbcd04b2f5639b5c097bae3cfc64ffac4a0c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling.collider.json",
+      "bytes": 2647,
+      "sha256": "8f7c83d9b90b99b76fb2503f647581b4e09ae2cacb5e24eacc630b42603d3fbe"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb",
+      "bytes": 6724,
+      "sha256": "9b88034cc3f23f9cd91ddb808b28d1de2d65fc85bf6a75d19b0b98015a9c18fa"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water.collider.json",
+      "bytes": 192,
+      "sha256": "528c5e38527aec4392fd9d0cffc9489bb5f12ded720f607506971a73e3ba0b21"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb",
+      "bytes": 27712,
+      "sha256": "105aae2d13d615518fea9b3612e9a3e2f88880700bbd1b25357db25abe24f06d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well.collider.json",
+      "bytes": 2348,
+      "sha256": "e2a47cbd43be9a9869b6b7032c1f4afc515a0e7272dea6f6e9bf57a9b6293f01"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb",
+      "bytes": 17684,
+      "sha256": "94269207cabeb19e468ea32b052a3a3371dea182bccc8779a42f54b37f020bcc"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor.collider.json",
+      "bytes": 2204,
+      "sha256": "856309e184591fea44c47bc2418e7abdc3c15a273fd2a7da035f2c1b1b58cdba"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps.collider.json",
+      "bytes": 186,
+      "sha256": "3036c0df0f9035a777dfd4d741ad06e9f02eed02c208acbeb072bb783dba45c0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb",
+      "bytes": 26008,
+      "sha256": "598f170afad9d2959b7eb902f61d3d8caee1386645e34068c8a9a346b069500e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture.collider.json",
+      "bytes": 3358,
+      "sha256": "a52e3d7e488a243206470255c99d6dbee260c17d32a93b1d9892c84bdc8f09aa"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod0-6751d3831984.glb",
+      "bytes": 11996,
+      "sha256": "6751d3831984075ce06539cd0561919e1ff32b4d9fcfc2a60bbf8ddbf6baabb4"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod1-d4c857f157ed.glb",
+      "bytes": 6220,
+      "sha256": "d4c857f157ed0c0c6fe770546b9247a362872a0297777b6f29dadcac8db0ac60"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps.collider.json",
+      "bytes": 193,
+      "sha256": "b84b2864823f8c001563d55d78727072d9a342269f60b1dadc10aa6738b0bb94"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb",
+      "bytes": 76464,
+      "sha256": "1d4ec590b533e730137a5e96cfdf3bfe1482c2ba340929408363f556de6f5733"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault.collider.json",
+      "bytes": 10472,
+      "sha256": "dc64e4ba2fde5e7ddc06f9616424bc91a528ae5fa76a260b41dda71c32eea9aa"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb",
+      "bytes": 15808,
+      "sha256": "0b11402c322c229b06a4eb7bf55a92f28d54654c186df6e3e84352af1c3ca99f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning.collider.json",
+      "bytes": 2119,
+      "sha256": "97ea873a6dcdab08c2dfde3b6cf9f596e956182f7ebc6ccb362c63ee03b24128"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb",
+      "bytes": 16376,
+      "sha256": "a83dc0c60a48860c3dc2472d081b936490fcfb7882b4682c5ce2e174f6434dfa"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods.collider.json",
+      "bytes": 2166,
+      "sha256": "541f8a6b201e27321f75eea3a8c957b8f8ff3f280358011f0a193cc286a06850"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb",
+      "bytes": 21172,
+      "sha256": "78fca64759da7247e2476431231e2a48f3fd61f52ff3730891fa459b0ae39a2c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts.collider.json",
+      "bytes": 2742,
+      "sha256": "cf558c0882e158d089b161bd1211b0dfdb568acd38bf75a42a2fce349058b7bc"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb",
+      "bytes": 25988,
+      "sha256": "92174cf659f72d4308f35a3847d86d65479ff162b360879f09a53f1367064284"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables.collider.json",
+      "bytes": 3431,
+      "sha256": "79a13b68ce7a75ba3b3396fa6bee38c7a8a37968370d2f5591fc7345980233a5"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/placement-support.json",
+      "bytes": 40852,
+      "sha256": "bfa9ff9cab6f4f38c9d134ebb65c2fd6631a1fec0bd38c0d2bea1bf5487cca1e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb",
+      "bytes": 11684,
+      "sha256": "ec8d12464ff697f2742d0a0a98a61ac98ba10e912c7230be563a8885807cda34"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb.collider.json",
+      "bytes": 192,
+      "sha256": "5ab8d4a9c712672b52485b3d08e79de9a7c185f8d42c3b9b4f1c4ae3a6763d2f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb",
+      "bytes": 61112,
+      "sha256": "73b3e8167bb12aa91a6ad79879534bc08ab942f55a56313fc7a83656f65eefaa"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock.collider.json",
+      "bytes": 4940,
+      "sha256": "3a7be9185f7dd113fd2fdd782eee03fe47203ef6bb9ef8858a5c8cda8e6c0835"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb",
+      "bytes": 8080,
+      "sha256": "367102a59dc794b390c18d8691c1dc48e532faac98f2326abebf4ce89a8779d4"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E.collider.json",
+      "bytes": 973,
+      "sha256": "ed8f6700cb7c7a157c76965618311b7c5b6cf76bb3a49b9cacd15a1b696016e1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb",
+      "bytes": 3268,
+      "sha256": "12385c0c73cad8efd7d9a2a1ebd6b31ae2a70518d537ab2dadae94010a847ad0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N.collider.json",
+      "bytes": 345,
+      "sha256": "5c2be5e4ca22868315d421c18f4f08b33c3068d2c3f2ad58b796dc1516f20c27"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb",
+      "bytes": 3268,
+      "sha256": "e399d3b8ccf679c0a8f1c602e244440dd8d63d803dbd0ad28949a579d665d8b0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S.collider.json",
+      "bytes": 342,
+      "sha256": "8f2436da8e88f5fe88ed520796b17a71cfd91204cff52fab3352e6f28749de4d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb",
+      "bytes": 3268,
+      "sha256": "25566cf480da58c6f052278238a3fdee86f0601ff0879b5ceb01c02f4346bd37"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W.collider.json",
+      "bytes": 344,
+      "sha256": "1c5749d031e03434b75133287bca4495288b2e98df81cd867a3b8af96f73c834"
+    },
+    {
       "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb",
       "bytes": 3272,
       "sha256": "3ec651f98d23a10da4256cd64bdf79c72c69a04f4e39813b62df87ad2ead6dd7"
@@ -16160,6 +16440,16 @@
       "sha256": "3cbe161a60c731a07bb31d7b573f02a72a1ce74f288770a5a40cc7de8cde700b"
     },
     {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb",
+      "bytes": 74024,
+      "sha256": "ee06727f713ee2b858eb15764feb9713de389bbd98ba49bcd1b8c8f170fc87f6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json",
+      "bytes": 452,
+      "sha256": "690fa5520f6357cfa0db7b7a88035d3bd4e57fb08408326241b16f07be1c8a9f"
+    },
+    {
       "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb",
       "bytes": 47164,
       "sha256": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403"
@@ -16354,16 +16644,16 @@
         "uw.c.connected.r4-city-palace-road",
         "uw.c.connected.wall"
       ],
-      "VFiles": 309,
-      "VBytes": 13352599,
-      "SFiles": 274,
-      "SBytes": 687513,
+      "VFiles": 322,
+      "VBytes": 13709863,
+      "SFiles": 286,
+      "SBytes": 747109,
       "placedCost": {
-        "uniqueResources": 530,
-        "uniqueBytes": 12593577,
-        "instances": 614,
-        "triangleInstances": 202696,
-        "primitiveInstances": 1532
+        "uniqueResources": 554,
+        "uniqueBytes": 12975372,
+        "instances": 629,
+        "triangleInstances": 207528,
+        "primitiveInstances": 1565
       },
       "N": "unbound; zero granted permissions"
     }
@@ -16487,6 +16777,12 @@
       "chunkId": "uw.c.connected.dwarf-column-hall",
       "instanceId": "uw.c.connected.dwarf-column-hall.uw.c.native-fusion.dwarf-column-hall.shell.lava.i00",
       "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.lava",
+      "authority": "unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-trade",
+      "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.civic-water.i00",
+      "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-water",
       "authority": "unbound"
     },
     {

@@ -27216,12 +27216,12 @@
       "assets": [
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.ceiling",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.arch-bases",
           "owner": "C",
-          "revision": "f0fcf12d4dcf525a",
+          "revision": "0735293480bcf09f",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27229,11 +27229,97 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling-lod0-f0fcf12d4dcf.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling-lod0-f0fcf12d4dcf.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                18.675,
+                31.425,
+                0.0
+              ],
+              "max": [
+                29.325,
+                40.575,
+                0.6
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.arch-capitals",
+          "owner": "C",
+          "revision": "6cc3f1434451bda1",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                18.75,
+                31.505,
+                2.94
+              ],
+              "max": [
+                29.25,
+                40.495,
+                3.18
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.ceiling",
+          "owner": "C",
+          "revision": "815262553b30730a",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27251,7 +27337,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27259,12 +27345,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.floor",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-water",
           "owner": "C",
-          "revision": "a4cd0be48be77e81",
-          "kind": "fixed-static",
+          "revision": "9b88034cc3f23f9c",
+          "kind": "continuous-visual",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27272,11 +27358,97 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor-lod0-a4cd0be48be7.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor-lod0-a4cd0be48be7.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                23.08,
+                43.38,
+                0.48
+              ],
+              "max": [
+                24.92,
+                45.22,
+                0.505
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-well",
+          "owner": "C",
+          "revision": "105aae2d13d61551",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                22.5,
+                42.8,
+                0.0
+              ],
+              "max": [
+                25.5,
+                45.8,
+                0.95
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.floor",
+          "owner": "C",
+          "revision": "94269207cabeb19e",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27294,7 +27466,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/floor.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor.collider.json",
             "supportRequired": true
           },
           "anchors": [],
@@ -27302,12 +27474,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.lamps",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.lamps",
           "owner": "C",
           "revision": "7e2eb699341c8894",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27315,11 +27487,11 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod0-7e2eb699341c.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod0-7e2eb699341c.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod1-12e83a6055ca.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod1-12e83a6055ca.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27337,7 +27509,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27345,12 +27517,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.market-furniture",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-furniture",
           "owner": "C",
-          "revision": "82c71ba0ec5dec9f",
+          "revision": "598f170afad9d295",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27358,11 +27530,11 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture-lod0-82c71ba0ec5d.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture-lod0-82c71ba0ec5d.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27380,7 +27552,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27388,12 +27560,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.street-kerb",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-lamps",
           "owner": "C",
-          "revision": "75f5dddc34e50bcf",
+          "revision": "6751d3831984075c",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27401,11 +27573,269 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb-lod0-75f5dddc34e5.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod0-6751d3831984.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb-lod0-75f5dddc34e5.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod1-d4c857f157ed.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                19.11,
+                31.41,
+                2.34
+              ],
+              "max": [
+                28.89,
+                39.69,
+                2.76
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-vault",
+          "owner": "C",
+          "revision": "1d4ec590b533e730",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                18.675,
+                31.485,
+                0.0
+              ],
+              "max": [
+                29.325,
+                40.515,
+                8.22963
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-awning",
+          "owner": "C",
+          "revision": "0b11402c322c229b",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                14.31,
+                32.94,
+                2.66
+              ],
+              "max": [
+                33.69,
+                42.06,
+                2.78
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-goods",
+          "owner": "C",
+          "revision": "a83dc0c60a48860c",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                14.535,
+                33.49,
+                0.865
+              ],
+              "max": [
+                33.465,
+                41.51,
+                1.095
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-posts",
+          "owner": "C",
+          "revision": "78fca64759da7247",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                14.49,
+                33.09,
+                0.0
+              ],
+              "max": [
+                33.51,
+                41.91,
+                2.76
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-tables",
+          "owner": "C",
+          "revision": "92174cf659f72d43",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                14.5,
+                33.1,
+                0.0
+              ],
+              "max": [
+                33.5,
+                41.9,
+                0.86
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.street-kerb",
+          "owner": "C",
+          "revision": "ec8d12464ff697f2",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27423,7 +27853,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27431,12 +27861,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-E",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.vault-rock",
           "owner": "C",
-          "revision": "ecbb4c40c9283874",
+          "revision": "73b3e8167bb12aa9",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27444,11 +27874,54 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E-lod0-ecbb4c40c928.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E-lod0-ecbb4c40c928.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                0.68093,
+                2.60062,
+                6.9
+              ],
+              "max": [
+                47.31907,
+                47.39986,
+                9.0
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-E",
+          "owner": "C",
+          "revision": "367102a59dc794b3",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27466,7 +27939,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27474,12 +27947,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-N",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-N",
           "owner": "C",
-          "revision": "f3be276ca384719c",
+          "revision": "12385c0c73cad8ef",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27487,11 +27960,11 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N-lod0-f3be276ca384.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N-lod0-f3be276ca384.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27509,7 +27982,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27517,12 +27990,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-S",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-S",
           "owner": "C",
-          "revision": "ccc6960d016ab692",
+          "revision": "e399d3b8ccf679c0",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27530,11 +28003,11 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S-lod0-ccc6960d016a.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S-lod0-ccc6960d016a.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27552,7 +28025,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27560,12 +28033,12 @@
         },
         {
           "schemaVersion": 1,
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-W",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-W",
           "owner": "C",
-          "revision": "72b098e1c544831f",
+          "revision": "25566cf480da58c6",
           "kind": "fixed-static",
           "source": {
-            "path": "assets-source/world-v4/underground/native-fusion/r5-city-west-trade/recipe.json",
+            "path": "assets-source/world-v4/underground/native-fusion/r5b-city-west-trade/recipe.json",
             "licenseId": "CC0-1.0+local-original",
             "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
           },
@@ -27573,11 +28046,11 @@
             "lods": [
               {
                 "level": 0,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W-lod0-72b098e1c544.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb"
               },
               {
                 "level": 1,
-                "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W-lod0-72b098e1c544.glb"
+                "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb"
               }
             ],
             "materialFamily": "uw-vki-native-shell",
@@ -27595,7 +28068,7 @@
             }
           },
           "collision": {
-            "uri": "/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W.collider.json",
+            "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W.collider.json",
             "supportRequired": false
           },
           "anchors": [],
@@ -27729,12 +28202,55 @@
           },
           "anchors": [],
           "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-orepile",
+          "owner": "C",
+          "revision": "ee06727f713ee2b8",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_OrePile",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -0.65021812915802,
+                -0.5743401646614075,
+                -0.005000000819563866
+              ],
+              "max": [
+                0.6776059865951538,
+                0.5510374307632446,
+                1.1069960594177246
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
         }
       ],
       "instances": [
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.ceiling.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.ceiling",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.arch-bases.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.arch-bases",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27757,8 +28273,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.floor.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.floor",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.arch-capitals.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.arch-capitals",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27781,8 +28297,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.lamps.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.lamps",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.ceiling.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.ceiling",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27805,8 +28321,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.market-furniture.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.market-furniture",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.civic-water.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-water",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27829,8 +28345,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.street-kerb.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.street-kerb",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.civic-well.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-well",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27853,8 +28369,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.wall-E.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-E",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.floor",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27877,8 +28393,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.wall-N.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-N",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.lamps.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.lamps",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27901,8 +28417,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.wall-S.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-S",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.market-furniture.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-furniture",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27925,8 +28441,8 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.shell.wall-W.i00",
-          "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-W",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.market-lamps.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-lamps",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
           "transform": {
@@ -27949,7 +28465,271 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.000",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.market-vault.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.market-vault",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.merchant-awning.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-awning",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.merchant-goods.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-goods",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.merchant-posts.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-posts",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.merchant-tables.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-tables",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.street-kerb.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.street-kerb",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.vault-rock.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.vault-rock",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.wall-E.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-E",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.wall-N.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-N",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.wall-S.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-S",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.wall-W.i00",
+          "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.wall-W",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -99.5,
+              -96,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.000",
           "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -27973,7 +28753,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.001",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.001",
           "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -27997,7 +28777,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.002",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.002",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28021,7 +28801,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.003",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.003",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28045,7 +28825,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.004",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.004",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28069,7 +28849,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.005",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.005",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28093,7 +28873,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.006",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.006",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28117,7 +28897,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.007",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.007",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28141,7 +28921,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.008",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.008",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28165,7 +28945,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.009",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.009",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28189,7 +28969,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.010",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.010",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28213,7 +28993,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.011",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.011",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28237,7 +29017,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.012",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.012",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28261,7 +29041,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.013",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.013",
           "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28285,7 +29065,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.014",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.014",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28309,7 +29089,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.015",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.015",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28333,7 +29113,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.016",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.016",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28357,7 +29137,7 @@
           }
         },
         {
-          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5-city-west-trade.native.017",
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.017",
           "assetId": "uw.c.native-vki.prop-brazier-dwarf",
           "domainId": "underground/warrior-city",
           "chunkId": "uw.c.connected.r3-city-west-trade",
@@ -28377,6 +29157,102 @@
               1,
               1,
               1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.018",
+          "assetId": "uw.c.native-vki.prop-mine-orepile",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -83.7,
+              -61.080000000000005,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.56,
+              0.5,
+              0.56
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.019",
+          "assetId": "uw.c.native-vki.prop-mine-orepile",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -83.7,
+              -53.68,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.56,
+              0.5,
+              0.56
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.020",
+          "assetId": "uw.c.native-vki.prop-mine-orepile",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -67.3,
+              -61.080000000000005,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.56,
+              0.5,
+              0.56
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.native.021",
+          "assetId": "uw.c.native-vki.prop-mine-orepile",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "transform": {
+            "position": [
+              -67.3,
+              -53.68,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              0.56,
+              0.5,
+              0.56
             ]
           }
         }
@@ -37065,7 +37941,7 @@
       "source": "native-fusion"
     },
     {
-      "pack": "r5-city-west-trade",
+      "pack": "r5b-city-west-trade",
       "offsetENH": [
         -99.5,
         -96,
@@ -39307,7 +40183,7 @@
       }
     },
     {
-      "pack": "r5-city-west-trade",
+      "pack": "r5b-city-west-trade",
       "offsetENH": [
         -99.5,
         -96,
@@ -39329,6 +40205,21 @@
               9.0
             ]
           ]
+        },
+        {
+          "id": "market-arcade",
+          "bounds": [
+            [
+              14,
+              30,
+              0
+            ],
+            [
+              34,
+              47,
+              8.8
+            ]
+          ]
         }
       ],
       "localAnchors": {
@@ -39340,6 +40231,21 @@
         "E0": [
           47.35,
           24.0,
+          0
+        ],
+        "merchant-15.8": [
+          15.8,
+          32.1,
+          0
+        ],
+        "merchant-32.2": [
+          32.2,
+          32.1,
+          0
+        ],
+        "well-view": [
+          24,
+          40.9,
           0
         ]
       },
@@ -39425,6 +40331,116 @@
             [
               40.0,
               24,
+              0
+            ],
+            [
+              24,
+              24,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "market-arcade-return",
+          "points": [
+            [
+              24,
+              24,
+              0
+            ],
+            [
+              24,
+              31,
+              0
+            ],
+            [
+              24,
+              40.9,
+              0
+            ],
+            [
+              24,
+              31,
+              0
+            ],
+            [
+              24,
+              24,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "merchant-approach-15.8",
+          "points": [
+            [
+              24,
+              24,
+              0
+            ],
+            [
+              24,
+              29.7,
+              0
+            ],
+            [
+              15.8,
+              29.7,
+              0
+            ],
+            [
+              15.8,
+              32.1,
+              0
+            ],
+            [
+              15.8,
+              29.7,
+              0
+            ],
+            [
+              24,
+              29.7,
+              0
+            ],
+            [
+              24,
+              24,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "merchant-approach-32.2",
+          "points": [
+            [
+              24,
+              24,
+              0
+            ],
+            [
+              24,
+              29.7,
+              0
+            ],
+            [
+              32.2,
+              29.7,
+              0
+            ],
+            [
+              32.2,
+              32.1,
+              0
+            ],
+            [
+              32.2,
+              29.7,
+              0
+            ],
+            [
+              24,
+              29.7,
               0
             ],
             [
@@ -40056,7 +41072,7 @@
     },
     {
       "chunkId": "uw.c.connected.r3-city-west-trade",
-      "localSidecar": "/models/world-v4/underground/native-fusion/r5-city-west-trade/placement-support.json",
+      "localSidecar": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/placement-support.json",
       "offsetENH": [
         -99.5,
         -96,
@@ -42553,12 +43569,12 @@
       "warrior-residence": "r5-warrior-residence",
       "r2-city-house-bath": "r5-city-house-bath",
       "r2-city-house-workshop": "r5-city-house-workshop",
-      "warrior-tavern": "r5-warrior-tavern",
-      "r3-city-west-trade": "r5-city-west-trade",
-      "r2-city-house-residence": "r5-city-house-residence",
       "r2-city-house-guard": "r5-city-house-guard",
-      "warrior-forge": "r5-warrior-forge",
-      "warrior-market": "r5-warrior-market"
+      "r2-city-house-residence": "r5-city-house-residence",
+      "r3-city-west-trade": "r5b-city-west-trade",
+      "warrior-market": "r5-warrior-market",
+      "warrior-tavern": "r5-warrior-tavern",
+      "warrior-forge": "r5-warrior-forge"
     },
     "oldVariantsRetainedOnDisk": true
   }
