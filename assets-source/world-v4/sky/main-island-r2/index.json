@@ -46,9 +46,10 @@
           764.1974983215332
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
       "roomSource": "house-25",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-2",
@@ -81,9 +82,10 @@
           764.596920967102
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
       "roomSource": "house-89",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-3",
@@ -116,9 +118,10 @@
           763.6930723190308
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-105/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-105/support.json",
       "roomSource": "house-105",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-4",
@@ -151,9 +154,10 @@
           763.3864622116089
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-106/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-106/support.json",
       "roomSource": "house-106",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-5",
@@ -186,9 +190,10 @@
           763.9099063873291
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-220/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
       "roomSource": "house-220",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-6",
@@ -221,9 +226,10 @@
           762.6739273071289
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-246/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
       "roomSource": "house-246",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-7",
@@ -256,9 +262,10 @@
           764.1974945068359
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-255/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
       "roomSource": "house-255",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "main-house-8",
@@ -291,9 +298,10 @@
           762.4436836242676
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-257/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
       "roomSource": "house-257",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "port-waiting",
@@ -326,9 +334,10 @@
           764.1974983215332
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
       "roomSource": "house-25",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "port-service",
@@ -361,9 +370,10 @@
           764.596920967102
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
       "roomSource": "house-89",
-      "status": "same-source complete assembly; donor interior proof retained, new placement offline"
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     }
   ],
   "routes": [
@@ -849,5 +859,10 @@
   "instanceCount": 556,
   "uniqueAssets": 165,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5HousingRevision": {
+    "bodyCount": 10,
+    "selected": "D corrected body only; no duplicate donor shell",
+    "reference": "assets-source/world-v4/review-d-r5/housing/receipt.json"
+  }
 }

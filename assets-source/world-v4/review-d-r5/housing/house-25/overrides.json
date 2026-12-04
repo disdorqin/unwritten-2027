@@ -1,0 +1,10 @@
+{
+  "house-25-f0-prop1": {
+    "position": [
+      1.6,
+      2.1,
+      0.0
+    ],
+    "reason": "actual table obstruction; retain original size, yaw, model and room"
+  }
+}

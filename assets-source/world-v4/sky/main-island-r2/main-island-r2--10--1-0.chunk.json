@@ -77,12 +77,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
       "owner": "D",
-      "revision": "04ca5ca7e4647d1e",
+      "revision": "b152ea88180885be",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -90,11 +90,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-25/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-25/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-25/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-25/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -112,7 +112,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -1013,7 +1013,7 @@
   "instances": [
     {
       "instanceId": "port-waiting-house-25",
-      "assetId": "uw.sky.dwelling.25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
       "domainId": "sky",
       "chunkId": "main-island-r2--10--1-0",
       "transform": {
@@ -1042,8 +1042,8 @@
       "chunkId": "main-island-r2--10--1-0",
       "transform": {
         "position": [
-          -610.2500004766907,
-          -55.727111090118875,
+          -609.8002924569885,
+          -56.45989271017372,
           750.0
         ],
         "rotation": [

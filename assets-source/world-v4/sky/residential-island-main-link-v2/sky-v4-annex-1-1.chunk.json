@@ -450,12 +450,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.255",
+      "assetId": "uw.sky.dwelling.255.d-r5-aligned",
       "owner": "D",
-      "revision": "f817229273a4c373",
+      "revision": "6623a8df0aaff795",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -463,11 +463,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-255/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-255/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-255/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-255/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -485,7 +485,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-255/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -749,12 +749,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.257",
+      "assetId": "uw.sky.dwelling.257.d-r5-aligned",
       "owner": "D",
-      "revision": "ed7fc7ecee995cd6",
+      "revision": "e0befac483f3cea3",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -762,11 +762,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-257/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-257/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-257/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-257/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -784,7 +784,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-257/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -1386,7 +1386,7 @@
       "chunkId": "sky-v4-annex-1-1"
     },
     {
-      "assetId": "uw.sky.dwelling.255",
+      "assetId": "uw.sky.dwelling.255.d-r5-aligned",
       "instanceId": "annex-house-255",
       "transform": {
         "position": [
@@ -2424,7 +2424,7 @@
       "chunkId": "sky-v4-annex-1-1"
     },
     {
-      "assetId": "uw.sky.dwelling.257",
+      "assetId": "uw.sky.dwelling.257.d-r5-aligned",
       "instanceId": "annex-house-257",
       "transform": {
         "position": [

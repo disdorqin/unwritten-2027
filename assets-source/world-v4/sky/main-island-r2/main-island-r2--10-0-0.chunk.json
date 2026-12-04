@@ -17,12 +17,12 @@
   "assets": [
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
       "owner": "D",
-      "revision": "4bc4281f13b04255",
+      "revision": "125fb82987893a86",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -30,11 +30,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-89/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-89/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-89/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-89/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -52,7 +52,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -595,7 +595,7 @@
   "instances": [
     {
       "instanceId": "port-service-house-89",
-      "assetId": "uw.sky.dwelling.89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
       "domainId": "sky",
       "chunkId": "main-island-r2--10-0-0",
       "transform": {

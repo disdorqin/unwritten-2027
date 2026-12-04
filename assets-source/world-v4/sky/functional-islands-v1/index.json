@@ -112,14 +112,14 @@
     {
       "id": "seed-archive",
       "island": "ecology",
-      "assetId": "uw.sky.dwelling.25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
       "entranceENH": [
         214.0,
         280.0,
         750.0
       ],
       "yaw": -1.505648764431957,
-      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
       "occupiedBounds": {
         "min": [
           212.31833128471354,
@@ -131,19 +131,20 @@
           285.8130193009164,
           764.1974983215332
         ]
-      }
+      },
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "engineering-store",
       "island": "craft",
-      "assetId": "uw.sky.dwelling.89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
       "entranceENH": [
         402.0,
         80.0,
         750.0
       ],
       "yaw": 1.3711333911513985,
-      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
       "occupiedBounds": {
         "min": [
           391.34831736476696,
@@ -155,7 +156,8 @@
           92.68701550979779,
           764.596920967102
         ]
-      }
+      },
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     }
   ],
   "walkRoutes": {
@@ -412,5 +414,10 @@
     "P": "both bridge destinations prewarm from prior tile",
     "N": "none; no registered domain or runtime",
     "cache": "source URI/hash, shared prototypes; no engine changes"
+  },
+  "r5HousingRevision": {
+    "bodyCount": 2,
+    "selected": "D corrected body only; no duplicate donor shell",
+    "reference": "assets-source/world-v4/review-d-r5/housing/receipt.json"
   }
 }

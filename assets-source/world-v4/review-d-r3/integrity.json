@@ -2,21 +2,21 @@
   "groups": [
     {
       "package": "sky/main-island-r2",
-      "sourceIndexSha256": "4c37bd10325bd73f8fbce61a2a5e2bc5742cc3da6dcdc61e82a3e03944dd891b",
+      "sourceIndexSha256": "40f21d92b0dca4b7f5d34d659fbe53c09da9a9e3e99ab10b4f02713d9f7c4299",
       "selectedChunks": 97,
       "selectedInstances": 556,
       "directAssets": 165
     },
     {
       "package": "sky/residential-island-main-link-v2",
-      "sourceIndexSha256": "6302818d1644ba5057b3e5a24a37b9c6c0b744a70d7daa671593736d7fcea643",
+      "sourceIndexSha256": "eedb3a85bd769fb38af6e579b080b8754474e2ab13be4623c8761d8c895612b3",
       "selectedChunks": 4,
       "selectedInstances": 377,
       "directAssets": 78
     },
     {
       "package": "sky/functional-islands-v1",
-      "sourceIndexSha256": "ce1f88289ef0e761d98975cfab018b7ecc8e3a25151592510bf83608a5de84e1",
+      "sourceIndexSha256": "2f6453316168f935eba64d9086e3bfd290ab80b12707b843556770224d1f62ae",
       "selectedChunks": 10,
       "selectedInstances": 159,
       "directAssets": 49
@@ -159,7 +159,7 @@
   "selectedInstances": 2430,
   "selectedChunkCount": 676,
   "uniqueGlbFiles": 1421,
-  "uniqueGlbBytes": 151997144,
+  "uniqueGlbBytes": 152010300,
   "uniqueSupportFiles": 788,
   "visualFiles": {
     "/models/world-v4/sky/main-island-r2/main-terrain--1--1-lod0.glb": {
@@ -226,65 +226,21 @@
       "sha256": "075ba827da0bf77401200d05f6465e49871f85ac3cea7b77d3bd9946d44424a2",
       "bytes": 5140
     },
-    "/models/world-v4/sky/three-source-v1/parts/casement_01.glb": {
-      "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b",
-      "bytes": 5544
-    },
-    "/models/world-v4/sky/functional-islands-v1/bridge-lod0.glb": {
-      "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3",
-      "bytes": 29792
-    },
-    "/models/world-v4/sky/functional-islands-v1/bridge-lod1.glb": {
-      "sha256": "cbdcd4f17a16e02ccd5e697e0f889de69b063d6c10ff6c87533358ecfbf39ef4",
-      "bytes": 16732
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-10.glb": {
-      "sha256": "0c5848a0f3c8fcab19dc8bf2f83a7bcd85010a7d8a7ab7ab0bdd7c4ce8f7e637",
-      "bytes": 23516
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-4.glb": {
-      "sha256": "8a822694e47b3e119d9b5590f27595034db44ee0728b758dc744c956b17c1a8b",
-      "bytes": 35852
-    },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Form_150.glb": {
-      "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4",
-      "bytes": 25816
-    },
     "/models/world-v4/sky/three-source-v1/house-25/door-11.glb": {
       "sha256": "c80a89a7d7cac15b8078a51eb3b30960fde7767d53036d966f2f0ef22932092e",
       "bytes": 23524
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-0.glb": {
-      "sha256": "01eb5e74a75dada3d1a2bdc3aa4ee132d90cf2b4f0bc0165fa181cfb7a1de002",
-      "bytes": 25152
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-1.glb": {
-      "sha256": "3c39da49ad6ebe28baba7037b09323db4112f8dd1fac81d3220a41d1e678cbca",
-      "bytes": 23524
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-3.glb": {
-      "sha256": "72eccfc349cbf8441235b63240f8b5b2b09c41e89997e09896b8bba504654edd",
-      "bytes": 25152
     },
     "/models/world-v4/sky/three-source-v1/house-25/door-2.glb": {
       "sha256": "c5b4577ad63b4404f4b766acdd6716d49d303048a520d4038436825bb2089999",
       "bytes": 23520
     },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb": {
-      "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b",
-      "bytes": 50444
+    "/models/world-v4/sky/three-source-v1/house-25/door-7.glb": {
+      "sha256": "e3b8e1141e9f0ec2c04f0eee952a1c2c026ef42221b9cde0354f0231c1e65641",
+      "bytes": 25152
     },
-    "/models/world-v4/sky/three-source-v1/house-25/door-9.glb": {
-      "sha256": "6bbdb17e0091c72285b59753b4dc914ec5977cfdb72972d67c5bd12dacf89f06",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-5.glb": {
-      "sha256": "528c9fff59f935841adce3a5a8c5ee6cfb5cf546a641fb3a66ae9c60176d2382",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb": {
-      "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a",
-      "bytes": 61668
+    "/models/world-v4/sky/three-source-v1/house-25/door-10.glb": {
+      "sha256": "0c5848a0f3c8fcab19dc8bf2f83a7bcd85010a7d8a7ab7ab0bdd7c4ce8f7e637",
+      "bytes": 23516
     },
     "/models/world-v4/sky/main-island-r2/port-terrain--10--1-lod0.glb": {
       "sha256": "712869d53d621f2a6f15870203726eb65deee656122f1c326174f87b002e562c",
@@ -294,45 +250,89 @@
       "sha256": "4ea5d6d47986d598826f70ec8c9987e0998834912c450fb05861a705f5afb7bb",
       "bytes": 5412
     },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Bed_Box.glb": {
-      "sha256": "dce6e86df5e36b791ab08de92172464448bed11bac31528b772c8b278db55e88",
-      "bytes": 113484
-    },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Barrel.glb": {
-      "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35",
-      "bytes": 64832
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/static.glb": {
-      "sha256": "d8f4559946af158c6b1a6230faac627a7bd935b260bffa483c5d22d5ce07570e",
+    "/models/world-v4/sky/three-source-v1/house-25/d-r5-aligned/static.glb": {
+      "sha256": "4d82115528d93fa0a6c6c705b3190cc366fbbe43e234e07c2d04f8fc9ba96d53",
       "bytes": 4227044
     },
-    "/models/world-v4/sky/three-source-v1/house-25/lod1.glb": {
-      "sha256": "53a9e67ebda1872aa4f2dc95586f609e4ffe32f601ed9e427ad9e940e1217e01",
+    "/models/world-v4/sky/three-source-v1/house-25/d-r5-aligned/lod1.glb": {
+      "sha256": "03efccb2aeda5fb3d117843e67181977397c8415919187bd039f1eb5a219530c",
       "bytes": 3824836
-    },
-    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb": {
-      "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95",
-      "bytes": 83148
-    },
-    "/models/world-v4/sky/three-source-v1/house-89/door-2.glb": {
-      "sha256": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8",
-      "bytes": 26784
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-6.glb": {
-      "sha256": "fdfc332c987a47ef3ac5fea964d8c79cb5b73162128ae2e088fb64f63a5d5d6c",
-      "bytes": 25156
-    },
-    "/models/world-v4/sky/three-source-v1/house-25/door-7.glb": {
-      "sha256": "e3b8e1141e9f0ec2c04f0eee952a1c2c026ef42221b9cde0354f0231c1e65641",
-      "bytes": 25152
     },
     "/models/world-v4/sky/three-source-v1/house-89/door-4.glb": {
       "sha256": "303e4c54b81b7fb1a3b88e055a280c1070bcd98f7e426f8fc7f8e133c5d239ba",
       "bytes": 25152
     },
+    "/models/world-v4/sky/three-source-v1/house-25/door-4.glb": {
+      "sha256": "8a822694e47b3e119d9b5590f27595034db44ee0728b758dc744c956b17c1a8b",
+      "bytes": 35852
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Form_150.glb": {
+      "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4",
+      "bytes": 25816
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Bed_Box.glb": {
+      "sha256": "dce6e86df5e36b791ab08de92172464448bed11bac31528b772c8b278db55e88",
+      "bytes": 113484
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-0.glb": {
+      "sha256": "01eb5e74a75dada3d1a2bdc3aa4ee132d90cf2b4f0bc0165fa181cfb7a1de002",
+      "bytes": 25152
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-5.glb": {
+      "sha256": "528c9fff59f935841adce3a5a8c5ee6cfb5cf546a641fb3a66ae9c60176d2382",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/functional-islands-v1/bridge-lod0.glb": {
+      "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3",
+      "bytes": 29792
+    },
+    "/models/world-v4/sky/functional-islands-v1/bridge-lod1.glb": {
+      "sha256": "cbdcd4f17a16e02ccd5e697e0f889de69b063d6c10ff6c87533358ecfbf39ef4",
+      "bytes": 16732
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-6.glb": {
+      "sha256": "fdfc332c987a47ef3ac5fea964d8c79cb5b73162128ae2e088fb64f63a5d5d6c",
+      "bytes": 25156
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb": {
+      "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b",
+      "bytes": 50444
+    },
+    "/models/world-v4/sky/three-source-v1/house-89/door-2.glb": {
+      "sha256": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8",
+      "bytes": 26784
+    },
+    "/models/world-v4/sky/three-source-v1/parts/casement_01.glb": {
+      "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b",
+      "bytes": 5544
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-3.glb": {
+      "sha256": "72eccfc349cbf8441235b63240f8b5b2b09c41e89997e09896b8bba504654edd",
+      "bytes": 25152
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb": {
+      "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95",
+      "bytes": 83148
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-9.glb": {
+      "sha256": "6bbdb17e0091c72285b59753b4dc914ec5977cfdb72972d67c5bd12dacf89f06",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-25/door-1.glb": {
+      "sha256": "3c39da49ad6ebe28baba7037b09323db4112f8dd1fac81d3220a41d1e678cbca",
+      "bytes": 23524
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb": {
+      "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a",
+      "bytes": 61668
+    },
     "/models/world-v4/sky/three-source-v1/house-25/door-8.glb": {
       "sha256": "e3cbe155ca25e403947a8ce35fc68986128a4033f94053f6e9416047611623ec",
       "bytes": 23516
+    },
+    "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Barrel.glb": {
+      "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35",
+      "bytes": 64832
     },
     "/models/world-v4/sky/main-island-r2/port-terrain--10--2-lod0.glb": {
       "sha256": "13ca33cbfed13689e687b98ef2b9d8966e5dd460c3d8f8568222d6acdd169b2b",
@@ -340,26 +340,6 @@
     },
     "/models/world-v4/sky/main-island-r2/port-terrain--10--2-lod1.glb": {
       "sha256": "edddbee4e9e50587fa4bda3e94bb08cbf2d876381ffc21029f7e9164c25dec84",
-      "bytes": 4552
-    },
-    "/models/world-v4/sky/three-source-v1/house-89/static.glb": {
-      "sha256": "1dbc091bf6250da6b907a954f4db0741f70b5939a248fa7ac5d93eb45aa25049",
-      "bytes": 3489272
-    },
-    "/models/world-v4/sky/three-source-v1/house-89/lod1.glb": {
-      "sha256": "f1b8a3d912648e4fe3092b020cde0613a7feadfcf929dc873188aaebd021a893",
-      "bytes": 3209248
-    },
-    "/models/world-v4/sky/three-source-v1/house-89/door-5.glb": {
-      "sha256": "3bda7d17cdb21c6c0067bdb361d466943b9a7748ceb58654dd8ecf05ad302c32",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod0.glb": {
-      "sha256": "d7632913f5afa831212b5cc24dcf96fe3d00266e41cd943bf969677121bdaa01",
-      "bytes": 11276
-    },
-    "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod1.glb": {
-      "sha256": "55c96409bfbb07c50f7646f961048492cbbc3e4c4e324c8073d580413b6a6920",
       "bytes": 4552
     },
     "/models/world-v4/sky/three-source-v1/house-89/door-1.glb": {
@@ -370,17 +350,29 @@
       "sha256": "a51ac1605e0df2b450fdaf78a4be7910f2e6a522b995b14447ea9c663f6eedc8",
       "bytes": 23524
     },
+    "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod0.glb": {
+      "sha256": "d7632913f5afa831212b5cc24dcf96fe3d00266e41cd943bf969677121bdaa01",
+      "bytes": 11276
+    },
+    "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod1.glb": {
+      "sha256": "55c96409bfbb07c50f7646f961048492cbbc3e4c4e324c8073d580413b6a6920",
+      "bytes": 4552
+    },
+    "/models/world-v4/sky/three-source-v1/house-89/door-5.glb": {
+      "sha256": "3bda7d17cdb21c6c0067bdb361d466943b9a7748ceb58654dd8ecf05ad302c32",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-89/d-r5-aligned/static.glb": {
+      "sha256": "5b262b4c40430d073d0cc6b1830e6a5c0bd35a32989d517ae79cfeab69e74fb4",
+      "bytes": 3489272
+    },
+    "/models/world-v4/sky/three-source-v1/house-89/d-r5-aligned/lod1.glb": {
+      "sha256": "ab145b3a5165d25f8b0ca6d3b40bf6dec92624a3f4a554a65584891861e0f2a3",
+      "bytes": 3209248
+    },
     "/models/world-v4/sky/three-source-v1/house-89/door-0.glb": {
       "sha256": "e6e1a9b0236d9a4288f0b7288ce656c33d83c3f38203deb0fdcced81a4803498",
       "bytes": 25152
-    },
-    "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod0.glb": {
-      "sha256": "2f6243d32d059ef872ea570a6717f68c3ce83f31ef709b2c1a6ec68a0bca3111",
-      "bytes": 16276
-    },
-    "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod1.glb": {
-      "sha256": "05afb611ed1a80e616f57307ebbc23affe2aa6b9c6d6b222d15d5a96f873f31d",
-      "bytes": 4748
     },
     "/models/world-v4/sky/main-island-r2/pavilion-lod0.glb": {
       "sha256": "2ebeca5e7061c93671555b10f191dab3542aa380ca8a7af45a1472e0eb82b5c6",
@@ -389,6 +381,14 @@
     "/models/world-v4/sky/main-island-r2/pavilion-lod1.glb": {
       "sha256": "1de9a6631dc38fb0e699eedb38bea3821367476cbf694b39b31fe52e83fb41bb",
       "bytes": 2492
+    },
+    "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod0.glb": {
+      "sha256": "2f6243d32d059ef872ea570a6717f68c3ce83f31ef709b2c1a6ec68a0bca3111",
+      "bytes": 16276
+    },
+    "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod1.glb": {
+      "sha256": "05afb611ed1a80e616f57307ebbc23affe2aa6b9c6d6b222d15d5a96f873f31d",
+      "bytes": 4748
     },
     "/models/world-v4/sky/main-island-r2/port-terrain--11--2-lod0.glb": {
       "sha256": "52fbdbca5a7416f860b49d31e656d0213d75b3a912d9d3e068cf8490582176f1",
@@ -646,65 +646,53 @@
       "sha256": "341ef3d3ad9690d7ea7dfbfb16f7f21671d382037350a6d61005f2207502e969",
       "bytes": 5140
     },
-    "/models/world-v4/sky/three-source-v1/house-257/door-2.glb": {
-      "sha256": "59436c7d9b3ff8219245899479cd6ec16eda3cbf340176b404a48053cd69437a",
-      "bytes": 25156
+    "/models/world-v4/sky/three-source-v1/house-257/door-1.glb": {
+      "sha256": "23bc911c7252df778aa30f2180af87c110209f3b7178caf5178476f01e983fd1",
+      "bytes": 23520
     },
     "/models/world-v4/sky/three-source-v1/house-106/door-3.glb": {
       "sha256": "9e742e7f13938f44d6f22c79a0c14ab50bd812af4d2d0d814dae03a4add566be",
       "bytes": 23524
     },
-    "/models/world-v4/sky/three-source-v1/house-257/door-3.glb": {
-      "sha256": "1b2f7f3c11529abaf8510c892316852ff7755ea6c9e84b11570b925e92cc4805",
-      "bytes": 35856
+    "/models/world-v4/sky/three-source-v1/house-106/door-0.glb": {
+      "sha256": "ed2594fcb7ee60a1197319bdf259266c6b051b4cbf217ed809b26c7557a11fcb",
+      "bytes": 25156
     },
-    "/models/world-v4/sky/three-source-v1/house-257/door-6.glb": {
-      "sha256": "fc497348a85a55453b2ff6ac222ad22b24336cc1afa2a6ebe602f73655ee6e32",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/house-257/static.glb": {
-      "sha256": "8e8c6f3478f8bacebca3061c037385e41e3f038d78d4a30589a84393f6b02a88",
+    "/models/world-v4/sky/three-source-v1/house-257/d-r5-aligned/static.glb": {
+      "sha256": "8410ab4202d91ac1cd6ab7af329d792c22270646ee8bf20492a847c62ef9c825",
       "bytes": 2624060
     },
-    "/models/world-v4/sky/three-source-v1/house-257/lod1.glb": {
-      "sha256": "da3db26b00b4f6051e3d9894e9a970baac0ba2ce9eaf1658d29690d15e8c6fce",
+    "/models/world-v4/sky/three-source-v1/house-257/d-r5-aligned/lod1.glb": {
+      "sha256": "4519684195daade4d2c92e47e2b2b50f6a1986b9c0d2174c467812ad4b3c7c6e",
       "bytes": 2561148
     },
     "/models/world-v4/sky/three-source-v1/house-257/door-4.glb": {
       "sha256": "f39210104daaef8cdba515e549c05b4f435b185b1a22329eab1f80adb4ef2acd",
       "bytes": 23520
     },
-    "/models/world-v4/sky/three-source-v1/house-106/door-1.glb": {
-      "sha256": "fc5940531e0ac2fbe4f88a6923dfd0d8171d2c34483af4cdbe9db900e2a039e7",
-      "bytes": 23524
-    },
-    "/models/world-v4/sky/three-source-v1/house-106/static.glb": {
-      "sha256": "c749557a3211bb14d354e0602f54697bdc3436c310154cdd3af662b4312a4ae4",
-      "bytes": 2644308
-    },
-    "/models/world-v4/sky/three-source-v1/house-106/lod1.glb": {
-      "sha256": "b97a256ca496f5eb4fd18f5cf14bbf6b017d2114b3f1b1c99f65d497492b1d2a",
-      "bytes": 2548252
-    },
     "/models/world-v4/sky/three-source-v1/house-106/door-4.glb": {
       "sha256": "42237a0e857047d2b5f6fe10951d5199cb5033f39d3f7ffa28b460e9cfeeaaab",
+      "bytes": 25152
+    },
+    "/models/world-v4/sky/three-source-v1/house-106/d-r5-aligned/static.glb": {
+      "sha256": "50b7401fb2588f833ca37498a07e6048b6417877dccf668d694f2b961b9d27ef",
+      "bytes": 2644308
+    },
+    "/models/world-v4/sky/three-source-v1/house-106/d-r5-aligned/lod1.glb": {
+      "sha256": "a87e167ad46a7b1fb80146c559c58734f9d1368fc13eb898dc5e6d3433bc4509",
+      "bytes": 2548252
+    },
+    "/models/world-v4/sky/three-source-v1/house-257/door-6.glb": {
+      "sha256": "fc497348a85a55453b2ff6ac222ad22b24336cc1afa2a6ebe602f73655ee6e32",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-257/door-0.glb": {
+      "sha256": "0e702e126c20844eb16dbd8ab1de3f1b3a610dccdd074a1244c7944b7b409977",
       "bytes": 25152
     },
     "/models/world-v4/sky/three-source-v1/house-106/door-2.glb": {
       "sha256": "33257168cedc2b8e1b9e49d3147494994e02dd37c287ed8c8047c78ffad98674",
       "bytes": 38180
-    },
-    "/models/world-v4/sky/three-source-v1/house-257/door-5.glb": {
-      "sha256": "9d13afd1f0a0c6c454b5e74672f529c2455e90d2f25730f4ee498100bd23d9cd",
-      "bytes": 25156
-    },
-    "/models/world-v4/sky/three-source-v1/house-106/door-0.glb": {
-      "sha256": "ed2594fcb7ee60a1197319bdf259266c6b051b4cbf217ed809b26c7557a11fcb",
-      "bytes": 25156
-    },
-    "/models/world-v4/sky/three-source-v1/house-257/door-1.glb": {
-      "sha256": "23bc911c7252df778aa30f2180af87c110209f3b7178caf5178476f01e983fd1",
-      "bytes": 23520
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--5--1-lod0.glb": {
       "sha256": "04d831c28f7e018472f2941d59124fb1f46eeb138c8f3918d4d52499b1b0018c",
@@ -714,9 +702,21 @@
       "sha256": "51bc2a6f9574d11f24753ee75be05c9fd57d5551fd0d8a806770c4d75f30517f",
       "bytes": 4748
     },
-    "/models/world-v4/sky/three-source-v1/house-257/door-0.glb": {
-      "sha256": "0e702e126c20844eb16dbd8ab1de3f1b3a610dccdd074a1244c7944b7b409977",
-      "bytes": 25152
+    "/models/world-v4/sky/three-source-v1/house-106/door-1.glb": {
+      "sha256": "fc5940531e0ac2fbe4f88a6923dfd0d8171d2c34483af4cdbe9db900e2a039e7",
+      "bytes": 23524
+    },
+    "/models/world-v4/sky/three-source-v1/house-257/door-5.glb": {
+      "sha256": "9d13afd1f0a0c6c454b5e74672f529c2455e90d2f25730f4ee498100bd23d9cd",
+      "bytes": 25156
+    },
+    "/models/world-v4/sky/three-source-v1/house-257/door-3.glb": {
+      "sha256": "1b2f7f3c11529abaf8510c892316852ff7755ea6c9e84b11570b925e92cc4805",
+      "bytes": 35856
+    },
+    "/models/world-v4/sky/three-source-v1/house-257/door-2.glb": {
+      "sha256": "59436c7d9b3ff8219245899479cd6ec16eda3cbf340176b404a48053cd69437a",
+      "bytes": 25156
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--5--2-lod0.glb": {
       "sha256": "2e821215c4d8871bbf27767216738138146145dd05c851b04d6321c1a49abf7f",
@@ -774,17 +774,61 @@
       "sha256": "f3e3e8770cbd5cab9aa0f6dd17017fe9e79ca64c45d671ecc12dc75554102314",
       "bytes": 5140
     },
+    "/models/world-v4/sky/three-source-v1/house-105/door-1.glb": {
+      "sha256": "8473c40b8f8725813ab7d8c6cede74ea00e21f5d65b32e06b930aa12306353fb",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-255/door-2.glb": {
+      "sha256": "a506264604c9cbe995bb8facd88805d817797863d6e2afee4f4f097f64851d2e",
+      "bytes": 35856
+    },
+    "/models/world-v4/sky/three-source-v1/house-255/door-5.glb": {
+      "sha256": "3a35979e120837b1ea41c7b259143551dc0927b564c9413c81aee917aeefeac8",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/door-5.glb": {
+      "sha256": "6ca9e69d0282de9ad13e726593c71fc05c5a1a13173464520034b03a8945b3b7",
+      "bytes": 25152
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/door-4.glb": {
+      "sha256": "2b46da6a5089cf0c9f8ebd43ea46c044152bcc3a5670034725f4f1d9359a78a5",
+      "bytes": 23520
+    },
     "/models/world-v4/sky/three-source-v1/house-255/door-4.glb": {
       "sha256": "68ad233453caeda05cd5d8925af68c867e507004ec4b9b71bdda7c59baf87674",
       "bytes": 23520
     },
-    "/models/world-v4/sky/three-source-v1/house-105/door-0.glb": {
-      "sha256": "2845b1a02b633f1041e427d9c70aa35791453a800b09d180bda265ae6125d0ab",
-      "bytes": 25152
+    "/models/world-v4/sky/three-source-v1/house-255/d-r5-aligned/static.glb": {
+      "sha256": "86596756947dbc8325814257042d640c85f84fc1d4e5b392ec52de1f5b936ab0",
+      "bytes": 3184824
+    },
+    "/models/world-v4/sky/three-source-v1/house-255/d-r5-aligned/lod1.glb": {
+      "sha256": "40d80367e4c1138ebfc5e2875a4b930960515cd7173c6b96830ae6845e2249f2",
+      "bytes": 3065024
+    },
+    "/models/world-v4/sky/three-source-v1/house-255/door-3.glb": {
+      "sha256": "8819104185aa8b99e528bb7ef7cc0889adaa3b00f1aea4f5c7ec446dc496e5dd",
+      "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/d-r5-aligned/static.glb": {
+      "sha256": "0f043abe18c4360de0247f02f8df11b23c6e08bb0f7470aac14100baa91b6590",
+      "bytes": 2603016
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/d-r5-aligned/lod1.glb": {
+      "sha256": "9045eaafabd55ad9e4a258884e7e6ce3b9c970a0ee2211e09179c8843ea57ca5",
+      "bytes": 2468028
     },
     "/models/world-v4/sky/three-source-v1/house-105/door-3.glb": {
       "sha256": "677fb58444a0aa97946f2266732f422ab0022de4c26087075353d86c04278c01",
       "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/door-2.glb": {
+      "sha256": "b6cde50beb1f3e3ba5769215029b21a04a3d590093aab9eff3813536a59ae1cb",
+      "bytes": 23516
+    },
+    "/models/world-v4/sky/three-source-v1/house-105/door-0.glb": {
+      "sha256": "2845b1a02b633f1041e427d9c70aa35791453a800b09d180bda265ae6125d0ab",
+      "bytes": 25152
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--6--1-lod0.glb": {
       "sha256": "dfea8bc0bd3da41c594eac5624fc05b2c0b729ecefce5925995e71d0622ac21d",
@@ -794,57 +838,13 @@
       "sha256": "3b3e97ed069405ee4e1d69a5d549c2c4695f78fadffecd1515796820dbfd9379",
       "bytes": 4748
     },
-    "/models/world-v4/sky/three-source-v1/house-105/door-5.glb": {
-      "sha256": "6ca9e69d0282de9ad13e726593c71fc05c5a1a13173464520034b03a8945b3b7",
-      "bytes": 25152
-    },
     "/models/world-v4/sky/three-source-v1/house-255/door-0.glb": {
       "sha256": "bc07e53bd52c820d553c029fbba7103dd271bf333cb87b5960d925c3d49e37fc",
       "bytes": 25152
     },
-    "/models/world-v4/sky/three-source-v1/house-105/door-2.glb": {
-      "sha256": "b6cde50beb1f3e3ba5769215029b21a04a3d590093aab9eff3813536a59ae1cb",
-      "bytes": 23516
-    },
-    "/models/world-v4/sky/three-source-v1/house-105/static.glb": {
-      "sha256": "f07d1863ed006f8a931d37b9ef9f0c324c413aa35a1484e7162d9415a16baf47",
-      "bytes": 2598068
-    },
-    "/models/world-v4/sky/three-source-v1/house-105/lod1.glb": {
-      "sha256": "468d4941e43e7f2a68cffa5ece8f274b91a94b98103e1bde700542711503e746",
-      "bytes": 2459820
-    },
-    "/models/world-v4/sky/three-source-v1/house-255/door-2.glb": {
-      "sha256": "a506264604c9cbe995bb8facd88805d817797863d6e2afee4f4f097f64851d2e",
-      "bytes": 35856
-    },
-    "/models/world-v4/sky/three-source-v1/house-105/door-1.glb": {
-      "sha256": "8473c40b8f8725813ab7d8c6cede74ea00e21f5d65b32e06b930aa12306353fb",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/house-255/door-5.glb": {
-      "sha256": "3a35979e120837b1ea41c7b259143551dc0927b564c9413c81aee917aeefeac8",
-      "bytes": 23520
-    },
     "/models/world-v4/sky/three-source-v1/house-255/door-1.glb": {
       "sha256": "473c0aba3488204304b2f9a69faf24fd78fc5904ce348158c7da52b4a85d4aa9",
       "bytes": 25152
-    },
-    "/models/world-v4/sky/three-source-v1/house-105/door-4.glb": {
-      "sha256": "2b46da6a5089cf0c9f8ebd43ea46c044152bcc3a5670034725f4f1d9359a78a5",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/house-255/door-3.glb": {
-      "sha256": "8819104185aa8b99e528bb7ef7cc0889adaa3b00f1aea4f5c7ec446dc496e5dd",
-      "bytes": 23520
-    },
-    "/models/world-v4/sky/three-source-v1/house-255/static.glb": {
-      "sha256": "04d381eedcea91a1e27407cec8ee239f5864345b6a202af36142e015604c7277",
-      "bytes": 3184824
-    },
-    "/models/world-v4/sky/three-source-v1/house-255/lod1.glb": {
-      "sha256": "fbd109f9b94f0707593e6f6227dda6f9b5ba8359bd513651382121c46a674827",
-      "bytes": 3065024
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--6--2-lod0.glb": {
       "sha256": "abafedb2e9aab91f6916319d260e20a38c6ebba047164ebafa80bea29eecbe8b",
@@ -902,41 +902,13 @@
       "sha256": "3028c632c1a1524a721a0a54474e6726c273af0e8b6460bd39ff9f5680c577bc",
       "bytes": 5140
     },
-    "/models/world-v4/sky/three-source-v1/house-246/door-3.glb": {
-      "sha256": "156b3ee184e99f600221648f79fb1f3b164c919f0918bbeb1e41fd19d5f0621c",
-      "bytes": 25152
-    },
-    "/models/world-v4/sky/three-source-v1/house-220/door-0.glb": {
-      "sha256": "8f9b0c5e8b5602fb83e5ccf49907838c2c9bfd1a6f9fc8a7fc39808e79a23dd8",
-      "bytes": 37068
-    },
-    "/models/world-v4/sky/three-source-v1/house-246/static.glb": {
-      "sha256": "a2fc98faa21c88b29dabc2a4c9d8f2c83493d220c0f3e01f73870137ec2c99d2",
-      "bytes": 1895920
-    },
-    "/models/world-v4/sky/three-source-v1/house-246/lod1.glb": {
-      "sha256": "518f838067091fec49b1fadea8e252ba64d5a8b585f26a758679cd4220ba24bc",
-      "bytes": 1743928
-    },
-    "/models/world-v4/sky/three-source-v1/house-246/door-2.glb": {
-      "sha256": "25ffcd5282f91dcbf542d691491f075f83f83fda41e33882e96bde954d7c1b0c",
-      "bytes": 26780
-    },
-    "/models/world-v4/sky/three-source-v1/house-246/door-0.glb": {
-      "sha256": "7e76b897751ed198f049dfe79d3a253f5e5cde13c17c68e4be6b0d009d172ba2",
-      "bytes": 23520
-    },
     "/models/world-v4/sky/three-source-v1/house-246/door-1.glb": {
       "sha256": "3af4804432c6c109fd5e9fc27cfa5a57abc507a40849c54aab15656372063f50",
       "bytes": 25152
     },
-    "/models/world-v4/sky/three-source-v1/house-220/static.glb": {
-      "sha256": "c2cd4030fc0e39fb2dfc2b3bc4a7ce79cc7fd6fab55b9e870901944684ae69f2",
-      "bytes": 2315076
-    },
-    "/models/world-v4/sky/three-source-v1/house-220/lod1.glb": {
-      "sha256": "f05f2c8653fef3d93bcefecfa6a304394a4377d780c129a81abe4674ab0bf20b",
-      "bytes": 2288476
+    "/models/world-v4/sky/three-source-v1/house-246/door-0.glb": {
+      "sha256": "7e76b897751ed198f049dfe79d3a253f5e5cde13c17c68e4be6b0d009d172ba2",
+      "bytes": 23520
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--7--1-lod0.glb": {
       "sha256": "5d81bb9335cb5e899e1928504a5290083ff88fef893fdf8e62f977a96d325e9d",
@@ -946,9 +918,37 @@
       "sha256": "7664c142f68c930260cb47ebe6654550a74bb0302941030ba0436d5d2a4998d1",
       "bytes": 4748
     },
+    "/models/world-v4/sky/three-source-v1/house-246/door-3.glb": {
+      "sha256": "156b3ee184e99f600221648f79fb1f3b164c919f0918bbeb1e41fd19d5f0621c",
+      "bytes": 25152
+    },
     "/models/world-v4/sky/three-source-v1/house-246/door-4.glb": {
       "sha256": "76a8f3807cf012f2daaca9e7e5519623bc65e0968652441cdf38ab4a75b77646",
       "bytes": 23520
+    },
+    "/models/world-v4/sky/three-source-v1/house-220/door-0.glb": {
+      "sha256": "8f9b0c5e8b5602fb83e5ccf49907838c2c9bfd1a6f9fc8a7fc39808e79a23dd8",
+      "bytes": 37068
+    },
+    "/models/world-v4/sky/three-source-v1/house-246/d-r5-aligned/static.glb": {
+      "sha256": "e46751a5aea92556d5a196485c632a9a31a73896af3496c0d564db9ff1d9b33e",
+      "bytes": 1895920
+    },
+    "/models/world-v4/sky/three-source-v1/house-246/d-r5-aligned/lod1.glb": {
+      "sha256": "7c66bca6c56eb542a23aa255c2758e9d14fe6bd499bc53d7dd36e77fb6130319",
+      "bytes": 1743928
+    },
+    "/models/world-v4/sky/three-source-v1/house-220/d-r5-aligned/static.glb": {
+      "sha256": "273f773bf91e9d5ac09245d1942d0d13b48b2d9b3bccd40d850ebd5eedf394bc",
+      "bytes": 2315076
+    },
+    "/models/world-v4/sky/three-source-v1/house-220/d-r5-aligned/lod1.glb": {
+      "sha256": "7ec6fefd3b64ae6ef187acc4443a42f80739e8e44793c154d1432d9c81dea21c",
+      "bytes": 2288476
+    },
+    "/models/world-v4/sky/three-source-v1/house-246/door-2.glb": {
+      "sha256": "25ffcd5282f91dcbf542d691491f075f83f83fda41e33882e96bde954d7c1b0c",
+      "bytes": 26780
     },
     "/models/world-v4/sky/main-island-r2/main-terrain--7--2-lod0.glb": {
       "sha256": "91be785f65c63f94f94856871c3ea3e061137528d6bf812b42ad059f1f807dd6",
@@ -1246,14 +1246,6 @@
       "sha256": "7951bd82cd458bd9b86f3dcd2ced41983355fc15b2953a3f8ea3b3837861a43f",
       "bytes": 5136
     },
-    "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod0.glb": {
-      "sha256": "8600175ab543465aca91f4a9f31f35c0b0f2f85e844f88d88d14f6f610bedb46",
-      "bytes": 14740
-    },
-    "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod1.glb": {
-      "sha256": "2d224a8ca896e916b1d998fe90b7ebb70b4bb5be268e977a6ebb5c5b28a1bce3",
-      "bytes": 5136
-    },
     "/models/world-v4/sky/main-island-r2/star-view-terrace-lod0.glb": {
       "sha256": "371dcc541f3e92baa461fb26043a8db0b5077c2729e01d6b3f7b146a26253f01",
       "bytes": 9088
@@ -1261,6 +1253,14 @@
     "/models/world-v4/sky/main-island-r2/star-view-terrace-lod1.glb": {
       "sha256": "371dcc541f3e92baa461fb26043a8db0b5077c2729e01d6b3f7b146a26253f01",
       "bytes": 9088
+    },
+    "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod0.glb": {
+      "sha256": "8600175ab543465aca91f4a9f31f35c0b0f2f85e844f88d88d14f6f610bedb46",
+      "bytes": 14740
+    },
+    "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod1.glb": {
+      "sha256": "2d224a8ca896e916b1d998fe90b7ebb70b4bb5be268e977a6ebb5c5b28a1bce3",
+      "bytes": 5136
     },
     "/models/world-v4/sky/main-island-r2/main-terrain-1-3-lod0.glb": {
       "sha256": "d7fe3ff0d813e4f3d9e0eed19acc11b6a7ae2a92b1a5cd0868385806fe9ca3a3",
@@ -1274,49 +1274,37 @@
       "sha256": "10a9e7d178229c818614aa8c8fefb76dca588a3a1db081fbc041cfe0d88ba13c",
       "bytes": 102224
     },
-    "/models/world-v4/sky/magic-school-v1/gothic-tower.glb": {
-      "sha256": "5f0fa346f73a5a2d5218d8d590064ef7e41f2e2cec00a0446f24deeae984b369",
-      "bytes": 9438372
-    },
     "/models/world-v4/sky/residential-island-main-link-v2/terrain-0-1.glb": {
       "sha256": "1dc9f726cf14684161298c25b143d0ef092d7a533a658b1540b827f6677888ae",
       "bytes": 101952
+    },
+    "/models/world-v4/sky/magic-school-v1/gothic-tower.glb": {
+      "sha256": "5f0fa346f73a5a2d5218d8d590064ef7e41f2e2cec00a0446f24deeae984b369",
+      "bytes": 9438372
     },
     "/models/world-v4/sky/residential-island-main-link-v2/terrain-1-0.glb": {
       "sha256": "338ed963784b413afa86f93284c6151c2ac3a34edb29a7eba8031b1247f7c0f6",
       "bytes": 101952
     },
-    "/models/world-v4/sky/academy-full-v1/door-right.glb": {
-      "sha256": "550d3982314be933457186783ff7a917beaac07d6f0fad80e93c6c15d004f065",
-      "bytes": 4988
-    },
-    "/models/world-v4/sky/residential-island-main-link-v2/terrain-1-1.glb": {
-      "sha256": "7a579a1533e6972892b93732543749add6efd08aaf8a59b4a3e551008ad105c7",
-      "bytes": 101952
-    },
-    "/models/world-v4/sky/academy-full-v1/door-left.glb": {
-      "sha256": "8cf7e7efa0009c44b90f60ac3062a8d4d3db811ee5cc9828779b6a70d9813716",
-      "bytes": 4988
-    },
-    "/models/world-v4/sky/academy-full-v1/armillary.glb": {
-      "sha256": "5544d39742ad37fd8c9fb0fe6bc06217ada3c4f71491016bf87fa7cdcafa5b16",
-      "bytes": 56132
-    },
-    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Book_Open.glb": {
-      "sha256": "a1e70d0f3cb07097909bbc285b4ddd4322126524ce670796e6bd1d1502d2afed",
-      "bytes": 12064
+    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_ScrollRack_120.glb": {
+      "sha256": "6f0176ccd8e1daa00b031fd7ad91bc3ee93569c99ef3373c72c767df310ec458",
+      "bytes": 149184
     },
     "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Bookcase_075.glb": {
       "sha256": "ceb9333ef67798f886a1aa522f84186a109fa4a2fd9dc778612fb559f3948f48",
       "bytes": 88684
     },
-    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_ScrollRack_120.glb": {
-      "sha256": "6f0176ccd8e1daa00b031fd7ad91bc3ee93569c99ef3373c72c767df310ec458",
-      "bytes": 149184
+    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Bookcase_150.glb": {
+      "sha256": "ffbff238064ce3b2c3c6098dcbb38b4ce5ebb71dc1147ee88210bd28354492f7",
+      "bytes": 133800
     },
-    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Bookcase_150_Sparse.glb": {
-      "sha256": "42768de8a41136885f0f6383371e07200ee04e05bff2322ca64fab8a7cfaa04f",
-      "bytes": 99204
+    "/models/world-v4/sky/academy-full-v1/door-right.glb": {
+      "sha256": "550d3982314be933457186783ff7a917beaac07d6f0fad80e93c6c15d004f065",
+      "bytes": 4988
+    },
+    "/models/world-v4/sky/academy-full-v1/armillary.glb": {
+      "sha256": "5544d39742ad37fd8c9fb0fe6bc06217ada3c4f71491016bf87fa7cdcafa5b16",
+      "bytes": 56132
     },
     "/models/world-v4/sky/academy-full-v1/academy-shell.glb": {
       "sha256": "171903eddc69e775444e8d96e71e01d28cbae2e0675c7714f8f27911e50def9f",
@@ -1326,21 +1314,25 @@
       "sha256": "e82a4977705252fa614ed5ccf8e9bf4dffc6928df8894379cfd402299db20387",
       "bytes": 3496596
     },
+    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Book_Open.glb": {
+      "sha256": "a1e70d0f3cb07097909bbc285b4ddd4322126524ce670796e6bd1d1502d2afed",
+      "bytes": 12064
+    },
     "/models/world-v4/sky/academy-full-v1/academy-structural-decks.glb": {
       "sha256": "f8b9df3abf97c9e6003232988afeb6d3110fdcd5a1e9860294c18f93be703abf",
       "bytes": 82388
     },
-    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Bookcase_150.glb": {
-      "sha256": "ffbff238064ce3b2c3c6098dcbb38b4ce5ebb71dc1147ee88210bd28354492f7",
-      "bytes": 133800
+    "/models/world-v4/sky/academy-full-v1/door-left.glb": {
+      "sha256": "8cf7e7efa0009c44b90f60ac3062a8d4d3db811ee5cc9828779b6a70d9813716",
+      "bytes": 4988
     },
-    "/models/world-v4/sky/ecology-v1/conservatory-body.glb": {
-      "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a",
-      "bytes": 364540
+    "/models/world-v4/sky/academy-full-v1/SM_VKI_Prop_Bookcase_150_Sparse.glb": {
+      "sha256": "42768de8a41136885f0f6383371e07200ee04e05bff2322ca64fab8a7cfaa04f",
+      "bytes": 99204
     },
-    "/models/world-v4/sky/ecology-v1/conservatory-glass.glb": {
-      "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816",
-      "bytes": 33872
+    "/models/world-v4/sky/residential-island-main-link-v2/terrain-1-1.glb": {
+      "sha256": "7a579a1533e6972892b93732543749add6efd08aaf8a59b4a3e551008ad105c7",
+      "bytes": 101952
     },
     "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-lod0.glb": {
       "sha256": "dc05319d664ce03127b9f1f7f793f184cc3bdb290035741f890e75c587e4fe70",
@@ -1349,6 +1341,14 @@
     "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-lod1.glb": {
       "sha256": "05c3812088ab3cf76bcf6392847242c23e29bf34706b8daba3ef997358275f48",
       "bytes": 12336
+    },
+    "/models/world-v4/sky/ecology-v1/conservatory-glass.glb": {
+      "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816",
+      "bytes": 33872
+    },
+    "/models/world-v4/sky/ecology-v1/conservatory-body.glb": {
+      "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a",
+      "bytes": 364540
     },
     "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-1-lod0.glb": {
       "sha256": "83e5147829a6f086d8e337f0130fc517ce21d24de2c5ce92c4b99e953d207d7b",
@@ -1374,21 +1374,29 @@
       "sha256": "a5f66295894878806e118033019dc280bbdf79b8d6845a0afbf32067b5784795",
       "bytes": 12336
     },
-    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Smithy_Canopy.glb": {
-      "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec",
-      "bytes": 175048
+    "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-0-lod0.glb": {
+      "sha256": "06587f506d7cc6ad427a554a5c0c2c68e6db013cfd9a7a702fc610da80dd93f2",
+      "bytes": 103832
     },
-    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Grindstone.glb": {
-      "sha256": "b9815032d32fae09eaf7462c2282d056f1311afebfe0db66896c2df96c44a220",
-      "bytes": 26244
+    "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-0-lod1.glb": {
+      "sha256": "d6c56b6d1a9036420efd8bd769419f8c7fc2f97d0bf96e211fa5944fb6d91b8c",
+      "bytes": 12336
     },
-    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Smithy_Chimney.glb": {
-      "sha256": "56347ef4ec5443d136ca13aa70446df118cebe501a71875e21c9b2400479e1eb",
-      "bytes": 151972
+    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Bellows.glb": {
+      "sha256": "8cbeaef7c566fc825a10a861d3ec1cc58eb4b58006b4ae882176045daf6280a6",
+      "bytes": 45956
     },
     "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_QuenchTub.glb": {
       "sha256": "a68d70a15c56662bd430a03a9ce9c29ab9a263c20671bee99bc1f4dceca10adc",
       "bytes": 24156
+    },
+    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Anvil.glb": {
+      "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f",
+      "bytes": 23836
+    },
+    "/models/world-v4/sky/functional-islands-v1/toolboard-backing.glb": {
+      "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335",
+      "bytes": 1772
     },
     "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_CoalPile.glb": {
       "sha256": "8ab8b952d878c2ad0e2e75a4cf40475f323c86e4b5588698c4ea13b8613998c1",
@@ -1398,25 +1406,17 @@
       "sha256": "e3458f7ee2c08e1d952bce91c8410a2ddea0f51e12436d286dc1fdfc4b25b7e8",
       "bytes": 51760
     },
-    "/models/world-v4/sky/functional-islands-v1/toolboard-backing.glb": {
-      "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335",
-      "bytes": 1772
+    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Grindstone.glb": {
+      "sha256": "b9815032d32fae09eaf7462c2282d056f1311afebfe0db66896c2df96c44a220",
+      "bytes": 26244
     },
-    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Bellows.glb": {
-      "sha256": "8cbeaef7c566fc825a10a861d3ec1cc58eb4b58006b4ae882176045daf6280a6",
-      "bytes": 45956
+    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Smithy_Chimney.glb": {
+      "sha256": "56347ef4ec5443d136ca13aa70446df118cebe501a71875e21c9b2400479e1eb",
+      "bytes": 151972
     },
-    "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-0-lod0.glb": {
-      "sha256": "06587f506d7cc6ad427a554a5c0c2c68e6db013cfd9a7a702fc610da80dd93f2",
-      "bytes": 103832
-    },
-    "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-0-lod1.glb": {
-      "sha256": "d6c56b6d1a9036420efd8bd769419f8c7fc2f97d0bf96e211fa5944fb6d91b8c",
-      "bytes": 12336
-    },
-    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Prop_Anvil.glb": {
-      "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f",
-      "bytes": 23836
+    "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Smithy_Canopy.glb": {
+      "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec",
+      "bytes": 175048
     },
     "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-1-lod0.glb": {
       "sha256": "2fda274e20fc7fe26a8c59002c8b3ad1b1c16f48f98ea9e150254217e6de422b",
@@ -1478,14 +1478,6 @@
       "sha256": "2bc37914888aa1494ada51a5f54e71efe7531f3cd53c99ad915faf268b92298d",
       "bytes": 8844
     },
-    "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb": {
-      "sha256": "3f5f5153c451660f3dbaac34a15f66003434eb798171d35779774d172b4b692a",
-      "bytes": 127640
-    },
-    "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb": {
-      "sha256": "7dea9e7aa1885d869ab60efd7c5cc17c65a476db9af923bad435907b166b128e",
-      "bytes": 27856
-    },
     "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb": {
       "sha256": "12880b0aada023fade879b078a1aa4c0f5549cc467be4c53c902760c39e77126",
       "bytes": 66444
@@ -1493,6 +1485,14 @@
     "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod1.glb": {
       "sha256": "3089cb7339bd6dd3c60e2c82cae73431802e64b19977e4c9ad1077f34caf6689",
       "bytes": 10256
+    },
+    "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb": {
+      "sha256": "3f5f5153c451660f3dbaac34a15f66003434eb798171d35779774d172b4b692a",
+      "bytes": 127640
+    },
+    "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb": {
+      "sha256": "7dea9e7aa1885d869ab60efd7c5cc17c65a476db9af923bad435907b166b128e",
+      "bytes": 27856
     },
     "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb": {
       "sha256": "d96b96258e13dbaf60e1ae2d86b07341ef1df7c4de101a4d98d3ff05c73a6129",
@@ -1530,14 +1530,6 @@
       "sha256": "cd9df9afbbed8eba846315a5ce6bdaddeaa3437ea8c25942e41a15986e496477",
       "bytes": 2108
     },
-    "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb": {
-      "sha256": "af7ec3f0fe1c6d37e63c1c5d599b0fe6808b151b513c3d837591593cebd79e19",
-      "bytes": 63512
-    },
-    "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb": {
-      "sha256": "37972e2355dd572990dfbcaa83820fa74c224d42a0763d710f29f33b7d725430",
-      "bytes": 7660
-    },
     "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb": {
       "sha256": "416a5756e4148eefe643693484e36990f401d2b6d99bb5c5a0e90c2d861a17d2",
       "bytes": 102644
@@ -1545,6 +1537,14 @@
     "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb": {
       "sha256": "545fe78c19fa678d108b4634fe5f517ee22a10b0a5acfe1e276e62b87ce4bae0",
       "bytes": 21384
+    },
+    "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb": {
+      "sha256": "af7ec3f0fe1c6d37e63c1c5d599b0fe6808b151b513c3d837591593cebd79e19",
+      "bytes": 63512
+    },
+    "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb": {
+      "sha256": "37972e2355dd572990dfbcaa83820fa74c224d42a0763d710f29f33b7d725430",
+      "bytes": 7660
     },
     "/models/world-v4/sky/civic-r3/academy-entry-court-lod0.glb": {
       "sha256": "a6b9397cd3ea76a6eacf8dfe0c3f1de84289e5c40f772272e4b6f5dc2a58e0cb",
@@ -1562,45 +1562,45 @@
       "sha256": "7e50538c39d1ab54b247a427baf9e6c43a6484cc9497da604ae3affa1833207b",
       "bytes": 22340
     },
-    "/models/world-v4/space/usstremor-v1/model-01.glb": {
-      "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768",
-      "bytes": 3376
-    },
-    "/models/world-v4/space/usstremor-v1/model-04.glb": {
-      "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba",
-      "bytes": 3388
-    },
-    "/models/world-v4/space/usstremor-v1/model-13.glb": {
-      "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b",
-      "bytes": 3400
-    },
-    "/models/world-v4/space/usstremor-v1/model-11.glb": {
-      "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f",
-      "bytes": 3396
+    "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb": {
+      "sha256": "3f9926c90b655cc8c427f6c91af33800697866def67168aeb5f80c3b5ca28532",
+      "bytes": 954392
     },
     "/models/world-v4/space/usstremor-v1/dock-plates-v1/lower.glb": {
       "sha256": "7aeba5ff88f272b3220c81b8ce4b9817ee02334038f091e04b0991570806a4de",
       "bytes": 1216
     },
-    "/models/world-v4/space/usstremor-v1/model-10.glb": {
-      "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f",
+    "/models/world-v4/space/usstremor-v1/model-01.glb": {
+      "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768",
+      "bytes": 3376
+    },
+    "/models/world-v4/space/usstremor-v1/model-03.glb": {
+      "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9",
       "bytes": 3392
     },
     "/models/world-v4/space/usstremor-v1/model-02.glb": {
       "sha256": "3f1e2be856d2a441224096f1fd3a49775cce98f839e2833ebc0fd8fc3cc1bf1b",
       "bytes": 3380
     },
-    "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb": {
-      "sha256": "3f9926c90b655cc8c427f6c91af33800697866def67168aeb5f80c3b5ca28532",
-      "bytes": 954392
-    },
-    "/models/world-v4/space/usstremor-v1/model-03.glb": {
-      "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9",
-      "bytes": 3392
+    "/models/world-v4/space/usstremor-v1/model-13.glb": {
+      "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b",
+      "bytes": 3400
     },
     "/models/world-v4/space/usstremor-v1/model-12.glb": {
       "sha256": "67b4cefdd28cac732664216840fc0c945f257fc345370935db2883badd3083c2",
       "bytes": 3388
+    },
+    "/models/world-v4/space/usstremor-v1/model-04.glb": {
+      "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba",
+      "bytes": 3388
+    },
+    "/models/world-v4/space/usstremor-v1/model-11.glb": {
+      "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f",
+      "bytes": 3396
+    },
+    "/models/world-v4/space/usstremor-v1/model-10.glb": {
+      "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f",
+      "bytes": 3392
     },
     "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb": {
       "sha256": "fb5653d774581371fd11b868e30396e41f81bbd15b27a4818a0dd085e456a2e4",
@@ -1618,6 +1618,14 @@
       "sha256": "293aa69d212ddf8435d1b1a3bf94b9b3e7d124a830f5d8c64e994989c775162e",
       "bytes": 8020
     },
+    "/models/world-v4/space/usstremor-v1/model-06.glb": {
+      "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d",
+      "bytes": 4012
+    },
+    "/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb": {
+      "sha256": "af37f3eadec1cd49c615123e9d3ba3ad11811990d44b0d6f2df2976e7d804a17",
+      "bytes": 1216
+    },
     "/models/world-v4/space/usstremor-v1/model-05.glb": {
       "sha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
       "bytes": 441036
@@ -1625,14 +1633,6 @@
     "/models/world-v4/space/usstremor-v1/cell--1--2-0.glb": {
       "sha256": "e4a4e5bb1540fc36481cdce48f2793d7226569048dca68644a2a0949534e5361",
       "bytes": 1708020
-    },
-    "/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb": {
-      "sha256": "af37f3eadec1cd49c615123e9d3ba3ad11811990d44b0d6f2df2976e7d804a17",
-      "bytes": 1216
-    },
-    "/models/world-v4/space/usstremor-v1/model-06.glb": {
-      "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d",
-      "bytes": 4012
     },
     "/models/world-v4/space/usstremor-v1/cell--1--2-1.glb": {
       "sha256": "8ac84e231572914cfd623767b35ff9e378ca9ac2c6428c78a967374b883330b3",
@@ -1694,13 +1694,13 @@
       "sha256": "4d7d56a0d12f9309360891492f748f4e7d67103f201bef98f414db68321691ca",
       "bytes": 34028
     },
-    "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb": {
-      "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
-      "bytes": 2711488
-    },
     "/models/world-v4/space/usstremor-v1/model-07.glb": {
       "sha256": "5c01087c459f8d9d719632b13d7a768324d9b1a56b9506f587c0f5f2d6ea3067",
       "bytes": 3900
+    },
+    "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb": {
+      "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
+      "bytes": 2711488
     },
     "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb": {
       "sha256": "7604c41d6bf38b0acc005418d47f0e2c336309cf7d85a8958687cfddd5b6e17d",
@@ -1742,17 +1742,21 @@
       "sha256": "c2ca7a479e81622f85f705f923212eeaca9bb036eb8a17b8b83312afbc4e066c",
       "bytes": 14376
     },
-    "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb": {
-      "sha256": "b0cd320063fb68dce1c832e874bd2635a32f98d043444a32522583fb7cc309f1",
-      "bytes": 1220
+    "/models/world-v4/space/usstremor-v1/model-15.glb": {
+      "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976",
+      "bytes": 3364
     },
-    "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb": {
-      "sha256": "bcc40c3bc6b20530002e0340b9f0d92f955c95b896871e087f938181a0b73f00",
+    "/models/world-v4/space/usstremor-v1/model-17.glb": {
+      "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3",
+      "bytes": 3384
+    },
+    "/models/world-v4/space/usstremor-v1/model-16.glb": {
+      "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5",
+      "bytes": 3388
+    },
+    "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb": {
+      "sha256": "177c8d173f07c64b080e51b364c7c88f23807be9e6286569c3759165c4c55651",
       "bytes": 1212
-    },
-    "/models/world-v4/space/usstremor-v1/model-14.glb": {
-      "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c",
-      "bytes": 3368
     },
     "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb": {
       "sha256": "80a4ac80087d3ef2adc099c34a132b8fb19ef3cfb76757cdf79bca80fb0cd95f",
@@ -1766,21 +1770,17 @@
       "sha256": "1c9efe6ed61f72fe69eeb91976fb7551333b60ad5bece4765023fed3152a522c",
       "bytes": 1747020
     },
-    "/models/world-v4/space/usstremor-v1/model-17.glb": {
-      "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3",
-      "bytes": 3384
+    "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb": {
+      "sha256": "b0cd320063fb68dce1c832e874bd2635a32f98d043444a32522583fb7cc309f1",
+      "bytes": 1220
     },
-    "/models/world-v4/space/usstremor-v1/model-15.glb": {
-      "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976",
-      "bytes": 3364
-    },
-    "/models/world-v4/space/usstremor-v1/model-16.glb": {
-      "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5",
-      "bytes": 3388
-    },
-    "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb": {
-      "sha256": "177c8d173f07c64b080e51b364c7c88f23807be9e6286569c3759165c4c55651",
+    "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb": {
+      "sha256": "bcc40c3bc6b20530002e0340b9f0d92f955c95b896871e087f938181a0b73f00",
       "bytes": 1212
+    },
+    "/models/world-v4/space/usstremor-v1/model-14.glb": {
+      "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c",
+      "bytes": 3368
     },
     "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb": {
       "sha256": "e430b0041a7c74aba798c70784052a7348f94ebc475698f0d8623b7bfaa0ac86",
@@ -1790,17 +1790,13 @@
       "sha256": "f0afcd81ad407d95da74ab378041b958a9508f8486b042695c33dd9c7ceef484",
       "bytes": 1189300
     },
-    "/models/world-v4/space/usstremor-v1/model-19.glb": {
-      "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b",
-      "bytes": 3364
+    "/models/world-v4/space/usstremor-v1/model-20.glb": {
+      "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150",
+      "bytes": 3388
     },
     "/models/world-v4/space/usstremor-v1/model-18.glb": {
       "sha256": "8a5b2e369816ae0c35e4ce46e8224db3fe01b792799515ca2f221ea953f419cb",
       "bytes": 3368
-    },
-    "/models/world-v4/space/usstremor-v1/model-20.glb": {
-      "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150",
-      "bytes": 3388
     },
     "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb": {
       "sha256": "63c0a0c5b645917967e4c4bc5f403686b0b8a6062a9d9dfdb7ba7cd866735e2a",
@@ -1810,6 +1806,10 @@
       "sha256": "4cd933f3d3309ba971dcffbc0ddd85eb44e84218f93645f924aa3b70abd84b3a",
       "bytes": 3384
     },
+    "/models/world-v4/space/usstremor-v1/model-19.glb": {
+      "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b",
+      "bytes": 3364
+    },
     "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb": {
       "sha256": "fb8b73417901026c6fe6cb1e5c2e0144181036f252b48f1e0229e6f480fe2b17",
       "bytes": 261496
@@ -1818,25 +1818,29 @@
       "sha256": "9160d915c0830502653c5b5b251a87839b613239524ec51a6abe5900975bc5d5",
       "bytes": 1441564
     },
-    "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb": {
-      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
-      "bytes": 1808
+    "/models/world-v4/space/tls-v1/crate_b.glb": {
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580
     },
     "/models/world-v4/space/tls-v1/hab_bay.glb": {
       "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
       "bytes": 641528
     },
+    "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb": {
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "bytes": 3160
+    },
     "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb": {
       "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
       "bytes": 1792
     },
-    "/models/world-v4/space/tls-v1/rack.glb": {
-      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
-      "bytes": 640784
+    "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb": {
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "bytes": 1808
     },
-    "/models/world-v4/space/tls-v1/crate_b.glb": {
-      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
-      "bytes": 184580
+    "/models/world-v4/space/tls-v1/locker.glb": {
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996
     },
     "/models/world-v4/space/tls-v1/crate_a.glb": {
       "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
@@ -1846,13 +1850,9 @@
       "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
       "bytes": 1792
     },
-    "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb": {
-      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
-      "bytes": 3160
-    },
-    "/models/world-v4/space/tls-v1/locker.glb": {
-      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
-      "bytes": 195996
+    "/models/world-v4/space/tls-v1/rack.glb": {
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "bytes": 640784
     },
     "/models/world-v4/space/tls-v1/navtable.glb": {
       "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
@@ -1902,14 +1902,6 @@
       "sha256": "a5f7ff6ed20da4815dced704d3906a8fa4ae9c0d1cbee9de1332f43d1edbd798",
       "bytes": 8944
     },
-    "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb": {
-      "sha256": "d69651fc31a17f521b6e24b23d1c2ab4de4f32a6a72c3b96f4d6d437ee9a76e6",
-      "bytes": 21352
-    },
-    "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb": {
-      "sha256": "88815ad85e25df892d9ec4da0f87a52b3b881c8383dab929fb81ce70cb5547e5",
-      "bytes": 6792
-    },
     "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb": {
       "sha256": "fd366d39f26573cfd4dcb56c2b0858c6cacd44858c943d9e70e6719e0dc4ccaf",
       "bytes": 18636
@@ -1918,13 +1910,13 @@
       "sha256": "ef0f44ff8df3c5e0d08d16542f444e55272bbe9746d03736e01fa528a6645ee7",
       "bytes": 4488
     },
-    "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb": {
-      "sha256": "a85d02639951e7f468892a55915b8e6ac1243b154167b3c6f5b669d9b855f6ae",
-      "bytes": 24636
+    "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb": {
+      "sha256": "d69651fc31a17f521b6e24b23d1c2ab4de4f32a6a72c3b96f4d6d437ee9a76e6",
+      "bytes": 21352
     },
-    "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb": {
-      "sha256": "aa8a4c02a40c72679bfbd3daddd1b0ab37988bed3edb6d00862c1d912155cf97",
-      "bytes": 5048
+    "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb": {
+      "sha256": "88815ad85e25df892d9ec4da0f87a52b3b881c8383dab929fb81ce70cb5547e5",
+      "bytes": 6792
     },
     "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb": {
       "sha256": "97bb78af1ab347b78e66521cdcff98bfa9a384d4074b5b5a22e81fc5c6d3b559",
@@ -1933,6 +1925,14 @@
     "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb": {
       "sha256": "15289fc23035fb370249074c49e37f992a3fa747b503197d2570534c32660bf5",
       "bytes": 5492
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb": {
+      "sha256": "a85d02639951e7f468892a55915b8e6ac1243b154167b3c6f5b669d9b855f6ae",
+      "bytes": 24636
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb": {
+      "sha256": "aa8a4c02a40c72679bfbd3daddd1b0ab37988bed3edb6d00862c1d912155cf97",
+      "bytes": 5048
     },
     "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod0.glb": {
       "sha256": "9177d553b0ac41ca90a0e74f7bdb4f5d19c5c4069bafd75e5edf56c72b06b656",
@@ -1950,14 +1950,6 @@
       "sha256": "93a589304da2d9cd433cbb4753a4b94111100df280b370432ec608ffe1a88281",
       "bytes": 3668
     },
-    "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb": {
-      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
-      "bytes": 5032
-    },
-    "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb": {
-      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
-      "bytes": 5032
-    },
     "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb": {
       "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e",
       "bytes": 301644
@@ -1965,6 +1957,14 @@
     "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb": {
       "sha256": "815245eaaa7fbbe455cc2a013373bca80ba1341089fd8511fa16d088ce4bd8c0",
       "bytes": 20632
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb": {
+      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+      "bytes": 5032
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb": {
+      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+      "bytes": 5032
     },
     "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb": {
       "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1",
@@ -1986,9 +1986,21 @@
       "sha256": "1642fa361d7f54089ffab26f10c67e05a205dd82e09bd0cb93d137525cddc0e1",
       "bytes": 3448
     },
-    "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": {
-      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
-      "bytes": 205460
+    "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb": {
+      "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+      "bytes": 6912
+    },
+    "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb": {
+      "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90",
+      "bytes": 4188
+    },
+    "/models/world-v4/space/tls-v1/bulkhead.glb": {
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "bytes": 145672
+    },
+    "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb": {
+      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+      "bytes": 2191736
     },
     "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb": {
       "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
@@ -2002,33 +2014,29 @@
       "sha256": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
       "bytes": 27408
     },
-    "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb": {
-      "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
-      "bytes": 6912
-    },
-    "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb": {
-      "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90",
-      "bytes": 4188
-    },
     "/models/world-v4/space/tls-v1/corr_bay.glb": {
       "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
       "bytes": 692512
     },
-    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb": {
-      "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
-      "bytes": 77648
+    "/models/world-v4/space/tls-v1/cockpit-glazing.glb": {
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812
     },
-    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb": {
-      "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
-      "bytes": 21068
+    "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb": {
+      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+      "bytes": 1168
     },
-    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb": {
-      "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
-      "bytes": 14732
+    "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb": {
+      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+      "bytes": 1168
     },
-    "/models/world-v4/space/tls-v1/bulkhead.glb": {
-      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
-      "bytes": 145672
+    "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": {
+      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+      "bytes": 205460
+    },
+    "/models/world-v4/space/tls-v1/cockpit-body.glb": {
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "bytes": 17197596
     },
     "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb": {
       "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
@@ -2042,33 +2050,21 @@
       "sha256": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
       "bytes": 56008
     },
-    "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb": {
-      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
-      "bytes": 1168
-    },
-    "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb": {
-      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
-      "bytes": 1168
-    },
-    "/models/world-v4/space/tls-v1/cockpit-body.glb": {
-      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
-      "bytes": 17197596
-    },
-    "/models/world-v4/space/tls-v1/cockpit-glazing.glb": {
-      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
-      "bytes": 9812
-    },
-    "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb": {
-      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
-      "bytes": 2064
-    },
-    "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb": {
-      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
-      "bytes": 2191736
-    },
     "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb": {
       "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
       "bytes": 1788
+    },
+    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb": {
+      "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+      "bytes": 77648
+    },
+    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb": {
+      "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
+      "bytes": 21068
+    },
+    "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb": {
+      "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
+      "bytes": 14732
     },
     "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb": {
       "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
@@ -2081,6 +2077,46 @@
     "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb": {
       "sha256": "1073c684484988527fc265caca0142d3acaedfc96b6d836b5060be6c7bf62158",
       "bytes": 54916
+    },
+    "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb": {
+      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+      "bytes": 2064
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf-lod0.glb": {
+      "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c",
+      "bytes": 1792
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb": {
+      "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89",
+      "bytes": 62924
+    },
+    "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb": {
+      "sha256": "9c4fa811b8df3332ac88b3a08da544459eef2ed283122a2e62fb0daab7293e74",
+      "bytes": 8512
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb": {
+      "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+      "bytes": 281392
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb": {
+      "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+      "bytes": 151704
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb": {
+      "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
+      "bytes": 54916
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb": {
+      "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+      "bytes": 77684
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb": {
+      "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
+      "bytes": 21068
+    },
+    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb": {
+      "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
+      "bytes": 14732
     },
     "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb": {
       "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
@@ -2105,42 +2141,6 @@
     "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb": {
       "sha256": "ec866c72908b1615ca31502d292df2292176fea07bdb9555defc467284f9e457",
       "bytes": 27404
-    },
-    "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb": {
-      "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89",
-      "bytes": 62924
-    },
-    "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb": {
-      "sha256": "9c4fa811b8df3332ac88b3a08da544459eef2ed283122a2e62fb0daab7293e74",
-      "bytes": 8512
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb": {
-      "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
-      "bytes": 281392
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb": {
-      "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
-      "bytes": 151704
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb": {
-      "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
-      "bytes": 54916
-    },
-    "/models/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf-lod0.glb": {
-      "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c",
-      "bytes": 1792
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb": {
-      "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
-      "bytes": 77684
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb": {
-      "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
-      "bytes": 21068
-    },
-    "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb": {
-      "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
-      "bytes": 14732
     },
     "/models/world-v4/alien/tls-rocks-v1/rock1.glb": {
       "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
@@ -2650,14 +2650,6 @@
       "sha256": "2fd5584f0a02bd6d0dc0c2d20e55579923b09857d07019c05718945311866665",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb": {
-      "sha256": "256a6bd44be644260ecf014ab37dd579ab05fa0119b357b7f3c7acc0405cdef5",
-      "bytes": 42920
-    },
-    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb": {
-      "sha256": "15c335bc1f7b81a72cba9b2e057477eb5f1701a17e3257dfbaa307127ad9c2ba",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb": {
       "sha256": "fa0a501a1059808d136abb98a631e77e044bdaea26fe5bbb3a9d0d728d168a12",
       "bytes": 28888
@@ -2673,6 +2665,14 @@
     "/models/world-v4/alien/x01-red-canyon-mining/ore-lod1.glb": {
       "sha256": "f94181777db7a1b3050328ee27252c84df32cc8722dd28094163dd69cdbf7e75",
       "bytes": 4212
+    },
+    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb": {
+      "sha256": "256a6bd44be644260ecf014ab37dd579ab05fa0119b357b7f3c7acc0405cdef5",
+      "bytes": 42920
+    },
+    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb": {
+      "sha256": "15c335bc1f7b81a72cba9b2e057477eb5f1701a17e3257dfbaa307127ad9c2ba",
+      "bytes": 6432
     },
     "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb": {
       "sha256": "d90bad34fdc4826080ea84c3836125cbcda695c275a1427040e5099484603677",
@@ -2906,14 +2906,6 @@
       "sha256": "b11981f67741ae64cf5ddab341afa094ab543e27486e857072dbee079dfd5b43",
       "bytes": 6428
     },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod0.glb": {
-      "sha256": "29e6aa362f7471885b5ef3cdf68913f38bc2cb9c671ade1fc168a333eee56d4b",
-      "bytes": 42920
-    },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod1.glb": {
-      "sha256": "6ff5798044ecea9c0ee01e4590df9ffc6974e03be49e886c146d4dbf7db04e85",
-      "bytes": 6428
-    },
     "/models/world-v4/alien/x02-red-plateau-power/landing-pad-lod0.glb": {
       "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
       "bytes": 2800
@@ -2921,6 +2913,14 @@
     "/models/world-v4/alien/x02-red-plateau-power/landing-pad-lod1.glb": {
       "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
       "bytes": 2252
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod0.glb": {
+      "sha256": "29e6aa362f7471885b5ef3cdf68913f38bc2cb9c671ade1fc168a333eee56d4b",
+      "bytes": 42920
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod1.glb": {
+      "sha256": "6ff5798044ecea9c0ee01e4590df9ffc6974e03be49e886c146d4dbf7db04e85",
+      "bytes": 6428
     },
     "/models/world-v4/alien/x02-red-plateau-power/terrain-1-2-lod0.glb": {
       "sha256": "d99e8491fddb8f43cd6c229a78f3e012db8c8b27ca07f7ab95c191a4775d86d9",
@@ -2986,14 +2986,6 @@
       "sha256": "708a0f319adf5d0d8f49456a96abd157f23f733f7f4dcde7186ead24deb3cb05",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-2-2-lod0.glb": {
-      "sha256": "a993124101ed783ea19fb985103c731510ab4578fc4c64caae84b68fa8c98998",
-      "bytes": 42936
-    },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-2-2-lod1.glb": {
-      "sha256": "8cdfc27367d3c69896db611e5f8eb0dcddef9fd05e76ec93848bd01cfccce647",
-      "bytes": 6444
-    },
     "/models/world-v4/alien/x02-red-plateau-power/power-lod0.glb": {
       "sha256": "c42f36676275f302bb6ade35dfba160e5601d8003537783f77302460800c82f5",
       "bytes": 12364
@@ -3001,6 +2993,14 @@
     "/models/world-v4/alien/x02-red-plateau-power/power-lod1.glb": {
       "sha256": "c281f0f322b06364673513e9c7f150b252a60e4fe0cb2a7c6d3bd4c843791594",
       "bytes": 5832
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-2-2-lod0.glb": {
+      "sha256": "a993124101ed783ea19fb985103c731510ab4578fc4c64caae84b68fa8c98998",
+      "bytes": 42936
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-2-2-lod1.glb": {
+      "sha256": "8cdfc27367d3c69896db611e5f8eb0dcddef9fd05e76ec93848bd01cfccce647",
+      "bytes": 6444
     },
     "/models/world-v4/alien/x02-red-plateau-power/terrain-2-3-lod0.glb": {
       "sha256": "13242e8b45b2ca6f5b8b47f14e4a59ad47881f579b22e9a8f0f634b729834b13",
@@ -3130,14 +3130,6 @@
       "sha256": "08624b96e8466a9b724e5e0b79fd45f45786f634da2acd4dfccf13656a810a63",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-4-2-lod0.glb": {
-      "sha256": "5a50b7288907122f3584f22cc6f8c7edc8e3c8b47448a278ca3c634ab21ed88c",
-      "bytes": 42932
-    },
-    "/models/world-v4/alien/x02-red-plateau-power/terrain-4-2-lod1.glb": {
-      "sha256": "ada5357db6d2625efb03cb11d1c06c4a42012981a3f92af0ab27238feeecfa5b",
-      "bytes": 6440
-    },
     "/models/world-v4/alien/x02-red-plateau-power/shelter-lod0.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
@@ -3145,6 +3137,14 @@
     "/models/world-v4/alien/x02-red-plateau-power/shelter-lod1.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-4-2-lod0.glb": {
+      "sha256": "5a50b7288907122f3584f22cc6f8c7edc8e3c8b47448a278ca3c634ab21ed88c",
+      "bytes": 42932
+    },
+    "/models/world-v4/alien/x02-red-plateau-power/terrain-4-2-lod1.glb": {
+      "sha256": "ada5357db6d2625efb03cb11d1c06c4a42012981a3f92af0ab27238feeecfa5b",
+      "bytes": 6440
     },
     "/models/world-v4/alien/x02-red-plateau-power/terrain-4-3-lod0.glb": {
       "sha256": "00f012ffd9057ed56b79369ba354025e297e9393c9d376c7a6f7050af113c3b3",
@@ -3450,14 +3450,6 @@
       "sha256": "d2d3ab8ed9a4deeaccc98ae436cc0a9b3a45a7fa60d557268cf987e28ade36cd",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb": {
-      "sha256": "61cbebbc47ea244da91bf2c91d2802c6e0501cac8bd792c49c3e8e33f226abdd",
-      "bytes": 42924
-    },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb": {
-      "sha256": "b241e2af19dcd7923d4504f6ccf401b2a3acbbdda4cde57cc62d7303b4e1cb81",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb": {
       "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
       "bytes": 2800
@@ -3465,6 +3457,14 @@
     "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod1.glb": {
       "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
       "bytes": 2252
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb": {
+      "sha256": "61cbebbc47ea244da91bf2c91d2802c6e0501cac8bd792c49c3e8e33f226abdd",
+      "bytes": 42924
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb": {
+      "sha256": "b241e2af19dcd7923d4504f6ccf401b2a3acbbdda4cde57cc62d7303b4e1cb81",
+      "bytes": 6432
     },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod0.glb": {
       "sha256": "b853e2d61692313758897f260973a1df13ca3875d9084a6eddb7f3918a383f8f",
@@ -3538,14 +3538,6 @@
       "sha256": "e27c5670946be48fa70a41268820539fe023dc9b66c4a6755fd1d67f6c188e6b",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb": {
-      "sha256": "7032086a0e935cebb43bd9f306d0203f126d35e7d41ef0328c7481832316a794",
-      "bytes": 21616
-    },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb": {
-      "sha256": "d32037d1ce1b114e1a01b4d260bb46e0ac2ac302519dd94ba38d9d22c481aca7",
-      "bytes": 15628
-    },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod0.glb": {
       "sha256": "2323bb10568e5d50325929b1baf5e30058adfd56763539a37d0ff60152c97025",
       "bytes": 42936
@@ -3553,6 +3545,14 @@
     "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod1.glb": {
       "sha256": "db4fbc36b817259356d8beaca304aa1a31eda075787f330765aef52b85dd7516",
       "bytes": 6444
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb": {
+      "sha256": "7032086a0e935cebb43bd9f306d0203f126d35e7d41ef0328c7481832316a794",
+      "bytes": 21616
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb": {
+      "sha256": "d32037d1ce1b114e1a01b4d260bb46e0ac2ac302519dd94ba38d9d22c481aca7",
+      "bytes": 15628
     },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod0.glb": {
       "sha256": "9c2854c667dc76a1bdcd578b9e6c58a08d0ef02310d3fb862af02dc335bba461",
@@ -3602,14 +3602,6 @@
       "sha256": "15f84156d37c23a26c7608ae1e7134f0cac492dff6b776a2717079540a91f3d4",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb": {
-      "sha256": "75a103e3492828a3acedf1b3e2c841b5aba6630792f1f485c8b5829b63b66552",
-      "bytes": 42932
-    },
-    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb": {
-      "sha256": "a71493cc998b4e287fab6825d59586f3b4c88d64c730b1713ff33641512f1227",
-      "bytes": 6444
-    },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb": {
       "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
       "bytes": 50908
@@ -3617,6 +3609,14 @@
     "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb": {
       "sha256": "a869e646e944e113ed79a979d579b67b580bda42f403c75eef400997e577c93c",
       "bytes": 8388
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb": {
+      "sha256": "75a103e3492828a3acedf1b3e2c841b5aba6630792f1f485c8b5829b63b66552",
+      "bytes": 42932
+    },
+    "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb": {
+      "sha256": "a71493cc998b4e287fab6825d59586f3b4c88d64c730b1713ff33641512f1227",
+      "bytes": 6444
     },
     "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod0.glb": {
       "sha256": "4176b8f475491c0dde0c8238522088a0aaacdb3d0c538c93a8909cbe929d9108",
@@ -3990,14 +3990,6 @@
       "sha256": "8f3bf01d816ecd3cb783667b74405a24cd853106f6dba05fd2c29bfb0fbe5716",
       "bytes": 6432
     },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod0.glb": {
-      "sha256": "99ffce848ef1d9cafd69adfdda554cfb8ecc138aed8f17b6a148c804fdb77a5b",
-      "bytes": 42924
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod1.glb": {
-      "sha256": "125316633a9277fb6e8123842e373b2c788e9d4510136f9ee7abae7b96dc9b49",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/landing-pad-lod0.glb": {
       "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
       "bytes": 2800
@@ -4005,6 +3997,14 @@
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/landing-pad-lod1.glb": {
       "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
       "bytes": 2252
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod0.glb": {
+      "sha256": "99ffce848ef1d9cafd69adfdda554cfb8ecc138aed8f17b6a148c804fdb77a5b",
+      "bytes": 42924
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod1.glb": {
+      "sha256": "125316633a9277fb6e8123842e373b2c788e9d4510136f9ee7abae7b96dc9b49",
+      "bytes": 6432
     },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-2-lod0.glb": {
       "sha256": "8c52ed030ae157feeb19a6d0e12a5d2a9888317c30ce013d95ee29dde720e210",
@@ -4070,14 +4070,6 @@
       "sha256": "24a16556275d38caffc72b758732cc1ac31180c5cf5c5657430e43de13dfbd2d",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod0.glb": {
-      "sha256": "5142c060e9032595a201b3373ad4735929972febdf6ff2b196c52612ded2a6ee",
-      "bytes": 42920
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod1.glb": {
-      "sha256": "2718a3a0815eaee17bc77ce23ee1ec895d90ca31a7c676953b302a82218277b5",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/shelter-lod0.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
@@ -4085,6 +4077,14 @@
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/shelter-lod1.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod0.glb": {
+      "sha256": "5142c060e9032595a201b3373ad4735929972febdf6ff2b196c52612ded2a6ee",
+      "bytes": 42920
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod1.glb": {
+      "sha256": "2718a3a0815eaee17bc77ce23ee1ec895d90ca31a7c676953b302a82218277b5",
+      "bytes": 6432
     },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-3-lod0.glb": {
       "sha256": "59f8ed3b3d9301117983bf24cacbfd4c3e53bad09eb0f716b9a4b870548893ba",
@@ -4206,14 +4206,6 @@
       "sha256": "8b76608957d8bbe49803ea3288324a81c6b91c40ed7b0d5d832f24ba62ee80e5",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod0.glb": {
-      "sha256": "def98e27b874b48ac3d675369cf49149f5085a800e9199beeb0ce5e030d72072",
-      "bytes": 42920
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod1.glb": {
-      "sha256": "b6c4ed2c6767a27f1872c0c455e727598a6ef0e31efed65a7761f61bba456b5b",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod0.glb": {
       "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
       "bytes": 11256
@@ -4222,35 +4214,19 @@
       "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
       "bytes": 11256
     },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod0.glb": {
+      "sha256": "def98e27b874b48ac3d675369cf49149f5085a800e9199beeb0ce5e030d72072",
+      "bytes": 42920
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod1.glb": {
+      "sha256": "b6c4ed2c6767a27f1872c0c455e727598a6ef0e31efed65a7761f61bba456b5b",
+      "bytes": 6432
+    },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod0.glb": {
       "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
       "bytes": 12344
     },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod1.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb": {
-      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
-      "bytes": 12344
-    },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb": {
       "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
       "bytes": 12344
     },
@@ -4262,6 +4238,14 @@
       "sha256": "0cae887d3cc8b11bd3a4c77cb0a24d06b400a2c9c0f4d0c8373b2c75835300d2",
       "bytes": 6444
     },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
+    },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod0.glb": {
       "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
       "bytes": 12344
@@ -4270,13 +4254,21 @@
       "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
       "bytes": 12344
     },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb": {
-      "sha256": "59025f9c4301c39b3b91fb32db1b288f77bfec89ae11f56c6404f954ecff251c",
-      "bytes": 40288
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
     },
-    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb": {
-      "sha256": "4fa5da7e055d3a6f122c3b08dd80f71d93e216b3e10a1d70de23073b5f8f0d2f",
-      "bytes": 12924
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb": {
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344
     },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod0.glb": {
       "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
@@ -4285,6 +4277,14 @@
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod1.glb": {
       "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
       "bytes": 10992
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb": {
+      "sha256": "59025f9c4301c39b3b91fb32db1b288f77bfec89ae11f56c6404f954ecff251c",
+      "bytes": 40288
+    },
+    "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb": {
+      "sha256": "4fa5da7e055d3a6f122c3b08dd80f71d93e216b3e10a1d70de23073b5f8f0d2f",
+      "bytes": 12924
     },
     "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-4-lod0.glb": {
       "sha256": "667b8c1c5d5b750eca8a3a71755272b5dbfb74f53236daba84875f7b94068117",
@@ -4582,14 +4582,6 @@
       "sha256": "d6db605e9f6c2f574dba4e74540b489bbb96d9e1b76493f06e6ec84748e4deff",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod0.glb": {
-      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
-      "bytes": 2800
-    },
-    "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod1.glb": {
-      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
-      "bytes": 2252
-    },
     "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-1-lod0.glb": {
       "sha256": "ded4e32be12ddab113416072d025904275e72e7e55db2149aaa62269585e1d92",
       "bytes": 42936
@@ -4597,6 +4589,14 @@
     "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-1-lod1.glb": {
       "sha256": "4f1a7fce8b0da248e356c352db12837bdeff4a9b046b15b46adc957e5f8a3381",
       "bytes": 6444
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod0.glb": {
+      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+      "bytes": 2800
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod1.glb": {
+      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+      "bytes": 2252
     },
     "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-2-lod0.glb": {
       "sha256": "adfb7c9eae14d895ae55274ff6050946ef5cd5bd76c542993d7639df3c9bac5e",
@@ -4670,14 +4670,6 @@
       "sha256": "5c02d68c9b3d650295fff5566aade4357a8eee9e910f76f5a00f1b2362d226ec",
       "bytes": 6444
     },
-    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod0.glb": {
-      "sha256": "d0e34d02faa2affea5fa3a0bf7cc20ad7bed270d03e6220b6524f963a6515d8b",
-      "bytes": 42924
-    },
-    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod1.glb": {
-      "sha256": "a71547afd54493bf98c15af52fc6616563cb0339987166d1ac5d88a005aa5405",
-      "bytes": 6432
-    },
     "/models/world-v4/alien/x05-silent-rift-antenna/shelter-lod0.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
@@ -4685,6 +4677,14 @@
     "/models/world-v4/alien/x05-silent-rift-antenna/shelter-lod1.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod0.glb": {
+      "sha256": "d0e34d02faa2affea5fa3a0bf7cc20ad7bed270d03e6220b6524f963a6515d8b",
+      "bytes": 42924
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod1.glb": {
+      "sha256": "a71547afd54493bf98c15af52fc6616563cb0339987166d1ac5d88a005aa5405",
+      "bytes": 6432
     },
     "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-4-lod0.glb": {
       "sha256": "26f58491f7b3c7f6c0dcac22eb2c9e9ae29a40eb43238adef4c8c486734ff240",
@@ -4894,14 +4894,6 @@
       "sha256": "79c2b7346702c6216519f3765caea423cddd1051323804982d7ba13d81514923",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod0.glb": {
-      "sha256": "4b4ae4114b7551f6eb75d8150f95c1f58227f5e1681645c24c083b094f3a36bd",
-      "bytes": 42936
-    },
-    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod1.glb": {
-      "sha256": "a7c8a05e674de3528e5365e7a3663c508ef3cdb46fce36f066f680952a6317ec",
-      "bytes": 6448
-    },
     "/models/world-v4/alien/x05-silent-rift-antenna/antenna-lod0.glb": {
       "sha256": "e4781e6371a768a19f836876d0acc7bf8d5f99c3b497704248a646111fe4d6f6",
       "bytes": 19084
@@ -4909,6 +4901,14 @@
     "/models/world-v4/alien/x05-silent-rift-antenna/antenna-lod1.glb": {
       "sha256": "3cf234d79eb47f61ed1f898bf99a91a452972b9170eb16cd6e0f6e025f4c13b6",
       "bytes": 4580
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod0.glb": {
+      "sha256": "4b4ae4114b7551f6eb75d8150f95c1f58227f5e1681645c24c083b094f3a36bd",
+      "bytes": 42936
+    },
+    "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod1.glb": {
+      "sha256": "a7c8a05e674de3528e5365e7a3663c508ef3cdb46fce36f066f680952a6317ec",
+      "bytes": 6448
     },
     "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-6-lod0.glb": {
       "sha256": "3ca2b0ab5403f6b3ec4d87026375ec335694a5d38e0bb9c035addb3f8c1d72d2",
@@ -5134,6 +5134,14 @@
       "sha256": "8aa232f5c1abb4e429cc4ae5b0fef832a51f5610c30dea07ca6dcb5d39c81bb4",
       "bytes": 12348
     },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod0.glb": {
+      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
+      "bytes": 12332
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod1.glb": {
+      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
+      "bytes": 12332
+    },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod0.glb": {
       "sha256": "82e3fc4304af0d10e786cdb99fab882430c22331d75342936d54e6ca601dad19",
       "bytes": 12348
@@ -5149,14 +5157,6 @@
     "/models/world-v4/alien/x06-silent-crater-archive/landing-pad-lod1.glb": {
       "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
       "bytes": 2252
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod0.glb": {
-      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
-      "bytes": 12332
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod1.glb": {
-      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
-      "bytes": 12332
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod0.glb": {
       "sha256": "5b7a20aaba65cf2dd496abd723170f7dce99ee28956a7b7ab02afc20f1444ca9",
@@ -5230,6 +5230,30 @@
       "sha256": "026d450af9bf70a761cb25d3b11ea47ad302265804273c464c8b2ec5d6c77f7e",
       "bytes": 6448
     },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod0.glb": {
+      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod1.glb": {
+      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod0.glb": {
+      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod1.glb": {
+      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod0.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod1.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348
+    },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-05-lod0.glb": {
       "sha256": "0660b86e8be6ebcf9ecebf119761e83e7861bdf342d203358ff6d75b68890133",
       "bytes": 12348
@@ -5245,30 +5269,6 @@
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-1-lod1.glb": {
       "sha256": "6a5bff355458f7338979c5cbb90d681a01acfbc3ab929d68e6d34995f1889b90",
       "bytes": 6448
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod0.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod1.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod0.glb": {
-      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod1.glb": {
-      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod0.glb": {
-      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod1.glb": {
-      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
-      "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-2-lod0.glb": {
       "sha256": "5fad131d90f3841390f340983ef19293ef6cf1d92af66526ac094ba0d494b6e9",
@@ -5302,14 +5302,6 @@
       "sha256": "44f039d9c89ebfa971636fd09ce6c7ad0350c9f1f39597af40e6ea74f59523e7",
       "bytes": 5496
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod0.glb": {
-      "sha256": "dc17cb08202b57f6bb4df9d9609225dc1df3fe3f0aec576af2f2a3b13bf4b93f",
-      "bytes": 42936
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod1.glb": {
-      "sha256": "32590c64110dc71dce2b03c05378dc23436300f81b7e01a77b287918d1d2ed74",
-      "bytes": 6444
-    },
     "/models/world-v4/alien/x06-silent-crater-archive/shelter-lod0.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
@@ -5317,6 +5309,14 @@
     "/models/world-v4/alien/x06-silent-crater-archive/shelter-lod1.glb": {
       "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
       "bytes": 3680
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod0.glb": {
+      "sha256": "dc17cb08202b57f6bb4df9d9609225dc1df3fe3f0aec576af2f2a3b13bf4b93f",
+      "bytes": 42936
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod1.glb": {
+      "sha256": "32590c64110dc71dce2b03c05378dc23436300f81b7e01a77b287918d1d2ed74",
+      "bytes": 6444
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-6-lod0.glb": {
       "sha256": "1bf68d1d026ef874f001e57eca666cc66a5258a16b8435c0a45957668654a068",
@@ -5342,13 +5342,13 @@
       "sha256": "643309e628871e1cafc0b21bc6950cdaeb8544fe28d7a71af325215e180a37dd",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod0.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-3-1-lod0.glb": {
+      "sha256": "8d66e7821f39e5b4e538ac06a581c8c958a7335b5bb61cf5c9862ed3ee59b376",
+      "bytes": 42936
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod1.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-3-1-lod1.glb": {
+      "sha256": "fb1813308ecd63bef33e2257a1e6718f2f1cf3481313daf745fc62f2a580ca99",
+      "bytes": 6448
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-10-lod0.glb": {
       "sha256": "a55fd125c775bf68103ff74445e6fa37b2a05fd7c0bd5ca4e4b6d7a3d1c6cfaf",
@@ -5358,28 +5358,28 @@
       "sha256": "a55fd125c775bf68103ff74445e6fa37b2a05fd7c0bd5ca4e4b6d7a3d1c6cfaf",
       "bytes": 12348
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod0.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod1.glb": {
-      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-3-1-lod0.glb": {
-      "sha256": "8d66e7821f39e5b4e538ac06a581c8c958a7335b5bb61cf5c9862ed3ee59b376",
-      "bytes": 42936
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-3-1-lod1.glb": {
-      "sha256": "fb1813308ecd63bef33e2257a1e6718f2f1cf3481313daf745fc62f2a580ca99",
-      "bytes": 6448
-    },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11-lod0.glb": {
       "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
       "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11-lod1.glb": {
       "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod0.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod1.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod0.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod1.glb": {
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
       "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-3-2-lod0.glb": {
@@ -5446,28 +5446,20 @@
       "sha256": "cfe87c023e89023b9f90cffda2853cd9c20b8851056d84615cf3a2fbf61cb73b",
       "bytes": 12332
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod0.glb": {
-      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod1.glb": {
-      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-4-1-lod0.glb": {
-      "sha256": "4b42f3759cb9fd81959bb9ead24f4c09ac232b6ac4bebdad1185407fe749e3b3",
-      "bytes": 42936
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-4-1-lod1.glb": {
-      "sha256": "a706019c682a8856faef8642da1dc6833e43d691cee2d703407ed6b1fb5301f6",
-      "bytes": 6448
-    },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13-lod0.glb": {
       "sha256": "2cd4a445c18a606373032f3575bf86f1992b6f0ed6f9695488d55bf565c657d4",
       "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13-lod1.glb": {
       "sha256": "2cd4a445c18a606373032f3575bf86f1992b6f0ed6f9695488d55bf565c657d4",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod0.glb": {
+      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod1.glb": {
+      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
       "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12-lod0.glb": {
@@ -5477,6 +5469,14 @@
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12-lod1.glb": {
       "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
       "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-4-1-lod0.glb": {
+      "sha256": "4b42f3759cb9fd81959bb9ead24f4c09ac232b6ac4bebdad1185407fe749e3b3",
+      "bytes": 42936
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-4-1-lod1.glb": {
+      "sha256": "a706019c682a8856faef8642da1dc6833e43d691cee2d703407ed6b1fb5301f6",
+      "bytes": 6448
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-4-2-lod0.glb": {
       "sha256": "85087f033f5bc2b18b1f87901ca3a5f88d391e6092bdd58e76c6de59cc469a7a",
@@ -5534,14 +5534,6 @@
       "sha256": "1c0e1e85a8192529da7cf6c1e9476cfd932f92c0045f8192f7720c2637b377b7",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod0.glb": {
-      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod1.glb": {
-      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
-      "bytes": 12348
-    },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-5-1-lod0.glb": {
       "sha256": "b071c484aa554442e40054bd0471bbe2226edf083518fa91fc46de5675704c38",
       "bytes": 42936
@@ -5549,14 +5541,6 @@
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-5-1-lod1.glb": {
       "sha256": "31c8f0792515e523511f13dad629e6e4dfd4da839b82df27da85c5a7ee9614a8",
       "bytes": 6448
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod0.glb": {
-      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod1.glb": {
-      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
-      "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-19-lod0.glb": {
       "sha256": "ceab94b15068e369b6ba701bb4b52cd68a60b0d487b0e243bc0b76662c9c218f",
@@ -5573,6 +5557,22 @@
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-17-lod1.glb": {
       "sha256": "283cbefb23384164c5df233f6d134e8ec7a9067a42266d6a75c2f4e265984fcd",
       "bytes": 12344
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod0.glb": {
+      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod1.glb": {
+      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod0.glb": {
+      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod1.glb": {
+      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
+      "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-5-2-lod0.glb": {
       "sha256": "98680d421751e1b7b7676fa41d2b2415ce9b0e5892289728fb90feeb9710f39e",
@@ -5638,14 +5638,6 @@
       "sha256": "e3b4bbbeae5d1d462fe51a41b35063b9a3f22ceb7f11a4e6f2bb5dc00f2661af",
       "bytes": 6448
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod0.glb": {
-      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
-      "bytes": 12348
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod1.glb": {
-      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
-      "bytes": 12348
-    },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20-lod0.glb": {
       "sha256": "85876096f1f95a77486a46a8e9da8220f58550bc276051bd7bd96f5cca335e2d",
       "bytes": 12344
@@ -5653,6 +5645,14 @@
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20-lod1.glb": {
       "sha256": "85876096f1f95a77486a46a8e9da8220f58550bc276051bd7bd96f5cca335e2d",
       "bytes": 12344
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod0.glb": {
+      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
+      "bytes": 12348
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod1.glb": {
+      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
+      "bytes": 12348
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-22-lod0.glb": {
       "sha256": "0b5d6334a0488cc39dd9524a3606a568d5b5a2e5a00b0c4d8d812bb30170119d",
@@ -5662,21 +5662,13 @@
       "sha256": "0b5d6334a0488cc39dd9524a3606a568d5b5a2e5a00b0c4d8d812bb30170119d",
       "bytes": 12344
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-6-2-lod0.glb": {
-      "sha256": "74ac6ab893534131d4c7c5bc5482fcd6de018fc052671afc9931f6156fabeb4d",
-      "bytes": 42936
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod0.glb": {
+      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
+      "bytes": 12344
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/terrain-6-2-lod1.glb": {
-      "sha256": "44a3e92ef6c3b33796ff2981907327f0a8a8a469ea6cb72ac172401c1ad2dc73",
-      "bytes": 6448
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/antenna-lod0.glb": {
-      "sha256": "e4781e6371a768a19f836876d0acc7bf8d5f99c3b497704248a646111fe4d6f6",
-      "bytes": 19084
-    },
-    "/models/world-v4/alien/x06-silent-crater-archive/antenna-lod1.glb": {
-      "sha256": "3cf234d79eb47f61ed1f898bf99a91a452972b9170eb16cd6e0f6e025f4c13b6",
-      "bytes": 4580
+    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod1.glb": {
+      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
+      "bytes": 12344
     },
     "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-24-lod0.glb": {
       "sha256": "ea2708e3f532d957a48ccc05b63ac9b82a250c268341d492979593b2427c651d",
@@ -5686,13 +5678,21 @@
       "sha256": "ea2708e3f532d957a48ccc05b63ac9b82a250c268341d492979593b2427c651d",
       "bytes": 11244
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod0.glb": {
-      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
-      "bytes": 12344
+    "/models/world-v4/alien/x06-silent-crater-archive/antenna-lod0.glb": {
+      "sha256": "e4781e6371a768a19f836876d0acc7bf8d5f99c3b497704248a646111fe4d6f6",
+      "bytes": 19084
     },
-    "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod1.glb": {
-      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
-      "bytes": 12344
+    "/models/world-v4/alien/x06-silent-crater-archive/antenna-lod1.glb": {
+      "sha256": "3cf234d79eb47f61ed1f898bf99a91a452972b9170eb16cd6e0f6e025f4c13b6",
+      "bytes": 4580
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-6-2-lod0.glb": {
+      "sha256": "74ac6ab893534131d4c7c5bc5482fcd6de018fc052671afc9931f6156fabeb4d",
+      "bytes": 42936
+    },
+    "/models/world-v4/alien/x06-silent-crater-archive/terrain-6-2-lod1.glb": {
+      "sha256": "44a3e92ef6c3b33796ff2981907327f0a8a8a469ea6cb72ac172401c1ad2dc73",
+      "bytes": 6448
     },
     "/models/world-v4/alien/x06-silent-crater-archive/terrain-6-3-lod0.glb": {
       "sha256": "67efb194f61e41ddfdffaf580dd30dc99d2f296db4cade0e0aba31e344693666",
@@ -5830,20 +5830,20 @@
       "sha256": "a2e8278309bc0a1566c6c4a8ba1c72152c0154035315524b985ea5a4fafd9292",
       "bytes": 20192
     },
-    "/models/world-v4/alien/orbital-proxies-r3/garden-lod0.glb": {
-      "sha256": "e2c74c2e46f0ea4ee0a94a3e4826d122db913e6254a734898cf2fef968cb792f",
-      "bytes": 181512
-    },
-    "/models/world-v4/alien/orbital-proxies-r3/garden-lod1.glb": {
-      "sha256": "5394c196027b546dea7ce8019ee227db9f4b1f9af3f0ca522a9d98b0a4d0747c",
-      "bytes": 20192
-    },
     "/models/world-v4/alien/orbital-proxies-r3/silent-lod0.glb": {
       "sha256": "c6a9081f74660966d9256fef849695467b826bf70a23261d43bf5f01600883e2",
       "bytes": 181496
     },
     "/models/world-v4/alien/orbital-proxies-r3/silent-lod1.glb": {
       "sha256": "35e5e057b6c5a63c34b78e833e967ec30fe966dd41f08aa6b8dc02ba58773c9f",
+      "bytes": 20192
+    },
+    "/models/world-v4/alien/orbital-proxies-r3/garden-lod0.glb": {
+      "sha256": "e2c74c2e46f0ea4ee0a94a3e4826d122db913e6254a734898cf2fef968cb792f",
+      "bytes": 181512
+    },
+    "/models/world-v4/alien/orbital-proxies-r3/garden-lod1.glb": {
+      "sha256": "5394c196027b546dea7ce8019ee227db9f4b1f9af3f0ca522a9d98b0a4d0747c",
       "bytes": 20192
     }
   },
@@ -5880,16 +5880,32 @@
       "sha256": "4ed6149020bf08e04c6f4a26f925cc7c70bc6c3a9549d22db1d10cd04b59fe5b",
       "bytes": 25044
     },
-    "assets-source/world-v4/sky/three-source-v1/parts/casement_01.json": {
-      "sha256": "96acb79e193a12b80b424cb712746cf30deb70ec8c18b6d5a5dab964b826ee84",
-      "bytes": 622
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-11.json": {
+      "sha256": "7a2b0de53511caf69173a97777ba5f94be864be3a49d627e96a6485b3577d708",
+      "bytes": 435
     },
-    "assets-source/world-v4/sky/functional-islands-v1/bridge-support.json": {
-      "sha256": "feab0b2e268b7858c609db5b5bd7c4bd80a9104b7687549da10a0f1ed65213c8",
-      "bytes": 734
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-2.json": {
+      "sha256": "77acac876fc4a5e5345ca03d1cd1fc74f2357471f38f0441f8689755e794f0da",
+      "bytes": 434
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-7.json": {
+      "sha256": "a195acbacf3fe4a127730cf184b8578a70c7be1f382e8e5c88757cbbe8ecdb5b",
+      "bytes": 429
     },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-10.json": {
       "sha256": "51c2be731091ba9c2faf03dfc3f70bbe0ea72ae4a536d36a391074739ce3157e",
+      "bytes": 433
+    },
+    "assets-source/world-v4/sky/main-island-r2/port-terrain--10--1.support.json": {
+      "sha256": "abd20e23c2959250ea863517ad04f44e97da01a2b134d5b65d65707660ce49e4",
+      "bytes": 25264
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-25/support.json": {
+      "sha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "bytes": 87020
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-89/door-4.json": {
+      "sha256": "b8b9124f0210609ea65d7c4da982d740913723ecf10f9684a4615169ce07d1ed",
       "bytes": 433
     },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-4.json": {
@@ -5900,97 +5916,69 @@
       "sha256": "de33136344dea2d3aa6a536f5fb41ae6ab5f3bad722f9b5ceef65f39851432dc",
       "bytes": 508
     },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-11.json": {
-      "sha256": "7a2b0de53511caf69173a97777ba5f94be864be3a49d627e96a6485b3577d708",
-      "bytes": 435
+    "assets-source/world-v4/sky/three-source-v1/props/Bed_Box.json": {
+      "sha256": "2fb808e9c71b986ebee24336d71c5366239de7ee4ebc171e32a28b789032e0ca",
+      "bytes": 504
     },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-0.json": {
       "sha256": "b55be551ad5da5abc04b7b7b616544af975ac7383dfd7b469dd03f7d40831ae4",
       "bytes": 436
     },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-1.json": {
-      "sha256": "891d1e0750ca3c78302f0973b22893b40dc631e10db80d6e4d24d9e4a4b66781",
-      "bytes": 432
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-3.json": {
-      "sha256": "5b94ac954e40c2871d687946c20b117136e41f3de05fbe65faf29bf1991d989c",
-      "bytes": 436
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-2.json": {
-      "sha256": "77acac876fc4a5e5345ca03d1cd1fc74f2357471f38f0441f8689755e794f0da",
-      "bytes": 434
-    },
-    "assets-source/world-v4/sky/three-source-v1/props/Crate.json": {
-      "sha256": "1dcf3e98fd40780612e19f29c6ade65b8ce46bdd368e6bc82dd01d9c2f816afd",
-      "bytes": 447
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-9.json": {
-      "sha256": "15f9606f15a6ca1caa4fa4ae78910ec994f518fa8f91b8cd814d2d1e09b6929a",
-      "bytes": 432
-    },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-5.json": {
       "sha256": "49a579c687e7e71f933c07725c03f5138fccdf092aa8e5b68af90f1087aaf253",
       "bytes": 435
     },
-    "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json": {
-      "sha256": "709ae57e6450478a29baf224dd52c025c8d7200f2143e7e0246882f96d8bc323",
-      "bytes": 483
-    },
-    "assets-source/world-v4/sky/main-island-r2/port-terrain--10--1.support.json": {
-      "sha256": "abd20e23c2959250ea863517ad04f44e97da01a2b134d5b65d65707660ce49e4",
-      "bytes": 25264
-    },
-    "assets-source/world-v4/sky/three-source-v1/props/Bed_Box.json": {
-      "sha256": "2fb808e9c71b986ebee24336d71c5366239de7ee4ebc171e32a28b789032e0ca",
-      "bytes": 504
-    },
-    "assets-source/world-v4/sky/three-source-v1/props/Barrel.json": {
-      "sha256": "88b31a14bfa46fbf3c14074cd2f8d9f1795149b89958ac50bf3f2afad93862c3",
-      "bytes": 486
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-25/support.json": {
-      "sha256": "5e00da080db4af2d82a73070ce8d8891b84d36ad0586c22fc145ddab91327bea",
-      "bytes": 86982
-    },
-    "assets-source/world-v4/sky/three-source-v1/props/Chest.json": {
-      "sha256": "088b1b2fee8cc4a20aca8cc407ccc862605308b6a3e8da435996bc06d9a653b5",
-      "bytes": 498
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json": {
-      "sha256": "bf90e6ad546d2158332e5b5c51ffceb10f7a9347e58fed634684005afc5de698",
-      "bytes": 437
+    "assets-source/world-v4/sky/functional-islands-v1/bridge-support.json": {
+      "sha256": "feab0b2e268b7858c609db5b5bd7c4bd80a9104b7687549da10a0f1ed65213c8",
+      "bytes": 734
     },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-6.json": {
       "sha256": "fdc3ac4f54cce1fd2b167cf2d60c0431e9700d8266b928068f18007a65ee7d55",
       "bytes": 433
     },
-    "assets-source/world-v4/sky/three-source-v1/house-25/door-7.json": {
-      "sha256": "a195acbacf3fe4a127730cf184b8578a70c7be1f382e8e5c88757cbbe8ecdb5b",
-      "bytes": 429
+    "assets-source/world-v4/sky/three-source-v1/props/Crate.json": {
+      "sha256": "1dcf3e98fd40780612e19f29c6ade65b8ce46bdd368e6bc82dd01d9c2f816afd",
+      "bytes": 447
     },
-    "assets-source/world-v4/sky/three-source-v1/house-89/door-4.json": {
-      "sha256": "b8b9124f0210609ea65d7c4da982d740913723ecf10f9684a4615169ce07d1ed",
-      "bytes": 433
+    "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json": {
+      "sha256": "bf90e6ad546d2158332e5b5c51ffceb10f7a9347e58fed634684005afc5de698",
+      "bytes": 437
+    },
+    "assets-source/world-v4/sky/three-source-v1/parts/casement_01.json": {
+      "sha256": "96acb79e193a12b80b424cb712746cf30deb70ec8c18b6d5a5dab964b826ee84",
+      "bytes": 622
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-3.json": {
+      "sha256": "5b94ac954e40c2871d687946c20b117136e41f3de05fbe65faf29bf1991d989c",
+      "bytes": 436
+    },
+    "assets-source/world-v4/sky/three-source-v1/props/Chest.json": {
+      "sha256": "088b1b2fee8cc4a20aca8cc407ccc862605308b6a3e8da435996bc06d9a653b5",
+      "bytes": 498
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-9.json": {
+      "sha256": "15f9606f15a6ca1caa4fa4ae78910ec994f518fa8f91b8cd814d2d1e09b6929a",
+      "bytes": 432
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-1.json": {
+      "sha256": "891d1e0750ca3c78302f0973b22893b40dc631e10db80d6e4d24d9e4a4b66781",
+      "bytes": 432
+    },
+    "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json": {
+      "sha256": "709ae57e6450478a29baf224dd52c025c8d7200f2143e7e0246882f96d8bc323",
+      "bytes": 483
     },
     "assets-source/world-v4/sky/three-source-v1/house-25/door-8.json": {
       "sha256": "884238e9fa665dde9fa6031ca3ddc0b9c580a6c64a4a331a6d8de0c6c6c7a342",
       "bytes": 431
     },
+    "assets-source/world-v4/sky/three-source-v1/props/Barrel.json": {
+      "sha256": "88b31a14bfa46fbf3c14074cd2f8d9f1795149b89958ac50bf3f2afad93862c3",
+      "bytes": 486
+    },
     "assets-source/world-v4/sky/main-island-r2/port-terrain--10--2.support.json": {
       "sha256": "11fd484035561e763914210ceec194042d7bb9c9687ea796ff30fcc47a261822",
       "bytes": 19131
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-89/support.json": {
-      "sha256": "487ca15a0d8b16341ed68ea882cfbbd485d3f2c5bf0e95158ede47b152640cc3",
-      "bytes": 64322
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-89/door-5.json": {
-      "sha256": "3ce1c5a6798566fa322e82c6f27a8be05d66a1d3f553323bb479fa5a99038333",
-      "bytes": 433
-    },
-    "assets-source/world-v4/sky/main-island-r2/port-terrain--10-0.support.json": {
-      "sha256": "9bf9bc7108972c4eef2f40bcef89c61fbedbfbe155389720f512243ddb48f53e",
-      "bytes": 15978
     },
     "assets-source/world-v4/sky/three-source-v1/house-89/door-1.json": {
       "sha256": "a4df8f63fd66338ae2907c8d54caacdd79d98ac842405c7224da286439b5634f",
@@ -6000,17 +5988,29 @@
       "sha256": "5188ecd005eaf44c9fbd1cb05be2287e9fa79c8425ad104e91b3ad7e96872a0d",
       "bytes": 437
     },
+    "assets-source/world-v4/sky/main-island-r2/port-terrain--10-0.support.json": {
+      "sha256": "9bf9bc7108972c4eef2f40bcef89c61fbedbfbe155389720f512243ddb48f53e",
+      "bytes": 15978
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-89/door-5.json": {
+      "sha256": "3ce1c5a6798566fa322e82c6f27a8be05d66a1d3f553323bb479fa5a99038333",
+      "bytes": 433
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-89/support.json": {
+      "sha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "bytes": 64389
+    },
     "assets-source/world-v4/sky/three-source-v1/house-89/door-0.json": {
       "sha256": "ebba2c2d2c04cdbd83e2a43841cc52d55792fb76c790bea263494c24118d7549",
       "bytes": 428
     },
-    "assets-source/world-v4/sky/main-island-r2/port-terrain--11--1.support.json": {
-      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
-      "bytes": 24851
-    },
     "assets-source/world-v4/sky/main-island-r2/pavilion.support.json": {
       "sha256": "1a66496c4c9cca6120cfd9da9c446f9388952ef870fe71febe63809f985d875e",
       "bytes": 2119
+    },
+    "assets-source/world-v4/sky/main-island-r2/port-terrain--11--1.support.json": {
+      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
+      "bytes": 24851
     },
     "assets-source/world-v4/sky/main-island-r2/port-terrain--11--2.support.json": {
       "sha256": "3d8d6fed28ad955d61515dfca4edd47ef02df3497bb9816494af5d6261b4796a",
@@ -6136,65 +6136,65 @@
       "sha256": "4ed6149020bf08e04c6f4a26f925cc7c70bc6c3a9549d22db1d10cd04b59fe5b",
       "bytes": 25044
     },
-    "assets-source/world-v4/sky/three-source-v1/house-257/door-2.json": {
-      "sha256": "828c88f84573193a1d8580e47c9283577010c454109d648d8c107a524cc57cc4",
-      "bytes": 432
+    "assets-source/world-v4/sky/three-source-v1/house-257/door-1.json": {
+      "sha256": "0d4343e35ba061108ce4a199bdbca701f3768d375da1b3b2c07790de15bd2497",
+      "bytes": 430
     },
     "assets-source/world-v4/sky/three-source-v1/house-106/door-3.json": {
       "sha256": "435fa4d0ec2c082aa0d6bd54151f05098d51e4726e69c27d999194c64b0ee07c",
       "bytes": 436
     },
-    "assets-source/world-v4/sky/three-source-v1/house-257/door-3.json": {
-      "sha256": "24a323b55513a4b38802e49b86c161717a08de88957287d8c8e3608524815aaa",
-      "bytes": 430
+    "assets-source/world-v4/sky/three-source-v1/house-106/door-0.json": {
+      "sha256": "c2436c9be5535ccc95f7feab6202423658e28fbeb0f7b07f6cc5250b4377dc92",
+      "bytes": 434
     },
-    "assets-source/world-v4/sky/three-source-v1/house-257/door-6.json": {
-      "sha256": "fbd953fee8db5b49f3689e53ca1eea1f4d8766faea5f3a466f43606221e0aae1",
-      "bytes": 431
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-257/support.json": {
-      "sha256": "d5f942d4cba6b21ec1ae38079b61e9e6f68f28729512ded65570b6b1acbc2579",
-      "bytes": 57644
+    "assets-source/world-v4/review-d-r5/housing/house-257/support.json": {
+      "sha256": "563b72a76e3e7123c7882e193f63aa798af166faf146f9697eb1a4ad5ea2fa3d",
+      "bytes": 57707
     },
     "assets-source/world-v4/sky/three-source-v1/house-257/door-4.json": {
       "sha256": "b3260b90b17359d3896492d453acde9b7336b7d56273d16f968ac8c860b45384",
       "bytes": 428
     },
-    "assets-source/world-v4/sky/three-source-v1/house-106/door-1.json": {
-      "sha256": "aa026d6f335d814329d70df3bb1e35e2b84d934fe3ba02a443cddd4f359aaa2b",
-      "bytes": 433
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-106/support.json": {
-      "sha256": "2eccdb805eade435350dbc5eed585e566d0880cf09bef47d05890067abdbc039",
-      "bytes": 56344
-    },
     "assets-source/world-v4/sky/three-source-v1/house-106/door-4.json": {
       "sha256": "9708b390b2c429c1569f69baabde0ff2ad5fd2c2cde23e20eb8d2ba0978a56d0",
       "bytes": 430
     },
+    "assets-source/world-v4/review-d-r5/housing/house-106/support.json": {
+      "sha256": "7ae49860361cc55aa088d45be91c243959f271b71b55234f300fcc309bb8aed9",
+      "bytes": 56403
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-257/door-6.json": {
+      "sha256": "fbd953fee8db5b49f3689e53ca1eea1f4d8766faea5f3a466f43606221e0aae1",
+      "bytes": 431
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-257/door-0.json": {
+      "sha256": "c7423f5cdb91cd13829b21d6708df68c1a65720b221ab277acbe3162aa4704a7",
+      "bytes": 436
+    },
     "assets-source/world-v4/sky/three-source-v1/house-106/door-2.json": {
       "sha256": "7c04798edde984279630f68caa6410f024b9cd7d64439b997237b2785bff0a21",
+      "bytes": 433
+    },
+    "assets-source/world-v4/sky/main-island-r2/main-terrain--5--1.support.json": {
+      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
+      "bytes": 24851
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-106/door-1.json": {
+      "sha256": "aa026d6f335d814329d70df3bb1e35e2b84d934fe3ba02a443cddd4f359aaa2b",
       "bytes": 433
     },
     "assets-source/world-v4/sky/three-source-v1/house-257/door-5.json": {
       "sha256": "b487f345411e4b316e39560d3e6f85de8a48a41a71c7549b40ce21591900ee99",
       "bytes": 435
     },
-    "assets-source/world-v4/sky/three-source-v1/house-106/door-0.json": {
-      "sha256": "c2436c9be5535ccc95f7feab6202423658e28fbeb0f7b07f6cc5250b4377dc92",
-      "bytes": 434
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-257/door-1.json": {
-      "sha256": "0d4343e35ba061108ce4a199bdbca701f3768d375da1b3b2c07790de15bd2497",
+    "assets-source/world-v4/sky/three-source-v1/house-257/door-3.json": {
+      "sha256": "24a323b55513a4b38802e49b86c161717a08de88957287d8c8e3608524815aaa",
       "bytes": 430
     },
-    "assets-source/world-v4/sky/main-island-r2/main-terrain--5--1.support.json": {
-      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
-      "bytes": 24851
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-257/door-0.json": {
-      "sha256": "c7423f5cdb91cd13829b21d6708df68c1a65720b221ab277acbe3162aa4704a7",
-      "bytes": 436
+    "assets-source/world-v4/sky/three-source-v1/house-257/door-2.json": {
+      "sha256": "828c88f84573193a1d8580e47c9283577010c454109d648d8c107a524cc57cc4",
+      "bytes": 432
     },
     "assets-source/world-v4/sky/main-island-r2/main-terrain--5--2.support.json": {
       "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
@@ -6224,65 +6224,65 @@
       "sha256": "4ed6149020bf08e04c6f4a26f925cc7c70bc6c3a9549d22db1d10cd04b59fe5b",
       "bytes": 25044
     },
-    "assets-source/world-v4/sky/three-source-v1/house-255/door-4.json": {
-      "sha256": "3f6c227baf23861f26d7ee2a5c6fc7d324ad9a4e125ae47d511ef897e4ed0ef4",
-      "bytes": 438
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-105/door-0.json": {
-      "sha256": "ed98ae481391eaefdddeb90edbaa1cdf9f1fa48603c5b7d88b488dbe3b28bfcb",
-      "bytes": 433
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-105/door-3.json": {
-      "sha256": "33d7e3133f3f9d5e3ba3b24044a6396ce4e703b8228cbee5b116dbbc83c0e088",
+    "assets-source/world-v4/sky/three-source-v1/house-105/door-1.json": {
+      "sha256": "3b827e853c9e0d3f0bb5766d37928fae1660f94610832b83d7eaf4859d3c530a",
       "bytes": 434
-    },
-    "assets-source/world-v4/sky/main-island-r2/main-terrain--6--1.support.json": {
-      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
-      "bytes": 24851
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-105/door-5.json": {
-      "sha256": "fe547ce1370bc23d54d2028dcdfec9aaaa10b47841da3ed403c48e5bdb6a0c62",
-      "bytes": 433
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-255/door-0.json": {
-      "sha256": "aadc005534bb2f72d4e4a696392fe4bb147c78936b5706f339f6045eae6ea92e",
-      "bytes": 432
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-105/door-2.json": {
-      "sha256": "cfc121a5a330a6426ffa9a1f1881340dfea74524b934966432b60e245ea6cac1",
-      "bytes": 435
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-105/support.json": {
-      "sha256": "65f11e455dfee31ff152128ddcd59291443a34ea8165353c430329f1efd9576e",
-      "bytes": 53108
     },
     "assets-source/world-v4/sky/three-source-v1/house-255/door-2.json": {
       "sha256": "64648a7db64477a697d3084344a309a215310c6fe72b3c4ea05d40e98a00b41e",
       "bytes": 430
     },
-    "assets-source/world-v4/sky/three-source-v1/house-105/door-1.json": {
-      "sha256": "3b827e853c9e0d3f0bb5766d37928fae1660f94610832b83d7eaf4859d3c530a",
-      "bytes": 434
-    },
     "assets-source/world-v4/sky/three-source-v1/house-255/door-5.json": {
       "sha256": "c63c4cccd5e61283b4960d244bd2bc098b63afb97f6a517549ac06e264a9f098",
       "bytes": 430
     },
-    "assets-source/world-v4/sky/three-source-v1/house-255/door-1.json": {
-      "sha256": "d8c34aa0c3a84862e427536ccb1ae54bbb13f339047e81b25313bb6bd0a76d7b",
-      "bytes": 430
+    "assets-source/world-v4/sky/three-source-v1/house-105/door-5.json": {
+      "sha256": "fe547ce1370bc23d54d2028dcdfec9aaaa10b47841da3ed403c48e5bdb6a0c62",
+      "bytes": 433
     },
     "assets-source/world-v4/sky/three-source-v1/house-105/door-4.json": {
       "sha256": "9ccdf925fcc93a84cab6e9ecbea3f3dbb793daf9e2414223f30b25a077f3abc7",
       "bytes": 434
     },
+    "assets-source/world-v4/sky/three-source-v1/house-255/door-4.json": {
+      "sha256": "3f6c227baf23861f26d7ee2a5c6fc7d324ad9a4e125ae47d511ef897e4ed0ef4",
+      "bytes": 438
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-255/support.json": {
+      "sha256": "0608dd2865ca4570364b5447a84125b8b72ba7c454f160fcc60d35f67ee2595e",
+      "bytes": 59046
+    },
     "assets-source/world-v4/sky/three-source-v1/house-255/door-3.json": {
       "sha256": "8aac45ec72b456366a2784b1ab1ebbb1b17b1e3e6428bb7333e951398bae920e",
       "bytes": 436
     },
-    "assets-source/world-v4/sky/three-source-v1/house-255/support.json": {
-      "sha256": "227c0957310652f7bb7eb8f93664f7b45b254089a62cc7778cb0392844d51bff",
-      "bytes": 58983
+    "assets-source/world-v4/review-d-r5/housing/house-105/support.json": {
+      "sha256": "e774c62899afecd812ba7a657c2e598b7154c0cf5daef5e8a073c0cc9ea4cade",
+      "bytes": 53171
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-105/door-3.json": {
+      "sha256": "33d7e3133f3f9d5e3ba3b24044a6396ce4e703b8228cbee5b116dbbc83c0e088",
+      "bytes": 434
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-105/door-2.json": {
+      "sha256": "cfc121a5a330a6426ffa9a1f1881340dfea74524b934966432b60e245ea6cac1",
+      "bytes": 435
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-105/door-0.json": {
+      "sha256": "ed98ae481391eaefdddeb90edbaa1cdf9f1fa48603c5b7d88b488dbe3b28bfcb",
+      "bytes": 433
+    },
+    "assets-source/world-v4/sky/main-island-r2/main-terrain--6--1.support.json": {
+      "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
+      "bytes": 24851
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-255/door-0.json": {
+      "sha256": "aadc005534bb2f72d4e4a696392fe4bb147c78936b5706f339f6045eae6ea92e",
+      "bytes": 432
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-255/door-1.json": {
+      "sha256": "d8c34aa0c3a84862e427536ccb1ae54bbb13f339047e81b25313bb6bd0a76d7b",
+      "bytes": 430
     },
     "assets-source/world-v4/sky/main-island-r2/main-terrain--6--2.support.json": {
       "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
@@ -6312,40 +6312,40 @@
       "sha256": "4ed6149020bf08e04c6f4a26f925cc7c70bc6c3a9549d22db1d10cd04b59fe5b",
       "bytes": 25044
     },
-    "assets-source/world-v4/sky/three-source-v1/house-246/door-3.json": {
-      "sha256": "4202346b45a0087ec33fbb0bc9bd96b764503c9707a71f33a89be65a8f1fae42",
-      "bytes": 431
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-220/door-0.json": {
-      "sha256": "676bbc97e2b47a2998ef0a729c0ad772eac2f6b145656734fafbf573a8cacf37",
-      "bytes": 429
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-246/support.json": {
-      "sha256": "002a956cf8fa3239e5388a91bfa8002953b8fd87ef0cb89d9c6762a4afe84c68",
-      "bytes": 50858
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-246/door-2.json": {
-      "sha256": "df9dd7ee7010f3a4f1dd9a63bf86e523c87afc99926ad0f63b9888d1e4c6fdda",
-      "bytes": 432
+    "assets-source/world-v4/sky/three-source-v1/house-246/door-1.json": {
+      "sha256": "2833c90794507cf191b57c2fc930b8c8b00a1407703e6443873b3fe9f6dd1cd2",
+      "bytes": 430
     },
     "assets-source/world-v4/sky/three-source-v1/house-246/door-0.json": {
       "sha256": "a5fa5e11d994c8979879ce9da58f9888edff5bffecd60e56fa6d0733fd1a7ba6",
       "bytes": 428
     },
-    "assets-source/world-v4/sky/three-source-v1/house-246/door-1.json": {
-      "sha256": "2833c90794507cf191b57c2fc930b8c8b00a1407703e6443873b3fe9f6dd1cd2",
-      "bytes": 430
-    },
-    "assets-source/world-v4/sky/three-source-v1/house-220/support.json": {
-      "sha256": "7d5b55641aa0d994779ae3a500b5df0bb295200ce80521a83986444e549571ea",
-      "bytes": 37953
-    },
     "assets-source/world-v4/sky/main-island-r2/main-terrain--7--1.support.json": {
       "sha256": "db97735c642f0e7dd99278a6289f0c07817f39f37dca9c95c930c461708cf842",
       "bytes": 24851
     },
+    "assets-source/world-v4/sky/three-source-v1/house-246/door-3.json": {
+      "sha256": "4202346b45a0087ec33fbb0bc9bd96b764503c9707a71f33a89be65a8f1fae42",
+      "bytes": 431
+    },
     "assets-source/world-v4/sky/three-source-v1/house-246/door-4.json": {
       "sha256": "3c40c97ea115f3752c2a0b976fa9d7947807baf3bf9a5e457f6afe581a518209",
+      "bytes": 432
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-220/door-0.json": {
+      "sha256": "a2f9d10b736b221e545a71b0753c5ff166f4855cccbb3467421eb110bd1b0f89",
+      "bytes": 537
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-246/support.json": {
+      "sha256": "654ce2aeaafc84cd26755729cfcfd0ce6b63d8a67a8abb894a01c5b9c5168f6e",
+      "bytes": 50917
+    },
+    "assets-source/world-v4/review-d-r5/housing/house-220/support.json": {
+      "sha256": "1b34ff815a061319127085b97f14690ea46d1344e38f66218a70cd639b6b5b5a",
+      "bytes": 38537
+    },
+    "assets-source/world-v4/sky/three-source-v1/house-246/door-2.json": {
+      "sha256": "df9dd7ee7010f3a4f1dd9a63bf86e523c87afc99926ad0f63b9888d1e4c6fdda",
       "bytes": 432
     },
     "assets-source/world-v4/sky/main-island-r2/main-terrain--7--2.support.json": {
@@ -6496,13 +6496,13 @@
       "sha256": "3aec97dbf0d4b0894d8bcf22d6fab0b23ad46999a85dc1f807880bba99fcacef",
       "bytes": 21965
     },
-    "assets-source/world-v4/sky/main-island-r2/main-terrain-1-2.support.json": {
-      "sha256": "3aec97dbf0d4b0894d8bcf22d6fab0b23ad46999a85dc1f807880bba99fcacef",
-      "bytes": 21965
-    },
     "assets-source/world-v4/sky/main-island-r2/star-view-terrace.support.json": {
       "sha256": "26427e9c3c3866daf649d06360b05cfa747070efde7e6d5a2a5f8ba360979d0f",
       "bytes": 8963
+    },
+    "assets-source/world-v4/sky/main-island-r2/main-terrain-1-2.support.json": {
+      "sha256": "3aec97dbf0d4b0894d8bcf22d6fab0b23ad46999a85dc1f807880bba99fcacef",
+      "bytes": 21965
     },
     "assets-source/world-v4/sky/main-island-r2/main-terrain-1-3.support.json": {
       "sha256": "6fd07bbe9f7ea29bb4659456fed5be2f616b404f3bc4c4c8eed12c1249c4f9e1",
@@ -6512,73 +6512,73 @@
       "sha256": "097220bbe4c0e7beb0a083600df83fc4adb4bed1b4301c70c1198d687f8490eb",
       "bytes": 877
     },
-    "assets-source/world-v4/sky/residential-island-main-link-v2/gothic-tower-occupancy.json": {
-      "sha256": "905c0c6a8f02c91828a593b759be7816600ea39726ceace1254ca416740514b3",
-      "bytes": 295
-    },
     "assets-source/world-v4/sky/residential-island-main-link-v2/terrain-0-1-support.json": {
       "sha256": "a6e3363fb9a82672c38aaaebf9e445b3d271c3f857ce652585c537fd591fde5a",
       "bytes": 715
+    },
+    "assets-source/world-v4/sky/residential-island-main-link-v2/gothic-tower-occupancy.json": {
+      "sha256": "905c0c6a8f02c91828a593b759be7816600ea39726ceace1254ca416740514b3",
+      "bytes": 295
     },
     "assets-source/world-v4/sky/residential-island-main-link-v2/terrain-1-0-support.json": {
       "sha256": "f89474a12e991ba2e8de15aaeb48e3c9a1d78b22b2053c173eb3f8bb75c877dd",
       "bytes": 715
     },
-    "assets-source/world-v4/sky/academy-full-v1/door-right-collision.json": {
-      "sha256": "ec44a447785df32b7817ce8901942e780237aa2363e227a19ea9e1617253fb51",
-      "bytes": 327
-    },
-    "assets-source/world-v4/sky/residential-island-main-link-v2/terrain-1-1-support.json": {
-      "sha256": "3ce9d4ce5d0af4d81bfeba5af8958b4f5e2a7ea0d9b2b310cd2d050b9f455857",
-      "bytes": 716
-    },
-    "assets-source/world-v4/sky/academy-full-v1/door-left-collision.json": {
-      "sha256": "edb3634d3677b5f9dc4ab0254ea8d637776d726d0bd3b11a773119dbb0aa4dff",
-      "bytes": 325
-    },
-    "assets-source/world-v4/sky/academy-full-v1/armillary-occupancy.json": {
-      "sha256": "73179787c43660f5114229576696a7a6fbc1517c26467ac5d6581fed9995c93f",
-      "bytes": 238
-    },
-    "assets-source/world-v4/sky/academy-full-v1/book_open-occupancy.json": {
-      "sha256": "67b9fb460785a2d45db6d0f3db43a90d9a8b72ea809cdbe8ba5e6d1a7f68457b",
-      "bytes": 395
+    "assets-source/world-v4/sky/academy-full-v1/scrollrack_120-occupancy.json": {
+      "sha256": "62e1529f3fe35991128a49dd6f54b4dad3737b2c6bbac275b6156243cd97c255",
+      "bytes": 374
     },
     "assets-source/world-v4/sky/academy-full-v1/bookcase_075-occupancy.json": {
       "sha256": "6c9d1c380c99a1083170b2e331c12f4ed8f968d0fc3e2e5471592609155c6fa3",
       "bytes": 362
     },
-    "assets-source/world-v4/sky/academy-full-v1/scrollrack_120-occupancy.json": {
-      "sha256": "62e1529f3fe35991128a49dd6f54b4dad3737b2c6bbac275b6156243cd97c255",
-      "bytes": 374
-    },
-    "assets-source/world-v4/sky/academy-full-v1/bookcase_150_sparse-occupancy.json": {
+    "assets-source/world-v4/sky/academy-full-v1/bookcase_150-occupancy.json": {
       "sha256": "c388c2956ad404b4d73fab0a00717761ba5e58ee5ad0fd2f25e8adb75a77b286",
       "bytes": 360
+    },
+    "assets-source/world-v4/sky/academy-full-v1/door-right-collision.json": {
+      "sha256": "ec44a447785df32b7817ce8901942e780237aa2363e227a19ea9e1617253fb51",
+      "bytes": 327
+    },
+    "assets-source/world-v4/sky/academy-full-v1/armillary-occupancy.json": {
+      "sha256": "73179787c43660f5114229576696a7a6fbc1517c26467ac5d6581fed9995c93f",
+      "bytes": 238
     },
     "assets-source/world-v4/sky/academy-full-v1/shell-collision.json": {
       "sha256": "5a9a28f0e3973b5cdaa53640ca3a202e34be8fbc1d1ba13aa60a4cab124bd1da",
       "bytes": 7406029
     },
+    "assets-source/world-v4/sky/academy-full-v1/book_open-occupancy.json": {
+      "sha256": "67b9fb460785a2d45db6d0f3db43a90d9a8b72ea809cdbe8ba5e6d1a7f68457b",
+      "bytes": 395
+    },
     "assets-source/world-v4/sky/academy-full-v1/decks-support.json": {
       "sha256": "d06530dd1891330c0840377491ed1b9d9f4f40c7f9909cb338913ccfc9a2686a",
       "bytes": 76411
     },
-    "assets-source/world-v4/sky/academy-full-v1/bookcase_150-occupancy.json": {
+    "assets-source/world-v4/sky/academy-full-v1/door-left-collision.json": {
+      "sha256": "edb3634d3677b5f9dc4ab0254ea8d637776d726d0bd3b11a773119dbb0aa4dff",
+      "bytes": 325
+    },
+    "assets-source/world-v4/sky/academy-full-v1/bookcase_150_sparse-occupancy.json": {
       "sha256": "c388c2956ad404b4d73fab0a00717761ba5e58ee5ad0fd2f25e8adb75a77b286",
       "bytes": 360
     },
-    "assets-source/world-v4/sky/ecology-v1/body-support.json": {
-      "sha256": "1f86466004b9afe2c8cc7ab87fc0c59257a1d5f0c80cfa89f020c38b62f18585",
-      "bytes": 60344
+    "assets-source/world-v4/sky/residential-island-main-link-v2/terrain-1-1-support.json": {
+      "sha256": "3ce9d4ce5d0af4d81bfeba5af8958b4f5e2a7ea0d9b2b310cd2d050b9f455857",
+      "bytes": 716
+    },
+    "assets-source/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-support.json": {
+      "sha256": "a01c8f01d78a16727da3928cf9c7a0beb63a5c38cc779a0e083dbe1e520095ae",
+      "bytes": 1019
     },
     "assets-source/world-v4/sky/ecology-v1/glass-support.json": {
       "sha256": "efc501d5804c4159e261a57c747f1c2a808c771d73e339710f00720df181e5eb",
       "bytes": 5105
     },
-    "assets-source/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-support.json": {
-      "sha256": "a01c8f01d78a16727da3928cf9c7a0beb63a5c38cc779a0e083dbe1e520095ae",
-      "bytes": 1019
+    "assets-source/world-v4/sky/ecology-v1/body-support.json": {
+      "sha256": "1f86466004b9afe2c8cc7ab87fc0c59257a1d5f0c80cfa89f020c38b62f18585",
+      "bytes": 60344
     },
     "assets-source/world-v4/sky/functional-islands-v1/ecology-terrain-0-1-support.json": {
       "sha256": "eedb40e8cd148aa728195a2a44df78df568deef07d53e97d87a74bca94700a81",
@@ -6592,21 +6592,25 @@
       "sha256": "0aea6a9e4ebd783fee9ce48c15af4a13e9f5b094acde550fda86ad7aea65510e",
       "bytes": 1034
     },
-    "assets-source/world-v4/sky/functional-islands-v1/smithy/canopy.json": {
-      "sha256": "cc2e7db3c81ce3dce8460f1168d3b4cae38ab3053ffa604f1da8ece1b8b66b73",
-      "bytes": 748
+    "assets-source/world-v4/sky/functional-islands-v1/craft-terrain-0-0-support.json": {
+      "sha256": "3cb21cf015e5fe539abaad675dda5713408c34c93edd2eadfae31b76ed793a8c",
+      "bytes": 1018
     },
-    "assets-source/world-v4/sky/functional-islands-v1/smithy/grindstone.json": {
-      "sha256": "fdb5b4c4550dc08fd115246fc38557b91bc81be3cc050fe467b138f28fb0a02b",
-      "bytes": 306
-    },
-    "assets-source/world-v4/sky/functional-islands-v1/smithy/chimney.json": {
-      "sha256": "2b12581538b997a40e7580e59d1a3ee4b179303fd4ceccd92bbb4586bc51aacf",
-      "bytes": 287
+    "assets-source/world-v4/sky/functional-islands-v1/smithy/bellows.json": {
+      "sha256": "17428ea75f72147f82c9c6202ac5afbe036a0a6da7cacc30e87cb2f2546d9a61",
+      "bytes": 317
     },
     "assets-source/world-v4/sky/functional-islands-v1/smithy/quenchtub.json": {
       "sha256": "2464cecaf2c1937869b116b0f93768cc211b5b3192d6c756dc7ef6041d897f01",
       "bytes": 315
+    },
+    "assets-source/world-v4/sky/functional-islands-v1/smithy/anvil.json": {
+      "sha256": "3fe75d65dc14b8412ead298d5c2efebf1cfbf081caab04eb3dfed90dff26e6f2",
+      "bytes": 314
+    },
+    "assets-source/world-v4/sky/functional-islands-v1/toolboard-backing.json": {
+      "sha256": "7ccfe51a80dc33cea7643070e00d9bf93ebfc8ba782de177a8c193ba04bfb190",
+      "bytes": 123
     },
     "assets-source/world-v4/sky/functional-islands-v1/smithy/coalpile.json": {
       "sha256": "ff4ec8c5d71e2bbaceccb7d760a04ddc571a640c70e00babce5bb835abf08eb6",
@@ -6616,21 +6620,17 @@
       "sha256": "2770021f4113934e873357dd5629497e15a1ca4eee8f74edf74badfc95ee4890",
       "bytes": 335
     },
-    "assets-source/world-v4/sky/functional-islands-v1/toolboard-backing.json": {
-      "sha256": "7ccfe51a80dc33cea7643070e00d9bf93ebfc8ba782de177a8c193ba04bfb190",
-      "bytes": 123
+    "assets-source/world-v4/sky/functional-islands-v1/smithy/grindstone.json": {
+      "sha256": "fdb5b4c4550dc08fd115246fc38557b91bc81be3cc050fe467b138f28fb0a02b",
+      "bytes": 306
     },
-    "assets-source/world-v4/sky/functional-islands-v1/smithy/bellows.json": {
-      "sha256": "17428ea75f72147f82c9c6202ac5afbe036a0a6da7cacc30e87cb2f2546d9a61",
-      "bytes": 317
+    "assets-source/world-v4/sky/functional-islands-v1/smithy/chimney.json": {
+      "sha256": "2b12581538b997a40e7580e59d1a3ee4b179303fd4ceccd92bbb4586bc51aacf",
+      "bytes": 287
     },
-    "assets-source/world-v4/sky/functional-islands-v1/craft-terrain-0-0-support.json": {
-      "sha256": "3cb21cf015e5fe539abaad675dda5713408c34c93edd2eadfae31b76ed793a8c",
-      "bytes": 1018
-    },
-    "assets-source/world-v4/sky/functional-islands-v1/smithy/anvil.json": {
-      "sha256": "3fe75d65dc14b8412ead298d5c2efebf1cfbf081caab04eb3dfed90dff26e6f2",
-      "bytes": 314
+    "assets-source/world-v4/sky/functional-islands-v1/smithy/canopy.json": {
+      "sha256": "cc2e7db3c81ce3dce8460f1168d3b4cae38ab3053ffa604f1da8ece1b8b66b73",
+      "bytes": 748
     },
     "assets-source/world-v4/sky/functional-islands-v1/craft-terrain-0-1-support.json": {
       "sha256": "cb010c77909b9e4c94d563b5bd268de8c65e1ab9ec0fcdb98335065b7b930930",
@@ -6664,13 +6664,13 @@
       "sha256": "065773e6d49c550c6b5887674099a039a9d6bb76af43b89518db6979bcf3b5e4",
       "bytes": 7639
     },
-    "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json": {
-      "sha256": "670c192e381e5c3946b48b73bc7d2719d82304ce936a86ccb5fe967a1eda4471",
-      "bytes": 7784
-    },
     "assets-source/world-v4/sky/civic-r3/r5-hangar-roof-ribs.support.json": {
       "sha256": "27d84289ec4b3ac9140c79f223ce272b7ece74f74cc4e390336285b9ce5a4574",
       "bytes": 102
+    },
+    "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json": {
+      "sha256": "670c192e381e5c3946b48b73bc7d2719d82304ce936a86ccb5fe967a1eda4471",
+      "bytes": 7784
     },
     "assets-source/world-v4/sky/civic-r3/r4-apron-service.support.json": {
       "sha256": "b74afc1b57cbfda1c604c346d70e259e3ed9127b59bcdb66d8a64cd6de9d86af",
@@ -6692,13 +6692,13 @@
       "sha256": "534db36eec7e90c8dc21575d4779ff8b8d3e54fa139586a195577c6c966abc92",
       "bytes": 174
     },
-    "assets-source/world-v4/sky/civic-r3/r5-clock-face.support.json": {
-      "sha256": "b461d24a58579cde5d136dd68602ac0879d0ca85bf8e899204185f67fc5ab5a9",
-      "bytes": 95
-    },
     "assets-source/world-v4/sky/civic-r3/cloud-watchtower.support.json": {
       "sha256": "c4745a2a979211099ebc51ffc40718a52a9f26f1b205149a18ab00d12d97be85",
       "bytes": 14670
+    },
+    "assets-source/world-v4/sky/civic-r3/r5-clock-face.support.json": {
+      "sha256": "b461d24a58579cde5d136dd68602ac0879d0ca85bf8e899204185f67fc5ab5a9",
+      "bytes": 95
     },
     "assets-source/world-v4/sky/civic-r3/academy-entry-court.support.json": {
       "sha256": "fc6683b21fd8ffaa7b9a6588ecd60ebb839c821e6e28c1ac87f50556f298456a",
@@ -6712,44 +6712,44 @@
       "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
       "bytes": 901
     },
+    "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-0.support.json": {
+      "sha256": "c2fc0c8a146e4c8ca37ab78569da47548dde58f8661bb1e7c6dc5401b81fa905",
+      "bytes": 1348
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-lower.support.json": {
+      "sha256": "dde285ed00771738f5fc4d5360a01411745370423e5fea82386c3274284a22d8",
+      "bytes": 672
+    },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-1.support.json": {
       "sha256": "20d31076103b51ec785835830237f2337d6c9a818e5fa491f6a0917cdfa4e731",
+      "bytes": 366
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-3.support.json": {
+      "sha256": "3772e4b8e0c8fd117a9eea263a8352b2002a90da780e4208dcd382cad6227039",
+      "bytes": 365
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-2.support.json": {
+      "sha256": "40e77fc84612ca093171bdd4dd741c28dce829b357c9a9c071f0c0d80a556563",
+      "bytes": 366
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-13.support.json": {
+      "sha256": "5cccca7dbaf7effbb6133c849ffd3358c3a82e443b339fc43761bd0f51ec3ae9",
+      "bytes": 366
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-12.support.json": {
+      "sha256": "11b4596fe44cfa67898a20c93ca918052e4027d440ee689c1722f6f63acff88d",
       "bytes": 366
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-4.support.json": {
       "sha256": "63f04dec6cbd17056ffd374f966722c712dcd22c300f8aec8689f59942842e01",
       "bytes": 365
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-13.support.json": {
-      "sha256": "5cccca7dbaf7effbb6133c849ffd3358c3a82e443b339fc43761bd0f51ec3ae9",
-      "bytes": 366
-    },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-11.support.json": {
       "sha256": "7cf9008d85ad2f02dba3aadb370c8a5ebb1f3fa1146409ad4b2b0f1849eeea99",
       "bytes": 367
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-lower.support.json": {
-      "sha256": "dde285ed00771738f5fc4d5360a01411745370423e5fea82386c3274284a22d8",
-      "bytes": 672
-    },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-10.support.json": {
       "sha256": "8838927d7bebc0921b01e5dcc1113f5bb421a39a5d1da5e0fdf1d9e2c3693aeb",
-      "bytes": 366
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-2.support.json": {
-      "sha256": "40e77fc84612ca093171bdd4dd741c28dce829b357c9a9c071f0c0d80a556563",
-      "bytes": 366
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-0.support.json": {
-      "sha256": "c2fc0c8a146e4c8ca37ab78569da47548dde58f8661bb1e7c6dc5401b81fa905",
-      "bytes": 1348
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-3.support.json": {
-      "sha256": "3772e4b8e0c8fd117a9eea263a8352b2002a90da780e4208dcd382cad6227039",
-      "bytes": 365
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-12.support.json": {
-      "sha256": "11b4596fe44cfa67898a20c93ca918052e4027d440ee689c1722f6f63acff88d",
       "bytes": 366
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-1.support.json": {
@@ -6768,6 +6768,14 @@
       "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
       "bytes": 901
     },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-6.support.json": {
+      "sha256": "c32a600e02e90e3eb77e0bd8f054eb9ea9c0a7b4689d741c1a91d466c78152cb",
+      "bytes": 371
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-upper.support.json": {
+      "sha256": "a43919db5b0cdce0496bd534278f32050a89c03a68029feb60c1335364e3c099",
+      "bytes": 630
+    },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-5.support.json": {
       "sha256": "be8ce9b4d1e706c4b18d340145dc9840b4da76ac4651b5d062dd4ba89672d55d",
       "bytes": 361
@@ -6775,14 +6783,6 @@
     "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-0.support.json": {
       "sha256": "19a496575f202b83464d111beb460799cfe20248a67de20cab6a44246d64e734",
       "bytes": 1354
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-upper.support.json": {
-      "sha256": "a43919db5b0cdce0496bd534278f32050a89c03a68029feb60c1335364e3c099",
-      "bytes": 630
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-6.support.json": {
-      "sha256": "c32a600e02e90e3eb77e0bd8f054eb9ea9c0a7b4689d741c1a91d466c78152cb",
-      "bytes": 371
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-1.support.json": {
       "sha256": "905f5412d8d8dba08677c026cbfb3f7f61eb01bc0a3f95bf4bb6daefed31d3b8",
@@ -6844,13 +6844,13 @@
       "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
       "bytes": 901
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-0.support.json": {
-      "sha256": "b6e5a2ea812b467a25884779c8232fc6a47eadd48aadab53501dc0e8c1c7289c",
-      "bytes": 1617
-    },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-7.support.json": {
       "sha256": "3dd1051efe48e3b3ca24e6a1eb8877ffb5176baab3e867dcd66a66457f1a69c0",
       "bytes": 371
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-0.support.json": {
+      "sha256": "b6e5a2ea812b467a25884779c8232fc6a47eadd48aadab53501dc0e8c1c7289c",
+      "bytes": 1617
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-1.support.json": {
       "sha256": "d23f9f1c69d10cb2422e908155e17de9a0b8c41008553191f04f05470da5e243",
@@ -6892,17 +6892,21 @@
       "sha256": "48c911d7b8dd0930ba2e626defe1fa14985483a7fcc5ffb9edc0619ecba6dca4",
       "bytes": 1075
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/central-trench-bridge.support.json": {
-      "sha256": "f65e92f0dc5c72a2abac529c2b8862edae7db2185f318da91d84ff12cac7478b",
-      "bytes": 438
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-15.support.json": {
+      "sha256": "4cde0c432597ad3e07dead7975b15262b938f23f324f89440c089719f18c9388",
+      "bytes": 366
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-landing.support.json": {
-      "sha256": "124222a1b70ee433db330f401b3773cbf23392088366df701220ccf6df423e64",
-      "bytes": 468
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-17.support.json": {
+      "sha256": "ecfee0bc7e7bd2b06aa76a26fa166b422deadf77d26d30a0d2ce3839a9d661b8",
+      "bytes": 366
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-14.support.json": {
-      "sha256": "22ce9a3ae0cbc63a51a44567e20dfb5a310a86af9c971b598df8a74657eb2ae8",
-      "bytes": 367
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-16.support.json": {
+      "sha256": "247c100803d12f5d3ed8f375a3b5ba363a51651f614c87a9765d630fed3cbf8b",
+      "bytes": 366
+    },
+    "assets-source/world-v4/space/weiyang-tremor-r2/hangar-door-sill.support.json": {
+      "sha256": "bf0cd2c8176d5fa94d8162b1ac1f79fab8ca6d9a69c9009a729fdcc5d3a8d2ab",
+      "bytes": 454
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-ramp.support.json": {
       "sha256": "eb9eb73a430dc4e608d5c58f260c29162ec01f2dc018e59be28d576a4a2d8b27",
@@ -6916,21 +6920,17 @@
       "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
       "bytes": 889
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-17.support.json": {
-      "sha256": "ecfee0bc7e7bd2b06aa76a26fa166b422deadf77d26d30a0d2ce3839a9d661b8",
-      "bytes": 366
+    "assets-source/world-v4/space/weiyang-tremor-r2/central-trench-bridge.support.json": {
+      "sha256": "f65e92f0dc5c72a2abac529c2b8862edae7db2185f318da91d84ff12cac7478b",
+      "bytes": 438
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-15.support.json": {
-      "sha256": "4cde0c432597ad3e07dead7975b15262b938f23f324f89440c089719f18c9388",
-      "bytes": 366
+    "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-landing.support.json": {
+      "sha256": "124222a1b70ee433db330f401b3773cbf23392088366df701220ccf6df423e64",
+      "bytes": 468
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-16.support.json": {
-      "sha256": "247c100803d12f5d3ed8f375a3b5ba363a51651f614c87a9765d630fed3cbf8b",
-      "bytes": 366
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/hangar-door-sill.support.json": {
-      "sha256": "bf0cd2c8176d5fa94d8162b1ac1f79fab8ca6d9a69c9009a729fdcc5d3a8d2ab",
-      "bytes": 454
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-14.support.json": {
+      "sha256": "22ce9a3ae0cbc63a51a44567e20dfb5a310a86af9c971b598df8a74657eb2ae8",
+      "bytes": 367
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-1-0.support.json": {
       "sha256": "dc40d561cba8fd273247c0a47513841d27aa995b9e43d5a58f8a27ec35b75f6b",
@@ -6940,17 +6940,13 @@
       "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
       "bytes": 889
     },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-19.support.json": {
-      "sha256": "645a02db75745f107edef347179d03817e211c26f881f743bfaf38439e5f109e",
-      "bytes": 368
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-20.support.json": {
+      "sha256": "6a25937119646cb430bd6feb00e8f3fc20d58d2b52a987bd700cbdae7628a20e",
+      "bytes": 366
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/model-18.support.json": {
       "sha256": "c80f4423eb174167b7f263960e548f51d1cff9d3a5a384a340ef208ad9e38ada",
       "bytes": 368
-    },
-    "assets-source/world-v4/space/weiyang-tremor-r2/model-20.support.json": {
-      "sha256": "6a25937119646cb430bd6feb00e8f3fc20d58d2b52a987bd700cbdae7628a20e",
-      "bytes": 366
     },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1-0.support.json": {
       "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
@@ -6960,6 +6956,10 @@
       "sha256": "1c0a45bd5b27b3205d66b606aa60e47cea041ffdbeae6be35aa416ace22c9c8a",
       "bytes": 366
     },
+    "assets-source/world-v4/space/weiyang-tremor-r2/model-19.support.json": {
+      "sha256": "645a02db75745f107edef347179d03817e211c26f881f743bfaf38439e5f109e",
+      "bytes": 368
+    },
     "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0--1.support.json": {
       "sha256": "6de47332699ce6bc4b878dd31db525533d0c7e2833a11210cdb8d5f7ebee648b",
       "bytes": 707
@@ -6968,25 +6968,29 @@
       "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
       "bytes": 889
     },
-    "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json": {
-      "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
-      "bytes": 310
+    "assets-source/world-v4/alien/shared-r2/crate_b.support.json": {
+      "sha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "bytes": 294
     },
     "assets-source/world-v4/alien/shared-r2/hab_bay.support.json": {
       "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
       "bytes": 548930
     },
+    "assets-source/world-v4/alien/shared-r2/entry-frame.support.json": {
+      "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "bytes": 2783
+    },
     "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json": {
       "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
       "bytes": 311
     },
-    "assets-source/world-v4/alien/shared-r2/rack.support.json": {
-      "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
-      "bytes": 291
+    "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json": {
+      "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "bytes": 310
     },
-    "assets-source/world-v4/alien/shared-r2/crate_b.support.json": {
-      "sha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
-      "bytes": 294
+    "assets-source/world-v4/alien/shared-r2/locker.support.json": {
+      "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "bytes": 293
     },
     "assets-source/world-v4/alien/shared-r2/crate_a.support.json": {
       "sha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
@@ -6996,13 +7000,9 @@
       "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
       "bytes": 1924
     },
-    "assets-source/world-v4/alien/shared-r2/entry-frame.support.json": {
-      "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
-      "bytes": 2783
-    },
-    "assets-source/world-v4/alien/shared-r2/locker.support.json": {
-      "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
-      "bytes": 293
+    "assets-source/world-v4/alien/shared-r2/rack.support.json": {
+      "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "bytes": 291
     },
     "assets-source/world-v4/alien/shared-r2/navtable.support.json": {
       "sha256": "7d4831fa53ad25c12fd23d742d709b6d7be9cec021d02182bf803f6cbe30a608",
@@ -7032,21 +7032,21 @@
       "sha256": "2cdd92f9362430ada24fbb060fcdfa83ca1a4cd2c2ecc130bc586e46cec794ee",
       "bytes": 17214
     },
-    "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json": {
-      "sha256": "2c037643bc71cb60cee02b4a01132f6467ea150bed16245e1f2e0b33dfdbe23a",
-      "bytes": 2214
-    },
     "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json": {
       "sha256": "ceb9ab7abc12525440eb8bb8fdf63ef4b77abd2f7ce41ccccd83caad9f313e89",
       "bytes": 11484
     },
-    "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json": {
-      "sha256": "35b93194072f1af0bb5280e24917f0a9e4a84a69c9ac47b998d762eadc511b27",
-      "bytes": 15329
+    "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json": {
+      "sha256": "2c037643bc71cb60cee02b4a01132f6467ea150bed16245e1f2e0b33dfdbe23a",
+      "bytes": 2214
     },
     "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json": {
       "sha256": "fef53560ec3af37fc251b60daa4f01adeab3f5409f601f3e06c925227e62fb63",
       "bytes": 1548
+    },
+    "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json": {
+      "sha256": "35b93194072f1af0bb5280e24917f0a9e4a84a69c9ac47b998d762eadc511b27",
+      "bytes": 15329
     },
     "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow.support.json": {
       "sha256": "57c0e67ea250fa59a6d50546144e7d05ef2227f225f60a0ef6db649ad382e913",
@@ -7056,13 +7056,13 @@
       "sha256": "a8035e5c6ee994ebc427242e17ca6c00cd3fb0454ae22d6358ba30287a0dd573",
       "bytes": 5762
     },
-    "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json": {
-      "sha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
-      "bytes": 2871
-    },
     "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json": {
       "sha256": "fb03097fe4ff0eefed0b964ef6c643528c53d7f08f676b2861c31f9cd314c70c",
       "bytes": 21653
+    },
+    "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json": {
+      "sha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
+      "bytes": 2871
     },
     "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json": {
       "sha256": "4d63d55c18cdd3ad61ee47bab5c76ba6b274c4ccd1c4ebd8ddbb5142c3b8e1b1",
@@ -7076,69 +7076,65 @@
       "sha256": "86d86516ca392e7f90aecd09fdf51201a666d554c63eafc2a792cfc5bd46051a",
       "bytes": 2011
     },
-    "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json": {
-      "sha256": "e9d214fccdbacb93346e8e8a5c5b64a98fb226469e45df83e1a5b032da432f80",
-      "bytes": 247
-    },
-    "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json": {
-      "sha256": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
-      "bytes": 1638
-    },
     "assets-source/world-v4/space/fleet-r3/dock-deck.support.json": {
       "sha256": "60f5f8216325d72f0608b57c1ec4b26ec5ad06a30c5b4e59edd5fed6436b0a7b",
       "bytes": 4086
-    },
-    "assets-source/world-v4/alien/shared-r2/corr_bay.support.json": {
-      "sha256": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
-      "bytes": 559829
-    },
-    "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json": {
-      "sha256": "aa89856fe8a8ca3f3226ca61b07858f47ad3127c9d891e26519d581de62d28dc",
-      "bytes": 897
     },
     "assets-source/world-v4/alien/shared-r2/bulkhead.support.json": {
       "sha256": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
       "bytes": 99572
     },
-    "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json": {
-      "sha256": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
-      "bytes": 521
+    "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json": {
+      "sha256": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+      "bytes": 311080
     },
-    "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json": {
-      "sha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
-      "bytes": 239
+    "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json": {
+      "sha256": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "bytes": 1638
     },
-    "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json": {
-      "sha256": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879",
-      "bytes": 1141358
+    "assets-source/world-v4/alien/shared-r2/corr_bay.support.json": {
+      "sha256": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+      "bytes": 559829
     },
     "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json": {
       "sha256": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
       "bytes": 302
     },
-    "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json": {
-      "sha256": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
-      "bytes": 1594
+    "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json": {
+      "sha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
+      "bytes": 239
     },
-    "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json": {
-      "sha256": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
-      "bytes": 311080
+    "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json": {
+      "sha256": "e9d214fccdbacb93346e8e8a5c5b64a98fb226469e45df83e1a5b032da432f80",
+      "bytes": 247
+    },
+    "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json": {
+      "sha256": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879",
+      "bytes": 1141358
+    },
+    "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json": {
+      "sha256": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "bytes": 521
     },
     "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json": {
       "sha256": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
       "bytes": 1871
     },
+    "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json": {
+      "sha256": "aa89856fe8a8ca3f3226ca61b07858f47ad3127c9d891e26519d581de62d28dc",
+      "bytes": 897
+    },
     "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json": {
       "sha256": "8057c9f37b8ad7ee5d9b3da72f3cd4f80af357407495933e7777481f194d2f93",
       "bytes": 510
     },
-    "assets-source/world-v4/space/fleet-r3/escort-hull.support.json": {
-      "sha256": "c79c23f86d594dee0dae312d2d5bf6a2328bf0945dc32ba71787ce888fcd5c21",
-      "bytes": 506
+    "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json": {
+      "sha256": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+      "bytes": 1594
     },
-    "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json": {
-      "sha256": "0bfb797ad689989adf4108fad85fd14f5dd7e55b7ff0f5b108ada76d6c5974b3",
-      "bytes": 1625
+    "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json": {
+      "sha256": "05ac9834ea68605eb99ebc004e8e9a86b6e868fbe1ecfce58b9cc16fe83da374",
+      "bytes": 661
     },
     "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json": {
       "sha256": "377ff439e73f4251a4164e1faeb8cc01c5317026e73128bac592958c9f6555c8",
@@ -7148,13 +7144,17 @@
       "sha256": "d2f40526c1fb11c98a1dc847b840e4013b9fecd631e55a4926ce8086bf6406c6",
       "bytes": 511
     },
-    "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json": {
-      "sha256": "05ac9834ea68605eb99ebc004e8e9a86b6e868fbe1ecfce58b9cc16fe83da374",
-      "bytes": 661
-    },
     "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json": {
       "sha256": "d843f5edb1d4749bbb7260cc09164960de0ed4ff20daa95a650f4d504632a708",
       "bytes": 926
+    },
+    "assets-source/world-v4/space/fleet-r3/escort-hull.support.json": {
+      "sha256": "c79c23f86d594dee0dae312d2d5bf6a2328bf0945dc32ba71787ce888fcd5c21",
+      "bytes": 506
+    },
+    "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json": {
+      "sha256": "0bfb797ad689989adf4108fad85fd14f5dd7e55b7ff0f5b108ada76d6c5974b3",
+      "bytes": 1625
     },
     "assets-source/world-v4/alien/shared-r2/rock1.support.json": {
       "sha256": "6e9676bc8897dc90c6ac277ea14bbe663b0569e4f01edd34cf4174dd280dbcc5",
@@ -7388,10 +7388,6 @@
       "sha256": "9e68e8453f91a9bfe7416c88a16cbc5ea7ac94bc767fb50f49e5a71246e5a024",
       "bytes": 29478
     },
-    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-3.support.json": {
-      "sha256": "e491123797c908ea7c00ec97ead35bebf0a2983c2df0e323838e800f407e24b8",
-      "bytes": 25957
-    },
     "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json": {
       "sha256": "ff4964abe4fe421cedc7d20689f9bef967f899325c3a84984cd13844ea518a84",
       "bytes": 1776
@@ -7399,6 +7395,10 @@
     "assets-source/world-v4/alien/x01-red-canyon-mining/ore.support.json": {
       "sha256": "d87d6151551e7761a67104a767e3891d85653bd8cb27bac04a59bfbb0c9830de",
       "bytes": 2090
+    },
+    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-3.support.json": {
+      "sha256": "e491123797c908ea7c00ec97ead35bebf0a2983c2df0e323838e800f407e24b8",
+      "bytes": 25957
     },
     "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-4.support.json": {
       "sha256": "affaa3c0eab348cfb9daff042ec243e7dadbbef983ec733fa12706d0600e738a",
@@ -7516,13 +7516,13 @@
       "sha256": "2375fbf95e0a7e8c353ce056f171c084f2df6db468c8d60702879893f974bd6b",
       "bytes": 29056
     },
-    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-1-1.support.json": {
-      "sha256": "a6ab0348989c2bafcefee8cf7099eaaafc414376720d9c93a5f6cbd0b35a81ce",
-      "bytes": 27972
-    },
     "assets-source/world-v4/alien/x02-red-plateau-power/landing-pad.support.json": {
       "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
       "bytes": 1021
+    },
+    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-1-1.support.json": {
+      "sha256": "a6ab0348989c2bafcefee8cf7099eaaafc414376720d9c93a5f6cbd0b35a81ce",
+      "bytes": 27972
     },
     "assets-source/world-v4/alien/x02-red-plateau-power/terrain-1-2.support.json": {
       "sha256": "c517803329c086f8138812fd70465f5c1045ee5a19a28159d2344f06b487e342",
@@ -7556,13 +7556,13 @@
       "sha256": "a10562b3665f2469c5cf62ec23100864c5baa3d71a59390238cf26a1c6a8013d",
       "bytes": 29821
     },
-    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-2-2.support.json": {
-      "sha256": "4076b856449398d257024b854bd3b84acdf95c5dd5825b6dd2af197264b97899",
-      "bytes": 26441
-    },
     "assets-source/world-v4/alien/x02-red-plateau-power/power.support.json": {
       "sha256": "f6b6b69a2b9fb3aac0c8889c248cfe1cac50d2cda3b1471fef66fb93d4e877c8",
       "bytes": 3342
+    },
+    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-2-2.support.json": {
+      "sha256": "4076b856449398d257024b854bd3b84acdf95c5dd5825b6dd2af197264b97899",
+      "bytes": 26441
     },
     "assets-source/world-v4/alien/x02-red-plateau-power/terrain-2-3.support.json": {
       "sha256": "45c41a1e6464ecbb646a212cb3ca1c378f6d5b5295627650f3a1578c2e14766f",
@@ -7628,13 +7628,13 @@
       "sha256": "8b8a0053e1d95507ab41c114a3761ce4f9f319151e2a1a5ae6ed28e6cf3206b0",
       "bytes": 29780
     },
-    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-4-2.support.json": {
-      "sha256": "9d635d080d50461d251f957052ce66909f3ed4d8381a2b910cfbd48ec8f5c7ae",
-      "bytes": 26769
-    },
     "assets-source/world-v4/alien/x02-red-plateau-power/shelter.support.json": {
       "sha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
       "bytes": 1921
+    },
+    "assets-source/world-v4/alien/x02-red-plateau-power/terrain-4-2.support.json": {
+      "sha256": "9d635d080d50461d251f957052ce66909f3ed4d8381a2b910cfbd48ec8f5c7ae",
+      "bytes": 26769
     },
     "assets-source/world-v4/alien/x02-red-plateau-power/terrain-4-3.support.json": {
       "sha256": "19e1505ad24292e2e4e7a4168116e02d6aa0cfafb50fd5f05d982494b63d6095",
@@ -7788,13 +7788,13 @@
       "sha256": "ebee8bd2239889edcc36c1c963bc97fed70b9252d39ed7761dda857d4d927645",
       "bytes": 28979
     },
-    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1.support.json": {
-      "sha256": "52d0b51be30113a4b8a6673925d862bb191a657179e856f880455923b33a7434",
-      "bytes": 28005
-    },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/landing-pad.support.json": {
       "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
       "bytes": 1021
+    },
+    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1.support.json": {
+      "sha256": "52d0b51be30113a4b8a6673925d862bb191a657179e856f880455923b33a7434",
+      "bytes": 28005
     },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2.support.json": {
       "sha256": "35ac2f71248da38a2a2b50ef32a834d307a15565835059e43efd71be21a11630",
@@ -7832,13 +7832,13 @@
       "sha256": "2b50d339541b5710a0273a22ed2f973d6bd7f322761ba95001cf404951faf918",
       "bytes": 25890
     },
-    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/bridge.support.json": {
-      "sha256": "25a59d83b074bc8101f36b54f3c75d450673a5c7cc199c67182234008eda387a",
-      "bytes": 7541
-    },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3.support.json": {
       "sha256": "16678a7044a87b72c996e433938da078c76e43c74bb33bec8b61a15020cfee3b",
       "bytes": 27342
+    },
+    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/bridge.support.json": {
+      "sha256": "25a59d83b074bc8101f36b54f3c75d450673a5c7cc199c67182234008eda387a",
+      "bytes": 7541
     },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4.support.json": {
       "sha256": "fcd8b93b32ff4963d2ee1072d9a846ba7687424a71997113c4b00234dad846da",
@@ -7864,13 +7864,13 @@
       "sha256": "0eabc195e923adcffda955833dbd709603ed976af342317f0860a2ffee09cf5c",
       "bytes": 29790
     },
-    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2.support.json": {
-      "sha256": "d1d4d07981c7095104fcccd09e63a6dc9b3f3bb2bd0e68b47a6b8d7b45407042",
-      "bytes": 27455
-    },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json": {
       "sha256": "dc726bc2a608deb2980ebefc64d20199c7124c32852497e1b6ab2824d055ead3",
       "bytes": 473
+    },
+    "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2.support.json": {
+      "sha256": "d1d4d07981c7095104fcccd09e63a6dc9b3f3bb2bd0e68b47a6b8d7b45407042",
+      "bytes": 27455
     },
     "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3.support.json": {
       "sha256": "5dbb3dedb3a7b002a854f4f45702b4a9167b645c2c48f5876cafd465ec12b0db",
@@ -8060,13 +8060,13 @@
       "sha256": "270ac42e0114b573846c676b9b926766d700d8516eb01c2a3c272fa66db661ea",
       "bytes": 28982
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1.support.json": {
-      "sha256": "b9cff726c412840f1218d8608dfbfc4cc27cd5c343c12b376dca77a1454093e5",
-      "bytes": 27997
-    },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/landing-pad.support.json": {
       "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
       "bytes": 1021
+    },
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1.support.json": {
+      "sha256": "b9cff726c412840f1218d8608dfbfc4cc27cd5c343c12b376dca77a1454093e5",
+      "bytes": 27997
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-2.support.json": {
       "sha256": "34fba576a6971aac820d9d4cd70b2239f9b4819010b34f72e5f0fce3d9edcd85",
@@ -8100,13 +8100,13 @@
       "sha256": "703bb07c08a89f6aec28c50a6da9de4f1d0c3dbd3cdb2957f385cdfadb7f6728",
       "bytes": 29780
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2.support.json": {
-      "sha256": "421a3ce3542478f13515825b9a0df88fdcfe6ea72065dd3d8ecd2afeee474f42",
-      "bytes": 26992
-    },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/shelter.support.json": {
       "sha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
       "bytes": 1921
+    },
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2.support.json": {
+      "sha256": "421a3ce3542478f13515825b9a0df88fdcfe6ea72065dd3d8ecd2afeee474f42",
+      "bytes": 26992
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-3.support.json": {
       "sha256": "b97f24cbed99ee9b83aa07a6c18067b222727e26ec0b9b05a85db3da81b6342c",
@@ -8168,45 +8168,45 @@
       "sha256": "0e7114f0aca7d00e802877751f9751b6e6725ad991a2c88249ef8efee6ceaea3",
       "bytes": 29791
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2.support.json": {
-      "sha256": "25fcf89f04dc3f578b1f2a38895b4d256062ff14188c6cb5203bdc772084fbc2",
-      "bytes": 27507
-    },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00.support.json": {
       "sha256": "26545f29fde2dc503ecaf0257a10eea62461b2de9fad644e0769299bef8ecb54",
       "bytes": 4662
+    },
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2.support.json": {
+      "sha256": "25fcf89f04dc3f578b1f2a38895b4d256062ff14188c6cb5203bdc772084fbc2",
+      "bytes": 27507
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01.support.json": {
       "sha256": "9f8016eb7d4c0d74959011bffd09af149db9b56b6f8425387c93024b52bdab82",
       "bytes": 4668
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02.support.json": {
-      "sha256": "93be5b5bd88cbef85304b754380542b20da582d26705c4fc9546cc73124a0ccf",
-      "bytes": 4686
-    },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03.support.json": {
-      "sha256": "5000e0721636a76fba6d38b372cbd5d6a0b010bbe441601540213018b2e28311",
-      "bytes": 4686
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-3.support.json": {
+      "sha256": "37d2d98c71103b9c99322786e5f0244f4514b7c04e00e7bc3346560925316100",
+      "bytes": 29482
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05.support.json": {
       "sha256": "ea172d52801ab99b88b9f6c6428f35b1104e023c4960f76ead1c06699b490a37",
       "bytes": 4680
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-3.support.json": {
-      "sha256": "37d2d98c71103b9c99322786e5f0244f4514b7c04e00e7bc3346560925316100",
-      "bytes": 29482
-    },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04.support.json": {
       "sha256": "c8573e0d97685f3ff569d5341bab3bd6ad3525d97dca0f3c0b5beba2109d2c27",
       "bytes": 4680
     },
-    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island.support.json": {
-      "sha256": "f1ca59fc141700b6f8c039b7eecf72aa7ff68882dc3d5eee92a277896cf167fe",
-      "bytes": 3110
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03.support.json": {
+      "sha256": "5000e0721636a76fba6d38b372cbd5d6a0b010bbe441601540213018b2e28311",
+      "bytes": 4686
+    },
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02.support.json": {
+      "sha256": "93be5b5bd88cbef85304b754380542b20da582d26705c4fc9546cc73124a0ccf",
+      "bytes": 4686
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06.support.json": {
       "sha256": "3c98c34afa9971dabb4c74fa97dd8bebf9b45b93a31ae019f1d827be2a60f9a2",
       "bytes": 4115
+    },
+    "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island.support.json": {
+      "sha256": "f1ca59fc141700b6f8c039b7eecf72aa7ff68882dc3d5eee92a277896cf167fe",
+      "bytes": 3110
     },
     "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-4.support.json": {
       "sha256": "756ab2cf43214d219a43d7e8ef2399dba46fead1705de60bd733d44b8752416f",
@@ -8356,13 +8356,13 @@
       "sha256": "f048b90b44f443c8f1733ea3b37d9a20e2e9b7666fd2affcc04d5abdff1da87b",
       "bytes": 28934
     },
-    "assets-source/world-v4/alien/x05-silent-rift-antenna/landing-pad.support.json": {
-      "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
-      "bytes": 1021
-    },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-1-1.support.json": {
       "sha256": "e12a7f4422cc65f1e8029ae4bac95466a83aa79b0f009110b9cdbd7f127d6187",
       "bytes": 27990
+    },
+    "assets-source/world-v4/alien/x05-silent-rift-antenna/landing-pad.support.json": {
+      "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+      "bytes": 1021
     },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-1-2.support.json": {
       "sha256": "336acbaf044c2911c37e1073178df3ce4307bffa3e1f812ca63283f2f2a1408d",
@@ -8400,13 +8400,13 @@
       "sha256": "9eab14dd4bf6f1ed90aefaafb9878d63ea191d6d815143f394fa90a2db4bd8ae",
       "bytes": 29594
     },
-    "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-2-3.support.json": {
-      "sha256": "147c09f9b9e1f002ab064fd3e8a9cf4959357be27bf512fc83a716b8ad961c5e",
-      "bytes": 26391
-    },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/shelter.support.json": {
       "sha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
       "bytes": 1921
+    },
+    "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-2-3.support.json": {
+      "sha256": "147c09f9b9e1f002ab064fd3e8a9cf4959357be27bf512fc83a716b8ad961c5e",
+      "bytes": 26391
     },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-2-4.support.json": {
       "sha256": "2eed538fd09e049353ba171defb94223e784f7b62d7d779014ca850ce76c7bd3",
@@ -8512,13 +8512,13 @@
       "sha256": "eea51aad2f9bc7035c99cae48556f12daf7a8a7c75a4eb1b474b9b3abd6ab468",
       "bytes": 29785
     },
-    "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-5-5.support.json": {
-      "sha256": "3699df420b8abd9a73b3e71c9b8dc419558f8ccdad25a6001c43ca818e064756",
-      "bytes": 25864
-    },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/antenna.support.json": {
       "sha256": "e4d0dabdc65f32cddf7611978fdd4309f467886427d93d9227ebfd06c32f6797",
       "bytes": 1543
+    },
+    "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-5-5.support.json": {
+      "sha256": "3699df420b8abd9a73b3e71c9b8dc419558f8ccdad25a6001c43ca818e064756",
+      "bytes": 25864
     },
     "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-5-6.support.json": {
       "sha256": "e5423a7e7df464be326a383725ee5688555750095e057cbd3f21148193c655ac",
@@ -8632,6 +8632,10 @@
       "sha256": "506f25c7a76019537453dddcb0cd155578d561679376f75a950fc93dee2a5cfe",
       "bytes": 4692
     },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03.support.json": {
+      "sha256": "a24606632a47468be47bce632ac9b17e0954800aa937db57891c0df6b3f79449",
+      "bytes": 4719
+    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01.support.json": {
       "sha256": "557f090d638a2227b17c4566e30a055cbb53e8f05b264fbbe83d12f8248700c9",
       "bytes": 4770
@@ -8639,10 +8643,6 @@
     "assets-source/world-v4/alien/x06-silent-crater-archive/landing-pad.support.json": {
       "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
       "bytes": 1021
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03.support.json": {
-      "sha256": "a24606632a47468be47bce632ac9b17e0954800aa937db57891c0df6b3f79449",
-      "bytes": 4719
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00.support.json": {
       "sha256": "e4de2317a12353f51ffbbbc7cbaef722619982d8155c9cb4f81d0d04a4498773",
@@ -8680,6 +8680,18 @@
       "sha256": "7f08cc24581ec0c8f6c9f9ea48b5baebf75a8123919c829ea3572eb830871cb1",
       "bytes": 29766
     },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04.support.json": {
+      "sha256": "b2162f4ac55e3ee02ee1989c9faef8c336608b0d65afc201fe699fb97139d234",
+      "bytes": 4731
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06.support.json": {
+      "sha256": "d79964854598a398d3f2ba0e9690811449a9c0b5dbd1dd7bf6fdc9524ed6d72a",
+      "bytes": 4722
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07.support.json": {
+      "sha256": "715ef77dc904176ac72f2eeec4a11857ee45c38ea6e351082cf4fe6f5848f9f0",
+      "bytes": 4683
+    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-05.support.json": {
       "sha256": "b3784e4af9d0038cce5b18ea08ed2414a8983244587abea8ea2902571ef0a3e2",
       "bytes": 4740
@@ -8687,18 +8699,6 @@
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-1.support.json": {
       "sha256": "d3fcccfde32d39c1cdd394843bcf12d6286254b7f6bdd82ee412dfe1d36d20fa",
       "bytes": 29751
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07.support.json": {
-      "sha256": "715ef77dc904176ac72f2eeec4a11857ee45c38ea6e351082cf4fe6f5848f9f0",
-      "bytes": 4683
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06.support.json": {
-      "sha256": "d79964854598a398d3f2ba0e9690811449a9c0b5dbd1dd7bf6fdc9524ed6d72a",
-      "bytes": 4722
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04.support.json": {
-      "sha256": "b2162f4ac55e3ee02ee1989c9faef8c336608b0d65afc201fe699fb97139d234",
-      "bytes": 4731
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-2.support.json": {
       "sha256": "fbbe454375d0a60034052ef401d743f5f80669e23ed7211019106f5c2151e377",
@@ -8716,13 +8716,13 @@
       "sha256": "7faa0bf1f2469ffe0e3ca5e9162733ad1aca95e89aad872956961cc16286e7f8",
       "bytes": 1570
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-5.support.json": {
-      "sha256": "2c1a6b40bdb884fe6841ad9b488b78b8f69013d245f420eda4d12d70ecf0b784",
-      "bytes": 27241
-    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/shelter.support.json": {
       "sha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
       "bytes": 1921
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-5.support.json": {
+      "sha256": "2c1a6b40bdb884fe6841ad9b488b78b8f69013d245f420eda4d12d70ecf0b784",
+      "bytes": 27241
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-6.support.json": {
       "sha256": "357032f0824d14c43d0f34ed76674a5eb1a41647e161f1cf02d3561fc9290bbb",
@@ -8736,25 +8736,25 @@
       "sha256": "6e8b467c8fe4227283069d574d81708f4851c367639503de3266db3092368816",
       "bytes": 29759
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09.support.json": {
-      "sha256": "5b1ce6e00088ad9e2b2c1a8807a3685eae941a9720255e68b3c747cbad0a4a42",
-      "bytes": 4695
+    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-3-1.support.json": {
+      "sha256": "1d0d6f8c11c5fc2f231a1ba16ea7f1106b7ca8f342e9053b673a69bae8f4b49d",
+      "bytes": 29701
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-10.support.json": {
       "sha256": "9c4d0ea92fe909a004660fcc23577ff5ce1002ab4d2a74dd92bba407007e146b",
       "bytes": 4353
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08.support.json": {
-      "sha256": "715ef77dc904176ac72f2eeec4a11857ee45c38ea6e351082cf4fe6f5848f9f0",
-      "bytes": 4683
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-3-1.support.json": {
-      "sha256": "1d0d6f8c11c5fc2f231a1ba16ea7f1106b7ca8f342e9053b673a69bae8f4b49d",
-      "bytes": 29701
-    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11.support.json": {
       "sha256": "f01ba546939365495217deb506d8db2b2fb0514b78025707579869645e04bc15",
       "bytes": 4728
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09.support.json": {
+      "sha256": "5b1ce6e00088ad9e2b2c1a8807a3685eae941a9720255e68b3c747cbad0a4a42",
+      "bytes": 4695
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08.support.json": {
+      "sha256": "715ef77dc904176ac72f2eeec4a11857ee45c38ea6e351082cf4fe6f5848f9f0",
+      "bytes": 4683
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-3-2.support.json": {
       "sha256": "05cf04e9fdc181eff0491afee8e2d26a320f1cb88c55e6b51d11c2aafb00d7e1",
@@ -8788,21 +8788,21 @@
       "sha256": "67a89c9831bb0033a07ec7987f6daf55d39917f7162a9caaa9179bfdfbef879c",
       "bytes": 4662
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14.support.json": {
-      "sha256": "c83c335c5879c04279928b5cd0a0db2e46f31f231b78a4c623762662a1d57fdc",
-      "bytes": 4698
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-4-1.support.json": {
-      "sha256": "33e24c2687cf106da56aed6e8b9bdb15535d3ee13a42f29d4c83ef10e9c55d19",
-      "bytes": 29748
-    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13.support.json": {
       "sha256": "d1b745e585433e666b3a283123d3543197f75afffb2a096c3d18b905ca6e8577",
       "bytes": 4743
     },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14.support.json": {
+      "sha256": "c83c335c5879c04279928b5cd0a0db2e46f31f231b78a4c623762662a1d57fdc",
+      "bytes": 4698
+    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12.support.json": {
       "sha256": "f01ba546939365495217deb506d8db2b2fb0514b78025707579869645e04bc15",
       "bytes": 4728
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-4-1.support.json": {
+      "sha256": "33e24c2687cf106da56aed6e8b9bdb15535d3ee13a42f29d4c83ef10e9c55d19",
+      "bytes": 29748
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-4-2.support.json": {
       "sha256": "57e22f5d8e3d19d222bcacaccf57200a14e15a965ac983a52d3193ae3658e64d",
@@ -8832,17 +8832,9 @@
       "sha256": "9f4e778bc394ff24459951c7858a26df6ef59d8ab24b49d468005ce1e9ea760c",
       "bytes": 29775
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16.support.json": {
-      "sha256": "35167a2b2d0ce143712661d059fdcaa9128b3bbd9e9c68a2eff05a7b7c46d56b",
-      "bytes": 4671
-    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-5-1.support.json": {
       "sha256": "0fbe59cb8903f640f880fe6bdaf31e98ac52f09031818abebf5f55ace13a15ab",
       "bytes": 29788
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18.support.json": {
-      "sha256": "fb407cdc51425d593d9f85d800e7d40cdab127d039c4229e2fdc532094910f31",
-      "bytes": 4731
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-19.support.json": {
       "sha256": "b3c182e274edf5589012684598cfa12b8d6f0df1a53638e967069f222b1ac940",
@@ -8851,6 +8843,14 @@
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-17.support.json": {
       "sha256": "ce0f47c18e680e5554156d1fc6e34f117b1551ee051c25696535bfcb29fb4325",
       "bytes": 4743
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18.support.json": {
+      "sha256": "fb407cdc51425d593d9f85d800e7d40cdab127d039c4229e2fdc532094910f31",
+      "bytes": 4731
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16.support.json": {
+      "sha256": "35167a2b2d0ce143712661d059fdcaa9128b3bbd9e9c68a2eff05a7b7c46d56b",
+      "bytes": 4671
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-5-2.support.json": {
       "sha256": "8a08300d6726d3852cf140b1345af04530d44fcdb6abce7e07b89e98c41d6d7f",
@@ -8884,33 +8884,33 @@
       "sha256": "5e32d660ae2025d397c98b1df4d8cba23932658e715eb9ccc3e0d6895e7a1ba5",
       "bytes": 29792
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21.support.json": {
-      "sha256": "650a144f7bd552ae558f4ddd2c35402de56f98e6a1592439cb156f1c27c441be",
-      "bytes": 4686
-    },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20.support.json": {
       "sha256": "6e2299be4053df8b17b98216386ac16c318aff414904a5a7a9d9bd548692d378",
       "bytes": 4720
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21.support.json": {
+      "sha256": "650a144f7bd552ae558f4ddd2c35402de56f98e6a1592439cb156f1c27c441be",
+      "bytes": 4686
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-22.support.json": {
       "sha256": "1b62ea0a92307de0e5a0617466610b66d5f31194c69d2e238f393a5a779513af",
       "bytes": 4662
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-6-2.support.json": {
-      "sha256": "7f90f565bbc4a661eacefffac24917c892480688b4d6eca0f936dddcd4c84746",
-      "bytes": 27643
-    },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/antenna.support.json": {
-      "sha256": "e4d0dabdc65f32cddf7611978fdd4309f467886427d93d9227ebfd06c32f6797",
-      "bytes": 1543
+    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23.support.json": {
+      "sha256": "bc73a993a03321d7b74c425816ea1028070a51da7b2d90a3be442fb7d3292997",
+      "bytes": 4719
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-24.support.json": {
       "sha256": "7a8e3e0fff9e3b7a70f16353ec6a8826c8bdaff8e9fd1ec27435beb3b65cbcca",
       "bytes": 4731
     },
-    "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23.support.json": {
-      "sha256": "bc73a993a03321d7b74c425816ea1028070a51da7b2d90a3be442fb7d3292997",
-      "bytes": 4719
+    "assets-source/world-v4/alien/x06-silent-crater-archive/antenna.support.json": {
+      "sha256": "e4d0dabdc65f32cddf7611978fdd4309f467886427d93d9227ebfd06c32f6797",
+      "bytes": 1543
+    },
+    "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-6-2.support.json": {
+      "sha256": "7f90f565bbc4a661eacefffac24917c892480688b4d6eca0f936dddcd4c84746",
+      "bytes": 27643
     },
     "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-6-3.support.json": {
       "sha256": "9ecdb6e9d45dc466c3e466675d11eb98a591023389b5e26a37bae9f422f9d9e9",
@@ -8992,11 +8992,11 @@
       "sha256": "3c04108fe9b44e665dba7583691f890b92e75bb95abcf2facb3bd9a97ce7f160",
       "bytes": 185
     },
-    "assets-source/world-v4/alien/orbital-proxies-r3/garden.support.json": {
+    "assets-source/world-v4/alien/orbital-proxies-r3/silent.support.json": {
       "sha256": "3c04108fe9b44e665dba7583691f890b92e75bb95abcf2facb3bd9a97ce7f160",
       "bytes": 185
     },
-    "assets-source/world-v4/alien/orbital-proxies-r3/silent.support.json": {
+    "assets-source/world-v4/alien/orbital-proxies-r3/garden.support.json": {
       "sha256": "3c04108fe9b44e665dba7583691f890b92e75bb95abcf2facb3bd9a97ce7f160",
       "bytes": 185
     }

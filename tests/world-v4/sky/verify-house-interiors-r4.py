@@ -181,15 +181,23 @@ def check(m,pts):
     return np.sum(counts,axis=0).tolist(),None
 result=[]
 import sys
-chosen=sys.argv[1:]
+aligned='--aligned' in sys.argv
+chosen=[x for x in sys.argv[1:] if x!='--aligned']
+CANDIDATE=ROOT/'.evidence/v4-sources/r5-stair-alignment'
 for home in D['dwellings']:
     if chosen and home['id'] not in chosen:continue
-    id=home['id'];sup=read(ROOT/home['support']);parts=[]
-    for c in home['components']:
+    id=home['id'];sup=read(CANDIDATE/id/'support.json' if aligned else ROOT/home['support']);parts=[];ray_cache.clear()
+    overrides=read(CANDIDATE/id/'overrides.json') if aligned and (CANDIDATE/id/'overrides.json').exists() else {}
+    for c0 in home['components']:
+        c={**c0,'transform':{**c0['transform']}}
+        change=overrides.get(c['instanceId'],{})
+        if 'position' in change:c['transform']['position']=change['position']
+        if aligned and c['instanceId']==id:
+            parts.append(trimesh.load(CANDIDATE/id/'static.glb',force='scene',process=False,skip_materials=True).to_mesh());continue
         angle=None
         if c.get('stateBinding'):
             d=read(S/id/(c['instanceId'].split(id+'-')[1]+'.json'))
-            angle=d['openYaw']
+            angle=change.get('openYaw',d['openYaw'])
         parts.append(placed(c,angle))
     m=trimesh.util.concatenate(parts)
     # Actual entry inward axis computed from original exterior aperture.
@@ -209,16 +217,18 @@ for home in D['dwellings']:
     if en and bot:print('entry/stair labels',sorted({int(g0['labels'][i]) for i,_ in en}),sorted({int(g0['labels'][i]) for i,_ in bot}),flush=True)
     # Find a true side or front connection to the FIRST tread, not a
     # fixed extrapolated point through an original stairwell wall.
-    lower=[];higher=[]
+    lower=[];higher=[];lowerErrors=[];upperErrors=[]
     for b,pb in bot:
         if not any(g0['labels'][a]==g0['labels'][b] for a,_ in en):continue
         p0=[*pb,0.]
         proof,e=check(m,[p0,*steps[:2].tolist()])
         if proof:lower.append(b)
+        elif e:lowerErrors.append(e)
     for c,p1 in upper:
         proof,e=check(m,[*steps[-2:].tolist(),[*p1,3.]])
         if proof:higher.append(c)
-    print('actual local step connections',len(lower),len(higher),flush=True)
+        elif e:upperErrors.append(e)
+    print('actual local step connections',len(lower),len(higher),'first failures',lowerErrors[:1],upperErrors[:1],flush=True)
     for a,pa in en[:4]:
         for b in lower[:16]:
             low=route(g0,a,b)
@@ -240,11 +250,13 @@ for home in D['dwellings']:
                 if attempts>=12:break
             if path or attempts>=12:break
         if path or attempts>=12:break
-    r={'id':id,'status':'pass-actual-open-door-two-floor-route' if path else 'not-verified','entryENH':entry.tolist(),'bottomENH':bottom.tolist(),'topENH':top.tolist(),'pointsENH':path,'counts':cnt,'failure':err if path is None else None,'lastFailedTrial':trial if path is None else None,'geometry':'actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room'}
+    r={'id':id,'status':'pass-actual-open-door-two-floor-route' if path else 'not-verified','entryENH':entry.tolist(),'bottomENH':bottom.tolist(),'topENH':top.tolist(),'pointsENH':path,'counts':cnt,'failure':err if path is None else None,'lastFailedTrial':trial if path is None else None,'localLowerFailureExamples':lowerErrors[:4],'localUpperFailureExamples':upperErrors[:4],'geometry':'actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room'}
     result.append(r);print(id,r['status'],cnt,err if path is None else '',flush=True)
-    (ROOT/'.evidence/v4-sources'/('r4-house-'+id+'-partial.json')).write_text(json.dumps(r,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    (ROOT/'.evidence/v4-sources'/((('r5-aligned-' if aligned else 'r4-house-'))+id+'-partial.json')).write_text(json.dumps(r,indent=2,allow_nan=False)+'\n',encoding='utf8')
 out=ROOT/'assets-source/world-v4/sky/three-source-v1/r4-two-floor-routes.json'
-if chosen:
+if aligned:
+    out=CANDIDATE/('route-report-'+('-'.join(chosen) if chosen else 'all')+'.json')
+elif chosen:
     out=ROOT/'.evidence/v4-sources'/('r4-house-'+('-'.join(chosen))+'.json')
 out.write_text(json.dumps({'sourcePrototypeHash':hashlib.sha256((S/'prototypes.json').read_bytes()).hexdigest(),'radius':R,'bodyHeight':H,'routes':result},indent=2,allow_nan=False)+'\n',encoding='utf8')
 print('HOUSE RESULTS',sum(r['pointsENH'] is not None for r in result),'of',len(result),flush=True)

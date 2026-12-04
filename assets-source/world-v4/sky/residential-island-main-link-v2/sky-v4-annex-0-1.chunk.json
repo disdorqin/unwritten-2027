@@ -56,12 +56,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.220",
+      "assetId": "uw.sky.dwelling.220.d-r5-aligned",
       "owner": "D",
-      "revision": "75ee4ffcaa255a53",
+      "revision": "de21a4510bb6e867",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -69,11 +69,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-220/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-220/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-220/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-220/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -91,7 +91,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-220/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -105,7 +105,7 @@
         }
       ],
       "dependencies": [
-        "uw.sky.dwelling.220.door-0",
+        "uw.sky.dwelling.220.door-0.d-r5-outward",
         "uw.sky.ircss.casement01",
         "uw.sky.vki.crate",
         "uw.sky.vki.form_150"
@@ -113,12 +113,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.220.door-0",
+      "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
       "owner": "D",
-      "revision": "a8d875e51b1673bb",
+      "revision": "a2f9d10b736b221e",
       "kind": "dynamic-interactive",
       "source": {
-        "path": "Town mde_mesh::door_leaves",
+        "path": "Town mde_mesh::door_leaves; D R5 exterior swing sidecar, same original leaf",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -144,7 +144,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-220/door-0.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-220/door-0.json",
         "supportRequired": false
       },
       "anchors": [],
@@ -152,12 +152,12 @@
     },
     {
       "schemaVersion": 1,
-      "assetId": "uw.sky.dwelling.246",
+      "assetId": "uw.sky.dwelling.246.d-r5-aligned",
       "owner": "D",
-      "revision": "0cf51d5c6bfb96a9",
+      "revision": "bb24a9312d2c29c7",
       "kind": "fixed-static",
       "source": {
-        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch",
+        "path": "Town mde_dwelling + mde_mesh with fps-stair.patch; D R5 two stairwell openings align to actual active flight; retain original donor",
         "licenseId": "MIT",
         "sourceRevision": "ed90f57534e23cd3a675f2b6c01b8e543501c974"
       },
@@ -165,11 +165,11 @@
         "lods": [
           {
             "level": 0,
-            "uri": "/models/world-v4/sky/three-source-v1/house-246/static.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-246/d-r5-aligned/static.glb"
           },
           {
             "level": 1,
-            "uri": "/models/world-v4/sky/three-source-v1/house-246/lod1.glb"
+            "uri": "/models/world-v4/sky/three-source-v1/house-246/d-r5-aligned/lod1.glb"
           }
         ],
         "materialFamily": "sky-storybook",
@@ -187,7 +187,7 @@
         }
       },
       "collision": {
-        "uri": "assets-source/world-v4/sky/three-source-v1/house-246/support.json",
+        "uri": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
         "supportRequired": true
       },
       "anchors": [
@@ -749,7 +749,7 @@
       "chunkId": "sky-v4-annex-0-1"
     },
     {
-      "assetId": "uw.sky.dwelling.220",
+      "assetId": "uw.sky.dwelling.220.d-r5-aligned",
       "instanceId": "annex-house-220",
       "transform": {
         "position": [
@@ -1181,7 +1181,7 @@
       "chunkId": "sky-v4-annex-0-1"
     },
     {
-      "assetId": "uw.sky.dwelling.220.door-0",
+      "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
       "instanceId": "annex-house-220-door-0",
       "transform": {
         "position": [
@@ -1206,7 +1206,7 @@
       "chunkId": "sky-v4-annex-0-1"
     },
     {
-      "assetId": "uw.sky.dwelling.246",
+      "assetId": "uw.sky.dwelling.246.d-r5-aligned",
       "instanceId": "annex-house-246",
       "transform": {
         "position": [

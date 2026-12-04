@@ -42,12 +42,13 @@
           764.1974983215332
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
       "approachENH": [
         144.0,
         61.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-89",
@@ -73,12 +74,13 @@
           764.596920967102
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
       "approachENH": [
         176.0,
         61.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-105",
@@ -104,12 +106,13 @@
           763.6930723190308
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-105/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-105/support.json",
       "approachENH": [
         208.0,
         61.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-106",
@@ -135,12 +138,13 @@
           763.3864622116089
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-106/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-106/support.json",
       "approachENH": [
         240.0,
         61.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-220",
@@ -166,12 +170,13 @@
           763.9099063873291
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-220/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
       "approachENH": [
         144.0,
         67.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-246",
@@ -197,12 +202,13 @@
           762.6739273071289
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-246/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
       "approachENH": [
         176.0,
         67.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-255",
@@ -228,12 +234,13 @@
           764.1974945068359
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-255/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
       "approachENH": [
         208.0,
         67.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     },
     {
       "id": "house-257",
@@ -259,12 +266,13 @@
           762.4436836242676
         ]
       },
-      "support": "assets-source/world-v4/sky/three-source-v1/house-257/support.json",
+      "support": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
       "approachENH": [
         240.0,
         67.0,
         750.0
-      ]
+      ],
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
     }
   ],
   "terrainSupport": "4 exact 64m planar tiles; perimeter except two bridge ports, cliff visual only",
@@ -329,5 +337,10 @@
   "counts": {
     "dwellings": 8,
     "instances": 377
+  },
+  "r5HousingRevision": {
+    "bodyCount": 8,
+    "selected": "D corrected body only; no duplicate donor shell",
+    "reference": "assets-source/world-v4/review-d-r5/housing/receipt.json"
   }
 }

@@ -46,7 +46,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--10--1-0.chunk.json",
-        "sha256": "a5f6e509846f418e52ba183c28fca1b065e6df7021bbcad0bde273faaa52da68",
+        "sha256": "c22450bf12349eed1532be5a3b1db1e11af3eea12e6365dfde4464541e912cf7",
         "includedInstances": "all"
       },
       {
@@ -56,7 +56,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--10-0-0.chunk.json",
-        "sha256": "85c258881b49f83dc2eb247049400218eb2583086f9b4fd8023e91f281749ce0",
+        "sha256": "855540a0844ff9cf70820a2c30d13e4ad3f27b274d8bda7edc4c0a644f1500a5",
         "includedInstances": "all"
       },
       {
@@ -211,7 +211,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--5--1-0.chunk.json",
-        "sha256": "0969f7a91d14f7fe2c38142fb805034477d65db0d6f1fbd40f1dfb83805923da",
+        "sha256": "bcbe481030f04f8a7fe5524d5445b29e2dc002494f03279acef9fae9c35ced74",
         "includedInstances": "all"
       },
       {
@@ -251,7 +251,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--6--1-0.chunk.json",
-        "sha256": "6ecfc1aee29fc865bdc5a75c2024fe3691abb4a3545ee5de2d2c74322ce2367d",
+        "sha256": "f6585a0c71a9b13c91513cfc1455a9549f0a6303a00390f6c113e3b162d4e956",
         "includedInstances": "all"
       },
       {
@@ -291,7 +291,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/main-island-r2/main-island-r2--7--1-0.chunk.json",
-        "sha256": "f0897a3f002bdfa0f321372439441bf47ae14750ea28f6f03fd3d7798a59b0b3",
+        "sha256": "971ff034e63423dc86b2fbe0201b526a50119fe659f2698910c7cf649ae93d9f",
         "includedInstances": "all"
       },
       {
@@ -493,22 +493,22 @@
     "sky/residential-island-main-link-v2": [
       {
         "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-0-0.chunk.json",
-        "sha256": "23ae704fbaa460077a84cbb269aa6a594e10e149e8a182ad9c3e794c3b6bd374",
+        "sha256": "51ca8c346571455c6c4257f584e1ed049c42ee8ef16931a632bb9b41f7d2eaf1",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-0-1.chunk.json",
-        "sha256": "cd8bf7cc5f5d414b6880ef3fdb46103e2d004fab02f4e4b2fd785979bab851c0",
+        "sha256": "43ddbf228cd495709e0d4d9c7964f63d56d9e6099d0f3ba71e4c126a3b9f71e4",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-0.chunk.json",
-        "sha256": "159d1d538bb44e0ad3437a0036a9ce96bb64dc1af66f3c52f7dd7002f568a68c",
+        "sha256": "9c6089218c9d78d41b44603df78e82ad88b70a5333daf2e85e32bb66b310b537",
         "includedInstances": "all"
       },
       {
         "path": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json",
-        "sha256": "95328c01fb048005512e88ab4fd5825b2e2d167843e545adc2fe7737be22be0c",
+        "sha256": "da8f87268247eccbfc2ef82e13e2560d6b702df5dadc307eaa6fc9fca40ca5f1",
         "includedInstances": "all"
       }
     ],
@@ -530,7 +530,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-ecology-terrain-1-1.chunk.json",
-        "sha256": "7dc19db7baafddfe8e9c19ca1e658a71cec9f64305867ac7585fcb555873f07e",
+        "sha256": "3e8f8e2ae4b7afec90e09f5c839fd024a4e21d145138b562b95018feecc8f26c",
         "includedInstances": "all"
       },
       {
@@ -550,7 +550,7 @@
       },
       {
         "path": "assets-source/world-v4/sky/functional-islands-v1/sky-v4-craft-terrain-1-1.chunk.json",
-        "sha256": "15391221c04e382db5aa950b1c2417af3a35a975ef7e9bda86511e5cb1ae35a9",
+        "sha256": "f83fff57a4f6901b6592876be345a3c6bf88a4763adba35a37f0ba5e305ec657",
         "includedInstances": "all"
       },
       {
