@@ -1,0 +1,734 @@
+{
+  "candidateOnly": true,
+  "sourceR4": "palace-r4",
+  "edges": [
+    {
+      "a": "uw.c.connected.r2-palace-gate-1-0",
+      "b": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        38.0,
+        -120.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          36.7,
+          -120.0,
+          0
+        ],
+        [
+          39.3,
+          -120.0,
+          0
+        ],
+        [
+          36.7,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r2-palace-ritual-1-1",
+      "b": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        38.0,
+        -72.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          36.7,
+          -72.0,
+          0
+        ],
+        [
+          39.3,
+          -72.0,
+          0
+        ],
+        [
+          36.7,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "b": "uw.c.connected.r3-palace-rest-2-2-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        38.0,
+        -24.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          36.7,
+          -24.0,
+          0
+        ],
+        [
+          39.3,
+          -24.0,
+          0
+        ],
+        [
+          36.7,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+      "b": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        62.0,
+        -96.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          62.0,
+          -97.3,
+          0
+        ],
+        [
+          62.0,
+          -94.7,
+          0
+        ],
+        [
+          62.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "b": "uw.c.connected.r3-palace-rest-2-2-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        62.0,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          62.0,
+          -49.3,
+          0
+        ],
+        [
+          62.0,
+          -46.7,
+          0
+        ],
+        [
+          62.0,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+      "b": "uw.c.connected.r3-palace-east-ritual",
+      "kind": "r5-recast-seam",
+      "point": [
+        86,
+        -120,
+        0
+      ],
+      "source": "R4 affected seam",
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "samples": 70,
+      "rays": 510,
+      "failed": 0,
+      "route": [
+        [
+          84.35,
+          -120.0,
+          0
+        ],
+        [
+          87.65,
+          -120.0,
+          0
+        ],
+        [
+          84.35,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "b": "uw.c.connected.r3-palace-east-guard",
+      "kind": "retained-R4-seam",
+      "point": [
+        86,
+        -72,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          84.7,
+          -72.0,
+          0
+        ],
+        [
+          87.3,
+          -72.0,
+          0
+        ],
+        [
+          84.7,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-rest-2-2-extended",
+      "b": "uw.c.connected.r3-palace-east-treasury",
+      "kind": "retained-R4-seam",
+      "point": [
+        86,
+        -24,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          84.7,
+          -24.0,
+          0
+        ],
+        [
+          87.3,
+          -24.0,
+          0
+        ],
+        [
+          84.7,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-east-ritual",
+      "b": "uw.c.connected.r3-palace-east-guard",
+      "kind": "r5-recast-seam",
+      "point": [
+        110,
+        -96,
+        0
+      ],
+      "source": "R4 affected seam",
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "samples": 70,
+      "rays": 510,
+      "failed": 0,
+      "route": [
+        [
+          110.0,
+          -97.65,
+          0
+        ],
+        [
+          110.0,
+          -94.35,
+          0
+        ],
+        [
+          110.0,
+          -97.65,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-east-guard",
+      "b": "uw.c.connected.r3-palace-east-treasury",
+      "kind": "retained-R4-seam",
+      "point": [
+        110,
+        -48,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          110.0,
+          -49.3,
+          0
+        ],
+        [
+          110.0,
+          -46.7,
+          0
+        ],
+        [
+          110.0,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "b": "uw.c.connected.r2-palace-gate-1-0",
+      "kind": "retained-R4-seam",
+      "point": [
+        -10.0,
+        -120.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -120.0,
+          0
+        ],
+        [
+          -8.7,
+          -120.0,
+          0
+        ],
+        [
+          -11.3,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "b": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        -34.0,
+        -96.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -34.0,
+          -97.3,
+          0
+        ],
+        [
+          -34.0,
+          -94.7,
+          0
+        ],
+        [
+          -34.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "b": "uw.c.connected.r2-palace-ritual-1-1",
+      "kind": "retained-R4-seam",
+      "point": [
+        -10.0,
+        -72.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -72.0,
+          0
+        ],
+        [
+          -8.7,
+          -72.0,
+          0
+        ],
+        [
+          -11.3,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "b": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        -34.0,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -34.0,
+          -49.3,
+          0
+        ],
+        [
+          -34.0,
+          -46.7,
+          0
+        ],
+        [
+          -34.0,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "b": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "kind": "retained-R4-seam",
+      "point": [
+        -10.0,
+        -24.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -24.0,
+          0
+        ],
+        [
+          -8.7,
+          -24.0,
+          0
+        ],
+        [
+          -11.3,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-archives",
+      "b": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        -58,
+        -120,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.3,
+          -120.0,
+          0
+        ],
+        [
+          -56.7,
+          -120.0,
+          0
+        ],
+        [
+          -59.3,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-treasury",
+      "b": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "kind": "retained-R4-seam",
+      "point": [
+        -58,
+        -72,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.3,
+          -72.0,
+          0
+        ],
+        [
+          -56.7,
+          -72.0,
+          0
+        ],
+        [
+          -59.3,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-sealed-ship",
+      "b": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "kind": "r5-recast-seam",
+      "point": [
+        -58,
+        -24,
+        0
+      ],
+      "source": "R4 affected seam",
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "samples": 68,
+      "rays": 510,
+      "failed": 0,
+      "route": [
+        [
+          -59.65,
+          -24.0,
+          0
+        ],
+        [
+          -56.35,
+          -24.0,
+          0
+        ],
+        [
+          -59.65,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-archives",
+      "b": "uw.c.connected.r3-palace-west-treasury",
+      "kind": "retained-R4-seam",
+      "point": [
+        -82,
+        -96,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -82.0,
+          -97.3,
+          0
+        ],
+        [
+          -82.0,
+          -94.7,
+          0
+        ],
+        [
+          -82.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-treasury",
+      "b": "uw.c.connected.r3-palace-sealed-ship",
+      "kind": "r5-recast-seam",
+      "point": [
+        -82,
+        -48,
+        0
+      ],
+      "source": "R4 affected seam",
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "samples": 68,
+      "rays": 510,
+      "failed": 0,
+      "route": [
+        [
+          -82.0,
+          -49.65,
+          0
+        ],
+        [
+          -82.0,
+          -46.35,
+          0
+        ],
+        [
+          -82.0,
+          -49.65,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r2-palace-gate-1-0",
+      "b": "uw.c.connected.r2-palace-ritual-1-1",
+      "kind": "retained-R4-seam",
+      "point": [
+        14.0,
+        -96.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          14.0,
+          -97.3,
+          0
+        ],
+        [
+          14.0,
+          -94.7,
+          0
+        ],
+        [
+          14.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r2-palace-ritual-1-1",
+      "b": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "kind": "retained-R4-seam",
+      "point": [
+        14.0,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          14.0,
+          -49.3,
+          0
+        ],
+        [
+          14.0,
+          -46.7,
+          0
+        ],
+        [
+          14.0,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "b": "uw.c.connected.palace-processional-linked",
+      "kind": "retained-R4-seam",
+      "point": [
+        14,
+        0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          14.0,
+          -1.3,
+          0
+        ],
+        [
+          14.0,
+          1.3,
+          0
+        ],
+        [
+          14.0,
+          -1.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "uw.c.connected.palace-processional-linked",
+      "b": "uw.c.connected.palace-guard-link",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/palace-guard-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.palace-guard-link",
+      "b": "uw.c.connected.guard-vault-ring",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/palace-guard-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    }
+  ],
+  "changedInstances": 2,
+  "recastEdges": 4,
+  "reachable": 18,
+  "authority": "unbound"
+}
