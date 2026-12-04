@@ -1110,11 +1110,13 @@
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
       "V": [
+        "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
         "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
         "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01",
         "uw.alien.x04-garden-pillar-sanctuary.terrain-4-2"
       ],
       "S": [
+        "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
         "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00.support.json",
         "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01.support.json",
         "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2.support.json"
@@ -1146,8 +1148,8 @@
         "x04-garden-pillar-sanctuary-6-4-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 66520,
-      "farUniqueBytes": 30032
+      "nearUniqueBytes": 76884,
+      "farUniqueBytes": 34776
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-3-0",

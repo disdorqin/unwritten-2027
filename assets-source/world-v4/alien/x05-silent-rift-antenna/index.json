@@ -282,8 +282,15 @@
     "x05-silent-rift-antenna-7-6-0.chunk.json",
     "x05-silent-rift-antenna-7-7-0.chunk.json"
   ],
-  "instanceCount": 122,
-  "uniqueAssets": 86,
+  "instanceCount": 124,
+  "uniqueAssets": 87,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "silent",
+    "sharedAssetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+    "instanceCount": 2,
+    "oldTerrainHash": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
 }

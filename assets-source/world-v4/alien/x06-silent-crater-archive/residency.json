@@ -1586,9 +1586,11 @@
     {
       "chunkId": "x06-silent-crater-archive-5-6-0",
       "V": [
+        "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
         "uw.alien.x06-silent-crater-archive.terrain-5-6"
       ],
       "S": [
+        "assets-source/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-5-6.support.json"
       ],
       "P": [
@@ -1613,8 +1615,8 @@
         "x06-silent-crater-archive-7-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 46320,
+      "farUniqueBytes": 9288
     },
     {
       "chunkId": "x06-silent-crater-archive-5-7-0",

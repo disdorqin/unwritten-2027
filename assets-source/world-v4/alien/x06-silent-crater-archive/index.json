@@ -1323,8 +1323,15 @@
     "x06-silent-crater-archive-7-6-0.chunk.json",
     "x06-silent-crater-archive-7-7-0.chunk.json"
   ],
-  "instanceCount": 148,
-  "uniqueAssets": 112,
+  "instanceCount": 150,
+  "uniqueAssets": 113,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "silent",
+    "sharedAssetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+    "instanceCount": 2,
+    "oldTerrainHash": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
 }

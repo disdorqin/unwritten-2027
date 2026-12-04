@@ -1,0 +1,110 @@
+{
+  "kind": "actual site furnishing obstacle mesh",
+  "boxes": [
+    {
+      "centerENH": [
+        0,
+        0,
+        0.26
+      ],
+      "sizeENH": [
+        1.75,
+        1.6,
+        0.52
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -0.55,
+        0,
+        1.03
+      ],
+      "sizeENH": [
+        0.4,
+        0.5,
+        1.54
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.52,
+        0.15,
+        2.18
+      ],
+      "sizeENH": [
+        0.7,
+        0.66,
+        0.36
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -0.38,
+        -0.62,
+        0.82
+      ],
+      "sizeENH": [
+        0.1,
+        0.15,
+        0.68
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -0.14,
+        -0.62,
+        0.82
+      ],
+      "sizeENH": [
+        0.1,
+        0.15,
+        0.68
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.09999999999999998,
+        -0.62,
+        0.82
+      ],
+      "sizeENH": [
+        0.1,
+        0.15,
+        0.68
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.33999999999999997,
+        -0.62,
+        0.82
+      ],
+      "sizeENH": [
+        0.1,
+        0.15,
+        0.68
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.3,
+        0.48,
+        0.68
+      ],
+      "sizeENH": [
+        0.9,
+        0.25,
+        0.32
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "floorOwner": "original terrain"
+}

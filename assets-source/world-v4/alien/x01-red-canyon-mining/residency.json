@@ -1433,10 +1433,12 @@
       "chunkId": "x01-red-canyon-mining-5-3-0",
       "V": [
         "uw.alien.x01-red-canyon-mining.ore",
+        "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
         "uw.alien.x01-red-canyon-mining.terrain-5-3"
       ],
       "S": [
         "assets-source/world-v4/alien/x01-red-canyon-mining/ore.support.json",
+        "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
         "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-3.support.json"
       ],
       "P": [
@@ -1466,8 +1468,8 @@
         "x01-red-canyon-mining-7-5-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 47132,
-      "farUniqueBytes": 10644
+      "nearUniqueBytes": 52068,
+      "farUniqueBytes": 14280
     },
     {
       "chunkId": "x01-red-canyon-mining-5-4-0",
@@ -1722,9 +1724,11 @@
     {
       "chunkId": "x01-red-canyon-mining-6-3-0",
       "V": [
+        "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
         "uw.alien.x01-red-canyon-mining.terrain-6-3"
       ],
       "S": [
+        "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
         "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-3.support.json"
       ],
       "P": [
@@ -1749,8 +1753,8 @@
         "x01-red-canyon-mining-7-5-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6444
+      "nearUniqueBytes": 47872,
+      "farUniqueBytes": 10080
     },
     {
       "chunkId": "x01-red-canyon-mining-6-4-0",

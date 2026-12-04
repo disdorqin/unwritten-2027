@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--7--4-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -406.4,
+      -253.0,
+      714.0
+    ],
+    "max": [
+      -393.17198553503596,
+      -243.944,
+      749.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-cloudfall",
+      "owner": "D",
+      "revision": "6e983cff8e58956b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -3.4000000000000004,
+            -6.0,
+            -35.0
+          ],
+          "max": [
+            3.4000000000000004,
+            0.0,
+            0.0
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-cloudfall.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "owner": "D",
+      "revision": "6996e27e519fbc8c",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -6.82801446496402,
+            -3.056,
+            -25.0
+          ],
+          "max": [
+            6.3999999999999995,
+            1.26,
+            0.0
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-rim-roots-4",
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--4-0",
+      "transform": {
+        "position": [
+          -400.0,
+          -247.0,
+          746.5
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-cloudfall-2",
+      "assetId": "uw.sky.civic-r3.r5-cloudfall",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--4-0",
+      "transform": {
+        "position": [
+          -400.0,
+          -247.0,
+          749.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

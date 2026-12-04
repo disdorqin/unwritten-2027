@@ -39,6 +39,27 @@ def room(kind,lod):
             for x in [0,4.4,8.8,13.2,17.6,22]:m.box([x,n,1.9],[.26,.30,2.12],dark)
         else:m.box([11,n,1.75],[22,.25,3.5],metal)
     for x in [2,7,12,17,21]:m.box([x,0,3.43],[.15,11,.09],lite,obstacle=False)
+    # R5 industrial near detail. Rails, conduit trunks and panels are
+    # mounted on the outside strips, never across the central corridor.
+    if lod==0:
+        for s in [-1,1]:
+            m.box([11,s*7.18,.18],[21.6,.10,.27],dark)
+            m.box([11,s*6.87,3.28],[21.6,.12,.13],trim)
+            if kind!='observation':
+                for x in [2.5,7.5,12.5,17.5]:
+                    m.box([x,s*7.16,2.67],[4.35,.14,.55],dark)
+                    m.box([x,s*7.06,2.67],[3.85,.065,.35],metal)
+                    for j in [-1.35,0,1.35]:
+                        m.box([x+j,s*7.00,2.67],[.12,.055,.34],trim)
+                    m.beam([x-1.8,s*6.84,3.16],[x+1.8,s*6.84,3.16],.12,.13,metal)
+            else:
+                for x in [2.2,6.6,11,15.4,19.8]:
+                    m.box([x,s*7.04,.83],[3.8,.11,.10],trim)
+            # Flush deck stripe marks sit below sweep clearance.
+            for x in np.arange(2,21,2):
+                m.box([float(x),s*1.65,.003],[1.35,.08,.006],trim,obstacle=False)
+        for x in [2,7,12,17,21]:
+            for s in [-1,1]:m.box([x,s*3.9,3.38],[.22,.60,.14],lite,obstacle=False)
     # Distinct actual furniture/equipment, not recolored room clones.
     if kind=='observation':
         for s in [-1,1]:
@@ -54,6 +75,11 @@ def room(kind,lod):
                 m.box([x,s*5.6,.9],[3.4,1.3,1.8],metal)
                 m.box([x,s*5.45,1.9],[2.65,.15,.62],dark)
                 if lod==0:
+                    for dx in [-1.1,1.1]:
+                        m.box([x+dx,s*5.22,1.34],[.18,.11,.19],trim)
+                    for j in range(5):
+                        m.box([x-.8+j*.40,s*5.21,1.43],[.10,.06,.08],lite)
+                if lod==0:
                     for j in [-1,0,1]:m.box([x+j*.65,s*5.36,2.02],[.45,.025,.32],lite)
                 m.box([x,s*3.6,.47],[.65,.65,.16],dark);m.box([x,s*3.6,.20],[.28,.28,.4],metal)
         m.box([19,0,1.0],[2.0,2.2,2.0],metal)
@@ -63,6 +89,9 @@ def room(kind,lod):
                 m.box([x,s*5.8,1.25],[3.2,1.8,2.5],metal)
                 m.box([x,s*4.84,1.2],[2.8,.12,2.1],dark)
                 m.box([x,s*4.76,1.12],[.32,.06,.35],trim)
+                if lod==0:
+                    for h in [.35,2.12]:m.box([x,s*4.75,h],[2.65,.08,.11],trim)
+                    for dx in [-1.18,1.18]:m.box([x+dx,s*4.74,1.22],[.09,.10,1.7],metal)
             m.box([11,s*3.2,.48],[4.0,.8,.96],dark)
     return m
 layouts=[(-6,'expedition','expedition-outfit-airlock'),(0,'comms','communications-briefing'),(6,'observation','panoramic-navigation')]
@@ -168,9 +197,14 @@ def tube(length,near=True):
         m.box([length/2,s*1.97,.16],[length,.06,.32],dark)
         m.box([length/2,s*1.95,2.72],[length,.10,.12],trim)
         if near:
+            # Actual conduit trunk and bolted panels along upper wall.
+            m.box([length/2,s*1.84,2.98],[length,.12,.12],dark)
             for x in np.arange(1,length,3):
+
                 m.box([float(x),s*1.89,1.7],[.12,.12,3.0],dark)
                 m.box([float(x),s*1.85,.85],[.40,.09,.15],lite)
+                m.box([float(x),s*1.79,1.22],[.68,.08,.48],metal)
+                for dz in [-.14,.14]:m.box([float(x),s*1.74,1.22+dz],[.49,.04,.06],trim)
     for x in np.arange(1,length,3):
         m.box([float(x),0,3.24],[.18,2.4,.08],lite,obstacle=False)
     return m

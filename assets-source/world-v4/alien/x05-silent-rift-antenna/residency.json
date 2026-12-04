@@ -612,9 +612,11 @@
     {
       "chunkId": "x05-silent-rift-antenna-2-4-0",
       "V": [
+        "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
         "uw.alien.x05-silent-rift-antenna.terrain-2-4"
       ],
       "S": [
+        "assets-source/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail.support.json",
         "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-2-4.support.json"
       ],
       "P": [
@@ -644,15 +646,17 @@
         "x05-silent-rift-antenna-4-6-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 46320,
+      "farUniqueBytes": 9288
     },
     {
       "chunkId": "x05-silent-rift-antenna-2-5-0",
       "V": [
+        "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
         "uw.alien.x05-silent-rift-antenna.terrain-2-5"
       ],
       "S": [
+        "assets-source/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail.support.json",
         "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-2-5.support.json"
       ],
       "P": [
@@ -682,8 +686,8 @@
         "x05-silent-rift-antenna-4-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 46320,
+      "farUniqueBytes": 9288
     },
     {
       "chunkId": "x05-silent-rift-antenna-2-6-0",

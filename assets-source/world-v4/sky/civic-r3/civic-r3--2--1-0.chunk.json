@@ -4,14 +4,14 @@
   "domainId": "sky",
   "bounds": {
     "min": [
-      -122.0,
+      -124.37,
       -34.0,
       750.0
     ],
     "max": [
-      -118.0,
+      -115.63,
       -14.0,
-      750.012
+      753.08
     ]
   },
   "assets": [
@@ -53,6 +53,49 @@
       },
       "anchors": [],
       "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "owner": "D",
+      "revision": "98086d565b345e8f",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.37,
+            -0.37,
+            0.0
+          ],
+          "max": [
+            0.37,
+            0.37,
+            3.08
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
     }
   ],
   "instances": [
@@ -65,6 +108,54 @@
         "position": [
           -120.0,
           -24.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-lantern-9",
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "domainId": "sky",
+      "chunkId": "civic-r3--2--1-0",
+      "transform": {
+        "position": [
+          -124.0,
+          -25.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-lantern-10",
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "domainId": "sky",
+      "chunkId": "civic-r3--2--1-0",
+      "transform": {
+        "position": [
+          -116.0,
+          -25.0,
           750.0
         ],
         "rotation": [

@@ -10,7 +10,7 @@
     "4": "actual POI or structure bounds"
   },
   "gridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
-  "maskSha256": "376c9940ae47554678976b8033ec933845b43e494fe15621422a8fea61109316",
+  "maskSha256": "61497adedd44122f47ab884480daa668815bf70027a4c5a254134b30aaf09935",
   "protectedSampleCount": 4274,
   "protectedHeightSha256": "eee48a1f1927a06369d8a1edcb3fdfca3190763ac4c433268cc1d55fd500bbef",
   "regions": [
@@ -431,6 +431,39 @@
         179.92,
         277.8550072722465,
         208.012
+      ]
+    },
+    {
+      "id": "r5-garden-site-0",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        287.05,
+        160.0254506115265,
+        301.04,
+        173.9745493884735
+      ]
+    },
+    {
+      "id": "r5-garden-site-1",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        299.05,
+        166.0254506115265,
+        313.04,
+        179.9745493884735
+      ]
+    },
+    {
+      "id": "r5-garden-site-2",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        311.05,
+        160.0254506115265,
+        325.04,
+        173.9745493884735
       ]
     },
     {

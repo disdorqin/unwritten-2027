@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--10--1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -629.37,
+      -45.37,
+      750.0
+    ],
+    "max": [
+      -628.63,
+      -12.63,
+      753.08
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "owner": "D",
+      "revision": "98086d565b345e8f",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.37,
+            -0.37,
+            0.0
+          ],
+          "max": [
+            0.37,
+            0.37,
+            3.08
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-lantern-11",
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "domainId": "sky",
+      "chunkId": "civic-r3--10--1-0",
+      "transform": {
+        "position": [
+          -629.0,
+          -45.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-lantern-12",
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "domainId": "sky",
+      "chunkId": "civic-r3--10--1-0",
+      "transform": {
+        "position": [
+          -629.0,
+          -13.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

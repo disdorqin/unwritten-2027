@@ -10,9 +10,9 @@
     "4": "actual POI or structure bounds"
   },
   "gridSha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
-  "maskSha256": "e03f82dd4975111bd5e5ecc401c2e084c8ecf8bbf87320706223f012aa97a300",
-  "protectedSampleCount": 3030,
-  "protectedHeightSha256": "1679a933a0b1f19149f14e12f2cdfe163010a7fa4e59e893425cf6e6a39f8206",
+  "maskSha256": "78932dd30d593b762c1d94895b369eb0a257a3cef1ed34a7a68f004776cf9e3d",
+  "protectedSampleCount": 3035,
+  "protectedHeightSha256": "ddd5e17dfa8aa37abe1cde16eb69ea7a45cfdbb2a40783efbf330f3305b83894",
   "regions": [
     {
       "id": "landing",
@@ -141,6 +141,28 @@
         170.5,
         249.5,
         189.5
+      ]
+    },
+    {
+      "id": "r5-red-site-0",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "boundsEN": [
+        201.065,
+        169.94,
+        214.935,
+        183.825
+      ]
+    },
+    {
+      "id": "r5-red-site-1",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "boundsEN": [
+        201.065,
+        175.94,
+        214.935,
+        189.825
       ]
     },
     {

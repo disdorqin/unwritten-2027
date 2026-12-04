@@ -17,6 +17,49 @@
   "assets": [
     {
       "schemaVersion": 1,
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "owner": "D",
+      "revision": "e117e78ad9c688af",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x01-red-canyon-mining"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.9349999999999999,
+            -1.06,
+            0.0
+          ],
+          "max": [
+            0.9349999999999999,
+            0.825,
+            2.0
+          ]
+        },
+        "materialFamily": "alien-red"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
       "owner": "D",
       "revision": "128c74f6ad326079",
@@ -136,6 +179,54 @@
         "position": [
           232.0,
           180.0,
+          31.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-red-site-0",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-3-2-0",
+      "transform": {
+        "position": [
+          208.0,
+          177.0,
+          31.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-red-site-1",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-3-2-0",
+      "transform": {
+        "position": [
+          208.0,
+          183.0,
           31.0
         ],
         "rotation": [

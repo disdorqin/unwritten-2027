@@ -589,8 +589,8 @@
     "x04-garden-pillar-sanctuary-7-6-0.chunk.json",
     "x04-garden-pillar-sanctuary-7-7-0.chunk.json"
   ],
-  "instanceCount": 132,
-  "uniqueAssets": 95,
+  "instanceCount": 135,
+  "uniqueAssets": 96,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission",
   "r4GlideCandidate": {
@@ -607,5 +607,12 @@
     "verticalDifferenceMetres": 20,
     "guardClosed": true,
     "status": "staging and ground return only; gliding swept-volume and authority not certified"
+  },
+  "r5Theme": {
+    "motif": "garden",
+    "sharedAssetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+    "instanceCount": 3,
+    "oldTerrainHash": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+    "role": "actual place-specific near detail; no new landing or activity permission"
   }
 }

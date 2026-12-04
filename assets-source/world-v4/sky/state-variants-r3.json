@@ -4,7 +4,7 @@
   "sameGeometry": true,
   "sameCollision": true,
   "sameInstanceIds": true,
-  "geometrySha256": "065c649666390498d0ca76445e7a39f02aa4453da08baa14dad1c9bceb51ee6d",
+  "geometrySha256": "e48557d2e14acf27b8c1957fe64c4b558ffa35fa6cd79eb62f2c8600482e9e55",
   "variants": [
     {
       "materialFamily": "sky-storybook",
@@ -135,6 +135,14 @@
         "uw.sky.civic-r3.cloud-watchtower",
         "uw.sky.civic-r3.court-approach",
         "uw.sky.civic-r3.crystal-court",
+        "uw.sky.civic-r3.r4-apron-service",
+        "uw.sky.civic-r3.r4-runway-furniture",
+        "uw.sky.civic-r3.r4-taxi-guide",
+        "uw.sky.civic-r3.r5-clock-face",
+        "uw.sky.civic-r3.r5-cloudfall",
+        "uw.sky.civic-r3.r5-hangar-roof-ribs",
+        "uw.sky.civic-r3.r5-rock-root-bundle",
+        "uw.sky.civic-r3.r5-street-lantern",
         "uw.sky.civic-r3.repair-hangar",
         "uw.sky.core-link-r3.east-overpass",
         "uw.sky.core-link-r3.east-ring-inlay",

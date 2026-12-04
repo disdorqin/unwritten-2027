@@ -299,5 +299,205 @@
         ]
       }
     }
+  ],
+  "uw.sky.civic-r3.r5-street-lantern": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb",
+      "sha256": "5f4292e96adc4f460d0c118ef3739b4b512ca96b1b465cc5e9498885ce6be917",
+      "bytes": 4472,
+      "triangles": 148,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.37,
+          -0.37,
+          0.0
+        ],
+        "max": [
+          0.37,
+          0.37,
+          3.08
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb",
+      "sha256": "9688722f6487dd99a66cd350ed09af01606c1070c5fa8a004b435aa075795f67",
+      "bytes": 3924,
+      "triangles": 124,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.37,
+          -0.37,
+          0.0
+        ],
+        "max": [
+          0.37,
+          0.37,
+          3.08
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-hangar-roof-ribs": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb",
+      "sha256": "8f63e380e7e00df34e3fbe09e913f60bb216cc660fcfe4c6094e7065db595a4f",
+      "bytes": 11592,
+      "triangles": 468,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.566686541469908,
+          -12.520929294183375,
+          5.921083555776274
+        ],
+        "max": [
+          13.566686541469908,
+          12.520929294183375,
+          8.41
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod1.glb",
+      "sha256": "0c06c13b83924c3a797980895f0175b2940365df4b50457adf350b305d446c43",
+      "bytes": 6148,
+      "triangles": 228,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.566686541469908,
+          -12.520929294183375,
+          5.921083555776274
+        ],
+        "max": [
+          13.566686541469908,
+          12.520929294183375,
+          8.41
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-clock-face": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
+      "sha256": "87a3c5fe3b7770480998101fd42294868744e8d2f595534df235fd4ea04e3b8f",
+      "bytes": 9968,
+      "triangles": 424,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.94,
+          -6.4225,
+          7.3100000000000005
+        ],
+        "max": [
+          0.94,
+          -6.105,
+          9.19
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb",
+      "sha256": "5bd1752fd80bb2f545993badbc99c8d88fc6180b68d1b81330ba33cfb87ed371",
+      "bytes": 4592,
+      "triangles": 168,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.94,
+          -6.4225,
+          7.3100000000000005
+        ],
+        "max": [
+          0.94,
+          -6.105,
+          9.19
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-rock-root-bundle": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb",
+      "sha256": "1b6a33a750f53cbdef264b3e013b37d975a570275e477036474e6dee558242ce",
+      "bytes": 12872,
+      "triangles": 300,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.82801446496402,
+          -3.056,
+          -25.0
+        ],
+        "max": [
+          6.3999999999999995,
+          1.26,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb",
+      "sha256": "92fbb96be0d39b9401ddd2c2f3df75db8657abb809d200ce70aa213781838cda",
+      "bytes": 5728,
+      "triangles": 126,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.82801446496402,
+          -3.0532591649125287,
+          -25.0
+        ],
+        "max": [
+          1.8,
+          1.1983312105318935,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-cloudfall": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod0.glb",
+      "sha256": "7874ab58f933bbf4c3d0080fcdd224b44a1f5e3c7a8d4393af765055a7bd0223",
+      "bytes": 2680,
+      "triangles": 40,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.4000000000000004,
+          -6.0,
+          -35.0
+        ],
+        "max": [
+          3.4000000000000004,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod1.glb",
+      "sha256": "0ded85ff880ec0b61cb350f08096a070dce6714026997de66088633db956abe4",
+      "bytes": 1624,
+      "triangles": 16,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.4000000000000004,
+          -6.0,
+          -35.0
+        ],
+        "max": [
+          0.09999999999999987,
+          0.0,
+          0.0
+        ]
+      }
+    }
   ]
 }

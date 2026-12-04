@@ -1,0 +1,32 @@
+{
+  "kind": "actual site furnishing obstacle mesh",
+  "boxes": [
+    {
+      "centerENH": [
+        0,
+        0,
+        0.24
+      ],
+      "sizeENH": [
+        1.9,
+        1.8,
+        0.48
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0,
+        0.48
+      ],
+      "sizeENH": [
+        1.75,
+        1.65,
+        0.1
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "floorOwner": "original terrain"
+}

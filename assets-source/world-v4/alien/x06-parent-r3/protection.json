@@ -10,7 +10,7 @@
     "4": "actual POI or structure bounds"
   },
   "gridSha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
-  "maskSha256": "fb50670183f48e017abdebe93b63873adc2e6a49a3e262d51433afba0c9bd132",
+  "maskSha256": "f0884d4868c7922983e14120b47a409f06d70f94da0f9dfc10186ee0a8139b13",
   "protectedSampleCount": 6341,
   "protectedHeightSha256": "49807744deccf3f45ced72cb80eb048a469a451ccdd830738a36d5de790ff58b",
   "regions": [
@@ -1388,6 +1388,28 @@
         100.145,
         390.0049064744553,
         115.855
+      ]
+    },
+    {
+      "id": "r5-silent-site-0",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "boundsEN": [
+        360.125,
+        390.2,
+        373.875,
+        403.8
+      ]
+    },
+    {
+      "id": "r5-silent-site-1",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "boundsEN": [
+        366.125,
+        398.2,
+        379.875,
+        411.8
       ]
     },
     {

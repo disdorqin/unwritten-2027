@@ -818,10 +818,12 @@
     {
       "chunkId": "x02-red-plateau-power-3-2-0",
       "V": [
+        "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
         "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
         "uw.alien.x02-red-plateau-power.terrain-3-2"
       ],
       "S": [
+        "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
         "assets-source/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor.support.json",
         "assets-source/world-v4/alien/x02-red-plateau-power/terrain-3-2.support.json"
       ],
@@ -852,8 +854,8 @@
         "x02-red-plateau-power-5-4-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 59076,
-      "farUniqueBytes": 16604
+      "nearUniqueBytes": 64012,
+      "farUniqueBytes": 20240
     },
     {
       "chunkId": "x02-red-plateau-power-3-3-0",

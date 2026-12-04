@@ -287,8 +287,15 @@
     "x02-red-plateau-power-7-6-0.chunk.json",
     "x02-red-plateau-power-7-7-0.chunk.json"
   ],
-  "instanceCount": 124,
-  "uniqueAssets": 88,
+  "instanceCount": 126,
+  "uniqueAssets": 89,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "red",
+    "sharedAssetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+    "instanceCount": 2,
+    "oldTerrainHash": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
 }

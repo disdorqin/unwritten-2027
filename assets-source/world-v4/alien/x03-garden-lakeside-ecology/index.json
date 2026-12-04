@@ -347,8 +347,15 @@
     "x03-garden-lakeside-ecology-7-6-0.chunk.json",
     "x03-garden-lakeside-ecology-7-7-0.chunk.json"
   ],
-  "instanceCount": 124,
-  "uniqueAssets": 88,
+  "instanceCount": 127,
+  "uniqueAssets": 89,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "garden",
+    "sharedAssetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+    "instanceCount": 3,
+    "oldTerrainHash": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
 }

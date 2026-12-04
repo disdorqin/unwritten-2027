@@ -280,8 +280,15 @@
     "x01-red-canyon-mining-7-6-0.chunk.json",
     "x01-red-canyon-mining-7-7-0.chunk.json"
   ],
-  "instanceCount": 123,
-  "uniqueAssets": 87,
+  "instanceCount": 125,
+  "uniqueAssets": 88,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "red",
+    "sharedAssetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+    "instanceCount": 2,
+    "oldTerrainHash": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
 }

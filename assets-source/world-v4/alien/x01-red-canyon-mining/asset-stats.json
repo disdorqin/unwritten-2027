@@ -2678,5 +2678,45 @@
         ]
       }
     }
+  ],
+  "uw.alien.x01-red-canyon-mining.r5-red-site-detail": [
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+      "sha256": "bfc26ff7bea12bf878a36dc9d14f42507857cdcd7528e2b0c805a73d0a4f8ca1",
+      "bytes": 4936,
+      "triangles": 180,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.9349999999999999,
+          -1.06,
+          0.0
+        ],
+        "max": [
+          0.9349999999999999,
+          0.825,
+          2.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+      "sha256": "d6f8cfddf5ef8357186e788fcc2ad9a8d6ff5978793d3117c7dd056110872234",
+      "bytes": 3636,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.9349999999999999,
+          -1.06,
+          0.0
+        ],
+        "max": [
+          0.9349999999999999,
+          0.825,
+          2.0
+        ]
+      }
+    }
   ]
 }

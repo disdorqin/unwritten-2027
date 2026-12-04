@@ -17,6 +17,49 @@
   "assets": [
     {
       "schemaVersion": 1,
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "owner": "D",
+      "revision": "3c42e2c03e5126e1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x03-garden-lakeside-ecology"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.95,
+            -0.9745493884734799,
+            0.0
+          ],
+          "max": [
+            1.04,
+            0.9745493884734798,
+            1.21
+          ]
+        },
+        "materialFamily": "alien-garden"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
       "owner": "D",
       "revision": "cf7c83c4d4d39c11",
@@ -204,6 +247,78 @@
           270.0,
           186.0,
           30.90909090909091
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-0",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          294.0,
+          167.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-1",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          306.0,
+          173.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-2",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          318.0,
+          167.0,
+          28.0
         ],
         "rotation": [
           0,
