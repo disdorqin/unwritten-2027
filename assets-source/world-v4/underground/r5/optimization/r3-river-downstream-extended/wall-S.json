@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324512,
+  "sha256": "9121a66d1855e348517e03cdcdfeb2b44ecddc86d1a27359c65bcf46a259e5d8",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -0.4208715856075287
+    ],
+    [
+      48.0,
+      8.199999809265137,
+      0.23250000178813934
+    ]
+  ],
+  "scene": "r3-river-downstream-extended",
+  "region": "wall-S",
+  "dependencyHash": "dfc9b4a952dd6719fd2a03b8c94e0a0186fe439b06b0b71cbf909c3c7a8e6dec",
+  "uri": "/models/world-v4/underground/r5-hlod/r3-river-downstream-extended/wall-S.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-downstream-extended.shell.wall-S.i00",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.010",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.011",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.012",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.013",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.014",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.015",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.016",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.017",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.018",
+    "uw.c.native-fusion.r3-river-downstream-extended.native.019"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

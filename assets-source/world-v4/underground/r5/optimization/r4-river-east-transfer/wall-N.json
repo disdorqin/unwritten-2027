@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324492,
+  "sha256": "bf34b66755090e20233584678db6bb5734d6c33a7ef36a4226b3dc4a4f93f679",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      7.5,
+      -47.57912826538086
+    ]
+  ],
+  "scene": "r4-river-east-transfer",
+  "region": "wall-N",
+  "dependencyHash": "e316ce1daf8790e47ae41b281c3ce1c5c4807970de43f885f224d9363f91f089",
+  "uri": "/models/world-v4/underground/r5-hlod/r4-river-east-transfer/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r4-river-east-transfer.shell.wall-N.i00",
+    "uw.c.native-fusion.r4-river-east-transfer.native.029",
+    "uw.c.native-fusion.r4-river-east-transfer.native.030",
+    "uw.c.native-fusion.r4-river-east-transfer.native.031",
+    "uw.c.native-fusion.r4-river-east-transfer.native.032",
+    "uw.c.native-fusion.r4-river-east-transfer.native.033",
+    "uw.c.native-fusion.r4-river-east-transfer.native.034",
+    "uw.c.native-fusion.r4-river-east-transfer.native.035",
+    "uw.c.native-fusion.r4-river-east-transfer.native.036",
+    "uw.c.native-fusion.r4-river-east-transfer.native.037",
+    "uw.c.native-fusion.r4-river-east-transfer.native.038"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

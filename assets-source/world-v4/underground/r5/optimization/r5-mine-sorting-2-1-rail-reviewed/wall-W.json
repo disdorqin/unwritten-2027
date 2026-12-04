@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344456,
+  "sha256": "bcec92156726c214e8688d4e7ef0378806b9186552736993559bc13172ddc91d",
+  "boundsRender": [
+    [
+      -0.23250000178813934,
+      -0.6800000071525574,
+      -48.0
+    ],
+    [
+      0.44999998807907104,
+      6.800000190734863,
+      0.0
+    ]
+  ],
+  "scene": "r5-mine-sorting-2-1-rail-reviewed",
+  "region": "wall-W",
+  "dependencyHash": "f93437a52e862cf7108bd96d4bdd5347c0f9b2699534b963c0f40bdb1255e92e",
+  "uri": "/models/world-v4/underground/r5-hlod/r5-mine-sorting-2-1-rail-reviewed/wall-W.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.wall-W.i00",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.000",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.001",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.002",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.003",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.004",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.005",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.006",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.007",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.008",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.009"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

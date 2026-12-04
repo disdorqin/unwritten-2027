@@ -1,0 +1,31 @@
+{
+  "primitivesBefore": 9,
+  "primitivesAfter": 3,
+  "triangles": 828,
+  "bytes": 129780,
+  "sha256": "7811d506a48ed1589b00f065b14310cfa0351133e1e777e8e751e5ee47b516bb",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r5-palace-sealed-ship",
+  "region": "pillars",
+  "dependencyHash": "5f70d61fd200ce436c7cce82e7652c410ab3f59eca0243325967db6bf4cbcea5",
+  "uri": "/models/world-v4/underground/r5-hlod/r5-palace-sealed-ship/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5-palace-sealed-ship.native.000",
+    "uw.c.native-fusion.r5-palace-sealed-ship.native.001",
+    "uw.c.native-fusion.r5-palace-sealed-ship.native.002"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

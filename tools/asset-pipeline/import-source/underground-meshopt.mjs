@@ -9,7 +9,7 @@ import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
 await MeshoptEncoder.ready;await MeshoptDecoder.ready;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const publicDir=path.join(root,'public');
-const source=path.join(root,'assets-source/world-v4/underground',process.argv.includes('--scale-r3')?'scale-r2/optimization':'hlod');
+const source=path.join(root,'assets-source/world-v4/underground',process.argv.includes('--r5')?'r5/optimization':process.argv.includes('--scale-r3')?'scale-r2/optimization':'hlod');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const dump=(p,d)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n')};

@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.04533333331346512,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      6.754666805267334,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r5-mine-sorting-2-1-rail-reviewed",
+  "region": "pillars",
+  "dependencyHash": "385a029e628d733253031b48bc1380e8d0b167e3a6163b6867ecc1c046fe5c3e",
+  "uri": "/models/world-v4/underground/r5-hlod/r5-mine-sorting-2-1-rail-reviewed/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.040",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.041",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.042",
+    "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.043"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

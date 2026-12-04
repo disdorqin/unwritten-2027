@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.0546666644513607,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      8.145333290100098,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r5-river-docks",
+  "region": "pillars",
+  "dependencyHash": "f7192b60a55757a62e36cbe2b194f6fa82ae716acb06f4808e39de7d2dea3df4",
+  "uri": "/models/world-v4/underground/r5-hlod/r5-river-docks/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5-river-docks.native.036",
+    "uw.c.native-fusion.r5-river-docks.native.037",
+    "uw.c.native-fusion.r5-river-docks.native.038",
+    "uw.c.native-fusion.r5-river-docks.native.039"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}
