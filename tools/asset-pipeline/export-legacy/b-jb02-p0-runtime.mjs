@@ -9,10 +9,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const BASE = process.env.B_CAPTURE_URL ?? 'http://127.0.0.1:3187';
-const OUT_RUNTIME = resolve('assets-source/world-v4/legacy/runtime');
 const OUT_EVIDENCE = resolve('.evidence/world-v4/legacy/runtime');
+// Runtime captures belong to this run's evidence area; never overwrite the
+// tracked legacy baselines in assets-source.
 const mode = process.argv[2] ?? 'cable';
-mkdirSync(OUT_RUNTIME, { recursive: true });
 mkdirSync(OUT_EVIDENCE, { recursive: true });
 
 const RAD_PER_PX = 0.003;
@@ -35,6 +35,9 @@ try {
       configurable: false,
       value() { throw new Error('Pointer Lock is disabled for automated verification'); },
     });
+    window.__p0KeyEvents = [];
+    addEventListener('keydown', e => window.__p0KeyEvents.push({ type: 'down', key: e.key, code: e.code }), true);
+    addEventListener('keyup', e => window.__p0KeyEvents.push({ type: 'up', key: e.key, code: e.code }), true);
   });
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(String(e)));
@@ -42,14 +45,21 @@ try {
   await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 180000 });
   await page.waitForTimeout(1600);
+  // A normal canvas click grants the page's documented input-resume gesture;
+  // the init-script guard above keeps this click from acquiring Pointer Lock.
+  await page.locator('canvas').first().click({ position: { x: 640, y: 360 } });
+  if (await page.evaluate(() => document.pointerLockElement !== null)) throw new Error('unexpected Pointer Lock after canvas focus gesture');
 
-  const rt = () => page.evaluate(() => globalThis.__bLegacyCapture.runtime());
-  const diag = () => page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics);
-  const probe = (east, north) => page.evaluate(([e, n]) => globalThis.__bLegacyCapture.obstructedAt(e, n), [east, north]);
-  const probeMany = pts => page.evaluate(list =>
+  const captureReady = () => page.waitForFunction(() => Boolean(globalThis.__bLegacyCapture), null, { timeout: 30000 });
+  const rt = async () => { await captureReady(); return page.evaluate(() => globalThis.__bLegacyCapture.runtime()); };
+  const diag = async () => { await captureReady(); return page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics); };
+  const probe = async (east, north) => { await captureReady(); return page.evaluate(([e, n]) => globalThis.__bLegacyCapture.obstructedAt(e, n), [east, north]); };
+  const probeMany = async pts => { await captureReady(); return page.evaluate(list =>
     list.map(([e, n]) => ({ e, n, ...globalThis.__bLegacyCapture.obstructedAt(e, n) })), pts);
-  const probeSupport = pts => page.evaluate(list =>
+  };
+  const probeSupport = async pts => { await captureReady(); return page.evaluate(list =>
     list.map(([e, n]) => ({ e, n, s: globalThis.__bLegacyCapture.support(e, n) })), pts);
+  };
 
   const normalizeAngle = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
   const TURN_LOG = [];
@@ -72,12 +82,13 @@ try {
     }
   }
   async function holdKey(key, ms) {
-    await page.keyboard.down(key);
+    const playwrightKey = key.startsWith('Key') ? key.slice(3).toLowerCase() : key;
+    await page.keyboard.down(playwrightKey);
     await page.waitForTimeout(ms);
-    await page.keyboard.up(key);
+    await page.keyboard.up(playwrightKey);
   }
   async function pressE() {
-    await page.keyboard.press('KeyE');
+    await page.keyboard.press('e');
     await page.waitForTimeout(600);
   }
   // Movement axes are relative to the current yaw (viewer walkingAxes):
@@ -93,8 +104,8 @@ try {
     while (rel < -Math.PI) rel += 2 * Math.PI;
     const octant = Math.round(rel / (Math.PI / 4)); // -4..4
     const octantKeys = {
-      '-4': ['KeyS'], '-3': ['KeyS', 'KeyA'], '-2': ['KeyA'], '-1': ['KeyW', 'KeyA'],
-      '0': ['KeyW'], '1': ['KeyW', 'KeyD'], '2': ['KeyD'], '3': ['KeyS', 'KeyD'], '4': ['KeyS'],
+      '-4': ['s'], '-3': ['s', 'a'], '-2': ['a'], '-1': ['w', 'a'],
+      '0': ['w'], '1': ['w', 'd'], '2': ['d'], '3': ['s', 'd'], '4': ['s'],
     };
     const hold = octantKeys[String(octant)] ?? ['KeyW'];
     for (const key of hold) await page.keyboard.down(key);
@@ -123,9 +134,9 @@ try {
       const moved = Math.hypot(after.foot.east - foot.east, after.foot.north - foot.north);
       if (moved < 0.4) {
         stuck++;
-        const side = (sideFlip = -sideFlip) > 0 ? 'KeyD' : 'KeyA';
+        const side = (sideFlip = -sideFlip) > 0 ? 'd' : 'a';
         if (stuck % 3 === 2) await holdKey(side, 700);
-        else if (stuck % 3 === 0) await holdKey('KeyS', 500);
+        else if (stuck % 3 === 0) await holdKey('s', 500);
       } else stuck = 0;
       if (stuck >= 8) return { ok: false, reason: 'stuck', foot: after.foot, steps, room: after.room };
       if (worseStreak >= 5) return { ok: false, reason: 'diverging', foot: after.foot, steps, room: after.room };
@@ -157,7 +168,16 @@ try {
     if (!target) throw new Error(`No real walking route registered for ${destination}`);
     const start = await rt();
     const route = await walkTo(target, { eps: 3.5, deadlineMs: 120000, label: `spawnTo:${destination}` });
-    if (!route.ok) throw new Error(`real spawn-to-site walk failed (${destination}): ${JSON.stringify(route)}`);
+    if (!route.ok) throw new Error(`real spawn-to-site walk failed (${destination}): ${JSON.stringify({
+      ...route, input: (await diag()).inputState ?? null, pageErrors: errors.slice(-5),
+      keyEvents: await page.evaluate(() => window.__p0KeyEvents?.slice(-24) ?? []),
+      support: await page.evaluate(([e, n]) => globalThis.__bLegacyCapture.support(e, n), [route.foot.east, route.foot.north]),
+      neighbors: await page.evaluate(([e, n]) => [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [-2, 2], [2, -2], [2, 2]].map(([de, dn]) => ({
+        e: e + de, n: n + dn,
+        support: globalThis.__bLegacyCapture.support(e + de, n + dn),
+        obstruction: globalThis.__bLegacyCapture.obstructedAt(e + de, n + dn),
+      })), [route.foot.east, route.foot.north]),
+    })}`);
     const end = await rt();
     if (Math.hypot(end.foot.east - target.east, end.foot.north - target.north) >= 3.5 || !end.foot) {
       throw new Error(`walk endpoint verification failed (${destination}): ${JSON.stringify(end.foot)}`);
@@ -178,7 +198,6 @@ try {
     return legs;
   }
   const save = (name, payload) => {
-    writeFileSync(resolve(OUT_RUNTIME, name), JSON.stringify(payload, null, 2));
     writeFileSync(resolve(OUT_EVIDENCE, name), JSON.stringify(payload, null, 2));
   };
 
