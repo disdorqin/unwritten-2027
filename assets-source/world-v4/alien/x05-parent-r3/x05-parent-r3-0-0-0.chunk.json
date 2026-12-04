@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x05-parent-r3-0-0-0",
+  "domainId": "candidate-x05",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      -0.5873000025749207
+    ],
+    "max": [
+      512.0,
+      512.0,
+      41.0702018737793
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x05-parent-r3.whole-parent",
+      "owner": "D",
+      "revision": "33b907150ab8c0ef",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x05-parent-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x05-parent-r3/whole-parent.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.5873000025749207
+          ],
+          "max": [
+            512.0,
+            512.0,
+            41.0702018737793
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x05-parent-r3/whole-parent.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "x05-parent",
+      "assetId": "uw.alien.x05-parent-r3.whole-parent",
+      "domainId": "candidate-x05",
+      "chunkId": "x05-parent-r3-0-0-0",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

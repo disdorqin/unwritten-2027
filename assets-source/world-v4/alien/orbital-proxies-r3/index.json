@@ -1,0 +1,78 @@
+{
+  "selection": "three visual-only source-colored bodies, separate render space, not registered domains",
+  "landingAreas": [
+    {
+      "id": "x01",
+      "pack": "x01-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 3122,
+      "sourceGridSha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+      "maskSha256": "dad687302ebd92c808a84aeacc3d9a93493e159839c06ec8bc1ece95aab28a14"
+    },
+    {
+      "id": "x02",
+      "pack": "x02-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 3028,
+      "sourceGridSha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
+      "maskSha256": "edd8a5b1e776a6f74a36a189627fd4286f30a247d49382ec1ec43a950c3355c4"
+    },
+    {
+      "id": "x03",
+      "pack": "x03-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 11468,
+      "sourceGridSha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+      "maskSha256": "f375fe497254e5d3952b3797f6edd918fa647b953c24d58b23b0ed11a135f7fd"
+    },
+    {
+      "id": "x04",
+      "pack": "x04-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 3656,
+      "sourceGridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+      "maskSha256": "f488b69eb079d916385978b95db78a9e096166bbd84d8ef4a95fd5d49ab006c8"
+    },
+    {
+      "id": "x05",
+      "pack": "x05-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 3411,
+      "sourceGridSha256": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb",
+      "maskSha256": "f4e42dcc62ee8e1241d81e2c93328dc45f8f2545c0f87fabcdefca93203b135f"
+    },
+    {
+      "id": "x06",
+      "pack": "x06-parent-r3",
+      "parentTriangles": 2944,
+      "parentBytes": 68024,
+      "protectedSampleCount": 4592,
+      "sourceGridSha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
+      "maskSha256": "0ce9f2ed3f33b94d3d9225c9d5ce0f00b5549d9d075e435604b0b148bdb04bae"
+    }
+  ],
+  "scale": "unit radius proxies, host sets apparent size/position; no astronomy or physics",
+  "oldDomainsProtected": [
+    "alien-garden-dome",
+    "alien-garden-isles",
+    "alien-red-landing",
+    "alien-red-quarry",
+    "alien-signal-observatory",
+    "alien-signal-relay"
+  ],
+  "runtime": "none; shared window sky or orbit view candidate, no per-window camera",
+  "schemaVersion": 1,
+  "domainId": "candidate-orbital-visuals",
+  "chunks": [
+    "orbital-proxies-r3-0-0-0.chunk.json"
+  ],
+  "instanceCount": 3,
+  "uniqueAssets": 3,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

@@ -1,0 +1,25 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "orbital-proxies-r3-0-0-0",
+      "V": [
+        "uw.alien.orbital-proxies-r3.garden",
+        "uw.alien.orbital-proxies-r3.red",
+        "uw.alien.orbital-proxies-r3.silent"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/orbital-proxies-r3/garden.support.json",
+        "assets-source/world-v4/alien/orbital-proxies-r3/red.support.json",
+        "assets-source/world-v4/alien/orbital-proxies-r3/silent.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 544488,
+      "farUniqueBytes": 60576
+    }
+  ]
+}

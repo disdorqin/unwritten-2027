@@ -1,0 +1,122 @@
+{
+  "uw.alien.orbital-proxies-r3.red": [
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/red-lod0.glb",
+      "sha256": "f60168b0177b39308b43aa678c9e8d7bb6d6a0eebfaa7f0a4755e82e1885d8e1",
+      "bytes": 181480,
+      "triangles": 9024,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.0007646436952375,
+          -1.0069349717597058,
+          -1.0
+        ],
+        "max": [
+          1.0011233075321846,
+          0.9931849743157781,
+          1.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/red-lod1.glb",
+      "sha256": "a2e8278309bc0a1566c6c4a8ba1c72152c0154035315524b985ea5a4fafd9292",
+      "bytes": 20192,
+      "triangles": 960,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.9990869991793419,
+          -1.0069349717597058,
+          -1.0
+        ],
+        "max": [
+          0.9999407577545144,
+          0.9931849743157781,
+          1.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.orbital-proxies-r3.garden": [
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/garden-lod0.glb",
+      "sha256": "e2c74c2e46f0ea4ee0a94a3e4826d122db913e6254a734898cf2fef968cb792f",
+      "bytes": 181512,
+      "triangles": 9024,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.0015998239892445,
+          -1.005035002384486,
+          -1.0000786047733548
+        ],
+        "max": [
+          1.0019100229343683,
+          0.993265334879294,
+          1.000232887071668
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/garden-lod1.glb",
+      "sha256": "5394c196027b546dea7ce8019ee227db9f4b1f9af3f0ca522a9d98b0a4d0747c",
+      "bytes": 20192,
+      "triangles": 960,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.9985973850650499,
+          -1.005035002384486,
+          -1.0
+        ],
+        "max": [
+          1.0006439287557114,
+          0.993265334879294,
+          1.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.orbital-proxies-r3.silent": [
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/silent-lod0.glb",
+      "sha256": "c6a9081f74660966d9256fef849695467b826bf70a23261d43bf5f01600883e2",
+      "bytes": 181496,
+      "triangles": 9024,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.0013884753819335,
+          -1.0043920905443928,
+          -1.0001382977198485
+        ],
+        "max": [
+          1.00171154051169,
+          0.9942980545153909,
+          1.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/orbital-proxies-r3/silent-lod1.glb",
+      "sha256": "35e5e057b6c5a63c34b78e833e967ec30fe966dd41f08aa6b8dc02ba58773c9f",
+      "bytes": 20192,
+      "triangles": 960,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.0002823135494603,
+          -1.0043920905443928,
+          -1.0
+        ],
+        "max": [
+          1.0003854727004333,
+          0.9942980545153909,
+          1.0
+        ]
+      }
+    }
+  ]
+}

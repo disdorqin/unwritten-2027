@@ -1,0 +1,6 @@
+{
+  "kind": "visual-only orbit proxy",
+  "support": false,
+  "collision": false,
+  "globalGeography": "none; illustrative from actual local terrain color and sample statistics"
+}

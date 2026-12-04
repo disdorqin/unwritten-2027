@@ -1,0 +1,340 @@
+{
+  "shape": [
+    257,
+    257
+  ],
+  "spacingMetres": 2,
+  "bitMeaning": {
+    "1": "landing/return",
+    "2": "normal route",
+    "4": "actual POI or structure bounds"
+  },
+  "gridSha256": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb",
+  "maskSha256": "f4e42dcc62ee8e1241d81e2c93328dc45f8f2545c0f87fabcdefca93203b135f",
+  "protectedSampleCount": 3411,
+  "protectedHeightSha256": "f532f17df4ef4539560421d5574d8d369a4512e50153c6c882465161fd341c99",
+  "regions": [
+    {
+      "id": "landing",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        26.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "return",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        26.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "outdoor-0",
+      "type": "route",
+      "pointsENH": [
+        [
+          64,
+          64,
+          26
+        ],
+        [
+          64,
+          200,
+          26
+        ],
+        [
+          150,
+          200,
+          26
+        ],
+        [
+          150,
+          360,
+          26
+        ],
+        [
+          350,
+          360,
+          26
+        ],
+        [
+          408,
+          360,
+          26
+        ],
+        [
+          408,
+          396.95,
+          26
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "facility-interior",
+      "type": "route",
+      "pointsENH": [
+        [
+          408.0,
+          396.95,
+          26
+        ],
+        [
+          408.0,
+          402.9,
+          26
+        ],
+        [
+          408.8,
+          403.7,
+          26
+        ],
+        [
+          408.8,
+          407.6,
+          26
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "landing-pad",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x05-silent-rift-antenna.landing-pad",
+      "boundsEN": [
+        48.0,
+        48.0,
+        80.0,
+        80.0
+      ]
+    },
+    {
+      "id": "rim-survey",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x05-silent-rift-antenna.shelter",
+      "boundsEN": [
+        139.6,
+        190.6,
+        160.4,
+        209.4
+      ]
+    },
+    {
+      "id": "antenna-array",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x05-silent-rift-antenna.antenna",
+      "boundsEN": [
+        338.1,
+        342.78625132600416,
+        359.2185207328833,
+        377.21374867399584
+      ]
+    },
+    {
+      "id": "facility-0-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        393.42988353967667,
+        416.1229999065399,
+        406.56999999284744
+      ]
+    },
+    {
+      "id": "facility-1-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        394.5298835396767,
+        416.1229999065399,
+        407.66999999284747
+      ]
+    },
+    {
+      "id": "facility-2-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        395.62988353967665,
+        416.1229999065399,
+        408.76999999284743
+      ]
+    },
+    {
+      "id": "facility-3-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        396.7298835396767,
+        416.1229999065399,
+        409.86999999284745
+      ]
+    },
+    {
+      "id": "facility-4-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        397.82988353967664,
+        416.1229999065399,
+        410.9699999928474
+      ]
+    },
+    {
+      "id": "facility-5-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        398.92988353967667,
+        416.1229999065399,
+        412.06999999284744
+      ]
+    },
+    {
+      "id": "facility-6-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        400.0298835396767,
+        416.1229999065399,
+        413.16999999284747
+      ]
+    },
+    {
+      "id": "facility-7-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        399.8770000934601,
+        401.12988353967665,
+        416.1229999065399,
+        414.26999999284743
+      ]
+    },
+    {
+      "id": "facility-8-entry-frame",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "boundsEN": [
+        399.9,
+        393.115,
+        416.1,
+        405.59499999999997
+      ]
+    },
+    {
+      "id": "facility-9-entry-landing",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "boundsEN": [
+        400.42,
+        390.55,
+        415.58,
+        405.45
+      ]
+    },
+    {
+      "id": "facility-10-rear-endcap",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "boundsEN": [
+        399.9,
+        402.17,
+        416.1,
+        414.3925
+      ]
+    },
+    {
+      "id": "facility-11-navtable",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.navtable",
+      "boundsEN": [
+        400.12100001096724,
+        398.60100001096725,
+        413.9189999890327,
+        412.5429998636246
+      ]
+    },
+    {
+      "id": "facility-12-locker",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.locker",
+      "boundsEN": [
+        400.0499999940395,
+        395.98899389505385,
+        412.85000906586646,
+        408.36875398159026
+      ]
+    },
+    {
+      "id": "facility-13-crate_b",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.crate_b",
+      "boundsEN": [
+        403.2800000011921,
+        395.95369648635386,
+        415.7199999988079,
+        408.4199999988079
+      ]
+    },
+    {
+      "id": "facility-14-entry-leaf",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "boundsEN": [
+        400.8,
+        393.09499999999997,
+        415.2,
+        405.26
+      ]
+    },
+    {
+      "id": "rim-survey-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        150,
+        200,
+        26
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "antenna-array-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        350,
+        360,
+        26
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "relay-maintenance-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        408,
+        400,
+        26
+      ],
+      "radiusMetres": 10
+    }
+  ],
+  "oldDomainsProtected": [
+    "alien-signal-relay",
+    "alien-signal-observatory"
+  ],
+  "rule": "no terrain regeneration or near-support simplification inside this mask without independent revalidation; parent is visual-only"
+}

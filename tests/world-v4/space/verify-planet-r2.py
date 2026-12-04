@@ -112,6 +112,6 @@ def verify(p):
 ids=sys.argv[1:] or ['x01','x03','x05']
 reports=[]
 for id in ids:
-    p=next(BASE.glob(id+'-*'));reports.append(verify(p))
+    p=next(p for p in BASE.glob(id+'-*') if (p/'height-grid.npy').is_file());reports.append(verify(p))
     cache.clear()
 print(json.dumps(reports),flush=True)
