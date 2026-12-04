@@ -23,7 +23,7 @@ for f in files:
         assets[id]=x
     instances+=c['instances']
 assert len({x['instanceId'] for x in instances})==len(instances)
-assert len(files)==14 and len(instances)==481
+assert len(files)==14 and len(instances)==536  # 377 residential/academy + 159 functional annexes
 for id,s in stats.items():
     a=assets[id]
     for lod,r in zip(a['visual']['lods'],s['lods']):

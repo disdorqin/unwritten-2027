@@ -28,8 +28,8 @@ base=load(BASE/'prototypes.json')
 assets={a['assetId']:a for a in base['assets']}
 stats=load(BASE/'asset-stats.json')
 magic=load(ROOT/'assets-source/world-v4/sky/magic-school-v1/index.json')
-# Two quiet architectural landmarks are decorative only. Occupied footprints
-# must not become walkable or count as playable interiors.
+# Retain the original visual landmark source records. Academy is replaced
+# below by the complete same-source assembly; do not mount both versions.
 for r in magic:
     if r['id'] not in ['academy-wing','gothic-tower']:continue
     id='uw.sky.magicschool.'+r['id'];f=SRC/(r['id']+'-occupancy.json')
@@ -68,11 +68,28 @@ for k,house in enumerate(base['dwellings']):
       'occupiedBounds':box,'support':assets[body]['collision']['uri'],
       'approachENH':[entrance[0],64.+(3 if row else -3),H]})
 # Landmark assembly is separated from the entrance approaches, no access claim.
-for id,p in [('gothic-tower',[160.,107.,H]),('academy-wing',[224.,111.,H])]:
+for id,p in [('gothic-tower',[160.,107.,H])]:
     a='uw.sky.magicschool.'+id;b=aabb(assets[a]['visual']['bounds'],p,0)
     for h in houses:
         bb=h['occupiedBounds'];assert b['max'][0]<=bb['min'][0] or b['min'][0]>=bb['max'][0] or b['max'][1]<=bb['min'][1] or b['min'][1]>=bb['max'][1],(id,h['id'])
     cells[(int((p[0]-E0)//64),int(p[1]//64))].append(inst(a,'annex-'+id,p))
+# Real two-level academy replaces the former cutaway landmark. It has its
+# own source/indoor support; terrain remains independent and old city fixed.
+academy=load(ROOT/'assets-source/world-v4/sky/academy-full-v1/assembly.json')
+for a in academy['assets']:
+    if a['assetId'] in assets:assert assets[a['assetId']]==a
+    assets[a['assetId']]=a
+p=np.array(academy['placementCandidateENH']);angle=academy['yawRadians']
+body=aabb(assets['uw.sky.academy.shell']['visual']['bounds'],p,angle)
+assert body['min'][0]>=192 and body['max'][0]<=256 and body['min'][1]>=64 and body['max'][1]<=128
+for h in houses:
+    bb=h['occupiedBounds'];assert body['max'][0]<=bb['min'][0] or body['min'][0]>=bb['max'][0] or body['max'][1]<=bb['min'][1] or body['min'][1]>=bb['max'][1],h['id']
+for part in academy['components']:
+    x=deepcopy(part);t=x['transform'];q=t['rotation']
+    t['position']=(rotate(t['position'],angle)+p).tolist()
+    t['rotation']=yawq(2*math.atan2(q[1],q[3])+angle)
+    x['instanceId']='annex-'+x['instanceId']
+    cells[(1,1)].append(x)
 
 # Surface mesh and authored exact planar support are independent. 2m visual
 # tessellation with road/courtyard material bands; cliffs taper underneath.
@@ -85,7 +102,7 @@ for (i,j),items in cells.items():
     for e in range(0,64,2):
       for n in range(0,64,2):
         ew=origin[0]+e+1;nw=origin[1]+n+1
-        road=abs(nw-64)<=4 or (abs(ew-192)<=4 and nw>=64)
+        road=abs(nw-64)<=4 or (abs(ew-192)<=4 and nw>=64) or (abs(ew-224)<=2.5 and 64<=nw<=97)
         path=any(abs(ew-h['entranceENH'][0])<=2 and min(64,h['entranceENH'][1])-1<=nw<=max(64,h['entranceENH'][1])+1 for h in houses)
         plaza=(abs(ew-160)<11 and abs(nw-107)<11) or (abs(ew-224)<17 and abs(nw-111)<17)
         shade=((e*13+n*7+i*3+j)%11)-5
@@ -159,6 +176,7 @@ dump(SRC/'index.json',{'schemaVersion':1,'state':'offline provisional; two new a
     'chunks':[f'sky-v4-annex-{i}-{j}.chunk.json' for i,j in cells],
     'houses':houses,'terrainSupport':'4 exact 64m planar tiles; perimeter except two bridge ports, cliff visual only',
     'bridgePorts':[{'id':'workshop','positionENH':[256,64,H],'width':8,'requires':'functional-islands-v1'},{'id':'ecology','positionENH':[192,128,H],'width':8,'requires':'functional-islands-v1'}],
-    'landmarks':['academy-wing P2 exterior only','gothic-tower P2 exterior only'],
+    'landmarks':['academy-full-v1 two-level interior candidate, replaces cutaway shell','gothic-tower P2 exterior only'],
+    'academy':{'assembly':'assets-source/world-v4/sky/academy-full-v1/assembly.json','placementCandidateENH':academy['placementCandidateENH'],'yawRadians':angle,'occupiedBounds':body,'components':len(academy['components'])},
     'counts':{'dwellings':len(houses),'instances':sum(len(c) for c in cells.values())}})
 print('annex:',len(houses),'dwellings,',sum(len(c) for c in cells.values()),'instances,',len(cells),'64m cells')

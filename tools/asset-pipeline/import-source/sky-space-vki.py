@@ -11,7 +11,8 @@ sys.path.insert(0,str(cache/'bpy44'))
 import bpy
 src=cache/'medieval-village/src'
 smithy='--smithy' in sys.argv
-out=cache/('vki-smithy' if smithy else 'vki-props')
+library='--library' in sys.argv
+out=cache/('vki-smithy' if smithy else 'vki-library' if library else 'vki-props')
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.name='VillageKit'
@@ -55,6 +56,30 @@ exec(compile((src/'interior/vki_fam_timber.py').read_text(encoding='utf8'),'vki_
 exec(compile((src/'interior/vki_textiles.py').read_text(encoding='utf8'),'vki_textiles','exec'),g)
 exec(compile(home,'vki_props_home','exec'),g)
 selected=['SM_VKI_Prop_Table_Small','SM_VKI_Prop_Form_150','SM_VKI_Prop_Chest','SM_VKI_Prop_Crate','SM_VKI_Prop_Barrel','SM_VKI_Prop_Bed_Box']
+if library:
+    lib=(src/'interior/vki_props_library.py').read_text(encoding='utf8')
+    exec(compile(lib,'vki_props_library','exec'),g)
+    selected=['SM_VKI_Prop_Bookcase_150','SM_VKI_Prop_Bookcase_150_Sparse','SM_VKI_Prop_Bookcase_075','SM_VKI_Prop_ScrollRack_120','SM_VKI_Prop_Book_Open']
+    # Reuse the actual atlas UV mapping, with a lightweight palette atlas
+    # authored locally when source packed textures are not present.
+    import numpy as np
+    image=bpy.data.images.new('UW_Books_Atlas',width=256,height=256,alpha=True)
+    p=np.ones((256,256,4),np.float32)
+    cols=[(.30,.06,.04),(.32,.18,.08),(.09,.23,.12),(.08,.14,.29),(.035,.027,.021),(.70,.60,.39)]
+    for i,cell in enumerate(g['VKI_BOOK_CELLS']):
+        r,c=divmod(i,4);y=(3-r)*64;x=c*64
+        color=cols[i%6] if i<12 else (.77,.66,.43)
+        p[y:y+64,x:x+64,:3]=color
+        if i<6:
+            for yy in [9,22,39,54]:p[y+yy:y+yy+2,x+4:x+60,:3]=(.70,.48,.17)
+        elif i<12:
+            p[y+4:y+6,x+4:x+60,:3]=(.59,.39,.15);p[y+58:y+60,x+4:x+60,:3]=(.59,.39,.15)
+            p[y+4:y+60,x+4:x+6,:3]=(.59,.39,.15);p[y+4:y+60,x+58:x+60,:3]=(.59,.39,.15)
+        elif i in [12,13]:
+            for yy in range(7,59,4):p[y+yy:y+yy+1,x+7:x+57,:3]=(.33,.24,.12)
+    image.pixels.foreach_set(p.reshape(-1));image.update();image.pack()
+    m=mat('M_VKI_Books',(1,1,1));nodes=m.node_tree.nodes;tex=nodes.new('ShaderNodeTexImage');tex.image=image
+    m.node_tree.links.new(tex.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
 index=[]
 smithy_specs={
     'SM_VK_Smithy_Canopy':'smithy_canopy',
@@ -84,10 +109,10 @@ for name in selected:
     bpy.ops.object.select_all(action='DESELECT')
     ob.select_set(True);bpy.context.view_layer.objects.active=ob
     path=out/(name+'.glb')
-    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_yup=True,export_extras=True,**({'export_vertex_color':'ACTIVE'} if smithy else {}))
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_yup=True,export_extras=True,**({'export_vertex_color':'ACTIVE'} if smithy or library else {}))
     ob.data.calc_loop_triangles()
     bounds=[[min(v.co[i] for v in ob.data.vertices) for i in range(3)],[max(v.co[i] for v in ob.data.vertices) for i in range(3)]]
-    index.append({'id':name,'file':path.name,'blenderBounds':bounds,'triangles':len(ob.data.loop_triangles),'materialStatus':'first-pass PBR; original UV and painted vertex AO retained' if smithy else 'first-pass flat PBR; original UV retained','source':'src/core/vk_helpers.py::'+smithy_specs[name] if smithy else 'src/interior/vki_props_home.py'})
+    index.append({'id':name,'file':path.name,'blenderBounds':bounds,'triangles':len(ob.data.loop_triangles),'materialStatus':'first-pass PBR; original UV and painted vertex AO retained' if smithy else 'original UV, painted vertex AO and project-authored book palette atlas' if library else 'first-pass flat PBR; original UV retained','source':'src/core/vk_helpers.py::'+smithy_specs[name] if smithy else 'src/interior/vki_props_library.py' if library else 'src/interior/vki_props_home.py'})
     bpy.data.objects.remove(ob,do_unlink=True)
 (out/'index.json').write_text(json.dumps(index,indent=2),encoding='utf8')
 print(json.dumps(index,indent=2))

@@ -1,0 +1,22 @@
+{
+  "kind": "independent-hinged-leaf",
+  "boundsENH": {
+    "min": [
+      -1.2329999999999999,
+      -0.195,
+      0.0
+    ],
+    "max": [
+      0.0,
+      0.09,
+      4.5
+    ]
+  },
+  "pivotENH": [
+    0,
+    0,
+    0
+  ],
+  "openYawRadians": -1.5707963267948966,
+  "requiresAuthoritativeState": true
+}
