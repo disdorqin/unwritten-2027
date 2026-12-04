@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-summit",
+  "domainId": "mountain",
+  "bounds": {
+    "min": [
+      -11.966503951698542,
+      -21.466504905372858,
+      346.65498657524586
+    ],
+    "max": [
+      68.37,
+      1017.999999961257,
+      802.3400000177323
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "owner": "B/legacy-migration",
+      "revision": "ab94609d4cf6e5a6",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "669220c10efc1294"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -24.193252505734563,
+            -4.826504562050104,
+            -3.7447976106777787
+          ],
+          "max": [
+            24.193252505734563,
+            4.826504562050104,
+            3.7447976106777787
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "owner": "B/legacy-migration",
+      "revision": "1bf67dd816ec0f3a",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "13078a2ee60a20e2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mountain.main-summit.wing-rack.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -0.4557499986887029,
+            -1.899999961256981,
+            -1.1700000088661227
+          ],
+          "max": [
+            0.45574999868869953,
+            1.899999961256981,
+            1.1700000088661682
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.mountain.main-summit.cloud-terrace-art.01.i01",
+      "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "transform": {
+        "position": [
+          12.226748554036021,
+          -16.640000343322754,
+          350.39978418592364
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.mountain.main-summit.wing-rack.01.i01",
+      "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "transform": {
+        "position": [
+          67.9142500013113,
+          1016.1,
+          801.1700000088662
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

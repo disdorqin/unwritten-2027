@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "domainId": "mountain",
+  "chunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          20,
+          692,
+          -60
+        ],
+        "max": [
+          620,
+          800,
+          389.67401123046875
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+          "kind": "fixed-static",
+          "revision": "e8f38a577e8a0616",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -300,
+                -54,
+                -224.83700561523438
+              ],
+              "max": [
+                300,
+                54,
+                224.83700561523438
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.front-ridge.ridge-proxy.01.i01",
+          "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+          "domainId": "mountain",
+          "chunkId": "front-ridge",
+          "transform": {
+            "position": [
+              320,
+              746,
+              164.83700561523438
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          -11.966503951698542,
+          -21.466504905372858,
+          346.65498657524586
+        ],
+        "max": [
+          68.37,
+          1017.999999961257,
+          802.3400000177323
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+          "kind": "repeated-static",
+          "revision": "ab94609d4cf6e5a6",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -24.193252505734563,
+                -4.826504562050104,
+                -3.7447976106777787
+              ],
+              "max": [
+                24.193252505734563,
+                4.826504562050104,
+                3.7447976106777787
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.mountain.main-summit.wing-rack.01",
+          "kind": "repeated-static",
+          "revision": "1bf67dd816ec0f3a",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.main-summit.wing-rack.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -0.4557499986887029,
+                -1.899999961256981,
+                -1.1700000088661227
+              ],
+              "max": [
+                0.45574999868869953,
+                1.899999961256981,
+                1.1700000088661682
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.main-summit.cloud-terrace-art.01.i01",
+          "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+          "domainId": "mountain",
+          "chunkId": "main-summit",
+          "transform": {
+            "position": [
+              12.226748554036021,
+              -16.640000343322754,
+              350.39978418592364
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.mountain.main-summit.wing-rack.01.i01",
+          "assetId": "uw.mountain.main-summit.wing-rack.01",
+          "domainId": "mountain",
+          "chunkId": "main-summit",
+          "transform": {
+            "position": [
+              67.9142500013113,
+              1016.1,
+              801.1700000088662
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          433.9549877643585,
+          515.7749755978584,
+          139.47999511659145
+        ],
+        "max": [
+          446.0249927043915,
+          524.2250244021416,
+          143.79500122368336
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.north-ridge.middle-station.01",
+          "kind": "repeated-static",
+          "revision": "cb5038b245d0931e",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.north-ridge.middle-station.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.0350024700164795,
+                -4.225024402141571,
+                -2.157503053545952
+              ],
+              "max": [
+                6.0350024700164795,
+                4.225024402141571,
+                2.157503053545952
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.north-ridge.middle-station.01.i01",
+          "assetId": "uw.mountain.north-ridge.middle-station.01",
+          "domainId": "mountain",
+          "chunkId": "north-ridge",
+          "transform": {
+            "position": [
+              439.989990234375,
+              520,
+              141.6374981701374
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

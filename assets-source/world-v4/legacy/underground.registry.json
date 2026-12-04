@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "domainId": "underground",
+  "chunks": [
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "bounds": {
+        "min": [
+          -70.78817749023438,
+          -12.401731491088867,
+          -2.547499991953373
+        ],
+        "max": [
+          73.78817749023438,
+          126.44000121951103,
+          28.661653518676758
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+          "kind": "fixed-static",
+          "revision": "c0496a1dad0e10ec",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.crystal-vault.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -72.28817749023438,
+                -65.05725765228271,
+                -10.330826759338379
+              ],
+              "max": [
+                72.28817749023438,
+                65.05725765228271,
+                10.330826759338379
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+          "kind": "repeated-static",
+          "revision": "8f8d58321be519a3",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.palace-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -21.97499915957451,
+                -63.185000613331795,
+                -7.993750052526593
+              ],
+              "max": [
+                21.97499915957451,
+                63.185000613331795,
+                7.993750052526593
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+          "kind": "repeated-static",
+          "revision": "e1d9bd931f9a249b",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -4.860000133514404,
+                -4.521250069141388,
+                -1.6249999403953552
+              ],
+              "max": [
+                4.860000133514404,
+                4.521250069141388,
+                1.6249999403953552
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.underground.underground-crystal.crystal-vault.01.i01",
+          "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              1.5,
+              52.65552616119385,
+              18.33082675933838
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-crystal.palace-dressing.01.i01",
+          "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              0,
+              63.25500060617924,
+              5.44625006057322
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-crystal.warrior-forge-dressing.01.i01",
+          "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              0,
+              4.85125008225441,
+              1.6249999403953552
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "bounds": {
+        "min": [
+          -87.48999999463558,
+          -136.70149389654398,
+          -140
+        ],
+        "max": [
+          47.30000001192093,
+          150.72872546882073,
+          -85.77458190917969
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+          "kind": "repeated-static",
+          "revision": "5f890ccacce7ccda",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -67.39500000327826,
+                -43.805747862905264,
+                -1.8225024417042732
+              ],
+              "max": [
+                67.39500000327826,
+                43.805747862905264,
+                1.8225024417042732
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+          "kind": "repeated-static",
+          "revision": "163d1136681a59e1",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.interlayer-lift.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -1.6585148389850182,
+                -1.6585148389850182,
+                -26.231250047683716
+              ],
+              "max": [
+                1.6585148389850182,
+                1.6585148389850182,
+                26.231250047683716
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+          "kind": "repeated-static",
+          "revision": "85637519155c8135",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.488002777099609,
+                -9.954172253608704,
+                -2.2477073669433594
+              ],
+              "max": [
+                6.488002777099609,
+                9.954172253608704,
+                2.2477073669433594
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
+          "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -20.094999991357327,
+              -92.89574603363872,
+              -89.17750030010939
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.interlayer-lift.01.i01",
+          "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              7.485619423135674,
+              149.0702106298357,
+              -113.76874995231628
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.return-relocation-candidate.01.i01",
+          "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -8.48800277709961,
+              -7.44582736492157,
+              -88.02228927612305
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

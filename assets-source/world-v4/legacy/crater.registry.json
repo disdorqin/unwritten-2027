@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "domainId": "crater",
+  "chunks": [
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "bounds": {
+        "min": [
+          -44.3618178665638,
+          -47.88598597049713,
+          -35.02000030875206
+        ],
+        "max": [
+          49.840000458061695,
+          47.50061374902725,
+          12.851703263819218
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+          "kind": "repeated-static",
+          "revision": "80075de261851544",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -13.439999997615814,
+                -10.470000177621841,
+                -2.113563098013401
+              ],
+              "max": [
+                13.439999997615814,
+                10.470000177621841,
+                2.113563098013401
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+          "kind": "repeated-static",
+          "revision": "377916c92a436a23",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -47.100909162312746,
+                -47.69329985976219,
+                -14.203176982700825
+              ],
+              "max": [
+                47.100909162312746,
+                47.69329985976219,
+                14.203176982700825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.crater.meteor-crater.floor-worklight.01.i01",
+          "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+          "domainId": "crater",
+          "chunkId": "meteor-crater",
+          "transform": {
+            "position": [
+              2,
+              -0.5500001907348633,
+              10.738140165805817
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.crater.meteor-crater.interior-dressing.01.i01",
+          "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+          "domainId": "crater",
+          "chunkId": "meteor-crater",
+          "transform": {
+            "position": [
+              2.739091295748949,
+              -0.19268611073493958,
+              -20.816823326051235
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

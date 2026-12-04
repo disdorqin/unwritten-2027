@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "underground-mine",
+  "domainId": "underground",
+  "bounds": {
+    "min": [
+      -87.48999999463558,
+      -136.70149389654398,
+      -140
+    ],
+    "max": [
+      47.30000001192093,
+      150.72872546882073,
+      -85.77458190917969
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "owner": "B/legacy-migration",
+      "revision": "5f890ccacce7ccda",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "7dfe6309eebe0999"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -67.39500000327826,
+            -43.805747862905264,
+            -1.8225024417042732
+          ],
+          "max": [
+            67.39500000327826,
+            43.805747862905264,
+            1.8225024417042732
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "owner": "B/legacy-migration",
+      "revision": "163d1136681a59e1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "7b17a36086f23523"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.interlayer-lift.01.glb"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -1.6585148389850182,
+            -1.6585148389850182,
+            -26.231250047683716
+          ],
+          "max": [
+            1.6585148389850182,
+            1.6585148389850182,
+            26.231250047683716
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "owner": "B/legacy-migration",
+      "revision": "85637519155c8135",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "57f952311add3747"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -6.488002777099609,
+            -9.954172253608704,
+            -2.2477073669433594
+          ],
+          "max": [
+            6.488002777099609,
+            9.954172253608704,
+            2.2477073669433594
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
+      "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          -20.094999991357327,
+          -92.89574603363872,
+          -89.17750030010939
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-mine.interlayer-lift.01.i01",
+      "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          7.485619423135674,
+          149.0702106298357,
+          -113.76874995231628
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-mine.return-relocation-candidate.01.i01",
+      "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          -8.48800277709961,
+          -7.44582736492157,
+          -88.02228927612305
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

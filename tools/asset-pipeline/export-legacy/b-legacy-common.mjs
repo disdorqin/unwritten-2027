@@ -117,6 +117,7 @@ export async function invokeBuilder(spec) {
   let returned;
   if (call === 'factory') returned = fn();
   else if (call === 'install-height') returned = fn(height.fn);
+  else if (call === 'mount-single') returned = fn(owner);
   else returned = fn(owner, height.fn);
 
   if (returned && returned.isObject3D && returned !== owner && !returned.parent) owner.add(returned);
@@ -360,15 +361,46 @@ export function writeChunks(results, outDir) {
   for (const { domainId, chunkId, rows } of groups.values()) {
     let bounds = rows[0].worldBounds;
     for (const r of rows.slice(1)) bounds = unionBounds(bounds, r.worldBounds);
+    // Merge with any previously written chunk so successive waves accumulate
+    // instead of overwriting. New results win on assetId/instanceId, but never
+    // silently drop assets whose GLB already exists on disk.
+    const path = join(outDir, `${chunkId}.chunk.json`);
+    let prevAssets = [];
+    let prevInstances = [];
+    if (existsSync(path)) {
+      try {
+        const prev = JSON.parse(readFileSync(path, 'utf8'));
+        if (prev.domainId === domainId) {
+          prevAssets = Array.isArray(prev.assets) ? prev.assets : [];
+          prevInstances = Array.isArray(prev.instances) ? prev.instances : [];
+          if (prev.bounds) bounds = unionBounds(bounds, prev.bounds);
+        }
+      } catch { /* malformed prior manifest: rebuild from current rows only */ }
+    }
+    // Reject any asset with non-finite bounds (NaN geometry from a wrong call
+    // signature must never survive a merge). Drop its instances too.
+    const finiteBounds = (b) => b && Array.isArray(b.min) && Array.isArray(b.max)
+      && [...b.min, ...b.max].every((v) => typeof v === 'number' && Number.isFinite(v));
+    const validPrevAssets = prevAssets.filter((a) => finiteBounds(a?.visual?.bounds));
+    const badPrevIds = new Set(prevAssets.filter((a) => !finiteBounds(a?.visual?.bounds)).map((a) => a.assetId));
+    const newAssetIds = new Set(rows.map((r) => r.asset.assetId));
+    const mergedAssets = [
+      ...validPrevAssets.filter((a) => !newAssetIds.has(a.assetId)),
+      ...rows.map((r) => r.asset),
+    ].sort((a, b) => a.assetId.localeCompare(b.assetId));
+    const newInstIds = new Set(rows.map((r) => r.instance.instanceId));
+    const mergedInstances = [
+      ...prevInstances.filter((i) => !newInstIds.has(i.instanceId) && !badPrevIds.has(i.assetId)),
+      ...rows.map((r) => r.instance),
+    ].sort((a, b) => a.instanceId.localeCompare(b.instanceId));
     const chunk = {
       schemaVersion: SCHEMA_VERSION,
       chunkId,
       domainId,
       bounds,
-      assets: rows.map((r) => r.asset).sort((a, b) => a.assetId.localeCompare(b.assetId)),
-      instances: rows.map((r) => r.instance).sort((a, b) => a.instanceId.localeCompare(b.instanceId)),
+      assets: mergedAssets,
+      instances: mergedInstances,
     };
-    const path = join(outDir, `${chunkId}.chunk.json`);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, JSON.stringify(chunk, null, 2) + '\n');
     written.push({ path: relative(ROOT, path), domainId, assets: chunk.assets.length, instances: chunk.instances.length });

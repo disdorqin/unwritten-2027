@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "front-ridge",
+  "domainId": "mountain",
+  "bounds": {
+    "min": [
+      20,
+      692,
+      -60
+    ],
+    "max": [
+      620,
+      800,
+      389.67401123046875
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "owner": "B/legacy-migration",
+      "revision": "e8f38a577e8a0616",
+      "kind": "fixed-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "d9c83bdfdeb6213a"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -300,
+            -54,
+            -224.83700561523438
+          ],
+          "max": [
+            300,
+            54,
+            224.83700561523438
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.mountain.front-ridge.ridge-proxy.01.i01",
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "domainId": "mountain",
+      "chunkId": "front-ridge",
+      "transform": {
+        "position": [
+          320,
+          746,
+          164.83700561523438
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

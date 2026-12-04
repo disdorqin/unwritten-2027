@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "north-ridge",
+  "domainId": "mountain",
+  "bounds": {
+    "min": [
+      433.9549877643585,
+      515.7749755978584,
+      139.47999511659145
+    ],
+    "max": [
+      446.0249927043915,
+      524.2250244021416,
+      143.79500122368336
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "owner": "B/legacy-migration",
+      "revision": "cb5038b245d0931e",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "12beda93b6120ea5"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mountain.north-ridge.middle-station.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -6.0350024700164795,
+            -4.225024402141571,
+            -2.157503053545952
+          ],
+          "max": [
+            6.0350024700164795,
+            4.225024402141571,
+            2.157503053545952
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.mountain.north-ridge.middle-station.01.i01",
+      "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "domainId": "mountain",
+      "chunkId": "north-ridge",
+      "transform": {
+        "position": [
+          439.989990234375,
+          520,
+          141.6374981701374
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
