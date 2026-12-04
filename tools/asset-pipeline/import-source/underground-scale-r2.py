@@ -132,7 +132,7 @@ def rails(m,sides):
         if s=={'W','E'}:key,yaw='Straight',90
         elif s=={'N','S'}:key,yaw='Straight',0
         else:key,yaw='Curve',{frozenset(('E','S')):0,frozenset(('E','N')):90,frozenset(('W','N')):180,frozenset(('W','S')):-90}[frozenset(s)]
-    elif len(s)==1:key,yaw='End',{'N':0,'S':180,'E':-90,'W':90}[next(iter(s))]
+    elif len(s)==1:key,yaw='End',{'S':0,'N':180,'E':90,'W':-90}[next(iter(s))]
     else:return
     attach(m,'track','Overlay_Track_'+key,MID,MID,0,yaw,tag='rail-junction')
     m.extra['railPorts']=sorted(s)

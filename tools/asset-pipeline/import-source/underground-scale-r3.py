@@ -68,7 +68,8 @@ def new(name,domain,kind,sides,stone=False,rail=False):
         m.route('side-work-return-'+str(e),[[24,24,0],[e,24,0],[24,24,0]])
     m.extra.update(function=kind,localPorts=opens,authority='unbound',newWing=True)
     R.emit(m);return m
-def join(group,patches,created,extra_seams,extras=(),meta=None):
+def join(group,patches,created,extra_seams,extras=(),meta=None,outname=None):
+    outname=outname or group+'-r3'
     root=R.ROOT/group;base=C.read(root/'assembly.json');old=C.read(root/'audit.json')
     replacement={a['old']:a for a in patches}
     patch_names={a['old']:a['cell']['pack'] for a in patches}
@@ -80,7 +81,7 @@ def join(group,patches,created,extra_seams,extras=(),meta=None):
     # Preserve unchanged receipts, independently retest all old seams which
     # touch a changed variant. Determine side from original seam route.
     old_seams=[];preserved=[]
-    for s in old['seams']:
+    for s in old['seams']+base.get('priorUnchangedSeams',[]):
         a,b=s['a'],s['b']
         if a in replacement or b in replacement:
             d=np.array(s['route'][1])-s['route'][0]
@@ -88,7 +89,7 @@ def join(group,patches,created,extra_seams,extras=(),meta=None):
             old_seams.append((patch_names.get(a,a),patch_names.get(b,b),s['point'],side))
         else:preserved.append(s)
     cells=[p['cell'] for p in patches]+created
-    result=R.write_world(group+'-r3',base['world']['domains'][0]['domainId'],cells,base,extras,old_seams+extra_seams,dict(r2Base=group,priorUnchangedSeams=preserved,replacedVariants=patch_names,**(meta or {})))
+    result=R.write_world(outname,base['world']['domains'][0]['domainId'],cells,base,extras,old_seams+extra_seams,dict(r2Base=group,priorUnchangedSeams=preserved,replacedVariants=patch_names,**(meta or {})))
     # Keep all unchanged R2 cell records and every selected C native support
     # sidecar, not just the variants newly emitted by R3.
     changed=list(result['newCells'])
@@ -102,10 +103,10 @@ def join(group,patches,created,extra_seams,extras=(),meta=None):
             support[p['chunkId']]=dict(chunkId=p['chunkId'],localSidecar='/models/world-v4/underground/native-fusion/'+name+'/placement-support.json',offsetENH=off,authority='unbound')
     result['physicalSupport']=list(support.values())
     result['supportReviewOnly']=[c['chunkId'] for c in result['chunks'] if c['chunkId'] not in support]
-    C.dump(R.ROOT/(group+'-r3')/'assembly.json',result)
-    audit=C.read(R.ROOT/(group+'-r3')/'audit.json');audit['preservedR2Seams']=len(preserved);audit['actualNewOrChangedCells']=len(cells);audit['newPhysicalCells']=len(created)
+    C.dump(R.ROOT/outname/'assembly.json',result)
+    audit=C.read(R.ROOT/outname/'audit.json');audit['preservedR2Seams']=len(preserved);audit['actualNewOrChangedCells']=len(cells);audit['newPhysicalCells']=len(created)
     audit['selectedNativeSupportRecords']=len(support)
-    C.dump(R.ROOT/(group+'-r3')/'audit.json',audit)
+    C.dump(R.ROOT/outname/'audit.json',audit)
     return result
 def mine():
     domain='underground/mine';patches=[];created=[];seams=[]

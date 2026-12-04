@@ -191,6 +191,21 @@ for(const group of ['mine','river','city','palace','mine-r3','river-r3','city-r3
   assert.ok(m.portals.every(p=>p.authority==='unbound'));
  });
 }
+test('reviewed mine retains all physical chunks and reciprocal actual source rail tiles',()=>{
+ const dir=path.join(src,'scale-r2/mine-r3-reviewed'),m=json(path.join(dir,'assembly.json')),a=json(path.join(dir,'audit.json')),r=json(path.join(dir,'rail-graph.json'));
+ const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
+ assert.equal(m.chunks.length,23);assert.equal(m.physicalSupport.length,23);assert.equal(m.supportReviewOnly.length,0);
+ assert.equal(r.tiles,583);assert.equal(r.connectedTiles,r.tiles);assert.equal(r.edges,588);assert.equal(r.cycleRank,6);
+ assert.equal(r.duplicateTiles,0);assert.equal(r.unmatchedPorts,0);assert.equal(r.prototypeRailTopRays,60);
+ const tiles=new Map(r.records.map(t=>[t.position.join(','),t]));assert.equal(tiles.size,r.tiles);
+ for(const t of tiles.values())for(const [x,y] of t.ports){
+  const q=tiles.get([t.position[0]+1.5*x,t.position[1]+1.5*y].join(','));
+  assert.ok(q&&q.ports.some(([a,b])=>a===-x&&b===-y));
+ }
+ for(const s of [...a.seams,...m.priorUnchangedSeams])assert.equal(s.failed,0);
+ assert.equal(a.seams.length+m.priorUnchangedSeams.length,20);
+ for(const old of Object.keys(m.replacedVariants))assert.ok(!m.placements.some(p=>p.pack===old));
+});
 test('R3 ship candidate keeps physical locked gate and isolated interior inspection',()=>{
  const name='r3-palace-sealed-ship',d=path.join(src,'native-fusion',name),r=json(path.join(d,'recipe.json')),a=json(path.join(d,'closed-gate-audit.json'));
  assert.equal(a.failed,0);assert.equal(a.rays,52);assert.equal(a.interiorInspectionOnly,true);
