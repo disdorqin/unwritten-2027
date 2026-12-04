@@ -3,10 +3,10 @@
   "extension": "EXT_meshopt_compression",
   "default": "uncompressed until A consumer acceptance",
   "stats": {
-    "files": 42,
-    "rawBytes": 26702732,
-    "compressedBytes": 10260668,
-    "bufferViews": 1648
+    "files": 53,
+    "rawBytes": 32957364,
+    "compressedBytes": 12711532,
+    "bufferViews": 2035
   },
   "rows": [
     {
@@ -43,6 +43,54 @@
       "decodedBytes": 652832,
       "compressedBytes": 259686,
       "bufferViews": 69,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.glb",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.meshopt.glb",
+      "sha256": "f22698d17dee504eb80bdfbb4a3d7d90ac22fffdd290b6539901efe06d6ec6a7",
+      "sourceSha256": "ac87a5358294b615c80887067d686e051f6ddc80f691ceb466b63ca8cfcaa2ea",
+      "rawBytes": 409928,
+      "bytes": 184036,
+      "decodedBytes": 398976,
+      "compressedBytes": 166817,
+      "bufferViews": 40,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/camp-campus-return-linked/shell.glb",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/shell.meshopt.glb",
+      "sha256": "d6d047657ed10d0bda13fa08a4676a01513666d84bb950b9da0e964f4ea07348",
+      "sourceSha256": "dd8d2846b0a4262b08095e1cafb5184f4c11e99956cd01dc4ba165504af94770",
+      "rawBytes": 2149616,
+      "bytes": 759812,
+      "decodedBytes": 2144560,
+      "compressedBytes": 751969,
+      "bufferViews": 17,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/camp-campus-return-linked/street.glb",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/street.meshopt.glb",
+      "sha256": "67f7ef9b385cd1c42978d4aadb612f1a5980d3ed3e9a27a298ba9c539fe02970",
+      "sourceSha256": "49d8566c01c310ccbce3c83170413e48ee49eb797f57bf2cd1b379f016582c7a",
+      "rawBytes": 669940,
+      "bytes": 287648,
+      "decodedBytes": 652832,
+      "compressedBytes": 259686,
+      "bufferViews": 69,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/camp-return-link/passage.glb",
+      "uri": "/models/world-v4/underground/hlod/camp-return-link/passage.meshopt.glb",
+      "sha256": "5166f047d27fe3251bbc93ad68a889e0d65225746ec3900f4df485e406ba7367",
+      "sourceSha256": "f4a2e252fe5f54b53e4a1accbf990345e58f0e9b7ce8ac1962f44093275705f0",
+      "rawBytes": 368992,
+      "bytes": 149052,
+      "decodedBytes": 357952,
+      "compressedBytes": 131733,
+      "bufferViews": 40,
       "exactDecoded": true
     },
     {
@@ -382,6 +430,18 @@
       "exactDecoded": true
     },
     {
+      "sourceUri": "/models/world-v4/underground/hlod/palace-guard-link/passage.glb",
+      "uri": "/models/world-v4/underground/hlod/palace-guard-link/passage.meshopt.glb",
+      "sha256": "10b54dd7f1e46683330a39dc9ddef7e8d7ffa08e2ba100cb54a3092fa65717e8",
+      "sourceSha256": "734e721059bbdc94d9fe5dd6bd1f2b2bcaed51462b6ca050a7a19c8202c60434",
+      "rawBytes": 368980,
+      "bytes": 149036,
+      "decodedBytes": 357952,
+      "compressedBytes": 131733,
+      "bufferViews": 40,
+      "exactDecoded": true
+    },
+    {
       "sourceUri": "/models/world-v4/underground/hlod/palace-processional-hall/colonnade.glb",
       "uri": "/models/world-v4/underground/hlod/palace-processional-hall/colonnade.meshopt.glb",
       "sha256": "996ba09bc4874ddb3870152ba68cd145ab0ea10a6e733c7d018acb3cc00136e8",
@@ -408,6 +468,42 @@
     {
       "sourceUri": "/models/world-v4/underground/hlod/palace-processional-hall/nave.glb",
       "uri": "/models/world-v4/underground/hlod/palace-processional-hall/nave.meshopt.glb",
+      "sha256": "59d1909329beba53be72790c2d0de880574a204166dc451f6e3aac3370cd616a",
+      "sourceSha256": "c4d99195517f9eaed076f675503255d14fa01e8c75503f70bb273823470e1091",
+      "rawBytes": 1097776,
+      "bytes": 414800,
+      "decodedBytes": 1087264,
+      "compressedBytes": 398097,
+      "bufferViews": 39,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/palace-processional-linked/colonnade.glb",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/colonnade.meshopt.glb",
+      "sha256": "996ba09bc4874ddb3870152ba68cd145ab0ea10a6e733c7d018acb3cc00136e8",
+      "sourceSha256": "681c9c2515a81136e03bdbb9f078bec684a0d04b620535e70a18bc748718b8cd",
+      "rawBytes": 425944,
+      "bytes": 181732,
+      "decodedBytes": 419520,
+      "compressedBytes": 171619,
+      "bufferViews": 23,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/palace-processional-linked/gallery-dressing.glb",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/gallery-dressing.meshopt.glb",
+      "sha256": "931550242c91b8be9487c9cb91d6748643f461becb533fa9a3427a0b101d4cd5",
+      "sourceSha256": "442c3b347a813852d971719b3dfcdc5ad833b5869b00cd579a9f0e608f5a6115",
+      "rawBytes": 340916,
+      "bytes": 122920,
+      "decodedBytes": 335808,
+      "compressedBytes": 115031,
+      "bufferViews": 17,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/palace-processional-linked/nave.glb",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/nave.meshopt.glb",
       "sha256": "59d1909329beba53be72790c2d0de880574a204166dc451f6e3aac3370cd616a",
       "sourceSha256": "c4d99195517f9eaed076f675503255d14fa01e8c75503f70bb273823470e1091",
       "rawBytes": 1097776,
@@ -466,6 +562,30 @@
       "exactDecoded": true
     },
     {
+      "sourceUri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-0.glb",
+      "uri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-0.meshopt.glb",
+      "sha256": "f2c6a7556a73f5f29bd515543a6bd27c149dadeefad007d06aafaaaca6b016d2",
+      "sourceSha256": "be4018f4cc7fbe70ca67785fbc79dd03f6794b0e025fd184b427b749be97d7c1",
+      "rawBytes": 136808,
+      "bytes": 62680,
+      "decodedBytes": 129080,
+      "compressedBytes": 50335,
+      "bufferViews": 29,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-1.glb",
+      "uri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-1.meshopt.glb",
+      "sha256": "782d939e83f35fed143b138955bcc7dd2fb3a2333f77f510f646b7885d646363",
+      "sourceSha256": "c5736cb32160e7ad02a49afd083a2b8c994711e5ca74947d8c2a8358ff63e3a1",
+      "rawBytes": 136820,
+      "bytes": 62240,
+      "decodedBytes": 129080,
+      "compressedBytes": 49885,
+      "bufferViews": 29,
+      "exactDecoded": true
+    },
+    {
       "sourceUri": "/models/world-v4/underground/hlod/warrior-forge/interior.glb",
       "uri": "/models/world-v4/underground/hlod/warrior-forge/interior.meshopt.glb",
       "sha256": "5e6799aba62d80ee6823e3dd32a1cb11f899a7660200efae493dced029936d28",
@@ -486,6 +606,18 @@
       "bytes": 76816,
       "decodedBytes": 137784,
       "compressedBytes": 58753,
+      "bufferViews": 44,
+      "exactDecoded": true
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/hlod/warrior-terraces-linked/terrace-1.glb",
+      "uri": "/models/world-v4/underground/hlod/warrior-terraces-linked/terrace-1.meshopt.glb",
+      "sha256": "58b2b723f76c6c5f214289e51f958e4a22fc4e5a74c54a9f7ae20d52a3ddc36a",
+      "sourceSha256": "e28e57d3dd0db6ffedadc19b59bfd8d17397a38a928dac7c144ca4d6347a62ea",
+      "rawBytes": 148912,
+      "bytes": 76908,
+      "decodedBytes": 137784,
+      "compressedBytes": 58843,
       "bufferViews": 44,
       "exactDecoded": true
     },

@@ -167,6 +167,208 @@
       "candidateOnly": true
     },
     {
+      "primitivesBefore": 22,
+      "primitivesAfter": 7,
+      "triangles": 2240,
+      "bytes": 409928,
+      "sha256": "ac87a5358294b615c80887067d686e051f6ddc80f691ceb466b63ca8cfcaa2ea",
+      "boundsRender": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -27.0
+        ],
+        [
+          52.0,
+          0.940946638584137,
+          -19.0
+        ]
+      ],
+      "scene": "camp-campus-return-linked",
+      "region": "rear",
+      "dependencyHash": "c34f4dfeafc99833efbfe6bd2f92e30dce55217d706263b67d9940c516f8d47d",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.glb",
+      "replaces": [
+        "uw.c.native-fusion.camp-campus-return-linked.shell.rear.i00",
+        "uw.c.native-fusion.camp-campus-return-linked.native.065",
+        "uw.c.native-fusion.camp-campus-return-linked.native.067",
+        "uw.c.native-fusion.camp-campus-return-linked.native.069",
+        "uw.c.native-fusion.camp-campus-return-linked.native.071"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 129,
+      "primitivesAfter": 3,
+      "triangles": 17212,
+      "bytes": 2149616,
+      "sha256": "dd8d2846b0a4262b08095e1cafb5184f4c11e99956cd01dc4ba165504af94770",
+      "boundsRender": [
+        [
+          -0.1899999976158142,
+          -0.800000011920929,
+          -27.1924991607666
+        ],
+        [
+          52.189998626708984,
+          8.0,
+          0.19249999523162842
+        ]
+      ],
+      "scene": "camp-campus-return-linked",
+      "region": "shell",
+      "dependencyHash": "4f1438d05301921e337a893e8a1fc640abd43fdb2ad46aab92e8ab291e006648",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/shell.glb",
+      "replaces": [
+        "uw.c.native-fusion.camp-campus-return-linked.shell.shell.i00",
+        "uw.c.native-fusion.camp-campus-return-linked.native.000",
+        "uw.c.native-fusion.camp-campus-return-linked.native.001",
+        "uw.c.native-fusion.camp-campus-return-linked.native.002",
+        "uw.c.native-fusion.camp-campus-return-linked.native.003",
+        "uw.c.native-fusion.camp-campus-return-linked.native.004",
+        "uw.c.native-fusion.camp-campus-return-linked.native.005",
+        "uw.c.native-fusion.camp-campus-return-linked.native.006",
+        "uw.c.native-fusion.camp-campus-return-linked.native.007",
+        "uw.c.native-fusion.camp-campus-return-linked.native.008",
+        "uw.c.native-fusion.camp-campus-return-linked.native.009",
+        "uw.c.native-fusion.camp-campus-return-linked.native.010",
+        "uw.c.native-fusion.camp-campus-return-linked.native.011",
+        "uw.c.native-fusion.camp-campus-return-linked.native.012",
+        "uw.c.native-fusion.camp-campus-return-linked.native.013",
+        "uw.c.native-fusion.camp-campus-return-linked.native.014",
+        "uw.c.native-fusion.camp-campus-return-linked.native.015",
+        "uw.c.native-fusion.camp-campus-return-linked.native.016",
+        "uw.c.native-fusion.camp-campus-return-linked.native.017",
+        "uw.c.native-fusion.camp-campus-return-linked.native.018",
+        "uw.c.native-fusion.camp-campus-return-linked.native.019",
+        "uw.c.native-fusion.camp-campus-return-linked.native.020",
+        "uw.c.native-fusion.camp-campus-return-linked.native.021",
+        "uw.c.native-fusion.camp-campus-return-linked.native.022",
+        "uw.c.native-fusion.camp-campus-return-linked.native.023",
+        "uw.c.native-fusion.camp-campus-return-linked.native.024",
+        "uw.c.native-fusion.camp-campus-return-linked.native.025",
+        "uw.c.native-fusion.camp-campus-return-linked.native.026",
+        "uw.c.native-fusion.camp-campus-return-linked.native.027",
+        "uw.c.native-fusion.camp-campus-return-linked.native.028",
+        "uw.c.native-fusion.camp-campus-return-linked.native.029",
+        "uw.c.native-fusion.camp-campus-return-linked.native.030",
+        "uw.c.native-fusion.camp-campus-return-linked.native.031",
+        "uw.c.native-fusion.camp-campus-return-linked.native.032",
+        "uw.c.native-fusion.camp-campus-return-linked.native.033",
+        "uw.c.native-fusion.camp-campus-return-linked.native.034",
+        "uw.c.native-fusion.camp-campus-return-linked.native.035",
+        "uw.c.native-fusion.camp-campus-return-linked.native.036",
+        "uw.c.native-fusion.camp-campus-return-linked.native.037",
+        "uw.c.native-fusion.camp-campus-return-linked.native.038",
+        "uw.c.native-fusion.camp-campus-return-linked.native.039",
+        "uw.c.native-fusion.camp-campus-return-linked.native.040",
+        "uw.c.native-fusion.camp-campus-return-linked.native.041",
+        "uw.c.native-fusion.camp-campus-return-linked.native.042",
+        "uw.c.native-fusion.camp-campus-return-linked.native.043",
+        "uw.c.native-fusion.camp-campus-return-linked.native.044",
+        "uw.c.native-fusion.camp-campus-return-linked.native.045",
+        "uw.c.native-fusion.camp-campus-return-linked.native.046",
+        "uw.c.native-fusion.camp-campus-return-linked.native.047",
+        "uw.c.native-fusion.camp-campus-return-linked.native.048",
+        "uw.c.native-fusion.camp-campus-return-linked.native.049",
+        "uw.c.native-fusion.camp-campus-return-linked.native.050",
+        "uw.c.native-fusion.camp-campus-return-linked.native.051",
+        "uw.c.native-fusion.camp-campus-return-linked.native.052",
+        "uw.c.native-fusion.camp-campus-return-linked.native.053",
+        "uw.c.native-fusion.camp-campus-return-linked.native.054",
+        "uw.c.native-fusion.camp-campus-return-linked.native.055",
+        "uw.c.native-fusion.camp-campus-return-linked.native.056",
+        "uw.c.native-fusion.camp-campus-return-linked.native.057",
+        "uw.c.native-fusion.camp-campus-return-linked.native.058",
+        "uw.c.native-fusion.camp-campus-return-linked.native.059",
+        "uw.c.native-fusion.camp-campus-return-linked.native.060",
+        "uw.c.native-fusion.camp-campus-return-linked.native.061",
+        "uw.c.native-fusion.camp-campus-return-linked.native.062",
+        "uw.c.native-fusion.camp-campus-return-linked.native.063"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 47,
+      "primitivesAfter": 12,
+      "triangles": 4376,
+      "bytes": 669940,
+      "sha256": "49d8566c01c310ccbce3c83170413e48ee49eb797f57bf2cd1b379f016582c7a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -10.0
+        ],
+        [
+          52.0,
+          3.4100000858306885,
+          0.0
+        ]
+      ],
+      "scene": "camp-campus-return-linked",
+      "region": "street",
+      "dependencyHash": "81992eaba0c2f1d5b8cbb7e720d8661e07528c0d7de26178772179f764377a87",
+      "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/street.glb",
+      "replaces": [
+        "uw.c.native-fusion.camp-campus-return-linked.shell.street.i00",
+        "uw.c.native-fusion.camp-campus-return-linked.native.064",
+        "uw.c.native-fusion.camp-campus-return-linked.native.066",
+        "uw.c.native-fusion.camp-campus-return-linked.native.068",
+        "uw.c.native-fusion.camp-campus-return-linked.native.070",
+        "uw.c.native-fusion.camp-campus-return-linked.native.072",
+        "uw.c.native-fusion.camp-campus-return-linked.native.073",
+        "uw.c.native-fusion.camp-campus-return-linked.native.074",
+        "uw.c.native-fusion.camp-campus-return-linked.native.075"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 24,
+      "primitivesAfter": 7,
+      "triangles": 2792,
+      "bytes": 368992,
+      "sha256": "f4a2e252fe5f54b53e4a1accbf990345e58f0e9b7ce8ac1962f44093275705f0",
+      "boundsRender": [
+        [
+          -2.252500057220459,
+          -0.42000001668930054,
+          -6.0
+        ],
+        [
+          2.252500057220459,
+          4.599999904632568,
+          0.0
+        ]
+      ],
+      "scene": "camp-return-link",
+      "region": "passage",
+      "dependencyHash": "3ae05bea3a99ef64b1f17457f8551a06e522d0cca39453b0ec23d967e6718178",
+      "uri": "/models/world-v4/underground/hlod/camp-return-link/passage.glb",
+      "replaces": [
+        "uw.c.native-fusion.camp-return-link.shell.passage.i00",
+        "uw.c.native-fusion.camp-return-link.native.000",
+        "uw.c.native-fusion.camp-return-link.native.001",
+        "uw.c.native-fusion.camp-return-link.native.002",
+        "uw.c.native-fusion.camp-return-link.native.003",
+        "uw.c.native-fusion.camp-return-link.native.004",
+        "uw.c.native-fusion.camp-return-link.native.005",
+        "uw.c.native-fusion.camp-return-link.native.006",
+        "uw.c.native-fusion.camp-return-link.native.007",
+        "uw.c.native-fusion.camp-return-link.native.008",
+        "uw.c.native-fusion.camp-return-link.native.009"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
       "primitivesBefore": 31,
       "primitivesAfter": 8,
       "triangles": 4036,
@@ -1304,6 +1506,45 @@
       "candidateOnly": true
     },
     {
+      "primitivesBefore": 24,
+      "primitivesAfter": 7,
+      "triangles": 2792,
+      "bytes": 368980,
+      "sha256": "734e721059bbdc94d9fe5dd6bd1f2b2bcaed51462b6ca050a7a19c8202c60434",
+      "boundsRender": [
+        [
+          -2.252500057220459,
+          -0.42000001668930054,
+          -6.0
+        ],
+        [
+          2.252500057220459,
+          4.599999904632568,
+          0.0
+        ]
+      ],
+      "scene": "palace-guard-link",
+      "region": "passage",
+      "dependencyHash": "d2e2fd41e6f91f7cef11510970de406961840edfd291e38ca9068ea34c7e8dda",
+      "uri": "/models/world-v4/underground/hlod/palace-guard-link/passage.glb",
+      "replaces": [
+        "uw.c.native-fusion.palace-guard-link.shell.passage.i00",
+        "uw.c.native-fusion.palace-guard-link.native.000",
+        "uw.c.native-fusion.palace-guard-link.native.001",
+        "uw.c.native-fusion.palace-guard-link.native.002",
+        "uw.c.native-fusion.palace-guard-link.native.003",
+        "uw.c.native-fusion.palace-guard-link.native.004",
+        "uw.c.native-fusion.palace-guard-link.native.005",
+        "uw.c.native-fusion.palace-guard-link.native.006",
+        "uw.c.native-fusion.palace-guard-link.native.007",
+        "uw.c.native-fusion.palace-guard-link.native.008",
+        "uw.c.native-fusion.palace-guard-link.native.009"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
       "primitivesBefore": 31,
       "primitivesAfter": 4,
       "triangles": 2784,
@@ -1411,6 +1652,119 @@
         "uw.c.native-fusion.palace-processional-hall.native.015",
         "uw.c.native-fusion.palace-processional-hall.native.016",
         "uw.c.native-fusion.palace-processional-hall.native.017"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 31,
+      "primitivesAfter": 4,
+      "triangles": 2784,
+      "bytes": 425944,
+      "sha256": "681c9c2515a81136e03bdbb9f078bec684a0d04b620535e70a18bc748718b8cd",
+      "boundsRender": [
+        [
+          8.17199993133545,
+          0.0,
+          -31.0
+        ],
+        [
+          19.827999114990234,
+          7.800000190734863,
+          -8.0
+        ]
+      ],
+      "scene": "palace-processional-linked",
+      "region": "colonnade",
+      "dependencyHash": "f55f1c789e4900c9c92b414406b70a18fc5d8ece19841a53d9f0d751381cfc9f",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/colonnade.glb",
+      "replaces": [
+        "uw.c.native-fusion.palace-processional-linked.shell.colonnade.i00",
+        "uw.c.native-fusion.palace-processional-linked.native.000",
+        "uw.c.native-fusion.palace-processional-linked.native.001",
+        "uw.c.native-fusion.palace-processional-linked.native.002",
+        "uw.c.native-fusion.palace-processional-linked.native.003",
+        "uw.c.native-fusion.palace-processional-linked.native.004",
+        "uw.c.native-fusion.palace-processional-linked.native.005",
+        "uw.c.native-fusion.palace-processional-linked.native.006",
+        "uw.c.native-fusion.palace-processional-linked.native.007",
+        "uw.c.native-fusion.palace-processional-linked.native.008",
+        "uw.c.native-fusion.palace-processional-linked.native.009"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 17,
+      "primitivesAfter": 3,
+      "triangles": 2192,
+      "bytes": 340916,
+      "sha256": "442c3b347a813852d971719b3dfcdc5ad833b5869b00cd579a9f0e608f5a6115",
+      "boundsRender": [
+        [
+          1.225000023841858,
+          0.0,
+          -29.575000762939453
+        ],
+        [
+          26.774999618530273,
+          1.4071139097213745,
+          -10.425000190734863
+        ]
+      ],
+      "scene": "palace-processional-linked",
+      "region": "gallery-dressing",
+      "dependencyHash": "0d75ae0a131840ab91f535ba491058d5efdd461d65aec0e32aac1d6505b3a34a",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/gallery-dressing.glb",
+      "replaces": [
+        "uw.c.native-fusion.palace-processional-linked.shell.gallery-dressing.i00",
+        "uw.c.native-fusion.palace-processional-linked.native.018",
+        "uw.c.native-fusion.palace-processional-linked.native.019",
+        "uw.c.native-fusion.palace-processional-linked.native.020",
+        "uw.c.native-fusion.palace-processional-linked.native.021",
+        "uw.c.native-fusion.palace-processional-linked.native.022",
+        "uw.c.native-fusion.palace-processional-linked.native.023",
+        "uw.c.native-fusion.palace-processional-linked.native.024",
+        "uw.c.native-fusion.palace-processional-linked.native.025"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 35,
+      "primitivesAfter": 7,
+      "triangles": 7176,
+      "bytes": 1097776,
+      "sha256": "c4d99195517f9eaed076f675503255d14fa01e8c75503f70bb273823470e1091",
+      "boundsRender": [
+        [
+          8.0,
+          -0.2199999988079071,
+          -34.36239242553711
+        ],
+        [
+          20.0,
+          8.199999809265137,
+          -8.0
+        ]
+      ],
+      "scene": "palace-processional-linked",
+      "region": "nave",
+      "dependencyHash": "061fc6944e9276a83b10d66510e917270a6b1b3933f219fa98d979fe861cb7e2",
+      "uri": "/models/world-v4/underground/hlod/palace-processional-linked/nave.glb",
+      "replaces": [
+        "uw.c.native-fusion.palace-processional-linked.shell.nave.i00",
+        "uw.c.native-fusion.palace-processional-linked.native.010",
+        "uw.c.native-fusion.palace-processional-linked.native.011",
+        "uw.c.native-fusion.palace-processional-linked.native.012",
+        "uw.c.native-fusion.palace-processional-linked.native.013",
+        "uw.c.native-fusion.palace-processional-linked.native.014",
+        "uw.c.native-fusion.palace-processional-linked.native.015",
+        "uw.c.native-fusion.palace-processional-linked.native.016",
+        "uw.c.native-fusion.palace-processional-linked.native.017"
       ],
       "excluded": [],
       "collision": "original independent support unchanged; never mount as footing",
@@ -1541,6 +1895,74 @@
       "candidateOnly": true
     },
     {
+      "primitivesBefore": 21,
+      "primitivesAfter": 5,
+      "triangles": 954,
+      "bytes": 136808,
+      "sha256": "be4018f4cc7fbe70ca67785fbc79dd03f6794b0e025fd184b427b749be97d7c1",
+      "boundsRender": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -16.0
+        ],
+        [
+          60.0,
+          2.0999999046325684,
+          0.0
+        ]
+      ],
+      "scene": "warrior-capacity-street",
+      "region": "street-0",
+      "dependencyHash": "15415a26c2cdf7992e3ecccba748d7c591f73097c3e91ced31b0c8d0e4e11388",
+      "uri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-0.glb",
+      "replaces": [
+        "uw.c.native-fusion.warrior-capacity-street.shell.street-0.i00",
+        "uw.c.native-fusion.warrior-capacity-street.native.000",
+        "uw.c.native-fusion.warrior-capacity-street.native.001",
+        "uw.c.native-fusion.warrior-capacity-street.native.002",
+        "uw.c.native-fusion.warrior-capacity-street.native.003",
+        "uw.c.native-fusion.warrior-capacity-street.native.004"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 5,
+      "triangles": 954,
+      "bytes": 136820,
+      "sha256": "c5736cb32160e7ad02a49afd083a2b8c994711e5ca74947d8c2a8358ff63e3a1",
+      "boundsRender": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -32.0
+        ],
+        [
+          60.0,
+          2.0999999046325684,
+          -16.0
+        ]
+      ],
+      "scene": "warrior-capacity-street",
+      "region": "street-1",
+      "dependencyHash": "09564c82df0c41c1835b8d4351b30df389de3240e8765cc0d5a8771ceebc0752",
+      "uri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-1.glb",
+      "replaces": [
+        "uw.c.native-fusion.warrior-capacity-street.shell.street-1.i00",
+        "uw.c.native-fusion.warrior-capacity-street.native.005",
+        "uw.c.native-fusion.warrior-capacity-street.native.006",
+        "uw.c.native-fusion.warrior-capacity-street.native.007",
+        "uw.c.native-fusion.warrior-capacity-street.native.008",
+        "uw.c.native-fusion.warrior-capacity-street.native.009"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
       "primitivesBefore": 8,
       "primitivesAfter": 7,
       "triangles": 1556,
@@ -1599,6 +2021,38 @@
         "uw.c.native-fusion.warrior-terraces.native.000",
         "uw.c.native-fusion.warrior-terraces.native.001",
         "uw.c.native-fusion.warrior-terraces.native.002"
+      ],
+      "excluded": [],
+      "collision": "original independent support unchanged; never mount as footing",
+      "candidateOnly": true
+    },
+    {
+      "primitivesBefore": 16,
+      "primitivesAfter": 8,
+      "triangles": 1218,
+      "bytes": 148912,
+      "sha256": "e28e57d3dd0db6ffedadc19b59bfd8d17397a38a928dac7c144ca4d6347a62ea",
+      "boundsRender": [
+        [
+          0.0,
+          -0.2199999988079071,
+          -16.139999389648438
+        ],
+        [
+          66.0,
+          13.890000343322754,
+          0.0
+        ]
+      ],
+      "scene": "warrior-terraces-linked",
+      "region": "terrace-1",
+      "dependencyHash": "0f4ea5e3ab8bcc7d2776ef04bcea672c3959384232a7df91e298e3ad3f7fedf2",
+      "uri": "/models/world-v4/underground/hlod/warrior-terraces-linked/terrace-1.glb",
+      "replaces": [
+        "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-1.i00",
+        "uw.c.native-fusion.warrior-terraces-linked.native.000",
+        "uw.c.native-fusion.warrior-terraces-linked.native.001",
+        "uw.c.native-fusion.warrior-terraces-linked.native.002"
       ],
       "excluded": [],
       "collision": "original independent support unchanged; never mount as footing",
@@ -1671,11 +2125,11 @@
     }
   ],
   "stats": {
-    "groups": 42,
-    "before": 1334,
-    "after": 291,
-    "triangles": 199160,
-    "bytes": 26702732
+    "groups": 53,
+    "before": 1721,
+    "after": 359,
+    "triangles": 243850,
+    "bytes": 32957364
   },
   "scope": "exact triangle/material HLOD alternative; no runtime swap, no FPS claim"
 }

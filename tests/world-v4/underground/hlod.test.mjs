@@ -23,6 +23,23 @@ test('exact HLOD static geometry/material merge and protected dynamics',()=>{
   for(const im of j.images??[])assert.ok(fs.statSync(path.resolve(path.dirname(file(r.uri)),im.uri)).isFile());
  }
 });
+test('native LOD candidates preserve vertex buffers and pass independent surface sampling',()=>{
+ const dir=path.join(root,'assets-source/world-v4/underground/native-vki');
+ const catalog=read(path.join(dir,'lod-candidates.json')),audit=read(path.join(dir,'lod-audit.json'));
+ assert.equal(catalog.rows.length,39);assert.equal(audit.selected,7);
+ for(const r of catalog.rows){
+  if(!r.uri)continue;
+  const a=fs.readFileSync(file(r.sourceUri)),b=fs.readFileSync(file(r.uri));
+  assert.equal(sha(a),r.sourceSha256);assert.equal(sha(b),r.sha256);
+  const [orig,raw]=parse(a),[j,data]=parse(b);
+  assert.ok(data.subarray(0,raw.length).equals(raw));
+  assert.equal(j.meshes.reduce((n,m)=>n+m.primitives.reduce((x,p)=>x+j.accessors[p.indices].count/3,0),0),r.lodTriangles);
+  assert.ok(r.sourceTriangles>r.lodTriangles&&r.reportedAbsoluteErrorMeters<=.025001);
+  assert.ok(fs.statSync(file(r.collisionUri)).isFile());
+  const s=audit.rows.find(x=>x.assetId===r.assetId);
+  assert.ok(s.selectedForReview&&s.sourceToLod.maximumMeters<=.035&&s.lodToSource.maximumMeters<=.035);
+ }
+});
 test('all EXT_meshopt buffers independently decode byte for byte',()=>{
  assert.equal(c.rows.length,h.groups.length);assert.ok(c.stats.compressedBytes<c.stats.rawBytes*.5);
  for(const r of c.rows){

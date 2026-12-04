@@ -1,0 +1,34 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 5,
+  "triangles": 954,
+  "bytes": 136808,
+  "sha256": "be4018f4cc7fbe70ca67785fbc79dd03f6794b0e025fd184b427b749be97d7c1",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -16.0
+    ],
+    [
+      60.0,
+      2.0999999046325684,
+      0.0
+    ]
+  ],
+  "scene": "warrior-capacity-street",
+  "region": "street-0",
+  "dependencyHash": "15415a26c2cdf7992e3ecccba748d7c591f73097c3e91ced31b0c8d0e4e11388",
+  "uri": "/models/world-v4/underground/hlod/warrior-capacity-street/street-0.glb",
+  "replaces": [
+    "uw.c.native-fusion.warrior-capacity-street.shell.street-0.i00",
+    "uw.c.native-fusion.warrior-capacity-street.native.000",
+    "uw.c.native-fusion.warrior-capacity-street.native.001",
+    "uw.c.native-fusion.warrior-capacity-street.native.002",
+    "uw.c.native-fusion.warrior-capacity-street.native.003",
+    "uw.c.native-fusion.warrior-capacity-street.native.004"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

@@ -1,0 +1,33 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 7,
+  "triangles": 2240,
+  "bytes": 409928,
+  "sha256": "ac87a5358294b615c80887067d686e051f6ddc80f691ceb466b63ca8cfcaa2ea",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -27.0
+    ],
+    [
+      52.0,
+      0.940946638584137,
+      -19.0
+    ]
+  ],
+  "scene": "camp-campus-return-linked",
+  "region": "rear",
+  "dependencyHash": "c34f4dfeafc99833efbfe6bd2f92e30dce55217d706263b67d9940c516f8d47d",
+  "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.glb",
+  "replaces": [
+    "uw.c.native-fusion.camp-campus-return-linked.shell.rear.i00",
+    "uw.c.native-fusion.camp-campus-return-linked.native.065",
+    "uw.c.native-fusion.camp-campus-return-linked.native.067",
+    "uw.c.native-fusion.camp-campus-return-linked.native.069",
+    "uw.c.native-fusion.camp-campus-return-linked.native.071"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}
