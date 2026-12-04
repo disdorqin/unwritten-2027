@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r4-city-core-west",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.24,
+      -0.25,
+      -0.22
+    ],
+    "max": [
+      33.0,
+      48.25,
+      14.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-ceiling",
+      "owner": "C",
+      "revision": "408eaedcadbfe51a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-ceiling-lod0-408eaedcadbf.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-ceiling-lod0-408eaedcadbf.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            14.0
+          ],
+          "max": [
+            33.0,
+            48.0,
+            14.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-gate",
+      "owner": "C",
+      "revision": "1b539adc3a668268",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-gate-lod0-1b539adc3a66.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-gate-lod1-efcce7d0d9fa.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            16.71,
+            0.25,
+            0.0
+          ],
+          "max": [
+            24.29,
+            1.35,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-shell",
+      "owner": "C",
+      "revision": "675036bc240cceab",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-shell-lod0-675036bc240c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-shell-lod0-675036bc240c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.24,
+            -0.25,
+            0.0
+          ],
+          "max": [
+            33.0,
+            48.25,
+            14.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/city-shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-1",
+      "owner": "C",
+      "revision": "bbd6b6ce94e9beec",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-1-lod0-bbd6b6ce94e9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-1-lod0-bbd6b6ce94e9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            18.97,
+            10.6,
+            -0.00333
+          ],
+          "max": [
+            22.03,
+            16.0,
+            3.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-2",
+      "owner": "C",
+      "revision": "1e81b58b12d66f3e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-2-lod0-1e81b58b12d6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-2-lod0-1e81b58b12d6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            18.97,
+            26.6,
+            2.99667
+          ],
+          "max": [
+            22.03,
+            32.0,
+            6.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/stairs-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-1",
+      "owner": "C",
+      "revision": "d7720c8762209517",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-1-lod0-d7720c876220.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-1-lod1-d1ef0f74a634.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            33.0,
+            16.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-2",
+      "owner": "C",
+      "revision": "2b1598a79de51321",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-2-lod0-2b1598a79de5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-2-lod1-709ce6356833.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            16.0,
+            2.78
+          ],
+          "max": [
+            33.0,
+            32.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-3",
+      "owner": "C",
+      "revision": "49d6387c5ab093fa",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-city-core-west/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-3-lod0-49d6387c5ab0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-3-lod1-b79784c7a056.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            32.0,
+            5.78
+          ],
+          "max": [
+            33.0,
+            48.0,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-city-core-west/terrace-3.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.city-ceiling.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-ceiling",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.city-gate.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-gate",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.city-shell.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.city-shell",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-2.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.stairs-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-3.i00",
+      "assetId": "uw.c.native-fusion.r4-city-core-west.shell.terrace-3",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-city-core-west.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-city-core-west",
+      "transform": {
+        "position": [
+          16.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
