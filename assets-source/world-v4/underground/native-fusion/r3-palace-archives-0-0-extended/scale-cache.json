@@ -1,0 +1,26 @@
+{
+  "key": "d32b416a13f83df0fd9824e2ce4acc62042315a89d9a6d02d4fc8ad3da87a27a",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling.collider.json": "e3e14447684668dbae4c0c4bcb92f27df27358c789331873c0868d84e76b8d65",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor.collider.json": "be18e4ecba20d6ddfcc58ac9c8f93a64cbd82a746716880c4e96f3ff6dd4b0a9",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps.collider.json": "3e6895dc1f46eac9766008fa8f83729a7cc1c11c963225ce41d5a15860417ee8",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament-lod0-25f3a7de2a23.glb": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament.collider.json": "45d003421db19a17dcc472968ae058109e57b277a1e2d8a72a98f1cdc2188f23",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E-lod0-1d953750d6ce.glb": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E.collider.json": "b83ce74831529921058540b94df28e72806da6f92091c27bd91d39168efced9b",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N.collider.json": "df1049513d3a43bc088033b016a3285efb52f727d9e0d535d737bd4077802d68",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S-lod0-e8c3f7c365c7.glb": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S.collider.json": "10a6253ac29d98a1b4dda0b4aabc9aa265864f2100a94c9787090e309e2a59a0",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W-lod0-c894fedd0397.glb": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+    "public/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W.collider.json": "7e2907856ecb1a35e2fe65c3e7165222a15a4690476b79c6f43fb0caf602b407",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

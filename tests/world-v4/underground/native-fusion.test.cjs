@@ -167,7 +167,7 @@ test('actual 32/64/128 dwelling capacity manifests reference shared validated ce
   assert.ok(r.farRoute.some(p=>p[0]>60*(n/8-1)+48));assert.deepEqual(r.farRoute[0],r.farRoute.at(-1));
  }
 });
-for(const group of ['mine','river','city','palace','mine-r3','river-r3','city-r3']){
+for(const group of ['mine','river','city','palace','mine-r3','river-r3','city-r3','palace-r3']){
  test('R2 scaled actual '+group+' rooms and physical seams',()=>{
   const dir=path.join(src,'scale-r2',group),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'audit.json'));
   const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
@@ -191,6 +191,14 @@ for(const group of ['mine','river','city','palace','mine-r3','river-r3','city-r3
   assert.ok(m.portals.every(p=>p.authority==='unbound'));
  });
 }
+test('R3 ship candidate keeps physical locked gate and isolated interior inspection',()=>{
+ const name='r3-palace-sealed-ship',d=path.join(src,'native-fusion',name),r=json(path.join(d,'recipe.json')),a=json(path.join(d,'closed-gate-audit.json'));
+ assert.equal(a.failed,0);assert.equal(a.rays,52);assert.equal(a.interiorInspectionOnly,true);
+ assert.ok(r.routes.some(x=>x.id==='inside-inspection-only'));assert.ok(r.routes.some(x=>x.id==='ship-exterior-return'));
+ const m=json(path.join(out,'native-fusion',name,name+'.chunk.json')),g=m.assets.find(x=>x.assetId.endsWith('.shell.locked-ship-gate'));
+ assert.equal(g.kind,'dynamic-interactive');assert.equal(g.collision.supportRequired,false);
+ const side=parseCollisionSidecar(json(fromUri(g.collision.uri)),g.assetId);assert.equal(side.floors.length,0);assert.ok(side.colliders.length>0);
+});
 test('full depth corridors preserve old rise and horizontal lengths with real tread evidence',()=>{
  for(const [id,length,drop] of [['minus140-to-minus165',134,25],['minus165-to-minus190',120,22.6]]){
   const dir=path.join(src,'native-assembly','depth-'+id),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));

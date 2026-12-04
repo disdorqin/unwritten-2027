@@ -1,0 +1,272 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1974,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 14640,
+    "byType": {
+      "support": 2928,
+      "headroom": 2928,
+      "sweep": 8784
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.lamps.i00"
+    ],
+    "relic-vault": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.relic-vault.i00"
+    ],
+    "relic-wall": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.relic-wall.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.000",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.001",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.002",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.003"
+    ],
+    "ornament": [
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.004",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.005",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.006",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.007",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.008",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.009",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.010",
+      "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.011"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "relic-vault",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault-lod0-3348ff96e3c3.glb",
+          "file": "relic-vault-lod0-3348ff96e3c3.glb",
+          "sha256": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault-lod0-3348ff96e3c3.glb",
+          "file": "relic-vault-lod0-3348ff96e3c3.glb",
+          "sha256": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        }
+      ]
+    },
+    {
+      "region": "relic-wall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall-lod0-ea59f3fa58df.glb",
+          "file": "relic-wall-lod0-ea59f3fa58df.glb",
+          "sha256": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall-lod0-ea59f3fa58df.glb",
+          "file": "relic-wall-lod0-ea59f3fa58df.glb",
+          "sha256": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N-lod0-9a3099167623.glb",
+          "file": "wall-N-lod0-9a3099167623.glb",
+          "sha256": "9a3099167623e367b0a1b78e4b934e72df96e8fb70c3bdc7333c39158220a1d9",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N-lod0-9a3099167623.glb",
+          "file": "wall-N-lod0-9a3099167623.glb",
+          "sha256": "9a3099167623e367b0a1b78e4b934e72df96e8fb70c3bdc7333c39158220a1d9",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S-lod0-50d70e526dda.glb",
+          "file": "wall-S-lod0-50d70e526dda.glb",
+          "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S-lod0-50d70e526dda.glb",
+          "file": "wall-S-lod0-50d70e526dda.glb",
+          "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W-lod0-c894fedd0397.glb",
+          "file": "wall-W-lod0-c894fedd0397.glb",
+          "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W-lod0-c894fedd0397.glb",
+          "file": "wall-W-lod0-c894fedd0397.glb",
+          "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 12,
+  "nativeInstanceTriangles": 9760,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

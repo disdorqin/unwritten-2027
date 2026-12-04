@@ -1,0 +1,240 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1422,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 10530,
+    "byType": {
+      "support": 2106,
+      "headroom": 2106,
+      "sweep": 6318
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.lamps.i00"
+    ],
+    "ornament": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.ornament.i00",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.004",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.005",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.006",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.007"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.000",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.001",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.002",
+      "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.003"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "ornament",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament-lod0-25f3a7de2a23.glb",
+          "file": "ornament-lod0-25f3a7de2a23.glb",
+          "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament-lod0-25f3a7de2a23.glb",
+          "file": "ornament-lod0-25f3a7de2a23.glb",
+          "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N-lod0-796036f8f4e5.glb",
+          "file": "wall-N-lod0-796036f8f4e5.glb",
+          "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N-lod0-796036f8f4e5.glb",
+          "file": "wall-N-lod0-796036f8f4e5.glb",
+          "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S-lod0-e8c3f7c365c7.glb",
+          "file": "wall-S-lod0-e8c3f7c365c7.glb",
+          "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S-lod0-e8c3f7c365c7.glb",
+          "file": "wall-S-lod0-e8c3f7c365c7.glb",
+          "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W-lod0-c894fedd0397.glb",
+          "file": "wall-W-lod0-c894fedd0397.glb",
+          "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W-lod0-c894fedd0397.glb",
+          "file": "wall-W-lod0-c894fedd0397.glb",
+          "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 8,
+  "nativeInstanceTriangles": 4560,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
