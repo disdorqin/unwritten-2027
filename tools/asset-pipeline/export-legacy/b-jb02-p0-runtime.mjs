@@ -1,8 +1,9 @@
-/* J-B02 P0 real-play runtime verification bot.
-   Drives the REAL 3.x town entry with the REAL Node Presence server over
-   genuine trusted keyboard/mouse input only. No teleport, no setPosition, no
-   flags, no fake identity. Read-only capture hook is used for observation.
-   Modes: cable | underground | mirror | fence | rear */
+/* J-B02 P0 runtime verification harness (safety-corrected).
+   Uses independent headless browser contexts and trusted keyboard/mouse input.
+   Programmatic Pointer Lock, click-to-lock, and debug-jump relocation are
+   prohibited. Current legacy routes still contain jump-based setup calls;
+   those modes intentionally stop until converted to real spawn-to-site paths.
+   Read-only capture hook is used for observation. */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -28,6 +29,13 @@ const browser = await chromium.launch({
 const errors = [];
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  // Fail closed if this harness or the page ever tries to seize mouse lock.
+  await context.addInitScript(() => {
+    Object.defineProperty(Element.prototype, 'requestPointerLock', {
+      configurable: false,
+      value() { throw new Error('Pointer Lock is disabled for automated verification'); },
+    });
+  });
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(String(e)));
   page.on('response', r => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.url()}`); });
@@ -45,36 +53,12 @@ try {
 
   const normalizeAngle = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
   const TURN_LOG = [];
-  // Runtime-measured rule: look rotation only fires while the canvas holds
-  // pointer lock. Ensure it before every drag; click-kick as fallback.
-  async function ensureLock() {
-    const state = await page.evaluate(() => {
-      if (document.pointerLockElement) return document.pointerLockElement.tagName;
-      try { document.querySelector('canvas')?.requestPointerLock?.(); } catch { /* ignore */ }
-      return null;
-    });
-    if (state === 'CANVAS') return true;
-    await page.waitForTimeout(350);
-    const after = await page.evaluate(() => document.pointerLockElement?.tagName ?? null);
-    if (after === 'CANVAS') return true;
-    await page.mouse.click(640, 400);
-    await page.waitForTimeout(450);
-    return (await page.evaluate(() => document.pointerLockElement?.tagName ?? null)) === 'CANVAS';
-  }
+  // Free mouse drag only. Never click to acquire lock or invoke its API.
   async function faceTo(target, foot) {
     const desired = Math.atan2(target.east - foot.east, target.north - foot.north);
     let delta = normalizeAngle(desired - foot.yaw);
-    // Proven protocol (diag-look3 A/B/C): with pointer lock held via one real
-    // canvas click, consecutive drag chains rotate. Pure drags without any
-    // evaluate-requested lock churn; re-kick with a click if rotation stalls.
-    let kicks = 0, lastYaw = foot.yaw;
     for (let pass = 0; pass < 12 && Math.abs(delta) > 0.035; pass++) {
       const px = Math.max(-900, Math.min(900, delta / RAD_PER_PX));
-      if (pass > 0 && Math.abs(normalizeAngle(lastYaw - foot.yaw)) < 0.02 && kicks < 2) {
-        kicks++;
-        await page.mouse.click(640, 400);
-        await page.waitForTimeout(450);
-      }
       await page.mouse.move(640, 400);
       await page.mouse.down();
       await page.mouse.move(640 + px, 400, { steps: 8 });
@@ -82,8 +66,7 @@ try {
       await page.waitForTimeout(650);
       const now = await rt();
       const nd = normalizeAngle(Math.atan2(target.east - now.foot.east, target.north - now.foot.north) - now.foot.yaw);
-      TURN_LOG.push({ pass, kicks, px: Math.round(px), yaw0: +foot.yaw.toFixed(3), yawNow: +now.foot.yaw.toFixed(3), delta: +delta.toFixed(3), nd: +nd.toFixed(3) });
-      lastYaw = foot.yaw;
+      TURN_LOG.push({ pass, px: Math.round(px), yaw0: +foot.yaw.toFixed(3), yawNow: +now.foot.yaw.toFixed(3), delta: +delta.toFixed(3), nd: +nd.toFixed(3) });
       delta = nd;
       foot = now.foot;
     }
@@ -161,17 +144,7 @@ try {
     return { ok: false, value: await rt() };
   }
   async function jump(destination) {
-    // Pointer lock keeps the canvas swallowing every click; release it first.
-    await page.evaluate(() => { try { document.exitPointerLock?.(); } catch { /* ignore */ } });
-    await page.waitForTimeout(300);
-    await page.locator('#town-panel-toggle').click();
-    await page.selectOption('#jump', { label: destination });
-    await page.waitForTimeout(1500);
-    // The toggle leaves the settings dialog open; open panel blocks look+move.
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(600);
-    const state = await rt();
-    return state.foot;
+    throw new Error(`Refusing debug relocation to ${destination}; convert this route to real spawn-to-site walking first.`);
   }
   // Follow a polyline with real input, reactively.
   async function followPath(points, { eps = 2.2, perLegDeadlineMs = 100000, label = 'path' } = {}) {
