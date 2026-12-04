@@ -1,0 +1,38 @@
+{
+  "kind": "exact-adapter",
+  "verticesENH": [
+    [
+      39.3,
+      -30.75,
+      0.405
+    ],
+    [
+      40.7,
+      -30.75,
+      0.405
+    ],
+    [
+      40.7,
+      -29.25,
+      0.405
+    ],
+    [
+      39.3,
+      -29.25,
+      0.405
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "state": "fixed candidate landing overlaps original planting-bed curb"
+}

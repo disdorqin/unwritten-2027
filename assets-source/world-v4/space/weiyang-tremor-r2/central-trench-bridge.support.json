@@ -1,0 +1,38 @@
+{
+  "kind": "exact-adapter",
+  "verticesENH": [
+    [
+      10.1,
+      24.0,
+      0.04
+    ],
+    [
+      17.9,
+      24.0,
+      0.04
+    ],
+    [
+      17.9,
+      26.0,
+      0.04
+    ],
+    [
+      10.1,
+      26.0,
+      0.04
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "state": "fixed candidate; original trench retained"
+}

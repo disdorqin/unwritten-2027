@@ -1,0 +1,380 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "weiyang-service-r2-0--1--6",
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1852832,
+      "farUniqueBytes": 1852832
+    },
+    {
+      "chunkId": "weiyang-service-r2-0--1-0",
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 2592732,
+      "farUniqueBytes": 2592732
+    },
+    {
+      "chunkId": "weiyang-service-r2-0--1-6",
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 3414908,
+      "farUniqueBytes": 3414908
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9948,
+      "farUniqueBytes": 9948
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9948,
+      "farUniqueBytes": 9948
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9948,
+      "farUniqueBytes": 9948
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-1--6",
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1852832,
+      "farUniqueBytes": 1852832
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-1-0",
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1668252,
+      "farUniqueBytes": 1668252
+    },
+    {
+      "chunkId": "weiyang-service-r2-0-1-6",
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 2592732,
+      "farUniqueBytes": 2592732
+    },
+    {
+      "chunkId": "weiyang-service-r2-1-0--6",
+      "V": [
+        "uw.space.weiyang-service-r2.stair-entry-landing",
+        "uw.space.weiyang-service-r2.switchback-6m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0-0",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 19060,
+      "farUniqueBytes": 19060
+    },
+    {
+      "chunkId": "weiyang-service-r2-1-0-0",
+      "V": [
+        "uw.space.weiyang-service-r2.stair-entry-landing",
+        "uw.space.weiyang-service-r2.switchback-6m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1--6",
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0--6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1--6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 19060,
+      "farUniqueBytes": 19060
+    },
+    {
+      "chunkId": "weiyang-service-r2-1-0-6",
+      "V": [
+        "uw.space.weiyang-service-r2.stair-entry-landing"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json"
+      ],
+      "P": [
+        "weiyang-service-r2-0--1-0",
+        "weiyang-service-r2-0--1-6",
+        "weiyang-service-r2-0-0-0",
+        "weiyang-service-r2-0-0-6",
+        "weiyang-service-r2-0-1-0",
+        "weiyang-service-r2-0-1-6",
+        "weiyang-service-r2-1-0--6",
+        "weiyang-service-r2-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1748,
+      "farUniqueBytes": 1748
+    }
+  ]
+}

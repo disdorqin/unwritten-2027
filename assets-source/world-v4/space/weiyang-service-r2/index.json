@@ -1,0 +1,1432 @@
+{
+  "decks": [
+    -6,
+    0,
+    6
+  ],
+  "rooms": [
+    {
+      "id": "cargo-sorting",
+      "deckH": -6,
+      "sourcePack": "industrial",
+      "originENH": [
+        -10.0,
+        7.35,
+        -6.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "cargo-sorting-0",
+        "cargo-sorting-1",
+        "cargo-sorting-2",
+        "cargo-sorting-3",
+        "cargo-sorting-4",
+        "cargo-sorting-5",
+        "cargo-sorting-6",
+        "cargo-sorting-7",
+        "cargo-sorting-8",
+        "cargo-sorting-9",
+        "cargo-sorting-10",
+        "cargo-sorting-11",
+        "cargo-sorting-12",
+        "cargo-sorting-13",
+        "cargo-sorting-14",
+        "cargo-sorting-15"
+      ],
+      "entryENH": [
+        -10.0,
+        4.3,
+        -6.0
+      ],
+      "insideENH": [
+        -10.0,
+        14.95,
+        -6.0
+      ]
+    },
+    {
+      "id": "repair-tools",
+      "deckH": -6,
+      "sourcePack": "industrial",
+      "originENH": [
+        10.0,
+        7.35,
+        -6.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "repair-tools-0",
+        "repair-tools-1",
+        "repair-tools-2",
+        "repair-tools-3",
+        "repair-tools-4",
+        "repair-tools-5",
+        "repair-tools-6",
+        "repair-tools-7",
+        "repair-tools-8",
+        "repair-tools-9",
+        "repair-tools-10",
+        "repair-tools-11",
+        "repair-tools-12",
+        "repair-tools-13",
+        "repair-tools-14",
+        "repair-tools-15"
+      ],
+      "entryENH": [
+        10.0,
+        4.3,
+        -6.0
+      ],
+      "insideENH": [
+        10.0,
+        14.95,
+        -6.0
+      ]
+    },
+    {
+      "id": "engine-reserve",
+      "deckH": -6,
+      "sourcePack": "industrial",
+      "originENH": [
+        -10.0,
+        -7.35,
+        -6.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "engine-reserve-0",
+        "engine-reserve-1",
+        "engine-reserve-2",
+        "engine-reserve-3",
+        "engine-reserve-4",
+        "engine-reserve-5",
+        "engine-reserve-6",
+        "engine-reserve-7",
+        "engine-reserve-8",
+        "engine-reserve-9",
+        "engine-reserve-10",
+        "engine-reserve-11",
+        "engine-reserve-12",
+        "engine-reserve-13",
+        "engine-reserve-14",
+        "engine-reserve-15"
+      ],
+      "entryENH": [
+        -10.0,
+        -4.3,
+        -6.0
+      ],
+      "insideENH": [
+        -10.000000000000002,
+        -14.95,
+        -6.0
+      ]
+    },
+    {
+      "id": "expedition-outfit",
+      "deckH": -6,
+      "sourcePack": "habitat",
+      "originENH": [
+        10.0,
+        -7.35,
+        -6.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7",
+        "expedition-outfit-8",
+        "expedition-outfit-9",
+        "expedition-outfit-10",
+        "expedition-outfit-11",
+        "expedition-outfit-12",
+        "expedition-outfit-13",
+        "expedition-outfit-14",
+        "expedition-outfit-15"
+      ],
+      "entryENH": [
+        10.0,
+        -4.3,
+        -6.0
+      ],
+      "insideENH": [
+        9.999999999999998,
+        -14.95,
+        -6.0
+      ]
+    },
+    {
+      "id": "bunk-reserve",
+      "deckH": 0,
+      "sourcePack": "habitat",
+      "originENH": [
+        -10.0,
+        7.35,
+        0.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "bunk-reserve-0",
+        "bunk-reserve-1",
+        "bunk-reserve-2",
+        "bunk-reserve-3",
+        "bunk-reserve-4",
+        "bunk-reserve-5",
+        "bunk-reserve-6",
+        "bunk-reserve-7",
+        "bunk-reserve-8",
+        "bunk-reserve-9",
+        "bunk-reserve-10",
+        "bunk-reserve-11",
+        "bunk-reserve-12",
+        "bunk-reserve-13",
+        "bunk-reserve-14",
+        "bunk-reserve-15"
+      ],
+      "entryENH": [
+        -10.0,
+        4.3,
+        0.0
+      ],
+      "insideENH": [
+        -10.0,
+        14.95,
+        0.0
+      ]
+    },
+    {
+      "id": "galley-supply",
+      "deckH": 0,
+      "sourcePack": "habitat",
+      "originENH": [
+        10.0,
+        7.35,
+        0.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "galley-supply-0",
+        "galley-supply-1",
+        "galley-supply-2",
+        "galley-supply-3",
+        "galley-supply-4",
+        "galley-supply-5",
+        "galley-supply-6",
+        "galley-supply-7",
+        "galley-supply-8",
+        "galley-supply-9",
+        "galley-supply-10",
+        "galley-supply-11",
+        "galley-supply-12",
+        "galley-supply-13",
+        "galley-supply-14",
+        "galley-supply-15"
+      ],
+      "entryENH": [
+        10.0,
+        4.3,
+        0.0
+      ],
+      "insideENH": [
+        10.0,
+        14.95,
+        0.0
+      ]
+    },
+    {
+      "id": "medical-reserve",
+      "deckH": 0,
+      "sourcePack": "research",
+      "originENH": [
+        -10.0,
+        -7.35,
+        0.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "medical-reserve-0",
+        "medical-reserve-1",
+        "medical-reserve-2",
+        "medical-reserve-3",
+        "medical-reserve-4",
+        "medical-reserve-5",
+        "medical-reserve-6",
+        "medical-reserve-7",
+        "medical-reserve-8",
+        "medical-reserve-9",
+        "medical-reserve-10",
+        "medical-reserve-11",
+        "medical-reserve-12",
+        "medical-reserve-13",
+        "medical-reserve-14"
+      ],
+      "entryENH": [
+        -10.0,
+        -4.3,
+        0.0
+      ],
+      "insideENH": [
+        -10.8,
+        -14.95,
+        0.0
+      ]
+    },
+    {
+      "id": "hydro-samples",
+      "deckH": 0,
+      "sourcePack": "research",
+      "originENH": [
+        10.0,
+        -7.35,
+        0.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "hydro-samples-0",
+        "hydro-samples-1",
+        "hydro-samples-2",
+        "hydro-samples-3",
+        "hydro-samples-4",
+        "hydro-samples-5",
+        "hydro-samples-6",
+        "hydro-samples-7",
+        "hydro-samples-8",
+        "hydro-samples-9",
+        "hydro-samples-10",
+        "hydro-samples-11",
+        "hydro-samples-12",
+        "hydro-samples-13",
+        "hydro-samples-14"
+      ],
+      "entryENH": [
+        10.0,
+        -4.3,
+        0.0
+      ],
+      "insideENH": [
+        9.2,
+        -14.95,
+        0.0
+      ]
+    },
+    {
+      "id": "nav-backup",
+      "deckH": 6,
+      "sourcePack": "research",
+      "originENH": [
+        -10.0,
+        7.35,
+        6.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "nav-backup-0",
+        "nav-backup-1",
+        "nav-backup-2",
+        "nav-backup-3",
+        "nav-backup-4",
+        "nav-backup-5",
+        "nav-backup-6",
+        "nav-backup-7",
+        "nav-backup-8",
+        "nav-backup-9",
+        "nav-backup-10",
+        "nav-backup-11",
+        "nav-backup-12",
+        "nav-backup-13",
+        "nav-backup-14"
+      ],
+      "entryENH": [
+        -10.0,
+        4.3,
+        6.0
+      ],
+      "insideENH": [
+        -9.2,
+        14.95,
+        6.0
+      ]
+    },
+    {
+      "id": "charts-archive",
+      "deckH": 6,
+      "sourcePack": "research",
+      "originENH": [
+        10.0,
+        7.35,
+        6.0
+      ],
+      "yawRadians": 0,
+      "instances": [
+        "charts-archive-0",
+        "charts-archive-1",
+        "charts-archive-2",
+        "charts-archive-3",
+        "charts-archive-4",
+        "charts-archive-5",
+        "charts-archive-6",
+        "charts-archive-7",
+        "charts-archive-8",
+        "charts-archive-9",
+        "charts-archive-10",
+        "charts-archive-11",
+        "charts-archive-12",
+        "charts-archive-13",
+        "charts-archive-14"
+      ],
+      "entryENH": [
+        10.0,
+        4.3,
+        6.0
+      ],
+      "insideENH": [
+        10.8,
+        14.95,
+        6.0
+      ]
+    },
+    {
+      "id": "comms-backup",
+      "deckH": 6,
+      "sourcePack": "industrial",
+      "originENH": [
+        -10.0,
+        -7.35,
+        6.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "comms-backup-0",
+        "comms-backup-1",
+        "comms-backup-2",
+        "comms-backup-3",
+        "comms-backup-4",
+        "comms-backup-5",
+        "comms-backup-6",
+        "comms-backup-7",
+        "comms-backup-8",
+        "comms-backup-9",
+        "comms-backup-10",
+        "comms-backup-11",
+        "comms-backup-12",
+        "comms-backup-13",
+        "comms-backup-14",
+        "comms-backup-15"
+      ],
+      "entryENH": [
+        -10.0,
+        -4.3,
+        6.0
+      ],
+      "insideENH": [
+        -10.000000000000002,
+        -14.95,
+        6.0
+      ]
+    },
+    {
+      "id": "observation-lab",
+      "deckH": 6,
+      "sourcePack": "research",
+      "originENH": [
+        10.0,
+        -7.35,
+        6.0
+      ],
+      "yawRadians": 3.141592653589793,
+      "instances": [
+        "observation-lab-0",
+        "observation-lab-1",
+        "observation-lab-2",
+        "observation-lab-3",
+        "observation-lab-4",
+        "observation-lab-5",
+        "observation-lab-6",
+        "observation-lab-7",
+        "observation-lab-8",
+        "observation-lab-9",
+        "observation-lab-10",
+        "observation-lab-11",
+        "observation-lab-12",
+        "observation-lab-13",
+        "observation-lab-14"
+      ],
+      "entryENH": [
+        10.0,
+        -4.3,
+        6.0
+      ],
+      "insideENH": [
+        9.2,
+        -14.95,
+        6.0
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "cargo-sorting",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          -6
+        ],
+        [
+          -10,
+          0,
+          -6
+        ],
+        [
+          -10.0,
+          4.3,
+          -6.0
+        ],
+        [
+          -10.0,
+          14.95,
+          -6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "repair-tools",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          -6
+        ],
+        [
+          10,
+          0,
+          -6
+        ],
+        [
+          10.0,
+          4.3,
+          -6.0
+        ],
+        [
+          10.0,
+          14.95,
+          -6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "engine-reserve",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          -6
+        ],
+        [
+          -10,
+          0,
+          -6
+        ],
+        [
+          -10.0,
+          -4.3,
+          -6.0
+        ],
+        [
+          -10.000000000000002,
+          -14.95,
+          -6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "expedition-outfit",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          -6
+        ],
+        [
+          10,
+          0,
+          -6
+        ],
+        [
+          10.0,
+          -4.3,
+          -6.0
+        ],
+        [
+          9.999999999999998,
+          -14.95,
+          -6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "bunk-reserve",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          0
+        ],
+        [
+          -10,
+          0,
+          0
+        ],
+        [
+          -10.0,
+          4.3,
+          0.0
+        ],
+        [
+          -10.0,
+          14.95,
+          0.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "galley-supply",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          10.0,
+          4.3,
+          0.0
+        ],
+        [
+          10.0,
+          14.95,
+          0.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "medical-reserve",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          0
+        ],
+        [
+          -10,
+          0,
+          0
+        ],
+        [
+          -10.0,
+          -4.3,
+          0.0
+        ],
+        [
+          -10.0,
+          -10.25,
+          0.0
+        ],
+        [
+          -10.8,
+          -11.05,
+          0.0
+        ],
+        [
+          -10.8,
+          -14.95,
+          0.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "hydro-samples",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          10.0,
+          -4.3,
+          0.0
+        ],
+        [
+          10.0,
+          -10.25,
+          0.0
+        ],
+        [
+          9.2,
+          -11.05,
+          0.0
+        ],
+        [
+          9.2,
+          -14.95,
+          0.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "nav-backup",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          6
+        ],
+        [
+          -10,
+          0,
+          6
+        ],
+        [
+          -10.0,
+          4.3,
+          6.0
+        ],
+        [
+          -10.0,
+          10.25,
+          6.0
+        ],
+        [
+          -9.2,
+          11.05,
+          6.0
+        ],
+        [
+          -9.2,
+          14.95,
+          6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "charts-archive",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          6
+        ],
+        [
+          10,
+          0,
+          6
+        ],
+        [
+          10.0,
+          4.3,
+          6.0
+        ],
+        [
+          10.0,
+          10.25,
+          6.0
+        ],
+        [
+          10.8,
+          11.05,
+          6.0
+        ],
+        [
+          10.8,
+          14.95,
+          6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "comms-backup",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          6
+        ],
+        [
+          -10,
+          0,
+          6
+        ],
+        [
+          -10.0,
+          -4.3,
+          6.0
+        ],
+        [
+          -10.000000000000002,
+          -14.95,
+          6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    },
+    {
+      "id": "observation-lab",
+      "pointsENH": [
+        [
+          -22,
+          0,
+          6
+        ],
+        [
+          10,
+          0,
+          6
+        ],
+        [
+          10.0,
+          -4.3,
+          6.0
+        ],
+        [
+          10.0,
+          -10.25,
+          6.0
+        ],
+        [
+          9.2,
+          -11.05,
+          6.0
+        ],
+        [
+          9.2,
+          -14.95,
+          6.0
+        ]
+      ],
+      "status": "sample offline at fully open leaf pose"
+    }
+  ],
+  "openLeafPoses": {
+    "cargo-sorting-15": {
+      "position": [
+        -11.2,
+        5.35,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "repair-tools-15": {
+      "position": [
+        8.8,
+        5.35,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "engine-reserve-15": {
+      "position": [
+        -8.8,
+        -5.35,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "expedition-outfit-15": {
+      "position": [
+        11.2,
+        -5.35,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "bunk-reserve-15": {
+      "position": [
+        -11.2,
+        5.35,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "galley-supply-15": {
+      "position": [
+        8.8,
+        5.35,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "medical-reserve-14": {
+      "position": [
+        -8.8,
+        -5.35,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "hydro-samples-14": {
+      "position": [
+        11.2,
+        -5.35,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "nav-backup-14": {
+      "position": [
+        -11.2,
+        5.35,
+        6.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "charts-archive-14": {
+      "position": [
+        8.8,
+        5.35,
+        6.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "comms-backup-15": {
+      "position": [
+        -8.8,
+        -5.35,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "observation-lab-14": {
+      "position": [
+        11.2,
+        -5.35,
+        6.0
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "stairTreadProbesENH": [
+    [
+      27.165,
+      -2.0,
+      -5.823529411764706
+    ],
+    [
+      27.495,
+      -2.0,
+      -5.647058823529412
+    ],
+    [
+      27.825,
+      -2.0,
+      -5.470588235294118
+    ],
+    [
+      28.155,
+      -2.0,
+      -5.294117647058823
+    ],
+    [
+      28.485,
+      -2.0,
+      -5.117647058823529
+    ],
+    [
+      28.815,
+      -2.0,
+      -4.9411764705882355
+    ],
+    [
+      29.145,
+      -2.0,
+      -4.764705882352941
+    ],
+    [
+      29.475,
+      -2.0,
+      -4.588235294117647
+    ],
+    [
+      29.805,
+      -2.0,
+      -4.411764705882353
+    ],
+    [
+      30.134999999999998,
+      -2.0,
+      -4.235294117647059
+    ],
+    [
+      30.465,
+      -2.0,
+      -4.0588235294117645
+    ],
+    [
+      30.795,
+      -2.0,
+      -3.8823529411764706
+    ],
+    [
+      31.125,
+      -2.0,
+      -3.705882352941176
+    ],
+    [
+      31.455,
+      -2.0,
+      -3.5294117647058822
+    ],
+    [
+      31.785,
+      -2.0,
+      -3.352941176470588
+    ],
+    [
+      32.115,
+      -2.0,
+      -3.176470588235294
+    ],
+    [
+      32.445,
+      -2.0,
+      -3.0
+    ],
+    [
+      32.445,
+      2.0,
+      -2.823529411764706
+    ],
+    [
+      32.115,
+      2.0,
+      -2.6470588235294117
+    ],
+    [
+      31.785,
+      2.0,
+      -2.4705882352941178
+    ],
+    [
+      31.455,
+      2.0,
+      -2.2941176470588234
+    ],
+    [
+      31.125,
+      2.0,
+      -2.1176470588235294
+    ],
+    [
+      30.795,
+      2.0,
+      -1.9411764705882355
+    ],
+    [
+      30.465,
+      2.0,
+      -1.7647058823529411
+    ],
+    [
+      30.134999999999998,
+      2.0,
+      -1.5882352941176467
+    ],
+    [
+      29.805,
+      2.0,
+      -1.4117647058823533
+    ],
+    [
+      29.475,
+      2.0,
+      -1.2352941176470589
+    ],
+    [
+      29.145,
+      2.0,
+      -1.0588235294117645
+    ],
+    [
+      28.815,
+      2.0,
+      -0.882352941176471
+    ],
+    [
+      28.485,
+      2.0,
+      -0.7058823529411757
+    ],
+    [
+      28.155,
+      2.0,
+      -0.5294117647058822
+    ],
+    [
+      27.825,
+      2.0,
+      -0.35294117647058787
+    ],
+    [
+      27.495,
+      2.0,
+      -0.1764705882352935
+    ],
+    [
+      27.165,
+      2.0,
+      0.0
+    ],
+    [
+      27.165,
+      -2.0,
+      0.17647058823529413
+    ],
+    [
+      27.495,
+      -2.0,
+      0.35294117647058826
+    ],
+    [
+      27.825,
+      -2.0,
+      0.5294117647058824
+    ],
+    [
+      28.155,
+      -2.0,
+      0.7058823529411765
+    ],
+    [
+      28.485,
+      -2.0,
+      0.8823529411764707
+    ],
+    [
+      28.815,
+      -2.0,
+      1.0588235294117647
+    ],
+    [
+      29.145,
+      -2.0,
+      1.2352941176470589
+    ],
+    [
+      29.475,
+      -2.0,
+      1.411764705882353
+    ],
+    [
+      29.805,
+      -2.0,
+      1.5882352941176472
+    ],
+    [
+      30.134999999999998,
+      -2.0,
+      1.7647058823529413
+    ],
+    [
+      30.465,
+      -2.0,
+      1.9411764705882355
+    ],
+    [
+      30.795,
+      -2.0,
+      2.1176470588235294
+    ],
+    [
+      31.125,
+      -2.0,
+      2.294117647058824
+    ],
+    [
+      31.455,
+      -2.0,
+      2.4705882352941178
+    ],
+    [
+      31.785,
+      -2.0,
+      2.647058823529412
+    ],
+    [
+      32.115,
+      -2.0,
+      2.823529411764706
+    ],
+    [
+      32.445,
+      -2.0,
+      3.0
+    ],
+    [
+      32.445,
+      2.0,
+      3.176470588235294
+    ],
+    [
+      32.115,
+      2.0,
+      3.3529411764705883
+    ],
+    [
+      31.785,
+      2.0,
+      3.5294117647058822
+    ],
+    [
+      31.455,
+      2.0,
+      3.7058823529411766
+    ],
+    [
+      31.125,
+      2.0,
+      3.8823529411764706
+    ],
+    [
+      30.795,
+      2.0,
+      4.0588235294117645
+    ],
+    [
+      30.465,
+      2.0,
+      4.235294117647059
+    ],
+    [
+      30.134999999999998,
+      2.0,
+      4.411764705882353
+    ],
+    [
+      29.805,
+      2.0,
+      4.588235294117647
+    ],
+    [
+      29.475,
+      2.0,
+      4.764705882352941
+    ],
+    [
+      29.145,
+      2.0,
+      4.9411764705882355
+    ],
+    [
+      28.815,
+      2.0,
+      5.117647058823529
+    ],
+    [
+      28.485,
+      2.0,
+      5.294117647058824
+    ],
+    [
+      28.155,
+      2.0,
+      5.470588235294118
+    ],
+    [
+      27.825,
+      2.0,
+      5.647058823529412
+    ],
+    [
+      27.495,
+      2.0,
+      5.8235294117647065
+    ],
+    [
+      27.165,
+      2.0,
+      6.0
+    ]
+  ],
+  "proposedRigidOffsetENH": [
+    100,
+    360,
+    0
+  ],
+  "oldFiveCabins": [
+    "docking",
+    "bridge",
+    "broadcast",
+    "captain",
+    "reactor"
+  ],
+  "oldLifeSpaces": "13 preserved in canonical map, not duplicated in manifests",
+  "candidateRoomTotal": 17,
+  "placementStatus": "auxiliary wing itself complete at open pose; no verified link to Tremor or old ring",
+  "return": "same physical door and corridor; stair geometry only; runtime interaction unbound",
+  "schemaVersion": 1,
+  "domainId": "candidate-weiyang-service",
+  "chunks": [
+    "weiyang-service-r2-0--1--6.chunk.json",
+    "weiyang-service-r2-0--1-0.chunk.json",
+    "weiyang-service-r2-0--1-6.chunk.json",
+    "weiyang-service-r2-0-0--6.chunk.json",
+    "weiyang-service-r2-0-0-0.chunk.json",
+    "weiyang-service-r2-0-0-6.chunk.json",
+    "weiyang-service-r2-0-1--6.chunk.json",
+    "weiyang-service-r2-0-1-0.chunk.json",
+    "weiyang-service-r2-0-1-6.chunk.json",
+    "weiyang-service-r2-1-0--6.chunk.json",
+    "weiyang-service-r2-1-0-0.chunk.json",
+    "weiyang-service-r2-1-0-6.chunk.json"
+  ],
+  "instanceCount": 195,
+  "uniqueAssets": 13,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

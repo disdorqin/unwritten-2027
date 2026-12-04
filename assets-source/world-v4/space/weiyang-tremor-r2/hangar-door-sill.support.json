@@ -1,0 +1,38 @@
+{
+  "kind": "exact-adapter",
+  "verticesENH": [
+    [
+      42.55,
+      3.0,
+      0.155
+    ],
+    [
+      43.95,
+      3.0,
+      0.155
+    ],
+    [
+      43.95,
+      5.0,
+      0.155
+    ],
+    [
+      42.55,
+      5.0,
+      0.155
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "state": "group 10 fully open before deploy; stow before motion"
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "explicit-structure",
+  "boxes": [
+    {
+      "centerENH": [
+        1.5,
+        0,
+        -0.15
+      ],
+      "sizeENH": [
+        3,
+        7,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        -3.55,
+        0.5
+      ],
+      "sizeENH": [
+        3,
+        0.1,
+        1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        3.55,
+        0.5
+      ],
+      "sizeENH": [
+        3,
+        0.1,
+        1
+      ],
+      "yawRadians": 0
+    }
+  ]
+}

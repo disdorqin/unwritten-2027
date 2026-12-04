@@ -1,0 +1,38 @@
+{
+  "kind": "exact-adapter",
+  "verticesENH": [
+    [
+      39.3,
+      -29.25,
+      0.405
+    ],
+    [
+      40.7,
+      -29.25,
+      0.405
+    ],
+    [
+      40.7,
+      -27.95,
+      0.008
+    ],
+    [
+      39.3,
+      -27.95,
+      0.008
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "state": "fixed candidate only; source plant wall and floor retained"
+}

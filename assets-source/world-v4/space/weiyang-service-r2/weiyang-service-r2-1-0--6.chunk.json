@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-service-r2-1-0--6",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      24.0,
+      -3.5999999999999996,
+      -6.3
+    ],
+    "max": [
+      34.71,
+      3.5999999999999996,
+      0.9852732099095238
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+      "owner": "D",
+      "revision": "c7fc099d9792eae0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -3.5999999999999996,
+            -0.3
+          ],
+          "max": [
+            3.0,
+            3.5999999999999996,
+            1.0
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.switchback-6m",
+      "owner": "D",
+      "revision": "bc27305c32a96720",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            2.981137320903998,
+            -3.1,
+            -0.0035294117647058643
+          ],
+          "max": [
+            10.71,
+            3.1,
+            6.985273209909524
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "landing--6",
+      "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-1-0--6",
+      "transform": {
+        "position": [
+          24.0,
+          0.0,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "stairs--6",
+      "assetId": "uw.space.weiyang-service-r2.switchback-6m",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-1-0--6",
+      "transform": {
+        "position": [
+          24.0,
+          0.0,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

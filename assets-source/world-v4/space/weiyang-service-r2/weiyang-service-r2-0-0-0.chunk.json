@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-service-r2-0-0-0",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -24.299999999999997,
+      -4.36,
+      -0.3
+    ],
+    "max": [
+      24.0,
+      4.36,
+      3.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "owner": "D",
+      "revision": "816ff5e242297cf5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.299999999999997,
+            -4.36,
+            -0.3
+          ],
+          "max": [
+            24.0,
+            4.36,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "spine-0",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

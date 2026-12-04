@@ -1,0 +1,122 @@
+{
+  "uw.space.weiyang-service-r2.deck-spine": [
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb",
+      "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+      "bytes": 9948,
+      "triangles": 396,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -24.299999999999997,
+          -4.36,
+          -0.3
+        ],
+        "max": [
+          24.0,
+          4.36,
+          3.6
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb",
+      "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+      "bytes": 9948,
+      "triangles": 396,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -24.299999999999997,
+          -4.36,
+          -0.3
+        ],
+        "max": [
+          24.0,
+          4.36,
+          3.6
+        ]
+      }
+    }
+  ],
+  "uw.space.weiyang-service-r2.switchback-6m": [
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",
+      "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+      "bytes": 17312,
+      "triangles": 720,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          2.981137320903998,
+          -3.1,
+          -0.0035294117647058643
+        ],
+        "max": [
+          10.71,
+          3.1,
+          6.985273209909524
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb",
+      "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+      "bytes": 17312,
+      "triangles": 720,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          2.981137320903998,
+          -3.1,
+          -0.0035294117647058643
+        ],
+        "max": [
+          10.71,
+          3.1,
+          6.985273209909524
+        ]
+      }
+    }
+  ],
+  "uw.space.weiyang-service-r2.stair-entry-landing": [
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+      "bytes": 1748,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -3.5999999999999996,
+          -0.3
+        ],
+        "max": [
+          3.0,
+          3.5999999999999996,
+          1.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb",
+      "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+      "bytes": 1748,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -3.5999999999999996,
+          -0.3
+        ],
+        "max": [
+          3.0,
+          3.5999999999999996,
+          1.0
+        ]
+      }
+    }
+  ]
+}

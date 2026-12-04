@@ -1,0 +1,43 @@
+{
+  "kind": "hinged-cargo-dock",
+  "supportVerticesENH": [
+    [
+      -1.3000000000000003,
+      -1.0499999999999972,
+      -0.03125
+    ],
+    [
+      -1.3000000000000003,
+      1.0499999999999972,
+      -0.03125
+    ],
+    [
+      0.0,
+      1.0499999999999972,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0499999999999972,
+      0.0
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      2
+    ]
+  ],
+  "hingeAxisEN": [
+    0.0,
+    1.0
+  ],
+  "liftEvidence": "assets-source/world-v4/space/usstremor-v1/spatial-v1/cargo-lift-probes.json",
+  "runtime": "stow before motion; unbound"
+}

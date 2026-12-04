@@ -1,0 +1,38 @@
+{
+  "kind": "exact-adapter",
+  "verticesENH": [
+    [
+      -10.15,
+      -11.2,
+      0.155
+    ],
+    [
+      -8.85,
+      -11.2,
+      0.155
+    ],
+    [
+      -8.85,
+      -8.8,
+      0.155
+    ],
+    [
+      -10.15,
+      -8.8,
+      0.155
+    ]
+  ],
+  "triangles": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ]
+  ],
+  "state": "deployed only at group 00 fully-open stop; retract before any door motion; no runtime authority"
+}

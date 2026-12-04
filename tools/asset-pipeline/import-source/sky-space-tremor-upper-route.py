@@ -5,7 +5,8 @@ The lattice is only a search aid; a path must also pass exact swept checks.
 from pathlib import Path
 from collections import defaultdict
 import json,math,hashlib,heapq,itertools,time,sys
-ADAPT='--adapt' in sys.argv
+R2='--r2' in sys.argv
+ADAPT='--adapt' in sys.argv or R2
 import numpy as np
 import trimesh
 ROOT=Path(__file__).resolve().parents[3]
@@ -269,20 +270,34 @@ for label,a,b in [('airlock-central',[-11,-10,0],[-8,-10,0]),('plant-central',[3
 adapters=[];links_exact=[];extra_edges=defaultdict(list)
 if ADAPT:
     pub=ROOT/'public/models/world-v4/space/usstremor-v1/upper-adapters-v1';pub.mkdir(exist_ok=True)
+    r2pub=pub.with_name('upper-adapters-r2');r2pub.mkdir(exist_ok=True) if R2 else None
+    old_adapter_records={a['id']:a for a in read(SP/'upper-route-adapted.json')['adapters']} if R2 else {}
     def build_adapter(id,e0,e1,n0,n1,h0,h1,thickness,state,axis='E'):
+        if R2 and id in old_adapter_records:
+            r=old_adapter_records[id];f=ROOT/'public'/r['uri'].lstrip('/');assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+            adapters.append(r);return enh(trimesh.load(f,force='scene',process=False,skip_materials=True).to_mesh().triangles)
         vertices=np.array([[e0,n0,h0],[e1,n0,h1],[e1,n1,h1],[e0,n1,h0]] if axis=='E' else [[e0,n0,h0],[e1,n0,h0],[e1,n1,h1],[e0,n1,h1]])
         low=vertices-[0,0,thickness]
         vv=np.concatenate([vertices,low])
         faces=np.array([[0,1,2],[0,2,3],[4,6,5],[4,7,6],[0,4,5],[0,5,1],[1,5,6],[1,6,2],[2,6,7],[2,7,3],[3,7,4],[3,4,0]])
         m=trimesh.Trimesh(vertices=pc(vv),faces=faces,process=False)
         m.fix_normals();m.visual.face_colors=np.tile([144,157,165,255],(len(m.faces),1))
-        file=pub/(id+'.glb');file.write_bytes(m.export(file_type='glb'))
+        file=(r2pub if R2 else pub)/(id+'.glb');file.write_bytes(m.export(file_type='glb'))
         r={'id':id,'uri':'/'+file.relative_to(ROOT/'public').as_posix(),'sha256':hashlib.sha256(file.read_bytes()).hexdigest(),'bytes':file.stat().st_size,'boundsENH':{'min':vv.min(0).tolist(),'max':vv.max(0).tolist()},'supportVerticesENH':vertices.tolist(),'supportTriangles':[[0,1,2],[0,2,3]],'state':state}
         adapters.append(r);return enh(m.triangles)
     extra=[]
     extra.append(build_adapter('airlock-sill',-10.15,-8.85,-11.2,-8.8,.155,.155,.06,'deployed only at group 00 fully-open stop; retract before any door motion; no runtime authority'))
     extra.append(build_adapter('plant-entry-ramp',39.3,40.7,-29.25,-27.95,.405,.008,.06,'fixed candidate only; source plant wall and floor retained',axis='N'))
     extra.append(build_adapter('plant-entry-landing',39.3,40.7,-30.75,-29.25,.405,.405,.06,'fixed candidate landing overlaps original planting-bed curb',axis='N'))
+    if R2:
+        # Short bridge over the original central service trench, separate
+        # physical deck. No source brush or obstacle is removed.
+        extra.append(build_adapter('central-trench-bridge',10.1,17.9,24.0,26.0,.04,.04,.12,'fixed candidate; original trench retained'))
+        extra.append(build_adapter('hangar-door-sill',42.55,43.95,3.0,5.0,.155,.155,.06,'group 10 fully open before deploy; stow before motion'))
+        # Hangar lower deck is 2m below the upper ledge. A real wide
+        # descending ramp begins beyond the original solid ledge.
+        extra.append(build_adapter('hangar-ramp-lip',51.4,52.8,-1.05,1.05,.035,.035,.16,'fixed upper approach, source ledge retained'))
+        extra.append(build_adapter('hangar-descent',52.8,60.8,-1.05,1.05,.035,-1.98,.16,'fixed ramp, candidate only'))
     # Re-index exact adapter meshes into the same geometry queries. Source
     # brush solids still apply; no collision suppression.
     old_len=len(T);new=np.concatenate(extra);T=np.concatenate([T,new])
@@ -334,6 +349,10 @@ if ADAPT:
     certify('airlock-sill',[-10.5,-10,0],[-8.5,-10,0],[[-10.5,-10,0],[-10.15,-10,.155],[-8.85,-10,.155],[-8.5,-10,0]])
     certify('plant-entry-ramp',[40,-27.75,0],[40,-31,.40],[[40,-27.75,0],[40,-27.95,.008],[40,-29.25,.405],[40,-30.75,.405],[40,-31,.40]])
     anchors['central']=nearest_node([0,-10,0])
+    if R2:
+        certify('central-trench-bridge',[10.25,25,0],[17.75,25,0],[[10.25,25,0],[17.75,25,0]])
+        certify('hangar-door-sill',[42.5,4,0],[44,4,0],[[42.5,4,0],[42.55,4,.155],[43.95,4,.155],[44,4,0]])
+        certify('hangar-descent',[51.5,0,0],[61,-.25,-2],[[51.5,0,.035],[52.8,0,.035],[60.8,0,-1.98],[61,-.25,-2]])
     # Permit only verified adapter edges, rather than modifying the
     # original search lattice or granting jump/teleport.
     original_neighbors=neighbors
@@ -360,4 +379,4 @@ for a,b in ([('airlock','central'),('airlock','plant'),('plant','hangar')] if AD
     if found is not None:
         rec.update(status='offline-actual-mesh-brush-witness',distanceMetres=float(np.linalg.norm(np.diff(found,axis=0),axis=1).sum()),samples=found.tolist(),sampleCount=len(found))
     results.append(rec);print(a,b,rec['status'],rec.get('distanceMetres'),flush=True)
-dump(SP/('upper-route-adapted.json' if ADAPT else 'upper-route-search.json'),{'sourceBspSha256':idx['bspSha256'],'latticeSpacing':S,'radius':R,'height':H,'sourceMeshes':sources,'clearLatticeNodes':len(P),'anchors':{k:None if i is None else P[i].tolist() for k,i in anchors.items()},'routes':results,'blockedEdges':len(bad),'componentDiagnostics':diagnostics,'nearestComponentGaps':gaps,'substantialComponents':large_records,'adjacentComponentPairs':links,'interfaceSurveys':surveys,'adapters':adapters,'adaptedInterfaces':links_exact,'state':'offline candidate; no controller/authority'})
+dump(SP/('upper-route-r2.json' if R2 else 'upper-route-adapted.json' if ADAPT else 'upper-route-search.json'),{'sourceBspSha256':idx['bspSha256'],'latticeSpacing':S,'radius':R,'height':H,'sourceMeshes':sources,'clearLatticeNodes':len(P),'anchors':{k:None if i is None else P[i].tolist() for k,i in anchors.items()},'routes':results,'blockedEdges':len(bad),'componentDiagnostics':diagnostics,'nearestComponentGaps':gaps,'substantialComponents':large_records,'adjacentComponentPairs':links,'interfaceSurveys':surveys,'adapters':adapters,'adaptedInterfaces':links_exact,'state':'offline candidate; no controller/authority'})

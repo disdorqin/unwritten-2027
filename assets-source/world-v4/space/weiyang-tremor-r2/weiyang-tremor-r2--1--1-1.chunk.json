@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-tremor-r2--1--1-1",
+  "domainId": "candidate-weiyang-tremor",
+  "bounds": {
+    "min": [
+      -64.0,
+      -64.0,
+      9.0
+    ],
+    "max": [
+      -34.28125,
+      6.8125,
+      36.125
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-tremor-r2.cell--1--1-1",
+      "owner": "D",
+      "revision": "9b2f1e9f582167d4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "USS Tremor BSP cell--1--1-1",
+        "licenseId": "CC-BY-4.0",
+        "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            23.5,
+            30.0,
+            -7.0
+          ],
+          "max": [
+            29.71875,
+            70.8125,
+            20.125
+          ]
+        },
+        "materialFamily": "tremor-lightmapped"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "cell--1--1-1",
+      "assetId": "uw.space.weiyang-tremor-r2.cell--1--1-1",
+      "domainId": "candidate-weiyang-tremor",
+      "chunkId": "weiyang-tremor-r2--1--1-1",
+      "transform": {
+        "position": [
+          -64.0,
+          -64.0,
+          16.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
