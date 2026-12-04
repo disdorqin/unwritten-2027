@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "adapter": "b-collision-sidecars",
+  "generatedAt": "2026-12-04T05:25:19.452Z",
+  "sourceUrl": "http://127.0.0.1:3187/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "realGroups": [
+    {
+      "path": "Scene/Group/松林营地",
+      "uuid": "de37a307-1a1d-4072-ad02-0fda397114fe",
+      "floors": 4,
+      "colliders": 36
+    },
+    {
+      "path": "Scene/Group/town-fill-pinewood",
+      "uuid": "e3c7f383-f79d-4e8e-a8da-c2fce1f9576a",
+      "floors": 1,
+      "colliders": 32
+    },
+    {
+      "path": "Scene/town-tour-train",
+      "uuid": "627db2f9-7851-4ea4-8419-9118be320729",
+      "floors": 178,
+      "colliders": 1740
+    },
+    {
+      "path": "Scene/meteor-crater-west-road",
+      "uuid": "0a24f83d-c1a1-4563-8cd2-ba4f8403f308",
+      "floors": 1648,
+      "colliders": 1538
+    },
+    {
+      "path": "Scene/crater-rail-extension",
+      "uuid": "5b5267dd-0999-406b-85ce-767bc9cf6593",
+      "floors": 234,
+      "colliders": 449
+    },
+    {
+      "path": "Scene/d-r30-front-cable-facilities",
+      "uuid": "bed37c78-259b-4a3b-bb2d-d8e661c7413c",
+      "floors": 1,
+      "colliders": 0
+    },
+    {
+      "path": "Scene/clocktower",
+      "uuid": "a1db552b-548c-4ab2-94f9-6bd90aecbe91",
+      "floors": 517,
+      "colliders": 598
+    },
+    {
+      "path": "Scene/tavern",
+      "uuid": "9c7da8b0-4b6b-4d1a-b269-9ad9d7b27285",
+      "floors": 30,
+      "colliders": 92
+    },
+    {
+      "path": "Scene/post-office",
+      "uuid": "1ca3c5ea-ad1b-41ac-b78d-f34c21541e63",
+      "floors": 23,
+      "colliders": 59
+    },
+    {
+      "path": "Scene/memorial",
+      "uuid": "c1041675-9685-4836-8a33-c35e1f8b8fdc",
+      "floors": 7,
+      "colliders": 203
+    },
+    {
+      "path": "Scene/long-hall",
+      "uuid": "1d01a5c2-cb8e-4550-8d05-781dd4f433a3",
+      "floors": 2,
+      "colliders": 50
+    },
+    {
+      "path": "Scene/cabins",
+      "uuid": "4890b68c-f69c-4945-9a76-669eab48acd5",
+      "floors": 2,
+      "colliders": 17
+    },
+    {
+      "path": "Scene/lantern-workshop",
+      "uuid": "43548666-73a6-496e-a61b-2ca2ef205f6d",
+      "floors": 8,
+      "colliders": 47
+    },
+    {
+      "path": "Scene/market-stalls",
+      "uuid": "064bbfd4-967b-4c47-a55d-09ffd9dc06ea",
+      "floors": 0,
+      "colliders": 187
+    },
+    {
+      "path": "Scene/glasshouse",
+      "uuid": "87c90d2c-6233-4a27-9120-51b71b032a5f",
+      "floors": 2,
+      "colliders": 13
+    },
+    {
+      "path": "Scene/lighthouse",
+      "uuid": "30ea0596-ac4a-43eb-827e-af2d6186374f",
+      "floors": 306,
+      "colliders": 965
+    },
+    {
+      "path": "Scene/stage",
+      "uuid": "e986c3ff-7629-4fb5-812a-cf386c64d7bd",
+      "floors": 9,
+      "colliders": 35
+    },
+    {
+      "path": "Scene/town-office",
+      "uuid": "4ccb9450-3954-4d31-95a8-c7995a1e0507",
+      "floors": 21,
+      "colliders": 106
+    },
+    {
+      "path": "Scene/mirror-lake-sculpture-island",
+      "uuid": "1aad92fa-9968-4662-9280-b39583ff4ba6",
+      "floors": 29,
+      "colliders": 159
+    },
+    {
+      "path": "Scene/mascot-sheep-pen",
+      "uuid": "a0b86806-0748-4eb6-a998-0600e1ddaa45",
+      "floors": 0,
+      "colliders": 77
+    },
+    {
+      "path": "Scene/Group",
+      "uuid": "87a2102e-747b-4329-9fef-1747897f7ad9",
+      "floors": 0,
+      "colliders": 2
+    },
+    {
+      "path": "Scene/林间老松与第一分杈",
+      "uuid": "8905029e-d988-45ad-9fa7-2a48f6c44c4e",
+      "floors": 3,
+      "colliders": 6
+    }
+  ],
+  "emitted": [
+    {
+      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
+      "chunkId": "town-landmark",
+      "floors": 30,
+      "colliders": 92,
+      "kind": "real-userData"
+    }
+  ],
+  "blocked": [
+    {
+      "assetId": "uw.town.town-core.town-fill-b1.01",
+      "chunkId": "town-core",
+      "module": "town-fill-b1",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3.01",
+      "chunkId": "town-core",
+      "module": "town-fill-b3",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3x.01",
+      "chunkId": "town-core",
+      "module": "town-fill-b3x",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b6.01",
+      "chunkId": "town-core",
+      "module": "town-fill-b6",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-east.01",
+      "chunkId": "town-core",
+      "module": "town-fill-east",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-lake-east.01",
+      "chunkId": "town-core",
+      "module": "town-fill-lake-east",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north-west.01",
+      "chunkId": "town-core",
+      "module": "town-fill-north-west",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north.01",
+      "chunkId": "town-core",
+      "module": "town-fill-north",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+      "chunkId": "town-core",
+      "module": "town-fill-plum-slope",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+      "chunkId": "town-core",
+      "module": "town-fill-reed-marsh",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+      "chunkId": "town-core",
+      "module": "town-fill-rime-grove",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-south-gate.01",
+      "chunkId": "town-core",
+      "module": "town-fill-south-gate",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-street.original-town-walk.01",
+      "chunkId": "town-street",
+      "module": "mounted-original-town-walk",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-street.street-props.01",
+      "chunkId": "town-street",
+      "module": "town-za32-street-props",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-landmark.coaster-station.01",
+      "chunkId": "town-landmark",
+      "module": "landmark-station",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-landmark.railway-station.01",
+      "chunkId": "town-landmark",
+      "module": "landmark-station",
+      "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    }
+  ],
+  "honestyNote": "Only tavern-surfaces received a real userData sidecar. Remaining town-fill assets stay unresolved and are NOT declared walkable. A fixed SHA 54889ab30390d96bbffe83863d5be694feebf302 contract."
+}

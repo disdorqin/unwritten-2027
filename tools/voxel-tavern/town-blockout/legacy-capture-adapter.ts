@@ -230,6 +230,43 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
       result.domain = context.domainSupport?.(east, north) ?? null;
       return result;
     },
+    supportData(selector: CaptureSelector = {}) {
+      type Box = { min: number[]; max: number[] };
+      const out: Array<{ uuid: string; path: string; floors: Box[]; colliders: Box[]; anchors: unknown[] }> = [];
+      for (const node of select(selector)) {
+        const data = node.userData as Record<string, unknown>;
+        const floors = Array.isArray(data?.floors) ? data.floors as Box[] : [];
+        const colliders = Array.isArray(data?.colliders) ? data.colliders as Box[] : [];
+        const anchors = Array.isArray(data?.anchors) ? data.anchors : [];
+        if (!floors.length && !colliders.length && !anchors.length) continue;
+        const worldBox = (box: Box): Box => {
+          const min = [Infinity, Infinity, Infinity];
+          const max = [-Infinity, -Infinity, -Infinity];
+          for (const x of [box.min[0], box.max[0]]) {
+            for (const y of [box.min[1], box.max[1]]) {
+              for (const z of [box.min[2], box.max[2]]) {
+                const point = new Vector3(x, y, z).applyMatrix4(node.matrixWorld);
+                for (let i = 0; i < 3; i++) {
+                  const value = point.getComponent(i);
+                  if (!Number.isFinite(value)) continue;
+                  min[i] = Math.min(min[i], value);
+                  max[i] = Math.max(max[i], value);
+                }
+              }
+            }
+          }
+          return { min, max };
+        };
+        out.push({
+          uuid: node.uuid,
+          path: nodePath(node),
+          floors: floors.map(worldBox),
+          colliders: colliders.map(worldBox),
+          anchors,
+        });
+      }
+      return out;
+    },
     matrix(uuid: string): number[] | null {
       let found: Object3D | undefined;
       context.scene.traverse(node => { if (node.uuid === uuid) found = node; });
