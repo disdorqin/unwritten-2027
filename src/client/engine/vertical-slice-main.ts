@@ -1,0 +1,264 @@
+/**
+ * 4.0 ENGINE G1 candidate — J-A01 FORMAL PROTOCOL VERTICAL SLICE (NON-PRODUCTION).
+ *
+ * Loads B's REAL fixed-SHA legacy assets (town registry, GLBs, collision
+ * sidecars) through the production DomainLoader path, and runs the FORMAL
+ * town Presence protocol (same modules as the original viewer, no Three):
+ *   - persistent guest handshake + WS join (+resumeToken),
+ *   - 12-byte pose upload at 10 Hz (WS) / 2 Hz (POLL fallback),
+ *   - client-led ordinary movement: LocalWalkSim is the SINGLE motion owner
+ *     (real 7.5/11.3 m/s, gravity 22, 1.255 m jump, 0.43 m steps, capsule
+ *     probing against the SAME canonical sidecar colliders),
+ *   - camera follows the local sim immediately; snapshots only paint REMOTE
+ *     players — never the local player, no per-frame snapback,
+ *   - real keyboard (WASD/arrows/Space/Shift) + touch (left stick move,
+ *     right stick look, jump button), drag-look on desktop, no auto lock.
+ *
+ * This is a candidate, not the live entry. It does not claim full-map FPS,
+ * mobile parity or G2 completeness. Those gates need the real world + devices.
+ */
+import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
+import { bootstrap, type EngineHost } from './bootstrap';
+import { SupportIndex } from './physics/support';
+import { ContainerRegistry } from './assets/registry';
+import { InputBridge } from './player/input';
+import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
+import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
+import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { MaterialFamilyRegistry } from './rendering/materials';
+import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
+import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
+import { enToRender } from '../../../src/shared/world-v4/coordinates';
+import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
+
+const canvas = document.getElementById('app-canvas') as HTMLCanvasElement;
+const diag = document.getElementById('diag') as HTMLDivElement;
+const announce = document.getElementById('announce') as HTMLDivElement | null;
+const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
+
+interface SliceState {
+  host: EngineHost;
+  input: InputBridge;
+  support: SupportIndex;
+  containers: ContainerRegistry;
+  loader: DomainLoader;
+  presence: FormalPresenceClient;
+  materials: MaterialFamilyRegistry;
+  render: RenderPipeline;
+  sampler: FrameSampler;
+  camera: Entity;
+  sim: LocalWalkSim;
+  report: DomainLoadReport | null;
+  sliceBase: string;
+  log: string[];
+}
+
+const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
+
+function fmt(r: DomainLoadReport | null): string {
+  if (!r) return '(no report)';
+  const mounted = r.chunks.filter((c) => c.state === 'mounted').length;
+  const failed = r.chunks.filter((c) => c.state === 'failed').length;
+  const ents = r.chunks.reduce((s, c) => s + c.runtime.sceneEntities, 0);
+  const cols = r.chunks.reduce((s, c) => s + c.runtime.colliders, 0);
+  const blocks = r.chunks.reduce((s, c) => s + c.runtime.blockers, 0);
+  return `chunks=${r.structural.chunks} mounted=${mounted} failed=${failed} `
+    + `sceneEntities=${ents} colliders=${cols} blockers=${blocks} blocked=${r.blocked.length}`;
+}
+
+function say(s: SliceState, text: string): void {
+  s.log.push(text);
+  if (s.log.length > 5) s.log.shift();
+  if (announce) announce.textContent = s.log.join('\n');
+}
+
+function renderDiag(s: SliceState): void {
+  const p = s.presence;
+  const pose = s.sim.pose;
+  const supportAtFoot = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
+  diag.innerHTML =
+    `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
+    + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
+    + `source: B v4-legacy-migration @a34ce85c9 (read-only)\n`
+    + `loader: ${fmt(s.report)}\n`
+    + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
+    + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
+    + `guest=${p.guestMode ?? '…'} resume=${p.resumeToken ? 'held' : '-'} `
+    + `transferPending=${p.transferPending()}\n`
+    + `local: E${pose.east.toFixed(2)} N${pose.north.toFixed(2)} H${pose.height.toFixed(2)} `
+    + `yaw=${(pose.yaw * 180 / Math.PI).toFixed(1)}° grounded=${pose.grounded} blocked=${s.sim.blockedCount}\n`
+    + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
+    + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
+}
+
+function setupCamera(host: EngineHost): Entity {
+  const camera = new Entity('slice:camera');
+  camera.addComponent('camera', { clearColor: new Color(0.07, 0.09, 0.13) });
+  camera.setPosition(0, 2, 6);
+  camera.lookAt(0, 1, 0);
+  host.app.root.addChild(camera);
+  return camera;
+}
+
+/** Remote players are painted from snapshots only — never predicted locally. */
+class RemoteAvatarHost {
+  private readonly entities = new Map<number, Entity>();
+  constructor(private readonly root: Entity) {}
+  sync(actors: readonly RemoteActor[]): void {
+    const seen = new Set<number>();
+    for (const actor of actors) {
+      seen.add(actor.id);
+      let entity = this.entities.get(actor.id);
+      if (!entity) {
+        entity = new Entity(`remote:${actor.id}:${actor.name}`);
+        entity.addComponent('render', { type: 'capsule' });
+        entity.setLocalScale(0.5, 1.7, 0.5);
+        this.root.addChild(entity);
+        this.entities.set(actor.id, entity);
+      }
+      const [x, y, z] = enToRender([actor.east, actor.height + 0.85, actor.north]);
+      entity.setPosition(x, y, z);
+      entity.setEulerAngles(0, -actor.yaw * 180 / Math.PI, 0);
+    }
+    for (const [id, entity] of this.entities) {
+      if (!seen.has(id)) {
+        entity.destroy();
+        this.entities.delete(id);
+      }
+    }
+  }
+  get count(): number { return this.entities.size; }
+  clear(): void {
+    for (const entity of this.entities.values()) entity.destroy();
+    this.entities.clear();
+  }
+}
+
+async function main(): Promise<void> {
+  try {
+    const host = await bootstrap({ canvas });
+    const params = new URLSearchParams(location.search);
+    const sliceBase = params.get('assets') ?? '/vertical-slice';
+
+    const support = new SupportIndex();
+    const containers = new ContainerRegistry(host.app);
+    const materials = new MaterialFamilyRegistry(host.app);
+    const render = new RenderPipeline(host.app, {
+      clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
+    });
+    const sampler = new FrameSampler(host.app);
+    const camera = setupCamera(host);
+
+    const loader = new DomainLoader({
+      app: host.app,
+      planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 }),
+      support,
+      containers,
+      assetBaseUrl: sliceBase,
+      fetchSidecar: async (uri) => {
+        const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
+        if (!res.ok) throw new Error(`sidecar ${uri} -> HTTP ${res.status}`);
+        return res.json();
+      },
+    });
+
+    // Fetch the REAL registry (compiled by B at fixed SHA).
+    const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/town.registry.json`);
+    if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
+    const registry = await regRes.json() as CompiledRegistry;
+    loader.index(registry);
+
+    // Real input (keyboard + touch; no pointer lock, no desktop takeover).
+    const input = new InputBridge({ canvas });
+    // Blur/Esc releases input; an explicit user gesture on the canvas resumes
+    // it (never auto: the player must click/tap back in).
+    canvas.addEventListener('pointerdown', () => input.resumeFromUserGesture());
+    window.addEventListener('keydown', e => {
+      if (e.target === canvas || e.target === document.body) input.resumeFromUserGesture();
+    });
+    if (touchJump) {
+      touchJump.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); });
+      const up = () => input.setTouchJump(false);
+      touchJump.addEventListener('pointerup', up);
+      touchJump.addEventListener('pointercancel', up);
+      touchJump.addEventListener('pointerleave', up);
+    }
+
+    // Client-led local motion: the sim is the single owner of the local player.
+    const sim = new LocalWalkSim(SPAWN, support);
+
+    // FORMAL Presence (persistent guest + WS + 12B + POLL fallback).
+    const state: SliceState = {
+      host, input, support, containers, loader, materials, render, sampler, camera, sim,
+      presence: null as unknown as FormalPresenceClient,
+      report: null, sliceBase, log: [],
+    };
+    const presence = new FormalPresenceClient({
+      name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
+      onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
+      onSelfJoin: info => {
+        say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
+        // A server-restored durable checkpoint repositions the player (the
+        // ONLY non-local landing source; ordinary walking never teleports).
+        if (info.restoredWorldFoot) sim.teleport(info.restoredWorldFoot);
+      },
+      onAnnounce: text => say(state, text),
+      onChat: event => say(state, `${event.name}：${event.text}`),
+      onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
+      onMotionCorrection: foot => sim.teleport(foot),
+      onRosterChange: () => { /* avatars re-sync each frame from snapshots */ },
+    });
+    state.presence = presence;
+    presence.connect();
+
+    const remotes = new RemoteAvatarHost(host.app.root);
+    (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
+    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
+      summary: () => sampler.summarize(host.backend, render.software),
+      reset: () => { /* sampling window continues; callers compare frame indices */ },
+    };
+    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
+      chat: text => presence.sendChat(text),
+      fireworks: () => presence.requestFireworks(),
+      bell: () => presence.requestBellStart(),
+      transfer: domain => presence.requestWorldDomainTransfer(domain),
+    };
+
+    // Mount all indexed chunks through the REAL async loader (parallel, atomic each).
+    await Promise.all(registry.chunks.map(c => loader.mountChunk(c.chunkId, { lod: 0 })));
+    state.report = loader.report();
+    renderDiag(state);
+
+    // Ground the CURRENT foot on the real sidecar support. The server-restored
+    // checkpoint (e.g. the formal 223/180/12 road anchor) is the authoritative
+    // landing; we only snap its height to the certified floor, never relocate
+    // the player to a host-invented spawn — that would ghost remote viewers.
+    const foot = sim.pose;
+    const groundAtFoot = support.query({ east: foot.east, north: foot.north, heightH: foot.height + 2, maxDrop: 6 });
+    if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
+
+    let frame = 0;
+    let lastCpuStart = performance.now();
+    const KEY = KeyboardMouseSource.keyCode;
+    host.app.on('update', (dt: number) => {
+      const cpuStart = sampler.begin();
+      input.update();
+      // Client-led frame: real input -> local physics -> camera + publish.
+      const walk = walkInputFrom(input.state, dt, KEY);
+      const pose = sim.update(dt, walk);
+      applyWalkCamera(camera, pose, 'first');
+      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw);
+      presence.update(dt);
+      remotes.sync(presence.remoteActors());
+      if (frame > 0) sampler.record(lastCpuStart);
+      lastCpuStart = cpuStart;
+      if (++frame % 30 === 0) renderDiag(state);
+    });
+    host.app.start();
+  } catch (err) {
+    diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
+    console.error(err);
+  }
+}
+
+void main();

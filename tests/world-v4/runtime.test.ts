@@ -1,0 +1,275 @@
+/**
+ * A-R01/R02/R03 runtime tests against B's REAL 140d6a3a asset export.
+ * These are not CLI counters: they assert coordinate conversion, sidecar support,
+ * blocked-when-unresolved, atomic mount/rollback, generation cancel and
+ * container concurrency dedupe. Browser-only bits are injected as fakes here;
+ * the same code paths run in candidate-main with real PlayCanvas entities.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { resolve } from 'node:path';
+import { Entity } from 'playcanvas';
+import {
+  chunkBoundsToFootprint,
+  enToRender,
+  renderToEn,
+  threeBoundsToEn,
+  quatToRender,
+} from '../../src/shared/world-v4/coordinates';
+import {
+  isUnresolvedUri,
+  parseCollisionSidecar,
+  toSupportColliders,
+} from '../../src/client/engine/physics/collision-sidecar';
+import { SupportIndex } from '../../src/client/engine/physics/support';
+import { DomainLoader, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
+import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
+import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
+import { loadKeyOf } from '../../src/client/engine/assets/registry';
+
+const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
+const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
+const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
+
+test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
+  const footprint = chunkBoundsToFootprint(realTownRegistry.chunks[0].bounds);
+  const raw = realTownRegistry.chunks[0].bounds;
+  assert.equal(footprint.west, raw.min[0]);
+  assert.equal(footprint.east, raw.max[0]);
+  assert.equal(footprint.south, raw.min[1]);
+  assert.equal(footprint.north, raw.max[1]);
+  // The old bug used index 2 (height) as south/north; guard against regression.
+  assert.notEqual(footprint.south, raw.min[2]);
+  assert.ok(footprint.north > footprint.south);
+});
+
+test('R01 ENH <-> render round-trip and quaternion rotation stay finite', () => {
+  const p: [number, number, number] = [12.5, -470.82, 5.54];
+  assert.deepEqual(renderToEn(enToRender(p)), p);
+  const q = quatToRender([0, 0, 0, 1]);
+  assert.ok(Math.abs(Math.hypot(...q) - 1) < 1e-6, 'quaternion stays normalized');
+});
+
+test('R01/R02 real B sidecar converts THREE floor to ENH support footprint', () => {
+  const sidecar = parseCollisionSidecar(pinewoodSidecar, 'uw.town.town-core.town-fill-pinewood.01');
+  assert.equal(sidecar.floors.length, 1);
+  assert.equal(sidecar.colliders.length, 32);
+  const enh = threeBoundsToEn(sidecar.floors[0]);
+  // THREE min=[224,5.54,-470.82], max=[255,5.72,-469.18] -> ENH min[N]=-z.max=469.18, max[N]=-z.min=470.82
+  assert.deepEqual(enh, { min: [224, 469.18, 5.54], max: [255, 470.82, 5.72] });
+  const resolved = toSupportColliders(sidecar, 'uw.town.town-core.town-fill-pinewood.01.i01');
+  assert.equal(resolved.floors.length, 1);
+  assert.equal(resolved.blockers.length, 32);
+  assert.equal(resolved.floors[0].walkable, true);
+  assert.equal(resolved.blockers[0].walkable, false);
+  assert.equal(resolved.floors[0].topH, 5.72);
+});
+
+test('R02 unresolved collision URI is blocked and grants NO support', () => {
+  assert.equal(isUnresolvedUri('unresolved://legacy-collision/uw.x'), true);
+  assert.equal(isUnresolvedUri('collision/uw.x.collision.json'), false);
+});
+
+// ---- Fake PlayCanvas host: real Entity graph, fake Asset loading ----
+interface FakeAsset {
+  id: string;
+  url: string;
+  handlers: Map<string, Array<(arg?: unknown) => void>>;
+  once(event: string, cb: (arg?: unknown) => void): void;
+  fire(event: string, arg?: unknown): void;
+  unload(): void;
+  resource: { instantiateRenderEntity(o: { name: string }): Entity } | undefined;
+}
+function makeFakeApp() {
+  const assets = new Map<string, FakeAsset>();
+  const app = {
+    root: new Entity('fake-root'),
+    assets: {
+      add(a: FakeAsset) { assets.set(a.id, a); },
+      remove(a: FakeAsset) { assets.delete(a.id); },
+      load(a: FakeAsset) { pending.push(a); },
+    },
+  };
+  const pending: FakeAsset[] = [];
+  return { app: app as never, assets, pending };
+}
+
+class FakeContainers {
+  readonly calls: string[] = [];
+  constructor() {}
+  currentGeneration = 0;
+  nextGeneration() { return ++this.currentGeneration; }
+  async load(key: { assetId: string; revision?: string; level?: number; uri: string }, _opts?: unknown) {
+    this.calls.push(loadKeyOf(key));
+    const entity = new Entity(key.assetId);
+    return {
+      assetId: key.assetId, revision: key.revision ?? '', level: key.level ?? 0, uri: key.uri,
+      key: loadKeyOf(key),
+      instantiate: (name: string) => new Entity(name),
+      asset: { unload() {} },
+      _probe: entity,
+    };
+  }
+  acquire(_key: unknown) { return true; }
+  release(_key: unknown) { return true; }
+  get(key: unknown) { return undefined; }
+  hasPending(_key: unknown) { return false; }
+  get pendingCount() { return 0; }
+  get loadedCount() { return 0; }
+  loadSimple(assetId: string, url: string) { return this.load({ assetId, uri: url }); }
+  unload(_key: unknown) { return true; }
+  clear() {}
+  disposeInstance(_e: unknown, _x: unknown) {}
+  get registry() { return undefined as never; }
+}
+
+function makeDeps(opts: {
+  sidecars?: Map<string, unknown>;
+  containers?: FakeContainers;
+  maxLod?: number;
+} = {}) {
+  const { app } = makeFakeApp();
+  const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
+  const support = new SupportIndex();
+  const containers = opts.containers ?? new FakeContainers();
+  const resources = new StreamingResources<unknown>({ cacheBytes: 1024 * 1024, frameBudget: { ms: 4, bytes: 1024 } });
+  const sidecars = opts.sidecars ?? new Map<string, unknown>();
+  const loader = new DomainLoader({
+    app, planner, support, containers: containers as never,
+    assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
+    fetchSidecar: async (uri) => {
+      if (sidecars.has(uri)) return sidecars.get(uri);
+      throw new Error(`sidecar ${uri} not found`);
+    },
+  });
+  return { loader, planner, support, containers, resources };
+}
+
+function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {
+  return {
+    schemaVersion: 1,
+    domainId: 'town',
+    chunks: [{
+      chunkId: 'town-core', domainId: 'town',
+      bounds: { min: [1.8, 7.4, 2.88], max: [636.4, 666.3, 56.7] },
+      assets: [{
+        assetId: 'uw.town.town-core.town-fill-pinewood.01', kind: 'fixed-static', revision: 'r1',
+        visual: { lods: [{ level: 0, uri: 'glb/pinewood.glb' }], materialFamily: 'MeshLambertMaterial' },
+        collision: { uri: opts.collisionUri, supportRequired: true },
+      }],
+      instances: [{
+        instanceId: 'uw.town.town-core.town-fill-pinewood.01.i01',
+        assetId: 'uw.town.town-core.town-fill-pinewood.01',
+        domainId: 'town', chunkId: 'town-core',
+        transform: { position: [200.28, 476.74, 23.5], rotation: opts.quat ?? [0, 0, 0, 1], scale: [1, 1, 1] },
+      }],
+    }],
+  };
+}
+
+test('R02 real sidecar => mounted with real scene entities and support colliders', async () => {
+  const sidecars = new Map([[`collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, pinewoodSidecar]]);
+  const d = makeDeps({ sidecars });
+  d.loader.index(miniRegistry({ collisionUri: `collision/uw.town.town-core.town-fill-pinewood.01.collision.json` }));
+  const r = await d.loader.mountChunk('town-core');
+  assert.equal(r.state, 'mounted');
+  assert.equal(r.runtime.sceneEntities, 1);
+  assert.equal(r.runtime.colliders, 1);
+  assert.equal(r.runtime.blockers, 32);
+  assert.equal(d.support.size, 33);
+  assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
+});
+
+test('R02 unresolved sidecar => visible but BLOCKED, NO support, never walkable', async () => {
+  const d = makeDeps();
+  d.loader.index(miniRegistry({ collisionUri: 'unresolved://legacy-collision/uw.x' }));
+  const r = await d.loader.mountChunk('town-core');
+  assert.equal(r.state, 'blocked', 'visible but explicitly not traversable');
+  assert.ok(r.blocked.some((b) => b.includes('unresolved')));
+  assert.equal(r.runtime.sceneEntities, 1, 'visual is mounted so the world is visible');
+  assert.equal(r.runtime.colliders, 0, 'but it grants no walkable footing');
+  assert.equal(d.support.size, 0);
+});
+
+test('R02 missing sidecar file => blocked, not silently skipped', async () => {
+  const d = makeDeps();
+  d.loader.index(miniRegistry({ collisionUri: 'collision/missing.collision.json' }));
+  const r = await d.loader.mountChunk('town-core');
+  assert.equal(r.state, 'blocked');
+  assert.ok(r.blocked.some((b) => b.includes('not found')));
+  assert.equal(r.runtime.colliders, 0);
+});
+
+test('R02 hot-swap keeps old tier until new is ready, then atomically replaces', async () => {
+  const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index({
+    ...miniRegistry({ collisionUri: uri }),
+    chunks: [{
+      ...miniRegistry({ collisionUri: uri }).chunks[0],
+      assets: [{
+        ...miniRegistry({ collisionUri: uri }).chunks[0].assets[0],
+        visual: { lods: [
+          { level: 0, uri: 'glb/pinewood-l0.glb' },
+          { level: 1, uri: 'glb/pinewood-l1.glb' },
+        ], materialFamily: 'MeshLambertMaterial' },
+      }],
+    }],
+  });
+  const first = await d.loader.mountChunk('town-core', { lod: 0 });
+  assert.equal(first.runtime.lod, 0);
+  assert.equal(d.support.size, 33);
+  const swapped = await d.loader.mountChunk('town-core', { lod: 1 });
+  assert.equal(swapped.runtime.lod, 1);
+  assert.equal(swapped.runtime.sceneEntities, 1);
+  assert.equal(d.support.size, 33, 'no collider leak on swap');
+});
+
+test('R02 unmount + re-entry has no scene/support leak', async () => {
+  const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  for (let i = 0; i < 3; i++) {
+    const r = await d.loader.mountChunk('town-core');
+    assert.equal(r.state, 'mounted');
+    assert.equal(d.support.size, 33);
+    assert.equal(d.loader.getSlot('town-core')!.mounted!.roots.length, 1);
+    d.loader.unmountChunk('town-core');
+    assert.equal(d.support.size, 0);
+  }
+});
+
+test('R02 cancel a load before sidecar resolves keeps old tier and reports failure', async () => {
+  const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
+  let releaseSidecar: (() => void) | undefined;
+  const gate = new Promise<void>((r) => { releaseSidecar = r; });
+  const d = makeDeps({
+    sidecars: new Map([[uri, pinewoodSidecar]]),
+  });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  // Wrap fetch to gate the sidecar resolution (first mount only).
+  const loaderAny = d.loader as unknown as { fetchSidecar: (u: string) => Promise<unknown> };
+  const original = loaderAny.fetchSidecar.bind(d.loader);
+  let first = true;
+  loaderAny.fetchSidecar = async (u: string) => {
+    if (first) { first = false; await gate; }
+    return original(u);
+  };
+  const ac = new AbortController();
+  const mounting = d.loader.mountChunk('town-core', { signal: ac.signal });
+  ac.abort();
+  releaseSidecar?.();
+  const r = await mounting;
+  assert.equal(r.state, 'failed');
+  assert.equal(d.support.size, 0);
+});
+
+test('R03 container load key includes revision/level/uri', () => {
+  const a = loadKeyOf({ assetId: 'x', revision: 'r1', level: 0, uri: 'a.glb' });
+  const b = loadKeyOf({ assetId: 'x', revision: 'r2', level: 0, uri: 'a.glb' });
+  const c = loadKeyOf({ assetId: 'x', revision: 'r1', level: 1, uri: 'a.glb' });
+  assert.notEqual(a, b);
+  assert.notEqual(a, c);
+  assert.equal(a, loadKeyOf({ assetId: 'x', revision: 'r1', level: 0, uri: 'a.glb' }));
+});

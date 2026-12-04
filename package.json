@@ -19,12 +19,18 @@
     "assets": "python3 tools/generate-ir.py && blender --background --factory-startup --python tools/generate-assets.py",
     "bots": "node --import tsx tools/bots.ts",
     "broker": "node --experimental-strip-types tools/broker.ts",
-    "test:server": "node --import tsx --test tests/server/*.test.ts"
+    "test:server": "node --import tsx --test tests/server/*.test.ts",
+    "world:inventory": "node --import tsx tools/asset-pipeline/cli.ts inventory",
+    "world:validate": "node --import tsx tools/asset-pipeline/cli.ts validate",
+    "world:compile": "node --import tsx tools/asset-pipeline/cli.ts compile",
+    "world:report": "node --import tsx tools/asset-pipeline/cli.ts report",
+    "world:integrate-check": "node --import tsx tools/asset-pipeline/integrate-check.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.19.0",
     "libopus-wasm": "0.2.0",
     "peerjs": "^1.5.5",
+    "playcanvas": "2.24.3",
     "sirv": "^3.0.2",
     "three": "^0.180.0",
     "ws": "^8.18.3"
