@@ -74,6 +74,7 @@ def init():
     sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=12
     sc.cycles.use_denoising=True;sc.cycles.max_bounces=4;sc.cycles.diffuse_bounces=3
     sc.render.resolution_x=800;sc.render.resolution_y=480;sc.render.resolution_percentage=100
+    sc.render.threads_mode='FIXED';sc.render.threads=4
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB'
     sc.view_settings.view_transform='AgX'
     w=bpy.data.worlds.new('UW underground ambient');w.use_nodes=True
@@ -83,8 +84,9 @@ def init():
 def path_for(uri):return ROOT/'public'/uri.lstrip('/')
 def assemble(name,override=None):
     sc=init()
-    if name=='mine-camp-connected':
-        assembly=read(ROOT/'assets-source/world-v4/underground/native-assembly/mine-camp/assembly.json')
+    if name in ('mine-camp-connected','mine-camp-finished'):
+        pack='mine-camp-finished' if name.endswith('finished') else 'mine-camp'
+        assembly=read(ROOT/'assets-source/world-v4/underground/native-assembly'/pack/'assembly.json')
         m={'assets':[a for c in assembly['chunks'] for a in c['assets']],'instances':[i for c in assembly['chunks'] for i in c['instances']]}
         lamps=[]
         for p in assembly['placements']:
@@ -110,6 +112,7 @@ def assemble(name,override=None):
         transform=Matrix.Translation(Vector(tr['position']))@Quaternion((q[3],q[0],q[1],q[2])).to_matrix().to_4x4()@Matrix.Diagonal((s[0],s[2],s[1],1))
         for i,(mesh,mat) in enumerate(templates[aid]):
             ob=bpy.data.objects.new(inst['instanceId']+'.'+str(i),mesh);sc.collection.objects.link(ob);ob.matrix_world=transform@mat
+            ob['uwAssetId']=aid;ob['uwInstanceId']=inst['instanceId']
             placed.append(ob)
             if '.shell.' in aid:shell_objs.append(ob)
     bpy.context.view_layer.update()
@@ -120,9 +123,9 @@ def assemble(name,override=None):
         # retaining the fixture itself and keeping direct visibility honest.
         e,n,h=l
         if name=='mine-m1':loc=[e,n-.48,h-.10];energy=195
-        elif name in ('mine-camp-link','mine-camp-connected'):loc=[e,n-.40,h-.08];energy=150
+        elif name in ('mine-camp-link','mine-camp-connected','mine-camp-finished'):loc=[e,n-.40,h-.08];energy=150
         elif name=='dwarf-column-hall':loc=[e,n,h+.55];energy=250
-        else:loc=l;energy=100
+        else:loc=[e,n-.35,h+.10];energy=150
         point(sc,'lantern-'+str(i),loc,energy,(1.,.70,.40),.23)
     if name=='cave-falls':
         # Offline art illumination for the scene's visible water and stone.
@@ -141,6 +144,14 @@ def camera(sc,eye,target,name='near'):
 def render(name):
     sc,m,r,shell,all_objects=assemble(name)
     shots={'mine-m1':([1.3,10.5,1.65],[17,10.5,1.65]),'cave-falls':([4.1,5.25,1.65],[1.5,8.25,1.4]),'dwarf-column-hall':([24,10.2,1.65],[24,18.2,2.05]),'mine-camp-link':([.65,0,1.65],[5.7,0,1.65]),'mine-camp-connected':([36.65,10.5,1.65],[50,13.8,1.85])}
+    shots.update({'mine-camp-finished':([36.65,10.5,1.65],[50,13.8,1.85]),
+        'camp-dormitory':([4,.9,1.65],[3.3,7.8,1.45]),'camp-canteen':([4.5,.9,1.65],[4.5,7.6,1.45]),
+        'camp-tool-house':([4.5,.9,1.65],[1.65,6,1.2]),'camp-infirmary':([4.5,.9,1.65],[7.6,6.2,1.3]),
+        'warrior-forge':([4.5,.9,1.65],[1.6,6.7,1.4]),'warrior-tavern':([4.5,.9,1.65],[2,7.6,1.4]),
+        'warrior-market':([4.5,.9,1.65],[4.5,7.6,1.4]),'warrior-residence':([4,.9,1.65],[3.3,7.8,1.45]),
+        'return-cage-station':([9,4.2,1.65],[9,12,1.7]),'guard-vault-ring':([18,12,1.65],[18,34,2.1]),
+        'warrior-wall-loop':([4.1,17.6,4.65],[25.9,17.6,4.8]),'palace-processional-hall':([14,5,1.65],[14,31.5,2.3]),
+        'crystal-hall':([5,6,1.65],[14,9,1.4]),'river-transfer':([6.5,8,1.65],[14,8,.35])})
     eye,target=shots[name];camera(sc,eye,target)
     point(sc,'preview-only-camera-fill',[eye[0],eye[1],eye[2]+.1],65,(.76,.84,1),.35)
     # Only art preview fill lights (not present in the actual bake).
@@ -150,11 +161,15 @@ def render(name):
     if name=='dwarf-column-hall':
         for p in ([24,10.0,5.2],[24,18.0,5.2],[31.2,14,5.2]):
             point(sc,'preview-hall-bounce-'+str(p),p,130,(.76,.84,1),.55)
-    if name=='mine-camp-connected':
+    if name in ('mine-camp-connected','mine-camp-finished'):
         for p in ([40.2,10.5,3.7],[45.2,10.5,4.4],[52,12,4.4],[55,19,5.5]):
             point(sc,'preview-camp-fill-'+str(p),p,240,(.84,.88,1),.6)
-        dst=ROOT/'assets-source/world-v4/underground/native-assembly/mine-camp/connected-cycles-preview.png'
-    else:dst=SRC/name/'textured-cycles-preview.png'
+        dst=ROOT/'assets-source/world-v4/underground/native-assembly'/('mine-camp-finished' if name.endswith('finished') else 'mine-camp')/'connected-cycles-preview.png'
+    else:
+        if name in ('guard-vault-ring','palace-processional-hall'):
+            for p in ([18 if name=='guard-vault-ring' else 14,12,6.2],[18 if name=='guard-vault-ring' else 14,25,6.2]):
+                point(sc,'preview-vault-fill-'+str(p),p,180,(.72,.85,1),.6)
+        dst=SRC/name/'textured-cycles-preview.png'
     sc.render.filepath=str(dst)
     bpy.ops.render.render(write_still=True)
     assert dst.exists()

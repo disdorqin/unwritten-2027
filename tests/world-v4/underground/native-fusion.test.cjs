@@ -140,6 +140,24 @@ test('full depth corridors preserve old rise and horizontal lengths with real tr
   for(const chunk of m.chunks)assert.ok(chunk.bounds.max[1]-chunk.bounds.min[1]<64);
  }
 });
+test('nineteen actual per-room UV2 bakes retain original mesh buffers and cache dependencies',()=>{
+ const rootDir=path.join(src,'native-lighting');
+ const rows=fs.readdirSync(rootDir,{withFileTypes:true}).filter(e=>e.isDirectory()).flatMap(e=>fs.readdirSync(path.join(rootDir,e.name)).filter(n=>n.endsWith('-bake.json')).map(n=>[e.name,n]));
+ assert.equal(rows.length,19);
+ for(const [name,file] of rows){
+  const d=json(path.join(rootDir,name,file)),region=file.replace('-bake.json','');
+  const m=json(path.join(out,'native-fusion',name,name+'.chunk.json')),a=m.assets.find(a=>a.assetId===d.sourceAssetId);
+  assert.ok(a&&a.kind==='fixed-static');
+  const orig=fs.readFileSync(fromUri(a.visual.lods[0].uri)),uv=fs.readFileSync(path.join(out,'native-lighting',name,region+'-uv2.glb'));
+  const split=b=>{const n=b.readUInt32LE(12);return {j:JSON.parse(b.toString('utf8',20,20+n)),bin:b.subarray(28+n)}};
+  const p=split(orig),q=split(uv);assert.equal(sha(orig),d.sourceSha256);assert.equal(sha(uv),d.uv2Sha256);assert.ok(q.bin.subarray(0,p.bin.length).equals(p.bin));
+  for(const mesh of q.j.meshes)for(const prim of mesh.primitives)assert.equal(q.j.accessors[prim.attributes.TEXCOORD_1].count,q.j.accessors[prim.attributes.POSITION].count);
+  const png=fs.readFileSync(path.join(out,'native-lighting',name,d.texture));assert.equal(sha(png),d.sha256);
+  assert.equal(png.readUInt32BE(16),1024);assert.equal(png.readUInt32BE(20),1024);
+  assert.ok(d.nonzeroIslandFraction>.08&&d.irradianceStd>0&&d.actualOccluderMeshes>0);
+  assert.ok(/^[a-f0-9]{64}$/.test(d.dependencyHash));
+ }
+});
 test('actual UV2 lightmap proof preserves original shell triangle buffers',()=>{
  const dir=path.join(out,'native-lighting/mine-camp-link'),e=json(path.join(src,'native-lighting/mine-camp-link/bake.json'));
  const m=json(path.join(out,'native-fusion/mine-camp-link/mine-camp-link.chunk.json'));
