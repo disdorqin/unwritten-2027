@@ -1,0 +1,1146 @@
+{
+  "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+  "assets": [
+    {
+      "id": "bulkhead",
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "triangles": 4296,
+      "boundsENH": {
+        "min": [
+          -2.049999952316284,
+          -0.18992215394973755,
+          0.03961244970560074
+        ],
+        "max": [
+          2.049999952316284,
+          0.23499999940395355,
+          2.549983024597168
+        ]
+      },
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "bytes": 145672,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cabin_props",
+      "uri": "/models/world-v4/space/tls-v1/cabin_props.glb",
+      "triangles": 43486,
+      "boundsENH": {
+        "min": [
+          -1.7039999961853027,
+          -7.1020002365112305,
+          0.2794939875602722
+        ],
+        "max": [
+          2.0260000228881836,
+          -4.8580002784729,
+          2.5
+        ]
+      },
+      "sha256": "692279226ed22c4c9a4e56ad71e021165980168dfba5b31a6ed1744e080ce564",
+      "bytes": 2342328,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cockpit-body",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "triangles": 491434,
+      "boundsENH": {
+        "min": [
+          -2.0770270824432373,
+          3.3800604343414307,
+          -0.012000000104308128
+        ],
+        "max": [
+          2.076948404312134,
+          7.6620001792907715,
+          2.6198179721832275
+        ]
+      },
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "bytes": 17197596,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cockpit-glazing",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "triangles": 136,
+      "boundsENH": {
+        "min": [
+          -1.9700000286102295,
+          5.25,
+          0.8799999952316284
+        ],
+        "max": [
+          1.9700000286102295,
+          7.65500020980835,
+          2.440000057220459
+        ]
+      },
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "corr_bay",
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "triangles": 20080,
+      "boundsENH": {
+        "min": [
+          -1.2230000495910645,
+          -0.5199985504150391,
+          -0.016247617080807686
+        ],
+        "max": [
+          1.2230000495910645,
+          0.5199999809265137,
+          2.323002338409424
+        ]
+      },
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+      "bytes": 692512,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "crate_a",
+      "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "triangles": 5416,
+      "boundsENH": {
+        "min": [
+          -0.2800000011920929,
+          -0.306304395198822,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.49399349093437195
+        ]
+      },
+      "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "bytes": 181392,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "crate_b",
+      "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+      "triangles": 5536,
+      "boundsENH": {
+        "min": [
+          -0.2199999988079071,
+          -0.2463035136461258,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2199999988079071,
+          0.2199999988079071,
+          0.3859937787055969
+        ]
+      },
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "entry-frame",
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "bytes": 3160,
+      "triangles": 96,
+      "boundsENH": {
+        "min": [
+          -2.1,
+          -0.33499999999999996,
+          0.0
+        ],
+        "max": [
+          2.1,
+          0.145,
+          2.6
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    },
+    {
+      "id": "entry-landing",
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "bytes": 1792,
+      "triangles": 36,
+      "boundsENH": {
+        "min": [
+          -1.58,
+          -1.45,
+          0.0
+        ],
+        "max": [
+          1.58,
+          1.45,
+          1.05
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    },
+    {
+      "id": "entry-leaf",
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "bytes": 1808,
+      "triangles": 36,
+      "boundsENH": {
+        "min": [
+          -1.2,
+          -0.105,
+          0.07000000000000006
+        ],
+        "max": [
+          1.2,
+          0.06,
+          2.33
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    },
+    {
+      "id": "hab_bay",
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "triangles": 18804,
+      "boundsENH": {
+        "min": [
+          -2.122999906539917,
+          -0.5701164603233337,
+          -0.0013929471606388688
+        ],
+        "max": [
+          2.122999906539917,
+          0.5699999928474426,
+          2.622973680496216
+        ]
+      },
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "locker",
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "triangles": 6112,
+      "boundsENH": {
+        "min": [
+          -0.4000000059604645,
+          -0.21100610494613647,
+          0.0
+        ],
+        "max": [
+          0.40000906586647034,
+          0.168753981590271,
+          1.544319987297058
+        ]
+      },
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "navtable",
+      "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+      "triangles": 43022,
+      "boundsENH": {
+        "min": [
+          -0.8989999890327454,
+          -0.8989999890327454,
+          0.0
+        ],
+        "max": [
+          0.8989999890327454,
+          1.0429998636245728,
+          0.8378838300704956
+        ]
+      },
+      "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+      "bytes": 1562076,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rack",
+      "uri": "/models/world-v4/space/tls-v1/rack.glb",
+      "triangles": 8248,
+      "boundsENH": {
+        "min": [
+          -0.515999972820282,
+          2.09808349609375e-05,
+          0.0
+        ],
+        "max": [
+          0.4500000476837158,
+          0.46530619263648987,
+          1.7799999713897705
+        ]
+      },
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "bytes": 640784,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rear-endcap",
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "bytes": 1792,
+      "triangles": 36,
+      "boundsENH": {
+        "min": [
+          -2.1,
+          -0.08,
+          0.0
+        ],
+        "max": [
+          2.1,
+          0.1425,
+          2.6
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    }
+  ],
+  "packs": [
+    {
+      "id": "ship-interior",
+      "instances": [
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            2.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            1.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            0.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            -0.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -1.15,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -2.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -3.35,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -4.45,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -5.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -6.65,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            3.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            -0.6,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-body",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-glazing",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cabin_props",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        }
+      ],
+      "originalAftHatch": "retained, boarding not certified; route starts inside",
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -6.4
+          ],
+          [
+            0.0,
+            4.05
+          ],
+          [
+            0.92,
+            4.05
+          ],
+          [
+            0.92,
+            4.53
+          ]
+        ],
+        "lengthMetres": 11.85,
+        "sampleCount": 151,
+        "floorProbes": 1963,
+        "missingFloor": 0,
+        "clearanceProbes": 1963,
+        "blockedClearance": 0,
+        "sweepRays": 1350,
+        "blockedSweep": 0,
+        "maxStepRise": 0.05197648704051969,
+        "maxFootprintRelief": 0.06212237477302554,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "serializedSupportProbes": 1963,
+        "serializedSupportMaxError": 7.734366980205465e-07
+      }
+    },
+    {
+      "id": "research",
+      "instances": [
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            0.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            1.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            2.2,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            3.3000000000000003,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            4.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            5.5,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            6.6000000000000005,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            7.700000000000001,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-frame",
+          "positionENH": [
+            0,
+            -0.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-landing",
+          "positionENH": [
+            0,
+            -2.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "rear-endcap",
+          "positionENH": [
+            0,
+            8.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "navtable",
+          "positionENH": [
+            -0.98,
+            5.5,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "locker",
+          "positionENH": [
+            -1.55,
+            2.2,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "crate_b",
+          "positionENH": [
+            1.5,
+            2.2,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-leaf",
+          "positionENH": [
+            0,
+            -0.8,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "dynamic-entry-leaf"
+        }
+      ],
+      "openLeafPose": {
+        "assetId": "entry-leaf",
+        "positionENH": [
+          -1.2,
+          -2.0,
+          0
+        ],
+        "yawRadians": -1.5707963267948966,
+        "role": "dynamic-entry-leaf-open"
+      },
+      "hingeENH": [
+        -1.2,
+        -0.8,
+        0
+      ],
+      "openState": "actual leaf at outward 90deg pose; motion/interlock not certified",
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -3.05
+          ],
+          [
+            0.0,
+            2.9
+          ],
+          [
+            0.8,
+            3.7
+          ],
+          [
+            0.8,
+            7.6
+          ]
+        ],
+        "lengthMetres": 10.981370849898475,
+        "sampleCount": 140,
+        "floorProbes": 1820,
+        "missingFloor": 0,
+        "clearanceProbes": 1820,
+        "blockedClearance": 0,
+        "sweepRays": 1251,
+        "blockedSweep": 0,
+        "maxStepRise": 0.021915398538112696,
+        "maxFootprintRelief": 0.021979130804538782,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "closedLeafRays": 15,
+        "closedLeafBlocked": 15,
+        "serializedSupportProbes": 1820,
+        "serializedSupportMaxError": 8.985069799849477e-07
+      }
+    },
+    {
+      "id": "industrial",
+      "instances": [
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            0.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            1.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            2.2,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            3.3000000000000003,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            4.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            5.5,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            6.6000000000000005,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            7.700000000000001,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-frame",
+          "positionENH": [
+            0,
+            -0.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-landing",
+          "positionENH": [
+            0,
+            -2.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "rear-endcap",
+          "positionENH": [
+            0,
+            8.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "rack",
+          "positionENH": [
+            -1.5,
+            2.0,
+            0.068
+          ],
+          "yawRadians": 1.5707963267948966,
+          "role": "static"
+        },
+        {
+          "assetId": "locker",
+          "positionENH": [
+            1.55,
+            4.4,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "crate_a",
+          "positionENH": [
+            -1.5,
+            6.3,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "crate_b",
+          "positionENH": [
+            -1.5,
+            7.0,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-leaf",
+          "positionENH": [
+            0,
+            -0.8,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "dynamic-entry-leaf"
+        }
+      ],
+      "openLeafPose": {
+        "assetId": "entry-leaf",
+        "positionENH": [
+          -1.2,
+          -2.0,
+          0
+        ],
+        "yawRadians": -1.5707963267948966,
+        "role": "dynamic-entry-leaf-open"
+      },
+      "hingeENH": [
+        -1.2,
+        -0.8,
+        0
+      ],
+      "openState": "actual leaf at outward 90deg pose; motion/interlock not certified",
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -3.05
+          ],
+          [
+            0.0,
+            7.6
+          ]
+        ],
+        "lengthMetres": 10.649999999999999,
+        "sampleCount": 135,
+        "floorProbes": 1755,
+        "missingFloor": 0,
+        "clearanceProbes": 1755,
+        "blockedClearance": 0,
+        "sweepRays": 1206,
+        "blockedSweep": 0,
+        "maxStepRise": 0.021915398538112696,
+        "maxFootprintRelief": 0.021979130804538782,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "closedLeafRays": 15,
+        "closedLeafBlocked": 15,
+        "serializedSupportProbes": 1755,
+        "serializedSupportMaxError": 4.022336007047933e-07
+      }
+    },
+    {
+      "id": "habitat",
+      "instances": [
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            0.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            1.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            2.2,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            3.3000000000000003,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            4.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            5.5,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            6.6000000000000005,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            7.700000000000001,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-frame",
+          "positionENH": [
+            0,
+            -0.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-landing",
+          "positionENH": [
+            0,
+            -2.0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "rear-endcap",
+          "positionENH": [
+            0,
+            8.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "locker",
+          "positionENH": [
+            -1.5,
+            1.8,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "locker",
+          "positionENH": [
+            1.5,
+            3.3,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "rack",
+          "positionENH": [
+            1.45,
+            6.2,
+            0.068
+          ],
+          "yawRadians": -1.5707963267948966,
+          "role": "static"
+        },
+        {
+          "assetId": "crate_a",
+          "positionENH": [
+            -1.5,
+            6.6,
+            0.068
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "entry-leaf",
+          "positionENH": [
+            0,
+            -0.8,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "dynamic-entry-leaf"
+        }
+      ],
+      "openLeafPose": {
+        "assetId": "entry-leaf",
+        "positionENH": [
+          -1.2,
+          -2.0,
+          0
+        ],
+        "yawRadians": -1.5707963267948966,
+        "role": "dynamic-entry-leaf-open"
+      },
+      "hingeENH": [
+        -1.2,
+        -0.8,
+        0
+      ],
+      "openState": "actual leaf at outward 90deg pose; motion/interlock not certified",
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -3.05
+          ],
+          [
+            0.0,
+            7.6
+          ]
+        ],
+        "lengthMetres": 10.649999999999999,
+        "sampleCount": 135,
+        "floorProbes": 1755,
+        "missingFloor": 0,
+        "clearanceProbes": 1755,
+        "blockedClearance": 0,
+        "sweepRays": 1206,
+        "blockedSweep": 0,
+        "maxStepRise": 0.021915398538112696,
+        "maxFootprintRelief": 0.021979130804538782,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "closedLeafRays": 15,
+        "closedLeafBlocked": 15,
+        "serializedSupportProbes": 1755,
+        "serializedSupportMaxError": 4.022336007047933e-07
+      }
+    }
+  ],
+  "supportTriangles": "support-triangles.json",
+  "supportPolicy": "exact low-structural ray candidates; not all faces walkable; canonical slope and capsule validation pending",
+  "state": "offline; source ship hull attachment, dynamic hatch opening and pressure/weather sealing not certified",
+  "runtime": "none; candidate for A/B mapping; no domain or authorized transport",
+  "license": "MIT source plus project-authored physical entrance/endcap"
+}
