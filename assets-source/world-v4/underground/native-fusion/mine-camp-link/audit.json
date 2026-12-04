@@ -1,0 +1,58 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 106,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 780,
+    "byType": {
+      "support": 156,
+      "headroom": 156,
+      "sweep": 468
+    },
+    "failed": 0
+  },
+  "regions": {
+    "passage": [
+      "uw.c.native-fusion.mine-camp-link.shell.passage.i00",
+      "uw.c.native-fusion.mine-camp-link.native.000",
+      "uw.c.native-fusion.mine-camp-link.native.001",
+      "uw.c.native-fusion.mine-camp-link.native.002",
+      "uw.c.native-fusion.mine-camp-link.native.003",
+      "uw.c.native-fusion.mine-camp-link.native.004",
+      "uw.c.native-fusion.mine-camp-link.native.005",
+      "uw.c.native-fusion.mine-camp-link.native.006",
+      "uw.c.native-fusion.mine-camp-link.native.007",
+      "uw.c.native-fusion.mine-camp-link.native.008",
+      "uw.c.native-fusion.mine-camp-link.native.009"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "passage",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/mine-camp-link/passage-lod0-3bb3164e0f04.glb",
+          "file": "passage-lod0-3bb3164e0f04.glb",
+          "sha256": "3bb3164e0f042bab7d3d22ad70195c723d210c206effe370c71c770adf948071",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12188
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/mine-camp-link/passage-lod0-3bb3164e0f04.glb",
+          "file": "passage-lod0-3bb3164e0f04.glb",
+          "sha256": "3bb3164e0f042bab7d3d22ad70195c723d210c206effe370c71c770adf948071",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12188
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 10,
+  "nativeInstanceTriangles": 2764,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

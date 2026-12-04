@@ -14,7 +14,7 @@ function readA(rel){
  new Function('require','module','exports',outputText)(name=>readA(path.posix.normalize(path.posix.join(path.posix.dirname(rel),name))+'.ts'),module,module.exports);
  return module.exports;
 }
-const {validateChunk}=readA('src/shared/world-v4/validate.ts');
+const {validateChunk,validateWorld}=readA('src/shared/world-v4/validate.ts');
 const {quatToRender}=readA('src/shared/world-v4/coordinates.ts');
 const {parseCollisionSidecar,toSupportColliders}=readA('src/client/engine/physics/collision-sidecar.ts');
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -80,3 +80,26 @@ for(const name of ['mine-m1','cave-falls','dwarf-column-hall']){
   assert.ok(recipe.portals.every(p=>p.authority==='unbound'));
  });
 }
+test('real mine to four-building camp candidate world stays chunked and unmounted',()=>{
+ const dir=path.join(src,'native-assembly/mine-camp'),a=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));
+ const report=validateWorld(a.world,a.chunks);assert.equal(report.ok,true,JSON.stringify(report.errors));assert.equal(report.warnings.length,0,JSON.stringify(report.warnings));
+ assert.equal(a.candidateOnly,true);assert.equal(a.chunks.length,7);
+ assert.equal(r.triangleRayAudit.failed,0);assert.equal(r.dormitoryStairFailures,0);
+ assert.equal(r.paths.length,5);assert.equal(r.dormitoryStairRays,108);
+ for(const c of a.chunks){
+  assert.ok(c.bounds.max[0]-c.bounds.min[0]<64&&c.bounds.max[1]-c.bounds.min[1]<64);
+  for(const d of c.assets){
+   for(const l of d.visual.lods)assert.ok(fs.statSync(fromUri(l.uri)).isFile());
+   parseCollisionSidecar(json(fromUri(d.collision.uri)),d.assetId);
+  }
+  assert.ok(c.instances.every(i=>i.stateBinding===undefined));
+ }
+ assert.deepEqual(a.placements.find(p=>p.pack==='mine-camp-link').offsetENH,[33,10.5,0]);
+ assert.deepEqual(a.placements.find(p=>p.pack==='camp-campus').offsetENH,[39,5,0]);
+ const side=parseCollisionSidecar(json(path.join(dir,'placement-support.json')),'uw.c.mine-camp.offline');
+ const union=toSupportColliders(side,'mine-camp.offline');assert.equal(union.truncated,false);
+ for(const p of [[32.9,10.5],[33,10.5],[33.1,10.5],[38.9,10.5],[39,10.5],[39.1,10.5]]){
+  assert.ok(union.floors.some(f=>Math.abs(f.topH)<.001&&f.footprint.west<=p[0]&&f.footprint.east>=p[0]&&f.footprint.south<=p[1]&&f.footprint.north>=p[1]),'missing support at seam '+p);
+ }
+ assert.ok(a.portals.every(p=>p.authority==='unbound'));
+});
