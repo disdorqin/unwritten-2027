@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r3-palace-guard-2-1-extended.shell.wall-W",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.18,
+        0.0,
+        -21.5
+      ],
+      "max": [
+        0.18,
+        8.5,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.0,
+        -48.0
+      ],
+      "max": [
+        0.18,
+        8.5,
+        -26.5
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        3.8,
+        -26.5
+      ],
+      "max": [
+        0.18,
+        8.5,
+        -21.5
+      ]
+    },
+    {
+      "min": [
+        0.03,
+        0.0,
+        -21.48
+      ],
+      "max": [
+        0.45,
+        3.8,
+        -21.06
+      ]
+    },
+    {
+      "min": [
+        0.03,
+        0.0,
+        -26.94
+      ],
+      "max": [
+        0.45,
+        3.8,
+        -26.52
+      ]
+    }
+  ]
+}

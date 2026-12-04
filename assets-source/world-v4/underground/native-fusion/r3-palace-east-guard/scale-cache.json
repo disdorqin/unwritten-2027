@@ -1,0 +1,26 @@
+{
+  "key": "c34bf57a234c881c045df5f4b4d71f2966a5a4e11c458dca50155411dacab385",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/ceiling.collider.json": "d29e0707585990d5ecd510c7f7f2c0a90f4f220c9f1a45cc991c6848b942554a",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/floor.collider.json": "151b192496972b819b2b0433df4cecee9357b443633a20e409d7710fd9036aa9",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/lamps.collider.json": "d6b3e6474ee52c99ef00aa5acf6616d06736a386ea36fee24bc0d4c7f85e3d8c",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-E-lod0-8320f8ecb0b8.glb": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-E.collider.json": "028f620284b3a810f3bd20ee0099e149c0b4271ae3fd84b5530f8fa392439951",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-N.collider.json": "b90d30973d97954128b15768c8ec419b32dc5d15789dc2562249fa834d99f0d7",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-S-lod0-50d70e526dda.glb": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-S.collider.json": "b244c582f781b830fdac9b7ee7b825434f6af03d46af74ed5b3234eb3e23eb4b",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-W-lod0-c894fedd0397.glb": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/wall-W.collider.json": "a3a3f5b5386c2eb4cb3dd853835a6133d48a0e040e47c2a09cb71568d3a4a26d",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/workroom-partition-lod0-10a2dea681e0.glb": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+    "public/models/world-v4/underground/native-fusion/r3-palace-east-guard/workroom-partition.collider.json": "91a6b88fed87bd85ba900564333041f6f38afd08db0c262d110f97093cc81cdb",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}
