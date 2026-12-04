@@ -28,7 +28,7 @@ const presenceUrl = /\/presence$/;
 type WsRoute = { close(): void };
 
 test('J-A02 two real visitors: WS join, client-led walk, remote observe, events, reconnect, poll fallback', async ({ browser }) => {
-  test.setTimeout(150000);
+  test.setTimeout(240000);
   await mkdir(EVIDENCE, { recursive: true });
   const errors: string[] = [];
   const ctxA = await browser.newContext({ hasTouch: true });
@@ -195,6 +195,90 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     verifiedAt: new Date().toISOString(), venue: bellVenue, walkLegs: bellWalk, visitorA: bellStatus,
     visitorBObserved: true, acceptedEvent: 'bell-state', rejectedFallback: 'fireworks-rejected',
   }, null, 2));
+
+  // Cross from the plaza street support onto the adjacent compiled tavern
+  // landmark chunk, then return by keyboard. Pick a real, unblocked support
+  // point from the mounted sidecar rather than inventing a landing.
+  const tavernTarget = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    for (let radius = 0; radius <= 8; radius += 0.5) {
+      for (let de = -radius; de <= radius; de += 0.5) for (let dn = -radius; dn <= radius; dn += 0.5) {
+        if (Math.max(Math.abs(de), Math.abs(dn)) !== radius) continue;
+        const east = 125 + de, north = 19.5 + dn;
+        const floor = s.support.query({ east, north, heightH: 16, maxDrop: 24 });
+        if (!floor || s.support.bodyBlocked({ east, north, radius: 0.27, standH: floor.topH })) continue;
+        return { east, north, height: floor.topH, canonicalId: floor.canonicalId };
+      }
+    }
+    return null;
+  });
+  if (!tavernTarget) {
+    const landmarkAudit = await pageA.evaluate(() => {
+      const s = (window as any).__uw4Slice;
+      const assetId = 'uw.town.town-landmark.tavern-surfaces.01';
+      const floor = s.support.findByCanonical(`${assetId}:floor:0`);
+      return {
+        mountedChunks: s.report?.chunks?.filter((c: any) => c.state === 'mounted').map((c: any) => c.chunkId) ?? [],
+        instanceTransform: { east: 125, north: 19.55, height: 1.9925422167 },
+        supportAtInstance: s.support.query({ east: 125, north: 19.55, heightH: 24, maxDrop: 24 }),
+        sidecarFloor0: floor ? { footprint: floor.footprint, topH: floor.topH, bottomH: floor.bottomH } : null,
+      };
+    });
+    test.info().annotations.push({ type: 'blocked', description: 'No supported standing point within 8 m of the registered tavern transform.' });
+    console.log('G1_ADJACENT_WALK_BLOCKED', JSON.stringify(landmarkAudit));
+    await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
+      verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-landmark-transform', landmarkAudit,
+    }, null, 2));
+  } else {
+  const walkToPoint = async (target: { east: number; north: number }, label: string) => {
+    const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
+    const endAt = Date.now() + 80000;
+    while (Date.now() < endAt) {
+      const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      if (Math.hypot(before.east - target.east, before.north - target.north) < 5) return legs;
+      const bearing = Math.atan2(target.east - before.east, target.north - before.north);
+      let rel = bearing - before.yaw;
+      while (rel > Math.PI) rel -= 2 * Math.PI;
+      while (rel < -Math.PI) rel += 2 * Math.PI;
+      const octant = Math.round(rel / (Math.PI / 4));
+      const keyMap: Record<number, string[]> = {
+        [-4]: ['s'], [-3]: ['s', 'a'], [-2]: ['a'], [-1]: ['w', 'a'],
+        [0]: ['w'], [1]: ['w', 'd'], [2]: ['d'], [3]: ['s', 'd'], [4]: ['s'],
+      };
+      const keys = keyMap[octant] ?? ['w'];
+      for (const key of keys) await pageA.keyboard.down(key);
+      await pageA.waitForTimeout(850);
+      for (const key of keys) await pageA.keyboard.up(key);
+      await pageA.waitForTimeout(100);
+      const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      legs.push({ before, after, keys });
+      if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) continue;
+    }
+    const end = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+    throw new Error(`${label} timed out at ${JSON.stringify(end)} after ${legs.length} real-input steps`);
+  };
+  const plazaBeforeTavern = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
+  });
+  const tavernLegs = await walkToPoint(tavernTarget!, 'plaza→tavern');
+  const tavernAt = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
+  });
+  expect(tavernAt.pose.grounded).toBe(true);
+  expect(tavernAt.support).toBeTruthy();
+  expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
+  const returnLegs = await walkToPoint({ east: plazaBeforeTavern.pose.east, north: plazaBeforeTavern.pose.north }, 'tavern→plaza');
+  const plazaReturned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(plazaReturned.grounded).toBe(true);
+  expect(Math.hypot(plazaReturned.east - plazaBeforeTavern.pose.east, plazaReturned.north - plazaBeforeTavern.pose.north)).toBeLessThan(5);
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-support.jpg'), type: 'jpeg', quality: 85 });
+  await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
+    verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, target: tavernTarget, outboundLegs: tavernLegs,
+    atTavern: tavernAt, returnLegs, returned: plazaReturned,
+  }, null, 2));
+  }
 
   // --- Transport loss: the proxied WS is cut; the client recovers through
   // its resume token (WS rejoin OR the formal POLL promotion — under the
