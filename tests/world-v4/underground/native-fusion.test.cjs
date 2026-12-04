@@ -103,3 +103,24 @@ test('real mine to four-building camp candidate world stays chunked and unmounte
  }
  assert.ok(a.portals.every(p=>p.authority==='unbound'));
 });
+test('actual UV2 lightmap proof preserves original shell triangle buffers',()=>{
+ const dir=path.join(out,'native-lighting/mine-camp-link'),e=json(path.join(src,'native-lighting/mine-camp-link/bake.json'));
+ const m=json(path.join(out,'native-fusion/mine-camp-link/mine-camp-link.chunk.json'));
+ const a=m.assets.find(a=>a.assetId===e.sourceAssetId);
+ const original=fs.readFileSync(fromUri(a.visual.lods[0].uri)),uv2=fs.readFileSync(path.join(dir,'passage-uv2.glb'));
+ const parse=b=>{const n=b.readUInt32LE(12);return {j:JSON.parse(b.toString('utf8',20,20+n)),bin:b.subarray(28+n)}};
+ const p=parse(original),q=parse(uv2);
+ assert.equal(sha(original),e.sourceSha256);assert.equal(sha(uv2),e.uv2Sha256);
+ assert.ok(q.bin.subarray(0,p.bin.length).equals(p.bin));
+ for(const mesh of q.j.meshes)for(const prim of mesh.primitives){
+  const u=q.j.accessors[prim.attributes.TEXCOORD_1],v=q.j.bufferViews[u.bufferView];
+  assert.equal(u.count,q.j.accessors[prim.attributes.POSITION].count);
+  assert.equal(u.type,'VEC2');
+  for(let i=0;i<u.count*2;i++){const x=q.bin.readFloatLE(v.byteOffset+i*4);assert.ok(x>=0&&x<=1)}
+ }
+ const png=fs.readFileSync(path.join(dir,e.texture));
+ assert.equal(sha(png),e.sha256);assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);
+ assert.equal(e.texCoord,1);assert.equal(e.candidateOnly,true);assert.ok(e.nonzeroIslandFraction>.25);
+ assert.ok(e.irradianceStd>0);assert.equal(e.actualOccluderMeshes,10);assert.equal(e.lightCount,2);
+ assert.ok(e.bakeEngine.includes('DIRECT+INDIRECT'));
+});
