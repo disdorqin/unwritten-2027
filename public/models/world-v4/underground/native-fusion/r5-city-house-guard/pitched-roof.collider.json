@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.pitched-roof",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.48,
+        4.18,
+        -9.55
+      ],
+      "max": [
+        4.5,
+        6.19,
+        0.55
+      ]
+    },
+    {
+      "min": [
+        4.5,
+        4.18,
+        -9.55
+      ],
+      "max": [
+        9.48,
+        6.19,
+        0.55
+      ]
+    }
+  ]
+}

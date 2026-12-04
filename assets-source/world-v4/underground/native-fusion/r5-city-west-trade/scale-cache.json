@@ -1,0 +1,30 @@
+{
+  "key": "2e5731f323c5ccaea2a8d30153567118e439bc8cd8f4c806a766ccd67e23d444",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling-lod0-f0fcf12d4dcf.glb": "f0fcf12d4dcf525acb2e4e4fe59ca006efa6ea2292f598f029299291d9af2823",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/ceiling.collider.json": "969611c3de589a05ed80ea8b566b858f38ae26b027fd984548007c3e969b91c6",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/floor-lod0-a4cd0be48be7.glb": "a4cd0be48be77e81cdd69330eee0925cb7086c3284e711df538367777fa395d2",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/floor.collider.json": "79e1fb0ec140a89b9eb9177de8d65df32aebc3c37c25b420b5699fd42033ff0e",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/lamps.collider.json": "d508111e39214cb7a874f8d4fa3fcc6a65fd2f9e7a317d4113d97b340d19bd82",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture-lod0-82c71ba0ec5d.glb": "82c71ba0ec5dec9fcd5da28ac570fbb4239842ac2ec71bb5936406a83fca7f24",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/market-furniture.collider.json": "57a970474d80db02ea79e6be6886d5c2b13c89fe67cb3e871054d75512897f8f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb-lod0-75f5dddc34e5.glb": "75f5dddc34e50bcf0de5100a02b4d0428bc2e0c5148460d44047b8dc5c0ff5a0",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/street-kerb.collider.json": "e83ede9bb0f88694f22922252f8f5b3027fea998cd84307c2fbf560544509c1f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E-lod0-ecbb4c40c928.glb": "ecbb4c40c92838744b56e148e02385b80d2d98ddb8c303b79c1ff848abdb14f7",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-E.collider.json": "2868b9ece1fee0c96b1ff21e8db6b3cd4bc158fb408d0b208a8473f74494615f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N-lod0-f3be276ca384.glb": "f3be276ca384719c99bb289b1d763415de8ff9e55e46eaaf8b30ab94368eeb8f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-N.collider.json": "69182594dd4959918130ff323dc2c72c72b79ee3137d7228bb48cecb24c96531",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S-lod0-ccc6960d016a.glb": "ccc6960d016ab69258beee27ccf6bf592fc26f1d77f7c69a2244e6bcaeafbd0f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-S.collider.json": "2364356ddb9f3e4bcaae341b2794a97978bb7f8962cfe97b6e10eb44f98c616b",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W-lod0-72b098e1c544.glb": "72b098e1c544831f0a24aea5fc306f8bffe9dd540609bdcd739377003280a18f",
+    "public/models/world-v4/underground/native-fusion/r5-city-west-trade/wall-W.collider.json": "2322218fb8a499a1ccb0ba906d4b66896a4f413ff135aa23d5b7995b78f00603",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json": "fc0c9f602db97a32973a63d1aac18a1806c7b54b96fb77e3d87ce8a0636f5f60"
+  }
+}

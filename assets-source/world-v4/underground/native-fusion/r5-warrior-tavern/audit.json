@@ -1,0 +1,412 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "chimney": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.chimney.i00"
+    ],
+    "door-arch": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.door-arch.i00"
+    ],
+    "door-leaf": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf.i00"
+    ],
+    "eaves": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.eaves.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.facade.i00"
+    ],
+    "facade-quoins": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.facade-quoins.i00"
+    ],
+    "gable": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.gable.i00"
+    ],
+    "gable-timber": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.gable-timber.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.interior.i00"
+    ],
+    "lintel-emblem": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.lintel-emblem.i00"
+    ],
+    "pitched-roof": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.pitched-roof.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.porch.i00"
+    ],
+    "roof-courses": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.roof-courses.i00"
+    ],
+    "roof-ridge": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.roof-ridge.i00"
+    ],
+    "tavern-sign": [
+      "uw.c.native-fusion.r5-warrior-tavern.shell.tavern-sign.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "chimney",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/chimney-lod0-3d6e2fefd675.glb",
+          "file": "chimney-lod0-3d6e2fefd675.glb",
+          "sha256": "3d6e2fefd675b5d05b63328cdb91b5dbd99e5449d7433673b95bd611f7ad3210",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 6184
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/chimney-lod0-3d6e2fefd675.glb",
+          "file": "chimney-lod0-3d6e2fefd675.glb",
+          "sha256": "3d6e2fefd675b5d05b63328cdb91b5dbd99e5449d7433673b95bd611f7ad3210",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 6184
+        }
+      ]
+    },
+    {
+      "region": "door-arch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-arch-lod0-822f62f0bb17.glb",
+          "file": "door-arch-lod0-822f62f0bb17.glb",
+          "sha256": "822f62f0bb179abd43f4453842a2797c0e4ea55dc04b672bc41ccf2271813a94",
+          "triangles": 276,
+          "materials": 1,
+          "bytes": 29728
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-arch-lod0-822f62f0bb17.glb",
+          "file": "door-arch-lod0-822f62f0bb17.glb",
+          "sha256": "822f62f0bb179abd43f4453842a2797c0e4ea55dc04b672bc41ccf2271813a94",
+          "triangles": 276,
+          "materials": 1,
+          "bytes": 29728
+        }
+      ]
+    },
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        }
+      ]
+    },
+    {
+      "region": "eaves",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/eaves-lod0-aca247493a87.glb",
+          "file": "eaves-lod0-aca247493a87.glb",
+          "sha256": "aca247493a877e41f149666f191c4c4b4588337388b8fd63b0dfd1b0eb28978d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4408
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/eaves-lod0-aca247493a87.glb",
+          "file": "eaves-lod0-aca247493a87.glb",
+          "sha256": "aca247493a877e41f149666f191c4c4b4588337388b8fd63b0dfd1b0eb28978d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4408
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-lod0-420544637ec2.glb",
+          "file": "facade-lod0-420544637ec2.glb",
+          "sha256": "420544637ec2c693a4152d75d8aab9e73ef6943c39a312d0ce4d1acf51a05039",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16828
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-lod0-420544637ec2.glb",
+          "file": "facade-lod0-420544637ec2.glb",
+          "sha256": "420544637ec2c693a4152d75d8aab9e73ef6943c39a312d0ce4d1acf51a05039",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16828
+        }
+      ]
+    },
+    {
+      "region": "facade-quoins",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-quoins-lod0-623de23f5c70.glb",
+          "file": "facade-quoins-lod0-623de23f5c70.glb",
+          "sha256": "623de23f5c70d04f52c836db02e0814d74065cfe1dea0eb27ed6f989b09fd8db",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-quoins-lod0-623de23f5c70.glb",
+          "file": "facade-quoins-lod0-623de23f5c70.glb",
+          "sha256": "623de23f5c70d04f52c836db02e0814d74065cfe1dea0eb27ed6f989b09fd8db",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14100
+        }
+      ]
+    },
+    {
+      "region": "gable",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-lod0-0a59ff267f6d.glb",
+          "file": "gable-lod0-0a59ff267f6d.glb",
+          "sha256": "0a59ff267f6d8f1c9a9f42b25875a25c10debc55d0b85d0c25c605275ff215d1",
+          "triangles": 16,
+          "materials": 1,
+          "bytes": 3920
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-lod0-0a59ff267f6d.glb",
+          "file": "gable-lod0-0a59ff267f6d.glb",
+          "sha256": "0a59ff267f6d8f1c9a9f42b25875a25c10debc55d0b85d0c25c605275ff215d1",
+          "triangles": 16,
+          "materials": 1,
+          "bytes": 3920
+        }
+      ]
+    },
+    {
+      "region": "gable-timber",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-timber-lod0-91c2c0e80e88.glb",
+          "file": "gable-timber-lod0-91c2c0e80e88.glb",
+          "sha256": "91c2c0e80e888329aece0056c83440c9afe68aae02d009403d4a7bd1176e3c0e",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6916
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-timber-lod0-91c2c0e80e88.glb",
+          "file": "gable-timber-lod0-91c2c0e80e88.glb",
+          "sha256": "91c2c0e80e888329aece0056c83440c9afe68aae02d009403d4a7bd1176e3c0e",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6916
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/interior-lod0-8721575775c8.glb",
+          "file": "interior-lod0-8721575775c8.glb",
+          "sha256": "8721575775c80d138517f41c22b6f3bf68883026eb879e4f979b139715dffafd",
+          "triangles": 924,
+          "materials": 9,
+          "bytes": 103760
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/interior-lod1-0843d7071da5.glb",
+          "file": "interior-lod1-0843d7071da5.glb",
+          "sha256": "0843d7071da5976a5a85ebdfebcf3bb410edf14f42f32d1074d6f142877cc91b",
+          "triangles": 812,
+          "materials": 8,
+          "bytes": 92920
+        }
+      ]
+    },
+    {
+      "region": "lintel-emblem",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/lintel-emblem-lod0-94ca1adc1d29.glb",
+          "file": "lintel-emblem-lod0-94ca1adc1d29.glb",
+          "sha256": "94ca1adc1d29894ff27ebd02aa8408998586635568b6c59dfd224e8f6a5e9f29",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2636
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/lintel-emblem-lod0-94ca1adc1d29.glb",
+          "file": "lintel-emblem-lod0-94ca1adc1d29.glb",
+          "sha256": "94ca1adc1d29894ff27ebd02aa8408998586635568b6c59dfd224e8f6a5e9f29",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2636
+        }
+      ]
+    },
+    {
+      "region": "pitched-roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/pitched-roof-lod0-1e9c73cbb3b3.glb",
+          "file": "pitched-roof-lod0-1e9c73cbb3b3.glb",
+          "sha256": "1e9c73cbb3b39fc2a55e64d339ddd0f0795ef1b3503b04dead5a40d78225cf92",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4532
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/pitched-roof-lod0-1e9c73cbb3b3.glb",
+          "file": "pitched-roof-lod0-1e9c73cbb3b3.glb",
+          "sha256": "1e9c73cbb3b39fc2a55e64d339ddd0f0795ef1b3503b04dead5a40d78225cf92",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4532
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/porch-lod0-57f28498a088.glb",
+          "file": "porch-lod0-57f28498a088.glb",
+          "sha256": "57f28498a0886edf07807cc565adc47f1e286cc3b37d1cecab97332ed09d9bb8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/porch-lod0-57f28498a088.glb",
+          "file": "porch-lod0-57f28498a088.glb",
+          "sha256": "57f28498a0886edf07807cc565adc47f1e286cc3b37d1cecab97332ed09d9bb8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "roof-courses",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-courses-lod0-41852006bb4a.glb",
+          "file": "roof-courses-lod0-41852006bb4a.glb",
+          "sha256": "41852006bb4a03a03cdf14365a587778879256dee1dd85a792af75a885e77478",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21328
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-courses-lod0-41852006bb4a.glb",
+          "file": "roof-courses-lod0-41852006bb4a.glb",
+          "sha256": "41852006bb4a03a03cdf14365a587778879256dee1dd85a792af75a885e77478",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21328
+        }
+      ]
+    },
+    {
+      "region": "roof-ridge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-ridge-lod0-6bcba6bb9ae2.glb",
+          "file": "roof-ridge-lod0-6bcba6bb9ae2.glb",
+          "sha256": "6bcba6bb9ae2df752fb83bf99a587c0647695272b23f1d7fd9b7f805da5bcf9b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-ridge-lod0-6bcba6bb9ae2.glb",
+          "file": "roof-ridge-lod0-6bcba6bb9ae2.glb",
+          "sha256": "6bcba6bb9ae2df752fb83bf99a587c0647695272b23f1d7fd9b7f805da5bcf9b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3300
+        }
+      ]
+    },
+    {
+      "region": "tavern-sign",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/tavern-sign-lod0-102a1db777ab.glb",
+          "file": "tavern-sign-lod0-102a1db777ab.glb",
+          "sha256": "102a1db777abc3c79dc51eeceaa7fe50238783a13c6ed7ec94b48c3f8576728d",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 5504
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/tavern-sign-lod0-102a1db777ab.glb",
+          "file": "tavern-sign-lod0-102a1db777ab.glb",
+          "sha256": "102a1db777abc3c79dc51eeceaa7fe50238783a13c6ed7ec94b48c3f8576728d",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 5504
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

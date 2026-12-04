@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-river-docks.shell.dock",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        13.6,
+        0.0,
+        -16.4
+      ],
+      "max": [
+        16.8,
+        0.3,
+        -13.6
+      ]
+    },
+    {
+      "min": [
+        13.6,
+        0.0,
+        -34.4
+      ],
+      "max": [
+        16.8,
+        0.3,
+        -31.6
+      ]
+    },
+    {
+      "min": [
+        31.2,
+        0.0,
+        -16.4
+      ],
+      "max": [
+        34.4,
+        0.3,
+        -13.6
+      ]
+    },
+    {
+      "min": [
+        31.2,
+        0.0,
+        -34.4
+      ],
+      "max": [
+        34.4,
+        0.3,
+        -31.6
+      ]
+    }
+  ]
+}

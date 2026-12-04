@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.6,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.6,
+      9.67,
+      7.1455
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.chimney",
+      "owner": "C",
+      "revision": "3d6e2fefd675b5d0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/chimney-lod0-3d6e2fefd675.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/chimney-lod0-3d6e2fefd675.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.2,
+            7.2,
+            4.54875
+          ],
+          "max": [
+            8.3,
+            8.3,
+            7.1455
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/chimney.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-arch",
+      "owner": "C",
+      "revision": "822f62f0bb179abd",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-arch-lod0-822f62f0bb17.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-arch-lod0-822f62f0bb17.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.115,
+            -0.475,
+            0.0
+          ],
+          "max": [
+            5.885,
+            -0.045,
+            2.50298
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-arch.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf",
+      "owner": "C",
+      "revision": "cf23b3d48c858af0",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf-lod0-cf23b3d48c85.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf-lod0-cf23b3d48c85.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.59,
+            0.0,
+            0.0
+          ],
+          "max": [
+            3.71,
+            1.5,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.eaves",
+      "owner": "C",
+      "revision": "aca247493a877e41",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/eaves-lod0-aca247493a87.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/eaves-lod0-aca247493a87.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.6,
+            -0.55,
+            4.62
+          ],
+          "max": [
+            9.6,
+            9.55,
+            4.82
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/eaves.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade",
+      "owner": "C",
+      "revision": "420544637ec2c693",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-lod0-420544637ec2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-lod0-420544637ec2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.27,
+            -0.33,
+            0.0
+          ],
+          "max": [
+            9.27,
+            8.195,
+            3.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade-quoins",
+      "owner": "C",
+      "revision": "623de23f5c70d04f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-quoins-lod0-623de23f5c70.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-quoins-lod0-623de23f5c70.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.06,
+            -0.355,
+            0.09
+          ],
+          "max": [
+            8.94,
+            -0.105,
+            2.51
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/facade-quoins.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable",
+      "owner": "C",
+      "revision": "0a59ff267f6d8f1c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-lod0-0a59ff267f6d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-lod0-0a59ff267f6d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.78
+          ],
+          "max": [
+            9.48,
+            9.67,
+            6.63
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable-timber",
+      "owner": "C",
+      "revision": "91c2c0e80e888329",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-timber-lod0-91c2c0e80e88.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-timber-lod0-91c2c0e80e88.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.51308,
+            -0.675,
+            4.69095
+          ],
+          "max": [
+            9.51308,
+            9.575,
+            6.71905
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/gable-timber.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.interior",
+      "owner": "C",
+      "revision": "8721575775c80d13",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/interior-lod0-8721575775c8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/interior-lod1-0843d7071da5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.47,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.lintel-emblem",
+      "owner": "C",
+      "revision": "94ca1adc1d29894f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/lintel-emblem-lod0-94ca1adc1d29.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/lintel-emblem-lod0-94ca1adc1d29.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.225,
+            -0.445,
+            2.55
+          ],
+          "max": [
+            4.775,
+            -0.315,
+            2.85
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/lintel-emblem.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.pitched-roof",
+      "owner": "C",
+      "revision": "1e9c73cbb3b39fc2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/pitched-roof-lod0-1e9c73cbb3b3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/pitched-roof-lod0-1e9c73cbb3b3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.78
+          ],
+          "max": [
+            9.48,
+            9.55,
+            6.79
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/pitched-roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.porch",
+      "owner": "C",
+      "revision": "57f28498a0886edf",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/porch-lod0-57f28498a088.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/porch-lod0-57f28498a088.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.185
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.035
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-courses",
+      "owner": "C",
+      "revision": "41852006bb4a03a0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-courses-lod0-41852006bb4a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-courses-lod0-41852006bb4a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.02333,
+            -0.55,
+            5.11056
+          ],
+          "max": [
+            8.97667,
+            9.55,
+            6.65944
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-courses.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-ridge",
+      "owner": "C",
+      "revision": "6bcba6bb9ae2df75",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-ridge-lod0-6bcba6bb9ae2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-ridge-lod0-6bcba6bb9ae2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.35,
+            -0.55,
+            6.71
+          ],
+          "max": [
+            4.65,
+            9.55,
+            6.91
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/roof-ridge.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.tavern-sign",
+      "owner": "C",
+      "revision": "102a1db777abc3c7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-tavern/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/tavern-sign-lod0-102a1db777ab.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/tavern-sign-lod0-102a1db777ab.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.81,
+            -0.775,
+            2.225
+          ],
+          "max": [
+            8.49,
+            -0.49,
+            2.875
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/tavern-sign.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.chimney.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.chimney",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-arch.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-arch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.eaves.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.eaves",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade-quoins.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.facade-quoins",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable-timber.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.gable-timber",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.interior.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.interior",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.lintel-emblem.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.lintel-emblem",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.pitched-roof.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.pitched-roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.porch.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.porch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-courses.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-courses",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-ridge.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.roof-ridge",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-tavern.shell.tavern-sign.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.tavern-sign",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-tavern",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

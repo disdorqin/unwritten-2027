@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.chimney",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        7.31,
+        3.94875,
+        -8.19
+      ],
+      "max": [
+        8.19,
+        6.44625,
+        -7.31
+      ]
+    },
+    {
+      "min": [
+        7.2,
+        6.3655,
+        -8.3
+      ],
+      "max": [
+        8.3,
+        6.5455,
+        -7.2
+      ]
+    }
+  ]
+}

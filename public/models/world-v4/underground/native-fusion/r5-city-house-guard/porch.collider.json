@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.porch",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        3.0,
+        -0.185,
+        -0.0
+      ],
+      "max": [
+        6.0,
+        0.035,
+        2.0
+      ]
+    }
+  ],
+  "colliders": []
+}
