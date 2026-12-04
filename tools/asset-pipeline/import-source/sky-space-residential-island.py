@@ -8,8 +8,11 @@ import json,math,hashlib,itertools
 import numpy as np
 import trimesh
 ROOT=Path(__file__).resolve().parents[3]
-SRC=ROOT/'assets-source/world-v4/sky/residential-island-v1'
-PUB=ROOT/'public/models/world-v4/sky/residential-island-v1'
+import sys
+MAIN_LINK='--main-link' in sys.argv
+variant='residential-island-main-link-v2' if MAIN_LINK else 'residential-island-v1'
+SRC=ROOT/'assets-source/world-v4/sky'/variant
+PUB=ROOT/'public/models/world-v4/sky'/variant
 BASE=ROOT/'assets-source/world-v4/sky/three-source-v1'
 SRC.mkdir(parents=True,exist_ok=True);PUB.mkdir(parents=True,exist_ok=True)
 def load(p):return json.loads(p.read_text(encoding='utf-8'))
@@ -102,7 +105,7 @@ for (i,j),items in cells.items():
     for e in range(0,64,2):
       for n in range(0,64,2):
         ew=origin[0]+e+1;nw=origin[1]+n+1
-        road=abs(nw-64)<=4 or (abs(ew-192)<=4 and nw>=64) or (abs(ew-224)<=2.5 and 64<=nw<=97)
+        road=(MAIN_LINK and ((128<=ew<=132 and 28<=nw<=36) or (128<=ew<=132 and 32<=nw<=64))) or abs(nw-64)<=4 or (abs(ew-192)<=4 and nw>=64) or (abs(ew-224)<=2.5 and 64<=nw<=97)
         path=any(abs(ew-h['entranceENH'][0])<=2 and min(64,h['entranceENH'][1])-1<=nw<=max(64,h['entranceENH'][1])+1 for h in houses)
         plaza=(abs(ew-160)<11 and abs(nw-107)<11) or (abs(ew-224)<17 and abs(nw-111)<17)
         shade=((e*13+n*7+i*3+j)%11)-5
@@ -138,6 +141,7 @@ for (i,j),items in cells.items():
         base=origin[:2];aa=a+base;bb=b+base
         lo,hi=sorted([a[axis],b[axis]])
         gap=None
+        if MAIN_LINK and axis==1 and abs(aa[0]-128)<.001 and abs(bb[0]-128)<.001 and j==0:gap=32-base[1]
         if axis==1 and abs(aa[0]-256)<.001 and abs(bb[0]-256)<.001:gap=64-base[1]
         if axis==0 and abs(aa[1]-128)<.001 and abs(bb[1]-128)<.001:gap=192-base[0]
         spans=[(lo,hi)]
@@ -159,7 +163,7 @@ for (i,j),items in cells.items():
       'cliffVisualOnly':True,'supportHeight':0,'status':'offline'})
     aid='uw.sky.annex.'+id
     assets[aid]={'schemaVersion':1,'assetId':aid,'owner':'D','revision':sha(path)[:16],'kind':'fixed-static',
-      'source':{'path':'sky-space-residential-island.py','licenseId':'Project-authored','sourceRevision':'residential-island-v1'},
+      'source':{'path':'sky-space-residential-island.py','licenseId':'Project-authored','sourceRevision':variant},
       'visual':{'lods':[{'level':0,'uri':'/'+path.relative_to(ROOT/'public').as_posix()}],'materialFamily':'sky-storybook','bounds':bounds},
       'collision':{'uri':cp.relative_to(ROOT).as_posix(),'supportRequired':True},'anchors':[],'dependencies':[]}
     items.insert(0,inst(aid,'annex-'+id,origin))
@@ -172,10 +176,10 @@ for (i,j),items in cells.items():
     for x in items:x.update({'domainId':'sky','chunkId':chunk})
     manifest={'schemaVersion':1,'chunkId':chunk,'domainId':'sky','bounds':{'min':(origin+[0,0,-42]).tolist(),'max':(origin+[64,64,34]).tolist()},'assets':[assets[a] for a in sorted(used)],'instances':items}
     dump(SRC/(chunk+'.chunk.json'),manifest)
-dump(SRC/'index.json',{'schemaVersion':1,'state':'offline provisional; two new annex-only bridge ports require functional-islands-v1; no authorized old-city entry; alternative extension, do not duplicate street-p01','domainId':'sky','sizeENH':[128,128],'candidateOriginENH':[E0,N0,H],
+dump(SRC/'index.json',{'schemaVersion':1,'state':'offline replacement, mount instead of residential-island-v1 with main island and functional annexes atomically; no old-city entry' if MAIN_LINK else 'offline provisional; two new annex-only bridge ports require functional-islands-v1; no authorized old-city entry; alternative extension, do not duplicate street-p01','domainId':'sky','sizeENH':[128,128],'candidateOriginENH':[E0,N0,H],
     'chunks':[f'sky-v4-annex-{i}-{j}.chunk.json' for i,j in cells],
     'houses':houses,'terrainSupport':'4 exact 64m planar tiles; perimeter except two bridge ports, cliff visual only',
-    'bridgePorts':[{'id':'workshop','positionENH':[256,64,H],'width':8,'requires':'functional-islands-v1'},{'id':'ecology','positionENH':[192,128,H],'width':8,'requires':'functional-islands-v1'}],
+    'bridgePorts':[{'id':'workshop','positionENH':[256,64,H],'width':8,'requires':'functional-islands-v1'},{'id':'ecology','positionENH':[192,128,H],'width':8,'requires':'functional-islands-v1'}]+([{'id':'main-island','positionENH':[128,32,H],'width':8,'requires':'main-island-r2'}] if MAIN_LINK else []),
     'landmarks':['academy-full-v1 two-level interior candidate, replaces cutaway shell','gothic-tower P2 exterior only'],
     'academy':{'assembly':'assets-source/world-v4/sky/academy-full-v1/assembly.json','placementCandidateENH':academy['placementCandidateENH'],'yawRadians':angle,'occupiedBounds':body,'components':len(academy['components'])},
     'counts':{'dwellings':len(houses),'instances':sum(len(c) for c in cells.values())}})

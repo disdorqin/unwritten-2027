@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2--6--2-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -384.0,
+      -128.0,
+      659.7200651802694
+    ],
+    "max": [
+      -317.46969869383173,
+      -64.0,
+      758.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.main-terrain--6--2",
+      "owner": "D",
+      "revision": "7b0636416696d88c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--2-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--2-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -90.27993481973058
+          ],
+          "max": [
+            64.0,
+            64.0,
+            0.0
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/main-terrain--6--2.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4101",
+      "owner": "D",
+      "revision": "e159067608951ec8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4101",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.8440220556247624,
+            -3.5622664268222755,
+            0.0
+          ],
+          "max": [
+            3.313219692209618,
+            2.4450061348707304,
+            8.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "new-tree-20",
+      "assetId": "uw.sky.tree.4103",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--6--2-0",
+      "transform": {
+        "position": [
+          -376.0,
+          -97.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.6569865987187891,
+          0,
+          0.7539022543433046
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "new-tree-21",
+      "assetId": "uw.sky.tree.4101",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--6--2-0",
+      "transform": {
+        "position": [
+          -322.0,
+          -100.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.8756667135928823,
+          0,
+          0.4829159416559378
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "main-terrain--6--2",
+      "assetId": "uw.sky.main-island-r2.main-terrain--6--2",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--6--2-0",
+      "transform": {
+        "position": [
+          -384.0,
+          -128.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2-1-2-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      58.0,
+      117.2,
+      704.5295053698835
+    ],
+    "max": [
+      120.18,
+      192.0,
+      757.9
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.main-terrain-1-2",
+      "owner": "D",
+      "revision": "084711437ffcbc7d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.0,
+            -45.470494630116434
+          ],
+          "max": [
+            56.18,
+            64.0,
+            1.14
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/main-terrain-1-2.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.star-view-terrace",
+      "owner": "D",
+      "revision": "bc9292480744791a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/star-view-terrace-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/star-view-terrace-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -11.0,
+            -15.8,
+            0.0
+          ],
+          "max": [
+            11.0,
+            9.0,
+            7.8999999999999995
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/star-view-terrace.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "star-view-terrace",
+      "assetId": "uw.sky.main-island-r2.star-view-terrace",
+      "domainId": "sky",
+      "chunkId": "main-island-r2-1-2-0",
+      "transform": {
+        "position": [
+          69.0,
+          133.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "main-terrain-1-2",
+      "assetId": "uw.sky.main-island-r2.main-terrain-1-2",
+      "domainId": "sky",
+      "chunkId": "main-island-r2-1-2-0",
+      "transform": {
+        "position": [
+          64.0,
+          128.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

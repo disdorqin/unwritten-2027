@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2-1-0-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      63.86862446691439,
+      -0.005889434907919711,
+      726.984480156482
+    ],
+    "max": [
+      128.0625,
+      64.0,
+      751.2400000095367
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.bridge64",
+      "owner": "D",
+      "revision": "d13cf5b4b26bc8eb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D project bridge geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/bridge-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/bridge-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.5,
+            -4.110000133514404,
+            -5.582866191864014
+          ],
+          "max": [
+            64.5,
+            4.110000133514404,
+            1.2400000095367432
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/bridge-support.json",
+        "supportRequired": true
+      },
+      "anchors": [
+        {
+          "id": "start",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "end",
+          "position": [
+            64,
+            0,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.main-terrain-1-0",
+      "owner": "D",
+      "revision": "45b2029ba94cf4ec",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-0-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-0-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.13137553308561017,
+            -0.005889434907919711,
+            -23.015519843517943
+          ],
+          "max": [
+            56.18,
+            64.0,
+            1.14
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/main-terrain-1-0.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "main-residential-bridge",
+      "assetId": "uw.sky.annex.bridge64",
+      "domainId": "sky",
+      "chunkId": "main-island-r2-1-0-0",
+      "transform": {
+        "position": [
+          120.0,
+          32.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          0.125,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "main-terrain-1-0",
+      "assetId": "uw.sky.main-island-r2.main-terrain-1-0",
+      "domainId": "sky",
+      "chunkId": "main-island-r2-1-0-0",
+      "transform": {
+        "position": [
+          64.0,
+          0.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
