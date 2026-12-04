@@ -308,6 +308,8 @@ try {
       const target = { east: pt[0], north: pt[1] };
       const result = await walkTo(target, { eps, deadlineMs: perLegDeadlineMs, label: `${label}#${i}` });
       legs.push({ i, target, ok: result.ok, reason: result.reason ?? null, foot: result.foot, steps: result.steps });
+      if(label==='gapIn'||label==='gapOut')save('j-b02-p0-fence-progress.json',{mode,label,legs,foot:result.foot,
+        diagnostics:(await diag()),pageErrors:errors.slice(-5)});
       console.log(`B_${label.toUpperCase()}`, JSON.stringify(legs.at(-1)).slice(0, 220));
       if (!result.ok) break;
     }
@@ -553,7 +555,9 @@ try {
       const inLegs = await followPath(inPath, { eps: 1.2, perLegDeadlineMs: 90000, label: 'gapIn' });
       const afterIn = (await rt()).foot;
       const crossedIn = afterIn.east < fenceX - 3;
-      const outPath = [[-17.5, 159.05], [0, 159], [fenceX + 8, 159]];
+      // Walk the doorway/fence corridor as short, centreline legs. A single
+      // long target lets generic stuck-avoidance sidestep into the wall pocket.
+      const outPath = [[-68.5,159.2],[-62,159.2],[-45,159.1],[-30,159.1],[-21,159.05],[-17.5,159.05],[0,159],[fenceX+8,159]];
       const outLegs = crossedIn ? await followPath(outPath, { eps: 1.2, perLegDeadlineMs: 90000, label: 'gapOut' }) : [];
       const afterOut = (await rt()).foot;
       const exited = afterOut.east > fenceX + 4;
