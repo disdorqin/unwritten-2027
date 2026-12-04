@@ -1,0 +1,1737 @@
+{
+  "source": "vki_rooms_dwarf.py",
+  "upstreamRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "coordinateFrame": "local E/N/H metres; not placed",
+  "parts": [
+    {
+      "region": "interior",
+      "mat": "floor",
+      "c": [
+        4.5,
+        4.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        9,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        0,
+        4.5,
+        2.2
+      ],
+      "s": [
+        0.28,
+        9,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        9,
+        4.5,
+        2.2
+      ],
+      "s": [
+        0.28,
+        9,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        4.5,
+        9,
+        2.2
+      ],
+      "s": [
+        9,
+        0.28,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        1.8,
+        0,
+        2.2
+      ],
+      "s": [
+        3.6,
+        0.28,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        7.2,
+        0,
+        2.2
+      ],
+      "s": [
+        3.6,
+        0.28,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        4.5,
+        0,
+        3.325
+      ],
+      "s": [
+        1.8,
+        0.28,
+        2.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        3.53,
+        -0.16,
+        1.125
+      ],
+      "s": [
+        0.12,
+        0.18,
+        2.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        5.47,
+        -0.16,
+        1.125
+      ],
+      "s": [
+        0.12,
+        0.18,
+        2.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        -0.16,
+        2.32
+      ],
+      "s": [
+        2.1,
+        0.2,
+        0.16
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "rock",
+      "c": [
+        4.5,
+        4.5,
+        4.58
+      ],
+      "s": [
+        9.22,
+        9.22,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        0.4,
+        4.5,
+        4.24
+      ],
+      "s": [
+        0.28,
+        8.7,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        0.4,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        0.4,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        8.6,
+        4.5,
+        4.24
+      ],
+      "s": [
+        0.28,
+        8.7,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        8.6,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        8.6,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        1,
+        4.24
+      ],
+      "s": [
+        8.6,
+        0.28,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        8,
+        4.24
+      ],
+      "s": [
+        8.6,
+        0.28,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "porch",
+      "mat": "stone",
+      "c": [
+        4.5,
+        -1.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "door-leaf",
+      "mat": "wood",
+      "c": [
+        3.65,
+        0.75,
+        1.1
+      ],
+      "s": [
+        0.12,
+        1.5,
+        2.2
+      ],
+      "role": "dynamic",
+      "detail": false,
+      "tag": "leaf"
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        1.92,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        2.48,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        1.92,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        2.48,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        2.2,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        3.06,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.18,
+        3.06,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.82,
+        3.06,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        1.5,
+        2.76,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.05,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.5,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.95,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        5.12,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        5.68,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        5.12,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        5.68,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        5.4,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        6.26,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.18,
+        6.26,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.82,
+        6.26,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        1.5,
+        5.96,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.05,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.5,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.95,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        7.62,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        0.86,
+        8.18,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        7.62,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        2.14,
+        8.18,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        7.9,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        1.5,
+        8.76,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.18,
+        8.76,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.82,
+        8.76,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        1.5,
+        8.46,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.05,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.5,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        1.95,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        1.92,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        2.48,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        1.92,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        2.48,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        2.2,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        3.06,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.18,
+        3.06,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.82,
+        3.06,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        7.5,
+        2.76,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.05,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.5,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.95,
+        2.2,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        5.12,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        5.68,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        5.12,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        5.68,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        5.4,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        6.26,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.18,
+        6.26,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.82,
+        6.26,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        7.5,
+        5.96,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.05,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.5,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.95,
+        5.4,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        7.62,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        6.86,
+        8.18,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        7.62,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        8.14,
+        8.18,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        7.9,
+        0.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        7.5,
+        8.76,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.18,
+        8.76,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.82,
+        8.76,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "gold",
+      "c": [
+        7.5,
+        8.46,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.05,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.5,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "cloth",
+      "c": [
+        7.95,
+        7.9,
+        1.03
+      ],
+      "s": [
+        0.32,
+        0.28,
+        0.23
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    }
+  ],
+  "rooms": [
+    {
+      "id": "interior",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          9,
+          4.4
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "interior",
+      "point": [
+        4.5,
+        0,
+        0
+      ],
+      "width": 1.8,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "hinge": [
+      3.65,
+      0,
+      0
+    ],
+    "entry": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "return": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "service": [
+      4.5,
+      7.6,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "enter-service-return",
+      "points": [
+        [
+          4.5,
+          -1.4,
+          0
+        ],
+        [
+          4.5,
+          7.6,
+          0
+        ],
+        [
+          4.5,
+          -1.4,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      0.4,
+      2.1,
+      2.5
+    ],
+    [
+      8.6,
+      2.1,
+      2.5
+    ]
+  ],
+  "dependencies": [
+    "vki_fam_dwarf.py",
+    "vki_tex.py"
+  ],
+  "extra": {
+    "use": "market",
+    "doorState": "open-preview; unbound",
+    "legacyAuthority": "no NPC, commerce, or forge reward binding"
+  },
+  "textures": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  }
+}

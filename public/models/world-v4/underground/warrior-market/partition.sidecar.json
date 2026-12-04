@@ -1,0 +1,168 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "6bc987ad9097d866595d0ac821f08dcddabb397b4c56984c86d749c88bdf34f4",
+  "rooms": [
+    {
+      "id": "interior",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          9,
+          4.4
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "interior",
+      "point": [
+        4.5,
+        0,
+        0
+      ],
+      "width": 1.8,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "hinge": [
+      3.65,
+      0,
+      0
+    ],
+    "entry": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "return": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "service": [
+      4.5,
+      7.6,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "door-leaf",
+      "lod0": {
+        "bytes": 2704,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "68e27f3178adcb4b19fa890a7e69705c4348f6950cb15e1d17c24d932ca1c9b7"
+      },
+      "lod1": {
+        "bytes": 2704,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "68e27f3178adcb4b19fa890a7e69705c4348f6950cb15e1d17c24d932ca1c9b7"
+      }
+    },
+    {
+      "region": "interior",
+      "lod0": {
+        "bytes": 120032,
+        "triangles": 1092,
+        "materials": 9,
+        "sha256": "f15b5d8a33f449a900d7f8c1b16704b9e1c8733869d81d3dc36f0c4599441381"
+      },
+      "lod1": {
+        "bytes": 86588,
+        "triangles": 780,
+        "materials": 7,
+        "sha256": "78d41957ce7605dbe4c1b2bbe56b70f020d5854e2eb5f3cbc3231d3de2da015f"
+      }
+    },
+    {
+      "region": "porch",
+      "lod0": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "48c15aa676c8aec1a806c2fc1fd7091bf63c1975bc95f4cee9bf6a09d38d6ba5"
+      },
+      "lod1": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "48c15aa676c8aec1a806c2fc1fd7091bf63c1975bc95f4cee9bf6a09d38d6ba5"
+      }
+    }
+  ],
+  "routeSamples": 182,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "use": "market",
+    "doorState": "open-preview; unbound",
+    "legacyAuthority": "no NPC, commerce, or forge reward binding"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

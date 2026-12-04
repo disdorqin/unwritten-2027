@@ -1,0 +1,373 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "5f8fae434c3b0f46dc24c4bac41bbf409d2eb8b732e9e8fd52ff06039b90046b",
+  "rooms": [
+    {
+      "id": "chasm-bridge",
+      "bounds": [
+        [
+          0.0,
+          4.8,
+          0
+        ],
+        [
+          14.399999999999999,
+          24.0,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "column-hall",
+      "bounds": [
+        [
+          14.399999999999999,
+          7.199999999999999,
+          0
+        ],
+        [
+          33.6,
+          21.599999999999998,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "foundry",
+      "bounds": [
+        [
+          33.6,
+          9.6,
+          0
+        ],
+        [
+          43.199999999999996,
+          19.2,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "treasury",
+      "bounds": [
+        [
+          28.799999999999997,
+          2.4,
+          0
+        ],
+        [
+          38.4,
+          7.199999999999999,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "vestibule",
+      "bounds": [
+        [
+          19.2,
+          2.4,
+          0
+        ],
+        [
+          28.799999999999997,
+          7.199999999999999,
+          6.4
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "chasm-bridge",
+      "b": "column-hall",
+      "point": [
+        14.399999999999999,
+        15.6,
+        0
+      ],
+      "width": 2.4,
+      "height": 6.4,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "foundry",
+      "point": [
+        33.6,
+        13.2,
+        0
+      ],
+      "width": 1.9,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "vestibule",
+      "point": [
+        24.0,
+        7.199999999999999,
+        0
+      ],
+      "width": 3.4,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "treasury",
+      "point": [
+        32.4,
+        7.199999999999999,
+        0
+      ],
+      "width": 1.9,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "sealed-gate",
+      "point": [
+        24.0,
+        21.599999999999998,
+        0
+      ],
+      "width": 4.8,
+      "height": 4.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "column-hall": [
+      24.0,
+      14.4,
+      0
+    ],
+    "foundry": [
+      36.0,
+      13.2,
+      0
+    ],
+    "treasury": [
+      32.4,
+      5.4,
+      0
+    ],
+    "vestibule": [
+      24.0,
+      5.4,
+      0
+    ],
+    "entry": [
+      1.2,
+      15.6,
+      0
+    ],
+    "return": [
+      1.2,
+      15.6,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "chasm-bridge",
+      "lod0": {
+        "bytes": 122352,
+        "triangles": 1170,
+        "materials": 4,
+        "sha256": "b2d716d7de7da875e27f99baa92be7b6a052ae68fcfb072e61765fc0a65554ad"
+      },
+      "lod1": {
+        "bytes": 116340,
+        "triangles": 1110,
+        "materials": 4,
+        "sha256": "c74a4894cd4e0db359866814eeb31c228f0f9106a6080bffd4989effe81fcfca"
+      }
+    },
+    {
+      "region": "chasm-depth",
+      "lod0": {
+        "bytes": 18328,
+        "triangles": 168,
+        "materials": 1,
+        "sha256": "a87969dfe25417d32db8b579826c598ca7403238ddaef8a86be1449dac17d338"
+      },
+      "lod1": {
+        "bytes": 18328,
+        "triangles": 168,
+        "materials": 1,
+        "sha256": "a87969dfe25417d32db8b579826c598ca7403238ddaef8a86be1449dac17d338"
+      }
+    },
+    {
+      "region": "column-hall",
+      "lod0": {
+        "bytes": 253676,
+        "triangles": 2516,
+        "materials": 7,
+        "sha256": "db62cb9165ca407876b19f6f6686a14546257e41c29c8960f2735af9ccbb93c4"
+      },
+      "lod1": {
+        "bytes": 195660,
+        "triangles": 1908,
+        "materials": 7,
+        "sha256": "3fd7195ad0431ae7b0d4079356c100f711abed4d6128c5af6da1f465b9307f96"
+      }
+    },
+    {
+      "region": "foundry",
+      "lod0": {
+        "bytes": 132520,
+        "triangles": 1252,
+        "materials": 7,
+        "sha256": "ae4d0624e4a484c59da29f6323ec45fc5140aa0f1766fb70a407a3f36f58ac40"
+      },
+      "lod1": {
+        "bytes": 83388,
+        "triangles": 772,
+        "materials": 6,
+        "sha256": "598d111422828150f5d8f071de257581f6e28a5c987afb8ee531be7c54743468"
+      }
+    },
+    {
+      "region": "lava",
+      "lod0": {
+        "bytes": 11008,
+        "triangles": 96,
+        "materials": 1,
+        "sha256": "ed75a7a4b152bf2851de3d7c8cbaf8c114066a47e9edf5fee3ab9bd83ca65057"
+      },
+      "lod1": {
+        "bytes": 11008,
+        "triangles": 96,
+        "materials": 1,
+        "sha256": "ed75a7a4b152bf2851de3d7c8cbaf8c114066a47e9edf5fee3ab9bd83ca65057"
+      }
+    },
+    {
+      "region": "sealed-gate",
+      "lod0": {
+        "bytes": 11024,
+        "triangles": 72,
+        "materials": 3,
+        "sha256": "c810bcda7a16580b74a809428dc9f81661dbce6c5426c48b136875f4ee637bf8"
+      },
+      "lod1": {
+        "bytes": 11024,
+        "triangles": 72,
+        "materials": 3,
+        "sha256": "c810bcda7a16580b74a809428dc9f81661dbce6c5426c48b136875f4ee637bf8"
+      }
+    },
+    {
+      "region": "treasury",
+      "lod0": {
+        "bytes": 91120,
+        "triangles": 832,
+        "materials": 7,
+        "sha256": "50a32e41cb8450794891203b1f78d84fd96312196c0fe55a134244c48b010109"
+      },
+      "lod1": {
+        "bytes": 53996,
+        "triangles": 472,
+        "materials": 6,
+        "sha256": "825b64d39bf0267fc9bacd5bece935f183113511d4921b38104f985896e7a6c4"
+      }
+    },
+    {
+      "region": "vestibule",
+      "lod0": {
+        "bytes": 77704,
+        "triangles": 716,
+        "materials": 6,
+        "sha256": "a548288adc2cbf8350c71fc557df246ade02c3e3eaf0c01634ebcf13a20b4fd4"
+      },
+      "lod1": {
+        "bytes": 50192,
+        "triangles": 452,
+        "materials": 5,
+        "sha256": "e5c48eca119cf296799af9d9bc5b8aa729e54120d545ad26e8942b4ffceefb50"
+      }
+    }
+  ],
+  "routeSamples": 3820,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "sourceGrid": [
+      19,
+      11
+    ],
+    "cellMeters": 2.4,
+    "sealedGate": true,
+    "kinds": {
+      "sealed-gate": "dynamic-interactive",
+      "lava": "continuous-visual"
+    },
+    "legacyQuest": "no new throne or treasury reward authority"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

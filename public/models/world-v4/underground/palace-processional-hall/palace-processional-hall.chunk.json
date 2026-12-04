@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.palace-processional-hall",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      -0.21,
+      -0.21,
+      -0.22
+    ],
+    "max": [
+      28.21,
+      40.21,
+      8.2
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.colonnade",
+      "owner": "C",
+      "revision": "558fb02e1fa8ae1c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "colonnade-lod0-558fb02e1fa8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "colonnade-lod1-f476ac449ad0.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            8.15,
+            8.0,
+            0.0
+          ],
+          "max": [
+            19.85,
+            31.0,
+            7.69
+          ]
+        }
+      },
+      "collision": {
+        "uri": "colonnade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.cross-wall",
+      "owner": "C",
+      "revision": "2fa8e65f65188bc1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "cross-wall-lod0-2fa8e65f6518.glb"
+          },
+          {
+            "level": 1,
+            "uri": "cross-wall-lod1-aced64cf02d4.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            31.815,
+            0.0
+          ],
+          "max": [
+            28.0,
+            32.185,
+            7.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "cross-wall.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.east-gallery",
+      "owner": "C",
+      "revision": "d6b6e7b64971db7b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "east-gallery-lod0-d6b6e7b64971.glb"
+          },
+          {
+            "level": 1,
+            "uri": "east-gallery-lod0-d6b6e7b64971.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            20.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            32.0,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "east-gallery.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.east-wall",
+      "owner": "C",
+      "revision": "9459bad25435723d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "east-wall-lod0-9459bad25435.glb"
+          },
+          {
+            "level": 1,
+            "uri": "east-wall-lod1-fc84f9187e97.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            19.815,
+            0.0,
+            0.0
+          ],
+          "max": [
+            20.185,
+            8.0,
+            7.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "east-wall.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.entry",
+      "owner": "C",
+      "revision": "bf728f3d800478d2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "entry-lod0-bf728f3d8004.glb"
+          },
+          {
+            "level": 1,
+            "uri": "entry-lod0-bf728f3d8004.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            8.0,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "entry.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.gallery-dressing",
+      "owner": "C",
+      "revision": "b87d4a132830d05c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "gallery-dressing-lod0-b87d4a132830.glb"
+          },
+          {
+            "level": 1,
+            "uri": "gallery-dressing-lod1-485a8e6ffafc.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            1.225,
+            10.425,
+            0.0
+          ],
+          "max": [
+            26.775,
+            29.575,
+            1.444
+          ]
+        }
+      },
+      "collision": {
+        "uri": "gallery-dressing.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.nave",
+      "owner": "C",
+      "revision": "91e01ed9cabd72fc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "nave-lod0-91e01ed9cabd.glb"
+          },
+          {
+            "level": 1,
+            "uri": "nave-lod1-d2f64211f4b4.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            8.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            20.0,
+            34.43939,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "nave.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.perimeter",
+      "owner": "C",
+      "revision": "0211c1b7f4a33bf4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "perimeter-lod0-0211c1b7f4a3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "perimeter-lod0-0211c1b7f4a3.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.21,
+            -0.21,
+            0.0
+          ],
+          "max": [
+            28.21,
+            40.21,
+            7.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "perimeter.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.rear",
+      "owner": "C",
+      "revision": "dcb7f6b6458db270",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "rear-lod0-dcb7f6b6458d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "rear-lod1-a2a8e5ccda1a.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            32.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            40.0,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "rear.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.sealed-gate",
+      "owner": "C",
+      "revision": "09da931bb6301f88",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "sealed-gate-lod0-09da931bb630.glb"
+          },
+          {
+            "level": 1,
+            "uri": "sealed-gate-lod1-994f5ea8fb6f.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.75,
+            38.8,
+            0.0
+          ],
+          "max": [
+            17.25,
+            39.9,
+            7.69
+          ]
+        }
+      },
+      "collision": {
+        "uri": "sealed-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.west-gallery",
+      "owner": "C",
+      "revision": "466f8832b4eb6c55",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "west-gallery-lod0-466f8832b4eb.glb"
+          },
+          {
+            "level": 1,
+            "uri": "west-gallery-lod0-466f8832b4eb.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            8.0,
+            32.0,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "west-gallery.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.palace-processional-hall.west-wall",
+      "owner": "C",
+      "revision": "4c593df7e73ccbb5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/palace-processional-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "west-wall-lod0-4c593df7e73c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "west-wall-lod1-3ecbc4430aac.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            7.815,
+            0.0,
+            0.0
+          ],
+          "max": [
+            8.185,
+            8.0,
+            7.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "west-wall.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.colonnade.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.colonnade",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.cross-wall.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.cross-wall",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.east-gallery.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.east-gallery",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.east-wall.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.east-wall",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.entry.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.entry",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.gallery-dressing.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.gallery-dressing",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.nave.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.nave",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.perimeter.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.perimeter",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.rear.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.rear",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.sealed-gate.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.sealed-gate",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.west-gallery.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.west-gallery",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.palace-processional-hall.west-wall.i00",
+      "assetId": "uw.c.underground.palace-processional-hall.west-wall",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.underground.palace-processional-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.dwarf-column-hall",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.16,
+      2.24,
+      -3.025
+    ],
+    "max": [
+      43.36,
+      24.16,
+      6.76
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.chasm-bridge",
+      "owner": "C",
+      "revision": "b2d716d7de7da875",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "chasm-bridge-lod0-b2d716d7de7d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "chasm-bridge-lod1-c74a4894cd4e.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.16,
+            4.64,
+            -0.22
+          ],
+          "max": [
+            14.56,
+            24.16,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "chasm-bridge.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.chasm-depth",
+      "owner": "C",
+      "revision": "a87969dfe25417d3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "chasm-depth-lod0-a87969dfe254.glb"
+          },
+          {
+            "level": 1,
+            "uri": "chasm-depth-lod0-a87969dfe254.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            4.8,
+            4.8,
+            -3.025
+          ],
+          "max": [
+            9.6,
+            24.0,
+            -2.975
+          ]
+        }
+      },
+      "collision": {
+        "uri": "chasm-depth.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.column-hall",
+      "owner": "C",
+      "revision": "db62cb9165ca4078",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "column-hall-lod0-db62cb9165ca.glb"
+          },
+          {
+            "level": 1,
+            "uri": "column-hall-lod1-3fd7195ad043.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            14.4,
+            7.04,
+            -0.22
+          ],
+          "max": [
+            33.76,
+            21.76,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "column-hall.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.foundry",
+      "owner": "C",
+      "revision": "ae4d0624e4a484c5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "foundry-lod0-ae4d0624e4a4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "foundry-lod1-598d11142282.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            33.415,
+            9.44,
+            -0.22
+          ],
+          "max": [
+            43.36,
+            19.36,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "foundry.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.lava",
+      "owner": "C",
+      "revision": "ed75a7a4b152bf28",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "lava-lod0-ed75a7a4b152.glb"
+          },
+          {
+            "level": 1,
+            "uri": "lava-lod0-ed75a7a4b152.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            16.8,
+            9.6,
+            -0.775
+          ],
+          "max": [
+            31.2,
+            19.2,
+            -0.725
+          ]
+        }
+      },
+      "collision": {
+        "uri": "lava.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.sealed-gate",
+      "owner": "C",
+      "revision": "c810bcda7a16580b",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "sealed-gate-lod0-c810bcda7a16.glb"
+          },
+          {
+            "level": 1,
+            "uri": "sealed-gate-lod0-c810bcda7a16.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            21.6,
+            21.22,
+            0.0
+          ],
+          "max": [
+            26.4,
+            21.8,
+            6.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "sealed-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.treasury",
+      "owner": "C",
+      "revision": "50a32e41cb845079",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "treasury-lod0-50a32e41cb84.glb"
+          },
+          {
+            "level": 1,
+            "uri": "treasury-lod1-825b64d39bf0.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            28.8,
+            2.24,
+            -0.22
+          ],
+          "max": [
+            38.56,
+            7.385,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "treasury.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.dwarf-column-hall.vestibule",
+      "owner": "C",
+      "revision": "a548288adc2cbf83",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "vestibule-lod0-a548288adc2c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "vestibule-lod1-e5c48eca119c.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            19.04,
+            2.24,
+            -0.22
+          ],
+          "max": [
+            28.8,
+            7.385,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "vestibule.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.chasm-bridge.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.chasm-bridge",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.chasm-depth.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.chasm-depth",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.column-hall.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.column-hall",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.foundry.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.foundry",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.lava.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.lava",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.sealed-gate.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.sealed-gate",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.treasury.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.treasury",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.dwarf-column-hall.vestibule.i00",
+      "assetId": "uw.c.underground.dwarf-column-hall.vestibule",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

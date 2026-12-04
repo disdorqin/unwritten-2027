@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.warrior-residence.porch",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [
+    {
+      "min": [
+        2.8,
+        -0.22,
+        -0.0
+      ],
+      "max": [
+        5.2,
+        0.0,
+        2.0
+      ]
+    }
+  ],
+  "colliders": []
+}
