@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -102,6 +102,19 @@ test('real mine to four-building camp candidate world stays chunked and unmounte
   assert.ok(union.floors.some(f=>Math.abs(f.topH)<.001&&f.footprint.west<=p[0]&&f.footprint.east>=p[0]&&f.footprint.south<=p[1]&&f.footprint.north>=p[1]),'missing support at seam '+p);
  }
  assert.ok(a.portals.every(p=>p.authority==='unbound'));
+});
+test('offline station and locked core have actual closed barriers, no fake cage floor, two stair return',()=>{
+ const audit=n=>json(path.join(src,'native-fusion',n,'special-audit.json'));
+ const s=audit('return-cage-station'),v=audit('guard-vault-ring'),w=audit('warrior-wall-loop');
+ assert.deepEqual([s.voidRays,s.closedGateRays,v.closedBarrierRays,w.stairRays],[121,45,348,216]);
+ assert.ok(s.noCageSupport&&v.lockedCore&&w.completeReturnSamples>800);
+ assert.ok([s,v,w].every(x=>x.failed===0));
+ for(const [name,kind] of [['return-cage-station','landing-gate'],['return-cage-station','cage'],['guard-vault-ring','core-gate']]){
+  const m=json(path.join(out,'native-fusion',name,name+'.chunk.json'));
+  const asset=m.assets.find(a=>a.assetId.endsWith('.shell.'+kind));assert.equal(asset.kind,'dynamic-interactive');
+  assert.equal(asset.collision.supportRequired,false);
+  const side=parseCollisionSidecar(json(fromUri(asset.collision.uri)),asset.assetId);assert.equal(side.floors.length,0);
+ }
 });
 test('actual UV2 lightmap proof preserves original shell triangle buffers',()=>{
  const dir=path.join(out,'native-lighting/mine-camp-link'),e=json(path.join(src,'native-lighting/mine-camp-link/bake.json'));

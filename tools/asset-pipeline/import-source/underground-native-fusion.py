@@ -235,7 +235,7 @@ def emit(m):
     src=SRC/name;src.mkdir(parents=True,exist_ok=True)
     chunk='uw.c.native-fusion.'+name
     assets=[];instances=[];mesh=[];stats=[];partitions=collections.defaultdict(list)
-    bounds=[];shellmap=C.DWARF_SHELLS if name=='dwarf-column-hall' else C.SHELLS
+    bounds=[];shellmap=C.DWARF_SHELLS if m.domain in ('underground/warrior-city','underground/palace') else C.SHELLS
     for r in sorted({p['region'] for p in m.parts}):
         parts=[p for p in m.parts if p['region']==r];aid=chunk+'.shell.'+r;ls=[]
         bb=[B.bounds(p) for p in parts];box=dict(min=[min(v[0][i] for v in bb) for i in range(3)],max=[max(v[1][i] for v in bb) for i in range(3)])
@@ -257,7 +257,7 @@ def emit(m):
         # Shell sidecar includes physical floor and its own blockers; native
         # blockers have their own local sidecar plus placement-support union.
         C.dump(coll,dict(schemaVersion=1,assetId=aid,source='C enclosed shell independent support',floors=[C.box(*B.bounds(p)) for p in parts if p['role']=='floor'],colliders=[C.box(*B.bounds(p)) for p in parts if p['role'] in ('blocker','dynamic')]))
-        assets.append(dict(schemaVersion=1,assetId=aid,owner='C',revision=ls[0]['sha256'][:16],kind='continuous-visual' if r in ('water','lava') else 'fixed-static',source=dict(path=str((src/'recipe.json').relative_to(B.ROOT)).replace('\\','/'),licenseId='CC0-1.0+local-original',sourceRevision=B.REV),visual=dict(lods=[dict(level=l['level'],uri=l['uri']) for l in ls],materialFamily='uw-vki-native-shell',bounds=box),collision=dict(uri=public_uri(coll),supportRequired=any(p['role']=='floor' for p in parts)),anchors=[],dependencies=[]))
+        assets.append(dict(schemaVersion=1,assetId=aid,owner='C',revision=ls[0]['sha256'][:16],kind=m.extra.get('kinds',{}).get(r,'continuous-visual' if r in ('water','lava') else 'fixed-static'),source=dict(path=str((src/'recipe.json').relative_to(B.ROOT)).replace('\\','/'),licenseId='CC0-1.0+local-original',sourceRevision=B.REV),visual=dict(lods=[dict(level=l['level'],uri=l['uri']) for l in ls],materialFamily='uw-vki-native-shell',bounds=box),collision=dict(uri=public_uri(coll),supportRequired=any(p['role']=='floor' for p in parts)),anchors=[],dependencies=[]))
         iid=aid+'.i00';instances.append(dict(instanceId=iid,assetId=aid,domainId=m.domain,chunkId=chunk,transform=dict(position=[0,0,0],rotation=[0,0,0,1],scale=[1,1,1])))
         partitions[r].append(iid);stats.append(dict(region=r,lods=ls))
     used=set()
