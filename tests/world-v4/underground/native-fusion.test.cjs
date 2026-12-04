@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces','depth-minus140-to-minus165-landing','depth-minus140-to-minus165-descent','depth-minus165-to-minus190-landing','depth-minus165-to-minus190-descent','warrior-terraces-linked','camp-campus-return-linked','camp-return-link','palace-processional-linked','palace-guard-link']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces','depth-minus140-to-minus165-landing','depth-minus140-to-minus165-descent','depth-minus165-to-minus190-landing','depth-minus165-to-minus190-descent','warrior-terraces-linked','camp-campus-return-linked','camp-return-link','palace-processional-linked','palace-guard-link','warrior-capacity-street']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -151,6 +151,21 @@ test('real candidate links to return station and guard chamber, both locked barr
  }
  const p=n=>json(path.join(src,'native-fusion',n,'recipe.json'));
  assert.deepEqual(p('palace-processional-linked').parts.filter(x=>x.region==='sealed-gate'),p('palace-processional-hall').parts.filter(x=>x.region==='sealed-gate'));
+});
+test('actual 32/64/128 dwelling capacity manifests reference shared validated cells',()=>{
+ const dir=path.join(src,'native-capacity'),p=json(path.join(dir,'cell-proof.json'));assert.equal(p.houses,8);assert.equal(p.triangleRayAudit.failed,0);assert.equal(p.seamAudit.failed,0);assert.equal(p.stairs,864);
+ let fixedEntry;let previousInstances=0;
+ for(const n of [32,64,128]){
+  const d=path.join(dir,''+n),m=json(path.join(d,'assembly.json')),r=json(path.join(d,'capacity.json'));
+  const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
+  assert.equal(m.candidateOnly,true);assert.equal(m.placements.filter(x=>x.pack==='warrior-residence').length,n);
+  assert.equal(m.cells.length,n/8);assert.equal(m.chunks.length,n/8*9);assert.equal(r.verifiedSeams,n/8-1);
+  if(fixedEntry)assert.deepEqual(r.entry,fixedEntry);else fixedEntry=r.entry;
+  if(previousInstances)assert.equal(r.total.instances,previousInstances*2);previousInstances=r.total.instances;
+  for(const u of r.total.resourceUris)assert.ok(fs.statSync(fromUri(u)).isFile());
+  for(const c of m.chunks)assert.ok(c.bounds.max[0]-c.bounds.min[0]<=64);
+  assert.ok(r.farRoute.some(p=>p[0]>60*(n/8-1)+48));assert.deepEqual(r.farRoute[0],r.farRoute.at(-1));
+ }
 });
 test('full depth corridors preserve old rise and horizontal lengths with real tread evidence',()=>{
  for(const [id,length,drop] of [['minus140-to-minus165',134,25],['minus165-to-minus190',120,22.6]]){

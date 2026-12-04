@@ -1,0 +1,136 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1498,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 11220,
+    "byType": {
+      "support": 2244,
+      "headroom": 2244,
+      "sweep": 6732
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.warrior-capacity-street.shell.ceiling.i00"
+    ],
+    "outer": [
+      "uw.c.native-fusion.warrior-capacity-street.shell.outer.i00"
+    ],
+    "street-0": [
+      "uw.c.native-fusion.warrior-capacity-street.shell.street-0.i00",
+      "uw.c.native-fusion.warrior-capacity-street.native.000",
+      "uw.c.native-fusion.warrior-capacity-street.native.001",
+      "uw.c.native-fusion.warrior-capacity-street.native.002",
+      "uw.c.native-fusion.warrior-capacity-street.native.003",
+      "uw.c.native-fusion.warrior-capacity-street.native.004"
+    ],
+    "street-1": [
+      "uw.c.native-fusion.warrior-capacity-street.shell.street-1.i00",
+      "uw.c.native-fusion.warrior-capacity-street.native.005",
+      "uw.c.native-fusion.warrior-capacity-street.native.006",
+      "uw.c.native-fusion.warrior-capacity-street.native.007",
+      "uw.c.native-fusion.warrior-capacity-street.native.008",
+      "uw.c.native-fusion.warrior-capacity-street.native.009"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/ceiling-lod0-afaf54314a1a.glb",
+          "file": "ceiling-lod0-afaf54314a1a.glb",
+          "sha256": "afaf54314a1a6f3dea6695a2c0ee8daf8daacda3da7e8f52cd96bb1870942a9a",
+          "triangles": 180,
+          "materials": 1,
+          "bytes": 20100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/ceiling-lod0-afaf54314a1a.glb",
+          "file": "ceiling-lod0-afaf54314a1a.glb",
+          "sha256": "afaf54314a1a6f3dea6695a2c0ee8daf8daacda3da7e8f52cd96bb1870942a9a",
+          "triangles": 180,
+          "materials": 1,
+          "bytes": 20100
+        }
+      ]
+    },
+    {
+      "region": "outer",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/outer-lod0-faab56af00b3.glb",
+          "file": "outer-lod0-faab56af00b3.glb",
+          "sha256": "faab56af00b3796a81f1c381428611c7d76b610c60aa1b8584aefcdb4dbbedf3",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/outer-lod0-faab56af00b3.glb",
+          "file": "outer-lod0-faab56af00b3.glb",
+          "sha256": "faab56af00b3796a81f1c381428611c7d76b610c60aa1b8584aefcdb4dbbedf3",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        }
+      ]
+    },
+    {
+      "region": "street-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-0-lod0-5ce8883fe96f.glb",
+          "file": "street-0-lod0-5ce8883fe96f.glb",
+          "sha256": "5ce8883fe96f2d907569ab5185649544ac2b744341b084a186ab53eac5ff5530",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-0-lod0-5ce8883fe96f.glb",
+          "file": "street-0-lod0-5ce8883fe96f.glb",
+          "sha256": "5ce8883fe96f2d907569ab5185649544ac2b744341b084a186ab53eac5ff5530",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        }
+      ]
+    },
+    {
+      "region": "street-1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-1-lod0-dadf55ca2aaa.glb",
+          "file": "street-1-lod0-dadf55ca2aaa.glb",
+          "sha256": "dadf55ca2aaa2bf99fc84d3138a67268950d15805bdb6ff09c80e05d854409c1",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-1-lod0-dadf55ca2aaa.glb",
+          "file": "street-1-lod0-dadf55ca2aaa.glb",
+          "sha256": "dadf55ca2aaa2bf99fc84d3138a67268950d15805bdb6ff09c80e05d854409c1",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 10,
+  "nativeInstanceTriangles": 1620,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
