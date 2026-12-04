@@ -6132,6 +6132,36 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions
     canEnter,scenery,districts,forest,streetscape,
     foot:()=>({east:x,north:n,height:ground,yaw}),
     worldDomains:()=>Array.from(formalWorldDomains.keys()),
+    diagnostics:()=>({
+      summit:{...cloudRoute.state(),frontPreparationError,frontPreparationMs,rearSeam:rearSeamCertificate,
+        publicTransportBound,previewRear:rearRidgeConnectorPreviewEnabled(location.search,location.hostname),
+        cloudSeamDomainReady:productionRidge?.cloudSeam?.domainReady,seamReady:cloudRoute.seamReady(),
+        cloudSeamFailure:productionRidge?.cloudSeam?.failure},
+      ridge:productionRidge?{stationReady:productionRidge.stationReady,transportReady:productionRidge.transportReady,
+        rearConnected:productionRidge.rearConnected,changed:productionRidge.changedVertices,
+        roadCount:productionRidge.roads.length,frontAuditSlices:productionRidge.frontAuditSlices}:null,
+      cable:{riding:cableController.riding?.(),pending:cableController.rideRequestPending?.(),snapshot:presence.cableRideSnapshot?.()},
+      underground:{room:presence.currentRoom(),runtime:presence.undergroundRuntime?.read?.(),
+        acceptedFoot:presence.acceptedWorldDomainFoot?.(),transferPending:undergroundTransferPending,
+        hostReady:undergroundDomain?.kind==='ready'},
+      crater:{lip:westCraterRoad?.lip?{east:westCraterRoad.lip.east,north:westCraterRoad.lip.north,height:westCraterRoad.lip.height}:null,
+        fenceEast:westCraterRoad?.lip?westCraterRoad.lip.east+1:undefined,fenceOffset:3.25},
+      mirror:{island:!!mirrorSculptureIsland},
+    }),
+    domainSupport:(east:number,north:number)=>{
+      const townHeight=grid.heightAt(east,north);
+      const ridgeSupport=cloudRoute.surveyedSupport?.(east,north);
+      return {
+        townHeight,
+        westHeight:westGroundAt(east,north),
+        westReady:westGroundReady(east,north),
+        ridgeSupport,
+        ridgeBlocked:ridgeSupport===undefined?undefined:cloudRoute.surveyedBlocked?.(east,north,ridgeSupport),
+        surface:outdoorSurfaceAt(east,north),
+        support:supportAt(east,north,500),
+        fenceBlocks:westCraterRoad?.fenceBlocks?.(east,north,outdoorSurfaceAt(east,north),bodyRadius),
+      };
+    },
   }));
 }
 const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';

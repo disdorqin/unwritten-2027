@@ -20,6 +20,8 @@ export type LegacyCaptureContext = {
   streetscape: { blocked: BlockedProbe };
   foot: () => { east: number; north: number; height: number; yaw: number };
   worldDomains: () => unknown;
+  diagnostics?: () => unknown;
+  domainSupport?: (east: number, north: number) => unknown;
 };
 
 export type CaptureSelector = {
@@ -210,6 +212,7 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
         cableRide: call('cableRideSnapshot'),
         serverNow: call('serverNow'),
         worldDomains: context.worldDomains(),
+        diagnostics: context.diagnostics?.() ?? null,
         renderCalls: context.renderer.info.render.calls,
         triangles: context.renderer.info.render.triangles,
       };
@@ -224,6 +227,7 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
         result[key + 'Blocked'] = context[key].blocked(east, north, radius);
       }
       result.supportAt = context.supportAt(east, north);
+      result.domain = context.domainSupport?.(east, north) ?? null;
       return result;
     },
     matrix(uuid: string): number[] | null {
