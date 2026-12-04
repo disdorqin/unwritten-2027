@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.camp-dormitory",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.25,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      8.25,
+      10.25,
+      6.19
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.door-leaf",
+      "owner": "C",
+      "revision": "f3b65dd1d9f75585",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "door-leaf-lod0-f3b65dd1d9f7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "door-leaf-lod1-f3b65dd1d9f7.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.285,
+            0.01,
+            0.0
+          ],
+          "max": [
+            3.395,
+            1.33,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "hinge",
+          "position": [
+            3.34,
+            0.06,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.lower",
+      "owner": "C",
+      "revision": "efda73f74a630524",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "lower-lod0-efda73f74a63.glb"
+          },
+          {
+            "level": 1,
+            "uri": "lower-lod1-52994b8ee834.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.25,
+            -0.22
+          ],
+          "max": [
+            8.14,
+            10.14,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "lower.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.porch",
+      "owner": "C",
+      "revision": "ec377bc2bcb2ccd1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "porch-lod0-ec377bc2bcb2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "porch-lod1-ec377bc2bcb2.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            2.8,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            5.2,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.roof",
+      "owner": "C",
+      "revision": "5599d2c363f6a6ea",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "roof-lod0-5599d2c363f6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "roof-lod1-5599d2c363f6.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.25,
+            5.83
+          ],
+          "max": [
+            8.25,
+            10.25,
+            6.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "roof.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.stair",
+      "owner": "C",
+      "revision": "2a886f21b48bd4c4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "stair-lod0-2a886f21b48b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "stair-lod1-2a886f21b48b.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            5.845,
+            2.0,
+            0.00667
+          ],
+          "max": [
+            7.55,
+            7.4,
+            4.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "stair.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-dormitory.upper",
+      "owner": "C",
+      "revision": "8de044b375ff5513",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "upper-lod0-8de044b375ff.glb"
+          },
+          {
+            "level": 1,
+            "uri": "upper-lod1-0b6d20eaeb37.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.25,
+            2.78
+          ],
+          "max": [
+            8.14,
+            10.14,
+            6.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "upper.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.door-leaf.i00",
+      "assetId": "uw.c.underground.camp-dormitory.door-leaf",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.lower.i00",
+      "assetId": "uw.c.underground.camp-dormitory.lower",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.porch.i00",
+      "assetId": "uw.c.underground.camp-dormitory.porch",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.roof.i00",
+      "assetId": "uw.c.underground.camp-dormitory.roof",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.stair.i00",
+      "assetId": "uw.c.underground.camp-dormitory.stair",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-dormitory.upper.i00",
+      "assetId": "uw.c.underground.camp-dormitory.upper",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}
