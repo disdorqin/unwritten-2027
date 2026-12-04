@@ -1,5 +1,5 @@
 {
-  "note": "B/M03 wave2: 25 offline-verified real legacy builders; 13 requiring real consumer coordinates/anchors/closures are in blocked (never faked).",
+  "note": "B/M03 wave2+3: 29 offline-verified real legacy builders; remaining require real consumer coordinates/anchors/state and are in blocked (never faked).",
   "outDir": "assets-source/world-v4/legacy",
   "entries": [
     {
@@ -241,6 +241,42 @@
       "domainId": "starport",
       "chunkId": "starport",
       "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "export": "mountR30CrystalEndcaps",
+      "call": "mount-single",
+      "semantic": "crystal-endcaps",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "export": "mountR30CrystalSideArt",
+      "call": "mount-single",
+      "semantic": "crystal-side-art",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "export": "mountR30CrystalSupport",
+      "call": "mount-single",
+      "semantic": "crystal-support",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "export": "mountR30CrystalVestibule",
+      "call": "mount-single",
+      "semantic": "crystal-vestibule",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
     }
   ],
   "blocked": [
@@ -308,6 +344,16 @@
       "module": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
       "export": "mountStarportAssemblySite",
       "reason": "Needs a real AircraftPoint anchor (east/north/height) from the accepted starport host; passing a height fn yields NaN geometry. No fake anchor."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+      "export": "mountR30MainlineCargoArt",
+      "reason": "Real mount(parent) emits no standalone geometry; visual is driven by live cargo state from consumer. Not faked."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+      "export": "mountR30CreatureFragments",
+      "reason": "Creature fragments are state-bound (now() spawn bursts); offline mount(parent) produces empty group. Runtime asset, not static GLB."
     }
   ]
 }

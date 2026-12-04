@@ -7,10 +7,10 @@
   "live": "UNVERIFIED",
   "honestyNote": "GLB = visual mesh only. Collision/anchors only when explicitly supplied by the real builder. No mount, no authority, no live-world claim.",
   "counts": {
-    "attempted": 25,
-    "exported": 25,
+    "attempted": 29,
+    "exported": 29,
     "failed": 0,
-    "blocked": 13
+    "blocked": 15
   },
   "chunks": [
     {
@@ -64,8 +64,8 @@
     {
       "path": "assets-source\\world-v4\\legacy\\underground-mine.chunk.json",
       "domainId": "underground",
-      "assets": 3,
-      "instances": 3
+      "assets": 7,
+      "instances": 7
     },
     {
       "path": "assets-source\\world-v4\\legacy\\underground-crystal.chunk.json",
@@ -614,6 +614,94 @@
         "collision not supplied by builder; unresolved URI (not inferred from mesh)"
       ],
       "live": "UNVERIFIED"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "export": "mountR30CrystalEndcaps",
+      "heightAt": "real-terrain-grid",
+      "glbBytes": 52412,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 3,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "materialFamily": "MeshLambertMaterial",
+      "collisionSource": "UNRESOLVED",
+      "anchors": 0,
+      "warnings": [
+        "headless-export: 3 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "live": "UNVERIFIED"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "export": "mountR30CrystalSideArt",
+      "heightAt": "real-terrain-grid",
+      "glbBytes": 19376,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 4,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "materialFamily": "MeshLambertMaterial",
+      "collisionSource": "UNRESOLVED",
+      "anchors": 0,
+      "warnings": [
+        "headless-export: 4 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "live": "UNVERIFIED"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "export": "mountR30CrystalSupport",
+      "heightAt": "real-terrain-grid",
+      "glbBytes": 96340,
+      "nodes": {
+        "meshes": 3,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "materialFamily": "MeshLambertMaterial",
+      "collisionSource": "UNRESOLVED",
+      "anchors": 0,
+      "warnings": [
+        "headless-export: 5 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "live": "UNVERIFIED"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "export": "mountR30CrystalVestibule",
+      "heightAt": "real-terrain-grid",
+      "glbBytes": 30092,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 9,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "materialFamily": "MeshLambertMaterial",
+      "collisionSource": "UNRESOLVED",
+      "anchors": 0,
+      "warnings": [
+        "headless-export: 7 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "live": "UNVERIFIED"
     }
   ],
   "failures": [],
@@ -682,6 +770,16 @@
       "module": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
       "export": "mountStarportAssemblySite",
       "reason": "Needs a real AircraftPoint anchor (east/north/height) from the accepted starport host; passing a height fn yields NaN geometry. No fake anchor."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+      "export": "mountR30MainlineCargoArt",
+      "reason": "Real mount(parent) emits no standalone geometry; visual is driven by live cargo state from consumer. Not faked."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+      "export": "mountR30CreatureFragments",
+      "reason": "Creature fragments are state-bound (now() spawn bursts); offline mount(parent) produces empty group. Runtime asset, not static GLB."
     }
   ]
 }

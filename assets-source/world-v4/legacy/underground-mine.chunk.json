@@ -4,17 +4,173 @@
   "domainId": "underground",
   "bounds": {
     "min": [
-      -87.48999999463558,
+      -90.00000262260437,
       -136.70149389654398,
       -140
     ],
     "max": [
-      47.30000001192093,
+      90.00000214576721,
       150.72872546882073,
-      -85.77458190917969
+      33.50000083446503
     ]
   },
   "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "owner": "B/legacy-migration",
+      "revision": "124c112131524f97",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "a110aa3a730d6028"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.crystal-endcaps.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -90.00000238418579,
+            -61.92499923706055,
+            -19.000000476837158
+          ],
+          "max": [
+            90.00000238418579,
+            61.92499923706055,
+            19.000000476837158
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "owner": "B/legacy-migration",
+      "revision": "c58de8a8175550a5",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "2aaa9884376931d7"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.crystal-side-art.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -29.24624954164028,
+            -6.050070500001311,
+            -1.6671219617128372
+          ],
+          "max": [
+            29.24624954164028,
+            6.050070500001311,
+            1.6671219617128372
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "owner": "B/legacy-migration",
+      "revision": "efb6c5d86ec49cd7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "d053cf7f9004c2a2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.crystal-support.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -42.60000038146973,
+            -54.70000076293945,
+            -3.1980000734329224
+          ],
+          "max": [
+            42.60000038146973,
+            54.70000076293945,
+            3.1980000734329224
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "owner": "B/legacy-migration",
+      "revision": "f045e7dbe68b26d0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "34941b832e3ae86c"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-mine.crystal-vestibule.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -8.244090922176838,
+            -52.65750017762184,
+            -3.1698175594210625
+          ],
+          "max": [
+            8.244090922176838,
+            52.65750017762184,
+            3.1698175594210625
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
     {
       "schemaVersion": 1,
       "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
@@ -134,6 +290,102 @@
     }
   ],
   "instances": [
+    {
+      "instanceId": "uw.underground.underground-mine.crystal-endcaps.01.i01",
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          -2.384185791015625e-7,
+          48.92499923706055,
+          14.500000357627869
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-mine.crystal-side-art.01.i01",
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          -22.57874970138073,
+          58.700487369671464,
+          -0.758749857544899
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-mine.crystal-support.01.i01",
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          -8.600000381469727,
+          44.20000076293945,
+          0.2380000352859497
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-mine.crystal-vestibule.01.i01",
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "transform": {
+        "position": [
+          5.150909073650837,
+          43.05249980092049,
+          0.25938453525304794
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
     {
       "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
       "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
