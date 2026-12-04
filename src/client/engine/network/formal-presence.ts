@@ -178,7 +178,9 @@ export class FormalPresenceClient {
   constructor(private readonly options: FormalPresenceOptions) {
     this.getName = typeof options.name === 'function' ? options.name : () => options.name as string;
     this.socketFactory = options.socketFactory ?? ((url: string) => new WebSocket(url) as unknown as WebSocketLike);
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    // Bind the receiver: bare `fetch` invoked as a method throws
+    // "Illegal invocation" in real browsers (works only in test doubles).
+    this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
@@ -568,7 +570,7 @@ export class FormalPresenceClient {
   }
 
   requestFireworks(): boolean {
-    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'fireworks', seed: 1, theme: 'aurora' }));
+    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'fireworks', seed: 1, theme: 'ice-blue' }));
   }
 
   requestBellStart(): boolean {

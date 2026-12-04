@@ -170,6 +170,12 @@ async function main(): Promise<void> {
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
     const input = new InputBridge({ canvas });
+    // Blur/Esc releases input; an explicit user gesture on the canvas resumes
+    // it (never auto: the player must click/tap back in).
+    canvas.addEventListener('pointerdown', () => input.resumeFromUserGesture());
+    window.addEventListener('keydown', e => {
+      if (e.target === canvas || e.target === document.body) input.resumeFromUserGesture();
+    });
     if (touchJump) {
       touchJump.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); });
       const up = () => input.setTouchJump(false);
@@ -223,9 +229,13 @@ async function main(): Promise<void> {
     state.report = loader.report();
     renderDiag(state);
 
-    // Ground the spawn on the real sidecar support (pinewood floor region).
-    const groundAtSpawn = support.query({ east: SPAWN.east, north: SPAWN.north, heightH: SPAWN.height + 2, maxDrop: 4 });
-    if (groundAtSpawn) sim.teleport({ east: SPAWN.east, north: SPAWN.north, height: groundAtSpawn.topH });
+    // Ground the CURRENT foot on the real sidecar support. The server-restored
+    // checkpoint (e.g. the formal 223/180/12 road anchor) is the authoritative
+    // landing; we only snap its height to the certified floor, never relocate
+    // the player to a host-invented spawn — that would ghost remote viewers.
+    const foot = sim.pose;
+    const groundAtFoot = support.query({ east: foot.east, north: foot.north, heightH: foot.height + 2, maxDrop: 6 });
+    if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
 
     let frame = 0;
     let lastCpuStart = performance.now();

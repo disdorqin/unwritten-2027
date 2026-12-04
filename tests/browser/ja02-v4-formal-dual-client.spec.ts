@@ -1,0 +1,197 @@
+/**
+ * J-A02: REAL dual-client verification of the 4.0 formal Presence slice.
+ *
+ * Prerequisites (run before `npx playwright test`):
+ *   - `npx vite build`
+ *   - the isolated ORIGINAL formal Node Presence service started from
+ *     tools/start-j-a02-v4-slice.ts on 127.0.0.1:8097 (unified domains,
+ *     persistent guests, isolated durable ledger, real mounted cable policy)
+ *
+ * Verified with REAL browsers (headless, separate cookie jars = separate
+ * visitors): WS guest join + self id + client-led policy, real keyboard
+ * walking against the real B sidecar colliders, remote observation through
+ * the 12-byte snapshot frames, real touch (jump button + left joystick),
+ * blur release + gesture resume, chat/announce dynamic events, fireworks
+ * rejection, WS transport loss -> resume-token reconnect, and a third
+ * client forced onto the REAL HTTPS polling fallback (2 Hz).
+ *
+ * No fake sockets, no hand-filled ids, no fictional coordinates: every
+ * position comes from the local walk sim and the server's own frames.
+ */
+import { test, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const EVIDENCE = resolve('.evidence/ja02-formal-dual-client');
+const presenceUrl = /\/presence$/;
+
+type WsRoute = { close(): void };
+
+test('J-A02 two real visitors: WS join, client-led walk, remote observe, events, reconnect, poll fallback', async ({ browser }) => {
+  test.setTimeout(150000);
+  await mkdir(EVIDENCE, { recursive: true });
+  const errors: string[] = [];
+  const ctxA = await browser.newContext({ hasTouch: true });
+  const ctxB = await browser.newContext();
+  const pageA = await ctxA.newPage();
+  const pageB = await ctxB.newPage();
+  const badUrls: string[] = [];
+  for (const [tag, page] of [['A', pageA], ['B', pageB]] as const) {
+    page.on('pageerror', e => errors.push(`${tag}: ${e.message}`));
+    page.on('response', r => { if (r.status() >= 400) badUrls.push(`${tag} ${r.status()} ${r.url()}`); });
+    page.on('requestfailed', r => badUrls.push(`${tag} FAILED ${r.url()} ${r.failure()?.errorText}`));
+  }
+
+  // --- A joins through a proxied WS route so we can cut it later (reconnect). ---
+  const wsRoutes: WsRoute[] = [];
+  await pageA.routeWebSocket(presenceUrl, ws => {
+    const server = ws.connectToServer();
+    ws.onMessage(frame => server.send(frame));
+    server.onMessage(frame => ws.send(frame));
+    wsRoutes.push(ws as unknown as WsRoute);
+  });
+
+  await pageA.goto('/?name=访客甲', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice?.presence.currentStatus), { timeout: 30000 }).toBe('connected');
+  const aInfo = await pageA.evaluate(() => {
+    const p = (window as any).__uw4Slice.presence;
+    return { transport: p.transportKind, id: p.id, clientLed: p.clientLedGuestMotion, domain: p.currentDomain };
+  });
+  expect(aInfo.transport).toBe('ws');
+  expect(aInfo.clientLed).toBe(true);
+  expect(aInfo.domain).toBe('town');
+  expect(aInfo.id).toBeGreaterThanOrEqual(1);
+
+  // --- B joins as a fully independent visitor (own cookie jar). ---
+  await pageB.goto('/?name=访客乙', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice?.presence.currentStatus), { timeout: 30000 }).toBe('connected');
+  // B's roster includes A; snapshots paint A as a remote actor (12B frames).
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 15000 }).toBe(1);
+  const bSeesA = await pageB.evaluate(() => {
+    const a = (window as any).__uw4Slice.presence.remoteActors()[0];
+    return { id: a.id, name: a.name, east: a.east, north: a.north };
+  });
+  expect(bSeesA.name).toBe('访客甲');
+  // The formal durable checkpoint anchor (223/180/12) is the authoritative
+  // landing; B's first view of A matches it (the real sidecar floor there is 12).
+  expect(Math.abs(bSeesA.east - 223)).toBeLessThan(3);
+
+  // --- A walks east with REAL keyboard events; the real sidecar colliders govern. ---
+  const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(1400); // headless first-press activation costs ~0.3s
+  await pageA.keyboard.up('d');
+  const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(after.east - before.east).toBeGreaterThan(5); // real client-led walking on the formal floors
+  expect(after.grounded).toBe(true);
+  // The camera follows the local sim immediately (client-led, no server wait).
+  const camA = await pageA.evaluate(() => (window as any).__uw4Slice.camera.getPosition().x);
+  expect(Math.abs(camA - after.east)).toBeLessThan(0.5);
+
+  // --- B observes A's movement through server snapshots only. ---
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(before.east + 3);
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-walk.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-observes.jpg'), type: 'jpeg', quality: 85 });
+
+  // --- Real touch: the jump button (trusted touch input, no keyboard). ---
+  const jumpBox = await pageA.locator('#touch-jump').boundingBox();
+  expect(jumpBox).not.toBeNull();
+  await pageA.touchscreen.tap(jumpBox!.x + jumpBox!.width / 2, jumpBox!.y + jumpBox!.height / 2);
+  const groundH = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height), { timeout: 4000 }).toBeGreaterThan(groundH + 0.8);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.grounded), { timeout: 6000 }).toBe(true);
+
+  // --- Touch joystick movement (CDP touch drag on the canvas left half). ---
+  const cdpA = await ctxA.newCDPSession(pageA);
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 330, y: 560 }] });
+  await expect.poll(() => pageA.evaluate(() => Math.hypot(...(window as any).__uw4Slice.input.state.leftStick)), { timeout: 5000 }).toBeGreaterThan(0.05);
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+  // --- Blur releases input; an explicit gesture resumes it. ---
+  await pageA.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(false);
+  await pageA.mouse.click(720, 450);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(true);
+  const resumed = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(500);
+  await pageA.keyboard.up('d');
+  const resumedAfter = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose);
+  expect(resumedAfter.east - resumed.east).toBeGreaterThan(2);
+
+  // --- Dynamic events: server-relayed chat + join announcements. ---
+  const sent = await pageA.evaluate(() => (window as any).__uw4Presence.chat('你好，乙'));
+  expect(sent).toBe(true);
+  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('访客甲：你好');
+
+  // --- Rejected request: fireworks away from any launch site. ---
+  await pageA.evaluate(() => (window as any).__uw4Presence.fireworks());
+  await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('fireworks-rejected');
+
+  // --- Transport loss: the proxied WS is cut; the client recovers through
+  // its resume token (WS rejoin OR the formal POLL promotion — under the
+  // original persistent-mode rule WS probes are suspended while a poll
+  // session is live) and B keeps seeing A (recovery, no ghosting). ---
+  const eastBeforeCut = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  const aIdBeforeCut = aInfo.id;
+  expect(wsRoutes.length).toBeGreaterThanOrEqual(1);
+  wsRoutes[0]!.close();
+  await expect.poll(async () => {
+    const st = await pageA.evaluate(() => String((window as any).__uw4Slice.presence.currentStatus));
+    return st === 'connected' || st === 'polling' ? 'recovered' : st;
+  }, { timeout: 25000 }).toBe('recovered');
+  // Resume preserves the persistent guest identity across transports.
+  const aIdAfterCut = await pageA.evaluate(() => (window as any).__uw4Slice.presence.id);
+  expect(aIdAfterCut).toBe(aIdBeforeCut);
+  // A still walks after recovery and B still observes (resume + rejoin).
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(1100);
+  await pageA.keyboard.up('d');
+  const eastAfterRecovery = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  expect(eastAfterRecovery - eastBeforeCut).toBeGreaterThan(3);
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(eastBeforeCut + 2);
+
+  // --- Third visitor forced onto the REAL HTTPS polling fallback (WS refused). ---
+  const ctxC = await browser.newContext();
+  const pageC = await ctxC.newPage();
+  pageC.on('pageerror', e => errors.push(`C: ${e.message}`));
+  await pageC.routeWebSocket(presenceUrl, ws => { ws.close(); }); // WS never establishes
+  await pageC.goto('/?name=访客丙', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice?.presence.transportKind), { timeout: 30000 }).toBe('poll');
+  await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);
+  // C moves over the 2 Hz poll channel; B observes the movement.
+  const cBefore = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  await pageC.keyboard.down('d');
+  await pageC.waitForTimeout(1600);
+  await pageC.keyboard.up('d');
+  const cAfter = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  expect(cAfter - cBefore).toBeGreaterThan(3);
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);
+  await expect.poll(() => pageB.evaluate(() => {
+    const c = (window as any).__uw4Slice.presence.remoteActors().find((a: any) => a.name === '访客丙');
+    return c?.east ?? -1;
+  }), { timeout: 20000 }).toBeGreaterThan(cBefore + 2);
+
+  await pageC.screenshot({ path: resolve(EVIDENCE, 'client-c-poll.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-three-visitors.jpg'), type: 'jpeg', quality: 85 });
+
+  // --- Leave: A closes; B's roster shrinks through the server's leave frame. ---
+  await pageA.evaluate(() => (window as any).__uw4Slice.presence.close());
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 15000 }).toBe(1);
+
+  // Expected infrastructure noise only: favicon 404, the deliberate WS
+  // route cut (ws.close()) surfacing as a failed/400 upgrade request, and
+  // ONE poll-join 400 during the reconnect window (the durable-guest ledger
+  // refuses a double bind while the dying WS peer still holds the identity;
+  // the 2 s poll retry then recovers — the formal no-double-bind rule).
+  // Anything else is a real regression.
+  const noise = (u: string) => /favicon|\/presence(\?|$)|ws:\/\/127\.0\.0\.1:8097\/presence|\/presence\/poll\/join$/.test(u);
+  const unexpected = badUrls.filter(u => !noise(u));
+  if (unexpected.length > 0) console.log('BAD-URLS', JSON.stringify(badUrls));
+  expect(errors, JSON.stringify(errors)).toEqual([]);
+  expect(unexpected, JSON.stringify(unexpected)).toEqual([]);
+  await ctxA.close();
+  await ctxB.close();
+  await ctxC.close();
+});

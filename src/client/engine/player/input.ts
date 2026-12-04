@@ -51,13 +51,19 @@ export class InputBridge {
   private readonly panels: HTMLElement[];
   private readonly cleanups: Array<() => void> = [];
   private disposed = false;
+  private touchJumpHeld = false;
+  private jumpLatch = 0;
 
   constructor(options: InputBridgeOptions) {
     this.canvas = options.canvas;
     this.panels = options.panels ?? [];
     // SAFETY: never request pointer lock automatically (drag-look on desktop).
     this.desktop = new KeyboardMouseSource({ pointerLock: false });
-    this.touch = new DualGestureSource('joystick-joystick');
+    this.touch = new DualGestureSource();
+    // Layout AFTER construction: the constructor's layout path calls read()
+    // before its joysticks exist (playcanvas 2.24.3). Left stick = move,
+    // right stick = touch look.
+    this.touch.layout = 'joystick-joystick';
     this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);
     this.installSafetyHandlers();
@@ -76,10 +82,24 @@ export class InputBridge {
       this.state.keys[i] = Math.max(0, Math.min(1, this.state.keys[i] + (deltas[i] ?? 0)));
     }
     this.state.jump = this.state.keys[KEY.SPACE] ?? 0;
+    // Touch jump latch: stays observable for a few frames after a tap.
+    if (this.jumpLatch > 0) {
+      this.jumpLatch--;
+      this.state.touchJump = true;
+    } else {
+      this.state.touchJump = this.touchJumpHeld;
+    }
   }
 
-  /** Touch jump button state (host wires pointerdown/pointerup). */
-  setTouchJump(held: boolean): void { this.state.touchJump = held; }
+  /** Touch jump button state (host wires pointerdown/pointerup).
+   * A tap's pointerdown+pointerup land in the SAME event-loop turn, so a
+   * pure held flag would never be observed by the next rAF frame. A short
+   * latch bridges the tap; the walk sim's edge detector keeps it a single
+   * jump (no auto-bunny-hopping while held). */
+  setTouchJump(held: boolean): void {
+    this.touchJumpHeld = held;
+    if (held) this.jumpLatch = 4;
+  }
 
   keyHeld(code: number): number { return this.state.keys[code] ?? 0; }
 
@@ -91,6 +111,8 @@ export class InputBridge {
     this.state.keys.fill(0);
     this.state.jump = 0;
     this.state.touchJump = false;
+    this.touchJumpHeld = false;
+    this.jumpLatch = 0;
   }
 
   /** Re-enable only through an explicit user gesture and with no visible panel. */
