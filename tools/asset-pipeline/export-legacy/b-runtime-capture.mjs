@@ -85,6 +85,96 @@ try {
       renderer,
       runtime: { room: runtime.room, foot: runtime.foot, renderCalls: runtime.renderCalls },
     }));
+  } else if (mode === 'p0') {
+    const diagnostics = runtime.diagnostics ?? {};
+    const scan = (points) => page.evaluate(entries =>
+      entries.map(([east, north]) => ({ east, north, ...globalThis.__bLegacyCapture.support(east, north) })), points);
+    const grid = (e0, e1, es, n0, n1, ns) => {
+      const points = [];
+      for (let east = e0; east <= e1 + 1e-6; east += es) {
+        for (let north = n0; north <= n1 + 1e-6; north += ns) points.push([Number(east.toFixed(3)), Number(north.toFixed(3))]);
+      }
+      return points;
+    };
+    const lip = diagnostics.crater?.lip;
+    const fence = lip ? await scan(grid(lip.east - 2, lip.east + 2, 0.25, lip.north - 4.5, lip.north + 4.5, 0.25)) : [];
+    const seam = await scan(grid(280, 310, 2, 660, 672, 1.5));
+    const gate = await scan(grid(285, 296, 1, 295, 305, 1));
+    const mirror = await scan(grid(344, 356, 1, 86, 100, 1));
+    const payload = {
+      capturedAt: new Date().toISOString(),
+      url: url.href,
+      renderer,
+      runtime,
+      errors,
+      probes: {
+        'P0-R01-rear-seam': seam,
+        'P0-R01-mountain-gate': gate,
+        'P0-R02-crater-fence': fence,
+        'P0-R05-mirror-island': mirror,
+      },
+    };
+    mkdirSync(resolve('assets-source/world-v4/legacy/runtime'), { recursive: true });
+    writeFileSync(resolve('assets-source/world-v4/legacy/runtime/p0-evidence.json'), JSON.stringify(payload, null, 2));
+    const summarize = rows => ({ points: rows.length, blocked: rows.filter(row =>
+      row.sceneryBlocked || row.districtsBlocked || row.forestBlocked || row.streetscapeBlocked).length,
+      supported: rows.filter(row => row.canEnter).length });
+    console.log('B_P0_EVIDENCE', JSON.stringify({
+      diagnostics: {
+        summit: { seamReady: diagnostics.summit?.seamReady, domainReady: diagnostics.summit?.cloudSeamDomainReady,
+          previewRear: diagnostics.summit?.previewRear, frontPreparationError: diagnostics.summit?.frontPreparationError },
+        cable: diagnostics.cable,
+        underground: diagnostics.underground,
+        craterLip: diagnostics.crater?.lip,
+      },
+      probes: Object.fromEntries(Object.entries(payload.probes).map(([key, rows]) => [key, summarize(rows)])),
+      errors: errors.slice(0, 10),
+    }));
+  } else if (mode === 'walk') {
+    const destination = process.argv.find(arg => arg.startsWith('--to='))?.slice('--to='.length) ?? '山口';
+    const durationMs = Number(process.argv.find(arg => arg.startsWith('--ms='))?.slice('--ms='.length) ?? 12000);
+    const walkKey = process.argv.find(arg => arg.startsWith('--key='))?.slice('--key='.length) ?? 'KeyW';
+    const before = await page.evaluate(() => globalThis.__bLegacyCapture.runtime());
+    // The jump selector lives in the settings dialog, which is closed by default.
+    await page.locator('#town-panel-toggle').click();
+    await page.selectOption('#jump', { label: destination });
+    await page.waitForTimeout(1200);
+    const landed = await page.evaluate(() => globalThis.__bLegacyCapture.runtime());
+    const trajectory = [];
+    const stepMs = 3000;
+    const reverseKey = { KeyW: 'KeyS', KeyS: 'KeyW', KeyA: 'KeyD', KeyD: 'KeyA' }[walkKey] ?? 'KeyW';
+    const legs = [{ key: walkKey, ms: durationMs, label: 'outbound' }];
+    if (process.argv.includes('--return')) legs.push({ key: reverseKey, ms: durationMs, label: 'return' });
+    for (const leg of legs) {
+      await page.keyboard.down(leg.key);
+      for (let elapsed = 0; elapsed < leg.ms; elapsed += stepMs) {
+        const slice = Math.min(stepMs, leg.ms - elapsed);
+        await page.waitForTimeout(slice);
+        const sample = await page.evaluate(() => globalThis.__bLegacyCapture.runtime());
+        const local = await page.evaluate(([east, north]) => globalThis.__bLegacyCapture.support(east, north), [sample.foot.east, sample.foot.north]);
+        trajectory.push({ leg: leg.label, elapsedMs: elapsed + slice, foot: sample.foot,
+          fenceBlocks: local.domain?.fenceBlocks, westReady: local.domain?.westReady, westHeight: local.domain?.westHeight,
+          room: sample.room, summit: sample.diagnostics?.summit ? {
+            status: sample.diagnostics.summit.status, active: sample.diagnostics.summit.active,
+            ready: sample.diagnostics.summit.ready, seamReady: sample.diagnostics.summit.seamReady,
+            domainReady: sample.diagnostics.summit.cloudSeamDomainReady,
+            cable: sample.diagnostics.summit.cable,
+          } : null });
+      }
+      await page.keyboard.up(leg.key);
+    }
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => globalThis.__bLegacyCapture.runtime());
+    const foot = after.foot;
+    const local = await page.evaluate(([east, north]) => globalThis.__bLegacyCapture.support(east, north), [foot.east, foot.north]);
+    const payload = { capturedAt: new Date().toISOString(), url: url.href, destination, durationMs,
+      before, landed, after, local, trajectory, renderer, errors };
+    mkdirSync(resolve('assets-source/world-v4/legacy/runtime'), { recursive: true });
+    writeFileSync(resolve('assets-source/world-v4/legacy/runtime', `walk-${destination}.json`), JSON.stringify(payload, null, 2));
+    console.log('B_RUNTIME_WALK', JSON.stringify({
+      destination, before: before.foot, landed: landed.foot, after: after.foot,
+      room: after.room, diagnostics: after.diagnostics?.summit, errors: errors.slice(0, 10),
+    }));
   } else if (mode === 'export') {
     const selectors = (selectArg ?? '').split(',').map(item => item.trim()).filter(Boolean);
     if (!selectors.length) throw new Error('export mode requires --select=<path substring[,path...]>');
