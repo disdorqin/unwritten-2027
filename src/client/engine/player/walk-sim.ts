@@ -28,6 +28,9 @@ export const GRAVITY = 22;
 export const JUMP_VELOCITY = Math.sqrt(2 * GRAVITY * 1.255);
 export const STEP_HEIGHT = 0.43;
 export const BODY_RADIUS = 0.27;
+/** A ledge may start a natural fall only when a loaded walkable landing is
+ * within this drop. Deeper voids/unloaded areas stay blocked, not teleported. */
+export const MAX_WALK_OFF_DROP = 4;
 export const EYE_HEIGHT = 1.6;
 export const LOOK_SENSITIVITY = 0.002;
 export const PITCH_LIMIT = 1.5;
@@ -94,15 +97,15 @@ export class LocalWalkSim {
   }
 
   /** 5-point ground probe with the viewer's step allowance. */
-  private surfaceAt(east: number, north: number): number | undefined {
+  private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46): number | undefined {
     let best: number | undefined;
     const probe = (e: number, n: number) => {
-      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop: STEP_HEIGHT + 0.46 });
+      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop });
       if (hit && (best === undefined || hit.topH > best)) best = hit.topH;
     };
     probe(east, north);
     probe(east - BODY_RADIUS, north);
-    probe(Math.min(east + BODY_RADIUS, 655), north);
+    probe(east + BODY_RADIUS, north);
     probe(east, north - BODY_RADIUS);
     probe(east, north + BODY_RADIUS);
     return best;
@@ -117,7 +120,7 @@ export class LocalWalkSim {
     // Movement intent in the ENH plane; facing = (sin yaw, cos yaw).
     const magnitude = Math.min(1, Math.hypot(input.forward, input.right));
     const speed = input.sprintHeld && input.forward > 0.12 ? SPRINT_METRES_PER_SECOND : WALK_METRES_PER_SECOND;
-    if (magnitude > 1e-4 && this.grounded) {
+    if (magnitude > 1e-4) {
       const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
       // Intent axes: forward along facing, right = facing rotated +90° (E,N).
       const dirE = (sin * input.forward + cos * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
@@ -128,13 +131,28 @@ export class LocalWalkSim {
       // 0.43 m step allowance; (2) no collider AABB may intersect the body
       // capsule standing at that support height.
       const surface = this.surfaceAt(candidateE, candidateN);
-      if (surface === undefined ||
-          this.support.bodyBlocked({ east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: surface })) {
+      const landing = surface === undefined
+        ? this.surfaceAt(candidateE, candidateN, MAX_WALK_OFF_DROP + STEP_HEIGHT)
+        : surface;
+      const blockedAtCurrentHeight = this.support.bodyBlocked({
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height,
+      });
+      const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing,
+      });
+      if ((!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
         this.blockedFrames++;
       } else {
         this.east = candidateE;
         this.north = candidateN;
-        this.height = surface; // follow steps/slopes within the 0.43 m rule
+        if (this.grounded && surface !== undefined) {
+          this.height = surface; // follow steps/slopes within the 0.43 m rule
+        } else if (this.grounded && landing !== undefined) {
+          // Leave the ledge under normal gravity. Do not snap to a lower floor;
+          // the vertical integrator lands only after physically traversing it.
+          this.grounded = false;
+          this.riseSpeed = 0;
+        }
       }
     }
 

@@ -79,7 +79,7 @@ function renderDiag(s: SliceState): void {
   diag.innerHTML =
     `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
     + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
-    + `source: B v4-legacy-migration @a34ce85c9 (read-only)\n`
+    + `source: B v4-legacy-migration @86ff572d5 (read-only)\n`
     + `loader: ${fmt(s.report)}\n`
     + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
     + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
@@ -203,6 +203,7 @@ async function main(): Promise<void> {
         if (info.restoredWorldFoot) sim.teleport(info.restoredWorldFoot);
       },
       onAnnounce: text => say(state, text),
+      onEvent: event => say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`),
       onChat: event => say(state, `${event.name}：${event.text}`),
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),

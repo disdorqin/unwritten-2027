@@ -124,6 +124,70 @@ test('J-A01 unsupported cell: horizontal move blocked; support removal drops the
   assert.ok(sim.pose.height < 5.6);
 });
 
+test('J-A04 natural 1.8 m ledge drop reaches the lower canonical floor with air control', () => {
+  const support = new SupportIndex();
+  support.insert({
+    id: 'upper:1', canonicalId: 'town-strip:upper', topH: 5.72, bottomH: 5.62, walkable: true,
+    footprint: { west: 200, east: 202, south: 460, north: 480 },
+  });
+  support.insert({
+    id: 'lower:1', canonicalId: 'town-ground:lower', topH: 3.92, bottomH: 3.82, walkable: true,
+    // The real lower terrain continues beneath the raised strip; the player
+    // still has to leave the upper footprint before gravity can reach it.
+    footprint: { west: 200, east: 230, south: 460, north: 480 },
+  });
+  const sim = new LocalWalkSim({ east: 201, north: 470, height: 5.72 }, support);
+  let sawAirborne = false;
+  let movedWhileAirborne = false;
+  let previousEast = sim.pose.east;
+  for (let i = 0; i < 180; i++) {
+    const before = sim.pose;
+    const pose = sim.update(1 / 60, { ...NO_INPUT, right: 1 });
+    if (!pose.grounded) {
+      sawAirborne = true;
+      movedWhileAirborne ||= pose.east > previousEast;
+    }
+    previousEast = pose.east;
+    if (sawAirborne && pose.grounded && Math.abs(pose.height - 3.92) < 1e-4) break;
+    // It must never snap from the upper floor to the lower one in one step.
+    if (before.grounded && pose.grounded) assert.ok(pose.height >= 5.29);
+  }
+  assert.equal(sawAirborne, true, 'the ledge must start a gravity-driven fall');
+  assert.equal(movedWhileAirborne, true, 'horizontal intent must remain active during the fall');
+  assert.equal(sim.pose.grounded, true);
+  assert.ok(Math.abs(sim.pose.height - 3.92) < 1e-4, `landed at ${sim.pose.height}`);
+});
+
+test('J-A04 support probes follow loaded geometry beyond the old E=655 clamp', () => {
+  const support = new SupportIndex();
+  support.insert({
+    id: 'east-domain:1', canonicalId: 'sky-island:floor', topH: 8, bottomH: 7.9, walkable: true,
+    footprint: { west: 655.2, east: 670, south: 470, north: 490 },
+  });
+  const sim = new LocalWalkSim({ east: 655, north: 480, height: 8 }, support);
+  const pose = sim.update(0.1, { ...NO_INPUT, right: 1 });
+  assert.ok(pose.east > 655.2, `expected movement into loaded support, got E=${pose.east}`);
+  assert.equal(pose.grounded, true);
+});
+
+test('J-A04 deep unsupported drop stays blocked instead of becoming a fall/teleport', () => {
+  const support = new SupportIndex();
+  support.insert({
+    id: 'upper:1', canonicalId: 'town-strip:upper', topH: 5.72, bottomH: 5.62, walkable: true,
+    footprint: { west: 200, east: 202, south: 460, north: 480 },
+  });
+  support.insert({
+    id: 'deep:1', canonicalId: 'deep-ground:floor', topH: 0, bottomH: -0.1, walkable: true,
+    footprint: { west: 200, east: 230, south: 460, north: 480 },
+  });
+  const sim = new LocalWalkSim({ east: 201, north: 470, height: 5.72 }, support);
+  for (let i = 0; i < 120; i++) sim.update(1 / 60, { ...NO_INPUT, right: 1 });
+  assert.ok(sim.pose.east >= 201 && sim.pose.east <= 202.27, `stopped near supported ledge at E=${sim.pose.east}`);
+  assert.equal(sim.pose.height, 5.72);
+  assert.equal(sim.pose.grounded, true);
+  assert.ok(sim.blockedCount > 0);
+});
+
 test('J-A01 camera: first-person ENH -> render frame (X=E, Y=H+eye, Z=-N) with -yaw', () => {
   const calls: Array<{ method: string; args: number[] }> = [];
   applyWalkCamera({

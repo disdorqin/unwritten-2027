@@ -1,4 +1,4 @@
-import { isNormalized } from './coordinates';
+import { isNormalized } from './coordinates.js';
 import {
   SCHEMA_VERSION,
   type AssetDefinition,
@@ -10,7 +10,7 @@ import {
   type ValidationReport,
   type Vec3,
   type WorldManifest,
-} from './schema';
+} from './schema.js';
 
 const KINDS: AssetKind[] = [
   'fixed-static', 'repeated-static', 'discrete-variant',

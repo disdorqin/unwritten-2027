@@ -84,14 +84,31 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(after.east - before.east).toBeGreaterThan(5); // real client-led walking on the formal floors
   expect(after.grounded).toBe(true);
-  // The camera follows the local sim immediately (client-led, no server wait).
-  const camA = await pageA.evaluate(() => (window as any).__uw4Slice.camera.getPosition().x);
-  expect(Math.abs(camA - after.east)).toBeLessThan(0.5);
-
+  const outboundSupport = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId;
+  });
   // --- B observes A's movement through server snapshots only. ---
   await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(before.east + 3);
   await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-walk.jpg'), type: 'jpeg', quality: 85 });
   await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-observes.jpg'), type: 'jpeg', quality: 85 });
+
+  // Walk back over the same real support; prove continuity in both directions.
+  await pageA.keyboard.down('a');
+  await pageA.waitForTimeout(2000);
+  await pageA.keyboard.up('a');
+  const returned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(returned.east).toBeLessThan(before.east);
+  expect(returned.grounded).toBe(true);
+  const returnSupport = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId;
+  });
+  expect(outboundSupport).toBeTruthy();
+  expect(returnSupport).toBeTruthy();
+  // The camera follows the local sim immediately (client-led, no server wait).
+  const camA = await pageA.evaluate(() => (window as any).__uw4Slice.camera.getPosition().x);
+  expect(Math.abs(camA - returned.east)).toBeLessThan(0.5);
 
   // --- Real touch: the jump button (trusted touch input, no keyboard). ---
   const jumpBox = await pageA.locator('#touch-jump').boundingBox();

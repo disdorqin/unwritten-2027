@@ -2,8 +2,8 @@ import { createReadStream } from 'node:fs';
 import { mkdir, stat, realpath } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startPresence } from '../src/presence/start';
-import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy';
+import { startPresence } from '../src/presence/start.js';
+import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
  * version, isolated port + isolated durable guest ledger) serving the built

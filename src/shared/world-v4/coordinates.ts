@@ -1,4 +1,4 @@
-import type { Bounds, Quat, Transform, Vec3 } from './schema';
+import type { Bounds, Quat, Transform, Vec3 } from './schema.js';
 
 /** E/N/H metres is authoritative. PlayCanvas render space: X=E, Y=H, Z=-N (right-handed). */
 export function enToRender(point: Vec3): Vec3 {

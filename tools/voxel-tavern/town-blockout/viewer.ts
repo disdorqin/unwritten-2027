@@ -6170,7 +6170,7 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions
         tiger:(()=>{const stars=presence.zodiacStars.read?.();const tiger=stars?.stones?.find((s:{id:string;phase?:string})=>s.id==='tiger');
           const site=stars?.sites?.find((s:{id:string})=>s.id==='tiger');
           return tiger?{phase:tiger.phase,sitePrepared:site?.prepared,siteAvailable:site?.available,
-            carried:stars?.carried?.includes?.('tiger')??false,stand:mirrorTigerStand,circle:mirrorTigerCircle}:null;})()},
+            carried:stars?.carried?.some?.((s:{id:string})=>s.id==='tiger')??false,stand:mirrorTigerStand,circle:mirrorTigerCircle}:null;})()},
     }),
     domainSupport:(east:number,north:number)=>{
       const townHeight=grid.heightAt(east,north);
