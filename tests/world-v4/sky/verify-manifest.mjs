@@ -11,8 +11,10 @@ for(const file of ['schema.ts','coordinates.ts','validate.ts']){
  fs.writeFileSync(path.join(cache,file),execFileSync('git',['show',revision+':src/shared/world-v4/'+file]));
 }
 const {validateChunk}=await import(pathToFileURL(path.join(cache,'validate.ts')).href);
-const p=path.join(root,'assets-source/world-v4/sky/three-source-v1/street-p01.chunk.json');
-const chunk=JSON.parse(fs.readFileSync(p,'utf8'));
-const report=validateChunk(chunk);
-console.log(JSON.stringify(report,null,2));
-if(!report.ok||report.warnings.length)process.exitCode=1;
+const paths=process.argv.slice(2); if(!paths.length)paths.push('assets-source/world-v4/sky/three-source-v1/street-p01.chunk.json');
+for(const file of paths){
+ const chunk=JSON.parse(fs.readFileSync(path.resolve(root,file),'utf8'));
+ const report=validateChunk(chunk);
+ console.log(JSON.stringify(report,null,2));
+ if(!report.ok||report.warnings.length)process.exitCode=1;
+}

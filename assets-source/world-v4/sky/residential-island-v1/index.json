@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "state": "offline provisional; no bridge or authorized entry; alternative extension, do not duplicate street-p01",
+  "domainId": "sky",
+  "sizeENH": [
+    128,
+    128
+  ],
+  "candidateOriginENH": [
+    128.0,
+    0.0,
+    750.0
+  ],
+  "chunks": [
+    "sky-v4-annex-0-0.chunk.json",
+    "sky-v4-annex-0-1.chunk.json",
+    "sky-v4-annex-1-0.chunk.json",
+    "sky-v4-annex-1-1.chunk.json"
+  ],
+  "houses": [
+    {
+      "id": "house-25",
+      "entranceENH": [
+        144.0,
+        50.0,
+        750.0
+      ],
+      "yaw": -3.0764450912268533,
+      "cell": [
+        0,
+        0
+      ],
+      "occupiedBounds": {
+        "min": [
+          134.74989461437866,
+          35.93005604419889,
+          749.6999999880791
+        ],
+        "max": [
+          149.81301930091638,
+          51.68166871528648,
+          764.1974983215332
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "approachENH": [
+        144.0,
+        61.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-89",
+      "entranceENH": [
+        176.0,
+        50.0,
+        750.0
+      ],
+      "yaw": -1.7704592624383946,
+      "cell": [
+        0,
+        0
+      ],
+      "occupiedBounds": {
+        "min": [
+          170.5395718188894,
+          37.31298449020222,
+          749.6999999880791
+        ],
+        "max": [
+          186.65168263523307,
+          53.111001463989304,
+          764.596920967102
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "approachENH": [
+        176.0,
+        61.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-105",
+      "entranceENH": [
+        208.0,
+        50.0,
+        750.0
+      ],
+      "yaw": -3.5406726396279007,
+      "cell": [
+        1,
+        0
+      ],
+      "occupiedBounds": {
+        "min": [
+          202.20107980748148,
+          38.27159989479435,
+          749.6999999880791
+        ],
+        "max": [
+          219.1164136778518,
+          54.64643232364762,
+          763.6930723190308
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-105/support.json",
+      "approachENH": [
+        208.0,
+        61.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-106",
+      "entranceENH": [
+        240.0,
+        50.0,
+        750.0
+      ],
+      "yaw": -3.5406730704674683,
+      "cell": [
+        1,
+        0
+      ],
+      "occupiedBounds": {
+        "min": [
+          234.33367342791857,
+          38.02971985845681,
+          749.6999999880791
+        ],
+        "max": [
+          251.41341602428486,
+          54.64172331723486,
+          763.3864622116089
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-106/support.json",
+      "approachENH": [
+        240.0,
+        61.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-220",
+      "entranceENH": [
+        144.0,
+        78.0,
+        750.0
+      ],
+      "yaw": 0.7213195261402687,
+      "cell": [
+        0,
+        1
+      ],
+      "occupiedBounds": {
+        "min": [
+          134.71394676650124,
+          73.18012175682594,
+          749.6999999880791
+        ],
+        "max": [
+          152.1382150055679,
+          90.61609538265662,
+          763.9099063873291
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-220/support.json",
+      "approachENH": [
+        144.0,
+        67.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-246",
+      "entranceENH": [
+        176.0,
+        78.0,
+        750.0
+      ],
+      "yaw": 1.3070228346851347,
+      "cell": [
+        0,
+        1
+      ],
+      "occupiedBounds": {
+        "min": [
+          169.65082202318666,
+          74.97111080189859,
+          749.6999999880791
+        ],
+        "max": [
+          183.54457518793862,
+          89.8613847066365,
+          762.6739273071289
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-246/support.json",
+      "approachENH": [
+        176.0,
+        67.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-255",
+      "entranceENH": [
+        208.0,
+        78.0,
+        750.0
+      ],
+      "yaw": 2.5531978092978305,
+      "cell": [
+        1,
+        1
+      ],
+      "occupiedBounds": {
+        "min": [
+          198.3242297166455,
+          72.18263392418648,
+          749.6999999880791
+        ],
+        "max": [
+          219.03559159111677,
+          92.88891887946265,
+          764.1974945068359
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-255/support.json",
+      "approachENH": [
+        208.0,
+        67.0,
+        750.0
+      ]
+    },
+    {
+      "id": "house-257",
+      "entranceENH": [
+        240.0,
+        78.0,
+        750.0
+      ],
+      "yaw": 2.553196675457811,
+      "cell": [
+        1,
+        1
+      ],
+      "occupiedBounds": {
+        "min": [
+          230.5087294450132,
+          72.77441702386193,
+          749.6999999880791
+        ],
+        "max": [
+          249.24733825573216,
+          91.4170316369729,
+          762.4436836242676
+        ]
+      },
+      "support": "assets-source/world-v4/sky/three-source-v1/house-257/support.json",
+      "approachENH": [
+        240.0,
+        67.0,
+        750.0
+      ]
+    }
+  ],
+  "terrainSupport": "4 exact 64m planar tiles, closed perimeter, cliff visual only",
+  "landmarks": [
+    "academy-wing P2 exterior only",
+    "gothic-tower P2 exterior only"
+  ],
+  "counts": {
+    "dwellings": 8,
+    "instances": 322
+  }
+}

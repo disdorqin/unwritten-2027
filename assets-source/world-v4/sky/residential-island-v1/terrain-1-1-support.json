@@ -1,0 +1,55 @@
+{
+  "kind": "planar-support-with-perimeter-guards",
+  "frame": "ENH local metres",
+  "polygon": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      64,
+      0,
+      0
+    ],
+    [
+      64,
+      64,
+      0
+    ],
+    [
+      0,
+      64,
+      0
+    ]
+  ],
+  "guardBoxes": [
+    {
+      "centerENH": [
+        64.0,
+        32.0,
+        0.575
+      ],
+      "sizeENH": [
+        0.5,
+        64,
+        1.15
+      ]
+    },
+    {
+      "centerENH": [
+        32.0,
+        64.0,
+        0.575
+      ],
+      "sizeENH": [
+        64,
+        0.5,
+        1.15
+      ]
+    }
+  ],
+  "cliffVisualOnly": true,
+  "supportHeight": 0,
+  "status": "offline"
+}
