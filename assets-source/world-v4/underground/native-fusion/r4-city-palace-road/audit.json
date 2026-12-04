@@ -1,0 +1,302 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 876,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 6510,
+    "byType": {
+      "support": 1302,
+      "headroom": 1302,
+      "sweep": 3906
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.floor.i00"
+    ],
+    "gate-arch": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.gate-arch.i00"
+    ],
+    "guard-station": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.guard-station.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.lamps.i00"
+    ],
+    "street-border": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.street-border.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r4-city-palace-road.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r4-city-palace-road.native.000",
+      "uw.c.native-fusion.r4-city-palace-road.native.001",
+      "uw.c.native-fusion.r4-city-palace-road.native.002",
+      "uw.c.native-fusion.r4-city-palace-road.native.003"
+    ],
+    "statue-plinth": [
+      "uw.c.native-fusion.r4-city-palace-road.native.004",
+      "uw.c.native-fusion.r4-city-palace-road.native.005",
+      "uw.c.native-fusion.r4-city-palace-road.native.006",
+      "uw.c.native-fusion.r4-city-palace-road.native.007",
+      "uw.c.native-fusion.r4-city-palace-road.native.008",
+      "uw.c.native-fusion.r4-city-palace-road.native.009"
+    ],
+    "braziers": [
+      "uw.c.native-fusion.r4-city-palace-road.native.010",
+      "uw.c.native-fusion.r4-city-palace-road.native.011",
+      "uw.c.native-fusion.r4-city-palace-road.native.012",
+      "uw.c.native-fusion.r4-city-palace-road.native.013"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/ceiling-lod0-d40dafb3e94e.glb",
+          "file": "ceiling-lod0-d40dafb3e94e.glb",
+          "sha256": "d40dafb3e94e339b1106d13ebf5bbb76330857d0d838d707641f2039247c56ca",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/ceiling-lod0-d40dafb3e94e.glb",
+          "file": "ceiling-lod0-d40dafb3e94e.glb",
+          "sha256": "d40dafb3e94e339b1106d13ebf5bbb76330857d0d838d707641f2039247c56ca",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/floor-lod0-b8287b1ee0c4.glb",
+          "file": "floor-lod0-b8287b1ee0c4.glb",
+          "sha256": "b8287b1ee0c4e335d2129858ac980d23d96256098f5d32881a6b4e59178213e4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/floor-lod0-b8287b1ee0c4.glb",
+          "file": "floor-lod0-b8287b1ee0c4.glb",
+          "sha256": "b8287b1ee0c4e335d2129858ac980d23d96256098f5d32881a6b4e59178213e4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "gate-arch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/gate-arch-lod0-d3340b340fc7.glb",
+          "file": "gate-arch-lod0-d3340b340fc7.glb",
+          "sha256": "d3340b340fc72b0d4196587c7b98d329a79447f522b318f33f1c51d97e2eeee0",
+          "triangles": 1044,
+          "materials": 1,
+          "bytes": 106516
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/gate-arch-lod0-d3340b340fc7.glb",
+          "file": "gate-arch-lod0-d3340b340fc7.glb",
+          "sha256": "d3340b340fc72b0d4196587c7b98d329a79447f522b318f33f1c51d97e2eeee0",
+          "triangles": 1044,
+          "materials": 1,
+          "bytes": 106516
+        }
+      ]
+    },
+    {
+      "region": "guard-station",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/guard-station-lod0-212481ccc5b8.glb",
+          "file": "guard-station-lod0-212481ccc5b8.glb",
+          "sha256": "212481ccc5b86cc404bc88a14e69103fd74f795e080164084e940d869d9eb934",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/guard-station-lod0-212481ccc5b8.glb",
+          "file": "guard-station-lod0-212481ccc5b8.glb",
+          "sha256": "212481ccc5b86cc404bc88a14e69103fd74f795e080164084e940d869d9eb934",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "street-border",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/street-border-lod0-9a6b6c800a85.glb",
+          "file": "street-border-lod0-9a6b6c800a85.glb",
+          "sha256": "9a6b6c800a850508b05b04aad32b4d25c45a61c4b32f310f06e831236b43e4aa",
+          "triangles": 264,
+          "materials": 1,
+          "bytes": 28492
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/street-border-lod0-9a6b6c800a85.glb",
+          "file": "street-border-lod0-9a6b6c800a85.glb",
+          "sha256": "9a6b6c800a850508b05b04aad32b4d25c45a61c4b32f310f06e831236b43e4aa",
+          "triangles": 264,
+          "materials": 1,
+          "bytes": 28492
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-E-lod0-52864874ca54.glb",
+          "file": "wall-E-lod0-52864874ca54.glb",
+          "sha256": "52864874ca549aad9b0f93923aaee16129a0d365678625b5e52b4c210a80443f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-E-lod0-52864874ca54.glb",
+          "file": "wall-E-lod0-52864874ca54.glb",
+          "sha256": "52864874ca549aad9b0f93923aaee16129a0d365678625b5e52b4c210a80443f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-N-lod0-912a19dae39d.glb",
+          "file": "wall-N-lod0-912a19dae39d.glb",
+          "sha256": "912a19dae39d1fa79035120cc388cc8732b62ef90bea33ee3f69544263955f59",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-N-lod0-912a19dae39d.glb",
+          "file": "wall-N-lod0-912a19dae39d.glb",
+          "sha256": "912a19dae39d1fa79035120cc388cc8732b62ef90bea33ee3f69544263955f59",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-S-lod0-eb786aaac683.glb",
+          "file": "wall-S-lod0-eb786aaac683.glb",
+          "sha256": "eb786aaac683a19a4e4df0f7ecde1ba9a822635b509e3bdf4f77fc725f9963c2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-S-lod0-eb786aaac683.glb",
+          "file": "wall-S-lod0-eb786aaac683.glb",
+          "sha256": "eb786aaac683a19a4e4df0f7ecde1ba9a822635b509e3bdf4f77fc725f9963c2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-W-lod0-a195a6c4f319.glb",
+          "file": "wall-W-lod0-a195a6c4f319.glb",
+          "sha256": "a195a6c4f319ca51ef79d57eda103ca1eb9d8cc4fbaab5491666b8aa40234e8d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-city-palace-road/wall-W-lod0-a195a6c4f319.glb",
+          "file": "wall-W-lod0-a195a6c4f319.glb",
+          "sha256": "a195a6c4f319ca51ef79d57eda103ca1eb9d8cc4fbaab5491666b8aa40234e8d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 14,
+  "nativeInstanceTriangles": 12360,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

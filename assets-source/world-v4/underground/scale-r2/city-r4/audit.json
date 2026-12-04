@@ -1,0 +1,9 @@
+{
+  "candidateOnly": true,
+  "newWing": "scale-r2/city-r4-unsplit/audit.json",
+  "splitCore": "r4/city-split/audit.json",
+  "donorAdapter": "r4/donor-adapter/index.json",
+  "chunks": 36,
+  "allPlanarChunksWithin64m": true,
+  "authority": "unbound"
+}
