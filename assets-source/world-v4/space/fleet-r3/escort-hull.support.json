@@ -1,0 +1,25 @@
+{
+  "kind": "actual exterior mesh collision candidate",
+  "geometryUri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+  "support": false,
+  "protectedCabinLocalENH": [
+    [
+      -2.2,
+      -10.24,
+      0
+    ],
+    [
+      2.2,
+      7.66,
+      2.65
+    ]
+  ],
+  "datum": "shared boarding/cockpit ENH; no old exterior central skin",
+  "damageZones": [
+    "nose",
+    "pressure-shell",
+    "left-engine",
+    "right-engine"
+  ],
+  "pressureSeal": "not certified"
+}

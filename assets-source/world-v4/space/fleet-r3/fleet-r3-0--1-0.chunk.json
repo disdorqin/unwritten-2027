@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3-0--1-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      -72.0,
+      -25.0,
+      -0.4
+    ],
+    "max": [
+      72.0,
+      -19.0,
+      0.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+      "owner": "D",
+      "revision": "660eaff8cf2472d3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -72.0,
+            -3.0,
+            -0.4
+          ],
+          "max": [
+            72.0,
+            3.0,
+            0.0
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "dock-spine",
+      "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0--1-0",
+      "transform": {
+        "position": [
+          0.0,
+          -22.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

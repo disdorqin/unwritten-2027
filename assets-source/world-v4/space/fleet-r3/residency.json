@@ -1,0 +1,1432 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "fleet-r3--1-0-0",
+      "V": [
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.interceptor-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+      ],
+      "P": [
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-0-0-1",
+        "fleet-r3-1-0-1",
+        "fleet-r3-2-0-1",
+        "fleet-r3-3-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 555584,
+      "farUniqueBytes": 114024
+    },
+    {
+      "chunkId": "fleet-r3--1-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3--1-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50232,
+      "farUniqueBytes": 3868
+    },
+    {
+      "chunkId": "fleet-r3--10-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3--10-12-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3--10-18-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3--10-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock2",
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [
+        "fleet-r3--11-20-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 98380,
+      "farUniqueBytes": 7108
+    },
+    {
+      "chunkId": "fleet-r3--10-20-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3--10-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3--10-22-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3--11-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [
+        "fleet-r3--11-11-0",
+        "fleet-r3--12-10-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--11-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [
+        "fleet-r3--11-10-0",
+        "fleet-r3--12-10-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3--11-15-0",
+      "V": [
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50232,
+      "farUniqueBytes": 3868
+    },
+    {
+      "chunkId": "fleet-r3--11-20-0",
+      "V": [
+        "uw.alien.shared-r2.rock5",
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [
+        "fleet-r3--10-19-0",
+        "fleet-r3--12-20-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 114320,
+      "farUniqueBytes": 8324
+    },
+    {
+      "chunkId": "fleet-r3--11-9-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3--12-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [
+        "fleet-r3--11-10-0",
+        "fleet-r3--11-11-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3--12-20-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [
+        "fleet-r3--11-20-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3--12-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50232,
+      "farUniqueBytes": 3868
+    },
+    {
+      "chunkId": "fleet-r3--2-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3--2-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3--3-10-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286752,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--3-11-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.transport-engineering-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 287844,
+      "farUniqueBytes": 68412
+    },
+    {
+      "chunkId": "fleet-r3--3-13-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [
+        "fleet-r3--3-15-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--3-15-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [
+        "fleet-r3--3-13-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3--3-20-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [
+        "fleet-r3--4-21-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--3-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3--3-6-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.interceptor-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286724,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--3-8-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286756,
+      "farUniqueBytes": 67324
+    },
+    {
+      "chunkId": "fleet-r3--3-9-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3--4-10-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286752,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--4-11-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.transport-engineering-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 287844,
+      "farUniqueBytes": 68412
+    },
+    {
+      "chunkId": "fleet-r3--4-17-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3--4-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [
+        "fleet-r3--5-19-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3--4-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [
+        "fleet-r3--3-20-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3--4-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3--4-6-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.interceptor-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286724,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--4-8-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286756,
+      "farUniqueBytes": 67324
+    },
+    {
+      "chunkId": "fleet-r3--5-10-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286752,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--5-11-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.transport-engineering-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 287844,
+      "farUniqueBytes": 68412
+    },
+    {
+      "chunkId": "fleet-r3--5-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [
+        "fleet-r3--4-19-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3--5-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--5-22-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [
+        "fleet-r3--6-21-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3--5-6-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.fleet-distant-nose",
+        "uw.space.fleet-r3.interceptor-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286724,
+      "farUniqueBytes": 67320
+    },
+    {
+      "chunkId": "fleet-r3--5-8-0",
+      "V": [
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.fleet-distant-nose"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 286756,
+      "farUniqueBytes": 67324
+    },
+    {
+      "chunkId": "fleet-r3--6-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [
+        "fleet-r3--7-10-0",
+        "fleet-r3--7-12-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3--6-14-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3--6-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [
+        "fleet-r3--5-22-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3--7-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock0",
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [
+        "fleet-r3--6-11-0",
+        "fleet-r3--8-10-0",
+        "fleet-r3--9-11-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 96720,
+      "farUniqueBytes": 7364
+    },
+    {
+      "chunkId": "fleet-r3--7-12-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [
+        "fleet-r3--6-11-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--8-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [
+        "fleet-r3--7-10-0",
+        "fleet-r3--9-11-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3--8-16-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3--8-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3--9-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock5"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 64088,
+      "farUniqueBytes": 4456
+    },
+    {
+      "chunkId": "fleet-r3--9-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [
+        "fleet-r3--7-10-0",
+        "fleet-r3--8-10-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3--9-15-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3-0--1-0",
+      "V": [
+        "uw.space.fleet-r3.hangar-approach-spine"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-0-0-1",
+        "fleet-r3-1-0-1",
+        "fleet-r3-2-0-1",
+        "fleet-r3-3-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1168,
+      "farUniqueBytes": 1168
+    },
+    {
+      "chunkId": "fleet-r3-0-0-0",
+      "V": [
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.transport-engineering-hull"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-1",
+        "fleet-r3-1-0-1",
+        "fleet-r3-2-0-1",
+        "fleet-r3-3-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 556700,
+      "farUniqueBytes": 115112
+    },
+    {
+      "chunkId": "fleet-r3-0-0-1",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-1-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21088168,
+      "farUniqueBytes": 21088168
+    },
+    {
+      "chunkId": "fleet-r3-0-18-0",
+      "V": [
+        "uw.alien.shared-r2.rock8"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock8.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46616,
+      "farUniqueBytes": 3428
+    },
+    {
+      "chunkId": "fleet-r3-0-3-0",
+      "V": [
+        "uw.space.fleet-r3.station-exterior"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/station-exterior.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 28604,
+      "farUniqueBytes": 12340
+    },
+    {
+      "chunkId": "fleet-r3-1-0-1",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-0-0-1",
+        "fleet-r3-2-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21088168,
+      "farUniqueBytes": 21088168
+    },
+    {
+      "chunkId": "fleet-r3-1-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3-1-16-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3-1-21-0",
+      "V": [
+        "uw.alien.shared-r2.rock0",
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 96464,
+      "farUniqueBytes": 7024
+    },
+    {
+      "chunkId": "fleet-r3-1-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock5"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 64088,
+      "farUniqueBytes": 4456
+    },
+    {
+      "chunkId": "fleet-r3-1-9-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3-10-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3-10-9-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3-2-0-1",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-1-0-1",
+        "fleet-r3-3-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21088168,
+      "farUniqueBytes": 21088168
+    },
+    {
+      "chunkId": "fleet-r3-2-12-0",
+      "V": [
+        "uw.alien.shared-r2.rock5"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 64088,
+      "farUniqueBytes": 4456
+    },
+    {
+      "chunkId": "fleet-r3-2-13-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3-2-22-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [
+        "fleet-r3-3-23-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    },
+    {
+      "chunkId": "fleet-r3-3-0-1",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-0-0",
+        "fleet-r3-0--1-0",
+        "fleet-r3-0-0-0",
+        "fleet-r3-2-0-1"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21088168,
+      "farUniqueBytes": 21088168
+    },
+    {
+      "chunkId": "fleet-r3-3-12-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3-3-18-0",
+      "V": [
+        "uw.alien.shared-r2.rock4"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock4.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 56824,
+      "farUniqueBytes": 3972
+    },
+    {
+      "chunkId": "fleet-r3-3-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock1"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock1.support.json"
+      ],
+      "P": [
+        "fleet-r3-2-22-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 49976,
+      "farUniqueBytes": 3528
+    },
+    {
+      "chunkId": "fleet-r3-4-18-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3-4-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock9"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock9.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 45752,
+      "farUniqueBytes": 3560
+    },
+    {
+      "chunkId": "fleet-r3-5-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3-5-17-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3-5-19-0",
+      "V": [
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50232,
+      "farUniqueBytes": 3868
+    },
+    {
+      "chunkId": "fleet-r3-6-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock5"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 64088,
+      "farUniqueBytes": 4456
+    },
+    {
+      "chunkId": "fleet-r3-6-15-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3-6-16-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3-6-17-0",
+      "V": [
+        "uw.alien.shared-r2.rock5"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 64088,
+      "farUniqueBytes": 4456
+    },
+    {
+      "chunkId": "fleet-r3-6-18-0",
+      "V": [
+        "uw.alien.shared-r2.rock10"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock10.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 53328,
+      "farUniqueBytes": 3604
+    },
+    {
+      "chunkId": "fleet-r3-6-23-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3-7-10-0",
+      "V": [
+        "uw.alien.shared-r2.rock7"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock7.support.json"
+      ],
+      "P": [
+        "fleet-r3-8-11-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 50072,
+      "farUniqueBytes": 3772
+    },
+    {
+      "chunkId": "fleet-r3-8-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock2"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock2.support.json"
+      ],
+      "P": [
+        "fleet-r3-7-10-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 48308,
+      "farUniqueBytes": 3336
+    },
+    {
+      "chunkId": "fleet-r3-8-13-0",
+      "V": [
+        "uw.alien.shared-r2.rock0"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock0.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 46488,
+      "farUniqueBytes": 3496
+    },
+    {
+      "chunkId": "fleet-r3-8-16-0",
+      "V": [
+        "uw.alien.shared-r2.rock5",
+        "uw.alien.shared-r2.rock6"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+        "assets-source/world-v4/alien/shared-r2/rock6.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 114320,
+      "farUniqueBytes": 8324
+    },
+    {
+      "chunkId": "fleet-r3-9-11-0",
+      "V": [
+        "uw.alien.shared-r2.rock3"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/rock3.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 58808,
+      "farUniqueBytes": 3888
+    }
+  ]
+}

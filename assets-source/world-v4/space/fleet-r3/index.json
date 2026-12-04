@@ -1,0 +1,901 @@
+{
+  "ships": [
+    {
+      "id": "interceptor",
+      "originENH": [
+        -54,
+        0,
+        0
+      ],
+      "hull": "uw.space.fleet-r3.interceptor-hull",
+      "interiorInstances": [
+        "interceptor-cabin-0",
+        "interceptor-cabin-1",
+        "interceptor-cabin-2",
+        "interceptor-cabin-3",
+        "interceptor-cabin-4",
+        "interceptor-cabin-5",
+        "interceptor-cabin-6",
+        "interceptor-cabin-7",
+        "interceptor-cabin-8",
+        "interceptor-cabin-9",
+        "interceptor-cabin-10",
+        "interceptor-cabin-11",
+        "interceptor-cabin-12",
+        "interceptor-cabin-13",
+        "interceptor-cabin-14",
+        "interceptor-cabin-15",
+        "interceptor-cabin-16",
+        "interceptor-cabin-17"
+      ],
+      "interiorRoom": "ship-cabin",
+      "pilotEyeENH": [
+        -54.0,
+        5.26,
+        1.34
+      ],
+      "boardingAnchorENH": [
+        -53.38,
+        4.72,
+        1.0
+      ],
+      "screenAnchors": [
+        {
+          "id": "main",
+          "positionENH": [
+            0,
+            6.3,
+            0.805
+          ],
+          "width": 0.86,
+          "height": 0.42,
+          "rotationPC_Euler": [
+            -0.6,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/main"
+        },
+        {
+          "id": "left",
+          "positionENH": [
+            -0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/left"
+        },
+        {
+          "id": "right",
+          "positionENH": [
+            0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            -0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/right"
+        },
+        {
+          "id": "radarLabel",
+          "positionENH": [
+            0,
+            5.62,
+            0.762
+          ],
+          "width": 0.3,
+          "height": 0.088,
+          "rotationPC_Euler": [
+            -1.3,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/radarLabel"
+        },
+        {
+          "id": "lower",
+          "positionENH": [
+            0.125,
+            5.48991,
+            0.87212
+          ],
+          "width": 0.28,
+          "height": 0.044,
+          "rotationPC_Euler": [
+            -0.534,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/lower"
+        }
+      ],
+      "dockAnchorENH": [
+        -54,
+        -22,
+        0
+      ],
+      "role": "candidate; no gameplay authority",
+      "outerSourceTriangles": [
+        10570,
+        4950,
+        1730
+      ]
+    },
+    {
+      "id": "escort",
+      "originENH": [
+        -18,
+        0,
+        0
+      ],
+      "hull": "uw.space.fleet-r3.escort-hull",
+      "interiorInstances": [
+        "escort-cabin-0",
+        "escort-cabin-1",
+        "escort-cabin-2",
+        "escort-cabin-3",
+        "escort-cabin-4",
+        "escort-cabin-5",
+        "escort-cabin-6",
+        "escort-cabin-7",
+        "escort-cabin-8",
+        "escort-cabin-9",
+        "escort-cabin-10",
+        "escort-cabin-11",
+        "escort-cabin-12",
+        "escort-cabin-13",
+        "escort-cabin-14",
+        "escort-cabin-15",
+        "escort-cabin-16",
+        "escort-cabin-17"
+      ],
+      "interiorRoom": "ship-cabin",
+      "pilotEyeENH": [
+        -18.0,
+        5.26,
+        1.34
+      ],
+      "boardingAnchorENH": [
+        -17.38,
+        4.72,
+        1.0
+      ],
+      "screenAnchors": [
+        {
+          "id": "main",
+          "positionENH": [
+            0,
+            6.3,
+            0.805
+          ],
+          "width": 0.86,
+          "height": 0.42,
+          "rotationPC_Euler": [
+            -0.6,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/main"
+        },
+        {
+          "id": "left",
+          "positionENH": [
+            -0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/left"
+        },
+        {
+          "id": "right",
+          "positionENH": [
+            0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            -0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/right"
+        },
+        {
+          "id": "radarLabel",
+          "positionENH": [
+            0,
+            5.62,
+            0.762
+          ],
+          "width": 0.3,
+          "height": 0.088,
+          "rotationPC_Euler": [
+            -1.3,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/radarLabel"
+        },
+        {
+          "id": "lower",
+          "positionENH": [
+            0.125,
+            5.48991,
+            0.87212
+          ],
+          "width": 0.28,
+          "height": 0.044,
+          "rotationPC_Euler": [
+            -0.534,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/lower"
+        }
+      ],
+      "dockAnchorENH": [
+        -18,
+        -22,
+        0
+      ],
+      "role": "candidate; no gameplay authority",
+      "outerSourceTriangles": [
+        10570,
+        4950,
+        1730
+      ]
+    },
+    {
+      "id": "expedition",
+      "originENH": [
+        18,
+        0,
+        0
+      ],
+      "hull": "uw.space.fleet-r3.expedition-hull",
+      "interiorInstances": [
+        "expedition-cabin-0",
+        "expedition-cabin-1",
+        "expedition-cabin-2",
+        "expedition-cabin-3",
+        "expedition-cabin-4",
+        "expedition-cabin-5",
+        "expedition-cabin-6",
+        "expedition-cabin-7",
+        "expedition-cabin-8",
+        "expedition-cabin-9",
+        "expedition-cabin-10",
+        "expedition-cabin-11",
+        "expedition-cabin-12",
+        "expedition-cabin-13",
+        "expedition-cabin-14",
+        "expedition-cabin-15",
+        "expedition-cabin-16",
+        "expedition-cabin-17"
+      ],
+      "interiorRoom": "ship-cabin",
+      "pilotEyeENH": [
+        18.0,
+        5.26,
+        1.34
+      ],
+      "boardingAnchorENH": [
+        18.62,
+        4.72,
+        1.0
+      ],
+      "screenAnchors": [
+        {
+          "id": "main",
+          "positionENH": [
+            0,
+            6.3,
+            0.805
+          ],
+          "width": 0.86,
+          "height": 0.42,
+          "rotationPC_Euler": [
+            -0.6,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/main"
+        },
+        {
+          "id": "left",
+          "positionENH": [
+            -0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/left"
+        },
+        {
+          "id": "right",
+          "positionENH": [
+            0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            -0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/right"
+        },
+        {
+          "id": "radarLabel",
+          "positionENH": [
+            0,
+            5.62,
+            0.762
+          ],
+          "width": 0.3,
+          "height": 0.088,
+          "rotationPC_Euler": [
+            -1.3,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/radarLabel"
+        },
+        {
+          "id": "lower",
+          "positionENH": [
+            0.125,
+            5.48991,
+            0.87212
+          ],
+          "width": 0.28,
+          "height": 0.044,
+          "rotationPC_Euler": [
+            -0.534,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/lower"
+        }
+      ],
+      "dockAnchorENH": [
+        18,
+        -22,
+        0
+      ],
+      "role": "candidate; no gameplay authority",
+      "outerSourceTriangles": [
+        10570,
+        4950,
+        1730
+      ]
+    },
+    {
+      "id": "transport-engineering",
+      "originENH": [
+        54,
+        0,
+        0
+      ],
+      "hull": "uw.space.fleet-r3.transport-engineering-hull",
+      "interiorInstances": [
+        "transport-engineering-cabin-0",
+        "transport-engineering-cabin-1",
+        "transport-engineering-cabin-2",
+        "transport-engineering-cabin-3",
+        "transport-engineering-cabin-4",
+        "transport-engineering-cabin-5",
+        "transport-engineering-cabin-6",
+        "transport-engineering-cabin-7",
+        "transport-engineering-cabin-8",
+        "transport-engineering-cabin-9",
+        "transport-engineering-cabin-10",
+        "transport-engineering-cabin-11",
+        "transport-engineering-cabin-12",
+        "transport-engineering-cabin-13",
+        "transport-engineering-cabin-14",
+        "transport-engineering-cabin-15",
+        "transport-engineering-cabin-16",
+        "transport-engineering-cabin-17"
+      ],
+      "interiorRoom": "ship-cabin",
+      "pilotEyeENH": [
+        54.0,
+        5.26,
+        1.34
+      ],
+      "boardingAnchorENH": [
+        54.62,
+        4.72,
+        1.0
+      ],
+      "screenAnchors": [
+        {
+          "id": "main",
+          "positionENH": [
+            0,
+            6.3,
+            0.805
+          ],
+          "width": 0.86,
+          "height": 0.42,
+          "rotationPC_Euler": [
+            -0.6,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/main"
+        },
+        {
+          "id": "left",
+          "positionENH": [
+            -0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/left"
+        },
+        {
+          "id": "right",
+          "positionENH": [
+            0.735,
+            6.24,
+            0.775
+          ],
+          "width": 0.44,
+          "height": 0.28,
+          "rotationPC_Euler": [
+            -0.6,
+            -0.42,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/right"
+        },
+        {
+          "id": "radarLabel",
+          "positionENH": [
+            0,
+            5.62,
+            0.762
+          ],
+          "width": 0.3,
+          "height": 0.088,
+          "rotationPC_Euler": [
+            -1.3,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/radarLabel"
+        },
+        {
+          "id": "lower",
+          "positionENH": [
+            0.125,
+            5.48991,
+            0.87212
+          ],
+          "width": 0.28,
+          "height": 0.044,
+          "rotationPC_Euler": [
+            -0.534,
+            0,
+            0
+          ],
+          "stateBindingCandidate": "space/ship/screen/lower"
+        }
+      ],
+      "dockAnchorENH": [
+        54,
+        -22,
+        0
+      ],
+      "role": "candidate; no gameplay authority",
+      "outerSourceTriangles": [
+        10570,
+        4950,
+        1730
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "interceptor",
+      "pointsENH": [
+        [
+          -54,
+          -22,
+          0
+        ],
+        [
+          -54.0,
+          -9.88,
+          0.0
+        ],
+        [
+          -54.0,
+          -6.4,
+          0.0
+        ],
+        [
+          -54.0,
+          4.05,
+          0.0
+        ],
+        [
+          -53.08,
+          4.05,
+          0.0
+        ],
+        [
+          -53.08,
+          4.53,
+          0.0
+        ]
+      ],
+      "return": "reverse same actual hatch and apron"
+    },
+    {
+      "id": "escort",
+      "pointsENH": [
+        [
+          -18,
+          -22,
+          0
+        ],
+        [
+          -18.0,
+          -9.88,
+          0.0
+        ],
+        [
+          -18.0,
+          -6.4,
+          0.0
+        ],
+        [
+          -18.0,
+          4.05,
+          0.0
+        ],
+        [
+          -17.08,
+          4.05,
+          0.0
+        ],
+        [
+          -17.08,
+          4.53,
+          0.0
+        ]
+      ],
+      "return": "reverse same actual hatch and apron"
+    },
+    {
+      "id": "expedition",
+      "pointsENH": [
+        [
+          18,
+          -22,
+          0
+        ],
+        [
+          18.0,
+          -9.88,
+          0.0
+        ],
+        [
+          18.0,
+          -6.4,
+          0.0
+        ],
+        [
+          18.0,
+          4.05,
+          0.0
+        ],
+        [
+          18.92,
+          4.05,
+          0.0
+        ],
+        [
+          18.92,
+          4.53,
+          0.0
+        ]
+      ],
+      "return": "reverse same actual hatch and apron"
+    },
+    {
+      "id": "transport-engineering",
+      "pointsENH": [
+        [
+          54,
+          -22,
+          0
+        ],
+        [
+          54.0,
+          -9.88,
+          0.0
+        ],
+        [
+          54.0,
+          -6.4,
+          0.0
+        ],
+        [
+          54.0,
+          4.05,
+          0.0
+        ],
+        [
+          54.92,
+          4.05,
+          0.0
+        ],
+        [
+          54.92,
+          4.53,
+          0.0
+        ]
+      ],
+      "return": "reverse same actual hatch and apron"
+    }
+  ],
+  "openLeafPoses": {
+    "interceptor-cabin-17": {
+      "position": [
+        -54.85000002384186,
+        -7.309999942779541,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "escort-cabin-17": {
+      "position": [
+        -18.850000023841858,
+        -7.309999942779541,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "expedition-cabin-17": {
+      "position": [
+        17.149999976158142,
+        -7.309999942779541,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "transport-engineering-cabin-17": {
+      "position": [
+        53.14999997615814,
+        -7.309999942779541,
+        0.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "sourceHullDatum": "original exterior not used as central shell; source outboard geometry transformed around shared interior ENH",
+  "fleetFormationCount": 12,
+  "asteroidCount": 79,
+  "battleCandidateBoundsENH": [
+    [
+      -750,
+      350,
+      -200
+    ],
+    [
+      750,
+      1600,
+      200
+    ]
+  ],
+  "escortRouteCandidateENH": [
+    [
+      0,
+      290,
+      0
+    ],
+    [
+      0,
+      550,
+      0
+    ],
+    [
+      0,
+      900,
+      0
+    ],
+    [
+      0,
+      1450,
+      0
+    ]
+  ],
+  "safeReturnCandidateENH": [
+    0,
+    290,
+    0
+  ],
+  "stationExterior": "visual-only, no alternate canonical ship",
+  "runtime": "none; authority, flights, damage, AI, spawn/return permissions unbound",
+  "lodPolicy": "hull 3 authored levels; distant fleet uses lightweight nose and original glazing, never full interior; docked ships room group requires common loader",
+  "schemaVersion": 1,
+  "domainId": "candidate-fleet",
+  "chunks": [
+    "fleet-r3--1-0-0.chunk.json",
+    "fleet-r3--1-11-0.chunk.json",
+    "fleet-r3--1-19-0.chunk.json",
+    "fleet-r3--10-11-0.chunk.json",
+    "fleet-r3--10-12-0.chunk.json",
+    "fleet-r3--10-18-0.chunk.json",
+    "fleet-r3--10-19-0.chunk.json",
+    "fleet-r3--10-20-0.chunk.json",
+    "fleet-r3--10-21-0.chunk.json",
+    "fleet-r3--10-22-0.chunk.json",
+    "fleet-r3--11-10-0.chunk.json",
+    "fleet-r3--11-11-0.chunk.json",
+    "fleet-r3--11-15-0.chunk.json",
+    "fleet-r3--11-20-0.chunk.json",
+    "fleet-r3--11-9-0.chunk.json",
+    "fleet-r3--12-10-0.chunk.json",
+    "fleet-r3--12-20-0.chunk.json",
+    "fleet-r3--12-23-0.chunk.json",
+    "fleet-r3--2-19-0.chunk.json",
+    "fleet-r3--2-23-0.chunk.json",
+    "fleet-r3--3-10-0.chunk.json",
+    "fleet-r3--3-11-0.chunk.json",
+    "fleet-r3--3-13-0.chunk.json",
+    "fleet-r3--3-15-0.chunk.json",
+    "fleet-r3--3-20-0.chunk.json",
+    "fleet-r3--3-21-0.chunk.json",
+    "fleet-r3--3-6-0.chunk.json",
+    "fleet-r3--3-8-0.chunk.json",
+    "fleet-r3--3-9-0.chunk.json",
+    "fleet-r3--4-10-0.chunk.json",
+    "fleet-r3--4-11-0.chunk.json",
+    "fleet-r3--4-17-0.chunk.json",
+    "fleet-r3--4-19-0.chunk.json",
+    "fleet-r3--4-21-0.chunk.json",
+    "fleet-r3--4-23-0.chunk.json",
+    "fleet-r3--4-6-0.chunk.json",
+    "fleet-r3--4-8-0.chunk.json",
+    "fleet-r3--5-10-0.chunk.json",
+    "fleet-r3--5-11-0.chunk.json",
+    "fleet-r3--5-19-0.chunk.json",
+    "fleet-r3--5-21-0.chunk.json",
+    "fleet-r3--5-22-0.chunk.json",
+    "fleet-r3--5-6-0.chunk.json",
+    "fleet-r3--5-8-0.chunk.json",
+    "fleet-r3--6-11-0.chunk.json",
+    "fleet-r3--6-14-0.chunk.json",
+    "fleet-r3--6-21-0.chunk.json",
+    "fleet-r3--7-10-0.chunk.json",
+    "fleet-r3--7-12-0.chunk.json",
+    "fleet-r3--8-10-0.chunk.json",
+    "fleet-r3--8-16-0.chunk.json",
+    "fleet-r3--8-21-0.chunk.json",
+    "fleet-r3--9-10-0.chunk.json",
+    "fleet-r3--9-11-0.chunk.json",
+    "fleet-r3--9-15-0.chunk.json",
+    "fleet-r3-0--1-0.chunk.json",
+    "fleet-r3-0-0-0.chunk.json",
+    "fleet-r3-0-0-1.chunk.json",
+    "fleet-r3-0-18-0.chunk.json",
+    "fleet-r3-0-3-0.chunk.json",
+    "fleet-r3-1-0-1.chunk.json",
+    "fleet-r3-1-11-0.chunk.json",
+    "fleet-r3-1-16-0.chunk.json",
+    "fleet-r3-1-21-0.chunk.json",
+    "fleet-r3-1-23-0.chunk.json",
+    "fleet-r3-1-9-0.chunk.json",
+    "fleet-r3-10-23-0.chunk.json",
+    "fleet-r3-10-9-0.chunk.json",
+    "fleet-r3-2-0-1.chunk.json",
+    "fleet-r3-2-12-0.chunk.json",
+    "fleet-r3-2-13-0.chunk.json",
+    "fleet-r3-2-22-0.chunk.json",
+    "fleet-r3-3-0-1.chunk.json",
+    "fleet-r3-3-12-0.chunk.json",
+    "fleet-r3-3-18-0.chunk.json",
+    "fleet-r3-3-23-0.chunk.json",
+    "fleet-r3-4-18-0.chunk.json",
+    "fleet-r3-4-19-0.chunk.json",
+    "fleet-r3-5-11-0.chunk.json",
+    "fleet-r3-5-17-0.chunk.json",
+    "fleet-r3-5-19-0.chunk.json",
+    "fleet-r3-6-10-0.chunk.json",
+    "fleet-r3-6-15-0.chunk.json",
+    "fleet-r3-6-16-0.chunk.json",
+    "fleet-r3-6-17-0.chunk.json",
+    "fleet-r3-6-18-0.chunk.json",
+    "fleet-r3-6-23-0.chunk.json",
+    "fleet-r3-7-10-0.chunk.json",
+    "fleet-r3-8-11-0.chunk.json",
+    "fleet-r3-8-13-0.chunk.json",
+    "fleet-r3-8-16-0.chunk.json",
+    "fleet-r3-9-11-0.chunk.json"
+  ],
+  "instanceCount": 197,
+  "uniqueAssets": 28,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

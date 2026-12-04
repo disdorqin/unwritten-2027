@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3--1-11-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      -43.31618628252619,
+      682.6994326879242,
+      79.51113401112475
+    ],
+    "max": [
+      6.951874890242017,
+      731.8736720352505,
+      125.42394905318916
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock1",
+      "owner": "D",
+      "revision": "ba7104b7485e254b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.4460892975330353,
+            -7.3564496716471695e-09
+          ],
+          "max": [
+            0.5,
+            0.44608932733535767,
+            0.5257179737091064
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "asteroid-34",
+      "assetId": "uw.alien.shared-r2.rock1",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--1-11-0",
+      "transform": {
+        "position": [
+          -18.182155380165682,
+          707.2865528287324,
+          105.52678970872574
+        ],
+        "rotation": [
+          0,
+          0.9561147906795625,
+          0,
+          0.2929923327388898
+        ],
+        "scale": [
+          37.84759193999527,
+          37.84759193999527,
+          37.84759193999527
+        ]
+      }
+    },
+    {
+      "instanceId": "asteroid-45",
+      "assetId": "uw.alien.shared-r2.rock1",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--1-11-0",
+      "transform": {
+        "position": [
+          -6.263611125995794,
+          715.1875371558162,
+          79.51113409527079
+        ],
+        "rotation": [
+          0,
+          0.44948355383554534,
+          0,
+          -0.8932886066839588
+        ],
+        "scale": [
+          11.438403303513084,
+          11.438403303513084,
+          11.438403303513084
+        ]
+      }
+    }
+  ]
+}

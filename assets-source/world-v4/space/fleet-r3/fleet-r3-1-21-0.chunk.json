@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3-1-21-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      99.96565390925886,
+      1330.9671697290114,
+      -54.23167607137355
+    ],
+    "max": [
+      136.9156670406879,
+      1416.5047591528783,
+      31.398264663350382
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock0",
+      "owner": "D",
+      "revision": "3fac8d2cd6257fa0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.37134474515914917,
+            -2.654683806113667e-09
+          ],
+          "max": [
+            0.5,
+            0.37134480476379395,
+            0.41746678948402405
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock1",
+      "owner": "D",
+      "revision": "ba7104b7485e254b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.4460892975330353,
+            -7.3564496716471695e-09
+          ],
+          "max": [
+            0.5,
+            0.44608932733535767,
+            0.5257179737091064
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "asteroid-23",
+      "assetId": "uw.alien.shared-r2.rock1",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-1-21-0",
+      "transform": {
+        "position": [
+          118.44066013526924,
+          1349.775683354931,
+          -54.23167586387059
+        ],
+        "rotation": [
+          0,
+          0.8913173225295946,
+          0,
+          -0.4533800067919565
+        ],
+        "scale": [
+          28.20694297167066,
+          28.20694297167066,
+          28.20694297167066
+        ]
+      }
+    },
+    {
+      "instanceId": "asteroid-66",
+      "assetId": "uw.alien.shared-r2.rock0",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-1-21-0",
+      "transform": {
+        "position": [
+          114.84324020988788,
+          1402.8064845753875,
+          22.16684802213507
+        ],
+        "rotation": [
+          0,
+          0.4950033174131345,
+          0,
+          -0.8688910839397488
+        ],
+        "scale": [
+          22.112936582632244,
+          22.112936582632244,
+          22.112936582632244
+        ]
+      }
+    }
+  ]
+}

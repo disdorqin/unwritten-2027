@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3--5-11-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      -299.93040393829347,
+      737.4500003433227,
+      70.0119999217987
+    ],
+    "max": [
+      -275.4459998512268,
+      762.5499996566773,
+      75.22
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "owner": "D",
+      "revision": "cb661b968d40e3a8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / cockpit-glazing",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -1.9700000286102295,
+            5.25,
+            0.8799999952316284
+          ],
+          "max": [
+            1.9700000286102295,
+            7.65500020980835,
+            2.440000057220459
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+      "owner": "D",
+      "revision": "fb8e5502e521c123",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0572725505309664,
+            3.325,
+            0.0
+          ],
+          "max": [
+            2.0572725505309664,
+            7.605123972799232,
+            2.518343510908257
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "owner": "D",
+      "revision": "d770b857c78b84c5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "TLS actual outboard triangles + project-authored exterior shell",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -12.549999656677247,
+            -14.554000148773195,
+            -1.9880000782012937
+          ],
+          "max": [
+            12.549999656677247,
+            9.930403938293457,
+            3.22
+          ]
+        },
+        "materialFamily": "fleet-hull"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "aft-dock",
+          "position": [
+            0,
+            -9.88,
+            0
+          ]
+        },
+        {
+          "id": "pilot-eye",
+          "position": [
+            0,
+            5.26,
+            1.34
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "formation-transport-engineering-2",
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--5-11-0",
+      "transform": {
+        "position": [
+          -290.0,
+          750.0,
+          72.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "formation-transport-engineering-2-nose",
+      "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--5-11-0",
+      "transform": {
+        "position": [
+          -290.0,
+          750.0,
+          72.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "formation-transport-engineering-2-glazing",
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--5-11-0",
+      "transform": {
+        "position": [
+          -290.0,
+          750.0,
+          72.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
