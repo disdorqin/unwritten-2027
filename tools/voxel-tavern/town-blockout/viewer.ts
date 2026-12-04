@@ -6121,6 +6121,19 @@ export async function drainFirstTownFrames(onActive:()=>void){
   entryCurtainDrain=state;
  });
 }
+// B-R02: explicit loopback-only read-only capture hook for legacy world migration.
+// Public entry behavior is unchanged unless ?bCapture=1 is passed on localhost.
+// This shared-viewer patch is a candidate pending 总控 review; it never switches the formal entry.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions.get('bCapture')==='1'){
+  void import('./legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,scenes:{sky:skyCityScene,weiyang:weiyangScene,alien:alienScene,summit:cloudRoute.scene},camera,renderer,grid,
+    presence:presence as unknown as Record<string,(...args:unknown[])=>unknown>,
+    supportAt:(east:number,north:number)=>supportAt(east,north,500),
+    canEnter,scenery,districts,forest,streetscape,
+    foot:()=>({east:x,north:n,height:ground,yaw}),
+    worldDomains:()=>Array.from(formalWorldDomains.keys()),
+  }));
+}
 const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
 renderer.setAnimationLoop(now=>{
   const drain=entryCurtainDrain;
