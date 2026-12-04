@@ -2,7 +2,7 @@
 Run from the registered C worktree: python tools/asset-pipeline/import-source/underground-build.py p01
 The upstream CC0 plans are parsed as literals, NEVER executed.
 """
-import ast, collections, hashlib, json, math, pathlib, re, struct, sys, time
+import ast, collections, hashlib, json, math, pathlib, re, struct, sys, time, io
 import numpy as np
 from PIL import Image, ImageDraw
 ROOT=pathlib.Path(__file__).resolve().parents[3]
@@ -40,10 +40,21 @@ def source(file,scene):
 def bounds(box):return [[round(box['c'][i]-box['s'][i]/2,5) for i in range(3)],[round(box['c'][i]+box['s'][i]/2,5) for i in range(3)]]
 class Model:
     def __init__(self,name,domain,source_file):
-        self.name=name;self.domain=domain;self.source_file=source_file;self.parts=[];self.rooms=[];self.portals=[];self.anchors={};self.routes=[];self.lamps=[]
+        self.name=name;self.domain=domain;self.source_file=source_file;self.parts=[];self.rooms=[];self.portals=[];self.anchors={};self.routes=[];self.lamps=[];self.textured=False;self.dependencies=[];self.extra={}
     def box(self,region,mat,e,n,h,w,d,t,role='decor',detail=False,tag=None):
         assert min(w,d,t)>0
         self.parts.append(dict(region=region,mat=mat,c=[round(x,5) for x in (e,n,h)],s=[round(x,5) for x in (w,d,t)],role=role,detail=detail,tag=tag))
+    def prism(self,r,mat,e,n,h,rx,ry,length,sides=8,top_scale=1,role='decor',detail=False,angle=0):
+        ring=[[e+rx*math.cos(angle+2*math.pi*i/sides),n+ry*math.sin(angle+2*math.pi*i/sides),h] for i in range(sides)]
+        top=[[e+(p[0]-e)*top_scale,n+(p[1]-n)*top_scale,h+length] for p in ring]
+        fs=[ring[::-1]]
+        if top_scale:fs.append(top)
+        for i in range(sides):
+            j=(i+1)%sides
+            fs.append([ring[i],ring[j],top[j],top[i]] if top_scale else [ring[i],ring[j],top[i]])
+        allp=ring+top
+        lo=[min(p[i] for p in allp) for i in range(3)];hi=[max(p[i] for p in allp) for i in range(3)]
+        self.parts.append(dict(region=r,mat=mat,c=[(a+b)/2 for a,b in zip(lo,hi)],s=[b-a for a,b in zip(lo,hi)],role=role,detail=detail,tag=None,faces=fs))
     def slab(self,r,x0,x1,n0,n1,h,mat='floor',t=.22):
         self.box(r,mat,(x0+x1)/2,(n0+n1)/2,h-t/2,x1-x0,n1-n0,t,'floor')
     def wall(self,r,e,n,h,w,d,t,mat='rock'):
@@ -209,6 +220,18 @@ def mesh_data(parts,lamps):
     pos=[];nor=[];uv=[];col=[];idx=[]
     for b in parts:
         c=b['c'];s=b['s'];mat=b['mat']
+        if 'faces' in b:
+            for face in b['faces']:
+                a=np.array(face[0]);u=np.array(face[1])-a;u/=np.linalg.norm(u)
+                normal=np.cross(np.array(face[1])-a,np.array(face[2])-a);normal/=np.linalg.norm(normal);v=np.cross(normal,u)
+                base=len(pos)//3
+                for p in face:
+                    pos.extend([p[0],p[2],-p[1]]);nor.extend([normal[0],normal[2],-normal[1]])
+                    uv.extend([float(np.dot(np.array(p)-a,u)),float(np.dot(np.array(p)-a,v))])
+                    gain=.68+.18*max(0,normal[2])+.1*max(0,normal[0])+sum(.38/(1+sum((p[i]-l[i])**2 for i in range(3))) for l in lamps)
+                    col.extend([min(1,gain)]*3)
+                for j in range(1,len(face)-1):idx.extend([base,base+j,base+j+1])
+            continue
         for normal,u,v in FACE:
             base=len(pos)//3
             for a,d in [(-1,-1),(1,-1),(1,1),(-1,1)]:
@@ -220,8 +243,22 @@ def mesh_data(parts,lamps):
                 col.extend([min(1,gain)]*3)
             idx.extend([base,base+1,base+2,base,base+2,base+3])
     return pos,nor,uv,col,idx
-def glb(parts,lamps):
-    blob=bytearray();views=[];access=[];prims=[];mats=[]
+def make_textures():
+    dst=OUT/'shared';dst.mkdir(parents=True,exist_ok=True)
+    x,y=np.meshgrid(np.arange(128)*2*np.pi/128,np.arange(128)*2*np.pi/128)
+    output={}
+    for mat in ['rock','stone','floor','wood','beam','iron','cloth','plaster','water','crystal']:
+        grain=np.sin(x*9+y*3)+.55*np.sin(x*19-y*11)+.4*np.cos(y*17+x*7)
+        if mat in ('wood','beam'):grain=1.6*np.sin(y*15+.3*np.sin(x*4))+.5*np.cos(y*31+x)
+        if mat in ('rock','stone','floor'):grain-=2*(np.cos(y*4)>.96)+1.4*(np.cos(x*3+np.floor((y+.1)*4/(2*np.pi))*np.pi)>.985)
+        if mat=='iron':grain*=.55
+        img=np.uint8(np.clip(226+grain*14,120,255));im=Image.fromarray(np.repeat(img[:,:,None],3,axis=2))
+        buf=io.BytesIO();im.save(buf,format='PNG',optimize=True);data=buf.getvalue();name='grain-'+sha(data)[:12]+'.png'
+        if not (dst/name).exists():(dst/name).write_bytes(data)
+        output[mat]={'uri':'../shared/'+name,'sha256':sha(data),'bytes':len(data)}
+    return output
+def glb(parts,lamps,texture_files=None):
+    blob=bytearray();views=[];access=[];prims=[];mats=[];images=[];textures=[];triangles=0
     def add(data,typ,components,target):
         offset=len(blob);raw=struct.pack('<'+('f' if typ==5126 else 'I')*len(data),*data);blob.extend(raw)
         views.append(dict(buffer=0,byteOffset=offset,byteLength=len(raw),target=target))
@@ -234,23 +271,29 @@ def glb(parts,lamps):
         color=PALETTE[mat]
         material=dict(name='uw-underground-'+mat,pbrMetallicRoughness=dict(baseColorFactor=[*color,1],metallicFactor=.25 if mat in ('iron','gold') else 0,roughnessFactor=.9))
         if mat in ('warm','crystal'):material['emissiveFactor']=[x*.35 for x in color]
+        if texture_files and mat in texture_files:
+            images.append(dict(uri=texture_files[mat]['uri']));textures.append(dict(source=len(images)-1,sampler=0))
+            material['pbrMetallicRoughness']['baseColorTexture']=dict(index=len(textures)-1)
+        triangles+=len(i)//3
         mats.append(material)
         prims.append(dict(attributes=dict(POSITION=add(p,5126,3,34962),NORMAL=add(n,5126,3,34962),TEXCOORD_0=add(u,5126,2,34962),COLOR_0=add(c,5126,3,34962)),indices=add(i,5125,1,34963),material=len(mats)-1))
     d=dict(asset=dict(version='2.0',generator='UNWRITTEN C offline'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0)],meshes=[dict(primitives=prims)],materials=mats,buffers=[dict(byteLength=len(blob))],bufferViews=views,accessors=access)
+    if images:d.update(images=images,textures=textures,samplers=[dict(wrapS=10497,wrapT=10497,magFilter=9729,minFilter=9987)])
     js=json.dumps(d,separators=(',',':')).encode();js+=b' '*((-len(js))%4);blob+=b'\0'*((-len(blob))%4)
-    return struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(blob))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob,len(prims)
+    return struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(blob))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(blob),b'BIN\0')+blob,len(prims),triangles
 def stand(m,p,r=.27,height=1.8):
     # Exact floor slab coverage sampled around capsule circumference; blockers
     # are authored structural primitives independent of either visual LOD.
     e,n,h=p
-    floors=[bounds(b) for b in m.parts if b['role']=='floor']
+    # Immutable geometry during the offline path check; reuse authored bounds.
+    if not hasattr(m,'_floor_cache') or m._floor_cache[0]!=len(m.parts):
+        m._floor_cache=(len(m.parts),[bounds(b) for b in m.parts if b['role']=='floor'],[bounds(b) for b in m.parts if b['role'] in ('blocker','dynamic')])
+    floors=m._floor_cache[1]
     if not any(lo[0]-1e-6<=e<=hi[0]+1e-6 and lo[1]-1e-6<=n<=hi[1]+1e-6 and abs(hi[2]-h)<=.18 for lo,hi in floors):return False
     for i in range(12):
         x=e+r*math.cos(i*math.pi/6);y=n+r*math.sin(i*math.pi/6)
         if not any(lo[0]-1e-6<=x<=hi[0]+1e-6 and lo[1]-1e-6<=y<=hi[1]+1e-6 and abs(hi[2]-h)<=.43 for lo,hi in floors):return False
-    for b in m.parts:
-        if b['role'] not in ('blocker','dynamic'):continue
-        lo,hi=bounds(b)
+    for lo,hi in m._floor_cache[2]:
         if hi[2]<=h+.025 or lo[2]>=h+height:continue
         if math.hypot(max(lo[0]-e,e-hi[0],0),max(lo[1]-n,n-hi[1],0))<r-1e-6:return False
     return True
@@ -305,6 +348,15 @@ def near_preview(m,path,eye,target):
         Z[keep]=depth[keep];rgb[y0:y1+1,x0:x1+1][keep]=color
     for b in m.parts:
         c=np.array(b['c']);s=np.array(b['s']);mat=b['mat']
+        if 'faces' in b:
+            for face in b['faces']:
+                pts=np.array(face);normal=np.cross(pts[1]-pts[0],pts[2]-pts[0]);normal/=np.linalg.norm(normal);center=pts.mean(axis=0)
+                if np.dot(normal,origin-center)<=0:continue
+                poly=clip([frame@(p-origin) for p in pts])
+                gain=.68+.18*max(0,normal[2])+.1*max(0,normal[0])+sum(.38/(1+np.sum((center-l)**2)) for l in m.lamps)
+                color=np.uint8(np.clip((np.array(PALETTE[mat])*min(1,gain))**.62*255,0,255))
+                for j in range(1,len(poly)-1):triangle(np.array([poly[0],poly[j],poly[j+1]]),color)
+            continue
         for normal,u,v in FACE:
             normal=np.array(normal);u=np.array(u);v=np.array(v)
             center=c+s*normal/2
@@ -321,8 +373,9 @@ def emit(m):
     samples=validate(m)
     dst=OUT/m.name;dst.mkdir(parents=True,exist_ok=True)
     src=SRC/m.name;src.mkdir(parents=True,exist_ok=True)
-    recipe=dict(source=m.source_file,upstreamRevision=REV,coordinateFrame='local E/N/H metres; not placed',parts=m.parts,rooms=m.rooms,portals=m.portals,anchors=m.anchors,routes=m.routes,lamps=m.lamps)
-    recipe_hash=sha(json.dumps(recipe,sort_keys=True).encode()+pathlib.Path(__file__).read_bytes()+(VENDOR/m.source_file).read_bytes()+(VENDOR/'vki_fam_mine.py').read_bytes())
+    texture_files=make_textures() if m.textured else {}
+    recipe=dict(source=m.source_file,upstreamRevision=REV,coordinateFrame='local E/N/H metres; not placed',parts=m.parts,rooms=m.rooms,portals=m.portals,anchors=m.anchors,routes=m.routes,lamps=m.lamps,dependencies=m.dependencies,extra=m.extra,textures=texture_files)
+    recipe_hash=sha(json.dumps(recipe,sort_keys=True).encode()+pathlib.Path(__file__).read_bytes()+(VENDOR/m.source_file).read_bytes()+(VENDOR/'vki_fam_mine.py').read_bytes()+b''.join((VENDOR/p).read_bytes() for p in m.dependencies))
     cache=dst/'partition.sidecar.json'
     if cache.exists():
         old=json.loads(cache.read_text(encoding='utf-8'))
@@ -336,12 +389,14 @@ def emit(m):
     for r in sorted(set(b['region'] for b in m.parts)):
         parts=[b for b in m.parts if b['region']==r];prefix=r
         ident=chunk+'.'+r;lods=[];s={}
-        for level,ps in [(0,parts),(1,[b for b in parts if not b['detail']])]:
+        for level,ps in [(0,parts),(1,[b for b in parts if not b['detail'] or b['role']!='decor'] or parts)]:
             if not ps:continue
-            data,materials=glb(ps,m.lamps);name=f'{prefix}-lod{level}-{sha(data)[:12]}.glb'
+            data,materials,triangles=glb(ps,m.lamps,texture_files);key=sha(data)
+            name=f'{prefix}-lod{level}-{key[:12]}.glb'
+            if level and key==s['lod0']['sha256']:name=lods[0]['uri']
             file=dst/name
             if not file.exists():file.write_bytes(data)
-            lods.append(dict(level=level,uri=name));s['lod'+str(level)]=dict(bytes=len(data),triangles=len(ps)*12,materials=materials,sha256=sha(data))
+            lods.append(dict(level=level,uri=name));s['lod'+str(level)]=dict(bytes=len(data),triangles=triangles,materials=materials,sha256=key)
         # Relative to chunk manifest directory. Collision is canonical authored volumes.
         # A d4eea5d4 collision parser expects raw render XYZ AABBs,
         # whereas schema bounds and layout are ENH. Convert once here.
@@ -350,12 +405,12 @@ def emit(m):
             return dict(min=[lo[0],lo[2],-hi[1]],max=[hi[0],hi[2],-lo[1]])
         coll=dict(schemaVersion=1,assetId=ident,source='C offline independent support primitives; local render XYZ',floors=[render_bounds(b) for b in parts if b['role']=='floor'],colliders=[render_bounds(b) for b in parts if b['role'] in ('blocker','dynamic')])
         dump(dst/(prefix+'.collider.json'),coll)
-        bb=[bounds(b) for b in parts];kind='dynamic-interactive' if r=='door-leaf' else 'fixed-static'
+        bb=[bounds(b) for b in parts];kind=m.extra.get('kinds',{}).get(r,'dynamic-interactive' if r=='door-leaf' else 'fixed-static')
         assets.append(dict(schemaVersion=1,assetId=ident,owner='C',revision=s['lod0']['sha256'][:16],kind=kind,source=dict(path=str((src/'recipe.json').relative_to(ROOT)).replace('\\','/'),licenseId='CC0-1.0+local-original',sourceRevision=REV),visual=dict(lods=lods,materialFamily='uw-underground-stone-wood',bounds=dict(min=[min(b[0][i] for b in bb) for i in range(3)],max=[max(b[1][i] for b in bb) for i in range(3)])),collision=dict(uri=prefix+'.collider.json',supportRequired=bool(coll['floors'])),anchors=[dict(id='hinge',position=m.anchors['hinge'])] if r=='door-leaf' and 'hinge' in m.anchors else [],dependencies=[]))
         instances.append(dict(instanceId=ident+'.i00',assetId=ident,domainId=m.domain,chunkId=chunk,transform=dict(position=[0,0,0],rotation=[0,0,0,1],scale=[1,1,1])))
         stats.append(dict(region=r,**s))
     dump(dst/(m.name+'.chunk.json'),dict(schemaVersion=1,chunkId=chunk,domainId=m.domain,bounds=worldbounds,assets=assets,instances=instances))
-    dump(dst/'partition.sidecar.json',dict(placement='unplaced; local coordinates only; legacy anchor reconciliation required',candidateOnly=True,compileKey=recipe_hash,rooms=m.rooms,portals=m.portals,anchors=m.anchors,visualSupportSeparated=True,authority='not mounted',sourceRevision=REV,stats=stats,routeSamples=samples,lighting='offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet'))
+    dump(dst/'partition.sidecar.json',dict(placement='unplaced; local coordinates only; legacy anchor reconciliation required',candidateOnly=True,compileKey=recipe_hash,rooms=m.rooms,portals=m.portals,anchors=m.anchors,visualSupportSeparated=True,authority='not mounted',sourceRevision=REV,stats=stats,routeSamples=samples,textureFiles=texture_files,extra=m.extra,lighting='offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet'))
     preview(m,src/'plan-preview.png')
     p=m.routes[0]['points'];a=p[0];b=p[1]
     near_preview(m,src/'near-preview.png',[a[0],a[1],a[2]+1.65],[b[0],b[1],b[2]+1.4])

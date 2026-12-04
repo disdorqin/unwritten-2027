@@ -34,7 +34,7 @@ function glb(buf){
   assert.equal(d.accessors[p.attributes.NORMAL].count,pos.count);assert.equal(d.accessors[p.attributes.TEXCOORD_0].count,pos.count);
   triangles+=iv.count/3;
  }
- return {triangles,min:[mn[0],-mx[2],mn[1]],max:[mx[0],-mn[2],mx[1]]};
+ return {triangles,min:[mn[0],-mx[2],mn[1]],max:[mx[0],-mn[2],mx[1]],images:d.images??[]};
 }
 for(const dir of fs.readdirSync(out,{withFileTypes:true}).filter(d=>d.isDirectory())){
  const base=path.join(out,dir.name),manifest=path.join(base,dir.name+'.chunk.json');if(!fs.existsSync(manifest))continue;
@@ -51,6 +51,14 @@ for(const dir of fs.readdirSync(out,{withFileTypes:true}).filter(d=>d.isDirector
     const bytes=fs.readFileSync(path.join(base,l.uri)),data=glb(bytes),s=stats['lod'+l.level];
     assert.equal(s.bytes,bytes.length);assert.equal(s.triangles,data.triangles);
     assert.equal(s.sha256,require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
+    for(const im of data.images){
+     const texture=Object.values(side.textureFiles??{}).find(t=>t.uri===im.uri);
+     assert.ok(texture,'external texture declared by content sidecar');
+     const file=path.resolve(base,im.uri);
+     assert.ok(file.startsWith(path.join(out,'shared')+path.sep));
+     const png=fs.readFileSync(file);assert.equal(texture.sha256,require('node:crypto').createHash('sha256').update(png).digest('hex'));
+     assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
+    }
     if(l.level===0)for(const k of ['min','max'])for(let i=0;i<3;i++)assert.ok(Math.abs(data[k][i]-a.visual.bounds[k][i])<.0001);
    }
   }

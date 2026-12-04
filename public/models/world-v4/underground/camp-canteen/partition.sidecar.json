@@ -1,0 +1,170 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "cfbf9502c0e8323fdc1975a1b709d3fe7f972aefc31abbdd885e105a1d58a933",
+  "rooms": [
+    {
+      "id": "interior",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          9,
+          3.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "interior",
+      "point": [
+        4.5,
+        0,
+        0
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "hinge": [
+      3.82,
+      0,
+      0
+    ],
+    "entry": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "return": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "canteen": [
+      4.5,
+      7.6,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "door-leaf",
+      "lod0": {
+        "bytes": 2724,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "a8be9b3f35f3b9e441b479031a70a08da4e432d8045af82e2f02426fef6f40be"
+      },
+      "lod1": {
+        "bytes": 2724,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "a8be9b3f35f3b9e441b479031a70a08da4e432d8045af82e2f02426fef6f40be"
+      }
+    },
+    {
+      "region": "interior",
+      "lod0": {
+        "bytes": 78464,
+        "triangles": 720,
+        "materials": 7,
+        "sha256": "7e8efee10f3b4944defde6f866384e351fed356297deba86a7b22dd029f70c05"
+      },
+      "lod1": {
+        "bytes": 67528,
+        "triangles": 608,
+        "materials": 6,
+        "sha256": "abbef695eeeef7002961c4c6a67dcae11cd3ab31c045cea51880058b596f16e5"
+      }
+    },
+    {
+      "region": "porch",
+      "lod0": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "48c15aa676c8aec1a806c2fc1fd7091bf63c1975bc95f4cee9bf6a09d38d6ba5"
+      },
+      "lod1": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "48c15aa676c8aec1a806c2fc1fd7091bf63c1975bc95f4cee9bf6a09d38d6ba5"
+      }
+    }
+  ],
+  "routeSamples": 182,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "use": "canteen",
+    "doorState": "open-preview; unbound",
+    "kinds": {
+      "door-leaf": "dynamic-interactive"
+    }
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

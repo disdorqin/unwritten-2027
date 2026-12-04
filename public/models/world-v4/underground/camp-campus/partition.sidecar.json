@@ -1,0 +1,300 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "4382a2e79931f5dc9044ac110af51ea15ec72b0ad8ec63390fbc553af82fb475",
+  "rooms": [
+    {
+      "id": "street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          52,
+          27,
+          8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "street",
+      "b": "camp-dormitory",
+      "point": [
+        7,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-canteen",
+      "point": [
+        19.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-tool-house",
+      "point": [
+        31.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-infirmary",
+      "point": [
+        43.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "mine-connector": [
+      0.8,
+      5.5,
+      0
+    ],
+    "return": [
+      0.8,
+      5.5,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "alleys",
+      "lod0": {
+        "bytes": 7520,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "eff74d9b174613dbf75e75391963b72f81e136f43b1a2f2804a5741482ad6eda"
+      },
+      "lod1": {
+        "bytes": 7520,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "eff74d9b174613dbf75e75391963b72f81e136f43b1a2f2804a5741482ad6eda"
+      }
+    },
+    {
+      "region": "ceiling",
+      "lod0": {
+        "bytes": 17152,
+        "triangles": 156,
+        "materials": 1,
+        "sha256": "dd009d09d0ccfb83b4f333550d67d6265b8dee755ba4b931b298a28db2d31800"
+      },
+      "lod1": {
+        "bytes": 17152,
+        "triangles": 156,
+        "materials": 1,
+        "sha256": "dd009d09d0ccfb83b4f333550d67d6265b8dee755ba4b931b298a28db2d31800"
+      }
+    },
+    {
+      "region": "rear",
+      "lod0": {
+        "bytes": 7480,
+        "triangles": 48,
+        "materials": 2,
+        "sha256": "4d55e0d1478f3341ff8505cf298e2fd8665dcf611feb611e2d35494aa7dc647a"
+      },
+      "lod1": {
+        "bytes": 7480,
+        "triangles": 48,
+        "materials": 2,
+        "sha256": "4d55e0d1478f3341ff8505cf298e2fd8665dcf611feb611e2d35494aa7dc647a"
+      }
+    },
+    {
+      "region": "shell",
+      "lod0": {
+        "bytes": 7524,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "cd1b5eb98793b0ca8bd98464902e0c49ce344c618145eb829ae7b89c87a0bb1a"
+      },
+      "lod1": {
+        "bytes": 7524,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "cd1b5eb98793b0ca8bd98464902e0c49ce344c618145eb829ae7b89c87a0bb1a"
+      }
+    },
+    {
+      "region": "street",
+      "lod0": {
+        "bytes": 22888,
+        "triangles": 192,
+        "materials": 3,
+        "sha256": "a2d4e3e0a8953bf55fd12355f5e5786bb5c27a33ed3b1ef820c6ad44bd3dae1f"
+      },
+      "lod1": {
+        "bytes": 15784,
+        "triangles": 132,
+        "materials": 2,
+        "sha256": "116128402e9b26db38d15d2686ee65fd0dc4bc849a88295eeacdd2666e71306d"
+      }
+    }
+  ],
+  "routeSamples": 1339,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "layoutPlacements": [
+      {
+        "assetPack": "camp-dormitory",
+        "localOffset": [
+          3,
+          10,
+          0
+        ],
+        "entry": [
+          7,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-canteen",
+        "localOffset": [
+          15,
+          10,
+          0
+        ],
+        "entry": [
+          19.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-tool-house",
+        "localOffset": [
+          27,
+          10,
+          0
+        ],
+        "entry": [
+          31.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-infirmary",
+        "localOffset": [
+          39,
+          10,
+          0
+        ],
+        "entry": [
+          43.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      }
+    ],
+    "assembledRouteSamples": 3156,
+    "assemblyAuthority": "unplaced",
+    "originalMineConnector": "survey-only; old return unchanged"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}
