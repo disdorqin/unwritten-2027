@@ -1,0 +1,33 @@
+{
+  "primitivesBefore": 24,
+  "primitivesAfter": 12,
+  "triangles": 2900,
+  "bytes": 426828,
+  "sha256": "7a6c345a67d82c8b184798439b41ecae10dc5fa2b5a18eb7b596a3f00343d1d1",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -9.0
+    ],
+    [
+      18.0,
+      3.009999990463257,
+      0.0
+    ]
+  ],
+  "scene": "return-cage-station",
+  "region": "waiting",
+  "dependencyHash": "3364e1303a84764237a511c68fe8fe6ecdfdb1d8df1be465371f9f4518572910",
+  "uri": "/models/world-v4/underground/hlod/return-cage-station/waiting.glb",
+  "replaces": [
+    "uw.c.native-fusion.return-cage-station.shell.waiting.i00",
+    "uw.c.native-fusion.return-cage-station.native.000",
+    "uw.c.native-fusion.return-cage-station.native.001",
+    "uw.c.native-fusion.return-cage-station.native.003",
+    "uw.c.native-fusion.return-cage-station.native.004"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

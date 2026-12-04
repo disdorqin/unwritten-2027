@@ -1,0 +1,43 @@
+{
+  "primitivesBefore": 32,
+  "primitivesAfter": 7,
+  "triangles": 4820,
+  "bytes": 604688,
+  "sha256": "3de2324104d7f20eaefdba8bfb00802730e217d976f9935e335d5ec15995f9c4",
+  "boundsRender": [
+    [
+      10.5,
+      -0.5600000023841858,
+      -12.457500457763672
+    ],
+    [
+      18.0,
+      5.900000095367432,
+      0.45750001072883606
+    ]
+  ],
+  "scene": "cave-falls",
+  "region": "confluence",
+  "dependencyHash": "597ccbc37dba154f02c1bbba2506d45fbc0176dd4cdda9a7db81b18d1ad4cb55",
+  "uri": "/models/world-v4/underground/hlod/cave-falls/confluence.glb",
+  "replaces": [
+    "uw.c.native-fusion.cave-falls.shell.confluence.i00",
+    "uw.c.native-fusion.cave-falls.native.003",
+    "uw.c.native-fusion.cave-falls.native.004",
+    "uw.c.native-fusion.cave-falls.native.030",
+    "uw.c.native-fusion.cave-falls.native.031",
+    "uw.c.native-fusion.cave-falls.native.032",
+    "uw.c.native-fusion.cave-falls.native.033",
+    "uw.c.native-fusion.cave-falls.native.034",
+    "uw.c.native-fusion.cave-falls.native.035",
+    "uw.c.native-fusion.cave-falls.native.036",
+    "uw.c.native-fusion.cave-falls.native.037",
+    "uw.c.native-fusion.cave-falls.native.038",
+    "uw.c.native-fusion.cave-falls.native.039",
+    "uw.c.native-fusion.cave-falls.native.040",
+    "uw.c.native-fusion.cave-falls.native.041"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

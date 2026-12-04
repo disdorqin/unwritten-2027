@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 24,
+  "primitivesAfter": 7,
+  "triangles": 2848,
+  "bytes": 377952,
+  "sha256": "9effacc2dd3f5f2c10c607efa93bdc7d67fd2603fcdebb8dbb722fef4e1525a5",
+  "boundsRender": [
+    [
+      0.0,
+      -0.42000001668930054,
+      -1.9574999809265137
+    ],
+    [
+      6.0,
+      4.599999904632568,
+      1.9574999809265137
+    ]
+  ],
+  "scene": "mine-camp-link",
+  "region": "passage",
+  "dependencyHash": "d204b3ae1ae3b4060ad5f4bdaa2cd5b92ac06cf3afc79d11a3e38d660d77719c",
+  "uri": "/models/world-v4/underground/hlod/mine-camp-link/passage.glb",
+  "replaces": [
+    "uw.c.native-fusion.mine-camp-link.shell.passage.i00",
+    "uw.c.native-fusion.mine-camp-link.native.000",
+    "uw.c.native-fusion.mine-camp-link.native.001",
+    "uw.c.native-fusion.mine-camp-link.native.002",
+    "uw.c.native-fusion.mine-camp-link.native.003",
+    "uw.c.native-fusion.mine-camp-link.native.004",
+    "uw.c.native-fusion.mine-camp-link.native.005",
+    "uw.c.native-fusion.mine-camp-link.native.006",
+    "uw.c.native-fusion.mine-camp-link.native.007",
+    "uw.c.native-fusion.mine-camp-link.native.008",
+    "uw.c.native-fusion.mine-camp-link.native.009"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

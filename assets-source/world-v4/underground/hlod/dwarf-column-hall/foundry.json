@@ -1,0 +1,43 @@
+{
+  "primitivesBefore": 86,
+  "primitivesAfter": 15,
+  "triangles": 17312,
+  "bytes": 2201864,
+  "sha256": "4443e37b88e3b18202b0f847c2cd27c9899dee40cc5f07e4880996f7c8227ea3",
+  "boundsRender": [
+    [
+      33.415000915527344,
+      -0.6400001645088196,
+      -19.381759643554688
+    ],
+    [
+      43.38175964355469,
+      6.760000228881836,
+      -9.41823959350586
+    ]
+  ],
+  "scene": "dwarf-column-hall",
+  "region": "foundry",
+  "dependencyHash": "54c0c883adadaeaafe47a85fee08a1a44fff6c14c3369a7732d47b2377d97a1d",
+  "uri": "/models/world-v4/underground/hlod/dwarf-column-hall/foundry.glb",
+  "replaces": [
+    "uw.c.native-fusion.dwarf-column-hall.shell.foundry.i00",
+    "uw.c.native-fusion.dwarf-column-hall.native.009",
+    "uw.c.native-fusion.dwarf-column-hall.native.010",
+    "uw.c.native-fusion.dwarf-column-hall.native.038",
+    "uw.c.native-fusion.dwarf-column-hall.native.039",
+    "uw.c.native-fusion.dwarf-column-hall.native.044",
+    "uw.c.native-fusion.dwarf-column-hall.native.045",
+    "uw.c.native-fusion.dwarf-column-hall.native.046",
+    "uw.c.native-fusion.dwarf-column-hall.native.047",
+    "uw.c.native-fusion.dwarf-column-hall.native.048",
+    "uw.c.native-fusion.dwarf-column-hall.native.049",
+    "uw.c.native-fusion.dwarf-column-hall.native.050",
+    "uw.c.native-fusion.dwarf-column-hall.native.051",
+    "uw.c.native-fusion.dwarf-column-hall.native.052",
+    "uw.c.native-fusion.dwarf-column-hall.native.053"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

@@ -1,0 +1,59 @@
+{
+  "primitivesBefore": 66,
+  "primitivesAfter": 12,
+  "triangles": 6940,
+  "bytes": 902240,
+  "sha256": "e1e977330ec56fddfc77b137e42262f62ad0817c60cab80c11d5a8e39dcb5b9a",
+  "boundsRender": [
+    [
+      -0.75,
+      -0.42000001668930054,
+      -12.457500457763672
+    ],
+    [
+      16.5,
+      4.599999904632568,
+      -8.542499542236328
+    ]
+  ],
+  "scene": "mine-m1",
+  "region": "haul-west",
+  "dependencyHash": "087d685842150d447263179eb1bff54e9c1f000998dd82563af66ef52827804f",
+  "uri": "/models/world-v4/underground/hlod/mine-m1/haul-west.glb",
+  "replaces": [
+    "uw.c.native-fusion.mine-m1.shell.haul-west.i00",
+    "uw.c.native-fusion.mine-m1.native.004",
+    "uw.c.native-fusion.mine-m1.native.005",
+    "uw.c.native-fusion.mine-m1.native.006",
+    "uw.c.native-fusion.mine-m1.native.007",
+    "uw.c.native-fusion.mine-m1.native.016",
+    "uw.c.native-fusion.mine-m1.native.017",
+    "uw.c.native-fusion.mine-m1.native.018",
+    "uw.c.native-fusion.mine-m1.native.019",
+    "uw.c.native-fusion.mine-m1.native.020",
+    "uw.c.native-fusion.mine-m1.native.021",
+    "uw.c.native-fusion.mine-m1.native.022",
+    "uw.c.native-fusion.mine-m1.native.026",
+    "uw.c.native-fusion.mine-m1.native.027",
+    "uw.c.native-fusion.mine-m1.native.028",
+    "uw.c.native-fusion.mine-m1.native.029",
+    "uw.c.native-fusion.mine-m1.native.045",
+    "uw.c.native-fusion.mine-m1.native.046",
+    "uw.c.native-fusion.mine-m1.native.056",
+    "uw.c.native-fusion.mine-m1.native.057",
+    "uw.c.native-fusion.mine-m1.native.062",
+    "uw.c.native-fusion.mine-m1.native.067",
+    "uw.c.native-fusion.mine-m1.native.072",
+    "uw.c.native-fusion.mine-m1.native.073",
+    "uw.c.native-fusion.mine-m1.native.082",
+    "uw.c.native-fusion.mine-m1.native.085",
+    "uw.c.native-fusion.mine-m1.native.088",
+    "uw.c.native-fusion.mine-m1.native.089",
+    "uw.c.native-fusion.mine-m1.native.098",
+    "uw.c.native-fusion.mine-m1.native.103",
+    "uw.c.native-fusion.mine-m1.native.109"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

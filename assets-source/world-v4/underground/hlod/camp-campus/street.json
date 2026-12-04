@@ -1,0 +1,37 @@
+{
+  "primitivesBefore": 47,
+  "primitivesAfter": 12,
+  "triangles": 4376,
+  "bytes": 669940,
+  "sha256": "49d8566c01c310ccbce3c83170413e48ee49eb797f57bf2cd1b379f016582c7a",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -10.0
+    ],
+    [
+      52.0,
+      3.4100000858306885,
+      0.0
+    ]
+  ],
+  "scene": "camp-campus",
+  "region": "street",
+  "dependencyHash": "35146c9b6f23c599389e3decb416c3a87316a6672bbb831a898dbf0390f4e4ae",
+  "uri": "/models/world-v4/underground/hlod/camp-campus/street.glb",
+  "replaces": [
+    "uw.c.native-fusion.camp-campus.shell.street.i00",
+    "uw.c.native-fusion.camp-campus.native.066",
+    "uw.c.native-fusion.camp-campus.native.068",
+    "uw.c.native-fusion.camp-campus.native.070",
+    "uw.c.native-fusion.camp-campus.native.072",
+    "uw.c.native-fusion.camp-campus.native.074",
+    "uw.c.native-fusion.camp-campus.native.075",
+    "uw.c.native-fusion.camp-campus.native.076",
+    "uw.c.native-fusion.camp-campus.native.077"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

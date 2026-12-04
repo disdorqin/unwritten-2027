@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 5,
+  "primitivesAfter": 5,
+  "triangles": 342,
+  "bytes": 55800,
+  "sha256": "9773e03a680d159050efb053b1be2d87838d870c59753c32b2ee85d425c4cf8f",
+  "boundsRender": [
+    [
+      -2.0199999809265137,
+      -0.2800000011920929,
+      -2.0
+    ],
+    [
+      2.0199999809265137,
+      3.9000000953674316,
+      0.0
+    ]
+  ],
+  "scene": "depth-minus140-to-minus165-landing",
+  "region": "walk",
+  "dependencyHash": "0eadea93cfb23fc293d2df393d5b51a8e22459e3db3db3b6a43990cca039b984",
+  "uri": "/models/world-v4/underground/hlod/depth-minus140-to-minus165-landing/walk.glb",
+  "replaces": [
+    "uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk.i00",
+    "uw.c.native-fusion.depth-minus140-to-minus165-landing.native.000"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

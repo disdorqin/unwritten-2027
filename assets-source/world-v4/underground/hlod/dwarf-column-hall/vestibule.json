@@ -1,0 +1,37 @@
+{
+  "primitivesBefore": 48,
+  "primitivesAfter": 11,
+  "triangles": 9612,
+  "bytes": 1252412,
+  "sha256": "88ec008b79c7557f3a8971ef84430c4be74a8ec8d0415df042f008f059131e3a",
+  "boundsRender": [
+    [
+      19.018239974975586,
+      -0.6400001645088196,
+      -7.385000228881836
+    ],
+    [
+      28.799999237060547,
+      6.760000228881836,
+      -2.2182400226593018
+    ]
+  ],
+  "scene": "dwarf-column-hall",
+  "region": "vestibule",
+  "dependencyHash": "9d869e6b3f37bd599a87f701e4a8afe6a0b993e8180e7ce2b78063f8c544ec29",
+  "uri": "/models/world-v4/underground/hlod/dwarf-column-hall/vestibule.glb",
+  "replaces": [
+    "uw.c.native-fusion.dwarf-column-hall.shell.vestibule.i00",
+    "uw.c.native-fusion.dwarf-column-hall.native.006",
+    "uw.c.native-fusion.dwarf-column-hall.native.007",
+    "uw.c.native-fusion.dwarf-column-hall.native.022",
+    "uw.c.native-fusion.dwarf-column-hall.native.023",
+    "uw.c.native-fusion.dwarf-column-hall.native.024",
+    "uw.c.native-fusion.dwarf-column-hall.native.026",
+    "uw.c.native-fusion.dwarf-column-hall.native.027",
+    "uw.c.native-fusion.dwarf-column-hall.native.028"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

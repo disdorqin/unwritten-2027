@@ -1,0 +1,48 @@
+{
+  "primitivesBefore": 42,
+  "primitivesAfter": 7,
+  "triangles": 5814,
+  "bytes": 724064,
+  "sha256": "125e6bdd4f08d0a91820a8e5137b2d122dc38aa96abdc1b8c5d6d13b787831ed",
+  "boundsRender": [
+    [
+      17.542499542236328,
+      -0.5600000023841858,
+      -13.957500457763672
+    ],
+    [
+      24.457500457763672,
+      5.900000095367432,
+      0.45750001072883606
+    ]
+  ],
+  "scene": "cave-falls",
+  "region": "east-cave",
+  "dependencyHash": "ae156343163b77bdca1c3f45b88705ef63a225722b6a67ea70df9d1bc8140226",
+  "uri": "/models/world-v4/underground/hlod/cave-falls/east-cave.glb",
+  "replaces": [
+    "uw.c.native-fusion.cave-falls.shell.east-cave.i00",
+    "uw.c.native-fusion.cave-falls.native.005",
+    "uw.c.native-fusion.cave-falls.native.042",
+    "uw.c.native-fusion.cave-falls.native.043",
+    "uw.c.native-fusion.cave-falls.native.044",
+    "uw.c.native-fusion.cave-falls.native.045",
+    "uw.c.native-fusion.cave-falls.native.046",
+    "uw.c.native-fusion.cave-falls.native.047",
+    "uw.c.native-fusion.cave-falls.native.048",
+    "uw.c.native-fusion.cave-falls.native.049",
+    "uw.c.native-fusion.cave-falls.native.050",
+    "uw.c.native-fusion.cave-falls.native.051",
+    "uw.c.native-fusion.cave-falls.native.052",
+    "uw.c.native-fusion.cave-falls.native.053",
+    "uw.c.native-fusion.cave-falls.native.054",
+    "uw.c.native-fusion.cave-falls.native.055",
+    "uw.c.native-fusion.cave-falls.native.056",
+    "uw.c.native-fusion.cave-falls.native.057",
+    "uw.c.native-fusion.cave-falls.native.058",
+    "uw.c.native-fusion.cave-falls.native.059"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

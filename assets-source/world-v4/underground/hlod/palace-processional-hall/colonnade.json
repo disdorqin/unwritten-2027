@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 31,
+  "primitivesAfter": 4,
+  "triangles": 2784,
+  "bytes": 425944,
+  "sha256": "681c9c2515a81136e03bdbb9f078bec684a0d04b620535e70a18bc748718b8cd",
+  "boundsRender": [
+    [
+      8.17199993133545,
+      0.0,
+      -31.0
+    ],
+    [
+      19.827999114990234,
+      7.800000190734863,
+      -8.0
+    ]
+  ],
+  "scene": "palace-processional-hall",
+  "region": "colonnade",
+  "dependencyHash": "8c8726eecaadc60056debdf094c0282cc72d4f31de5ea7f8ffe7fa6c75af091a",
+  "uri": "/models/world-v4/underground/hlod/palace-processional-hall/colonnade.glb",
+  "replaces": [
+    "uw.c.native-fusion.palace-processional-hall.shell.colonnade.i00",
+    "uw.c.native-fusion.palace-processional-hall.native.000",
+    "uw.c.native-fusion.palace-processional-hall.native.001",
+    "uw.c.native-fusion.palace-processional-hall.native.002",
+    "uw.c.native-fusion.palace-processional-hall.native.003",
+    "uw.c.native-fusion.palace-processional-hall.native.004",
+    "uw.c.native-fusion.palace-processional-hall.native.005",
+    "uw.c.native-fusion.palace-processional-hall.native.006",
+    "uw.c.native-fusion.palace-processional-hall.native.007",
+    "uw.c.native-fusion.palace-processional-hall.native.008",
+    "uw.c.native-fusion.palace-processional-hall.native.009"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

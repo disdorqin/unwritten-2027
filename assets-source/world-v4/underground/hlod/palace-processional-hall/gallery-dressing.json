@@ -1,0 +1,37 @@
+{
+  "primitivesBefore": 17,
+  "primitivesAfter": 3,
+  "triangles": 2192,
+  "bytes": 340916,
+  "sha256": "442c3b347a813852d971719b3dfcdc5ad833b5869b00cd579a9f0e608f5a6115",
+  "boundsRender": [
+    [
+      1.225000023841858,
+      0.0,
+      -29.575000762939453
+    ],
+    [
+      26.774999618530273,
+      1.4071139097213745,
+      -10.425000190734863
+    ]
+  ],
+  "scene": "palace-processional-hall",
+  "region": "gallery-dressing",
+  "dependencyHash": "d37d072e974aeaad7793b336e670a1e0fc96f0aae4a0316e040d1c932c722775",
+  "uri": "/models/world-v4/underground/hlod/palace-processional-hall/gallery-dressing.glb",
+  "replaces": [
+    "uw.c.native-fusion.palace-processional-hall.shell.gallery-dressing.i00",
+    "uw.c.native-fusion.palace-processional-hall.native.018",
+    "uw.c.native-fusion.palace-processional-hall.native.019",
+    "uw.c.native-fusion.palace-processional-hall.native.020",
+    "uw.c.native-fusion.palace-processional-hall.native.021",
+    "uw.c.native-fusion.palace-processional-hall.native.022",
+    "uw.c.native-fusion.palace-processional-hall.native.023",
+    "uw.c.native-fusion.palace-processional-hall.native.024",
+    "uw.c.native-fusion.palace-processional-hall.native.025"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

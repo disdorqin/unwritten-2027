@@ -1,0 +1,36 @@
+{
+  "primitivesBefore": 24,
+  "primitivesAfter": 3,
+  "triangles": 2208,
+  "bytes": 338400,
+  "sha256": "493c0eb32d568323c099021472b6c310f83bc5d959982376f4f5563dbd980952",
+  "boundsRender": [
+    [
+      6.671999931335449,
+      0.0,
+      -31.527999877929688
+    ],
+    [
+      29.327999114990234,
+      8.199999809265137,
+      -9.472000122070312
+    ]
+  ],
+  "scene": "guard-vault-ring",
+  "region": "colonnade",
+  "dependencyHash": "0495f8b637c7c06ad62e18c4aed2c15d20e608516d2faafac0eda3f140b48634",
+  "uri": "/models/world-v4/underground/hlod/guard-vault-ring/colonnade.glb",
+  "replaces": [
+    "uw.c.native-fusion.guard-vault-ring.native.000",
+    "uw.c.native-fusion.guard-vault-ring.native.001",
+    "uw.c.native-fusion.guard-vault-ring.native.002",
+    "uw.c.native-fusion.guard-vault-ring.native.003",
+    "uw.c.native-fusion.guard-vault-ring.native.004",
+    "uw.c.native-fusion.guard-vault-ring.native.005",
+    "uw.c.native-fusion.guard-vault-ring.native.006",
+    "uw.c.native-fusion.guard-vault-ring.native.007"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}
