@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+  "domainId": "candidate-x03",
+  "bounds": {
+    "min": [
+      192.0,
+      64.0,
+      0.0
+    ],
+    "max": [
+      256.0,
+      128.0,
+      29.93239974975586
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock1",
+      "owner": "D",
+      "revision": "ba7104b7485e254b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.4460892975330353,
+            -7.3564496716471695e-09
+          ],
+          "max": [
+            0.5,
+            0.44608932733535767,
+            0.5257179737091064
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock8",
+      "owner": "D",
+      "revision": "380618b6da3a1992",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.182353213429451,
+            -4.237275419427533e-09
+          ],
+          "max": [
+            0.5,
+            0.18235324323177338,
+            0.3444836735725403
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.terrain-3-1",
+      "owner": "D",
+      "revision": "e3aac6d2864602f9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x03-garden-lakeside-ecology"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            20.59980010986328
+          ],
+          "max": [
+            64.0,
+            64.0,
+            23.752099990844727
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4101",
+      "owner": "D",
+      "revision": "e159067608951ec8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4101",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.8440220556247624,
+            -3.5622664268222755,
+            0.0
+          ],
+          "max": [
+            3.313219692209618,
+            2.4450061348707304,
+            8.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-3-1",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.terrain-3-1",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+      "transform": {
+        "position": [
+          192.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "grove-2",
+      "assetId": "uw.sky.tree.4101",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+      "transform": {
+        "position": [
+          226.0,
+          98.0,
+          21.93239974975586
+        ],
+        "rotation": [
+          0,
+          0.44998172938641245,
+          0,
+          -0.8930377613619782
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-6",
+      "assetId": "uw.alien.shared-r2.rock1",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+      "transform": {
+        "position": [
+          220.0,
+          108.0,
+          22.117700576782227
+        ],
+        "rotation": [
+          0,
+          0.9311294038376017,
+          0,
+          0.36468895419114694
+        ],
+        "scale": [
+          5.287134250122097,
+          5.287134250122097,
+          5.287134250122097
+        ]
+      }
+    },
+    {
+      "instanceId": "grove-3",
+      "assetId": "uw.sky.tree.4103",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+      "transform": {
+        "position": [
+          224.0,
+          104.0,
+          22.11240005493164
+        ],
+        "rotation": [
+          0,
+          0.9953741468954821,
+          0,
+          -0.096074490329594
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-7",
+      "assetId": "uw.alien.shared-r2.rock8",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-3-1-0",
+      "transform": {
+        "position": [
+          230.0,
+          94.0,
+          21.850799560546875
+        ],
+        "rotation": [
+          0,
+          0.5181646150750887,
+          0,
+          0.8552809080554091
+        ],
+        "scale": [
+          5.776268027633909,
+          5.776268027633909,
+          5.776268027633909
+        ]
+      }
+    }
+  ]
+}

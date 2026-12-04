@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+  "sourceSha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

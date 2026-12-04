@@ -1,0 +1,14 @@
+# DR2/DR3 candidate landing area production
+
+All new X01–X06 use independent local [0,512]×[0,512] EN frames; **candidate-xNN is a manifest label, not a registered Presence domain**. The six old alien domain IDs, terrain, anchors and rewards are unchanged. Each package has actual terrain, independently serialized exact same-grid collision candidates, distinct authored relief and color, actual source TLS facility with fully transformed open leaf, two additional functional POIs, landing/return pad and physical walking routes. All actual near/far patch borders preserve all 2m samples; interior distant grid is 8m. No terrain runtime, flight or permissions are included. Far geometry is visual only; support never comes from far mesh. Shared original source masters and notices retained; no copying upstream AGPL game code. TLS MIT provenance: ../../space/tls-v1/NOTICE.md and index.json. Legacy greenhouse and EZ-tree references retain existing original provenance. New terrain and metal/POI geometry are project-authored.
+
+## Terrain candidate decision
+
+InertialRef ebc469eae1247fa41f390d2b3d644ba1621893c1 root Apache-2.0 LICENSE verified via GitHub (blob 85c203f771268df50a75005e50cd892a9d18792f). CosmosJourneyer 10d95a4bb477e03b532bb0da8b4ddf492a323554 isolated packages/terrain-generation/LICENSE Apache-2.0 (blob 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64); package 2.0.0, actual src/lib.rs exports build_chunk_vertex_data and caches settings+function in thread_local TerrainCache. These are confirmed source facts, not a performance result. The Windows HTTPS git transport is failing TLS handshakes; no isolated upstream generator binary/benchmark executed in this batch. Current production is a clearly provisional D-authored offline deterministic height grid and actual GLB exporter, one height source for V/S and cache identity. Do not merge either upstream terrain engine until same-seed isolated comparison is completed.
+
+Run:
+- python tools/asset-pipeline/import-source/sky-space-planets-r2.py x01 x03 x05
+- python tests/world-v4/space/verify-planet-r2.py x01 x03 x05
+- node --import tsx tests/world-v4/sky/verify-manifest.mjs assets-source/world-v4/alien/x01-*/*.chunk.json assets-source/world-v4/alien/x03-*/*.chunk.json assets-source/world-v4/alien/x05-*/*.chunk.json
+
+X01 canyon bridge/mining station/ore loading, X03 wetland boardwalk/conservatory/research station, X05 rim survey shelter/antenna array/maintenance station. Exact actual meshes checked, sampled route not a controller or real gameplay verification. Terrain near/far each 131072/14336 tris, 89.06% reduction, all 16384 near/far border samples per domain verified. Full source facility geometry reused, no claim of pressure seals, actual door actuation or authoritative entry/return. Preview is actual terrain plan, not live rendering. Additional aesthetic detail, far shared facility HLOD, dynamic state binding, canonical registry mapping and hardware acceptance remain pending.

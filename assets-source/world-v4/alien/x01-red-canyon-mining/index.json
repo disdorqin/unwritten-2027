@@ -1,0 +1,287 @@
+{
+  "id": "x01",
+  "candidateName": "red-canyon-mining",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    2.60479998588562,
+    45.12990188598633
+  ],
+  "seed": 41001,
+  "oldDomainsProtected": [
+    "alien-red-landing",
+    "alien-red-quarry"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "13f154abd301c72a22773e6d9ca9ee4971fcdc595caa0b21fabe87abac1a8647",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    22.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    22.07
+  ],
+  "pois": [
+    {
+      "id": "ore-loading",
+      "kind": "ore",
+      "positionENH": [
+        382,
+        212,
+        22
+      ],
+      "activityApproach": [
+        382,
+        212,
+        22
+      ]
+    },
+    {
+      "id": "mining-station",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        382,
+        322,
+        22
+      ],
+      "interiorRoute": [
+        [
+          382.0,
+          318.95,
+          22
+        ],
+        [
+          382.0,
+          329.6,
+          22
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-15-entry-leaf": {
+          "position": [
+            380.8,
+            320.0,
+            22.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "physical-crossing",
+      "kind": "bridge or guarded wetland boardwalk",
+      "positionENH": [
+        256.0,
+        256,
+        22
+      ],
+      "endpointsENH": [
+        [
+          210,
+          256,
+          22
+        ],
+        [
+          302,
+          256,
+          22
+        ]
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          22
+        ],
+        [
+          64,
+          256,
+          22
+        ],
+        [
+          210,
+          256,
+          22
+        ],
+        [
+          302,
+          256,
+          22
+        ],
+        [
+          382,
+          256,
+          22
+        ],
+        [
+          382,
+          318.95,
+          22
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "outdoor-1",
+      "pointsENH": [
+        [
+          382,
+          256,
+          22
+        ],
+        [
+          382,
+          212,
+          22
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          382.0,
+          318.95,
+          22
+        ],
+        [
+          382.0,
+          329.6,
+          22
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-15-entry-leaf": {
+      "position": [
+        380.8,
+        320.0,
+        22.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 40,
+  "artTreeInstances": 0,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.444,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x01",
+  "chunks": [
+    "x01-red-canyon-mining-0-0-0.chunk.json",
+    "x01-red-canyon-mining-0-1-0.chunk.json",
+    "x01-red-canyon-mining-0-2-0.chunk.json",
+    "x01-red-canyon-mining-0-3-0.chunk.json",
+    "x01-red-canyon-mining-0-4-0.chunk.json",
+    "x01-red-canyon-mining-0-5-0.chunk.json",
+    "x01-red-canyon-mining-0-6-0.chunk.json",
+    "x01-red-canyon-mining-0-7-0.chunk.json",
+    "x01-red-canyon-mining-1-0-0.chunk.json",
+    "x01-red-canyon-mining-1-1-0.chunk.json",
+    "x01-red-canyon-mining-1-2-0.chunk.json",
+    "x01-red-canyon-mining-1-3-0.chunk.json",
+    "x01-red-canyon-mining-1-4-0.chunk.json",
+    "x01-red-canyon-mining-1-5-0.chunk.json",
+    "x01-red-canyon-mining-1-6-0.chunk.json",
+    "x01-red-canyon-mining-1-7-0.chunk.json",
+    "x01-red-canyon-mining-2-0-0.chunk.json",
+    "x01-red-canyon-mining-2-1-0.chunk.json",
+    "x01-red-canyon-mining-2-2-0.chunk.json",
+    "x01-red-canyon-mining-2-3-0.chunk.json",
+    "x01-red-canyon-mining-2-4-0.chunk.json",
+    "x01-red-canyon-mining-2-5-0.chunk.json",
+    "x01-red-canyon-mining-2-6-0.chunk.json",
+    "x01-red-canyon-mining-2-7-0.chunk.json",
+    "x01-red-canyon-mining-3-0-0.chunk.json",
+    "x01-red-canyon-mining-3-1-0.chunk.json",
+    "x01-red-canyon-mining-3-2-0.chunk.json",
+    "x01-red-canyon-mining-3-3-0.chunk.json",
+    "x01-red-canyon-mining-3-4-0.chunk.json",
+    "x01-red-canyon-mining-3-5-0.chunk.json",
+    "x01-red-canyon-mining-3-6-0.chunk.json",
+    "x01-red-canyon-mining-3-7-0.chunk.json",
+    "x01-red-canyon-mining-4-0-0.chunk.json",
+    "x01-red-canyon-mining-4-1-0.chunk.json",
+    "x01-red-canyon-mining-4-2-0.chunk.json",
+    "x01-red-canyon-mining-4-3-0.chunk.json",
+    "x01-red-canyon-mining-4-4-0.chunk.json",
+    "x01-red-canyon-mining-4-5-0.chunk.json",
+    "x01-red-canyon-mining-4-6-0.chunk.json",
+    "x01-red-canyon-mining-4-7-0.chunk.json",
+    "x01-red-canyon-mining-5-0-0.chunk.json",
+    "x01-red-canyon-mining-5-1-0.chunk.json",
+    "x01-red-canyon-mining-5-2-0.chunk.json",
+    "x01-red-canyon-mining-5-3-0.chunk.json",
+    "x01-red-canyon-mining-5-4-0.chunk.json",
+    "x01-red-canyon-mining-5-5-0.chunk.json",
+    "x01-red-canyon-mining-5-6-0.chunk.json",
+    "x01-red-canyon-mining-5-7-0.chunk.json",
+    "x01-red-canyon-mining-6-0-0.chunk.json",
+    "x01-red-canyon-mining-6-1-0.chunk.json",
+    "x01-red-canyon-mining-6-2-0.chunk.json",
+    "x01-red-canyon-mining-6-3-0.chunk.json",
+    "x01-red-canyon-mining-6-4-0.chunk.json",
+    "x01-red-canyon-mining-6-5-0.chunk.json",
+    "x01-red-canyon-mining-6-6-0.chunk.json",
+    "x01-red-canyon-mining-6-7-0.chunk.json",
+    "x01-red-canyon-mining-7-0-0.chunk.json",
+    "x01-red-canyon-mining-7-1-0.chunk.json",
+    "x01-red-canyon-mining-7-2-0.chunk.json",
+    "x01-red-canyon-mining-7-3-0.chunk.json",
+    "x01-red-canyon-mining-7-4-0.chunk.json",
+    "x01-red-canyon-mining-7-5-0.chunk.json",
+    "x01-red-canyon-mining-7-6-0.chunk.json",
+    "x01-red-canyon-mining-7-7-0.chunk.json"
+  ],
+  "instanceCount": 123,
+  "uniqueAssets": 87,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

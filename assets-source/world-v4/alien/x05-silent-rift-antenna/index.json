@@ -1,0 +1,289 @@
+{
+  "id": "x05",
+  "candidateName": "silent-rift-antenna",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    -0.5873000025749207,
+    41.230201721191406
+  ],
+  "seed": 45005,
+  "oldDomainsProtected": [
+    "alien-signal-relay",
+    "alien-signal-observatory"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "52f49a144d03115dcfec2b2321ca44bf890b13ed1aa58a602506cbb9360eef2e",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    26.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    26.07
+  ],
+  "pois": [
+    {
+      "id": "rim-survey",
+      "kind": "shelter",
+      "positionENH": [
+        150,
+        200,
+        26
+      ],
+      "activityApproach": [
+        150,
+        200,
+        26
+      ]
+    },
+    {
+      "id": "antenna-array",
+      "kind": "antenna",
+      "positionENH": [
+        350,
+        360,
+        26
+      ],
+      "activityApproach": [
+        350,
+        360,
+        26
+      ]
+    },
+    {
+      "id": "relay-maintenance",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        408,
+        400,
+        26
+      ],
+      "interiorRoute": [
+        [
+          408.0,
+          396.95,
+          26
+        ],
+        [
+          408.0,
+          402.9,
+          26
+        ],
+        [
+          408.8,
+          403.7,
+          26
+        ],
+        [
+          408.8,
+          407.6,
+          26
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-14-entry-leaf": {
+          "position": [
+            406.8,
+            398.0,
+            26.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          26
+        ],
+        [
+          64,
+          200,
+          26
+        ],
+        [
+          150,
+          200,
+          26
+        ],
+        [
+          150,
+          360,
+          26
+        ],
+        [
+          350,
+          360,
+          26
+        ],
+        [
+          408,
+          360,
+          26
+        ],
+        [
+          408,
+          396.95,
+          26
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          408.0,
+          396.95,
+          26
+        ],
+        [
+          408.0,
+          402.9,
+          26
+        ],
+        [
+          408.8,
+          403.7,
+          26
+        ],
+        [
+          408.8,
+          407.6,
+          26
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-14-entry-leaf": {
+      "position": [
+        406.8,
+        398.0,
+        26.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 40,
+  "artTreeInstances": 0,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.002,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x05",
+  "chunks": [
+    "x05-silent-rift-antenna-0-0-0.chunk.json",
+    "x05-silent-rift-antenna-0-1-0.chunk.json",
+    "x05-silent-rift-antenna-0-2-0.chunk.json",
+    "x05-silent-rift-antenna-0-3-0.chunk.json",
+    "x05-silent-rift-antenna-0-4-0.chunk.json",
+    "x05-silent-rift-antenna-0-5-0.chunk.json",
+    "x05-silent-rift-antenna-0-6-0.chunk.json",
+    "x05-silent-rift-antenna-0-7-0.chunk.json",
+    "x05-silent-rift-antenna-1-0-0.chunk.json",
+    "x05-silent-rift-antenna-1-1-0.chunk.json",
+    "x05-silent-rift-antenna-1-2-0.chunk.json",
+    "x05-silent-rift-antenna-1-3-0.chunk.json",
+    "x05-silent-rift-antenna-1-4-0.chunk.json",
+    "x05-silent-rift-antenna-1-5-0.chunk.json",
+    "x05-silent-rift-antenna-1-6-0.chunk.json",
+    "x05-silent-rift-antenna-1-7-0.chunk.json",
+    "x05-silent-rift-antenna-2-0-0.chunk.json",
+    "x05-silent-rift-antenna-2-1-0.chunk.json",
+    "x05-silent-rift-antenna-2-2-0.chunk.json",
+    "x05-silent-rift-antenna-2-3-0.chunk.json",
+    "x05-silent-rift-antenna-2-4-0.chunk.json",
+    "x05-silent-rift-antenna-2-5-0.chunk.json",
+    "x05-silent-rift-antenna-2-6-0.chunk.json",
+    "x05-silent-rift-antenna-2-7-0.chunk.json",
+    "x05-silent-rift-antenna-3-0-0.chunk.json",
+    "x05-silent-rift-antenna-3-1-0.chunk.json",
+    "x05-silent-rift-antenna-3-2-0.chunk.json",
+    "x05-silent-rift-antenna-3-3-0.chunk.json",
+    "x05-silent-rift-antenna-3-4-0.chunk.json",
+    "x05-silent-rift-antenna-3-5-0.chunk.json",
+    "x05-silent-rift-antenna-3-6-0.chunk.json",
+    "x05-silent-rift-antenna-3-7-0.chunk.json",
+    "x05-silent-rift-antenna-4-0-0.chunk.json",
+    "x05-silent-rift-antenna-4-1-0.chunk.json",
+    "x05-silent-rift-antenna-4-2-0.chunk.json",
+    "x05-silent-rift-antenna-4-3-0.chunk.json",
+    "x05-silent-rift-antenna-4-4-0.chunk.json",
+    "x05-silent-rift-antenna-4-5-0.chunk.json",
+    "x05-silent-rift-antenna-4-6-0.chunk.json",
+    "x05-silent-rift-antenna-4-7-0.chunk.json",
+    "x05-silent-rift-antenna-5-0-0.chunk.json",
+    "x05-silent-rift-antenna-5-1-0.chunk.json",
+    "x05-silent-rift-antenna-5-2-0.chunk.json",
+    "x05-silent-rift-antenna-5-3-0.chunk.json",
+    "x05-silent-rift-antenna-5-4-0.chunk.json",
+    "x05-silent-rift-antenna-5-5-0.chunk.json",
+    "x05-silent-rift-antenna-5-6-0.chunk.json",
+    "x05-silent-rift-antenna-5-7-0.chunk.json",
+    "x05-silent-rift-antenna-6-0-0.chunk.json",
+    "x05-silent-rift-antenna-6-1-0.chunk.json",
+    "x05-silent-rift-antenna-6-2-0.chunk.json",
+    "x05-silent-rift-antenna-6-3-0.chunk.json",
+    "x05-silent-rift-antenna-6-4-0.chunk.json",
+    "x05-silent-rift-antenna-6-5-0.chunk.json",
+    "x05-silent-rift-antenna-6-6-0.chunk.json",
+    "x05-silent-rift-antenna-6-7-0.chunk.json",
+    "x05-silent-rift-antenna-7-0-0.chunk.json",
+    "x05-silent-rift-antenna-7-1-0.chunk.json",
+    "x05-silent-rift-antenna-7-2-0.chunk.json",
+    "x05-silent-rift-antenna-7-3-0.chunk.json",
+    "x05-silent-rift-antenna-7-4-0.chunk.json",
+    "x05-silent-rift-antenna-7-5-0.chunk.json",
+    "x05-silent-rift-antenna-7-6-0.chunk.json",
+    "x05-silent-rift-antenna-7-7-0.chunk.json"
+  ],
+  "instanceCount": 122,
+  "uniqueAssets": 86,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

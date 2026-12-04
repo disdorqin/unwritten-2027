@@ -79,7 +79,7 @@ class Pack:
                 ids|=d
             bounds=[]
             for x in items:
-                t=x['transform'];q=t['rotation'];a=self.assets[x['assetId']];bounds.append(aabb(a['visual']['bounds'],t['position'],2*math.atan2(q[1],q[3]),t['scale']))
+                t=x['transform'];q=t['rotation'];a=self.assets[x['assetId']];b=aabb(a['visual']['bounds'],t['position'],2*math.atan2(q[1],q[3]),t['scale']);b['min']=np.minimum(b['min'],t['position']).tolist();b['max']=np.maximum(b['max'],t['position']).tolist();bounds.append(b)
                 assert x['instanceId'] not in all_ids,x['instanceId'];all_ids.add(x['instanceId'])
             name=chunk+'.chunk.json';chunks.append(name)
             dump(self.src/name,{'schemaVersion':1,'chunkId':chunk,'domainId':self.domain,'bounds':{'min':np.min([b['min'] for b in bounds],0).tolist(),'max':np.max([b['max'] for b in bounds],0).tolist()},'assets':[self.assets[i] for i in sorted(ids)],'instances':items})

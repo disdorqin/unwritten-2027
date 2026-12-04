@@ -1,0 +1,1278 @@
+[
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.bulkhead",
+    "owner": "D",
+    "revision": "9fab1179e6a94fd3",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / bulkhead",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/bulkhead.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -2.049999952316284,
+          -0.18992215394973755,
+          0.03961244970560074
+        ],
+        "max": [
+          2.049999952316284,
+          0.23499999940395355,
+          2.549983024597168
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.cabin_props",
+    "owner": "D",
+    "revision": "0f25bb93b943fda0",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / cabin_props",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/cabin_props.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -1.7039999961853027,
+          -7.1020002365112305,
+          0.2794939875602722
+        ],
+        "max": [
+          2.0260000228881836,
+          -4.8580002784729,
+          2.5
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/cabin_props.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.cockpit-body",
+    "owner": "D",
+    "revision": "875534df52425178",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / cockpit-body",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -2.0770270824432373,
+          3.3800604343414307,
+          -0.012000000104308128
+        ],
+        "max": [
+          2.076948404312134,
+          7.6620001792907715,
+          2.6198179721832275
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.cockpit-glazing",
+    "owner": "D",
+    "revision": "cb661b968d40e3a8",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / cockpit-glazing",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -1.9700000286102295,
+          5.25,
+          0.8799999952316284
+        ],
+        "max": [
+          1.9700000286102295,
+          7.65500020980835,
+          2.440000057220459
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.corr_bay",
+    "owner": "D",
+    "revision": "32dd4bc0bc147ccb",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / corr_bay",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/corr_bay.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -1.2230000495910645,
+          -0.5199985504150391,
+          -0.016247617080807686
+        ],
+        "max": [
+          1.2230000495910645,
+          0.5199999809265137,
+          2.323002338409424
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.crate_a",
+    "owner": "D",
+    "revision": "26c28fb402c49621",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / crate_a",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/crate_a.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.2800000011920929,
+          -0.306304395198822,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.49399349093437195
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.crate_b",
+    "owner": "D",
+    "revision": "8cc1a3be32e1ac07",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / crate_b",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/crate_b.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.2199999988079071,
+          -0.2463035136461258,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2199999988079071,
+          0.2199999988079071,
+          0.3859937787055969
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.entry-frame",
+    "owner": "D",
+    "revision": "fdba9f2a80192024",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / entry-frame",
+      "licenseId": "Project-authored",
+      "sourceRevision": "interiors-v1"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -2.1,
+          -0.33499999999999996,
+          0.0
+        ],
+        "max": [
+          2.1,
+          0.145,
+          2.6
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.entry-landing",
+    "owner": "D",
+    "revision": "4ae1d6eaef2b6a7f",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / entry-landing",
+      "licenseId": "Project-authored",
+      "sourceRevision": "interiors-v1"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -1.58,
+          -1.45,
+          0.0
+        ],
+        "max": [
+          1.58,
+          1.45,
+          1.05
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.entry-leaf",
+    "owner": "D",
+    "revision": "b790721905c57c83",
+    "kind": "dynamic-interactive",
+    "source": {
+      "path": "TLS interiors-v1 / entry-leaf",
+      "licenseId": "Project-authored",
+      "sourceRevision": "interiors-v1"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -1.2,
+          -0.105,
+          0.07000000000000006
+        ],
+        "max": [
+          1.2,
+          0.06,
+          2.33
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.hab_bay",
+    "owner": "D",
+    "revision": "d21e2e460d38a2d3",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / hab_bay",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -2.122999906539917,
+          -0.5701164603233337,
+          -0.0013929471606388688
+        ],
+        "max": [
+          2.122999906539917,
+          0.5699999928474426,
+          2.622973680496216
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.locker",
+    "owner": "D",
+    "revision": "6dd73bc52900e085",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / locker",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/locker.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.4000000059604645,
+          -0.21100610494613647,
+          0.0
+        ],
+        "max": [
+          0.40000906586647034,
+          0.168753981590271,
+          1.544319987297058
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.navtable",
+    "owner": "D",
+    "revision": "29521738a10a7d54",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / navtable",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/navtable.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.8989999890327454,
+          -0.8989999890327454,
+          0.0
+        ],
+        "max": [
+          0.8989999890327454,
+          1.0429998636245728,
+          0.8378838300704956
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rack",
+    "owner": "D",
+    "revision": "d8f9a58895e7dbf3",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / rack",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/rack.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.515999972820282,
+          2.09808349609375e-05,
+          0.0
+        ],
+        "max": [
+          0.4500000476837158,
+          0.46530619263648987,
+          1.7799999713897705
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rear-endcap",
+    "owner": "D",
+    "revision": "34b47d8f0341a5f5",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS interiors-v1 / rear-endcap",
+      "licenseId": "Project-authored",
+      "sourceRevision": "interiors-v1"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -2.1,
+          -0.08,
+          0.0
+        ],
+        "max": [
+          2.1,
+          0.1425,
+          2.6
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock0",
+    "owner": "D",
+    "revision": "3fac8d2cd6257fa0",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.37134474515914917,
+          -2.654683806113667e-09
+        ],
+        "max": [
+          0.5,
+          0.37134480476379395,
+          0.41746678948402405
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock1",
+    "owner": "D",
+    "revision": "ba7104b7485e254b",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.4460892975330353,
+          -7.3564496716471695e-09
+        ],
+        "max": [
+          0.5,
+          0.44608932733535767,
+          0.5257179737091064
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock2",
+    "owner": "D",
+    "revision": "08147f493974841d",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.3851856291294098,
+          1.853972975141005e-09
+        ],
+        "max": [
+          0.5,
+          0.3851856589317322,
+          0.3882609009742737
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock3",
+    "owner": "D",
+    "revision": "824517d811777f3b",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.3722683787345886,
+          -1.717715414351062e-09
+        ],
+        "max": [
+          0.5,
+          0.3722684979438782,
+          0.9994838833808899
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock4",
+    "owner": "D",
+    "revision": "973dbb41d09e0575",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.38871997594833374,
+          1.1929822407719115e-10
+        ],
+        "max": [
+          0.5,
+          0.3887200355529785,
+          0.8969787359237671
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock5",
+    "owner": "D",
+    "revision": "290a7db89f1c8248",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.3528820872306824,
+          -1.6539838387785721e-09
+        ],
+        "max": [
+          0.5,
+          0.35288214683532715,
+          0.8207061886787415
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock6",
+    "owner": "D",
+    "revision": "4cd3254349d9d31d",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.36902084946632385,
+          2.041588287315932e-10
+        ],
+        "max": [
+          0.5,
+          0.36902090907096863,
+          0.7203117609024048
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock7",
+    "owner": "D",
+    "revision": "01c8e38a56be6555",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.38363468647003174,
+          -1.6187922113886088e-09
+        ],
+        "max": [
+          0.5,
+          0.3836347460746765,
+          0.8629487156867981
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock8",
+    "owner": "D",
+    "revision": "380618b6da3a1992",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.182353213429451,
+          -4.237275419427533e-09
+        ],
+        "max": [
+          0.5,
+          0.18235324323177338,
+          0.3444836735725403
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock9",
+    "owner": "D",
+    "revision": "8818b7a0689a8ee5",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.17365697026252747,
+          -3.658180869337002e-09
+        ],
+        "max": [
+          0.5,
+          0.17365700006484985,
+          0.3193477690219879
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.alien.shared-r2.rock10",
+    "owner": "D",
+    "revision": "16b50218ca6473be",
+    "kind": "repeated-static",
+    "source": {
+      "path": "TLS source",
+      "licenseId": "MIT",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb"
+        }
+      ],
+      "materialFamily": "alien-industrial",
+      "bounds": {
+        "min": [
+          -0.5,
+          -0.07970353215932846,
+          -4.2346492978850847e-10
+        ],
+        "max": [
+          0.5,
+          0.07970357686281204,
+          0.5131415724754333
+        ]
+      }
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.sky.tree.4101",
+    "owner": "D",
+    "revision": "e159067608951ec8",
+    "kind": "repeated-static",
+    "source": {
+      "path": "legacy EZ-tree seed 4101",
+      "licenseId": "MIT",
+      "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.8440220556247624,
+          -3.5622664268222755,
+          0.0
+        ],
+        "max": [
+          3.313219692209618,
+          2.4450061348707304,
+          8.0
+        ]
+      },
+      "materialFamily": "sky-storybook"
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.sky.tree.4103",
+    "owner": "D",
+    "revision": "bc97add9a41cb632",
+    "kind": "repeated-static",
+    "source": {
+      "path": "legacy EZ-tree seed 4103",
+      "licenseId": "MIT",
+      "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+        },
+        {
+          "level": 2,
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -2.0348860967526594,
+          -2.130916715708583,
+          0.0
+        ],
+        "max": [
+          1.381008128852014,
+          1.8858629079558589,
+          5.0
+        ]
+      },
+      "materialFamily": "sky-storybook"
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.sky.ecology.conservatory-body",
+    "owner": "D",
+    "revision": "c9f70301e6859310",
+    "kind": "fixed-static",
+    "source": {
+      "path": "goal-b-floating-garden-dome.ts greenhouse only",
+      "licenseId": "Project-authored",
+      "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -24.261886596679688,
+          -16.302400588989258,
+          -9.536743306171047e-08
+        ],
+        "max": [
+          24.261886596679688,
+          16.302400588989258,
+          8.997281074523926
+        ]
+      },
+      "materialFamily": "sky-storybook"
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": [
+      "uw.sky.ecology.conservatory-glass"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "assetId": "uw.sky.ecology.conservatory-glass",
+    "owner": "D",
+    "revision": "3ccbf1b1a25b08ac",
+    "kind": "fixed-static",
+    "source": {
+      "path": "goal-b-floating-garden-dome.ts greenhouse only",
+      "licenseId": "Project-authored",
+      "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb"
+        }
+      ],
+      "bounds": {
+        "min": [
+          -24.079999923706055,
+          -16.079999923706055,
+          0.46000009775161743
+        ],
+        "max": [
+          24.079999923706055,
+          16.079999923706055,
+          8.909029006958008
+        ]
+      },
+      "materialFamily": "sky-storybook"
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+      "supportRequired": false
+    },
+    "anchors": [],
+    "dependencies": []
+  }
+]
