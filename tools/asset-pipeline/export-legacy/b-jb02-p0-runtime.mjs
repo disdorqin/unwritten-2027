@@ -1,8 +1,8 @@
 /* J-B02 P0 runtime verification harness (safety-corrected).
    Uses independent headless browser contexts and trusted keyboard/mouse input.
    Programmatic Pointer Lock, click-to-lock, and debug-jump relocation are
-   prohibited. Current legacy routes still contain jump-based setup calls;
-   those modes intentionally stop until converted to real spawn-to-site paths.
+   prohibited. Each scenario now begins with feedback-driven keyboard walking
+   from the server's actual spawn/checkpoint. P0 execution remains pending.
    Read-only capture hook is used for observation. */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -144,7 +144,26 @@ try {
     return { ok: false, value: await rt() };
   }
   async function jump(destination) {
-    throw new Error(`Refusing debug relocation to ${destination}; convert this route to real spawn-to-site walking first.`);
+    // Kept as a temporary call-site alias to avoid rewriting the five mature
+    // scenario bodies in one risky diff. It is now a genuine spawn-to-site
+    // route; no UI selector, coordinate write, server flag, or state injection.
+    const targets = {
+      '火车站': { east: 526, north: 305 },
+      '陨石坑口': { east: 2, north: 159 },
+      '羊圈': { east: 70, north: 215 },
+      '山口': { east: 290, north: 300 },
+    };
+    const target = targets[destination];
+    if (!target) throw new Error(`No real walking route registered for ${destination}`);
+    const start = await rt();
+    const route = await walkTo(target, { eps: 3.5, deadlineMs: 120000, label: `spawnTo:${destination}` });
+    if (!route.ok) throw new Error(`real spawn-to-site walk failed (${destination}): ${JSON.stringify(route)}`);
+    const end = await rt();
+    if (Math.hypot(end.foot.east - target.east, end.foot.north - target.north) >= 3.5 || !end.foot) {
+      throw new Error(`walk endpoint verification failed (${destination}): ${JSON.stringify(end.foot)}`);
+    }
+    console.log('B_REAL_SPAWN_ROUTE', JSON.stringify({ destination, start: start.foot, end: end.foot, steps: route.steps, room: end.room }));
+    return end.foot;
   }
   // Follow a polyline with real input, reactively.
   async function followPath(points, { eps = 2.2, perLegDeadlineMs = 100000, label = 'path' } = {}) {
