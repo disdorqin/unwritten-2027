@@ -1,0 +1,234 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 3218,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 18510,
+    "byType": {
+      "support": 3702,
+      "headroom": 3702,
+      "sweep": 11106
+    },
+    "failed": 0,
+    "steppedRouteRays": 216
+  },
+  "regions": {
+    "city-ceiling": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.city-ceiling.i00"
+    ],
+    "city-gate": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.city-gate.i00"
+    ],
+    "city-shell": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.city-shell.i00"
+    ],
+    "stairs-1": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-1.i00"
+    ],
+    "stairs-2": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-2.i00"
+    ],
+    "terrace-1": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-1.i00",
+      "uw.c.native-fusion.warrior-terraces-linked.native.000",
+      "uw.c.native-fusion.warrior-terraces-linked.native.001",
+      "uw.c.native-fusion.warrior-terraces-linked.native.002"
+    ],
+    "terrace-2": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-2.i00"
+    ],
+    "terrace-3": [
+      "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-3.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "city-ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-ceiling-lod0-06518f5845ba.glb",
+          "file": "city-ceiling-lod0-06518f5845ba.glb",
+          "sha256": "06518f5845ba99bc1d9fbfa014cd0b3ac4fb22d6a4dc18df0cb0988a8351a903",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-ceiling-lod0-06518f5845ba.glb",
+          "file": "city-ceiling-lod0-06518f5845ba.glb",
+          "sha256": "06518f5845ba99bc1d9fbfa014cd0b3ac4fb22d6a4dc18df0cb0988a8351a903",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        }
+      ]
+    },
+    {
+      "region": "city-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-gate-lod0-1b539adc3a66.glb",
+          "file": "city-gate-lod0-1b539adc3a66.glb",
+          "sha256": "1b539adc3a668268d6aaa7cdaf4ed95837d58416f91d64ad7209fe975cdebab2",
+          "triangles": 348,
+          "materials": 2,
+          "bytes": 35924
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-gate-lod1-4af39a5ff7e8.glb",
+          "file": "city-gate-lod1-4af39a5ff7e8.glb",
+          "sha256": "4af39a5ff7e804bfe37e96c4c0c1acd2b2144b560ea03b1d469bb474246e3cc9",
+          "triangles": 140,
+          "materials": 1,
+          "bytes": 15392
+        }
+      ]
+    },
+    {
+      "region": "city-shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-shell-lod0-aa1943b74ce0.glb",
+          "file": "city-shell-lod0-aa1943b74ce0.glb",
+          "sha256": "aa1943b74ce06fd661219e25c0d15560da05abe4bdc656fb4515140c095e7645",
+          "triangles": 156,
+          "materials": 2,
+          "bytes": 19372
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-shell-lod0-aa1943b74ce0.glb",
+          "file": "city-shell-lod0-aa1943b74ce0.glb",
+          "sha256": "aa1943b74ce06fd661219e25c0d15560da05abe4bdc656fb4515140c095e7645",
+          "triangles": 156,
+          "materials": 2,
+          "bytes": 19372
+        }
+      ]
+    },
+    {
+      "region": "stairs-1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-1-lod0-9ffacd1f7dbd.glb",
+          "file": "stairs-1-lod0-9ffacd1f7dbd.glb",
+          "sha256": "9ffacd1f7dbd3815a53a03093b0e7e620554b2a7cb51ba9647a8be7cabf51026",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66944
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-1-lod0-9ffacd1f7dbd.glb",
+          "file": "stairs-1-lod0-9ffacd1f7dbd.glb",
+          "sha256": "9ffacd1f7dbd3815a53a03093b0e7e620554b2a7cb51ba9647a8be7cabf51026",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66944
+        }
+      ]
+    },
+    {
+      "region": "stairs-2",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-2-lod0-f26403b43b51.glb",
+          "file": "stairs-2-lod0-f26403b43b51.glb",
+          "sha256": "f26403b43b51e2c9bd28f3b33cab3be565b411b3952a8bcde99749869c785af4",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66928
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-2-lod0-f26403b43b51.glb",
+          "file": "stairs-2-lod0-f26403b43b51.glb",
+          "sha256": "f26403b43b51e2c9bd28f3b33cab3be565b411b3952a8bcde99749869c785af4",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66928
+        }
+      ]
+    },
+    {
+      "region": "terrace-1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-1-lod0-21820483266f.glb",
+          "file": "terrace-1-lod0-21820483266f.glb",
+          "sha256": "21820483266f95cd215e8cfeead4280d59d896083c24f667ff94bd57757b9cfb",
+          "triangles": 732,
+          "materials": 4,
+          "bytes": 74284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-1-lod1-a7ad3a5c48b8.glb",
+          "file": "terrace-1-lod1-a7ad3a5c48b8.glb",
+          "sha256": "a7ad3a5c48b86b60e7e9c181cff9a4a9f157e576bb2d1534e650caa29e064875",
+          "triangles": 460,
+          "materials": 2,
+          "bytes": 47724
+        }
+      ]
+    },
+    {
+      "region": "terrace-2",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-2-lod0-814e2783343b.glb",
+          "file": "terrace-2-lod0-814e2783343b.glb",
+          "sha256": "814e2783343b65b266fecc3e5ccb5dd35a80d12814fb6d51bdaaf65f0e8b9b73",
+          "triangles": 732,
+          "materials": 4,
+          "bytes": 74304
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-2-lod1-4b343a8532c4.glb",
+          "file": "terrace-2-lod1-4b343a8532c4.glb",
+          "sha256": "4b343a8532c4a043ccf8e3630ca165ccd63dd7319918a538b6a82841a66a6e59",
+          "triangles": 460,
+          "materials": 2,
+          "bytes": 47756
+        }
+      ]
+    },
+    {
+      "region": "terrace-3",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-3-lod0-7c5738bfb229.glb",
+          "file": "terrace-3-lod0-7c5738bfb229.glb",
+          "sha256": "7c5738bfb2292156287d7b3fda961fd1eb36f50421350d2f3f8bbcc65f597ea1",
+          "triangles": 708,
+          "materials": 4,
+          "bytes": 71912
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-3-lod1-1b531bb77c8a.glb",
+          "file": "terrace-3-lod1-1b531bb77c8a.glb",
+          "sha256": "1b531bb77c8aad01025c69a9b27ffa694a4d7a2b277d488b0250ea57a54e979c",
+          "triangles": 436,
+          "materials": 2,
+          "bytes": 45352
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 3,
+  "nativeInstanceTriangles": 486,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

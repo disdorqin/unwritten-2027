@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces','depth-minus140-to-minus165-landing','depth-minus140-to-minus165-descent','depth-minus165-to-minus190-landing','depth-minus165-to-minus190-descent']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces','depth-minus140-to-minus165-landing','depth-minus140-to-minus165-descent','depth-minus165-to-minus190-landing','depth-minus165-to-minus190-descent','warrior-terraces-linked']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -126,6 +126,19 @@ test('offline station and locked core have actual closed barriers, no fake cage 
   assert.equal(asset.collision.supportRequired,false);
   const side=parseCollisionSidecar(json(fromUri(asset.collision.uri)),asset.assetId);assert.equal(side.floors.length,0);
  }
+});
+test('complete warrior city six residences, three services, two-stair wall and two real D donor thresholds',()=>{
+ const dir=path.join(src,'native-assembly/warrior-city-connected'),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));
+ const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
+ assert.equal(m.candidateOnly,true);assert.equal(m.chunks.length,12);assert.equal(r.donorHomes,2);assert.equal(r.donorBinaryCopied,false);
+ assert.equal(m.placements.filter(p=>p.pack==='warrior-residence').length,6);
+ assert.equal(r.stairRays,1080);assert.equal(r.donorThresholdRays,204);assert.equal(r.failed,0);assert.equal(r.triangleRayAudit.failed,0);
+ assert.equal(r.paths.length,12);
+ assert.equal(m.externalDonor.homes.length,2);assert.ok(m.externalDonor.required.includes('canonical support adapter'));
+ for(const h of m.externalDonor.homes)for(const c of h.components){
+  const q=c.transform.rotation;assert.ok(Math.abs(Math.hypot(...q)-1)<1e-5);assert.equal(c.stateBinding,undefined);
+ }
+ assert.ok(m.portals.every(p=>p.authority==='unbound'));
 });
 test('full depth corridors preserve old rise and horizontal lengths with real tread evidence',()=>{
  for(const [id,length,drop] of [['minus140-to-minus165',134,25],['minus165-to-minus190',120,22.6]]){
