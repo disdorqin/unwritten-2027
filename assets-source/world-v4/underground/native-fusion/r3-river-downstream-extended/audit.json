@@ -1,0 +1,384 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 3211,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 23940,
+    "byType": {
+      "support": 4788,
+      "headroom": 4788,
+      "sweep": 14364
+    },
+    "failed": 0
+  },
+  "regions": {
+    "bank-rail": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.bank-rail.i00"
+    ],
+    "bank-revetment": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.bank-revetment.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.ceiling.i00"
+    ],
+    "dry-bridges": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.dry-bridges.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.lamps.i00"
+    ],
+    "river-bed": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.river-bed.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.wall-E.i00",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.036",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.037",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.038",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.039",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.040",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.041",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.042",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.043",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.044",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.045"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.wall-N.i00",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.020",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.021",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.022",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.023",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.024",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.025",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.026",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.027"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.wall-S.i00",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.010",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.011",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.012",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.013",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.014",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.015",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.016",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.017",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.018",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.019"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.wall-W.i00",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.000",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.001",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.002",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.003",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.004",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.005",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.006",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.007",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.008",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.009"
+    ],
+    "water": [
+      "uw.c.native-fusion.r3-river-downstream-extended.shell.water.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-river-downstream-extended.native.028",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.029",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.030",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.031"
+    ],
+    "banks": [
+      "uw.c.native-fusion.r3-river-downstream-extended.native.032",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.033",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.034",
+      "uw.c.native-fusion.r3-river-downstream-extended.native.035"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "bank-rail",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/bank-rail-lod0-2b51569003d1.glb",
+          "file": "bank-rail-lod0-2b51569003d1.glb",
+          "sha256": "2b51569003d1ce4e1139a01823aaa2ebd45087c0d07794cf3430ef053e217d4c",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/bank-rail-lod0-2b51569003d1.glb",
+          "file": "bank-rail-lod0-2b51569003d1.glb",
+          "sha256": "2b51569003d1ce4e1139a01823aaa2ebd45087c0d07794cf3430ef053e217d4c",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        }
+      ]
+    },
+    {
+      "region": "bank-revetment",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/bank-revetment-lod0-050e893aba62.glb",
+          "file": "bank-revetment-lod0-050e893aba62.glb",
+          "sha256": "050e893aba6238cc860fa144436208e2c582abc3669e9cdb92ba3ff3704b1999",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4476
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/bank-revetment-lod0-050e893aba62.glb",
+          "file": "bank-revetment-lod0-050e893aba62.glb",
+          "sha256": "050e893aba6238cc860fa144436208e2c582abc3669e9cdb92ba3ff3704b1999",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4476
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/ceiling-lod0-fe0b7346e7c5.glb",
+          "file": "ceiling-lod0-fe0b7346e7c5.glb",
+          "sha256": "fe0b7346e7c528292c0db4dc933b33fc0c1d7474136dcae6ed7610c89a5bcdc1",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/ceiling-lod0-fe0b7346e7c5.glb",
+          "file": "ceiling-lod0-fe0b7346e7c5.glb",
+          "sha256": "fe0b7346e7c528292c0db4dc933b33fc0c1d7474136dcae6ed7610c89a5bcdc1",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        }
+      ]
+    },
+    {
+      "region": "dry-bridges",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/dry-bridges-lod0-eef59baebe15.glb",
+          "file": "dry-bridges-lod0-eef59baebe15.glb",
+          "sha256": "eef59baebe15756562d0489b0aa6f87019cabf95d1973e5cc3237b3f92d67261",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/dry-bridges-lod0-eef59baebe15.glb",
+          "file": "dry-bridges-lod0-eef59baebe15.glb",
+          "sha256": "eef59baebe15756562d0489b0aa6f87019cabf95d1973e5cc3237b3f92d67261",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13968
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/floor-lod0-ae0889fe9b4f.glb",
+          "file": "floor-lod0-ae0889fe9b4f.glb",
+          "sha256": "ae0889fe9b4f1b58c194409655bca990208f0ea54043cce88c8f3551ef17fdf9",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/floor-lod0-ae0889fe9b4f.glb",
+          "file": "floor-lod0-ae0889fe9b4f.glb",
+          "sha256": "ae0889fe9b4f1b58c194409655bca990208f0ea54043cce88c8f3551ef17fdf9",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4484
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "river-bed",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/river-bed-lod0-4e219f0f5840.glb",
+          "file": "river-bed-lod0-4e219f0f5840.glb",
+          "sha256": "4e219f0f584047372b924f405d1127d30439506642a9395663b1226373c6e75f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/river-bed-lod0-4e219f0f5840.glb",
+          "file": "river-bed-lod0-4e219f0f5840.glb",
+          "sha256": "4e219f0f584047372b924f405d1127d30439506642a9395663b1226373c6e75f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-E-lod0-32b85112432c.glb",
+          "file": "wall-E-lod0-32b85112432c.glb",
+          "sha256": "32b85112432c57541baa015cda85414b48324b010cde34e0137def60cb3b109a",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9668
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-E-lod0-32b85112432c.glb",
+          "file": "wall-E-lod0-32b85112432c.glb",
+          "sha256": "32b85112432c57541baa015cda85414b48324b010cde34e0137def60cb3b109a",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9668
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-N-lod0-8a9c3b8bf779.glb",
+          "file": "wall-N-lod0-8a9c3b8bf779.glb",
+          "sha256": "8a9c3b8bf7791db8e4b4f61d2b77e5f0d91309c69bfb4c27990c2009cf45d82c",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 14480
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-N-lod0-8a9c3b8bf779.glb",
+          "file": "wall-N-lod0-8a9c3b8bf779.glb",
+          "sha256": "8a9c3b8bf7791db8e4b4f61d2b77e5f0d91309c69bfb4c27990c2009cf45d82c",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 14480
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-S-lod0-9f16473a3d70.glb",
+          "file": "wall-S-lod0-9f16473a3d70.glb",
+          "sha256": "9f16473a3d706f9e8a4a20efdf5426aa62b36386dbb50188c35680b2426d0fad",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-S-lod0-9f16473a3d70.glb",
+          "file": "wall-S-lod0-9f16473a3d70.glb",
+          "sha256": "9f16473a3d706f9e8a4a20efdf5426aa62b36386dbb50188c35680b2426d0fad",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-W-lod0-7c3c58bf8ddb.glb",
+          "file": "wall-W-lod0-7c3c58bf8ddb.glb",
+          "sha256": "7c3c58bf8ddb2a749f616241b483053671d45ef7dc1d2ecae44d3227216b2f1b",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9680
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/wall-W-lod0-7c3c58bf8ddb.glb",
+          "file": "wall-W-lod0-7c3c58bf8ddb.glb",
+          "sha256": "7c3c58bf8ddb2a749f616241b483053671d45ef7dc1d2ecae44d3227216b2f1b",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9680
+        }
+      ]
+    },
+    {
+      "region": "water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/water-lod0-000956f8e565.glb",
+          "file": "water-lod0-000956f8e565.glb",
+          "sha256": "000956f8e565f8f5eb8fde27ee2c9048d9cdbc92a8b2c611ccd4485ad2479787",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2896
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-river-downstream-extended/water-lod0-000956f8e565.glb",
+          "file": "water-lod0-000956f8e565.glb",
+          "sha256": "000956f8e565f8f5eb8fde27ee2c9048d9cdbc92a8b2c611ccd4485ad2479787",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2896
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 5,
+  "nativeInstances": 46,
+  "nativeInstanceTriangles": 13700,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
