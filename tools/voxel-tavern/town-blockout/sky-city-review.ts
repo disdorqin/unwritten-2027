@@ -314,6 +314,23 @@ renderer.setAnimationLoop(now => {
     triangles: renderer.info.render.triangles, flight: approach.snapshot().flight,
   } }));
 });
+// B-R05: loopback-only read-only capture hook for the legacy sky city.
+// Review behavior is unchanged unless ?bCapture=1 is passed on localhost.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).has('bCapture')){
+  void import('./legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,camera,renderer,
+    grid:{heightAt:(east,north)=>city.footModel()?.floorAt?.(east,north)??NaN},
+    presence:{},
+    supportAt:()=>null,
+    canEnter:()=>false,
+    scenery:{blocked:()=>false},districts:{blocked:()=>false},forest:{blocked:()=>false},streetscape:{blocked:()=>false},
+    foot:()=>({east:foot?.east??0,north:foot?.north??0,height:foot?.height??0,yaw:0}),
+    worldDomains:()=>[],
+    domainSupport:(east,north)=>({floorAt:city.footModel()?.floorAt?.(east,north),tier:city.current()}),
+    diagnostics:()=>({tier:skyCityTier,foot,approach:approach.snapshot().flight}),
+  }));
+}
+
 addEventListener('pagehide', event => {
   if (event.persisted) return;
   city.dispose();
