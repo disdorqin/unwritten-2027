@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>未写镇 4.0 · G1 真实纵切候选（非线上入口）</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #10131a; color: #d7dce5; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
+    #app-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #diag { position: fixed; left: 8px; top: 8px; z-index: 10; background: rgba(8,10,14,.86); border: 1px solid #2b3242; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.55; white-space: pre; pointer-events: none; max-width: 94vw; }
+    #diag b { color: #7fd1ff; } .warn { color: #ffcf6b; } .err { color: #ff7b7b; } .ok { color: #8fe28f; }
+  </style>
+</head>
+<body>
+  <canvas id="app-canvas"></canvas>
+  <div id="diag">G1 真实纵切候选启动中…</div>
+  <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
+</body>
+</html>

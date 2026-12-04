@@ -132,7 +132,6 @@ export class ContainerRegistry {
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { disposeAsset(); cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
         if (!resource) { settled = true; disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
-        this.app.assets.add(asset);
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -161,6 +160,9 @@ export class ContainerRegistry {
         disposeAsset();
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
       });
+      // PlayCanvas requires the asset to be registered BEFORE load(), otherwise
+      // its internal `registry` is null and the loader lookup throws. (A-R05 fix)
+      this.app.assets.add(asset);
       this.app.assets.load(asset);
     });
 

@@ -181,13 +181,14 @@ test('R02 real sidecar => mounted with real scene entities and support colliders
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
 });
 
-test('R02 unresolved sidecar => blocked, NO mount, NO support, never walkable', async () => {
+test('R02 unresolved sidecar => visible but BLOCKED, NO support, never walkable', async () => {
   const d = makeDeps();
   d.loader.index(miniRegistry({ collisionUri: 'unresolved://legacy-collision/uw.x' }));
   const r = await d.loader.mountChunk('town-core');
-  assert.equal(r.state, 'failed');
+  assert.equal(r.state, 'blocked', 'visible but explicitly not traversable');
   assert.ok(r.blocked.some((b) => b.includes('unresolved')));
-  assert.equal(r.runtime.sceneEntities, 0);
+  assert.equal(r.runtime.sceneEntities, 1, 'visual is mounted so the world is visible');
+  assert.equal(r.runtime.colliders, 0, 'but it grants no walkable footing');
   assert.equal(d.support.size, 0);
 });
 
@@ -195,8 +196,9 @@ test('R02 missing sidecar file => blocked, not silently skipped', async () => {
   const d = makeDeps();
   d.loader.index(miniRegistry({ collisionUri: 'collision/missing.collision.json' }));
   const r = await d.loader.mountChunk('town-core');
-  assert.equal(r.state, 'failed');
+  assert.equal(r.state, 'blocked');
   assert.ok(r.blocked.some((b) => b.includes('not found')));
+  assert.equal(r.runtime.colliders, 0);
 });
 
 test('R02 hot-swap keeps old tier until new is ready, then atomically replaces', async () => {

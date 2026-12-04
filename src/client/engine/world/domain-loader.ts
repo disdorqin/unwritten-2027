@@ -194,12 +194,12 @@ export class DomainLoader {
       if (controller.signal.aborted || generation !== slot.generation) {
         throw new LoadCancelledError(`mount ${chunkId} superseded`);
       }
-      if (slot.blocked.length > 0 && slot.chunk.assets.some((a) => a.collision.supportRequired)) {
-        // Required support missing: never present this tier as traversable.
-        throw new Error(`chunk ${chunkId} blocked: ${slot.blocked.join('; ')}`);
-      }
-
+      // A blocked chunk is still mounted visually (看得见) but is reported as
+      // `blocked`, never `mounted`/traversable (走不了). Only assets with real
+      // sidecars contribute support colliders. This is the honest split the
+      // 续建令 requires: unresolved must not masquerade as walkable ground.
       this.atomicSwap(slot, staged, generation);
+      if (slot.blocked.length > 0) slot.state = 'blocked';
       return this.reportChunk(slot);
     } catch (err) {
       // Rollback: destroy staged visuals, release leases, keep the old tier.
@@ -225,11 +225,15 @@ export class DomainLoader {
       const asset = byAsset.get(inst.assetId)!;
       const key = this.pickLod(asset, staged.lod);
       if (!key) { slot.blocked.push(`${asset.assetId}: no LOD for level <= ${staged.lod}`); continue; }
+      // A-R05: the manifest LOD uri is relative to assetBaseUrl. PlayCanvas Asset
+      // resolves a bare relative url against the PAGE, so we must hand it the
+      // fully-qualified url (the token key still uses the manifest uri for dedupe).
+      const resolvedKey = { ...key, uri: joinUrl(this.deps.assetBaseUrl, key.uri) };
       const keyId = JSON.stringify([key.assetId, key.revision, key.level, key.uri]);
 
       let containerPromise = containerCache.get(keyId);
       if (!containerPromise) {
-        containerPromise = this.deps.containers.load(key, {
+        containerPromise = this.deps.containers.load(resolvedKey, {
           generation: this.deps.containers.currentGeneration,
           signal,
         });
@@ -246,7 +250,10 @@ export class DomainLoader {
       if (!staged.loads.some((l) => l.key === key)) staged.loads.push({ key, entry: container });
       this.deps.containers.acquire(key);
 
-      // Required support gate — resolved BEFORE any scene mutation.
+      // Support gate — resolved BEFORE any scene mutation. A missing/unresolved
+      // sidecar is recorded as blocked and grants NO footing, but the visual is
+      // still mounted so the world is VISIBLE; the chunk is marked `blocked`
+      // (never `mounted`/traversable). Visual and support readiness are separate.
       let support: ResolvedSupport | undefined;
       if (asset.collision.supportRequired) {
         try {
@@ -255,13 +262,18 @@ export class DomainLoader {
           slot.blocked.push(`${asset.assetId}: support ${String(err)}`);
         }
         if (!support || support.floors.length === 0) {
-          slot.blocked.push(`${asset.assetId}: supportRequired but no walkable floor`);
-          continue;
+          if (!slot.blocked.some((b) => b.startsWith(`${asset.assetId}: support`))) {
+            slot.blocked.push(`${asset.assetId}: supportRequired but no walkable floor`);
+          }
+          support = undefined;
+        } else {
+          staged.colliders.push(...support.floors, ...support.blockers);
         }
-        staged.colliders.push(...support.floors, ...support.blockers);
       }
 
       // Instantiate semantic root off-scene and apply the ENH transform.
+      // This happens for every resolved visual, regardless of support, so a
+      // support-blocked asset is still visible but never walkable.
       const semantic = createSemanticRoot(inst.instanceId);
       const visual = container.instantiate(`${inst.instanceId}:visual`);
       semantic.visual.addChild(visual);
