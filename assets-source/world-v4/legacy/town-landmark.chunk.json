@@ -92,45 +92,6 @@
       },
       "anchors": [],
       "dependencies": []
-    },
-    {
-      "schemaVersion": 1,
-      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
-      "owner": "B/legacy-migration",
-      "revision": "3d736b9e5f7424e8",
-      "kind": "fixed-static",
-      "source": {
-        "path": "tools/voxel-tavern/town-blockout/goal-a-tavern-surfaces.ts",
-        "licenseId": "MIT",
-        "sourceRevision": "2283703da8231aa7"
-      },
-      "visual": {
-        "lods": [
-          {
-            "level": 0,
-            "uri": "glb/uw.town.town-landmark.tavern-surfaces.01.glb"
-          }
-        ],
-        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
-        "bounds": {
-          "min": [
-            -5.074999809265137,
-            -4.574999809265137,
-            -1.9785422167111135
-          ],
-          "max": [
-            5.074999809265137,
-            4.574999809265137,
-            1.9785422167111135
-          ]
-        }
-      },
-      "collision": {
-        "uri": "unresolved://source-mismatch/uw.town.town-landmark.tavern-surfaces.01",
-        "supportRequired": true
-      },
-      "anchors": [],
-      "dependencies": []
     }
   ],
   "instances": [
@@ -168,30 +129,6 @@
           -0.5749996304512024,
           -0.17499952018260956,
           6.557499881833792
-        ],
-        "rotation": [
-          0,
-          0,
-          0,
-          1
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "instanceId": "uw.town.town-landmark.tavern-surfaces.01.i01",
-      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
-      "domainId": "town",
-      "chunkId": "town-landmark",
-      "transform": {
-        "position": [
-          125,
-          19.55,
-          1.9925422167111124
         ],
         "rotation": [
           0,

@@ -71,6 +71,38 @@ test('R01/R02 real B sidecar converts THREE floor to ENH support footprint', () 
     'v1 world-space sidecars are never transformed a second time');
 });
 
+test('R04 captured legacy tavern visual, embedded transform and world sidecar share the real site', () => {
+  const assetId = 'uw.town.town-core.tavern-captured.01';
+  const town = realTownRegistry.chunks.find((c) => c.chunkId === 'town-core')!;
+  const asset = town.assets.find((a) => a.assetId === assetId)!;
+  const instance = town.instances.find((i) => i.assetId === assetId)!;
+  assert.ok(asset, 'captured legacy tavern must be registered, not the goal-a room fixture');
+  assert.ok(instance);
+  assert.equal(asset.visual.lods[0]?.uri, 'runtime/Scene_tavern-local.glb');
+  assert.equal(asset.collision.uri, `collision/${assetId}.collision.json`);
+  assert.deepEqual(instance.transform.position, [159, 230, 16], 'manifest owns the real E/N/H site origin');
+  const bytes = readFileSync(`${B_LEGACY}/runtime/Scene_tavern-local.glb`);
+  assert.equal(bytes.toString('ascii', 0, 4), 'glTF');
+  const gltfLength = bytes.readUInt32LE(12);
+  const gltf = JSON.parse(bytes.subarray(20, 20 + gltfLength).toString('utf8').trim());
+  const rootNode = gltf.nodes[gltf.scenes[0].nodes[0]];
+  assert.deepEqual(rootNode.translation, [-159, -16, 230], 'captured world position is rebased into local asset space');
+  const sceneNode = gltf.nodes.find((n: { name?: string; translation?: number[] }) => n.name === 'tavern' && n.translation?.length === 3);
+  assert.deepEqual(sceneNode?.translation, [159, 16, -230], 'GLB root maps to ENH [159,230,16] under X=E,Y=H,Z=-N');
+  const rawSidecar = JSON.parse(readFileSync(`${B_LEGACY}/${asset.collision.uri}`, 'utf8'));
+  const sidecar = parseCollisionSidecar(rawSidecar, assetId);
+  const placed = toSupportColliders(sidecar, instance.instanceId, instance.transform);
+  const support = new SupportIndex();
+  for (const c of [...placed.floors, ...placed.blockers]) support.insert(c);
+  const hit = support.query({ east: 159, north: 230, heightH: 18, maxDrop: 3 });
+  assert.ok(hit, 'v1 world-space floor must support the actual tavern site without a second instance transform');
+  assert.ok(hit.topH >= 15.7 && hit.topH <= 17.1);
+  assert.equal(placed.floors.length, 30);
+  assert.equal(placed.blockers.length, 92);
+  assert.equal(town.assets.some((a) => a.assetId === 'uw.town.town-landmark.tavern-surfaces.01'), false,
+    'goal-a fixture is not the source of the legacy town tavern');
+});
+
 test('R04 v2 local yaw boxes transform once and keep exact polygon traversal', () => {
   const id = 'uw.test.local-building';
   const local = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',

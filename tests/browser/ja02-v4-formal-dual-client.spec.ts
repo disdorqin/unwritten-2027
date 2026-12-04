@@ -199,15 +199,15 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     visitorBObserved: true, acceptedEvent: 'bell-state', rejectedFallback: 'fireworks-rejected',
   }, null, 2));
 
-  // Cross from the plaza street support onto the adjacent compiled tavern
-  // landmark chunk, then return by keyboard. Pick a real, unblocked support
-  // point from the mounted sidecar rather than inventing a landing.
+  // Cross from the plaza onto the actual captured Scene/tavern world support,
+  // then return by keyboard. The GLB retains its [159,16,-230] node transform;
+  // its v1 world-space THREE sidecar is converted once, never translated.
   const tavernTarget = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     for (let radius = 0; radius <= 8; radius += 0.5) {
       for (let de = -radius; de <= radius; de += 0.5) for (let dn = -radius; dn <= radius; dn += 0.5) {
         if (Math.max(Math.abs(de), Math.abs(dn)) !== radius) continue;
-        const east = 125 + de, north = 19.5 + dn;
+        const east = 159 + de, north = 230 + dn;
         const floor = s.support.query({ east, north, heightH: 16, maxDrop: 24 });
         if (!floor || s.support.bodyBlocked({ east, north, radius: 0.27, standH: floor.topH })) continue;
         return { east, north, height: floor.topH, canonicalId: floor.canonicalId };
@@ -218,19 +218,20 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   if (!tavernTarget) {
     const landmarkAudit = await pageA.evaluate(() => {
       const s = (window as any).__uw4Slice;
-      const assetId = 'uw.town.town-landmark.tavern-surfaces.01';
+      const assetId = 'uw.town.town-core.tavern-captured.01';
       const floor = s.support.findByCanonical(`${assetId}:floor:0`);
       return {
         mountedChunks: s.report?.chunks?.filter((c: any) => c.state === 'mounted').map((c: any) => c.chunkId) ?? [],
-        instanceTransform: { east: 125, north: 19.55, height: 1.9925422167 },
-        supportAtInstance: s.support.query({ east: 125, north: 19.55, heightH: 24, maxDrop: 24 }),
+        instanceTransform: { east: 159, north: 230, height: 16 },
+        sourceNodeWorldTHREE: [159, 16, -230],
+        supportAtLegacySite: s.support.query({ east: 159, north: 230, heightH: 18, maxDrop: 3 }),
         sidecarFloor0: floor ? { footprint: floor.footprint, topH: floor.topH, bottomH: floor.bottomH } : null,
       };
     });
-    test.info().annotations.push({ type: 'blocked', description: 'No supported standing point within 8 m of the registered tavern transform.' });
+    test.info().annotations.push({ type: 'blocked', description: 'No supported standing point within 8 m of the captured Scene/tavern site.' });
     console.log('G1_ADJACENT_WALK_BLOCKED', JSON.stringify(landmarkAudit));
     await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
-      verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-landmark-transform', landmarkAudit,
+      verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-captured-tavern-site', landmarkAudit,
     }, null, 2));
   } else {
   const walkToPoint = async (target: { east: number; north: number }, label: string) => {

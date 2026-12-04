@@ -521,6 +521,45 @@
       },
       "anchors": [],
       "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-core.tavern-captured.01",
+      "owner": "B/legacy-migration",
+      "revision": "43e03f5147e1ec63",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
+        "licenseId": "project-original",
+        "sourceRevision": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "runtime/Scene_tavern-local.glb"
+          }
+        ],
+        "materialFamily": "captured-legacy-scene",
+        "bounds": {
+          "min": [
+            -8.701,
+            -9,
+            -0.225
+          ],
+          "max": [
+            8.701,
+            7,
+            9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
     }
   ],
   "instances": [
@@ -822,6 +861,30 @@
           317.875,
           18.9,
           8.177424411773682
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.town.town-core.tavern-captured.01.i01",
+      "assetId": "uw.town.town-core.tavern-captured.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "transform": {
+        "position": [
+          159,
+          230,
+          16
         ],
         "rotation": [
           0,
