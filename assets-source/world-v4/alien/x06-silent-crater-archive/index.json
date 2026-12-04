@@ -1,0 +1,310 @@
+{
+  "id": "x06",
+  "candidateName": "silent-crater-archive",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    2.2802000045776367,
+    40.132598876953125
+  ],
+  "seed": 45006,
+  "oldDomainsProtected": [
+    "alien-signal-relay",
+    "alien-signal-observatory"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "a41a8d3f8a7aad82ed4d2e641a09c0d978353611180a7c18548788996b9dad71",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    25.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    25.07
+  ],
+  "pois": [
+    {
+      "id": "crater-observation",
+      "kind": "shelter",
+      "positionENH": [
+        140,
+        340,
+        25
+      ],
+      "activityApproach": [
+        140,
+        340,
+        25
+      ]
+    },
+    {
+      "id": "archive-station",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        392,
+        386,
+        25
+      ],
+      "interiorRoute": [
+        [
+          392.0,
+          382.95,
+          25
+        ],
+        [
+          392.0,
+          388.9,
+          25
+        ],
+        [
+          392.8,
+          389.7,
+          25
+        ],
+        [
+          392.8,
+          393.6,
+          25
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-14-entry-leaf": {
+          "position": [
+            390.8,
+            384.0,
+            25.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "signal-array",
+      "kind": "antenna",
+      "positionENH": [
+        392,
+        180,
+        25
+      ],
+      "activityApproach": [
+        392,
+        180,
+        25
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          25
+        ],
+        [
+          64,
+          340,
+          25
+        ],
+        [
+          140,
+          340,
+          25
+        ],
+        [
+          140,
+          420,
+          25
+        ],
+        [
+          370,
+          420,
+          25
+        ],
+        [
+          370,
+          365,
+          25
+        ],
+        [
+          392,
+          365,
+          25
+        ],
+        [
+          392,
+          382.95,
+          25
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "outdoor-1",
+      "pointsENH": [
+        [
+          392,
+          382.95,
+          25
+        ],
+        [
+          392,
+          180,
+          25
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          392.0,
+          382.95,
+          25
+        ],
+        [
+          392.0,
+          388.9,
+          25
+        ],
+        [
+          392.8,
+          389.7,
+          25
+        ],
+        [
+          392.8,
+          393.6,
+          25
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-14-entry-leaf": {
+      "position": [
+        390.8,
+        384.0,
+        25.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 40,
+  "artTreeInstances": 0,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.096,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x06",
+  "chunks": [
+    "x06-silent-crater-archive-0-0-0.chunk.json",
+    "x06-silent-crater-archive-0-1-0.chunk.json",
+    "x06-silent-crater-archive-0-2-0.chunk.json",
+    "x06-silent-crater-archive-0-3-0.chunk.json",
+    "x06-silent-crater-archive-0-4-0.chunk.json",
+    "x06-silent-crater-archive-0-5-0.chunk.json",
+    "x06-silent-crater-archive-0-6-0.chunk.json",
+    "x06-silent-crater-archive-0-7-0.chunk.json",
+    "x06-silent-crater-archive-1-0-0.chunk.json",
+    "x06-silent-crater-archive-1-1-0.chunk.json",
+    "x06-silent-crater-archive-1-2-0.chunk.json",
+    "x06-silent-crater-archive-1-3-0.chunk.json",
+    "x06-silent-crater-archive-1-4-0.chunk.json",
+    "x06-silent-crater-archive-1-5-0.chunk.json",
+    "x06-silent-crater-archive-1-6-0.chunk.json",
+    "x06-silent-crater-archive-1-7-0.chunk.json",
+    "x06-silent-crater-archive-2-0-0.chunk.json",
+    "x06-silent-crater-archive-2-1-0.chunk.json",
+    "x06-silent-crater-archive-2-2-0.chunk.json",
+    "x06-silent-crater-archive-2-3-0.chunk.json",
+    "x06-silent-crater-archive-2-4-0.chunk.json",
+    "x06-silent-crater-archive-2-5-0.chunk.json",
+    "x06-silent-crater-archive-2-6-0.chunk.json",
+    "x06-silent-crater-archive-2-7-0.chunk.json",
+    "x06-silent-crater-archive-3-0-0.chunk.json",
+    "x06-silent-crater-archive-3-1-0.chunk.json",
+    "x06-silent-crater-archive-3-2-0.chunk.json",
+    "x06-silent-crater-archive-3-3-0.chunk.json",
+    "x06-silent-crater-archive-3-4-0.chunk.json",
+    "x06-silent-crater-archive-3-5-0.chunk.json",
+    "x06-silent-crater-archive-3-6-0.chunk.json",
+    "x06-silent-crater-archive-3-7-0.chunk.json",
+    "x06-silent-crater-archive-4-0-0.chunk.json",
+    "x06-silent-crater-archive-4-1-0.chunk.json",
+    "x06-silent-crater-archive-4-2-0.chunk.json",
+    "x06-silent-crater-archive-4-3-0.chunk.json",
+    "x06-silent-crater-archive-4-4-0.chunk.json",
+    "x06-silent-crater-archive-4-5-0.chunk.json",
+    "x06-silent-crater-archive-4-6-0.chunk.json",
+    "x06-silent-crater-archive-4-7-0.chunk.json",
+    "x06-silent-crater-archive-5-0-0.chunk.json",
+    "x06-silent-crater-archive-5-1-0.chunk.json",
+    "x06-silent-crater-archive-5-2-0.chunk.json",
+    "x06-silent-crater-archive-5-3-0.chunk.json",
+    "x06-silent-crater-archive-5-4-0.chunk.json",
+    "x06-silent-crater-archive-5-5-0.chunk.json",
+    "x06-silent-crater-archive-5-6-0.chunk.json",
+    "x06-silent-crater-archive-5-7-0.chunk.json",
+    "x06-silent-crater-archive-6-0-0.chunk.json",
+    "x06-silent-crater-archive-6-1-0.chunk.json",
+    "x06-silent-crater-archive-6-2-0.chunk.json",
+    "x06-silent-crater-archive-6-3-0.chunk.json",
+    "x06-silent-crater-archive-6-4-0.chunk.json",
+    "x06-silent-crater-archive-6-5-0.chunk.json",
+    "x06-silent-crater-archive-6-6-0.chunk.json",
+    "x06-silent-crater-archive-6-7-0.chunk.json",
+    "x06-silent-crater-archive-7-0-0.chunk.json",
+    "x06-silent-crater-archive-7-1-0.chunk.json",
+    "x06-silent-crater-archive-7-2-0.chunk.json",
+    "x06-silent-crater-archive-7-3-0.chunk.json",
+    "x06-silent-crater-archive-7-4-0.chunk.json",
+    "x06-silent-crater-archive-7-5-0.chunk.json",
+    "x06-silent-crater-archive-7-6-0.chunk.json",
+    "x06-silent-crater-archive-7-7-0.chunk.json"
+  ],
+  "instanceCount": 122,
+  "uniqueAssets": 86,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

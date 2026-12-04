@@ -1,0 +1,110 @@
+{
+  "kind": "actual obstacle boxes and mesh-reference",
+  "obstacles": [
+    {
+      "centerENH": [
+        -8,
+        0,
+        0.4
+      ],
+      "sizeENH": [
+        3.4,
+        3.4,
+        0.8
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -8,
+        0,
+        3.8
+      ],
+      "sizeENH": [
+        0.7,
+        0.7,
+        7.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -8,
+        0,
+        9.2
+      ],
+      "sizeENH": [
+        0.35,
+        0.35,
+        4.2
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -8,
+        5,
+        1.1
+      ],
+      "sizeENH": [
+        2.4,
+        1.8,
+        2.2
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8,
+        0,
+        0.4
+      ],
+      "sizeENH": [
+        3.4,
+        3.4,
+        0.8
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8,
+        0,
+        3.8
+      ],
+      "sizeENH": [
+        0.7,
+        0.7,
+        7.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8,
+        0,
+        9.2
+      ],
+      "sizeENH": [
+        0.35,
+        0.35,
+        4.2
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8,
+        5,
+        1.1
+      ],
+      "sizeENH": [
+        2.4,
+        1.8,
+        2.2
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "floorOwner": "terrain"
+}

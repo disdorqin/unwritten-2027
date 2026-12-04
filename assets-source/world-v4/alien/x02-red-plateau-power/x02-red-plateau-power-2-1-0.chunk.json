@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x02-red-plateau-power-2-1-0",
+  "domainId": "candidate-x02",
+  "bounds": {
+    "min": [
+      128.0,
+      64.0,
+      0.0
+    ],
+    "max": [
+      192.0,
+      128.0,
+      21.971599578857422
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-2-1",
+      "owner": "D",
+      "revision": "dd7aa392cb97ba2a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x02-red-plateau-power"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-2-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-2-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            13.727299690246582
+          ],
+          "max": [
+            64.0,
+            64.0,
+            21.971599578857422
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x02-red-plateau-power/terrain-2-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-2-1",
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-2-1",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-2-1-0",
+      "transform": {
+        "position": [
+          128.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

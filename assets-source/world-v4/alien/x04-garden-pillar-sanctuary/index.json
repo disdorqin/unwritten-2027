@@ -1,0 +1,296 @@
+{
+  "id": "x04",
+  "candidateName": "garden-pillar-sanctuary",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    19.716100692749023,
+    56.2234992980957
+  ],
+  "seed": 43004,
+  "oldDomainsProtected": [
+    "alien-garden-dome",
+    "alien-garden-isles"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "0de4cc7311c89654c1e3fd4b4faf7402d5ff83a08fb7636f97620b1e559725fb",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    28.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    28.07
+  ],
+  "pois": [
+    {
+      "id": "rock-garden",
+      "kind": "shelter",
+      "positionENH": [
+        166,
+        170,
+        28
+      ],
+      "activityApproach": [
+        166,
+        170,
+        28
+      ]
+    },
+    {
+      "id": "ancient-conservatory",
+      "kind": "actual legacy conservatory geometry",
+      "positionENH": [
+        340,
+        270,
+        28
+      ],
+      "interiorRoute": [
+        [
+          340,
+          252,
+          28
+        ],
+        [
+          340,
+          270,
+          28
+        ],
+        [
+          340,
+          288,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "habitat",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        390,
+        386,
+        28
+      ],
+      "interiorRoute": [
+        [
+          390.0,
+          382.95,
+          28
+        ],
+        [
+          390.0,
+          393.6,
+          28
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-15-entry-leaf": {
+          "position": [
+            388.8,
+            384.0,
+            28.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          28
+        ],
+        [
+          64,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ],
+        [
+          340,
+          170,
+          28
+        ],
+        [
+          340,
+          252,
+          28
+        ],
+        [
+          340,
+          270,
+          28
+        ],
+        [
+          340,
+          288,
+          28
+        ],
+        [
+          340,
+          345,
+          28
+        ],
+        [
+          390,
+          345,
+          28
+        ],
+        [
+          390,
+          382.95,
+          28
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          390.0,
+          382.95,
+          28
+        ],
+        [
+          390.0,
+          393.6,
+          28
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-15-entry-leaf": {
+      "position": [
+        388.8,
+        384.0,
+        28.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 30,
+  "artTreeInstances": 10,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.894,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x04",
+  "chunks": [
+    "x04-garden-pillar-sanctuary-0-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-7-0.chunk.json"
+  ],
+  "instanceCount": 124,
+  "uniqueAssets": 87,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

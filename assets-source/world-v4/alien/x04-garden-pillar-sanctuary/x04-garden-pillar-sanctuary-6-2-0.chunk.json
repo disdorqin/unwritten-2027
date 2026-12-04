@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      384.0,
+      128.0,
+      0.0
+    ],
+    "max": [
+      448.0,
+      192.0,
+      55.23789978027344
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock4",
+      "owner": "D",
+      "revision": "973dbb41d09e0575",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38871997594833374,
+            1.1929822407719115e-10
+          ],
+          "max": [
+            0.5,
+            0.3887200355529785,
+            0.8969787359237671
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-6-2",
+      "owner": "D",
+      "revision": "a5ef3f1d75abfc42",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-2-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-2-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            23.490400314331055
+          ],
+          "max": [
+            64.0,
+            64.0,
+            55.23789978027344
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-2.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4101",
+      "owner": "D",
+      "revision": "e159067608951ec8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4101",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.8440220556247624,
+            -3.5622664268222755,
+            0.0
+          ],
+          "max": [
+            3.313219692209618,
+            2.4450061348707304,
+            8.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-6-2",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-6-2",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+      "transform": {
+        "position": [
+          384.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "grove-6",
+      "assetId": "uw.sky.tree.4101",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+      "transform": {
+        "position": [
+          432.0,
+          132.0,
+          31.799699783325195
+        ],
+        "rotation": [
+          0,
+          0.6663277208153396,
+          0,
+          0.7456590162219154
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-10",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+      "transform": {
+        "position": [
+          446.0,
+          130.0,
+          30.647300720214844
+        ],
+        "rotation": [
+          0,
+          0.3987877823920631,
+          0,
+          0.917043240319027
+        ],
+        "scale": [
+          2.5768577060045446,
+          2.5768577060045446,
+          2.5768577060045446
+        ]
+      }
+    },
+    {
+      "instanceId": "grove-7",
+      "assetId": "uw.sky.tree.4103",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+      "transform": {
+        "position": [
+          434.0,
+          134.0,
+          32.332698822021484
+        ],
+        "rotation": [
+          0,
+          0.7041555887187947,
+          0,
+          -0.7100457075964108
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-11",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-2-0",
+      "transform": {
+        "position": [
+          442.0,
+          140.0,
+          32.5443000793457
+        ],
+        "rotation": [
+          0,
+          0.6560787328079337,
+          0,
+          0.7546924515040122
+        ],
+        "scale": [
+          5.540349687295341,
+          5.540349687295341,
+          5.540349687295341
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-7-4-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      448.0,
+      254.16782268699762,
+      0.0
+    ],
+    "max": [
+      512.0,
+      320.0,
+      27.479700088500977
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock7",
+      "owner": "D",
+      "revision": "01c8e38a56be6555",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-09
+          ],
+          "max": [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-7-4",
+      "owner": "D",
+      "revision": "3514339a1ab34c49",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-4-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-4-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            21.153200149536133
+          ],
+          "max": [
+            64.0,
+            64.0,
+            27.479700088500977
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-4.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-7-4",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-7-4",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-7-4-0",
+      "transform": {
+        "position": [
+          448.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-19",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-7-4-0",
+      "transform": {
+        "position": [
+          452.0,
+          256.0,
+          23.631000518798828
+        ],
+        "rotation": [
+          0,
+          0.4294025006887503,
+          0,
+          0.9031132223604346
+        ],
+        "scale": [
+          2.908404268168885,
+          2.908404268168885,
+          2.908404268168885
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-20",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-7-4-0",
+      "transform": {
+        "position": [
+          450.0,
+          258.0,
+          23.622400283813477
+        ],
+        "rotation": [
+          0,
+          0.7151858384356339,
+          0,
+          0.698934343483792
+        ],
+        "scale": [
+          2.8123714282880377,
+          2.8123714282880377,
+          2.8123714282880377
+        ]
+      }
+    }
+  ]
+}

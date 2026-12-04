@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x02-red-plateau-power-1-1-0",
+  "domainId": "candidate-x02",
+  "bounds": {
+    "min": [
+      54.0,
+      54.0,
+      0.0
+    ],
+    "max": [
+      128.0,
+      128.0,
+      32.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock4",
+      "owner": "D",
+      "revision": "973dbb41d09e0575",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38871997594833374,
+            1.1929822407719115e-10
+          ],
+          "max": [
+            0.5,
+            0.3887200355529785,
+            0.8969787359237671
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock7",
+      "owner": "D",
+      "revision": "01c8e38a56be6555",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-09
+          ],
+          "max": [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x02-red-plateau-power.landing-pad",
+      "owner": "D",
+      "revision": "38a28ff7a1872fa2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x02-red-plateau-power"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/landing-pad-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/landing-pad-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          "max": [
+            10.0,
+            10.0,
+            1.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x02-red-plateau-power/landing-pad.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-1-1",
+      "owner": "D",
+      "revision": "947bd1982bc32765",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x02-red-plateau-power"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-1-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            15.82979965209961
+          ],
+          "max": [
+            64.0,
+            64.0,
+            31.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x02-red-plateau-power/terrain-1-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-1-1",
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-1-1",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "landing-pad",
+      "assetId": "uw.alien.x02-red-plateau-power.landing-pad",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          64.0,
+          31.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-0",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          118.0,
+          96.0,
+          18.080799102783203
+        ],
+        "rotation": [
+          0,
+          0.9999993585442956,
+          0,
+          0.0011326566105117977
+        ],
+        "scale": [
+          5.903195977382171,
+          5.903195977382171,
+          5.903195977382171
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-1",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          116.0,
+          98.0,
+          18.10770034790039
+        ],
+        "rotation": [
+          0,
+          0.9719401458410494,
+          0,
+          0.23522829953574825
+        ],
+        "scale": [
+          4.976194182105571,
+          4.976194182105571,
+          4.976194182105571
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-2",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          114.0,
+          104.0,
+          17.802499771118164
+        ],
+        "rotation": [
+          0,
+          0.9160365672577764,
+          0,
+          -0.4010947611806833
+        ],
+        "scale": [
+          3.3667413646362983,
+          3.3667413646362983,
+          3.3667413646362983
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-3",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-1-1-0",
+      "transform": {
+        "position": [
+          118.0,
+          98.0,
+          17.936399459838867
+        ],
+        "rotation": [
+          0,
+          0.8247708651620629,
+          0,
+          -0.5654670812521472
+        ],
+        "scale": [
+          3.547133160764438,
+          3.547133160764438,
+          3.547133160764438
+        ]
+      }
+    }
+  ]
+}

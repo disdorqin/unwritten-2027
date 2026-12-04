@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-5-4-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      315.7381134033203,
+      253.69759941101074,
+      0.0
+    ],
+    "max": [
+      384.0,
+      320.0,
+      36.997281074523926
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-5-4",
+      "owner": "D",
+      "revision": "cc316477c2a0dbb5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-4-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-4-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            23.108400344848633
+          ],
+          "max": [
+            64.0,
+            64.0,
+            28.56559944152832
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-4.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.ecology.conservatory-body",
+      "owner": "D",
+      "revision": "c9f70301e6859310",
+      "kind": "fixed-static",
+      "source": {
+        "path": "goal-b-floating-garden-dome.ts greenhouse only",
+        "licenseId": "Project-authored",
+        "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.261886596679688,
+            -16.302400588989258,
+            -9.536743306171047e-08
+          ],
+          "max": [
+            24.261886596679688,
+            16.302400588989258,
+            8.997281074523926
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": [
+        "uw.sky.ecology.conservatory-glass"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.ecology.conservatory-glass",
+      "owner": "D",
+      "revision": "3ccbf1b1a25b08ac",
+      "kind": "fixed-static",
+      "source": {
+        "path": "goal-b-floating-garden-dome.ts greenhouse only",
+        "licenseId": "Project-authored",
+        "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.079999923706055,
+            -16.079999923706055,
+            0.46000009775161743
+          ],
+          "max": [
+            24.079999923706055,
+            16.079999923706055,
+            8.909029006958008
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-5-4",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-5-4",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-5-4-0",
+      "transform": {
+        "position": [
+          320.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "greenhouse-conservatory-body",
+      "assetId": "uw.sky.ecology.conservatory-body",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-5-4-0",
+      "transform": {
+        "position": [
+          340.0,
+          270.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "greenhouse-conservatory-glass",
+      "assetId": "uw.sky.ecology.conservatory-glass",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-5-4-0",
+      "transform": {
+        "position": [
+          340.0,
+          270.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

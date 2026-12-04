@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x06-silent-crater-archive-2-5-0",
+  "domainId": "candidate-x06",
+  "bounds": {
+    "min": [
+      128.0,
+      320.0,
+      0.0
+    ],
+    "max": [
+      192.0,
+      384.0,
+      34.28099822998047
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.shelter",
+      "owner": "D",
+      "revision": "89089e3dcc3a5fd3",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/shelter-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/shelter-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.4,
+            -3.4,
+            0.0
+          ],
+          "max": [
+            4.4,
+            3.4,
+            4.225
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/shelter.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-2-5",
+      "owner": "D",
+      "revision": "ba1e0ca4d761f9f5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-2-5-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            17.021099090576172
+          ],
+          "max": [
+            64.0,
+            64.0,
+            34.28099822998047
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-5.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-2-5",
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-2-5",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-2-5-0",
+      "transform": {
+        "position": [
+          128.0,
+          320.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "crater-observation",
+      "assetId": "uw.alien.x06-silent-crater-archive.shelter",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-2-5-0",
+      "transform": {
+        "position": [
+          140.0,
+          340.0,
+          25.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
