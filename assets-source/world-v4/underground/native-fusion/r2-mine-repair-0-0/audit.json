@@ -1,0 +1,323 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1110,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 8220,
+    "byType": {
+      "support": 1644,
+      "headroom": 1644,
+      "sweep": 4932
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.ceiling.i00"
+    ],
+    "fixtures": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.fixtures.i00",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.044",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.045",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.046",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.047",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.048",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.049",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.050",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.051",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.052",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.053",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.054",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.055"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.wall-E.i00",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.010",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.011",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.012",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.013",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.014",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.015",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.016",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.017",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.018",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.wall-N.i00",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.030",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.031",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.032",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.033",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.034",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.035",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.036",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.037",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.038",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.039"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.wall-S.i00",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.020",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.021",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.022",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.023",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.024",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.025",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.026",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.027",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.028",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.029"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.shell.wall-W.i00",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.000",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.001",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.002",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.003",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.004",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.005",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.006",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.007",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.008",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.009"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.040",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.041",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.042",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.043"
+    ],
+    "track": [
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.056",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.057",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.058",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.059",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.060",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.061",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.062",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.063",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.064",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.065",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.066",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.067",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.068",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.069",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.070",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.071",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.072",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.073",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.074",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.075",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.076",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.077",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.078",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.079",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.080",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.081",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.082",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.083",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.084",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.085",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.086",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.087",
+      "uw.c.native-fusion.r2-mine-repair-0-0.native.088"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "fixtures",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-repair-0-0/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 8,
+  "nativeInstances": 89,
+  "nativeInstanceTriangles": 24604,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

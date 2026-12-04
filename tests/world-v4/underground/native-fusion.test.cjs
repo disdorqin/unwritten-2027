@@ -167,6 +167,21 @@ test('actual 32/64/128 dwelling capacity manifests reference shared validated ce
   assert.ok(r.farRoute.some(p=>p[0]>60*(n/8-1)+48));assert.deepEqual(r.farRoute[0],r.farRoute.at(-1));
  }
 });
+for(const group of ['mine']){
+ test('R2 scaled actual '+group+' rooms and physical seams',()=>{
+  const dir=path.join(src,'scale-r2',group),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'audit.json'));
+  const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
+  assert.equal(m.candidateOnly,true);assert.equal(m.authority,'unbound');assert.ok(r.newCells>=3&&r.seams.length>=3);
+  for(const c of m.newCells){
+   const d=path.join(src,'native-fusion',c.pack),e=json(path.join(d,'audit.json'));assert.equal(e.rayAudit.failed,0);assert.ok(e.routeSamples>0&&c.localRoutes.length>0);
+   assert.ok(fs.statSync(path.join(d,'shell-near-preview.png')).isFile());
+  }
+  for(const s of r.seams)assert.ok(s.failed===0&&s.samples>0&&s.rays>0);
+  for(const c of m.chunks)for(const i of c.instances)assert.equal(i.stateBinding,undefined);
+  for(const s of m.physicalSupport){const d=json(fromUri(s.localSidecar));assert.ok(d.floors.length>0);assert.equal(s.authority,'unbound')}
+  assert.ok(m.portals.every(p=>p.authority==='unbound'));
+ });
+}
 test('full depth corridors preserve old rise and horizontal lengths with real tread evidence',()=>{
  for(const [id,length,drop] of [['minus140-to-minus165',134,25],['minus165-to-minus190',120,22.6]]){
   const dir=path.join(src,'native-assembly','depth-'+id),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));
