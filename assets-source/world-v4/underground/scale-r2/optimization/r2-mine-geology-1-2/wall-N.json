@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324548,
+  "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+  "boundsRender": [
+    [
+      0.0,
+      -0.6800000071525574,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      6.800000190734863,
+      -47.57912826538086
+    ]
+  ],
+  "scene": "r2-mine-geology-1-2",
+  "region": "wall-N",
+  "dependencyHash": "e478fe0729491147755a29c5e8c039997c531d0e396c99749c8b1a05fe39bd68",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-N.i00",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.030",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.031",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.032",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.033",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.034",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.035",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.036",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.037",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.038",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.039"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

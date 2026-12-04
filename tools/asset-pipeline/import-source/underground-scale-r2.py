@@ -190,9 +190,9 @@ def mesh_of(ch,p):
         if np.any(keep):mesh.append(v.submesh([np.flatnonzero(keep)],append=True,repair=False))
     assert mesh,(ch['chunkId'],p)
     return trimesh.util.concatenate(mesh)
-def pair_check(ch1,c1,off1,ch2,c2,off2,p,side):
+def pair_check(ch1,c1,off1,ch2,c2,off2,p,side,half=1.3):
     # 1.8 m on either side, actual physical seam (not duplicate cell proof).
-    dx,dy=DIR[side];a=[p[0]-dx*1.3,p[1]-dy*1.3,p[2]];b=[p[0]+dx*1.3,p[1]+dy*1.3,p[2]]
+    dx,dy=DIR[side];a=[p[0]-dx*half,p[1]-dy*half,p[2]];b=[p[0]+dx*half,p[1]+dy*half,p[2]]
     routes=[dict(id='physical-seam',points=[a,b,a])]
     comb=B.Model('seam','underground/mine','vki_rooms_mine.py')
     L.add_collision_model(comb,c1,off1,'a');L.add_collision_model(comb,c2,off2,'b');comb.routes=routes

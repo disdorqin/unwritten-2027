@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 6,
+  "primitivesAfter": 3,
+  "triangles": 552,
+  "bytes": 88060,
+  "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -10.552000045776367
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-city-west-residential",
+  "region": "pillars",
+  "dependencyHash": "7249b4e101c5da94105f79fb78ffc9407022be8d3525568927d152acf6e1281d",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-residential/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-city-west-residential.native.000",
+    "uw.c.native-fusion.r3-city-west-residential.native.001"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

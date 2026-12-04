@@ -1,0 +1,404 @@
+{
+  "group": "palace-r3",
+  "selectedPacks": [
+    "r2-palace-gate-1-0",
+    "r2-palace-guard-2-1",
+    "r2-palace-palace-wing-1-2",
+    "r2-palace-palace-wing-2-0",
+    "r2-palace-rest-2-2",
+    "r2-palace-ritual-1-1",
+    "r3-palace-archives-0-0-extended",
+    "r3-palace-sealed-ship",
+    "r3-palace-ship-approach-0-2-extended",
+    "r3-palace-treasury-0-1-extended",
+    "r3-palace-west-archives",
+    "r3-palace-west-treasury"
+  ],
+  "groups": [
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-gate-1-0",
+      "region": "pillars",
+      "dependencyHash": "738b6e76c9d3d70ef225fee1fd85516003f2556733b70f2444f0f4c30303c37f",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-gate-1-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.000",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.001",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.002",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-guard-2-1",
+      "region": "pillars",
+      "dependencyHash": "31a9d75f0eba004235719104b23c4f6c1dd73c3bb8d566d8942ce350c7d55d56",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-guard-2-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.000",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.001",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.002",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-palace-wing-1-2",
+      "region": "pillars",
+      "dependencyHash": "fa8d8f1aa74e75acf20b3c0702c0b7fe66ba93e74908c0abed37faef4521feba",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-palace-wing-1-2/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.000",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.001",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.002",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-palace-wing-2-0",
+      "region": "pillars",
+      "dependencyHash": "68a86f1c8620c28b4bcce9ee833ce279a373cad2c9c7288e6e72fe114bbfb11b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-palace-wing-2-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.000",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.001",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.002",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-rest-2-2",
+      "region": "pillars",
+      "dependencyHash": "abd81558d980edecb80970f1cf03a0b80a4e14aba2f3a0d2166a76614b4ece88",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-rest-2-2/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.000",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.001",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.002",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-ritual-1-1",
+      "region": "pillars",
+      "dependencyHash": "2f39a412b4ed653358d5916a832d167461d03ae848a506d8afa59f4a59e7d540",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-ritual-1-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.000",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.001",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.002",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-archives-0-0-extended",
+      "region": "pillars",
+      "dependencyHash": "6e296a8f172da5921a8c31447decd335a3b72519896f5defc6035ce932dcd82d",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-archives-0-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.000",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.001",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.002",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 9,
+      "primitivesAfter": 3,
+      "triangles": 828,
+      "bytes": 129780,
+      "sha256": "7811d506a48ed1589b00f065b14310cfa0351133e1e777e8e751e5ee47b516bb",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-sealed-ship",
+      "region": "pillars",
+      "dependencyHash": "b273104a868951a6ac1e4a1fe58c79b5f01d1906c35bdd68efb16e0cd6d07762",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-sealed-ship/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.000",
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.001",
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.002"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-ship-approach-0-2-extended",
+      "region": "pillars",
+      "dependencyHash": "5f59060743029cb557eb7b148b24d4621e855cafa2a2b142782262ee1c493283",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-ship-approach-0-2-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.000",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.001",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.002",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-treasury-0-1-extended",
+      "region": "pillars",
+      "dependencyHash": "733f4ec6aef9a309b88e23897f4a87998cebef41618dfaa273bbdae5e93d45df",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-treasury-0-1-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.000",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.001",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.002",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-west-archives",
+      "region": "pillars",
+      "dependencyHash": "9416e064797381f293d37f87f015021eb27c5d088b044f31a14c91ba5bc6ffb7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-archives/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-west-archives.native.000",
+        "uw.c.native-fusion.r3-palace-west-archives.native.001",
+        "uw.c.native-fusion.r3-palace-west-archives.native.002",
+        "uw.c.native-fusion.r3-palace-west-archives.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-west-treasury",
+      "region": "pillars",
+      "dependencyHash": "575d1c75cce30a89f25f549a6e9edc5f55c46ced0ff1d6a48d6497813bded5cb",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-treasury/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-west-treasury.native.000",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.001",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.002",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    }
+  ],
+  "cacheHits": 12,
+  "cacheMisses": 0
+}

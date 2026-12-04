@@ -1,0 +1,37 @@
+{
+  "primitivesBefore": 18,
+  "primitivesAfter": 4,
+  "triangles": 2172,
+  "bytes": 272056,
+  "sha256": "74bd555a8e1787783b9bec8ed9d45ee8f40a4d896a727b02d8c383628c87fda0",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      8.199999809265137,
+      -47.54999923706055
+    ]
+  ],
+  "scene": "r2-river-docks",
+  "region": "wall-N",
+  "dependencyHash": "d145e75a1835f72887f9730321c1b726cafef5429592d246d8237ddda60c8899",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-river-docks.shell.wall-N.i00",
+    "uw.c.native-fusion.r2-river-docks.native.028",
+    "uw.c.native-fusion.r2-river-docks.native.029",
+    "uw.c.native-fusion.r2-river-docks.native.030",
+    "uw.c.native-fusion.r2-river-docks.native.031",
+    "uw.c.native-fusion.r2-river-docks.native.032",
+    "uw.c.native-fusion.r2-river-docks.native.033",
+    "uw.c.native-fusion.r2-river-docks.native.034",
+    "uw.c.native-fusion.r2-river-docks.native.035"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

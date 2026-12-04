@@ -1,0 +1,31 @@
+{
+  "primitivesBefore": 9,
+  "primitivesAfter": 3,
+  "triangles": 828,
+  "bytes": 129780,
+  "sha256": "7811d506a48ed1589b00f065b14310cfa0351133e1e777e8e751e5ee47b516bb",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-palace-sealed-ship",
+  "region": "pillars",
+  "dependencyHash": "b273104a868951a6ac1e4a1fe58c79b5f01d1906c35bdd68efb16e0cd6d07762",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-palace-sealed-ship/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-palace-sealed-ship.native.000",
+    "uw.c.native-fusion.r3-palace-sealed-ship.native.001",
+    "uw.c.native-fusion.r3-palace-sealed-ship.native.002"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

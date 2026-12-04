@@ -1,0 +1,298 @@
+{
+  "group": "city-r3",
+  "selectedPacks": [
+    "r2-city-civic-1-1",
+    "r2-city-gate-2-0",
+    "r2-city-house-bath",
+    "r2-city-house-guard",
+    "r2-city-house-residence",
+    "r2-city-house-workshop",
+    "r2-city-market-2-1",
+    "r3-city-civic-1-0-extended",
+    "r3-city-market-0-0-extended",
+    "r3-city-residential-0-1-extended",
+    "r3-city-south-civic",
+    "r3-city-west-residential",
+    "r3-city-west-trade"
+  ],
+  "groups": [
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-civic-1-1",
+      "region": "pillars",
+      "dependencyHash": "64b6c54aac0835598998c983e1d6453f1f3eb71610416cf5f5ec401c2d829e49",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-civic-1-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-civic-1-1.native.000",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.001",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.002",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-gate-2-0",
+      "region": "pillars",
+      "dependencyHash": "0b37b6f7fed2edba6925d6e7b70426bd3b1ca707a50751ee83e1f94ed0002859",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-gate-2-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-gate-2-0.native.000",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.001",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.002",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-market-2-1",
+      "region": "pillars",
+      "dependencyHash": "2def7cc28d097ee3e253eca138ffa2328a1c4c923239cbfe5d77960400affe4e",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-market-2-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-market-2-1.native.000",
+        "uw.c.native-fusion.r2-city-market-2-1.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-civic-1-0-extended",
+      "region": "pillars",
+      "dependencyHash": "fef5a082e1e59aa31052bcfedaac0c135d33e1da39e01586bef65812dabb1f86",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-civic-1-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-civic-1-0-extended.native.000",
+        "uw.c.native-fusion.r3-city-civic-1-0-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-market-0-0-extended",
+      "region": "pillars",
+      "dependencyHash": "72220aced9c1994bcc488629ade555931d7a12f7c6fd3e7bd393f233e82fc407",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-market-0-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-market-0-0-extended.native.000",
+        "uw.c.native-fusion.r3-city-market-0-0-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-residential-0-1-extended",
+      "region": "pillars",
+      "dependencyHash": "ec5fa41453a332a851ed0c36f3b8195140c49c44062dd7dc55a04ba658629dd7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-residential-0-1-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-residential-0-1-extended.native.000",
+        "uw.c.native-fusion.r3-city-residential-0-1-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-south-civic",
+      "region": "pillars",
+      "dependencyHash": "e3b97c6388fe666d744b9fc8d42442a0255c904ff2cce5b9944c496679802211",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-south-civic/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-south-civic.native.000",
+        "uw.c.native-fusion.r3-city-south-civic.native.001",
+        "uw.c.native-fusion.r3-city-south-civic.native.002",
+        "uw.c.native-fusion.r3-city-south-civic.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-west-residential",
+      "region": "pillars",
+      "dependencyHash": "7249b4e101c5da94105f79fb78ffc9407022be8d3525568927d152acf6e1281d",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-residential/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-west-residential.native.000",
+        "uw.c.native-fusion.r3-city-west-residential.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-west-trade",
+      "region": "pillars",
+      "dependencyHash": "4f35318e6825c26959d05aa66d5f573daffd68cce51c251082d69d04ff1bb984",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-trade/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-west-trade.native.000",
+        "uw.c.native-fusion.r3-city-west-trade.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    }
+  ],
+  "cacheHits": 9,
+  "cacheMisses": 0
+}

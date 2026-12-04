@@ -1,0 +1,5853 @@
+{
+  "candidateOnly": true,
+  "group": "palace-r3",
+  "sourceSelection": "assembly.json",
+  "entry": "uw.c.connected.palace-processional-linked",
+  "reachableChunks": 15,
+  "records": [
+    {
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "pack": "palace-processional-linked",
+      "bounds": {
+        "min": [
+          -0.21,
+          -0.21,
+          -0.22
+        ],
+        "max": [
+          28.21,
+          40.21,
+          8.2
+        ]
+      },
+      "spanENH": [
+        28.42,
+        40.42,
+        8.42
+      ],
+      "offsetENH": [
+        0,
+        0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/colonnade-lod0-564aa1ca859d.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall-lod0-21dc356bd9ff.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall-lod1-45dd9a6dc55b.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/east-gallery-lod0-b8d1fdb1a4e1.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall-lod0-9e9db7e29240.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall-lod1-12b29d08f8aa.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/entry-lod0-ed7a88a63402.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/gallery-dressing-lod0-fe948c27bb18.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/nave-lod0-15d41bda3929.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/nave-lod1-f2e2e15f7013.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/perimeter-lod0-9537b0ace5f4.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/rear-lod0-a939e7049931.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/rear-lod1-a8523eb5dc58.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/sealed-gate-lod0-e1c97a9eb15f.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/west-gallery-lod0-357987b9e1d0.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall-lod0-74302bdeea6d.glb",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall-lod1-e52084d61ef6.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/colonnade.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/east-gallery.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/entry.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/gallery-dressing.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/nave.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/perimeter.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/placement-support.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/rear.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/sealed-gate.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/west-gallery.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/palace-processional-linked/recipe.json",
+        "routes": [
+          {
+            "id": "procession-and-return",
+            "points": [
+              [
+                14,
+                0.65,
+                0
+              ],
+              [
+                14,
+                36,
+                0
+              ],
+              [
+                14,
+                0.65,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "west-gallery-return",
+            "points": [
+              [
+                14,
+                0.65,
+                0
+              ],
+              [
+                14,
+                4,
+                0
+              ],
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                4,
+                31.3,
+                0
+              ],
+              [
+                14,
+                31.3,
+                0
+              ],
+              [
+                14,
+                36,
+                0
+              ],
+              [
+                14,
+                31.3,
+                0
+              ],
+              [
+                4,
+                31.3,
+                0
+              ],
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                14,
+                4,
+                0
+              ],
+              [
+                14,
+                0.65,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "east-gallery-return",
+            "points": [
+              [
+                14,
+                0.65,
+                0
+              ],
+              [
+                14,
+                4,
+                0
+              ],
+              [
+                24,
+                4,
+                0
+              ],
+              [
+                24,
+                31.3,
+                0
+              ],
+              [
+                14,
+                31.3,
+                0
+              ],
+              [
+                14,
+                36,
+                0
+              ],
+              [
+                14,
+                31.3,
+                0
+              ],
+              [
+                24,
+                31.3,
+                0
+              ],
+              [
+                24,
+                4,
+                0
+              ],
+              [
+                14,
+                4,
+                0
+              ],
+              [
+                14,
+                0.65,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "guard-wing-approach",
+            "points": [
+              [
+                14,
+                0.65,
+                0
+              ],
+              [
+                14,
+                36,
+                0
+              ],
+              [
+                2.5,
+                36,
+                0
+              ],
+              [
+                2.5,
+                39.6,
+                0
+              ],
+              [
+                2.5,
+                36,
+                0
+              ],
+              [
+                14,
+                36,
+                0
+              ],
+              [
+                14,
+                0.65,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "entry",
+            "bounds": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                28,
+                8,
+                7.8
+              ]
+            ]
+          },
+          {
+            "id": "nave",
+            "bounds": [
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                20,
+                32,
+                7.8
+              ]
+            ]
+          },
+          {
+            "id": "west-gallery",
+            "bounds": [
+              [
+                0,
+                8,
+                0
+              ],
+              [
+                8,
+                32,
+                7.8
+              ]
+            ]
+          },
+          {
+            "id": "east-gallery",
+            "bounds": [
+              [
+                20,
+                8,
+                0
+              ],
+              [
+                28,
+                32,
+                7.8
+              ]
+            ]
+          },
+          {
+            "id": "rear",
+            "bounds": [
+              [
+                0,
+                32,
+                0
+              ],
+              [
+                28,
+                40,
+                7.8
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "entry": [
+            14,
+            0.65,
+            0
+          ],
+          "guard-approach": [
+            14,
+            36,
+            0
+          ],
+          "west-gallery": [
+            4,
+            20,
+            0
+          ],
+          "east-gallery": [
+            24,
+            20,
+            0
+          ],
+          "return": [
+            14,
+            0.65,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.palace-guard-link",
+      "pack": "palace-guard-link",
+      "bounds": {
+        "min": [
+          0.2474999999999996,
+          40.0,
+          -0.42000001668930054
+        ],
+        "max": [
+          4.7525,
+          46.0,
+          4.6
+        ]
+      },
+      "spanENH": [
+        4.505000000000001,
+        6.0,
+        5.0200000166893
+      ],
+      "offsetENH": [
+        2.5,
+        40,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/palace-guard-link/passage-lod0-9773cece544b.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/palace-guard-link/passage.collider.json",
+        "/models/world-v4/underground/native-fusion/palace-guard-link/placement-support.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/palace-guard-link/recipe.json",
+        "routes": [
+          {
+            "id": "return-corridor",
+            "points": [
+              [
+                2.5,
+                40.4,
+                0
+              ],
+              [
+                2.5,
+                45.6,
+                0
+              ],
+              [
+                2.5,
+                40.4,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "passage",
+            "bounds": [
+              [
+                0.8,
+                40,
+                0
+              ],
+              [
+                4.2,
+                46,
+                4.2
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "entry": [
+            2.5,
+            40.4,
+            0
+          ],
+          "return": [
+            2.5,
+            45.6,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "pack": "guard-vault-ring",
+      "bounds": {
+        "min": [
+          -15.66,
+          45.84,
+          -0.22
+        ],
+        "max": [
+          20.659999999999997,
+          90.16,
+          8.6
+        ]
+      },
+      "spanENH": [
+        36.31999999999999,
+        44.31999999999999,
+        8.82
+      ],
+      "offsetENH": [
+        -15.5,
+        46,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/ante.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/arena.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/outer.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/placement-support.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell.collider.json",
+        "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/guard-vault-ring/recipe.json",
+        "routes": [
+          {
+            "id": "arena-to-locked-core-return",
+            "points": [
+              [
+                2.5,
+                46.8,
+                0
+              ],
+              [
+                2.5,
+                77,
+                0
+              ],
+              [
+                7.5,
+                77,
+                0
+              ],
+              [
+                7.5,
+                80.2,
+                0
+              ],
+              [
+                7.5,
+                77,
+                0
+              ],
+              [
+                2.5,
+                77,
+                0
+              ],
+              [
+                2.5,
+                46.8,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "retreat-4",
+            "points": [
+              [
+                2.5,
+                46.8,
+                0
+              ],
+              [
+                2.5,
+                51,
+                0
+              ],
+              [
+                -11.5,
+                51,
+                0
+              ],
+              [
+                -11.5,
+                80,
+                0
+              ],
+              [
+                -11.5,
+                51,
+                0
+              ],
+              [
+                2.5,
+                51,
+                0
+              ],
+              [
+                2.5,
+                46.8,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "retreat-32",
+            "points": [
+              [
+                2.5,
+                46.8,
+                0
+              ],
+              [
+                2.5,
+                51,
+                0
+              ],
+              [
+                16.5,
+                51,
+                0
+              ],
+              [
+                16.5,
+                80,
+                0
+              ],
+              [
+                16.5,
+                51,
+                0
+              ],
+              [
+                2.5,
+                51,
+                0
+              ],
+              [
+                2.5,
+                46.8,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "ante",
+            "bounds": [
+              [
+                -15.5,
+                46,
+                0
+              ],
+              [
+                20.5,
+                54,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "arena",
+            "bounds": [
+              [
+                -7.5,
+                54,
+                0
+              ],
+              [
+                12.5,
+                75,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "west-retreat",
+            "bounds": [
+              [
+                -15.5,
+                54,
+                0
+              ],
+              [
+                -7.5,
+                82,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "east-retreat",
+            "bounds": [
+              [
+                12.5,
+                54,
+                0
+              ],
+              [
+                20.5,
+                82,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "vault-front",
+            "bounds": [
+              [
+                -7.5,
+                75,
+                0
+              ],
+              [
+                12.5,
+                82,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "locked-core",
+            "bounds": [
+              [
+                -7.5,
+                82,
+                0
+              ],
+              [
+                12.5,
+                90,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "west-core-shell",
+            "bounds": [
+              [
+                -15.5,
+                82,
+                0
+              ],
+              [
+                -7.5,
+                90,
+                8.2
+              ]
+            ]
+          },
+          {
+            "id": "east-core-shell",
+            "bounds": [
+              [
+                12.5,
+                82,
+                0
+              ],
+              [
+                20.5,
+                90,
+                8.2
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "entry": [
+            2.5,
+            46.8,
+            0
+          ],
+          "guard-ready": [
+            2.5,
+            59,
+            0
+          ],
+          "retreat-west": [
+            -11.5,
+            64,
+            0
+          ],
+          "retreat-east": [
+            16.5,
+            64,
+            0
+          ],
+          "vault-approach": [
+            2.5,
+            77,
+            0
+          ],
+          "core-locked-view": [
+            7.5,
+            80.2,
+            0
+          ],
+          "return": [
+            2.5,
+            46.8,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-gate-1-0",
+      "pack": "r2-palace-gate-1-0",
+      "bounds": {
+        "min": [
+          -10.18,
+          -144.18,
+          -0.22
+        ],
+        "max": [
+          38.18,
+          -95.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.360000000000014,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -10.0,
+        -144.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-S-lod0-e8c3f7c365c7.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-gate-1-0/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                -9.35,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                37.35,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -96.65,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ],
+              [
+                14.0,
+                -120.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -10.0,
+                -144.0,
+                0
+              ],
+              [
+                38.0,
+                -96.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            14.0,
+            -120.0,
+            0
+          ],
+          "W0": [
+            -9.35,
+            -120.0,
+            0
+          ],
+          "E0": [
+            37.35,
+            -120.0,
+            0
+          ],
+          "N0": [
+            14.0,
+            -96.65,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+      "pack": "r2-palace-ritual-1-1",
+      "bounds": {
+        "min": [
+          -10.18,
+          -96.18,
+          -0.22
+        ],
+        "max": [
+          38.18,
+          -47.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.36000000000001,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -10.0,
+        -96.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-ritual-1-1/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                -9.35,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                37.35,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -95.35,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -48.65,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ],
+              [
+                14.0,
+                -72.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -10.0,
+                -96.0,
+                0
+              ],
+              [
+                38.0,
+                -48.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            14.0,
+            -72.0,
+            0
+          ],
+          "W0": [
+            -9.35,
+            -72.0,
+            0
+          ],
+          "E0": [
+            37.35,
+            -72.0,
+            0
+          ],
+          "S0": [
+            14.0,
+            -95.35,
+            0
+          ],
+          "N0": [
+            14.0,
+            -48.65,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "pack": "r2-palace-palace-wing-1-2",
+      "bounds": {
+        "min": [
+          -10.18,
+          -48.18,
+          -0.22
+        ],
+        "max": [
+          38.18,
+          0.17999999999999972,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.36,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -10.0,
+        -48.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-palace-wing-1-2/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                -9.35,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                37.35,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -47.35,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -0.6499999999999986,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ],
+              [
+                14.0,
+                -24.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -10.0,
+                -48.0,
+                0
+              ],
+              [
+                38.0,
+                0.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            14.0,
+            -24.0,
+            0
+          ],
+          "W0": [
+            -9.35,
+            -24.0,
+            0
+          ],
+          "E0": [
+            37.35,
+            -24.0,
+            0
+          ],
+          "S0": [
+            14.0,
+            -47.35,
+            0
+          ],
+          "N0": [
+            14.0,
+            -0.6499999999999986,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-palace-wing-2-0",
+      "pack": "r2-palace-palace-wing-2-0",
+      "bounds": {
+        "min": [
+          37.82,
+          -144.18,
+          -0.22
+        ],
+        "max": [
+          86.18,
+          -95.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.360000000000014,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        38.0,
+        -144.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-E-lod0-8320f8ecb0b8.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-S-lod0-e8c3f7c365c7.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-palace-wing-2-0/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                38.65,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -96.65,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ],
+              [
+                62.0,
+                -120.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                38.0,
+                -144.0,
+                0
+              ],
+              [
+                86.0,
+                -96.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            62.0,
+            -120.0,
+            0
+          ],
+          "W0": [
+            38.65,
+            -120.0,
+            0
+          ],
+          "N0": [
+            62.0,
+            -96.65,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-guard-2-1",
+      "pack": "r2-palace-guard-2-1",
+      "bounds": {
+        "min": [
+          37.82,
+          -96.18,
+          -0.22
+        ],
+        "max": [
+          86.18,
+          -47.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.36000000000001,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        38.0,
+        -96.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E-lod0-8320f8ecb0b8.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-guard-2-1/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                38.65,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -95.35,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -48.65,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ],
+              [
+                62.0,
+                -72.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                38.0,
+                -96.0,
+                0
+              ],
+              [
+                86.0,
+                -48.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            62.0,
+            -72.0,
+            0
+          ],
+          "W0": [
+            38.65,
+            -72.0,
+            0
+          ],
+          "S0": [
+            62.0,
+            -95.35,
+            0
+          ],
+          "N0": [
+            62.0,
+            -48.65,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r2-palace-rest-2-2",
+      "pack": "r2-palace-rest-2-2",
+      "bounds": {
+        "min": [
+          37.82,
+          -48.18,
+          -0.22
+        ],
+        "max": [
+          86.18,
+          0.17999999999999972,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.36,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        38.0,
+        -48.0,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod0-f3e62b243b39.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod1-6135e46dcfed.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E-lod0-8320f8ecb0b8.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N-lod0-9a3099167623.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r2-palace-rest-2-2/recipe.json",
+        "routes": [
+          {
+            "id": "walk-W0",
+            "points": [
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                38.65,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -47.35,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ],
+              [
+                62.0,
+                -24.0,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                38.0,
+                -48.0,
+                0
+              ],
+              [
+                86.0,
+                0.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            62.0,
+            -24.0,
+            0
+          ],
+          "W0": [
+            38.65,
+            -24.0,
+            0
+          ],
+          "S0": [
+            62.0,
+            -47.35,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "pack": "r3-palace-archives-0-0-extended",
+      "bounds": {
+        "min": [
+          -58.18,
+          -144.18,
+          -0.22
+        ],
+        "max": [
+          -9.82,
+          -95.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.360000000000014,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -58,
+        -144,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament-lod0-25f3a7de2a23.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S-lod0-e8c3f7c365c7.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-archives-0-0-extended/recipe.json",
+        "routes": [
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -10.649999999999999,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -96.65,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ],
+              [
+                -34.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "new-port-W0",
+            "points": [
+              [
+                -34,
+                -120,
+                0
+              ],
+              [
+                -34,
+                -120,
+                0
+              ],
+              [
+                -57.35,
+                -120,
+                0
+              ],
+              [
+                -34,
+                -120,
+                0
+              ],
+              [
+                -34,
+                -120,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -58,
+                -144,
+                0
+              ],
+              [
+                -10.0,
+                -96.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            -34.0,
+            -120.0,
+            0
+          ],
+          "E0": [
+            -10.649999999999999,
+            -120.0,
+            0
+          ],
+          "N0": [
+            -34.0,
+            -96.65,
+            0
+          ],
+          "W0": [
+            -57.35,
+            -120,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "pack": "r3-palace-treasury-0-1-extended",
+      "bounds": {
+        "min": [
+          -58.18,
+          -96.18,
+          -0.22
+        ],
+        "max": [
+          -9.82,
+          -47.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.36000000000001,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -58,
+        -96,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-vault-lod0-3348ff96e3c3.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-wall-lod0-ea59f3fa58df.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-vault.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-wall.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-treasury-0-1-extended/recipe.json",
+        "routes": [
+          {
+            "id": "sealed-relic-return",
+            "points": [
+              [
+                -34,
+                -72,
+                0
+              ],
+              [
+                -34,
+                -56.6,
+                0
+              ],
+              [
+                -46,
+                -56.6,
+                0
+              ],
+              [
+                -34,
+                -56.6,
+                0
+              ],
+              [
+                -34,
+                -72,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -10.649999999999999,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -95.35,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -48.65,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ],
+              [
+                -34.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "new-port-W0",
+            "points": [
+              [
+                -34,
+                -72,
+                0
+              ],
+              [
+                -34,
+                -72,
+                0
+              ],
+              [
+                -57.35,
+                -72,
+                0
+              ],
+              [
+                -34,
+                -72,
+                0
+              ],
+              [
+                -34,
+                -72,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -58,
+                -96,
+                0
+              ],
+              [
+                -10.0,
+                -48.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "sealed-relic-view": [
+            -46,
+            -56.6,
+            0
+          ],
+          "activity": [
+            -34.0,
+            -72.0,
+            0
+          ],
+          "E0": [
+            -10.649999999999999,
+            -72.0,
+            0
+          ],
+          "S0": [
+            -34.0,
+            -95.35,
+            0
+          ],
+          "N0": [
+            -34.0,
+            -48.65,
+            0
+          ],
+          "W0": [
+            -57.35,
+            -72,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "pack": "r3-palace-ship-approach-0-2-extended",
+      "bounds": {
+        "min": [
+          -58.18,
+          -48.18,
+          -0.22
+        ],
+        "max": [
+          -9.82,
+          0.17999999999999972,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36,
+        48.36,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -58,
+        -48,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault-lod0-3348ff96e3c3.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall-lod0-ea59f3fa58df.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N-lod0-9a3099167623.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W-lod0-c894fedd0397.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-ship-approach-0-2-extended/recipe.json",
+        "routes": [
+          {
+            "id": "sealed-relic-return",
+            "points": [
+              [
+                -34,
+                -24,
+                0
+              ],
+              [
+                -34,
+                -8.600000000000001,
+                0
+              ],
+              [
+                -46,
+                -8.600000000000001,
+                0
+              ],
+              [
+                -34,
+                -8.600000000000001,
+                0
+              ],
+              [
+                -34,
+                -24,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -10.649999999999999,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -47.35,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ],
+              [
+                -34.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "new-port-W0",
+            "points": [
+              [
+                -34,
+                -24,
+                0
+              ],
+              [
+                -34,
+                -24,
+                0
+              ],
+              [
+                -57.35,
+                -24,
+                0
+              ],
+              [
+                -34,
+                -24,
+                0
+              ],
+              [
+                -34,
+                -24,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -58,
+                -48,
+                0
+              ],
+              [
+                -10.0,
+                0.0,
+                8.5
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "sealed-relic-view": [
+            -46,
+            -8.600000000000001,
+            0
+          ],
+          "activity": [
+            -34.0,
+            -24.0,
+            0
+          ],
+          "E0": [
+            -10.649999999999999,
+            -24.0,
+            0
+          ],
+          "S0": [
+            -34.0,
+            -47.35,
+            0
+          ],
+          "W0": [
+            -57.35,
+            -24,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-west-archives",
+      "pack": "r3-palace-west-archives",
+      "bounds": {
+        "min": [
+          -106.18,
+          -144.18,
+          -0.22
+        ],
+        "max": [
+          -57.82,
+          -95.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.360000000000014,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -106,
+        -144,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament-lod0-25f3a7de2a23.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S-lod0-e8c3f7c365c7.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W-lod0-f78a05dacace.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition-lod0-10a2dea681e0.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-west-archives/recipe.json",
+        "routes": [
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -58.65,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -96.65,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ],
+              [
+                -82.0,
+                -120.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "side-work-return-8",
+            "points": [
+              [
+                -82,
+                -120,
+                0
+              ],
+              [
+                -98,
+                -120,
+                0
+              ],
+              [
+                -82,
+                -120,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "side-work-return-40",
+            "points": [
+              [
+                -82,
+                -120,
+                0
+              ],
+              [
+                -66,
+                -120,
+                0
+              ],
+              [
+                -82,
+                -120,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -106,
+                -144,
+                0
+              ],
+              [
+                -58.0,
+                -96.0,
+                8.5
+              ]
+            ]
+          },
+          {
+            "id": "side-work-8",
+            "bounds": [
+              [
+                -102.5,
+                -126,
+                0
+              ],
+              [
+                -93.5,
+                -114,
+                3.2
+              ]
+            ]
+          },
+          {
+            "id": "side-work-40",
+            "bounds": [
+              [
+                -70.5,
+                -126,
+                0
+              ],
+              [
+                -61.5,
+                -114,
+                3.2
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            -82.0,
+            -120.0,
+            0
+          ],
+          "E0": [
+            -58.65,
+            -120.0,
+            0
+          ],
+          "N0": [
+            -82.0,
+            -96.65,
+            0
+          ],
+          "side-work-8": [
+            -98,
+            -120,
+            0
+          ],
+          "side-work-40": [
+            -66,
+            -120,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-west-treasury",
+      "pack": "r3-palace-west-treasury",
+      "bounds": {
+        "min": [
+          -106.18,
+          -96.18,
+          -0.22
+        ],
+        "max": [
+          -57.82,
+          -47.82,
+          8.9
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.36000000000001,
+        9.120000000000001
+      ],
+      "offsetENH": [
+        -106,
+        -96,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/ceiling-lod0-27a83f25f442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/floor-lod0-09f237f64720.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-vault-lod0-3348ff96e3c3.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-wall-lod0-ea59f3fa58df.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-E-lod0-1d953750d6ce.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-N-lod0-796036f8f4e5.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-S-lod0-50d70e526dda.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-W-lod0-f78a05dacace.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/workroom-partition-lod0-10a2dea681e0.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-vault.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-wall.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-W.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/workroom-partition.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-west-treasury/recipe.json",
+        "routes": [
+          {
+            "id": "sealed-relic-return",
+            "points": [
+              [
+                -82,
+                -72,
+                0
+              ],
+              [
+                -82,
+                -56.6,
+                0
+              ],
+              [
+                -94,
+                -56.6,
+                0
+              ],
+              [
+                -82,
+                -56.6,
+                0
+              ],
+              [
+                -82,
+                -72,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -58.65,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-N0",
+            "points": [
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -48.65,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -95.35,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ],
+              [
+                -82.0,
+                -72.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "side-work-return-8",
+            "points": [
+              [
+                -82,
+                -72,
+                0
+              ],
+              [
+                -98,
+                -72,
+                0
+              ],
+              [
+                -82,
+                -72,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "side-work-return-40",
+            "points": [
+              [
+                -82,
+                -72,
+                0
+              ],
+              [
+                -66,
+                -72,
+                0
+              ],
+              [
+                -82,
+                -72,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -106,
+                -96,
+                0
+              ],
+              [
+                -58.0,
+                -48.0,
+                8.5
+              ]
+            ]
+          },
+          {
+            "id": "side-work-8",
+            "bounds": [
+              [
+                -102.5,
+                -78,
+                0
+              ],
+              [
+                -93.5,
+                -66,
+                3.2
+              ]
+            ]
+          },
+          {
+            "id": "side-work-40",
+            "bounds": [
+              [
+                -70.5,
+                -78,
+                0
+              ],
+              [
+                -61.5,
+                -66,
+                3.2
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "sealed-relic-view": [
+            -94,
+            -56.6,
+            0
+          ],
+          "activity": [
+            -82.0,
+            -72.0,
+            0
+          ],
+          "E0": [
+            -58.65,
+            -72.0,
+            0
+          ],
+          "N0": [
+            -82.0,
+            -48.65,
+            0
+          ],
+          "S0": [
+            -82.0,
+            -95.35,
+            0
+          ],
+          "side-work-8": [
+            -98,
+            -72,
+            0
+          ],
+          "side-work-40": [
+            -66,
+            -72,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "pack": "r3-palace-sealed-ship",
+      "bounds": {
+        "min": [
+          -106.18,
+          -48.18,
+          -0.36
+        ],
+        "max": [
+          -57.82,
+          0.17999999999999972,
+          9.4
+        ]
+      },
+      "spanENH": [
+        48.36000000000001,
+        48.36,
+        9.76
+      ],
+      "offsetENH": [
+        -106,
+        -48,
+        0
+      ],
+      "V": [
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling-lod0-f47106f37d0a.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor-lod0-d746b191c0a2.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod0-7e2eb699341c.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod1-12e83a6055ca.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate-lod0-5b6e17a2c1b4.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck-lod0-a46f3be890b0.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment-lod0-2f5e0cfd9b32.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull-lod0-f3dd28e8052e.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod0-711c36dfb48f.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod1-27fee890e921.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof-lod0-b85e2099940d.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E-lod0-42db80062442.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N-lod0-3d2f5b8eff87.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S-lod0-b0981124c063.glb",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W-lod0-bcf69c5a640a.glb",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+        "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+      ],
+      "S": [
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/placement-support.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S.collider.json",
+        "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W.collider.json",
+        "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json"
+      ],
+      "P": {
+        "recipe": "native-fusion/r3-palace-sealed-ship/recipe.json",
+        "routes": [
+          {
+            "id": "walk-E0",
+            "points": [
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -58.65,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "walk-S0",
+            "points": [
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -47.35,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ],
+              [
+                -82.0,
+                -24.0,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "ship-exterior-return",
+            "points": [
+              [
+                -82,
+                -24,
+                0
+              ],
+              [
+                -82,
+                -12,
+                0
+              ],
+              [
+                -78.2,
+                -12,
+                0
+              ],
+              [
+                -82,
+                -12,
+                0
+              ],
+              [
+                -82,
+                -24,
+                0
+              ]
+            ]
+          }
+        ],
+        "rooms": [
+          {
+            "id": "room",
+            "bounds": [
+              [
+                -106,
+                -48,
+                0
+              ],
+              [
+                -58.0,
+                0.0,
+                9.0
+              ]
+            ]
+          },
+          {
+            "id": "sealed-ship-interior",
+            "bounds": [
+              [
+                -77,
+                -20,
+                0
+              ],
+              [
+                -62,
+                -4,
+                4.4
+              ]
+            ]
+          }
+        ]
+      },
+      "N": {
+        "authority": "unbound",
+        "anchors": {
+          "activity": [
+            -82.0,
+            -24.0,
+            0
+          ],
+          "E0": [
+            -58.65,
+            -24.0,
+            0
+          ],
+          "S0": [
+            -82.0,
+            -47.35,
+            0
+          ],
+          "locked-ship-view": [
+            -78.2,
+            -12,
+            0
+          ]
+        }
+      },
+      "canonicalPlacementSupport": true
+    }
+  ],
+  "edges": [
+    {
+      "a": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "b": "uw.c.connected.r2-palace-gate-1-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        -10.0,
+        -120.0,
+        0
+      ],
+      "route": [
+        [
+          -11.3,
+          -120.0,
+          0
+        ],
+        [
+          -8.7,
+          -120.0,
+          0
+        ],
+        [
+          -11.3,
+          -120.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 420,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "b": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -34.0,
+        -96.0,
+        0
+      ],
+      "route": [
+        [
+          -34.0,
+          -97.3,
+          0
+        ],
+        [
+          -34.0,
+          -94.7,
+          0
+        ],
+        [
+          -34.0,
+          -97.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "b": "uw.c.connected.r2-palace-ritual-1-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -10.0,
+        -72.0,
+        0
+      ],
+      "route": [
+        [
+          -11.3,
+          -72.0,
+          0
+        ],
+        [
+          -8.7,
+          -72.0,
+          0
+        ],
+        [
+          -11.3,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 420,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "b": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -34.0,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          -34.0,
+          -49.3,
+          0
+        ],
+        [
+          -34.0,
+          -46.7,
+          0
+        ],
+        [
+          -34.0,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "b": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "kind": "actual-tested-seam",
+      "point": [
+        -10.0,
+        -24.0,
+        0
+      ],
+      "route": [
+        [
+          -11.3,
+          -24.0,
+          0
+        ],
+        [
+          -8.7,
+          -24.0,
+          0
+        ],
+        [
+          -11.3,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 420,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-archives",
+      "b": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -58,
+        -120,
+        0
+      ],
+      "route": [
+        [
+          -59.3,
+          -120.0,
+          0
+        ],
+        [
+          -56.7,
+          -120.0,
+          0
+        ],
+        [
+          -59.3,
+          -120.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-treasury",
+      "b": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -58,
+        -72,
+        0
+      ],
+      "route": [
+        [
+          -59.3,
+          -72.0,
+          0
+        ],
+        [
+          -56.7,
+          -72.0,
+          0
+        ],
+        [
+          -59.3,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-sealed-ship",
+      "b": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -58,
+        -24,
+        0
+      ],
+      "route": [
+        [
+          -59.3,
+          -24.0,
+          0
+        ],
+        [
+          -56.7,
+          -24.0,
+          0
+        ],
+        [
+          -59.3,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-archives",
+      "b": "uw.c.connected.r3-palace-west-treasury",
+      "kind": "actual-tested-seam",
+      "point": [
+        -82,
+        -96,
+        0
+      ],
+      "route": [
+        [
+          -82.0,
+          -97.3,
+          0
+        ],
+        [
+          -82.0,
+          -94.7,
+          0
+        ],
+        [
+          -82.0,
+          -97.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-palace-west-treasury",
+      "b": "uw.c.connected.r3-palace-sealed-ship",
+      "kind": "actual-tested-seam",
+      "point": [
+        -82,
+        -48,
+        0
+      ],
+      "route": [
+        [
+          -82.0,
+          -49.3,
+          0
+        ],
+        [
+          -82.0,
+          -46.7,
+          0
+        ],
+        [
+          -82.0,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-gate-1-0",
+      "b": "uw.c.connected.r2-palace-palace-wing-2-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        38.0,
+        -120.0,
+        0
+      ],
+      "route": [
+        [
+          36.7,
+          -120.0,
+          0
+        ],
+        [
+          39.3,
+          -120.0,
+          0
+        ],
+        [
+          36.7,
+          -120.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-gate-1-0",
+      "b": "uw.c.connected.r2-palace-ritual-1-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        14.0,
+        -96.0,
+        0
+      ],
+      "route": [
+        [
+          14.0,
+          -97.3,
+          0
+        ],
+        [
+          14.0,
+          -94.7,
+          0
+        ],
+        [
+          14.0,
+          -97.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-ritual-1-1",
+      "b": "uw.c.connected.r2-palace-guard-2-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        38.0,
+        -72.0,
+        0
+      ],
+      "route": [
+        [
+          36.7,
+          -72.0,
+          0
+        ],
+        [
+          39.3,
+          -72.0,
+          0
+        ],
+        [
+          36.7,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-ritual-1-1",
+      "b": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "kind": "actual-tested-seam",
+      "point": [
+        14.0,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          14.0,
+          -49.3,
+          0
+        ],
+        [
+          14.0,
+          -46.7,
+          0
+        ],
+        [
+          14.0,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "b": "uw.c.connected.r2-palace-rest-2-2",
+      "kind": "actual-tested-seam",
+      "point": [
+        38.0,
+        -24.0,
+        0
+      ],
+      "route": [
+        [
+          36.7,
+          -24.0,
+          0
+        ],
+        [
+          39.3,
+          -24.0,
+          0
+        ],
+        [
+          36.7,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-palace-wing-2-0",
+      "b": "uw.c.connected.r2-palace-guard-2-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        62.0,
+        -96.0,
+        0
+      ],
+      "route": [
+        [
+          62.0,
+          -97.3,
+          0
+        ],
+        [
+          62.0,
+          -94.7,
+          0
+        ],
+        [
+          62.0,
+          -97.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-guard-2-1",
+      "b": "uw.c.connected.r2-palace-rest-2-2",
+      "kind": "actual-tested-seam",
+      "point": [
+        62.0,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          62.0,
+          -49.3,
+          0
+        ],
+        [
+          62.0,
+          -46.7,
+          0
+        ],
+        [
+          62.0,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "b": "uw.c.connected.palace-processional-linked",
+      "kind": "actual-tested-seam",
+      "point": [
+        14,
+        0,
+        0
+      ],
+      "route": [
+        [
+          14.0,
+          -1.3,
+          0
+        ],
+        [
+          14.0,
+          1.3,
+          0
+        ],
+        [
+          14.0,
+          -1.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.palace-processional-linked",
+      "b": "uw.c.connected.palace-guard-link",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/palace-guard-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.palace-guard-link",
+      "b": "uw.c.connected.guard-vault-ring",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/palace-guard-connected/route-audit.json"
+    }
+  ],
+  "resources": [
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb",
+      "bytes": 19380,
+      "sha256": "81fda3352dde0bbab1c28f88e73bb87fc7f5a5d91dd532e17a689f971c1db3c5"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante.collider.json",
+      "bytes": 2158,
+      "sha256": "23aff90a88d4a518cfa60741604359805cf317396ca1bc4786ef4d51cea00f7c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb",
+      "bytes": 13372,
+      "sha256": "8e1366511bba0dd471e61a335b16e76a02c26060ea411f7fd91feff4c471c98f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena.collider.json",
+      "bytes": 1413,
+      "sha256": "b73138565f25ef6dfec97cf7b3458c8082a0ea5b7c52280b7171e0781b223b78"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb",
+      "bytes": 5672,
+      "sha256": "e8d931207b8d17c143f52cd96982d6d569122b191e7641565f981171b200d01d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier.collider.json",
+      "bytes": 654,
+      "sha256": "8e4e052b34c2515ad874f06c63518025841d7bd041733955856ea5068004bb2b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb",
+      "bytes": 7324,
+      "sha256": "c34e0527e5645ee5ff33a373534a52a96e03c24eb7d9d5d3201e46e46635852e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate.collider.json",
+      "bytes": 348,
+      "sha256": "576dac585b1e52f6ec3a59d38befd57aae55b1e734725cb9064be35d5d20bdc8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb",
+      "bytes": 8568,
+      "sha256": "0e77b487485b52b2a6ad8eb8721f528fa16c5247c2f4a28c34074aa222c42140"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell.collider.json",
+      "bytes": 817,
+      "sha256": "a2daa0f72477b8cd597ce085a1b5642df6bf4d509c8c1c157dd38767e71a1c01"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb",
+      "bytes": 8568,
+      "sha256": "c130e6560c000ab3d1f7c6112ef9ce2f4a34bedb7f13962171f222e8600998e3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat.collider.json",
+      "bytes": 810,
+      "sha256": "f0e8b98b3e3e697ab3d99dc1cc8025845a9527a074c6a8d4cbd0d4472aa009bf"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb",
+      "bytes": 28248,
+      "sha256": "2d8a92ff0c7aaa2512fe5e512b94b5bf01fcc5ec2458d596e2e422506dadf80f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core.collider.json",
+      "bytes": 2213,
+      "sha256": "9a229af182325768928aade5d7c4bc4157c6901d7908aace9012ba44873b592e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb",
+      "bytes": 9284,
+      "sha256": "2d19ea34c09e9de85d2fa750a1d90e650e7a8f0c8afe4939e4482a7ceec340a9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer.collider.json",
+      "bytes": 1108,
+      "sha256": "b47ce62c85ae065f114c630a60a084a359202f17d53d14ef96faf8d532d5a870"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/placement-support.json",
+      "bytes": 14466,
+      "sha256": "8bb471f27306c88265296f27a06ced35e84a50394d31af3ae5e653f9ff099c3f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb",
+      "bytes": 14580,
+      "sha256": "08c7cd75337d5e4240e48f2f8a7d63a1f7c31fa531835552bf732df3d434b152"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front.collider.json",
+      "bytes": 1582,
+      "sha256": "cff1d00aca8d99a3bf056e8cf59c297bc0fd574a0749ff706cb5195b092b3b87"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb",
+      "bytes": 8564,
+      "sha256": "211c2aa96208312ea89a0045add1e9594bbd5f8848ac3bdc86826338043f32ed"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell.collider.json",
+      "bytes": 809,
+      "sha256": "974fd814bd02ca714ef97c2831b9728748fd2e5ce0d752966167df0be1c240d2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb",
+      "bytes": 8564,
+      "sha256": "e7d9d7babc7b07bcf154f80596b0a69c0e1c0cfcb671f69226f1baf72bfd4b2c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat.collider.json",
+      "bytes": 802,
+      "sha256": "8a21b87296e96c4895682f95d02d40debeba3068d57cd5c66b7a612bc6cb75ed"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-guard-link/passage-lod0-9773cece544b.glb",
+      "bytes": 12176,
+      "sha256": "9773cece544b794b97857362cf142e7707e2d842544fd42f5caf185f99d92262"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-guard-link/passage.collider.json",
+      "bytes": 1261,
+      "sha256": "0cb0f94230885031ee8d958e865579b0e100262175aeda55d4100ca97d3c4b96"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-guard-link/placement-support.json",
+      "bytes": 3517,
+      "sha256": "0cb036ba11e8df8f78c616970fd5a3848f5426b88abf50c57cc7da124add3ee1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/colonnade-lod0-564aa1ca859d.glb",
+      "bytes": 4472,
+      "sha256": "564aa1ca859dc1a0c125c1f697e1920bb536d55d269c777416aa1d60f2397501"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/colonnade.collider.json",
+      "bytes": 508,
+      "sha256": "4121789f638ea93dd5f6d2ce9732fc874711cc81793a5e214a1d65f239b4e6bf"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall-lod0-21dc356bd9ff.glb",
+      "bytes": 11568,
+      "sha256": "21dc356bd9ff23167a9f6a32315f6b069d83b0515bf66e6baf0bb0abef7da422"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall-lod1-45dd9a6dc55b.glb",
+      "bytes": 5672,
+      "sha256": "45dd9a6dc55b0a483fe196616d2f3bd90131c8eb63dfbcc51fc249091b1297c7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/cross-wall.collider.json",
+      "bytes": 668,
+      "sha256": "7ae235486d554f877e2a38bf48561d3e63cac72318d69435600b5a9ccb2e44ca"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/east-gallery-lod0-b8d1fdb1a4e1.glb",
+      "bytes": 9756,
+      "sha256": "b8d1fdb1a4e137cba6880f8e582efa4b444b559fe5f8d90b58694a43e813d250"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/east-gallery.collider.json",
+      "bytes": 973,
+      "sha256": "2be23098439fc05983415df98e2f5cf003e983b9e277bdb5b74a508b1d971aa1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall-lod0-9e9db7e29240.glb",
+      "bytes": 11568,
+      "sha256": "9e9db7e29240f9f6e6333b3b02a26743392e663ef91888f50f2c2c6452faf631"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall-lod1-12b29d08f8aa.glb",
+      "bytes": 5672,
+      "sha256": "12b29d08f8aa4f2a76bd0b29554003e0084b4fc6d8f2a2efd3fb7159ed7a73c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/east-wall.collider.json",
+      "bytes": 662,
+      "sha256": "2dad0afab28f9403980869f023c059640f98ad9fa7b41cc6082f407da7720dd9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/entry-lod0-ed7a88a63402.glb",
+      "bytes": 21764,
+      "sha256": "ed7a88a634023b004ee2a41cd2e28ce8ab92cce44b2877ee06bffc174b0f34be"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/entry.collider.json",
+      "bytes": 2471,
+      "sha256": "d44d8331ff2c7eb7a5e2092dc51d1119f10035a5ff16bcb0c2f08879fb46024d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/gallery-dressing-lod0-fe948c27bb18.glb",
+      "bytes": 11688,
+      "sha256": "fe948c27bb18416c401def84e0f358417f0ac348b353f0e3a4f01fd5db7690c0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/gallery-dressing.collider.json",
+      "bytes": 1503,
+      "sha256": "19a54c2f285aa4009523cb1b389a7993c315b1ed8d84e6b66292c58b98e70442"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/nave-lod0-15d41bda3929.glb",
+      "bytes": 31264,
+      "sha256": "15d41bda392981d4a279a62fb54bbaa2cd6d8114b6cc5f9d4ccd37d9dd088271"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/nave-lod1-f2e2e15f7013.glb",
+      "bytes": 12160,
+      "sha256": "f2e2e15f7013faf6f1b68f2ef621ae734b288af3b378099016e1166dd69c9073"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/nave.collider.json",
+      "bytes": 1269,
+      "sha256": "9aed38ddfadf4e08d0a04d4d0973016f7f491c71b8ddad4833cdc25a7d43b88d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/perimeter-lod0-9537b0ace5f4.glb",
+      "bytes": 10500,
+      "sha256": "9537b0ace5f486409f736e959f0138ef14450daf701fa9ad9e8e0d7bafa406db"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/perimeter.collider.json",
+      "bytes": 1277,
+      "sha256": "a8fae232bcc7999a4365b8883622494360e880eb89b09c0609d5f42145af281f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/placement-support.json",
+      "bytes": 16629,
+      "sha256": "f6f31f7f8bd6439397e1c575e17457f21e45045fd238fcfdce4e5df6164aa1f1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/rear-lod0-a939e7049931.glb",
+      "bytes": 38652,
+      "sha256": "a939e70499316fa6573f60bcc8e9243edc377b19e089aa7184a1a8135c27e53c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/rear-lod1-a8523eb5dc58.glb",
+      "bytes": 35168,
+      "sha256": "a8523eb5dc587cfeaa22c059746218e373c04cf258f850e27e37c5e94191256c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/rear.collider.json",
+      "bytes": 2816,
+      "sha256": "eaffd9f1483bbd4974c4f6181cf3b930240d373ae3170a1dc494f38881573e23"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/sealed-gate-lod0-e1c97a9eb15f.glb",
+      "bytes": 7320,
+      "sha256": "e1c97a9eb15f18570991ce3ebf4bdc2b5564ca8e2476a13094bc4cea0c3bd7b0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/sealed-gate.collider.json",
+      "bytes": 357,
+      "sha256": "c31f5b0fa1560326501feefd937fde7f1d2868fcac6a6cf0f61843af9c9b14c7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/west-gallery-lod0-357987b9e1d0.glb",
+      "bytes": 9752,
+      "sha256": "357987b9e1d017e282cf48835f91030b41137ebe72c047e2eea8de29d04e807a"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/west-gallery.collider.json",
+      "bytes": 963,
+      "sha256": "2684a69c89a170598b42049d372e468217aa5333c7bad206b8ed9be2b773c487"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall-lod0-74302bdeea6d.glb",
+      "bytes": 11564,
+      "sha256": "74302bdeea6d0836e5f8056bfc996eca9e448943315f88ffa34d37196af15b33"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall-lod1-e52084d61ef6.glb",
+      "bytes": 5668,
+      "sha256": "e52084d61ef6fb68d05e4d02112e0df728c03925d358154ce5a81ac3f988df7c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/palace-processional-linked/west-wall.collider.json",
+      "bytes": 656,
+      "sha256": "88a4d8daf395e2712ef69d07b795f5d240d157d74622f27bb88f6c0e6dbe9db4"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/ceiling.collider.json",
+      "bytes": 2646,
+      "sha256": "5967e63cd87d7c0c2db60dbf34c0c07a4f4cf0da2b58c3b1529072a6239ee6b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/floor.collider.json",
+      "bytes": 342,
+      "sha256": "e0563e9c8c0d9700a585a604a552f5bcfbdef7f8a3337d59d40dd4cd8d4e1bac"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/lamps.collider.json",
+      "bytes": 185,
+      "sha256": "91ca9737486a9a9a719e8538c71fb4c6a6ddf7ed0acde3c778ee4c79c387f904"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/placement-support.json",
+      "bytes": 7263,
+      "sha256": "86e8e3e6c00cb506ae22f39b43f3547d780f91f40ff620074496fde899e5f0ed"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-E.collider.json",
+      "bytes": 972,
+      "sha256": "f9cc5f0653c96280418416d8b266adafe041748abcf6df8e6aa50965caba0805"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-N.collider.json",
+      "bytes": 972,
+      "sha256": "ec58ca814437725c3ea4d418df196edf0ecd23b0ff5b93a8d1cec0d835d1ccc2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-S-lod0-e8c3f7c365c7.glb",
+      "bytes": 3268,
+      "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-S.collider.json",
+      "bytes": 341,
+      "sha256": "c737e73007e7f39f9cb2343b52b8ca08ab2b9366130f2052ce2f558859a9b528"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-gate-1-0/wall-W.collider.json",
+      "bytes": 965,
+      "sha256": "cc8d7bf386452ccccc718565c07f9212bf34e4c37a3d04c61cc4311208b0f915"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling.collider.json",
+      "bytes": 2647,
+      "sha256": "0ed4087e2fd5a544b457943ea66e0e29f7988e3ed18c71f9bfc72707acacb59c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor.collider.json",
+      "bytes": 343,
+      "sha256": "6f0c27acc72231748051732717bf4c9ec223b06f22c376096649e0a8d4c151a1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps.collider.json",
+      "bytes": 186,
+      "sha256": "8695d331bfc4be23e54b943d8b5d492ba8bce4e577e2426bed5a8b53b656ed01"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/placement-support.json",
+      "bytes": 7298,
+      "sha256": "dfa9ef1b19e8009908628508eded663fe4ab0616f093e48ec9e8a7aded8f2d64"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E-lod0-8320f8ecb0b8.glb",
+      "bytes": 3268,
+      "sha256": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E.collider.json",
+      "bytes": 345,
+      "sha256": "b8f9579ce510e2ed77801189c91cf8fb6f6eb5c29c7b336e068aba74fa20c55f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N.collider.json",
+      "bytes": 973,
+      "sha256": "79391f5f17da4f7df0ef8f1ad1ec28a44e1aed177d8f2866745b7e581934b8e3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S.collider.json",
+      "bytes": 960,
+      "sha256": "f65e93400b3c3f07f0d9cba87f6d7c38c60e04a97e5cdc24244d099e2ec6b5f3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W.collider.json",
+      "bytes": 966,
+      "sha256": "4bca1f793232a46fac9cf731ec4864a3d6a0ae57237a334afa82edf2d32cbb93"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/ceiling.collider.json",
+      "bytes": 2653,
+      "sha256": "b22b69dfac682e09751943b1134f75be3991e1486890a6d03dbad6d2e51c7374"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/floor.collider.json",
+      "bytes": 349,
+      "sha256": "65475699ab927914df81fdcfb943f0572bbd1f8bff04498d7a986eafd459bf6f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/lamps.collider.json",
+      "bytes": 192,
+      "sha256": "50ac10a3f5d00a6eb6e780640c27a5d6dc7e31c4e108391efe2aa63bb3b57a06"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/placement-support.json",
+      "bytes": 7932,
+      "sha256": "fecccbe6edd2b3767ef42c7001649a617bbf5fc3b9387c87ac856d46b5960701"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-E.collider.json",
+      "bytes": 979,
+      "sha256": "05790c29714848dc8770e1c0198ba0cd7776863afad146518deb071718088d20"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-N.collider.json",
+      "bytes": 979,
+      "sha256": "084b2b4b20ec8e6e36f77804af2a074bc3554cf359bfa5c1bf4fda4209630ce8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-S.collider.json",
+      "bytes": 966,
+      "sha256": "9a3bce402b799d8ed69dd3a043ae5d10c2b1dfb2d8dea8f7de27ead4cf9531ce"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-1-2/wall-W.collider.json",
+      "bytes": 972,
+      "sha256": "a3e7f3a68a7a9dd4d64d0a48a03b4c4fba45a0f5754cbabf82f390f723d743a5"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/ceiling.collider.json",
+      "bytes": 2653,
+      "sha256": "d9328b262e2e9d1ccb52c13158b6712d4ac0357899716cfb022c9fa5d8732bcf"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/floor.collider.json",
+      "bytes": 349,
+      "sha256": "74260e8856dca75d98a21157fe3e9397ee9521456785efae45cacab55651174c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/lamps.collider.json",
+      "bytes": 192,
+      "sha256": "89b9371db57f05a9831230dc4cba88642238f57bff500d4718ff5ae145dea05f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/placement-support.json",
+      "bytes": 6686,
+      "sha256": "e9373c8abc5be0ab864f0b736e2ce1439b0fffe4f87ecb17c50095aaa247ce29"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-E-lod0-8320f8ecb0b8.glb",
+      "bytes": 3268,
+      "sha256": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-E.collider.json",
+      "bytes": 351,
+      "sha256": "8b7018fb15a56fa6a2c10ceab65a6d9baa62b5c7e5ba7f5370bb159e88cac9a1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-N.collider.json",
+      "bytes": 979,
+      "sha256": "3eac972d027aa6215ea83b98565d76f2f69926877fefd9447efa948f3b38cad0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-S-lod0-e8c3f7c365c7.glb",
+      "bytes": 3268,
+      "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-S.collider.json",
+      "bytes": 348,
+      "sha256": "4696cbfcea704234c7d995c240f1c82113fc94018fb28fc7b7d485e8707acdbe"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-palace-wing-2-0/wall-W.collider.json",
+      "bytes": 972,
+      "sha256": "aad1f0a74bfb814de5d475169845479d3436f84775ba1871344a36601ccc157b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/ceiling.collider.json",
+      "bytes": 2646,
+      "sha256": "da7e817a427468ed18fe6a52833f46343a9504b75893f6a290455fc6a939f0e3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/floor.collider.json",
+      "bytes": 342,
+      "sha256": "23a8d8195f77b7614946a3716f1e27b5d6b23df95253933d84c937ca9074f875"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/lamps.collider.json",
+      "bytes": 185,
+      "sha256": "168ba5e764cad96af99ea8a797625f6d3ceb5efe7a9f748cecf6b27d2e96d66b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/placement-support.json",
+      "bytes": 9817,
+      "sha256": "4a46d434d0ee8142e8656ad132bc44068f6fb7ddeceb0aca8ad6a1c0c7d1a61c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod0-f3e62b243b39.glb",
+      "bytes": 48804,
+      "sha256": "f3e62b243b39b0e7f463606e1ecda4eaf52bca16063c8d2daff77731ac1cf540"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest-lod1-6135e46dcfed.glb",
+      "bytes": 42896,
+      "sha256": "6135e46dcfed47f3c5bec1668414e6324bf58f097073dbd654ecbfc1376cb36f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/rest.collider.json",
+      "bytes": 4695,
+      "sha256": "be450efdbcbe4d8587da4451eca167c3f776951bdeb7a28064d291a3896af9c1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E-lod0-8320f8ecb0b8.glb",
+      "bytes": 3268,
+      "sha256": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-E.collider.json",
+      "bytes": 344,
+      "sha256": "e16dc4d836eacbbf5f485ce582c2acb85c21000cfdd9543b945c9111e14d6131"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N-lod0-9a3099167623.glb",
+      "bytes": 3268,
+      "sha256": "9a3099167623e367b0a1b78e4b934e72df96e8fb70c3bdc7333c39158220a1d9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-N.collider.json",
+      "bytes": 344,
+      "sha256": "15d528f063d45ae7ed437df19d8389ace26b66c73d7a8b75512f4a0f3a7d8c61"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-S.collider.json",
+      "bytes": 959,
+      "sha256": "912e1cf0687babfb5a226467813d70c80565dc8db8863bf71c19a86dc688941e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-rest-2-2/wall-W.collider.json",
+      "bytes": 965,
+      "sha256": "e7b602d6c4d45d8776af2d35b165a02ab8ccaba51d5f2615cd97ba968e33e29d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling.collider.json",
+      "bytes": 2648,
+      "sha256": "8948b2c31d768b3fa4aa5f22fe5f296d985748443b3276a5a3561fd7b2648a72"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor.collider.json",
+      "bytes": 344,
+      "sha256": "ad90da5c7a2654bd66e5ce37a59220efeaaa4ba6df9813680ca099b90da490bb"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps.collider.json",
+      "bytes": 187,
+      "sha256": "621305e075ff843b0c6bf6456c191ba89f3a460c188a78cdfdc3e98df51f6b8f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/placement-support.json",
+      "bytes": 7883,
+      "sha256": "4dbcb3979c56f4ecc1f432d8efccee5708c374ef247ec18083d8efc1453e8765"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E.collider.json",
+      "bytes": 974,
+      "sha256": "768e0af9d3ed2d6ec58d3f5fd6b255bcbfe236c5db9f01c2cf6109f7f8876eb2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N.collider.json",
+      "bytes": 974,
+      "sha256": "c6fd35ab9c46839fa365a12cbbda3cc7bbfcff083f44c9e90d0a8e443c20d5e6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S.collider.json",
+      "bytes": 961,
+      "sha256": "e5a64b80807a8d0d50e3cfa71f9c6b609083771de0116dc796058855d0998779"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W.collider.json",
+      "bytes": 967,
+      "sha256": "44da2df80f715b79edaec4e1a1cc72242e0124556acb67316af3ccbaaa2263ca"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ceiling.collider.json",
+      "bytes": 2659,
+      "sha256": "e3e14447684668dbae4c0c4bcb92f27df27358c789331873c0868d84e76b8d65"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/floor.collider.json",
+      "bytes": 355,
+      "sha256": "be18e4ecba20d6ddfcc58ac9c8f93a64cbd82a746716880c4e96f3ff6dd4b0a9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/lamps.collider.json",
+      "bytes": 198,
+      "sha256": "3e6895dc1f46eac9766008fa8f83729a7cc1c11c963225ce41d5a15860417ee8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament-lod0-25f3a7de2a23.glb",
+      "bytes": 26008,
+      "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/ornament.collider.json",
+      "bytes": 3372,
+      "sha256": "45d003421db19a17dcc472968ae058109e57b277a1e2d8a72a98f1cdc2188f23"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/placement-support.json",
+      "bytes": 9812,
+      "sha256": "355c794e5457c539704e02ba1e6c1b7719107aa563664c53f905fc018ac00a55"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-E.collider.json",
+      "bytes": 985,
+      "sha256": "b83ce74831529921058540b94df28e72806da6f92091c27bd91d39168efced9b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-N.collider.json",
+      "bytes": 985,
+      "sha256": "df1049513d3a43bc088033b016a3285efb52f727d9e0d535d737bd4077802d68"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S-lod0-e8c3f7c365c7.glb",
+      "bytes": 3268,
+      "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-S.collider.json",
+      "bytes": 354,
+      "sha256": "10a6253ac29d98a1b4dda0b4aabc9aa265864f2100a94c9787090e309e2a59a0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-archives-0-0-extended/wall-W.collider.json",
+      "bytes": 978,
+      "sha256": "7e2907856ecb1a35e2fe65c3e7165222a15a4690476b79c6f43fb0caf602b407"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling-lod0-f47106f37d0a.glb",
+      "bytes": 21296,
+      "sha256": "f47106f37d0aae60a944e0b8561bc006fcc864db5826081f1f72a8b73bef9365"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling.collider.json",
+      "bytes": 2649,
+      "sha256": "df1d9b8b757a619547f768c961ce51ac1d457f08007ef0e9743f33508b0974ec"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor-lod0-d746b191c0a2.glb",
+      "bytes": 11680,
+      "sha256": "d746b191c0a2153a151520ac322ee3a0b04d22fad5726f4b7885ae5d999d10c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor.collider.json",
+      "bytes": 1433,
+      "sha256": "c910023ce2b87204a03c383ba5ef0e1b04be854ecab7ed06b73ef17ebed69ebf"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps.collider.json",
+      "bytes": 188,
+      "sha256": "ddea78604dce0650bce684ca627ff977e25f9bdb548abaab44a4dc358253a253"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate-lod0-5b6e17a2c1b4.glb",
+      "bytes": 2616,
+      "sha256": "5b6e17a2c1b4693f2e5d02108128f1b8bdcb53525f052f8f4d5955fa97ecbce6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate.collider.json",
+      "bytes": 358,
+      "sha256": "6fd195c443b724358825affc2edf9de60226475dbd99e4d7510bb0a63b80c76c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/placement-support.json",
+      "bytes": 9070,
+      "sha256": "09f2049b91218aa0a18a30506b21000edcebbc1be5d55db5d91f4aede7f161d8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck-lod0-a46f3be890b0.glb",
+      "bytes": 2616,
+      "sha256": "a46f3be890b086955cf8c53ac2eb4907f9afb81df6adbd158529fc8b7a94fd6e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck.collider.json",
+      "bytes": 351,
+      "sha256": "cdd0260ac0c0708885586f59d28a49ba12b18d40172edef297c3484c9a838668"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment-lod0-2f5e0cfd9b32.glb",
+      "bytes": 13856,
+      "sha256": "2f5e0cfd9b321eeb399f200bc6749ff21f5818358e841ee26d462479179f6bc8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment.collider.json",
+      "bytes": 1624,
+      "sha256": "91f95410917318bee31dc1cc65bf2d1f592fda7608482cbb288e1b824284a6d5"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull-lod0-f3dd28e8052e.glb",
+      "bytes": 8632,
+      "sha256": "f3dd28e8052e71035c1ddebf778ca3618767959f9daaf4685613ed14850fed3c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull.collider.json",
+      "bytes": 1131,
+      "sha256": "3600163908142932105f264048af0d9ada0507981b0851b08bde28d9bcd45ca9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod0-711c36dfb48f.glb",
+      "bytes": 9560,
+      "sha256": "711c36dfb48fe9974cf0e3f1f84178c6719fc3a5913bbd911a38a72e0c565e02"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod1-27fee890e921.glb",
+      "bytes": 4988,
+      "sha256": "27fee890e921eb4aaf0a63cf42e9971c094498c15eaa12cef5d051a74dfbd4fb"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light.collider.json",
+      "bytes": 193,
+      "sha256": "56e30a111780670930c85e3839c626b8c5ddba63c45911fa6e152d458660871d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof-lod0-b85e2099940d.glb",
+      "bytes": 2628,
+      "sha256": "b85e2099940d3b887399b23aa747ab5cb44edb6fd3a4f1a195e1e2ddfad9300c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof.collider.json",
+      "bytes": 349,
+      "sha256": "bfb2d9ba0325222c12b11f387392dffca5c4a8f43d330a8597f1209397a5af7c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E-lod0-42db80062442.glb",
+      "bytes": 8080,
+      "sha256": "42db800624426679671a2ab93e2acfccf2a23985a1d33a0500fa40cf0680239b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E.collider.json",
+      "bytes": 975,
+      "sha256": "ac7ed1d0b354bdaa530f059fcfb50eb583790a0b33650bf1296b91f04bccd3bc"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N-lod0-3d2f5b8eff87.glb",
+      "bytes": 3268,
+      "sha256": "3d2f5b8eff8771f0d51ca801b84a230bf91402a22e0016f42d75808fe79a136b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N.collider.json",
+      "bytes": 347,
+      "sha256": "100df05c3c9435f90dba0e903905aabdb2bbfe5b559b471de735f291ed54f3f7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S-lod0-b0981124c063.glb",
+      "bytes": 8092,
+      "sha256": "b0981124c063d5ef89a85c8e20a739f1ac36f0e49f7a3f47877ebe1a53ffb122"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S.collider.json",
+      "bytes": 962,
+      "sha256": "0af088ac5209fd9e74221a08127c3fea0e3134256b9c46c9048cbf34a3a9c0ab"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W-lod0-bcf69c5a640a.glb",
+      "bytes": 3268,
+      "sha256": "bcf69c5a640a0bb60e01d5bbdd82063afdd97135515b0a0f8e974abe9c37469e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W.collider.json",
+      "bytes": 346,
+      "sha256": "28a2a52b16623485ca5dc8cafb4df6a6a162da38d082328dca20a4cda56a35e5"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/ceiling.collider.json",
+      "bytes": 2664,
+      "sha256": "350f3f5c0dbb95aebd875dc78601742611ba143f1facb272306e050c8c5589d2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/floor.collider.json",
+      "bytes": 360,
+      "sha256": "bbb6a02093183e3fdba643629b505fe7ff86f27fb30bf020018e760e69725920"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/lamps.collider.json",
+      "bytes": 203,
+      "sha256": "82863a2a5ac346faa825d591e6f9d2ee528b4cc4bc09965526e8cd6372a80eb7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/placement-support.json",
+      "bytes": 8036,
+      "sha256": "3bc8d3f0ae54a147db4799dfd041280f20a8903434ca8ca74f2e521e826fd6cd"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault-lod0-3348ff96e3c3.glb",
+      "bytes": 2616,
+      "sha256": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-vault.collider.json",
+      "bytes": 365,
+      "sha256": "27b7d1c813fd82483f29b86ff222dc4697ed87695f9aed0d26ff626b07ddd4a7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall-lod0-ea59f3fa58df.glb",
+      "bytes": 6876,
+      "sha256": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/relic-wall.collider.json",
+      "bytes": 823,
+      "sha256": "a7f42ab20ffe1e9a5963a2ca8ebf6047c88841e74a14b5048e6ecbc3f24a7209"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-E.collider.json",
+      "bytes": 990,
+      "sha256": "4831fb577f5ebdb33bef10de978e811f9c08c3e2cad68949b3dc944ccbbfd67e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N-lod0-9a3099167623.glb",
+      "bytes": 3268,
+      "sha256": "9a3099167623e367b0a1b78e4b934e72df96e8fb70c3bdc7333c39158220a1d9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-N.collider.json",
+      "bytes": 362,
+      "sha256": "e77223c5ef8f88a86adb03e6233e4a1c6b6d2699578d6aa54be605d3318e2cd9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-S.collider.json",
+      "bytes": 977,
+      "sha256": "ae349e8b4770e41663079e9154254006152c79453260e00abad09ae52059c836"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-ship-approach-0-2-extended/wall-W.collider.json",
+      "bytes": 983,
+      "sha256": "35c08a22cecea5a00aa630db347bf8ac7fc6ff70290fff408b50475cf90eaca2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/ceiling.collider.json",
+      "bytes": 2659,
+      "sha256": "96ed6235c0b876e63859bdb691a36b089f82fd585a50b09f928281d46ece8151"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/floor.collider.json",
+      "bytes": 355,
+      "sha256": "1181ed173f89b242ceb17c92d245fe9ce5d24d5d3864987a813b1e4a259f39e9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/lamps.collider.json",
+      "bytes": 198,
+      "sha256": "90dfc50c7fc17f4898263cac97286714a8d2108f17b9153542745adf1154ded1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/placement-support.json",
+      "bytes": 8659,
+      "sha256": "e6983ac84ecfb250216cbca3dd94439b9eaeb305c8dd619c97207fa74e53b097"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-vault-lod0-3348ff96e3c3.glb",
+      "bytes": 2616,
+      "sha256": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-vault.collider.json",
+      "bytes": 360,
+      "sha256": "91b35494f9b76091c45f241e98ce9c60079f9516e49737c7e50fbe3c39d8667e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-wall-lod0-ea59f3fa58df.glb",
+      "bytes": 6876,
+      "sha256": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/relic-wall.collider.json",
+      "bytes": 818,
+      "sha256": "71776a8ea1e5059e9bfcc4b386cad069c3c3c06bc9e46e564e976a12161f45e2"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-E.collider.json",
+      "bytes": 985,
+      "sha256": "c367093d99ba13324aaef6d69d43be16c73d19a6b9a9f23d8758930411ed7528"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-N.collider.json",
+      "bytes": 985,
+      "sha256": "36d30bc1a12758767297c0e434605c4e2ef45f84509ed7e38686fa5b8296cef0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-S.collider.json",
+      "bytes": 972,
+      "sha256": "ee6d9fa3c67183f8e72976035e98add82b5bd5a87b1a8720009746f1a9010101"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-W-lod0-c894fedd0397.glb",
+      "bytes": 8096,
+      "sha256": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-treasury-0-1-extended/wall-W.collider.json",
+      "bytes": 978,
+      "sha256": "373c16d87cae5e17892eccb4660d6eee5f104893c5b9bafdcb1ad8f7d55bf452"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling.collider.json",
+      "bytes": 2651,
+      "sha256": "82c1319d49b28910f06bd5247bc77084ca08adb8cf7ee9d10d7390264ba48c8d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor.collider.json",
+      "bytes": 347,
+      "sha256": "38c006d584493ad61a6c0df301067ced95e444fc1589aec3e5821cd49c5b6ad1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps.collider.json",
+      "bytes": 190,
+      "sha256": "57feb67a17c47ae3d66fdd97d4b0b91da4028a654629d619b6d62072a8337c0a"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament-lod0-25f3a7de2a23.glb",
+      "bytes": 26008,
+      "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament.collider.json",
+      "bytes": 3364,
+      "sha256": "4599504ea9ae696daa1a25c5dc705dc863c7fa090df69baa06ce88ffca541b14"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/placement-support.json",
+      "bytes": 9804,
+      "sha256": "0dedb5d56596db7e14cd71b08c92486ced3741996b9a502c5efaef2988758e5d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E.collider.json",
+      "bytes": 977,
+      "sha256": "69d2428f540f1d6173f1f0ffd78cfbb12cfbfb319aa476f182e74770565ce483"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N.collider.json",
+      "bytes": 977,
+      "sha256": "ee39e1e4f58f8edbbf77dde41c0ff6b6f3a6cc4b4d795db43bad0042f8886d4b"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S-lod0-e8c3f7c365c7.glb",
+      "bytes": 3268,
+      "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S.collider.json",
+      "bytes": 346,
+      "sha256": "5f6305f05b6743cc4782811902c5d3229a5c7e650c5a68f4eeb1d99c971edc8f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W-lod0-f78a05dacace.glb",
+      "bytes": 3268,
+      "sha256": "f78a05dacaced00d7e3857c46b191a7c8d7fd012dfa0376fd3a30e2a78ea241f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W.collider.json",
+      "bytes": 348,
+      "sha256": "92a3256e896bbe7db13a5a3d988b3882b4eb1d87d2d1db214a78b5bdfa3c7ed7"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition-lod0-10a2dea681e0.glb",
+      "bytes": 6876,
+      "sha256": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition.collider.json",
+      "bytes": 828,
+      "sha256": "d38edfba69f857791e4235d45811445f0657a8b4271bd4d676831e7e71b74cc4"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/ceiling-lod0-27a83f25f442.glb",
+      "bytes": 21296,
+      "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/ceiling.collider.json",
+      "bytes": 2651,
+      "sha256": "3e2b5db197e8a1ebc7ed6c7215b02aeea164e644389941df75bc315b7271b261"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/floor-lod0-09f237f64720.glb",
+      "bytes": 3268,
+      "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/floor.collider.json",
+      "bytes": 347,
+      "sha256": "2d87e789019684121ed6134b9b0a1ae69351b17faeb8646549bcf938ed894692"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps-lod0-7e2eb699341c.glb",
+      "bytes": 11968,
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps-lod1-12e83a6055ca.glb",
+      "bytes": 6192,
+      "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/lamps.collider.json",
+      "bytes": 190,
+      "sha256": "ca0d1b01507cb4a89f8ba2b37cad243f05993cd05bc7ed380e297408ddf886d8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/placement-support.json",
+      "bytes": 8651,
+      "sha256": "74cc89ea350171c435d67be7caa2d2e8b2aa61c4384b9f69ab3537c8e3c04bf8"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-vault-lod0-3348ff96e3c3.glb",
+      "bytes": 2616,
+      "sha256": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-vault.collider.json",
+      "bytes": 352,
+      "sha256": "84ca82ad040b0edc2849e556b6dbce9da483ba6dd0e533876d86e0c7d316f3c3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-wall-lod0-ea59f3fa58df.glb",
+      "bytes": 6876,
+      "sha256": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/relic-wall.collider.json",
+      "bytes": 810,
+      "sha256": "3dfaa51fc23edc970937f40b0d7d7d539fe7205740effd8f5c8719e460ab08e6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-E-lod0-1d953750d6ce.glb",
+      "bytes": 8080,
+      "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-E.collider.json",
+      "bytes": 977,
+      "sha256": "4941840e7e6ec4312c454f8c0bca60fa9775fba91d1bfd241e7268608a3fcc68"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-N-lod0-796036f8f4e5.glb",
+      "bytes": 8080,
+      "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-N.collider.json",
+      "bytes": 977,
+      "sha256": "46bcb47b6ee80b4d326d9b40d933c427fb641cf18a40ea3ecdd2ae0075f620d6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-S-lod0-50d70e526dda.glb",
+      "bytes": 8092,
+      "sha256": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-S.collider.json",
+      "bytes": 964,
+      "sha256": "e1f73d9656808d47fad00c8dcd38376d850fcb622469e9510d46373ae154a3ff"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-W-lod0-f78a05dacace.glb",
+      "bytes": 3268,
+      "sha256": "f78a05dacaced00d7e3857c46b191a7c8d7fd012dfa0376fd3a30e2a78ea241f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/wall-W.collider.json",
+      "bytes": 348,
+      "sha256": "6c969a415d674f8d4f5a83c18850ceaa70e29401324b1409132e02a4105566c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/workroom-partition-lod0-10a2dea681e0.glb",
+      "bytes": 6876,
+      "sha256": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r3-palace-west-treasury/workroom-partition.collider.json",
+      "bytes": 828,
+      "sha256": "9bdbfd77954848b9d79d7111619e5ab5ca7e604a7a54b1a79f06520caaeb7fbf"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+      "bytes": 379110,
+      "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+      "bytes": 588001,
+      "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+      "bytes": 39680,
+      "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png",
+      "bytes": 424517,
+      "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png",
+      "bytes": 664062,
+      "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png",
+      "bytes": 266462,
+      "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+      "bytes": 173058,
+      "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+      "bytes": 282419,
+      "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+      "bytes": 250619,
+      "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+      "bytes": 361441,
+      "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+      "bytes": 419682,
+      "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+      "bytes": 154031,
+      "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+      "bytes": 279484,
+      "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+      "bytes": 321174,
+      "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+      "bytes": 98244,
+      "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "bytes": 95720,
+      "sha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+      "bytes": 441,
+      "sha256": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      "bytes": 31324,
+      "sha256": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+      "bytes": 451,
+      "sha256": "d50f92bd16c495d7cd471e92c683618a7cbbe750b6c288c4b54ef1176b45c961"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb",
+      "bytes": 34336,
+      "sha256": "d638a7c7327cf8b52722bfc87f4bac34b2a8a0c2c048cb96e0db4cb8c6f7e9c4"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+      "bytes": 699,
+      "sha256": "952c4435eb313ba26bab7f61ce3629007d6424f89a7f9674b0605348358a73a6"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+      "bytes": 33032,
+      "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+      "bytes": 430,
+      "sha256": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb",
+      "bytes": 119784,
+      "sha256": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json",
+      "bytes": 436,
+      "sha256": "74766813f9cbbf7785f1ba8958ec1fe00cfa091b4df53f4b5f208ef4d333960d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb",
+      "bytes": 25252,
+      "sha256": "251769eb0e3d0076d1bcbef1063a1f49266a1b56c233724fe8f8afa093e32e6d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+      "bytes": 396,
+      "sha256": "b4a66a3367466cc5c5490c277da44c768ac36d2cc77fb9646dc39f341fa86f48"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb",
+      "bytes": 28316,
+      "sha256": "d67eb01260c9d5763c0df55603c262f961144060f421e1c682b6633a1bb63a2c"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+      "bytes": 396,
+      "sha256": "b14a9ee6f360df42722fae156a0f3132ccd5322f8154f5e1002a9c2f3b9ce41d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb",
+      "bytes": 25248,
+      "sha256": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json",
+      "bytes": 395,
+      "sha256": "fc0c9f602db97a32973a63d1aac18a1806c7b54b96fb77e3d87ce8a0636f5f60"
+    }
+  ],
+  "previewReceipts": [
+    "scale-r2/palace-r3/previews/palace-ship.json",
+    "scale-r2/palace-r3/previews/palace-treasury.json",
+    "scale-r2/palace-r3/previews/ship-interior-inspection.json"
+  ],
+  "worksets": {
+    "current": {
+      "chunks": [
+        "uw.c.connected.palace-guard-link",
+        "uw.c.connected.palace-processional-linked",
+        "uw.c.connected.r2-palace-palace-wing-1-2"
+      ],
+      "VFiles": 48,
+      "VBytes": 5306668,
+      "SFiles": 30,
+      "SBytes": 53760,
+      "placedCost": {
+        "uniqueResources": 69,
+        "uniqueBytes": 5261818,
+        "instances": 70,
+        "triangleInstances": 25036,
+        "primitiveInstances": 186
+      },
+      "N": "unbound; zero granted permissions"
+    },
+    "predicted": {
+      "chunks": [
+        "uw.c.connected.guard-vault-ring",
+        "uw.c.connected.palace-guard-link",
+        "uw.c.connected.palace-processional-linked",
+        "uw.c.connected.r2-palace-palace-wing-1-2",
+        "uw.c.connected.r2-palace-rest-2-2",
+        "uw.c.connected.r2-palace-ritual-1-1",
+        "uw.c.connected.r3-palace-ship-approach-0-2-extended"
+      ],
+      "VFiles": 88,
+      "VBytes": 5870548,
+      "SFiles": 70,
+      "SBytes": 132374,
+      "placedCost": {
+        "uniqueResources": 141,
+        "uniqueBytes": 5802638,
+        "instances": 155,
+        "triangleInstances": 58940,
+        "primitiveInstances": 395
+      },
+      "N": "unbound; zero granted permissions"
+    },
+    "total": {
+      "chunks": [
+        "uw.c.connected.guard-vault-ring",
+        "uw.c.connected.palace-guard-link",
+        "uw.c.connected.palace-processional-linked",
+        "uw.c.connected.r2-palace-gate-1-0",
+        "uw.c.connected.r2-palace-guard-2-1",
+        "uw.c.connected.r2-palace-palace-wing-1-2",
+        "uw.c.connected.r2-palace-palace-wing-2-0",
+        "uw.c.connected.r2-palace-rest-2-2",
+        "uw.c.connected.r2-palace-ritual-1-1",
+        "uw.c.connected.r3-palace-archives-0-0-extended",
+        "uw.c.connected.r3-palace-sealed-ship",
+        "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+        "uw.c.connected.r3-palace-treasury-0-1-extended",
+        "uw.c.connected.r3-palace-west-archives",
+        "uw.c.connected.r3-palace-west-treasury"
+      ],
+      "VFiles": 167,
+      "VBytes": 6560968,
+      "SFiles": 148,
+      "SBytes": 265878,
+      "placedCost": {
+        "uniqueResources": 281,
+        "uniqueBytes": 6504795,
+        "instances": 304,
+        "triangleInstances": 119108,
+        "primitiveInstances": 748
+      },
+      "N": "unbound; zero granted permissions"
+    }
+  },
+  "dynamicCandidates": [
+    {
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "instanceId": "uw.c.connected.palace-processional-linked.uw.c.native-fusion.palace-processional-linked.shell.sealed-gate.i00",
+      "assetId": "uw.c.native-fusion.palace-processional-linked.shell.sealed-gate",
+      "authority": "unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "instanceId": "uw.c.connected.guard-vault-ring.uw.c.native-fusion.guard-vault-ring.shell.core-gate.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate",
+      "authority": "unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "instanceId": "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r3-palace-sealed-ship.shell.locked-ship-gate.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.locked-ship-gate",
+      "authority": "unbound"
+    }
+  ],
+  "externalDonor": null,
+  "oversizeChunks": [],
+  "scope": "composed physical seam/route receipts and actual on-disk V/S estimates; retained base assembly receipts; not live path, network, GPU or authority"
+}

@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344380,
+  "sha256": "c40517863efb8222ee74df64f2d2d977d3e9760dd1678772c78d01276714516f",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      7.5,
+      -47.54999923706055
+    ]
+  ],
+  "scene": "r3-river-industrial-extended",
+  "region": "wall-N",
+  "dependencyHash": "500beb74798d813c3a62b71fba307c05e1dbd5b134f582c664977bd21fa6d992",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-industrial-extended.shell.wall-N.i00",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.020",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.021",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.022",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.023",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.024",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.025",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.026",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.027",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.028",
+    "uw.c.native-fusion.r3-river-industrial-extended.native.029"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

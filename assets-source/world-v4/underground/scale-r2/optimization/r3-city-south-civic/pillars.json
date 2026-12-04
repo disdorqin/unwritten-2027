@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-city-south-civic",
+  "region": "pillars",
+  "dependencyHash": "e3b97c6388fe666d744b9fc8d42442a0255c904ff2cce5b9944c496679802211",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-city-south-civic/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-city-south-civic.native.000",
+    "uw.c.native-fusion.r3-city-south-civic.native.001",
+    "uw.c.native-fusion.r3-city-south-civic.native.002",
+    "uw.c.native-fusion.r3-city-south-civic.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

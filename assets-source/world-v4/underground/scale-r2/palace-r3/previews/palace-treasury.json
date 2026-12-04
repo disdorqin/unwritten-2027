@@ -1,0 +1,23 @@
+{
+  "candidateOnly": true,
+  "chunks": [
+    "uw.c.connected.r3-palace-west-treasury"
+  ],
+  "cameraEyeLocal": [
+    24,
+    33,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    12,
+    40,
+    1.5
+  ],
+  "actualImportedMeshes": 22,
+  "previewOnlyFill": true,
+  "isolatedLockedInterior": false,
+  "sha256": "07aaaee587f34bcb3a20e4d7a1808848a718e4857626e5f88790109637625a94",
+  "mean": 40.755835069444444,
+  "std": 31.694212933699532,
+  "scope": "actual textured GLB CPU render, not live game screenshot"
+}

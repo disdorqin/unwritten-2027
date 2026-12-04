@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344436,
+  "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+  "boundsRender": [
+    [
+      0.0,
+      -0.6800000071525574,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      6.800000190734863,
+      -47.54999923706055
+    ]
+  ],
+  "scene": "r3-river-west-depot",
+  "region": "wall-N",
+  "dependencyHash": "a214cf7ae8abc31d95a5dcd95279f3b9ba30336fbd7d4c11a00168992932f0f5",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-west-depot.shell.wall-N.i00",
+    "uw.c.native-fusion.r3-river-west-depot.native.030",
+    "uw.c.native-fusion.r3-river-west-depot.native.031",
+    "uw.c.native-fusion.r3-river-west-depot.native.032",
+    "uw.c.native-fusion.r3-river-west-depot.native.033",
+    "uw.c.native-fusion.r3-river-west-depot.native.034",
+    "uw.c.native-fusion.r3-river-west-depot.native.035",
+    "uw.c.native-fusion.r3-river-west-depot.native.036",
+    "uw.c.native-fusion.r3-river-west-depot.native.037",
+    "uw.c.native-fusion.r3-river-west-depot.native.038",
+    "uw.c.native-fusion.r3-river-west-depot.native.039"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}
