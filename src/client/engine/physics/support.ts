@@ -20,7 +20,13 @@ export interface SupportCollider {
   walkable: boolean;
   /** Stable semantic id of the authoritative collider this mirrors. */
   canonicalId: string;
+  /** Asset-level stable identity retained across different placements. */
+  sourceCanonicalId?: string;
+  /** Exact yaw-rotated box footprint; footprint remains broadphase only. */
+  polygon?: readonly Point2[];
 }
+
+export type Point2 = readonly [east: number, north: number];
 
 export interface SupportQuery {
   east: number;
@@ -47,16 +53,30 @@ export interface SupportHit {
 export class SupportIndex {
   private readonly index = new CollisionSpatialIndex<SupportCollider>();
   private readonly byCanonical = new Map<string, SupportCollider>();
+  private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
 
   insert(collider: SupportCollider): void {
     if (!collider.canonicalId) throw new Error('canonicalId required');
+    this.remove(collider.id);
     this.byCanonical.set(collider.canonicalId, collider);
+    if (collider.sourceCanonicalId) {
+      const placements = this.bySourceCanonical.get(collider.sourceCanonicalId) ?? new Map<string, SupportCollider>();
+      placements.set(collider.id, collider);
+      this.bySourceCanonical.set(collider.sourceCanonicalId, placements);
+    }
     this.index.insert(collider.id, collider.footprint, collider);
   }
 
   remove(id: string): boolean {
     const c = this.index.value(id);
-    if (c) this.byCanonical.delete(c.canonicalId);
+    if (c) {
+      if (this.byCanonical.get(c.canonicalId) === c) this.byCanonical.delete(c.canonicalId);
+      if (c.sourceCanonicalId) {
+        const placements = this.bySourceCanonical.get(c.sourceCanonicalId);
+        placements?.delete(c.id);
+        if (!placements?.size) this.bySourceCanonical.delete(c.sourceCanonicalId);
+      }
+    }
     return this.index.remove(id);
   }
   get size(): number { return this.index.size; }
@@ -71,6 +91,7 @@ export class SupportIndex {
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c || !c.walkable) continue;
+      if (c.polygon && !pointInPolygon(q.east, q.north, c.polygon)) continue;
       const drop = q.heightH - c.topH;
       if (drop < -1e-6 || drop > q.maxDrop) continue;
       if (!best || c.topH > best.topH) {
@@ -82,7 +103,9 @@ export class SupportIndex {
 
   /** Named collider lookup by canonical id — used to bind visual to authority. */
   findByCanonical(canonicalId: string): SupportCollider | undefined {
-    return this.byCanonical.get(canonicalId);
+    const exact = this.byCanonical.get(canonicalId);
+    if (exact) return exact;
+    return [...(this.bySourceCanonical.get(canonicalId)?.values() ?? [])].sort((a, b) => a.id.localeCompare(b.id))[0];
   }
 
   /**
@@ -100,8 +123,32 @@ export class SupportIndex {
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c) continue;
-      if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025) return true;
+      if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025
+        && (!c.polygon || circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon))) return true;
     }
     return false;
   }
+}
+
+function pointInPolygon(e: number, n: number, polygon: readonly Point2[]): boolean {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i], [xj, yj] = polygon[j];
+    const crosses = (yi > n) !== (yj > n) && e < ((xj - xi) * (n - yi)) / (yj - yi) + xi;
+    if (crosses) inside = !inside;
+  }
+  return inside;
+}
+
+function circleIntersectsPolygon(e: number, n: number, radius: number, polygon: readonly Point2[]): boolean {
+  if (pointInPolygon(e, n, polygon)) return true;
+  const r2 = radius * radius;
+  for (let i = 0; i < polygon.length; i++) {
+    const [ax, ay] = polygon[i], [bx, by] = polygon[(i + 1) % polygon.length];
+    const dx = bx - ax, dy = by - ay;
+    const t = Math.max(0, Math.min(1, ((e - ax) * dx + (n - ay) * dy) / (dx * dx + dy * dy || 1)));
+    const x = ax + t * dx, y = ay + t * dy;
+    if ((e - x) ** 2 + (n - y) ** 2 <= r2) return true;
+  }
+  return false;
 }

@@ -126,7 +126,7 @@
         }
       },
       "collision": {
-        "uri": "collision/uw.town.town-landmark.tavern-surfaces.01.collision.json",
+        "uri": "unresolved://source-mismatch/uw.town.town-landmark.tavern-surfaces.01",
         "supportRequired": true
       },
       "anchors": [],

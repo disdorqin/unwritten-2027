@@ -31,12 +31,17 @@ try {
     }
   }
 
+  // Collision capture is attributable only through an explicit source binding.
+  // A name substring is not provenance: the goal-a fixture GLB called
+  // "tavern-surfaces" is not the legacy Scene/tavern builder at THREE
+  // [159,16,-230], so its sidecar must remain unresolved until a matching
+  // visual/source revision is exported.
+  const sourceBindings = new Map();
   const emitted = [];
   const blocked = [];
   for (const { asset, chunkId, module } of unresolved) {
-    // Only tavern-surfaces has a directly attributable real mounted group with
-    // explicit builder collision. Other town-fill builders expose none.
-    const group = module.includes('tavern') ? supportGroups.find(item => item.path === 'Scene/tavern') : undefined;
+    const binding = sourceBindings.get(asset.assetId);
+    const group = binding && supportGroups.find(item => item.path === binding.path && item.uuid === binding.uuid);
     if (group && (group.floors.length || group.colliders.length)) {
       const sidecar = {
         schemaVersion: 1,
@@ -53,7 +58,9 @@ try {
       continue;
     }
     blocked.push({ assetId: asset.assetId, chunkId, module,
-      reason: 'Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented.' });
+      reason: binding
+        ? 'Explicitly bound legacy source group/UUID is absent or has no builder collision; sidecar not invented.'
+        : 'No reviewed source-path/revision/UUID binding exists; capture data is not transferable by matching asset/module names.' });
   }
 
   const report = {
@@ -63,7 +70,7 @@ try {
     sourceUrl: url.href,
     realGroups: supportGroups.map(item => ({ path: item.path, uuid: item.uuid, floors: item.floors.length, colliders: item.colliders.length })),
     emitted, blocked,
-    honestyNote: 'Only tavern-surfaces received a real userData sidecar. Remaining town-fill assets stay unresolved and are NOT declared walkable. A fixed SHA 54889ab30390d96bbffe83863d5be694feebf302 contract.',
+    honestyNote: 'Only assets with reviewed exact source bindings may receive captured collision. Scene/tavern capture is not bound to the goal-a-tavern-surfaces fixture GLB; that asset remains unresolved until visual/source alignment is proven.',
   };
   mkdirSync(OUT, { recursive: true });
   writeFileSync(resolve(OUT, 'b-sidecar-report.json'), JSON.stringify(report, null, 2));

@@ -64,6 +64,70 @@ test('R01/R02 real B sidecar converts THREE floor to ENH support footprint', () 
   assert.equal(resolved.floors[0].walkable, true);
   assert.equal(resolved.blockers[0].walkable, false);
   assert.equal(resolved.floors[0].topH, 5.72);
+  const legacyWorld = toSupportColliders(sidecar, 'placement-attempt', {
+    position: [999, 888, 777], rotation: [0, 0, 0, 1], scale: [2, 3, 4],
+  });
+  assert.equal(legacyWorld.floors[0].footprint.west, resolved.floors[0].footprint.west,
+    'v1 world-space sidecars are never transformed a second time');
+});
+
+test('R04 v2 local yaw boxes transform once and keep exact polygon traversal', () => {
+  const id = 'uw.test.local-building';
+  const local = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',
+    frame: { space: 'instance-local', axes: 'ENH' },
+    floors: [{ min: [-2, -1, 0], max: [2, 1, 0.2] }],
+    colliders: [{ min: [-2, -1, 0], max: [2, 1, 2] }],
+  }, id);
+  const q = [0, 0, Math.sin(Math.PI / 8), Math.cos(Math.PI / 8)] as [number, number, number, number];
+  const placed = toSupportColliders(local, `${id}.i01`, { position: [10, 20, 5], rotation: q, scale: [2, 1, 1] });
+  const floor = placed.floors[0], blocker = placed.blockers[0];
+  assert.equal(floor.topH, 5.2);
+  assert.ok(floor.footprint.east - floor.footprint.west > 6.9);
+  assert.notEqual(floor.canonicalId, placed.floors[0].sourceCanonicalId, 'placement id differs from source semantic id');
+  const support = new SupportIndex(); support.insert(floor); support.insert(blocker);
+  assert.equal(support.query({ east: 10, north: 20, heightH: 6, maxDrop: 2 })?.topH, 5.2);
+  // This point is in the rotated box's broadphase AABB corner, not the exact polygon.
+  assert.equal(support.query({ east: 13.4, north: 23.4, heightH: 6, maxDrop: 2 }), null);
+  assert.equal(support.bodyBlocked({ east: 13.4, north: 23.4, radius: 0, standH: 4, bodyHeight: 1.8 }), false,
+    'expanded broadphase AABB must not become a false wall');
+  assert.equal(support.bodyBlocked({ east: 10, north: 20, radius: 0, standH: 4, bodyHeight: 1.8 }), true);
+});
+
+test('R04 v2 world ENH uses no instance transform and rejects unsupported tilt', () => {
+  const id = 'uw.test.world';
+  const world = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',
+    frame: { space: 'world', axes: 'ENH' }, floors: [{ min: [159, 223, 16], max: [167, 237, 16.9] }], colliders: [],
+  }, id);
+  const placed = toSupportColliders(world, `${id}.i01`, { position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [2, 2, 2] });
+  assert.deepEqual(placed.floors[0].footprint, { west: 159, east: 167, south: 223, north: 237 });
+  const tilted = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [{ min: [0, 0, 0], max: [1, 1, 0.1] }], colliders: [],
+  }, id);
+  assert.throws(() => toSupportColliders(tilted, `${id}.tilted`, {
+    position: [0, 0, 0], rotation: [Math.sin(Math.PI / 8), 0, 0, Math.cos(Math.PI / 8)], scale: [1, 1, 1],
+  }), /unsupported tilted instance-local collision/);
+  assert.throws(() => parseCollisionSidecar({ schemaVersion: 2, assetId: id, floors: [], colliders: [] }, id), /requires frame/);
+});
+
+test('R04 same local asset can mount at translated/rotated placements and unload independently', () => {
+  const id = 'uw.test.repeated-local';
+  const local = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',
+    frame: { space: 'instance-local', axes: 'ENH' },
+    floors: [{ min: [-1, -2, 0], max: [1, 2, 0.1] }], colliders: [],
+  }, id);
+  const a = toSupportColliders(local, `${id}.i01`, {
+    position: [10, 20, 3], rotation: [0, 0, 0, 1], scale: [1, 1, 1],
+  });
+  const b = toSupportColliders(local, `${id}.i02`, {
+    position: [100, 200, 7], rotation: [0, 0, Math.sin(Math.PI / 4), Math.cos(Math.PI / 4)], scale: [2, 1, 1],
+  });
+  const support = new SupportIndex(); support.insert(a.floors[0]); support.insert(b.floors[0]);
+  assert.equal(support.query({ east: 10, north: 20, heightH: 4, maxDrop: 2 })?.colliderId, a.floors[0].id);
+  assert.equal(support.query({ east: 100, north: 200, heightH: 8, maxDrop: 2 })?.colliderId, b.floors[0].id);
+  assert.notEqual(a.floors[0].canonicalId, b.floors[0].canonicalId);
+  assert.equal(support.remove(a.floors[0].id), true);
+  assert.equal(support.query({ east: 10, north: 20, heightH: 4, maxDrop: 2 }), null);
+  assert.equal(support.query({ east: 100, north: 200, heightH: 8, maxDrop: 2 })?.colliderId, b.floors[0].id);
 });
 
 test('R02 unresolved collision URI is blocked and grants NO support', () => {
@@ -179,6 +243,35 @@ test('R02 real sidecar => mounted with real scene entities and support colliders
   assert.equal(r.runtime.blockers, 32);
   assert.equal(d.support.size, 33);
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
+});
+
+test('R04 blocker-only sidecar is consumed even when supportRequired=false', async () => {
+  const uri = 'collision/wall-only.json', id = 'uw.town.town-core.town-fill-pinewood.01';
+  const wall = { schemaVersion: 2, assetId: id, source: 'fixture', frame: { space: 'world', axes: 'ENH' },
+    floors: [], colliders: [{ min: [2, 2, 0], max: [3, 3, 2] }] };
+  const d = makeDeps({ sidecars: new Map([[uri, wall]]) });
+  const reg = miniRegistry({ collisionUri: uri });
+  reg.chunks[0].assets[0].collision.supportRequired = false;
+  d.loader.index(reg);
+  const r = await d.loader.mountChunk('town-core');
+  assert.equal(r.state, 'mounted');
+  assert.equal(r.runtime.colliders, 0);
+  assert.equal(r.runtime.blockers, 1);
+  assert.equal(d.support.size, 1);
+  assert.equal(d.support.bodyBlocked({ east: 2.5, north: 2.5, radius: 0.1, standH: 0, bodyHeight: 1.8 }), true);
+});
+
+test('R04 repeated placements have unique canonical IDs and independent unmount', () => {
+  const sidecar = parseCollisionSidecar(pinewoodSidecar, 'uw.town.town-core.town-fill-pinewood.01');
+  const a = toSupportColliders(sidecar, 'placement-a'), b = toSupportColliders(sidecar, 'placement-b');
+  const support = new SupportIndex();
+  support.insert(a.floors[0]); support.insert(b.floors[0]);
+  assert.notEqual(a.floors[0].canonicalId, b.floors[0].canonicalId);
+  assert.equal(a.floors[0].sourceCanonicalId, b.floors[0].sourceCanonicalId);
+  assert.equal(support.size, 2);
+  assert.equal(support.remove(a.floors[0].id), true);
+  assert.equal(support.size, 1);
+  assert.equal(support.findByCanonical(a.floors[0].sourceCanonicalId!)?.id, b.floors[0].id);
 });
 
 test('R02 unresolved sidecar => visible but BLOCKED, NO support, never walkable', async () => {

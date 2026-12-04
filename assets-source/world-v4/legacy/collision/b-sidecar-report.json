@@ -137,15 +137,7 @@
       "colliders": 6
     }
   ],
-  "emitted": [
-    {
-      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
-      "chunkId": "town-landmark",
-      "floors": 30,
-      "colliders": 92,
-      "kind": "real-userData"
-    }
-  ],
+  "emitted": [],
   "blocked": [
     {
       "assetId": "uw.town.town-core.town-fill-b1.01",
@@ -242,7 +234,13 @@
       "chunkId": "town-landmark",
       "module": "landmark-station",
       "reason": "Real mounted builder exposes no explicit floors/colliders; terrain sampler remains the canonical footing. Sidecar not invented."
+    },
+    {
+      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
+      "chunkId": "town-landmark",
+      "module": "goal-a-tavern-surfaces",
+      "reason": "Scene/tavern capture is not bound to this GLB source builder/revision; collision URI intentionally unresolved."
     }
   ],
-  "honestyNote": "Only tavern-surfaces received a real userData sidecar. Remaining town-fill assets stay unresolved and are NOT declared walkable. A fixed SHA 54889ab30390d96bbffe83863d5be694feebf302 contract."
+  "honestyNote": "Only assets with reviewed exact source bindings may receive captured collision. Scene/tavern capture is not bound to the goal-a-tavern-surfaces fixture GLB; that asset remains unresolved until visual/source alignment is proven."
 }

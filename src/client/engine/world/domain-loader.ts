@@ -143,9 +143,7 @@ export class DomainLoader {
     for (const chunk of registry.chunks) {
       if (this.slots.has(chunk.chunkId)) continue; // idempotent re-index
       // coverageRequired comes from the REAL support contract, never a blanket false.
-      const coverageRequired = chunk.assets.some(
-        (a) => a.collision.supportRequired && !isUnresolvedUri(a.collision.uri),
-      );
+      const coverageRequired = chunk.assets.some((a) => !isUnresolvedUri(a.collision.uri));
       this.deps.planner.register({
         owner: chunk.domainId,
         id: chunk.chunkId,
@@ -250,25 +248,21 @@ export class DomainLoader {
       if (!staged.loads.some((l) => l.key === key)) staged.loads.push({ key, entry: container });
       this.deps.containers.acquire(key);
 
-      // Support gate — resolved BEFORE any scene mutation. A missing/unresolved
-      // sidecar is recorded as blocked and grants NO footing, but the visual is
-      // still mounted so the world is VISIBLE; the chunk is marked `blocked`
-      // (never `mounted`/traversable). Visual and support readiness are separate.
-      let support: ResolvedSupport | undefined;
-      if (asset.collision.supportRequired) {
+      // Consume every declared sidecar, including blocker-only assets where
+      // supportRequired=false. Floors and blockers have independent readiness.
+      if (!isUnresolvedUri(asset.collision.uri)) {
         try {
-          support = await this.resolveSupport(asset, inst.instanceId);
-        } catch (err) {
-          slot.blocked.push(`${asset.assetId}: support ${String(err)}`);
-        }
-        if (!support || support.floors.length === 0) {
-          if (!slot.blocked.some((b) => b.startsWith(`${asset.assetId}: support`))) {
-            slot.blocked.push(`${asset.assetId}: supportRequired but no walkable floor`);
-          }
-          support = undefined;
-        } else {
+          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform);
           staged.colliders.push(...support.floors, ...support.blockers);
+          if (support.truncated) slot.blocked.push(`${asset.assetId}: blocker sidecar truncated at runtime cap`);
+          if (asset.collision.supportRequired && support.floors.length === 0) {
+            slot.blocked.push(`${asset.assetId}: supportRequired but sidecar contains no walkable floor`);
+          }
+        } catch (err) {
+          slot.blocked.push(`${asset.assetId}: collision ${String(err)}`);
         }
+      } else if (asset.collision.supportRequired) {
+        slot.blocked.push(`${asset.assetId}: unresolved collision URI (support unavailable)`);
       }
 
       // Instantiate semantic root off-scene and apply the ENH transform.
@@ -293,13 +287,10 @@ export class DomainLoader {
     return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri };
   }
 
-  private async resolveSupport(asset: CompiledAsset, instanceId: string): Promise<ResolvedSupport> {
-    if (isUnresolvedUri(asset.collision.uri)) {
-      throw new Error(`unresolved collision URI (not walkable)`);
-    }
+  private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform): Promise<ResolvedSupport> {
     const raw = await this.fetchSidecar(asset.collision.uri);
     const sidecar = parseCollisionSidecar(raw, asset.assetId);
-    return toSupportColliders(sidecar, instanceId);
+    return toSupportColliders(sidecar, instanceId, transform);
   }
 
   private applyTransform(root: Entity, t: Transform): void {
@@ -309,7 +300,8 @@ export class DomainLoader {
     root.setLocalPosition(r[0], r[1], r[2]);
     const rq = quatToRender(q);
     root.setLocalRotation(rq[0], rq[1], rq[2], rq[3]);
-    root.setLocalScale(t.scale[0], t.scale[1], t.scale[2]);
+    // Manifest scale is E/N/H; render scale is X/Y/Z = E/H/N.
+    root.setLocalScale(t.scale[0], t.scale[2], t.scale[1]);
   }
 
   /** One synchronous commit: scene children + support colliders swap together. */
