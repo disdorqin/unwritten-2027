@@ -11,7 +11,7 @@ def load(name,file):
     s=importlib.util.spec_from_file_location(name,Path(__file__).with_name(file))
     m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 L=load('link','underground-mine-camp-link.py');F,B,C=L.F,L.B,L.C
-Z=load('finish','underground-finish.py')
+Z=load('finish','underground-finish.py');B.PALETTE.update(Z.B.PALETTE)
 CAP=load('capacity','underground-capacity.py')
 CITY=load('city','underground-city-assembly.py')
 SIZE=48.;MID=24.;DIR={'W':(-1,0),'E':(1,0),'S':(0,-1),'N':(0,1)}
@@ -105,11 +105,11 @@ def furnishing(m,kind):
         if kind in ('treasury','ship-approach'):
             # Closed relic display chamber, never a new collectible or
             # passage into the original locked core.
-            m.wall('relic-wall',24,41,0,12,.4,4.2,'stone')
-            for e in (18,30):m.wall('relic-wall',e,44,0,.4,6,4.2,'stone')
-            m.wall('relic-wall',24,47,0,12,.4,4.2,'stone')
-            m.box('relic-vault','iron',24,44,1.2,6,3,2.4,'blocker')
-            m.anchor('sealed-relic-view',[24,38,0]);m.route('sealed-relic-return',[[24,24,0],[24,38,0],[24,24,0]])
+            m.wall('relic-wall',12,41,0,12,.4,4.2,'stone')
+            for e in (6,18):m.wall('relic-wall',e,44,0,.4,6,4.2,'stone')
+            m.wall('relic-wall',12,47,0,12,.4,4.2,'stone')
+            m.box('relic-vault','iron',12,44,1.2,6,3,2.4,'blocker')
+            m.anchor('sealed-relic-view',[12,39.4,0]);m.route('sealed-relic-return',[[24,24,0],[24,39.4,0],[12,39.4,0],[24,39.4,0],[24,24,0]])
     elif kind=='rest':
         for e in (10,38):
             for n in (8,40):B.bed(m,'rest',e,n,0);B.table(m,'rest',e+2,n,0)
@@ -151,7 +151,8 @@ def emit(m):
     B.preview(m,out/'plan-preview.png')
     # Near geometry preview of the authored shell, explicitly not a game
     # screenshot. Native textured view uses existing Cycles adapter later.
-    eye=[24,20,1.65];target=[24,32,2.]
+    if m.name.startswith('r2-city-house-'):eye=[4.5,.85,1.65];target=[4.5,7.6,1.6]
+    else:eye=[24,20,1.65];target=[24,32,2.]
     B.near_preview(m,out/'shell-near-preview.png',eye,target)
     base,man,r,c=L.load_pack(m.name,True)
     paths={B.ROOT/'public'/l['uri'].lstrip('/') for a in man['assets'] for l in a['visual']['lods']}
@@ -350,5 +351,89 @@ def river():
     lookup={tuple(c['xy']):c['pack'] for c in cells}
     extras=[('river-transfer',[48,66.5,0],None),('cave-falls',[48,162.75,0],None)]
     return write_world('river',domain,cells,None,extras,[(lookup[(0,1)],'river-transfer',[48,72,0],'E'),(lookup[(0,3)],'cave-falls',[48,168,0],'E')],dict(originalDepthCandidates=['native-assembly/depth-minus140-to-minus165','native-assembly/depth-minus165-to-minus190'],depthAuthority='not mounted; original analytic slopes untouched'))
+def house(kind):
+    name='r2-city-house-'+kind
+    if kind=='residence':
+        m=Z.house(Z.H.residence(),8,10,2);m.name=name;m.domain='underground/warrior-city';return m
+    m=B.Model(name,'underground/warrior-city','vki_rooms_dwarf.py');m.native=[]
+    r='interior';p=Z.X.enclosure(m,r,0,9,0,9,ceiling=3.8)
+    m.slab('porch',3,6,-2,0,0,'stone')
+    m.box('door-leaf','wood',3.82,.69,1.1,.12,1.4,2.2,'dynamic',False,'leaf')
+    m.room(r,[[0,0,0],[9,9,3.8]])
+    m.anchor('hinge',[3.82,0,0]);m.anchor('entry',[4.5,-1.4,0]);m.anchor('return',[4.5,-1.4,0]);m.anchor(kind,[4.5,7.6,0])
+    m.portal('porch',r,p,1.5,2.25,'dynamicDoor')
+    m.route('use-and-return',[[4.5,-1.4,0],[4.5,7.6,0],[4.5,-1.4,0]])
+    if kind=='bath':
+        for e in (1.65,7.35):
+            m.box('bath-basin','stone',e,5.8,.24,2.3,3.5,.48,'blocker')
+            m.box('bath-water','water',e,5.8,.49,1.9,3.1,.025,'decor')
+            for n in (4.1,7.5):m.box('bath-basin','stone',e,n,.51,2.3,.24,.15,'blocker')
+            for x in (e-1.05,e+1.05):m.box('bath-basin','stone',x,5.8,.51,.20,3.5,.15,'blocker')
+            attach(m,r,'Prop_Mine_Bench',e,1.6,0,0,(.8,.8,.8),tag='bath-bench')
+        m.extra['kinds']={'bath-water':'continuous-visual'}
+    elif kind=='guard':
+        for e in (1.4,7.6):
+            B.bed(m,r,e,4.,0);B.bed(m,r,e,7.,0)
+        B.table(m,r,1.6,1.7,0,1.6,.7);attach(m,r,'Prop_Mine_ToolRack',7.5,1.5,0,0,(.75,.75,.75),tag='guard-rack')
+    elif kind=='workshop':
+        for e in (1.65,7.35):
+            attach(m,r,'Prop_Mine_Bench',e,3.1,0,0,(.85,.85,.85),tag='workbench')
+        attach(m,r,'Prop_Forge_Dwarf',1.65,7.2,0,0,(.65,.65,.75),tag='forge')
+        attach(m,r,'Prop_Anvil_Dwarf',7.35,7.2,0,0,(.85,.85,.85),tag='anvil')
+    else:raise ValueError(kind)
+    for e in (1.1,7.9):m.lamp(r,e,4.5,2.8)
+    m.extra.update(use=kind,doorState='open-preview; unbound',kinds={**m.extra.get('kinds',{}),'door-leaf':'dynamic-interactive'})
+    return Z.house(m,9,9)
+def city():
+    domain='underground/warrior-city';cells=[];extras=[];seams=[]
+    homes={k:house(k) for k in ('bath','guard','workshop','residence')}
+    for m in homes.values():emit(m)
+    layout={(0,0):('market',['workshop','bath']),(1,0):('civic',['guard','workshop']),(2,0):('gate',[]),(0,1):('residential',['residence','residence']),(1,1):('civic',[]),(2,1):('market',['bath','guard'])}
+    origin=[-51.5,-96.]
+    for (x,y),(kind,buildings) in sorted(layout.items()):
+        sides=[s for s,(dx,dy) in DIR.items() if (x+dx,y+dy) in layout]
+        if (x,y)==(1,1):sides+=['N']
+        if (x,y)==(2,0):sides+=['E']
+        opens=plain_open(sides)
+        m=model('city-'+kind+'-'+str(x)+'-'+str(y),domain,'vki_rooms_dwarf.py')
+        offsets=[];holes=[]
+        for i,k in enumerate(buildings):
+            e=3.5+32*i;n=29.5;w,d=(8,10) if k=='residence' else (9,9)
+            offsets.append((k,e,n,w,d));holes.append((e,n,e+w,n+d))
+        shell(m,opens,9.,holes,stone=True)
+        # The new buildings own their interior support, and no column or
+        # furniture is allowed inside their building envelopes.
+        m.native=[p for p in m.native if not any(a-1.5<p['position'][0]<c+1.5 and b-1.5<p['position'][1]<d+1.5 for a,b,c,d in holes)]
+        # South-side distinct market, civic, gate, residential street furnishings.
+        for e in (8,16,32,40):
+            if kind in ('market','civic'):
+                B.table(m,'street-fixtures',e,9,0,2.8,1.2)
+                attach(m,'street-fixtures','Prop_Mine_Bench',e,13,0,0,tag='stall')
+            else:attach(m,'street-fixtures','Prop_Statue_DwarfKing' if kind=='gate' else 'Prop_Brazier_Dwarf',e,9,0,0,tag=kind)
+        open_routes(m,opens)
+        off=[origin[0]+48*x,origin[1]+48*y,0]
+        for j,(k,e,n,w,d) in enumerate(offsets):
+            center=e+w/2;entry=[center,n-1.4,0]
+            q=[[24,24,0],[center,24,0],entry];m.route('house-approach-'+str(j),q+q[-2::-1])
+            tag=m.name+'-house-'+str(j)
+            extras.append((homes[k].name,[off[0]+e,off[1]+n,0],tag))
+            seams.append((m.name,tag,[off[0]+center,off[1]+n,0],'N'))
+            m.portal('room',tag,[center,n,0],1.4,2.25,'dynamicDoor')
+        m.extra.update(function=kind,localPorts=opens,buildings=[dict(use=k,offset=[e,n,0]) for k,e,n,w,d in offsets],authority='unbound')
+        emit(m);cells.append(dict(pack=m.name,offset=off,xy=[x,y],kind=kind,opens=opens))
+    lookup={tuple(c['xy']):c['pack'] for c in cells}
+    extras.append(('dwarf-column-hall',[92.5,-87.6,0],None))
+    seams.extend([(lookup[(1,1)],'warrior-terraces-linked',[20.5,0,0],'N'),(lookup[(2,0)],'dwarf-column-hall',[92.5,-72,0],'E')])
+    return write_world('city',domain,cells,select('warrior-city-connected'),extras,seams,dict(newAccessibleBuildings=8,previousCBuildings=9,existingDonorHomes=2,donorPolicy='retain original pinned donor homes and threshold evidence; no duplicate D binaries',cityGateCandidate='dwarf-column-hall',scope='three functional districts + prior three terraces; no original palace/forge authority bound'))
+def palace():
+    domain='underground/palace'
+    # Eight actual new connected rooms and original joined processional and
+    # guard halls. No alternate entry into the locked original core.
+    layout={(0,0):'archives',(1,0):'gate',(2,0):'palace-wing',(0,1):'treasury',(1,1):'ritual',(2,1):'guard',(0,2):'ship-approach',(1,2):'palace-wing',(2,2):'rest'}
+    # Keep sealed relic wall away from a through-route; only peripheral
+    # relic chamber, never intersect the north portal.
+    cells=grid(domain,'palace',layout,[-58,-144],{(1,2):['N']},stone=True)
+    lookup={tuple(c['xy']):c['pack'] for c in cells}
+    return write_world('palace',domain,cells,select('palace-guard-connected'),(),[(lookup[(1,2)],'palace-processional-linked',[14,0,0],'N')],dict(sealedCore='original guard-vault-ring unchanged, plus separate non-interactive sealed relic exterior',cityInterface='local south gate candidate only, no cross-domain authority'))
 if __name__=='__main__':
     globals()[sys.argv[1]]()

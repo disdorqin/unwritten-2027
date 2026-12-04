@@ -1,0 +1,180 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "bath-basin": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.bath-basin.i00"
+    ],
+    "bath-water": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.bath-water.i00"
+    ],
+    "door-leaf": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.interior.i00",
+      "uw.c.native-fusion.r2-city-house-bath.native.000",
+      "uw.c.native-fusion.r2-city-house-bath.native.001"
+    ],
+    "porch": [
+      "uw.c.native-fusion.r2-city-house-bath.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "bath-basin",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-basin-lod0-ea8a8c3667a5.glb",
+          "file": "bath-basin-lod0-ea8a8c3667a5.glb",
+          "sha256": "ea8a8c3667a58782ddb33ac49d9d139024c6dda6f84e33af7341f3f92256086a",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-basin-lod0-ea8a8c3667a5.glb",
+          "file": "bath-basin-lod0-ea8a8c3667a5.glb",
+          "sha256": "ea8a8c3667a58782ddb33ac49d9d139024c6dda6f84e33af7341f3f92256086a",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14100
+        }
+      ]
+    },
+    {
+      "region": "bath-water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-water-lod0-5ace33450743.glb",
+          "file": "bath-water-lod0-5ace33450743.glb",
+          "sha256": "5ace334507438b86dbb41b20339a62b7548658caf0c4472e5ce477973208eef2",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-water-lod0-5ace33450743.glb",
+          "file": "bath-water-lod0-5ace33450743.glb",
+          "sha256": "5ace334507438b86dbb41b20339a62b7548658caf0c4472e5ce477973208eef2",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4100
+        }
+      ]
+    },
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/interior-lod0-3b3b46a157ad.glb",
+          "file": "interior-lod0-3b3b46a157ad.glb",
+          "sha256": "3b3b46a157ad81e87f7cd1c00622f73835f0ab7e101c654e5c8abf20233f4210",
+          "triangles": 540,
+          "materials": 9,
+          "bytes": 67388
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/interior-lod1-b7af5085b54d.glb",
+          "file": "interior-lod1-b7af5085b54d.glb",
+          "sha256": "b7af5085b54d663d12905d5ad05fa94567d55e103aaaa7bf0255b597495eb5b7",
+          "triangles": 492,
+          "materials": 8,
+          "bytes": 61604
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-bath/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 2,
+  "nativeInstanceTriangles": 1768,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

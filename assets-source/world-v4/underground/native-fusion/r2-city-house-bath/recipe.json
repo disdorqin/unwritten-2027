@@ -1,0 +1,1459 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "interior",
+      "mat": "floor",
+      "c": [
+        4.5,
+        4.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        9,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        0,
+        4.5,
+        1.9
+      ],
+      "s": [
+        0.28,
+        9,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        9,
+        4.5,
+        1.9
+      ],
+      "s": [
+        0.28,
+        9,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        4.5,
+        9,
+        1.9
+      ],
+      "s": [
+        9,
+        0.28,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        0.65,
+        0,
+        1.9
+      ],
+      "s": [
+        1.3,
+        0.28,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        3.1,
+        0,
+        1.9
+      ],
+      "s": [
+        1.3,
+        0.28,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        1.875,
+        0,
+        0.56
+      ],
+      "s": [
+        1.15,
+        0.28,
+        1.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        1.875,
+        0,
+        3.05
+      ],
+      "s": [
+        1.15,
+        0.28,
+        1.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "glass",
+      "c": [
+        1.875,
+        0,
+        1.71
+      ],
+      "s": [
+        1.15,
+        0.075,
+        1.18
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "glazed-window"
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        1.3,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        2.45,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        1.875,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        1.875,
+        -0.17,
+        1.12
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        1.875,
+        -0.17,
+        2.3
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        1.875,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        1.875,
+        -0.26,
+        1.04
+      ],
+      "s": [
+        1.45,
+        0.42,
+        0.13
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        5.9,
+        0,
+        1.9
+      ],
+      "s": [
+        1.3,
+        0.28,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        8.35,
+        0,
+        1.9
+      ],
+      "s": [
+        1.3,
+        0.28,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        7.125,
+        0,
+        0.56
+      ],
+      "s": [
+        1.15,
+        0.28,
+        1.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "plaster",
+      "c": [
+        7.125,
+        0,
+        3.05
+      ],
+      "s": [
+        1.15,
+        0.28,
+        1.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "glass",
+      "c": [
+        7.125,
+        0,
+        1.71
+      ],
+      "s": [
+        1.15,
+        0.075,
+        1.18
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "glazed-window"
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        6.55,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        7.7,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        7.125,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        0.08,
+        0.14,
+        1.3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        7.125,
+        -0.17,
+        1.12
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        7.125,
+        -0.17,
+        2.3
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        7.125,
+        -0.17,
+        1.71
+      ],
+      "s": [
+        1.31,
+        0.14,
+        0.09
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "stone",
+      "c": [
+        7.125,
+        -0.26,
+        1.04
+      ],
+      "s": [
+        1.45,
+        0.42,
+        0.13
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "wood",
+      "c": [
+        4.5,
+        0,
+        3.025
+      ],
+      "s": [
+        1.5,
+        0.28,
+        1.55
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        3.68,
+        -0.16,
+        1.125
+      ],
+      "s": [
+        0.12,
+        0.18,
+        2.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        5.32,
+        -0.16,
+        1.125
+      ],
+      "s": [
+        0.12,
+        0.18,
+        2.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        -0.16,
+        2.32
+      ],
+      "s": [
+        1.8,
+        0.2,
+        0.16
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "rock",
+      "c": [
+        4.5,
+        4.5,
+        3.98
+      ],
+      "s": [
+        9.22,
+        9.22,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        0.4,
+        4.5,
+        3.64
+      ],
+      "s": [
+        0.28,
+        8.7,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        0.4,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        0.4,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        8.6,
+        4.5,
+        3.64
+      ],
+      "s": [
+        0.28,
+        8.7,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        8.6,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        8.6,
+        2.1,
+        2.5
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        1,
+        3.64
+      ],
+      "s": [
+        8.6,
+        0.28,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "beam",
+      "c": [
+        4.5,
+        8,
+        3.64
+      ],
+      "s": [
+        8.6,
+        0.28,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "porch",
+      "mat": "stone",
+      "c": [
+        4.5,
+        -1.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "door-leaf",
+      "mat": "wood",
+      "c": [
+        3.82,
+        0.69,
+        1.1
+      ],
+      "s": [
+        0.12,
+        1.4,
+        2.2
+      ],
+      "role": "dynamic",
+      "detail": false,
+      "tag": "leaf"
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        1.65,
+        5.8,
+        0.24
+      ],
+      "s": [
+        2.3,
+        3.5,
+        0.48
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-water",
+      "mat": "water",
+      "c": [
+        1.65,
+        5.8,
+        0.49
+      ],
+      "s": [
+        1.9,
+        3.1,
+        0.025
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        1.65,
+        4.1,
+        0.51
+      ],
+      "s": [
+        2.3,
+        0.24,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        1.65,
+        7.5,
+        0.51
+      ],
+      "s": [
+        2.3,
+        0.24,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        0.6,
+        5.8,
+        0.51
+      ],
+      "s": [
+        0.2,
+        3.5,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        2.7,
+        5.8,
+        0.51
+      ],
+      "s": [
+        0.2,
+        3.5,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        7.35,
+        5.8,
+        0.24
+      ],
+      "s": [
+        2.3,
+        3.5,
+        0.48
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-water",
+      "mat": "water",
+      "c": [
+        7.35,
+        5.8,
+        0.49
+      ],
+      "s": [
+        1.9,
+        3.1,
+        0.025
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        7.35,
+        4.1,
+        0.51
+      ],
+      "s": [
+        2.3,
+        0.24,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        7.35,
+        7.5,
+        0.51
+      ],
+      "s": [
+        2.3,
+        0.24,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        6.3,
+        5.8,
+        0.51
+      ],
+      "s": [
+        0.2,
+        3.5,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bath-basin",
+      "mat": "stone",
+      "c": [
+        8.4,
+        5.8,
+        0.51
+      ],
+      "s": [
+        0.2,
+        3.5,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        1.1,
+        4.5,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        1.1,
+        4.5,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "iron",
+      "c": [
+        7.9,
+        4.5,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "interior",
+      "mat": "warm",
+      "c": [
+        7.9,
+        4.5,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        0.15,
+        -0.24,
+        1.5
+      ],
+      "s": [
+        0.19,
+        0.18,
+        3.0
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        8.85,
+        -0.24,
+        1.5
+      ],
+      "s": [
+        0.19,
+        0.18,
+        3.0
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        4.5,
+        -0.23,
+        2.94
+      ],
+      "s": [
+        9,
+        0.2,
+        0.18
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "stone",
+      "c": [
+        1.75,
+        -0.2,
+        0.22
+      ],
+      "s": [
+        3.5,
+        0.15,
+        0.44
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "stone",
+      "c": [
+        7.25,
+        -0.2,
+        0.22
+      ],
+      "s": [
+        3.5,
+        0.15,
+        0.44
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        -0.18,
+        2.7,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        -0.18,
+        5.4,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        -0.18,
+        8.1,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        9.18,
+        2.7,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        9.18,
+        5.4,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "facade",
+      "mat": "beam",
+      "c": [
+        9.18,
+        8.1,
+        1.5
+      ],
+      "s": [
+        0.18,
+        0.19,
+        3
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "interior",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        1.65,
+        1.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "transform": {
+        "position": [
+          1.65,
+          1.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "bounds": [
+        [
+          0.9300000190734862,
+          1.2799999952316286,
+          -0.015471053123474122
+        ],
+        [
+          2.3699999809265138,
+          1.9200000047683716,
+          0.7674651145935059
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.9300000190734862,
+            1.2799999952316286,
+            -0.015471053123474122
+          ],
+          [
+            2.3699999809265138,
+            1.9200000047683716,
+            0.7674651145935059
+          ]
+        ]
+      ],
+      "tag": "bath-bench"
+    },
+    {
+      "region": "interior",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        7.35,
+        1.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "transform": {
+        "position": [
+          7.35,
+          1.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "bounds": [
+        [
+          6.630000019073486,
+          1.2799999952316286,
+          -0.015471053123474122
+        ],
+        [
+          8.069999980926513,
+          1.9200000047683716,
+          0.7674651145935059
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            6.630000019073486,
+            1.2799999952316286,
+            -0.015471053123474122
+          ],
+          [
+            8.069999980926513,
+            1.9200000047683716,
+            0.7674651145935059
+          ]
+        ]
+      ],
+      "tag": "bath-bench"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "interior",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          9,
+          3.8
+        ]
+      ]
+    },
+    {
+      "id": "interior",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          9,
+          3.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "interior",
+      "point": [
+        4.5,
+        0,
+        0
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "hinge": [
+      3.82,
+      0,
+      0
+    ],
+    "entry": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "return": [
+      4.5,
+      -1.4,
+      0
+    ],
+    "bath": [
+      4.5,
+      7.6,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "use-and-return",
+      "points": [
+        [
+          4.5,
+          -1.4,
+          0
+        ],
+        [
+          4.5,
+          7.6,
+          0
+        ],
+        [
+          4.5,
+          -1.4,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      0.4,
+      2.1,
+      2.5
+    ],
+    [
+      8.6,
+      2.1,
+      2.5
+    ],
+    [
+      1.1,
+      4.5,
+      2.8
+    ],
+    [
+      7.9,
+      4.5,
+      2.8
+    ]
+  ],
+  "extra": {
+    "kinds": {
+      "bath-water": "continuous-visual",
+      "door-leaf": "dynamic-interactive"
+    },
+    "use": "bath",
+    "doorState": "open-preview; unbound",
+    "materialProfile": {
+      "plaster": [
+        "T_VKI_PlasterIn",
+        1.5
+      ],
+      "floor": [
+        "T_VKI_Boards_NS",
+        3.0
+      ],
+      "stone": [
+        "T_VKI_Flagstone",
+        3.0
+      ]
+    },
+    "windowCount": 2,
+    "originalDoorAndStair": true
+  }
+}

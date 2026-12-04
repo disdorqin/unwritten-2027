@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r2-city-house-residence.shell.door-leaf",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        3.285,
+        0.0,
+        -1.33
+      ],
+      "max": [
+        3.395,
+        2.2,
+        -0.01
+      ]
+    }
+  ]
+}
