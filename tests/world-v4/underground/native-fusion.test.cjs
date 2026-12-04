@@ -167,7 +167,7 @@ test('actual 32/64/128 dwelling capacity manifests reference shared validated ce
   assert.ok(r.farRoute.some(p=>p[0]>60*(n/8-1)+48));assert.deepEqual(r.farRoute[0],r.farRoute.at(-1));
  }
 });
-for(const group of ['mine','river','city','palace']){
+for(const group of ['mine','river','city','palace','mine-r3']){
  test('R2 scaled actual '+group+' rooms and physical seams',()=>{
   const dir=path.join(src,'scale-r2',group),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'audit.json'));
   const rep=validateWorld(m.world,m.chunks);assert.equal(rep.ok,true,JSON.stringify(rep.errors));assert.equal(rep.warnings.length,0,JSON.stringify(rep.warnings));
@@ -177,6 +177,15 @@ for(const group of ['mine','river','city','palace']){
    assert.ok(fs.statSync(path.join(d,'shell-near-preview.png')).isFile());
   }
   for(const s of r.seams)assert.ok(s.failed===0&&s.samples>0&&s.rays>0);
+  if(group.endsWith('-r3')){
+   const prior=json(path.join(src,'scale-r2',m.r2Base,'assembly.json'));
+   assert.ok(m.chunks.length>prior.chunks.length&&r.newPhysicalCells>0);
+   assert.equal(r.preservedR2Seams,m.priorUnchangedSeams.length);
+   assert.equal(r.selectedNativeSupportRecords,m.physicalSupport.length);
+   assert.equal(new Set(m.physicalSupport.map(s=>s.chunkId)).size,m.physicalSupport.length);
+   assert.equal(m.physicalSupport.length+m.supportReviewOnly.length,m.chunks.length);
+   for(const old of Object.keys(m.replacedVariants))assert.ok(!m.placements.some(p=>p.pack===old));
+  }
   for(const c of m.chunks)for(const i of c.instances)assert.equal(i.stateBinding,undefined);
   for(const s of m.physicalSupport){const d=json(fromUri(s.localSidecar));assert.ok(d.floors.length>0);assert.equal(s.authority,'unbound')}
   assert.ok(m.portals.every(p=>p.authority==='unbound'));

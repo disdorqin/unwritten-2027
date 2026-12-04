@@ -1,0 +1,7689 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "floor",
+      "mat": "stone",
+      "c": [
+        24.0,
+        24.0,
+        -0.11
+      ],
+      "s": [
+        48.0,
+        48.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        6,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        18,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        30,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        42,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        6,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        18,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        30,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        42,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        6,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        18,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        30,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        42,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        6,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        18,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        30,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        42,
+        7.0
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "rock",
+      "c": [
+        48.0,
+        10.75,
+        3.4
+      ],
+      "s": [
+        0.36,
+        21.5,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "rock",
+      "c": [
+        48.0,
+        37.25,
+        3.4
+      ],
+      "s": [
+        0.36,
+        21.5,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "rock",
+      "c": [
+        48.0,
+        24.0,
+        5.3
+      ],
+      "s": [
+        0.36,
+        5.0,
+        3.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "beam",
+      "c": [
+        47.76,
+        21.27,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "beam",
+      "c": [
+        47.76,
+        26.73,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        10.75,
+        0,
+        3.4
+      ],
+      "s": [
+        21.5,
+        0.36,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        37.25,
+        0,
+        3.4
+      ],
+      "s": [
+        21.5,
+        0.36,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        24.0,
+        0,
+        5.3
+      ],
+      "s": [
+        5.0,
+        0.36,
+        3.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        21.27,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        26.73,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "rock",
+      "c": [
+        10.75,
+        48.0,
+        3.4
+      ],
+      "s": [
+        21.5,
+        0.36,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "rock",
+      "c": [
+        37.25,
+        48.0,
+        3.4
+      ],
+      "s": [
+        21.5,
+        0.36,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "rock",
+      "c": [
+        24.0,
+        48.0,
+        5.3
+      ],
+      "s": [
+        5.0,
+        0.36,
+        3.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "beam",
+      "c": [
+        21.27,
+        47.76,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "beam",
+      "c": [
+        26.73,
+        47.76,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        13.72,
+        15.51,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        13.72,
+        16.49,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        16.28,
+        15.51,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        16.28,
+        16.49,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        15,
+        16,
+        0.8
+      ],
+      "s": [
+        3.2,
+        1.4,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        31.72,
+        15.51,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        31.72,
+        16.49,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        34.28,
+        15.51,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        34.28,
+        16.49,
+        0.38
+      ],
+      "s": [
+        0.13,
+        0.13,
+        0.76
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "fixtures",
+      "mat": "wood",
+      "c": [
+        33,
+        16,
+        0.8
+      ],
+      "s": [
+        3.2,
+        1.4,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "rock",
+      "c": [
+        0,
+        10.75,
+        3.4
+      ],
+      "s": [
+        0.36,
+        21.5,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "rock",
+      "c": [
+        0,
+        37.25,
+        3.4
+      ],
+      "s": [
+        0.36,
+        21.5,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "rock",
+      "c": [
+        0,
+        24,
+        5.3
+      ],
+      "s": [
+        0.36,
+        5.0,
+        3.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "beam",
+      "c": [
+        0.24,
+        21.27,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "beam",
+      "c": [
+        0.24,
+        26.73,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        2.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          0.875,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          3.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            0.875,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            3.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        6.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          5.375,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          7.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            5.375,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            7.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        11.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          9.875,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          12.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            9.875,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            12.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        15.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          14.375,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          16.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            14.375,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            16.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        20.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          18.875,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          21.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            18.875,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            21.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        47.82,
+        28.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          28.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57328341126442,
+          27.375,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          29.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57328341126442,
+            27.375,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            29.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        33.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          31.875,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          34.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            31.875,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            34.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        47.82,
+        37.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          37.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57328341126442,
+          36.375,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          38.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57328341126442,
+            36.375,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            38.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        42.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          40.875,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          43.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            40.875,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            43.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        47.82,
+        46.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          46.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57328341126442,
+          45.375,
+          -0.6800000270207723
+        ],
+        [
+          48.2325,
+          47.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57328341126442,
+            45.375,
+            -0.6800000270207723
+          ],
+          [
+            48.2325,
+            47.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        2.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          2.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.875,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          3.125,
+          0.42087157398462294,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.875,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            3.125,
+            0.42087157398462294,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        6.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          6.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          5.375,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          7.625,
+          0.41027812093496324,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.375,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            7.625,
+            0.41027812093496324,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        11.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          11.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          9.875,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          12.125,
+          0.42087157398462294,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.875,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            12.125,
+            0.42087157398462294,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        15.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          15.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          14.375,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          16.625,
+          0.41027812093496324,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.375,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            16.625,
+            0.41027812093496324,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        20.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          20.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          18.875,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          21.125,
+          0.42087157398462294,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.875,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            21.125,
+            0.42087157398462294,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        28.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          28.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          27.375,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          29.625,
+          0.4267165887355805,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.375,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            29.625,
+            0.4267165887355805,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        33.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          31.875,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          34.125,
+          0.41027812093496324,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.875,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            34.125,
+            0.41027812093496324,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        37.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          37.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          36.375,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          38.625,
+          0.4267165887355805,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.375,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            38.625,
+            0.4267165887355805,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        42.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          40.875,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          43.125,
+          0.41027812093496324,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            40.875,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            43.125,
+            0.41027812093496324,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        46.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          46.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          45.375,
+          -0.23250000000000004,
+          -0.6800000270207723
+        ],
+        [
+          47.625,
+          0.4267165887355805,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            45.375,
+            -0.23250000000000004,
+            -0.6800000270207723
+          ],
+          [
+            47.625,
+            0.4267165887355805,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        2.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          2.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.875,
+          47.57912842601538,
+          -0.6800000270207723
+        ],
+        [
+          3.125,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.875,
+            47.57912842601538,
+            -0.6800000270207723
+          ],
+          [
+            3.125,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        6.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          6.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          5.375,
+          47.58972187906504,
+          -0.6800000270207723
+        ],
+        [
+          7.625,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.375,
+            47.58972187906504,
+            -0.6800000270207723
+          ],
+          [
+            7.625,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        11.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          11.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          9.875,
+          47.57912842601538,
+          -0.6800000270207723
+        ],
+        [
+          12.125,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.875,
+            47.57912842601538,
+            -0.6800000270207723
+          ],
+          [
+            12.125,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        15.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          15.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          14.375,
+          47.58972187906504,
+          -0.6800000270207723
+        ],
+        [
+          16.625,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.375,
+            47.58972187906504,
+            -0.6800000270207723
+          ],
+          [
+            16.625,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        20.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          20.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          18.875,
+          47.57912842601538,
+          -0.6800000270207723
+        ],
+        [
+          21.125,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.875,
+            47.57912842601538,
+            -0.6800000270207723
+          ],
+          [
+            21.125,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        28.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          28.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          27.375,
+          47.57328341126442,
+          -0.6800000270207723
+        ],
+        [
+          29.625,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.375,
+            47.57328341126442,
+            -0.6800000270207723
+          ],
+          [
+            29.625,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        33.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          31.875,
+          47.58972187906504,
+          -0.6800000270207723
+        ],
+        [
+          34.125,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.875,
+            47.58972187906504,
+            -0.6800000270207723
+          ],
+          [
+            34.125,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        37.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          37.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          36.375,
+          47.57328341126442,
+          -0.6800000270207723
+        ],
+        [
+          38.625,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.375,
+            47.57328341126442,
+            -0.6800000270207723
+          ],
+          [
+            38.625,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        42.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          40.875,
+          47.58972187906504,
+          -0.6800000270207723
+        ],
+        [
+          43.125,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            40.875,
+            47.58972187906504,
+            -0.6800000270207723
+          ],
+          [
+            43.125,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        46.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          46.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          45.375,
+          47.57328341126442,
+          -0.6800000270207723
+        ],
+        [
+          47.625,
+          48.2325,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            45.375,
+            47.57328341126442,
+            -0.6800000270207723
+          ],
+          [
+            47.625,
+            48.2325,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        10.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          9.355999988317489,
+          9.38751960992813,
+          -0.04533333232005437
+        ],
+        [
+          10.644000011682511,
+          10.61248039007187,
+          6.754666709899902
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.355999988317489,
+            9.38751960992813,
+            -0.04533333232005437
+          ],
+          [
+            10.644000011682511,
+            10.61248039007187,
+            6.754666709899902
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        38.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          37.35599998831749,
+          9.38751960992813,
+          -0.04533333232005437
+        ],
+        [
+          38.64400001168251,
+          10.61248039007187,
+          6.754666709899902
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.35599998831749,
+            9.38751960992813,
+            -0.04533333232005437
+          ],
+          [
+            38.64400001168251,
+            10.61248039007187,
+            6.754666709899902
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        10.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          9.355999988317489,
+          37.387519609928134,
+          -0.04533333232005437
+        ],
+        [
+          10.644000011682511,
+          38.612480390071866,
+          6.754666709899902
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.355999988317489,
+            37.387519609928134,
+            -0.04533333232005437
+          ],
+          [
+            10.644000011682511,
+            38.612480390071866,
+            6.754666709899902
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        38.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          37.35599998831749,
+          37.387519609928134,
+          -0.04533333232005437
+        ],
+        [
+          38.64400001168251,
+          38.612480390071866,
+          6.754666709899902
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.35599998831749,
+            37.387519609928134,
+            -0.04533333232005437
+          ],
+          [
+            38.64400001168251,
+            38.612480390071866,
+            6.754666709899902
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        13.0,
+        6.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          13.0,
+          6.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          12.34978187084198,
+          5.4256598353385925,
+          -0.005000000819563866
+        ],
+        [
+          13.677605986595154,
+          6.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.34978187084198,
+            5.4256598353385925,
+            -0.005000000819563866
+          ],
+          [
+            13.677605986595154,
+            6.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        13.0,
+        13.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          13.0,
+          13.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          12.34978187084198,
+          12.425659835338593,
+          -0.005000000819563866
+        ],
+        [
+          13.677605986595154,
+          13.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.34978187084198,
+            12.425659835338593,
+            -0.005000000819563866
+          ],
+          [
+            13.677605986595154,
+            13.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        13.0,
+        34.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          13.0,
+          34.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          12.34978187084198,
+          33.42565983533859,
+          -0.005000000819563866
+        ],
+        [
+          13.677605986595154,
+          34.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.34978187084198,
+            33.42565983533859,
+            -0.005000000819563866
+          ],
+          [
+            13.677605986595154,
+            34.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        13.0,
+        42.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          13.0,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          12.34978187084198,
+          41.42565983533859,
+          -0.005000000819563866
+        ],
+        [
+          13.677605986595154,
+          42.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.34978187084198,
+            41.42565983533859,
+            -0.005000000819563866
+          ],
+          [
+            13.677605986595154,
+            42.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        35.0,
+        6.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          35.0,
+          6.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          34.34978187084198,
+          5.4256598353385925,
+          -0.005000000819563866
+        ],
+        [
+          35.677605986595154,
+          6.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            34.34978187084198,
+            5.4256598353385925,
+            -0.005000000819563866
+          ],
+          [
+            35.677605986595154,
+            6.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        35.0,
+        13.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          35.0,
+          13.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          34.34978187084198,
+          12.425659835338593,
+          -0.005000000819563866
+        ],
+        [
+          35.677605986595154,
+          13.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            34.34978187084198,
+            12.425659835338593,
+            -0.005000000819563866
+          ],
+          [
+            35.677605986595154,
+            13.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        35.0,
+        34.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          35.0,
+          34.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          34.34978187084198,
+          33.42565983533859,
+          -0.005000000819563866
+        ],
+        [
+          35.677605986595154,
+          34.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            34.34978187084198,
+            33.42565983533859,
+            -0.005000000819563866
+          ],
+          [
+            35.677605986595154,
+            34.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        35.0,
+        42.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          35.0,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          34.34978187084198,
+          41.42565983533859,
+          -0.005000000819563866
+        ],
+        [
+          35.677605986595154,
+          42.551037430763245,
+          1.1069960594177246
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            34.34978187084198,
+            41.42565983533859,
+            -0.005000000819563866
+          ],
+          [
+            35.677605986595154,
+            42.551037430763245,
+            1.1069960594177246
+          ]
+        ]
+      ],
+      "tag": "warehouse"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_Cart_Ore",
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "position": [
+        6.0,
+        7.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          7.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          5.629999995231628,
+          6.4105141162872314,
+          0.12385208904743195
+        ],
+        [
+          6.370000004768372,
+          7.745000004768372,
+          1.0200752019882202
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.629999995231628,
+            6.4105141162872314,
+            0.12385208904743195
+          ],
+          [
+            6.370000004768372,
+            7.745000004768372,
+            1.0200752019882202
+          ]
+        ]
+      ],
+      "tag": "parked-cart"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_Cart_Ore",
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "position": [
+        6.0,
+        41.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          41.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          5.629999995231628,
+          40.41051411628723,
+          0.12385208904743195
+        ],
+        [
+          6.370000004768372,
+          41.74500000476837,
+          1.0200752019882202
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.629999995231628,
+            40.41051411628723,
+            0.12385208904743195
+          ],
+          [
+            6.370000004768372,
+            41.74500000476837,
+            1.0200752019882202
+          ]
+        ]
+      ],
+      "tag": "parked-cart"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_Cart_Ore",
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "position": [
+        42.0,
+        7.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          7.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          41.62999999523163,
+          6.4105141162872314,
+          0.12385208904743195
+        ],
+        [
+          42.37000000476837,
+          7.745000004768372,
+          1.0200752019882202
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.62999999523163,
+            6.4105141162872314,
+            0.12385208904743195
+          ],
+          [
+            42.37000000476837,
+            7.745000004768372,
+            1.0200752019882202
+          ]
+        ]
+      ],
+      "tag": "parked-cart"
+    },
+    {
+      "region": "fixtures",
+      "sourceId": "Prop_Mine_Cart_Ore",
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "position": [
+        42.0,
+        41.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          41.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          41.62999999523163,
+          40.41051411628723,
+          0.12385208904743195
+        ],
+        [
+          42.37000000476837,
+          41.74500000476837,
+          1.0200752019882202
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.62999999523163,
+            40.41051411628723,
+            0.12385208904743195
+          ],
+          [
+            42.37000000476837,
+            41.74500000476837,
+            1.0200752019882202
+          ]
+        ]
+      ],
+      "tag": "parked-cart"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        2.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          0.875,
+          -0.6800000270207723
+        ],
+        [
+          0.42087157398462305,
+          3.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            0.875,
+            -0.6800000270207723
+          ],
+          [
+            0.42087157398462305,
+            3.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        6.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          5.375,
+          -0.6800000270207723
+        ],
+        [
+          0.4102781209349633,
+          7.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            5.375,
+            -0.6800000270207723
+          ],
+          [
+            0.4102781209349633,
+            7.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        11.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          9.875,
+          -0.6800000270207723
+        ],
+        [
+          0.42087157398462305,
+          12.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            9.875,
+            -0.6800000270207723
+          ],
+          [
+            0.42087157398462305,
+            12.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        15.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          14.375,
+          -0.6800000270207723
+        ],
+        [
+          0.4102781209349633,
+          16.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            14.375,
+            -0.6800000270207723
+          ],
+          [
+            0.4102781209349633,
+            16.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        20.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          18.875,
+          -0.6800000270207723
+        ],
+        [
+          0.42087157398462305,
+          21.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            18.875,
+            -0.6800000270207723
+          ],
+          [
+            0.42087157398462305,
+            21.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        0.18,
+        28.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          28.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          27.375,
+          -0.6800000270207723
+        ],
+        [
+          0.4267165887355805,
+          29.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            27.375,
+            -0.6800000270207723
+          ],
+          [
+            0.4267165887355805,
+            29.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        33.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          31.875,
+          -0.6800000270207723
+        ],
+        [
+          0.4102781209349633,
+          34.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            31.875,
+            -0.6800000270207723
+          ],
+          [
+            0.4102781209349633,
+            34.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        0.18,
+        37.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          37.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          36.375,
+          -0.6800000270207723
+        ],
+        [
+          0.4267165887355805,
+          38.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            36.375,
+            -0.6800000270207723
+          ],
+          [
+            0.4267165887355805,
+            38.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        42.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          40.875,
+          -0.6800000270207723
+        ],
+        [
+          0.4102781209349633,
+          43.125,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            40.875,
+            -0.6800000270207723
+          ],
+          [
+            0.4102781209349633,
+            43.125,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        0.18,
+        46.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.2666666666666666
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          46.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          45.375,
+          -0.6800000270207723
+        ],
+        [
+          0.4267165887355805,
+          47.625,
+          6.8
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            45.375,
+            -0.6800000270207723
+          ],
+          [
+            0.4267165887355805,
+            47.625,
+            6.8
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        25.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          25.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          24.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          26.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        27.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          27.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          26.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          27.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        28.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          28.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          27.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          29.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        30.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          30.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          29.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          30.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        31.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          31.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          30.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          32.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        33.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          32.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          33.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        34.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          34.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          33.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          35.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        36.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          35.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          36.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        37.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          37.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          36.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          38.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        39.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          39.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          38.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          39.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        40.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          40.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          39.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          41.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        42.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          41.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          42.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        43.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          43.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          42.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          44.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        45.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          45.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          44.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          45.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        46.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          46.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          45.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          47.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        48.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          48.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          47.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          48.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail-seam"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        25.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          25.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          24.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          26.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        27.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          27.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          26.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          27.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        28.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          28.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          27.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          29.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        30.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          30.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          29.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          30.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        31.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          31.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          30.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          32.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        33.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          32.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          33.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        34.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          34.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          33.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          35.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        36.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          36.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          35.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          36.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        37.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          37.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          36.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          38.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        39.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          39.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          38.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          39.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        40.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          40.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          39.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          41.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        42.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          41.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          42.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        43.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          43.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          42.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          44.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        45.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          45.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          44.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          45.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        46.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          46.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          45.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          47.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        48.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          48.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          47.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          48.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail-seam"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        22.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          22.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          21.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          23.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        21.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          21.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          20.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          21.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        19.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          19.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          18.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          20.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        18.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          18.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          17.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          18.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        16.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          16.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          15.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          17.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        15.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          15.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          14.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          15.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        13.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          13.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          12.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          14.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        12.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          11.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          12.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        10.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          10.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          9.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          11.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          8.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          9.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        7.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          7.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          6.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          8.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        6.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          6.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          5.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          6.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        4.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          4.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          3.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          5.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        3.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          3.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          2.25,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          3.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        24.0,
+        1.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          1.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.511952966451645,
+          0.75,
+          -0.01764211431145668
+        ],
+        [
+          24.510011792182922,
+          2.25,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        22.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          22.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          21.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          23.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        21.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          21.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          20.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          21.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        19.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          19.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          18.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          20.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        18.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          18.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          17.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          18.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        16.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          16.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          15.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          17.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        15.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          15.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          14.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          15.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        13.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          13.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          12.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          14.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        12.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          12.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          11.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          12.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        10.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          9.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          11.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        9.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          9.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          8.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          9.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        7.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          7.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          6.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          8.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        6.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          5.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          6.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        4.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          4.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          3.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          5.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        3.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          3.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          2.25,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          3.75,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Straight",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "position": [
+        1.5,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          1.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          0.75,
+          23.511952966451645,
+          -0.01764211431145668
+        ],
+        [
+          2.25,
+          24.510011792182922,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail"
+    },
+    {
+      "region": "track",
+      "sourceId": "Overlay_Track_Cross",
+      "assetId": "uw.c.native-vki.overlay-track-cross",
+      "position": [
+        24.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.25,
+          23.25,
+          -0.01600000075995922
+        ],
+        [
+          24.75,
+          24.75,
+          0.11699999868869781
+        ]
+      ],
+      "blockers": [],
+      "tag": "rail-junction"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          48.0,
+          48.0,
+          6.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "room",
+      "b": "E",
+      "point": [
+        48.0,
+        24.0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "S",
+      "point": [
+        24.0,
+        0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "N",
+      "point": [
+        24.0,
+        48.0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "W",
+      "point": [
+        0,
+        24,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "handling-stand": [
+      24,
+      16,
+      0
+    ],
+    "activity": [
+      24.0,
+      24.0,
+      0
+    ],
+    "E0": [
+      47.35,
+      24.0,
+      0
+    ],
+    "S0": [
+      24.0,
+      0.65,
+      0
+    ],
+    "N0": [
+      24.0,
+      47.35,
+      0
+    ],
+    "W0": [
+      0.65,
+      24,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "handling-return",
+      "points": [
+        [
+          24,
+          24,
+          0
+        ],
+        [
+          24,
+          16,
+          0
+        ],
+        [
+          24,
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "walk-E0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          47.35,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "walk-S0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          0.65,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "walk-N0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          47.35,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "new-port-W0",
+      "points": [
+        [
+          24,
+          24,
+          0
+        ],
+        [
+          24,
+          24,
+          0
+        ],
+        [
+          0.65,
+          24,
+          0
+        ],
+        [
+          24,
+          24,
+          0
+        ],
+        [
+          24,
+          24,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      8,
+      19,
+      3.1
+    ],
+    [
+      40,
+      19,
+      3.1
+    ],
+    [
+      8,
+      29,
+      3.1
+    ],
+    [
+      40,
+      29,
+      3.1
+    ]
+  ],
+  "extra": {
+    "railPorts": [
+      "E",
+      "N",
+      "S",
+      "W"
+    ],
+    "function": "warehouse",
+    "localPorts": {
+      "E": [
+        [
+          24.0,
+          5.0
+        ]
+      ],
+      "S": [
+        [
+          24.0,
+          5.0
+        ]
+      ],
+      "N": [
+        [
+          24.0,
+          5.0
+        ]
+      ],
+      "W": [
+        [
+          24,
+          5.0
+        ]
+      ]
+    },
+    "authority": "unbound; no new ore, story, transport or key",
+    "previousVariant": "r2-mine-warehouse-0-1"
+  }
+}
