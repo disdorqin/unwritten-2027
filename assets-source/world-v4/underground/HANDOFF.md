@@ -1,4 +1,6 @@
 # C 4.0 underground offline delivery — 2026-12-04
+
+**Current round-3/4 review status, selected assemblies, U01–U16 gaps and exact commits: [REVIEW.md](REVIEW.md).** The following is preserved historical delivery evidence; its earlier remaining-item lists are not the current review ledger.
 Registered worktree: .worktrees/window-c; branch v4-underground. Base 53992122f72afcbb0922f275f969bb5f4e229fbf. A read-only contract d4eea5d496f38441581e8b7d57a69713932eae84. Old final-joint-integration at 2a6fbb293 retained; do not mount or publish any of these local candidates before total-control G2 placement and seam review.
 
 ## Completed offline work packages
