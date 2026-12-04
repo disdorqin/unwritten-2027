@@ -1,0 +1,110 @@
+{
+  "capturedAt": "2026-12-04T05:55:51.044Z",
+  "url": "http://127.0.0.1:3197/v4-slice.html?assets=/vertical-slice",
+  "samples": [
+    {
+      "tag": "start",
+      "elapsedMs": 0,
+      "foot": {
+        "e": 240,
+        "n": 470,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 0
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "north-leg",
+      "elapsedMs": 3000,
+      "foot": {
+        "e": 240,
+        "n": 471,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 145
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "north-leg",
+      "elapsedMs": 6000,
+      "foot": {
+        "e": 240,
+        "n": 471,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 325
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "north-leg",
+      "elapsedMs": 9000,
+      "foot": {
+        "e": 240,
+        "n": 471,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 505
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "south-return",
+      "elapsedMs": 12000,
+      "foot": {
+        "e": 240,
+        "n": 469,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 692
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "south-return",
+      "elapsedMs": 15000,
+      "foot": {
+        "e": 240,
+        "n": 469,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 872
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    },
+    {
+      "tag": "south-return",
+      "elapsedMs": 18000,
+      "foot": {
+        "e": 240,
+        "n": 469,
+        "h": 5.72,
+        "grounded": true,
+        "blocked": 1052
+      },
+      "loader": "loader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0"
+    }
+  ],
+  "verdict": {
+    "twoWayWalked": false,
+    "groundedThroughout": true,
+    "neverBlocked": false,
+    "start": {
+      "e": 240,
+      "n": 470,
+      "h": 5.72,
+      "grounded": true,
+      "blocked": 0
+    },
+    "end": {
+      "e": 240,
+      "n": 469,
+      "h": 5.72,
+      "grounded": true,
+      "blocked": 1052
+    }
+  },
+  "errors": []
+}

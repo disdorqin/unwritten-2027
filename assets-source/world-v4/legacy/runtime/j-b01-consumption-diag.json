@@ -1,0 +1,7 @@
+{
+  "capturedAt": "2026-12-04T05:54:30.391Z",
+  "url": "http://127.0.0.1:3197/v4-slice.html?assets=/vertical-slice",
+  "shim": "DualGestureSource ctor order (session-only)",
+  "diag": "未写镇 4.0 · G1 纵切候选（正式协议） NON-PRODUCTION\nPlayCanvas 2.24.3 | backend: webgpu\nsource: B v4-legacy-migration @a34ce85c9 (read-only)\nloader: chunks=3 mounted=3 failed=0 sceneEntities=18 colliders=36217 blockers=124 blocked=0\npresence: reconnecting transport=off self=- online=0 clientLed=false rev=0\nguest=legacy resume=- transferPending=0\nlocal: E240.00 N470.00 H5.72 yaw=0.0° grounded=true blocked=0\nsupport@foot: topH=5.72\ninput: active (pointerLock=OFF)",
+  "errors": []
+}
