@@ -1,0 +1,478 @@
+{
+  "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+  "assets": [
+    {
+      "id": "aft-dock-apron",
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+      "bytes": 1788,
+      "triangles": 36,
+      "boundsENH": {
+        "min": [
+          -1.58,
+          -10.24,
+          0.0
+        ],
+        "max": [
+          1.58,
+          -7.14,
+          1.05
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    },
+    {
+      "id": "aft-dock-bulkhead",
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+      "bytes": 2064,
+      "triangles": 48,
+      "boundsENH": {
+        "min": [
+          -2.1,
+          -7.3100000000000005,
+          0.0
+        ],
+        "max": [
+          2.1,
+          -7.15,
+          2.6
+        ]
+      },
+      "source": "project-authored physical enclosure"
+    },
+    {
+      "id": "aft-pressure-leaf",
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "bytes": 205460,
+      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+      "triangles": 2684,
+      "boundsENH": {
+        "min": [
+          0.0,
+          -0.1150001734495163,
+          0.1549999713897705
+        ],
+        "max": [
+          1.7000000476837158,
+          0.07749994099140167,
+          2.1700000762939453
+        ]
+      },
+      "source": "D solid pressure leaf plus original TLS stencil"
+    },
+    {
+      "id": "bulkhead",
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "triangles": 4296,
+      "boundsENH": {
+        "min": [
+          -2.049999952316284,
+          -0.18992215394973755,
+          0.03961244970560074
+        ],
+        "max": [
+          2.049999952316284,
+          0.23499999940395355,
+          2.549983024597168
+        ]
+      },
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "bytes": 145672,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cabin-props-refit",
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "bytes": 2191736,
+      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+      "triangles": 40850,
+      "boundsENH": {
+        "min": [
+          -1.7039999961853027,
+          -7.1020002365112305,
+          0.08017521351575851
+        ],
+        "max": [
+          2.0260000228881836,
+          -4.8580002784729,
+          2.5
+        ]
+      },
+      "source": "TLS original cabin props, lower sill reprofiled"
+    },
+    {
+      "id": "cockpit-body",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "triangles": 491434,
+      "boundsENH": {
+        "min": [
+          -2.0770270824432373,
+          3.3800604343414307,
+          -0.012000000104308128
+        ],
+        "max": [
+          2.076948404312134,
+          7.6620001792907715,
+          2.6198179721832275
+        ]
+      },
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "bytes": 17197596,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cockpit-glazing",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "triangles": 136,
+      "boundsENH": {
+        "min": [
+          -1.9700000286102295,
+          5.25,
+          0.8799999952316284
+        ],
+        "max": [
+          1.9700000286102295,
+          7.65500020980835,
+          2.440000057220459
+        ]
+      },
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "corr_bay",
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "triangles": 20080,
+      "boundsENH": {
+        "min": [
+          -1.2230000495910645,
+          -0.5199985504150391,
+          -0.016247617080807686
+        ],
+        "max": [
+          1.2230000495910645,
+          0.5199999809265137,
+          2.323002338409424
+        ]
+      },
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+      "bytes": 692512,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "hab_bay",
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "triangles": 18804,
+      "boundsENH": {
+        "min": [
+          -2.122999906539917,
+          -0.5701164603233337,
+          -0.0013929471606388688
+        ],
+        "max": [
+          2.122999906539917,
+          0.5699999928474426,
+          2.622973680496216
+        ]
+      },
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    }
+  ],
+  "packs": [
+    {
+      "id": "ship-boarding",
+      "instances": [
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            2.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            1.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            0.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            -0.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -1.15,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -2.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -3.35,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -4.45,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -5.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -6.65,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            3.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            -0.6,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-body",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-glazing",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cabin-props-refit",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-dock-apron",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-dock-bulkhead",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-pressure-leaf",
+          "positionENH": [
+            -0.8500000238418579,
+            -7.309999942779541,
+            0.0
+          ],
+          "yawRadians": 0,
+          "role": "dynamic-entry-leaf"
+        }
+      ],
+      "openLeafPose": {
+        "assetId": "aft-pressure-leaf",
+        "positionENH": [
+          -0.8500000238418579,
+          -7.309999942779541,
+          0.0
+        ],
+        "yawRadians": -1.5707963267948966,
+        "role": "dynamic-entry-leaf-open"
+      },
+      "hingeENH": [
+        -0.8500000238418579,
+        -7.309999942779541,
+        0.0
+      ],
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -9.88
+          ],
+          [
+            0.0,
+            -6.4
+          ],
+          [
+            0.0,
+            4.05
+          ],
+          [
+            0.92,
+            4.05
+          ],
+          [
+            0.92,
+            4.53
+          ]
+        ],
+        "lengthMetres": 15.33,
+        "sampleCount": 195,
+        "floorProbes": 2535,
+        "missingFloor": 0,
+        "clearanceProbes": 2535,
+        "blockedClearance": 0,
+        "sweepRays": 1746,
+        "blockedSweep": 0,
+        "maxStepRise": 0.06007455030134884,
+        "maxFootprintRelief": 0.08199140823867596,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "closedLeafRays": 15,
+        "closedLeafBlocked": 15,
+        "returnRoute": {
+          "routeEN": [
+            [
+              0.92,
+              4.53
+            ],
+            [
+              0.92,
+              4.05
+            ],
+            [
+              0.0,
+              4.05
+            ],
+            [
+              0.0,
+              -6.4
+            ],
+            [
+              0.0,
+              -9.88
+            ]
+          ],
+          "lengthMetres": 15.33,
+          "sampleCount": 195,
+          "floorProbes": 2535,
+          "missingFloor": 0,
+          "clearanceProbes": 2535,
+          "blockedClearance": 0,
+          "sweepRays": 1746,
+          "blockedSweep": 0,
+          "maxStepRise": 0.06007455030134884,
+          "maxFootprintRelief": 0.08199140823867596,
+          "missingExamples": [],
+          "blockedExamples": [],
+          "sweepExamples": [],
+          "pass": true
+        },
+        "serializedSupportProbes": 2535,
+        "serializedSupportMaxError": 7.734366980205465e-07
+      },
+      "scope": "docking apron to pilot-side aisle and return; no exterior hull attachment or live occupancy"
+    }
+  ],
+  "supportTriangles": "support-triangles.json",
+  "supportPolicy": "exact low-structural ray candidates; not all faces walkable; canonical slope and capsule validation pending",
+  "state": "offline; source ship hull attachment, dynamic hatch opening and pressure/weather sealing not certified",
+  "runtime": "none; candidate for A/B mapping; no domain or authorized transport",
+  "license": "MIT source plus project-authored physical entrance/endcap"
+}

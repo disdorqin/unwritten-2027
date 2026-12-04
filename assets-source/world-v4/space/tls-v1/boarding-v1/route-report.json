@@ -1,0 +1,286 @@
+{
+  "packs": [
+    {
+      "id": "ship-boarding",
+      "instances": [
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            2.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            1.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            0.9,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "corr_bay",
+          "positionENH": [
+            0,
+            -0.1,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -1.15,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -2.25,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -3.35,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -4.45,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -5.55,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "hab_bay",
+          "positionENH": [
+            0,
+            -6.65,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            3.4,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "bulkhead",
+          "positionENH": [
+            0,
+            -0.6,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-body",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cockpit-glazing",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "cabin-props-refit",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-dock-apron",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-dock-bulkhead",
+          "positionENH": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0,
+          "role": "static"
+        },
+        {
+          "assetId": "aft-pressure-leaf",
+          "positionENH": [
+            -0.8500000238418579,
+            -7.309999942779541,
+            0.0
+          ],
+          "yawRadians": 0,
+          "role": "dynamic-entry-leaf"
+        }
+      ],
+      "openLeafPose": {
+        "assetId": "aft-pressure-leaf",
+        "positionENH": [
+          -0.8500000238418579,
+          -7.309999942779541,
+          0.0
+        ],
+        "yawRadians": -1.5707963267948966,
+        "role": "dynamic-entry-leaf-open"
+      },
+      "hingeENH": [
+        -0.8500000238418579,
+        -7.309999942779541,
+        0.0
+      ],
+      "report": {
+        "routeEN": [
+          [
+            0.0,
+            -9.88
+          ],
+          [
+            0.0,
+            -6.4
+          ],
+          [
+            0.0,
+            4.05
+          ],
+          [
+            0.92,
+            4.05
+          ],
+          [
+            0.92,
+            4.53
+          ]
+        ],
+        "lengthMetres": 15.33,
+        "sampleCount": 195,
+        "floorProbes": 2535,
+        "missingFloor": 0,
+        "clearanceProbes": 2535,
+        "blockedClearance": 0,
+        "sweepRays": 1746,
+        "blockedSweep": 0,
+        "maxStepRise": 0.06007455030134884,
+        "maxFootprintRelief": 0.08199140823867596,
+        "missingExamples": [],
+        "blockedExamples": [],
+        "sweepExamples": [],
+        "pass": true,
+        "closedLeafRays": 15,
+        "closedLeafBlocked": 15,
+        "returnRoute": {
+          "routeEN": [
+            [
+              0.92,
+              4.53
+            ],
+            [
+              0.92,
+              4.05
+            ],
+            [
+              0.0,
+              4.05
+            ],
+            [
+              0.0,
+              -6.4
+            ],
+            [
+              0.0,
+              -9.88
+            ]
+          ],
+          "lengthMetres": 15.33,
+          "sampleCount": 195,
+          "floorProbes": 2535,
+          "missingFloor": 0,
+          "clearanceProbes": 2535,
+          "blockedClearance": 0,
+          "sweepRays": 1746,
+          "blockedSweep": 0,
+          "maxStepRise": 0.06007455030134884,
+          "maxFootprintRelief": 0.08199140823867596,
+          "missingExamples": [],
+          "blockedExamples": [],
+          "sweepExamples": [],
+          "pass": true
+        },
+        "serializedSupportProbes": 2535,
+        "serializedSupportMaxError": 7.734366980205465e-07
+      },
+      "scope": "docking apron to pilot-side aisle and return; no exterior hull attachment or live occupancy"
+    }
+  ],
+  "state": "offline exact exported triangles; not controller acceptance"
+}

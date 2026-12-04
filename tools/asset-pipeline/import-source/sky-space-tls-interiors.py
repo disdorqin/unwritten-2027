@@ -7,8 +7,10 @@ import numpy as np
 import trimesh
 ROOT=Path(__file__).resolve().parents[3]
 SRC=ROOT/'assets-source/world-v4/space/tls-v1'
-OUT=SRC/'interiors-v1'
-PUB=ROOT/'public/models/world-v4/space/tls-v1/interiors-v1'
+import sys
+BOARDING='--boarding' in sys.argv
+OUT=SRC/('boarding-v1' if BOARDING else 'interiors-v1')
+PUB=ROOT/'public/models/world-v4/space/tls-v1'/OUT.name
 def read(p):return json.loads(p.read_text(encoding='utf8'))
 def write(p,d):p.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n',encoding='utf8')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -29,20 +31,37 @@ def new_mesh(name,boxes):
     records[name]={'id':name,'uri':'/'+p.relative_to(ROOT/'public').as_posix(),'sha256':digest(p),'bytes':p.stat().st_size,'triangles':len(m.faces),'boundsENH':{'min':enh(m.vertices).min(0).tolist(),'max':enh(m.vertices).max(0).tolist()},'source':'project-authored physical enclosure'}
     return m
 OUT.mkdir(exist_ok=True);PUB.mkdir(parents=True,exist_ok=True)
+if BOARDING:
+    refit=read(OUT/'refit.json')
+    assert refit['retainedOriginalTriangles']==refit['originalTriangles']==43486
+    records.update({x['id']:x for x in refit['assets']})
 # A physical removable aperture cap is a separate new part. Dimensions
 # match the source habitat cross-section, not a claim of pressure sealing.
 dark=[55,65,75,255];trim=[128,143,151,255];accent=[175,92,38,255]
-new_mesh('rear-endcap',[([0,0,1.30],[4.20,.16,2.60],dark),([0,.095,1.30],[3.82,.035,2.24],trim),([0,.12,.28],[3.82,.045,.15],accent)])
-new_mesh('entry-frame',[
+if not BOARDING:new_mesh('rear-endcap',[([0,0,1.30],[4.20,.16,2.60],dark),([0,.095,1.30],[3.82,.035,2.24],trim),([0,.12,.28],[3.82,.045,.15],accent)])
+if not BOARDING:new_mesh('entry-frame',[
     ([-1.68,0,1.30],[.84,.22,2.60],dark),([1.68,0,1.30],[.84,.22,2.60],dark),
     ([0,0,2.43],[2.52,.22,.34],dark),([0,0,.034],[2.52,.22,.068],trim),
     ([-1.27,0,1.20],[.10,.29,2.28],trim),([1.27,0,1.20],[.10,.29,2.28],trim),
     ([-1.32,-.21,.35],[.16,.25,.13],trim),([-1.32,-.21,1.95],[.16,.25,.13],trim)])
-new_mesh('entry-leaf',[
+if not BOARDING:new_mesh('entry-leaf',[
     ([0,0,1.20],[2.40,.12,2.26],dark),([0,-.07,1.20],[2.16,.035,1.94],trim),([0,-.095,1.20],[2.05,.02,.12],accent)])
-new_mesh('entry-landing',[([0,0,.034],[3.16,2.90,.068],trim),([-1.55,0,.55],[.06,2.90,1.0],dark),([1.55,0,.55],[.06,2.90,1.0],dark)])
+if not BOARDING:new_mesh('entry-landing',[([0,0,.034],[3.16,2.90,.068],trim),([-1.55,0,.55],[.06,2.90,1.0],dark),([1.55,0,.55],[.06,2.90,1.0],dark)])
+if BOARDING:
+    # Physical aperture closure and docking apron, independent of the
+    # original exterior hull datum. Existing refit door occupies 1.70m.
+    new_mesh('aft-dock-apron',[
+        ([0,-8.69,.034],[3.16,3.10,.068],trim),
+        ([-1.55,-8.69,.55],[.06,3.10,1.0],dark),
+        ([1.55,-8.69,.55],[.06,3.10,1.0],dark)])
+    new_mesh('aft-dock-bulkhead',[
+        ([-1.475,-7.23,1.30],[1.25,.16,2.60],dark),
+        ([1.475,-7.23,1.30],[1.25,.16,2.60],dark),
+        ([0,-7.23,2.39],[1.70,.16,.42],dark),
+        ([0,-7.23,.034],[1.70,.16,.068],trim)])
 # Cache source geometry, preserving exact triangle positions.
 needed=['corr_bay','hab_bay','bulkhead','cockpit-body','cockpit-glazing','cabin_props','locker','rack','crate_a','crate_b','navtable','rear-endcap','entry-frame','entry-leaf','entry-landing']
+if BOARDING:needed=['corr_bay','hab_bay','bulkhead','cockpit-body','cockpit-glazing','cabin-props-refit','aft-pressure-leaf','aft-dock-apron','aft-dock-bulkhead']
 meshes={k:mesh(k) for k in needed}
 tri={k:enh(m.triangles) for k,m in meshes.items()}
 def inst(key,e,n,h=0,yaw=0,role=None):
@@ -116,6 +135,10 @@ ship += [inst('cockpit-body',0,0),inst('cockpit-glazing',0,0),inst('cabin_props'
 # ordinary boarding step. Start INSIDE the aft compartment. This proves
 # interior transit to the seat-side aisle, not exterior boarding.
 ship_route=[[0,-6.4],[0,4.05],[.92,4.05],[.92,4.53]]
+if BOARDING:
+    ship=[i for i in ship if i['assetId']!='cabin_props']
+    ship += [inst('cabin-props-refit',0,0),inst('aft-dock-apron',0,0),inst('aft-dock-bulkhead',0,0)]
+    ship_route=[[0,-9.88],[0,-6.4],[0,4.05],[.92,4.05],[.92,4.53]]
 # Same actual kit creates distinct first-person facility layouts with a
 # real entrance threshold and rear end cap. These are local candidates
 # for later approved planet terrain placement, not existing planet IDs.
@@ -133,9 +156,19 @@ def facility(kind):
         route=[[0,-3.05],[0,7.6]]
     return items,route
 packs=[]
-for kind,items,route in [('ship-interior',ship,ship_route)]+[(k,*facility(k)) for k in ['research','industrial','habitat']]:
+for kind,items,route in ([('ship-boarding',ship,ship_route)] if BOARDING else [('ship-interior',ship,ship_route)]+[(k,*facility(k)) for k in ['research','industrial','habitat']]):
     print('verify',kind,flush=True)
-    if kind=='ship-interior':
+    if kind=='ship-boarding':
+        e,n,h=refit['hingeENH']
+        leaf=inst('aft-pressure-leaf',e,n,h,role='dynamic-entry-leaf')
+        opened=inst('aft-pressure-leaf',e,n,h,refit['openYawRadians'],role='dynamic-entry-leaf-open')
+        report=verify(items+[opened],route)
+        reverse=verify(items+[opened],route[::-1])
+        leafquery=Query([leaf]);closed=sum(bool(len(leafquery.hits([x,n-.6,z],[0,1,0],1.2))) for x in [-.60,-.28,0,.28,.60] for z in [.25,.9,1.7])
+        report.update(closedLeafRays=15,closedLeafBlocked=closed,returnRoute=reverse)
+        report['pass'] &= closed==15 and reverse['pass']
+        packs.append({'id':kind,'instances':items+[leaf],'openLeafPose':opened,'hingeENH':refit['hingeENH'],'report':report,'scope':'docking apron to pilot-side aisle and return; no exterior hull attachment or live occupancy'})
+    elif kind=='ship-interior':
         report=verify(items,route)
         packs.append({'id':kind,'instances':items,'originalAftHatch':'retained, boarding not certified; route starts inside','report':report})
     else:
@@ -155,7 +188,7 @@ assert all(p['report']['pass'] for p in packs),'failed geometry: see route-repor
 # plane. Source mesh is retained as collision geometry input for other
 # obstacles. Floor subset intentionally excludes all elevated furniture.
 support={}
-for k in ['corr_bay','hab_bay','bulkhead','cockpit-body','entry-frame','entry-landing']:
+for k in (['corr_bay','hab_bay','bulkhead','cockpit-body','cabin-props-refit','aft-dock-apron','aft-dock-bulkhead'] if BOARDING else ['corr_bay','hab_bay','bulkhead','cockpit-body','entry-frame','entry-landing']):
     t=tri[k];norm=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);mag=np.linalg.norm(norm,axis=1)
     # Preserve low structural step/bevel triangles that intersect the
     # exact floor-ray slab, including sloped threshold facets. Runtime
