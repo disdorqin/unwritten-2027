@@ -181,7 +181,9 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   const bellPose = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(Math.hypot(bellPose.east - bellVenue.east, bellPose.north - bellVenue.north)).toBeLessThan(7);
   expect(bellPose.grounded).toBe(true);
-  expect(await pageA.evaluate(() => (window as any).__uw4Presence.bell())).toBe(true);
+  await expect(pageA.locator('#scene-interact')).toBeVisible();
+  await expect(pageA.locator('#scene-interact')).toContainText('钟楼铃场');
+  await pageA.keyboard.press('e');
   await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
   await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
   const bellStatus = await pageA.evaluate(() => {
@@ -193,6 +195,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-bell-authority.jpg'), type: 'jpeg', quality: 85 });
   await writeFile(resolve(EVIDENCE, 'g1-bell-authority.json'), JSON.stringify({
     verifiedAt: new Date().toISOString(), venue: bellVenue, walkLegs: bellWalk, visitorA: bellStatus,
+    interaction: { source: 'scene prompt', input: 'keyboard E', serverAccepted: true },
     visitorBObserved: true, acceptedEvent: 'bell-state', rejectedFallback: 'fireworks-rejected',
   }, null, 2));
 

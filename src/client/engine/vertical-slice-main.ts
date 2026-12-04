@@ -30,11 +30,13 @@ import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipe
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
+import { ActivityRegistry, findInteractable } from './interaction/activities';
 
 const canvas = document.getElementById('app-canvas') as HTMLCanvasElement;
 const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
+const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
 
 interface SliceState {
   host: EngineHost;
@@ -51,6 +53,9 @@ interface SliceState {
   report: DomainLoadReport | null;
   sliceBase: string;
   log: string[];
+  activities: ActivityRegistry;
+  anchors: Map<string, [number, number, number]>;
+  nearbyInteraction: ReturnType<typeof findInteractable>;
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -191,8 +196,11 @@ async function main(): Promise<void> {
     const state: SliceState = {
       host, input, support, containers, loader, materials, render, sampler, camera, sim,
       presence: null as unknown as FormalPresenceClient,
-      report: null, sliceBase, log: [],
+      report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
     };
+    // Existing plaza bell action; the server remains the authority for start,
+    // capacity and rejection. This is UI affordance only, not local gameplay.
+    state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
     const presence = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
@@ -211,6 +219,19 @@ async function main(): Promise<void> {
     });
     state.presence = presence;
     presence.connect();
+    const triggerInteraction = () => {
+      const binding = state.nearbyInteraction;
+      if (!binding || binding.actionId !== 'bell-start') return false;
+      const queued = presence.requestBellStart();
+      say(state, queued ? '钟楼铃场请求已发送，等待服务器权限裁定…' : '铃场请求未发送：当前Presence连接不可用。');
+      return queued;
+    };
+    const interactDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active) return;
+      if (triggerInteraction()) event.preventDefault();
+    };
+    window.addEventListener('keydown', interactDown);
+    sceneInteract?.addEventListener('click', triggerInteraction);
 
     const remotes = new RemoteAvatarHost(host.app.root);
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
@@ -228,6 +249,8 @@ async function main(): Promise<void> {
     // Mount all indexed chunks through the REAL async loader (parallel, atomic each).
     await Promise.all(registry.chunks.map(c => loader.mountChunk(c.chunkId, { lod: 0 })));
     state.report = loader.report();
+    const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
+    if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
     renderDiag(state);
 
     // Ground the CURRENT foot on the real sidecar support. The server-restored
@@ -247,6 +270,11 @@ async function main(): Promise<void> {
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       const pose = sim.update(dt, walk);
+      state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
+      if (sceneInteract) {
+        sceneInteract.hidden = !state.nearbyInteraction;
+        sceneInteract.textContent = state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+      }
       applyWalkCamera(camera, pose, 'first');
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw);
       presence.update(dt);
