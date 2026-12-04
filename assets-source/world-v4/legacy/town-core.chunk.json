@@ -48,7 +48,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-b1.01",
+        "uri": "collision/uw.town.town-core.town-fill-b1.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -87,7 +87,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-b3.01",
+        "uri": "collision/uw.town.town-core.town-fill-b3.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -126,7 +126,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-b3x.01",
+        "uri": "collision/uw.town.town-core.town-fill-b3x.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -165,7 +165,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-b6.01",
+        "uri": "collision/uw.town.town-core.town-fill-b6.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -204,7 +204,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-east.01",
+        "uri": "collision/uw.town.town-core.town-fill-east.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -243,7 +243,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-lake-east.01",
+        "uri": "collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -282,7 +282,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-north-west.01",
+        "uri": "collision/uw.town.town-core.town-fill-north-west.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -321,7 +321,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-north.01",
+        "uri": "collision/uw.town.town-core.town-fill-north.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -399,7 +399,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-plum-slope.01",
+        "uri": "collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -438,7 +438,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-reed-marsh.01",
+        "uri": "collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -477,7 +477,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-rime-grove.01",
+        "uri": "collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -516,7 +516,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-core.town-fill-south-gate.01",
+        "uri": "collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],

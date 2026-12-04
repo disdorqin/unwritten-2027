@@ -48,7 +48,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-street.original-town-walk.01",
+        "uri": "collision/uw.town.town-street.original-town-walk.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -87,7 +87,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-street.street-props.01",
+        "uri": "collision/uw.town.town-street.street-props.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],

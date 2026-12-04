@@ -48,7 +48,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-landmark.coaster-station.01",
+        "uri": "collision/uw.town.town-landmark.coaster-station.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -87,7 +87,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-landmark.railway-station.01",
+        "uri": "collision/uw.town.town-landmark.railway-station.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -126,7 +126,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.town.town-landmark.tavern-surfaces.01",
+        "uri": "collision/uw.town.town-landmark.tavern-surfaces.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
