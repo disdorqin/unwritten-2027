@@ -1,0 +1,56 @@
+{
+  "before": {
+    "candidateOnly": true,
+    "selection": "river-r4",
+    "chunks": [
+      "uw.c.connected.r2-river-docks"
+    ],
+    "packs": [
+      "r2-river-docks"
+    ],
+    "cameraEyeLocal": [
+      12.9,
+      15,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      24,
+      16,
+      0.3
+    ],
+    "actualImportedMeshes": 56,
+    "previewOnlyFill": true,
+    "sha256": "2d2e8c4dca6c90a9d5e9c403cef851a4ff1212dcd115b86069eb3904b4f78676",
+    "mean": 59.175876736111114,
+    "std": 41.062257330740074,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "after": {
+    "candidateOnly": true,
+    "selection": "river-r5",
+    "chunks": [
+      "uw.c.connected.r2-river-docks"
+    ],
+    "packs": [
+      "r5-river-docks"
+    ],
+    "cameraEyeLocal": [
+      12.9,
+      15,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      24,
+      16,
+      0.3
+    ],
+    "actualImportedMeshes": 63,
+    "previewOnlyFill": true,
+    "sha256": "b6b76349d8bdcf32ee186ff038b24d2d9c39a201cd7dd80823fc5259cba3bab0",
+    "mean": 48.36514149305555,
+    "std": 29.606160306829057,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "comparisonSha256": "4aa9168a164ae7655b478b89e371dc796ec21d9aed8e593e509830a1ed10b2e2",
+  "scope": "matched CPU preview; original scene lamps and actual asset differences; not runtime"
+}

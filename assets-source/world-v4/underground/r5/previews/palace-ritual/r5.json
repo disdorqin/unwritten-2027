@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "palace-r5",
+  "chunks": [
+    "uw.c.connected.r3-palace-east-ritual"
+  ],
+  "packs": [
+    "r5-palace-east-ritual"
+  ],
+  "cameraEyeLocal": [
+    24,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    24,
+    9,
+    3.2
+  ],
+  "actualImportedMeshes": 30,
+  "previewOnlyFill": true,
+  "sha256": "faa1eeb171fab4ad94d99e5d125a44c23bb2a7e90531edd23a41bbcf958db730",
+  "mean": 36.16606597222222,
+  "std": 24.113762427549837,
+  "scope": "real CPU GLB render; not game screenshot"
+}

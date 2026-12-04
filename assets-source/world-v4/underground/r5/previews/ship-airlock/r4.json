@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "palace-r4",
+  "chunks": [
+    "uw.c.connected.r3-palace-sealed-ship"
+  ],
+  "packs": [
+    "r3-palace-sealed-ship"
+  ],
+  "cameraEyeLocal": [
+    24,
+    36,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    36,
+    36,
+    1.6
+  ],
+  "actualImportedMeshes": 16,
+  "previewOnlyFill": true,
+  "sha256": "d2f9aed2c1788c7794e0de9b45c34a1e64ca8c876b15c49002280a43fb9efa26",
+  "mean": 101.23502604166667,
+  "std": 31.606612197999606,
+  "scope": "real CPU GLB render; not game screenshot"
+}

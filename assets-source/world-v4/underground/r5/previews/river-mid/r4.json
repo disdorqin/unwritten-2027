@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "river-r4",
+  "chunks": [
+    "uw.c.connected.r2-river-upstream-source"
+  ],
+  "packs": [
+    "r2-river-upstream-source"
+  ],
+  "cameraEyeLocal": [
+    8,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    24,
+    33,
+    1.4
+  ],
+  "actualImportedMeshes": 56,
+  "previewOnlyFill": true,
+  "sha256": "0e1be278557ba84aa2296a43fa038fb8af2f9bed0b61f5d63dbbfafaab6d6a64",
+  "mean": 60.49004861111111,
+  "std": 45.398351352045246,
+  "scope": "real CPU GLB render; not game screenshot"
+}
