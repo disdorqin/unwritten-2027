@@ -1,0 +1,3958 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "entry",
+      "mat": "stone",
+      "c": [
+        14.0,
+        4.0,
+        -0.11
+      ],
+      "s": [
+        28,
+        8,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        1,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        3,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        5,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        7,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        9,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        11,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        13,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        15,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        17,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        19,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        21,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        23,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        25,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "entry",
+      "mat": "rock",
+      "c": [
+        27,
+        4.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "stone",
+      "c": [
+        14.0,
+        20.0,
+        -0.11
+      ],
+      "s": [
+        12,
+        24,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        9,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        11,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        13,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        15,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        17,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "rock",
+      "c": [
+        19,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-gallery",
+      "mat": "stone",
+      "c": [
+        4.0,
+        20.0,
+        -0.11
+      ],
+      "s": [
+        8,
+        24,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-gallery",
+      "mat": "rock",
+      "c": [
+        1,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-gallery",
+      "mat": "rock",
+      "c": [
+        3,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-gallery",
+      "mat": "rock",
+      "c": [
+        5,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-gallery",
+      "mat": "rock",
+      "c": [
+        7,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-gallery",
+      "mat": "stone",
+      "c": [
+        24.0,
+        20.0,
+        -0.11
+      ],
+      "s": [
+        8,
+        24,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-gallery",
+      "mat": "rock",
+      "c": [
+        21,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-gallery",
+      "mat": "rock",
+      "c": [
+        23,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-gallery",
+      "mat": "rock",
+      "c": [
+        25,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-gallery",
+      "mat": "rock",
+      "c": [
+        27,
+        20.0,
+        8.0
+      ],
+      "s": [
+        2,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        14.0,
+        36.0,
+        -0.11
+      ],
+      "s": [
+        28,
+        8,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        1,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        3,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        5,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        7,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        9,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        11,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        13,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        15,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        17,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        19,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        21,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        23,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        25,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "rock",
+      "c": [
+        27,
+        36.0,
+        8.0
+      ],
+      "s": [
+        2,
+        8,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "perimeter",
+      "mat": "rock",
+      "c": [
+        0,
+        20,
+        3.9
+      ],
+      "s": [
+        0.42,
+        40,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "perimeter",
+      "mat": "rock",
+      "c": [
+        28,
+        20,
+        3.9
+      ],
+      "s": [
+        0.42,
+        40,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "perimeter",
+      "mat": "rock",
+      "c": [
+        14,
+        40,
+        3.9
+      ],
+      "s": [
+        28,
+        0.42,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "perimeter",
+      "mat": "rock",
+      "c": [
+        6,
+        0,
+        3.9
+      ],
+      "s": [
+        12,
+        0.42,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "perimeter",
+      "mat": "rock",
+      "c": [
+        22,
+        0,
+        3.9
+      ],
+      "s": [
+        12,
+        0.42,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "colonnade",
+      "mat": "stone",
+      "c": [
+        8.7,
+        19.5,
+        7.25
+      ],
+      "s": [
+        1.0,
+        23,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "colonnade",
+      "mat": "stone",
+      "c": [
+        19.3,
+        19.5,
+        7.25
+      ],
+      "s": [
+        1.0,
+        23,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "stone",
+      "c": [
+        8,
+        1.45,
+        3.9
+      ],
+      "s": [
+        0.3,
+        2.9,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "stone",
+      "c": [
+        8,
+        6.55,
+        3.9
+      ],
+      "s": [
+        0.3,
+        2.9,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "stone",
+      "c": [
+        8,
+        4,
+        5.3
+      ],
+      "s": [
+        0.3,
+        2.2,
+        5.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "gold",
+      "c": [
+        8,
+        2.76,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "gold",
+      "c": [
+        8,
+        2.76,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "gold",
+      "c": [
+        8,
+        5.24,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "west-wall",
+      "mat": "gold",
+      "c": [
+        8,
+        5.24,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "stone",
+      "c": [
+        20,
+        1.45,
+        3.9
+      ],
+      "s": [
+        0.3,
+        2.9,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "stone",
+      "c": [
+        20,
+        6.55,
+        3.9
+      ],
+      "s": [
+        0.3,
+        2.9,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "stone",
+      "c": [
+        20,
+        4,
+        5.3
+      ],
+      "s": [
+        0.3,
+        2.2,
+        5.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "gold",
+      "c": [
+        20,
+        2.76,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "gold",
+      "c": [
+        20,
+        2.76,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "gold",
+      "c": [
+        20,
+        5.24,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "east-wall",
+      "mat": "gold",
+      "c": [
+        20,
+        5.24,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "stone",
+      "c": [
+        6.0,
+        32,
+        3.9
+      ],
+      "s": [
+        12.0,
+        0.3,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "stone",
+      "c": [
+        22.0,
+        32,
+        3.9
+      ],
+      "s": [
+        12.0,
+        0.3,
+        7.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "stone",
+      "c": [
+        14,
+        32,
+        5.3
+      ],
+      "s": [
+        4,
+        0.3,
+        5.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "gold",
+      "c": [
+        11.86,
+        32,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "gold",
+      "c": [
+        11.86,
+        32,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "gold",
+      "c": [
+        16.14,
+        32,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cross-wall",
+      "mat": "gold",
+      "c": [
+        16.14,
+        32,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        1.8,
+        11,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        1.8,
+        17,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        1.8,
+        23,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        1.8,
+        29,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        26.2,
+        11,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        26.2,
+        17,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        26.2,
+        23,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "gallery-dressing",
+      "mat": "stone",
+      "c": [
+        26.2,
+        29,
+        0.28
+      ],
+      "s": [
+        1.15,
+        1.15,
+        0.56
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "cloth",
+      "c": [
+        10,
+        39.65,
+        4.3
+      ],
+      "s": [
+        1.2,
+        0.14,
+        3.7
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "cloth",
+      "c": [
+        18,
+        39.65,
+        4.3
+      ],
+      "s": [
+        1.2,
+        0.14,
+        3.7
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "wood",
+      "c": [
+        5,
+        37.4,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "iron",
+      "c": [
+        4.68,
+        37.4,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "iron",
+      "c": [
+        5.32,
+        37.4,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "gold",
+      "c": [
+        5,
+        37.1,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "wood",
+      "c": [
+        23,
+        37.4,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "iron",
+      "c": [
+        22.68,
+        37.4,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "iron",
+      "c": [
+        23.32,
+        37.4,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "gold",
+      "c": [
+        23,
+        37.1,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "iron",
+      "c": [
+        14,
+        39.68,
+        2.6
+      ],
+      "s": [
+        4.8,
+        0.24,
+        5.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "gold",
+      "c": [
+        14,
+        39.51,
+        0.5
+      ],
+      "s": [
+        4.65,
+        0.1,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "gold",
+      "c": [
+        14,
+        39.51,
+        2.6
+      ],
+      "s": [
+        4.65,
+        0.1,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "gold",
+      "c": [
+        14,
+        39.51,
+        4.7
+      ],
+      "s": [
+        4.65,
+        0.1,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        9.0,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        10.45,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        11.9,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        13.35,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        14.8,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        16.25,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        17.7,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        19.15,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        20.6,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        22.05,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        23.5,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        24.95,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        26.4,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        27.85,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "nave",
+      "mat": "gold",
+      "c": [
+        14,
+        29.3,
+        0.01
+      ],
+      "s": [
+        0.12,
+        0.8,
+        0.02
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        8.7,
+        9.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          8.7,
+          9.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          8.17200001180172,
+          8.97200001180172,
+          0.0
+        ],
+        [
+          9.22799998819828,
+          10.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.17200001180172,
+            8.97200001180172,
+            0.0
+          ],
+          [
+            9.22799998819828,
+            10.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        8.7,
+        14.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          8.7,
+          14.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          8.17200001180172,
+          13.97200001180172,
+          0.0
+        ],
+        [
+          9.22799998819828,
+          15.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.17200001180172,
+            13.97200001180172,
+            0.0
+          ],
+          [
+            9.22799998819828,
+            15.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        8.7,
+        19.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          8.7,
+          19.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          8.17200001180172,
+          18.97200001180172,
+          0.0
+        ],
+        [
+          9.22799998819828,
+          20.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.17200001180172,
+            18.97200001180172,
+            0.0
+          ],
+          [
+            9.22799998819828,
+            20.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        8.7,
+        24.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          8.7,
+          24.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          8.17200001180172,
+          23.97200001180172,
+          0.0
+        ],
+        [
+          9.22799998819828,
+          25.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.17200001180172,
+            23.97200001180172,
+            0.0
+          ],
+          [
+            9.22799998819828,
+            25.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        8.7,
+        29.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          8.7,
+          29.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          8.17200001180172,
+          28.97200001180172,
+          0.0
+        ],
+        [
+          9.22799998819828,
+          30.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.17200001180172,
+            28.97200001180172,
+            0.0
+          ],
+          [
+            9.22799998819828,
+            30.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        19.3,
+        9.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          19.3,
+          9.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          18.77200001180172,
+          8.97200001180172,
+          0.0
+        ],
+        [
+          19.827999988198282,
+          10.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.77200001180172,
+            8.97200001180172,
+            0.0
+          ],
+          [
+            19.827999988198282,
+            10.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        19.3,
+        14.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          19.3,
+          14.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          18.77200001180172,
+          13.97200001180172,
+          0.0
+        ],
+        [
+          19.827999988198282,
+          15.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.77200001180172,
+            13.97200001180172,
+            0.0
+          ],
+          [
+            19.827999988198282,
+            15.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        19.3,
+        19.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          19.3,
+          19.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          18.77200001180172,
+          18.97200001180172,
+          0.0
+        ],
+        [
+          19.827999988198282,
+          20.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.77200001180172,
+            18.97200001180172,
+            0.0
+          ],
+          [
+            19.827999988198282,
+            20.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        19.3,
+        24.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          19.3,
+          24.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          18.77200001180172,
+          23.97200001180172,
+          0.0
+        ],
+        [
+          19.827999988198282,
+          25.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.77200001180172,
+            23.97200001180172,
+            0.0
+          ],
+          [
+            19.827999988198282,
+            25.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "colonnade",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        19.3,
+        29.5,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          19.3,
+          29.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          18.77200001180172,
+          28.97200001180172,
+          0.0
+        ],
+        [
+          19.827999988198282,
+          30.02799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.77200001180172,
+            28.97200001180172,
+            0.0
+          ],
+          [
+            19.827999988198282,
+            30.02799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        10.5,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          10.137607783079147,
+          8.637607783079147,
+          0.0
+        ],
+        [
+          10.862392216920853,
+          9.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.137607783079147,
+            8.637607783079147,
+            0.0
+          ],
+          [
+            10.862392216920853,
+            9.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        10.5,
+        18.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          18.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          10.137607783079147,
+          17.637607783079147,
+          0.0
+        ],
+        [
+          10.862392216920853,
+          18.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.137607783079147,
+            17.637607783079147,
+            0.0
+          ],
+          [
+            10.862392216920853,
+            18.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        10.5,
+        27.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          27.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          10.137607783079147,
+          26.637607783079147,
+          0.0
+        ],
+        [
+          10.862392216920853,
+          27.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.137607783079147,
+            26.637607783079147,
+            0.0
+          ],
+          [
+            10.862392216920853,
+            27.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        10.5,
+        34.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          34.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          10.137607783079147,
+          33.63760778307915,
+          0.0
+        ],
+        [
+          10.862392216920853,
+          34.36239221692085,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.137607783079147,
+            33.63760778307915,
+            0.0
+          ],
+          [
+            10.862392216920853,
+            34.36239221692085,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        17.5,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          17.5,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          17.137607783079147,
+          8.637607783079147,
+          0.0
+        ],
+        [
+          17.862392216920853,
+          9.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.137607783079147,
+            8.637607783079147,
+            0.0
+          ],
+          [
+            17.862392216920853,
+            9.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        17.5,
+        18.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          17.5,
+          18.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          17.137607783079147,
+          17.637607783079147,
+          0.0
+        ],
+        [
+          17.862392216920853,
+          18.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.137607783079147,
+            17.637607783079147,
+            0.0
+          ],
+          [
+            17.862392216920853,
+            18.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        17.5,
+        27.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          17.5,
+          27.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          17.137607783079147,
+          26.637607783079147,
+          0.0
+        ],
+        [
+          17.862392216920853,
+          27.362392216920853,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.137607783079147,
+            26.637607783079147,
+            0.0
+          ],
+          [
+            17.862392216920853,
+            27.362392216920853,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "nave",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        17.5,
+        34.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.25,
+        1.25,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          17.5,
+          34.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      },
+      "bounds": [
+        [
+          17.137607783079147,
+          33.63760778307915,
+          0.0
+        ],
+        [
+          17.862392216920853,
+          34.36239221692085,
+          1.632999950647354
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.137607783079147,
+            33.63760778307915,
+            0.0
+          ],
+          [
+            17.862392216920853,
+            34.36239221692085,
+            1.632999950647354
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        1.8,
+        11.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          1.8,
+          11.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          1.570709165096283,
+          10.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          2.040217103004456,
+          11.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.570709165096283,
+            10.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            2.040217103004456,
+            11.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        1.8,
+        17.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          1.8,
+          17.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          1.570709165096283,
+          16.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          2.040217103004456,
+          17.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.570709165096283,
+            16.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            2.040217103004456,
+            17.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        1.8,
+        23.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          1.8,
+          23.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          1.570709165096283,
+          22.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          2.040217103004456,
+          23.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.570709165096283,
+            22.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            2.040217103004456,
+            23.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        1.8,
+        29.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          1.8,
+          29.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          1.570709165096283,
+          28.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          2.040217103004456,
+          29.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.570709165096283,
+            28.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            2.040217103004456,
+            29.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        26.2,
+        11.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          26.2,
+          11.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          25.97070916509628,
+          10.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          26.440217103004453,
+          11.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            25.97070916509628,
+            10.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            26.440217103004453,
+            11.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        26.2,
+        17.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          26.2,
+          17.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          25.97070916509628,
+          16.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          26.440217103004453,
+          17.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            25.97070916509628,
+            16.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            26.440217103004453,
+            17.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        26.2,
+        23.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          26.2,
+          23.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          25.97070916509628,
+          22.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          26.440217103004453,
+          23.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            25.97070916509628,
+            22.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            26.440217103004453,
+            23.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "gallery-dressing",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        26.2,
+        29.0,
+        0.56
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.612,
+        0.612,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          26.2,
+          29.0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.612,
+          0.85,
+          0.612
+        ]
+      },
+      "bounds": [
+        [
+          25.97070916509628,
+          28.794025255084037,
+          0.4727841159701348
+        ],
+        [
+          26.440217103004453,
+          29.190237934947014,
+          1.4071139281988145
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            25.97070916509628,
+            28.794025255084037,
+            0.4727841159701348
+          ],
+          [
+            26.440217103004453,
+            29.190237934947014,
+            1.4071139281988145
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "sealed-gate",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        11.3,
+        39.35,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          11.3,
+          39.35,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          10.77200001180172,
+          38.82200001180172,
+          0.0
+        ],
+        [
+          11.82799998819828,
+          39.87799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.77200001180172,
+            38.82200001180172,
+            0.0
+          ],
+          [
+            11.82799998819828,
+            39.87799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "sealed-gate",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        16.7,
+        39.35,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.6
+      ],
+      "transform": {
+        "position": [
+          16.7,
+          39.35,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.6,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          16.172000011801718,
+          38.82200001180172,
+          0.0
+        ],
+        [
+          17.22799998819828,
+          39.87799998819828,
+          7.800000000000001
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            16.172000011801718,
+            38.82200001180172,
+            0.0
+          ],
+          [
+            17.22799998819828,
+            39.87799998819828,
+            7.800000000000001
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "entry",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          8,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "nave",
+      "bounds": [
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          20,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "west-gallery",
+      "bounds": [
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          8,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "east-gallery",
+      "bounds": [
+        [
+          20,
+          8,
+          0
+        ],
+        [
+          28,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          28,
+          40,
+          7.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "entry",
+      "b": "nave",
+      "point": [
+        14,
+        8,
+        0
+      ],
+      "width": 12,
+      "height": 7.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "nave",
+      "b": "rear",
+      "point": [
+        14,
+        32,
+        0
+      ],
+      "width": 4,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "rear",
+      "b": "sealed-gate",
+      "point": [
+        14,
+        39.68,
+        0
+      ],
+      "width": 4.8,
+      "height": 5.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      14,
+      0.65,
+      0
+    ],
+    "guard-approach": [
+      14,
+      36,
+      0
+    ],
+    "west-gallery": [
+      4,
+      20,
+      0
+    ],
+    "east-gallery": [
+      24,
+      20,
+      0
+    ],
+    "return": [
+      14,
+      0.65,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "procession-and-return",
+      "points": [
+        [
+          14,
+          0.65,
+          0
+        ],
+        [
+          14,
+          36,
+          0
+        ],
+        [
+          14,
+          0.65,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "west-gallery-return",
+      "points": [
+        [
+          14,
+          0.65,
+          0
+        ],
+        [
+          14,
+          4,
+          0
+        ],
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          4,
+          31.3,
+          0
+        ],
+        [
+          14,
+          31.3,
+          0
+        ],
+        [
+          14,
+          36,
+          0
+        ],
+        [
+          14,
+          31.3,
+          0
+        ],
+        [
+          4,
+          31.3,
+          0
+        ],
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          14,
+          4,
+          0
+        ],
+        [
+          14,
+          0.65,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "east-gallery-return",
+      "points": [
+        [
+          14,
+          0.65,
+          0
+        ],
+        [
+          14,
+          4,
+          0
+        ],
+        [
+          24,
+          4,
+          0
+        ],
+        [
+          24,
+          31.3,
+          0
+        ],
+        [
+          14,
+          31.3,
+          0
+        ],
+        [
+          14,
+          36,
+          0
+        ],
+        [
+          14,
+          31.3,
+          0
+        ],
+        [
+          24,
+          31.3,
+          0
+        ],
+        [
+          24,
+          4,
+          0
+        ],
+        [
+          14,
+          4,
+          0
+        ],
+        [
+          14,
+          0.65,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      10.5,
+      9,
+      1.9
+    ],
+    [
+      10.5,
+      18,
+      1.9
+    ],
+    [
+      10.5,
+      27,
+      1.9
+    ],
+    [
+      10.5,
+      34,
+      1.9
+    ],
+    [
+      17.5,
+      9,
+      1.9
+    ],
+    [
+      17.5,
+      18,
+      1.9
+    ],
+    [
+      17.5,
+      27,
+      1.9
+    ],
+    [
+      17.5,
+      34,
+      1.9
+    ]
+  ],
+  "extra": {
+    "kinds": {
+      "sealed-gate": "dynamic-interactive"
+    },
+    "sealedGate": true,
+    "legacyAuthority": "preserve original guardian, vault, dog stone, story and permission; no replacements"
+  }
+}

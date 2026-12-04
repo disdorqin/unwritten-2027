@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.camp-infirmary",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.27,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.27,
+      9.14,
+      4.16
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "owner": "C",
+      "revision": "c0f94956b36657ff",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.76,
+            -0.01,
+            0.0
+          ],
+          "max": [
+            3.88,
+            1.39,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.facade",
+      "owner": "C",
+      "revision": "1f60283b9a9f910d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/facade-lod0-1f60283b9a9f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/facade-lod0-1f60283b9a9f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.27,
+            -0.33,
+            0.0
+          ],
+          "max": [
+            9.27,
+            8.195,
+            3.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.interior",
+      "owner": "C",
+      "revision": "8f3ad680b6d5897f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod0-8f3ad680b6d5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod1-85d623d89f0f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.47,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.16
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.porch",
+      "owner": "C",
+      "revision": "f9cfb0b2e2394965",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/porch-lod0-f9cfb0b2e239.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/porch-lod0-f9cfb0b2e239.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-infirmary.shell.facade.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.facade",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-infirmary.shell.interior.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.interior",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-infirmary.shell.porch.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.porch",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

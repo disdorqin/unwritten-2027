@@ -65,6 +65,18 @@ def tex_bind(data,shell=None):
                     t['extensions']={'KHR_texture_transform':{'scale':[1/tile,1/tile]}}
                 if 'KHR_texture_transform' not in j.setdefault('extensionsUsed',[]):j['extensionsUsed'].append('KHR_texture_transform')
             bindings.append(dict(material=name,textureSet=prefix,tileMeters=tile))
+        elif name=='uw-underground-glass':
+            p=mat.setdefault('pbrMetallicRoughness',{})
+            p.update(baseColorFactor=[.38,.55,.61,.28],roughnessFactor=.18,metallicFactor=0.)
+            mat['alphaMode']='BLEND';mat['doubleSided']=True
+        elif name=='uw-underground-water':
+            p=mat.setdefault('pbrMetallicRoughness',{})
+            p.update(baseColorFactor=[.14,.35,.43,.83],roughnessFactor=.20,metallicFactor=0.)
+            mat['alphaMode']='BLEND';mat['doubleSided']=True
+            # Shared real rock normal map at shallow strength is a static
+            # visual candidate only; animation requires the A-owned shader.
+            mat['normalTexture']={**get('T_VKI_CaveRock','N'),'scale':.15,'extensions':{'KHR_texture_transform':{'scale':[.55,.55]}}}
+            if 'KHR_texture_transform' not in j.setdefault('extensionsUsed',[]):j['extensionsUsed'].append('KHR_texture_transform')
         elif name in ('M_VKI_GlowIn','M_VK_MushGlow'):
             mat['emissiveFactor']=[.52,.34,.10] if name=='M_VKI_GlowIn' else [.14,.46,.38]
         elif name in ('M_VKI_WaterFall','M_VKI_Foam'):

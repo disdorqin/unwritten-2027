@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.camp-dormitory",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.27,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      8.27,
+      10.25,
+      6.19
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "owner": "C",
+      "revision": "40da9acd8b2b070d",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.285,
+            0.01,
+            0.0
+          ],
+          "max": [
+            3.395,
+            1.33,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.facade",
+      "owner": "C",
+      "revision": "af9503f7ace6deb6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/facade-lod0-af9503f7ace6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/facade-lod0-af9503f7ace6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.27,
+            -0.33,
+            0.0
+          ],
+          "max": [
+            8.27,
+            8.195,
+            6.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.lower",
+      "owner": "C",
+      "revision": "5a0ea859473ddc57",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod0-5a0ea859473d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod1-a3fdb12548b2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.47,
+            -0.22
+          ],
+          "max": [
+            8.14,
+            10.14,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/lower.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.porch",
+      "owner": "C",
+      "revision": "bee5bb5013e3f253",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/porch-lod0-bee5bb5013e3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/porch-lod0-bee5bb5013e3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            2.8,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            5.2,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.roof",
+      "owner": "C",
+      "revision": "488afb62d2b6e3f9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/roof-lod0-488afb62d2b6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/roof-lod0-488afb62d2b6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.25,
+            5.83
+          ],
+          "max": [
+            8.25,
+            10.25,
+            6.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/roof.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.stair",
+      "owner": "C",
+      "revision": "495403e24438c67e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/stair-lod0-495403e24438.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/stair-lod0-495403e24438.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.845,
+            2.0,
+            0.00667
+          ],
+          "max": [
+            7.55,
+            7.4,
+            4.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/stair.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.upper",
+      "owner": "C",
+      "revision": "42ac9f01acacbd91",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod0-42ac9f01acac.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod1-32aeb2578623.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.25,
+            2.78
+          ],
+          "max": [
+            8.14,
+            10.14,
+            6.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/upper.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.facade.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.facade",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.lower.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.lower",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.porch.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.porch",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.roof.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.roof",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.stair.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.stair",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-dormitory.shell.upper.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.upper",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-dormitory",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

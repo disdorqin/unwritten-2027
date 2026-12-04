@@ -1,0 +1,2486 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.camp-campus",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.19,
+      -0.19250000000000003,
+      -0.8000000317891438
+    ],
+    "max": [
+      52.19,
+      27.192500000000003,
+      8.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-campus.shell.alleys",
+      "owner": "C",
+      "revision": "ba0a37bcabd132b7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/alleys-lod0-ba0a37bcabd1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/alleys-lod0-ba0a37bcabd1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            10.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            20.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-campus/alleys.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-campus.shell.ceiling",
+      "owner": "C",
+      "revision": "3916c41910d94bac",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/ceiling-lod0-3916c41910d9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/ceiling-lod0-3916c41910d9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "max": [
+            52.0,
+            27.0,
+            8.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-campus/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-campus.shell.rear",
+      "owner": "C",
+      "revision": "f005918b2ce13a66",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/rear-lod0-f005918b2ce1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/rear-lod0-f005918b2ce1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            19.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            27.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-campus/rear.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-campus.shell.shell",
+      "owner": "C",
+      "revision": "27b9c2c77a41aefc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/shell-lod0-27b9c2c77a41.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/shell-lod0-27b9c2c77a41.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.19,
+            -0.19,
+            0.0
+          ],
+          "max": [
+            52.19,
+            27.19,
+            8.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-campus/shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.camp-campus.shell.street",
+      "owner": "C",
+      "revision": "86e3077d0edb9cea",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/street-lod0-86e3077d0edb.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/camp-campus/street-lod1-efc5a4dc16d5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            10.0,
+            3.41
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/camp-campus/street.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "owner": "C",
+      "revision": "d67eb01260c9d576",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_B",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.44857561588287354,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "owner": "C",
+      "revision": "edf4c6528b93b146",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_C",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.4379483163356781,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "owner": "C",
+      "revision": "251769eb0e3d0076",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_A",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.41868749260902405,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "owner": "C",
+      "revision": "3708633ddde939f8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Bench",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8999999761581421,
+            -0.4000000059604645,
+            -0.01933881640434265
+          ],
+          "max": [
+            0.8999999761581421,
+            0.4000000059604645,
+            0.9593313932418823
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "owner": "C",
+      "revision": "ee06727f713ee2b8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_OrePile",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.65021812915802,
+            -0.5743401646614075,
+            -0.005000000819563866
+          ],
+          "max": [
+            0.6776059865951538,
+            0.5510374307632446,
+            1.1069960594177246
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.shell.alleys.i00",
+      "assetId": "uw.c.native-fusion.camp-campus.shell.alleys",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.camp-campus.shell.ceiling",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.shell.rear.i00",
+      "assetId": "uw.c.native-fusion.camp-campus.shell.rear",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.shell.shell.i00",
+      "assetId": "uw.c.native-fusion.camp-campus.shell.shell",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.shell.street.i00",
+      "assetId": "uw.c.native-fusion.camp-campus.shell.street",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.000",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          1.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.001",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          1.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.002",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          3.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.003",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          3.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.004",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          4.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.005",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          4.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.006",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          6.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.007",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          6.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.008",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          7.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.009",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          7.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.010",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          9.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.011",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          9.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.012",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          10.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.013",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          10.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.014",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          12.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.015",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          12.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.016",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          13.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.017",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          13.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.018",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          15.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.019",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          15.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.020",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          16.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.021",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          16.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.022",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          18.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.023",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          18.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.024",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          19.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.025",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          19.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.026",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          21.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.027",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          21.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.028",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          22.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.029",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          22.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.030",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          24.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.031",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          24.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.032",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          25.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.033",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          25.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.034",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          27.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.035",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          27.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.036",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          28.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.037",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          28.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.038",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          30.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.039",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          30.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.040",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          31.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.041",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          31.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.042",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          33.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.043",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          33.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.044",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          34.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.045",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          34.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.046",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          36.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.047",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          36.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.048",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          37.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.049",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          37.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.050",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          39.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.051",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          39.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.052",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          40.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.053",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          40.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.054",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          42.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.055",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          42.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.056",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          43.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.057",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          43.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.058",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          45.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.059",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          45.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.060",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          46.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.061",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          46.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.062",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          48.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.063",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          48.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.064",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          49.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.065",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          49.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.066",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          8.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.067",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          8.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.068",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          21.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.069",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          21.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.070",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          33.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.071",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          33.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.072",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          44.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.073",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          44.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.074",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          6.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.075",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          18.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.076",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          30.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.camp-campus.native.077",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.camp-campus",
+      "transform": {
+        "position": [
+          42.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2946,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 21990,
+    "byType": {
+      "support": 4398,
+      "headroom": 4398,
+      "sweep": 13194
+    },
+    "failed": 0
+  },
+  "regions": {
+    "colonnade": [
+      "uw.c.native-fusion.palace-processional-hall.shell.colonnade.i00",
+      "uw.c.native-fusion.palace-processional-hall.native.000",
+      "uw.c.native-fusion.palace-processional-hall.native.001",
+      "uw.c.native-fusion.palace-processional-hall.native.002",
+      "uw.c.native-fusion.palace-processional-hall.native.003",
+      "uw.c.native-fusion.palace-processional-hall.native.004",
+      "uw.c.native-fusion.palace-processional-hall.native.005",
+      "uw.c.native-fusion.palace-processional-hall.native.006",
+      "uw.c.native-fusion.palace-processional-hall.native.007",
+      "uw.c.native-fusion.palace-processional-hall.native.008",
+      "uw.c.native-fusion.palace-processional-hall.native.009"
+    ],
+    "cross-wall": [
+      "uw.c.native-fusion.palace-processional-hall.shell.cross-wall.i00"
+    ],
+    "east-gallery": [
+      "uw.c.native-fusion.palace-processional-hall.shell.east-gallery.i00"
+    ],
+    "east-wall": [
+      "uw.c.native-fusion.palace-processional-hall.shell.east-wall.i00"
+    ],
+    "entry": [
+      "uw.c.native-fusion.palace-processional-hall.shell.entry.i00"
+    ],
+    "gallery-dressing": [
+      "uw.c.native-fusion.palace-processional-hall.shell.gallery-dressing.i00",
+      "uw.c.native-fusion.palace-processional-hall.native.018",
+      "uw.c.native-fusion.palace-processional-hall.native.019",
+      "uw.c.native-fusion.palace-processional-hall.native.020",
+      "uw.c.native-fusion.palace-processional-hall.native.021",
+      "uw.c.native-fusion.palace-processional-hall.native.022",
+      "uw.c.native-fusion.palace-processional-hall.native.023",
+      "uw.c.native-fusion.palace-processional-hall.native.024",
+      "uw.c.native-fusion.palace-processional-hall.native.025"
+    ],
+    "nave": [
+      "uw.c.native-fusion.palace-processional-hall.shell.nave.i00",
+      "uw.c.native-fusion.palace-processional-hall.native.010",
+      "uw.c.native-fusion.palace-processional-hall.native.011",
+      "uw.c.native-fusion.palace-processional-hall.native.012",
+      "uw.c.native-fusion.palace-processional-hall.native.013",
+      "uw.c.native-fusion.palace-processional-hall.native.014",
+      "uw.c.native-fusion.palace-processional-hall.native.015",
+      "uw.c.native-fusion.palace-processional-hall.native.016",
+      "uw.c.native-fusion.palace-processional-hall.native.017"
+    ],
+    "perimeter": [
+      "uw.c.native-fusion.palace-processional-hall.shell.perimeter.i00"
+    ],
+    "rear": [
+      "uw.c.native-fusion.palace-processional-hall.shell.rear.i00"
+    ],
+    "sealed-gate": [
+      "uw.c.native-fusion.palace-processional-hall.shell.sealed-gate.i00",
+      "uw.c.native-fusion.palace-processional-hall.native.026",
+      "uw.c.native-fusion.palace-processional-hall.native.027"
+    ],
+    "west-gallery": [
+      "uw.c.native-fusion.palace-processional-hall.shell.west-gallery.i00"
+    ],
+    "west-wall": [
+      "uw.c.native-fusion.palace-processional-hall.shell.west-wall.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "colonnade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/colonnade-lod0-564aa1ca859d.glb",
+          "file": "colonnade-lod0-564aa1ca859d.glb",
+          "sha256": "564aa1ca859dc1a0c125c1f697e1920bb536d55d269c777416aa1d60f2397501",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/colonnade-lod0-564aa1ca859d.glb",
+          "file": "colonnade-lod0-564aa1ca859d.glb",
+          "sha256": "564aa1ca859dc1a0c125c1f697e1920bb536d55d269c777416aa1d60f2397501",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        }
+      ]
+    },
+    {
+      "region": "cross-wall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/cross-wall-lod0-21dc356bd9ff.glb",
+          "file": "cross-wall-lod0-21dc356bd9ff.glb",
+          "sha256": "21dc356bd9ff23167a9f6a32315f6b069d83b0515bf66e6baf0bb0abef7da422",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 11568
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/cross-wall-lod1-45dd9a6dc55b.glb",
+          "file": "cross-wall-lod1-45dd9a6dc55b.glb",
+          "sha256": "45dd9a6dc55b0a483fe196616d2f3bd90131c8eb63dfbcc51fc249091b1297c7",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        }
+      ]
+    },
+    {
+      "region": "east-gallery",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/east-gallery-lod0-b8d1fdb1a4e1.glb",
+          "file": "east-gallery-lod0-b8d1fdb1a4e1.glb",
+          "sha256": "b8d1fdb1a4e137cba6880f8e582efa4b444b559fe5f8d90b58694a43e813d250",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9756
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/east-gallery-lod0-b8d1fdb1a4e1.glb",
+          "file": "east-gallery-lod0-b8d1fdb1a4e1.glb",
+          "sha256": "b8d1fdb1a4e137cba6880f8e582efa4b444b559fe5f8d90b58694a43e813d250",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9756
+        }
+      ]
+    },
+    {
+      "region": "east-wall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/east-wall-lod0-9e9db7e29240.glb",
+          "file": "east-wall-lod0-9e9db7e29240.glb",
+          "sha256": "9e9db7e29240f9f6e6333b3b02a26743392e663ef91888f50f2c2c6452faf631",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 11568
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/east-wall-lod1-12b29d08f8aa.glb",
+          "file": "east-wall-lod1-12b29d08f8aa.glb",
+          "sha256": "12b29d08f8aa4f2a76bd0b29554003e0084b4fc6d8f2a2efd3fb7159ed7a73c8",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        }
+      ]
+    },
+    {
+      "region": "entry",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/entry-lod0-ed7a88a63402.glb",
+          "file": "entry-lod0-ed7a88a63402.glb",
+          "sha256": "ed7a88a634023b004ee2a41cd2e28ce8ab92cce44b2877ee06bffc174b0f34be",
+          "triangles": 180,
+          "materials": 2,
+          "bytes": 21764
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/entry-lod0-ed7a88a63402.glb",
+          "file": "entry-lod0-ed7a88a63402.glb",
+          "sha256": "ed7a88a634023b004ee2a41cd2e28ce8ab92cce44b2877ee06bffc174b0f34be",
+          "triangles": 180,
+          "materials": 2,
+          "bytes": 21764
+        }
+      ]
+    },
+    {
+      "region": "gallery-dressing",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/gallery-dressing-lod0-fe948c27bb18.glb",
+          "file": "gallery-dressing-lod0-fe948c27bb18.glb",
+          "sha256": "fe948c27bb18416c401def84e0f358417f0ac348b353f0e3a4f01fd5db7690c0",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11688
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/gallery-dressing-lod0-fe948c27bb18.glb",
+          "file": "gallery-dressing-lod0-fe948c27bb18.glb",
+          "sha256": "fe948c27bb18416c401def84e0f358417f0ac348b353f0e3a4f01fd5db7690c0",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11688
+        }
+      ]
+    },
+    {
+      "region": "nave",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/nave-lod0-15d41bda3929.glb",
+          "file": "nave-lod0-15d41bda3929.glb",
+          "sha256": "15d41bda392981d4a279a62fb54bbaa2cd6d8114b6cc5f9d4ccd37d9dd088271",
+          "triangles": 264,
+          "materials": 3,
+          "bytes": 31264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/nave-lod1-f2e2e15f7013.glb",
+          "file": "nave-lod1-f2e2e15f7013.glb",
+          "sha256": "f2e2e15f7013faf6f1b68f2ef621ae734b288af3b378099016e1166dd69c9073",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12160
+        }
+      ]
+    },
+    {
+      "region": "perimeter",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/perimeter-lod0-f2e37991dab8.glb",
+          "file": "perimeter-lod0-f2e37991dab8.glb",
+          "sha256": "f2e37991dab8496b3069b5401f9f754ece48d5c419c1949623f41ae8ca237ea5",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8084
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/perimeter-lod0-f2e37991dab8.glb",
+          "file": "perimeter-lod0-f2e37991dab8.glb",
+          "sha256": "f2e37991dab8496b3069b5401f9f754ece48d5c419c1949623f41ae8ca237ea5",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8084
+        }
+      ]
+    },
+    {
+      "region": "rear",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/rear-lod0-a939e7049931.glb",
+          "file": "rear-lod0-a939e7049931.glb",
+          "sha256": "a939e70499316fa6573f60bcc8e9243edc377b19e089aa7184a1a8135c27e53c",
+          "triangles": 300,
+          "materials": 6,
+          "bytes": 38652
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/rear-lod1-a8523eb5dc58.glb",
+          "file": "rear-lod1-a8523eb5dc58.glb",
+          "sha256": "a8523eb5dc587cfeaa22c059746218e373c04cf258f850e27e37c5e94191256c",
+          "triangles": 276,
+          "materials": 5,
+          "bytes": 35168
+        }
+      ]
+    },
+    {
+      "region": "sealed-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/sealed-gate-lod0-e1c97a9eb15f.glb",
+          "file": "sealed-gate-lod0-e1c97a9eb15f.glb",
+          "sha256": "e1c97a9eb15f18570991ce3ebf4bdc2b5564ca8e2476a13094bc4cea0c3bd7b0",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 7320
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/sealed-gate-lod0-e1c97a9eb15f.glb",
+          "file": "sealed-gate-lod0-e1c97a9eb15f.glb",
+          "sha256": "e1c97a9eb15f18570991ce3ebf4bdc2b5564ca8e2476a13094bc4cea0c3bd7b0",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 7320
+        }
+      ]
+    },
+    {
+      "region": "west-gallery",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/west-gallery-lod0-357987b9e1d0.glb",
+          "file": "west-gallery-lod0-357987b9e1d0.glb",
+          "sha256": "357987b9e1d017e282cf48835f91030b41137ebe72c047e2eea8de29d04e807a",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9752
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/west-gallery-lod0-357987b9e1d0.glb",
+          "file": "west-gallery-lod0-357987b9e1d0.glb",
+          "sha256": "357987b9e1d017e282cf48835f91030b41137ebe72c047e2eea8de29d04e807a",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9752
+        }
+      ]
+    },
+    {
+      "region": "west-wall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/west-wall-lod0-74302bdeea6d.glb",
+          "file": "west-wall-lod0-74302bdeea6d.glb",
+          "sha256": "74302bdeea6d0836e5f8056bfc996eca9e448943315f88ffa34d37196af15b33",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 11564
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-processional-hall/west-wall-lod1-e52084d61ef6.glb",
+          "file": "west-wall-lod1-e52084d61ef6.glb",
+          "sha256": "e52084d61ef6fb68d05e4d02112e0df728c03925d358154ce5a81ac3f988df7c",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5668
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 28,
+  "nativeInstanceTriangles": 12320,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.palace-processional-hall.shell.west-gallery",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        0.0,
+        -0.22,
+        -32.0
+      ],
+      "max": [
+        8.0,
+        0.0,
+        -8.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        7.8,
+        -32.0
+      ],
+      "max": [
+        2.0,
+        8.2,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        2.0,
+        7.8,
+        -32.0
+      ],
+      "max": [
+        4.0,
+        8.2,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        4.0,
+        7.8,
+        -32.0
+      ],
+      "max": [
+        6.0,
+        8.2,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        7.8,
+        -32.0
+      ],
+      "max": [
+        8.0,
+        8.2,
+        -8.0
+      ]
+    }
+  ]
+}

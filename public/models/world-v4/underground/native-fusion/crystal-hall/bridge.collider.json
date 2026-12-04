@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.crystal-hall.shell.bridge",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        10.0,
+        -0.22,
+        -10.0
+      ],
+      "max": [
+        14.0,
+        0.0,
+        -8.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        10.0,
+        0.0,
+        -8.14
+      ],
+      "max": [
+        14.0,
+        1.22,
+        -8.02
+      ]
+    },
+    {
+      "min": [
+        10.0,
+        0.0,
+        -9.98
+      ],
+      "max": [
+        14.0,
+        1.22,
+        -9.86
+      ]
+    }
+  ]
+}

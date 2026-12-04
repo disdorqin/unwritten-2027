@@ -1,0 +1,126 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.camp-infirmary.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.camp-infirmary.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.camp-infirmary.shell.interior.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.camp-infirmary.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod0-8f3ad680b6d5.glb",
+          "file": "interior-lod0-8f3ad680b6d5.glb",
+          "sha256": "8f3ad680b6d5897f62a21cfa6522677b5ca966ce221ce5ac02dbbe8cfea9bb34",
+          "triangles": 984,
+          "materials": 10,
+          "bytes": 112972
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod1-85d623d89f0f.glb",
+          "file": "interior-lod1-85d623d89f0f.glb",
+          "sha256": "85d623d89f0f154ab51afb16466aa79fb31cfca256e92b217d1ab8bec8c6ba4a",
+          "triangles": 768,
+          "materials": 9,
+          "bytes": 90388
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-infirmary/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

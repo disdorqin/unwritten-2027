@@ -44,7 +44,7 @@ function inspectGlb(uri,expected){
  return {triangles,images:(d.images??[]).length};
 }
 test('native original mesh catalog and eight shared upstream PBR texture sets',()=>{
- assert.equal(catalog.assets.length,39);assert.equal(textures.size,24);
+ assert.equal(catalog.assets.length,39);assert.equal(textures.size,33);assert.ok(textureIndex.sets.every(x=>/^[a-f0-9]{64}$/.test(x.dependencyHash)));
  for(const a of catalog.assets){
   const r=catalog.report.find(x=>x.assetId===a.assetId);assert.ok(r);
   const b=inspectGlb(a.visual.lods[0].uri,r.sha256);assert.equal(b.triangles,r.triangles);
@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -102,6 +102,17 @@ test('real mine to four-building camp candidate world stays chunked and unmounte
   assert.ok(union.floors.some(f=>Math.abs(f.topH)<.001&&f.footprint.west<=p[0]&&f.footprint.east>=p[0]&&f.footprint.south<=p[1]&&f.footprint.north>=p[1]),'missing support at seam '+p);
  }
  assert.ok(a.portals.every(p=>p.authority==='unbound'));
+});
+test('finished camp actual four furnished buildings and independent glazing',()=>{
+ const dir=path.join(src,'native-assembly/mine-camp-finished'),a=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));
+ const report=validateWorld(a.world,a.chunks);assert.equal(report.ok,true,JSON.stringify(report.errors));assert.equal(report.warnings.length,0,JSON.stringify(report.warnings));
+ assert.equal(a.chunks.length,7);assert.ok(a.placements.every(p=>p.source==='native-fusion'));
+ assert.equal(r.triangleRayAudit.failed,0);assert.equal(r.dormitoryStairFailures,0);assert.equal(r.paths.length,5);
+ for(const name of ['camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market']){
+  const d=json(path.join(src,'native-fusion',name,'recipe.json'));
+  const windows=d.parts.filter(p=>p.tag==='glazed-window');assert.equal(windows.length,2);assert.ok(windows.every(p=>p.role==='blocker'));
+  assert.equal(d.extra.originalDoorAndStair,true);
+ }
 });
 test('offline station and locked core have actual closed barriers, no fake cage floor, two stair return',()=>{
  const audit=n=>json(path.join(src,'native-fusion',n,'special-audit.json'));

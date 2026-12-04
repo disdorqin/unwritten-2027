@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        3.76,
+        0.0,
+        -1.39
+      ],
+      "max": [
+        3.88,
+        2.2,
+        0.01
+      ]
+    }
+  ]
+}

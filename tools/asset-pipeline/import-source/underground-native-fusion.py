@@ -236,6 +236,7 @@ def emit(m):
     chunk='uw.c.native-fusion.'+name
     assets=[];instances=[];mesh=[];stats=[];partitions=collections.defaultdict(list)
     bounds=[];shellmap=C.DWARF_SHELLS if m.domain in ('underground/warrior-city','underground/palace') else C.SHELLS
+    shellmap={**shellmap,**m.extra.get('materialProfile',{})}
     for r in sorted({p['region'] for p in m.parts}):
         parts=[p for p in m.parts if p['region']==r];aid=chunk+'.shell.'+r;ls=[]
         bb=[B.bounds(p) for p in parts];box=dict(min=[min(v[0][i] for v in bb) for i in range(3)],max=[max(v[1][i] for v in bb) for i in range(3)])
@@ -270,7 +271,24 @@ def emit(m):
         placed=transformed_mesh(a,rec)
         if placed is not None:mesh.append(placed)
     full=trimesh.util.concatenate(mesh)
-    audit=ray_audit(full,m.routes)
+    # Stepped routes use exact tread-point vertical rays rather than a
+    # fictitious continuous ramp intersecting the staircase risers.
+    if m.extra.get('stepSamples'):
+        flat=[dict(id=r['id']+'/'+str(i),points=[a,b]) for r in m.routes for i,(a,b) in enumerate(zip(r['points'],r['points'][1:])) if abs(a[2]-b[2])<1e-6 and math.dist(a,b)>1e-7]
+        audit=ray_audit(full,flat)
+        starts=[];dirs=[];tags=[]
+        for e,n,h in m.extra['stepSamples']:
+            for dx in (-.27,0,.27):
+                v=pc([e+dx,n,h]);starts.extend([v+[0,.08,0],v+[0,.03,0]]);dirs.extend([[0,-1,0],[0,1,0]]);tags.extend(['tread','headroom'])
+        origins=np.array(starts);directions=np.array(dirs);dist=np.full(len(starts),np.inf)
+        pts,ids,_=full.ray.intersects_location(origins,directions,multiple_hits=True)
+        for p,i in zip(pts,ids):
+            t=np.dot(p-origins[i],directions[i])
+            if t>=0:dist[i]=min(dist[i],t)
+        bad=[(i,t,float(d)) for i,(t,d) in enumerate(zip(tags,dist)) if (abs(d-.08)>.025 if t=='tread' else d<1.77)]
+        assert not bad,bad
+        audit['steppedRouteRays']=len(starts)
+    else:audit=ray_audit(full,m.routes)
     bb=dict(min=[min(v[0][i] for v in bounds) for i in range(3)],max=[max(v[1][i] for v in bounds) for i in range(3)])
     # A v1 warning on shell roots at [0,0,0] is avoided by including origin
     # in local chunk bounds; no production domain placement is asserted.

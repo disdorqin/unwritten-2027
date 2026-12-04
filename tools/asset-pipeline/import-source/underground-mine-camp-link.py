@@ -2,7 +2,7 @@
 Reference existing C pack files, preserve legacy world and permissions.
 """
 from pathlib import Path
-import importlib.util,copy,json,math,collections
+import importlib.util,copy,json,math,collections,sys
 import numpy as np
 import trimesh
 spec=importlib.util.spec_from_file_location('fusion',Path(__file__).with_name('underground-native-fusion.py'))
@@ -74,12 +74,12 @@ def instance_mesh(asset,inst):
     y=trimesh.transformations.quaternion_multiply(y,[axis[0],-axis[1],0,0])
     mat=trimesh.transformations.quaternion_matrix(y);mat[:3,:3]@=np.diag(tr['scale']);mat[:3,3]=F.pc(tr['position'])
     mesh.apply_transform(mat);return mesh
-def main():
-    F.emit(connector())
-    configs=[('mine-m1',True,[0,0,0]),('mine-camp-link',True,[33,10.5,0]),('camp-campus',False,[39,5,0])]
-    _,_,camp,_=load_pack('camp-campus',False)
+def main(finished=False):
+    if not finished:F.emit(connector())
+    configs=[('mine-m1',True,[0,0,0]),('mine-camp-link',True,[33,10.5,0]),('camp-campus',finished,[39,5,0])]
+    _,_,camp,_=load_pack('camp-campus',finished)
     for p in camp['extra']['layoutPlacements']:
-        configs.append((p['assetPack'],False,offset_points([p['localOffset']],[39,5,0])[0]))
+        configs.append((p['assetPack'],finished,offset_points([p['localOffset']],[39,5,0])[0]))
     combined=B.Model('mine-camp-connected','underground/mine','vki_rooms_mine.py')
     chunks=[];meshes=[];placed=[];room_records=[];portals=[]
     for name,native,off in configs:
@@ -134,9 +134,9 @@ def main():
         q=np.dot(p-origins[i],dirs[i])
         if q>=0:dist[i]=min(dist[i],q)
     assert all(abs(d-.08)<.025 if t=='floor' else d>=1.77 for t,d in zip(tags,dist)),list(zip(tags,dist))
-    dest=B.SRC/'native-assembly/mine-camp';dest.mkdir(parents=True,exist_ok=True)
+    dest=B.SRC/'native-assembly'/('mine-camp-finished' if finished else 'mine-camp');dest.mkdir(parents=True,exist_ok=True)
     C.dump(dest/'assembly.json',dict(schemaVersion=1,candidateOnly=True,coordinateFrame='local ENH; NOT old world placement',placements=placed,rooms=room_records,portals=portals,chunks=chunks,world=dict(schemaVersion=1,worldId='uw.c.mine-camp.offline',domains=[dict(domainId='underground/mine',legacyDomainId='underground/mine',chunks=[c['chunkId'] for c in chunks])]),authority='unmounted; existing old first shaft and star stone unmodified'))
     C.dump(dest/'route-audit.json',dict(pathSamples=sampled,triangleRayAudit=ray,dormitoryStairRays=len(dist),dormitoryStairFailures=0,paths=combined.routes,meshTriangles=len(fullmesh.faces),uniqueGlbs=len(mesh_cache),scope='assembled native mine, connector, four independent house prototypes and camp streets; offline only'))
     C.dump(dest/'placement-support.json',dict(schemaVersion=1,assetId='uw.c.mine-camp.offline',source='complete transformed local ENH support in XYZ',floors=[C.box(*B.bounds(p)) for p in combined.parts if p['role']=='floor'],colliders=[C.box(*B.bounds(p)) for p in combined.parts if p['role']=='blocker']))
     print('connected mine-camp',len(chunks),'chunks',sampled,'samples',ray['rays'],'triangle rays',len(dist),'stair rays',len(fullmesh.faces),'placed triangles',flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':main('--finished' in sys.argv)
