@@ -29,6 +29,15 @@ server.on('request', (req, res) => {
   vite.middlewares(req, res);
 });
 
+// Headless capture clients routinely abort mid-request; never let that kill the harness.
+server.on('clientError', (err, socket) => {
+  if (socket.writable && !socket.destroyed) socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+  else socket.destroy();
+});
+server.on('error', (err) => {
+  console.error('B_CAPTURE_SERVER_ERROR', err.code ?? err.message);
+});
+
 const { attachApplication } = await vite.ssrLoadModule('/src/server/app.ts');
 const app = await attachApplication(server, { world: 'town', dataDirectory });
 server.listen(port, '127.0.0.1', () => {

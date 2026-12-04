@@ -6162,6 +6162,11 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions
         fenceBlocks:westCraterRoad?.fenceBlocks?.(east,north,outdoorSurfaceAt(east,north),bodyRadius),
       };
     },
+    terrainAt:(east:number,north:number)=>({
+      height:outdoorSurfaceAt(east,north),
+      walkable:outdoorWalkable(east,north),
+      ready:grid.terrainReadyAt?.(east,north)??true,
+    }),
   }));
 }
 const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
