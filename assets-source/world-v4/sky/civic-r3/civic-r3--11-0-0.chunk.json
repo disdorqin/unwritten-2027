@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--11-0-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -670.5,
+      -3.5,
+      750.0
+    ],
+    "max": [
+      -643.5,
+      21.5,
+      758.2390617721047
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.repair-hangar",
+      "owner": "D",
+      "revision": "59d2d80973561818",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -13.5,
+            -12.5,
+            0.0
+          ],
+          "max": [
+            13.5,
+            12.5,
+            8.239061772104725
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "starport-repair-hangar",
+      "assetId": "uw.sky.civic-r3.repair-hangar",
+      "domainId": "sky",
+      "chunkId": "civic-r3--11-0-0",
+      "transform": {
+        "position": [
+          -657.0,
+          9.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

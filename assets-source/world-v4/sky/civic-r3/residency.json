@@ -1,0 +1,77 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "civic-r3--11-0-0",
+      "V": [
+        "uw.sky.civic-r3.repair-hangar"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 21460,
+      "farUniqueBytes": 17104
+    },
+    {
+      "chunkId": "civic-r3--2--1-0",
+      "V": [
+        "uw.sky.civic-r3.court-approach"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/court-approach.support.json"
+      ],
+      "P": [
+        "civic-r3--2-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1172,
+      "farUniqueBytes": 1172
+    },
+    {
+      "chunkId": "civic-r3--2-0-0",
+      "V": [
+        "uw.sky.civic-r3.crystal-court"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/crystal-court.support.json"
+      ],
+      "P": [
+        "civic-r3--2--1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 33788,
+      "farUniqueBytes": 25272
+    },
+    {
+      "chunkId": "civic-r3-0-2-0",
+      "V": [
+        "uw.sky.civic-r3.cloud-watchtower"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/cloud-watchtower.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 16920,
+      "farUniqueBytes": 13112
+    },
+    {
+      "chunkId": "civic-r3-3-1-0",
+      "V": [
+        "uw.sky.civic-r3.academy-entry-court"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/academy-entry-court.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 2864,
+      "farUniqueBytes": 2864
+    }
+  ]
+}

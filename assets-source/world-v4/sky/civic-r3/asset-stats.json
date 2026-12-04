@@ -1,0 +1,183 @@
+{
+  "uw.sky.civic-r3.crystal-court": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod0.glb",
+      "sha256": "219b7c63e65c3abec7f92eff1f34f660b8e2248e9686798893ba794631f68fea",
+      "bytes": 33788,
+      "triangles": 1044,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -22.0,
+          -18.0,
+          0.0
+        ],
+        "max": [
+          22.0,
+          18.0,
+          2.25
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod1.glb",
+      "sha256": "1b79fbb0076e0a977223b1e15d0330af5d4e7803ec5605f16ae05d75491279f7",
+      "bytes": 25272,
+      "triangles": 804,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -22.0,
+          -18.0,
+          0.0
+        ],
+        "max": [
+          22.0,
+          18.0,
+          2.25
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.court-approach": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/court-approach-lod0.glb",
+      "sha256": "169c30d7e114af43e603ce421902a27b66d7353e0ac5ed0e71999fb2048217ef",
+      "bytes": 1172,
+      "triangles": 12,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -2.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          10.0,
+          0.012
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.repair-hangar": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb",
+      "sha256": "50cc43f19b25deb93570cf8fbed5aee207015a5e6f165f1a9c5c5de364da9ede",
+      "bytes": 21460,
+      "triangles": 896,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.5,
+          -12.5,
+          0.0
+        ],
+        "max": [
+          13.5,
+          12.5,
+          8.239061772104725
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb",
+      "sha256": "55175d5b2780e3ca849d66e5206db57811d084b3a3424b386b1e4e97a3f829d4",
+      "bytes": 17104,
+      "triangles": 704,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.5,
+          -12.5,
+          0.0
+        ],
+        "max": [
+          13.5,
+          12.5,
+          8.239061772104725
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.cloud-watchtower": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb",
+      "sha256": "931a6884683d0540c8fa41f7329326bd390ceb7518f6955fafbceaa904409359",
+      "bytes": 16920,
+      "triangles": 700,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.3,
+          -12.84110810810811,
+          0.0
+        ],
+        "max": [
+          6.3,
+          6.3,
+          10.1
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb",
+      "sha256": "e7d18861dff911ea8ec0c9dcaa3ccaa7cb3bdff0ebe0d859afdf01a2e7a9f5d3",
+      "bytes": 13112,
+      "triangles": 532,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.3,
+          -12.84110810810811,
+          0.0
+        ],
+        "max": [
+          6.3,
+          6.3,
+          10.1
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.academy-entry-court": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod0.glb",
+      "sha256": "a7a92464e0350f2505cf7cd77e0ac50154142d9356b9acc4b52e2d2f25087245",
+      "bytes": 2864,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.7,
+          -3.3,
+          0.0
+        ],
+        "max": [
+          3.7,
+          3.3,
+          0.56
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod1.glb",
+      "sha256": "a7a92464e0350f2505cf7cd77e0ac50154142d9356b9acc4b52e2d2f25087245",
+      "bytes": 2864,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.7,
+          -3.3,
+          0.0
+        ],
+        "max": [
+          3.7,
+          3.3,
+          0.56
+        ]
+      }
+    }
+  ]
+}

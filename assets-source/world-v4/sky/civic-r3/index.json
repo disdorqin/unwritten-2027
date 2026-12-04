@@ -1,0 +1,289 @@
+{
+  "features": [
+    {
+      "id": "crystal-court",
+      "extentEN": [
+        44,
+        36
+      ],
+      "placementENH": [
+        -115,
+        0,
+        750.0
+      ],
+      "function": "satellite plaza, no second mother tree"
+    },
+    {
+      "id": "starport-repair-hangar",
+      "extentEN": [
+        26,
+        24
+      ],
+      "placementENH": [
+        -657,
+        9,
+        750.0
+      ],
+      "function": "actual roof/benches/open service bay"
+    },
+    {
+      "id": "cloud-watchtower",
+      "extentEN": [
+        12,
+        18.8
+      ],
+      "placementENH": [
+        30,
+        145,
+        750.0
+      ],
+      "function": "walkable watch deck, no orbital gate"
+    },
+    {
+      "id": "academy-entry-court",
+      "extentEN": [
+        7.4,
+        6.6
+      ],
+      "placementENH": [
+        224,
+        91,
+        750.0
+      ],
+      "function": "entry axis seats and court"
+    }
+  ],
+  "routes": [
+    {
+      "id": "mother-court",
+      "pointsENH": [
+        [
+          -120,
+          -32,
+          750.0
+        ],
+        [
+          -120,
+          -18,
+          750.0
+        ],
+        [
+          -120,
+          0,
+          750.0
+        ],
+        [
+          -101,
+          0,
+          750.0
+        ]
+      ],
+      "return": "same actual path"
+    },
+    {
+      "id": "starport-repair",
+      "pointsENH": [
+        [
+          -625,
+          -32,
+          750.0
+        ],
+        [
+          -625,
+          9,
+          750.0
+        ],
+        [
+          -644,
+          9,
+          750.0
+        ],
+        [
+          -657,
+          9,
+          750.0
+        ],
+        [
+          -666,
+          9,
+          750.0
+        ]
+      ],
+      "return": "same actual entrance"
+    },
+    {
+      "id": "watchtower",
+      "pointsENH": [
+        [
+          101,
+          110,
+          750.0
+        ],
+        [
+          30,
+          110,
+          750.0
+        ],
+        [
+          30,
+          132.1,
+          750.0
+        ],
+        [
+          30,
+          132.37,
+          750.18
+        ],
+        [
+          30,
+          132.71,
+          750.36
+        ],
+        [
+          30,
+          133.05,
+          750.54
+        ],
+        [
+          30,
+          133.39,
+          750.72
+        ],
+        [
+          30,
+          133.73,
+          750.9
+        ],
+        [
+          30,
+          134.07,
+          751.08
+        ],
+        [
+          30,
+          134.41,
+          751.26
+        ],
+        [
+          30,
+          134.75,
+          751.44
+        ],
+        [
+          30,
+          135.09,
+          751.62
+        ],
+        [
+          30,
+          135.43,
+          751.8
+        ],
+        [
+          30,
+          135.77,
+          751.98
+        ],
+        [
+          30,
+          136.11,
+          752.16
+        ],
+        [
+          30,
+          136.45,
+          752.34
+        ],
+        [
+          30,
+          136.79,
+          752.52
+        ],
+        [
+          30,
+          137.13,
+          752.7
+        ],
+        [
+          30,
+          137.47,
+          752.88
+        ],
+        [
+          30,
+          137.81,
+          753.06
+        ],
+        [
+          30,
+          138.15,
+          753.24
+        ],
+        [
+          30,
+          138.49,
+          753.42
+        ],
+        [
+          30,
+          138.83,
+          753.6
+        ],
+        [
+          30,
+          140,
+          753.6
+        ],
+        [
+          30,
+          145,
+          753.6
+        ]
+      ],
+      "return": "same real steps"
+    },
+    {
+      "id": "academy-court",
+      "pointsENH": [
+        [
+          224,
+          64,
+          750.0
+        ],
+        [
+          224,
+          82,
+          750.0
+        ],
+        [
+          224,
+          94.4,
+          750.0
+        ]
+      ],
+      "return": "same actual path"
+    }
+  ],
+  "selection": [
+    "main-island-r2",
+    "residential-island-main-link-v2",
+    "functional-islands-v1",
+    "core-link-r3",
+    "civic-r3"
+  ],
+  "originalCore": "unchanged",
+  "runtime": "offline only; source and new geometry must be mounted atomically",
+  "schemaVersion": 1,
+  "domainId": "sky",
+  "chunks": [
+    "civic-r3--11-0-0.chunk.json",
+    "civic-r3--2--1-0.chunk.json",
+    "civic-r3--2-0-0.chunk.json",
+    "civic-r3-0-2-0.chunk.json",
+    "civic-r3-3-1-0.chunk.json"
+  ],
+  "instanceCount": 5,
+  "uniqueAssets": 5,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

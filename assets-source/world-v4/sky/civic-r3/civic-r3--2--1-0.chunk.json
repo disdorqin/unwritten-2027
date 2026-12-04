@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--2--1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -122.0,
+      -34.0,
+      750.0
+    ],
+    "max": [
+      -118.0,
+      -14.0,
+      750.012
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.court-approach",
+      "owner": "D",
+      "revision": "37185013908d941e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/court-approach-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0,
+            -10.0,
+            0.0
+          ],
+          "max": [
+            2.0,
+            10.0,
+            0.012
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/court-approach.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "court-approach",
+      "assetId": "uw.sky.civic-r3.court-approach",
+      "domainId": "sky",
+      "chunkId": "civic-r3--2--1-0",
+      "transform": {
+        "position": [
+          -120.0,
+          -24.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

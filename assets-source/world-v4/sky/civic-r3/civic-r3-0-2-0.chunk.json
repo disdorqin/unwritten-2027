@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3-0-2-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      23.7,
+      132.1588918918919,
+      750.0
+    ],
+    "max": [
+      36.3,
+      151.3,
+      760.1
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.cloud-watchtower",
+      "owner": "D",
+      "revision": "f62d1db925fba44e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -6.3,
+            -12.84110810810811,
+            0.0
+          ],
+          "max": [
+            6.3,
+            6.3,
+            10.1
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/cloud-watchtower.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "cloud-watchtower",
+      "assetId": "uw.sky.civic-r3.cloud-watchtower",
+      "domainId": "sky",
+      "chunkId": "civic-r3-0-2-0",
+      "transform": {
+        "position": [
+          30.0,
+          145.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
