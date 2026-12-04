@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-expedition-r3-0-0-6",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      27.0,
+      -7.550000000000001,
+      5.7
+    ],
+    "max": [
+      65.13,
+      7.550000000000001,
+      9.8
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "owner": "D",
+      "revision": "3f043f75fae7a71d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.8999999999999999,
+            -0.3
+          ],
+          "max": [
+            16.0,
+            0.8999999999999999,
+            1.16
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.observation-glass",
+      "owner": "D",
+      "revision": "0a7c7da9b5e3bef8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.14000000000000012,
+            -7.455,
+            0.955
+          ],
+          "max": [
+            21.86,
+            7.455,
+            2.8449999999999998
+          ]
+        },
+        "materialFamily": "shared-window-glazing"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/observation-glass.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+      "owner": "D",
+      "revision": "5b318fe12a348ffb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.14,
+            -7.550000000000001,
+            -0.3
+          ],
+          "max": [
+            22.13,
+            7.550000000000001,
+            3.8
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/observation-room.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "core-catwalk-6",
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-0-0-6",
+      "transform": {
+        "position": [
+          27.0,
+          0.0,
+          6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "panoramic-navigation",
+      "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-0-0-6",
+      "transform": {
+        "position": [
+          43.0,
+          0.0,
+          6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "observation-glass",
+      "assetId": "uw.space.weiyang-expedition-r3.observation-glass",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-0-0-6",
+      "transform": {
+        "position": [
+          43.0,
+          0.0,
+          6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

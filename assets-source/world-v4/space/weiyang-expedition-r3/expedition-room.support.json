@@ -1,0 +1,528 @@
+{
+  "kind": "actual room shell and furniture",
+  "floorPolygonENH": [
+    [
+      0,
+      -7.5,
+      0
+    ],
+    [
+      22,
+      -7.5,
+      0
+    ],
+    [
+      22,
+      7.5,
+      0
+    ],
+    [
+      0,
+      7.5,
+      0
+    ]
+  ],
+  "obstacles": [
+    {
+      "centerENH": [
+        11,
+        0,
+        3.65
+      ],
+      "sizeENH": [
+        22,
+        15,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        -4.55,
+        1.75
+      ],
+      "sizeENH": [
+        0.25,
+        5.9,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        -1.55,
+        1.2
+      ],
+      "sizeENH": [
+        0.28,
+        0.15,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        4.55,
+        1.75
+      ],
+      "sizeENH": [
+        0.25,
+        5.9,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        1.55,
+        1.2
+      ],
+      "sizeENH": [
+        0.28,
+        0.15,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0,
+        3.02
+      ],
+      "sizeENH": [
+        0.25,
+        3.2,
+        0.96
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        22,
+        -4.75,
+        1.75
+      ],
+      "sizeENH": [
+        0.25,
+        5.5,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        22,
+        4.75,
+        1.75
+      ],
+      "sizeENH": [
+        0.25,
+        5.5,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        22,
+        0,
+        3.03
+      ],
+      "sizeENH": [
+        0.25,
+        4,
+        0.94
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11,
+        -7.4,
+        1.75
+      ],
+      "sizeENH": [
+        22,
+        0.25,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11,
+        7.4,
+        1.75
+      ],
+      "sizeENH": [
+        22,
+        0.25,
+        3.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        -5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        -4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        -4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        -5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        -4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        -4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        -5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        -4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        -4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        -5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        -4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        -4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11,
+        -3.2,
+        0.48
+      ],
+      "sizeENH": [
+        4.0,
+        0.8,
+        0.96
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        14,
+        4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        5.8,
+        1.25
+      ],
+      "sizeENH": [
+        3.2,
+        1.8,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        4.84,
+        1.2
+      ],
+      "sizeENH": [
+        2.8,
+        0.12,
+        2.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        18,
+        4.76,
+        1.12
+      ],
+      "sizeENH": [
+        0.32,
+        0.06,
+        0.35
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11,
+        3.2,
+        0.48
+      ],
+      "sizeENH": [
+        4.0,
+        0.8,
+        0.96
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "portals": [
+    {
+      "positionENH": [
+        0,
+        0,
+        0
+      ],
+      "clearWidth": 3.0,
+      "clearHeight": 2.5
+    },
+    {
+      "positionENH": [
+        22,
+        0,
+        0
+      ],
+      "clearWidth": 3.8,
+      "clearHeight": 2.5
+    }
+  ]
+}
