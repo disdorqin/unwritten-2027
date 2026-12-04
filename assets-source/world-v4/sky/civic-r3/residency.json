@@ -5,6 +5,24 @@
   "fallback": "LOD0 when no authored distant mesh",
   "cells": [
     {
+      "chunkId": "civic-r3--11--1-0",
+      "V": [
+        "uw.sky.civic-r3.r4-runway-furniture",
+        "uw.sky.civic-r3.r4-taxi-guide"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r4-runway-furniture.support.json",
+        "assets-source/world-v4/sky/civic-r3/r4-taxi-guide.support.json"
+      ],
+      "P": [
+        "civic-r3--11-0-0",
+        "civic-r3--12-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 15600,
+      "farUniqueBytes": 10156
+    },
+    {
       "chunkId": "civic-r3--11-0-0",
       "V": [
         "uw.sky.civic-r3.repair-hangar"
@@ -12,10 +30,29 @@
       "S": [
         "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json"
       ],
-      "P": [],
+      "P": [
+        "civic-r3--11--1-0",
+        "civic-r3--12-0-0"
+      ],
       "N": "unbound",
       "nearUniqueBytes": 21460,
       "farUniqueBytes": 17104
+    },
+    {
+      "chunkId": "civic-r3--12-0-0",
+      "V": [
+        "uw.sky.civic-r3.r4-apron-service"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r4-apron-service.support.json"
+      ],
+      "P": [
+        "civic-r3--11--1-0",
+        "civic-r3--11-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4504,
+      "farUniqueBytes": 3412
     },
     {
       "chunkId": "civic-r3--2--1-0",

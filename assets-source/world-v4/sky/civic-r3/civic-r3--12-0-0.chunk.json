@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--12-0-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -708.1,
+      12.1,
+      750.0
+    ],
+    "max": [
+      -701.9,
+      17.9,
+      753.86
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r4-apron-service",
+      "owner": "D",
+      "revision": "d0728f08e72e96f9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -3.1,
+            -2.9,
+            0.0
+          ],
+          "max": [
+            3.1,
+            2.9,
+            3.86
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r4-apron-service.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r4-apron-service",
+      "assetId": "uw.sky.civic-r3.r4-apron-service",
+      "domainId": "sky",
+      "chunkId": "civic-r3--12-0-0",
+      "transform": {
+        "position": [
+          -705.0,
+          15.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

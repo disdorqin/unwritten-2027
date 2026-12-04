@@ -17,6 +17,49 @@
   "assets": [
     {
       "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-rim-instruments",
+      "owner": "D",
+      "revision": "e571b60a6b276fb7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -3.0999999999999996,
+            -0.7,
+            0.0
+          ],
+          "max": [
+            3.0999999999999996,
+            1.6600000000000001,
+            3.35
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.alien.x06-silent-crater-archive.shelter",
       "owner": "D",
       "revision": "89089e3dcc3a5fd3",
@@ -136,6 +179,30 @@
         "position": [
           140.0,
           340.0,
+          25.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-rim-instruments",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-rim-instruments",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-2-5-0",
+      "transform": {
+        "position": [
+          140.0,
+          333.0,
           25.0
         ],
         "rotation": [

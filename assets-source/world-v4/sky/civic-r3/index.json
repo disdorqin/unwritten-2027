@@ -262,6 +262,37 @@
         ]
       ],
       "return": "same actual path"
+    },
+    {
+      "id": "r4-starport-taxi",
+      "pointsENH": [
+        [
+          -690,
+          -9,
+          750.0
+        ],
+        [
+          -690,
+          -7,
+          750.0
+        ],
+        [
+          -639,
+          -7,
+          750.0
+        ],
+        [
+          -639,
+          9,
+          750.0
+        ],
+        [
+          -657,
+          9,
+          750.0
+        ]
+      ],
+      "return": "reverse same actual path; foot geometry only, not aircraft certification"
     }
   ],
   "selection": [
@@ -276,14 +307,29 @@
   "schemaVersion": 1,
   "domainId": "sky",
   "chunks": [
+    "civic-r3--11--1-0.chunk.json",
     "civic-r3--11-0-0.chunk.json",
+    "civic-r3--12-0-0.chunk.json",
     "civic-r3--2--1-0.chunk.json",
     "civic-r3--2-0-0.chunk.json",
     "civic-r3-0-2-0.chunk.json",
     "civic-r3-3-1-0.chunk.json"
   ],
-  "instanceCount": 5,
-  "uniqueAssets": 5,
+  "instanceCount": 8,
+  "uniqueAssets": 8,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r4Runway": {
+    "clearRectEN": [
+      -696,
+      -91,
+      -684,
+      -9
+    ],
+    "lengthMetres": 82,
+    "widthMetres": 12,
+    "taxiRoute": "r4-starport-taxi",
+    "markingGeometry": true,
+    "flightAuthorization": false
+  }
 }

@@ -2678,5 +2678,1045 @@
         ]
       }
     }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-00": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod0.glb",
+      "sha256": "5b7a20aaba65cf2dd496abd723170f7dce99ee28956a7b7ab02afc20f1444ca9",
+      "bytes": 11260,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.6511003875732417
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod1.glb",
+      "sha256": "5b7a20aaba65cf2dd496abd723170f7dce99ee28956a7b7ab02afc20f1444ca9",
+      "bytes": 11260,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.6511003875732417
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-01": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod0.glb",
+      "sha256": "82e3fc4304af0d10e786cdb99fab882430c22331d75342936d54e6ca601dad19",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.6146003723144535
+        ],
+        "max": [
+          16.00591403414522,
+          1.854999999999997,
+          1.6652073963629537
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod1.glb",
+      "sha256": "82e3fc4304af0d10e786cdb99fab882430c22331d75342936d54e6ca601dad19",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.6146003723144535
+        ],
+        "max": [
+          16.00591403414522,
+          1.854999999999997,
+          1.6652073963629537
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-02": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod0.glb",
+      "sha256": "8aa232f5c1abb4e429cc4ae5b0fef832a51f5610c30dea07ca6dcb5d39c81bb4",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.004612299689473,
+          1.854999999999997,
+          2.651223369182471
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod1.glb",
+      "sha256": "8aa232f5c1abb4e429cc4ae5b0fef832a51f5610c30dea07ca6dcb5d39c81bb4",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.004612299689473,
+          1.854999999999997,
+          2.651223369182471
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-03": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod0.glb",
+      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
+      "bytes": 12332,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.0,
+          1.854999999999997,
+          1.5288003540039063
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod1.glb",
+      "sha256": "cc1ae93b04a0507725b843fd7941401f7386b14a03b05f3f893336d51af8a9dc",
+      "bytes": 12332,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.0,
+          1.854999999999997,
+          1.5288003540039063
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-04": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod0.glb",
+      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.143999786376953
+        ],
+        "max": [
+          16.00513505100319,
+          1.854999999999997,
+          1.1099942459765715
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04-lod1.glb",
+      "sha256": "16541840d78fc40dbbadb21b3bc883a3f8172bd39255414e7cc78e4460944f06",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.143999786376953
+        ],
+        "max": [
+          16.00513505100319,
+          1.854999999999997,
+          1.1099942459765715
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-05": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-05-lod0.glb",
+      "sha256": "0660b86e8be6ebcf9ecebf119761e83e7861bdf342d203358ff6d75b68890133",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.903401107788086
+        ],
+        "max": [
+          16.00633345503794,
+          1.854999999999997,
+          1.109752291251284
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-05-lod1.glb",
+      "sha256": "0660b86e8be6ebcf9ecebf119761e83e7861bdf342d203358ff6d75b68890133",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.903401107788086
+        ],
+        "max": [
+          16.00633345503794,
+          1.854999999999997,
+          1.109752291251284
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-06": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod0.glb",
+      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.5303164486556444
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          2.8388349021445434
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06-lod1.glb",
+      "sha256": "a321eac242372df5af53c42eec0599fc99c6dd04dac0e475e59682bf382c0d95",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.5303164486556444
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          2.8388349021445434
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-07": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod0.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508001875
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07-lod1.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508001875
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-08": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod0.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508001875
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08-lod1.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508001875
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-09": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod0.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508002017
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09-lod1.glb",
+      "sha256": "6e3de8e4652d2de037a8af9076105c153f58f2a31219fea573f4623860f2c12a",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          3.8291513508002017
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-10": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-10-lod0.glb",
+      "sha256": "a55fd125c775bf68103ff74445e6fa37b2a05fd7c0bd5ca4e4b6d7a3d1c6cfaf",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.5800000000000136
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-10-lod1.glb",
+      "sha256": "a55fd125c775bf68103ff74445e6fa37b2a05fd7c0bd5ca4e4b6d7a3d1c6cfaf",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.5800000000000136
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-11": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11-lod0.glb",
+      "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.939999999999999
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11-lod1.glb",
+      "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.939999999999999
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-12": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12-lod0.glb",
+      "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.939999999999999
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12-lod1.glb",
+      "sha256": "dcc5f4bd97393f8d6f457c979b7f0650f173ba6d95f0b40735160beafb01a313",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.939999999999999
+        ],
+        "max": [
+          16.010055729636033,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-13": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13-lod0.glb",
+      "sha256": "2cd4a445c18a606373032f3575bf86f1992b6f0ed6f9695488d55bf565c657d4",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.3069835849136902
+        ],
+        "max": [
+          16.001670361397316,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13-lod1.glb",
+      "sha256": "2cd4a445c18a606373032f3575bf86f1992b6f0ed6f9695488d55bf565c657d4",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -1.3069835849136902
+        ],
+        "max": [
+          16.001670361397316,
+          1.854999999999997,
+          1.1091513508001891
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-14": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod0.glb",
+      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.003477098638143,
+          1.854999999999997,
+          1.9558979275135522
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14-lod1.glb",
+      "sha256": "7a6b0ea2a3342b8efd72d78d58c6dc202d58bdc864334d41b7fad9a3bef2981d",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.003477098638143,
+          1.854999999999997,
+          1.9558979275135522
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-15": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-15-lod0.glb",
+      "sha256": "cfe87c023e89023b9f90cffda2853cd9c20b8851056d84615cf3a2fbf61cb73b",
+      "bytes": 12332,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.0,
+          1.854999999999997,
+          1.5609010314941407
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-15-lod1.glb",
+      "sha256": "cfe87c023e89023b9f90cffda2853cd9c20b8851056d84615cf3a2fbf61cb73b",
+      "bytes": 12332,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.35
+        ],
+        "max": [
+          16.0,
+          1.854999999999997,
+          1.5609010314941407
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-16": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod0.glb",
+      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.8923995208740234
+        ],
+        "max": [
+          16.005182527599,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16-lod1.glb",
+      "sha256": "c8866d2a1f73847a6c0c77ceffd1a9e065e403c319f266232dc0d2a1d0735e4e",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.8923995208740234
+        ],
+        "max": [
+          16.005182527599,
+          1.854999999999997,
+          1.11
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-17": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-17-lod0.glb",
+      "sha256": "283cbefb23384164c5df233f6d134e8ec7a9067a42266d6a75c2f4e265984fcd",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.086001129150391
+        ],
+        "max": [
+          16.00825184721493,
+          1.854999999999997,
+          1.1097237087831098
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-17-lod1.glb",
+      "sha256": "283cbefb23384164c5df233f6d134e8ec7a9067a42266d6a75c2f4e265984fcd",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.086001129150391
+        ],
+        "max": [
+          16.00825184721493,
+          1.854999999999997,
+          1.1097237087831098
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-18": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod0.glb",
+      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.203299255371094
+        ],
+        "max": [
+          16.00492137228079,
+          1.854999999999997,
+          1.1094160118573368
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18-lod1.glb",
+      "sha256": "e13f989efb79d1bc842d97492f132950c72d37ecf972e4c002c070017eb1b561",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -2.203299255371094
+        ],
+        "max": [
+          16.00492137228079,
+          1.854999999999997,
+          1.1094160118573368
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-19": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-19-lod0.glb",
+      "sha256": "ceab94b15068e369b6ba701bb4b52cd68a60b0d487b0e243bc0b76662c9c218f",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.6438995361328125
+        ],
+        "max": [
+          16.00490647445534,
+          1.854999999999997,
+          1.2866980073650374
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-19-lod1.glb",
+      "sha256": "ceab94b15068e369b6ba701bb4b52cd68a60b0d487b0e243bc0b76662c9c218f",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.854999999999997,
+          -0.6438995361328125
+        ],
+        "max": [
+          16.00490647445534,
+          1.854999999999997,
+          1.2866980073650374
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-20": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20-lod0.glb",
+      "sha256": "85876096f1f95a77486a46a8e9da8220f58550bc276051bd7bd96f5cca335e2d",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.8565685424949212,
+          -0.35
+        ],
+        "max": [
+          9.856568542494935,
+          8.009743915960115,
+          3.1871650750395735
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20-lod1.glb",
+      "sha256": "85876096f1f95a77486a46a8e9da8220f58550bc276051bd7bd96f5cca335e2d",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.8565685424949212,
+          -0.35
+        ],
+        "max": [
+          9.856568542494935,
+          8.009743915960115,
+          3.1871650750395735
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-21": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod0.glb",
+      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550000000000113,
+          16.00829183602482,
+          3.3867035098401685
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21-lod1.glb",
+      "sha256": "7e55d6d595af0c9cafedb07bdacd58b6ce4966996ddc8864d0d6c95009ddd443",
+      "bytes": 12348,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550000000000113,
+          16.00829183602482,
+          3.3867035098401685
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-22": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-22-lod0.glb",
+      "sha256": "0b5d6334a0488cc39dd9524a3606a568d5b5a2e5a00b0c4d8d812bb30170119d",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550000000000113,
+          16.00465428819264,
+          2.632180889951935
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-22-lod1.glb",
+      "sha256": "0b5d6334a0488cc39dd9524a3606a568d5b5a2e5a00b0c4d8d812bb30170119d",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550000000000113,
+          16.00465428819264,
+          2.632180889951935
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-23": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod0.glb",
+      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -1.0605986022949214
+        ],
+        "max": [
+          1.8550000000000113,
+          16.011177471085624,
+          1.4109320590336616
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23-lod1.glb",
+      "sha256": "c8eb0e2175dbe1d1cf46f30372c73f00b563d887b6128c09f1ac8f930b711d06",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -1.0605986022949214
+        ],
+        "max": [
+          1.8550000000000113,
+          16.011177471085624,
+          1.4109320590336616
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-southern-rim-24": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-24-lod0.glb",
+      "sha256": "ea2708e3f532d957a48ccc05b63ac9b82a250c268341d492979593b2427c651d",
+      "bytes": 11244,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -2.8114006042480475
+        ],
+        "max": [
+          1.8550000000000113,
+          16.0,
+          1.1157498299154438
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-24-lod1.glb",
+      "sha256": "ea2708e3f532d957a48ccc05b63ac9b82a250c268341d492979593b2427c651d",
+      "bytes": 11244,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550000000000113,
+          -0.08,
+          -2.8114006042480475
+        ],
+        "max": [
+          1.8550000000000113,
+          16.0,
+          1.1157498299154438
+        ]
+      }
+    }
+  ],
+  "uw.alien.x06-silent-crater-archive.r4-rim-instruments": [
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod0.glb",
+      "sha256": "cb4d40656e201f7119e613e98b0ef87ab3b9e5946ed3995df1cd61c02efe5723",
+      "bytes": 3680,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.0999999999999996,
+          -0.7,
+          0.0
+        ],
+        "max": [
+          3.0999999999999996,
+          1.6600000000000001,
+          3.35
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod1.glb",
+      "sha256": "10daf144f32f383e111063da5db3e89c1204e4946c655561fc96bf22d428ab60",
+      "bytes": 3136,
+      "triangles": 96,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.0999999999999996,
+          -0.7,
+          0.0
+        ],
+        "max": [
+          3.0999999999999996,
+          1.56,
+          3.35
+        ]
+      }
+    }
   ]
 }

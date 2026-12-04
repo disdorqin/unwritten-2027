@@ -31,7 +31,8 @@ def verify(p):
     d=read(p/'index.json');s=read(p/'asset-stats.json');assets={};instances=[]
     assert d['registry'].startswith('unregistered') and d['extentEN']==[0,0,512,512]
     assert d['landingCandidateENH']==d['returnCandidateENH']
-    assert len(d['pois'])==3 and len(d['chunks'])==64 and len(d['oldDomainsProtected'])==2
+    assert len(d['pois'])>=3 and len(d['chunks'])==64 and len(d['oldDomainsProtected'])==2
+    assert len({q['id'] for q in d['pois']})==len(d['pois'])
     f=p/d['heightGrid']['file'];assert sha(f)==d['heightGrid']['sha256'];Z=np.load(f,allow_pickle=False);assert Z.shape==(257,257)
     for file in d['chunks']:
         c=read(p/file)

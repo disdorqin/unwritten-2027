@@ -242,6 +242,10 @@
         "uw.alien.shared-r2.rock4",
         "uw.alien.shared-r2.rock8",
         "uw.alien.x06-silent-crater-archive.landing-pad",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-00",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-01",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-02",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-03",
         "uw.alien.x06-silent-crater-archive.terrain-1-1"
       ],
       "S": [
@@ -249,6 +253,10 @@
         "assets-source/world-v4/alien/shared-r2/rock4.support.json",
         "assets-source/world-v4/alien/shared-r2/rock8.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/landing-pad.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-1-1.support.json"
       ],
       "P": [
@@ -269,8 +277,8 @@
         "x06-silent-crater-archive-3-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 207984,
-      "farUniqueBytes": 19988
+      "nearUniqueBytes": 256272,
+      "farUniqueBytes": 68276
     },
     {
       "chunkId": "x06-silent-crater-archive-1-2-0",
@@ -505,9 +513,17 @@
     {
       "chunkId": "x06-silent-crater-archive-2-1-0",
       "V": [
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-04",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-05",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-06",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-07",
         "uw.alien.x06-silent-crater-archive.terrain-2-1"
       ],
       "S": [
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-04.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-05.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-06.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-07.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-1.support.json"
       ],
       "P": [
@@ -532,8 +548,8 @@
         "x06-silent-crater-archive-4-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 92328,
+      "farUniqueBytes": 55840
     },
     {
       "chunkId": "x06-silent-crater-archive-2-2-0",
@@ -652,10 +668,12 @@
     {
       "chunkId": "x06-silent-crater-archive-2-5-0",
       "V": [
+        "uw.alien.x06-silent-crater-archive.r4-rim-instruments",
         "uw.alien.x06-silent-crater-archive.shelter",
         "uw.alien.x06-silent-crater-archive.terrain-2-5"
       ],
       "S": [
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/shelter.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-2-5.support.json"
       ],
@@ -686,8 +704,8 @@
         "x06-silent-crater-archive-4-7-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 46616,
-      "farUniqueBytes": 10124
+      "nearUniqueBytes": 50296,
+      "farUniqueBytes": 13260
     },
     {
       "chunkId": "x06-silent-crater-archive-2-6-0",
@@ -785,6 +803,10 @@
         "uw.alien.shared-r2.rock10",
         "uw.alien.shared-r2.rock7",
         "uw.alien.shared-r2.rock9",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-08",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-09",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-10",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-11",
         "uw.alien.x06-silent-crater-archive.terrain-3-1"
       ],
       "S": [
@@ -792,6 +814,10 @@
         "assets-source/world-v4/alien/shared-r2/rock10.support.json",
         "assets-source/world-v4/alien/shared-r2/rock7.support.json",
         "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-08.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-09.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-10.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-11.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-3-1.support.json"
       ],
       "P": [
@@ -816,8 +842,8 @@
         "x06-silent-crater-archive-5-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 238576,
-      "farUniqueBytes": 20880
+      "nearUniqueBytes": 287968,
+      "farUniqueBytes": 70272
     },
     {
       "chunkId": "x06-silent-crater-archive-3-2-0",
@@ -1073,6 +1099,10 @@
         "uw.alien.shared-r2.rock5",
         "uw.alien.shared-r2.rock7",
         "uw.alien.shared-r2.rock9",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-12",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-13",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-14",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-15",
         "uw.alien.x06-silent-crater-archive.terrain-4-1"
       ],
       "S": [
@@ -1080,6 +1110,10 @@
         "assets-source/world-v4/alien/shared-r2/rock5.support.json",
         "assets-source/world-v4/alien/shared-r2/rock7.support.json",
         "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-12.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-13.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-14.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-15.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-4-1.support.json"
       ],
       "P": [
@@ -1104,8 +1138,8 @@
         "x06-silent-crater-archive-6-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 251156,
-      "farUniqueBytes": 21572
+      "nearUniqueBytes": 300532,
+      "farUniqueBytes": 70948
     },
     {
       "chunkId": "x06-silent-crater-archive-4-2-0",
@@ -1359,9 +1393,17 @@
     {
       "chunkId": "x06-silent-crater-archive-5-1-0",
       "V": [
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-16",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-17",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-18",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-19",
         "uw.alien.x06-silent-crater-archive.terrain-5-1"
       ],
       "S": [
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-16.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-17.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-18.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-19.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-5-1.support.json"
       ],
       "P": [
@@ -1386,8 +1428,8 @@
         "x06-silent-crater-archive-7-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 92324,
+      "farUniqueBytes": 55836
     },
     {
       "chunkId": "x06-silent-crater-archive-5-2-0",
@@ -1630,9 +1672,13 @@
     {
       "chunkId": "x06-silent-crater-archive-6-1-0",
       "V": [
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-20",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-21",
         "uw.alien.x06-silent-crater-archive.terrain-6-1"
       ],
       "S": [
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-20.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-21.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-6-1.support.json"
       ],
       "P": [
@@ -1653,17 +1699,23 @@
         "x06-silent-crater-archive-7-3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "nearUniqueBytes": 67628,
+      "farUniqueBytes": 31140
     },
     {
       "chunkId": "x06-silent-crater-archive-6-2-0",
       "V": [
         "uw.alien.x06-silent-crater-archive.antenna",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-22",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-23",
+        "uw.alien.x06-silent-crater-archive.r4-southern-rim-24",
         "uw.alien.x06-silent-crater-archive.terrain-6-2"
       ],
       "S": [
         "assets-source/world-v4/alien/x06-silent-crater-archive/antenna.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-22.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-23.support.json",
+        "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-24.support.json",
         "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-6-2.support.json"
       ],
       "P": [
@@ -1688,8 +1740,8 @@
         "x06-silent-crater-archive-7-4-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 62020,
-      "farUniqueBytes": 11028
+      "nearUniqueBytes": 97952,
+      "farUniqueBytes": 46960
     },
     {
       "chunkId": "x06-silent-crater-archive-6-3-0",

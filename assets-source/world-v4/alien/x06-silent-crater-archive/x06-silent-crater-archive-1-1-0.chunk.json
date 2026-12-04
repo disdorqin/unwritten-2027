@@ -201,6 +201,178 @@
     },
     {
       "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-00",
+      "owner": "D",
+      "revision": "211c1538be75b3a1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -1.6511003875732417
+          ],
+          "max": [
+            16.010055729636033,
+            1.854999999999997,
+            1.11
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-01",
+      "owner": "D",
+      "revision": "cff09af08c644d85",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.6146003723144535
+          ],
+          "max": [
+            16.00591403414522,
+            1.854999999999997,
+            1.6652073963629537
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-02",
+      "owner": "D",
+      "revision": "66ff85c514d83ce3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.35
+          ],
+          "max": [
+            16.004612299689473,
+            1.854999999999997,
+            2.651223369182471
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-03",
+      "owner": "D",
+      "revision": "96ac3e82a6962c56",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.35
+          ],
+          "max": [
+            16.0,
+            1.854999999999997,
+            1.5288003540039063
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.alien.x06-silent-crater-archive.terrain-1-1",
       "owner": "D",
       "revision": "febd56df11d08807",
@@ -385,6 +557,102 @@
           2.4094539832177433,
           2.4094539832177433,
           2.4094539832177433
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-00",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-00",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          108.0,
+          25.06
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-01",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-01",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          80.0,
+          108.0,
+          23.628899612426757
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-02",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-02",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          96.0,
+          108.0,
+          24.184399185180663
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-03",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-03",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          112.0,
+          108.0,
+          25.72580009460449
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
         ]
       }
     }

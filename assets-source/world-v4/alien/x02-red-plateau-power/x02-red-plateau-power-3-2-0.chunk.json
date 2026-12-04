@@ -17,6 +17,49 @@
   "assets": [
     {
       "schemaVersion": 1,
+      "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
+      "owner": "D",
+      "revision": "128c74f6ad326079",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x02-red-plateau-power"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -11.5,
+            -3.5,
+            0.0
+          ],
+          "max": [
+            11.5,
+            3.5,
+            4.725
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
       "assetId": "uw.alien.x02-red-plateau-power.terrain-3-2",
       "owner": "D",
       "revision": "d8ebea9075681ca5",
@@ -70,6 +113,30 @@
           192.0,
           128.0,
           0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-ore-conveyor",
+      "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-3-2-0",
+      "transform": {
+        "position": [
+          232.0,
+          180.0,
+          31.0
         ],
         "rotation": [
           0,

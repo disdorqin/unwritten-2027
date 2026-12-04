@@ -10,9 +10,9 @@
     "4": "actual POI or structure bounds"
   },
   "gridSha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
-  "maskSha256": "edd8a5b1e776a6f74a36a189627fd4286f30a247d49382ec1ec43a950c3355c4",
-  "protectedSampleCount": 3028,
-  "protectedHeightSha256": "7376e5cba6b901a2410370f9115f87e1088d02058bdb4e478ba9c47db544da27",
+  "maskSha256": "e03f82dd4975111bd5e5ecc401c2e084c8ecf8bbf87320706223f012aa97a300",
+  "protectedSampleCount": 3030,
+  "protectedHeightSha256": "1679a933a0b1f19149f14e12f2cdfe163010a7fa4e59e893425cf6e6a39f8206",
   "regions": [
     {
       "id": "landing",
@@ -89,6 +89,28 @@
       "halfWidthMetres": 8
     },
     {
+      "id": "r4-power-mine",
+      "type": "route",
+      "pointsENH": [
+        [
+          212,
+          180,
+          31
+        ],
+        [
+          232,
+          180,
+          31
+        ],
+        [
+          252,
+          180,
+          31
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
       "id": "landing-pad",
       "type": "actual placed feature bounds",
       "assetId": "uw.alien.x02-red-plateau-power.landing-pad",
@@ -108,6 +130,17 @@
         166.6,
         205.0,
         195.1
+      ]
+    },
+    {
+      "id": "r4-ore-conveyor",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
+      "boundsEN": [
+        214.5,
+        170.5,
+        249.5,
+        189.5
       ]
     },
     {
@@ -322,6 +355,16 @@
       "type": "POI activity protection",
       "positionENH": [
         310,
+        180,
+        31
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "r4-ore-conveyor-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        232,
         180,
         31
       ],

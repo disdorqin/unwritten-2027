@@ -108,6 +108,15 @@
         180,
         31
       ]
+    },
+    {
+      "id": "r4-ore-conveyor",
+      "kind": "physical powered ore processing and conveyor",
+      "positionENH": [
+        232,
+        180,
+        31
+      ]
     }
   ],
   "routes": [
@@ -162,6 +171,27 @@
         ]
       ],
       "return": "reverse through same actual leaf"
+    },
+    {
+      "id": "r4-power-mine",
+      "pointsENH": [
+        [
+          212,
+          180,
+          31
+        ],
+        [
+          232,
+          180,
+          31
+        ],
+        [
+          252,
+          180,
+          31
+        ]
+      ],
+      "return": "same existing physical road"
     }
   ],
   "openLeafPoses": {
@@ -257,8 +287,8 @@
     "x02-red-plateau-power-7-6-0.chunk.json",
     "x02-red-plateau-power-7-7-0.chunk.json"
   ],
-  "instanceCount": 123,
-  "uniqueAssets": 87,
+  "instanceCount": 124,
+  "uniqueAssets": 88,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission"
 }

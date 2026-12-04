@@ -10,11 +10,183 @@
     ],
     "max": [
       320.0,
-      256.0,
-      29.654399871826172
+      266.012,
+      46.57054545454545
     ]
   },
   "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02",
+      "owner": "D",
+      "revision": "79c8b68c46e690c8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.025090909090906
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03",
+      "owner": "D",
+      "revision": "79c8b68c46e690c8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.025090909090913
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04",
+      "owner": "D",
+      "revision": "79c8b68c46e690c8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.025090909090906
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+      "owner": "D",
+      "revision": "79c8b68c46e690c8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.025090909090906
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
     {
       "schemaVersion": 1,
       "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-3",
@@ -70,6 +242,102 @@
           256.0,
           192.0,
           0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-02",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
+      "transform": {
+        "position": [
+          270.0,
+          202.0,
+          33.81818181818182
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-03",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
+      "transform": {
+        "position": [
+          270.0,
+          218.0,
+          36.72727272727273
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-04",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
+      "transform": {
+        "position": [
+          270.0,
+          234.0,
+          39.63636363636364
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-05",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
+      "transform": {
+        "position": [
+          270.0,
+          250.0,
+          42.54545454545455
         ],
         "rotation": [
           0,

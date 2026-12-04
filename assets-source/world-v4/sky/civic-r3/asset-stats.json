@@ -179,5 +179,125 @@
         ]
       }
     }
+  ],
+  "uw.sky.civic-r3.r4-runway-furniture": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-runway-furniture-lod0.glb",
+      "sha256": "9c6d977e9b0b9a00f2f70663337af2e650b9750aee31cdd9d8a58a0e5ae672c8",
+      "bytes": 14288,
+      "triangles": 536,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -7.35,
+          -41.0,
+          0.0
+        ],
+        "max": [
+          7.35,
+          41.0,
+          0.325
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-runway-furniture-lod1.glb",
+      "sha256": "2bc37914888aa1494ada51a5f54e71efe7531f3cd53c99ad915faf268b92298d",
+      "bytes": 8844,
+      "triangles": 296,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -7.35,
+          -41.0,
+          0.0
+        ],
+        "max": [
+          7.35,
+          41.0,
+          0.325
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r4-taxi-guide": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-taxi-guide-lod0.glb",
+      "sha256": "da395ab285fb2d634e6126ceb18d6c95d642685f148573a2e26d704a87f20b80",
+      "bytes": 1312,
+      "triangles": 8,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.11,
+          0.0,
+          0.012
+        ],
+        "max": [
+          51.11,
+          18.11,
+          0.012
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-taxi-guide-lod1.glb",
+      "sha256": "da395ab285fb2d634e6126ceb18d6c95d642685f148573a2e26d704a87f20b80",
+      "bytes": 1312,
+      "triangles": 8,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.11,
+          0.0,
+          0.012
+        ],
+        "max": [
+          51.11,
+          18.11,
+          0.012
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r4-apron-service": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb",
+      "sha256": "55aad56fb3abbac738c35bf5ea56453a29758fa0bd1eded8af0917f033897fd5",
+      "bytes": 4504,
+      "triangles": 156,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.1,
+          -2.9,
+          0.0
+        ],
+        "max": [
+          3.1,
+          2.9,
+          3.86
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod1.glb",
+      "sha256": "140661ca4aee7d37533ceb3517bba50e65f51c949b1f536a3942883b7bcaf76c",
+      "bytes": 3412,
+      "triangles": 108,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.1,
+          -2.9,
+          0.0
+        ],
+        "max": [
+          3.1,
+          2.9,
+          3.86
+        ]
+      }
+    }
   ]
 }

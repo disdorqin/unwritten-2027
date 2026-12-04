@@ -2638,5 +2638,325 @@
         ]
       }
     }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod0.glb",
+      "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+      "bytes": 11256,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod1.glb",
+      "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+      "bytes": 11256,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090913
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090913
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod0.glb",
+      "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+      "bytes": 10992,
+      "triangles": 402,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465065,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465065,
+          14.012,
+          3.6614545454545464
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod1.glb",
+      "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+      "bytes": 10992,
+      "triangles": 402,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465065,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465065,
+          14.012,
+          3.6614545454545464
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb",
+      "sha256": "6c95e2a4bc4117a372eb5ebd43cfe4dd596c7759dee6a3ac342b2a4139b42b9e",
+      "bytes": 8416,
+      "triangles": 264,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb",
+      "sha256": "4b465c4a79a0c8a2f1eeca21f13472623c17e827a3376f925e5e349d35d943a1",
+      "bytes": 7360,
+      "triangles": 240,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    }
   ]
 }

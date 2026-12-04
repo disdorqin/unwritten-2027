@@ -15,9 +15,9 @@
       "pack": "x02-parent-r3",
       "parentTriangles": 2944,
       "parentBytes": 68024,
-      "protectedSampleCount": 3028,
+      "protectedSampleCount": 3030,
       "sourceGridSha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
-      "maskSha256": "edd8a5b1e776a6f74a36a189627fd4286f30a247d49382ec1ec43a950c3355c4"
+      "maskSha256": "e03f82dd4975111bd5e5ecc401c2e084c8ecf8bbf87320706223f012aa97a300"
     },
     {
       "id": "x03",
@@ -33,9 +33,9 @@
       "pack": "x04-parent-r3",
       "parentTriangles": 2944,
       "parentBytes": 68024,
-      "protectedSampleCount": 3656,
+      "protectedSampleCount": 4274,
       "sourceGridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
-      "maskSha256": "f488b69eb079d916385978b95db78a9e096166bbd84d8ef4a95fd5d49ab006c8"
+      "maskSha256": "376c9940ae47554678976b8033ec933845b43e494fe15621422a8fea61109316"
     },
     {
       "id": "x05",
@@ -51,9 +51,9 @@
       "pack": "x06-parent-r3",
       "parentTriangles": 2944,
       "parentBytes": 68024,
-      "protectedSampleCount": 4592,
+      "protectedSampleCount": 6341,
       "sourceGridSha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
-      "maskSha256": "0ce9f2ed3f33b94d3d9225c9d5ce0f00b5549d9d075e435604b0b148bdb04bae"
+      "maskSha256": "fb50670183f48e017abdebe93b63873adc2e6a49a3e262d51433afba0c9bd132"
     }
   ],
   "scale": "unit radius proxies, host sets apparent size/position; no astronomy or physics",
