@@ -1,26 +1,36 @@
 /**
- * E05 player port: input capture + camera bridge, NOT movement authority.
+ * E05/J-A01 player port: input capture, NOT movement authority.
  *
- * The host/server owns movement, jump, collision and Muse's rebound fix. This
- * module only captures desktop/touch input into an explicit state object that
- * the authority consumes. Desktop input-safety contract (2026-12-01 令):
- * pointer lock is DISABLED here; Esc / blur / visibilitychange / leave / panel
- * release input and never auto re-lock; no automatic fullscreen.
+ * The walk simulation (walk-sim.ts) owns movement; this bridge only captures
+ * desktop/touch input into an explicit state object. Desktop input-safety
+ * contract (2026-12-01 令, preserved): pointer lock is DISABLED; Esc / blur /
+ * visibilitychange / pointerleave release input and never auto re-lock; no
+ * automatic fullscreen.
  *
- * Uses official PlayCanvas InputFrame sources (KeyboardMouseSource with
- * pointerLock:false, DualGestureSource) via attach/detach/read — verified
- * against playcanvas@2.24.3 declarations and the shipped first-person-controller.
+ * PlayCanvas InputFrame key semantics: `key` is a per-read DELTA (+1 on the
+ * keydown frame, -1 on the release frame, 0 while held), so this bridge
+ * accumulates those deltas into a held-state array the walk sim can sample
+ * every frame. Touch: DualGestureSource left joystick = move, right joystick
+ * = look; a DOM jump button feeds `touchJump` (host wires pointer events).
  */
 import { KeyboardMouseSource, DualGestureSource } from 'playcanvas';
 
-const JUMP_KEY = KeyboardMouseSource.keyCode.SPACE;
+const KEY = KeyboardMouseSource.keyCode;
+export const KEY_COUNT = 43;
 
 export interface PlayerInputState {
-  /** Raw pointer/mouse deltas from the official source. Authority converts to E/N. */
+  /** Raw pointer/mouse look deltas since last update (drag-look, no lock). */
   mouse: number[];
+  /** Left virtual joystick position [-1..1] (x=right, y=forward). */
   leftStick: number[];
+  /** Right virtual joystick position [-1..1] (touch look). */
   rightStick: number[];
+  /** Accumulated HELD state per key code (0/1) — see KEY semantics above. */
+  keys: number[];
+  /** Space key held. */
   jump: number;
+  /** Touch jump button held (wired by the host to a DOM button). */
+  touchJump: boolean;
   active: boolean;
 }
 
@@ -28,32 +38,32 @@ export interface InputBridgeOptions {
   canvas: HTMLCanvasElement;
   /** Panel elements whose visibility must release input. */
   panels?: HTMLElement[];
-  onJump?: () => void;
 }
 
 export class InputBridge {
-  readonly state: PlayerInputState = { mouse: [0, 0], leftStick: [0, 0], rightStick: [0, 0], jump: 0, active: true };
+  readonly state: PlayerInputState = {
+    mouse: [0, 0], leftStick: [0, 0], rightStick: [0, 0],
+    keys: new Array<number>(KEY_COUNT).fill(0), jump: 0, touchJump: false, active: true,
+  };
   private readonly desktop: KeyboardMouseSource;
   private readonly touch: DualGestureSource;
   private readonly canvas: HTMLCanvasElement;
   private readonly panels: HTMLElement[];
-  private readonly onJump?: () => void;
   private readonly cleanups: Array<() => void> = [];
   private disposed = false;
 
   constructor(options: InputBridgeOptions) {
     this.canvas = options.canvas;
     this.panels = options.panels ?? [];
-    this.onJump = options.onJump;
-    // SAFETY: never request pointer lock automatically.
+    // SAFETY: never request pointer lock automatically (drag-look on desktop).
     this.desktop = new KeyboardMouseSource({ pointerLock: false });
-    this.touch = new DualGestureSource();
+    this.touch = new DualGestureSource('joystick-joystick');
     this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);
     this.installSafetyHandlers();
   }
 
-  /** Poll sources once per frame; authority consumes the resulting state. */
+  /** Poll sources once per frame; accumulate key deltas into held state. */
   update(): void {
     if (this.disposed || !this.state.active) return;
     const d = this.desktop.read();
@@ -61,16 +71,26 @@ export class InputBridge {
     this.state.mouse = d.mouse ?? [0, 0];
     this.state.leftStick = t.leftInput ?? [0, 0];
     this.state.rightStick = t.rightInput ?? [0, 0];
-    this.state.jump = d.key?.[JUMP_KEY] ?? 0;
-    if (this.state.jump > 0) this.onJump?.();
+    const deltas = d.key ?? [];
+    for (let i = 0; i < KEY_COUNT; i++) {
+      this.state.keys[i] = Math.max(0, Math.min(1, this.state.keys[i] + (deltas[i] ?? 0)));
+    }
+    this.state.jump = this.state.keys[KEY.SPACE] ?? 0;
   }
+
+  /** Touch jump button state (host wires pointerdown/pointerup). */
+  setTouchJump(held: boolean): void { this.state.touchJump = held; }
+
+  keyHeld(code: number): number { return this.state.keys[code] ?? 0; }
 
   release(): void {
     this.state.active = false;
     this.state.mouse = [0, 0];
     this.state.leftStick = [0, 0];
     this.state.rightStick = [0, 0];
+    this.state.keys.fill(0);
     this.state.jump = 0;
+    this.state.touchJump = false;
   }
 
   /** Re-enable only through an explicit user gesture and with no visible panel. */

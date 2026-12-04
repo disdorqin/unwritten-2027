@@ -60,6 +60,7 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: `${sidecar.assetId}:floor:${i}`,
       footprint: enBoundsToFootprint(enh),
       topH: enh.max[2],
+      bottomH: enh.min[2],
       walkable: true,
     };
   });
@@ -71,6 +72,7 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: `${sidecar.assetId}:block:${i}`,
       footprint: enBoundsToFootprint(enh),
       topH: enh.max[2],
+      bottomH: enh.min[2],
       walkable: false,
     });
   }

@@ -55,7 +55,7 @@ function buildProbeScene(state: CandidateState): void {
   state.support.insert({
     id: 'probe.floor', canonicalId: 'uw.probe.floor',
     footprint: { west: -16, east: 16, south: -16, north: 16 },
-    topH: 0, walkable: true,
+    topH: 0, bottomH: -0.4, walkable: true,
   });
 
   const camera = new Entity('probe:camera');

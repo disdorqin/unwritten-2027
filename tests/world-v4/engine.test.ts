@@ -51,9 +51,9 @@ test('resources: pinned lease cannot be evicted; overshoot is reported', () => {
 
 test('physics: support query returns highest walkable surface, never drives state', () => {
   const idx = new SupportIndex();
-  idx.insert({ id: 'ground', canonicalId: 'uw:ground', footprint: { west: 0, east: 10, south: 0, north: 10 }, topH: 0, walkable: true });
-  idx.insert({ id: 'step', canonicalId: 'uw:step', footprint: { west: 2, east: 4, south: 2, north: 4 }, topH: 0.5, walkable: true });
-  idx.insert({ id: 'deco', canonicalId: 'uw:deco', footprint: { west: 2, east: 4, south: 2, north: 4 }, topH: 99, walkable: false });
+  idx.insert({ id: 'ground', canonicalId: 'uw:ground', footprint: { west: 0, east: 10, south: 0, north: 10 }, topH: 0, bottomH: -0.4, walkable: true });
+  idx.insert({ id: 'step', canonicalId: 'uw:step', footprint: { west: 2, east: 4, south: 2, north: 4 }, topH: 0.5, bottomH: 0.4, walkable: true });
+  idx.insert({ id: 'deco', canonicalId: 'uw:deco', footprint: { west: 2, east: 4, south: 2, north: 4 }, topH: 99, bottomH: 98, walkable: false });
   const hit = idx.query({ east: 3, north: 3, heightH: 1.0, maxDrop: 2 });
   assert.equal(hit?.canonicalId, 'uw:step');
   assert.ok(Math.abs(hit!.drop - 0.5) < 1e-6);

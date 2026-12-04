@@ -1,0 +1,695 @@
+/**
+ * J-A01: FORMAL town Presence client for the 4.0 PlayCanvas candidate host.
+ *
+ * This is a PC adaptation of the REAL town protocol
+ * (tools/voxel-tavern/town-blockout/town-presence.ts) WITHOUT the Three
+ * renderer: it reuses the same pure wire modules —
+ *   - persistent-guest-handshake (same-origin HttpOnly guest cookie),
+ *   - town-presence-motion (12-byte PresenceRecord + 1+12N snapshot codec),
+ *   - town-presence-poll (S3 HTTPS polling fallback, same session),
+ *   - world-domain-transfer-client (server-owned domain transfer),
+ * and the same server semantics (src/presence/server.ts):
+ *   - WS join {type:'join',name[,resumeToken]} -> self join with
+ *     persistentGuest / worldDomain / worldRevision / clientLedGuestMotion,
+ *   - 12B pose upload at 10 Hz (WS) or 2 Hz (POLL), dedupe + moving edge,
+ *   - snapshots decoded into roster-filtered actors with the original
+ *     interpolation/extrapolation and out-of-order sequence rejection,
+ *   - world-domain-motion-correction IGNORED under the negotiated
+ *     client-led ordinary movement policy (Muse's no-snapback rule),
+ *   - cross-domain transfers only ever applied from a server 'accepted'
+ *     result — the host decides the actual scene switch.
+ *
+ * Hard boundaries (第三轮联合总装令 J-A01):
+ *   - no second server, no protocol fork, no invented authority frames;
+ *   - ordinary movement is CLIENT-LED: this client publishes the local pose
+ *     and never re-projects the local player from snapshots;
+ *   - no automatic pointer lock and no desktop takeover here (input safety
+ *     stays in InputBridge);
+ *   - G1 scope: the candidate host lives in the default 'town' domain
+ *     (identity wire mapping); domain mappers for other rooms are the host's
+ *     job when those rooms actually mount.
+ */
+import { createPersistentGuestHandshake } from '../../../../tools/voxel-tavern/town-blockout/persistent-guest-handshake';
+import {
+  POLL_JOIN_URL, POLL_LEAVE_URL, POLL_URL, base64ToArrayBuffer, buildPollBody, parsePollMessages,
+  pollIntervalMs, pollSampleIntervalSeconds, pushPollEvent, requeuePollEvents, retryablePollEvents,
+} from '../../../../tools/voxel-tavern/town-blockout/town-presence-poll';
+import {
+  presenceRecordBytes, presenceMaxVisible, pushPresenceSample, samplePresencePose,
+  visitPresenceSnapshot, writePresencePose, type PresencePose, type PresenceSample,
+} from '../../../../tools/voxel-tavern/town-blockout/town-presence-motion';
+import {
+  createWorldDomainTransferClient, type WorldDomainTransferReply,
+} from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
+import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+
+export type PresenceStatus =
+  | 'idle' | 'connecting' | 'connected' | 'polling' | 'reconnecting' | 'closed' | 'error';
+
+/** Interpolated remote actor as consumed by the PC host each frame. */
+export interface RemoteActor {
+  id: number;
+  name: string;
+  east: number;
+  north: number;
+  height: number;
+  yaw: number;
+}
+
+export interface SelfJoinInfo {
+  id: number;
+  name: string;
+  clientLedGuestMotion: boolean;
+  persistentGuest: boolean;
+  worldDomain: string;
+  worldRevision: number;
+  worldResumeToken?: string;
+  restoredWorldFoot?: PresencePose;
+  epochMs?: number;
+  fireworks: boolean;
+  bell: boolean;
+  snowfight: boolean;
+  plazaPhoto: boolean;
+}
+
+export type ChatEvent = { id: number; name: string; scope: string; text: string };
+export type RejectionEvent = { kind: string; reason: string };
+
+export interface FormalPresenceOptions {
+  /** Display name (server applies the same 24-char validation). */
+  name: string | (() => string);
+  /** Same-origin base for /presence* endpoints; default uses location. */
+  origin?: string;
+  /** WS factory injection for tests (default: browser WebSocket). */
+  socketFactory?: (url: string) => WebSocketLike;
+  /** fetch injection for tests (default: global fetch). */
+  fetchImpl?: typeof fetch;
+  /** clock injection for tests (default: performance.now). */
+  now?: () => number;
+  visibility?: () => DocumentVisibilityState;
+  onStatus?(status: PresenceStatus, detail?: string): void;
+  onSelfJoin?(info: SelfJoinInfo): void;
+  /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
+  onMotionCorrection?(foot: PresencePose): void;
+  onAnnounce?(text: string): void;
+  onChat?(event: ChatEvent): void;
+  onRejection?(event: RejectionEvent): void;
+  /** Any formal frame not consumed by this client (snowfight/bell/weather/...). */
+  onEvent?(message: Record<string, unknown>): void;
+  /** A server-accepted world domain transfer (host owns the scene switch). */
+  onWorldDomainTransferAccepted?(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>): void;
+  /** Roster changed (join/leave) so the host can re-sync remote visuals. */
+  onRosterChange?(): void;
+}
+
+export interface WebSocketLike {
+  readyState: number;
+  bufferedAmount: number;
+  binaryType: string;
+  send(data: ArrayBuffer | Uint8Array | string): void;
+  close(code?: number, reason?: string): void;
+  onmessage: ((event: { data: ArrayBuffer | string }) => void) | null;
+  onclose: (() => void) | null;
+  onerror: ((err?: unknown) => void) | null;
+  onopen: (() => void) | null;
+}
+
+const OPEN = 1;
+const sampleInterval = 0.1; // WS: 10 Hz, matching town-presence.ts.
+const retryDelays = [1000, 2000, 5000, 10000, 30000] as const;
+const maximumBufferedBytes = 1024;
+
+/** G1 candidate host lives in the default town room (identity mapping). */
+const wireDomain = 'town';
+
+export class FormalPresenceClient {
+  private readonly getName: () => string;
+  private readonly socketFactory: (url: string) => WebSocketLike;
+  private readonly fetchImpl: typeof fetch;
+  private readonly now: () => number;
+  private readonly visibility: () => DocumentVisibilityState;
+
+  private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
+  private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
+
+  private status: PresenceStatus = 'idle';
+  private socket: WebSocketLike | undefined;
+  private socketJoined = false;
+  private connectingGuest = false;
+  private active = false;
+  private disposed = false;
+
+  private selfId: number | null = null;
+  private joinedName: string | undefined;
+  private haveId = false;
+  private clientLed = false;
+  private domainRevision = 0;
+  private worldResumeToken: string | undefined;
+  private restoredFoot: PresencePose | undefined;
+
+  private readonly local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
+  private readonly outgoing = new DataView(new ArrayBuffer(presenceRecordBytes));
+  private seq = 0;
+  private remaining = 0;
+  private lastPosition = -1;
+  private lastHeightYaw = -1;
+  private moving = false;
+
+  private readonly roster = new Map<number, string>();
+  private readonly actorSamples = new Map<number, PresenceSample[]>();
+  private readonly actorPose = new Map<number, PresencePose>();
+  private readonly actors = new Map<number, RemoteActor>();
+  private remoteStamp = 0;
+  private snapshotEpoch = 0;
+
+  private inRoom = false;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private retryAt: number | undefined;
+  private retryIndex = 0;
+  private wsTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  private poll: {
+    session: string; timer: ReturnType<typeof setInterval> | undefined; inFlight: boolean;
+    outEvents: (string | Uint8Array)[]; pendingState?: ArrayBuffer;
+  } | undefined;
+  private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
+  private receivingFrom: 'ws' | 'poll' = 'ws';
+
+  constructor(private readonly options: FormalPresenceOptions) {
+    this.getName = typeof options.name === 'function' ? options.name : () => options.name as string;
+    this.socketFactory = options.socketFactory ?? ((url: string) => new WebSocket(url) as unknown as WebSocketLike);
+    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.now = options.now ?? (() => performance.now());
+    this.visibility = options.visibility ?? (() => document.visibilityState);
+    this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
+    this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
+  }
+
+  // ---------------------------------------------------------------- lifecycle
+
+  private setStatus(status: PresenceStatus, detail?: string): void {
+    this.status = status;
+    this.options.onStatus?.(status, detail);
+  }
+
+  get currentStatus(): PresenceStatus { return this.status; }
+  get transportKind(): 'ws' | 'poll' | 'off' {
+    if (this.socketJoined) return 'ws';
+    if (this.poll && this.haveId) return 'poll';
+    return 'off';
+  }
+  get id(): number | null { return this.selfId; }
+  get clientLedGuestMotion(): boolean { return this.clientLed; }
+  get currentDomain(): string { return wireDomain; }
+  get domainRevisionValue(): number { return this.domainRevision; }
+  get onlineCount(): number { return this.roster.size + (this.haveId ? 1 : 0); }
+  get guestMode(): 'persistent' | 'legacy' | undefined { return this.guestHandshake.mode(); }
+  get resumeToken(): string | undefined { return this.worldResumeToken; }
+  get restoredWorldFoot(): PresencePose | undefined { return this.restoredFoot; }
+  remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
+  transferPending(): number { return this.transfer.pending(); }
+
+  connect(): void {
+    if (this.disposed || this.active) return;
+    this.active = true;
+    this.setStatus('connecting');
+    void this.connectWs();
+  }
+
+  private scheduleConnection(): void {
+    // Faithful to town-presence.ts: in persistent-guest mode an active poll
+    // session stays authoritative — no background WS probing beside it.
+    if (!this.active || this.socket || this.connectingGuest || this.retryTimer !== undefined ||
+        this.visibility() !== 'visible' || (this.guestHandshake.mode() === 'persistent' && this.poll)) return;
+    if (this.retryAt === undefined) { void this.connectWs(); return; }
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = undefined;
+      if (!this.active || this.socket) return;
+      this.retryAt = undefined;
+      void this.connectWs();
+    }, Math.max(0, this.retryAt - this.now()));
+  }
+
+  private resetRetry(): void {
+    if (this.retryTimer !== undefined) clearTimeout(this.retryTimer);
+    this.retryTimer = undefined;
+    this.retryAt = undefined;
+    this.retryIndex = 0;
+  }
+
+  private connectionLost(): void {
+    if (this.poll && !this.socketJoined) {
+      // A background WS probe failed while the poll session runs: keep polling.
+      const probe = this.socket;
+      this.socket = undefined;
+      if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
+      this.wsTimeout = undefined;
+      if (probe) { try { probe.close(); } catch { /* probe already dead */ } }
+      this.retryAt = this.now() + retryDelays[this.retryIndex];
+      this.retryIndex = Math.min(this.retryIndex + 1, retryDelays.length - 1);
+      this.scheduleConnection();
+      return;
+    }
+    this.teardown(false);
+    this.setStatus('reconnecting');
+    if (!this.active) return;
+    this.retryAt = this.now() + retryDelays[this.retryIndex];
+    this.retryIndex = Math.min(this.retryIndex + 1, retryDelays.length - 1);
+    this.scheduleConnection();
+    void this.startPoll();
+  }
+
+  private async connectWs(): Promise<void> {
+    if (this.connectingGuest) return;
+    this.connectingGuest = true;
+    try { await this.guestHandshake.ensure(); } catch { this.connectingGuest = false; this.connectionLost(); return; }
+    this.connectingGuest = false;
+    if (!this.active || this.socket || this.visibility() !== 'visible') return;
+    if (this.guestHandshake.mode() === 'persistent' && this.poll) return;
+    let ws: WebSocketLike;
+    try { ws = this.socketFactory(this.presenceUrl('ws')); } catch (err) { this.setStatus('error', String(err)); this.connectionLost(); return; }
+    this.socket = ws;
+    this.socketJoined = false;
+    if (!this.poll) this.setStatus(this.retryAt === undefined ? 'connecting' : 'reconnecting');
+    try { ws.binaryType = 'arraybuffer'; } catch { /* fixture sockets may not care */ }
+    this.wsTimeout = setTimeout(() => { if (this.socket === ws) this.connectionLost(); }, 3000);
+    ws.onopen = () => {
+      if (this.socket !== ws) return;
+      try {
+        ws.send(JSON.stringify({
+          type: 'join', name: this.getName(),
+          ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
+        }));
+      } catch { this.connectionLost(); }
+    };
+    ws.onmessage = event => { if (this.socket === ws) this.receive(event.data); };
+    ws.onerror = () => { /* onclose follows in real transports */ };
+    ws.onclose = () => { if (this.socket === ws) this.connectionLost(); };
+  }
+
+  private presenceOrigin(): string {
+    return this.options.origin ?? (typeof location !== 'undefined' ? location.origin : 'http://127.0.0.1:8090');
+  }
+
+  private presenceUrl(scheme: 'ws'): string {
+    return this.presenceOrigin().replace(/^http/, 'ws') + '/presence';
+  }
+
+  close(): void {
+    this.disposed = true;
+    this.active = false;
+    this.resetRetry();
+    this.teardown(true);
+    this.setStatus('closed');
+  }
+
+  private teardown(graceful: boolean): void {
+    this.transfer.disconnect();
+    if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
+    this.wsTimeout = undefined;
+    this.stopPoll(graceful);
+    const active = this.socket;
+    this.socket = undefined;
+    this.socketJoined = false;
+    this.haveId = false;
+    this.selfId = null;
+    this.joinedName = undefined;
+    this.clientLed = false;
+    this.roster.clear();
+    this.actorSamples.clear();
+    this.actorPose.clear();
+    this.actors.clear();
+    this.options.onRosterChange?.();
+    if (active) {
+      try {
+        if (graceful && active.readyState === OPEN) active.send(JSON.stringify({ type: 'leave' }));
+        active.close(1000, 'client leave');
+      } catch { /* transport already failing */ }
+    }
+  }
+
+  // ------------------------------------------------------------------- frames
+
+  private receive(data: unknown): void {
+    if (typeof data === 'string') {
+      let message: Record<string, unknown>;
+      try { message = JSON.parse(data) as Record<string, unknown>; } catch { return; }
+      this.receiveMessage(message);
+      return;
+    }
+    if (!(data instanceof ArrayBuffer)) return;
+    if (!this.haveId) return;
+    this.receiveSnapshot(data);
+  }
+
+  private receiveMessage(message: Record<string, unknown>): void {
+    if (message.type === 'world-domain-transfer-result') {
+      const accepted = this.transfer.receive(message) &&
+        (message as { kind?: string }).kind === 'accepted';
+      if (accepted) {
+        this.options.onWorldDomainTransferAccepted?.(
+          message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>);
+      }
+      return;
+    }
+    if (message.type === 'world-domain-motion-correction') {
+      // Client-led ordinary movement disables snapbacks (Muse policy); a
+      // correction queued by the superseded transport is never applied.
+      if (this.clientLed || (this.receivingFrom === 'ws' ? !this.socketJoined : this.socketJoined)) return;
+      const foot = (message as { foot?: PresencePose }).foot;
+      const domain = (message as { domain?: string }).domain;
+      const revision = (message as { revision?: number }).revision;
+      if (this.haveId && this.guestHandshake.mode() === 'persistent' &&
+          domain === wireDomain && revision === this.domainRevision && foot &&
+          [foot.east, foot.north, foot.height, foot.yaw].every(Number.isFinite)) {
+        Object.assign(this.local, foot, { yaw: this.local.yaw });
+        this.lastPosition = this.lastHeightYaw = -1;
+        this.remaining = 0;
+        this.options.onMotionCorrection?.({ ...foot });
+      }
+      return;
+    }
+    if (message.type === 'world-domain-motion-status') {
+      // Presentation/certification feedback only: client-led hosts keep moving.
+      this.options.onEvent?.(message);
+      return;
+    }
+    if (message.type === 'world-domain-foot') {
+      this.options.onEvent?.(message);
+      return;
+    }
+    if (message.type === 'plaza-photo-rejected' || message.type === 'fireworks-rejected' ||
+        message.type === 'bell-rejected' || message.type === 'snowfight-rejected' ||
+        message.type === 'personal-firework-rejected') {
+      this.options.onRejection?.({ kind: message.type, reason: String(message.reason ?? '') });
+      return;
+    }
+    if (message.type === 'clock') return; // no cable clock in the G1 slice
+    if (this.haveId && message.type === 'chat') {
+      const id = message.id;
+      if (typeof id === 'number' && this.roster.has(id)) {
+        this.options.onChat?.({
+          id, name: this.roster.get(id)!, scope: String(message.scope ?? 'town'), text: String(message.text ?? ''),
+        });
+      }
+      return;
+    }
+    if (this.haveId && message.type === 'event') {
+      this.options.onEvent?.(message);
+      return;
+    }
+    if (!Number.isInteger(message.id) || (message.id as number) < 1 || (message.id as number) > 65535) return;
+    const id = message.id as number;
+    if (message.type === 'join' && typeof message.name === 'string') {
+      if (message.self === true) { this.acceptSelfJoin(message); return; }
+      if (this.roster.has(id) || this.roster.size < 64) {
+        if (!this.roster.has(id)) {
+          this.roster.set(id, message.name);
+          this.options.onAnnounce?.(`${message.name} 进镇了`);
+          this.options.onRosterChange?.();
+        }
+      }
+    } else if (message.type === 'leave') {
+      const name = this.roster.get(id);
+      this.roster.delete(id);
+      this.actorSamples.delete(id);
+      this.actorPose.delete(id);
+      this.actors.delete(id);
+      this.options.onRosterChange?.();
+      if (name) this.options.onAnnounce?.(`${name} 离镇了`);
+    }
+  }
+
+  private acceptSelfJoin(message: Record<string, unknown>): void {
+    const id = message.id as number;
+    if (this.guestHandshake.mode() === 'persistent') {
+      if (message.persistentGuest !== true || message.worldDomain !== wireDomain ||
+          !Number.isSafeInteger(message.worldRevision) || Number(message.worldRevision) < 0) {
+        this.connectionLost();
+        return;
+      }
+      this.domainRevision = Number(message.worldRevision);
+      const restored = message.restoredWorldFoot as PresencePose | undefined;
+      if (restored) {
+        if (![restored.east, restored.north, restored.height, restored.yaw].every(Number.isFinite)) {
+          this.connectionLost();
+          return;
+        }
+        this.restoredFoot = { ...restored };
+        // The town domain maps the wire frame 1:1; adopt the server's durable
+        // checkpoint as the new local foot so a resumed guest does not ghost.
+        Object.assign(this.local, restored);
+      }
+    }
+    if (typeof message.worldResumeToken === 'string' && /^[A-Za-z0-9_-]{43}$/.test(message.worldResumeToken)) {
+      this.worldResumeToken = message.worldResumeToken;
+    }
+    if (this.receivingFrom === 'ws') {
+      this.socketJoined = true;
+      if (this.poll) this.stopPoll(true); // WS promoted: retire the poll session.
+      if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
+      this.wsTimeout = undefined;
+    }
+    this.haveId = true;
+    this.selfId = id;
+    this.joinedName = message.name as string;
+    this.clientLed = message.clientLedGuestMotion === true;
+    this.lastPosition = this.lastHeightYaw = -1;
+    this.moving = false;
+    this.remaining = 0;
+    if (this.receivingFrom === 'ws') this.resetRetry();
+    this.setStatus(this.socketJoined ? 'connected' : 'polling');
+    this.options.onSelfJoin?.({
+      id, name: message.name as string,
+      clientLedGuestMotion: this.clientLed,
+      persistentGuest: message.persistentGuest === true,
+      worldDomain: String(message.worldDomain ?? wireDomain),
+      worldRevision: this.domainRevision,
+      worldResumeToken: this.worldResumeToken,
+      restoredWorldFoot: this.restoredFoot ? { ...this.restoredFoot } : undefined,
+      epochMs: typeof message.epochMs === 'number' ? message.epochMs : undefined,
+      fireworks: message.fireworks === true,
+      bell: message.bell === true,
+      snowfight: message.snowfight === true,
+      plazaPhoto: message.plazaPhoto === true,
+    });
+  }
+
+  private receiveSnapshot(data: ArrayBuffer): void {
+    const stamp = ++this.snapshotEpoch;
+    const time = this.now();
+    const valid = visitPresenceSnapshot(data, (id, east, north, height, yaw, sequence) => {
+      if (id === MASCOT_ACTOR_ID) return; // no mascot rendering in the G1 slice
+      const name = this.roster.get(id);
+      if (name === undefined) return; // unknown peers are not painted
+      let history = this.actorSamples.get(id);
+      if (!history) { history = []; this.actorSamples.set(id, history); }
+      pushPresenceSample(history, { east, north, height, yaw, seq: sequence, time });
+    });
+    if (!valid) return;
+    for (const [id, history] of this.actorSamples) {
+      if (!history.length) { this.actorSamples.delete(id); continue; }
+      let pose = this.actorPose.get(id);
+      if (!pose) { pose = { east: 0, north: 0, height: 0, yaw: 0 }; this.actorPose.set(id, pose); }
+      samplePresencePose(history, time, pose);
+      const name = this.roster.get(id);
+      if (name === undefined) continue;
+      this.actors.set(id, { id, name, east: pose.east, north: pose.north, height: pose.height, yaw: pose.yaw });
+    }
+    if (stamp === this.snapshotEpoch) {
+      // Drop actors whose latest snapshot no longer contains them.
+      for (const id of [...this.actors.keys()]) {
+        if (!this.actorSamples.has(id) || !this.roster.has(id)) this.actors.delete(id);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------- pose publish
+
+  /** Host publishes the local foot each frame (client-led motion). */
+  sample(active: boolean, east: number, north: number, height: number, yaw: number): void {
+    if (active) {
+      this.local.east = east;
+      this.local.north = north;
+      this.local.height = height;
+      this.local.yaw = yaw;
+    }
+    if (this.inRoom === active) return;
+    this.inRoom = active;
+    if (active) this.scheduleConnection();
+    else { this.resetRetry(); this.teardown(true); }
+  }
+
+  update(dt: number): void {
+    if (!this.socket && !this.poll) return;
+    this.sendPose(dt);
+  }
+
+  private sendPose(dt: number): void {
+    const active = this.socket;
+    if (!this.haveId || (!this.poll && active?.readyState !== OPEN)) return;
+    this.remaining -= dt;
+    const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
+    if (this.remaining > 0 || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return;
+    this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
+    // G1 host lives in the town room: the 12-byte local frame IS world ENH.
+    writePresencePose(this.local, this.seq, this.outgoing);
+    const position = this.outgoing.getUint32(2, true);
+    const heightYaw = this.outgoing.getUint32(6, true);
+    const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;
+    if (!changed && !this.moving) return;
+    if (this.poll) this.poll.pendingState = this.outgoing.buffer.slice(0);
+    else {
+      try { active!.send(this.outgoing.buffer as ArrayBuffer); }
+      catch { this.connectionLost(); return; }
+    }
+    this.seq = (this.seq + 1) & 65535;
+    this.moving = changed && this.lastPosition !== -1;
+    this.lastPosition = position;
+    this.lastHeightYaw = heightYaw;
+  }
+
+  // ---------------------------------------------------------------- events
+
+  sendEvent(bytes: string | Uint8Array): boolean {
+    if (!this.haveId) return false;
+    if (this.poll) {
+      pushPollEvent(this.poll.outEvents, bytes);
+      return true;
+    }
+    const active = this.socket;
+    if (active?.readyState !== OPEN || active.bufferedAmount > maximumBufferedBytes) return false;
+    try { active.send(bytes); return true; }
+    catch { this.connectionLost(); return false; }
+  }
+
+  sendChat(text: string): boolean {
+    return this.sendEvent(JSON.stringify({ type: 'chat', scope: 'town', text }));
+  }
+
+  requestFireworks(): boolean {
+    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'fireworks', seed: 1, theme: 'aurora' }));
+  }
+
+  requestBellStart(): boolean {
+    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'bell-start' }));
+  }
+
+  /** Server-owned domain transfer; only an 'accepted' result ever moves us. */
+  requestWorldDomainTransfer(targetDomain: string): Promise<WorldDomainTransferReply> {
+    return this.transfer.request(targetDomain);
+  }
+
+  // ---------------------------------------------------------------- polling
+
+  private stopPoll(sendLeave: boolean): void {
+    if (this.pollRetryTimer !== undefined) clearTimeout(this.pollRetryTimer);
+    this.pollRetryTimer = undefined;
+    const channel = this.poll;
+    this.poll = undefined;
+    if (!channel) return;
+    if (channel.timer !== undefined) clearInterval(channel.timer);
+    if (sendLeave && channel.session) {
+      void this.fetchImpl(this.presenceOrigin() + POLL_LEAVE_URL, {
+        method: 'POST', headers: { 'x-presence-session': channel.session }, keepalive: true,
+      }).catch(() => { /* offline leave: server recycles on poll timeout */ });
+    }
+  }
+
+  private retryPollLater(): void {
+    if (this.pollRetryTimer !== undefined || !this.active) return;
+    this.pollRetryTimer = setTimeout(() => {
+      this.pollRetryTimer = undefined;
+      if (this.active && !this.poll && !this.socketJoined) void this.startPoll();
+    }, 2000);
+  }
+
+  private feedPollMessages(payload: unknown): boolean {
+    const messages = parsePollMessages(payload);
+    if (!messages) return false;
+    this.receivingFrom = 'poll';
+    try {
+      for (const message of messages) {
+        if (message.t === 'text') this.receive(message.d);
+        else this.receive(base64ToArrayBuffer(message.d));
+      }
+    } finally { this.receivingFrom = 'ws'; }
+    return true;
+  }
+
+  private async pollJoin(channel: NonNullable<FormalPresenceClient['poll']>): Promise<boolean> {
+    try {
+      await this.guestHandshake.ensure();
+      if (this.poll !== channel || this.socketJoined) return false;
+      const response = await this.fetchImpl(this.presenceOrigin() + POLL_JOIN_URL, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: this.getName(),
+          ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
+        }),
+      });
+      if (!response.ok) return false;
+      const data = await response.json() as { session?: unknown };
+      if (typeof data.session !== 'string' || this.poll !== channel) return false;
+      channel.session = data.session;
+      if (!this.feedPollMessages(data)) return false;
+      this.setStatus('polling');
+      return this.haveId;
+    } catch { return false; }
+  }
+
+  private async startPoll(): Promise<void> {
+    if (this.poll || !this.active) return;
+    const channel: NonNullable<FormalPresenceClient['poll']> = {
+      session: '', timer: undefined, inFlight: false, outEvents: [],
+    };
+    this.poll = channel;
+    if (!await this.pollJoin(channel) || this.poll !== channel) {
+      if (this.poll === channel) this.poll = undefined;
+      this.retryPollLater();
+      return;
+    }
+    channel.timer = setInterval(() => { void this.flushPoll(channel); }, pollIntervalMs);
+  }
+
+  private async flushPoll(channel: NonNullable<FormalPresenceClient['poll']>): Promise<void> {
+    if (channel.inFlight || this.poll !== channel || !channel.session) return;
+    channel.inFlight = true;
+    const state = channel.pendingState;
+    channel.pendingState = undefined;
+    const events = channel.outEvents;
+    channel.outEvents = [];
+    try {
+      const response = await this.fetchImpl(this.presenceOrigin() + POLL_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-presence-session': channel.session },
+        body: buildPollBody(state, events),
+      });
+      if (this.poll !== channel) return;
+      if (response.status === 401 || response.status === 410) {
+        // Session recycled: replay safe events and re-join the room.
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
+        channel.outEvents = retryablePollEvents(channel.outEvents);
+        this.transfer.disconnect();
+        channel.session = '';
+        this.haveId = false;
+        if (!await this.pollJoin(channel) && this.poll === channel) {
+          this.stopPoll(false);
+          this.retryPollLater();
+        }
+        return;
+      }
+      if (!response.ok) throw new Error('poll failed');
+      const payload: unknown = await response.json();
+      if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
+    } catch {
+      if (this.poll === channel) {
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
+        channel.outEvents = retryablePollEvents(channel.outEvents);
+      }
+    } finally { channel.inFlight = false; }
+  }
+}
+
+export { presenceRecordBytes, presenceMaxVisible, writePresencePose, visitPresenceSnapshot, pushPresenceSample, samplePresencePose };
+export type { PresencePose, PresenceSample, WorldDomainTransferReply };

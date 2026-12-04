@@ -15,6 +15,8 @@ export interface SupportCollider {
   footprint: Footprint;
   /** Top surface height in H metres. */
   topH: number;
+  /** Bottom of the collider AABB in H metres (body-blocking rule). */
+  bottomH: number;
   walkable: boolean;
   /** Stable semantic id of the authoritative collider this mirrors. */
   canonicalId: string;
@@ -81,5 +83,25 @@ export class SupportIndex {
   /** Named collider lookup by canonical id — used to bind visual to authority. */
   findByCanonical(canonicalId: string): SupportCollider | undefined {
     return this.byCanonical.get(canonicalId);
+  }
+
+  /**
+   * Formal viewer body-blocking rule: any collider (walkable floor OR
+   * non-walkable blocker) whose AABB vertically intersects the body capsule
+   * at the candidate stand height blocks horizontal movement. This mirrors
+   * the viewer's `h+.025 < b.max[1] && h+body-.025 > b.min[1]` check.
+   */
+  bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): boolean {
+    const body = q.bodyHeight ?? 1.8;
+    const refs = this.index.query({
+      west: q.east - q.radius, east: q.east + q.radius,
+      south: q.north - q.radius, north: q.north + q.radius,
+    });
+    for (const ref of refs) {
+      const c = this.index.value(ref.id);
+      if (!c) continue;
+      if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025) return true;
+    }
+    return false;
   }
 }
