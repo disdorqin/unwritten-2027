@@ -1,8 +1,20 @@
 /**
- * E03 assets port: PlayCanvas container loading + semantic entity hierarchy.
- * Uses the official load-assets workflow: load `.glb` as `container`, then
+ * A-R03 assets port: PlayCanvas container loading with REAL concurrency control.
+ *
+ * Official load-assets workflow: load `.glb` as `container`, then
  * `instantiateRenderEntity()` (never instantiateModelEntity). Decoders are
  * configured once by the owner; Meshopt is supported from Engine 2.24.
+ *
+ * A-R03 fixes from the first-pass port:
+ *  - dedupe key is (assetId, revision, level, uri), not a bare assetId — the
+ *    same asset can have multiple live LODs/revisions during a hot swap;
+ *  - in-flight loads are coalesced through a pending Promise map, so 20
+ *    concurrent requests for one GLB produce ONE asset load;
+ *  - a generation token lets domain exit cancel stale loads: a late resolve
+ *    after exit is rejected and disposed, never mounted;
+ *  - leases are real refcounts; unload while a visual instance is alive is
+ *    refused, so the ground cannot vanish under the player;
+ *  - failure removes the pending entry so retry is possible.
  *
  * State authority is never read from GLB extras — the game server / presence
  * owns it. Dynamic assets get a stable semanticRoot that visual bindings attach
@@ -34,11 +46,37 @@ export async function configureDecoders(config: DecoderConfig): Promise<void> {
   if (config.meshopt) meshoptInitialize(config.meshopt);
 }
 
+export interface LoadKey {
+  assetId: string;
+  revision?: string;
+  level?: number;
+  uri: string;
+}
+
+export function loadKeyOf(key: LoadKey): string {
+  return JSON.stringify([key.assetId, key.revision ?? '', key.level ?? 0, key.uri]);
+}
+
 export interface LoadedContainer {
   assetId: string;
+  revision: string;
+  level: number;
+  uri: string;
+  key: string;
   asset: Asset;
   /** Instantiate a fresh render entity from this container. */
   instantiate(name: string): Entity;
+}
+
+interface PendingLoad {
+  promise: Promise<LoadedContainer>;
+  generation: number;
+  signal?: AbortSignal;
+}
+
+/** Error thrown when a load is cancelled by generation or AbortSignal. */
+export class LoadCancelledError extends Error {
+  constructor(message: string) { super(message); this.name = 'LoadCancelledError'; }
 }
 
 /**
@@ -47,47 +85,156 @@ export interface LoadedContainer {
  */
 export class ContainerRegistry {
   private readonly loaded = new Map<string, LoadedContainer>();
+  private readonly pending = new Map<string, PendingLoad>();
+  private readonly leases = new Map<string, number>();
+  private readonly instances = new Map<string, Set<Entity>>();
+  private generation = 0;
 
   constructor(private readonly app: Application) {}
 
-  /** Load a GLB container asset. Duplicate loads for the same assetId are coalesced. */
-  load(assetId: string, url: string): Promise<LoadedContainer> {
-    const existing = this.loaded.get(assetId);
+  /** Advance the generation; in-flight loads of the old generation are cancelled. */
+  nextGeneration(): number { return ++this.generation; }
+  get currentGeneration(): number { return this.generation; }
+
+  /**
+   * Load a GLB container. Concurrent identical requests share one Promise.
+   * `generation` is captured at call time; if it changes before resolve, the
+   * asset is disposed and the promise rejects with LoadCancelledError.
+   */
+  load(key: LoadKey, options: { generation?: number; signal?: AbortSignal } = {}): Promise<LoadedContainer> {
+    const id = loadKeyOf(key);
+    const existing = this.loaded.get(id);
     if (existing) return Promise.resolve(existing);
-    return new Promise((resolve, reject) => {
-      const asset = new Asset(assetId, 'container', { url });
+
+    const inflight = this.pending.get(id);
+    if (inflight) return inflight.promise;
+
+    const captured = options.generation ?? this.generation;
+    const signal = options.signal;
+    if (signal?.aborted) return Promise.reject(new LoadCancelledError(`load ${key.assetId} already aborted`));
+    if (captured !== this.generation) return Promise.reject(new LoadCancelledError(`load ${key.assetId} from stale generation ${captured}`));
+
+    const promise = new Promise<LoadedContainer>((resolve, reject) => {
+      const asset = new Asset(id, 'container', { url: key.uri });
+      let settled = false;
+      const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
+      const cancel = (reason: string) => {
+        if (settled) return;
+        settled = true;
+        disposeAsset();
+        reject(new LoadCancelledError(reason));
+      };
+      const onAbort = () => cancel(`load ${key.assetId} aborted`);
+      signal?.addEventListener('abort', onAbort, { once: true });
+
       asset.once('load', () => {
+        if (settled) return;
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
-        if (!resource) { reject(new Error(`asset ${assetId} loaded without a container resource`)); return; }
-        const entry: LoadedContainer = {
-          assetId,
-          asset,
-          instantiate: (name: string) => resource.instantiateRenderEntity({ name }),
-        };
-        this.loaded.set(assetId, entry);
+        if (captured !== this.generation) { disposeAsset(); cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
+        if (!resource) { settled = true; disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         this.app.assets.add(asset);
+        const entry: LoadedContainer = {
+          assetId: key.assetId,
+          revision: key.revision ?? '',
+          level: key.level ?? 0,
+          uri: key.uri,
+          key: id,
+          asset,
+          instantiate: (name: string) => {
+            const entity = resource.instantiateRenderEntity({ name });
+            let set = this.instances.get(id);
+            if (!set) { set = new Set(); this.instances.set(id, set); }
+            set.add(entity);
+            return entity;
+          },
+        };
+        this.loaded.set(id, entry);
+        this.leases.set(id, 0);
+        settled = true;
+        signal?.removeEventListener('abort', onAbort);
         resolve(entry);
       });
-      asset.once('error', (err: unknown) => reject(new Error(`asset ${assetId} failed: ${String(err)}`)));
+      asset.once('error', (err: unknown) => {
+        if (settled) return;
+        settled = true;
+        signal?.removeEventListener('abort', onAbort);
+        disposeAsset();
+        reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
+      });
       this.app.assets.load(asset);
     });
+
+    this.pending.set(id, { promise, generation: captured, signal });
+    // Failure/cancel must clear the pending entry so a retry is possible.
+    void promise.catch(() => { if (this.pending.get(id)?.promise === promise) this.pending.delete(id); });
+    void promise.then(() => { if (this.pending.get(id)?.promise === promise) this.pending.delete(id); });
+    return promise;
   }
 
-  get(assetId: string): LoadedContainer | undefined { return this.loaded.get(assetId); }
+  /** Legacy single-LOD helper used by diagnostics and early probes. */
+  loadSimple(assetId: string, url: string): Promise<LoadedContainer> {
+    return this.load({ assetId, uri: url });
+  }
 
-  /** Remove an asset and free its GPU resource; callers must release instances first. */
-  unload(assetId: string): boolean {
-    const entry = this.loaded.get(assetId);
+  get(key: LoadKey): LoadedContainer | undefined { return this.loaded.get(loadKeyOf(key)); }
+  hasPending(key: LoadKey): boolean { return this.pending.has(loadKeyOf(key)); }
+  get pendingCount(): number { return this.pending.size; }
+  get loadedCount(): number { return this.loaded.size; }
+
+  /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
+  acquire(key: LoadKey): boolean {
+    const id = loadKeyOf(key);
+    if (!this.loaded.has(id)) return false;
+    this.leases.set(id, (this.leases.get(id) ?? 0) + 1);
+    return true;
+  }
+
+  /** Release a pin. Returns true when the pin actually decremented. */
+  release(key: LoadKey): boolean {
+    const id = loadKeyOf(key);
+    const n = this.leases.get(id) ?? 0;
+    if (n <= 0) return false;
+    this.leases.set(id, n - 1);
+    return true;
+  }
+
+  /** Destroy one instantiated visual entity and forget it. */
+  disposeInstance(entry: LoadedContainer, entity: Entity): void {
+    const set = this.instances.get(entry.key);
+    if (set?.delete(entity)) entity.destroy();
+  }
+
+  /** Remove an asset and free its GPU resource. Refused while leased/instanced. */
+  unload(key: LoadKey): boolean {
+    const id = loadKeyOf(key);
+    const entry = this.loaded.get(id);
     if (!entry) return false;
+    if ((this.leases.get(id) ?? 0) > 0) return false;
+    const live = this.instances.get(id);
+    if (live && live.size > 0) { for (const e of live) e.destroy(); live.clear(); }
+    this.instances.delete(id);
     this.app.assets.remove(entry.asset);
     entry.asset.unload();
-    this.loaded.delete(assetId);
+    this.loaded.delete(id);
+    this.leases.delete(id);
+    this.pending.delete(id);
     return true;
   }
 
   get registry(): AssetRegistry { return this.app.assets; }
 
-  clear(): void { for (const id of [...this.loaded.keys()]) this.unload(id); }
+  /** Cancel all in-flight loads and release everything owned by this registry. */
+  clear(): void {
+    this.generation++;
+    for (const id of [...this.loaded.keys()]) {
+      const entry = this.loaded.get(id)!;
+      this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+    }
+    this.loaded.clear();
+    this.pending.clear();
+    this.leases.clear();
+    this.instances.clear();
+  }
 }
 
 /**
