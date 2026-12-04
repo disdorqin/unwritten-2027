@@ -53,7 +53,7 @@ test('native original mesh catalog and eight shared upstream PBR texture sets',(
   assert.equal(a.collision.supportRequired,false);
  }
 });
-for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces']){
+for(const name of ['mine-m1','cave-falls','dwarf-column-hall','mine-camp-link','return-cage-station','guard-vault-ring','warrior-wall-loop','camp-dormitory','camp-canteen','camp-tool-house','camp-infirmary','warrior-residence','warrior-forge','warrior-tavern','warrior-market','camp-campus','crystal-hall','river-transfer','palace-processional-hall','warrior-terraces','depth-minus140-to-minus165-landing','depth-minus140-to-minus165-descent','depth-minus165-to-minus190-landing','depth-minus165-to-minus190-descent']){
  test('fused '+name+' pinned A manifest, immutable native instances and support union',()=>{
   const dir=path.join(out,'native-fusion',name),sd=path.join(src,'native-fusion',name);
   const m=json(path.join(dir,name+'.chunk.json')),a=json(path.join(sd,'audit.json')),recipe=json(path.join(sd,'recipe.json'));
@@ -125,6 +125,19 @@ test('offline station and locked core have actual closed barriers, no fake cage 
   const asset=m.assets.find(a=>a.assetId.endsWith('.shell.'+kind));assert.equal(asset.kind,'dynamic-interactive');
   assert.equal(asset.collision.supportRequired,false);
   const side=parseCollisionSidecar(json(fromUri(asset.collision.uri)),asset.assetId);assert.equal(side.floors.length,0);
+ }
+});
+test('full depth corridors preserve old rise and horizontal lengths with real tread evidence',()=>{
+ for(const [id,length,drop] of [['minus140-to-minus165',134,25],['minus165-to-minus190',120,22.6]]){
+  const dir=path.join(src,'native-assembly','depth-'+id),m=json(path.join(dir,'assembly.json')),r=json(path.join(dir,'route-audit.json'));
+  const report=validateWorld(m.world,m.chunks);assert.equal(report.ok,true,JSON.stringify(report.errors));
+  assert.equal(report.warnings.length,0,JSON.stringify(report.warnings));assert.equal(m.candidateOnly,true);
+  assert.equal(r.length,length);assert.equal(r.heightDrop,drop);assert.equal(r.treads,200);assert.equal(r.treadRays,1224);assert.equal(r.failed,0);
+  assert.equal(m.chunks.length,5);assert.equal(m.placements.length,22);assert.ok(r.maxDeviationFromOriginalAnalyticGrade<=.125);
+  assert.ok(m.portals.every(p=>p.authority==='unbound'));
+  const side=parseCollisionSidecar(json(path.join(dir,'placement-support.json')),'uw.c.depth.'+id);
+  assert.equal(side.floors.length,202);assert.equal(toSupportColliders(side,'depth').truncated,false);
+  for(const chunk of m.chunks)assert.ok(chunk.bounds.max[1]-chunk.bounds.min[1]<64);
  }
 });
 test('actual UV2 lightmap proof preserves original shell triangle buffers',()=>{
