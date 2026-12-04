@@ -1,0 +1,1144 @@
+{
+  "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+  "license": "MIT",
+  "records": [
+    {
+      "id": "hull-lod0",
+      "uri": "/models/world-v4/space/tls-v1/hull-lod0.glb",
+      "triangles": 31968,
+      "boundsENH": {
+        "min": [
+          -14.399999618530273,
+          -28.600000381469727,
+          -6.800000190734863
+        ],
+        "max": [
+          14.399999618530273,
+          56.5,
+          14.383333206176758
+        ]
+      },
+      "sha256": "893fc1180091218877a58b57a9a5594b5bb2a7b227fc28346a52eecc74bea56b",
+      "bytes": 961396,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "hull-lod1",
+      "uri": "/models/world-v4/space/tls-v1/hull-lod1.glb",
+      "triangles": 16152,
+      "boundsENH": {
+        "min": [
+          -14.408243179321289,
+          -28.60202980041504,
+          -6.808243274688721
+        ],
+        "max": [
+          14.408243179321289,
+          56.48810577392578,
+          14.383334159851074
+        ]
+      },
+      "sha256": "2b3415d17f9bbbb64140fb1a6002a2953b6e3582a562d6352ea8773968a4ba69",
+      "bytes": 564492,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "hull-lod2",
+      "uri": "/models/world-v4/space/tls-v1/hull-lod2.glb",
+      "triangles": 6023,
+      "boundsENH": {
+        "min": [
+          -14.704581260681152,
+          -28.61030387878418,
+          -6.867295265197754
+        ],
+        "max": [
+          14.704581260681152,
+          56.48810577392578,
+          14.383334159851074
+        ]
+      },
+      "sha256": "736d8f57412ea47b30de8cf4a0c67c0c8bc828333d8e1773b356f354b5195234",
+      "bytes": 223536,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "corr_bay",
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "triangles": 20080,
+      "boundsENH": {
+        "min": [
+          -1.2230000495910645,
+          -0.5199985504150391,
+          -0.016247617080807686
+        ],
+        "max": [
+          1.2230000495910645,
+          0.5199999809265137,
+          2.323002338409424
+        ]
+      },
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+      "bytes": 692512,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "hab_bay",
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "triangles": 18804,
+      "boundsENH": {
+        "min": [
+          -2.122999906539917,
+          -0.5701164603233337,
+          -0.0013929471606388688
+        ],
+        "max": [
+          2.122999906539917,
+          0.5699999928474426,
+          2.622973680496216
+        ]
+      },
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "bulkhead",
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "triangles": 4296,
+      "boundsENH": {
+        "min": [
+          -2.049999952316284,
+          -0.18992215394973755,
+          0.03961244970560074
+        ],
+        "max": [
+          2.049999952316284,
+          0.23499999940395355,
+          2.549983024597168
+        ]
+      },
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "bytes": 145672,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "locker",
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "triangles": 6112,
+      "boundsENH": {
+        "min": [
+          -0.4000000059604645,
+          -0.21100610494613647,
+          0.0
+        ],
+        "max": [
+          0.40000906586647034,
+          0.168753981590271,
+          1.544319987297058
+        ]
+      },
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rack",
+      "uri": "/models/world-v4/space/tls-v1/rack.glb",
+      "triangles": 8248,
+      "boundsENH": {
+        "min": [
+          -0.515999972820282,
+          2.09808349609375e-05,
+          0.0
+        ],
+        "max": [
+          0.4500000476837158,
+          0.46530619263648987,
+          1.7799999713897705
+        ]
+      },
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "bytes": 640784,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "crate_a",
+      "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "triangles": 5416,
+      "boundsENH": {
+        "min": [
+          -0.2800000011920929,
+          -0.306304395198822,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.49399349093437195
+        ]
+      },
+      "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "bytes": 181392,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "crate_b",
+      "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+      "triangles": 5536,
+      "boundsENH": {
+        "min": [
+          -0.2199999988079071,
+          -0.2463035136461258,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2199999988079071,
+          0.2199999988079071,
+          0.3859937787055969
+        ]
+      },
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "port",
+      "uri": "/models/world-v4/space/tls-v1/port.glb",
+      "triangles": 45438,
+      "boundsENH": {
+        "min": [
+          -0.7799999713897705,
+          -0.15800000727176666,
+          -0.9539999961853027
+        ],
+        "max": [
+          0.8629992604255676,
+          0.0860000029206276,
+          0.8999999761581421
+        ]
+      },
+      "sha256": "cce1684f8419293d5285ca30227e004e7206749f3d2c3fb1c3dd9eda65de2b00",
+      "bytes": 1515896,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "wallbox",
+      "uri": "/models/world-v4/space/tls-v1/wallbox.glb",
+      "triangles": 12940,
+      "boundsENH": {
+        "min": [
+          -0.41242048144340515,
+          -0.0050057172775268555,
+          -0.36000001430511475
+        ],
+        "max": [
+          0.4000000059604645,
+          0.3779370188713074,
+          0.41700053215026855
+        ]
+      },
+      "sha256": "8f0344b29967c414f54001fa4ee9ffdc7f86966f5bed0b670abc22a7a9af9c77",
+      "bytes": 406988,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "pipe_run",
+      "uri": "/models/world-v4/space/tls-v1/pipe_run.glb",
+      "triangles": 5240,
+      "boundsENH": {
+        "min": [
+          -1.0700000524520874,
+          -0.05397161841392517,
+          -0.21735000610351562
+        ],
+        "max": [
+          1.0700000524520874,
+          0.053962260484695435,
+          0.06205183267593384
+        ]
+      },
+      "sha256": "b95ef2bfe0a7462a98a3011a9b70326a46a65919dfd05b81b55e506c3de6e291",
+      "bytes": 173820,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "toolboard",
+      "uri": "/models/world-v4/space/tls-v1/toolboard.glb",
+      "triangles": 7668,
+      "boundsENH": {
+        "min": [
+          -0.2800000011920929,
+          -0.004009399563074112,
+          0.0
+        ],
+        "max": [
+          0.28001102805137634,
+          0.0820000022649765,
+          0.6850115656852722
+        ]
+      },
+      "sha256": "96b21d3c391c6701711f4a4c9a72bca27361a6390c495de35473eff5316318dc",
+      "bytes": 293492,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "netcargo",
+      "uri": "/models/world-v4/space/tls-v1/netcargo.glb",
+      "triangles": 16864,
+      "boundsENH": {
+        "min": [
+          -0.3027099072933197,
+          -0.32397881150245667,
+          -0.00014315360749606043
+        ],
+        "max": [
+          0.38199999928474426,
+          0.32397881150245667,
+          0.5560058951377869
+        ]
+      },
+      "sha256": "1b4d140b2f6d54fc285f62d6851824fc3fd932f330bebb8b025753fe6c7aa8ac",
+      "bytes": 628392,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cockpit-body",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "triangles": 491434,
+      "boundsENH": {
+        "min": [
+          -2.0770270824432373,
+          3.3800604343414307,
+          -0.012000000104308128
+        ],
+        "max": [
+          2.076948404312134,
+          7.6620001792907715,
+          2.6198179721832275
+        ]
+      },
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "bytes": 17197596,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cockpit-glazing",
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "triangles": 136,
+      "boundsENH": {
+        "min": [
+          -1.9700000286102295,
+          5.25,
+          0.8799999952316284
+        ],
+        "max": [
+          1.9700000286102295,
+          7.65500020980835,
+          2.440000057220459
+        ]
+      },
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "navtable",
+      "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+      "triangles": 43022,
+      "boundsENH": {
+        "min": [
+          -0.8989999890327454,
+          -0.8989999890327454,
+          0.0
+        ],
+        "max": [
+          0.8989999890327454,
+          1.0429998636245728,
+          0.8378838300704956
+        ]
+      },
+      "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+      "bytes": 1562076,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "cabin_props",
+      "uri": "/models/world-v4/space/tls-v1/cabin_props.glb",
+      "triangles": 43486,
+      "boundsENH": {
+        "min": [
+          -1.7039999961853027,
+          -7.1020002365112305,
+          0.2794939875602722
+        ],
+        "max": [
+          2.0260000228881836,
+          -4.8580002784729,
+          2.5
+        ]
+      },
+      "sha256": "692279226ed22c4c9a4e56ad71e021165980168dfba5b31a6ed1744e080ce564",
+      "bytes": 2342328,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    }
+  ],
+  "sharedMaps": [
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/deck_albedo.webp",
+      "sha256": "d593bf6b787472bd83c50ce2fadb9885647cba15a482ba341d2554ae4c4deb69"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/deck_normal.webp",
+      "sha256": "d47129a5ba3cc5283194b6b97ee0c93eaaa6f2456bb7ba839d64250bba8d9cf1"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/deck_orm.webp",
+      "sha256": "8a9fb7b69e50cb9ed70542b2d64737ad70c19a6d11daa81b76e073c210e5428a"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/panel_albedo.webp",
+      "sha256": "8ac3ef97bc46f4bd27b2477ecd7cc3c311e4a5b5351496563334feabe7c4d7b7"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/panel_normal.webp",
+      "sha256": "50be6a45513e7d80e3e558b6197daa0bdda65e24bad94be0599d7cc0b522438d"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/panel_orm.webp",
+      "sha256": "51223ff4ba22a3c8552c19d0a4d7487f21dc0135c3ca76473fd2c7457fc59ed4"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/soft_albedo.webp",
+      "sha256": "4bd420627fcb95b86b794ba202a7ec9889d25ff348bfbc2b5f8f07f72991d0e9"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/soft_normal.webp",
+      "sha256": "f01a91882995fb9f8a2230815023bb7f1dc67a3abec623c856416c96abc8dd43"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/soft_orm.webp",
+      "sha256": "212e2d6d04028d28cbbb6b1e8149733c1c21f36e726835ac1ddccd8657e5d375"
+    }
+  ],
+  "materialPolicy": "AO atlas actually bound to original kit UV; other source tiling PBR textures retained as shared inputs, not bound to AO UV; hull paint approximation, standard PBR; no runtime shader",
+  "rockPrototypes": [
+    {
+      "id": "rock0",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.37134474515914917,
+          -2.654683806113667e-09
+        ],
+        "max": [
+          0.5,
+          0.37134480476379395,
+          0.41746678948402405
+        ]
+      },
+      "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+      "bytes": 46488,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock0_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "triangles": 256,
+      "boundsENH": {
+        "min": [
+          -0.5007660984992981,
+          -0.37174323201179504,
+          0.00023689471709076315
+        ],
+        "max": [
+          0.5010786056518555,
+          0.3707566559314728,
+          0.4173385202884674
+        ]
+      },
+      "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+      "bytes": 8004,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock0_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.5040138363838196,
+          -0.37084075808525085,
+          -0.005172375589609146
+        ],
+        "max": [
+          0.5030641555786133,
+          0.3750118017196655,
+          0.41272997856140137
+        ]
+      },
+      "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+      "bytes": 3496,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.4460892975330353,
+          -7.3564496716471695e-09
+        ],
+        "max": [
+          0.5,
+          0.44608932733535767,
+          0.5257179737091064
+        ]
+      },
+      "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+      "bytes": 49976,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock1_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "triangles": 258,
+      "boundsENH": {
+        "min": [
+          -0.5000775456428528,
+          -0.44839251041412354,
+          0.0008723206701688468
+        ],
+        "max": [
+          0.4988063871860504,
+          0.4455721080303192,
+          0.5233151912689209
+        ]
+      },
+      "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+      "bytes": 8112,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock1_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.5000745058059692,
+          -0.4502483904361725,
+          -6.901476444909349e-05
+        ],
+        "max": [
+          0.4974740147590637,
+          0.4490967094898224,
+          0.5285643935203552
+        ]
+      },
+      "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+      "bytes": 3528,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.3851856291294098,
+          1.853972975141005e-09
+        ],
+        "max": [
+          0.5,
+          0.3851856589317322,
+          0.3882609009742737
+        ]
+      },
+      "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+      "bytes": 48308,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock2_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "triangles": 258,
+      "boundsENH": {
+        "min": [
+          -0.49818459153175354,
+          -0.3863559067249298,
+          -0.0007123378454707563
+        ],
+        "max": [
+          0.5011447072029114,
+          0.38500311970710754,
+          0.38889726996421814
+        ]
+      },
+      "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+      "bytes": 8112,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock2_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.4970819354057312,
+          -0.38603881001472473,
+          0.0018769678426906466
+        ],
+        "max": [
+          0.5016748309135437,
+          0.38623979687690735,
+          0.3923455476760864
+        ]
+      },
+      "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+      "bytes": 3336,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock3",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.3722683787345886,
+          -1.717715414351062e-09
+        ],
+        "max": [
+          0.5,
+          0.3722684979438782,
+          0.9994838833808899
+        ]
+      },
+      "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+      "bytes": 58808,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock3_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "triangles": 266,
+      "boundsENH": {
+        "min": [
+          -0.4995577335357666,
+          -0.3730687201023102,
+          -0.00035861865035258234
+        ],
+        "max": [
+          0.5011798739433289,
+          0.3719714283943176,
+          0.998775064945221
+        ]
+      },
+      "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+      "bytes": 9664,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock3_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "triangles": 84,
+      "boundsENH": {
+        "min": [
+          -0.500815212726593,
+          -0.3735976815223694,
+          -0.0016047657700255513
+        ],
+        "max": [
+          0.5024908185005188,
+          0.3745819628238678,
+          0.999984860420227
+        ]
+      },
+      "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+      "bytes": 3888,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock4",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.38871997594833374,
+          1.1929822407719115e-10
+        ],
+        "max": [
+          0.5,
+          0.3887200355529785,
+          0.8969787359237671
+        ]
+      },
+      "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+      "bytes": 56824,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock4_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "triangles": 256,
+      "boundsENH": {
+        "min": [
+          -0.5004402995109558,
+          -0.3889599144458771,
+          -0.0004323325410950929
+        ],
+        "max": [
+          0.5006551742553711,
+          0.3873080611228943,
+          0.8951702117919922
+        ]
+      },
+      "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+      "bytes": 9092,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock4_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.504167377948761,
+          -0.38728415966033936,
+          -0.005680595058947802
+        ],
+        "max": [
+          0.5006116032600403,
+          0.3886776566505432,
+          0.9065655469894409
+        ]
+      },
+      "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+      "bytes": 3972,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock5",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.3528820872306824,
+          -1.6539838387785721e-09
+        ],
+        "max": [
+          0.5,
+          0.35288214683532715,
+          0.8207061886787415
+        ]
+      },
+      "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+      "bytes": 64088,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock5_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "triangles": 256,
+      "boundsENH": {
+        "min": [
+          -0.5011410117149353,
+          -0.35412731766700745,
+          0.001244432758539915
+        ],
+        "max": [
+          0.5008562207221985,
+          0.3541887104511261,
+          0.8228418231010437
+        ]
+      },
+      "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+      "bytes": 11072,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock5_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.4996042251586914,
+          -0.3548020124435425,
+          -0.008039837703108788
+        ],
+        "max": [
+          0.499753475189209,
+          0.3535560071468353,
+          0.8225353956222534
+        ]
+      },
+      "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+      "bytes": 4456,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock6",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.36902084946632385,
+          2.041588287315932e-10
+        ],
+        "max": [
+          0.5,
+          0.36902090907096863,
+          0.7203117609024048
+        ]
+      },
+      "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+      "bytes": 50232,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock6_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      "triangles": 252,
+      "boundsENH": {
+        "min": [
+          -0.49935024976730347,
+          -0.369258314371109,
+          -0.001095543964765966
+        ],
+        "max": [
+          0.5026739835739136,
+          0.3705671429634094,
+          0.7199378609657288
+        ]
+      },
+      "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b",
+      "bytes": 8936,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock6_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      "triangles": 80,
+      "boundsENH": {
+        "min": [
+          -0.5028043985366821,
+          -0.37280896306037903,
+          0.007405505515635014
+        ],
+        "max": [
+          0.5044817924499512,
+          0.36985209584236145,
+          0.7290248870849609
+        ]
+      },
+      "sha256": "e9e06c0c69e3f568b5fbb10cf6ed7597bb55e505c4abe5c290d84b4c4033d466",
+      "bytes": 3868,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock7",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.38363468647003174,
+          -1.6187922113886088e-09
+        ],
+        "max": [
+          0.5,
+          0.3836347460746765,
+          0.8629487156867981
+        ]
+      },
+      "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+      "bytes": 50072,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock7_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "triangles": 250,
+      "boundsENH": {
+        "min": [
+          -0.5020847320556641,
+          -0.38441982865333557,
+          -0.0002685198269318789
+        ],
+        "max": [
+          0.4984791576862335,
+          0.3869716227054596,
+          0.8632082939147949
+        ]
+      },
+      "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+      "bytes": 8608,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock7_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "triangles": 80,
+      "boundsENH": {
+        "min": [
+          -0.5016643404960632,
+          -0.38989415764808655,
+          -0.005217490252107382
+        ],
+        "max": [
+          0.4984791576862335,
+          0.3848855197429657,
+          0.8559009432792664
+        ]
+      },
+      "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+      "bytes": 3772,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock8",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.182353213429451,
+          -4.237275419427533e-09
+        ],
+        "max": [
+          0.5,
+          0.18235324323177338,
+          0.3444836735725403
+        ]
+      },
+      "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+      "bytes": 46616,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock8_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "triangles": 258,
+      "boundsENH": {
+        "min": [
+          -0.4985806941986084,
+          -0.18287815153598785,
+          -0.0004260709974914789
+        ],
+        "max": [
+          0.5013360977172852,
+          0.18344208598136902,
+          0.34521645307540894
+        ]
+      },
+      "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+      "bytes": 8112,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock8_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.49647057056427,
+          -0.18047067523002625,
+          -0.003147464245557785
+        ],
+        "max": [
+          0.5015615224838257,
+          0.18078380823135376,
+          0.3444700539112091
+        ]
+      },
+      "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+      "bytes": 3428,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock9",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      "triangles": 1800,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.17365697026252747,
+          -3.658180869337002e-09
+        ],
+        "max": [
+          0.5,
+          0.17365700006484985,
+          0.3193477690219879
+        ]
+      },
+      "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+      "bytes": 45752,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock9_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      "triangles": 260,
+      "boundsENH": {
+        "min": [
+          -0.498464971780777,
+          -0.17371033132076263,
+          0.0007330772350542247
+        ],
+        "max": [
+          0.5005723237991333,
+          0.1741236001253128,
+          0.3188041150569916
+        ]
+      },
+      "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef",
+      "bytes": 8312,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock9_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      "triangles": 82,
+      "boundsENH": {
+        "min": [
+          -0.5028664469718933,
+          -0.17479845881462097,
+          0.002949412912130356
+        ],
+        "max": [
+          0.4990629553794861,
+          0.17117191851139069,
+          0.3165772259235382
+        ]
+      },
+      "sha256": "2df0b0c00a49326affdf4c0f079542140b5a49faeb50f7ce94b6434634831d20",
+      "bytes": 3560,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock10",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "triangles": 1798,
+      "boundsENH": {
+        "min": [
+          -0.5,
+          -0.07970353215932846,
+          -4.2346492978850847e-10
+        ],
+        "max": [
+          0.5,
+          0.07970357686281204,
+          0.5131415724754333
+        ]
+      },
+      "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+      "bytes": 53328,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock10_lod1",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "triangles": 266,
+      "boundsENH": {
+        "min": [
+          -0.501117467880249,
+          -0.0792248547077179,
+          0.00020107785530854017
+        ],
+        "max": [
+          0.5004081130027771,
+          0.07978054881095886,
+          0.5107793807983398
+        ]
+      },
+      "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+      "bytes": 8992,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    },
+    {
+      "id": "rock10_lod2",
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "triangles": 84,
+      "boundsENH": {
+        "min": [
+          -0.49730387330055237,
+          -0.08385277539491653,
+          0.002510110614821315
+        ],
+        "max": [
+          0.5028908252716064,
+          0.08505488187074661,
+          0.5126408338546753
+        ]
+      },
+      "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+      "bytes": 3604,
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f",
+      "license": "MIT"
+    }
+  ],
+  "state": "offline content; not mounted"
+}

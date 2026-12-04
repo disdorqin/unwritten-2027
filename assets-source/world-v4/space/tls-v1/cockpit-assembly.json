@@ -1,0 +1,273 @@
+{
+  "origin": "TLS interior datum; distinct from TLS exterior hull datum",
+  "seatEyeENH": [
+    0,
+    5.26,
+    1.34
+  ],
+  "boardAnchorENH": [
+    0.62,
+    4.72,
+    1.0
+  ],
+  "screenAnchors": [
+    {
+      "id": "main",
+      "positionENH": [
+        0,
+        6.3,
+        0.805
+      ],
+      "width": 0.86,
+      "height": 0.42,
+      "rotationPC_Euler": [
+        -0.6,
+        0,
+        0
+      ],
+      "stateBindingCandidate": "space/ship/screen/main"
+    },
+    {
+      "id": "left",
+      "positionENH": [
+        -0.735,
+        6.24,
+        0.775
+      ],
+      "width": 0.44,
+      "height": 0.28,
+      "rotationPC_Euler": [
+        -0.6,
+        0.42,
+        0
+      ],
+      "stateBindingCandidate": "space/ship/screen/left"
+    },
+    {
+      "id": "right",
+      "positionENH": [
+        0.735,
+        6.24,
+        0.775
+      ],
+      "width": 0.44,
+      "height": 0.28,
+      "rotationPC_Euler": [
+        -0.6,
+        -0.42,
+        0
+      ],
+      "stateBindingCandidate": "space/ship/screen/right"
+    },
+    {
+      "id": "radarLabel",
+      "positionENH": [
+        0,
+        5.62,
+        0.762
+      ],
+      "width": 0.3,
+      "height": 0.088,
+      "rotationPC_Euler": [
+        -1.3,
+        0,
+        0
+      ],
+      "stateBindingCandidate": "space/ship/screen/radarLabel"
+    },
+    {
+      "id": "lower",
+      "positionENH": [
+        0.125,
+        5.48991,
+        0.87212
+      ],
+      "width": 0.28,
+      "height": 0.044,
+      "rotationPC_Euler": [
+        -0.534,
+        0,
+        0
+      ],
+      "stateBindingCandidate": "space/ship/screen/lower"
+    }
+  ],
+  "deckTop": 0.08,
+  "noseSectionsPC": [
+    [
+      -3.4,
+      2.05,
+      2.55,
+      0.55,
+      1.34
+    ],
+    [
+      -5.25,
+      1.97,
+      2.44,
+      0.57,
+      1.2
+    ],
+    [
+      -6.45,
+      1.78,
+      2.1,
+      0.6,
+      1.02
+    ],
+    [
+      -7.6,
+      1.24,
+      1.62,
+      0.52,
+      0.88
+    ]
+  ],
+  "structuralSupport": {
+    "type": "deck polygon from original cockpit pan; exact footprint pending capsule validation",
+    "corridorHalfWidth": 1.15,
+    "corridorHeight": 2.25,
+    "height": 0.08
+  },
+  "deckRayWitness": [
+    {
+      "sourceENH": [
+        0.62,
+        4.72,
+        1.0
+      ],
+      "hitHeight": 0.08003169298171997,
+      "clearToDeck": true
+    },
+    {
+      "sourceENH": [
+        0.9,
+        4.35,
+        1.0
+      ],
+      "hitHeight": 0.08003169298171997,
+      "clearToDeck": true
+    },
+    {
+      "sourceENH": [
+        0.9,
+        3.8,
+        1.0
+      ],
+      "hitHeight": 0.0800316333770752,
+      "clearToDeck": true
+    },
+    {
+      "sourceENH": [
+        0,
+        3.45,
+        1.0
+      ],
+      "hitHeight": 0.09604847431182861,
+      "clearToDeck": true
+    }
+  ],
+  "corridorInstances": [
+    {
+      "assetId": "corr_bay",
+      "positionENH": [
+        0,
+        2.9,
+        0
+      ]
+    },
+    {
+      "assetId": "corr_bay",
+      "positionENH": [
+        0,
+        1.9,
+        0
+      ]
+    },
+    {
+      "assetId": "corr_bay",
+      "positionENH": [
+        0,
+        0.9,
+        0
+      ]
+    },
+    {
+      "assetId": "corr_bay",
+      "positionENH": [
+        0,
+        -0.1,
+        0
+      ]
+    }
+  ],
+  "habitatInstances": [
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -1.15,
+        0
+      ]
+    },
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -2.25,
+        0
+      ]
+    },
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -3.35,
+        0
+      ]
+    },
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -4.45,
+        0
+      ]
+    },
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -5.55,
+        0
+      ]
+    },
+    {
+      "assetId": "hab_bay",
+      "positionENH": [
+        0,
+        -6.65,
+        0
+      ]
+    }
+  ],
+  "bulkheadInstances": [
+    {
+      "assetId": "bulkhead",
+      "positionENH": [
+        0,
+        3.4,
+        0
+      ]
+    },
+    {
+      "assetId": "bulkhead",
+      "positionENH": [
+        0,
+        -0.6,
+        0
+      ]
+    }
+  ],
+  "state": "offline; no crew controller or ship binding"
+}
