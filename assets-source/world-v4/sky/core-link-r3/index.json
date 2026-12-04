@@ -1,0 +1,57 @@
+{
+  "legacySurveyFrame": "old source x=E,z=-N,y=H-750; no changes to old geometry",
+  "sourceAnchorENH": [
+    24,
+    0,
+    750
+  ],
+  "legacyRouteENH": [
+    [
+      24,
+      0,
+      750
+    ],
+    [
+      40,
+      0,
+      750
+    ],
+    [
+      40,
+      -5,
+      750
+    ],
+    [
+      42,
+      -5,
+      750
+    ]
+  ],
+  "bridgeStartENH": [
+    43.0,
+    -5.0,
+    750.0
+  ],
+  "bridgeEndENH": [
+    95.08,
+    -5.0,
+    750.0
+  ],
+  "newRingENH": [
+    101,
+    -5,
+    750.0
+  ],
+  "selection": "additive candidate with main-island-r2; neither old nor main rim removed",
+  "flightApproach": "east bridge away from south landing lane; full aircraft envelope not accepted",
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "schemaVersion": 1,
+  "domainId": "sky",
+  "chunks": [
+    "core-link-r3-0--1-0.chunk.json",
+    "core-link-r3-1--1-0.chunk.json"
+  ],
+  "instanceCount": 2,
+  "uniqueAssets": 2,
+  "assetStats": "asset-stats.json"
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "core-link-r3-0--1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      42.92,
+      -6.6,
+      749.88
+    ],
+    "max": [
+      95.16,
+      -3.4,
+      753.12
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.core-link-r3.east-overpass",
+      "owner": "D",
+      "revision": "20a54c2c33e09d72",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "core-link-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/core-link-r3/east-overpass-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/core-link-r3/east-overpass-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.6,
+            -0.12
+          ],
+          "max": [
+            52.16,
+            1.6,
+            3.12
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/core-link-r3/east-overpass.support.json",
+        "supportRequired": true
+      },
+      "anchors": [
+        {
+          "id": "west-stair",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "east-stair",
+          "position": [
+            52.08,
+            0,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "east-overpass",
+      "assetId": "uw.sky.core-link-r3.east-overpass",
+      "domainId": "sky",
+      "chunkId": "core-link-r3-0--1-0",
+      "transform": {
+        "position": [
+          43.0,
+          -5.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
