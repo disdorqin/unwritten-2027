@@ -1,0 +1,284 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 3820,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 26340,
+    "byType": {
+      "support": 5268,
+      "headroom": 5268,
+      "sweep": 15804
+    },
+    "failed": 0
+  },
+  "regions": {
+    "chasm-bridge": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.chasm-bridge.i00",
+      "uw.c.native-fusion.dwarf-column-hall.native.011"
+    ],
+    "chasm-depth": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.chasm-depth.i00"
+    ],
+    "column-hall": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.column-hall.i00",
+      "uw.c.native-fusion.dwarf-column-hall.native.000",
+      "uw.c.native-fusion.dwarf-column-hall.native.001",
+      "uw.c.native-fusion.dwarf-column-hall.native.002",
+      "uw.c.native-fusion.dwarf-column-hall.native.003",
+      "uw.c.native-fusion.dwarf-column-hall.native.004",
+      "uw.c.native-fusion.dwarf-column-hall.native.005",
+      "uw.c.native-fusion.dwarf-column-hall.native.012",
+      "uw.c.native-fusion.dwarf-column-hall.native.013",
+      "uw.c.native-fusion.dwarf-column-hall.native.014",
+      "uw.c.native-fusion.dwarf-column-hall.native.015",
+      "uw.c.native-fusion.dwarf-column-hall.native.016",
+      "uw.c.native-fusion.dwarf-column-hall.native.017",
+      "uw.c.native-fusion.dwarf-column-hall.native.018",
+      "uw.c.native-fusion.dwarf-column-hall.native.019",
+      "uw.c.native-fusion.dwarf-column-hall.native.020",
+      "uw.c.native-fusion.dwarf-column-hall.native.021",
+      "uw.c.native-fusion.dwarf-column-hall.native.025",
+      "uw.c.native-fusion.dwarf-column-hall.native.029",
+      "uw.c.native-fusion.dwarf-column-hall.native.031",
+      "uw.c.native-fusion.dwarf-column-hall.native.033",
+      "uw.c.native-fusion.dwarf-column-hall.native.034",
+      "uw.c.native-fusion.dwarf-column-hall.native.035"
+    ],
+    "foundry": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.foundry.i00",
+      "uw.c.native-fusion.dwarf-column-hall.native.009",
+      "uw.c.native-fusion.dwarf-column-hall.native.010",
+      "uw.c.native-fusion.dwarf-column-hall.native.038",
+      "uw.c.native-fusion.dwarf-column-hall.native.039",
+      "uw.c.native-fusion.dwarf-column-hall.native.044",
+      "uw.c.native-fusion.dwarf-column-hall.native.045",
+      "uw.c.native-fusion.dwarf-column-hall.native.046",
+      "uw.c.native-fusion.dwarf-column-hall.native.047",
+      "uw.c.native-fusion.dwarf-column-hall.native.048",
+      "uw.c.native-fusion.dwarf-column-hall.native.049",
+      "uw.c.native-fusion.dwarf-column-hall.native.050",
+      "uw.c.native-fusion.dwarf-column-hall.native.051",
+      "uw.c.native-fusion.dwarf-column-hall.native.052",
+      "uw.c.native-fusion.dwarf-column-hall.native.053"
+    ],
+    "lava": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.lava.i00"
+    ],
+    "sealed-gate": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.sealed-gate.i00"
+    ],
+    "treasury": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.treasury.i00",
+      "uw.c.native-fusion.dwarf-column-hall.native.008",
+      "uw.c.native-fusion.dwarf-column-hall.native.030",
+      "uw.c.native-fusion.dwarf-column-hall.native.032",
+      "uw.c.native-fusion.dwarf-column-hall.native.036",
+      "uw.c.native-fusion.dwarf-column-hall.native.037",
+      "uw.c.native-fusion.dwarf-column-hall.native.040",
+      "uw.c.native-fusion.dwarf-column-hall.native.041",
+      "uw.c.native-fusion.dwarf-column-hall.native.042",
+      "uw.c.native-fusion.dwarf-column-hall.native.043"
+    ],
+    "vestibule": [
+      "uw.c.native-fusion.dwarf-column-hall.shell.vestibule.i00",
+      "uw.c.native-fusion.dwarf-column-hall.native.006",
+      "uw.c.native-fusion.dwarf-column-hall.native.007",
+      "uw.c.native-fusion.dwarf-column-hall.native.022",
+      "uw.c.native-fusion.dwarf-column-hall.native.023",
+      "uw.c.native-fusion.dwarf-column-hall.native.024",
+      "uw.c.native-fusion.dwarf-column-hall.native.026",
+      "uw.c.native-fusion.dwarf-column-hall.native.027",
+      "uw.c.native-fusion.dwarf-column-hall.native.028"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "chasm-bridge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-bridge-lod0-c8e4dfd65db8.glb",
+          "file": "chasm-bridge-lod0-c8e4dfd65db8.glb",
+          "sha256": "c8e4dfd65db8c64f4b2e52f944947f555889502b00e12ea988f347aff25f1af1",
+          "triangles": 1080,
+          "materials": 3,
+          "bytes": 113564
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-bridge-lod0-c8e4dfd65db8.glb",
+          "file": "chasm-bridge-lod0-c8e4dfd65db8.glb",
+          "sha256": "c8e4dfd65db8c64f4b2e52f944947f555889502b00e12ea988f347aff25f1af1",
+          "triangles": 1080,
+          "materials": 3,
+          "bytes": 113564
+        }
+      ]
+    },
+    {
+      "region": "chasm-depth",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-depth-lod0-48b40b1b2c4c.glb",
+          "file": "chasm-depth-lod0-48b40b1b2c4c.glb",
+          "sha256": "48b40b1b2c4cdd9c356c143eb4522a1cf95238e8eb9913e0c4ed54c14a9a0ec4",
+          "triangles": 168,
+          "materials": 1,
+          "bytes": 18888
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-depth-lod0-48b40b1b2c4c.glb",
+          "file": "chasm-depth-lod0-48b40b1b2c4c.glb",
+          "sha256": "48b40b1b2c4cdd9c356c143eb4522a1cf95238e8eb9913e0c4ed54c14a9a0ec4",
+          "triangles": 168,
+          "materials": 1,
+          "bytes": 18888
+        }
+      ]
+    },
+    {
+      "region": "column-hall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/column-hall-lod0-7a2225f1d51a.glb",
+          "file": "column-hall-lod0-7a2225f1d51a.glb",
+          "sha256": "7a2225f1d51a983d02167a1c4ba8ea8a05fbcbdbf9467194013b22bbb479a37e",
+          "triangles": 1056,
+          "materials": 3,
+          "bytes": 111144
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/column-hall-lod0-7a2225f1d51a.glb",
+          "file": "column-hall-lod0-7a2225f1d51a.glb",
+          "sha256": "7a2225f1d51a983d02167a1c4ba8ea8a05fbcbdbf9467194013b22bbb479a37e",
+          "triangles": 1056,
+          "materials": 3,
+          "bytes": 111144
+        }
+      ]
+    },
+    {
+      "region": "foundry",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/foundry-lod0-61a6444fd6cc.glb",
+          "file": "foundry-lod0-61a6444fd6cc.glb",
+          "sha256": "61a6444fd6ccd8949e4e380ebb624de34c6f354b8bde6541e0d7f10a703be684",
+          "triangles": 540,
+          "materials": 6,
+          "bytes": 62084
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/foundry-lod1-736754107786.glb",
+          "file": "foundry-lod1-736754107786.glb",
+          "sha256": "736754107786161b116a2b4040ee008f6c38fd4cf1cfb16d6251bfe2cc194fc4",
+          "triangles": 492,
+          "materials": 5,
+          "bytes": 56160
+        }
+      ]
+    },
+    {
+      "region": "lava",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/lava-lod0-da814303c3c7.glb",
+          "file": "lava-lod0-da814303c3c7.glb",
+          "sha256": "da814303c3c780edd5f37fe65a7eb26e68c9e59aa05bcd6a5ecfccfadcfc3519",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11108
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/lava-lod0-da814303c3c7.glb",
+          "file": "lava-lod0-da814303c3c7.glb",
+          "sha256": "da814303c3c780edd5f37fe65a7eb26e68c9e59aa05bcd6a5ecfccfadcfc3519",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11108
+        }
+      ]
+    },
+    {
+      "region": "sealed-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/sealed-gate-lod0-ad346b046894.glb",
+          "file": "sealed-gate-lod0-ad346b046894.glb",
+          "sha256": "ad346b046894035e599bb1c8e6a5220e5d036a3aede0967f819970e1be055347",
+          "triangles": 72,
+          "materials": 3,
+          "bytes": 11484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/sealed-gate-lod0-ad346b046894.glb",
+          "file": "sealed-gate-lod0-ad346b046894.glb",
+          "sha256": "ad346b046894035e599bb1c8e6a5220e5d036a3aede0967f819970e1be055347",
+          "triangles": 72,
+          "materials": 3,
+          "bytes": 11484
+        }
+      ]
+    },
+    {
+      "region": "treasury",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/treasury-lod0-a67b542fa15c.glb",
+          "file": "treasury-lod0-a67b542fa15c.glb",
+          "sha256": "a67b542fa15c46303eaa6f2a744b829e4fdf6bb8ef64524bb510a6c11637cb7d",
+          "triangles": 372,
+          "materials": 6,
+          "bytes": 46592
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/treasury-lod1-e27ef305f308.glb",
+          "file": "treasury-lod1-e27ef305f308.glb",
+          "sha256": "e27ef305f3087cbe003547bd737e6b7eed723a131d2bb849718c4525ecece4e0",
+          "triangles": 300,
+          "materials": 5,
+          "bytes": 38276
+        }
+      ]
+    },
+    {
+      "region": "vestibule",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/vestibule-lod0-d3d040f8bcca.glb",
+          "file": "vestibule-lod0-d3d040f8bcca.glb",
+          "sha256": "d3d040f8bccab42a36da3f301ab4600444add15e774071425d5e17e1c54f6aa6",
+          "triangles": 276,
+          "materials": 4,
+          "bytes": 34244
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/vestibule-lod1-eda42a4bd540.glb",
+          "file": "vestibule-lod1-eda42a4bd540.glb",
+          "sha256": "eda42a4bd5400a7e195593c0bb2d2cb2ca8d08bfec499515ae1afd6305352b02",
+          "triangles": 228,
+          "materials": 3,
+          "bytes": 28340
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 10,
+  "nativeInstances": 54,
+  "nativeInstanceTriangles": 56778,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
