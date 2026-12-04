@@ -83,7 +83,16 @@ def init():
 def path_for(uri):return ROOT/'public'/uri.lstrip('/')
 def assemble(name,override=None):
     sc=init()
-    m=read(PUBLIC/'native-fusion'/name/(name+'.chunk.json'));r=read(SRC/name/'recipe.json')
+    if name=='mine-camp-connected':
+        assembly=read(ROOT/'assets-source/world-v4/underground/native-assembly/mine-camp/assembly.json')
+        m={'assets':[a for c in assembly['chunks'] for a in c['assets']],'instances':[i for c in assembly['chunks'] for i in c['instances']]}
+        lamps=[]
+        for p in assembly['placements']:
+            base=SRC if p['source']=='native-fusion' else ROOT/'assets-source/world-v4/underground'
+            recipe=read(base/p['pack']/'recipe.json')
+            lamps.extend([[x+d for x,d in zip(l,p['offsetENH'])] for l in recipe['lamps']])
+        r={'lamps':lamps}
+    else:m=read(PUBLIC/'native-fusion'/name/(name+'.chunk.json'));r=read(SRC/name/'recipe.json')
     assets={a['assetId']:a for a in m['assets']}
     templates={};shell_objs=[];placed=[]
     for inst in m['instances']:
@@ -111,7 +120,7 @@ def assemble(name,override=None):
         # retaining the fixture itself and keeping direct visibility honest.
         e,n,h=l
         if name=='mine-m1':loc=[e,n-.48,h-.10];energy=195
-        elif name=='mine-camp-link':loc=[e,n-.40,h-.08];energy=150
+        elif name in ('mine-camp-link','mine-camp-connected'):loc=[e,n-.40,h-.08];energy=150
         elif name=='dwarf-column-hall':loc=[e,n,h+.55];energy=250
         else:loc=l;energy=100
         point(sc,'lantern-'+str(i),loc,energy,(1.,.70,.40),.23)
@@ -131,7 +140,7 @@ def camera(sc,eye,target,name='near'):
     return ob
 def render(name):
     sc,m,r,shell,all_objects=assemble(name)
-    shots={'mine-m1':([1.3,10.5,1.65],[17,10.5,1.65]),'cave-falls':([4.1,5.25,1.65],[1.5,8.25,1.4]),'dwarf-column-hall':([24,10.2,1.65],[24,18.2,2.05]),'mine-camp-link':([.65,0,1.65],[5.7,0,1.65])}
+    shots={'mine-m1':([1.3,10.5,1.65],[17,10.5,1.65]),'cave-falls':([4.1,5.25,1.65],[1.5,8.25,1.4]),'dwarf-column-hall':([24,10.2,1.65],[24,18.2,2.05]),'mine-camp-link':([.65,0,1.65],[5.7,0,1.65]),'mine-camp-connected':([36.65,10.5,1.65],[50,13.8,1.85])}
     eye,target=shots[name];camera(sc,eye,target)
     point(sc,'preview-only-camera-fill',[eye[0],eye[1],eye[2]+.1],65,(.76,.84,1),.35)
     # Only art preview fill lights (not present in the actual bake).
@@ -141,7 +150,12 @@ def render(name):
     if name=='dwarf-column-hall':
         for p in ([24,10.0,5.2],[24,18.0,5.2],[31.2,14,5.2]):
             point(sc,'preview-hall-bounce-'+str(p),p,130,(.76,.84,1),.55)
-    dst=SRC/name/'textured-cycles-preview.png';sc.render.filepath=str(dst)
+    if name=='mine-camp-connected':
+        for p in ([40.2,10.5,3.7],[45.2,10.5,4.4],[52,12,4.4],[55,19,5.5]):
+            point(sc,'preview-camp-fill-'+str(p),p,240,(.84,.88,1),.6)
+        dst=ROOT/'assets-source/world-v4/underground/native-assembly/mine-camp/connected-cycles-preview.png'
+    else:dst=SRC/name/'textured-cycles-preview.png'
+    sc.render.filepath=str(dst)
     bpy.ops.render.render(write_still=True)
     assert dst.exists()
     im=np.array(Image.open(dst));assert im.std()>3
