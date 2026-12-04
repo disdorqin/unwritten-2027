@@ -19,7 +19,11 @@
     "assets": "python3 tools/generate-ir.py && blender --background --factory-startup --python tools/generate-assets.py",
     "bots": "node --import tsx tools/bots.ts",
     "broker": "node --experimental-strip-types tools/broker.ts",
-    "test:server": "node --import tsx --test tests/server/*.test.ts"
+    "test:server": "node --import tsx --test tests/server/*.test.ts",
+    "world:inventory": "node --import tsx tools/asset-pipeline/cli.ts inventory",
+    "world:validate": "node --import tsx tools/asset-pipeline/cli.ts validate",
+    "world:compile": "node --import tsx tools/asset-pipeline/cli.ts compile",
+    "world:report": "node --import tsx tools/asset-pipeline/cli.ts report"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.19.0",

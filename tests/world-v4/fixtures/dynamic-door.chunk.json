@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.legacy.tavern.hall.c01",
+  "domainId": "town",
+  "bounds": { "min": [16, 0, 16], "max": [48, 16, 48] },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.legacy.tavern.hall.door.01",
+      "owner": "B",
+      "revision": "fixture-dynamic-door-r1",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/legacy/tavern/door.blend",
+        "licenseId": "local-original",
+        "sourceRevision": "fixture"
+      },
+      "visual": {
+        "lods": [{ "level": 0, "uri": "door.glb" }],
+        "materialFamily": "wood-iron",
+        "bounds": { "min": [-1, 0, -0.1], "max": [1, 2.4, 0.1] }
+      },
+      "collision": { "uri": "door.collider.json", "supportRequired": false },
+      "anchors": [
+        { "id": "hinge", "position": [-1, 1.2, 0] },
+        { "id": "interact", "position": [0, 1.2, 0.6] }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.legacy.tavern.hall.door.01.i00",
+      "assetId": "uw.legacy.tavern.hall.door.01",
+      "domainId": "town",
+      "chunkId": "uw.legacy.tavern.hall.c01",
+      "transform": { "position": [24, 0, 16.2], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1] },
+      "stateBinding": "presence:tavern:door.front.state"
+    }
+  ]
+}
