@@ -1,0 +1,2476 @@
+{
+  "source": "Masmblr/USS Tremor v1.1",
+  "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1",
+  "releaseDpkSha256": "5fee1156dfa2dbbd9cfeca33c857fae62049bcadfffa910706974f0c35f0245e",
+  "bspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "sourceScale": 0.03125,
+  "scaleStatus": "candidate; confirm against UW capsule and old station anchors",
+  "license": "CC-BY-4.0 (author-listed BSP and lightmaps)",
+  "dependenciesExcluded": [
+    "tex-common",
+    "tex-pk01",
+    "tex-pk02",
+    "tex-space"
+  ],
+  "sourceFaceCount": 14391,
+  "convertedFaceTypes": {
+    "2": 1109,
+    "1": 8979
+  },
+  "staticChunks": [
+    {
+      "id": "cell--1--3-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-0.glb",
+      "originENH": [
+        -64.0,
+        -192.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          55.25,
+          20.03125,
+          -0.375
+        ],
+        "max": [
+          61.53125,
+          60.0,
+          22.0
+        ]
+      },
+      "triangles": 300,
+      "primitives": 2,
+      "bytes": 18424,
+      "sha256": "cdf82eadc79055d18bb92a5b9cf4e6a382282ab78d89177a2e908925dca7c610",
+      "cell": [
+        -1,
+        -3,
+        0
+      ]
+    },
+    {
+      "id": "cell--1--3-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-1.glb",
+      "originENH": [
+        -64.0,
+        -192.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          55.25,
+          51.125,
+          4.75
+        ],
+        "max": [
+          59.03125,
+          71.25,
+          28.375
+        ]
+      },
+      "triangles": 200,
+      "primitives": 2,
+      "bytes": 13152,
+      "sha256": "f0a74fccd88e970ca250c2b08f8f3190fee03bf24de9ccfa84caba4429b4497c",
+      "cell": [
+        -1,
+        -3,
+        1
+      ]
+    },
+    {
+      "id": "cell--1--3-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-2.glb",
+      "originENH": [
+        -64.0,
+        -192.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          58.40052843093872,
+          52.868682861328125,
+          -8.928689956665039
+        ],
+        "max": [
+          65.0350958108902,
+          68.86542510986328,
+          11.081016540527344
+        ]
+      },
+      "triangles": 200,
+      "primitives": 2,
+      "bytes": 13296,
+      "sha256": "b10c8884f7dc1e6252351ad3b72887ca248f5128226cfc167ce2516bae22d6ce",
+      "cell": [
+        -1,
+        -3,
+        2
+      ]
+    },
+    {
+      "id": "cell--1--2--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--2.glb",
+      "originENH": [
+        -64.0,
+        -128.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          52.78125,
+          49.5,
+          12.9375
+        ],
+        "max": [
+          64.58984375,
+          71.0625,
+          19.90625
+        ]
+      },
+      "triangles": 25,
+      "primitives": 4,
+      "bytes": 8020,
+      "sha256": "293aa69d212ddf8435d1b1a3bf94b9b3e7d124a830f5d8c64e994989c775162e",
+      "cell": [
+        -1,
+        -2,
+        -2
+      ]
+    },
+    {
+      "id": "cell--1--2--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--1.glb",
+      "originENH": [
+        -64.0,
+        -128.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          20.6875,
+          5.25,
+          -1.46875
+        ],
+        "max": [
+          89.75,
+          74.4697265625,
+          18.084375143051147
+        ]
+      },
+      "triangles": 22214,
+      "primitives": 36,
+      "bytes": 1284616,
+      "sha256": "56195aca07381f4e577fa4f6d86c00bfb1a478f7173a5dd530190c1be1de2e63",
+      "cell": [
+        -1,
+        -2,
+        -1
+      ]
+    },
+    {
+      "id": "cell--1--2-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-0.glb",
+      "originENH": [
+        -64.0,
+        -128.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          20.6875,
+          -14.9375,
+          -2.5
+        ],
+        "max": [
+          70.5,
+          70.40625,
+          25.53125
+        ]
+      },
+      "triangles": 28216,
+      "primitives": 35,
+      "bytes": 1708020,
+      "sha256": "e4a4e5bb1540fc36481cdce48f2793d7226569048dca68644a2a0949534e5361",
+      "cell": [
+        -1,
+        -2,
+        0
+      ]
+    },
+    {
+      "id": "cell--1--2-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-1.glb",
+      "originENH": [
+        -64.0,
+        -128.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          33.90625,
+          0.9375,
+          -12.71875
+        ],
+        "max": [
+          65.71875381469727,
+          36.0,
+          29.4375
+        ]
+      },
+      "triangles": 2035,
+      "primitives": 4,
+      "bytes": 130696,
+      "sha256": "8ac84e231572914cfd623767b35ff9e378ca9ac2c6428c78a967374b883330b3",
+      "cell": [
+        -1,
+        -2,
+        1
+      ]
+    },
+    {
+      "id": "cell--1--2-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-2.glb",
+      "originENH": [
+        -64.0,
+        -128.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          57.125,
+          -7.375,
+          -10.0
+        ],
+        "max": [
+          64.14170077443123,
+          36.0,
+          12.59078598022461
+        ]
+      },
+      "triangles": 300,
+      "primitives": 2,
+      "bytes": 18472,
+      "sha256": "6864e6c5b348a1ba17e19a82df466d9b789fcdf8839bb7bfbe03f99f06db8389",
+      "cell": [
+        -1,
+        -2,
+        2
+      ]
+    },
+    {
+      "id": "cell--1--1--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--2.glb",
+      "originENH": [
+        -64.0,
+        -64.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          49.78125,
+          -5.390625,
+          12.9375
+        ],
+        "max": [
+          65.21875,
+          16.03125,
+          16.15625
+        ]
+      },
+      "triangles": 78,
+      "primitives": 11,
+      "bytes": 22340,
+      "sha256": "7e50538c39d1ab54b247a427baf9e6c43a6484cc9497da604ae3affa1833207b",
+      "cell": [
+        -1,
+        -1,
+        -2
+      ]
+    },
+    {
+      "id": "cell--1--1--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--1.glb",
+      "originENH": [
+        -64.0,
+        -64.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          20.6875,
+          -8.53125,
+          -1.25
+        ],
+        "max": [
+          78.36874961853027,
+          58.5,
+          18.0
+        ]
+      },
+      "triangles": 27269,
+      "primitives": 30,
+      "bytes": 1504768,
+      "sha256": "38a60e4d346187cd93c485e16aa99e66c78ab048388a96e9842c3e3b36dd5c99",
+      "cell": [
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "cell--1--1-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb",
+      "originENH": [
+        -64.0,
+        -64.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          20.6875,
+          -1.1875,
+          -2.5
+        ],
+        "max": [
+          70.03125,
+          67.125,
+          16.25
+        ]
+      },
+      "triangles": 13086,
+      "primitives": 40,
+      "bytes": 954392,
+      "sha256": "3f9926c90b655cc8c427f6c91af33800697866def67168aeb5f80c3b5ca28532",
+      "cell": [
+        -1,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "cell--1--1-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb",
+      "originENH": [
+        -64.0,
+        -64.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          23.5,
+          30.0,
+          -7.0
+        ],
+        "max": [
+          29.71875,
+          70.8125,
+          20.125
+        ]
+      },
+      "triangles": 94,
+      "primitives": 3,
+      "bytes": 11940,
+      "sha256": "fb5653d774581371fd11b868e30396e41f81bbd15b27a4818a0dd085e456a2e4",
+      "cell": [
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "cell--1--1-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-2.glb",
+      "originENH": [
+        -64.0,
+        -64.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          25.5625,
+          52.4375,
+          4.125
+        ],
+        "max": [
+          25.5625,
+          70.8125,
+          23.65625
+        ]
+      },
+      "triangles": 4,
+      "primitives": 1,
+      "bytes": 1856,
+      "sha256": "8bec47846e44e525a6bc490d61348b76798471bd6aab156bd998f53c3d442f4a",
+      "cell": [
+        -1,
+        -1,
+        2
+      ]
+    },
+    {
+      "id": "cell--1-0--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0--1.glb",
+      "originENH": [
+        -64.0,
+        0.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          33.375,
+          3.125,
+          -1.375
+        ],
+        "max": [
+          65.3125,
+          77.375,
+          21.0
+        ]
+      },
+      "triangles": 272,
+      "primitives": 5,
+      "bytes": 22000,
+      "sha256": "b313062146cc403e76292a716609ff63f8f745450fca40fbb4332e7b05863b06",
+      "cell": [
+        -1,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "cell--1-0-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-0.glb",
+      "originENH": [
+        -64.0,
+        0.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          31.625,
+          -7.9375,
+          -1.1874971389770508
+        ],
+        "max": [
+          65.34375,
+          57.0,
+          27.375
+        ]
+      },
+      "triangles": 5432,
+      "primitives": 24,
+      "bytes": 364872,
+      "sha256": "e4dccb735553267beffbdca454a9edded7d1e9331ba60fc8b27b7fa220682545",
+      "cell": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cell--1-0-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-1.glb",
+      "originENH": [
+        -64.0,
+        0.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          23.5,
+          -0.09375,
+          -11.0
+        ],
+        "max": [
+          61.15625,
+          77.375,
+          12.96875
+        ]
+      },
+      "triangles": 164,
+      "primitives": 3,
+      "bytes": 14836,
+      "sha256": "3cd156792f6a836f46dff95f3deb60262835413c15ebdba71a62e66c47e2076b",
+      "cell": [
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "cell--1-0-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-2.glb",
+      "originENH": [
+        -64.0,
+        0.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          24.0234375,
+          5.84375,
+          -6.237876892089844
+        ],
+        "max": [
+          61.78125,
+          62.75,
+          32.0
+        ]
+      },
+      "triangles": 215,
+      "primitives": 3,
+      "bytes": 16592,
+      "sha256": "d1590685798fa205cdddeb1c151582d5ba735fab23cac3b898c7d8562c3108da",
+      "cell": [
+        -1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "cell--1-1--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--2.glb",
+      "originENH": [
+        -64.0,
+        64.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          59.09375,
+          -13.46875,
+          14.84375
+        ],
+        "max": [
+          65.3125,
+          20.9375,
+          15.59375
+        ]
+      },
+      "triangles": 200,
+      "primitives": 1,
+      "bytes": 11972,
+      "sha256": "894f2bb9dcaa96862f4b924788ce7af80efab06d8e203924dda75036c0928620",
+      "cell": [
+        -1,
+        1,
+        -2
+      ]
+    },
+    {
+      "id": "cell--1-1--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--1.glb",
+      "originENH": [
+        -64.0,
+        64.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          59.09375,
+          -13.46875,
+          -1.375
+        ],
+        "max": [
+          65.3125,
+          32.90625,
+          17.0
+        ]
+      },
+      "triangles": 830,
+      "primitives": 3,
+      "bytes": 48192,
+      "sha256": "ca23478fa3839f7ae77b4566107a258df42439311419357794cfb040e8d31baf",
+      "cell": [
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "cell--1-1-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-0.glb",
+      "originENH": [
+        -64.0,
+        64.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          54.875,
+          -1.25,
+          3.75
+        ],
+        "max": [
+          58.65625,
+          18.875,
+          27.375
+        ]
+      },
+      "triangles": 200,
+      "primitives": 2,
+      "bytes": 13152,
+      "sha256": "c493a956819ed2e22c7efdbc49126c4de0295721c9f577f44600f867e81f7fbb",
+      "cell": [
+        -1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "cell--1-1-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+      "originENH": [
+        -64.0,
+        64.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          57.423919677734375,
+          -2.514129638671875,
+          1.5510025024414062
+        ],
+        "max": [
+          68.74876594543457,
+          15.173843383789062,
+          17.639446258544922
+        ]
+      },
+      "triangles": 730,
+      "primitives": 3,
+      "bytes": 43140,
+      "sha256": "129f649bb201194c0a197d04c49a68f09f7e3da38b81126fb28dcb73c4c8a5eb",
+      "cell": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cell-0--3-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+      "originENH": [
+        0.0,
+        -192.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          -6.114479064941406,
+          46.055694580078125,
+          -4.010744094848633
+        ],
+        "max": [
+          5.762266159057617,
+          65.7480239868164,
+          21.498580932617188
+        ]
+      },
+      "triangles": 730,
+      "primitives": 2,
+      "bytes": 41848,
+      "sha256": "e554ab28d8eddb9f07633de7981360987e0804c1da9b3518993e2e355455c2e8",
+      "cell": [
+        0,
+        -3,
+        2
+      ]
+    },
+    {
+      "id": "cell-0--3-3",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+      "originENH": [
+        0.0,
+        -192.0,
+        48.0
+      ],
+      "boundsENH": {
+        "min": [
+          0.5055111646652222,
+          41.89454650878906,
+          -10.608844757080078
+        ],
+        "max": [
+          5.502056121826172,
+          62.10858154296875,
+          12.82669448852539
+        ]
+      },
+      "triangles": 150,
+      "primitives": 1,
+      "bytes": 9408,
+      "sha256": "9a2c4bb9f39c0388ab059289060441f23170132ab102eec6b8e4076fd2d6e89c",
+      "cell": [
+        0,
+        -3,
+        3
+      ]
+    },
+    {
+      "id": "cell-0--2--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+      "originENH": [
+        0.0,
+        -128.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.78125,
+          55.46875,
+          14.75
+        ],
+        "max": [
+          1.21875,
+          71.0625,
+          19.90625
+        ]
+      },
+      "triangles": 3,
+      "primitives": 1,
+      "bytes": 1784,
+      "sha256": "ccef12036d15dc13ecdbc7d887a9f4a162a004b2005763763e6455a59de53557",
+      "cell": [
+        0,
+        -2,
+        -2
+      ]
+    },
+    {
+      "id": "cell-0--2--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+      "originENH": [
+        0.0,
+        -128.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          -37.34375,
+          5.25,
+          -1.46875
+        ],
+        "max": [
+          26.28125,
+          72.5,
+          18.30078125
+        ]
+      },
+      "triangles": 13146,
+      "primitives": 26,
+      "bytes": 761320,
+      "sha256": "86d1f9d492c7ebc493298db45f28ffa75a3e538ba824fc6d9973c0e4bb1ed2f8",
+      "cell": [
+        0,
+        -2,
+        -1
+      ]
+    },
+    {
+      "id": "cell-0--2-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+      "originENH": [
+        0.0,
+        -128.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.9375,
+          5.25,
+          -6.8125
+        ],
+        "max": [
+          26.53125,
+          70.40625,
+          16.83984375
+        ]
+      },
+      "triangles": 16761,
+      "primitives": 38,
+      "bytes": 1050444,
+      "sha256": "3c66764a1288ad306088e6fffd116f92f0b3135a588dc4938998872fe1b351ee",
+      "cell": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "id": "cell-0--2-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+      "originENH": [
+        0.0,
+        -128.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          0.03125,
+          19.71875,
+          -4.03125
+        ],
+        "max": [
+          14.125,
+          36.0,
+          8.125
+        ]
+      },
+      "triangles": 350,
+      "primitives": 2,
+      "bytes": 21024,
+      "sha256": "1b73cabb9756cb5161e03db6351a8ca98897515a65e375a8da51e463dcb73333",
+      "cell": [
+        0,
+        -2,
+        1
+      ]
+    },
+    {
+      "id": "cell-0--2-2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+      "originENH": [
+        0.0,
+        -128.0,
+        32.0
+      ],
+      "boundsENH": {
+        "min": [
+          -6.201083183288574,
+          -5.717559814453125,
+          -7.875
+        ],
+        "max": [
+          14.125,
+          36.0,
+          18.639446258544922
+        ]
+      },
+      "triangles": 590,
+      "primitives": 2,
+      "bytes": 34092,
+      "sha256": "22e938bc3c8e75fd851906e70daee485fbbd0afc328ee4d9e4cbe8729b4aebd7",
+      "cell": [
+        0,
+        -2,
+        2
+      ]
+    },
+    {
+      "id": "cell-0--1--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+      "originENH": [
+        0.0,
+        -64.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.59375,
+          -5.390625,
+          12.029478073120117
+        ],
+        "max": [
+          17.75,
+          16.03125,
+          18.0
+        ]
+      },
+      "triangles": 289,
+      "primitives": 11,
+      "bytes": 34028,
+      "sha256": "4d7d56a0d12f9309360891492f748f4e7d67103f201bef98f414db68321691ca",
+      "cell": [
+        0,
+        -1,
+        -2
+      ]
+    },
+    {
+      "id": "cell-0--1--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+      "originENH": [
+        0.0,
+        -64.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.78125,
+          -8.53125,
+          -3.046875
+        ],
+        "max": [
+          68.0,
+          67.75,
+          18.0
+        ]
+      },
+      "triangles": 86876,
+      "primitives": 40,
+      "bytes": 4755576,
+      "sha256": "f126a620e2991e39a931f4ea5d4311d702a4b981b1804e1ec42359a457a2bd65",
+      "cell": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "cell-0--1-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+      "originENH": [
+        0.0,
+        -64.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          -8.5,
+          -0.34375,
+          -2.5
+        ],
+        "max": [
+          73.71875,
+          75.90625,
+          20.75
+        ]
+      },
+      "triangles": 44329,
+      "primitives": 41,
+      "bytes": 2711488,
+      "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
+      "cell": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "cell-0--1-1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+      "originENH": [
+        0.0,
+        -64.0,
+        16.0
+      ],
+      "boundsENH": {
+        "min": [
+          28.50000762939453,
+          27.0,
+          -1.0
+        ],
+        "max": [
+          51.500003814697266,
+          32.0,
+          4.75
+        ]
+      },
+      "triangles": 250,
+      "primitives": 1,
+      "bytes": 14588,
+      "sha256": "7604c41d6bf38b0acc005418d47f0e2c336309cf7d85a8958687cfddd5b6e17d",
+      "cell": [
+        0,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "cell-0-0--2",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+      "originENH": [
+        0.0,
+        0.0,
+        -32.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.28125,
+          34.0,
+          -2.46875
+        ],
+        "max": [
+          5.28125,
+          64.75,
+          16.9375
+        ]
+      },
+      "triangles": 200,
+      "primitives": 3,
+      "bytes": 14376,
+      "sha256": "c2ca7a479e81622f85f705f923212eeaca9bb036eb8a17b8b83312afbc4e066c",
+      "cell": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "id": "cell-0-0--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+      "originENH": [
+        0.0,
+        0.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.34375,
+          0.0625,
+          -7.8125
+        ],
+        "max": [
+          64.53125,
+          64.75,
+          16.53125
+        ]
+      },
+      "triangles": 5119,
+      "primitives": 11,
+      "bytes": 338388,
+      "sha256": "01fad118a6f1fc88d3f2c3487ef97f835aec3a42801906a1d081c91847f72961",
+      "cell": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "cell-0-0-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+      "originENH": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          1.5,
+          -17.5,
+          -0.75
+        ],
+        "max": [
+          75.46875,
+          41.25,
+          12.4375
+        ]
+      },
+      "triangles": 29355,
+      "primitives": 36,
+      "bytes": 1747020,
+      "sha256": "1c9efe6ed61f72fe69eeb91976fb7551333b60ad5bece4765023fed3152a522c",
+      "cell": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cell-0-1-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+      "originENH": [
+        0.0,
+        64.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          -5.850982666015625,
+          8.675445556640625,
+          10.989255905151367
+        ],
+        "max": [
+          5.387264251708984,
+          19.597305297851562,
+          20.814489364624023
+        ]
+      },
+      "triangles": 290,
+      "primitives": 1,
+      "bytes": 17144,
+      "sha256": "e430b0041a7c74aba798c70784052a7348f94ebc475698f0d8623b7bfaa0ac86",
+      "cell": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "cell-1--1--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+      "originENH": [
+        64.0,
+        -64.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          -13.03125,
+          9.3125,
+          3.75
+        ],
+        "max": [
+          58.125,
+          71.46875,
+          18.0
+        ]
+      },
+      "triangles": 21554,
+      "primitives": 27,
+      "bytes": 1189300,
+      "sha256": "f0afcd81ad407d95da74ab378041b958a9508f8486b042695c33dd9c7ceef484",
+      "cell": [
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "cell-1--1-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+      "originENH": [
+        64.0,
+        -64.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          -8.125,
+          14.5,
+          -2.75
+        ],
+        "max": [
+          42.99542236328125,
+          71.0,
+          12.0
+        ]
+      },
+      "triangles": 11628,
+      "primitives": 33,
+      "bytes": 757304,
+      "sha256": "63c0a0c5b645917967e4c4bc5f403686b0b8a6062a9d9dfdb7ba7cd866735e2a",
+      "cell": [
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "cell-1-0--1",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+      "originENH": [
+        64.0,
+        0.0,
+        -16.0
+      ],
+      "boundsENH": {
+        "min": [
+          -0.4375,
+          0.0625,
+          13.25
+        ],
+        "max": [
+          37.1875,
+          12.25,
+          16.75
+        ]
+      },
+      "triangles": 4335,
+      "primitives": 12,
+      "bytes": 261496,
+      "sha256": "fb8b73417901026c6fe6cb1e5c2e0144181036f252b48f1e0229e6f480fe2b17",
+      "cell": [
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "cell-1-0-0",
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+      "originENH": [
+        64.0,
+        0.0,
+        0.0
+      ],
+      "boundsENH": {
+        "min": [
+          -4.96875,
+          -17.5,
+          -2.0
+        ],
+        "max": [
+          44.90625,
+          14.0,
+          12.0
+        ]
+      },
+      "triangles": 25242,
+      "primitives": 22,
+      "bytes": 1441564,
+      "sha256": "9160d915c0830502653c5b5b251a87839b613239524ec51a6abe5900975bc5d5",
+      "cell": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dynamicModels": [
+    {
+      "model": 1,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-01",
+        "uri": "/models/world-v4/space/usstremor-v1/model-01.glb",
+        "originENH": [
+          -6.875,
+          -54.0625,
+          1.0
+        ],
+        "boundsENH": {
+          "min": [
+            -1.625,
+            -0.125,
+            -3.25
+          ],
+          "max": [
+            1.625,
+            0.125,
+            3.25
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3376,
+        "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -8.5,
+          -54.1875,
+          -2.25
+        ],
+        "max": [
+          -5.25,
+          -53.9375,
+          4.25
+        ]
+      },
+      "placementENH": [
+        -6.875,
+        -54.0625,
+        1.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model1",
+      "sourceMove": {
+        "angle": "180",
+        "speed": "52",
+        "lip": "0",
+        "group": "60"
+      },
+      "active": false
+    },
+    {
+      "model": 2,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-02",
+        "uri": "/models/world-v4/space/usstremor-v1/model-02.glb",
+        "originENH": [
+          -3.625,
+          -54.0625,
+          1.0
+        ],
+        "boundsENH": {
+          "min": [
+            -1.625,
+            -0.125,
+            -3.25
+          ],
+          "max": [
+            1.625,
+            0.125,
+            3.25
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3380,
+        "sha256": "3f1e2be856d2a441224096f1fd3a49775cce98f839e2833ebc0fd8fc3cc1bf1b"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -5.25,
+          -54.1875,
+          -2.25
+        ],
+        "max": [
+          -2.0,
+          -53.9375,
+          4.25
+        ]
+      },
+      "placementENH": [
+        -3.625,
+        -54.0625,
+        1.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model2",
+      "sourceMove": {
+        "angle": "360",
+        "speed": "52",
+        "lip": "0",
+        "group": "60"
+      },
+      "active": false
+    },
+    {
+      "model": 3,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-03",
+        "uri": "/models/world-v4/space/usstremor-v1/model-03.glb",
+        "originENH": [
+          -5.25,
+          -54.3125,
+          2.609375
+        ],
+        "boundsENH": {
+          "min": [
+            -3.25,
+            -0.125,
+            -1.640625
+          ],
+          "max": [
+            3.25,
+            0.125,
+            1.640625
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3392,
+        "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -8.5,
+          -54.4375,
+          0.96875
+        ],
+        "max": [
+          -2.0,
+          -54.1875,
+          4.25
+        ]
+      },
+      "placementENH": [
+        -5.25,
+        -54.3125,
+        2.609375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model3",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "52",
+        "lip": "4",
+        "group": "60"
+      },
+      "active": false
+    },
+    {
+      "model": 4,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-04",
+        "uri": "/models/world-v4/space/usstremor-v1/model-04.glb",
+        "originENH": [
+          -5.25,
+          -54.3125,
+          -0.640625
+        ],
+        "boundsENH": {
+          "min": [
+            -3.25,
+            -0.125,
+            -1.609375
+          ],
+          "max": [
+            3.25,
+            0.125,
+            1.609375
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3388,
+        "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -8.5,
+          -54.4375,
+          -2.25
+        ],
+        "max": [
+          -2.0,
+          -54.1875,
+          0.96875
+        ]
+      },
+      "placementENH": [
+        -5.25,
+        -54.3125,
+        -0.640625
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model4",
+      "sourceMove": {
+        "angle": "-2",
+        "speed": "52",
+        "lip": "4",
+        "group": "60"
+      },
+      "active": false
+    },
+    {
+      "model": 5,
+      "entityClass": "func_train",
+      "asset": {
+        "id": "model-05",
+        "uri": "/models/world-v4/space/usstremor-v1/model-05.glb",
+        "originENH": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "boundsENH": {
+          "min": [
+            -4.21875,
+            -4.265625,
+            -13.5625
+          ],
+          "max": [
+            4.21875,
+            4.265625,
+            1.5625
+          ]
+        },
+        "triangles": 8236,
+        "primitives": 6,
+        "bytes": 441036,
+        "sha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -4.21875,
+          -4.265625476837158,
+          -13.5625
+        ],
+        "max": [
+          4.21875,
+          4.265625476837158,
+          1.5625
+        ]
+      },
+      "placementENH": [
+        -5.0,
+        -74.234375,
+        -3.15625
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model5",
+      "sourceMove": {
+        "speed": "130",
+        "target": "lift6",
+        "targetname": "lift5"
+      },
+      "active": false
+    },
+    {
+      "model": 6,
+      "entityClass": "func_button",
+      "asset": {
+        "id": "model-06",
+        "uri": "/models/world-v4/space/usstremor-v1/model-06.glb",
+        "originENH": [
+          -4.640625,
+          -68.6875,
+          -1.015625
+        ],
+        "boundsENH": {
+          "min": [
+            -0.234375,
+            0.03125,
+            -0.046875
+          ],
+          "max": [
+            0.234375,
+            0.09375,
+            0.046875
+          ]
+        },
+        "triangles": 22,
+        "primitives": 1,
+        "bytes": 4012,
+        "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -4.875,
+          -68.78125,
+          -1.15625
+        ],
+        "max": [
+          -4.40625,
+          -68.59375,
+          -0.875
+        ]
+      },
+      "placementENH": [
+        -4.640625,
+        -68.6875,
+        -1.015625
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model6",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "40",
+        "lip": "17",
+        "target": "lifta1"
+      },
+      "active": false
+    },
+    {
+      "model": 7,
+      "entityClass": "func_button",
+      "asset": {
+        "id": "model-07",
+        "uri": "/models/world-v4/space/usstremor-v1/model-07.glb",
+        "originENH": [
+          0.609375,
+          -51.96875,
+          -14.765625
+        ],
+        "boundsENH": {
+          "min": [
+            -0.234375,
+            0.03125,
+            -0.046875
+          ],
+          "max": [
+            0.234375,
+            0.09375,
+            0.046875
+          ]
+        },
+        "triangles": 22,
+        "primitives": 1,
+        "bytes": 3900,
+        "sha256": "5c01087c459f8d9d719632b13d7a768324d9b1a56b9506f587c0f5f2d6ea3067"
+      },
+      "sourceModelBounds": {
+        "min": [
+          0.375,
+          -52.0625,
+          -14.90625
+        ],
+        "max": [
+          0.84375,
+          -51.875,
+          -14.625
+        ]
+      },
+      "placementENH": [
+        0.609375,
+        -51.96875,
+        -14.765625
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model7",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "40",
+        "lip": "17",
+        "target": "liftb1"
+      },
+      "active": false
+    },
+    {
+      "model": 8,
+      "entityClass": "func_door",
+      "asset": null,
+      "sourceModelBounds": {
+        "min": [
+          -5.65625,
+          -47.9375,
+          -15.5625
+        ],
+        "max": [
+          -4.28125,
+          -47.34375,
+          -14.0
+        ]
+      },
+      "placementENH": [
+        -4.96875,
+        -47.640625,
+        -14.78125
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model8",
+      "sourceMove": {
+        "angle": "270",
+        "lip": "0",
+        "targetname": "buttonblock1"
+      },
+      "active": false
+    },
+    {
+      "model": 9,
+      "entityClass": "func_door",
+      "asset": null,
+      "sourceModelBounds": {
+        "min": [
+          -5.65625,
+          -68.46875,
+          -2.21875
+        ],
+        "max": [
+          -4.28125,
+          -67.90625,
+          -0.46875
+        ]
+      },
+      "placementENH": [
+        -4.96875,
+        -68.1875,
+        -1.34375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model9",
+      "sourceMove": {
+        "angle": "270",
+        "lip": "0",
+        "targetname": "buttonblock1"
+      },
+      "active": false
+    },
+    {
+      "model": 10,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-10",
+        "uri": "/models/world-v4/space/usstremor-v1/model-10.glb",
+        "originENH": [
+          -9.15625,
+          -7.875,
+          3.359375
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -2.125,
+            -3.359375
+          ],
+          "max": [
+            0.125,
+            2.125,
+            3.359375
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3392,
+        "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -9.28125,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          -9.03125,
+          -5.75,
+          6.71875
+        ]
+      },
+      "placementENH": [
+        -9.15625,
+        -7.875,
+        3.359375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model10",
+      "sourceMove": {
+        "angle": "90",
+        "speed": "54",
+        "lip": "0",
+        "group": "00"
+      },
+      "active": false
+    },
+    {
+      "model": 11,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-11",
+        "uri": "/models/world-v4/space/usstremor-v1/model-11.glb",
+        "originENH": [
+          -9.15625,
+          -12.125,
+          3.359375
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -2.125,
+            -3.359375
+          ],
+          "max": [
+            0.125,
+            2.125,
+            3.359375
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3396,
+        "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -9.28125,
+          -14.25,
+          -0.0
+        ],
+        "max": [
+          -9.03125,
+          -10.0,
+          6.71875
+        ]
+      },
+      "placementENH": [
+        -9.15625,
+        -12.125,
+        3.359375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model11",
+      "sourceMove": {
+        "angle": "270",
+        "speed": "54",
+        "lip": "0",
+        "group": "00"
+      },
+      "active": false
+    },
+    {
+      "model": 12,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-12",
+        "uri": "/models/world-v4/space/usstremor-v1/model-12.glb",
+        "originENH": [
+          -9.421875,
+          -10.0,
+          1.6875
+        ],
+        "boundsENH": {
+          "min": [
+            -0.140625,
+            -5.0,
+            -1.6875
+          ],
+          "max": [
+            0.140625,
+            5.0,
+            1.6875
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3388,
+        "sha256": "67b4cefdd28cac732664216840fc0c945f257fc345370935db2883badd3083c2"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -9.5625,
+          -15.0,
+          -0.0
+        ],
+        "max": [
+          -9.28125,
+          -5.0,
+          3.375
+        ]
+      },
+      "placementENH": [
+        -9.421875,
+        -10.0,
+        1.6875
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model12",
+      "sourceMove": {
+        "angle": "-2",
+        "speed": "40",
+        "lip": "4",
+        "group": "00"
+      },
+      "active": false
+    },
+    {
+      "model": 13,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-13",
+        "uri": "/models/world-v4/space/usstremor-v1/model-13.glb",
+        "originENH": [
+          -9.421875,
+          -10.0,
+          5.046875
+        ],
+        "boundsENH": {
+          "min": [
+            -0.140625,
+            -5.0,
+            -1.671875
+          ],
+          "max": [
+            0.140625,
+            5.0,
+            1.671875
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3400,
+        "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b"
+      },
+      "sourceModelBounds": {
+        "min": [
+          -9.5625,
+          -15.0,
+          3.375
+        ],
+        "max": [
+          -9.28125,
+          -5.0,
+          6.71875
+        ]
+      },
+      "placementENH": [
+        -9.421875,
+        -10.0,
+        5.046875
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model13",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "40",
+        "lip": "4",
+        "group": "00"
+      },
+      "active": false
+    },
+    {
+      "model": 14,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-14",
+        "uri": "/models/world-v4/space/usstremor-v1/model-14.glb",
+        "originENH": [
+          43.0625,
+          2.5,
+          3.0
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -1.5,
+            -3.0
+          ],
+          "max": [
+            0.125,
+            1.5,
+            3.0
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3368,
+        "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c"
+      },
+      "sourceModelBounds": {
+        "min": [
+          42.9375,
+          1.0,
+          -0.0
+        ],
+        "max": [
+          43.1875,
+          4.0,
+          6.0
+        ]
+      },
+      "placementENH": [
+        43.0625,
+        2.5,
+        3.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model14",
+      "sourceMove": {
+        "angle": "270",
+        "speed": "52",
+        "lip": "0",
+        "group": "10"
+      },
+      "active": false
+    },
+    {
+      "model": 15,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-15",
+        "uri": "/models/world-v4/space/usstremor-v1/model-15.glb",
+        "originENH": [
+          43.0625,
+          5.5,
+          3.0
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -1.5,
+            -3.0
+          ],
+          "max": [
+            0.125,
+            1.5,
+            3.0
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3364,
+        "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976"
+      },
+      "sourceModelBounds": {
+        "min": [
+          42.9375,
+          4.0,
+          0.0
+        ],
+        "max": [
+          43.1875,
+          7.0,
+          6.0
+        ]
+      },
+      "placementENH": [
+        43.0625,
+        5.5,
+        3.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model15",
+      "sourceMove": {
+        "angle": "90",
+        "speed": "52",
+        "lip": "0",
+        "group": "10"
+      },
+      "active": false
+    },
+    {
+      "model": 16,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-16",
+        "uri": "/models/world-v4/space/usstremor-v1/model-16.glb",
+        "originENH": [
+          43.3125,
+          4.0,
+          4.484375
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -3.0,
+            -1.515625
+          ],
+          "max": [
+            0.125,
+            3.0,
+            1.515625
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3388,
+        "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5"
+      },
+      "sourceModelBounds": {
+        "min": [
+          43.1875,
+          1.0,
+          2.96875
+        ],
+        "max": [
+          43.4375,
+          7.0,
+          6.0
+        ]
+      },
+      "placementENH": [
+        43.3125,
+        4.0,
+        4.484375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model16",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "52",
+        "lip": "4",
+        "group": "10"
+      },
+      "active": false
+    },
+    {
+      "model": 17,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-17",
+        "uri": "/models/world-v4/space/usstremor-v1/model-17.glb",
+        "originENH": [
+          43.3125,
+          4.0,
+          1.484375
+        ],
+        "boundsENH": {
+          "min": [
+            -0.125,
+            -3.0,
+            -1.484375
+          ],
+          "max": [
+            0.125,
+            3.0,
+            1.484375
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3384,
+        "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3"
+      },
+      "sourceModelBounds": {
+        "min": [
+          43.1875,
+          1.0,
+          0.0
+        ],
+        "max": [
+          43.4375,
+          7.0,
+          2.96875
+        ]
+      },
+      "placementENH": [
+        43.3125,
+        4.0,
+        1.484375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model17",
+      "sourceMove": {
+        "angle": "-2",
+        "speed": "52",
+        "lip": "4",
+        "group": "10"
+      },
+      "active": false
+    },
+    {
+      "model": 18,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-18",
+        "uri": "/models/world-v4/space/usstremor-v1/model-18.glb",
+        "originENH": [
+          77.75,
+          -15.75,
+          1.0
+        ],
+        "boundsENH": {
+          "min": [
+            -1.5,
+            -0.125,
+            -3.0
+          ],
+          "max": [
+            1.5,
+            0.125,
+            3.0
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3368,
+        "sha256": "8a5b2e369816ae0c35e4ce46e8224db3fe01b792799515ca2f221ea953f419cb"
+      },
+      "sourceModelBounds": {
+        "min": [
+          76.25,
+          -15.875,
+          -2.0
+        ],
+        "max": [
+          79.25,
+          -15.625,
+          4.0
+        ]
+      },
+      "placementENH": [
+        77.75,
+        -15.75,
+        1.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model18",
+      "sourceMove": {
+        "angle": "360",
+        "speed": "52",
+        "lip": "10",
+        "group": "20"
+      },
+      "active": false
+    },
+    {
+      "model": 19,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-19",
+        "uri": "/models/world-v4/space/usstremor-v1/model-19.glb",
+        "originENH": [
+          74.75,
+          -15.75,
+          1.0
+        ],
+        "boundsENH": {
+          "min": [
+            -1.5,
+            -0.125,
+            -3.0
+          ],
+          "max": [
+            1.5,
+            0.125,
+            3.0
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3364,
+        "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b"
+      },
+      "sourceModelBounds": {
+        "min": [
+          73.25,
+          -15.875,
+          -2.0
+        ],
+        "max": [
+          76.25,
+          -15.625,
+          4.0
+        ]
+      },
+      "placementENH": [
+        74.75,
+        -15.75,
+        1.0
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model19",
+      "sourceMove": {
+        "angle": "180",
+        "speed": "52",
+        "lip": "10",
+        "group": "20"
+      },
+      "active": false
+    },
+    {
+      "model": 20,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-20",
+        "uri": "/models/world-v4/space/usstremor-v1/model-20.glb",
+        "originENH": [
+          76.25,
+          -15.5,
+          2.484375
+        ],
+        "boundsENH": {
+          "min": [
+            -3.0,
+            -0.125,
+            -1.515625
+          ],
+          "max": [
+            3.0,
+            0.125,
+            1.515625
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3388,
+        "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150"
+      },
+      "sourceModelBounds": {
+        "min": [
+          73.25,
+          -15.625,
+          0.96875
+        ],
+        "max": [
+          79.25,
+          -15.375,
+          4.0
+        ]
+      },
+      "placementENH": [
+        76.25,
+        -15.5,
+        2.484375
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model20",
+      "sourceMove": {
+        "angle": "-1",
+        "speed": "52",
+        "lip": "4",
+        "group": "20"
+      },
+      "active": false
+    },
+    {
+      "model": 21,
+      "entityClass": "func_door",
+      "asset": {
+        "id": "model-21",
+        "uri": "/models/world-v4/space/usstremor-v1/model-21.glb",
+        "originENH": [
+          76.25,
+          -15.5,
+          -0.515625
+        ],
+        "boundsENH": {
+          "min": [
+            -3.0,
+            -0.125,
+            -1.484375
+          ],
+          "max": [
+            3.0,
+            0.125,
+            1.484375
+          ]
+        },
+        "triangles": 6,
+        "primitives": 2,
+        "bytes": 3384,
+        "sha256": "4cd933f3d3309ba971dcffbc0ddd85eb44e84218f93645f924aa3b70abd84b3a"
+      },
+      "sourceModelBounds": {
+        "min": [
+          73.25,
+          -15.625,
+          -2.0
+        ],
+        "max": [
+          79.25,
+          -15.375,
+          0.96875
+        ]
+      },
+      "placementENH": [
+        76.25,
+        -15.5,
+        -0.515625
+      ],
+      "stateBindingCandidate": "weiyang/tremor/model21",
+      "sourceMove": {
+        "angle": "-2",
+        "speed": "52",
+        "lip": "4",
+        "group": "20"
+      },
+      "active": false
+    }
+  ],
+  "sourceLocations": [
+    {
+      "label": "Underground Lift",
+      "sourceENH": [
+        1.5,
+        -53.5,
+        -13.0
+      ],
+      "sourceSolidBelow": -16.25
+    },
+    {
+      "label": "Storage 01A",
+      "sourceENH": [
+        -5.0,
+        -74.0,
+        2.0
+      ],
+      "sourceSolidBelow": -16.075634479061645
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        15.59375,
+        -54.03125,
+        -10.34375
+      ],
+      "sourceSolidBelow": -14.0
+    },
+    {
+      "label": "Air Lock",
+      "sourceENH": [
+        -18.5,
+        -10.0,
+        2.0
+      ],
+      "sourceSolidBelow": 0.0
+    },
+    {
+      "label": "Hangar",
+      "sourceENH": [
+        68.0,
+        -3.5,
+        2.0
+      ],
+      "sourceSolidBelow": -2.0
+    },
+    {
+      "label": "Plant Corridor",
+      "sourceENH": [
+        39.5,
+        -35.0,
+        2.0
+      ],
+      "sourceSolidBelow": 1.84375
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        76.5625,
+        -43.96875,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        -5.5625,
+        -25.46875,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        34.0625,
+        -9.8125,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        34.0625,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        52.5,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Core Entry",
+      "sourceENH": [
+        15.625,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        16.9375,
+        -11.15625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    {
+      "label": "Machine Room",
+      "sourceENH": [
+        51.1875,
+        -11.15625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    }
+  ],
+  "sourceCargoLiftPath": [
+    {
+      "id": "lift8",
+      "next": "lift9",
+      "sourceENH": [
+        -5.0,
+        -53.1875,
+        -17.03125
+      ]
+    },
+    {
+      "id": "lift6",
+      "next": "lift7",
+      "sourceENH": [
+        -5.0,
+        -74.25,
+        -3.25
+      ]
+    },
+    {
+      "id": "lift7",
+      "next": "lift8",
+      "sourceENH": [
+        -5.0,
+        -74.25,
+        -12.0
+      ]
+    },
+    {
+      "id": "lift9",
+      "next": "lift6",
+      "sourceENH": [
+        -5.0,
+        -74.25,
+        -12.0
+      ]
+    }
+  ],
+  "collision": "collision.json",
+  "lightmapPolicy": "all 16 original authored images, UV1 preserved, per-vertex preview color only; original shader/textures not imported; odd maps are deluxe directional data",
+  "state": "offline source section library; never a new world, no gameplay or accepted entry"
+}
