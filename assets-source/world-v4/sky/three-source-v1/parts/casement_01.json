@@ -1,0 +1,31 @@
+{
+  "kind": "window",
+  "travel": false,
+  "glassCollision": "opening rectangle at mounted plane",
+  "source": {
+    "id": "window/casement_01",
+    "category": "window",
+    "file": "window/casement_01.glb",
+    "width": 0.651,
+    "height": 0.941,
+    "depth": 0.16,
+    "triangles": 78,
+    "source": "IRCSS French Houses (MIT)",
+    "label": "Six-light timber casement",
+    "materials": [
+      "WindowFrame",
+      "Glass"
+    ],
+    "bounds_min": [
+      -0.405,
+      -0.55,
+      -0.06
+    ],
+    "bounds_max": [
+      0.405,
+      0.55,
+      0.1
+    ],
+    "mount": "flush"
+  }
+}

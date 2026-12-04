@@ -1,0 +1,12 @@
+[package]
+name = "uw-sky-town-export"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[workspace]
+[dependencies]
+mde_core = {path="../../../../.evidence/v4-sources/town-medieval/generator-1/crates/mde_core"}
+mde_town = {path="../../../../.evidence/v4-sources/town-medieval/generator-1/crates/mde_town"}
+mde_dwelling = {path="../../../../.evidence/v4-sources/town-medieval/generator-1/crates/mde_dwelling"}
+mde_mesh = {path="../../../../.evidence/v4-sources/town-medieval/generator-1/crates/mde_mesh"}
+serde_json = "1"
