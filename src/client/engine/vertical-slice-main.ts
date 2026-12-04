@@ -21,6 +21,7 @@ import { MotionAuthorityPort } from './player/motion-authority';
 import { PresenceClient } from './network/presence-client';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
 import { MaterialFamilyRegistry } from './rendering/materials';
+import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 
 const canvas = document.getElementById('app-canvas') as HTMLCanvasElement;
@@ -37,9 +38,12 @@ interface SliceState {
   motion: MotionAuthorityPort;
   presence: PresenceClient | null;
   materials: MaterialFamilyRegistry;
+  render: RenderPipeline;
+  sampler: FrameSampler;
   camera: Entity;
   report: DomainLoadReport | null;
   sliceBase: string;
+  coldFirstFrameMs: number | null;
 }
 
 function fmt(r: DomainLoadReport | null): string {
@@ -95,6 +99,10 @@ async function main(): Promise<void> {
     const support = new SupportIndex();
     const containers = new ContainerRegistry(host.app);
     const materials = new MaterialFamilyRegistry(host.app);
+    const render = new RenderPipeline(host.app, {
+      clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
+    });
+    const sampler = new FrameSampler(host.app);
     const camera = setupCamera(host);
 
     const loader = new DomainLoader({
@@ -135,9 +143,15 @@ async function main(): Promise<void> {
 
     const state: SliceState = {
       host, input, planner, resources, support, containers, loader, motion,
-      presence, materials, camera, report: null, sliceBase,
+      presence, materials, render, sampler, camera, report: null, sliceBase,
+      coldFirstFrameMs: null,
     };
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
+    // Perf probe: headless/host drives a measured window and reads a REAL summary.
+    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
+      summary: () => sampler.summarize(host.backend, render.software),
+      reset: () => { /* sampling window continues; callers compare frame indices */ },
+    };
 
     // Mount all indexed chunks through the REAL async loader (parallel, atomic each).
     const reports = await Promise.all(
@@ -153,10 +167,16 @@ async function main(): Promise<void> {
     void configureDecoders;
 
     let frame = 0;
+    let lastCpuStart = performance.now();
     host.app.on('update', (dt: number) => {
+      const cpuStart = sampler.begin();
       input.update();
       motion.sample(input.state, 0, 0); // neutral move; real x/z fed by anchor-driven test hooks
       motion.projectCamera(camera, 'first');
+      // record() the previous frame so its GPU timer query is already read.
+      if (frame > 0) sampler.record(lastCpuStart);
+      lastCpuStart = cpuStart;
+      if (frame === 0) state.coldFirstFrameMs = performance.now() - cpuStart;
       if (++frame % 30 === 0) renderDiag(state);
     });
     host.app.start();
