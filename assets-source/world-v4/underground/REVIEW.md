@@ -1,5 +1,41 @@
-# C 4.0 offline review candidate — 2026-12-04
-Current content head ae604dc1a; registered .worktrees/window-c/v4-underground; base 53992122f. A schema test reference d4eea5d49. Root's latest AB stable collection order assigns the real old-world G1/G2 joint host to successor Codex in B worktree; C remains P0 offline only. This supersedes earlier handoff snapshots, not the old gameplay authority.
+# C 4.0 R2–R3 scaled offline review candidate — 2026-12-04
+Current content head bbcfcd719, pushed to v4-underground. Registered .worktrees/window-c; base 53992122f. Read-only A schema reference d4eea5d49. Supersedes the historical first-round selection below. Root order: docs/交流区/现役/4.0-CD首轮收件与规模化主体扩建执行令.md. R3 body self-assessment 82/100 on the fixed 25/25/30/20 budget, not total-control acceptance. No shared runtime edits.
+
+## R3 current selection — only these four assemblies
+|Region|Relative selection under scale-r2|Actual bounds E x N (m)|Selected chunks|Actual seam receipts|
+|---|---|---:|---:|---:|
+|Mine|mine-r3-reviewed/assembly.json|289.39 x 192.47|23|20|
+|River|river-r3/assembly.json|172.41 x 240.47|11|16|
+|Warrior city|city-r3/assembly.json|235.56 x 214.34|34|24|
+|Palace|palace-r3/assembly.json|192.36 x 234.34|15|18|
+43 newly constructed functional cells/districts across R2 and R3 (30+13), plus 12 new accessible buildings. All four assemblies are local ENH, not old-world placement. Do not consume R2, R3 replaced variants, capacity fixtures or first-round base assemblies a second time. Each selected directory contains actual assembly, audit, review-index (V/S/P/N, hashes, room/route data, entry current and predicted resource worksets) and preview receipts. 83 chunks, 78 selected actual physical seam receipts (12 house thresholds independently extended and rerayed), 21 retained base assembly edges, 99 composed review edges. Graph reachability is from verified local route/seam receipts and previous base proofs, not a live full-world walk; sealed ship inner inspection excluded. All 83 chunks are represented, 82 have local placement support; annex explicitly requires D canonical support adapter. 15 pinned D LOD0 GLBs rehashed from donor commit, no duplicate binary imported. 23 city building candidates total: 21 complete C building instances, 2 D donor threshold-proven homes; no claim of 23 newly constructed homes.
+Rail review 895c58805: remove duplicate original mine tile and unconnected crystal/rest arms, correct source End orientation for future builds. 583 connected unique native tiles, 588 reciprocal edges, cycle rank 6, zero open unmatched ports, 60 real prototype rail-top rays. Turntable motion and passenger carts unbound.
+Palace f3eb91444: 3 new functional western cells, separate closed ship inspection interior and 52 closed-gate rays. Original guard/core unchanged; new candidate is not a second quest location or final ship art.
+Content optimization bbcfcd719: 131 new structural exact-material groups (2265 -> 431 primitives, 263164 triangles retained), 33919856 -> 12788952 bytes Meshopt, 2438 decoded buffers verified byte-identical; 131/131 incremental cache hits. Keep standard uncompressed originals as default. No rail, turntable, dynamic doors, water, quest resources or movable props merged. Prior 53 HLOD and 19 bakes preserved. Eight actual GLB textured CPU previews; preview-only illumination, no game screenshot. Full related offline regression 75/75 PASS.
+Review indices give separate on-disk V/S costs (both visual LOD candidates, unique referenced files) and one-/two-hop current/predicted chunk sets: mine 3/7, river 3/7, city 2/4, palace 3/7; C costs exclude external D donor bytes, no real network or GPU measurements.
+
+## R3 acceptance boundary and explicit remaining gaps
+- Fixed budget see scale-r2/BUDGET.md (21/25,20/25,25/30,16/20). The 48m local cell layout and partial-point assessments are C implementation decisions, not signed total-control approval. Actual extents smaller than design 320x260/400x320/360x300/280x240m; neither blank footprint nor repeated capacity fixture counted.
+- Full four-layer alignment to original anchors, city-to-palace / crystal-to-river actual authoritative depth links, precise protected-volume overlay, gameplay and dynamic transport all pending G2/R6. The earlier shallow-step depth candidates remain separate, not a substitution for original slope. No second independent authorized return shaft, no new ore/key/stone/reward or gate override. Review graph does not grant travel.
+- City inherited main block exceeds 64m target and annex has no canonical placement support yet. Other selected chunks meet that planar bound. Need R4 split/structural and shared boundary geometry inspection, R5 art/lighting refinement, local phase-correct materials and new matched UV2 bakes; do not combine old lightmaps with unmatched structural HLOD. KTX2 still unavailable. Runtime performance, GPU residency, real input, two-player authority and PC/mobile still unverified.
+- Prior first-round review limitations remain applicable where not superseded. Public runtime/core, integration and release untouched; no deploy. R3 offline construction review candidate only.
+
+## R3 reproduction
+Use the R2/R3 per-region recipes and selected assembly references, not all variants at once:
+`python tools/asset-pipeline/import-source/underground-scale-r2.py mine|river|city|palace` (one region argument per invocation);
+`python tools/asset-pipeline/import-source/underground-scale-r3.py mine|river|city|palace`;
+`python tools/asset-pipeline/import-source/underground-scale-rail-review.py`;
+`python tools/asset-pipeline/import-source/underground-scale-previews.py`;
+`python tools/asset-pipeline/import-source/underground-scale-hlod.py`;
+`node tools/asset-pipeline/import-source/underground-meshopt.mjs --scale-r3`;
+`python tools/asset-pipeline/import-source/underground-scale-review-index.py <group>` (one selected group per invocation; group names in table);
+`node --test tests/world-v4/underground/native-fusion.test.cjs tests/world-v4/underground/offline-contract.test.cjs tests/world-v4/underground/hlod.test.mjs tests/world-v4/underground/scale-review.test.mjs`.
+The commands above are reproduction recipes; prior accepted receipts remain stored. Use existing shared bpy44 environment for CPU previews, no new install.
+
+---
+
+## Historical first-round evidence (not the current selection)
+First-round content head ae604dc1a. Root's AB stable collection order assigns real old-world G1/G2 joint host to successor Codex. C remains offline only.
 
 ## Current selection (do not load all revisions together)
 Use native-assembly/mine-camp-return-connected/assembly.json for the mine, finished camp, real six-metre passage and return-cage waiting chamber. Its four furnished houses are the same verified finished prototypes from mine-camp-finished. Use native-fusion/crystal-hall, cave-falls and river-transfer as separate candidate rooms; global old/new placement and crystal/river connections are not certified. Use native-assembly/depth-minus140-to-minus165 and depth-minus165-to-minus190 for offline transit module review only; these contain shallow steps, not the old analytic slope. Use native-assembly/warrior-city-connected/assembly.json for six homes, three services, wall ring and two pinned D donor thresholds; dwarf-column-hall is a separate entrance-hall candidate. Use native-assembly/palace-guard-connected/assembly.json for the two actually joined halls, including sealed core. D donor geometry source and support adapter dependency is explicit. Capacity fixtures under native-capacity are NOT additional production districts. All local positions require G2 placement; no new domain, transfer, keys, quest rewards, cage/ferry support or permission granted.

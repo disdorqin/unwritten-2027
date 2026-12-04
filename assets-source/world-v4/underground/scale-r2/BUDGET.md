@@ -1,6 +1,6 @@
 # CR2–CR3 fixed 100-point content budget (offline only)
 Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/partial/full according to actual scope, source, physical connection, entry/activity/return, manifest and preview. A/B live integration remains out of scope. Historical prototypes and capacity fixtures are not additional production areas. Scores are conservative C self-assessment, not total-control approval.
-|Group / subitem|Fixed points|Current evidence points after CR3 palace|
+|Group / subitem|Fixed points|R3 review evidence points (final self-assessment)|
 |---|---:|---:|
 |U01 existing furnished camp and expansion|6|5|
 |U02 actual mining ring, two faces, sorting, warehouses, spur|9|8|
@@ -26,3 +26,5 @@ CR3 mine: 4 genuinely new functional cells and 4 changed boundary-room variants,
 CR3 river: 3 genuinely new cells and 3 changed boundary-room variants, 11 selected chunks, 11 new/changed physical seams plus 5 unchanged R2 seam receipts. West depot/workshop and upper source waterfall, two real bank connections. Actual bounds 172.41 x 240.47m. Existing water, ferry and depth-interface authority unchanged; no hydraulic operation claim.
 CR3 city: 3 genuinely new districts, 3 changed boundary-room variants and 4 more accessible buildings; 34 selected chunks, 18 new/changed physical seams plus unchanged R2 receipts. 21 C building instances and 2 retained donor homes (23 mixed candidates total); actual 235.56 x 214.34m bounds. Repeated prototype seam lookup uses unique placed-instance IDs, not ambiguous source names. Full original extent and palace runtime interface remain open.
 CR3 palace: 3 new functional cells and 3 modified boundary rooms, 15 selected chunks, 10 newly checked seams plus 8 unchanged R2 receipts. Western archives and treasury, physically closed ship candidate with independent inner floor, walls, roof and equipment; 52 closed-gate rays pass. Actual 192.36 x 234.34m bounds. Ship interior is separately inspected, not a walk through a locked gate; hull design and legacy core placement remain review items.
+
+Final R3 review: 82/100 (21+20+25+16), no score increase solely for tests or optimization. Select mine-r3-reviewed, river-r3, city-r3, palace-r3. Rail proof 895c58805: 583 unique connected tiles, 588 reciprocal edges, zero duplicate/unmatched, 60 endpoint rays. Review bbcfcd719: 83 chunks, 78 physical seams including 12 extended house thresholds, 99 composed edges including retained base evidence, 8 textured previews, 131 structural batches and 2438 exact Meshopt buffers, 75/75 regression. 43 new functional cells and 12 new accessible buildings across R2/R3, not counted twice. Remaining body scope and formal G2/authority gaps see ../REVIEW.md. Self-assessment, no final acceptance.
