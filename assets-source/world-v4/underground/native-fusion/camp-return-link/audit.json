@@ -1,0 +1,58 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 106,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 780,
+    "byType": {
+      "support": 156,
+      "headroom": 156,
+      "sweep": 468
+    },
+    "failed": 0
+  },
+  "regions": {
+    "passage": [
+      "uw.c.native-fusion.camp-return-link.shell.passage.i00",
+      "uw.c.native-fusion.camp-return-link.native.000",
+      "uw.c.native-fusion.camp-return-link.native.001",
+      "uw.c.native-fusion.camp-return-link.native.002",
+      "uw.c.native-fusion.camp-return-link.native.003",
+      "uw.c.native-fusion.camp-return-link.native.004",
+      "uw.c.native-fusion.camp-return-link.native.005",
+      "uw.c.native-fusion.camp-return-link.native.006",
+      "uw.c.native-fusion.camp-return-link.native.007",
+      "uw.c.native-fusion.camp-return-link.native.008",
+      "uw.c.native-fusion.camp-return-link.native.009"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "passage",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-return-link/passage-lod0-741e8ecd8748.glb",
+          "file": "passage-lod0-741e8ecd8748.glb",
+          "sha256": "741e8ecd874898028b05c78d689607abc2b015e1ec2f3d423f5e0385e31fcc61",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-return-link/passage-lod0-741e8ecd8748.glb",
+          "file": "passage-lod0-741e8ecd8748.glb",
+          "sha256": "741e8ecd874898028b05c78d689607abc2b015e1ec2f3d423f5e0385e31fcc61",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12192
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 10,
+  "nativeInstanceTriangles": 2708,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
