@@ -215,7 +215,7 @@ try {
       while (delta > Math.PI) delta -= 2 * Math.PI;
       while (delta < -Math.PI) delta += 2 * Math.PI;
       if (Math.abs(delta) > 0.03) {
-        const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+        const px = Math.max(-480, Math.min(480, delta / RAD_PER_PX));
         await page.mouse.move(640, 400);
         await page.mouse.down();
         await page.mouse.move(640 + px, 400, { steps: 6 });
@@ -261,7 +261,7 @@ try {
         while (delta > Math.PI) delta -= 2 * Math.PI;
         while (delta < -Math.PI) delta += 2 * Math.PI;
         if (Math.abs(delta) > 0.03) {
-          const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+          const px = Math.max(-480, Math.min(480, delta / RAD_PER_PX));
           await page.mouse.move(640, 400);
           await page.mouse.down();
           await page.mouse.move(640 + px, 400, { steps: 6 });
@@ -301,7 +301,7 @@ try {
       while (delta > Math.PI) delta -= 2 * Math.PI;
       while (delta < -Math.PI) delta += 2 * Math.PI;
       if (Math.abs(delta) > 0.03) {
-        const px = Math.max(-240, Math.min(240, -delta / RAD_PER_PX));
+        const px = Math.max(-480, Math.min(480, delta / RAD_PER_PX));
         await page.mouse.move(640, 400);
         await page.mouse.down();
         await page.mouse.move(640 + px, 400, { steps: 6 });

@@ -5,7 +5,7 @@ import {
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
-import {createMirrorLakeSculptureIsland,mirrorTigerCircle} from './mirror-lake-sculpture-island';
+import {createMirrorLakeSculptureIsland,mirrorTigerCircle,mirrorTigerStand} from './mirror-lake-sculpture-island';
 import {resolveMirrorTigerCue} from './mirror-lake-tiger-cue';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
@@ -6151,12 +6151,26 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions
         frontTrailFailure,
         moveReject:ridgeMoveReject}:null,
       cable:{riding:cableController.riding?.(),pending:cableController.rideRequestPending?.(),snapshot:presence.cableRideSnapshot?.()},
+      // J-B02 P0 runtime bot read-only probes: the same E-action prompt the HUD
+      // already computes, plus the zodiac star-stone mirror state. Never mutates.
+      action:(()=>{try{return currentAction()?.label??null;}catch{return null;}})(),
+      inputState:{walking,lookAllowed:lookAllowed(),moveAllowed:moveAllowed(),
+        townSettingsOpen:townSettings.open,placeCardOpen:placeCard.open,chatFocused:presence.chatFocused(),
+        houseDoorTravel:!!houseDoorTravel,pointerLock:document.pointerLockElement===renderer.domElement},
       underground:{room:presence.currentRoom(),runtime:presence.undergroundRuntime?.read?.(),
         acceptedFoot:presence.acceptedWorldDomainFoot?.(),transferPending:undergroundTransferPending,
         hostReady:undergroundDomain?.kind==='ready'},
       crater:{lip:westCraterRoad?.lip?{east:westCraterRoad.lip.east,north:westCraterRoad.lip.north,height:westCraterRoad.lip.height}:null,
-        fenceEast:westCraterRoad?.lip?westCraterRoad.lip.east+1:undefined,fenceOffset:3.25},
-      mirror:{island:!!mirrorSculptureIsland},
+        fenceEast:westCraterRoad?.lip?westCraterRoad.lip.east+1:undefined,fenceOffset:3.25,
+        shaft:(()=>{const host=undergroundDomain;const fs=host?.kind==='ready'?host.firstShaft:undefined;
+          return fs?{shaft:fs.shaft,winch:fs.winch,approaches:fs.approaches.slice(0,8)}:null;})(),
+        returnShaft:(()=>{const host=undergroundDomain;const rs=host?.kind==='ready'?host.returnShaft:undefined;
+          return rs&&typeof rs.foot==='object'?rs.foot:null;})()},
+      mirror:{island:!!mirrorSculptureIsland,
+        tiger:(()=>{const stars=presence.zodiacStars.read?.();const tiger=stars?.stones?.find((s:{id:string;phase?:string})=>s.id==='tiger');
+          const site=stars?.sites?.find((s:{id:string})=>s.id==='tiger');
+          return tiger?{phase:tiger.phase,sitePrepared:site?.prepared,siteAvailable:site?.available,
+            carried:stars?.carried?.includes?.('tiger')??false,stand:mirrorTigerStand,circle:mirrorTigerCircle}:null;})()},
     }),
     domainSupport:(east:number,north:number)=>{
       const townHeight=grid.heightAt(east,north);

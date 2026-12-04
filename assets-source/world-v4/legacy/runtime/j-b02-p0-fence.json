@@ -1,0 +1,78 @@
+{
+  "mode": "fence",
+  "startedAt": "2026-12-04T10:38:58.406Z",
+  "fenceLine": {
+    "x": -70.53351673578946,
+    "spanBlockedN": [
+      154.5,
+      163.5
+    ],
+    "blockedPoints": 22,
+    "openRuns": [
+      {
+        "from": 150,
+        "to": 154.25
+      },
+      {
+        "from": 157.25,
+        "to": 160.75
+      },
+      {
+        "from": 163.75,
+        "to": 168
+      }
+    ]
+  },
+  "roadGap": {
+    "from": 157.25,
+    "to": 160.75
+  },
+  "pocketScan": [
+    {
+      "endN": 154.5,
+      "fencedCount": 4,
+      "supported": 0,
+      "isolated": false
+    },
+    {
+      "endN": 163.5,
+      "fencedCount": 4,
+      "supported": 0,
+      "isolated": false
+    }
+  ],
+  "crossings": [
+    {
+      "kind": "road-gap-both-ways",
+      "n": 159,
+      "entered": false,
+      "exited": true,
+      "trapped": false,
+      "feet": {
+        "in": {
+          "east": -27.817556172626592,
+          "north": 160.35659412971773,
+          "height": 10.791305603027343,
+          "yaw": 1.2924966677897853
+        },
+        "out": {
+          "east": -27.817556172626592,
+          "north": 160.35659412971773,
+          "height": 10.791305603027343,
+          "yaw": 1.2924966677897853
+        }
+      },
+      "inLegsOk": 1,
+      "outLegsOk": 0
+    },
+    {
+      "kind": "fenced-rejection",
+      "n": 154.5,
+      "approachOk": false,
+      "advancedWest": 0,
+      "blocked": true
+    }
+  ],
+  "finishedAt": "2026-12-04T10:43:05.263Z",
+  "errors": []
+}
