@@ -1,0 +1,2930 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "owner": "C",
+      "revision": "6ca15bcbeb4dcfbb",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Straight",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.4880470335483551,
+            -0.75,
+            -0.01764211431145668
+          ],
+          "max": [
+            0.5100117921829224,
+            0.75,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-curve",
+      "owner": "C",
+      "revision": "68b03eb76f5ae4a7",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Curve",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_curve-68b03eb76f5a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_curve-68b03eb76f5a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.43889540433883667,
+            -0.7591214179992676,
+            -0.017401281744241714
+          ],
+          "max": [
+            0.7566406726837158,
+            0.4857250452041626,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_curve.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-tee",
+      "owner": "C",
+      "revision": "c6e046a6cf1f2e45",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Tee",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.01600000075995922
+          ],
+          "max": [
+            0.75,
+            0.699999988079071,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-cross",
+      "owner": "C",
+      "revision": "b584009b39224160",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Cross",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_cross-b584009b3922.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_cross-b584009b3922.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.01600000075995922
+          ],
+          "max": [
+            0.75,
+            0.75,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_cross.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-end",
+      "owner": "C",
+      "revision": "eaaa7af35b33f1bd",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_End",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_end-eaaa7af35b33.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_end-eaaa7af35b33.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.5390445590019226,
+            -0.75,
+            -0.01799178496003151
+          ],
+          "max": [
+            0.5651331543922424,
+            0.7099999785423279,
+            0.3999999761581421
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_end.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "owner": "C",
+      "revision": "8a950a283decc353",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Cart_Ore",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3700000047683716,
+            -0.5894858837127686,
+            0.12385208904743195
+          ],
+          "max": [
+            0.3700000047683716,
+            0.7450000047683716,
+            1.0200752019882202
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "owner": "C",
+      "revision": "d638a7c7327cf8b5",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.5,
+            -0.12999999523162842,
+            -0.03236372396349907
+          ],
+          "max": [
+            1.5,
+            0.12999999523162842,
+            2.609999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "owner": "C",
+      "revision": "0527ce9b72577e50",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_ToolRack",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.7200000286102295,
+            -0.5216796398162842,
+            -0.019999980926513672
+          ],
+          "max": [
+            0.7200000286102295,
+            0.17000000178813934,
+            1.6200000047683716
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "owner": "C",
+      "revision": "3708633ddde939f8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Bench",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8999999761581421,
+            -0.4000000059604645,
+            -0.01933881640434265
+          ],
+          "max": [
+            0.8999999761581421,
+            0.4000000059604645,
+            0.9593313932418823
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-vein-gold",
+      "owner": "C",
+      "revision": "abdb20d92232cd50",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Vein_Gold",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_gold-abdb20d92232.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_gold-abdb20d92232.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.143851399421692,
+            -0.5353818535804749,
+            -0.0973048210144043
+          ],
+          "max": [
+            1.1491508483886719,
+            0.6555193662643433,
+            1.5898350477218628
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_gold.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-vein-iron",
+      "owner": "C",
+      "revision": "4d0920b7ae0b091a",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Vein_Iron",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_iron-4d0920b7ae0b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_iron-4d0920b7ae0b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.1348860263824463,
+            -0.5353818535804749,
+            -0.08224594593048096
+          ],
+          "max": [
+            1.1550440788269043,
+            0.675605297088623,
+            1.5963013172149658
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_iron.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-vein-crystal",
+      "owner": "C",
+      "revision": "f84f6ab8879b5df0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Vein_Crystal",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_crystal-f84f6ab8879b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_crystal-f84f6ab8879b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.1464836597442627,
+            -0.6422351598739624,
+            -0.09461313486099243
+          ],
+          "max": [
+            1.1373622417449951,
+            0.6735944747924805,
+            1.5894747972488403
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_vein_crystal.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "owner": "C",
+      "revision": "ee06727f713ee2b8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_OrePile",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.65021812915802,
+            -0.5743401646614075,
+            -0.005000000819563866
+          ],
+          "max": [
+            0.6776059865951538,
+            0.5510374307632446,
+            1.1069960594177246
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-wheelbarrow",
+      "owner": "C",
+      "revision": "115f653f77e1991d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Wheelbarrow",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_wheelbarrow-115f653f77e1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_wheelbarrow-115f653f77e1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3100000023841858,
+            -0.8199999928474426,
+            -0.01359325647354126
+          ],
+          "max": [
+            0.3100000023841858,
+            0.8918519616127014,
+            0.699999988079071
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_wheelbarrow.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-stalagmites",
+      "owner": "C",
+      "revision": "ce2e3872c16d9e14",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Stalagmites",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.4149988293647766,
+            -0.3092895746231079,
+            -0.019999999552965164
+          ],
+          "max": [
+            0.39574021100997925,
+            0.38235676288604736,
+            1.6299999952316284
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-boulders",
+      "owner": "C",
+      "revision": "186691eddd40a88a",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Boulders",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_boulders-186691eddd40.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_boulders-186691eddd40.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6622587442398071,
+            -0.502396821975708,
+            -0.004999999888241291
+          ],
+          "max": [
+            0.6769112348556519,
+            0.4876922070980072,
+            0.6969066858291626
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_boulders.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "owner": "C",
+      "revision": "743547ac866556df",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_RockPillar_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.46000000834465027,
+            -0.4374859929084778,
+            -0.019999999552965164
+          ],
+          "max": [
+            0.46000000834465027,
+            0.4374859929084778,
+            2.9800000190734863
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "owner": "C",
+      "revision": "ceef2fe1724833ba",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Waterfall_Rock",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock-ceef2fe17248.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock-ceef2fe17248.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6070462465286255,
+            -1.0777959823608398,
+            -0.2150000035762787
+          ],
+          "max": [
+            0.5678171515464783,
+            0.4000000059604645,
+            2.3119266033172607
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-waterfall-chasm",
+      "owner": "C",
+      "revision": "f58e689b80417cb7",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Waterfall_Chasm",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_chasm-f58e689b8041.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_chasm-f58e689b8041.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6600000262260437,
+            -0.49199554324150085,
+            -3.799999952316284
+          ],
+          "max": [
+            0.6600000262260437,
+            0.39649513363838196,
+            -0.19769999384880066
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_chasm.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "owner": "C",
+      "revision": "64b92ca7dacff0b7",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Wall_Dwarf_Plain_300_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full-64b92ca7dacf.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full-64b92ca7dacf.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.2840000092983246,
+            -0.30000007152557373
+          ],
+          "max": [
+            3.0,
+            0.2840000092983246,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.wall-dwarf-doorwide-300-full",
+      "owner": "C",
+      "revision": "4c35cad60e89ba81",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Wall_Dwarf_DoorWide_300_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_doorwide_300_full-4c35cad60e89.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_doorwide_300_full-4c35cad60e89.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.30399999022483826,
+            -0.30000007152557373
+          ],
+          "max": [
+            3.0,
+            0.30399999022483826,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_doorwide_300_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "owner": "C",
+      "revision": "645d6f89c3a2f628",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Throne_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf-645d6f89c3a2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf-645d6f89c3a2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.2000000476837158,
+            -1.0,
+            0.0
+          ],
+          "max": [
+            1.2000000476837158,
+            1.0,
+            2.4200000762939453
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "owner": "C",
+      "revision": "ec4ff83d95ae4eb1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Statue_DwarfKing",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.6259999871253967,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.550000011920929,
+            2.109999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "owner": "C",
+      "revision": "b7e909c4b9a10363",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Brazier_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          "max": [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "owner": "C",
+      "revision": "fa5d202d30168409",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Forge_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8528606295585632,
+            -0.44999998807907104,
+            0.0
+          ],
+          "max": [
+            0.8528606295585632,
+            0.550000011920929,
+            2.5999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "owner": "C",
+      "revision": "52155a806038ae46",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Anvil_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.30000001192092896,
+            -0.20000000298023224,
+            0.0
+          ],
+          "max": [
+            0.4399999976158142,
+            0.20000000298023224,
+            0.7929999828338623
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "owner": "C",
+      "revision": "abd9f139744c8f47",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Banner_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf-abd9f139744c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf-abd9f139744c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6563048958778381,
+            -0.11677239835262299,
+            0.42100000381469727
+          ],
+          "max": [
+            0.6563048958778381,
+            0.0,
+            2.115000009536743
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "owner": "C",
+      "revision": "a042291b3698e6ae",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_RuneCircle",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle-a042291b3698.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle-a042291b3698.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.399999976158142,
+            -1.399999976158142,
+            0.0
+          ],
+          "max": [
+            1.399999976158142,
+            1.399999976158142,
+            0.006500000134110451
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.wall-mine-plain-300-full",
+      "owner": "C",
+      "revision": "77f11695918dca08",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Wall_Mine_Plain_300_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_mine_plain_300_full-77f11695918d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_mine_plain_300_full-77f11695918d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.2800000011920929,
+            -0.30000001192092896
+          ],
+          "max": [
+            3.0,
+            0.2800000011920929,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/wall_mine_plain_300_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-set",
+      "owner": "C",
+      "revision": "548bdb59fe862fc9",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set-548bdb59fe86.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set-548bdb59fe86.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.5,
+            -0.12999999523162842,
+            -0.03236372396349907
+          ],
+          "max": [
+            1.5,
+            0.12999999523162842,
+            2.609999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "owner": "C",
+      "revision": "251769eb0e3d0076",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_A",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.41868749260902405,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "owner": "C",
+      "revision": "d67eb01260c9d576",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_B",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.44857561588287354,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "owner": "C",
+      "revision": "edf4c6528b93b146",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_C",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.4379483163356781,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ooff-adit",
+      "owner": "C",
+      "revision": "c1c4b535a4b8d6ac",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_OOFF_Adit",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ooff_adit-c1c4b535a4b8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ooff_adit-c1c4b535a4b8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.9599999785423279,
+            -0.12999999523162842,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.9599999785423279,
+            0.75,
+            3.0197455883026123
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ooff_adit.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mushrooms-glow",
+      "owner": "C",
+      "revision": "de39a8e541ff09c0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mushrooms_Glow",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mushrooms_glow-de39a8e541ff.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mushrooms_glow-de39a8e541ff.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3399999737739563,
+            -0.22928202152252197,
+            -0.005000002682209015
+          ],
+          "max": [
+            0.3199999928474426,
+            0.19526278972625732,
+            0.4359999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mushrooms_glow.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.pit-shaft-300x300",
+      "owner": "C",
+      "revision": "5888be6c2ab321eb",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Pit_Shaft_300x300",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/pit_shaft_300x300-5888be6c2ab3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/pit_shaft_300x300-5888be6c2ab3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -3.240000009536743
+          ],
+          "max": [
+            3.0,
+            3.0,
+            0.9199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/pit_shaft_300x300.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "report": [
+    {
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "sourceId": "SM_VKI_Overlay_Track_Straight",
+      "rawSha256": "7275d9f507c3fde37e9f56bc11f012131177c505464092e6488058d20694e2e6",
+      "sha256": "6ca15bcbeb4dcfbb117bac9f9525ae37ed1aa3a4e463bad403ad64f966d8c667",
+      "triangles": 96,
+      "bytes": 12916,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-curve",
+      "sourceId": "SM_VKI_Overlay_Track_Curve",
+      "rawSha256": "35e32a50742b5e34960418bf10c1311fb4def396f5475ebf7654da759e196f43",
+      "sha256": "68b03eb76f5ae4a70d70746b29deb0a156839ee14e24124937987ae051004694",
+      "triangles": 244,
+      "bytes": 23360,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-tee",
+      "sourceId": "SM_VKI_Overlay_Track_Tee",
+      "rawSha256": "db0efd39ee896b19c6d9336ebcc07fdc2bd9de217d668f5029a9e52b0370d771",
+      "sha256": "c6e046a6cf1f2e45d9e81a0db24dff517b3519a31193901c48dccdab3d22ced1",
+      "triangles": 266,
+      "bytes": 30232,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-cross",
+      "sourceId": "SM_VKI_Overlay_Track_Cross",
+      "rawSha256": "155a6545795d6356399f019e702e7d0287139c94b4feba3ad72ed6dd6ac7a2f0",
+      "sha256": "b584009b392241604c45c394259959e1e68c5e8bee5c5ae7f13cc552472ac406",
+      "triangles": 266,
+      "bytes": 30212,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-end",
+      "sourceId": "SM_VKI_Overlay_Track_End",
+      "rawSha256": "2bd1ee419e5d7ca11efd0ec467b678665a4c220567d603bbb2639cc5f22ac4aa",
+      "sha256": "eaaa7af35b33f1bd807d386e3b2dd8ac8887b5b800437ee1f83337b292d3b91c",
+      "triangles": 240,
+      "bytes": 28788,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.56,
+            0.36,
+            0.12
+          ],
+          [
+            0.57,
+            0.71,
+            0.4
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "sourceId": "SM_VKI_Prop_Mine_Cart_Ore",
+      "rawSha256": "224bce7a7565763c3c02ace51476d3348e297a8d946979fa8b13c002cea29046",
+      "sha256": "8a950a283decc3534624b055276dae807c6155d642909d7846beff5c847f92db",
+      "triangles": 796,
+      "bytes": 88224,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.3700000047683716,
+            -0.5894858837127686,
+            0.12385208904743195
+          ],
+          [
+            0.3700000047683716,
+            0.7450000047683716,
+            1.0200752019882202
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "sourceId": "SM_VKI_Prop_Mine_Set_Lamp",
+      "rawSha256": "4a45d42f0812230b880332eff34816385c0a2d59624a94cc3952e439250b99d1",
+      "sha256": "d638a7c7327cf8b52722bfc87f4bac34b2a8a0c2c048cb96e0db4cb8c6f7e9c4",
+      "triangles": 294,
+      "bytes": 34336,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.4,
+            -0.12,
+            0.0
+          ],
+          [
+            -1.1400000000000001,
+            0.12,
+            2.3
+          ]
+        ],
+        [
+          [
+            1.1400000000000001,
+            -0.12,
+            0.0
+          ],
+          [
+            1.4,
+            0.12,
+            2.3
+          ]
+        ],
+        [
+          [
+            -1.5,
+            -0.13,
+            2.3
+          ],
+          [
+            1.5,
+            0.13,
+            2.61
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "sourceId": "SM_VKI_Prop_Mine_ToolRack",
+      "rawSha256": "f7fb9050952335e24b26ec15d39579a1e3db4144529c647c769a6d5b19c72d42",
+      "sha256": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403",
+      "triangles": 500,
+      "bytes": 47164,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.7200000286102295,
+            -0.5216796398162842,
+            -0.019999980926513672
+          ],
+          [
+            0.7200000286102295,
+            0.17000000178813934,
+            1.6200000047683716
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "sourceId": "SM_VKI_Prop_Mine_Bench",
+      "rawSha256": "03526381b02f00d7ef1d260cfd8745044590f323cdbcaf148bf9fe5ff5a49e5b",
+      "sha256": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+      "triangles": 884,
+      "bytes": 101436,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.8999999761581421,
+            -0.4000000059604645,
+            -0.01933881640434265
+          ],
+          [
+            0.8999999761581421,
+            0.4000000059604645,
+            0.9593313932418823
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "sourceId": "SM_VKI_Prop_Mine_LanternPole",
+      "rawSha256": "54d90aa3a5c7591a13ef28ba7020d387b95696dd5f5de7793ddd0bf607653704",
+      "sha256": "461e79100749ff66b4c5e5efac923524b7dd89956a748d42943843d6a08a4203",
+      "triangles": 162,
+      "bytes": 21896,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-gold",
+      "sourceId": "SM_VKI_Prop_Vein_Gold",
+      "rawSha256": "d9b52f0c1283547c44b05705bca4d0b3b60e5117d9f47084b84fa65dc1683479",
+      "sha256": "abdb20d92232cd50ab6da806e0945642d824b1ec96f8c23a0fbdde47f33b3460",
+      "triangles": 1180,
+      "bytes": 141620,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.143851399421692,
+            -0.5353818535804749,
+            -0.0973048210144043
+          ],
+          [
+            1.1491508483886719,
+            0.6555193662643433,
+            1.5898350477218628
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-iron",
+      "sourceId": "SM_VKI_Prop_Vein_Iron",
+      "rawSha256": "74b4bfe95dd7603308ff74173960adde21cc266643b5d819ea3afb902d08733b",
+      "sha256": "4d0920b7ae0b091a3fcaddee91ef078531c59e38e06f83ce5fc0f86a01ad1199",
+      "triangles": 1084,
+      "bytes": 143668,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.1348860263824463,
+            -0.5353818535804749,
+            -0.08224594593048096
+          ],
+          [
+            1.1550440788269043,
+            0.675605297088623,
+            1.5963013172149658
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-crystal",
+      "sourceId": "SM_VKI_Prop_Vein_Crystal",
+      "rawSha256": "63706242097f5ba0e83cd3f7bb88b57f08333a99aa5e348cff70b1f1c6f157d4",
+      "sha256": "f84f6ab8879b5df064cdc5a36553e43d3fd2d2f24db97801b22f1b53c13d58ff",
+      "triangles": 1056,
+      "bytes": 124932,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.1464836597442627,
+            -0.6422351598739624,
+            -0.09461313486099243
+          ],
+          [
+            1.1373622417449951,
+            0.6735944747924805,
+            1.5894747972488403
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "sourceId": "SM_VKI_Prop_Mine_OrePile",
+      "rawSha256": "306a6acd82eadb2c97863d7f52e4e293aff1433536f2013cf07fc7be2a68d50a",
+      "sha256": "ee06727f713ee2b858eb15764feb9713de389bbd98ba49bcd1b8c8f170fc87f6",
+      "triangles": 548,
+      "bytes": 74024,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.65021812915802,
+            -0.5743401646614075,
+            -0.005000000819563866
+          ],
+          [
+            0.6776059865951538,
+            0.5510374307632446,
+            1.1069960594177246
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-wheelbarrow",
+      "sourceId": "SM_VKI_Prop_Mine_Wheelbarrow",
+      "rawSha256": "1a9c66eb33e20e908961bdd27fd48c115bbaf2b69f8a78753e9107940e73bd79",
+      "sha256": "115f653f77e1991d05564c6fef9039c8bc4e4603154195c8b726a7f855eab587",
+      "triangles": 356,
+      "bytes": 44188,
+      "textures": [
+        {
+          "material": "M_VKI_MineWood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.3100000023841858,
+            -0.8199999928474426,
+            -0.01359325647354126
+          ],
+          [
+            0.3100000023841858,
+            0.8918519616127014,
+            0.699999988079071
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "sourceId": "SM_VKI_Prop_Crystals",
+      "rawSha256": "3685d88cb983055ed0dc53c73bf0de5b38b81b99966209826a288007e6c04841",
+      "sha256": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce",
+      "triangles": 262,
+      "bytes": 31324,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-stalagmites",
+      "sourceId": "SM_VKI_Prop_Stalagmites",
+      "rawSha256": "4d7906e93dbea5e4e6f9fb00b121b5e87d444615979acccd801fc75ec051cc82",
+      "sha256": "ce2e3872c16d9e14516551289f6449e5f5f6103420ee58e5301a754052a0c5b5",
+      "triangles": 270,
+      "bytes": 28664,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.4149988293647766,
+            -0.3092895746231079,
+            -0.019999999552965164
+          ],
+          [
+            0.39574021100997925,
+            0.38235676288604736,
+            1.6299999952316284
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-boulders",
+      "sourceId": "SM_VKI_Prop_Boulders",
+      "rawSha256": "2c69129b95a9d9170455c4b73a3e7961686674eb681d93797464f7bd842be578",
+      "sha256": "186691eddd40a88a5416c5dc4fcddea7408f7e8b7d802992ef4cbc12dfff1d4e",
+      "triangles": 240,
+      "bytes": 35516,
+      "textures": [
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.6622587442398071,
+            -0.502396821975708,
+            -0.004999999888241291
+          ],
+          [
+            0.6769112348556519,
+            0.4876922070980072,
+            0.6969066858291626
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "sourceId": "SM_VKI_Prop_RockPillar_Full",
+      "rawSha256": "d1500e72b03db6b8036a84a39bb0731704916f60e0dbe7787f529b7c4ce6c37c",
+      "sha256": "743547ac866556dffe4ced93ff7681d0e34ebf3447e9c3d19c3347a03284f93c",
+      "triangles": 136,
+      "bytes": 16232,
+      "textures": [
+        {
+          "material": "M_VKI_CaveCut",
+          "textureSet": "T_VKI_CaveTop",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.46000000834465027,
+            -0.4374859929084778,
+            -0.019999999552965164
+          ],
+          [
+            0.46000000834465027,
+            0.4374859929084778,
+            2.9800000190734863
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "sourceId": "SM_VKI_Prop_Waterfall_Rock",
+      "rawSha256": "bbabc0969b27a9c688df9ce3f4988fcfacfbc0e29d7eb49cd93e741fabf6e39e",
+      "sha256": "ceef2fe1724833ba865b5bf48777617e6b12e3a51e7f429fe75a189d6cb0cd6d",
+      "triangles": 356,
+      "bytes": 29300,
+      "textures": [],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-waterfall-chasm",
+      "sourceId": "SM_VKI_Prop_Waterfall_Chasm",
+      "rawSha256": "b0a93b01916d61cfa9bfe66d379635dc14609342f55198ee18d5e4c0ab1558f7",
+      "sha256": "f58e689b80417cb77132e437b593e44d18c343fbab7534566c0b7ac567b66702",
+      "triangles": 356,
+      "bytes": 29288,
+      "textures": [],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "sourceId": "SM_VKI_Wall_Dwarf_Plain_300_Full",
+      "rawSha256": "6897b3f8ffa333a5eb4adbab23d20c33f6ec0823fb094036851fba161913779c",
+      "sha256": "64b92ca7dacff0b7bf6bc6e88a7f4240c450744abb9159485d4cc606311d28a5",
+      "triangles": 1268,
+      "bytes": 113880,
+      "textures": [
+        {
+          "material": "M_VKI_Dress",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfIn",
+          "textureSet": "T_VKI_DwarfIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            0.0,
+            -0.2840000092983246,
+            -0.30000007152557373
+          ],
+          [
+            3.0,
+            0.2840000092983246,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-dwarf-doorwide-300-full",
+      "sourceId": "SM_VKI_Wall_Dwarf_DoorWide_300_Full",
+      "rawSha256": "325cb6a60a2a05ef59ce7d44bc0ff2950e44e69e18b34597c349173d7c4acfc4",
+      "sha256": "4c35cad60e89ba815138f3446c6ac73d9d7e35e61dd7ea000556f00912a3cba5",
+      "triangles": 1304,
+      "bytes": 103272,
+      "textures": [
+        {
+          "material": "M_VKI_Dress",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfIn",
+          "textureSet": "T_VKI_DwarfIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            0.0,
+            -0.31,
+            0.0
+          ],
+          [
+            0.6,
+            0.31,
+            3.0
+          ]
+        ],
+        [
+          [
+            2.4,
+            -0.31,
+            0.0
+          ],
+          [
+            3.0,
+            0.31,
+            3.0
+          ]
+        ],
+        [
+          [
+            0.6,
+            -0.31,
+            2.25
+          ],
+          [
+            2.4,
+            0.31,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "sourceId": "SM_VKI_Prop_Pillar_Dwarf_Full",
+      "rawSha256": "09ce4f8aab44bc11eb084e6221e358bf884965be0f6ec36bf72ed6f450adc018",
+      "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+      "triangles": 276,
+      "bytes": 33032,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "sourceId": "SM_VKI_Prop_Throne_Dwarf",
+      "rawSha256": "e01c714aacb11ce67d08e8c530808f3e4752cbc785a9ba4c9d0c6d033372e4c8",
+      "sha256": "645d6f89c3a2f628859f9f0287a728dccda32e291184c2a7a4ded2557b9a684c",
+      "triangles": 440,
+      "bytes": 48784,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.2000000476837158,
+            -1.0,
+            0.0
+          ],
+          [
+            1.2000000476837158,
+            1.0,
+            2.4200000762939453
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "sourceId": "SM_VKI_Prop_Statue_DwarfKing",
+      "rawSha256": "321fbb90aea67f6c9545748de3001b848e0f0ba300ac8f80a13a119794429872",
+      "sha256": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+      "triangles": 1300,
+      "bytes": 119784,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.550000011920929,
+            -0.6259999871253967,
+            0.0
+          ],
+          [
+            0.550000011920929,
+            0.550000011920929,
+            2.109999895095825
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "sourceId": "SM_VKI_Prop_Brazier_Dwarf",
+      "rawSha256": "9e07973a1ae97d6cf52628c34d4ec1ac9a743a026e2f10654452425c58bfbb36",
+      "sha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "triangles": 864,
+      "bytes": 95720,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "sourceId": "SM_VKI_Prop_Forge_Dwarf",
+      "rawSha256": "102a1a7c8a700036c2a71229c13496fecd5f3628a6338c7c065d63997182dde8",
+      "sha256": "fa5d202d3016840985c4abb25e3050d4b87d605549e20900e61d7b008950974a",
+      "triangles": 1304,
+      "bytes": 144600,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfCap",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.8528606295585632,
+            -0.44999998807907104,
+            0.0
+          ],
+          [
+            0.8528606295585632,
+            0.550000011920929,
+            2.5999999046325684
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "sourceId": "SM_VKI_Prop_Anvil_Dwarf",
+      "rawSha256": "f9baaa1ddd682d02d5094e95700bc74de1c2972313373a4d55991604e62ae869",
+      "sha256": "52155a806038ae463cbdbcca0fb9a4e8ed8674261c999b972af5a8e34c658dd7",
+      "triangles": 252,
+      "bytes": 30704,
+      "textures": [
+        {
+          "material": "M_VK_Wood",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.30000001192092896,
+            -0.20000000298023224,
+            0.0
+          ],
+          [
+            0.4399999976158142,
+            0.20000000298023224,
+            0.7929999828338623
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "sourceId": "SM_VKI_Prop_Banner_Dwarf",
+      "rawSha256": "8910b285380b5c03f577999e4c2b951e68d2a8799ea233691a81fffb4667d82f",
+      "sha256": "abd9f139744c8f47f677309896a24789e3ee2ec5941bd4cbb043f84849e03e57",
+      "triangles": 244,
+      "bytes": 27896,
+      "textures": [],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "sourceId": "SM_VKI_Overlay_RuneCircle",
+      "rawSha256": "2cca3b59cc8991b0f601a9fa31f33f5ce074b1443eb59a1aa91710faeebdd3e0",
+      "sha256": "a042291b3698e6ae374d4a6cb699ea0f93842b8502b1c90841c1bc518acd0422",
+      "triangles": 360,
+      "bytes": 33240,
+      "textures": [
+        {
+          "material": "M_VKI_DwarfBlock",
+          "textureSet": "T_VKI_StoneBlockIn",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": []
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-mine-plain-300-full",
+      "sourceId": "SM_VKI_Wall_Mine_Plain_300_Full",
+      "rawSha256": "2ff035ec25e3e02d103e2ab864cffe9c2635d692a592c343e9822083c418bd41",
+      "sha256": "77f11695918dca083d0adb2de79bd1c7ac4cd173c206588548b6630c7eba96b6",
+      "triangles": 990,
+      "bytes": 80228,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            0.0,
+            -0.2800000011920929,
+            -0.30000001192092896
+          ],
+          [
+            3.0,
+            0.2800000011920929,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-set",
+      "sourceId": "SM_VKI_Prop_Mine_Set",
+      "rawSha256": "1657234bc8c0b30bfc4fd0ddb24dbb7299174b949d950bd147f81c7d765dd9e0",
+      "sha256": "548bdb59fe862fc9cd897e26f3f1712eb163979c072b6af6df13adc3f225e988",
+      "triangles": 180,
+      "bytes": 20600,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -1.4,
+            -0.12,
+            0.0
+          ],
+          [
+            -1.1400000000000001,
+            0.12,
+            2.3
+          ]
+        ],
+        [
+          [
+            1.1400000000000001,
+            -0.12,
+            0.0
+          ],
+          [
+            1.4,
+            0.12,
+            2.3
+          ]
+        ],
+        [
+          [
+            -1.5,
+            -0.13,
+            2.3
+          ],
+          [
+            1.5,
+            0.13,
+            2.61
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "sourceId": "SM_VKI_Rock_Cave_FFOO_A",
+      "rawSha256": "1468197f89b7eff6ed23811f4fc80d0b61edc8899942e85c300d1e9eb11a52dc",
+      "sha256": "251769eb0e3d0076d1bcbef1063a1f49266a1b56c233724fe8f8afa093e32e6d",
+      "triangles": 258,
+      "bytes": 25252,
+      "textures": [
+        {
+          "material": "M_VKI_CaveCut",
+          "textureSet": "T_VKI_CaveTop",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          [
+            0.75,
+            0.41868749260902405,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "sourceId": "SM_VKI_Rock_Cave_FFOO_B",
+      "rawSha256": "07ced5589fdff603ab0c350b1397614dcd7df111a1cd36dd68bf9cb2282486b2",
+      "sha256": "d67eb01260c9d5763c0df55603c262f961144060f421e1c682b6633a1bb63a2c",
+      "triangles": 286,
+      "bytes": 28316,
+      "textures": [
+        {
+          "material": "M_VKI_CaveCut",
+          "textureSet": "T_VKI_CaveTop",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          [
+            0.75,
+            0.44857561588287354,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "sourceId": "SM_VKI_Rock_Cave_FFOO_C",
+      "rawSha256": "260f836acbd588949c73e18ffed5746ddd984d42653e037adfff88809a8e2f26",
+      "sha256": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469",
+      "triangles": 258,
+      "bytes": 25248,
+      "textures": [
+        {
+          "material": "M_VKI_CaveCut",
+          "textureSet": "T_VKI_CaveTop",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          [
+            0.75,
+            0.4379483163356781,
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ooff-adit",
+      "sourceId": "SM_VKI_Rock_Cave_OOFF_Adit",
+      "rawSha256": "4d86a25a0369a2961b026e61a86b5f30cf32860a61c2a3972d357b15247c78a7",
+      "sha256": "c1c4b535a4b8d6ac4efb2da014f96413242992ad2e9a7e1b2fa2890eb724f1d8",
+      "triangles": 790,
+      "bytes": 70716,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VK_Planks",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveCut",
+          "textureSet": "T_VKI_CaveTop",
+          "tileMeters": null
+        },
+        {
+          "material": "M_VKI_CaveRock",
+          "textureSet": "T_VKI_CaveRock",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            -0.75,
+            -0.25,
+            0.0
+          ],
+          [
+            -0.5,
+            0.5,
+            2.2
+          ]
+        ],
+        [
+          [
+            0.5,
+            -0.25,
+            0.0
+          ],
+          [
+            0.75,
+            0.5,
+            2.2
+          ]
+        ],
+        [
+          [
+            -0.75,
+            0.5,
+            0.0
+          ],
+          [
+            0.75,
+            0.75,
+            2.2
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mushrooms-glow",
+      "sourceId": "SM_VKI_Prop_Mushrooms_Glow",
+      "rawSha256": "030784468b1ca8a71306ae2513424064f4923c4c8bdf1c5e4a52b0e5c153a625",
+      "sha256": "de39a8e541ff09c082be5a79770abde5f2f27c044a4c2ca51ad8d2cbb6947d86",
+      "triangles": 350,
+      "bytes": 25120,
+      "textures": [],
+      "blockersENH": [
+        [
+          [
+            -0.3399999737739563,
+            -0.22928202152252197,
+            -0.005000002682209015
+          ],
+          [
+            0.3199999928474426,
+            0.19526278972625732,
+            0.4359999895095825
+          ]
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.c.native-vki.pit-shaft-300x300",
+      "sourceId": "SM_VKI_Pit_Shaft_300x300",
+      "rawSha256": "f6d806515786a1ed32bdd6fae5d8bb09f6059a96d12e5438413d8b72c7f68e0e",
+      "sha256": "5888be6c2ab321eb87168a96bfabe119fdcece95603adcf5bcc2c81eacdce1b9",
+      "triangles": 1040,
+      "bytes": 100896,
+      "textures": [
+        {
+          "material": "M_VK_Hewn",
+          "textureSet": "T_VK_Wood",
+          "tileMeters": null
+        }
+      ],
+      "blockersENH": [
+        [
+          [
+            0.41999999999999993,
+            0.41999999999999993,
+            0.0
+          ],
+          [
+            2.58,
+            2.58,
+            1.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "scope": "unmounted reusable prototypes; no floor authority; LOD1 shares exact low-poly source geometry"
+}

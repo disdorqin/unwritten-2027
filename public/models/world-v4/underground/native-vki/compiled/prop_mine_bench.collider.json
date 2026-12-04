@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-mine-bench",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.8999999761581421,
+        -0.01933881640434265,
+        -0.4000000059604645
+      ],
+      "max": [
+        0.8999999761581421,
+        0.9593313932418823,
+        0.4000000059604645
+      ]
+    }
+  ]
+}

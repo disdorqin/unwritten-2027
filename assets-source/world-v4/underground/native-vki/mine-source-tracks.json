@@ -1,0 +1,321 @@
+[
+  [
+    "Overlay_Track_Straight",
+    0.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    1.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    3.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    4.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    6.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    7.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Tee",
+    9.0,
+    10.5,
+    -180,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    9.0,
+    12.0,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    9.0,
+    13.5,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_End",
+    9.0,
+    15.0,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    10.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    12.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    13.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    15.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    16.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_End",
+    18.0,
+    9.0,
+    -180,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Tee",
+    18.0,
+    10.5,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    19.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    21.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    22.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    24.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    25.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    27.0,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    28.5,
+    10.5,
+    90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_End",
+    30.0,
+    4.5,
+    -180,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    30.0,
+    6.0,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    30.0,
+    7.5,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Straight",
+    30.0,
+    9.0,
+    0,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ],
+  [
+    "Overlay_Track_Curve",
+    30.0,
+    10.5,
+    -90,
+    null,
+    null,
+    {
+      "hug": false
+    }
+  ]
+]

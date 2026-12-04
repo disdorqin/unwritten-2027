@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.wall-dwarf-doorwide-300-full",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -0.31
+      ],
+      "max": [
+        0.6,
+        3.0,
+        0.31
+      ]
+    },
+    {
+      "min": [
+        2.4,
+        0.0,
+        -0.31
+      ],
+      "max": [
+        3.0,
+        3.0,
+        0.31
+      ]
+    },
+    {
+      "min": [
+        0.6,
+        2.25,
+        -0.31
+      ],
+      "max": [
+        2.4,
+        3.0,
+        0.31
+      ]
+    }
+  ]
+}

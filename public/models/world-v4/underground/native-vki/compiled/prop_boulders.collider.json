@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-boulders",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.6622587442398071,
+        -0.004999999888241291,
+        -0.4876922070980072
+      ],
+      "max": [
+        0.6769112348556519,
+        0.6969066858291626,
+        0.502396821975708
+      ]
+    }
+  ]
+}
