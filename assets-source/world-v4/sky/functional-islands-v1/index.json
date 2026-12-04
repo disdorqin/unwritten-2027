@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "domainId": "sky",
+  "state": "offline candidate only, no old-city port/entry; all new islands must mount atomically with residential bridge ports",
+  "islands": [
+    {
+      "id": "ecology",
+      "originENH": [
+        128.0,
+        192.0,
+        750.0
+      ],
+      "extentMetres": [
+        128,
+        128
+      ],
+      "outerPolygonEN": [
+        [
+          12.0,
+          0.0
+        ],
+        [
+          116.0,
+          0.0
+        ],
+        [
+          128.0,
+          12.0
+        ],
+        [
+          128.0,
+          116.0
+        ],
+        [
+          116.0,
+          128.0
+        ],
+        [
+          12.0,
+          128.0
+        ],
+        [
+          0.0,
+          116.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "id": "craft",
+      "originENH": [
+        320.0,
+        0.0,
+        750.0
+      ],
+      "extentMetres": [
+        128,
+        128
+      ],
+      "outerPolygonEN": [
+        [
+          12.0,
+          0.0
+        ],
+        [
+          116.0,
+          0.0
+        ],
+        [
+          128.0,
+          12.0
+        ],
+        [
+          128.0,
+          116.0
+        ],
+        [
+          116.0,
+          128.0
+        ],
+        [
+          12.0,
+          128.0
+        ],
+        [
+          0.0,
+          116.0
+        ],
+        [
+          0.0,
+          12.0
+        ]
+      ]
+    }
+  ],
+  "chunks": [
+    "sky-v4-ecology-terrain-0-0.chunk.json",
+    "sky-v4-ecology-terrain-0-1.chunk.json",
+    "sky-v4-ecology-terrain-1-0.chunk.json",
+    "sky-v4-ecology-terrain-1-1.chunk.json",
+    "sky-v4-craft-terrain-0-0.chunk.json",
+    "sky-v4-craft-terrain-0-1.chunk.json",
+    "sky-v4-craft-terrain-1-0.chunk.json",
+    "sky-v4-craft-terrain-1-1.chunk.json",
+    "sky-v4-bridge-residential-craft.chunk.json",
+    "sky-v4-bridge-residential-ecology.chunk.json"
+  ],
+  "houses": [
+    {
+      "id": "seed-archive",
+      "island": "ecology",
+      "assetId": "uw.sky.dwelling.25",
+      "entranceENH": [
+        214.0,
+        280.0,
+        750.0
+      ],
+      "yaw": -1.505648764431957,
+      "support": "assets-source/world-v4/sky/three-source-v1/house-25/support.json",
+      "occupiedBounds": {
+        "min": [
+          212.31833128471354,
+          270.74989461437866,
+          749.6999999880791
+        ],
+        "max": [
+          228.0699439558011,
+          285.8130193009164,
+          764.1974983215332
+        ]
+      }
+    },
+    {
+      "id": "engineering-store",
+      "island": "craft",
+      "assetId": "uw.sky.dwelling.89",
+      "entranceENH": [
+        402.0,
+        80.0,
+        750.0
+      ],
+      "yaw": 1.3711333911513985,
+      "support": "assets-source/world-v4/sky/three-source-v1/house-89/support.json",
+      "occupiedBounds": {
+        "min": [
+          391.34831736476696,
+          76.8889985360107,
+          749.6999999880791
+        ],
+        "max": [
+          407.46042818111056,
+          92.68701550979779,
+          764.596920967102
+        ]
+      }
+    }
+  ],
+  "walkRoutes": {
+    "ecology": [
+      [
+        [
+          192,
+          192,
+          750.0
+        ],
+        [
+          192,
+          204,
+          750.0
+        ],
+        [
+          160,
+          204,
+          750.0
+        ],
+        [
+          160,
+          244,
+          750.0
+        ],
+        [
+          192,
+          244,
+          750.0
+        ],
+        [
+          192,
+          280,
+          750.0
+        ],
+        [
+          214,
+          280,
+          750.0
+        ],
+        [
+          215,
+          280,
+          750.0
+        ]
+      ],
+      [
+        [
+          192,
+          280,
+          750.0
+        ],
+        [
+          192,
+          308,
+          750.0
+        ]
+      ]
+    ],
+    "craft": [
+      [
+        [
+          320,
+          64,
+          750.0
+        ],
+        [
+          432,
+          64,
+          750.0
+        ]
+      ],
+      [
+        [
+          355,
+          64,
+          750.0
+        ],
+        [
+          355,
+          46,
+          750.0
+        ],
+        [
+          350,
+          46,
+          750.0
+        ]
+      ],
+      [
+        [
+          385,
+          64,
+          750.0
+        ],
+        [
+          385,
+          38,
+          750.0
+        ],
+        [
+          380,
+          38,
+          750.0
+        ],
+        [
+          380,
+          42,
+          750.0
+        ]
+      ],
+      [
+        [
+          350,
+          64,
+          750.0
+        ],
+        [
+          350,
+          88,
+          750.0
+        ]
+      ],
+      [
+        [
+          362,
+          64,
+          750.0
+        ],
+        [
+          362,
+          88,
+          750.0
+        ]
+      ],
+      [
+        [
+          402,
+          64,
+          750.0
+        ],
+        [
+          402,
+          80,
+          750.0
+        ],
+        [
+          402,
+          81,
+          750.0
+        ]
+      ]
+    ]
+  },
+  "bridges": [
+    {
+      "assetId": "uw.sky.annex.bridge64",
+      "instanceId": "bridge-residential-craft",
+      "transform": {
+        "position": [
+          256.0,
+          64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-bridge-residential-craft"
+    },
+    {
+      "assetId": "uw.sky.annex.bridge64",
+      "instanceId": "bridge-residential-ecology",
+      "transform": {
+        "position": [
+          192.0,
+          128.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-bridge-residential-ecology"
+    }
+  ],
+  "roomPortalCandidates": [
+    {
+      "id": "conservatory",
+      "boundsENH": {
+        "min": [
+          136,
+          208,
+          750.0
+        ],
+        "max": [
+          184,
+          240,
+          759.0
+        ]
+      },
+      "portals": [
+        {
+          "id": "south",
+          "centerENH": [
+            160,
+            208,
+            750.0
+          ],
+          "clearWidth": 15
+        },
+        {
+          "id": "north",
+          "centerENH": [
+            160,
+            240,
+            750.0
+          ],
+          "clearWidth": 15
+        }
+      ],
+      "supportOwner": "ecology terrain"
+    }
+  ],
+  "counts": {
+    "newIslands": 2,
+    "terrainCells": 8,
+    "bridgeInstances": 2,
+    "houses": 2,
+    "workshopCanopies": 4,
+    "instances": 159
+  },
+  "performance": {
+    "V": "64m tiles + authored building/room dependency; shared trees/bridge LOD",
+    "S": "independent polygons, deck, guard and source occupancy sidecars",
+    "P": "both bridge destinations prewarm from prior tile",
+    "N": "none; no registered domain or runtime",
+    "cache": "source URI/hash, shared prototypes; no engine changes"
+  }
+}

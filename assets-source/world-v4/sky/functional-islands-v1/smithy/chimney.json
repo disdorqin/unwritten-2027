@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -1.25,
+      -1.024999976158142,
+      0.0
+    ],
+    "max": [
+      1.25,
+      0.8500000238418579,
+      9.819999694824219
+    ]
+  },
+  "source": "src/core/vk_helpers.py::smithy_chimney"
+}

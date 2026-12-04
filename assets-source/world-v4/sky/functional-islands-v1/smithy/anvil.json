@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -0.3423803746700287,
+      -0.36000001430511475,
+      0.0
+    ],
+    "max": [
+      0.5699999928474426,
+      0.36000001430511475,
+      1.059999942779541
+    ]
+  },
+  "source": "src/core/vk_helpers.py::prop_anvil"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -0.8999999761581421,
+      -0.15000000596046448,
+      1.100000023841858
+    ],
+    "max": [
+      0.8999999761581421,
+      -0.009999999776482582,
+      2.0999999046325684
+    ]
+  },
+  "source": "src/core/vk_helpers.py::smith_toolwall"
+}

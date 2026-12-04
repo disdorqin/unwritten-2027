@@ -1,0 +1,56 @@
+{
+  "kind": "physical-bridge",
+  "frame": "local ENH metres, eastbound",
+  "supportPolygon": [
+    [
+      -0.5,
+      -4,
+      0
+    ],
+    [
+      64.5,
+      -4,
+      0
+    ],
+    [
+      64.5,
+      4,
+      0
+    ],
+    [
+      -0.5,
+      4,
+      0
+    ]
+  ],
+  "height": 0,
+  "guardBoxes": [
+    {
+      "centerENH": [
+        32,
+        -3.82,
+        0.62
+      ],
+      "sizeENH": [
+        65,
+        0.5,
+        1.24
+      ]
+    },
+    {
+      "centerENH": [
+        32,
+        3.82,
+        0.62
+      ],
+      "sizeENH": [
+        65,
+        0.5,
+        1.24
+      ]
+    }
+  ],
+  "endApronOverlap": 0.5,
+  "clearWidth": 7.14,
+  "noEntryAuthority": true
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -0.44999998807907104,
+      -0.41999998688697815,
+      0.0
+    ],
+    "max": [
+      0.5,
+      0.41999998688697815,
+      1.3199999332427979
+    ]
+  },
+  "source": "src/core/vk_helpers.py::prop_grindstone"
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "offline provisional; no bridge or authorized entry; alternative extension, do not duplicate street-p01",
+  "state": "offline provisional; two new annex-only bridge ports require functional-islands-v1; no authorized old-city entry; alternative extension, do not duplicate street-p01",
   "domainId": "sky",
   "sizeENH": [
     128,
@@ -267,7 +267,29 @@
       ]
     }
   ],
-  "terrainSupport": "4 exact 64m planar tiles, closed perimeter, cliff visual only",
+  "terrainSupport": "4 exact 64m planar tiles; perimeter except two bridge ports, cliff visual only",
+  "bridgePorts": [
+    {
+      "id": "workshop",
+      "positionENH": [
+        256,
+        64,
+        750.0
+      ],
+      "width": 8,
+      "requires": "functional-islands-v1"
+    },
+    {
+      "id": "ecology",
+      "positionENH": [
+        192,
+        128,
+        750.0
+      ],
+      "width": 8,
+      "requires": "functional-islands-v1"
+    }
+  ],
   "landmarks": [
     "academy-wing P2 exterior only",
     "gothic-tower P2 exterior only"

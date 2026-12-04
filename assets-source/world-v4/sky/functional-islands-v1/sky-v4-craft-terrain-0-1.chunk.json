@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "sky-v4-craft-terrain-0-1",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      320.0,
+      64.0,
+      706.0
+    ],
+    "max": [
+      384.0,
+      128.0,
+      775.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.craft-terrain-0-1",
+      "owner": "D",
+      "revision": "167fba9e57dd4874",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D tiled annex geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/craft-terrain-0-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.0,
+            -42.0
+          ],
+          "max": [
+            64.0,
+            64.25,
+            1.149999976158142
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/craft-terrain-0-1-support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.craft.canopy",
+      "owner": "D",
+      "revision": "8c01630317c929e1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "src/core/vk_helpers.py::smithy_canopy",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/smithy/SM_VK_Smithy_Canopy.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -3.5,
+            -3.4528088569641113,
+            0.0
+          ],
+          "max": [
+            3.5,
+            3.4528088569641113,
+            4.891018390655518
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/smithy/canopy.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.vki.chest",
+      "owner": "D",
+      "revision": "61ae1b883117ab6a",
+      "kind": "repeated-static",
+      "source": {
+        "path": "src/interior/vki_props_home.py",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb"
+          }
+        ],
+        "materialFamily": "sky-storybook",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.2970000207424164,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.29999998211860657,
+            0.6519999504089355
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/three-source-v1/props/Chest.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.vki.crate",
+      "owner": "D",
+      "revision": "6dd35b30e74c5768",
+      "kind": "repeated-static",
+      "source": {
+        "path": "src/interior/vki_props_home.py",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb"
+          }
+        ],
+        "materialFamily": "sky-storybook",
+        "bounds": {
+          "min": [
+            -0.375,
+            -0.375,
+            0.0
+          ],
+          "max": [
+            0.375,
+            0.375,
+            0.7450000047683716
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/three-source-v1/props/Crate.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.vki.table_small",
+      "owner": "D",
+      "revision": "68040e7799cc5f0d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "src/interior/vki_props_home.py",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb"
+          }
+        ],
+        "materialFamily": "sky-storybook",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.375,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.375,
+            0.7800000309944153
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "assetId": "uw.sky.annex.craft-terrain-0-1",
+      "instanceId": "craft-terrain-0-1",
+      "transform": {
+        "position": [
+          320.0,
+          64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.craft.canopy",
+      "instanceId": "assembly-canopy-a",
+      "transform": {
+        "position": [
+          350.0,
+          88.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.craft.canopy",
+      "instanceId": "assembly-canopy-b",
+      "transform": {
+        "position": [
+          362.0,
+          88.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.table_small",
+      "instanceId": "assembly-table-348",
+      "transform": {
+        "position": [
+          348.0,
+          88.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.crate",
+      "instanceId": "assembly-crate-348",
+      "transform": {
+        "position": [
+          348.0,
+          90.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.chest",
+      "instanceId": "assembly-chest-348",
+      "transform": {
+        "position": [
+          352.0,
+          89.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.table_small",
+      "instanceId": "assembly-table-360",
+      "transform": {
+        "position": [
+          360.0,
+          88.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.crate",
+      "instanceId": "assembly-crate-360",
+      "transform": {
+        "position": [
+          360.0,
+          90.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.vki.chest",
+      "instanceId": "assembly-chest-360",
+      "transform": {
+        "position": [
+          364.0,
+          89.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "craft-tree-1",
+      "transform": {
+        "position": [
+          334.0,
+          104.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.281157451295294,
+          0,
+          0.9596616526574011
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "craft-tree-5",
+      "transform": {
+        "position": [
+          372.0,
+          110.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.9893905289502953,
+          0,
+          0.14528035387985155
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-0-1"
+    }
+  ]
+}

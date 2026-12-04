@@ -6,7 +6,7 @@
     "min": [
       192.0,
       64.0,
-      714.0
+      708.0
     ],
     "max": [
       256.0,
@@ -19,7 +19,7 @@
       "schemaVersion": 1,
       "assetId": "uw.sky.annex.terrain-1-1",
       "owner": "D",
-      "revision": "cdc9125f6060917f",
+      "revision": "f7cbb0d5cdbdc41a",
       "kind": "fixed-static",
       "source": {
         "path": "sky-space-residential-island.py",
@@ -38,7 +38,7 @@
           "min": [
             0.0,
             -0.0,
-            -35.09982434111596
+            -39.5
           ],
           "max": [
             64.25,

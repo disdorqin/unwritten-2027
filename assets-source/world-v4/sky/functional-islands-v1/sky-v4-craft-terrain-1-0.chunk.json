@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "sky-v4-craft-terrain-1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      384.0,
+      0.0,
+      706.0
+    ],
+    "max": [
+      448.0,
+      64.0,
+      775.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.craft-terrain-1-0",
+      "owner": "D",
+      "revision": "70390d891bb96000",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D tiled annex geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/craft-terrain-1-0-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/craft-terrain-1-0-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.25,
+            -42.0
+          ],
+          "max": [
+            64.25,
+            64.0,
+            1.149999976158142
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/craft-terrain-1-0-support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "assetId": "uw.sky.annex.craft-terrain-1-0",
+      "instanceId": "craft-terrain-1-0",
+      "transform": {
+        "position": [
+          384.0,
+          0.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-1-0"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "craft-tree-2",
+      "transform": {
+        "position": [
+          438.0,
+          26.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.5396320487339692,
+          0,
+          0.8419009751622687
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-1-0"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "craft-tree-4",
+      "transform": {
+        "position": [
+          406.0,
+          28.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.9086334961158832,
+          0,
+          0.4175945039583582
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-craft-terrain-1-0"
+    }
+  ]
+}

@@ -85,7 +85,7 @@ for (i,j),items in cells.items():
     for e in range(0,64,2):
       for n in range(0,64,2):
         ew=origin[0]+e+1;nw=origin[1]+n+1
-        road=abs(nw-64)<=4
+        road=abs(nw-64)<=4 or (abs(ew-192)<=4 and nw>=64)
         path=any(abs(ew-h['entranceENH'][0])<=2 and min(64,h['entranceENH'][1])-1<=nw<=max(64,h['entranceENH'][1])+1 for h in houses)
         plaza=(abs(ew-160)<11 and abs(nw-107)<11) or (abs(ew-224)<17 and abs(nw-111)<17)
         shade=((e*13+n*7+i*3+j)%11)-5
@@ -112,13 +112,27 @@ for (i,j),items in cells.items():
             p=a+(b-a)*z/16;q=a+(b-a)*(z+1)/16
             for l in range(3):
                 c=[104+l*8,110+l*5,115+l*4,255]
-                face([ring(p,l),ring(q,l),ring(q,l+1),ring(p,l+1)],c)
-        # Closed stone parapet: actual geometry, exact oriented box for S.
-        mid=(a+b)*.5;delta=b-a
-        dims=[64,.5,1.15] if abs(delta[0])>0 else [.5,64,1.15]
-        box=trimesh.creation.box(extents=[dims[0],dims[2],dims[1]],transform=trimesh.transformations.translation_matrix(pc([mid[0],mid[1],.575])))
-        n=len(vs);vs.extend(box.vertices.tolist());fs.extend((box.faces+n).tolist());colors.extend([[166,157,142,255]]*len(box.faces))
-        guard.append({'centerENH':[float(mid[0]),float(mid[1]),.575],'sizeENH':dims})
+                face([ring(q,l),ring(p,l),ring(p,l+1),ring(q,l+1)],c)
+            face([ring(q,3),ring(p,3),(192-origin[0],64-origin[1],-39.5)],[133,132,124,255])
+        # Open only the two NEW annex-to-annex physical bridge ports.
+        # They are valid only when the full offline functional annex package
+        # is mounted; no modification to the old city's perimeter.
+        delta=b-a;axis=0 if abs(delta[0])>0 else 1
+        base=origin[:2];aa=a+base;bb=b+base
+        lo,hi=sorted([a[axis],b[axis]])
+        gap=None
+        if axis==1 and abs(aa[0]-256)<.001 and abs(bb[0]-256)<.001:gap=64-base[1]
+        if axis==0 and abs(aa[1]-128)<.001 and abs(bb[1]-128)<.001:gap=192-base[0]
+        spans=[(lo,hi)]
+        if gap is not None:
+            spans=[(lo,min(hi,gap-4)),(max(lo,gap+4),hi)]
+        for s,t in spans:
+            if t-s<.01:continue
+            mid=(a+b)*.5;mid[axis]=(s+t)/2
+            dims=[t-s,.5,1.15] if axis==0 else [.5,t-s,1.15]
+            box=trimesh.creation.box(extents=[dims[0],dims[2],dims[1]],transform=trimesh.transformations.translation_matrix(pc([mid[0],mid[1],.575])))
+            n=len(vs);vs.extend(box.vertices.tolist());fs.extend((box.faces+n).tolist());colors.extend([[166,157,142,255]]*len(box.faces))
+            guard.append({'centerENH':[float(mid[0]),float(mid[1]),.575],'sizeENH':dims})
     mesh=trimesh.Trimesh(vertices=vs,faces=fs,face_colors=colors,process=False)
     scene=trimesh.Scene(mesh);path=PUB/(id+'.glb');path.write_bytes(scene.export(file_type='glb'))
     lo,hi=scene.bounds;bounds={'min':[float(lo[0]),float(-hi[2]),float(lo[1])],'max':[float(hi[0]),float(-lo[2]),float(hi[1])]}
@@ -139,11 +153,12 @@ for (i,j),items in cells.items():
         if not extra:break
         used|=extra
     for x in items:x.update({'domainId':'sky','chunkId':chunk})
-    manifest={'schemaVersion':1,'chunkId':chunk,'domainId':'sky','bounds':{'min':(origin+[0,0,-36]).tolist(),'max':(origin+[64,64,34]).tolist()},'assets':[assets[a] for a in sorted(used)],'instances':items}
+    manifest={'schemaVersion':1,'chunkId':chunk,'domainId':'sky','bounds':{'min':(origin+[0,0,-42]).tolist(),'max':(origin+[64,64,34]).tolist()},'assets':[assets[a] for a in sorted(used)],'instances':items}
     dump(SRC/(chunk+'.chunk.json'),manifest)
-dump(SRC/'index.json',{'schemaVersion':1,'state':'offline provisional; no bridge or authorized entry; alternative extension, do not duplicate street-p01','domainId':'sky','sizeENH':[128,128],'candidateOriginENH':[E0,N0,H],
+dump(SRC/'index.json',{'schemaVersion':1,'state':'offline provisional; two new annex-only bridge ports require functional-islands-v1; no authorized old-city entry; alternative extension, do not duplicate street-p01','domainId':'sky','sizeENH':[128,128],'candidateOriginENH':[E0,N0,H],
     'chunks':[f'sky-v4-annex-{i}-{j}.chunk.json' for i,j in cells],
-    'houses':houses,'terrainSupport':'4 exact 64m planar tiles, closed perimeter, cliff visual only',
+    'houses':houses,'terrainSupport':'4 exact 64m planar tiles; perimeter except two bridge ports, cliff visual only',
+    'bridgePorts':[{'id':'workshop','positionENH':[256,64,H],'width':8,'requires':'functional-islands-v1'},{'id':'ecology','positionENH':[192,128,H],'width':8,'requires':'functional-islands-v1'}],
     'landmarks':['academy-wing P2 exterior only','gothic-tower P2 exterior only'],
     'counts':{'dwellings':len(houses),'instances':sum(len(c) for c in cells.values())}})
 print('annex:',len(houses),'dwellings,',sum(len(c) for c in cells.values()),'instances,',len(cells),'64m cells')

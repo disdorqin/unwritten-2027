@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -0.4300000071525574,
+      -0.4300000071525574,
+      0.0
+    ],
+    "max": [
+      0.4300000071525574,
+      0.4300000071525574,
+      0.9602652788162231
+    ]
+  },
+  "source": "src/core/vk_helpers.py::smith_quench"
+}

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "sky-v4-ecology-terrain-0-1",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      128.0,
+      256.0,
+      706.0
+    ],
+    "max": [
+      192.0,
+      320.0,
+      775.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.ecology-terrain-0-1",
+      "owner": "D",
+      "revision": "32bdae98283940cd",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D tiled annex geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.0,
+            -42.0
+          ],
+          "max": [
+            64.0,
+            64.25,
+            1.149999976158142
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/ecology-terrain-0-1-support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4101",
+      "owner": "D",
+      "revision": "e159067608951ec8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4101",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.8440220556247624,
+            -3.5622664268222755,
+            0.0
+          ],
+          "max": [
+            3.313219692209618,
+            2.4450061348707304,
+            8.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "assetId": "uw.sky.annex.ecology-terrain-0-1",
+      "instanceId": "ecology-terrain-0-1",
+      "transform": {
+        "position": [
+          128.0,
+          256.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "ecology-tree-2",
+      "transform": {
+        "position": [
+          140.0,
+          282.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.5396320487339692,
+          0,
+          0.8419009751622687
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4101",
+      "instanceId": "ecology-tree-3",
+      "transform": {
+        "position": [
+          160.0,
+          300.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.7545709161345863,
+          0,
+          0.6562185097387998
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "ecology-tree-4",
+      "transform": {
+        "position": [
+          176.0,
+          288.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.9086334961158832,
+          0,
+          0.4175945039583582
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-1"
+    },
+    {
+      "assetId": "uw.sky.tree.4101",
+      "instanceId": "ecology-tree-9",
+      "transform": {
+        "position": [
+          148.0,
+          304.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.5451706430208982,
+          0,
+          -0.8383250980306985
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-1"
+    }
+  ]
+}
