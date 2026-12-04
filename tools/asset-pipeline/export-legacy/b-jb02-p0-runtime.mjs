@@ -55,7 +55,7 @@ try {
   const diag = async () => { await captureReady(); return page.evaluate(() => globalThis.__bLegacyCapture.runtime().diagnostics); };
   const probe = async (east, north) => { await captureReady(); return page.evaluate(([e, n]) => globalThis.__bLegacyCapture.obstructedAt(e, n), [east, north]); };
   const probeMany = async pts => { await captureReady(); return page.evaluate(list =>
-    list.map(([e, n]) => ({ e, n, ...globalThis.__bLegacyCapture.obstructedAt(e, n) })), pts);
+    list.map(([e, n]) => ({ e, n, ...globalThis.__bLegacyCapture.obstructedAt(e, n), s: globalThis.__bLegacyCapture.support(e, n) })), pts);
   };
   const probeSupport = async pts => { await captureReady(); return page.evaluate(list =>
     list.map(([e, n]) => ({ e, n, s: globalThis.__bLegacyCapture.support(e, n) })), pts);
@@ -95,24 +95,47 @@ try {
   //   forward f=(sin yaw, cos yaw), right r=(cos yaw, -sin yaw).
   // Pick the nearest of the eight real key mixtures for the desired bearing —
   // full 360° coverage, immune to imprecise synthetic look rotation.
-  async function steerMove(target, ms) {
+  async function steerMove(target, ms, avoided = new Set()) {
     const foot = (await rt()).foot;
     const vx = target.east - foot.east, vn = target.north - foot.north;
+    // Probe every legal keyboard octant against the real read-only legacy
+    // obstruction/support query. Nearest-bearing-only steering oscillates at
+    // sloped terrain edges; choose the short step with greatest real progress.
+    const f = { e: Math.sin(foot.yaw), n: Math.cos(foot.yaw) };
+    const r = { e: Math.cos(foot.yaw), n: -Math.sin(foot.yaw) };
+    const choices = [
+      { keys: ['w'], e: f.e, n: f.n }, { keys: ['s'], e: -f.e, n: -f.n },
+      { keys: ['a'], e: -r.e, n: -r.n }, { keys: ['d'], e: r.e, n: r.n },
+      { keys: ['w','a'], e: f.e-r.e, n: f.n-r.n }, { keys: ['w','d'], e: f.e+r.e, n: f.n+r.n },
+      { keys: ['s','a'], e: -f.e-r.e, n: -f.n-r.n }, { keys: ['s','d'], e: -f.e+r.e, n: -f.n+r.n },
+    ].map(c => { const l=Math.hypot(c.e,c.n); return {...c,e:c.e/l,n:c.n/l}; });
+    const probeDistance = 1.25;
+    const points = choices.map(c => [foot.east+c.e*probeDistance, foot.north+c.n*probeDistance]);
+    const probes = await probeMany(points);
+    const here = Math.hypot(vx,vn);
+    const legalProbe = p => p?.s?.supported && !p.s.obstructed && p.s.canEnter !== false
+      && !p.s.sceneryBlocked && !p.s.districtsBlocked && !p.s.forestBlocked && !p.s.streetscapeBlocked;
+    const safeChoices = choices.map((c,i) => ({c,p:probes[i],d:Math.hypot(target.east-points[i][0],target.north-points[i][1])}))
+      .filter(x => legalProbe(x.p) && Number.isFinite(x.p.s?.ground)
+        && x.p.s.ground <= foot.height + 0.43 && x.p.s.ground >= foot.height - 1.8
+        && !avoided.has(x.c.keys.join('+')))
+      .sort((a,b) => (a.d+Math.abs(a.p.s.ground-foot.height)*0.18)-(b.d+Math.abs(b.p.s.ground-foot.height)*0.18));
+    const reachable = safeChoices.filter(x => x.d < here + 0.75);
     const bearing = Math.atan2(vx, vn);
     let rel = bearing - foot.yaw;
     while (rel > Math.PI) rel -= 2 * Math.PI;
     while (rel < -Math.PI) rel += 2 * Math.PI;
-    const octant = Math.round(rel / (Math.PI / 4)); // -4..4
-    const octantKeys = {
-      '-4': ['s'], '-3': ['s', 'a'], '-2': ['a'], '-1': ['w', 'a'],
-      '0': ['w'], '1': ['w', 'd'], '2': ['d'], '3': ['s', 'd'], '4': ['s'],
-    };
-    const hold = octantKeys[String(octant)] ?? ['KeyW'];
+    const octant = Math.round(rel / (Math.PI / 4));
+    const octantKeys = {'-4':['s'],'-3':['s','a'],'-2':['a'],'-1':['w','a'],'0':['w'],'1':['w','d'],'2':['d'],'3':['s','d'],'4':['s']};
+    const hold = reachable[0]?.c.keys ?? safeChoices[0]?.c.keys ?? octantKeys[String(octant)] ?? ['w'];
     for (const key of hold) await page.keyboard.down(key);
-    // Fine steps near the goal: several entrances (crater doorway at N159) are
-    // one tile wide and need sub-metre corrections.
+    // Feedback loop re-probes after every sub-3m leg; tighter near entrances.
     const d = Math.hypot(target.east - foot.east, target.north - foot.north);
-    await page.waitForTimeout(d > 6 ? ms : Math.min(ms, 700));
+    // Respect the viewer's 0.43m rise/step rule by keeping keyboard pulses
+    // below one metre of nominal travel; long pulses can skip a legal stair
+    // sample and make an otherwise walkable contour look like a wall.
+    const pulseMs=d>8?220:d>2?130:d>.8?70:40;
+    await page.waitForTimeout(Math.min(ms,pulseMs));
     for (const key of hold) await page.keyboard.up(key);
     await page.waitForTimeout(120);
     return hold;
@@ -121,6 +144,8 @@ try {
   async function walkTo(target, { eps = 1.6, deadlineMs = 120000, label = '' } = {}) {
     const t0 = Date.now();
     let stuck = 0, sideFlip = 1, steps = 0, worseStreak = 0, prevD = Infinity;
+    const avoidUntil = new Map();
+    const feedback = [];
     while (Date.now() - t0 < deadlineMs) {
       const state = await rt();
       const foot = state.foot;
@@ -128,21 +153,27 @@ try {
       if (d < eps) return { ok: true, foot, steps, room: state.room };
       if (d > prevD + 1.5) worseStreak++; else worseStreak = 0;
       prevD = d;
-      await steerMove(target, 1800);
+      for (const [key,until] of avoidUntil) if (until <= steps) avoidUntil.delete(key);
+      const keys = await steerMove(target, 1800, new Set(avoidUntil.keys()));
       steps++;
       const after = await rt();
       const moved = Math.hypot(after.foot.east - foot.east, after.foot.north - foot.north);
+      feedback.push({ step: steps, keys, from: { east: foot.east, north: foot.north, height: foot.height },
+        to: { east: after.foot.east, north: after.foot.north, height: after.foot.height }, distance: +d.toFixed(2), moved: +moved.toFixed(2) });
+      if (feedback.length > 16) feedback.shift();
+      const afterD=Math.hypot(target.east-after.foot.east,target.north-after.foot.north);
+      if (afterD >= d-0.5) avoidUntil.set(keys.join('+'), steps+8);
       if (moved < 0.4) {
         stuck++;
         const side = (sideFlip = -sideFlip) > 0 ? 'd' : 'a';
         if (stuck % 3 === 2) await holdKey(side, 700);
         else if (stuck % 3 === 0) await holdKey('s', 500);
       } else stuck = 0;
-      if (stuck >= 8) return { ok: false, reason: 'stuck', foot: after.foot, steps, room: after.room };
-      if (worseStreak >= 5) return { ok: false, reason: 'diverging', foot: after.foot, steps, room: after.room };
+      if (stuck >= 8) return { ok: false, reason: 'stuck', foot: after.foot, steps, room: after.room, feedback };
+      if (worseStreak >= 5) return { ok: false, reason: 'diverging', foot: after.foot, steps, room: after.room, feedback };
     }
     const end = await rt();
-    return { ok: false, reason: 'deadline', foot: end.foot, steps, room: end.room };
+    return { ok: false, reason: 'deadline', foot: end.foot, steps, room: end.room, feedback };
   }
   async function waitFor(pred, { timeoutMs = 60000, intervalMs = 1500, desc = '' } = {}) {
     const t0 = Date.now();
@@ -154,6 +185,64 @@ try {
     }
     return { ok: false, value: await rt() };
   }
+  // Read-only A* over the viewer's live walkability/obstruction query. The
+  // resulting points are only steering targets; every metre is still walked
+  // and re-observed through trusted keyboard events (never a pose write).
+  async function planWalk(start, target) {
+    return page.evaluate(([s,t]) => {
+      const probe=(e,n)=>({...globalThis.__bLegacyCapture.obstructedAt(e,n),s:globalThis.__bLegacyCapture.support(e,n)});
+      const origin={e:s.east,n:s.north}, spacing=1;
+      const minE=Math.min(s.east,t.east)-8,maxE=Math.max(s.east,t.east)+8;
+      const minN=Math.min(s.north,t.north)-24,maxN=Math.max(s.north,t.north)+24;
+      const k=(x,y)=>`${x},${y}`,xy=(x,y)=>({east:origin.e+x*spacing,north:origin.n+y*spacing});
+      const bounds=(p)=>p.east>=minE&&p.east<=maxE&&p.north>=minN&&p.north<=maxN;
+      const cache=new Map(), sample=(x,y)=>{const id=k(x,y);if(!cache.has(id)){const p=xy(x,y);cache.set(id,bounds(p)?probe(p.east,p.north):null);}return cache.get(id);};
+      const walkable=p=>p?.supported&&!p.obstructed&&p.s?.canEnter!==false
+        &&!p.s?.sceneryBlocked&&!p.s?.districtsBlocked&&!p.s?.forestBlocked&&!p.s?.streetscapeBlocked;
+      const startCell={x:0,y:0}, goal=(p)=>Math.hypot(p.east-t.east,p.north-t.north)<=1.25;
+      const a=sample(0,0);if(!walkable(a))return {ok:false,reason:'start-not-walkable',samples:cache.size};
+      const heap=[];const push=(v)=>{heap.push(v);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p].f<=v.f)break;heap[i]=heap[p];i=p;}heap[i]=v;};
+      const pop=()=>{const root=heap[0],last=heap.pop();if(heap.length&&last){let i=0;while(true){let c=i*2+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=last.f)break;heap[i]=heap[c];i=c;}heap[i]=last;}return root;};
+      const startKey=k(0,0),g=new Map([[startKey,0]]),came=new Map(),closed=new Set();
+      const h=(x,y)=>Math.hypot(t.east-xy(x,y).east,t.north-xy(x,y).north);
+      push({x:0,y:0,f:h(0,0)});let found=null,expanded=0;
+      const dirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+      while(heap.length&&expanded<30000){const cur=pop(),ck=k(cur.x,cur.y);if(closed.has(ck))continue;closed.add(ck);expanded++;
+        const cp=xy(cur.x,cur.y);if(goal(cp)){found=cur;break;}const cs=sample(cur.x,cur.y);
+        for(const [dx,dy] of dirs){const nx=cur.x+dx,ny=cur.y+dy,nk=k(nx,ny);if(closed.has(nk))continue;const np=xy(nx,ny),ns=sample(nx,ny);if(!walkable(ns))continue;
+          const dh=ns.ground-cs.ground;if(dh>.43||dh< -1.8)continue;
+          if(dx&&dy){const xa=sample(cur.x+dx,cur.y),ya=sample(cur.x,cur.y+dy);if(!walkable(xa)||!walkable(ya))continue;}
+          const ng=g.get(ck)+Math.hypot(dx,dy)+Math.abs(dh)*.2;if(ng>=(g.get(nk)??Infinity))continue;g.set(nk,ng);came.set(nk,ck);push({x:nx,y:ny,f:ng+h(nx,ny)});
+        }
+      }
+      if(!found)return {ok:false,reason:'no-walkable-path',expanded,samples:cache.size};
+      const cells=[];let cur=k(found.x,found.y);cells.push(cur);while(cur!==startKey){cur=came.get(cur);if(!cur)return {ok:false,reason:'broken-parent-chain',expanded,samples:cache.size};cells.push(cur);}cells.reverse();
+      const pts=cells.map(id=>{const [x,y]=id.split(',').map(Number);return {x,y,...xy(x,y)};});
+      // Greedy string-pull across the verified grid. This removes hundreds of
+      // one-metre steering calls on open terrain while retaining support,
+      // obstruction, diagonal-corner, and per-step grade checks along every
+      // shortcut. The route is still traversed using keyboard input only.
+      const clear=(a,b)=>{
+        const distance=Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y)),steps=Math.ceil(distance*2);
+        let prev=null,prevGround;
+        for(let i=0;i<=steps;i++){
+          const t=i/steps,x=Math.round(a.x+(b.x-a.x)*t),y=Math.round(a.y+(b.y-a.y)*t),s=sample(x,y);
+          if(!walkable(s))return false;
+          if(prev){
+            const dx=x-prev.x,dy=y-prev.y;
+            if(Math.abs(dx)>1||Math.abs(dy)>1)return false;
+            if(dx&&dy){const sx=sample(prev.x+dx,prev.y),sy=sample(prev.x,prev.y+dy);if(!walkable(sx)||!walkable(sy))return false;}
+            const d=s.ground-prevGround;if(d>.43||d< -1.8)return false;
+          }
+          prev={x,y};prevGround=s.ground;
+        }
+        return true;
+      };
+      const route=[pts[0]];let at=0;
+      while(at<pts.length-1){let next=pts.length-1;while(next>at+1&&!clear(pts[at],pts[next]))next--;route.push(pts[next]);at=next;}
+      return {ok:true,expanded,samples:cache.size,cells:pts.length,waypoints:route.slice(1).map(({east,north})=>({east,north})),target:{east:t.east,north:t.north}};
+    }, [start,target]);
+  }
   async function jump(destination) {
     // Kept as a temporary call-site alias to avoid rewriting the five mature
     // scenario bodies in one risky diff. It is now a genuine spawn-to-site
@@ -164,12 +253,38 @@ try {
       '羊圈': { east: 70, north: 215 },
       '山口': { east: 290, north: 300 },
     };
-    const target = targets[destination];
-    if (!target) throw new Error(`No real walking route registered for ${destination}`);
     const start = await rt();
-    const route = await walkTo(target, { eps: 3.5, deadlineMs: 120000, label: `spawnTo:${destination}` });
-    if (!route.ok) throw new Error(`real spawn-to-site walk failed (${destination}): ${JSON.stringify({
-      ...route, input: (await diag()).inputState ?? null, pageErrors: errors.slice(-5),
+    const target = mode==='route-smoke'
+      ? {east:start.foot.east+8,north:start.foot.north+3}
+      : targets[destination];
+    if (!target) throw new Error(`No real walking route registered for ${destination}`);
+    const routePlan = await planWalk(start.foot, target);
+    if(!routePlan.ok)throw new Error(`read-only walk planner failed (${destination}): ${JSON.stringify(routePlan)}`);
+    const deadline=Date.now()+Number(process.env.P0_ROUTE_TIMEOUT_MS ?? 120000),legs=[];
+    let routeFoot=start.foot;
+    for(const [i,point] of routePlan.waypoints.entries()){
+      const leg=await walkTo(point,{eps:0.35,deadlineMs:Math.max(10000,Math.min(45000,deadline-Date.now())),label:`spawnTo:${destination}#${i}`});
+      legs.push({i,point,...leg});routeFoot=leg.foot;
+      // Persist bounded progress while the real walk is in flight. A browser,
+      // renderer, or isolated dev-server exit must not erase already observed
+      // route legs or the viewer's read-only rejection diagnostics.
+      if(i%8===7||!leg.ok){
+        const snapshot=await rt();
+        save(`j-b02-p0-${mode}-spawn-route-progress.json`,{mode,destination,startedAt:start,
+          plan:{expanded:routePlan.expanded,samples:routePlan.samples,cells:routePlan.cells,waypointCount:routePlan.waypoints.length},
+          completedLegs:legs.length,totalSteps:legs.reduce((n,l)=>n+(l.steps??0),0),lastLeg:{i,point,...leg},
+          final:routeFoot,runtimeDiagnostics:snapshot.diagnostics,pageErrors:errors.slice(-5)});
+      }
+      if(!leg.ok||Date.now()>=deadline)break;
+    }
+    const route={ok:Math.hypot(routeFoot.east-target.east,routeFoot.north-target.north)<3.5,foot:routeFoot,steps:legs.reduce((n,l)=>n+(l.steps??0),0),legs};
+    if (!route.ok) {
+      const finalRuntime=await rt();
+      save(`j-b02-p0-${mode}-spawn-route-failure.json`,{mode,destination,startedAt:start,plan:{expanded:routePlan.expanded,samples:routePlan.samples,cells:routePlan.cells,waypointCount:routePlan.waypoints.length},
+        final:route.foot,failedLegs:route.legs.filter(l=>!l.ok).map(l=>({...l,feedback:l.feedback?.slice(-16)})),totalSteps:route.steps,
+        runtimeDiagnostics:finalRuntime.diagnostics,pageErrors:errors.slice(-5)});
+      throw new Error(`real spawn-to-site walk failed (${destination}): ${JSON.stringify({
+      ...route,plan:routePlan,input: (await diag()).inputState ?? null, pageErrors: errors.slice(-5),
       keyEvents: await page.evaluate(() => window.__p0KeyEvents?.slice(-24) ?? []),
       support: await page.evaluate(([e, n]) => globalThis.__bLegacyCapture.support(e, n), [route.foot.east, route.foot.north]),
       neighbors: await page.evaluate(([e, n]) => [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [-2, 2], [2, -2], [2, 2]].map(([de, dn]) => ({
@@ -177,7 +292,8 @@ try {
         support: globalThis.__bLegacyCapture.support(e + de, n + dn),
         obstruction: globalThis.__bLegacyCapture.obstructedAt(e + de, n + dn),
       })), [route.foot.east, route.foot.north]),
-    })}`);
+      })}`);
+    }
     const end = await rt();
     if (Math.hypot(end.foot.east - target.east, end.foot.north - target.north) >= 3.5 || !end.foot) {
       throw new Error(`walk endpoint verification failed (${destination}): ${JSON.stringify(end.foot)}`);
@@ -201,8 +317,25 @@ try {
     writeFileSync(resolve(OUT_EVIDENCE, name), JSON.stringify(payload, null, 2));
   };
 
+  // ---------------- mode: route-smoke — bounded harness validation only ----------------
+  if (mode === 'route-smoke') {
+    const start=await rt(),target={east:start.foot.east+8,north:start.foot.north+3};
+    const plan=await planWalk(start.foot,target);
+    if(!plan.ok)throw new Error(`route-smoke planner failed: ${JSON.stringify(plan)}`);
+    const legs=[];let foot=start.foot;
+    for(const [i,point] of plan.waypoints.entries()){
+      const leg=await walkTo(point,{eps:.35,deadlineMs:12000,label:`route-smoke#${i}`});
+      legs.push({i,point,...leg});foot=leg.foot;
+      if(!leg.ok)break;
+    }
+    const final=await rt(),plannedEnd=plan.waypoints.at(-1)??start.foot,ok=Math.hypot(final.foot.east-plannedEnd.east,final.foot.north-plannedEnd.north)<1.25;
+    const evidence={mode,start:start.foot,target,plan:{expanded:plan.expanded,samples:plan.samples,cells:plan.cells,waypointCount:plan.waypoints.length},legs,final:final.foot,diagnostics:final.diagnostics,pageErrors:errors};
+    save('j-b02-route-smoke.json',evidence);
+    console.log('B_ROUTE_SMOKE',JSON.stringify({ok,waypoints:plan.waypoints.length,start:start.foot,end:final.foot}));
+    if(!ok)throw new Error(`route-smoke did not reach target: ${JSON.stringify(evidence)}`);
+  }
   // ---------------- mode: cable — real ride both directions ----------------
-  if (mode === 'cable') {
+  else if (mode === 'cable') {
     const log = { mode, startedAt: new Date().toISOString(), rides: [] };
     await jump('火车站'); // (526,305)
     // Walk south→north to the surveyed base dock (526,329,h26).
@@ -426,6 +559,8 @@ try {
       const exited = afterOut.east > fenceX + 4;
       crossings.push({ kind: 'road-gap-both-ways', n: gapN, entered: crossedIn, exited, trapped: crossedIn && !exited, feet: { in: afterIn, out: afterOut }, inLegsOk: inLegs.filter(l => l.ok).length, outLegsOk: outLegs.filter(l => l.ok).length });
       console.log('B_FENCE_CROSS', JSON.stringify(crossings.at(-1)).slice(0, 240));
+      log.crossings=crossings;
+      save('j-b02-p0-fence-progress.json',log);
     }
     // Fenced rejection: reset to the entrance, then push real W against a
     // blocked point north of the road gap.
@@ -457,7 +592,7 @@ try {
     log.finishedAt = new Date().toISOString();
     log.errors = errors.slice(0, 12);
     save('j-b02-p0-fence.json', log);
-    console.log('B_FENCE_DONE', JSON.stringify({ line: log.fenceLine, gap: log.roadGap, crossings: crossings.map(c => ({ kind: c.kind, entered: c.entered, exited: c.existed, blocked: c.blocked, trapped: c.trapped })), pockets: pockets.map(p => ({ endN: p.endN, isolated: p.isolated })) }));
+    console.log('B_FENCE_DONE', JSON.stringify({ line: log.fenceLine, gap: log.roadGap, crossings: crossings.map(c => ({ kind: c.kind, entered: c.entered, exited: c.exited, blocked: c.blocked, trapped: c.trapped })), pockets: pockets.map(p => ({ endN: p.endN, isolated: p.isolated })) }));
   }
 
   // ---------------- mode: rear — bidirectional seam walk + presence acceptance ----------------
