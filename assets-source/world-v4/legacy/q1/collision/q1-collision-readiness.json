@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-collision-readiness.mjs",
+  "line": "Q1",
+  "task": "Q1-03",
+  "frozenAt": "2026-12-05T09:49:06.822Z",
+  "scope": "crater + mountain collision-missing assets that must not be fabricated",
+  "summary": {
+    "targets": 6,
+    "expected": 6,
+    "byStatus": {
+      "adapter-missing-key": 4,
+      "needs-ab-ruling": 1,
+      "adapter-terrainAt-ready": 1
+    },
+    "sidecarsEmitted": 0,
+    "unresolvedRemain": 6
+  },
+  "adapterEvidence": {
+    "captureAdapter": "tools/voxel-tavern/town-blockout/legacy-capture-adapter.ts",
+    "supportDataReads": [
+      "userData.floors",
+      "userData.colliders",
+      "userData.anchors"
+    ],
+    "terrainHook": "terrainAt(east, north) -> { height, walkable, ready }",
+    "defaultChunksInCaptureTool": [
+      "town-core.chunk.json",
+      "town-street.chunk.json",
+      "town-landmark.chunk.json"
+    ],
+    "conclusion": "Current supportData only projects userData.floors/colliders/anchors; the six targets author collision in internal closures or terrain, so no sidecar can be captured without a hook patch."
+  },
+  "hookPatchRequest": {
+    "owner": "AB",
+    "file": "tools/voxel-tavern/town-blockout/legacy-capture-adapter.ts",
+    "minimalChange": "In supportData(), also project userData.bR30PhysicalSolids and userData.bCollisionSolids into floors/colliders world boxes; expose userData.anchors for cloudStoneRingAnchor-style anchors. No production behavior change; capture-gated by ?bCapture=1.",
+    "artifacts": [
+      "assets-source/world-v4/legacy/q1/collision/q1-hook-patch-request.md"
+    ]
+  },
+  "assets": [
+    {
+      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+      "sourceExists": true,
+      "sourceLines": 229,
+      "glbUri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb",
+      "glbSha256_16": "80075de261851544",
+      "registryRevision": "80075de261851544",
+      "collisionUri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+      "instancePositionENH": [
+        2,
+        -0.5500001907348633,
+        10.738140165805817
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -13.439999997615814,
+          -10.470000177621841,
+          -2.113563098013401
+        ],
+        "max": [
+          13.439999997615814,
+          10.470000177621841,
+          2.113563098013401
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -11.44,
+          -11.02,
+          8.624577
+        ],
+        "max": [
+          15.44,
+          9.92,
+          12.851703
+        ]
+      },
+      "authoredCollision": {
+        "kind": "userData-physical-solids",
+        "symbols": [
+          {
+            "name": "solids",
+            "line": 145,
+            "category": "const"
+          },
+          {
+            "name": "bR30PhysicalSolids",
+            "line": 156,
+            "category": "userData"
+          },
+          {
+            "name": "bR30PhysicalSolids",
+            "line": 156,
+            "category": "solids"
+          }
+        ],
+        "dependencies": []
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bR30PhysicalSolids",
+        "action": "extend supportData to project userData.bR30PhysicalSolids into world-space colliders",
+        "ruling": "physical lamp posts/shafts must block; do not emit terrain-only floors over them"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+      "sourceExists": true,
+      "sourceLines": 240,
+      "glbUri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb",
+      "glbSha256_16": "377916c92a436a23",
+      "registryRevision": "377916c92a436a23",
+      "collisionUri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+      "instancePositionENH": [
+        2.739091295748949,
+        -0.19268611073493958,
+        -20.816823326051235
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -47.100909162312746,
+          -47.69329985976219,
+          -14.203176982700825
+        ],
+        "max": [
+          47.100909162312746,
+          47.69329985976219,
+          14.203176982700825
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -44.361818,
+          -47.885986,
+          -35.02
+        ],
+        "max": [
+          49.84,
+          47.500614,
+          -6.613646
+        ]
+      },
+      "authoredCollision": {
+        "kind": "decorative-no-authored-collision",
+        "symbols": [],
+        "dependencies": []
+      },
+      "captureReadiness": {
+        "status": "needs-ab-ruling",
+        "hookKey": null,
+        "action": "AB rules whether these repeated props need collision; builder exposes no floors/colliders/blocked()",
+        "ruling": "do not invent collision for dressing; if none is required, close as decorative"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "domainId": "mountain",
+      "chunkId": "front-ridge",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+      "sourceExists": true,
+      "sourceLines": 374,
+      "glbUri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+      "glbSha256_16": "e8f38a577e8a0616",
+      "registryRevision": "e8f38a577e8a0616",
+      "collisionUri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+      "instancePositionENH": [
+        320,
+        746,
+        164.83700561523438
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -300,
+          -54,
+          -224.83700561523438
+        ],
+        "max": [
+          300,
+          54,
+          224.83700561523438
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          20,
+          692,
+          -60
+        ],
+        "max": [
+          620,
+          800,
+          389.674011
+        ]
+      },
+      "authoredCollision": {
+        "kind": "visual-shell-terrain-truth",
+        "symbols": [
+          {
+            "name": "FRONT_RIDGE_PROXY",
+            "line": 22,
+            "category": "const"
+          },
+          {
+            "name": "surfaceSurvey",
+            "line": 288,
+            "category": "userData"
+          },
+          {
+            "name": "shader",
+            "line": 317,
+            "category": "userData"
+          },
+          {
+            "name": "shader",
+            "line": 341,
+            "category": "userData"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-front-ridge-surface.ts",
+            "symbols": [
+              {
+                "name": "FRONT_RIDGE_PALETTE",
+                "line": 12,
+                "category": "const"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-terrainAt-ready",
+        "hookKey": "terrainAt",
+        "action": "sample canonical terrainAt inside the AABB; never use the proxy shell mesh as collision",
+        "ruling": "source comment states the shell is not the terrain truth; collisions come from grid.heightAt"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+      "sourceExists": true,
+      "sourceLines": 119,
+      "glbUri": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
+      "glbSha256_16": "ab94609d4cf6e5a6",
+      "registryRevision": "ab94609d4cf6e5a6",
+      "collisionUri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+      "instancePositionENH": [
+        12.226748554036021,
+        -16.640000343322754,
+        350.39978418592364
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -24.193252505734563,
+          -4.826504562050104,
+          -3.7447976106777787
+        ],
+        "max": [
+          24.193252505734563,
+          4.826504562050104,
+          3.7447976106777787
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -11.966504,
+          -21.466505,
+          346.654987
+        ],
+        "max": [
+          36.420001,
+          -11.813496,
+          354.144582
+        ]
+      },
+      "authoredCollision": {
+        "kind": "blocked-fn-and-anchor",
+        "symbols": [
+          {
+            "name": "blocked",
+            "line": 85,
+            "category": "function"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-ring.ts",
+            "symbols": [
+              {
+                "name": "cloudStoneRingAnchor",
+                "line": 16,
+                "category": "const"
+              },
+              {
+                "name": "blocked",
+                "line": 143,
+                "category": "function"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-furnishings.ts",
+            "symbols": [
+              {
+                "name": "blocked",
+                "line": 230,
+                "category": "function"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bCollisionSolids + anchors",
+        "action": "expose ring/furnishing solids and cloudStoneRingAnchor via userData for capture",
+        "ruling": "builder returns blocked()/inspect() but no userData boxes; capture cannot see it yet"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+      "sourceExists": true,
+      "sourceLines": 89,
+      "glbUri": "glb/uw.mountain.main-summit.wing-rack.01.glb",
+      "glbSha256_16": "1bf67dd816ec0f3a",
+      "registryRevision": "1bf67dd816ec0f3a",
+      "collisionUri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+      "instancePositionENH": [
+        67.9142500013113,
+        1016.1,
+        801.1700000088662
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -0.4557499986887029,
+          -1.899999961256981,
+          -1.1700000088661227
+        ],
+        "max": [
+          0.45574999868869953,
+          1.899999961256981,
+          1.1700000088661682
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          67.4585,
+          1014.2,
+          800
+        ],
+        "max": [
+          68.37,
+          1018,
+          802.34
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-physical-solids",
+        "symbols": [
+          {
+            "name": "frameColliders",
+            "line": 30,
+            "category": "solids"
+          },
+          {
+            "name": "wingCollider",
+            "line": 58,
+            "category": "const"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "src/shared/summit-wing-pickup.ts",
+            "symbols": [
+              {
+                "name": "isWithinSummitWingRackReach",
+                "line": 7,
+                "category": "function"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bCollisionSolids",
+        "action": "expose frameColliders + wing collider via userData so supportData can world-transform them",
+        "ruling": "frameColliders stay internal to the builder; no userData key exists to capture"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "domainId": "mountain",
+      "chunkId": "north-ridge",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+      "sourceExists": true,
+      "sourceLines": 133,
+      "glbUri": "glb/uw.mountain.north-ridge.middle-station.01.glb",
+      "glbSha256_16": "cb5038b245d0931e",
+      "registryRevision": "cb5038b245d0931e",
+      "collisionUri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+      "instancePositionENH": [
+        439.989990234375,
+        520,
+        141.6374981701374
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -6.0350024700164795,
+          -4.225024402141571,
+          -2.157503053545952
+        ],
+        "max": [
+          6.0350024700164795,
+          4.225024402141571,
+          2.157503053545952
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          433.954988,
+          515.774976,
+          139.479995
+        ],
+        "max": [
+          446.024993,
+          524.225024,
+          143.795001
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-physical-solids-and-surface",
+        "symbols": [
+          {
+            "name": "middleStationSurfaceAt",
+            "line": 19,
+            "category": "function"
+          },
+          {
+            "name": "solids",
+            "line": 36,
+            "category": "solids"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-350-terrain.ts",
+            "symbols": [
+              {
+                "name": "northRidgeCableAnchors",
+                "line": 10,
+                "category": "const"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/front-ridge-switchback-road.ts",
+            "symbols": [
+              {
+                "name": "anchors",
+                "line": 151,
+                "category": "const"
+              },
+              {
+                "name": "isAnchor",
+                "line": 159,
+                "category": "const"
+              },
+              {
+                "name": "noBatch",
+                "line": 684,
+                "category": "userData"
+              },
+              {
+                "name": "STATION_BOARD_TEXTS",
+                "line": 744,
+                "category": "const"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bCollisionSolids + middleStationSurfaceAt",
+        "action": "expose station solids and the authored surfaceAt function for canonical floors",
+        "ruling": "solids and surfaceAt are internal; supportData sees neither"
+      },
+      "sidecarEmitted": false
+    }
+  ]
+}
