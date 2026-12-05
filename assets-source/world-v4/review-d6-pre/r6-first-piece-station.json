@@ -1,0 +1,892 @@
+{
+  "version": "R6-first-piece-offline-v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceHashes": {
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7",
+    "assets-source/world-v4/review-d6-pre/activities-candidate.json": "044de2a1ddacf3dcbe10efddf75220880f7239540a1a47f1dae0b942a4bb706e"
+  },
+  "domainReference": "weiyang-hub",
+  "coreGroups": [
+    "sealed-canonical-approach",
+    "deck--6",
+    "expedition-outfit",
+    "expedition-outfit-airlock",
+    "port-common"
+  ],
+  "groupSets": {
+    "sealed-canonical-approach": {
+      "role": "fixed closed legacy boundary",
+      "instances": [
+        "r4-canonical-cap",
+        "r4-lower-approach",
+        "r4-west-vestibule--6"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/sealed-canonical-approach"
+    },
+    "deck--6": {
+      "role": "always-required corridor shell within active deck",
+      "instances": [
+        "landing--6",
+        "r5-close-sign-cargo-sorting",
+        "r5-close-sign-engine-reserve",
+        "r5-close-sign-expedition-outfit",
+        "r5-close-sign-repair-tools",
+        "spine--6",
+        "west-leaf--6--1",
+        "west-leaf--6-1"
+      ],
+      "P": [
+        "cargo-sorting",
+        "repair-tools",
+        "engine-reserve",
+        "expedition-outfit",
+        "stair--6"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/deck--6"
+    },
+    "expedition-outfit": {
+      "role": "interior",
+      "instances": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-10",
+        "expedition-outfit-11",
+        "expedition-outfit-12",
+        "expedition-outfit-13",
+        "expedition-outfit-14",
+        "expedition-outfit-15",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7",
+        "expedition-outfit-8",
+        "expedition-outfit-9"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/expedition-outfit"
+    },
+    "expedition-outfit-airlock": {
+      "role": "interior",
+      "instances": [
+        "core-catwalk--6",
+        "expedition-outfit-airlock",
+        "outfit-airlock-left",
+        "outfit-airlock-right"
+      ],
+      "P": [
+        "deck--6",
+        "port-common"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/expedition-outfit-airlock"
+    },
+    "port-common": {
+      "role": "always-required port corridor and pressure gates",
+      "instances": [
+        "dock-outer-airlock-left",
+        "dock-outer-airlock-right",
+        "port-connector",
+        "port-dock-spine"
+      ],
+      "P": [
+        "expedition-outfit-airlock",
+        "exterior-interceptor",
+        "exterior-escort",
+        "exterior-expedition",
+        "exterior-transport-engineering"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/port-common"
+    },
+    "exterior-expedition": {
+      "role": "actual exterior hull, glass, docking deck, aft apron/bulkhead and pressure leaf",
+      "instances": [
+        "port-dock-expedition",
+        "port-expedition-cabin-13",
+        "port-expedition-cabin-15",
+        "port-expedition-cabin-16",
+        "port-expedition-cabin-17",
+        "port-expedition-exterior",
+        "port-expedition-r4-engine-bank"
+      ],
+      "P": [
+        "port-common"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/exterior-expedition"
+    },
+    "corridor-expedition": {
+      "role": "actual open corridor and bulkheads",
+      "instances": [
+        "port-expedition-cabin-0",
+        "port-expedition-cabin-1",
+        "port-expedition-cabin-10",
+        "port-expedition-cabin-11",
+        "port-expedition-cabin-2",
+        "port-expedition-cabin-3"
+      ],
+      "P": [
+        "habitat-expedition",
+        "cockpit-expedition",
+        "exterior-expedition"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/corridor-expedition"
+    },
+    "habitat-expedition": {
+      "role": "actual habitat bays and props; no invented occluding door",
+      "instances": [
+        "port-expedition-cabin-14",
+        "port-expedition-cabin-4",
+        "port-expedition-cabin-5",
+        "port-expedition-cabin-6",
+        "port-expedition-cabin-7",
+        "port-expedition-cabin-8",
+        "port-expedition-cabin-9"
+      ],
+      "P": [
+        "corridor-expedition",
+        "exterior-expedition",
+        "cockpit-expedition"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/habitat-expedition"
+    },
+    "cockpit-expedition": {
+      "role": "full original 491434 triangle cockpit-body (includes exterior forward shell)",
+      "instances": [
+        "port-expedition-cabin-12"
+      ],
+      "P": [
+        "corridor-expedition",
+        "habitat-expedition",
+        "exterior-expedition"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/cockpit-expedition"
+    },
+    "sealed-tremor-approach": {
+      "role": "fixed closed source boundary",
+      "instances": [
+        "r4-middle-elbow",
+        "r4-middle-first",
+        "r4-tremor-cap",
+        "r4-tremor-tail",
+        "r4-tremor-tube-0",
+        "r4-tremor-tube-1",
+        "r4-tremor-tube-2",
+        "r4-tremor-tube-3",
+        "r4-tremor-tube-4",
+        "r4-west-vestibule-0"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "mountAllowed": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/groups/sealed-tremor-approach"
+    }
+  },
+  "coreResourceClosure": {
+    "placementIds": [
+      "core-catwalk--6",
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right",
+      "expedition-outfit-0",
+      "expedition-outfit-1",
+      "expedition-outfit-10",
+      "expedition-outfit-11",
+      "expedition-outfit-12",
+      "expedition-outfit-13",
+      "expedition-outfit-14",
+      "expedition-outfit-15",
+      "expedition-outfit-2",
+      "expedition-outfit-3",
+      "expedition-outfit-4",
+      "expedition-outfit-5",
+      "expedition-outfit-6",
+      "expedition-outfit-7",
+      "expedition-outfit-8",
+      "expedition-outfit-9",
+      "expedition-outfit-airlock",
+      "landing--6",
+      "outfit-airlock-left",
+      "outfit-airlock-right",
+      "port-connector",
+      "port-dock-spine",
+      "r4-canonical-cap",
+      "r4-lower-approach",
+      "r4-west-vestibule--6",
+      "r5-close-sign-cargo-sorting",
+      "r5-close-sign-engine-reserve",
+      "r5-close-sign-expedition-outfit",
+      "r5-close-sign-repair-tools",
+      "spine--6",
+      "west-leaf--6--1",
+      "west-leaf--6-1"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.crate_a",
+      "uw.alien.shared-r2.entry-frame",
+      "uw.alien.shared-r2.entry-landing",
+      "uw.alien.shared-r2.entry-leaf",
+      "uw.alien.shared-r2.hab_bay",
+      "uw.alien.shared-r2.locker",
+      "uw.alien.shared-r2.rack",
+      "uw.alien.shared-r2.rear-endcap",
+      "uw.space.fleet-r3.hangar-approach-spine",
+      "uw.space.weiyang-expedition-r3.core-catwalk",
+      "uw.space.weiyang-expedition-r3.expedition-room",
+      "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "uw.space.weiyang-expedition-r3.port-connector",
+      "uw.space.weiyang-expedition-r3.r4-lower-approach",
+      "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+      "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+      "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "uw.space.weiyang-service-r2.stair-entry-landing",
+      "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
+    ],
+    "visualUris": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/d-materials-r5/station-signage.png",
+      "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+      "/models/world-v4/space/tls-v1/crate_a.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "/models/world-v4/space/tls-v1/locker.glb",
+      "/models/world-v4/space/tls-v1/rack.glb",
+      "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+      "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+      "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+      "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb"
+    ],
+    "supportReferences": [
+      "/models/world-v4/d-materials-r5/station-signage.png",
+      "/models/world-v4/space/tls-v1/crate_a.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "/models/world-v4/space/tls-v1/locker.glb",
+      "/models/world-v4/space/tls-v1/rack.glb",
+      "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.outfit-airlock-leaf.json",
+      "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.r4-sealed-interface-cap.json",
+      "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json",
+      "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+      "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+      "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
+    ],
+    "visualBytes": 2890625,
+    "supportBytes": 3036979,
+    "closedDynamicIds": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right",
+      "expedition-outfit-15",
+      "outfit-airlock-left",
+      "outfit-airlock-right",
+      "west-leaf--6--1",
+      "west-leaf--6-1"
+    ],
+    "mountAllowed": false
+  },
+  "boundaryClosedLeafResourceClosure": {
+    "placementIds": [
+      "cargo-sorting-15",
+      "engine-reserve-15",
+      "port-escort-cabin-17",
+      "port-expedition-cabin-17",
+      "port-interceptor-cabin-17",
+      "port-transport-engineering-cabin-17",
+      "repair-tools-15"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.entry-leaf",
+      "uw.space.fleet-r3.aft-pressure-leaf"
+    ],
+    "visualUris": [
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb"
+    ],
+    "supportReferences": [
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json"
+    ],
+    "visualBytes": 207268,
+    "supportBytes": 207825,
+    "closedDynamicIds": [
+      "cargo-sorting-15",
+      "engine-reserve-15",
+      "port-escort-cabin-17",
+      "port-expedition-cabin-17",
+      "port-interceptor-cabin-17",
+      "port-transport-engineering-cabin-17",
+      "repair-tools-15"
+    ],
+    "mountAllowed": false
+  },
+  "deferredShipNear": {
+    "placementIds": [
+      "port-dock-expedition",
+      "port-expedition-cabin-0",
+      "port-expedition-cabin-1",
+      "port-expedition-cabin-10",
+      "port-expedition-cabin-11",
+      "port-expedition-cabin-12",
+      "port-expedition-cabin-13",
+      "port-expedition-cabin-14",
+      "port-expedition-cabin-15",
+      "port-expedition-cabin-16",
+      "port-expedition-cabin-17",
+      "port-expedition-cabin-2",
+      "port-expedition-cabin-3",
+      "port-expedition-cabin-4",
+      "port-expedition-cabin-5",
+      "port-expedition-cabin-6",
+      "port-expedition-cabin-7",
+      "port-expedition-cabin-8",
+      "port-expedition-cabin-9",
+      "port-expedition-exterior",
+      "port-expedition-r4-engine-bank"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.bulkhead",
+      "uw.alien.shared-r2.cockpit-body",
+      "uw.alien.shared-r2.cockpit-glazing",
+      "uw.alien.shared-r2.corr_bay",
+      "uw.alien.shared-r2.hab_bay",
+      "uw.space.fleet-r3.aft-dock-apron",
+      "uw.space.fleet-r3.aft-dock-bulkhead",
+      "uw.space.fleet-r3.aft-pressure-leaf",
+      "uw.space.fleet-r3.cabin-props-refit",
+      "uw.space.fleet-r3.dock-deck",
+      "uw.space.fleet-r3.expedition-hull",
+      "uw.space.fleet-r3.expedition-r4-engines"
+    ],
+    "visualUris": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "/models/world-v4/space/tls-v1/shared/kit_ao.png"
+    ],
+    "supportReferences": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+      "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json"
+    ],
+    "visualBytes": 22185215,
+    "supportBytes": 24848579,
+    "closedDynamicIds": [
+      "port-expedition-cabin-17"
+    ],
+    "mountAllowed": false
+  },
+  "deferredShipFar": {
+    "placementIds": [
+      "port-dock-expedition",
+      "port-expedition-cabin-13",
+      "port-expedition-cabin-15",
+      "port-expedition-cabin-16",
+      "port-expedition-cabin-17",
+      "port-expedition-exterior",
+      "port-expedition-r4-engine-bank"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.cockpit-glazing",
+      "uw.space.fleet-r3.aft-dock-apron",
+      "uw.space.fleet-r3.aft-dock-bulkhead",
+      "uw.space.fleet-r3.aft-pressure-leaf",
+      "uw.space.fleet-r3.dock-deck",
+      "uw.space.fleet-r3.expedition-hull",
+      "uw.space.fleet-r3.expedition-r4-engines"
+    ],
+    "visualUris": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb"
+    ],
+    "supportReferences": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json"
+    ],
+    "visualBytes": 307089,
+    "supportBytes": 599236,
+    "closedDynamicIds": [
+      "port-expedition-cabin-17"
+    ],
+    "mountAllowed": false
+  },
+  "ship": "expedition",
+  "farPolicy": "replacement visual only; full cockpit near restored exclusively; S independent; no eager traversal/preload",
+  "blockedNeighborGroups": [
+    "cargo-sorting",
+    "engine-reserve",
+    "exterior-escort",
+    "exterior-expedition",
+    "exterior-interceptor",
+    "exterior-transport-engineering",
+    "repair-tools",
+    "stair--6"
+  ],
+  "portalRecords": [
+    {
+      "id": "hatch-interceptor",
+      "from": "port-common",
+      "to": "habitat-interceptor",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/0"
+    },
+    {
+      "id": "hatch-escort",
+      "from": "port-common",
+      "to": "habitat-escort",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/1"
+    },
+    {
+      "id": "hatch-expedition",
+      "from": "port-common",
+      "to": "habitat-expedition",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/2"
+    },
+    {
+      "id": "hatch-transport-engineering",
+      "from": "port-common",
+      "to": "habitat-transport-engineering",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/3"
+    },
+    {
+      "id": "room-cargo-sorting",
+      "from": "deck--6",
+      "to": "cargo-sorting",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/4"
+    },
+    {
+      "id": "room-repair-tools",
+      "from": "deck--6",
+      "to": "repair-tools",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/5"
+    },
+    {
+      "id": "room-engine-reserve",
+      "from": "deck--6",
+      "to": "engine-reserve",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/6"
+    },
+    {
+      "id": "room-expedition-outfit",
+      "from": "deck--6",
+      "to": "expedition-outfit",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/7"
+    },
+    {
+      "id": "port-pressure-vestibule",
+      "from": "expedition-outfit-airlock",
+      "to": "port-common",
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/16"
+    },
+    {
+      "id": "sealed-canonical",
+      "from": null,
+      "to": null,
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/17"
+    },
+    {
+      "id": "sealed-tremor",
+      "from": null,
+      "to": null,
+      "closedDefault": true,
+      "enabled": false,
+      "sourceRef": "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json#/portals/18"
+    }
+  ],
+  "protected": {
+    "canonical": {
+      "actualOldBoundsENH": {
+        "max": [
+          350.08,
+          302.645,
+          9.76
+        ],
+        "min": [
+          201.92,
+          203.76,
+          -6.16
+        ]
+      },
+      "centerENH": [
+        256,
+        256,
+        0
+      ],
+      "decks": [
+        -6,
+        0,
+        6
+      ],
+      "oldGatePermissionsUnchanged": true,
+      "oldPortsENH": {
+        "bridge": [
+          256,
+          294,
+          6
+        ],
+        "broadcast": [
+          218,
+          256,
+          0
+        ],
+        "captain": [
+          294,
+          256,
+          6
+        ],
+        "docking": [
+          256,
+          294,
+          0
+        ],
+        "reactor": [
+          256,
+          218,
+          -6
+        ]
+      },
+      "originalFiveCabinsUnchanged": true,
+      "outerRadius": 40,
+      "sealedLowerNorthENH": [
+        256,
+        296,
+        -6
+      ]
+    },
+    "endpoints": [
+      {
+        "id": "canonical",
+        "newCapWorldENH": [
+          256,
+          296.8,
+          -6
+        ],
+        "oldSealedWallWorldENH": [
+          256,
+          296,
+          -6
+        ],
+        "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+      },
+      {
+        "id": "tremor",
+        "newCapWorldENH": [
+          393,
+          310,
+          0
+        ],
+        "originalInnerAirlockWorldENH": [
+          406.5,
+          310,
+          0
+        ],
+        "originalVisibleWestWallWorldENH": [
+          399.125,
+          310,
+          0
+        ],
+        "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+      }
+    ],
+    "sourceRef": "assets-source/world-v4/review-d6-pre/activities-candidate.json#/stationProtectedInterfaces"
+  },
+  "coordinateRoundtrip": [
+    {
+      "world": [
+        256,
+        296.8,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 296.8,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        320,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 320,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        371,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 371,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        387,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 387,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        409.24,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 409.24,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        419.34,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 419.34,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        422,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 422,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        256,
+        422,
+        -6
+      ],
+      "local": {
+        "east": 256,
+        "north": 422,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274,
+        422,
+        -6
+      ],
+      "local": {
+        "east": 274,
+        "north": 422,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274,
+        434.12,
+        -6
+      ],
+      "local": {
+        "east": 274,
+        "north": 434.12,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274,
+        437.6,
+        -6
+      ],
+      "local": {
+        "east": 274,
+        "north": 437.6,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274,
+        448.05,
+        -6
+      ],
+      "local": {
+        "east": 274,
+        "north": 448.05,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274.92,
+        448.05,
+        -6
+      ],
+      "local": {
+        "east": 274.92,
+        "north": 448.05,
+        "height": 2
+      }
+    },
+    {
+      "world": [
+        274.92,
+        448.53,
+        -6
+      ],
+      "local": {
+        "east": 274.92,
+        "north": 448.53,
+        "height": 2
+      }
+    }
+  ],
+  "sealedTremorGroup": "deferred; original source wall and cap retained; no traversal",
+  "authority": "original docking cabin and story permission only; all new gates unbound; no new entry; no recursive P loading"
+}
