@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `328ee450d1bf0d30df1d3daa753770a0cf13d414` (A15 traversal-gate owner isolation, atop A22 accepted-target residency; pushed).
+- Functional candidate HEAD: `2d41e79940109d42add32adc1a994ebf7fc1f6ba` (A15 traversal-gate ownership + failed S tier rollback, atop A22 accepted-target residency; pushed).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -30,6 +30,8 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A22验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-domain-transition-worksets.test.ts tests/world-domain-transfer-client.test.ts tests/town-presence-accepted-domain.test.ts` 13/13通过；`git diff --check`通过。保持PARTIAL：当前现有router没有转场preflight/prepare协议，target workset只能在服务端accepted并提供权威landing后准备，尚不能达到严格prepare→server commit顺序；无真实浏览器双访客目标加载/失败回退/资源释放记录。
 - A15工包实现：DomainLoader不再用`SupportIndex.clearTraversalGates()`全局清空，而只替换/移除自己登记的`domain-loader:<chunkId>` gate；exitDomain也只注销本loader持有的gate，避免双域/其他owner门控被误清。
 - A15验证：`node --import tsx --test tests/world-v4/runtime.test.ts` 40/40通过；加入独立`other-owner:closed-frontier`负对照，stream更新及域退出后仍保持阻挡；`node tools/run.mjs check` exit 0，`git diff --check` exit 0。A15仍PARTIAL，尚缺多owner真实host/域楼层联机验证和A11/A12 provider生产接线。
+- A15新增事务修复：此前`atomicSwap`在注册新S provider失败时已经释放旧chunk S/V，失败回滚会留下旧`slot.mounted`引用但实际无支撑。现在先挂载staged V并尝试S切换；S注册失败时撤销新S并重建旧S lease、保留旧视觉；全部成功才释放旧V/container leases。回归用重复surface ID触发真实注册失败负例。
+- A15新增验证：`node --import tsx --test tests/world-v4/runtime.test.ts` 41/41通过，明确验证失败替换后旧mounted对象、原场景root及旧地面支撑保持；`node tools/run.mjs check` exit 0，`git diff --check` exit 0。仍无真实浏览器GPU/双域资源计数证明，维持PARTIAL。
 
 ## 61项状态
 
@@ -42,7 +44,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A13|A12|TODO|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|待启动|按依赖选下一个可执行工包|
 |A14|A12|PARTIAL|D52动态及C交通/门状态S接口；真实yawPivot、连续扫掠、closed/open原子更新|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
-|A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|本轮修复loader全局clear gates：仅维护自身ID；runtime40/40含其他owner闭门负例，typecheck通过|补多owner生产host/真实域及楼层验证；继续A11/A12精确支撑|
+|A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|本轮修复全局clear gates及失败S注册回滚；runtime41/41含其它owner闭门和旧tier保留负例，typecheck通过|补多owner生产host/真实域及楼层验证；继续A11/A12精确支撑|
 |A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A17|A11,A12,A13,A14,A15,A16|TODO|形成稳定公共接口与自动适配校验、按源选择输出S/V/动态覆盖矩阵|待启动|按依赖选下一个可执行工包|
 |A21|A03,A15|PARTIAL|去除formal-presence固定wireDomain=town；复用旧router/codec/endpoint/session，host消费accepted|动态域/revision + registry allowlist；候选host consumed server landing；check、client15/15、server10/10|双真实访客跨域accepted/拒绝和恢复；按真实frame回到目标S域，未达ready保持gate|
