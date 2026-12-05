@@ -1,6 +1,13 @@
 # D6-pre → 总控 / AB / C
 以同目录 REVIEW.md 为本轮唯一回执。原 D R5 22包704分片已冻结，选择仍在 review-d-r3/selection.json + integrity.json。只读审查，不直接导入游戏。固定AB 1f451eec5。D 分支 v4-sky-space，禁止直接 merge integration/release、开旧墙、改旧权限。
 
+## 最新实测增量（优先阅读）
+REVIEW.md 新版公共契约章节及五份 ab-*.json 回执为本次续建证据。D提交 ddf9b6c24 / 6c44e9df6 / 5cb30efb2 / 210a565f9 / dfe71d25a；AB代码固定75a6f8c7、fb73264e，93a883a3仅文档。公共编译704分片、806资产、2529放置通过；631个sidecar有至少一种公共契约实测（含明确纯视觉），175未进入样件，不能理解为631完整物理通过。
+- AB优先修复共享定义owner/dependency冲突误接受；继续原网格/BSP/动态及实际房室流送、共享S的placement scope。
+- C固定donor收件已确认，保留6门权威与扫掠验证，不覆盖C原版。
+- 总控裁定旧域范围、旧返程、正式逐域准入。candidateOnly=true / mountAllowed=false，当前联合准入HOLD。
+- 新测试命令见REVIEW.md，固定样件复验通过不等于实际游戏验收。
+
 ## 消费顺序
 1. C：先取 c6-b02-fixed-donor.json + C6-B02.md（固定347130b6）。不复制模型、不用D R5八母版覆盖。
 2. AB：registry-candidate.json 是审查外层，registryPayload 是离线chunk样件而非正式注册。sidecarIndex + resourceIndex、placementAliases、parentAlternatives 提供独立S/资源/命名空间/父子依赖。先处理B01/B02/B03；provider-fixtures-receipt.json 给精确坡与旧返程差异。禁止直接把 envelope 解包挂生产。
