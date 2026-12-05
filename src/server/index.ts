@@ -4,10 +4,12 @@ import https from "node:https";
 import { readFileSync } from "node:fs";
 import sirv from "sirv";
 import { attachApplication } from "./app.js";
+import { setStaticCacheHeaders } from "./static-cache-policy.js";
 const serve = sirv("dist/client", {
   single: true,
   maxAge: 31536000,
-  immutable: true,
+  etag: true,
+  setHeaders: setStaticCacheHeaders,
 });
 const handler: http.RequestListener = (req, res) => {
   if (req.url === "/healthz") {
