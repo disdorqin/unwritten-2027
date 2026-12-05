@@ -1,4 +1,27 @@
-# CR2–CR3 fixed 100-point content budget (offline only)
+# R4/R5 fixed 100-point content budget (offline only)
+
+|Group / subitem|Fixed|R3|R4/R5|
+|---|---:|---:|---:|
+|U01 existing furnished camp and expansion|6|5|5|
+|U02 actual mining ring, two faces, sorting, warehouses, spur|9|8|8|
+|U03 connected crystal pillar hall, side cave, bridge|6|5|6|
+|U04 return station and two evacuation routes|4|3|4|
+|U05 upstream canyon, falls, banks and dry return|9|8|8|
+|U06 pump/maintenance and dual docks|6|5|6|
+|U07 industrial transfer, garages, safety facilities|6|5|6|
+|U08 depth link geometry and actual candidate interfaces|4|2|3|
+|U09 city gate, main road, three distinct districts|9|7|8|
+|U10 12–24 mixed buildings, 6+ additional accessible|9|9|9|
+|U11 services and actual source reuse|6|5|6|
+|U12 wall ring, upper plaza, palace approach|6|4|5|
+|U13 processional hall, wings, return routes|8|7|8|
+|U14 guard exterior and treasury|7|6|7|
+|U15 locked ship exterior/interior candidate|5|3|4|
+|Total|100|82|93|
+
+R4/R5 self-assessment only, no total-control approval. U03/04 second dry crystal-to-station loop and separate old source side connector; U06/07 new pump/transfer equipment halls and independent dry gallery; U08 original analytic slope and physical side interfaces, still no original crystal descent/authority installation; U09/12 actual three-arch gate and approach, no new unlocked path; U11 distinct service/house material and physical geometry improvements; U13/14 east ritual/guard/treasury wing ring; U15 actual hull armor and closed airlock, not a complete original ship model. No credit for blank footprint, resource count, optimization or runtime not performed. Remaining 7 points not fabricated. R5 visual acceptance separate from structural fixed budget. Current selection and detailed evidence: ../r5/REVIEW.md.
+
+## Historical CR2–CR3 fixed 100-point content budget (offline only)
 Fixed total-control group weights: 25/25/30/20. Subitems fixed below; use 0/partial/full according to actual scope, source, physical connection, entry/activity/return, manifest and preview. A/B live integration remains out of scope. Historical prototypes and capacity fixtures are not additional production areas. Scores are conservative C self-assessment, not total-control approval.
 |Group / subitem|Fixed points|R3 review evidence points (final self-assessment)|
 |---|---:|---:|

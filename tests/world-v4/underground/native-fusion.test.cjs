@@ -227,10 +227,11 @@ test('full depth corridors preserve old rise and horizontal lengths with real tr
   for(const chunk of m.chunks)assert.ok(chunk.bounds.max[1]-chunk.bounds.min[1]<64);
  }
 });
-test('nineteen actual per-room UV2 bakes retain original mesh buffers and cache dependencies',()=>{
+test('nineteen original and four R5 per-room UV2 bakes retain original mesh buffers and cache dependencies',()=>{
  const rootDir=path.join(src,'native-lighting');
  const rows=fs.readdirSync(rootDir,{withFileTypes:true}).filter(e=>e.isDirectory()).flatMap(e=>fs.readdirSync(path.join(rootDir,e.name)).filter(n=>n.endsWith('-bake.json')).map(n=>[e.name,n]));
- assert.equal(rows.length,19);
+ assert.equal(rows.filter(([name])=>!name.startsWith('r5-')).length,19);
+ assert.equal(rows.filter(([name])=>name.startsWith('r5-')).length,4);
  for(const [name,file] of rows){
   const d=json(path.join(rootDir,name,file)),region=file.replace('-bake.json','');
   const m=json(path.join(out,'native-fusion',name,name+'.chunk.json')),a=m.assets.find(a=>a.assetId===d.sourceAssetId);

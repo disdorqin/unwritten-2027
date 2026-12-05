@@ -1,4 +1,8 @@
-# C 4.0 R2–R3 scaled offline review candidate — 2026-12-04
+# C 4.0 R4/R5 current offline review candidate — 2026-12-05
+
+**当前送审请先读 [R4/R5 REVIEW](r5/REVIEW.md) 与 [唯一交付索引](r5/delivery-index.json)。只选 scale-r2/{mine-r5,river-r5,city-r5,palace-r5}。94块、83/83离线回归，固定预算自评93/100；未获G2/R6/R7，不得挂载。以下R3记录保留为历史证据，不再作为当前选择或剩余任务清单。**
+
+# Historical C 4.0 R2–R3 scaled offline review candidate — 2026-12-04
 Current content head bbcfcd719, pushed to v4-underground. Registered .worktrees/window-c; base 53992122f. Read-only A schema reference d4eea5d49. Supersedes the historical first-round selection below. Root order: docs/交流区/现役/4.0-CD首轮收件与规模化主体扩建执行令.md. R3 body self-assessment 82/100 on the fixed 25/25/30/20 budget, not total-control acceptance. No shared runtime edits.
 
 ## R3 current selection — only these four assemblies

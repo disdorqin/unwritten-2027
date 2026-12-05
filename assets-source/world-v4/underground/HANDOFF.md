@@ -1,4 +1,8 @@
-# C 4.0 underground offline delivery — 2026-12-04
+# C 4.0 underground R4/R5 offline delivery — 2026-12-05
+
+**最新交接：[R4/R5审核书](r5/REVIEW.md)、[唯一选择/适配/证据索引](r5/delivery-index.json)、[固定预算](scale-r2/BUDGET.md)。83/83 offline PASS，94唯一块，四个旧侧翼接驳候选均通过真实几何试验但禁止安装。R6/R7另令，原权限/旧井/晶门/泵船/星石/守库/服务器未动。以下R3及更早内容为历史证据，不再作为当前选择。**
+
+# Historical C 4.0 underground offline delivery — 2026-12-04
 
 **Current 4.0 R3 review candidate: [REVIEW.md](REVIEW.md) and [fixed 100-point budget](scale-r2/BUDGET.md).** Select only mine-r3-reviewed, river-r3, city-r3, palace-r3 under scale-r2. Content head bbcfcd719, 75/75 offline regression, 82/100 self-assessed body progress; 83 chunks, 78 actual seam receipts, 131 incremental structure groups, 8 actual textured previews. No runtime/authority/G2 acceptance. The following is preserved historical delivery evidence; its earlier remaining-item lists are not the current review ledger.
 Registered worktree: .worktrees/window-c; branch v4-underground. Base 53992122f72afcbb0922f275f969bb5f4e229fbf. A read-only contract d4eea5d496f38441581e8b7d57a69713932eae84. Old final-joint-integration at 2a6fbb293 retained; do not mount or publish any of these local candidates before total-control G2 placement and seam review.
