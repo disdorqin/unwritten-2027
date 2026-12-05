@@ -83,6 +83,7 @@ export function planRoute(g:FrameGraph,s:Flight,destination:string|'dock'):Waypo
   if(s.phase!=='flight')throw Error('not flying');
   const t=time(s), start=s.body.position,model=systemModel(g);
   const site=destination==='dock'?null:getFlightSite(g,destination);
+  if(site&&model.physical?.landingPolicy==='hull-required')throw Error('point route denied: hull trajectory required');
   const target=site?siteFrame(site.id):DOCK;
   const foot=site?enhToLocal(site.entry):Vec.ZERO;
   if(model.physical){
@@ -181,6 +182,7 @@ export function reached(g:FrameGraph,s:Flight,w:Waypoint){
 export function capture(g:FrameGraph,s:Flight,id:string|'dock',p:OfflinePermit,surface?:SurfaceProvider):Flight{
   if(!permitted(p)||s.phase!=='flight')throw Error('capture denied');
   const site=id==='dock'?null:getFlightSite(g,id), frame=site?siteFrame(site.id):DOCK;
+  if(site&&systemModel(g).physical?.landingPolicy==='hull-required')throw Error('point capture denied: deployed hull evidence required');
   const local=reframe(g,s.body,frame,time(s)), target=site?enhToLocal(site.entry):Vec.ZERO;
   if(Vec.distance(local.position,target)>.15||Vec.length(local.velocity)>.35||Math.abs(local.orientation.w)<.995||Vec.length(local.angularVelocity)>.15)throw Error('unsafe capture');
   if(site){

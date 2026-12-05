@@ -32,6 +32,8 @@ export interface SystemModel {
   revision:string;starMu:number;starRadius:number;dockOrbit:number;
   planets:readonly PlanetModel[];sites:readonly FlightSite[];
   physical?:{planeY:number;cruiseSpeed:number;approachSpeed:number;
+    /** Explicit candidate policy: the old point latch may never stand in for full hull proof. */
+    landingPolicy?:'point-fixture'|'hull-required';
     /** Body-fixed swept point witness, not a production hull controller. */
     segmentClear:(body:BodyId,start:Vec3,end:Vec3)=>boolean};
 }
@@ -81,7 +83,7 @@ export function createSystem(model:SystemModel=COMPACT_MODEL){
      new Set(model.sites.map(s=>s.id)).size!==model.sites.length||
      model.sites.some(s=>!model.planets.some(p=>p.id===s.planet)||![...s.entry,...s.return,s.lat,s.lon].every(Number.isFinite)||
        (s.bodyFixedAnchorRadius!==undefined&&(!model.physical||!/^candidate-x0[1-6]$/.test(s.id)||!Number.isFinite(s.bodyFixedAnchorRadius)||s.bodyFixedAnchorRadius<=0||Math.abs(s.bodyFixedAnchorRadius-model.planets.find(p=>p.id===s.planet)!.radius)>(model.planets.find(p=>p.id===s.planet)!.relief??0)))))throw Error('invalid system model');
-  if(model.physical&&(![model.physical.planeY,model.physical.cruiseSpeed,model.physical.approachSpeed].every(x=>Number.isFinite(x)&&x>0)||typeof model.physical.segmentClear!=='function'))throw Error('invalid physical flight configuration');
+  if(model.physical&&(![model.physical.planeY,model.physical.cruiseSpeed,model.physical.approachSpeed].every(x=>Number.isFinite(x)&&x>0)||typeof model.physical.segmentClear!=='function'||(model.physical.landingPolicy!==undefined&&!['point-fixture','hull-required'].includes(model.physical.landingPolicy))))throw Error('invalid physical flight configuration');
   // A graph's physical parameters and landing addresses cannot mutate after
   // frame creation. The future host owns the callback and its support leases.
   model=Object.freeze({...model,planets:Object.freeze(model.planets.map(p=>Object.freeze({...p}))),
