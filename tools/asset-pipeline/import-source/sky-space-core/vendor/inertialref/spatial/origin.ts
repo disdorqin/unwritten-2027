@@ -96,7 +96,8 @@ export function needsRebase(
   camera: UniverseVector,
   threshold: Meters = REBASE_THRESHOLD,
 ): boolean {
-  const d = difference(camera, origin.position)
+  // UW D15: threshold and snapping both use the render frame's axes.
+  const d = toRenderSpace(origin, camera)
   return (
     Math.abs(d.x) > threshold ||
     Math.abs(d.y) > threshold ||
@@ -110,16 +111,16 @@ const snap = (value: number, grid: number): number =>
 /**
  * Move the origin to the snapped grid point nearest the camera.
  *
- * Snapping is what keeps this exact: the delta is an integer multiple of a
- * power of two, so `translate` adds it without rounding and every render
- * coordinate shifts by a value float32 can hold exactly.
+ * Snap in render axes before rotating the displacement into universe axes.
+ * Axis-aligned frames have exact grid shifts; rotated frames incur bounded
+ * double/sector rounding. Canonical positions never change during rebasing.
  */
 export function rebase(
   origin: RenderOrigin,
   camera: UniverseVector,
   grid: Meters = REBASE_SNAP,
 ): RenderOrigin {
-  const d = difference(camera, origin.position)
+  const d = toRenderSpace(origin, camera)
   const delta = vec3(snap(d.x, grid), snap(d.y, grid), snap(d.z, grid))
   if (delta.x === 0 && delta.y === 0 && delta.z === 0) return origin
   return {

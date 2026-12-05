@@ -129,6 +129,9 @@ export class FrameGraph {
   }
 
   define(definition: FrameDefinition): void {
+    // UW D15: reject malformed root definitions and cycles before mutating
+    // the tree/cache. Updating an existing frame can otherwise recurse forever.
+    invariant(definition.id !== ROOT_FRAME || (definition.anchor.kind === 'root' && definition.parent === null && definition.kind === 'root'), 'Invalid root frame mutation')
     if (definition.anchor.kind === 'root') {
       invariant(
         definition.id === ROOT_FRAME,
@@ -143,6 +146,13 @@ export class FrameGraph {
         this.#frames.has(definition.parent),
         `Frame ${definition.id} references unknown parent ${definition.parent}`,
       )
+      let parent: FrameId | null = definition.parent
+      const seen = new Set<FrameId>([definition.id])
+      while (parent !== null) {
+        invariant(!seen.has(parent), `Frame cycle involving ${definition.id}`)
+        seen.add(parent)
+        parent = this.get(parent).parent
+      }
       if (definition.anchor.kind === 'fixed') {
         invariant(
           definition.parent === ROOT_FRAME,
