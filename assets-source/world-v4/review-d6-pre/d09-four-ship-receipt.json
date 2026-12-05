@@ -1,0 +1,119 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "AB": "e2db9d46956060e0b8609ebedf913802c78594a2",
+  "sourceReceipt": "assets-source/world-v4/space/d09-hatch-mount/variant.json",
+  "joinWorldENH": [
+    256,
+    422,
+    -6
+  ],
+  "ships": [
+    {
+      "shipId": "interceptor",
+      "metres": 81.45,
+      "floorHeadPairs": 4908,
+      "sweepRays": 14706,
+      "closedHatchRays": 15,
+      "oldNearPlacements": 21,
+      "revisedNearPlacements": 22,
+      "oldFarPlacements": 8,
+      "newMountNearOnly": true,
+      "cockpitENH": [
+        202.92,
+        448.53,
+        -6
+      ],
+      "sweepProjectionChecks": 26607,
+      "exactSolidBoxChecks": 7208,
+      "otherHatchesClosed": true
+    },
+    {
+      "shipId": "escort",
+      "metres": 45.45,
+      "floorHeadPairs": 2748,
+      "sweepRays": 8226,
+      "closedHatchRays": 15,
+      "oldNearPlacements": 21,
+      "revisedNearPlacements": 22,
+      "oldFarPlacements": 8,
+      "newMountNearOnly": true,
+      "cockpitENH": [
+        238.92,
+        448.53,
+        -6
+      ],
+      "sweepProjectionChecks": 22806,
+      "exactSolidBoxChecks": 7208,
+      "otherHatchesClosed": true
+    },
+    {
+      "shipId": "expedition",
+      "metres": 45.45,
+      "floorHeadPairs": 2748,
+      "sweepRays": 8226,
+      "closedHatchRays": 15,
+      "oldNearPlacements": 21,
+      "revisedNearPlacements": 22,
+      "oldFarPlacements": 8,
+      "newMountNearOnly": true,
+      "cockpitENH": [
+        274.92,
+        448.53,
+        -6
+      ],
+      "sweepProjectionChecks": 22806,
+      "exactSolidBoxChecks": 7208,
+      "otherHatchesClosed": true
+    },
+    {
+      "shipId": "transport-engineering",
+      "metres": 81.45,
+      "floorHeadPairs": 4908,
+      "sweepRays": 14706,
+      "closedHatchRays": 15,
+      "oldNearPlacements": 21,
+      "revisedNearPlacements": 22,
+      "oldFarPlacements": 8,
+      "newMountNearOnly": true,
+      "cockpitENH": [
+        310.92,
+        448.53,
+        -6
+      ],
+      "sweepProjectionChecks": 22806,
+      "exactSolidBoxChecks": 7208,
+      "otherHatchesClosed": true
+    }
+  ],
+  "totals": {
+    "floorHeadPairs": 15312,
+    "sweepRays": 45864,
+    "closedHatchRays": 60,
+    "sweepProjectionChecks": 95025,
+    "exactSolidBoxChecks": 28832,
+    "contactsOutsideHinge": 0,
+    "oldSolidOverlapM2": 0.000009168160054543798,
+    "revisedSolidOverlapM3": 0,
+    "originalNearPlacements": 84,
+    "revisedNearPlacements": 88,
+    "uniqueOriginalVisualUris": 28,
+    "additionalMountVisualUris": 1,
+    "oldNearGlbSumPerShip": 85969184,
+    "newNearGlbSumPerShip": 85977472,
+    "oldFarGlbSumPerShip": 1208652
+  },
+  "provider": {
+    "colliders": 32,
+    "closed": 12,
+    "clear": 720,
+    "otherClosed": 12,
+    "zeroResidual": true
+  },
+  "scope": "four real hulls, source TLS immutable leaf plus fixed bearing, one selected hatch open, actual port-to-cockpit and return; original shared orbital proxies and alpha glass unchanged; no per-window camera; far/near mutually exclusive; fixed mount S remains independent, mount V may be culled at far tier; no authority or mounting",
+  "limitations": [
+    "bearing contact allowed only within 25mm radius; not real airtight pressure seal",
+    "actual occupancy, pressure, ship leases and passage authority unbound",
+    "production LOD performance not tested"
+  ]
+}

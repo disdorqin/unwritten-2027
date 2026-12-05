@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "defaultSelection": "original",
+  "variant": "d09-four-hatch-hinge-return",
+  "sourceLeaf": {
+    "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+    "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+    "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb"
+  },
+  "shiftInOriginalClosedLeafENH": [
+    0,
+    -0.06,
+    0
+  ],
+  "shiftInServiceLocalENH": [
+    -0.06,
+    0,
+    0
+  ],
+  "shiftInAssemblyWorldENH": [
+    0,
+    -0.06,
+    0
+  ],
+  "newLeafAssetId": "uw.space.d09-hatch.leaf",
+  "leafSidecar": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+  "mountAsset": {
+    "bytes": 2072,
+    "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+    "triangles": 48,
+    "boundsENH": {
+      "min": [
+        -0.08,
+        -0.08499999999999999,
+        0.10250000000000001
+      ],
+      "max": [
+        0.015,
+        0.06,
+        2.2275
+      ]
+    },
+    "obstacles": [
+      {
+        "centerENH": [
+          -0.0325,
+          -0.0125,
+          0.125
+        ],
+        "sizeENH": [
+          0.095,
+          0.145,
+          0.045
+        ],
+        "yawRadians": 0
+      },
+      {
+        "centerENH": [
+          -0.0325,
+          -0.0125,
+          2.205
+        ],
+        "sizeENH": [
+          0.095,
+          0.145,
+          0.045
+        ],
+        "yawRadians": 0
+      },
+      {
+        "centerENH": [
+          0,
+          -0.06,
+          0.156
+        ],
+        "sizeENH": [
+          0.025,
+          0.025,
+          0.05
+        ],
+        "yawRadians": 0
+      },
+      {
+        "centerENH": [
+          0,
+          -0.06,
+          2.17
+        ],
+        "sizeENH": [
+          0.025,
+          0.025,
+          0.05
+        ],
+        "yawRadians": 0
+      }
+    ],
+    "assetId": "uw.space.d09-hatch.mount",
+    "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+    "sidecar": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json"
+  },
+  "shipIds": [
+    "interceptor",
+    "escort",
+    "expedition",
+    "transport-engineering"
+  ],
+  "binding": null,
+  "selectionPolicy": "replace original four placements in same variant only; original hull, cabin, berth and source leaf bytes retained; mount on original closed pivot; moving leaf offset both poses; no parallel old leaf; collision mount and leaf independent; allow only intended hinge-bearing contact inside 25mm radius",
+  "closedDefault": true
+}
