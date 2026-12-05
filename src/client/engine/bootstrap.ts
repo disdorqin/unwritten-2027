@@ -10,6 +10,7 @@ import {
     TouchDevice,
     type GraphicsDevice,
 } from 'playcanvas';
+import { CleanupScope } from './lifecycle';
 
 /**
  * E01 bootstrap: single owner of the PlayCanvas Application and graphics device.
@@ -37,6 +38,8 @@ export interface EngineHost {
     backend: Backend;
     /** Backend actually requested and the ordered fallback chain attempted. */
     diagnostics: DeviceDiagnostics;
+    /** Register a resource disposer owned by this application. Disposers run LIFO before app.destroy(). */
+    deferCleanup(cleanup: () => void): () => void;
     destroy(): void;
 }
 
@@ -123,12 +126,16 @@ export async function bootstrap(options: BootstrapOptions): Promise<EngineHost> 
 
     // devtools defaults true; keep for diagnostics, disable only in prod builds.
     let destroyed = false;
+    const cleanups = new CleanupScope();
+    const deferCleanup = (cleanup: () => void) => cleanups.add(cleanup);
     const destroy = () => {
         if (destroyed) return;
         destroyed = true;
         window.removeEventListener('resize', onResize);
-        app.destroy();
+        const errors = cleanups.dispose();
+        try { app.destroy(); } catch (error) { errors.push(error); }
+        if (errors.length) console.error('EngineHost teardown had cleanup errors', errors);
     };
 
-    return { app, device, backend: backendOf(device), diagnostics, destroy };
+    return { app, device, backend: backendOf(device), diagnostics, deferCleanup, destroy };
 }

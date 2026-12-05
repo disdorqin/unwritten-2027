@@ -32,6 +32,7 @@ import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../s
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 import { loadKeyOf } from '../../src/client/engine/assets/registry';
+import { CleanupScope } from '../../src/client/engine/lifecycle';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
@@ -44,6 +45,22 @@ const realLegacyWorldRegistry = {
   })),
 } as CompiledRegistry;
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
+
+test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {
+  const scope = new CleanupScope();
+  const order: string[] = [];
+  scope.add(() => order.push('application-resource'));
+  const remove = scope.add(() => order.push('detached-resource'));
+  remove();
+  scope.add(() => { order.push('faulty-resource'); throw new Error('expected teardown fault'); });
+  scope.add(() => order.push('input-resource'));
+  assert.equal(scope.dispose().length, 1);
+  assert.deepEqual(order, ['input-resource', 'faulty-resource', 'application-resource']);
+  assert.deepEqual(scope.dispose(), [], 'second dispose is idempotent');
+  scope.add(() => order.push('late-resource'));
+  assert.deepEqual(order, ['input-resource', 'faulty-resource', 'application-resource', 'late-resource'],
+    'late registrations are released immediately after scope closure');
+});
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
   const footprint = chunkBoundsToFootprint(realTownRegistry.chunks[0].bounds);

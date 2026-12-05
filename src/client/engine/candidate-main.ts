@@ -67,8 +67,10 @@ function buildProbeScene(state: CandidateState): void {
 }
 
 async function main(): Promise<void> {
+  let disposeHost: (() => void) | undefined;
   try {
     const host = await bootstrap({ canvas });
+    disposeHost = host.destroy;
     const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 384, far: 1536 });
     planner.register({ owner: 'probe', id: 'probe-town', revision: 'r1', west: -16, east: 16, south: -16, north: 16, staticGeometry: true, coverageRequired: true });
     const resources = new StreamingResources<unknown>({ cacheBytes: 8 * 1024 * 1024, frameBudget: { ms: 4, bytes: 512 * 1024 } });
@@ -82,6 +84,11 @@ async function main(): Promise<void> {
       camera: new Entity('probe:camera:placeholder'),
       streamTick: 0,
     };
+    host.deferCleanup(() => state.input.destroy());
+    host.deferCleanup(() => state.materials.clear());
+    const onPageHide = () => host.destroy();
+    window.addEventListener('pagehide', onPageHide, { once: true });
+    host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
     buildProbeScene(state);
     renderDiagnostics(state);
 
@@ -91,8 +98,10 @@ async function main(): Promise<void> {
       void dt;
     });
     (window as unknown as { __uw4Engine?: CandidateState }).__uw4Engine = state;
+    host.deferCleanup(() => { delete (window as unknown as { __uw4Engine?: CandidateState }).__uw4Engine; });
     host.app.start();
   } catch (err) {
+    disposeHost?.();
     diag.innerHTML = `<b>ENGINE 候选宿主启动失败</b>\n<span class="err">${String(err)}</span>`;
     console.error(err);
   }

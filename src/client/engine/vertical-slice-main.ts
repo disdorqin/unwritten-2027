@@ -141,8 +141,10 @@ class RemoteAvatarHost {
 }
 
 async function main(): Promise<void> {
+  let disposeHost: (() => void) | undefined;
   try {
     const host = await bootstrap({ canvas });
+    disposeHost = host.destroy;
     const params = new URLSearchParams(location.search);
     const sliceBase = params.get('assets') ?? '/vertical-slice';
 
@@ -152,6 +154,9 @@ async function main(): Promise<void> {
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
     });
+    host.deferCleanup(() => containers.clear());
+    host.deferCleanup(() => materials.clear());
+    host.deferCleanup(() => render.destroy());
     const sampler = new FrameSampler(host.app);
     const camera = setupCamera(host);
 
@@ -200,22 +205,40 @@ async function main(): Promise<void> {
         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
       }
     };
-    window.addEventListener('pagehide', () => syncTerrainLeases(new Set()), { once: true });
+    host.deferCleanup(() => syncTerrainLeases(new Set()));
+    for (const domainId of new Set(registry.chunks.map((chunk) => chunk.domainId))) {
+      host.deferCleanup(() => { loader.exitDomain(domainId); });
+    }
+    const onPageHide = () => host.destroy();
+    window.addEventListener('pagehide', onPageHide, { once: true });
+    host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
     const input = new InputBridge({ canvas });
+    host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
-    canvas.addEventListener('pointerdown', () => input.resumeFromUserGesture());
-    window.addEventListener('keydown', e => {
+    const resumeInput = () => input.resumeFromUserGesture();
+    canvas.addEventListener('pointerdown', resumeInput);
+    host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput));
+    const resumeFromKey = (e: KeyboardEvent) => {
       if (e.target === canvas || e.target === document.body) input.resumeFromUserGesture();
-    });
+    };
+    window.addEventListener('keydown', resumeFromKey);
+    host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
     if (touchJump) {
-      touchJump.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); });
+      const down = (e: PointerEvent) => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); };
       const up = () => input.setTouchJump(false);
+      touchJump.addEventListener('pointerdown', down);
       touchJump.addEventListener('pointerup', up);
       touchJump.addEventListener('pointercancel', up);
       touchJump.addEventListener('pointerleave', up);
+      host.deferCleanup(() => {
+        touchJump.removeEventListener('pointerdown', down);
+        touchJump.removeEventListener('pointerup', up);
+        touchJump.removeEventListener('pointercancel', up);
+        touchJump.removeEventListener('pointerleave', up);
+      });
     }
 
     // Client-led local motion: the sim is the single owner of the local player.
@@ -252,6 +275,7 @@ async function main(): Promise<void> {
     });
     state.presence = presence;
     presence.connect();
+    host.deferCleanup(() => presence.close());
     const triggerInteraction = () => {
       const binding = state.nearbyInteraction;
       if (!binding || binding.actionId !== 'bell-start') return false;
@@ -264,9 +288,12 @@ async function main(): Promise<void> {
       if (triggerInteraction()) event.preventDefault();
     };
     window.addEventListener('keydown', interactDown);
+    host.deferCleanup(() => window.removeEventListener('keydown', interactDown));
     sceneInteract?.addEventListener('click', triggerInteraction);
+    host.deferCleanup(() => sceneInteract?.removeEventListener('click', triggerInteraction));
 
     const remotes = new RemoteAvatarHost(host.app.root);
+    host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
       summary: () => sampler.summarize(host.backend, render.software),
@@ -278,6 +305,12 @@ async function main(): Promise<void> {
       bell: () => presence.requestBellStart(),
       transfer: domain => presence.requestWorldDomainTransfer(domain),
     };
+    host.deferCleanup(() => {
+      const globals = window as unknown as Record<string, unknown>;
+      delete globals.__uw4Slice;
+      delete globals.__uw4Perf;
+      delete globals.__uw4Presence;
+    });
 
     // Registry indexing above is metadata-only. DomainLoader now streams only
     // the server's current domain and one bounded V+S transition per pump.
@@ -298,7 +331,7 @@ async function main(): Promise<void> {
     let lastStreamFrame = -12;
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
-    host.app.on('update', (dt: number) => {
+    const onUpdate = (dt: number) => {
       const cpuStart = sampler.begin();
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
@@ -351,9 +384,12 @@ async function main(): Promise<void> {
       if (frame > 0) sampler.record(lastCpuStart);
       lastCpuStart = cpuStart;
       if (++frame % 30 === 0) renderDiag(state);
-    });
+    };
+    host.app.on('update', onUpdate);
+    host.deferCleanup(() => host.app.off('update', onUpdate));
     host.app.start();
   } catch (err) {
+    disposeHost?.();
     diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
     console.error(err);
   }
