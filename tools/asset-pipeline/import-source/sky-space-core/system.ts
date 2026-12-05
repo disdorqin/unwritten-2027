@@ -24,7 +24,10 @@ export const PLANETS = [
 ] as const;
 export type BodyId = typeof PLANETS[number]['id'];
 export interface PlanetModel {id:BodyId;radius:number;mu:number;orbit:number;period:number;relief?:number}
-export interface FlightSite {id:string;planet:BodyId;entry:ENH;return:ENH;lat:number;lon:number}
+export interface FlightSite {id:string;planet:BodyId;entry:ENH;return:ENH;lat:number;lon:number;
+  /** Offline physical candidate only: radius of its immutable authored ENH origin. */
+  bodyFixedAnchorRadius?:number;
+}
 export interface SystemModel {
   revision:string;starMu:number;starRadius:number;dockOrbit:number;
   planets:readonly PlanetModel[];sites:readonly FlightSite[];
@@ -76,7 +79,8 @@ export function createSystem(model:SystemModel=COMPACT_MODEL){
      model.planets.length!==3||new Set(model.planets.map(p=>p.id)).size!==3||
      model.planets.some(p=>!PLANETS.some(x=>x.id===p.id)||![p.radius,p.mu,p.orbit,p.period].every(x=>Number.isFinite(x)&&x>0)||p.orbit<=p.radius+model.starRadius||!Number.isFinite(p.relief??0)||(p.relief??0)<0)||
      new Set(model.sites.map(s=>s.id)).size!==model.sites.length||
-     model.sites.some(s=>!model.planets.some(p=>p.id===s.planet)||![...s.entry,...s.return,s.lat,s.lon].every(Number.isFinite)))throw Error('invalid system model');
+     model.sites.some(s=>!model.planets.some(p=>p.id===s.planet)||![...s.entry,...s.return,s.lat,s.lon].every(Number.isFinite)||
+       (s.bodyFixedAnchorRadius!==undefined&&(!model.physical||!/^candidate-x0[1-6]$/.test(s.id)||!Number.isFinite(s.bodyFixedAnchorRadius)||s.bodyFixedAnchorRadius<=0||Math.abs(s.bodyFixedAnchorRadius-model.planets.find(p=>p.id===s.planet)!.radius)>(model.planets.find(p=>p.id===s.planet)!.relief??0)))))throw Error('invalid system model');
   if(model.physical&&(![model.physical.planeY,model.physical.cruiseSpeed,model.physical.approachSpeed].every(x=>Number.isFinite(x)&&x>0)||typeof model.physical.segmentClear!=='function'))throw Error('invalid physical flight configuration');
   // A graph's physical parameters and landing addresses cannot mutate after
   // frame creation. The future host owns the callback and its support leases.
@@ -101,7 +105,7 @@ export function createSystem(model:SystemModel=COMPACT_MODEL){
     const up=vec3(Math.cos(s.lat)*Math.cos(s.lon),Math.sin(s.lat),Math.cos(s.lat)*Math.sin(s.lon));
     const east=vec3(Math.sin(s.lon),0,-Math.cos(s.lon));
     const south=Vec.cross(east,up);
-    const pos=Vec.scale(up,p.radius);
+    const pos=Vec.scale(up,s.bodyFixedAnchorRadius??p.radius);
     const orientation=Q.fromBasis(east,up,south);
     g.define({id:siteFrame(s.id),parent:fixedFrame(s.planet),kind:'surface',anchor:{kind:'dynamic',evaluate:()=>({position:pos,orientation,velocity:Vec.ZERO,angularVelocity:Vec.ZERO})}});
   }

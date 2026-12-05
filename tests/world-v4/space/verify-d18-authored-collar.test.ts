@@ -9,9 +9,10 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {SITES} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
+import {SITES,createSystem,siteWorld,worldToSite,fixedFrame,COMPACT_MODEL,getFlightSite} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
+import {PHYSICAL_PLANETS} from '../../../tools/asset-pipeline/import-source/sky-space-core/physical-expedition.ts';
 import {directionToFace} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/universe/regions.ts';
-import {vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
+import {vec3,universeToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 import {C_PROFILE} from '../../../tools/asset-pipeline/import-source/sky-space-core/terrain-bridge.ts';
 type V=[number,number,number];
 const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7',sourceTree='7ebefd55975054bbf05f8199fb10f22e32ed120d',dRef='262cf899895266e726eea5d9a34136a9751b0cae';
@@ -50,11 +51,19 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
  const cReceipt=execFileSync('git',['-C',cRoot,'show',pinned+':assets-source/world-v4/research/space-terrain-lab/c17-site-composition-test-receipt.txt'],{encoding:'utf8'});
  const expected=new Map(cReceipt.split(/\r?\n/).filter(l=>l.startsWith('SEAMS ')).map(l=>{const m=l.match(/^SEAMS (\S+) (\{.*\})$/)!;return [m[1],JSON.parse(m[2])];}));
  assert.equal(expected.size,6);
- const rows=[],bodyChecks=[];
+ const rows=[],bodyChecks=[],inputs=SITES.filter(s=>s.kind==='candidate').map(s=>({s,...inputFor(s)}));
+ const sites=inputs.map(({s,input})=>({id:s.id,planet:s.planet,entry:s.entry,return:s.return,lat:s.lat,lon:s.lon,bodyFixedAnchorRadius:dot(input.anchor,input.up)}));
+ const model={revision:'d18-authored-six-frame-offline-v1',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,segmentClear:()=>false}};
+ const graph=createSystem(model),oldGraph=createSystem();
+ assert.throws(()=>createSystem({...COMPACT_MODEL,sites}),/invalid system model/);
+ assert.throws(()=>createSystem({...model,sites:[{...sites[0],id:'alien-red-landing'}]}),/invalid system model/);
+ assert.throws(()=>createSystem({...model,sites:[{...sites[0],bodyFixedAnchorRadius:NaN}]}),/invalid system model/);
+ assert.throws(()=>getFlightSite(graph,'alien-red-landing'));
+ assert.equal(getFlightSite(oldGraph,'alien-red-landing').bodyFixedAnchorRadius,undefined);
  for(const body of ['red','garden','silent'] as const){
   const api=await C.createTerrainLab('lab-new-d18-body-'+body,C_PROFILE[body]),comps=[];
   try{
-   for(const s of SITES.filter(s=>s.kind==='candidate'&&s.planet===body)){const d=inputFor(s),comp=await M.createSiteComposition(api,d.input);comps.push({...d,s,comp});}
+   for(const d of inputs.filter(d=>d.s.planet===body)){const comp=await M.createSiteComposition(api,d.input);comps.push({...d,comp});}
    assert.equal(comps.length,2);
    const seen=new Set<string>();
    for(const {comp} of comps)for(const r of comp.coverage.coveredRegions){const k=[r.face,r.level,r.i,r.j].join(':');assert(!seen.has(k),'overlapping site selection on same body');seen.add(k);}
@@ -66,30 +75,33 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
    const query=(d:V,overrides?:Map<string,any>)=>{const matches=comps.filter(({comp})=>owns(comp,d));assert(matches.length<=1);if(matches.length===0)return;const c=matches[0].comp;return c.sampleReadyGround(d,(overrides??states).get(c.key));};
    for(const {input,index,dr,ground,comp} of comps){
     assert.equal(comp.sourceDigest,expected.get(input.id).sourceDigest);assert.equal(comp.meshHash,expected.get(input.id).meshHash);
-    let count=0,maxGround=0,maxRoundtrip=0,minOffset=Infinity,maxOffset=-Infinity,poiCount=0;
+    let count=0,maxGround=0,maxRoundtrip=0,maxGraphError=0,maxGraphRoundtrip=0,graphSamples=0,minOffset=Infinity,maxOffset=-Infinity,poiCount=0;
     const check=(p:V)=>{
      const h=ground(p[0],p[1]),w=comp.chartPoint(p[0],p[1],h),direction=unit(w),hit=query(direction);
      assert.equal(hit?.kind,'chart',input.id+' lost authored chart at '+p.join(','));
      assert.equal(hit.key,comp.key);maxGround=Math.max(maxGround,dist(w,hit.bodyFixed));
      const wp=comp.chartPoint(...p),delta=wp.map((x:number,i:number)=>x-input.anchor[i]) as V;
      maxRoundtrip=Math.max(maxRoundtrip,dist(p,[dot(delta,input.east)+64,dot(delta,input.north)+64,dot(delta,input.up)]));
+     // Real graph conversion at shared host times, not a duplicate local formula.
+     for(const t of [0,100,100000]){const uw=siteWorld(graph,input.id,p,t),actual=universeToLocal(graph.pose(fixedFrame(body),t),uw);
+      maxGraphError=Math.max(maxGraphError,dist(wp,[actual.x,actual.y,actual.z]));maxGraphRoundtrip=Math.max(maxGraphRoundtrip,dist(p,worldToSite(graph,input.id,uw,t) as V));graphSamples++;}
      minOffset=Math.min(minOffset,p[2]-h);maxOffset=Math.max(maxOffset,p[2]-h);count++;
     };
     for(const route of index.routes){const p=route.pointsENH as V[];for(let k=1;k<p.length;k++){const a=p[k-1],b=p[k],n=Math.max(1,Math.ceil(dist(a,b)/.5));for(let j=0;j<=n;j++)check(a.map((v,i)=>v+(b[i]-v)*j/n) as V);}}
     for(const poi of index.pois){check(poi.positionENH);poiCount++;}
     const anchors=dr.originalAndCandidateAnchors;
     for(const p of [anchors.newLanding,anchors.newReturnCandidate,anchors.newSurveyStripEnd,dr.facilityEndActualENH])check(p);
-    assert(maxGround<.002&&maxRoundtrip<.000001);
+    assert(maxGround<.002&&maxRoundtrip<.000001&&maxGraphError<.002&&maxGraphRoundtrip<.002);
     const pad=unit(comp.chartPoint(64,64,ground(64,64)));
     assert.equal(query(pad)?.key,comp.key);
     const stale=new Map(states);stale.set(comp.key,{...states.get(comp.key),generation:6});assert.equal(query(pad,stale),undefined);
     const missing=new Map(states);missing.set(comp.key,{...states.get(comp.key),transitionS:false});assert.equal(query(pad,missing),undefined);
     const other=comps.find(x=>x.comp!==comp)!;assert(!owns(other.comp,pad));
-    rows.push({site:input.id,body,sourceDigest:comp.sourceDigest,meshHash:comp.meshHash,routeAndPoiSamples:count,poiCount,maxGroundM:maxGround,maxChartRoundtripM:maxRoundtrip,minAuthoredRouteAboveTerrainM:minOffset,maxAuthoredRouteAboveTerrainM:maxOffset,coveredCells:comp.coverage.coveredRegions.length,transitionBytes:comp.mesh.bytes,triangles:comp.metrics.triangles,edgeGapM:comp.metrics.edgeGap,nativeNeighborGapM:comp.metrics.nativeNeighborGap,maxSlopeDegrees:comp.metrics.maxSlopeDegrees,staleDenied:true,missingSDenied:true,oldAnchorsUntouched:true,scope:'terrain below route only; facility/bridge/ship/water/occupancy separate S; no proof of walkable ring'});
+    rows.push({site:input.id,body,sourceDigest:comp.sourceDigest,meshHash:comp.meshHash,routeAndPoiSamples:count,poiCount,maxGroundM:maxGround,maxChartRoundtripM:maxRoundtrip,graphSamples,maxGraphErrorM:maxGraphError,maxGraphRoundtripM:maxGraphRoundtrip,bodyFixedAnchorRadius:getFlightSite(graph,input.id).bodyFixedAnchorRadius,minAuthoredRouteAboveTerrainM:minOffset,maxAuthoredRouteAboveTerrainM:maxOffset,coveredCells:comp.coverage.coveredRegions.length,transitionBytes:comp.mesh.bytes,triangles:comp.metrics.triangles,edgeGapM:comp.metrics.edgeGap,nativeNeighborGapM:comp.metrics.nativeNeighborGap,maxSlopeDegrees:comp.metrics.maxSlopeDegrees,staleDenied:true,missingSDenied:true,oldAnchorsUntouched:true,scope:'terrain below route only; facility/bridge/ship/water/occupancy separate S; no proof of walkable ring'});
    }
    bodyChecks.push({body,sites:comps.map(x=>x.input.id),disjointCoveredCells:seen.size,singleNativeApi:true,wrongSiteRejectedBySelection:true,sourceIdentityMatchesC:true});
   }finally{for(const x of comps)x.comp.dispose();api.dispose();}
  }
  assert.equal(rows.length,6);
- console.log('D18_C_COMPOSE '+JSON.stringify({C17:pinned,sourceTree,DSource:dRef,rows,bodyChecks,totalRouteAndPoiSamples:rows.reduce((n,r)=>n+r.routeAndPoiSamples,0),maxGroundM:Math.max(...rows.map(r=>r.maxGroundM)),mountAllowed:false,candidateOnly:true,limits:['local chart terrain underneath existing D route/POI; actual local geometry D12 separate','no production host or water/hull/occupancy proof','steep transition triangles require explicit route/slope gate','same-body dispatch must be exclusive; unready site never falls back to native support']}));
+ console.log('D18_C_COMPOSE '+JSON.stringify({C17:pinned,sourceTree,DSource:dRef,rows,bodyChecks,totalRouteAndPoiSamples:rows.reduce((n,r)=>n+r.routeAndPoiSamples,0),totalGraphSamples:rows.reduce((n,r)=>n+r.graphSamples,0),maxGraphErrorM:Math.max(...rows.map(r=>r.maxGraphErrorM)),singleSixSiteGraph:true,maxGroundM:Math.max(...rows.map(r=>r.maxGroundM)),mountAllowed:false,candidateOnly:true,limits:['local chart terrain underneath existing D route/POI; actual local geometry D12 separate','no production host or water/hull/occupancy proof','steep transition triangles require explicit route/slope gate','same-body dispatch must be exclusive; unready site never falls back to native support']}));
 });
