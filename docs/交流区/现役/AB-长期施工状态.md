@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `4d1a48e2c5327807317bf1a93fc57a56ed9466c1` (`4d1a48e2c` live hash-URL request evidence; `8e263faee` cache-failure fallback regression; `12e3618e8` content-addressed GLB request URLs; `67ea9e9eb` terrain source fingerprint + overlapping stream-gate fix; pushed to `v4-legacy-migration`).
+- Functional candidate HEAD: `dddd717f97496df0c287e0d6f8c0374401657e86` (`dddd717f9` bounded POLL RTT diagnostics; `4d1a48e2c` live hash-URL request evidence; `8e263faee` cache-failure fallback regression; `12e3618e8` content-addressed GLB request URLs; `67ea9e9eb` terrain source fingerprint + overlapping stream-gate fix; pushed to `v4-legacy-migration`).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读HEAD（本轮实查并与origin核对）：C `ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7`（C17 compose six immutable authored landing charts with canonical sphere seams），D `667dde555994aaa46b71c699c5d25a25416eec80`（D19 validate closed real hull terminal motion and reject missing hull witness）；两边均有大量未跟踪在飞资产/证据，未修改。未发现固定总控receipt，A61/A62/A63/A64/A65/A71/A74仍按WAIT处理。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -86,12 +86,12 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
 |A38|A32,A35|TODO|公共policy适配地表网格、地下房室、天空岛图、未央PVS/门/梯、空间3D、球面patch|待启动|按依赖选下一个可执行工包|
 |A39|A34,A35,A36,A37|TODO|设备自适应预算/帧率/加载滞回，失焦暂停及恢复|待启动|按依赖选下一个可执行工包|
-|A41|A03|PARTIAL|修真实FrameSampler，rAF/CPU/GPU/加载phase/网络区分；backend真实证据与reset|`863747008`采PlayCanvas frameend tick/update/render/GPU/draw/primitive/VRAM，reset和profiler teardown；43/43+check|增加加载phase/网络RTT维度及真实浏览器数据；GPU异步、无硬件/手机证据不签FPS|
+|A41|A03|PARTIAL|修真实FrameSampler，rAF/CPU/GPU/加载phase/网络区分；backend真实证据与reset|`863747008`采PlayCanvas frameend tick/update/render/GPU/draw/primitive/VRAM，reset和profiler teardown；新增host诊断聚合stream queue预算与POLL成功请求p50/p95/last RTT（有界120样本；WS RTT不推测）；poll mock网络回归15/15；check/build通过；`dddd717f9`已推|仍无加载phase分解、真实局域/公网RTT实测、真实GPU同帧计时和RTX4060/手机帧率；GPU异步未冒充同帧|
 |A42|A41,A35|TODO|真实shader变体盘点、材质族、必要实际warmShaders及有预算GPU提交|待启动|按依赖选下一个可执行工包|
 |A43|A16,A41|TODO|复用离线glTF去重/meshopt/GLB分片、局部静态batch/空间簇instancing，运行时真实消费|待启动|按依赖选下一个可执行工包|
 |A44|A43|TODO|实际lightMap/UV2/AO/材质签名绑定，C/D烘焙结果接入；原像素风、天气、灯光、雪水|待启动|按依赖选下一个可执行工包|
 |A45|A43|TODO|Meshopt真实decoder、纹理共享/外部引用、KTX2可得则比较、mips/色空间|待启动|按依赖选下一个可执行工包|
-|A46|A41,A35|PARTIAL|UW-RUM本地诊断：stage/lease/queue/LOD/S/长帧、RTT/tick，固定窗口直方图|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A46|A41,A35|PARTIAL|UW-RUM本地诊断：stage/lease/queue/LOD/S/长帧、RTT/tick，固定窗口直方图|`window.__uw4Perf.summary()`本地并列frame、streaming预算摘要与bounded poll RTT；仍保持客户端诊断，不启用线上遥测、不上报访客信息|stage/lease/LOD分域聚合、固定窗口长帧归因及实际运行数据留证未完成|
 |A47|A46|TODO|独立同源遥测接收/白名单/限流/异步滚动NDJSON，Faro/轻量fetch对照及prom-client候选|待启动|按依赖选下一个可执行工包|
 |A48|A42,A44,A45,A46|TODO|全局光照、天气、天空/星景/舷窗共享、透明/动态及原画风收敛|待启动|按依赖选下一个可执行工包|
 |A51|A02,A15|PARTIAL|酒馆实际门→室内→上层/退出，镇区原地标、市场、博物馆、钟楼等按旧源补齐|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
