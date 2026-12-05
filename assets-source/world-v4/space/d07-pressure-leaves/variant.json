@@ -1,0 +1,191 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "exclusiveWith": "assets-source/world-v4/space/weiyang-expedition-r3/weiyang-expedition-r3-1-0--6.chunk.json",
+  "sourceChunkSha256": "60eac8a0557fdd73b2b00c5569394d6f29851868e9261102efc7b0c8dff31501",
+  "replacement": "assets-source/world-v4/space/d07-pressure-leaves/weiyang-expedition-r3-1-0--6.chunk.json",
+  "assetRevisions": [
+    {
+      "assetId": "uw.space.d07-pressure.left",
+      "source": {
+        "side": "left",
+        "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746",
+        "bytes": 2336,
+        "triangles": 60,
+        "boundsENH": {
+          "min": [
+            -0.1,
+            -0.925,
+            0.040000000000000036
+          ],
+          "max": [
+            0.16,
+            0.9500000000000001,
+            2.54
+          ]
+        },
+        "boxes": [
+          {
+            "centerENH": [
+              0,
+              0,
+              1.29
+            ],
+            "sizeENH": [
+              0.2,
+              1.85,
+              2.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.12,
+              -0.72,
+              1.28
+            ],
+            "sizeENH": [
+              0.08,
+              0.12,
+              0.7
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.12,
+              0.72,
+              1.28
+            ],
+            "sizeENH": [
+              0.08,
+              0.12,
+              0.7
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.115,
+              0.93,
+              1.29
+            ],
+            "sizeENH": [
+              0.02,
+              0.04,
+              2.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.102,
+              0.909,
+              1.29
+            ],
+            "sizeENH": [
+              0.03,
+              0.022,
+              2.5
+            ],
+            "yawRadians": 0
+          }
+        ]
+      },
+      "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+      "sidecar": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "instances": [
+        "outfit-airlock-left",
+        "dock-outer-airlock-left"
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-pressure.right",
+      "source": {
+        "side": "right",
+        "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446",
+        "bytes": 1788,
+        "triangles": 36,
+        "boundsENH": {
+          "min": [
+            -0.1,
+            -0.925,
+            0.040000000000000036
+          ],
+          "max": [
+            0.16,
+            0.925,
+            2.54
+          ]
+        },
+        "boxes": [
+          {
+            "centerENH": [
+              0,
+              0,
+              1.29
+            ],
+            "sizeENH": [
+              0.2,
+              1.85,
+              2.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.12,
+              -0.72,
+              1.28
+            ],
+            "sizeENH": [
+              0.08,
+              0.12,
+              0.7
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              0.12,
+              0.72,
+              1.28
+            ],
+            "sizeENH": [
+              0.08,
+              0.12,
+              0.7
+            ],
+            "yawRadians": 0
+          }
+        ]
+      },
+      "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+      "sidecar": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "instances": [
+        "outfit-airlock-right",
+        "dock-outer-airlock-right"
+      ]
+    }
+  ],
+  "originalStateBindingsRetainedUnapproved": true,
+  "pressurePolicy": {
+    "inner": [
+      "outfit-airlock-left",
+      "outfit-airlock-right"
+    ],
+    "outer": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right"
+    ],
+    "default": "both closed",
+    "openRule": "other pair proved closed; authorized pressure and swept-occupancy guards required; no simultaneous opening or client authority",
+    "return": "same staged route in reverse",
+    "chamberWaitENH": [
+      256,
+      414.29,
+      -6
+    ]
+  },
+  "frame": "source service local ENH; apply frozen service rigid frame exactly once; D07 geometry no new domain or permission"
+}

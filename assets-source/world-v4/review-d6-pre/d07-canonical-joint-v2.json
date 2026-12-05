@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "domainId": "weiyang-hub",
+  "defaultSelection": "original-sealed",
+  "variant": "d07-canonical-north-joint-v2",
+  "assetOriginENH": [
+    256,
+    296,
+    -6
+  ],
+  "oldWallSelector": "weiyang-lower-sealed-outer-bulkhead",
+  "excludedOnlyInApprovedVariant": [
+    "weiyang-lower-sealed-outer-bulkhead",
+    "r4-canonical-cap"
+  ],
+  "keep": [
+    "original-five-cabins",
+    "original-ring",
+    "old-bulkhead-stiles",
+    "r4-tremor-cap",
+    "original-tremor-bsp"
+  ],
+  "roomId": "canonical-lower-north-joint",
+  "layerId": "lower",
+  "assets": [
+    {
+      "name": "frame",
+      "bytes": 4500,
+      "sha256": "51166f07ca1c3b3e57ae573b4579838575647e3c9499289661391d7560c02eb4",
+      "triangles": 144,
+      "boundsENH": {
+        "min": [
+          -2.175,
+          -0.12,
+          -0.20500000000000002
+        ],
+        "max": [
+          2.175,
+          0.84,
+          3.4899999999999998
+        ]
+      },
+      "obstacles": [
+        {
+          "centerENH": [
+            -1.535,
+            0,
+            1.6
+          ],
+          "sizeENH": [
+            1.28,
+            0.22,
+            3.2
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.94,
+            0.455,
+            1.65
+          ],
+          "sizeENH": [
+            0.16,
+            0.69,
+            3.3
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.935,
+            0.04,
+            1.19
+          ],
+          "sizeENH": [
+            0.08,
+            0.26,
+            2.38
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.91,
+            0.19,
+            0.06
+          ],
+          "sizeENH": [
+            0.09,
+            0.18,
+            0.12
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.535,
+            0,
+            1.6
+          ],
+          "sizeENH": [
+            1.28,
+            0.22,
+            3.2
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.94,
+            0.455,
+            1.65
+          ],
+          "sizeENH": [
+            0.16,
+            0.69,
+            3.3
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.935,
+            0.04,
+            1.19
+          ],
+          "sizeENH": [
+            0.08,
+            0.26,
+            2.38
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.91,
+            0.19,
+            0.06
+          ],
+          "sizeENH": [
+            0.09,
+            0.18,
+            0.12
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0,
+            0,
+            2.78
+          ],
+          "sizeENH": [
+            1.8,
+            0.22,
+            0.84
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0,
+            0.43,
+            3.42
+          ],
+          "sizeENH": [
+            4.16,
+            0.82,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0,
+            0.05,
+            2.39
+          ],
+          "sizeENH": [
+            1.8,
+            0.27,
+            0.08
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "assetId": "uw.space.df2-canonical-joint.frame",
+      "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb"
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb"
+        }
+      ]
+    },
+    {
+      "name": "left",
+      "bytes": 2580,
+      "sha256": "e965e520a96dc63148fbb67b9b091d35d84180468f620b845ec9d230c131e7d7",
+      "triangles": 72,
+      "boundsENH": {
+        "min": [
+          0,
+          -0.05,
+          0
+        ],
+        "max": [
+          0.917,
+          0.11000000000000001,
+          2.34
+        ]
+      },
+      "obstacles": [
+        {
+          "centerENH": [
+            0.447,
+            0,
+            1.17
+          ],
+          "sizeENH": [
+            0.894,
+            0.1,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.899,
+            0.061,
+            1.17
+          ],
+          "sizeENH": [
+            0.036,
+            0.02,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.884,
+            0.051,
+            1.17
+          ],
+          "sizeENH": [
+            0.02,
+            0.02,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.435,
+            0.061,
+            1.17
+          ],
+          "sizeENH": [
+            0.73,
+            0.022,
+            2.13
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.72,
+            0.085,
+            1.05
+          ],
+          "sizeENH": [
+            0.14,
+            0.05,
+            0.07
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.05,
+            0.075,
+            1.18
+          ],
+          "sizeENH": [
+            0.1,
+            0.05,
+            2.25
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "assetId": "uw.space.d07-joint.left",
+      "uri": "/models/world-v4/space/d07-joint-leaves/left.glb",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d07-joint-leaves/left.glb"
+        }
+      ]
+    },
+    {
+      "name": "right",
+      "bytes": 2032,
+      "sha256": "31c1bab6d131c5a7e4739441ab695068547710c42968fcde2c998dad9977db15",
+      "triangles": 48,
+      "boundsENH": {
+        "min": [
+          0,
+          -0.05,
+          0
+        ],
+        "max": [
+          0.894,
+          0.11000000000000001,
+          2.34
+        ]
+      },
+      "obstacles": [
+        {
+          "centerENH": [
+            0.447,
+            0,
+            1.17
+          ],
+          "sizeENH": [
+            0.894,
+            0.1,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.435,
+            0.061,
+            1.17
+          ],
+          "sizeENH": [
+            0.73,
+            0.022,
+            2.13
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.72,
+            0.085,
+            1.05
+          ],
+          "sizeENH": [
+            0.14,
+            0.05,
+            0.07
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.05,
+            0.075,
+            1.18
+          ],
+          "sizeENH": [
+            0.1,
+            0.05,
+            2.25
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "assetId": "uw.space.d07-joint.right",
+      "uri": "/models/world-v4/space/d07-joint-leaves/right.glb",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d07-joint-leaves/right.glb"
+        }
+      ]
+    },
+    {
+      "name": "mount",
+      "bytes": 2048,
+      "sha256": "291e6de41b74705ad30294e9a7ed1989c4a6eff17804f3a60a8f4c81212f4146",
+      "triangles": 48,
+      "boundsENH": {
+        "min": [
+          -1.22,
+          0.10000000000000003,
+          0
+        ],
+        "max": [
+          1.22,
+          0.46,
+          2.425
+        ]
+      },
+      "obstacles": [
+        {
+          "centerENH": [
+            -1.06,
+            0.235,
+            1.17
+          ],
+          "sizeENH": [
+            0.32,
+            0.23,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.97,
+            0.28,
+            2.385
+          ],
+          "sizeENH": [
+            0.22,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.06,
+            0.235,
+            1.17
+          ],
+          "sizeENH": [
+            0.32,
+            0.23,
+            2.34
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.97,
+            0.28,
+            2.385
+          ],
+          "sizeENH": [
+            0.22,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "assetId": "uw.space.d07-joint.mount",
+      "uri": "/models/world-v4/space/d07-joint-leaves/mount.glb",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d07-joint-leaves/mount.glb"
+        }
+      ]
+    }
+  ],
+  "support": {
+    "frame": "local ENH",
+    "polygon": [
+      [
+        -2,
+        -0.12,
+        -0.015
+      ],
+      [
+        2,
+        -0.12,
+        -0.015
+      ],
+      [
+        2,
+        0.82,
+        0
+      ],
+      [
+        -2,
+        0.82,
+        0
+      ]
+    ],
+    "triangles": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ],
+    "independent": true
+  },
+  "placements": [
+    {
+      "id": "df2-joint-frame",
+      "asset": "frame",
+      "position": [
+        256,
+        296,
+        -6
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "df2-joint-left",
+      "asset": "left",
+      "position": [
+        255.1,
+        296.42,
+        -6
+      ],
+      "closedYaw": 0,
+      "openYaw": 1.5707963267948966
+    },
+    {
+      "id": "df2-joint-right",
+      "asset": "right",
+      "position": [
+        256.9,
+        296.42,
+        -6
+      ],
+      "closedYaw": 3.141592653589793,
+      "openYaw": 1.5707963267948966
+    },
+    {
+      "id": "d07-joint-hinge-mount",
+      "asset": "mount",
+      "position": [
+        256,
+        296,
+        -6
+      ],
+      "yaw": 0
+    }
+  ],
+  "portal": {
+    "from": "canonical-lower-ring",
+    "to": "r4-lower-approach",
+    "closedDefault": true,
+    "atomicReplacementRequired": true,
+    "authority": null,
+    "requireOccupancyClear": true,
+    "return": "same physical route",
+    "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+    "openSequence": [
+      "df2-joint-left",
+      "df2-joint-right"
+    ],
+    "closeSequence": [
+      "df2-joint-right",
+      "df2-joint-left"
+    ]
+  },
+  "routeENH": [
+    [
+      256,
+      294,
+      -6
+    ],
+    [
+      256,
+      296,
+      -6
+    ],
+    [
+      256,
+      298,
+      -6
+    ],
+    [
+      256,
+      320,
+      -6
+    ],
+    [
+      256,
+      364,
+      -6
+    ],
+    [
+      256,
+      371,
+      -6
+    ],
+    [
+      256,
+      387,
+      -6
+    ],
+    [
+      256,
+      404,
+      -6
+    ],
+    [
+      256,
+      409,
+      -6
+    ],
+    [
+      256,
+      422,
+      -6
+    ]
+  ],
+  "residency": {
+    "V": "four small unique GLBs (original frame, two revised leaves, fixed mount); one active revision only",
+    "S": "independent exact support triangle + obstacle boxes, two dynamic leaf poses",
+    "P": [
+      "canonical-lower-ring",
+      "r4-lower-approach",
+      "deck--6",
+      "expedition-outfit-airlock",
+      "port-common"
+    ],
+    "N": "unbound, no mount/transfer"
+  },
+  "witness": {
+    "scope": "original and selected revised scene 128m both directions, 7686 floor + 7686 head samples, 23040 sweeps, max rise 0.011489361451400448m; independent solid sweep and public S provider readback in d07-joint-pressure-receipt.json"
+  },
+  "supersedes": "df2-canonical-north-joint",
+  "sourceCommit": "c79d35ca25271a787f972e76be88b57d5077f71a",
+  "sidecars": {
+    "uw.space.df2-canonical-joint.frame": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+    "uw.space.d07-joint.left": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+    "uw.space.d07-joint.right": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+    "uw.space.d07-joint.mount": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json"
+  },
+  "selectionPolicy": "original sealed default; prior df2 joint and D07 variant mutually exclusive; two new leaf revisions and fixed mount, retained original candidate frame; no old bulkhead/cap removal outside approved variant"
+}

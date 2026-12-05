@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.space.d07-pressure.right",
+  "source": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.1,
+        -0.925,
+        0.040000000000000036
+      ],
+      "max": [
+        0.1,
+        0.925,
+        2.54
+      ]
+    },
+    {
+      "min": [
+        0.07999999999999999,
+        -0.78,
+        0.93
+      ],
+      "max": [
+        0.16,
+        -0.6599999999999999,
+        1.63
+      ]
+    },
+    {
+      "min": [
+        0.07999999999999999,
+        0.6599999999999999,
+        0.93
+      ],
+      "max": [
+        0.16,
+        0.78,
+        1.63
+      ]
+    }
+  ]
+}

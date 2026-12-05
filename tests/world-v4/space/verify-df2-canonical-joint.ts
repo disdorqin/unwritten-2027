@@ -7,7 +7,9 @@ import {createGoalBWeiyangScene} from '../../../tools/voxel-tavern/town-blockout
 import {loadWeiyangArtKit} from '../../../tools/voxel-tavern/town-blockout/goal-b-weiyang-art-kit.ts';
 const base='assets-source/world-v4/space/';
 const read=(p:string)=>JSON.parse(readFileSync(p,'utf8'));
-const spec=read('assets-source/world-v4/review-d6-pre/df2-canonical-joint.json');
+const revised=process.argv.includes('--d07-v2');
+const spec=read('assets-source/world-v4/review-d6-pre/'+(revised?'d07-canonical-joint-v2.json':'df2-canonical-joint.json'));
+const isLeaf=(p:any)=>['leaf','left','right'].includes(p.asset);
 const pc=(p:number[])=>new Vector3(p[0],p[2],-p[1]);
 const file=(u:string)=>readFileSync('public'+u);
 function geometryGLB(bytes:Buffer){
@@ -93,7 +95,7 @@ try{
  const leaves:Group[]=[];
  for(const i of spec.placements){
    const a:any=assets.get(i.asset),g=await placed(a.uri,matrix(pose(i.position,i.closedYaw??i.yaw)),i.id);
-   add.add(g);if(i.asset==='leaf')leaves.push(g);
+   add.add(g);if(isLeaf(i))leaves.push(g);
  }
  // Isolate the approved-variant witness. Original code and default scene
  // are unchanged; only this test instance excludes the old closed wall.
@@ -106,7 +108,7 @@ try{
  }
  assert.equal(closedHits,15,'candidate closed leaves must cover 15 body-width rays');
  for(const [i,g] of leaves.entries()){
-  const p=spec.placements.filter((x:any)=>x.asset==='leaf')[i];
+  const p=spec.placements.filter(isLeaf)[i];
   g.position.copy(pc(p.position));g.quaternion.copy(new Quaternion(0,Math.sin(p.openYaw/2),0,Math.cos(p.openYaw/2)));
  }
  const list=[...without,...meshes(active),...meshes(add)];
