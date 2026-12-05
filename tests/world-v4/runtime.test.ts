@@ -1066,6 +1066,44 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
     'domain exit removes its traversal gates as well as visual and S leases');
 });
 
+test('A22 dual-domain current-foot protection uses each domain frame instead of target world coordinates', async () => {
+  const d = makeDeps();
+  const source = miniRegistry({ collisionUri: 'unresolved://fixture/source' });
+  const target = structuredClone(source);
+  for (const [registry, domain, chunkId, frameId, roomId, west] of [
+    [source, 'domain-source', 'source-scope', 'frame-source', 'source-room', 4_000_000_000],
+    [target, 'domain-target', 'target-scope', 'frame-target', 'target-room', 4_000_000_000],
+  ] as const) {
+    registry.domainId = domain;
+    const chunk = registry.chunks[0]!;
+    chunk.chunkId = chunkId; chunk.domainId = domain;
+    chunk.bounds = { min: [west, 0, 0], max: [west + 100, 100, 40] };
+    chunk.frameId = frameId; chunk.roomId = roomId; chunk.layerId = 'L0';
+    for (const instance of chunk.instances) {
+      instance.chunkId = chunkId; instance.domainId = domain; instance.instanceId = `${chunkId}/instance`;
+    }
+  }
+  d.loader.index(source); d.loader.index(target);
+  await d.loader.mountChunk('source-scope');
+  await d.loader.mountChunk('target-scope');
+  assert.ok(d.loader.getSlot('source-scope')!.mounted);
+  assert.equal(d.planner.observe({ east: 0, north: 20, height: 12, frameId: 'frame-source', roomId: 'source-room', layerId: 'L0' },
+    new Set(['domain-source']))[0]?.tier, 'unloaded');
+  await d.loader.updateFromFoot({ east: 4_000_000_050, north: 20, height: 12, frameId: 'frame-target', roomId: 'target-room', layerId: 'L0' }, {
+    activeDomains: new Set(['domain-source', 'domain-target']),
+    domainFeet: new Map([
+      ['domain-source', { east: 0, north: 20, height: 12, frameId: 'frame-source', roomId: 'source-room', layerId: 'L0' }],
+      ['domain-target', { east: 4_000_000_050, north: 20, height: 12, frameId: 'frame-target', roomId: 'target-room', layerId: 'L0' }],
+    ]),
+  });
+  assert.equal(!!d.loader.getSlot('source-scope')!.mounted, false, JSON.stringify({
+    state: d.loader.getSlot('source-scope')!.state,
+    targetMounted: !!d.loader.getSlot('target-scope')!.mounted,
+  }));
+  assert.ok(d.loader.getSlot('target-scope')!.mounted, 'the target chunk remains current and resident');
+  d.loader.exitDomain('domain-source'); d.loader.exitDomain('domain-target');
+});
+
 test('A15 DomainLoader replaces only its own traversal gates and preserves other owners', async () => {
   const d = makeDeps();
   d.loader.index(realLegacyWorldRegistry);

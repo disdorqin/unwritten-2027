@@ -587,9 +587,14 @@ export class DomainLoader {
 
     const protectedIds = new Set(request.protectedChunkIds ?? []);
     for (const slot of this.slots.values()) {
-      if (activeDomains.has(slot.chunk.domainId)
-        && foot.east >= slot.chunk.bounds.min[0] && foot.east <= slot.chunk.bounds.max[0]
-        && foot.north >= slot.chunk.bounds.min[1] && foot.north <= slot.chunk.bounds.max[1]) {
+      const at = feet.get(slot.chunk.domainId);
+      if (activeDomains.has(slot.chunk.domainId) && at
+        && (!slot.chunk.frameId || slot.chunk.frameId === at.frameId)
+        && (!slot.chunk.roomId || slot.chunk.roomId === at.roomId)
+        && (!slot.chunk.layerId || slot.chunk.layerId === at.layerId)
+        && at.east >= slot.chunk.bounds.min[0] && at.east <= slot.chunk.bounds.max[0]
+        && at.north >= slot.chunk.bounds.min[1] && at.north <= slot.chunk.bounds.max[1]
+        && (at.height === undefined || (at.height >= slot.chunk.bounds.min[2] && at.height <= slot.chunk.bounds.max[2]))) {
         protectedIds.add(slot.chunk.chunkId);
       }
       if (!activeDomains.has(slot.chunk.domainId)) slot.inFlight?.abort();
