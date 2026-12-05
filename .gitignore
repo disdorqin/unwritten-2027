@@ -17,6 +17,8 @@ demo-content/
 
 /artifacts/
 /data/
+# Q2 one-shot GPU harness evidence (real frames / stats; never committed)
+/.evidence/
 
 .codex_tmp/
 
