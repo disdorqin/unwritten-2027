@@ -127,6 +127,17 @@ function texture(family:Family){
 }
 export function mountWarriorForgeDressing(parent:Group){
   const group=new Group();group.name='warrior-forge-batch91-physical-dressing';
+  // Q1 capture-only read-only projection. These are the builder's REAL authored
+  // physical envelopes (quench trough and booster rack), converted from
+  // east/north centre+extent into the SAME group-local AABB space used by the
+  // instanceMatrix below. Exactly one matrixWorld transform in the opt-in
+  // adapter yields world collision; no normal-path behavior or extra data is
+  // created, and the existing hall wall colliders remain the authority.
+  group.userData.bQ1CaptureColliders=solids.map((s,index)=>({
+    id:'forge-batch91/'+index,
+    min:[s.e-s.width/2,s.y,-s.n-s.depth/2],
+    max:[s.e+s.width/2,s.y+s.height,-s.n+s.depth/2],
+  }));
   const geo=new BoxGeometry(1,1,1), pose=new Object3D();
   const resources:{mesh:InstancedMesh;material:MeshStandardMaterial;map:DataTexture}[]=[];
   for(const family of Object.keys(palette) as Family[]){

@@ -240,11 +240,40 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
     },
     supportData(selector: CaptureSelector = {}) {
       type Box = { min: number[]; max: number[] };
-      const out: Array<{ uuid: string; path: string; floors: Box[]; colliders: Box[]; anchors: unknown[] }> = [];
+      const out: Array<{
+        uuid: string; path: string; floors: Box[]; colliders: Box[];
+        anchors: unknown[]; captureKeys: string[];
+      }> = [];
       for (const node of select(selector)) {
         const data = node.userData as Record<string, unknown>;
-        const floors = Array.isArray(data?.floors) ? data.floors as Box[] : [];
-        const colliders = Array.isArray(data?.colliders) ? data.colliders as Box[] : [];
+        // Q1 capture-only projection: legacy source builders publish their real
+        // authored collision envelopes on userData under explicit keys. Every
+        // key below is group-LOCAL (same space as that group's instanceMatrix),
+        // so exactly one matrixWorld transform yields world AABBs. Unknown or
+        // malformed shapes are skipped rather than guessed.
+        const readBoxes = (keys: readonly string[]): { boxes: Box[]; used: string[] } => {
+          const boxes: Box[] = [];
+          const used: string[] = [];
+          for (const key of keys) {
+            const value = data?.[key];
+            if (!Array.isArray(value)) continue;
+            let added = 0;
+            for (const item of value) {
+              const box = item as Partial<Box>;
+              if (!Array.isArray(box?.min) || !Array.isArray(box?.max)) continue;
+              if (box.min.length < 3 || box.max.length < 3) continue;
+              if (![...box.min, ...box.max].every(Number.isFinite)) continue;
+              boxes.push({ min: box.min.slice(0, 3), max: box.max.slice(0, 3) });
+              added++;
+            }
+            if (added) used.push(key);
+          }
+          return { boxes, used };
+        };
+        const floorRead = readBoxes(['floors', 'bQ1CaptureFloors']);
+        const solidRead = readBoxes(['colliders', 'bR30PhysicalSolids', 'bQ1CaptureColliders']);
+        const floors = floorRead.boxes;
+        const colliders = solidRead.boxes;
         const anchors = Array.isArray(data?.anchors) ? data.anchors : [];
         if (!floors.length && !colliders.length && !anchors.length) continue;
         const worldBox = (box: Box): Box => {
@@ -271,6 +300,7 @@ export function installLegacyCapture(context: LegacyCaptureContext): void {
           floors: floors.map(worldBox),
           colliders: colliders.map(worldBox),
           anchors,
+          captureKeys: [...floorRead.used, ...solidRead.used],
         });
       }
       return out;
