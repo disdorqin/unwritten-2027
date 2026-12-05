@@ -1,10 +1,14 @@
 /** C12 incremental closed review only. No host or authority; donor/ramps remain external. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';
 const base='assets-source/world-v4/underground/c6-pre/',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),hash=p=>sha(fs.readFileSync(p));
-const ref=process.argv.includes('--seams-r2')?'caa220eb2794cc06699cd6d2dac843193d0ac15f':'1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132',pin=path.resolve('.evidence/c6-shared-pinned',ref);
-const imports=['tools/asset-pipeline/export-legacy/compile-legacy-world.mjs','src/client/engine/physics/support-resource-registry.ts','src/client/engine/physics/support.ts'];
+const packetArg=process.argv.find(x=>x.startsWith('--selection-packet=')),packetMode=packetArg?.split('=')[1];if(packetArg)assert(['closed-r2','four-open-review-only'].includes(packetMode));
+const ref=(process.argv.includes('--seams-r2')||packetMode==='four-open-review-only')?'caa220eb2794cc06699cd6d2dac843193d0ac15f':'1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132',pin=path.resolve('.evidence/c6-shared-pinned',ref);
+const imports=['tools/asset-pipeline/export-legacy/compile-legacy-world.mjs',...(!packetArg?['src/client/engine/physics/support-resource-registry.ts','src/client/engine/physics/support.ts']:[])];
+if(packetArg){for(const p of [...imports,'src/shared/world-v4/validate.ts','src/shared/world-v4/schema.ts','src/shared/world-v4/coordinates.ts']){
+ const f=path.join(pin,p),bytes=execFileSync('git',['show',ref+':'+p]);if(!fs.existsSync(f)){fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,bytes);}assert.equal(hash(f),sha(bytes));
+}if(!fs.existsSync(path.join(pin,'package.json')))fs.writeFileSync(path.join(pin,'package.json'),'{"type":"module"}');}
 for(const p of imports)assert.equal(hash(path.join(pin,p)),sha(execFileSync('git',['show',ref+':'+p])));
-const [{buildCompiledRegistry},{SupportResourceRegistry},{SupportIndex}]=await Promise.all(imports.map(p=>import(pathToFileURL(path.join(pin,p)).href)));
+const [{buildCompiledRegistry},supportRegistry,supportIndex]=await Promise.all(imports.map(p=>import(pathToFileURL(path.join(pin,p)).href)));const SupportResourceRegistry=supportRegistry?.SupportResourceRegistry,SupportIndex=supportIndex?.SupportIndex;
 const baseHash='0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7';
 assert.equal(hash(base+'registry-candidate.json'),baseHash);
 const reg=read(base+'registry-candidate.json'),chunks=structuredClone(reg.registryPayload.chunks),by=new Map(chunks.map(c=>[c.chunkId,c]));assert.equal(by.size,94);
@@ -33,7 +37,7 @@ const u=by.get(upper.baseChunk),removed=u.instances.filter(i=>i.assetId===upper.
 for(const o of caps.placements){const a=caps.assets.find(x=>x.pack===o.assetPack);append(o,a.manifest,o.id,a.manifestSha256);}
 for(const o of doors.instances){const c=by.get(o.chunkId),i=c.instances.find(i=>i.instanceId===o.instanceId);assert.deepEqual(i.transform,o.originalTransform);assert.equal(o.enabled,false);i.transform=o.closed;changed.add(c.chunkId);}
 // R2 is an explicit candidate alternative; preserve the prior default output.
-const r2=process.argv.includes('--light-r2'),lightBindings=[],lightFixtures=[],parent=read(base+'c12-closed-aggregate.json');
+const r2=process.argv.includes('--light-r2')||!!packetArg,lightBindings=[],lightFixtures=[],parent=read(base+'c12-closed-aggregate.json');
 if(r2){
  for(const c of chunks)assert.equal(sha(JSON.stringify(c)),parent.chunkDigests.find(x=>x.id===c.chunkId).sha256);
  const check=read(base+'c10-light-revision-check.json'),summary=read(base+'c10-light-revision-summary.json');
@@ -57,7 +61,7 @@ if(r2){
  }
  assert.equal(lightFixtures.length,4);assert.equal(lightBindings.length,2);
 }
-const seams=process.argv.includes('--seams-r2'),allSeams=process.argv.includes('--mine-seam-r2');assert(!seams||r2,'seams require exact R2 light base');assert(!allSeams||seams,'mine requires three verified seams');
+const seams=process.argv.includes('--seams-r2')||packetMode==='four-open-review-only',allSeams=process.argv.includes('--mine-seam-r2')||packetMode==='four-open-review-only';assert(!seams||r2,'seams require exact R2 light base');assert(!allSeams||seams,'mine requires three verified seams');
 const previousSeams=allSeams?read(base+'c12-seams-r2-aggregate.json'):null;
 const seamAlternatives=seams?(await import('./underground-c12-seam-delta.mjs')).seamDelta(chunks,reg,allSeams):[];
 if(seams){for(const o of seamAlternatives){const i=chunks.findIndex(c=>c.chunkId===o.ownerChunk);assert(i>=0);chunks[i]=o.chunk;by.set(o.ownerChunk,o.chunk);changed.add(o.ownerChunk);}}
@@ -66,6 +70,11 @@ assert(!all.some(i=>/f1-mine-apron-cap|f1-mine-rear-cap/.test(i.assetId)));for(c
 const opts={assetRoot:path.resolve('public/models'),publicRoot:path.resolve('public/models'),sidecarRoot:path.resolve('public/models')},comp=buildCompiledRegistry(chunks,opts),digest=sha(JSON.stringify(comp));assert.equal(sha(JSON.stringify(buildCompiledRegistry([...chunks].reverse(),opts))),digest);
 function resource(uri,kind){const f=path.resolve('public'+uri);assert(f.startsWith(path.resolve('public/models')+path.sep));const b=fs.readFileSync(f);deps.set(uri,{uri,kind,sha256:sha(b),bytes:b.length});return b;}
 for(const a of Object.values(comp.sharedAssets)){resource(a.collision.uri,'S');for(const l of a.visual.lods){const b=resource(l.uri,'V');if(l.uri.endsWith('.glb')){const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));for(const im of j.images??[]){if(im.uri&&!im.uri.startsWith('data:'))resource(path.posix.resolve(path.posix.dirname(l.uri),im.uri),'V');}}}}
+if(packetArg){
+ const receiptName=allSeams?'c12-four-seams-r2-aggregate.json':'c12-closed-aggregate-light-r2.json',frozen=read(base+receiptName),resources=[...deps.values()].sort((a,b)=>a.uri.localeCompare(b.uri));
+ assert.equal(digest,frozen.compiledSha256);assert.deepEqual(chunks.map(c=>({id:c.chunkId,sha256:sha(JSON.stringify(c))})),frozen.chunkDigests);assert.equal(sha(JSON.stringify(resources)),frozen.resourceDigest);
+ console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,mode:packetMode,referenceAB:ref,receiptSha256:hash(base+receiptName),compiledSha256:digest,resourceDigest:frozen.resourceDigest,chunks,resources,sourceApertures:seamAlternatives.map(({chunk,...o})=>o)}));process.exit(0);
+}
 const ix=new SupportIndex(),leases=new SupportResourceRegistry(ix,async u=>read('public'+u)),domains=[];
 const seamReplays=[];
 if(allSeams){const mineOwner=seamAlternatives.find(x=>x.group==='mine').ownerChunk;for(const c of chunks.filter(c=>c.chunkId!==mineOwner))assert.equal(sha(JSON.stringify(c)),previousSeams.chunkDigests.find(x=>x.id===c.chunkId).sha256);for(const x of previousSeams.seamDelta.combinedDomainReplays)seamReplays.push({...x,reusedUnchangedDomain:true});}

@@ -20,7 +20,7 @@
 | C15 | OFFLINE_PASS | b766334ff 实际上游WASM，Worker转移与确定性 |
 | C16 | OFFLINE_PASS | b766334ff 36独立进程，父覆盖/取消/旧六域；未测真实游戏性能 |
 | C17 | OFFLINE_PASS / SITE_SEAM_R3_PASS / HOST_HOLD | canonical v2原8/8；R3固定D 262cf8998六实际登陆区，384原GLB/S/NPY精确核验，原80.162m差值经真实过渡环内外接缝≤0.269mm；357120过渡三角面、21原POI引用不改，六区+原回归14/14；互斥V/S选择key/代次/边界ready，35°仅测试策略，部分面最大52.97°不可宣称可走；固定L12边界、旧六域不改、mountAllowed=false。D/AB正式frame、父覆盖、浏览器/渲染与硬件另验 |
-| C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
+| C18 | FIRST_ITEM_FROZEN / BLOCKED | c-final-selection-freeze.json：四模式按AB af694f8ca实际编译资源闭包，9块闭322/开328；四开口94块闭3533/开3584；地宫候选H23→30（上界-172覆盖新开口-174），96实际范围角点+30边界/外拒，最大5mm；旧井与返程仅原host端口，双frontier固定，默认closed；AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
 各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。本轮依赖刷新 AB 1bfc9764c、D bc573f283；C02/C11闭开、C08坡道已收件；C06真实几何路线收件但AB首踏面最小复现待公共修复。C10三处真实光照资源验收，R2仓库/回廊实渲染改善；C12自有闭合聚合编译通过（未含D固定住宅接入及旧域开口/坡道权威）。最新取件AB 63e534688（与caa220eb2上述6文件字节一致，walk-sim未改）、D 262cf8998（D后续成果，不改变C固定住宅）。剩余 C10正式shader/room/layer与画质、C06公共踏步复验；C03/C04/C07原活动及C18–20需总控和AB正式授权。

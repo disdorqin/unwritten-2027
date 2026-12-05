@@ -4,7 +4,7 @@
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
 const root='assets-source/world-v4/underground/',base=root+'c6-pre/',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),hash=p=>sha(fs.readFileSync(p));
-const r2=process.argv.includes('--source-aperture-r2'),seam=r2?read(base+'c08-mine-seam-revision.json').groups[0]:null,seamSelection=r2?read(base+'c08-mine-seam-selection.json').results[0]:null,seamSource=r2?read(base+'c08-mine-seam-source.json'):null;
+const packetArg=process.argv.find(a=>a.startsWith('--selection-packet=')),r2=process.argv.includes('--source-aperture-r2')||!!packetArg,seam=r2?read(base+'c08-mine-seam-revision.json').groups[0]:null,seamSelection=r2?read(base+'c08-mine-seam-selection.json').results[0]:null,seamSource=r2?read(base+'c08-mine-seam-source.json'):null;
 const reg=read(base+'registry-candidate.json'),first=read(base+'first-item-mine-camp.json'),caps=read(base+'f1-frontier-caps.json'),adapterPath=root+'r4/legacy-bridge/mine/adapter.json',adapter=read(adapterPath),ref=r2?'caa220eb2794cc06699cd6d2dac843193d0ac15f':'1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132';
 const pin=path.resolve('.evidence/c6-shared-pinned',ref),paths=['tools/asset-pipeline/export-legacy/compile-legacy-world.mjs','src/shared/world-v4/validate.ts','src/shared/world-v4/schema.ts','src/shared/world-v4/coordinates.ts','src/client/engine/physics/support-resource-registry.ts','src/client/engine/physics/support.ts','src/client/engine/physics/collision-sidecar.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts','src/client/engine/player/walk-sim.ts'];
 if(r2)paths.push('src/client/engine/physics/source-bsp.ts');
@@ -57,6 +57,13 @@ function walk(ix,pts){const [e,n,h]=pts[0],sim=new LocalWalkSim({east:e,north:n,
 function resources(comp){const map=new Map();function add(uri,kind){const f=path.resolve('public'+uri);assert(f.startsWith(path.resolve('public/models')+path.sep));const b=fs.readFileSync(f);map.set(uri,{uri,kind,sha256:sha(b),bytes:b.length});return b;}
  for(const a of Object.values(comp.sharedAssets)){add(a.collision.uri,'S');for(const l of a.visual.lods){const b=add(l.uri,'V');if(!l.uri.endsWith('.glb'))continue;const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));for(const im of j.images??[]){if(im.uri&&!im.uri.startsWith('data:'))add(path.posix.resolve(path.posix.dirname(l.uri),im.uri),'V');}}}
  return [...map.values()].sort((a,b)=>a.uri.localeCompare(b.uri));
+}
+// Pure handoff: reconstruct exact already-tested selection without replaying.
+if(packetArg){
+ const mode=packetArg.split('=')[1];assert(['closed-isolated','open-review-only'].includes(mode));
+ const frozen=read(base+'c02-selection-source-aperture-r2.json').results.find(x=>x.mode===mode),chunks=choose(mode),comp=buildCompiledRegistry(chunks,opts),rs=resources(comp);
+ assert.equal(sha(JSON.stringify(comp)),frozen.compiledSha256);assert.deepEqual(chunks.map(c=>({id:c.chunkId,sha256:sha(JSON.stringify(c))})),frozen.chunkDigests);assert.equal(sha(JSON.stringify(rs)),frozen.resourceDigest);
+ console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,mode,referenceAB:ref,receiptSha256:hash(base+'c02-selection-source-aperture-r2.json'),compiledSha256:frozen.compiledSha256,resourceDigest:frozen.resourceDigest,chunks,resources:rs}));process.exit(0);
 }
 const results=[];
 for(const mode of ['closed-isolated','open-review-only']){
