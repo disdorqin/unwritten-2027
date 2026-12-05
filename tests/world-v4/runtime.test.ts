@@ -31,7 +31,7 @@ import { SupportResourceRegistry } from '../../src/client/engine/physics/support
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
-import { ContainerRegistry, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
+import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
@@ -94,6 +94,62 @@ test('A33 ContainerRegistry.clear force-releases its own active leases, instance
   assert.equal(unloaded, 1, 'owned GPU/container resource is unloaded');
   assert.equal(destroyed, 1, 'live placement entity is destroyed even while its old lease was held');
   assert.equal(registry.loadedCount, 0);
+});
+
+test('A33 shared container load lets one consumer cancel without aborting another', async () => {
+  let loads = 0;
+  let removed = 0;
+  let asset: Asset | undefined;
+  const app = { assets: {
+    add: (value: Asset) => { asset = value; },
+    load: () => { loads++; },
+    remove: () => { removed++; },
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app);
+  const key = { assetId: 'shared-flight', revision: 'r1', level: 0, uri: '/models/shared-flight.glb' };
+  const firstController = new AbortController();
+  const first = registry.load(key, { signal: firstController.signal });
+  const second = registry.load(key);
+  assert.equal(loads, 1, 'concurrent same-key callers share one PlayCanvas load');
+
+  firstController.abort();
+  await assert.rejects(first, LoadCancelledError);
+  assert.equal(removed, 0, 'one consumer cancellation keeps the shared load alive');
+
+  const container = { instantiateRenderEntity: () => new Entity('shared:visual') };
+  Object.defineProperty(asset!, 'resource', { value: container, configurable: true });
+  asset!.fire('load');
+  const loaded = await second;
+  assert.equal(loaded.assetId, key.assetId);
+  assert.equal(registry.loadedCount, 1);
+});
+
+test('A33 final shared-load consumer cancellation aborts and removes the pending asset', async () => {
+  let removed = 0;
+  let unloaded = 0;
+  let asset: Asset | undefined;
+  const app = { assets: {
+    add: (value: Asset) => { asset = value; },
+    load: () => undefined,
+    remove: () => { removed++; },
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app);
+  const key = { assetId: 'cancel-flight', revision: 'r1', level: 0, uri: '/models/cancel-flight.glb' };
+  const a = new AbortController();
+  const b = new AbortController();
+  const first = registry.load(key, { signal: a.signal });
+  const second = registry.load(key, { signal: b.signal });
+  a.abort();
+  await assert.rejects(first, LoadCancelledError);
+  assert.equal(removed, 0);
+  const originalUnload = asset!.unload.bind(asset);
+  asset!.unload = () => { unloaded++; originalUnload(); };
+  b.abort();
+  await assert.rejects(second, LoadCancelledError);
+  assert.equal(removed, 1, 'shared underlying asset is removed after last consumer leaves');
+  assert.equal(unloaded, 1);
+  asset!.fire('load');
+  assert.equal(registry.loadedCount, 0, 'late load event cannot resurrect a cancelled asset');
 });
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {

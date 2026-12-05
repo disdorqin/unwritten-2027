@@ -71,7 +71,9 @@ export interface LoadedContainer {
 interface PendingLoad {
   promise: Promise<LoadedContainer>;
   generation: number;
-  signal?: AbortSignal;
+  controller: AbortController;
+  consumers: number;
+  settled: boolean;
 }
 
 /** Error thrown when a load is cancelled by generation or AbortSignal. */
@@ -96,8 +98,15 @@ export class ContainerRegistry {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
   }
 
-  /** Advance the generation; in-flight loads of the old generation are cancelled. */
-  nextGeneration(): number { return ++this.generation; }
+  /** Advance the generation and cancel all shared loads owned by the old one. */
+  nextGeneration(): number {
+    this.generation++;
+    for (const [id, pending] of this.pending) {
+      this.pending.delete(id);
+      pending.controller.abort();
+    }
+    return this.generation;
+  }
   get currentGeneration(): number { return this.generation; }
 
   /**
@@ -107,35 +116,50 @@ export class ContainerRegistry {
    */
   load(key: LoadKey, options: { generation?: number; signal?: AbortSignal } = {}): Promise<LoadedContainer> {
     const id = loadKeyOf(key);
-    const existing = this.loaded.get(id);
-    if (existing) return Promise.resolve(existing);
-
-    const inflight = this.pending.get(id);
-    if (inflight) return inflight.promise;
-
     const captured = options.generation ?? this.generation;
     const signal = options.signal;
     if (signal?.aborted) return Promise.reject(new LoadCancelledError(`load ${key.assetId} already aborted`));
     if (captured !== this.generation) return Promise.reject(new LoadCancelledError(`load ${key.assetId} from stale generation ${captured}`));
 
-    const promise = new Promise<LoadedContainer>((resolve, reject) => {
+    const existing = this.loaded.get(id);
+    if (existing) return Promise.resolve(existing);
+
+    let pending = this.pending.get(id);
+    if (pending && pending.generation !== captured) {
+      this.pending.delete(id);
+      pending.controller.abort();
+      return Promise.reject(new LoadCancelledError(`load ${key.assetId} superseded by generation ${captured}`));
+    }
+
+    if (!pending) {
+      const controller = new AbortController();
+      const record: PendingLoad = {
+        promise: Promise.resolve(undefined as unknown as LoadedContainer),
+        generation: captured,
+        controller,
+        consumers: 0,
+        settled: false,
+      };
+      const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const asset = new Asset(id, 'container', { url: key.uri });
       let settled = false;
       const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
       const cancel = (reason: string) => {
         if (settled) return;
         settled = true;
+        record.settled = true;
+        controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new LoadCancelledError(reason));
       };
       const onAbort = () => cancel(`load ${key.assetId} aborted`);
-      signal?.addEventListener('abort', onAbort, { once: true });
+      controller.signal.addEventListener('abort', onAbort, { once: true });
 
       asset.once('load', () => {
         if (settled) return;
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
-        if (captured !== this.generation) { disposeAsset(); cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
-        if (!resource) { settled = true; disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
+        if (!resource) { settled = true; record.settled = true; controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -155,13 +179,15 @@ export class ContainerRegistry {
         this.leases.set(id, 0);
         this.lastUsed.set(id, ++this.useStamp);
         settled = true;
-        signal?.removeEventListener('abort', onAbort);
+        record.settled = true;
+        controller.signal.removeEventListener('abort', onAbort);
         resolve(entry);
       });
       asset.once('error', (err: unknown) => {
         if (settled) return;
         settled = true;
-        signal?.removeEventListener('abort', onAbort);
+        record.settled = true;
+        controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
       });
@@ -169,13 +195,44 @@ export class ContainerRegistry {
       // its internal `registry` is null and the loader lookup throws. (A-R05 fix)
       this.app.assets.add(asset);
       this.app.assets.load(asset);
-    });
+      });
 
-    this.pending.set(id, { promise, generation: captured, signal });
-    // Failure/cancel must clear the pending entry so a retry is possible.
-    void promise.catch(() => { if (this.pending.get(id)?.promise === promise) this.pending.delete(id); });
-    void promise.then(() => { if (this.pending.get(id)?.promise === promise) this.pending.delete(id); });
-    return promise;
+      record.promise = promise;
+      pending = record;
+      this.pending.set(id, pending);
+      // Failure/cancel must clear the pending entry so a retry is possible.
+      void promise.then(
+        () => { if (this.pending.get(id) === record) this.pending.delete(id); },
+        () => { if (this.pending.get(id) === record) this.pending.delete(id); },
+      );
+    }
+
+    return this.subscribe(pending, key.assetId, signal);
+  }
+
+  /** Each caller owns an independent cancellation subscription to shared work. */
+  private subscribe(pending: PendingLoad, assetId: string, signal?: AbortSignal): Promise<LoadedContainer> {
+    if (signal?.aborted) return Promise.reject(new LoadCancelledError(`load ${assetId} already aborted`));
+    pending.consumers++;
+    return new Promise<LoadedContainer>((resolve, reject) => {
+      let released = false;
+      const release = (aborted: boolean) => {
+        if (released) return;
+        released = true;
+        signal?.removeEventListener('abort', onAbort);
+        pending.consumers = Math.max(0, pending.consumers - 1);
+        if (aborted && pending.consumers === 0 && !pending.settled) pending.controller.abort();
+      };
+      const onAbort = () => {
+        release(true);
+        reject(new LoadCancelledError(`load ${assetId} consumer aborted`));
+      };
+      signal?.addEventListener('abort', onAbort, { once: true });
+      pending.promise.then(
+        (entry) => { if (!released) { release(false); resolve(entry); } },
+        (error) => { if (!released) { release(false); reject(error); } },
+      );
+    });
   }
 
   /** Legacy single-LOD helper used by diagnostics and early probes. */
@@ -248,7 +305,7 @@ export class ContainerRegistry {
 
   /** Cancel all in-flight loads and release everything owned by this registry. */
   clear(): void {
-    this.generation++;
+    this.nextGeneration();
     for (const id of [...this.loaded.keys()]) {
       const entry = this.loaded.get(id)!;
       // clear() is the registry owner's final teardown, unlike unload():

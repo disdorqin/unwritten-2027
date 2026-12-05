@@ -4,11 +4,11 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- HEAD: `cd9ad578a6779b1908292bbe7bd122987b16f7f8`（A33 registry teardown batch），origin/v4-legacy-migration同步。
+- HEAD at A33 consumer batch start: `a05afe16f1e3e2c31353539d1e7fdf6e5131fdf9`（prior state receipt）。
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
-- C/D只读当前HEAD：C `b766334ff69489334ffaaa7289e24f087c0ef349`，D `be299f9859a52ff6131b6b968cbe8ff3e5b03cb1`；两边均有进行中的未跟踪交付，未修改。
+- C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A33。A01 VERIFIED；A02 PARTIAL；A03 PARTIAL；A33 PARTIAL。A33发现并修复`ContainerRegistry.clear()`在lease>0时unload被拒、随后清空owner map而遗留真实Asset/entity的漏洞；补有界单测。共享inflight多consumer取消/真实浏览器往返继续未验。
+- Current batch: A33。A01 VERIFIED；A02 PARTIAL；A03 PARTIAL；A33 PARTIAL。已修复clear() active lease泄漏并重构shared inflight为per-consumer取消；两个消费方只取消一个则另一可完成，最后取消才abort/removes资源，generation推进取消旧批。PlayCanvas Asset事件级fixture通过；真实应用/浏览器、多域往返仍未验。
 
 ## 当前可核事实（不是整项收工）
 
@@ -23,7 +23,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A03本工包实现：`EngineHost.deferCleanup()`由共享`CleanupScope`持有，严格LIFO、幂等、逐项容错；candidate与vertical-slice在pagehide调用唯一host.destroy，启动异常也销毁部分构造host。输入桥、presence、远端avatar、渲染/材质、DomainLoader各域、地形S lease、容器和调试全局均注册回收；避免清理用户3.x入口。
 - A03验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-v4/runtime.test.ts` 36/36通过，新增CleanupScope逆序/幂等/异常容错测试。真实浏览器pagehide后资源计数归零与重入未测，因此保持PARTIAL。
 - A33本工包实现：`ContainerRegistry.clear()`作为最终owner teardown先解除本registry的pin，再通过统一`unload()`销毁持有的实体、移除并unload PlayCanvas Asset；普通`unload()`的lease保护不变。
-- A33验证：`node tools/run.mjs check`通过；runtime suite 37/37通过，新增registry clear有lease/实例情况下Asset移除、资源unload及实体销毁断言。该用例以合成容器状态覆盖清理路径，不冒充浏览器GPU实测；A33整体仍PARTIAL。
+- A33验证：`node tools/run.mjs check`通过；runtime suite 39/39通过，覆盖active-lease clear、共享Asset一次加载、单consumer取消后另一个消费者成功、最后consumer取消删除Asset及迟到load不可复活。Asset事件由真实PlayCanvas Asset对象、fake App registry驱动；并非浏览器GPU/多域压力证据，整体仍PARTIAL。
 
 ## 61项状态
 
@@ -48,7 +48,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A27|A21,A22,A23|TODO|原域/版本/用户存档回滚兼容与候选ledger备份验证|待启动|按依赖选下一个可执行工包|
 |A31|A15,A16|PARTIAL|将现有二维planner扩展domain/frame/region/3D room/layer/portal图索引；观测与滞回commit分离|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A32|A31,A22|TODO|V/S/P/N分离及真正current/predicted/transition双scope|待启动|按依赖选下一个可执行工包|
-|A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|本批修clear()在active lease时遗留Asset/entity；node check与runtime37/37；仅合成registry状态验证|真实共享inflight双consumer分别取消/最后取消释放、迟到结果无旧域复活|
+|A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|本批修clear() active-lease泄漏并实现独立consumer subscriptions/generation abort；真实PlayCanvas Asset事件+fake registry测试，runtime39/39，typecheck通过|浏览器真实双consumer域切换、实际设备资源计数与迟到结果隔离|
 |A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A36|A35|TODO|HTTP immutable/session revision；IndexedDB可再生terrain/derived缓存，CPU/GPU两层实计|待启动|按依赖选下一个可执行工包|
@@ -92,4 +92,5 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A86|A85,USER_APPROVAL|HOLD_RELEASE|总控批准后按正式部署文档串行审合integration→release→线上，验证旧存档/实际入口/回退|待启动|按依赖选下一个可执行工包|
 
 更新规则：只在提交/push后回填HEAD与证据；PARTIAL不得升VERIFIED，候选权限、跨域accepted、硬件FPS需各自对应实证。
+
 
