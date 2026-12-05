@@ -1,0 +1,88 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "closure",
+      "mat": "rock",
+      "c": [
+        0.09,
+        0.0,
+        2.1
+      ],
+      "s": [
+        0.18,
+        3.0,
+        4.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundation",
+      "mat": "stone",
+      "c": [
+        0.09,
+        0.0,
+        -0.11
+      ],
+      "s": [
+        0.18,
+        3.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "closure",
+      "mat": "iron",
+      "c": [
+        0.09,
+        -1.02,
+        2.1
+      ],
+      "s": [
+        0.24,
+        0.16,
+        4.05
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "closure",
+      "mat": "iron",
+      "c": [
+        0.09,
+        1.02,
+        2.1
+      ],
+      "s": [
+        0.24,
+        0.16,
+        4.05
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "function": "isolated frontier rock closure",
+    "authority": "unbound",
+    "exclusiveWith": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+    "closed": true
+  }
+}
