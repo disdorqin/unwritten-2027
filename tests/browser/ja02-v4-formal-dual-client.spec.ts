@@ -289,12 +289,38 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     const diagnostics = await pageA.evaluate(() => {
       const s = (window as any).__uw4Slice, p = s.sim.pose;
       const directions = [[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
-      return directions.map(([de,dn]) => {
+      const facing = { east: Math.sin(p.yaw), north: Math.cos(p.yaw) };
+      const attempted = { east: -facing.north, north: facing.east }; // exact key `a` movement vector when the route stalls
+      const sampleAt = (east: number, north: number, maxDrop: number) => {
+        let best: any;
+        for (const [de, dn] of [[0,0],[-.27,0],[.27,0],[0,-.27],[0,.27]]) {
+          const hit = s.support.query({ east: east + de, north: north + dn, heightH: p.height + .43, maxDrop,
+            domainId: s.presence.currentDomain });
+          if (hit && (!best || hit.topH > best.topH)) best = hit;
+        }
+        return best;
+      };
+      const stepSweep = Array.from({ length: 10 }, (_, index) => {
+        const distance = (index + 1) * .1;
+        const east = p.east + attempted.east * distance, north = p.north + attempted.north * distance;
+        const step = sampleAt(east, north, .89), landing = step ?? sampleAt(east, north, 4.43);
+        const query = { east, north, radius: .27, standH: p.height, supportHeight: landing?.topH, domainId: s.presence.currentDomain };
+        const landedQuery = { ...query, standH: landing?.topH ?? p.height, supportHeight: landing?.topH };
+        return { distance, east, north, step: step && { topH: step.topH, canonicalId: step.canonicalId },
+          landing: landing && { topH: landing.topH, canonicalId: landing.canonicalId },
+          bodyBlockedAtCurrent: s.support.bodyBlocked(query), bodyBlockedAtLanding: s.support.bodyBlocked(landedQuery),
+          colliders: s.support.bodyBlockingColliders(query).map((b: any) => ({ id: b.id, canonicalId: b.canonicalId,
+            sourceCanonicalId: b.sourceCanonicalId, instanceId: b.instanceId, bottomH: b.bottomH, topH: b.topH,
+            walkable: b.walkable, footprint: b.footprint, polygon: b.polygon })),
+          gates: s.support.bodyBlockingTraversalGates(query) };
+      });
+      const localDirections = directions.map(([de,dn]) => {
         const east=p.east+de*.2,north=p.north+dn*.2;
         const support=s.support.query({east,north,heightH:p.height+.89,maxDrop:4,domainId:s.presence.currentDomain});
         const landing=support?.topH;
         return {de,dn,landing,blocked:s.support.bodyBlocked({east,north,radius:.27,standH:p.height,supportHeight:landing,domainId:s.presence.currentDomain})};
       });
+      return { localDirections, stepSweep };
     });
     console.log('G1_TAVERN_ROUTE_DIAGNOSTIC', JSON.stringify({ target, start: plazaBeforeTavern, end,
       finalSteps: legs.slice(-8), localDirections: diagnostics }));

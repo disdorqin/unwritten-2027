@@ -402,14 +402,30 @@ export class SupportIndex {
   }
 
   /** Read-only diagnostics for the exact registered coverage gates intersecting a body query. */
-  bodyBlockingTraversalGates(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): TraversalGate[] {
+  bodyBlockingTraversalGates(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
+    domainId?: string; roomId?: string; layerId?: string }): TraversalGate[] {
     const body = q.bodyHeight ?? 1.8;
+    // Chunk AABBs can overlap heavily (for example a broad terrain chunk and
+    // a localized landmark chunk). An unloaded chunk's fail-closed gate must
+    // not erase independently leased S that already certifies the exact
+    // candidate point. Only clear the gate when the centre has real indexed S
+    // within the same ordinary step envelope used by locomotion; nearby/peri-
+    // capsule support or a deep fall is not enough to open an uncertified gap.
     const out: TraversalGate[] = [];
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
-      if (vertical && horizontal) out.push(gate);
+      if (!vertical || !horizontal) continue;
+      const gateChunkId = gate.id.startsWith('domain-loader:') ? gate.id.slice('domain-loader:'.length) : undefined;
+      const support = q.domainId ? this.query({ east: q.east, north: q.north,
+        heightH: q.standH + 0.43, maxDrop: 0.89, domainId: q.domainId, roomId: q.roomId, layerId: q.layerId }) : null;
+      // Broad legacy chunk bounds can overlap. A different, exact mounted S
+      // chunk may certify this point; that must not be shadowed by an unrelated
+      // unloaded chunk's AABB gate. S owned by the gated chunk itself cannot
+      // mask its incomplete-coverage gate.
+      if (gateChunkId && support && support.domainId === q.domainId && support.chunkId && support.chunkId !== gateChunkId) continue;
+      out.push(gate);
     }
     return out;
   }

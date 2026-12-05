@@ -1214,6 +1214,23 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
     'domain exit removes its traversal gates as well as visual and S leases');
 });
 
+test('A11 overlapping unloaded chunk gate yields to exact S leased by a different chunk only', () => {
+  const support = new SupportIndex();
+  const floor = { id: 'town-core-floor', canonicalId: 'town-core-floor', domainId: 'town', chunkId: 'town-core',
+    footprint: { west: 10, east: 12, south: 10, north: 12 }, topH: 5, bottomH: 4.8,
+    walkable: true };
+  support.insert(floor);
+  support.setTraversalGate({ id: 'domain-loader:town-street', west: 0, east: 20, south: 0, north: 20,
+    bottomH: 0, topH: 20 });
+  const q = { east: 11, north: 11, radius: 0.27, standH: 5, domainId: 'town' };
+  assert.equal(support.bodyBlocked(q), false,
+    'exact S from a separate mounted chunk prevents an oversized overlapping gate from blocking valid ground');
+  support.remove(floor.id);
+  assert.equal(support.bodyBlocked(q), true, 'no exact S remains fail-closed inside the unavailable chunk bounds');
+  support.insert({ ...floor, chunkId: 'town-street' });
+  assert.equal(support.bodyBlocked(q), true, 'the gated chunk cannot self-certify its incomplete coverage');
+});
+
 test('A22 dual-domain current-foot protection uses each domain frame instead of target world coordinates', async () => {
   const d = makeDeps();
   const source = miniRegistry({ collisionUri: 'unresolved://fixture/source' });

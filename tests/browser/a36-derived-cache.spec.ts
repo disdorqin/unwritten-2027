@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
 test('A36 IndexedDB derived cache persists content-addressed results and enforces byte LRU', async ({ page }) => {
   test.setTimeout(30000);
@@ -44,16 +46,20 @@ test('A36 IndexedDB derived cache persists content-addressed results and enforce
 test('A36 production town support hydrates and reuses the canonical terrain grid from IndexedDB', async ({ page }) => {
   test.setTimeout(45000);
   await page.goto('/healthz');
-  const result = await page.evaluate(async () => {
+  const registry = JSON.parse(await readFile(resolve('assets-source/world-v4/legacy/legacy-world.registry.json'), 'utf8'));
+  const result = await page.evaluate(async (registryData) => {
     const cacheUrl = '/src/client/engine/assets/derived-data-cache.ts';
     const terrainUrl = '/src/client/engine/physics/legacy-town-terrain.ts';
-    const [{ DerivedDataCache }, { prepareLegacyTownTerrainSamples }] = await Promise.all([
+    const [{ DerivedDataCache }, { legacyTownTerrainSourceRevision, prepareLegacyTownTerrainSamples }] = await Promise.all([
       import(/* @vite-ignore */ cacheUrl), import(/* @vite-ignore */ terrainUrl),
     ]);
+    const sourceRevision = legacyTownTerrainSourceRevision(registryData);
+    if (!sourceRevision) throw new Error('real legacy registry lacks complete canonical terrain provenance');
     const cache = new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 });
     await cache.clear('uw4.legacy-town.terrain');
-    const cold = await prepareLegacyTownTerrainSamples(cache);
-    const warm = await prepareLegacyTownTerrainSamples(cache);
+    const options = { cache, sourceRevision };
+    const cold = await prepareLegacyTownTerrainSamples(options);
+    const warm = await prepareLegacyTownTerrainSamples(options);
     const exact = cold.samples.elevation.length === warm.samples.elevation.length
       && cold.samples.surfaces.length === warm.samples.surfaces.length
       && cold.samples.elevation.every((height: number, index: number) => height === warm.samples.elevation[index])
@@ -61,9 +67,10 @@ test('A36 production town support hydrates and reuses the canonical terrain grid
     const stats = await cache.stats();
     await cache.clear('uw4.legacy-town.terrain');
     cache.close();
-    return { coldHit: cold.cacheHit, warmHit: warm.cacheHit, exact, stats };
-  });
+    return { coldHit: cold.cacheHit, warmHit: warm.cacheHit, exact, stats, sourceAssets: sourceRevision.split('|').length };
+  }, registry);
   expect(result).toMatchObject({ coldHit: false, warmHit: true, exact: true });
+  expect(result.sourceAssets).toBe(13);
   expect(result.stats.entries).toBe(1);
   expect(result.stats.bytes).toBeGreaterThan(0);
   expect(result.stats.bytes).toBeLessThanOrEqual(8 * 1024 * 1024);

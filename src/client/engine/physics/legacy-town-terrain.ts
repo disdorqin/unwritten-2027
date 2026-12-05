@@ -2,9 +2,6 @@ import { bridgeAt, createTerrainGrid, gridStep, sampleTerrainGrid, worldBounds, 
 import { DerivedDataCache, type DerivedCacheKey } from '../assets/derived-data-cache';
 import type { SupportSurfaceProvider } from './support';
 
-// Bump SOURCE_REVISION whenever the canonical terrain sampler inputs or source
-// geometry change. The cache contains derived CPU samples only; it never owns S.
-const SOURCE_REVISION = 'town-grid-source-2026-12-05-r1';
 const ALGORITHM_REVISION = 'town-triangle-grid-v1';
 const CACHE_NAMESPACE = 'uw4.legacy-town.terrain';
 const CACHE_KEY = 'canonical-1m-elevation-and-surfaces';
@@ -17,6 +14,29 @@ export interface TerrainSampleCache {
 export interface PreparedLegacyTownTerrainSamples {
   samples: TerrainGridSamples;
   cacheHit: boolean;
+}
+
+/** Build a cache source fingerprint from every canonical terrain source in
+ * the compiled registry. Missing source evidence disables caching rather than
+ * reusing samples whose builder data revision cannot be proven.
+ */
+export function legacyTownTerrainSourceRevision(registry: {
+  chunks: ReadonlyArray<{ assets?: ReadonlyArray<{ assetId: string; revision?: string; source?: { sourceRevision?: string } }>;
+    assetIds?: ReadonlyArray<string> }>;
+  sharedAssets?: Record<string, { assetId: string; revision?: string; source?: { sourceRevision?: string } }>;
+  sharedAssetDigests?: Record<string, string>;
+}): string | undefined {
+  const definitions = new Map<string, { revision?: string; source?: { sourceRevision?: string } }>();
+  for (const [assetId, asset] of Object.entries(registry.sharedAssets ?? {})) definitions.set(assetId, asset);
+  for (const chunk of registry.chunks) for (const asset of chunk.assets ?? []) definitions.set(asset.assetId, asset);
+  const entries: string[] = [];
+  for (const assetId of LEGACY_TOWN_TERRAIN_SOURCES) {
+    const asset = definitions.get(assetId);
+    const digest = registry.sharedAssetDigests?.[assetId];
+    if (!asset || !asset.revision || !asset.source?.sourceRevision || !digest) return undefined;
+    entries.push(`${assetId}:${asset.revision}:${asset.source.sourceRevision}:${digest}`);
+  }
+  return entries.join('|');
 }
 
 async function sha256Hex(text: string): Promise<string> {
@@ -46,13 +66,14 @@ function unpackSamples(bytes: Uint8Array, sampleCount: number): TerrainGridSampl
  * Invalid, unavailable, or stale cache data falls back to the canonical source
  * sampler and is rewritten under the current source+algorithm identity.
  */
-export async function prepareLegacyTownTerrainSamples(cache?: TerrainSampleCache): Promise<PreparedLegacyTownTerrainSamples> {
-  const ownedCache = cache ? undefined : new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 });
-  const store = cache ?? ownedCache;
+export async function prepareLegacyTownTerrainSamples(options: { cache?: TerrainSampleCache; sourceRevision?: string } = {}): Promise<PreparedLegacyTownTerrainSamples> {
+  const canCache = !!options.sourceRevision;
+  const ownedCache = canCache && !options.cache ? new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 }) : undefined;
+  const store = canCache ? options.cache ?? ownedCache : undefined;
   const sampleCount = (worldBounds.width / gridStep + 1) * (worldBounds.depth / gridStep + 1);
   try {
     const key: DerivedCacheKey = { namespace: CACHE_NAMESPACE, key: CACHE_KEY,
-      sourceHash: await sha256Hex(`${SOURCE_REVISION}|${worldBounds.width}|${worldBounds.depth}|${gridStep}`),
+      sourceHash: await sha256Hex(`${options.sourceRevision ?? 'uncacheable'}|${worldBounds.width}|${worldBounds.depth}|${gridStep}`),
       algorithm: ALGORITHM_REVISION };
     if (store) {
       const cached = await store.get(key);

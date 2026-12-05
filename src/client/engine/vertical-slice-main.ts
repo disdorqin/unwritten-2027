@@ -20,7 +20,7 @@
 import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
-import { createLegacyTownTerrainSupportFactory, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
@@ -205,8 +205,9 @@ async function main(): Promise<void> {
     // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
     // Hydrate it from bounded IndexedDB before the first town chunk can mount;
     // cache failure falls back to the builder's original sampler.
-    const preparedTownTerrain = await prepareLegacyTownTerrainSamples();
-    console.info(`[terrain-cache] ${preparedTownTerrain.cacheHit ? 'hit' : 'source'} samples=${preparedTownTerrain.samples.elevation.length}`);
+    const terrainSourceRevision = legacyTownTerrainSourceRevision(registry);
+    const preparedTownTerrain = await prepareLegacyTownTerrainSamples({ sourceRevision: terrainSourceRevision });
+    console.info(`[terrain-cache] ${preparedTownTerrain.cacheHit ? 'hit' : terrainSourceRevision ? 'source' : 'source-unversioned'} samples=${preparedTownTerrain.samples.elevation.length}`);
 
     // S is sourced from the original 1 m Float32 town height triangles, not
     // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
