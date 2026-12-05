@@ -28,6 +28,7 @@ import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/p
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
+import { mountNorthRidgeMiddleStation } from '../../tools/voxel-tavern/town-blockout/north-ridge-middle-station';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
@@ -1035,6 +1036,42 @@ test('A11 legacy front-ridge shell mounts as V-only while route readiness remain
   assert.equal(mounted.runtime.colliders, 0, 'the scenic proxy contributes no fake support');
   assert.equal(d.loader.hasTraversableChunkAt('mountain', 320, 746, 170.84), false,
     'no mountain support provider means no entry readiness, even though the visual shell is mounted');
+});
+
+test('A11 north-ridge middle station mounts source-exact S and blocks only authored station solids', async () => {
+  const assetId = 'uw.mountain.north-ridge.middle-station.01';
+  const uri = 'collision/uw.mountain.north-ridge.middle-station.01.collision.json';
+  const sidecar = JSON.parse(readFileSync(`${B_LEGACY}/${uri}`, 'utf8'));
+  const definition = rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset;
+  assert.equal(definition.collision.uri, uri);
+  assert.equal(definition.collision.supportRequired, true);
+
+  const source = mountNorthRidgeMiddleStation(new (await import('three')).Group());
+  assert.deepEqual(sidecar, source.collisionSidecar,
+    'checked-in world ENH sidecar must be the exact output of the same source builder used for visuals');
+  assert.equal(sidecar.floors.length, 1);
+  assert.equal(sidecar.colliders.length, 52);
+
+  const d = makeDeps({ sidecars: new Map([[uri, sidecar]]) });
+  d.loader.index(rawLegacyWorldRegistry);
+  const mounted = await d.loader.mountChunk('north-ridge');
+  assert.equal(mounted.state, 'mounted');
+  assert.equal(mounted.runtime.colliders, 1, 'runtime support count reports walkable floors');
+  assert.equal(mounted.runtime.blockers, 52, 'all 52 authored wall/solid boxes are registered separately');
+  assert.equal(d.loader.hasTraversableChunkAt('mountain', 440, 520, 146), true,
+    'the authored H=140 platform is accepted as real S under the mounted domain');
+  assert.equal(d.support.bodyBlocked({ east: 440, north: 520, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), false,
+    'boarding centerline stays clear');
+  assert.equal(d.support.bodyBlocked({ east: 434.29, north: 516.9, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), true,
+    'the authored west shelter wall blocks the same volume the builder uses');
+  assert.equal(source.blocked(434.29, 516.9, 140, 0.27), true,
+    'the runtime blocker agrees with the source builder at the wall sample');
+  assert.equal(d.support.bodyBlocked({ east: 440, north: 525, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), false,
+    'outside the station remains clear; no enlarged AABB is substituted');
+  source.dispose();
+  d.loader.unmountChunk('north-ridge');
+  assert.equal(d.support.query({ east: 440, north: 520, heightH: 140.2, maxDrop: 1, domainId: 'mountain' }), null,
+    'unload releases the station support lease with its visual chunk');
 });
 
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {

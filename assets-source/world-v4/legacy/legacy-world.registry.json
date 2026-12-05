@@ -347,7 +347,7 @@
       "source": {
         "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
         "licenseId": "MIT",
-        "sourceRevision": "12beda93b6120ea5"
+        "sourceRevision": "62b7665eb59381cd"
       },
       "visual": {
         "lods": [
@@ -373,7 +373,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+        "uri": "collision/uw.mountain.north-ridge.middle-station.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -1589,7 +1589,7 @@
     "uw.mountain.front-ridge.ridge-proxy.01": "25b0521adc4fc06ac87e44a7fd487efa28ebb1ed4d09d9e627c65c31be6c2f0b",
     "uw.mountain.main-summit.cloud-terrace-art.01": "d4a80e0ceb04748939423d1106c1cb698e6cd6cb33200f76ff38fa9c5e49c065",
     "uw.mountain.main-summit.wing-rack.01": "dddc81bcb141155ff34f5a1e1c8900b89af057392ba547ee7bc4727be03fb620",
-    "uw.mountain.north-ridge.middle-station.01": "b614f85afdc08afeb6119bb31763161b65c7bdfddc4a41d9993e6fd9e7b18084",
+    "uw.mountain.north-ridge.middle-station.01": "8c6804b763aa909003fb22fff72477f39277e93b927a3ba4b0fe66dfa7731c9e",
     "uw.starport.starport.carry-formation.01": "2ebdafd324e5d943b05e06e9ff1c1631696be04061052f03a6ec84c81bb1b826",
     "uw.starport.starport.flight-site.01": "8eaaefe106dd1a76f1d8a66dc9f2988705ca3754c729f522fcb613bae9c5ebf8",
     "uw.town.town-core.tavern-captured.01": "b2d20c5d86b26c4698fd1b06cf98be0c52849afcfb3c7f475819a8a5035f10ab",
