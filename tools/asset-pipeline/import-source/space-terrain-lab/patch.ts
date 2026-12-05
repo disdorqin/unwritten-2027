@@ -40,8 +40,21 @@ export function meshSurfaceAt(p:Patch,u:number,v:number):{height:number,normal:[
  if(!Number.isFinite(u)||!Number.isFinite(v))throw Error('invalid coordinates');
  if(u<0||u>1||v<0||v>1)throw Error('outside patch');
  const n=p.res-1,x=Math.min(n-1,Math.floor(u*n)),y=Math.min(n-1,Math.floor(v*n)),i=y*p.res+x,d=direction(p.region,u,v),ray=[d.x,d.y,d.z];
- const offset=(y*n+x)*6;
+ function cell(cx:number,cy:number){
+ const offset=(cy*n+cx)*6;
  for(let t=0;t<2;t++){const [a,b,c]=Array.from(p.indices.subarray(offset+t*3,offset+t*3+3),j=>vertex(p,j));const ab=sub(b,a),ac=sub(c,a),normal=cross(ab,ac),den=dot(normal,ray);if(Math.abs(den)<1e-12)continue;const r=dot(normal,a)/den,pt=ray.map(z=>z*r),ap=sub(pt,a),D=dot(ab,ab)*dot(ac,ac)-dot(ab,ac)**2,bb=(dot(ac,ac)*dot(ap,ab)-dot(ab,ac)*dot(ap,ac))/D,cc=(dot(ab,ab)*dot(ap,ac)-dot(ab,ac)*dot(ap,ab))/D;if(bb>=-1e-4&&cc>=-1e-4&&bb+cc<=1+1e-4){const l=Math.hypot(...normal),sign=den>0?1:-1;return {height:r-p.radius,normal:normal.map(x=>x/l*sign) as [number,number,number],triangle:offset/3+t};}}
+ }
+ const primary=cell(x,y);if(primary)return primary;
+ // At an emitted grid seam Float32 vertex displacement may move a ray
+ // into the immediately adjacent cell. Search only when primary failed;
+ // retain the original triangle barycentric tolerance and exact face.
+ for(let cy=Math.max(0,y-1);cy<=Math.min(n-1,y+1);cy++)for(let cx=Math.max(0,x-1);cx<=Math.min(n-1,x+1);cx++){if(cx===x&&cy===y)continue;const hit=cell(cx,cy);if(hit)return hit;}
+ // On the *nominal exterior boundary only*, admit an actual emitted
+ // edge point within the existing 2mm seam tolerance. No extrapolation
+ // beyond the cell and no interior hole filling. The face normal belongs
+ // to the triangle that owns that actual edge segment.
+ const candidates=[...(u===0?[meshEdgeSurfaceAt(p,'west',v)]:[]),...(u===1?[meshEdgeSurfaceAt(p,'east',v)]:[]),...(v===0?[meshEdgeSurfaceAt(p,'south',u)]:[]),...(v===1?[meshEdgeSurfaceAt(p,'north',u)]:[])].filter(Boolean).sort((a,b)=>a!.rayGapM-b!.rayGapM);
+ if(candidates.length){const h=candidates[0]!;return {height:h.height,normal:h.normal,triangle:h.triangle};}
  throw Error('radial triangle not found '+u+','+v);
 }
 export function meshHeightAt(p:Patch,u:number,v:number){return meshSurfaceAt(p,u,v).height;}
@@ -56,7 +69,21 @@ export function workerData(p:Patch,generation:number){const data={...p,generatio
 export function hashPatch(p:Patch){return digest(concatBytes([p.heights,p.positions,p.indices,p.normals]));}
 export type Edge='west'|'east'|'south'|'north';
 export function edgeIndex(res:number,edge:Edge,k:number){return edge==='west'?k*res:edge==='east'?k*res+res-1:edge==='south'?k:(res-1)*res+k;}
-function faceUV(face:number,d:Dir):[number,number]{
+/** Exact closest point on a real emitted outer edge segment. The only
+ * tolerance is 2mm from the nominal radial ray, not a synthetic floor. */
+export function meshEdgeSurfaceAt(p:Patch,edge:Edge,t:number){
+ if(!Number.isFinite(t)||t<0||t>1)throw Error('invalid edge coordinate');
+ const n=p.res-1,u=edge==='west'?0:edge==='east'?1:t,v=edge==='south'?0:edge==='north'?1:t,d=direction(p.region,u,v),ray=[d.x,d.y,d.z],k=Math.min(n-1,Math.floor(t*n));
+ let best:{height:number;normal:[number,number,number];triangle:number;bodyFixed:number[];rayGapM:number}|undefined;
+ for(let j=Math.max(0,k-1);j<=Math.min(n-1,k+1);j++){
+  const ia=edgeIndex(p.res,edge,j),ib=edgeIndex(p.res,edge,j+1),a=vertex(p,ia),b=vertex(p,ib),ab=sub(b,a),c=cross(a,ray),e=cross(ab,ray),den=dot(e,e);if(!(den>0))continue;
+  const q=Math.max(0,Math.min(1,-dot(c,e)/den)),pt=a.map((x,i)=>x+q*ab[i]),gap=Math.hypot(...cross(pt,ray));if(gap>.002||best&&gap>=best.rayGapM)continue;
+  const x=edge==='west'?0:edge==='east'?n-1:j,y=edge==='south'?0:edge==='north'?n-1:j,off=(y*n+x)*6;
+  for(let z=0;z<2;z++){const ids=Array.from(p.indices.subarray(off+3*z,off+3*z+3));if(!ids.includes(ia)||!ids.includes(ib))continue;const [A,B,C]=ids.map(i=>vertex(p,i)),normal=cross(sub(B,A),sub(C,A)),l=Math.hypot(...normal),sign=dot(normal,ray)>0?1:-1;if(!(l>0))continue;best={height:Math.hypot(...pt)-p.radius,normal:normal.map(x=>x/l*sign) as [number,number,number],triangle:off/3+z,bodyFixed:pt,rayGapM:gap};}
+ }
+ return best;
+}
+export function faceUV(face:number,d:Dir):[number,number]{
  const {x,y,z}=d;switch(face){case 0:return [-z/x,y/x];case 1:return [z/-x,y/-x];case 2:return [x/y,-z/y];case 3:return [x/-y,z/-y];case 4:return [x/z,y/z];case 5:return [-x/-z,y/-z];default:throw Error('bad face');}
 }
 // Map each fine edge direction onto a real coarse edge, then intersect the radial

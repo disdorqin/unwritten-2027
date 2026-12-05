@@ -12,7 +12,8 @@ import {digest,digestAsync,concatBytes} from '../../../tools/asset-pipeline/impo
 import {createSiteComposition} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/site-composition.ts';
 import {createTerrainSelection,type NativeResource,type SiteResource} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/terrain-selection.ts';
 import {bindSelectedSiteSurface,RING_LOCK_SHA256} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/selected-site-surface.ts';
-import {hashPatch,type Patch} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
+import {sharedNativeEdge} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/native-lod-seam.ts';
+import {stitchEdges,hashPatch,type Patch} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
 import type {Region} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/cosmos-core.ts';
 const P='tools/asset-pipeline/import-source/space-terrain-lab/',B='assets-source/world-v4/',D='262cf899895266e726eea5d9a34136a9751b0cae';
 const sha=(b:Buffer|Uint8Array)=>createHash('sha256').update(b).digest('hex'),git=(p:string)=>execFileSync('git',['show',D+':'+p],{maxBuffer:32*1024*1024}),json=(b:Buffer)=>JSON.parse(b.toString('utf8'));
@@ -61,14 +62,21 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
  const partial=site.coverage.coveredRegions.map(parentOf).find(r=>children(r).some(c=>!covered.has(k(c))))!;assert(partial);
  const split=children(partial),splitKeys=new Set(split.map(k)),records=new Map<string,NativeResource>();
  async function resource(region:Region,generation:number,support=true){const patch=api.patch(region),meshHash=await digestAsync(concatBytes([patch.heights,patch.positions,patch.indices,patch.normals])),identity={key:patch.key,meshHash,generation},n={patch,meshHash,generation,ready:{visual:identity,support:support?identity:null}};await sel.verifyNative(n);return n;}
- const parent=await resource(partial,1);sel.installNative(parent);
- const required=new Map([...site.coverage.coveredRegions,...site.coverage.borderRegions].map(r=>[k(r),r]));for(const [id,region] of required){if(splitKeys.has(id))continue;const n=await resource(region,2);records.set(id,n);sel.installNative(n);}
+ const parent=await resource(partial,1),initial=[parent],restitch:NativeResource[]=[];
+ const required=new Map([...site.coverage.coveredRegions,...site.coverage.borderRegions].map(r=>[k(r),r]));
+ for(const [id,region] of required){if(splitKeys.has(id))continue;const n=await resource(region,2),edge=sharedNativeEdge(n.patch,parent.patch);
+  if(edge){const patch=stitchEdges(n.patch,[{edge:edge.edge,coarse:parent.patch,coarseEdge:edge.coarseEdge}]).patch,meshHash=await digestAsync(concatBytes([patch.heights,patch.positions,patch.indices,patch.normals])),identity={key:patch.key,meshHash,generation:2},s={patch,meshHash,generation:2,ready:{visual:identity,support:identity}};await sel.verifyStitchedNative(s,n,[{edge:edge.edge,coarse:parent,coarseEdge:edge.coarseEdge}]);initial.push(s);records.set(id,s);restitch.push(await resource(region,3));}
+  else{records.set(id,n);initial.push(n);}
+ }
+ sel.installNativeBatch(initial);
  sel.stageSite(site,0);assert.equal(sel.supportOwner(site.coverage.coveredRegions[0]),undefined);assert.equal(sel.siteQueryState(site.site),undefined);assert.equal(sel.sampleNative(site.coverage.coveredRegions[0],.5,.5),undefined);
  assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);assert(sel.snapshot().native.some(n=>k(n.resource.patch.region)===k(partial)&&n.visual));assert(sel.snapshot().sites.every(s=>!s.visual&&!s.support));
  const childRes=[];for(const r of split){const n=await resource(r,2);records.set(k(r),n);childRes.push(n);}
  const before=sel.snapshot().revision;assert.throws(()=>sel.replaceParent(partial,childRes.slice(0,3)),/parent retained/);assert.equal(sel.snapshot().revision,before);
- const ident={key:site.selectionKey,meshHash:site.meshHash,generation:3},evidence={transition:{visual:ident,support:ident},chart:site.tileRefs.map(t=>({...t,generation:3})),border:site.coverage.borderRegions.map(region=>({region,identity:records.get(k(region))!.ready.visual}))};
- assert.throws(()=>sel.activateSite(site.site,3,evidence));assert.equal(sel.snapshot().revision,before);sel.replaceParent(partial,childRes);
+ const ident={key:site.selectionKey,meshHash:site.meshHash,generation:3},makeEvidence=()=>({transition:{visual:ident,support:ident},chart:site.tileRefs.map(t=>({...t,generation:3})),border:site.coverage.borderRegions.map(region=>({region,identity:records.get(k(region))!.ready.visual}))});
+ assert.throws(()=>sel.activateSite(site.site,3,makeEvidence()));assert.equal(sel.snapshot().revision,before);
+ if(restitch.length){assert.throws(()=>sel.replaceParent(partial,childRes),/stale coarse dependency/);assert.equal(sel.currentRevision(),before);}
+ sel.replaceParent(partial,childRes,restitch);for(const n of restitch)records.set(k(n.patch.region),n);const evidence=makeEvidence();
  const pendingRevision=sel.snapshot().revision;assert.throws(()=>sel.activateSite(site.site,3,{...evidence,transition:{...evidence.transition,support:null}}),/V\/S/);assert.throws(()=>sel.activateSite(site.site,3,{...evidence,border:evidence.border.slice(1)}),/border/);assert.equal(sel.snapshot().revision,pendingRevision);
  const active=sel.activateSite(site.site,3,evidence);assert.equal(active.revision,pendingRevision+1);assert(active.sites[0].visual&&active.sites[0].support);assert(active.native.every(n=>!covered.has(k(n.resource.patch.region))));assert(site.coverage.coveredRegions.every(r=>sel.supportOwner(r)?.kind==='site'));assert(site.coverage.borderRegions.every(r=>sel.supportOwner(r)?.kind==='native'));
  const committedState=sel.siteQueryState(site.site);assert(committedState);
@@ -84,7 +92,7 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
  const border=site.coverage.borderRegions[0],nativeHit=sel.sampleNative(border,.5,.5);assert(nativeHit&&nativeHit.key===records.get(k(border))!.patch.key);
  assert.throws(()=>sel.deactivateSite(site.site,3,1),/occupied/);const rollback=sel.deactivateSite(site.site,3,0);assert.equal(rollback.sites.length,0);assert.equal(sel.siteQueryState(site.site),undefined);assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);local.dispose();assert(site.coverage.coveredRegions.every(r=>sel.supportOwner(r)?.kind==='native'));
  const release=await request({...base,op:'release',stream:'lifecycle',generation:4});assert(release.ok&&release.released);assert.equal((await request({...base,op:'patch',generation:5,region:r})).ok,false);
- console.log('C17_BROWSER_BUNDLE '+JSON.stringify({bundleBytes:bundle.outputFiles[0].contents.length,actualPatchHash:x.meshHash,siteMeshHash:s.meshHash,sourceDigest:s.sourceDigest,coveredCells:site.coverage.coveredRegions.length,borderCells:site.coverage.borderRegions.length,parentSplit:split.length,atomicCommitRevision:active.revision,rollbackRevision:rollback.revision,oldScopeRejected:true,workerThreadAdapter:true,mountAllowed:false}));
+ console.log('C17_BROWSER_BUNDLE '+JSON.stringify({bundleBytes:bundle.outputFiles[0].contents.length,actualPatchHash:x.meshHash,siteMeshHash:s.meshHash,sourceDigest:s.sourceDigest,coveredCells:site.coverage.coveredRegions.length,borderCells:site.coverage.borderRegions.length,parentSplit:split.length,restitchNeighbors:restitch.length,atomicCommitRevision:active.revision,rollbackRevision:rollback.revision,oldScopeRejected:true,workerThreadAdapter:true,mountAllowed:false}));
  }finally{api.dispose();await w.terminate();}
 });
 // Explicit isolated CPU-only browser check. No game scene, GPU, user profile,

@@ -2,9 +2,10 @@
  * snapshot. No scene mutation, permission, or second height algorithm here.
  * AB stages actual resources and binds this transaction to the one frame commit. */
 import {digestAsync,concatBytes} from './byte-hash.ts';
-import {canReplaceParent,meshSurfaceAt,type Patch} from './patch.ts';
+import {canReplaceParent,meshSurfaceAt,stitchEdges,type Edge,type Patch} from './patch.ts';
 import {direction,type Region} from './cosmos-core.ts';
 import {assertNewSphereScope} from './sphere-scope.ts';
+import {nativeSeamProof,sharedNativeEdge} from './native-lod-seam.ts';
 type V=[number,number,number];
 export type MeshIdentity={key:string;meshHash:string;generation:number};
 type Ready={visual:MeshIdentity;support:MeshIdentity|null};
@@ -32,7 +33,7 @@ function assertSite(s:SiteResource){
 export function createTerrainSelection(domainId:string,family:string){
  assertNewSphereScope(domainId);
  type SiteState={resource:SiteResource;oldNative:NativeResource[];status:'pending'|'active';covered:Set<string>};
- let revision=0,native=new Map<string,NativeResource>(),sites=new Map<string,SiteState>();const verifiedNative=new WeakSet<NativeResource>(),verifiedSite=new WeakSet<SiteResource>();
+ let revision=0,native=new Map<string,NativeResource>(),sites=new Map<string,SiteState>();const verifiedNative=new WeakSet<NativeResource>(),verifiedSite=new WeakSet<SiteResource>(),stitchDependencies=new WeakMap<NativeResource,NativeResource[]>();
  const assertNative=(n:NativeResource)=>{if(!verifiedNative.has(n)||n.patch.family!==family||!validRegion(n.patch.region)||!readyNative(n,false))throw Error('native not verified/prepared');};
  const commit=(n:Map<string,NativeResource>,s:Map<string,SiteState>)=>{native=n;sites=s;revision++;return snapshot();};
  const snapshot=()=>({revision,domainId,native:[...native.values()].map(n=>({resource:n,visual:true,support:readyNative(n,true)&&n.patch.region.level>=11&&!([...sites.values()].some(s=>s.status==='pending'&&relation(n.patch.region,s.resource)==='inside')),pendingSupportMasks:[...sites.values()].filter(s=>s.status==='pending'&&relation(n.patch.region,s.resource)==='partial').flatMap(s=>s.resource.coverage.coveredRegions)})),sites:[...sites.values()].map(s=>({resource:s.resource,visual:s.status==='active',support:s.status==='active',status:s.status})),mountAllowed:false as const});
@@ -42,20 +43,44 @@ export function createTerrainSelection(domainId:string,family:string){
   if(await digestAsync(concatBytes([n.patch.heights,n.patch.positions,n.patch.indices,n.patch.normals]))!==n.meshHash)throw Error('native mesh hash mismatch');
   verifiedNative.add(n);return n;
  }
+ /** Accept the exact existing stitchEdges output, not a second patch
+  * generation function. The caller stages V and S for that returned hash. */
+ type Neighbor={edge:Edge;coarse:NativeResource;coarseEdge:Edge};
+ async function verifyStitchedNative(n:NativeResource,base:NativeResource,neighbors:readonly Neighbor[]){
+  assertNative(base);if(stitchDependencies.has(base)||!neighbors.length||neighbors.length>4||n.patch.family!==family||!readyNative(n,true)||!Number.isSafeInteger(n.generation)||n.generation<base.generation||key(n.patch.region)!==key(base.patch.region))throw Error('invalid stitched native candidate');
+  for(const x of neighbors){assertNative(x.coarse);const edge=sharedNativeEdge(base.patch,x.coarse.patch);if(!edge||edge.fine!==base.patch||edge.coarse!==x.coarse.patch||edge.edge!==x.edge||edge.coarseEdge!==x.coarseEdge)throw Error('not actual selected coarse edge');}
+  const result=stitchEdges(base.patch,neighbors.map(x=>({edge:x.edge,coarse:x.coarse.patch,coarseEdge:x.coarseEdge})));
+  const p=n.patch,q=result.patch,h=await digestAsync(concatBytes([p.heights,p.positions,p.indices,p.normals])),expected=await digestAsync(concatBytes([q.heights,q.positions,q.indices,q.normals]));
+  if(result.maxGap>.002||result.cornerGap>.002||p.key!==q.key||p.res!==q.res||p.radius!==q.radius||p.origin.length!==3||!p.origin.every((v,i)=>v===q.origin[i])||h!==expected||h!==n.meshHash)throw Error('stitched V/S mesh identity mismatch');
+  verifiedNative.add(n);stitchDependencies.set(n,neighbors.map(x=>x.coarse));return n;
+ }
+ function assertStitchDependencies(next:Map<string,NativeResource>){for(const n of next.values())for(const d of stitchDependencies.get(n)??[])if(next.get(key(d.patch.region))!==d)throw Error('stale coarse dependency; restitch in same transaction');}
+ function assertSeams(next:Map<string,NativeResource>,changed:Iterable<NativeResource>){
+  assertStitchDependencies(next);
+  for(const a of changed)for(const b of next.values()){if(a===b)continue;const proof=nativeSeamProof(a.patch,b.patch);if(proof&&proof.maxGapM>.002)throw Error('native LOD seam exceeds 2mm; retain parent '+JSON.stringify(proof));}
+ }
  async function verifySite(s:SiteResource){
   assertSite(s);if(JSON.parse(s.selectionKey)[1]!==family)throw Error('site native family mismatch');
   if(await digestAsync(concatBytes([s.mesh.positions,s.mesh.indices,s.mesh.normals]))!==s.meshHash||s.mesh.origin.length!==3||!s.mesh.origin.every((v,i)=>v===JSON.parse(s.selectionKey)[15][i])||s.mesh.positions.length%3||s.mesh.normals.length!==s.mesh.positions.length||s.mesh.indices.length%3||!s.mesh.positions.every(Number.isFinite)||!s.mesh.indices.every(i=>i<s.mesh.positions.length/3))throw Error('site mesh hash/shape mismatch');
   verifiedSite.add(s);return s;
  }
- function installNative(n:NativeResource){
-  assertNative(n);if([...sites.values()].some(s=>s.status==='active'&&relation(n.patch.region,s.resource)!=='outside')||[...native.values()].some(x=>overlaps(n.patch.region,x.patch.region)))throw Error('overlapping native owner');const next=new Map(native);next.set(key(n.patch.region),n);return commit(next,new Map(sites));
+ function installNative(n:NativeResource){return installNativeBatch([n]);}
+ // Initial complete neighboring selection can use the same strict gate.
+ function installNativeBatch(resources:readonly NativeResource[]){
+  if(!resources.length)throw Error('empty native batch');const next=new Map(native);
+  for(const n of resources){assertNative(n);if([...sites.values()].some(s=>s.status==='active'&&relation(n.patch.region,s.resource)!=='outside')||[...next.values()].some(x=>overlaps(n.patch.region,x.patch.region)))throw Error('overlapping native owner');next.set(key(n.patch.region),n);}
+  assertSeams(next,resources);return commit(next,new Map(sites));
  }
- function replaceParent(parent:Region,children:NativeResource[]){
+ function replaceParent(parent:Region,children:NativeResource[],restitch:NativeResource[]=[]){
   const p=native.get(key(parent));if(!p||children.some(c=>c.generation<=p.generation))throw Error('missing/stale parent');if([...sites.values()].some(s=>s.status==='active'&&s.resource.coverage.borderRegions.some(r=>key(r)===key(parent))))throw Error('active site requires fixed-level border lease');
   children.forEach(assertNative);
   if(!canReplaceParent(parent,children.map(c=>({region:c.patch.region,ready:readyNative(c,false),supportReady:readyNative(c,true)}))))throw Error('parent retained until four ready children');
   if(children.some(c=>[...sites.values()].some(s=>s.status==='active'&&relation(c.patch.region,s.resource)!=='outside')))throw Error('active site owns region');
-  const next=new Map(native);next.delete(key(parent));for(const c of children)next.set(key(c.patch.region),c);return commit(next,new Map(sites));
+  const next=new Map(native);next.delete(key(parent));for(const c of children)next.set(key(c.patch.region),c);
+  const changed=new Map(children.map(c=>[key(c.patch.region),c]));for(const n of restitch){assertNative(n);const k=key(n.patch.region),old=native.get(k);if(!old||k===key(parent)||n.generation<=old.generation||!readyNative(n,true)||[...sites.values()].some(s=>s.status==='active'&&(relation(n.patch.region,s.resource)!=='outside'||s.resource.coverage.borderRegions.some(r=>key(r)===k))))throw Error('invalid neighbor restitch');if(changed.has(k))throw Error('duplicate replacement');next.set(k,n);changed.set(k,n);}
+  // Validate real emitted geometry against final neighboring owners before
+  // publishing any V/S changes. No missing seam is hidden by a skirt.
+  assertSeams(next,changed.values());return commit(next,new Map(sites));
  }
  function stageSite(s:SiteResource,occupants:number){
   if(!verifiedSite.has(s)||occupants!==0||sites.has(s.site)||[...sites.values()].some(x=>x.resource.coverage.coveredRegions.some(r=>relation(r,s)!=='outside')))throw Error('site unavailable/overlapping/occupied');
@@ -68,11 +93,11 @@ export function createTerrainSelection(domainId:string,family:string){
   const border=new Map(r.border.map(t=>[key(t.region),t.identity]));if(r.border.length!==x.coverage.borderRegions.length||border.size!==r.border.length||x.coverage.borderRegions.some(q=>{const n=native.get(key(q));return !n||!readyNative(n,true)||!same(border.get(key(q))??null,idOf(n));}))throw Error('exact border not ready');
   const old=[...native.values()].filter(n=>relation(n.patch.region,x)!=='outside');if(old.some(n=>relation(n.patch.region,x)==='partial'))throw Error('retain partially overlapping parent; split first');
   if(x.coverage.coveredRegions.some(q=>old.filter(n=>contains(n.patch.region,q)).length!==1))throw Error('native parent coverage incomplete');
-  const next=new Map(native);for(const n of old)next.delete(key(n.patch.region));const ss=new Map(sites);ss.set(site,{...s,oldNative:old,status:'active'});return commit(next,ss);
+  const next=new Map(native);for(const n of old)next.delete(key(n.patch.region));const ss=new Map(sites);ss.set(site,{...s,oldNative:old,status:'active'});assertStitchDependencies(next);return commit(next,ss);
  }
  function deactivateSite(site:string,generation:number,occupants:number){
   const s=sites.get(site);if(!s||s.resource.generation!==generation||occupants!==0)throw Error('cannot remove occupied/stale site');
-  const next=new Map(native),ss=new Map(sites);for(const n of s.oldNative){assertNative(n);if([...next.values()].some(q=>overlaps(q.patch.region,n.patch.region)))throw Error('rollback overlap');next.set(key(n.patch.region),n);}ss.delete(site);return commit(next,ss);
+  const next=new Map(native),ss=new Map(sites);for(const n of s.oldNative){assertNative(n);if([...next.values()].some(q=>overlaps(q.patch.region,n.patch.region)))throw Error('rollback overlap');next.set(key(n.patch.region),n);}ss.delete(site);assertStitchDependencies(next);return commit(next,ss);
  }
  function supportOwner(region:Region){
   if(!validRegion(region))return;
@@ -95,5 +120,5 @@ export function createTerrainSelection(domainId:string,family:string){
   const p=owner.resource.patch,r=p.region,d=2**(region.level-r.level),a=(region.i+u)/d-r.i,b=(region.j+v)/d-r.j;
   return {key:p.key,...meshSurfaceAt(p,a,b)};
  }
- return {snapshot,currentRevision:()=>revision,isSiteActive:(s:SiteResource)=>sites.get(s.site)?.status==='active'&&sites.get(s.site)?.resource===s,verifyNative,verifySite,installNative,replaceParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
+ return {snapshot,currentRevision:()=>revision,isSiteActive:(s:SiteResource)=>sites.get(s.site)?.status==='active'&&sites.get(s.site)?.resource===s,verifyNative,verifyStitchedNative,verifySite,installNative,installNativeBatch,replaceParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
 }
