@@ -6,11 +6,11 @@
 | C01 | PASS | 7ab3f6ce5；94块、原五域、286/504历史回执不重跑；HANDOFF恢复 |
 | C02 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c02-selection.json，AB 1bfc9764c，原9块互斥闭/开（67/72资产、322/327实例），原R4桥+新口复用17个真实v2 S；桥内至营地往返305.53m/2798帧，两frontier和原新门保持闭合。旧墙真实cut与原水/蹲、唯一返程须正式host批准；无跨旧墙实游 |
 | C03 | PARTIAL | 同域连续矿井966.61m/8061帧、晶洞77m/636帧均通过；新增三种实体封闭四处独立放置、72射线及四边拒绝通过；原晶洞权限/旧井返回待正式接线 |
-| C04 | PARTIAL | 暗河工业区/双岸/瀑布/干绕路1003.84m、8282帧连续通过；原渡船运行和旧岸锚仍待接线 |
+| C04 | OLD_BANKS_GEOMETRY_PASS / AUTHORITY_HOLD | 原新域1003.84m/8282帧保留；c08-old-realm-routes/old-seam-diagnostics：原泵房真实ready、5操作脚位、两岸至泵/坡端；原旧侧脚位E54.35被E54.62铁栏柱阻挡，退.35m至E54/N140后三水位双岸6/6（93/82m，8460采样，300实体射线）；旧壁/铁栏切除候选未准入，原6s渡船未实骑 |
 | C05 | OWN21_CONTROLLER_PASS / D2_MESH_PASS_AB_HOLD | 原21回执不重跑；C06两固定住宅偏心整屋双向实体网格2/2（1.8m高/.27m半径），AB首踏步卡住；23栋=21控制器可入+2网格可入但控制器阻塞，0纯装饰；上层闭环766d01508 |
 | C06 | MESH_PASS / AB_TREAD_HOLD | c06-donor-offset-route/body-height/controller/tread-minimal.json；原D be299f985六门，2/2整屋真实双向网格（偏心.733/.623m，8160支撑净空组+18828运动射线），入口开/闭双向通过；AB 1bfc9764c 两实际首踏面仅.167m高，半径接触.2644/.2688m但五点均只见底层，两对原S最小复现12帧全阻。AB修公共step，不改D原资产/扩大踏面；整屋控制器仍HOLD |
-| C07 | PARTIAL | 柱廊/宝库/沉船门外/守库883.8m、7284帧连续通过；锁闭沉船门拒绝通过，原剧情/守库运行待授权 |
-| C08 | RAMP_OFFLINE_PASS / TRANSFER_HOLD | 0e37c146b 12/12坡端；c08-ramp-clearance.json 原坡实体墙柱灯顶140328射线无碰，3042 source passage点，12/12侧向/斜向双向12550帧；min侧距.551m/min净高3.154m，中心高差≤.052m（五点支撑）；旧域合法通道/四装配实际host接驳未验 |
+| C07 | OLD_PALACE_GEOMETRY_PASS / AUTHORITY_HOLD | 原883.8m/7284帧保留；c08-old-realm-routes 原地宫侧口至原阶梯100.49m、前厅32.35m双向2148采样/82实体射线无缺支撑，原16阶.15m、守库body/六目标世界坐标、旧宝库拒绝/无导航socket；真实剧情/守库运行未授权 |
+| C08 | RAMP_OLD_ROUTES_PARTIAL / TRANSFER_HOLD | 原坡12/12坡端/140328射线/12550帧保留；c08-old-realm-routes/old-seam-diagnostics 新增旧域10条通过路径（4原路径+6暗河替代脚位），11840采样/432实体下射线无缺；原暗河E54.35受额外铁栏阻挡，旧城E160/N29.35为真实封闭夹层（.125m仅361节点，原旧调查只含shell），地宫接驳旧侧通过；旧墙切除/正式跨域仍HOLD |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
 | C10 | OFFLINE_LIGHT_R2_PASS / RUNTIME_HOLD | 原8包资源及三处烘焙保留；R2仓库4原灯具调光、上层回廊4个共享CC0火盆真实栏顶/独立S，原几何字节不变，122依赖检查、360 UV2顶点；同机位暗部82.83→33.09%、73.97→10.43%，3/3回廊路线1414帧零阻挡；c10-light-revision-summary/check.json。正式shader/room/layer、PC/手机画质待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |

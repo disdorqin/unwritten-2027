@@ -1,0 +1,784 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceOld": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "sources": [
+    {
+      "path": "tools/voxel-tavern/town-blockout/underground-second-mine.ts",
+      "sha256": "1a5e6c636ea442af4a5769ead69926b71b5b9e1fbb88fce3f43208ede3317094"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-deep-bridge.ts",
+      "sha256": "5cb39831b48abcd7cda80820f31d0c22b7e34abe83bed5b5fc81a314bf24c593"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.ts",
+      "sha256": "02a18d3cd7d2bbac778e2f978753249fe7049c5bff2d01d7e993ab0f92f8512d"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.ts",
+      "sha256": "37cbe4a652f721930b18be253b337cefb5ef84351c929c7f101d56eaec222c87"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/underground-pump-house-scene.ts",
+      "sha256": "2c9072172b9f5e787c4b63dbba5eefa07173a8a5bc91dd4ef2f5130793f3e1c0"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-palace-shell.ts",
+      "sha256": "fd0614369b35df71deedfcdf296f864562be3e0783e20619fa943719417b6c77"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-r30-vault-guardian-art.ts",
+      "sha256": "72a4ed5d09f9d908df1e9096e311a204e1b54255b0ff0172b219ccc42a3287e4"
+    },
+    {
+      "path": "src/shared/underground-second-mine-layout.ts",
+      "sha256": "06d1c7b2a8ea6897f97207bc6dbc02031421a88742284e4f2bff0ac6db174eb1"
+    },
+    {
+      "path": "src/shared/vault-guardian-protocol.ts",
+      "sha256": "08cb62fe80066831814cdbf752e556b52e770c688e8222874d15e061caede47f"
+    }
+  ],
+  "rows": [
+    {
+      "id": "old-river-mouth-to-near-pier",
+      "layer": "minus140",
+      "water": "mid",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        126
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "old-river-mouth-to-far-pier",
+      "layer": "minus140",
+      "water": "mid",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        148
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "original-water-bed-foot",
+      "layer": "minus140",
+      "water": "mid",
+      "supported": false,
+      "expected": false
+    },
+    {
+      "id": "old-river-mouth-to-near-pier",
+      "layer": "minus140",
+      "water": "high",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        126
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "old-river-mouth-to-far-pier",
+      "layer": "minus140",
+      "water": "high",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        148
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "original-water-bed-foot",
+      "layer": "minus140",
+      "water": "high",
+      "supported": false,
+      "expected": false
+    },
+    {
+      "id": "old-river-mouth-to-near-pier",
+      "layer": "minus140",
+      "water": "low",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        126
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "old-river-mouth-to-far-pier",
+      "layer": "minus140",
+      "water": "low",
+      "pass": false,
+      "reason": "endpoint unsupported",
+      "start": [
+        54.35,
+        140
+      ],
+      "goal": [
+        0,
+        148
+      ],
+      "startSupported": false,
+      "goalSupported": true
+    },
+    {
+      "id": "original-water-bed-foot",
+      "layer": "minus140",
+      "water": "low",
+      "supported": true,
+      "expected": true
+    },
+    {
+      "id": "old-near-pier-to-pump",
+      "layer": "minus140",
+      "water": "mid",
+      "pass": true,
+      "start": [
+        0,
+        126
+      ],
+      "goal": [
+        -29.75,
+        119.45
+      ],
+      "visited": 5449,
+      "points": [
+        {
+          "local": [
+            0,
+            126,
+            0
+          ],
+          "world": {
+            "east": 128.82271026509494,
+            "north": 123.51027350138943,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            -3.5,
+            126,
+            0
+          ],
+          "world": {
+            "east": 129.54416010339784,
+            "north": 126.93511074289634,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            -3.5,
+            124,
+            0
+          ],
+          "world": {
+            "east": 127.58711025110819,
+            "north": 127.34736779335516,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            -30.5,
+            124,
+            0
+          ],
+          "world": {
+            "east": 133.15258043230213,
+            "north": 153.76754079926565,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            -30.5,
+            120,
+            0
+          ],
+          "world": {
+            "east": 129.23848072772282,
+            "north": 154.59205490018329,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            -29.75,
+            119.45,
+            0
+          ],
+          "world": {
+            "east": 128.5456956244211,
+            "north": 153.9715318944508,
+            "height": -140
+          }
+        }
+      ],
+      "metres": 37.43005376188691,
+      "sampleCount": 610,
+      "rayCount": 25,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.019999995827674866,
+      "maxStep": 0,
+      "minClear": 2.6,
+      "meshSupportPass": true
+    },
+    {
+      "id": "old-far-pier-to-next-ramp",
+      "layer": "minus140",
+      "water": "mid",
+      "pass": true,
+      "start": [
+        0,
+        148
+      ],
+      "goal": [
+        0,
+        196
+      ],
+      "visited": 8783,
+      "points": [
+        {
+          "local": [
+            0,
+            148,
+            0
+          ],
+          "world": {
+            "east": 150.35025864028125,
+            "north": 118.97544594634252,
+            "height": -140
+          }
+        },
+        {
+          "local": [
+            0,
+            196,
+            0
+          ],
+          "world": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140
+          }
+        }
+      ],
+      "metres": 48,
+      "sampleCount": 770,
+      "rayCount": 25,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.019999995827674866,
+      "maxStep": 0,
+      "minClear": 4.88,
+      "meshSupportPass": true
+    },
+    {
+      "id": "old-city-mouth-to-first-ramp",
+      "layer": "minus165",
+      "water": null,
+      "pass": false,
+      "reason": "closed geometry no route at .5m grid",
+      "start": [
+        160,
+        29.35
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "visited": 27
+    },
+    {
+      "id": "old-city-mouth-to-second-ramp",
+      "layer": "minus165",
+      "water": null,
+      "pass": false,
+      "reason": "closed geometry no route at .5m grid",
+      "start": [
+        160,
+        29.35
+      ],
+      "goal": [
+        179,
+        0
+      ],
+      "visited": 27
+    },
+    {
+      "id": "old-palace-mouth-to-stair-entry",
+      "layer": "minus190",
+      "water": null,
+      "pass": true,
+      "start": [
+        14.35,
+        87
+      ],
+      "goal": [
+        0,
+        0.5
+      ],
+      "visited": 8431,
+      "points": [
+        {
+          "local": [
+            14.35,
+            87,
+            -2.4
+          ],
+          "world": {
+            "east": 701.726684964287,
+            "north": -11.838196286293975,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            13.5,
+            86.5,
+            -2.4
+          ],
+          "world": {
+            "east": 701.4126317476596,
+            "north": -10.903385836456163,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            10.5,
+            86.5,
+            -2.4
+          ],
+          "world": {
+            "east": 702.0310173233479,
+            "north": -7.967811058021665,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            10.5,
+            51.5,
+            -2.4
+          ],
+          "world": {
+            "east": 667.7826449082787,
+            "north": -0.7533126749924772,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            8,
+            51.5,
+            -2.4
+          ],
+          "world": {
+            "east": 668.2979662213522,
+            "north": 1.6929996403696048,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            8,
+            50.5,
+            -2.4
+          ],
+          "world": {
+            "east": 667.3194412952074,
+            "north": 1.8991281655990093,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            0,
+            50.5,
+            -2.4
+          ],
+          "world": {
+            "east": 668.9684694970426,
+            "north": 9.727327574757672,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            0,
+            0.5,
+            0
+          ],
+          "world": {
+            "east": 620.042223189801,
+            "north": 20.03375383622794,
+            "height": -187.6
+          }
+        }
+      ],
+      "metres": 100.4861541461658,
+      "sampleCount": 1622,
+      "rayCount": 60,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 5.513429646164525e-8,
+      "maxStep": 0.15000000000000013,
+      "minClear": 3.24,
+      "meshSupportPass": true
+    },
+    {
+      "id": "old-palace-mouth-to-antechamber",
+      "layer": "minus190",
+      "water": null,
+      "pass": true,
+      "start": [
+        14.35,
+        87
+      ],
+      "goal": [
+        0,
+        105.7
+      ],
+      "visited": 2979,
+      "points": [
+        {
+          "local": [
+            14.35,
+            87,
+            -2.4
+          ],
+          "world": {
+            "east": 701.726684964287,
+            "north": -11.838196286293975,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            13.5,
+            87.5,
+            -2.4
+          ],
+          "world": {
+            "east": 702.3911566738045,
+            "north": -11.10951436168557,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            0.5,
+            87.5,
+            -2.4
+          ],
+          "world": {
+            "east": 705.0708275017868,
+            "north": 1.6113096781972551,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            0.5,
+            105,
+            -2.4
+          ],
+          "world": {
+            "east": 722.1950137093213,
+            "north": -1.9959395133173388,
+            "height": -190
+          }
+        },
+        {
+          "local": [
+            0,
+            105.7,
+            -2.4
+          ],
+          "world": {
+            "east": 722.9830454202374,
+            "north": -1.6509670179055043,
+            "height": -190
+          }
+        }
+      ],
+      "metres": 32.34638667287007,
+      "sampleCount": 526,
+      "rayCount": 22,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 1.639127722441458e-8,
+      "maxStep": 0,
+      "minClear": 8,
+      "meshSupportPass": true
+    }
+  ],
+  "roles": [
+    {
+      "role": "journal",
+      "local": {
+        "east": -35.25,
+        "north": 120.9,
+        "height": 0
+      },
+      "world": {
+        "east": 131.09826365609283,
+        "north": 159.05453262666478,
+        "height": -140
+      },
+      "aim": {
+        "east": 129.52539756450417,
+        "north": 159.2530074561284,
+        "height": -139.03
+      },
+      "supported": true
+    },
+    {
+      "role": "pump",
+      "local": {
+        "east": -29.75,
+        "north": 119.45,
+        "height": 0
+      },
+      "world": {
+        "east": 128.5456956244211,
+        "north": 153.9715318944508,
+        "height": -140
+      },
+      "aim": {
+        "east": 127.94983777347278,
+        "north": 154.19924535795982,
+        "height": -138.81
+      },
+      "supported": true
+    },
+    {
+      "role": "open-cover",
+      "local": {
+        "east": -31.6,
+        "north": 116.75,
+        "height": 0
+      },
+      "world": {
+        "east": 126.28501609550443,
+        "north": 156.33835002593815,
+        "height": -140
+      },
+      "aim": {
+        "east": 126.22983572519693,
+        "north": 155.73680607348518,
+        "height": -139.01
+      },
+      "supported": true
+    },
+    {
+      "role": "strike-blockage",
+      "local": {
+        "east": -31.6,
+        "north": 116.75,
+        "height": 0
+      },
+      "world": {
+        "east": 126.28501609550443,
+        "north": 156.33835002593815,
+        "height": -140
+      },
+      "aim": {
+        "east": 126.23962097445839,
+        "north": 155.73474478823292,
+        "height": -139.2
+      },
+      "supported": true
+    },
+    {
+      "role": "reset-lever",
+      "local": {
+        "east": -31.55,
+        "north": 118.25,
+        "height": 0
+      },
+      "world": {
+        "east": 127.74249705846022,
+        "north": 155.9802309917868,
+        "height": -140
+      },
+      "aim": {
+        "east": 127.09299894545669,
+        "north": 155.56519822054477,
+        "height": -138.75
+      },
+      "supported": true
+    }
+  ],
+  "pumpMountKind": "ready",
+  "guard": {
+    "body": {
+      "east": 739.911526642543,
+      "north": -5.216990504374216,
+      "height": -190
+    },
+    "targets": [
+      {
+        "id": "guardian/joint-left",
+        "world": {
+          "east": 738.9830874304444,
+          "north": -3.948368957403737,
+          "height": -188.6
+        }
+      },
+      {
+        "id": "guardian/joint-right",
+        "world": {
+          "east": 738.5502175274626,
+          "north": -6.003271302307887,
+          "height": -188.6
+        }
+      },
+      {
+        "id": "guardian/armour-left",
+        "world": {
+          "east": 738.7482414481697,
+          "north": -3.8988981113486822,
+          "height": -188.6
+        }
+      },
+      {
+        "id": "guardian/armour-right",
+        "world": {
+          "east": 738.3153715451879,
+          "north": -5.953800456252832,
+          "height": -188.6
+        }
+      },
+      {
+        "id": "guardian/stone-core",
+        "world": {
+          "east": 738.476766662858,
+          "north": -4.3629039743935465,
+          "height": -188.32
+        }
+      },
+      {
+        "id": "guardian/ice-core",
+        "world": {
+          "east": 738.2541478556103,
+          "north": -5.419710894629965,
+          "height": -188.32
+        }
+      }
+    ],
+    "pose": "kneeling",
+    "sourceFootRegion": "original arena only"
+  },
+  "sealedGate": {
+    "local": [
+      0,
+      126.5
+    ],
+    "passage": false,
+    "navigationSocket": null
+  },
+  "anchorDistances": [
+    {
+      "group": "river",
+      "adapterSha256": "bcc385eb73e1e89627a6869f3a62caa07bb4202ac517e9de5ccf92a100cef9fb",
+      "oldWorld": [
+        131.18499034350532,
+        66.80560321021196,
+        -140
+      ],
+      "oldInteriorWorld": {
+        "east": 131.3189738849044,
+        "north": 67.4416444122061,
+        "height": -140
+      },
+      "candidateBoundary": [
+        127.47467688937601,
+        49.19215453960497,
+        -140
+      ],
+      "oldWallClosed": true
+    },
+    {
+      "group": "city",
+      "adapterSha256": "b1a360e3dafcdc8c5bfaed6f02a9e89e7b1f0f172e0439fcf140c5d7212bdfa9",
+      "oldWorld": [
+        490.2111142125514,
+        78.04136662746026,
+        -165
+      ],
+      "oldInteriorWorld": {
+        "east": 490.0771306711523,
+        "north": 77.40532542546613,
+        "height": -165
+      },
+      "candidateBoundary": [
+        492.68465651530425,
+        89.78366574119826,
+        -165
+      ],
+      "oldWallClosed": true
+    },
+    {
+      "group": "palace",
+      "adapterSha256": "8052e414de4e9a75f30ee3f14f618915aa8dfa3dd11bdcb2c0308775604d5b34",
+      "oldWorld": [
+        701.5927014228879,
+        -12.474237488288122,
+        -190
+      ],
+      "oldInteriorWorld": {
+        "east": 701.726684964287,
+        "north": -11.838196286293975,
+        "height": -190
+      },
+      "candidateBoundary": [
+        699.119159120135,
+        -24.216536602026107,
+        -190
+      ],
+      "oldWallClosed": true
+    }
+  ],
+  "scope": "original detached source passage, finite 0.125m support/clearance and sparse downward source mesh witnesses; no actual ferry ride, old wall cut, guardian combat or world transfer. Routes only within old geometry. A missing route is retained as HOLD."
+}
