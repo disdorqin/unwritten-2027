@@ -10,7 +10,7 @@
 |D03|CORE LINK OFFLINE PASS / FULL PARTIAL|d03-core-link-receipt.json：原落地跑道→旧核心→实体桥→新主环，同场景LOD0/1各5838支撑、5838净空、17406双向扫掠，最大台阶0.1800001m；原栏杆仍阻挡、唯一星台保留|完整区域地基/功能房差额D04、实际host待准入；D|
 |D04|OFFLINE FUNCTION ROUTES + DOOR VARIANT PASS / HOST PENDING|原20栋R5保留；新增18/18功能路线，88152支撑/净空、262206双向扫掠；学院两门内移12cm、实心背板/搭接条、固定门框，4579/4579闭门、51/51开放、362顺序姿态、7/7学院定向复验；AB实际provider 14障碍、旧新分片互斥|正式状态绑定、占用联锁、真实控制器/加载验收待AB及准入；装饰壳不推断可入；D|
 |D05|OFFLINE FRAME CONTRACT PASS / AB BINDING PENDING|47条已证路线、24226坐标点，ENH[-690,-250,750]–[432,308,796]；旧帧拒绝10041点，新西东候选帧覆盖全部，195重叠点双帧一致，12-byte原编解码最大误差5mm|原sky帧与锚点冻结；AB负责同逻辑域的显式版本/帧身份、原子切换与防陈旧包，不新增游戏域或授予通行；D/AB|
-|D06|HOLD|b6216e2cb 112放置首件闭合、资源hash，未正式挂载|D03/04/05完成后重新固定唯一版本、房室与闭合frontier；D-P01|
+|D06|D-P01 OFFLINE STABLE CONTENT / FRONTIER + HOST HOLD|D03/04/05实物与坐标回执串联；AB compiler实际编译160 sky分片/1211放置/219资产，独立学院variant唯一替换；原112放置首件、25房室、18闭动态、唯一原星台均保留；全资源摘要固定|112放置不能单独替代原子街区；闭frontier真实provider和版本帧绑定待AB准入；D-P01离线内容已交|
 |D07|OFFLINE GEOMETRY PASS / 权威HOLD|a113e902a：128m正典下层主环→远征港，7686支撑/净空各、23040扫掠，0失败；原墙/叶默认封闭，候选替换互斥|真实门扫掠/夹人、压力互锁及实际控制器仍需D/AB；不能擅开|
 |D08|PARTIAL / HOLD|原Tremor BSP、上层/货梯源证据保留；下层失败机库仍封闭|复用安全上层及D07绕行，未经真实支持不打开原cap；D|
 |D09|OFFLINE PARTIAL|R5四舰27.539m登舰路线、R5真实舰体/驾驶舱；D6 39房室19门户和远模缩减98.17%|将D07实体接廊、四舰实际泊位/返程和唯一shipId接合，舷窗共用外景；D|
