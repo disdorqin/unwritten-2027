@@ -545,11 +545,11 @@ export class DomainLoader {
     const desiredIds = new Set<string>();
     for (const domain of active) {
       const at = request.domainFeet?.get(domain) ?? foot;
-      for (const p of this.deps.planner.plan(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
+      for (const p of this.deps.planner.observe(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
     }
     for (const p of request.predictedFeet ?? []) {
       if (!active.has(p.domainId)) continue;
-      for (const plan of this.deps.planner.plan(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
+      for (const plan of this.deps.planner.observe(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
     }
     for (const slot of this.slots.values()) {
       if (slot.inFlight && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
@@ -565,17 +565,24 @@ export class DomainLoader {
     for (const domain of activeDomains) feet.set(domain, request.domainFeet?.get(domain) ?? foot);
     const tierRank = { near: 0, middle: 1, far: 2, unloaded: 3 } as const;
     for (const [domain, at] of feet) {
-      for (const plan of this.deps.planner.plan(at, new Set([domain]))) {
+      for (const plan of this.deps.planner.observe(at, new Set([domain]))) {
         const old = desired.get(plan.chunkId);
         if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
     }
     for (const predicted of request.predictedFeet ?? []) {
       if (!activeDomains.has(predicted.domainId)) continue;
-      for (const plan of this.deps.planner.plan(predicted, new Set([predicted.domainId]))) {
+      for (const plan of this.deps.planner.observe(predicted, new Set([predicted.domainId]))) {
         const old = desired.get(plan.chunkId);
         if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
+    }
+
+    // Current and predicted positions are observations of one desired state.
+    // Merge first, then update planner hysteresis exactly once per chunk.
+    for (const plan of desired.values()) {
+      const slot = this.slots.get(plan.chunkId);
+      if (slot) this.deps.planner.commit(slot.chunk.domainId, plan);
     }
 
     const protectedIds = new Set(request.protectedChunkIds ?? []);

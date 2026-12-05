@@ -82,15 +82,30 @@ export class ChunkStreamPlanner {
 
   list(): readonly ChunkDescriptor[] { return this.registry.list(); }
 
-  /** Plan every chunk from the player's E/N foot position; returns desired tiers. */
-  plan(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
+  /** Observe from the last committed state without mutating hysteresis. */
+  observe(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
     return this.registry.list().filter((c) => !owners || owners.has(c.owner)).map((c) => {
       const key = JSON.stringify([c.owner, c.id]);
       const previous = this.tiers.get(key) ?? 'unloaded';
       const result = planChunk(c, foot as PerfFoot, previous, this.policy);
-      this.tiers.set(key, result.tier);
       return { chunkId: c.id, tier: result.tier, simulate: result.simulate, distance: result.distance };
     });
+  }
+
+  /** Commit the merged desired state once after current/predicted observations. */
+  commit(owner: string, plan: Pick<ResidencyPlan, 'chunkId' | 'tier'>): void {
+    if (!owner || !this.registry.list().some((chunk) => chunk.owner === owner && chunk.id === plan.chunkId)) {
+      throw new Error(`unknown planner chunk ${owner}/${plan.chunkId}`);
+    }
+    this.tiers.set(JSON.stringify([owner, plan.chunkId]), plan.tier);
+  }
+
+  /** Compatibility helper for one-foot callers: observe and commit atomically. */
+  plan(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
+    const chunks = this.registry.list().filter((c) => !owners || owners.has(c.owner));
+    const result = this.observe(foot, owners);
+    result.forEach((plan, index) => this.commit(chunks[index]!.owner, plan));
+    return result;
   }
 
   /** Direct residency helper for a single chunk (uses engine-perf hysteresis). */

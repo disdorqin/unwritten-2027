@@ -199,6 +199,19 @@ test('A32 predicted streaming foot uses actual elapsed time and fails closed on 
     { east: 0, north: 0, height: 8, frameId: 'tower' }, 1, 1.5),
   { east: 30, north: 15, height: 38, frameId: 'tower' });
 });
+
+test('A31 residency observations do not mutate hysteresis until one merged plan is committed', () => {
+  const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 384, far: 1536, hysteresis: 32 });
+  planner.register({ owner: 'domain-a', id: 'stacked', revision: 'r1', west: 0, east: 64, south: 0, north: 64,
+    bottomH: 0, topH: 8, staticGeometry: true, coverageRequired: true });
+  assert.equal(planner.observe({ east: 32, north: 32, height: 4 })[0]?.tier, 'near');
+  // If the observation above committed implicitly, the 150m sample would be
+  // held in near by hysteresis. Since it is only observed, it starts unloaded
+  // and must choose middle.
+  assert.equal(planner.observe({ east: 214, north: 32, height: 4 })[0]?.tier, 'middle');
+  planner.commit('domain-a', { chunkId: 'stacked', tier: 'middle' });
+  assert.equal(planner.observe({ east: 214, north: 32, height: 4 })[0]?.tier, 'middle');
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {
