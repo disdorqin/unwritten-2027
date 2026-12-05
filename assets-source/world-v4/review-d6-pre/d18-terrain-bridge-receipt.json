@@ -1,0 +1,44 @@
+{
+  "task": "D18",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceCommit": "7ab3f6ce5cb2f3e89cee2ac1923dcb7e8f38b6b6",
+  "sourceTree": "e4c9bcce8b9a327094ecd50b6681e3f8619e02d4",
+  "source": "C selected Cosmos Journeyer Apache-2.0 terrain candidate, not copied into D",
+  "test": "node node_modules/tsx/dist/cli.mjs --tsconfig ../window-c/tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json --test tests/world-v4/space/df3-terrain-bridge.test.ts",
+  "results": {
+    "oldAnchorHeights": 12,
+    "newTriangleSamples": 75,
+    "geometricallyShallow": 71,
+    "profiles": [
+      {
+        "body": "red",
+        "samples": 25,
+        "shallow": 22,
+        "maxSlopeRadians": 0.43308066654845795
+      },
+      {
+        "body": "garden",
+        "samples": 25,
+        "shallow": 25,
+        "maxSlopeRadians": 0.10866720588452006
+      },
+      {
+        "body": "silent",
+        "samples": 25,
+        "shallow": 24,
+        "maxSlopeRadians": 0.3141538674671938
+      }
+    ],
+    "maxRadiusReconstructionErrorM": 5.820766091346741e-11,
+    "wrongRadiusRejected": true,
+    "staleClearanceRejected": true,
+    "farNotReadyRejected": true,
+    "orientationEastChecked": true
+  },
+  "limits": [
+    "C source was clean and matched pinned subtree during the successful test; C later began changing patch.ts. Test explicitly rejects unreviewed C source changes.",
+    "No surface clearance, POI geometry seam, authority or physical flight landing accepted by this test. Slope alone does not authorize landing.",
+    "C physical radius 500km; prior compact D flight fixture radius 3.8–5km. No implicit scale conversion."
+  ]
+}
