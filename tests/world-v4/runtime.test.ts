@@ -990,6 +990,34 @@ test('K05-4 compiled legacy-world registry indexes all current domains in one ho
   assert.ok(report.chunks.every((chunk) => chunk.state === 'indexed'));
 });
 
+test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
+  const id = 'uw.fixture.visual-only-shell';
+  const sidecarUri = 'collision/visual-only-shell.json';
+  const d = makeDeps({ sidecars: new Map([[sidecarUri, { schemaVersion: 2, assetId: id, source: 'authored-visual-only',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [], colliders: [] }]]) });
+  const registry = miniRegistry({ collisionUri: sidecarUri });
+  const asset = registry.chunks[0]!.assets![0]!;
+  const instance = registry.chunks[0]!.instances[0]!;
+  asset.assetId = id;
+  instance.assetId = id;
+  instance.instanceId = `${id}.i01`;
+  asset.collision.supportRequired = false;
+  d.loader.index(registry);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted', 'complete empty sidecar allows V mount without inventing S');
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), false,
+    'visual chunk state alone must not mark missing support as traversal-ready');
+  const release = d.support.registerSurface({ id: 'independent-ground', domainId: 'town',
+    bounds: { west: 198, east: 202, south: 474, north: 479, bottomH: 23.5, topH: 23.5 },
+    sample: () => ({ heightH: 23.5, normal: [0, 0, 1] }) });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), true,
+    'separately registered canonical S makes the same visible region ready');
+  d.support.insert({ id: 'blocking-door', canonicalId: 'blocking-door', domainId: 'town', walkable: false,
+    footprint: { west: 199.8, east: 200.8, south: 476.2, north: 477.2 }, topH: 25, bottomH: 23.5 });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), false,
+    'independent S does not bypass a real blocker');
+  release();
+});
+
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {
   return {
     schemaVersion: 1,

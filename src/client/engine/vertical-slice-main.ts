@@ -389,7 +389,8 @@ async function main(): Promise<void> {
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       sim.setDomainId(presence.currentDomain);
-      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north)) {
+      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
         const certified = support.query({ east: sim.pose.east, north: sim.pose.north, heightH: sim.pose.height + 6, maxDrop: 12 });
         if (certified) {
           // Ground only against already-mounted certified S. Hold the server

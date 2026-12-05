@@ -82,7 +82,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await expect.poll(() => pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     const p = s.sim.pose;
-    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north)
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north, p.height + 6)
       && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
   }), { timeout: 45000 }).toBe(true);
 
@@ -359,7 +359,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await expect.poll(() => pageC.evaluate(() => {
     const s = (window as any).__uw4Slice;
     const p = s.sim.pose;
-    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north)
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north, p.height + 6)
       && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
   }), { timeout: 45000 }).toBe(true);
   // C moves over the 2 Hz poll channel; B observes the movement.

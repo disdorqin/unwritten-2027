@@ -220,12 +220,19 @@ export class DomainLoader {
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
 
-  /** True only when a complete chunk owns this point in the requested domain. */
-  hasTraversableChunkAt(domainId: string, east: number, north: number): boolean {
-    return [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
+  /** True only when a mounted chunk covers this point and the shared S index
+   * provides a real, clear landing in the same domain. Visual-only coverage
+   * (including an explicitly empty collision sidecar) is never traversal-ready. */
+  hasTraversableChunkAt(domainId: string, east: number, north: number, heightH: number): boolean {
+    if (![east, north, heightH].every(Number.isFinite)) return false;
+    const chunkReady = [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
       && slot.state === 'mounted' && !!slot.mounted
       && east >= slot.chunk.bounds.min[0] && east <= slot.chunk.bounds.max[0]
       && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]);
+    if (!chunkReady) return false;
+    const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId });
+    return !!landing && !this.deps.support.bodyBlocked({ east, north, radius: 0.27,
+      standH: landing.topH, supportHeight: landing.topH, domainId });
   }
 
   /**
