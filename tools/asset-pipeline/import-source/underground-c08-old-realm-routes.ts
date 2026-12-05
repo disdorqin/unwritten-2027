@@ -47,7 +47,20 @@ const adapters=Object.fromEntries(['river','city','palace'].map(n=>{const p=root
 const mouth=(k:string)=>adapters[k].data.returnRoute.points[0].slice(0,2) as P;
 const rows:any[]=[],run=(id:string,layer:Layer,start:P,goal:P)=>{const q=find(layer,start,goal);rows.push({id,layer,water:layer==='minus140'?level:null,...q});};
 try{
- if(process.argv.includes('--seam-diagnostics')){
+ if(process.argv.includes('--city-alternative')){
+   const step=.5,goal=asP(r30DeepLocalFeet.minus165.exit),gridKey=(p:P)=>p.join(','),queue:P[]=[goal],seen=new Set([gridKey(goal)]),cached=new Map<string,boolean>(),ok=(p:P)=>{const k=gridKey(p);if(!cached.has(k))cached.set(k,!!query(city,p));return cached.get(k)!};
+   assert(ok(goal));for(let i=0;i<queue.length;i++){const a=queue[i];for(const [de,dn] of [[step,0],[-step,0],[0,step],[0,-step]]){const p:P=[a[0]+de,a[1]+dn],k=gridKey(p);if(p[0]<.5||p[0]>179.5||Math.abs(p[1])>29.5||seen.has(k)||!ok(p)||!edge(city,a,p))continue;seen.add(k);queue.push(p);}}
+   const candidates:any[]=[];
+   // 3.4m original wall aperture, require the actual centre and both
+   // shoulders to be reachable in a dry strip before cutting anything.
+   for(let e=3;e<=177;e+=.5){const p:P=[e,29.35];if(!query(city,p))continue;const connected=seen.has(gridKey([e,29]))&&edge(city,[e,29],p);
+    const shoulder=[-1.25,-.75,0,.75,1.25].flatMap(de=>[27.5,28,28.5,29,29.35].map(n=>({p:[e+de,n] as P,clear:!!query(city,[e+de,n])})));
+    if(connected&&shoulder.every(x=>x.clear))candidates.push({point:[e,30,0],safeFoot:[e,29.35],distanceFromOld:Math.abs(e-160),shoulderPass:shoulder.length});
+   }
+   candidates.sort((a,b)=>a.distanceFromOld-b.distanceFromOld);
+   for(const c of candidates.slice(0,3)){run('alternate-city-mouth-to-ramp-1','minus165',c.safeFoot,asP(r30DeepLocalFeet.minus165.entry));run('alternate-city-mouth-to-ramp-2','minus165',c.safeFoot,asP(r30DeepLocalFeet.minus165.exit));}
+   console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,referenceOld:ref,sources,gridStep:step,connectedNodes:seen.size,candidateCount:candidates.length,candidates,rows,scope:'actual old city full geometry; alternative old-side socket survey only, no wall cut, no old anchor relocation, no new assembly placement'}));
+ }else if(process.argv.includes('--seam-diagnostics')){
    const scans:any[]=[];
    for(const [layer,center] of [['minus140',mouth('river')],['minus165',mouth('city')]] as [Layer,P][]){
     const s=scenes[layer],samples:any[]=[],step=.125,meshList:any[]=[];s.group.updateMatrixWorld(true);s.group.traverseVisible((o:any)=>{if(o.isMesh&&o!==mine.water&&!o.name.includes('water'))meshList.push(o);});

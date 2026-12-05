@@ -10,7 +10,7 @@
 | C05 | OWN21_CONTROLLER_PASS / D2_MESH_PASS_AB_HOLD | 原21回执不重跑；C06两固定住宅偏心整屋双向实体网格2/2（1.8m高/.27m半径），AB首踏步卡住；23栋=21控制器可入+2网格可入但控制器阻塞，0纯装饰；上层闭环766d01508 |
 | C06 | MESH_PASS / AB_TREAD_HOLD | c06-donor-offset-route/body-height/controller/tread-minimal.json；原D be299f985六门，2/2整屋真实双向网格（偏心.733/.623m，8160支撑净空组+18828运动射线），入口开/闭双向通过；AB 1bfc9764c 两实际首踏面仅.167m高，半径接触.2644/.2688m但五点均只见底层，两对原S最小复现12帧全阻。AB修公共step，不改D原资产/扩大踏面；整屋控制器仍HOLD |
 | C07 | OLD_PALACE_GEOMETRY_PASS / AUTHORITY_HOLD | 原883.8m/7284帧保留；c08-old-realm-routes 原地宫侧口至原阶梯100.49m、前厅32.35m双向2148采样/82实体射线无缺支撑，原16阶.15m、守库body/六目标世界坐标、旧宝库拒绝/无导航socket；真实剧情/守库运行未授权 |
-| C08 | RAMP_OLD_ROUTES_PARTIAL / TRANSFER_HOLD | 原坡12/12坡端/140328射线/12550帧保留；c08-old-realm-routes/old-seam-diagnostics 新增旧域10条通过路径（4原路径+6暗河替代脚位），11840采样/432实体下射线无缺；原暗河E54.35受额外铁栏阻挡，旧城E160/N29.35为真实封闭夹层（.125m仅361节点，原旧调查只含shell），地宫接驳旧侧通过；旧墙切除/正式跨域仍HOLD |
+| C08 | RAMP_OLD_ROUTES_PARTIAL / TRANSFER_HOLD | 原坡12/12坡端/140328射线/12550帧保留；c08-old-realm-routes/old-seam-diagnostics 新增旧域10条通过路径（4原路径+6暗河替代脚位），11988采样/432实体下射线无缺；原暗河E54.35受额外铁栏阻挡，旧城E160/N29.35为真实封闭夹层（.125m仅361节点，原旧调查只含shell），地宫接驳旧侧通过；旧城全场景连通图33560节点、78个替代侧口，前三口至双坡6/6路径11484采样/466射线通过（最近E76.5/N30，离旧口83.5m）；冻结新城不移动，替代桥实体尚未建，旧墙切除/正式跨域仍HOLD |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
 | C10 | OFFLINE_LIGHT_R2_PASS / RUNTIME_HOLD | 原8包资源及三处烘焙保留；R2仓库4原灯具调光、上层回廊4个共享CC0火盆真实栏顶/独立S，原几何字节不变，122依赖检查、360 UV2顶点；同机位暗部82.83→33.09%、73.97→10.43%，3/3回廊路线1414帧零阻挡；c10-light-revision-summary/check.json。正式shader/room/layer、PC/手机画质待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
