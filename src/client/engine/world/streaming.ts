@@ -38,6 +38,14 @@ export interface StreamingWorldOptions {
   clock?: Clock;
 }
 
+export interface FrameBudgetSummary {
+  samples: number;
+  completed: number;
+  failed: number;
+  p95DrainMs: number;
+  p95OvershootMs: number;
+}
+
 const wallClock: Clock = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
 
 /**
@@ -87,6 +95,7 @@ export class StreamingResources<T> {
   readonly budget: FrameBudget;
   private sequence = 0;
   private lastDrainResult: ReturnType<BudgetQueue['drain']> | null = null;
+  private readonly frameHistory: Array<{ elapsedMs: number; overshootMs: number; completed: number; failed: number }> = [];
 
   constructor(options: StreamingWorldOptions) {
     this.cache = new ResourceCache<T>(options.cacheBytes);
@@ -100,6 +109,10 @@ export class StreamingResources<T> {
   /** Drain cooperative work under this frame's budget; reports real overshoot. */
   drainFrame() {
     this.lastDrainResult = this.queue.drain(this.budget);
+    this.frameHistory.push({ elapsedMs: this.lastDrainResult.elapsedMs,
+      overshootMs: this.lastDrainResult.overshootMs, completed: this.lastDrainResult.completed,
+      failed: this.lastDrainResult.failures.length });
+    if (this.frameHistory.length > 120) this.frameHistory.shift();
     return this.lastDrainResult;
   }
 
@@ -152,7 +165,21 @@ export class StreamingResources<T> {
   get bytes(): number { return this.cache.bytes; }
   get pending(): number { return this.queue.pending; }
   get lastFrameBudgetResult(): ReturnType<BudgetQueue['drain']> | null { return this.lastDrainResult; }
-  clear(): void { this.queue.clear(); this.cache.clear(); this.lastDrainResult = null; }
+  get frameBudgetSummary(): FrameBudgetSummary {
+    const percentile = (values: number[]) => {
+      if (!values.length) return 0;
+      values.sort((a, b) => a - b);
+      return values[Math.max(0, Math.ceil(values.length * 0.95) - 1)]!;
+    };
+    return {
+      samples: this.frameHistory.length,
+      completed: this.frameHistory.reduce((n, sample) => n + sample.completed, 0),
+      failed: this.frameHistory.reduce((n, sample) => n + sample.failed, 0),
+      p95DrainMs: percentile(this.frameHistory.map(sample => sample.elapsedMs)),
+      p95OvershootMs: percentile(this.frameHistory.map(sample => sample.overshootMs)),
+    };
+  }
+  clear(): void { this.queue.clear(); this.cache.clear(); this.lastDrainResult = null; this.frameHistory.length = 0; }
 }
 
 export type { PerfChunk, PerfFoot, PerfTier, PerfPolicy, ChunkDescriptor, Resource, FrameBudget };

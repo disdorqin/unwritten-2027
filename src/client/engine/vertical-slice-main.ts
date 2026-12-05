@@ -99,8 +99,10 @@ function renderDiag(s: SliceState): void {
     + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
     + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
   const queue = s.streaming.lastFrameBudgetResult;
-  diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} completed=${queue?.completed ?? 0} `
-    + `overshoot=${queue?.overshootMs.toFixed(2) ?? 'n/a'}ms failed=${queue?.failures.length ?? 0}`;
+  const budget = s.streaming.frameBudgetSummary;
+  diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
+    + `p95Drain=${budget.p95DrainMs.toFixed(2)}ms p95Over=${budget.p95OvershootMs.toFixed(2)}ms `
+    + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
 }
 
 function setupCamera(host: EngineHost): Entity {

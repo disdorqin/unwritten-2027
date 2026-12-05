@@ -64,6 +64,8 @@ test('A35 frame queue runs real synchronous scene-stage tasks under frame budget
   assert.equal(frame.completed, 1);
   assert.equal(await result, 1);
   assert.equal(resources.lastFrameBudgetResult?.pending, 0);
+  assert.equal(resources.frameBudgetSummary.completed, 1);
+  assert.equal(resources.frameBudgetSummary.samples, 1);
 
   const controller = new AbortController();
   const stale = resources.scheduleFrameTask({ id: 'stale-placement', priority: 1,
