@@ -1,4 +1,8 @@
-# C 4.0 underground C6-pre offline handoff — 2026-12-05
+# C 4.0 underground C6-fix offline handoff — 2026-12-05
+
+最新交付及 AB / 总控剩余阻塞见 [C6-FIX-REVIEW.md](c6-pre/C6-FIX-REVIEW.md)，技术提交 `6e3ea2557`，99/99 离线测试通过。C 独立修复和证据提交完成；保持 94 区块、93/100、候选冻结，等待 R6 正式准入指令。旧域、存档和权限未修改。
+
+以下 C6-pre 为历史交接基线。
 
 **最新交接：[C6-pre审核书](c6-pre/REVIEW.md)、[唯一接入候选](c6-pre/registry-candidate.json)、[活动映射](c6-pre/activities.json)、[实际AB支撑探针](c6-pre/support-route-probe.json)。92/92离线测试；94块、3512实例、五个原有域。312个平面采样未通过；R6接线与正式宿主安装仍禁止。下面R5交付为已收件历史输入。**
 

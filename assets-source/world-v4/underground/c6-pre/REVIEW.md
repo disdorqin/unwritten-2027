@@ -1,4 +1,6 @@
-# C 4.0 C6-pre — offline admission review
+# C 4.0 C6-pre — historical offline admission review
+
+> 本页为 `d10b57491` 历史基线。当前审查以 [C6-FIX-REVIEW.md](C6-FIX-REVIEW.md) 为准；唯一 registry 已增量更新，99/99 离线测试通过，禁止正式挂载。
 
 Status: C6-pre offline preparation delivered; R6 admission HOLD. Content commit ef5d2a8352bdcba6e7bbdf12479a0378aebb3577; accepted R5 b5e92b9d1a8af905833346916d2f83f711b8189b; AB reference f0aa740eabd77991d51b613e224a573737a2ae59. Worktree .worktrees/window-c, branch v4-underground. No shared core, live host, official registry, deployment or authority modifications. R5 body self-assessment remains 93/100; no new chunks or area.
 

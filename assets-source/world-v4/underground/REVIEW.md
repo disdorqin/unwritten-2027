@@ -1,4 +1,8 @@
-# C 4.0 C6-pre current offline admission candidate — 2026-12-05
+# C 4.0 C6-fix current offline admission candidate — 2026-12-05
+
+当前唯一审查入口：[C6-FIX-REVIEW.md](c6-pre/C6-FIX-REVIEW.md)。技术提交 `6e3ea2557`；99/99 离线测试通过，94 区块与 93/100 主体范围冻结。仅修暗河接缝并完成真实控制器、解析坡、固定 donor、旧域和最新 AB 公共接口回归。仍为 `candidateOnly=true` / `mountAllowed=false`，不授权正式挂载、迁移、开门、合并或部署。
+
+以下 C6-pre 内容为历史基线。
 
 **当前审查入口：[C6-pre REVIEW](c6-pre/REVIEW.md)；唯一接入候选 [registry-candidate.json](c6-pre/registry-candidate.json)。94块，92/92离线回归，固定AB f0aa740e；312个平面采样待解决，精确坡道、D独立支撑、旧域迁移及活动权威仍待R6。candidateOnly=true / mountAllowed=false。R5以下为已收件历史输入，不另选取或挂载。**
 
