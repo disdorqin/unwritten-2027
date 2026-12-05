@@ -5,12 +5,14 @@ from pathlib import Path
 import importlib.util,math,json,collections,sys
 import numpy as np
 import trimesh
-from shapely.geometry import box
+from shapely.geometry import box,Polygon
 from shapely.ops import unary_union
 s=importlib.util.spec_from_file_location('legacy',Path(__file__).with_name('underground-r4-legacy-bridge.py'));G=importlib.util.module_from_spec(s);s.loader.exec_module(G)
 R,F,B,C,L=G.R,G.F,G.B,G.C,G.L
-BASE=B.SRC/'c6-pre';palace='--palace' in sys.argv;src=BASE/('c08-palace-seam-source.json' if palace else 'c08-seam-source.json');data=C.read(src)
-assert all(r['triangleCount']==12 for g in data['groups'] for r in g['records'])
+BASE=B.SRC/'c6-pre';palace='--palace' in sys.argv;mine='--mine' in sys.argv;assert not(palace and mine)
+prefix='c08-mine-seam' if mine else 'c08-palace-seam' if palace else 'c08-seam';src=BASE/(prefix+'-source.json');data=C.read(src)
+if mine:data={'groups':[{'id':'mine',**data}]}
+else:assert all(r['triangleCount']==12 for g in data['groups'] for r in g['records'])
 def diff(lo,hi,cl,ch):
     lo=np.array(lo);hi=np.array(hi);cl=np.maximum(lo,cl);ch=np.minimum(hi,ch)
     if np.any(ch<=cl):return [(lo,hi)]
@@ -39,9 +41,14 @@ def candidate(name,reused=False):
             assert oldraw['floors']==newraw['floors'] and oldraw['colliders']==newraw['colliders']
             man['assets'][k]=a=q
         else:
-            v2=old.with_name(old.stem+('.c08-v2.json' if reused else '.v2.json'))
-            c=C.read(old);c.update(schemaVersion=2,frame=dict(space='instance-local',axes='THREE'));C.dump(v2,c)
-            a['collision']['uri']=F.public_uri(v2);a['revision']=C.sha((a['revision']+C.sha(v2.read_bytes())).encode())[:16]
+            v2=old.with_name(old.stem+('.c02-v2.json' if mine and reused else '.c08-v2.json' if reused else '.v2.json'))
+            c=C.read(old);c.update(schemaVersion=2,frame=dict(space='instance-local',axes='THREE'))
+            if mine and reused:
+                assert C.read(v2)==c
+                a['revision']=C.sha(json.dumps([a['revision'],C.sha(v2.read_bytes())],separators=(',',':')).encode())[:16]
+            else:
+                C.dump(v2,c);a['revision']=C.sha((a['revision']+C.sha(v2.read_bytes())).encode())[:16]
+            a['collision']['uri']=F.public_uri(v2)
         f=B.ROOT/'public'/a['collision']['uri'].lstrip('/');deps[a['collision']['uri']]=dict(kind='S',sha256=C.sha(f.read_bytes()),bytes=f.stat().st_size)
         for lod in a['visual']['lods']:
             f=B.ROOT/'public'/lod['uri'].lstrip('/');deps[lod['uri']]=dict(kind='V',sha256=C.sha(f.read_bytes()),bytes=f.stat().st_size)
@@ -67,6 +74,29 @@ def cut(g,origin):
     m.extra.update(authority='unbound',oldSourceReplacement=True,oldSourceIds=[x['id'] for x in g['selected']],sourceSha256=C.sha(src.read_bytes()))
     result=emit(m);result.update(oldOrigin=origin.tolist(),sourceReplacement=parts,cut=g['cut'],oldDefaultClosed=True,selectors=g['records'])
     return result,closed,G.rotate_render(G.actual_mesh(name),np.eye(3),origin)
+def cut_mine(g,origin):
+    # Exact planar wall pairs from canonical triangle array, not invented
+    # free-standing collision. Replace complete rectangular face pairs and
+    # extrude the residual masonry only 2cm OUTSIDE the old wall plane.
+    m=B.Model('c08-mine-source-jamb-r2',G.GROUPS['mine']['domain'],'vki_rooms_mine.py');m.native=[]
+    groups=collections.defaultdict(list)
+    for t in g['wall']:
+        if t['hi'][1]>g['cut']['min'][1] and t['lo'][1]<g['cut']['max'][1]:groups[(t['lo'][1],t['hi'][1],t['lo'][2],t['hi'][2])].append(t)
+    replacements=[];selectors=[];closed=[]
+    for (n,N,h,H),ts in sorted(groups.items()):
+        assert len(ts)==2 and all(t['kind']=='rock' and all(p[0]==-100 for p in t['p']) for t in ts)
+        poly=unary_union([Polygon([(p[1],p[2]) for p in t['p']]) for t in ts])
+        assert abs(poly.area-(N-n)*(H-h))<1e-6 and poly.symmetric_difference(box(n,h,N,H)).area<1e-6
+        lo=np.array([-100.02,n,h]);hi=np.array([-100,N,H])
+        fragments=diff(lo,hi,g['cut']['min'],g['cut']['max'])
+        for a,b in fragments:
+            c=(a+b)/2-origin;m.box('jambs','rock',*c,*(b-a),'blocker')
+        selectors.extend(ts);closed.extend(ts)
+        replacements.append(dict(sourceTriangleIndices=[t['triangleIndex'] for t in ts],sourceFloatOffsets=[t['sourceFloatOffset'] for t in ts],originalPlaneBounds=dict(min=[-100,n,h],max=[-100,N,H]),fragments=[dict(min=a.tolist(),max=b.tolist()) for a,b in fragments],solid=True))
+    assert len(selectors)==12 and len({t['triangleIndex'] for t in selectors})==12
+    m.extra.update(authority='unbound',sourceSha256=C.sha(src.read_bytes()),originalWallPlane=-100,outwardThickness=.02,exactSourceTriangleIndices=[t['triangleIndex'] for t in selectors])
+    r=emit(m);r.update(oldOrigin=origin.tolist(),sourceReplacement=replacements,cut=g['cut'],oldDefaultClosed=True,selectors=selectors,oldWallPlane=-100,outwardThickness=.02,closedWitnessBoxes=[dict(min=[-100.02,k[0],k[2]],max=[-100,k[1],k[3]]) for k in sorted(groups)])
+    return r,[tridata(closed)],G.rotate_render(G.actual_mesh(m.name),np.eye(3),origin)
 def city_connector():
     origin=np.array([76.5,30.,0.]);m=B.Model('c08-city-dogleg-r2','underground/warrior-city','vki_rooms_dwarf.py');m.native=[]
     # N30 to N38, E76.5 to E160, N38 to N42. 3.4m clear;
@@ -141,9 +171,15 @@ def tridata(ts):
 out=[]
 for g in data['groups']:
     group=g['id'];old=G.C.read(G.DEST/group/'adapter.json');rot,off=G.frame(group)
-    origin=np.array([55,140,0] if group=='river' else [15,87,-2.4] if group=='palace' else [76.5,30,0],float)
-    patch,closed,opened=cut(g,origin)
-    if group=='river':
+    origin=np.array([-100,-72.5,-91] if group=='mine' else [55,140,0] if group=='river' else [15,87,-2.4] if group=='palace' else [76.5,30,0],float)
+    patch,closed,opened=cut_mine(g,origin) if group=='mine' else cut(g,origin)
+    if group=='mine':
+        oldfloor=tridata(g['floors']+g['other']+[t for t in g['wall'] if t['triangleIndex'] not in [s['triangleIndex'] for s in patch['selectors']]])
+        seg=old['segments'][0];connector=G.rotate_render(G.actual_mesh(seg['pack']),np.array(seg['localToOld']['rotation']),np.array(seg['localToOld']['translation']))
+        conn=candidate(seg['pack'],True);conn.update(reuse=True,oldOrigin=seg['localToOld']['translation'])
+        route=[[-99.35,-72.5,-91],[-100,-72.5,-91],[-112.65,-72.5,-91],[-117,-71.9,-91],[-112.65,-72.5,-91],[-99.35,-72.5,-91]]
+        normal=np.array([-1,0,0]);a=np.array(route[0])
+    elif group=='river':
         side=next(x for x in G.SIDE['sides'] if x['group']=='river')
         oldfloor=tridata([x for x in side['near'] if 'dry-bypass-floor/' in x['source']])
         seg=old['segments'][0];connector=G.rotate_render(G.actual_mesh(seg['pack']),np.array(seg['localToOld']['rotation']),np.array(seg['localToOld']['translation']))
@@ -168,4 +204,4 @@ for g in data['groups']:
     audit=F.ray_audit(full,[dict(id=group+'-full-old-seam-r2',points=route)])
     out.append(dict(group=group,domainId=G.GROUPS[group]['domain'],oldFrame=dict(rotation=rot.tolist(),translation=off.tolist()),sourcePatch=patch,connector=conn,existingNewMouth=old['replacement'],mouthManifest=candidate(old['replacement']['newPack'],True),existingAdapterSha256=C.sha((G.DEST/group/'adapter.json').read_bytes()),originalClosedRays=blocked,openTriangleAudit=audit,oldLocalRoute=route,worldRoute=[(rot@np.array(p)+off).tolist() for p in route],mountAllowed=False))
     print('C08_SEAM_R2',group,blocked,audit['rays'],flush=True)
-C.dump(BASE/('c08-palace-seam-revision.json' if palace else 'c08-seam-revision.json'),dict(candidateOnly=True,mountAllowed=False,sourceReceiptSha256=C.sha(src.read_bytes()),groups=out,scope='Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection.'))
+C.dump(BASE/(prefix+'-revision.json'),dict(candidateOnly=True,mountAllowed=False,sourceReceiptSha256=C.sha(src.read_bytes()),groups=out,scope='Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection.'))

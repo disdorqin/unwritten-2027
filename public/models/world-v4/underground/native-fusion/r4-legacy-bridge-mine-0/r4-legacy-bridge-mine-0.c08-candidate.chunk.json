@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -2.02,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      2.02,
+      12.0,
+      3.86
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.floor",
+      "owner": "C",
+      "revision": "64cccecd7501ca3e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor-lod0-95f8585fd79a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor-lod0-95f8585fd79a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            1.7,
+            12.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor.collider.c02-v2.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.lamps",
+      "owner": "C",
+      "revision": "4c19d7d3929d3304",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod0-a9b28ed2966f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod1-41acecaea4d1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.16,
+            2.86,
+            2.34
+          ],
+          "max": [
+            1.44,
+            9.14,
+            2.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps.collider.c02-v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.ribs",
+      "owner": "C",
+      "revision": "d3c3c81857442f23",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs-lod0-a977fb05fe78.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs-lod0-a977fb05fe78.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.71,
+            2.825,
+            0.0
+          ],
+          "max": [
+            1.71,
+            9.175,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs.collider.c02-v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.roof",
+      "owner": "C",
+      "revision": "8908b8a1e027d9e4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof-lod0-cc0ffd9b67a7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof-lod0-cc0ffd9b67a7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.86,
+            0.0,
+            3.5
+          ],
+          "max": [
+            1.86,
+            12.0,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof.collider.c02-v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.walls",
+      "owner": "C",
+      "revision": "2411a913dbe68526",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls-lod0-a8d26d811d35.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls-lod0-a8d26d811d35.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.02,
+            12.0,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls.collider.c02-v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.floor.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.floor",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.lamps",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.ribs.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.ribs",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.roof.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.roof",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.walls.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-mine-0.shell.walls",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-mine-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "caa220eb2794cc06699cd6d2dac843193d0ac15f",
+  "sources": [
+    {
+      "path": "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs",
+      "sha256": "ccc040eb84f1d2f4ecc494ce3b0f104f6b618b63c07952cc7b7735f728ce8f6d"
+    },
+    {
+      "path": "src/shared/world-v4/validate.ts",
+      "sha256": "b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc"
+    },
+    {
+      "path": "src/shared/world-v4/schema.ts",
+      "sha256": "f1ef6c52f01a8c1683580d142fa1b7c6f0e408bfb4432e9239725275feaf7864"
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+    },
+    {
+      "path": "src/client/engine/physics/support-resource-registry.ts",
+      "sha256": "2b3c4ec3a9498e9648c9a3f1f5c572e33b7a6f6e3b5673a0f645a1e292e56d1c"
+    },
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "a8f73c394129aae83ca33e874d39a7e7c1e69b4b951f0f7225cca524cd1c31fa"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    },
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    },
+    {
+      "path": "src/client/engine/physics/source-bsp.ts",
+      "sha256": "8f6e6ecd0544a479d239ee046a14bd385834d7143df6caa8eb7d3971e5e1de21"
+    }
+  ],
+  "revisionSha256": "be11d57db3e654b8facd0eab931cf96a352e642215de91392567255481318f5d",
+  "results": [
+    {
+      "group": "mine",
+      "ownerChunk": "uw.c.connected.r4-return-station-rear-linked",
+      "closed": {
+        "compiledSha256": "15f1fccdcf0ad9f7ed1839affdfd48dad20d7b20f373bef4c8e35d6c85afe1f6",
+        "originalChunkHash": "4b67bdd4d384d314381536e1a07291dc817a3f4fca182903d8c2713c48d65b52",
+        "route": {
+          "pass": false,
+          "frames": 15,
+          "blocked": 12,
+          "goal": [
+            -70.6268452297298,
+            76.61544635684366,
+            -91
+          ],
+          "final": {
+            "east": -70.5701598852917,
+            "north": 76.8845407115335,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "maxHeightError": 0
+        },
+        "default": true
+      },
+      "open": {
+        "compiledSha256": "aed44342bfc7b3f74cfc06dbb8681de56e1cb224b446cf03e2efcad9c7abe8be",
+        "chunkSha256": "ceb291a2326e8e69b1a80ec9f3b875c78b64ae9a1a4e5c7084e8bcbaf4bda3de",
+        "manifestRefs": [
+          {
+            "path": "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/r4-legacy-mouth-mine.c08-candidate.chunk.json",
+            "sha256": "a0529f0f8f928bee597c2156d190a5043fdc81e9662a8429ac8f23ed75e60686"
+          },
+          {
+            "path": "public/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/c08-mine-source-jamb-r2.candidate.chunk.json",
+            "sha256": "2f9d531a38197fd4b50b5a4e0bd0a7c07bd3482eed408f8f0485ebfe2c630c2f"
+          },
+          {
+            "path": "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/r4-legacy-bridge-mine-0.c08-candidate.chunk.json",
+            "sha256": "aab3410b8c68bda660cb76e965f7b8f4a9b5aba448b5a7ce2eab29e564ce20dc"
+          }
+        ],
+        "instances": 24,
+        "assets": 21,
+        "resources": [
+          {
+            "uri": "/models/world-v4/underground/c6-pre/collision/1b987db4e9a5d4365a89e9ee1cb44c281a0283d505b85ebc80e8263cefedff92.json",
+            "kind": "S",
+            "sha256": "1b987db4e9a5d4365a89e9ee1cb44c281a0283d505b85ebc80e8263cefedff92",
+            "bytes": 511
+          },
+          {
+            "uri": "/models/world-v4/underground/c6-pre/collision/4a673c0ed64825878e23017a2a38ddb3da1b8fe0283e5ced98104aa8f058ca6e.json",
+            "kind": "S",
+            "sha256": "4a673c0ed64825878e23017a2a38ddb3da1b8fe0283e5ced98104aa8f058ca6e",
+            "bytes": 505
+          },
+          {
+            "uri": "/models/world-v4/underground/c6-pre/collision/53d4b184a05a75b0b0ce07bf9435c91f1010ef06bca18d9dfaee016fad4d270f.json",
+            "kind": "S",
+            "sha256": "53d4b184a05a75b0b0ce07bf9435c91f1010ef06bca18d9dfaee016fad4d270f",
+            "bytes": 500
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/jambs-lod0-9237cb903bff.glb",
+            "kind": "V",
+            "sha256": "9237cb903bfffb5708547c07ed9109e4458f1487b00b001d46829780a127b736",
+            "bytes": 11652
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/jambs.collider.v2.json",
+            "kind": "S",
+            "sha256": "9af558e465b394b796ee9d4e9a29772a5540f0b754f7f7067b9aa47aadb02aad",
+            "bytes": 1475
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor-lod0-95f8585fd79a.glb",
+            "kind": "V",
+            "sha256": "95f8585fd79ad6f6e04da42a503138cd130a18c3b283135550d2a82110c363f2",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "ba272069796ce0094e8d539954b20e8e4e1e31d60bbe12cb31d855a9e84ef856",
+            "bytes": 389
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod0-a9b28ed2966f.glb",
+            "kind": "V",
+            "sha256": "a9b28ed2966fa1e241d6bef3da19a12cdea4e0348a7dcef470198e5bab4ebdfc",
+            "bytes": 7180
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod1-41acecaea4d1.glb",
+            "kind": "V",
+            "sha256": "41acecaea4d134f97d9233c9c2d835bad7a7d8a3f2c968d9ebfd2e42a63c57bd",
+            "bytes": 3796
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "74e40a66d20c605251bcc11df40b4074f48ff308076397663b38b9538e7147d0",
+            "bytes": 252
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs-lod0-a977fb05fe78.glb",
+            "kind": "V",
+            "sha256": "a977fb05fe7866a2db966cfd6f164d35abea129d54ac3a40c5bbc43115b8e68a",
+            "bytes": 16364
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "95426441c216e92212e40f341624c4d5f39a4648f2eddb0b51184f5475415c34",
+            "bytes": 1693
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof-lod0-cc0ffd9b67a7.glb",
+            "kind": "V",
+            "sha256": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "ee4c4da306253131ec383c2a56efb01f03628d1c7107a6ed75d3e34e41bf7b13",
+            "bytes": 391
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls-lod0-a8d26d811d35.glb",
+            "kind": "V",
+            "sha256": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+            "bytes": 4472
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "221103faa868879eaabdf048a77f004dd4b3448bdba8ebedfb418d0ff2820159",
+            "bytes": 522
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/cage-lod0-98edba9e6aa1.glb",
+            "kind": "V",
+            "sha256": "98edba9e6aa1a3aeb90ffe8b1c58172fac85add4889cf2ff75ca588a247f19e8",
+            "bytes": 13888
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/cage.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "a33a62a5c386b507e69d3a1e0f776280b8734d98b8998cda1c85a6e17a576dec",
+            "bytes": 248
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/ceiling-lod0-a530fd60ffee.glb",
+            "kind": "V",
+            "sha256": "a530fd60ffeec1dc44d94a420f0b5a670cca9a48c8d2074106c110f59473b135",
+            "bytes": 9280
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/ceiling.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "496b97b726955f5ce7c41561ce7c1a301107a7fb0532d8a768a0c77e95bccdac",
+            "bytes": 1026
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/east-bay-lod0-724eb43dfcfa.glb",
+            "kind": "V",
+            "sha256": "724eb43dfcfa1e900fa6cacb18d82f9f6cce9cf5a059a043131b7cb92348996e",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/east-bay.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "3b8fab6193ff2b51c7a4950923a58c73a01baa68e5ccc16e28b9ce45a8926b16",
+            "bytes": 387
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/hoist-lod0-0b199ca9c14e.glb",
+            "kind": "V",
+            "sha256": "0b199ca9c14ef7d5465b149e74222622e5236fcfb1a8ff07035248ad88f947a0",
+            "bytes": 6652
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/hoist.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "d2edb42fb43112daf89b59010851cc3f5b3d25109705202455b0765c58abaf98",
+            "bytes": 396
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/landing-gate-lod0-c42f0848f9df.glb",
+            "kind": "V",
+            "sha256": "c42f0848f9df98f6e4b11ccc7ecf8d3a591963b2922f1516e7c3278b42b2e192",
+            "bytes": 2616
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/landing-gate.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "deaacb0aa9f265f12617794074754d7311bfd6bd9e1e91b49507c636969e6859",
+            "bytes": 399
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/rear-service-lod0-35425a92b1a1.glb",
+            "kind": "V",
+            "sha256": "35425a92b1a13b08db8f568ca1a6c955419f0ada922ac51dd48562e534ebbffb",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/rear-service.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "b646439768d3646f464d0c24fb11daf2fab82a76b16bb6dabee4d0bc911a48e8",
+            "bytes": 391
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/recall-post-lod0-80971de8e357.glb",
+            "kind": "V",
+            "sha256": "80971de8e3576fe7fe6aefe222fb9e529e63f6304bee9f96edaaf6c39ee77400",
+            "bytes": 5584
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/recall-post.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "924ccfdd125f4b6c738ada8661e11a415d42d1d4ac78fcbcc784332b524b2944",
+            "bytes": 399
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-rail-lod0-52d3601e8b8f.glb",
+            "kind": "V",
+            "sha256": "52d3601e8b8ffdb67a87750bf5651fd7fc0ca509dd9e7ead0995d45ae5d0a3f4",
+            "bytes": 7428
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-rail.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "5a26cb84218cd174e1599edb1d57b02cdb35507e11be90a5ae3e7581b4e183f9",
+            "bytes": 944
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-well-lod0-61820841e560.glb",
+            "kind": "V",
+            "sha256": "61820841e560bd15fa4c4399b9b5c7b709f6fa4c33514d445934491d64b48338",
+            "bytes": 6880
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-well.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "c08905fa1fe41bde7d5a0d89c2849324f68516031a013e1c993bafb0aea8cd8d",
+            "bytes": 796
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shell-lod0-910787fa8180.glb",
+            "kind": "V",
+            "sha256": "910787fa818068cf6986ff2f8ecb09274f807f58eae9db2ec87fdfba80412aca",
+            "bytes": 14088
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shell.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "0a0e23d7b18396e04a157220707afabbdef35afccc2232e0b2f896a8e9a29eb2",
+            "bytes": 1639
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting-lod0-db0ca0614612.glb",
+            "kind": "V",
+            "sha256": "db0ca0614612f51e6a069a23a0ef0f50ff8799f68927a27f49833f8b81bbe12e",
+            "bytes": 18460
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting-lod1-20d9f8a37665.glb",
+            "kind": "V",
+            "sha256": "20d9f8a37665cd6faa0bf3521881c10361a83ca686a3d5c934f88ce820f061fa",
+            "bytes": 15072
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "e1795ce608ee8b39cdad03388a793b0fe7f998478b1af6abf7bbaa47ee35c210",
+            "bytes": 383
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/west-bay-lod0-cbb2073e9872.glb",
+            "kind": "V",
+            "sha256": "cbb2073e9872bde7e1bd5f39dad50f9932f34f71d4637f260e3b50c471de150f",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/west-bay.collider.c02-v2.json",
+            "kind": "S",
+            "sha256": "5eb581882f9d8f13214666951d65fa8e3598517bcf6f67fab7cbc8affd541d57",
+            "bytes": 385
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb",
+            "kind": "V",
+            "sha256": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+            "bytes": 101436
+          },
+          {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb",
+            "kind": "V",
+            "sha256": "461e79100749ff66b4c5e5efac923524b7dd89956a748d42943843d6a08a4203",
+            "bytes": 21896
+          },
+          {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb",
+            "kind": "V",
+            "sha256": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403",
+            "bytes": 47164
+          }
+        ],
+        "sidecarsReadDirectlyFromDisk": true,
+        "route": {
+          "pass": true,
+          "frames": 372,
+          "blocked": 0,
+          "final": {
+            "east": -70.4938921404371,
+            "north": 77.24659703729725,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "maxHeightError": 0
+        },
+        "released": 24
+      },
+      "scope": "old source witness floor and original selected closed boxes only, exact candidate V/S leases; no old host cut or authority"
+    }
+  ]
+}

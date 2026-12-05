@@ -1,0 +1,170 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        -2.1,
+        3.4
+      ],
+      "s": [
+        0.02,
+        0.8,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        -1.6,
+        5.15
+      ],
+      "s": [
+        0.02,
+        0.2,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        -1.0,
+        5.15
+      ],
+      "s": [
+        0.02,
+        1.0,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        0.0,
+        5.15
+      ],
+      "s": [
+        0.02,
+        1.0,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        0.7,
+        5.15
+      ],
+      "s": [
+        0.02,
+        0.4,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        1.2,
+        5.15
+      ],
+      "s": [
+        0.02,
+        0.6,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        2.1,
+        3.4
+      ],
+      "s": [
+        0.02,
+        0.8,
+        6.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        -0.01,
+        1.6,
+        5.15
+      ],
+      "s": [
+        0.02,
+        0.2,
+        3.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "authority": "unbound",
+    "sourceSha256": "328628f087a833acf45b647757001f29c2a2cb8375e739d666f7bdd3cd456e90",
+    "originalWallPlane": -100,
+    "outwardThickness": 0.02,
+    "exactSourceTriangleIndices": [
+      3300,
+      3301,
+      3102,
+      3103,
+      2918,
+      2919,
+      2734,
+      2735,
+      2584,
+      2585,
+      2444,
+      2445
+    ]
+  }
+}
