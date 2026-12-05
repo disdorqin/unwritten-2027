@@ -406,22 +406,43 @@ export class DomainLoader {
 
   /** One synchronous commit: scene children + support colliders swap together. */
   private atomicSwap(slot: ChunkSlot, staged: StagedTier, generation: number): void {
-    const preservedSupport = !!slot.mounted && slot.mounted.colliders === staged.colliders
-      && slot.mounted.supportSurfaces === staged.supportSurfaces;
-    if (slot.mounted) {
-      if (preservedSupport) this.releaseVisualTier(slot.mounted);
-      else this.releaseTier(slot.mounted);
+    const previous = slot.mounted;
+    const preservedSupport = !!previous && previous.colliders === staged.colliders
+      && previous.supportSurfaces === staged.supportSurfaces;
+    const attached: Entity[] = [];
+    try {
+      for (const root of staged.roots) { this.sceneRoot.addChild(root); attached.push(root); }
+    } catch (error) {
+      for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
+      throw error;
     }
-    for (const r of staged.roots) this.sceneRoot.addChild(r);
+
     if (!preservedSupport) {
-      for (const c of staged.colliders) this.deps.support.insert(c);
-      try { for (const surface of staged.supportSurfaces) staged.surfaceLeases.push(this.deps.support.registerSurface(surface)); }
-      catch (error) {
-        for (const c of staged.colliders) this.deps.support.remove(c.id);
+      // Retain the old visuals and exact S recipe until every replacement
+      // collider/provider has registered. Registration can fail (duplicate
+      // provider IDs, invalid owner data); restore the old S lease on failure.
+      if (previous) {
+        for (const collider of previous.colliders) this.deps.support.remove(collider.id);
+        for (const release of previous.surfaceLeases.splice(0)) release();
+      }
+      try {
+        for (const collider of staged.colliders) this.deps.support.insert(collider);
+        for (const surface of staged.supportSurfaces) staged.surfaceLeases.push(this.deps.support.registerSurface(surface));
+      } catch (error) {
+        for (const collider of staged.colliders) this.deps.support.remove(collider.id);
         for (const release of staged.surfaceLeases.splice(0)) release();
+        if (previous) {
+          for (const collider of previous.colliders) this.deps.support.insert(collider);
+          for (const surface of previous.supportSurfaces) previous.surfaceLeases.push(this.deps.support.registerSurface(surface));
+        }
+        for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
         throw error;
       }
-    } else if (slot.mounted) staged.surfaceLeases = slot.mounted.surfaceLeases;
+    } else if (previous) staged.surfaceLeases = previous.surfaceLeases;
+
+    // Only now is the replacement committed: old collision was replaced (or
+    // deliberately reused for an LOD-only swap), so retire its V/leases alone.
+    if (previous) this.releaseVisualTier(previous);
     slot.mounted = staged;
     slot.state = 'mounted';
     slot.lastLod = staged.lod;

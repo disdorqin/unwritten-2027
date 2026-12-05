@@ -924,6 +924,47 @@ test('R02 hot-swap keeps old tier until new is ready, then atomically replaces',
     'visual LOD swaps retain the independent S array');
 });
 
+test('A15 failed collision commit restores the mounted source visuals and S', async () => {
+  const uri = 'collision/atomic-source.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  const slot = d.loader.getSlot('town-core')! as unknown as { mounted: Record<string, unknown>; state: string };
+  const previous = slot.mounted;
+  const previousRoot = (previous.roots as Entity[])[0]!;
+  const beforeSupport = d.support.size;
+  const beforeFloor = d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 });
+
+  const blocker = {
+    id: 'failed-stage-blocker', canonicalId: 'failed-stage-blocker',
+    footprint: { west: 1, east: 2, south: 1, north: 2 }, topH: 1, bottomH: 0, walkable: false,
+  };
+  const duplicateSurface = {
+    id: 'already-owned-surface', domainId: 'town',
+    bounds: { west: 1, east: 2, south: 1, north: 2, bottomH: 0, topH: 1 },
+    sample: () => null,
+  };
+  const externalRelease = d.support.registerSurface(duplicateSurface);
+  const stage = {
+    chunkId: 'town-core', lod: 1, roots: [new Entity('failed-next-tier')], entities: [],
+    colliders: [blocker], supportSurfaces: [duplicateSurface], surfaceLeases: [], loads: [],
+  };
+  const loaderInternal = d.loader as unknown as {
+    atomicSwap: (target: unknown, candidate: unknown, generation: number) => void;
+    rollback: (candidate: unknown) => void;
+  };
+  assert.throws(() => loaderInternal.atomicSwap(slot, stage, 99), /already registered/);
+  loaderInternal.rollback(stage);
+
+  assert.equal(slot.mounted, previous, 'the failed commit must not replace the mounted tier');
+  assert.equal(slot.state, 'mounted');
+  assert.equal(previousRoot.parent, (d.loader as unknown as { sceneRoot: Entity }).sceneRoot);
+  assert.equal(d.support.size, beforeSupport, 'failed staged blockers must be removed');
+  assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.colliderId, beforeFloor?.colliderId,
+    'the exact source floor remains queryable');
+  externalRelease();
+});
+
 test('R02 unmount + re-entry has no scene/support leak', async () => {
   const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
   const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
