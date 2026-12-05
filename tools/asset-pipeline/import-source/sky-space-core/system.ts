@@ -23,12 +23,22 @@ export const PLANETS = [
   {id:'silent', radius:3800, mu:8e6, orbit:150000, period:7000},
 ] as const;
 export type BodyId = typeof PLANETS[number]['id'];
+export interface PlanetModel {id:BodyId;radius:number;mu:number;orbit:number;period:number;relief?:number}
+export interface FlightSite {id:string;planet:BodyId;entry:ENH;return:ENH;lat:number;lon:number}
+export interface SystemModel {
+  revision:string;starMu:number;starRadius:number;dockOrbit:number;
+  planets:readonly PlanetModel[];sites:readonly FlightSite[];
+  physical?:{planeY:number;cruiseSpeed:number;approachSpeed:number;
+    /** Body-fixed swept point witness, not a production hull controller. */
+    segmentClear:(body:BodyId,start:Vec3,end:Vec3)=>boolean};
+}
+const modelByGraph=new WeakMap<FrameGraph,SystemModel>();
 const base = rootSeed('unwritten-2027-d-system-01');
 export function elements(a:number, anomaly:number, eccentricity=0): OrbitalElements {
   return {semiMajorAxis:a,eccentricity,inclination:0,longitudeOfAscendingNode:0,argumentOfPeriapsis:0,meanAnomalyAtEpoch:anomaly,epoch:0};
 }
-export const planetOrbit = (id:BodyId) => {
-  const p=PLANETS.find(p=>p.id===id)!;
+export const planetOrbit = (id:BodyId,planets:readonly PlanetModel[]=PLANETS) => {
+  const p=planets.find(p=>p.id===id)!;
   const rng=new Rng(deriveSeed(base,id));
   return elements(p.orbit,rng.nextFloat53()*Math.PI*2,0.01);
 };
@@ -51,13 +61,34 @@ export function getSite(id:string):Site {
   if(!s) throw new Error('unknown site');
   return s;
 }
-export function createSystem(){
-  const g=new FrameGraph();
+export const COMPACT_MODEL:SystemModel={revision:'compact-df3-test-fixture',starMu:STAR_MU,starRadius:STAR_RADIUS,dockOrbit:35000,planets:PLANETS,sites:SITES};
+export function systemModel(g:FrameGraph):SystemModel{
+  const m=modelByGraph.get(g);if(!m)throw Error('unregistered system graph');return m;
+}
+export function getFlightSite(g:FrameGraph,id:string):FlightSite{
+  const site=systemModel(g).sites.find(s=>s.id===id);
+  if(!site)throw Error('unknown site in system model');
+  return site;
+}
+export function createSystem(model:SystemModel=COMPACT_MODEL){
+  if(!model.revision||model.starMu<=0||model.starRadius<=0||model.dockOrbit<=model.starRadius||
+     ![model.starMu,model.starRadius,model.dockOrbit].every(Number.isFinite)||
+     model.planets.length!==3||new Set(model.planets.map(p=>p.id)).size!==3||
+     model.planets.some(p=>!PLANETS.some(x=>x.id===p.id)||![p.radius,p.mu,p.orbit,p.period].every(x=>Number.isFinite(x)&&x>0)||p.orbit<=p.radius+model.starRadius||!Number.isFinite(p.relief??0)||(p.relief??0)<0)||
+     new Set(model.sites.map(s=>s.id)).size!==model.sites.length||
+     model.sites.some(s=>!model.planets.some(p=>p.id===s.planet)||![...s.entry,...s.return,s.lat,s.lon].every(Number.isFinite)))throw Error('invalid system model');
+  if(model.physical&&(![model.physical.planeY,model.physical.cruiseSpeed,model.physical.approachSpeed].every(x=>Number.isFinite(x)&&x>0)||typeof model.physical.segmentClear!=='function'))throw Error('invalid physical flight configuration');
+  // A graph's physical parameters and landing addresses cannot mutate after
+  // frame creation. The future host owns the callback and its support leases.
+  model=Object.freeze({...model,planets:Object.freeze(model.planets.map(p=>Object.freeze({...p}))),
+    sites:Object.freeze(model.sites.map(s=>Object.freeze({...s,entry:Object.freeze([...s.entry]) as ENH,return:Object.freeze([...s.return]) as ENH}))),
+    physical:model.physical?Object.freeze({...model.physical}):undefined});
+  const g=new FrameGraph();modelByGraph.set(g,model);
   g.define({id:SYSTEM,parent:ROOT_FRAME,kind:'system',anchor:{kind:'fixed',position:SYSTEM_ORIGIN,orientation:Q.IDENTITY}});
-  for(const p of PLANETS){
-    const orbit=planetOrbit(p.id);
+  for(const p of model.planets){
+    const orbit=planetOrbit(p.id,model.planets);
     g.define({id:bodyFrame(p.id),parent:SYSTEM,kind:'body',anchor:{kind:'dynamic',evaluate:t=>{
-      const s=stateVectorAt(orbit,STAR_MU,t);
+      const s=stateVectorAt(orbit,model.starMu,t);
       return {...s,orientation:Q.IDENTITY,angularVelocity:Vec.ZERO};
     }}});
     const omega=2*Math.PI/p.period;
@@ -65,8 +96,8 @@ export function createSystem(){
       position:Vec.ZERO,velocity:Vec.ZERO,orientation:Q.fromAxisAngle(Vec.UNIT_Y,omega*t),angularVelocity:vec3(0,omega,0)
     })}});
   }
-  for(const s of SITES){
-    const p=PLANETS.find(p=>p.id===s.planet)!;
+  for(const s of model.sites){
+    const p=model.planets.find(p=>p.id===s.planet)!;
     const up=vec3(Math.cos(s.lat)*Math.cos(s.lon),Math.sin(s.lat),Math.cos(s.lat)*Math.sin(s.lon));
     const east=vec3(Math.sin(s.lon),0,-Math.cos(s.lon));
     const south=Vec.cross(east,up);
@@ -76,25 +107,26 @@ export function createSystem(){
   }
   // Dock is a separate orbital reference, not a relocated existing station.
   g.define({id:DOCK,parent:SYSTEM,kind:'surface',anchor:{kind:'dynamic',evaluate:t=>({
-    ...stateVectorAt(elements(35000,0.65),STAR_MU,t),orientation:Q.IDENTITY,angularVelocity:Vec.ZERO
+    ...stateVectorAt(elements(model.dockOrbit,0.65),model.starMu,t),orientation:Q.IDENTITY,angularVelocity:Vec.ZERO
   })}});
   return g;
 }
 export function siteWorld(g:FrameGraph,id:string,point:ENH,t:number):UniverseVector {
-  getSite(id);
+  getFlightSite(g,id);
   return localToUniverse(g.pose(siteFrame(id),t),enhToLocal(point));
 }
 export function worldToSite(g:FrameGraph,id:string,point:UniverseVector,t:number):ENH {
-  getSite(id);
+  getFlightSite(g,id);
   return localToENH(universeToLocal(g.pose(siteFrame(id),t),point));
 }
 export function starMap(g:FrameGraph,t:number){
   if(!Number.isFinite(t)) throw new Error('invalid time');
-  return PLANETS.map(p=>({
+  const model=systemModel(g);
+  return model.planets.map(p=>({
     id:p.id,radius:p.radius,
     position:universeToLocal(g.pose(SYSTEM,t),g.pose(bodyFrame(p.id),t).position),
     velocity:g.pose(bodyFrame(p.id),t).velocity,
-    soi:sphereOfInfluence(p.orbit,p.mu,STAR_MU),
+    soi:sphereOfInfluence(p.orbit,p.mu,model.starMu),
     assetId:'uw.alien.orbital-proxies-r3.'+p.id,
     seed:deriveSeed(base,p.id),
   }));
@@ -103,10 +135,10 @@ export function starMap(g:FrameGraph,t:number){
 export function exteriorSnapshot(g:FrameGraph,camera:UniverseVector,t:number){
   const origin=createRenderOrigin(camera);
   return {time:t,origin,star:toRenderSpace(origin,g.pose(SYSTEM,t).position),
-    bodies:PLANETS.map(p=>({id:p.id,radius:p.radius,position:toRenderSpace(origin,g.pose(bodyFrame(p.id),t).position)}))};
+    bodies:systemModel(g).planets.map(p=>({id:p.id,radius:p.radius,position:toRenderSpace(origin,g.pose(bodyFrame(p.id),t).position)}))};
 }
 export function siteRegion(g:FrameGraph,id:string,t:number,level:number){
-  const s=getSite(id);
+  const s=getFlightSite(g,id);
   const pos=universeToLocal(g.pose(fixedFrame(s.planet),t),g.pose(siteFrame(id),t).position);
   return regionForDirection(Vec.normalize(pos),level);
 }

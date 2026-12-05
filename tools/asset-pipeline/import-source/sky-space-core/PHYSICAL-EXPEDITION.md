@@ -1,0 +1,10 @@
+# D18/D19 physical scale candidate
+C17 source `c4e5c1a457c64010522d5ff2e8efeb2a09562bec` (tree `1750865548632ac679adbfe55ab39a49682f321c`). One D flight integrator and one C native Cosmos Apache terrain source. C files are read-only and not copied. D's earlier compact model is retained strictly as an offline fixture. The physical model uses the C radius 500 km for all three bodies, density-derived planetary gravitational parameters, analytic authored orbits and independent body-fixed frames. New `sphere-survey-*` test addresses do not replace the original six local domains or six D POI candidates.
+
+`terrain-bridge.ts` consumes C17 `surfaceAt` and checks the exact hit triangle normal independently. `physical-expedition.ts` performs actual segment-triangle intersection in a bounded cube-face chart, creates a deterministic geometric survey landing site, and supplies exact triangle support to the same `flight.ts`. The 2m intermediate hover and 10cm final hover prevent support penetration; capture retains the prior 15cm latch. Walk follows exact support at 0.25m steps; the test obstacle gate is a fixture, not actual POI clearance.
+
+Host consumption: immutable system identity, graph-owned model, explicit host start tick. Future sole Presence host owns current tick, collision/resource leases, external clearance, device eligibility and all state/permission changes. No production mounting, no second server. Physical transit speed is not final pacing (roundtrips ~107–147 simulated minutes); no per-ship time warp because other guests must share a clock. Need AB-approved accelerated cruise/flight UX and real hull/POI support, actual legacy-to-sphere transition, simultaneous multi-guest testing.
+
+Run from D worktree:
+`node node_modules/tsx/dist/cli.mjs --tsconfig ../window-c/tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json --test tests/world-v4/space/df3-terrain-bridge.test.ts tests/world-v4/space/d18-physical-expedition.test.ts`
+The tests require C's reviewed terrain subtree and reject unreviewed changes. See `assets-source/world-v4/review-d6-pre/d18-physical-expedition-receipt.json`.

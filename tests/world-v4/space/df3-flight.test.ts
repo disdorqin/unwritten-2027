@@ -1,10 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Vec, UV, Quaternion as Q, vec3, reframe, canonicalPosition, canonicalVelocity, createRenderOrigin, maintainOrigin, toRenderSpace } from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
-import { createSystem,SITES, SYSTEM, DOCK, siteWorld,worldToSite,siteRegion, starMap, getSite,siteFrame,exteriorSnapshot } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
+import { createSystem,SITES, SYSTEM, DOCK, siteWorld,worldToSite,siteRegion, starMap, getSite,siteFrame,exteriorSnapshot,systemModel } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 import { DT,newFlight,launch,stepFlight,planRoute,guidance,reached,capture,disembark,walk,board,waypointRelative } from '../../../tools/asset-pipeline/import-source/sky-space-core/flight.ts';
 import type { Flight,SurfaceProvider } from '../../../tools/asset-pipeline/import-source/sky-space-core/flight.ts';
 const permit={device:'pc',scope:'offline-candidate',allow:true} as const;
+test('D19 host epoch and immutable system identity',()=>{
+ const g=createSystem(),h=12345678;
+ const a=newFlight('interceptor',h),b=newFlight('escort',h);
+ assert.equal(a.tick,b.tick);assert.throws(()=>newFlight('escort',NaN));
+ const x=launch(g,a,permit),y=launch(g,b,permit);
+ assert.deepEqual(x.body.position,y.body.position);assert.deepEqual(x.body.velocity,y.body.velocity);
+ assert.ok(Object.isFrozen(systemModel(g)));assert.ok(Object.isFrozen(systemModel(g).sites[0]!.entry));
+});
 test('12 distinct frames preserve exact old and candidate ENH; shared exterior and origin',()=>{
  const g=createSystem();
  assert.equal(SITES.length,12);

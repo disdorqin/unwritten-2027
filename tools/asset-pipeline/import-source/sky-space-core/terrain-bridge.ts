@@ -17,6 +17,8 @@ export interface ChosenTerrain {
   readonly planetId:Profile; readonly engine:'cosmos'; readonly mountAllowed:false;
   patch(r:Region,res?:number):PhysicalPatch;
   heightAt(patch:PhysicalPatch,u:number,v:number,ready:boolean):number|undefined;
+  /** C17 v2 exact hit face, not smoothed visual vertex normals. */
+  surfaceAt?(patch:PhysicalPatch,u:number,v:number,ready:boolean):{height:number;normal:readonly [number,number,number];triangle:number}|undefined;
   dispose():void;
 }
 export type GroundSample={body:BodyId;region:Region;patchKey:string;family:string;radius:number;radialHeight:number;bodyFixed:Vec3;orientation:Quat;normal:Vec3;slopeRadians:number};
@@ -69,9 +71,14 @@ export function bindTerrain(body:BodyId,api:ChosenTerrain,radius:number){
       const d=unit(direction),region=regionForDirection(d,level);
       const p=api.patch(region,65);
       if(p.radius!==radius)throw Error('physical radius mismatch; no implicit rescale');
-      const [u,v]=at(p.region,d),h=api.heightAt(p,u,v,true);
+      const [u,v]=at(p.region,d);
+      const native=api.surfaceAt?.(p,u,v,true);
+      if(api.surfaceAt&&!native)return undefined;
+      const h=native?.height??api.heightAt(p,u,v,true);
       if(h===undefined||!Number.isFinite(h)||p.radius+h<=0)return undefined;
-      const normal=actualNormal(p,u,v,d,h);
+      const independentlyChecked=actualNormal(p,u,v,d,h);
+      const normal=native?unit(vec3(...native.normal)):independentlyChecked;
+      if(native&&Vec.distance(normal,independentlyChecked)>1e-5)throw Error('C17 hit face normal mismatch');
       // Local +Y radial, +X east, +Z south. Surface slope is a separate
       // landing/clearance condition, not an orientation trick.
       const east=unit(Vec.cross(Math.abs(d.y)>.99999?Vec.UNIT_Z:Vec.UNIT_Y,d));

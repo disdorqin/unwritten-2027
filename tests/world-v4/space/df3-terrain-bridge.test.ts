@@ -10,7 +10,7 @@ import { SITES,PLANETS } from '../../../tools/asset-pipeline/import-source/sky-s
 import type { BodyId } from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c');
 const prefix='tools/asset-pipeline/import-source/space-terrain-lab';
-const pinned='7ab3f6ce5cb2f3e89cee2ac1923dcb7e8f38b6b6';
+const pinned='c4e5c1a45'; // C17 exact face normal and multi-edge stitch revision
 test('D18 actual C candidate: physical triangle support, no rescaling or old-domain replacement',async()=>{
   // Read-only cross-window consumption. Require identical source subtree to
   // reviewed commit; allow C to advance unrelated underground packages.

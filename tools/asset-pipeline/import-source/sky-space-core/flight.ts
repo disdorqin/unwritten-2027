@@ -3,7 +3,7 @@ import { Vec, Quaternion as Q, vec3, reframe, universeToLocal, localToUniverse, 
 import type { FrameGraph, FrameId, FrameState, Vec3, Quat } from './vendor/inertialref/spatial/index.ts';
 import { integrateBody, resolveThrust, pointMassAcceleration } from './vendor/inertialref/physics/rigidBody.ts';
 import type { ControlInput } from './vendor/inertialref/physics/rigidBody.ts';
-import { SYSTEM, DOCK, PLANETS, STAR_MU, STAR_RADIUS, bodyFrame, siteFrame, getSite, enhToLocal, localToENH } from './system.ts';
+import { SYSTEM, DOCK, bodyFrame, fixedFrame, siteFrame, getSite, getFlightSite, systemModel, enhToLocal } from './system.ts';
 import type { ENH } from './system.ts';
 export const DT=0.05;
 export const SHIPS={
@@ -26,17 +26,19 @@ const finite=(v:Vec3)=>[v.x,v.y,v.z].every(Number.isFinite);
 const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 const cap=(v:Vec3,m:number)=>Vec.length(v)>m?Vec.scale(v,m/Vec.length(v)):v;
 export const time=(s:Flight)=>s.tick*DT;
-export function newFlight(role:ShipRole):Flight{
+export function newFlight(role:ShipRole,hostTick=0):Flight{
   if(!Object.hasOwn(SHIPS,role))throw Error('unknown ship');
-  return {role,tick:0,phase:'docked',body:{frame:DOCK,position:Vec.ZERO,orientation:Q.IDENTITY,velocity:Vec.ZERO,angularVelocity:Vec.ZERO},fuel:SHIPS[role].fuel,site:null,foot:null};
+  if(!Number.isSafeInteger(hostTick)||hostTick<0)throw Error('invalid host tick');
+  return {role,tick:hostTick,phase:'docked',body:{frame:DOCK,position:Vec.ZERO,orientation:Q.IDENTITY,velocity:Vec.ZERO,angularVelocity:Vec.ZERO},fuel:SHIPS[role].fuel,site:null,foot:null};
 }
 export function launch(g:FrameGraph,s:Flight,p:OfflinePermit):Flight{
   if(!permitted(p)||!['docked','landed'].includes(s.phase)||s.fuel<=0)throw Error('launch denied');
   return {...s,phase:'flight',body:reframe(g,s.body,SYSTEM,time(s)),foot:null};
 }
 export function gravity(g:FrameGraph,pos:Vec3,t:number):Vec3{
-  let a=pointMassAcceleration(STAR_MU,pos);
-  for(const p of PLANETS){
+  const model=systemModel(g);
+  let a=pointMassAcceleration(model.starMu,pos);
+  for(const p of model.planets){
     const center=universeToLocal(g.pose(SYSTEM,t),g.pose(bodyFrame(p.id),t).position);
     a=Vec.add(a,pointMassAcceleration(p.mu,Vec.sub(pos,center)));
   }
@@ -61,26 +63,67 @@ export function stepFlight(g:FrameGraph,s:Flight,input:ControlInput):Flight{
     const u=l?clamp(-Vec.dot(a,d)/l,0,1):0;
     return Vec.length(Vec.add(a,Vec.scale(d,u)))<r;
   };
-  let collided=hit(b.position,body.position,STAR_RADIUS);
-  for(const p of PLANETS){
+  const model=systemModel(g);
+  let collided=hit(b.position,body.position,model.starRadius);
+  for(const p of model.planets){
     const center=(t:number)=>universeToLocal(g.pose(SYSTEM,t),g.pose(bodyFrame(p.id),t).position);
-    collided ||=hit(Vec.sub(b.position,center(time(s))),Vec.sub(body.position,center(t)),p.radius);
+    const a=Vec.sub(b.position,center(time(s))),z=Vec.sub(body.position,center(t));
+    if(model.physical){
+      if(hit(a,z,p.radius+(p.relief??0)+1)){
+        const oldFixed=universeToLocal(g.pose(fixedFrame(p.id),time(s)),localToUniverse(g.pose(SYSTEM,time(s)),b.position));
+        const newFixed=universeToLocal(g.pose(fixedFrame(p.id),t),localToUniverse(g.pose(SYSTEM,t),body.position));
+        collided ||=!model.physical.segmentClear(p.id,oldFixed,newFixed);
+      }
+    }else collided ||=hit(a,z,p.radius);
   }
   return {...s,tick:s.tick+1,body,fuel:Math.max(0,s.fuel-consumption),phase:collided?'failed':'flight'};
 }
 export interface Waypoint {frame:FrameId;point:Vec3;orientation:Quat|null;radius:number;speed:number;capture:boolean}
 export function planRoute(g:FrameGraph,s:Flight,destination:string|'dock'):Waypoint[]{
   if(s.phase!=='flight')throw Error('not flying');
-  const t=time(s), start=s.body.position;
-  const target=destination==='dock'?DOCK:siteFrame(getSite(destination).id);
-  const foot=destination==='dock'?Vec.ZERO:enhToLocal(getSite(destination).entry);
+  const t=time(s), start=s.body.position,model=systemModel(g);
+  const site=destination==='dock'?null:getFlightSite(g,destination);
+  const target=site?siteFrame(site.id):DOCK;
+  const foot=site?enhToLocal(site.entry):Vec.ZERO;
+  if(model.physical){
+    const ph=model.physical;
+    const wp=(frame:FrameId,point:Vec3,radius:number,speed:number,capture=false,orientation:Quat|null=null):Waypoint=>({frame,point,radius,speed,capture,orientation});
+    const out:Waypoint[]=[];
+    // Two radii away before crossing the ecliptic, keeping a swept
+    // safety margin beyond the terrain relief envelope.
+    if(s.site){
+      const from=getFlightSite(g,s.site),p=model.planets.find(x=>x.id===from.planet)!;
+      out.push(wp(siteFrame(from.id),Vec.add(enhToLocal(from.entry),vec3(0,p.radius+20000,0)),100,ph.approachSpeed));
+    }
+    const ascent=out.length?waypointRelative(g,s,out[0]!).position:start;
+    out.push(wp(SYSTEM,vec3(ascent.x,ph.planeY,ascent.z),100,ph.cruiseSpeed));
+    const approachFrame=site?bodyFrame(site.planet):DOCK;
+    out.push(wp(approachFrame,vec3(0,ph.planeY,0),100,ph.cruiseSpeed));
+    if(site){
+      const p=model.planets.find(x=>x.id===site.planet)!;
+      out.push(wp(target,Vec.add(foot,vec3(0,p.radius+20000,0)),100,ph.approachSpeed));
+      out.push(wp(target,Vec.add(foot,vec3(0,(p.relief??0)+20000,0)),30,ph.approachSpeed));
+      out.push(wp(target,Vec.add(foot,vec3(0,200,0)),2,Math.min(250,ph.approachSpeed),false,Q.IDENTITY));
+    }else{
+      // Do not fly the entire 1600km descent at docking speed.
+      out.push(wp(DOCK,vec3(0,50000,0),100,ph.cruiseSpeed));
+      out.push(wp(DOCK,vec3(0,2500,0),12,ph.approachSpeed));
+    }
+    out.push(wp(target,Vec.add(foot,vec3(0,30,0)),1,90,false,Q.IDENTITY));
+    // Brake above terrain before the final low-speed landing approach.
+    // The intermediate reach gate also requires <0.3m/s relative speed.
+    // Final 10cm hover is inside the existing <=15cm capture latch.
+    if(site)out.push(wp(target,Vec.add(foot,vec3(0,2,0)),.08,1,true,Q.IDENTITY));
+    out.push(wp(target,site?Vec.add(foot,vec3(0,.10,0)):foot,site?.025:.12,site?.35:12,true,Q.IDENTITY));
+    return out;
+  }
   const high=destination==='dock'?vec3(0,2500,0):Vec.add(foot,vec3(0,2200,0));
   const goal=universeToLocal(g.pose(SYSTEM,t),localToUniverse(g.pose(target,t),high));
   const wp=(frame:FrameId,point:Vec3,radius:number,speed:number,capture=false,orientation:Quat|null=null):Waypoint=>({frame,point,radius,speed,capture,orientation});
   // Ascend radially first when departing a landing site, then use a high
   // ecliptic transit plane to avoid other planets and the star.
   const out:Waypoint[]=[];
-  if(s.site){const site=getSite(s.site);out.push(wp(siteFrame(site.id),Vec.add(enhToLocal(site.entry),vec3(0,2200,0)),15,150));}
+  if(s.site){const site=getFlightSite(g,s.site);out.push(wp(siteFrame(site.id),Vec.add(enhToLocal(site.entry),vec3(0,2200,0)),15,150));}
   const planeY=30000;
   out.push(wp(SYSTEM,vec3(start.x,planeY,start.z),45,550),wp(SYSTEM,vec3(goal.x,planeY,goal.z),45,550));
   out.push(wp(target,high,12,250));
@@ -122,7 +165,7 @@ export function reached(g:FrameGraph,s:Flight,w:Waypoint){
 }
 export function capture(g:FrameGraph,s:Flight,id:string|'dock',p:OfflinePermit,surface?:SurfaceProvider):Flight{
   if(!permitted(p)||s.phase!=='flight')throw Error('capture denied');
-  const site=id==='dock'?null:getSite(id), frame=site?siteFrame(site.id):DOCK;
+  const site=id==='dock'?null:getFlightSite(g,id), frame=site?siteFrame(site.id):DOCK;
   const local=reframe(g,s.body,frame,time(s)), target=site?enhToLocal(site.entry):Vec.ZERO;
   if(Vec.distance(local.position,target)>.15||Vec.length(local.velocity)>.35||Math.abs(local.orientation.w)<.995||Vec.length(local.angularVelocity)>.15)throw Error('unsafe capture');
   if(site){
@@ -132,9 +175,9 @@ export function capture(g:FrameGraph,s:Flight,id:string|'dock',p:OfflinePermit,s
   // A sub-15cm docking/landing latch, not a distant teleport.
   return {...s,phase:site?'landed':'docked',site:site?.id??null,foot:null,body:{...local,position:target,orientation:Q.IDENTITY,velocity:Vec.ZERO,angularVelocity:Vec.ZERO}};
 }
-export function disembark(s:Flight,p:OfflinePermit,surface:SurfaceProvider):Flight{
+export function disembark(s:Flight,p:OfflinePermit,surface:SurfaceProvider,g?:FrameGraph):Flight{
   if(!permitted(p)||s.phase!=='landed'||!s.site)throw Error('disembark denied');
-  const site=getSite(s.site),z=surface.sample(site.id,site.entry[0],site.entry[1]);
+  const site=g?getFlightSite(g,s.site):getSite(s.site),z=surface.sample(site.id,site.entry[0],site.entry[1]);
   if(!z?.clear||Math.abs(z.height-site.entry[2])>.02)throw Error('unverified support');
   return {...s,phase:'walking',foot:site.entry};
 }
@@ -145,7 +188,7 @@ export function walk(s:Flight,to:ENH,surface:SurfaceProvider):Flight{
   if(!z?.clear||Math.abs(z.height-to[2])>.02||!surface.walk(s.site,s.foot,to))throw Error('blocked foot');
   return {...s,foot:to};
 }
-export function board(s:Flight,p:OfflinePermit):Flight{
-  if(!permitted(p)||s.phase!=='walking'||!s.site||!s.foot||Vec.distance(enhToLocal(s.foot),enhToLocal(getSite(s.site).entry))>.5)throw Error('board denied');
+export function board(s:Flight,p:OfflinePermit,g?:FrameGraph):Flight{
+  if(!permitted(p)||s.phase!=='walking'||!s.site||!s.foot||Vec.distance(enhToLocal(s.foot),enhToLocal((g?getFlightSite(g,s.site):getSite(s.site)).entry))>.5)throw Error('board denied');
   return {...s,phase:'landed',foot:null};
 }
