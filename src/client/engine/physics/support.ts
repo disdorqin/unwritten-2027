@@ -377,14 +377,21 @@ export class SupportIndex {
   bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
     domainId?: string; roomId?: string; layerId?: string;
     /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): boolean {
+    if (this.bodyBlockingTraversalGates(q).length > 0) return true;
+    return this.bodyBlockingColliders(q).length > 0;
+  }
+
+  /** Read-only diagnostics for the exact registered coverage gates intersecting a body query. */
+  bodyBlockingTraversalGates(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): TraversalGate[] {
     const body = q.bodyHeight ?? 1.8;
+    const out: TraversalGate[] = [];
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
-      if (vertical && horizontal) return true;
+      if (vertical && horizontal) out.push(gate);
     }
-    return this.bodyBlockingColliders(q).length > 0;
+    return out;
   }
 
   /** Read-only source/placement diagnostics for the same authoritative body rule. */

@@ -76,13 +76,40 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // landing; B's first view of A matches it (the real sidecar floor there is 12).
   expect(Math.abs(bSeesA.east - 223)).toBeLessThan(3);
 
+  // Queue-backed fetch/decode now dispatches on host frames. Do not time the
+  // keyboard walk against an unmounted foot: wait for the real candidate chunk
+  // and its certified support at the server-restored checkpoint (no teleport).
+  await expect.poll(() => pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    const p = s.sim.pose;
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north)
+      && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
+  }), { timeout: 45000 }).toBe(true);
+
   // --- A walks east with REAL keyboard events; the real sidecar colliders govern. ---
   const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   await pageA.keyboard.down('d');
   await pageA.waitForTimeout(1400); // headless first-press activation costs ~0.3s
   await pageA.keyboard.up('d');
   const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-  expect(after.east - before.east).toBeGreaterThan(5); // real client-led walking on the formal floors
+  const walkDiagnostic = await pageA.evaluate((start: any) => {
+    const s = (window as any).__uw4Slice;
+    return [0.1, 0.5, 1, 2, 5].map(delta => {
+      const east = start.east + delta;
+      const support = s.support.query({ east, north: start.north, heightH: start.height + 0.43, maxDrop: 0.89,
+        domainId: s.presence.currentDomain });
+      const blockers = s.support.bodyBlockingColliders({ east, north: start.north, radius: 0.27,
+        standH: start.height, supportHeight: support?.topH ?? start.height, domainId: s.presence.currentDomain });
+      const gates = s.support.bodyBlockingTraversalGates({ east, north: start.north, radius: 0.27,
+        standH: start.height });
+      return { delta, support: support && { id: support.canonicalId, topH: support.topH },
+        gates,
+        blockers: blockers.map((b: any) => ({ id: b.id, canonicalId: b.canonicalId, sourceCanonicalId: b.sourceCanonicalId,
+          instanceId: b.instanceId, roomId: b.roomId, layerId: b.layerId, bottomH: b.bottomH, topH: b.topH,
+          walkable: b.walkable, footprint: b.footprint, polygon: b.polygon })) };
+    });
+  }, before);
+  expect(after.east - before.east, JSON.stringify({ before, after, blockedCount: await pageA.evaluate(() => (window as any).__uw4Slice.sim.blockedCount), walkDiagnostic })).toBeGreaterThan(5); // real client-led walking on the formal floors
   expect(after.grounded).toBe(true);
   const outboundSupport = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
@@ -327,6 +354,14 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await pageC.goto('/?name=访客丙', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice?.presence.transportKind), { timeout: 30000 }).toBe('poll');
   await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);
+  // POLL joins before any terrain is necessarily mounted. Keep real keyboard
+  // validation synchronized to C's actual streamed support, just like A above.
+  await expect.poll(() => pageC.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    const p = s.sim.pose;
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north)
+      && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
+  }), { timeout: 45000 }).toBe(true);
   // C moves over the 2 Hz poll channel; B observes the movement.
   const cBefore = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
   await pageC.keyboard.down('d');

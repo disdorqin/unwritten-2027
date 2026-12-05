@@ -36,6 +36,11 @@ export interface DecoderConfig {
   meshopt?: { url: string };
 }
 
+export interface AssetLoadScheduler {
+  (task: { id: string; priority: number; bytes: number; estimatedMs: number;
+    signal: AbortSignal; run: () => void }): Promise<unknown>;
+}
+
 /** One-time decoder setup. Safe to call before any asset is loaded. */
 export async function configureDecoders(config: DecoderConfig): Promise<void> {
   if (config.draco) {
@@ -98,7 +103,8 @@ export class ContainerRegistry {
   private generation = 0;
 
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
-    private readonly maxIdleBytes = 64 * 1024 * 1024) {
+    private readonly maxIdleBytes = 64 * 1024 * 1024,
+    private readonly scheduleAssetLoad?: AssetLoadScheduler) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
     if (!Number.isSafeInteger(maxIdleBytes) || maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
   }
@@ -200,7 +206,21 @@ export class ContainerRegistry {
       // PlayCanvas requires the asset to be registered BEFORE load(), otherwise
       // its internal `registry` is null and the loader lookup throws. (A-R05 fix)
       this.app.assets.add(asset);
-      this.app.assets.load(asset);
+      const startLoad = () => this.app.assets.load(asset);
+      if (this.scheduleAssetLoad) {
+        void this.scheduleAssetLoad({
+          id: `asset-load:${captured}:${id}`,
+          priority: (key.level ?? 0) === 0 ? 100 : 10,
+          // This queues the network/decode pipeline's dispatch, not its unknown
+          // wire size or GPU upload. Encoded bytes are accounted separately.
+          bytes: 0,
+          estimatedMs: 0.2,
+          signal: controller.signal,
+          run: startLoad,
+        }).catch((err) => cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`));
+      } else {
+        try { startLoad(); } catch (err) { cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`); }
+      }
       });
 
       record.promise = promise;

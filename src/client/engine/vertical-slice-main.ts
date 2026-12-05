@@ -157,9 +157,10 @@ async function main(): Promise<void> {
     const sliceBase = params.get('assets') ?? '/vertical-slice';
 
     const support = new SupportIndex();
-    const containers = new ContainerRegistry(host.app);
     const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
+    const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
+      (task) => streaming.scheduleFrameTask(task));
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,

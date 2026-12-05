@@ -159,6 +159,41 @@ test('A33 shared container load lets one consumer cancel without aborting anothe
   assert.equal(registry.loadedCount, 1);
 });
 
+test('A35 PlayCanvas Asset network/decode load is dispatched by the frame queue and stale dispatch cancels', async () => {
+  let loads = 0;
+  let removed = 0;
+  let asset: Asset | undefined;
+  const app = { assets: {
+    add: (value: Asset) => { asset = value; },
+    load: () => { loads++; },
+    remove: () => { removed++; },
+  } } as unknown as Application;
+  const frame = new StreamingResources<unknown>({ cacheBytes: 1024,
+    frameBudget: { ms: 2, bytes: 32 }, clock: { now: () => 0 } });
+  const registry = new ContainerRegistry(app, 12, 1024, task => frame.scheduleFrameTask(task));
+  const key = { assetId: 'queued-network-load', revision: 'r1', level: 0, uri: '/models/queued.glb', byteLength: 12 };
+  const pending = registry.load(key);
+  assert.equal(loads, 0, 'app.assets.load has not started before the host frame drains');
+  assert.equal(frame.pending, 1);
+  frame.drainFrame();
+  assert.equal(loads, 1, 'PlayCanvas AssetRegistry now owns the actual fetch/decode/upload pipeline');
+  Object.defineProperty(asset!, 'resource', { value: { instantiateRenderEntity: () => new Entity('queued') }, configurable: true });
+  asset!.fire('load');
+  assert.equal((await pending).assetId, key.assetId);
+
+  const controller = new AbortController();
+  const staleKey = { ...key, assetId: 'queued-stale', uri: '/models/stale.glb' };
+  const stale = registry.load(staleKey, { signal: controller.signal });
+  controller.abort();
+  await assert.rejects(stale, LoadCancelledError);
+  assert.equal(frame.pending, 0, 'abort removes a not-yet-dispatched Asset load task');
+  frame.drainFrame();
+  assert.equal(loads, 1, 'cancelled stale resource never starts network/decode work');
+  assert.equal(removed, 1, 'the registered but undispatched stale Asset is removed');
+  registry.clear();
+  frame.clear();
+});
+
 test('A33 final shared-load consumer cancellation aborts and removes the pending asset', async () => {
   let removed = 0;
   let unloaded = 0;
@@ -855,6 +890,8 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
   assert.ok(d.loader.getSlot('town-core')!.mounted, 'the current domain chunk was streamed');
   assert.equal(d.support.bodyBlocked({ east: 240, north: 470, radius: 0.27, standH: 5.6 }), true,
     'an incomplete mounted chunk is gated even if adjacent certified S exists');
+  assert.ok(d.support.bodyBlockingTraversalGates({ east: 240, north: 470, radius: 0.27, standH: 5.6 })
+    .some((gate) => gate.id === 'domain-loader:town-core'), 'diagnostics identify the exact active coverage gate');
   assert.ok(yields > 0, 'large asset batches yield to frame boundaries');
   d.loader.exitDomain('town');
   assert.equal(d.support.bodyBlocked({ east: 240, north: 470, radius: 0.27, standH: 5.6 }), false,
