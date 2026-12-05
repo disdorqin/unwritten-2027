@@ -8,7 +8,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A21。Presence客户端改为候选registry白名单约束的活动domain/revision；只在server accepted后采用权威landing并通知host；unknown target/self-join拒绝。A21 PARTIAL，缺双访客跨域真实切图与A22双工作集事务。
+- Current batch: A22 + A15 gate ownership。A21的registry domain allowlist、server-accepted landing与request-bound reply已保留；A22继续在accepted后并行保源/目标workset，target S ready才退出source。A21/A22仍PARTIAL，缺浏览器双访客跨域真实切图、严格prepare-before-server-commit与资源计数。
 
 ## 当前可核事实（不是整项收工）
 
