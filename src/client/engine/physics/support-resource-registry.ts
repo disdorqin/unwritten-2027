@@ -1,7 +1,8 @@
 import { parseCollisionSidecar, toSupportColliders, type CollisionSidecar } from './collision-sidecar';
 import type { SupportCollider, SupportIndex } from './support';
 import type { Transform } from '../../../shared/world-v4/schema';
-import { createSourceBspCellProvider, parseSourceBspCellMap, parseSourceBspCollision } from './source-bsp';
+import { createSourceBspCellProvider, createSourceBspModelProvider, parseSourceBspCellMap, parseSourceBspCollision,
+  type SourceBspCellMap, type SourceBspCollision } from './source-bsp';
 
 export interface SupportResourceSpec {
   assetId: string;
@@ -30,6 +31,11 @@ export interface SourceBspSupportCellSpec extends Omit<SupportResourceSpec, 'tra
   layerId?: string;
 }
 
+export interface SourceBspMovingModelLease extends SupportResourceLease {
+  /** Only invoke from an accepted authoritative dynamic-state update. */
+  setMotionOffsetFromAuthority(offset: readonly [east: number, north: number, height: number]): void;
+}
+
 /** Independent S-only resource path for shared housing/terrain support. It
  * consumes the same v1/v2 sidecars and SupportIndex as visual chunks, without
  * loading, instantiating, or leasing any GLB. */
@@ -38,7 +44,33 @@ export class SupportResourceRegistry {
   private readonly sidecarRefs = new Map<string, number>();
   private readonly sidecarUse = new Map<string, number>();
   private readonly leases = new Map<string, SupportResourceLease>();
+  private readonly bspSources = new Map<string, { collision: SourceBspCollision; cells?: SourceBspCellMap; refs: number; used: number }>();
   private useStamp = 0;
+
+  private bspSource(cacheKey: string, source: { collision: unknown; cells?: unknown }, needCells: boolean) {
+    let record = this.bspSources.get(cacheKey);
+    if (!record) {
+      record = { collision: parseSourceBspCollision(source.collision),
+        cells: source.cells === undefined ? undefined : parseSourceBspCellMap(source.cells), refs: 0, used: ++this.useStamp };
+      this.bspSources.set(cacheKey, record);
+    } else if (needCells && !record.cells) {
+      if (source.cells === undefined) throw new Error('BSP cell map required');
+      record.cells = parseSourceBspCellMap(source.cells);
+    }
+    record.used = ++this.useStamp;
+    return record;
+  }
+
+  private releaseBspSource(cacheKey: string): void {
+    const record = this.bspSources.get(cacheKey);
+    if (record) { record.refs = Math.max(0, record.refs - 1); record.used = ++this.useStamp; }
+    this.trimIdleBspSources();
+  }
+
+  private trimIdleBspSources(): void {
+    const idle = [...this.bspSources.entries()].filter(([, v]) => v.refs === 0).sort((a, b) => a[1].used - b[1].used);
+    while (idle.length > this.maxIdleSidecars) this.bspSources.delete(idle.shift()![0]);
+  }
 
   constructor(
     private readonly support: SupportIndex,
@@ -118,12 +150,18 @@ export class SupportResourceRegistry {
     const key = JSON.stringify([spec.assetId, spec.revision, spec.uri, spec.domainId, spec.chunkId,
       spec.instanceId, 'source-bsp-cell', spec.cell]);
     if (this.leases.has(key)) throw new Error(`BSP S-only placement lease already exists: ${spec.instanceId}/${spec.cell.join(',')}`);
-    const collision = parseSourceBspCollision(source.collision);
-    const cells = parseSourceBspCellMap(source.cells);
-    const provider = createSourceBspCellProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
-      collision, cells, cell: spec.cell, assembly: spec.assembly, roomId: spec.roomId, layerId: spec.layerId });
-    if (spec.signal?.aborted) throw new Error('BSP S-only resource request aborted during validation');
-    const releaseSurface = this.support.registerSurface(provider);
+    const cacheKey = JSON.stringify([spec.assetId, spec.revision, spec.uri]);
+    const cached = this.bspSource(cacheKey, source, true);
+    const collision = cached.collision, cells = cached.cells!;
+    let releaseSurface: () => void;
+    let provider: ReturnType<typeof createSourceBspCellProvider>;
+    try {
+      provider = createSourceBspCellProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
+        collision, cells, cell: spec.cell, assembly: spec.assembly, roomId: spec.roomId, layerId: spec.layerId });
+      if (spec.signal?.aborted) throw new Error('BSP S-only resource request aborted during validation');
+      releaseSurface = this.support.registerSurface(provider);
+    } catch (error) { this.trimIdleBspSources(); throw error; }
+    cached.refs++;
     let released = false;
     const lease: SupportResourceLease = {
       key, colliderIds: [], surfaceIds: [provider.id],
@@ -132,7 +170,45 @@ export class SupportResourceRegistry {
         released = true;
         releaseSurface();
         this.leases.delete(key);
+        this.releaseBspSource(cacheKey);
         return true;
+      },
+    };
+    this.leases.set(key, lease);
+    return lease;
+  }
+
+  acquireSourceBspModel(spec: Omit<SourceBspSupportCellSpec, 'cell'> & {
+    modelId: number; brushIds: readonly number[]; supportBrushIds?: readonly number[];
+    closedOffsetENH: readonly [number, number, number]; openOffsetENH: readonly [number, number, number];
+  }, source: { collision: unknown }): SourceBspMovingModelLease {
+    if (!spec.assetId || !spec.revision || !spec.uri || !spec.domainId || !spec.chunkId || !spec.instanceId) {
+      throw new Error('BSP moving S-only resource requires asset/revision/uri/domain/chunk/instance identity');
+    }
+    if (spec.signal?.aborted) throw new Error('BSP moving resource request aborted before registration');
+    const key = JSON.stringify([spec.assetId, spec.revision, spec.uri, spec.domainId, spec.chunkId,
+      spec.instanceId, 'source-bsp-model', spec.modelId, spec.brushIds]);
+    if (this.leases.has(key)) throw new Error(`BSP moving S-only lease already exists: ${spec.instanceId}/${spec.modelId}`);
+    const cacheKey = JSON.stringify([spec.assetId, spec.revision, spec.uri]);
+    const cached = this.bspSource(cacheKey, source, false);
+    let releaseSurface: () => void;
+    let moving: ReturnType<typeof createSourceBspModelProvider>;
+    try {
+      moving = createSourceBspModelProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
+        collision: cached.collision, modelId: spec.modelId, brushIds: spec.brushIds, supportBrushIds: spec.supportBrushIds,
+        assembly: spec.assembly, closedOffsetENH: spec.closedOffsetENH, openOffsetENH: spec.openOffsetENH,
+        roomId: spec.roomId, layerId: spec.layerId });
+      if (spec.signal?.aborted) throw new Error('BSP moving resource request aborted during validation');
+      releaseSurface = this.support.registerSurface(moving.provider);
+    } catch (error) { this.trimIdleBspSources(); throw error; }
+    cached.refs++;
+    let released = false;
+    const lease: SourceBspMovingModelLease = {
+      key, colliderIds: [], surfaceIds: [moving.provider.id],
+      setMotionOffsetFromAuthority: (offset) => { if (released) throw new Error('BSP moving lease is released'); moving.setMotionOffsetFromAuthority(offset); },
+      release: () => {
+        if (released || this.leases.get(key) !== lease) return false;
+        released = true; releaseSurface(); this.leases.delete(key); this.releaseBspSource(cacheKey); return true;
       },
     };
     this.leases.set(key, lease);

@@ -96,6 +96,51 @@ test('A13 source BSP cell can be S-only leased and released without a visual ass
   assert.equal(support.query({ east: 10.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' }), null);
   assert.equal(lease.release(), false, 'domain release makes stale cell leases inert');
 });
+
+test('A14 moving BSP model updates exact closed/open clip and allow-listed moving support atomically', () => {
+  const collision = parseSourceBspCollision({ kind: 'source-bsp-convex-halfspaces',
+    space: 'ENH source datum, metre; inside dot(n,p)<=d', planes: [[0, 0, 1, 2], [0, 0, -1, 0],
+      [1, 0, 0, 2], [-1, 0, 0, -1], [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 1, brushes: [{ brush: 77, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }] });
+  const index = new SupportIndex();
+  const resources = new SupportResourceRegistry(index, async () => { throw new Error('visual/fetch path must not be used'); });
+  const moving = resources.acquireSourceBspModel({ assetId: 'ship-door', revision: 'r1', uri: '/models/ship-door.glb',
+    domainId: 'ship', chunkId: 'ship-room', instanceId: 'door-place-1', modelId: 1, brushIds: [77], supportBrushIds: [77],
+    assembly: { translationENH: [10, 20, 5], yawRadians: 0 }, closedOffsetENH: [0, 0, 0], openOffsetENH: [3, 0, 0] }, { collision });
+  assert.equal(index.bodyBlocked({ east: 11.5, north: 20.5, radius: 0.27, standH: 5, domainId: 'ship' }), true);
+  assert.equal(index.query({ east: 11.5, north: 20.5, heightH: 7.2, maxDrop: 0.5, domainId: 'ship' })?.topH, 7);
+  assert.throws(() => moving.setMotionOffsetFromAuthority([3.1, 0, 0]), /outside authored/);
+  assert.equal(index.bodyBlocked({ east: 11.5, north: 20.5, radius: 0.27, standH: 5, domainId: 'ship' }), true,
+    'invalid state leaves the prior closed collision atomically intact');
+  moving.setMotionOffsetFromAuthority([1.5, 0, 0]);
+  assert.equal(index.query({ east: 11.5, north: 20.5, heightH: 7.2, maxDrop: 0.5, domainId: 'ship' }), null);
+  assert.equal(index.query({ east: 13, north: 20.5, heightH: 7.2, maxDrop: 0.5, domainId: 'ship' })?.topH, 7,
+    'support follows the authoritative mid-travel offset without reusing stale closed geometry');
+  moving.setMotionOffsetFromAuthority([3, 0, 0]);
+  assert.equal(index.bodyBlocked({ east: 11.5, north: 20.5, radius: 0.27, standH: 5, domainId: 'ship' }), false);
+  assert.equal(index.bodyBlocked({ east: 14.5, north: 20.5, radius: 0.27, standH: 5, domainId: 'ship' }), true);
+  assert.equal(resources.releaseDomain('ship'), 1);
+  assert.equal(index.bodyBlocked({ east: 14.5, north: 20.5, radius: 0.27, standH: 5, domainId: 'ship' }), false);
+  assert.throws(() => moving.setMotionOffsetFromAuthority([1.5, 0, 0]), /released/);
+});
+
+test('A14 failed shared BSP placement validation does not consume another lease reference', () => {
+  const collision = { kind: 'source-bsp-convex-halfspaces', space: 'ENH source datum, metre; inside dot(n,p)<=d',
+    planes: [[0, 0, 1, 1], [0, 0, -1, 0], [1, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 1, brushes: [{ brush: 77, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }] };
+  const index = new SupportIndex();
+  const resources = new SupportResourceRegistry(index, async () => { throw new Error('S-only provider must not fetch visuals'); }, 0);
+  const spec = { assetId: 'shared-moving', revision: 'r1', uri: '/models/shared.glb', domainId: 'ship', chunkId: 'ship-room',
+    instanceId: 'door-a', modelId: 1, brushIds: [77], assembly: { translationENH: [0, 0, 0] as [number, number, number], yawRadians: 0 },
+    closedOffsetENH: [0, 0, 0] as [number, number, number], openOffsetENH: [1, 0, 0] as [number, number, number] };
+  const lease = resources.acquireSourceBspModel(spec, { collision });
+  assert.throws(() => resources.acquireSourceBspModel({ ...spec, instanceId: 'bad-door', modelId: 999 }, { collision }), /model 999 missing/);
+  const cache = (resources as unknown as { bspSources: Map<string, { refs: number }> }).bspSources;
+  assert.equal([...cache.values()][0]?.refs, 1, 'failed consumer must not decrement the live placement reference');
+  assert.equal(resources.releaseDomain('ship'), 1);
+  assert.equal(cache.size, 0, 'last domain release trims the idle shared source');
+  assert.equal(lease.release(), false);
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {

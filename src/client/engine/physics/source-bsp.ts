@@ -78,6 +78,25 @@ function worldNormal(local: V3, yaw: number): V3 {
   const c = Math.cos(yaw), s = Math.sin(yaw);
   return [c * local[0] - s * local[1], s * local[0] + c * local[1], local[2]];
 }
+function cross(a: V3, b: V3): V3 { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function dot(a: V3, b: V3): number { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function brushVertices(brush: SourceBspBrush, planes: readonly SourceBspPlane[]): V3[] {
+  const out: V3[] = [];
+  for (let i = 0; i < brush.planes.length; i++) for (let j = i + 1; j < brush.planes.length; j++) for (let k = j + 1; k < brush.planes.length; k++) {
+    const a = planes[brush.planes[i]!]!, b = planes[brush.planes[j]!]!, c = planes[brush.planes[k]!]!;
+    const an: V3 = [a[0], a[1], a[2]], bn: V3 = [b[0], b[1], b[2]], cn: V3 = [c[0], c[1], c[2]];
+    const bc = cross(bn, cn), ca = cross(cn, an), ab = cross(an, bn), determinant = dot(an, bc);
+    if (Math.abs(determinant) < 1e-9) continue;
+    const p: V3 = [(a[3] * bc[0] + b[3] * ca[0] + c[3] * ab[0]) / determinant,
+      (a[3] * bc[1] + b[3] * ca[1] + c[3] * ab[1]) / determinant,
+      (a[3] * bc[2] + b[3] * ca[2] + c[3] * ab[2]) / determinant];
+    if (!p.every(finite) || !brush.planes.every((index) => {
+      const q = planes[index]!; return q[0] * p[0] + q[1] * p[1] + q[2] * p[2] <= q[3] + 1e-5;
+    })) continue;
+    if (!out.some((v) => Math.hypot(v[0] - p[0], v[1] - p[1], v[2] - p[2]) < 1e-5)) out.push(p);
+  }
+  return out;
+}
 function cellPolygon(i: number, j: number, sizeE: number, sizeN: number, assembly: SourceBspAssembly): Point2[] {
   const e0 = i * sizeE, n0 = j * sizeN;
   return [[e0, n0], [e0 + sizeE, n0], [e0 + sizeE, n0 + sizeN], [e0, n0 + sizeN]]
@@ -164,5 +183,98 @@ export function createSourceBspCellProvider(args: {
       return candidates[0] ?? null;
     },
     blocksBody: blockers,
+  };
+}
+
+/** Exact movable BSP model provider. Motion is a source-datum translation
+ * delta applied before the one outer assembly transform. Its broadphase is
+ * the exact brush-vertex envelope over the authored linear motion segment. */
+export function createSourceBspModelProvider(args: {
+  id: string; domainId: string; collision: SourceBspCollision; modelId: number; brushIds: readonly number[];
+  assembly: SourceBspAssembly; closedOffsetENH: V3; openOffsetENH: V3;
+  supportBrushIds?: readonly number[]; roomId?: string; layerId?: string;
+}): { provider: SupportSurfaceProvider; setMotionOffsetFromAuthority(offset: V3): void } {
+  if (!args.id || !args.domainId || !Number.isSafeInteger(args.modelId) || args.brushIds.length === 0) throw new Error('BSP model identity/brush allow-list required');
+  tuple3(args.assembly.translationENH, 'assembly.translationENH'); tuple3(args.closedOffsetENH, 'closedOffsetENH'); tuple3(args.openOffsetENH, 'openOffsetENH');
+  if (!finite(args.assembly.yawRadians)) throw new TypeError('finite assembly yaw required');
+  if (new Set(args.brushIds).size !== args.brushIds.length || new Set(args.supportBrushIds ?? []).size !== (args.supportBrushIds ?? []).length) throw new Error('duplicate dynamic BSP brush id');
+  const model = args.collision.models.find((m) => m.model === args.modelId);
+  if (!model) throw new Error(`BSP model ${args.modelId} missing`);
+  const byId = new Map(model.brushes.map((b) => [b.brush, b]));
+  const brushes = args.brushIds.map((id) => {
+    const b = byId.get(id);
+    if (!b) throw new Error(`dynamic model ${args.modelId} missing brush ${id}`);
+    if ((b.contents & 1) === 0) throw new Error(`dynamic brush ${id} is not solid contents`);
+    return b;
+  });
+  const supportIds = new Set(args.supportBrushIds ?? []);
+  if ([...supportIds].some((id) => !args.brushIds.includes(id))) throw new Error('support brush must be in the explicit dynamic brush allow-list');
+  const verticesByBrush = brushes.map((b) => brushVertices(b, args.collision.planes));
+  if (verticesByBrush.some((vertices) => vertices.length < 4)) throw new Error(`BSP model ${args.modelId} has an unbounded or degenerate convex brush`);
+  const vertices = verticesByBrush.flat();
+  let motion: V3 = [args.closedOffsetENH[0], args.closedOffsetENH[1], args.closedOffsetENH[2]];
+  const envelopeOffsets = [args.closedOffsetENH, args.openOffsetENH];
+  const world = envelopeOffsets.flatMap((offset) => vertices.map((p) => worldPoint([p[0] + offset[0], p[1] + offset[1], p[2] + offset[2]], args.assembly)));
+  const west = Math.min(...world.map((p) => p[0])), east = Math.max(...world.map((p) => p[0]));
+  const south = Math.min(...world.map((p) => p[1])), north = Math.max(...world.map((p) => p[1]));
+  const bottomH = Math.min(...world.map((p) => p[2])), topH = Math.max(...world.map((p) => p[2]));
+  const plane = (index: number) => args.collision.planes[index]!;
+  const inside = (brush: SourceBspBrush, p: V3) => brush.planes.every((index) => {
+    const [nx, ny, nh, d] = plane(index); return nx * p[0] + ny * p[1] + nh * p[2] <= d + 1e-5;
+  });
+  const supportProvider: SupportSurfaceProvider = {
+    id: args.id, domainId: args.domainId, roomId: args.roomId, layerId: args.layerId,
+    bounds: { west, east, south, north, bottomH, topH },
+    sample(e, n): SurfaceSample | null {
+      const base = sourcePoint([e, n, args.assembly.translationENH[2]], args.assembly);
+      const p: [number, number, number] = [base[0] - motion[0], base[1] - motion[1], base[2] - motion[2]];
+      let best: SurfaceSample | null = null;
+      for (const brush of brushes) {
+        if (!supportIds.has(brush.brush)) continue;
+        for (const index of brush.planes) {
+          const [nx, ny, nh, d] = plane(index);
+          if (nh <= 1e-7) continue;
+          const h = (d - nx * p[0] - ny * p[1]) / nh;
+          if (!finite(h) || !inside(brush, [p[0], p[1], h])) continue;
+          const len = Math.hypot(nx, ny, nh), normal = worldNormal([nx / len, ny / len, nh / len], args.assembly.yawRadians);
+          const sample = { heightH: h + motion[2] + args.assembly.translationENH[2], normal };
+          if (!best || sample.heightH > best.heightH) best = sample;
+        }
+      }
+      return best;
+    },
+    blocksBody(q): boolean {
+      const base = sourcePoint([q.east, q.north, q.standH], args.assembly);
+      const p: [number, number, number] = [base[0] - motion[0], base[1] - motion[1], base[2] - motion[2]];
+      const low = p[2] + 0.025, high = p[2] + q.bodyHeight - 0.025;
+      for (const brush of brushes) {
+        let zMin = -Infinity, zMax = Infinity, feasible = true;
+        for (const index of brush.planes) {
+          const [nx, ny, nh, d] = plane(index), expandedD = d + q.radius * Math.hypot(nx, ny), xy = nx * p[0] + ny * p[1];
+          if (Math.abs(nh) < 1e-8) { if (xy > expandedD + 1e-5) { feasible = false; break; } }
+          else if (nh > 0) zMax = Math.min(zMax, (expandedD - xy) / nh);
+          else zMin = Math.max(zMin, (expandedD - xy) / nh);
+        }
+        if (feasible && Math.max(low, zMin) <= Math.min(high, zMax) + 1e-5) return true;
+      }
+      return false;
+    },
+  };
+  return {
+    provider: supportProvider,
+    setMotionOffsetFromAuthority(offset: V3) {
+      tuple3(offset, 'authoritative motion offset');
+      const delta: V3 = [args.openOffsetENH[0] - args.closedOffsetENH[0], args.openOffsetENH[1] - args.closedOffsetENH[1], args.openOffsetENH[2] - args.closedOffsetENH[2]];
+      const denom = dot(delta, delta);
+      if (denom < 1e-12) {
+        if (Math.hypot(offset[0] - args.closedOffsetENH[0], offset[1] - args.closedOffsetENH[1], offset[2] - args.closedOffsetENH[2]) > 1e-6) throw new Error('motion has no authored travel');
+      } else {
+        const relative: V3 = [offset[0] - args.closedOffsetENH[0], offset[1] - args.closedOffsetENH[1], offset[2] - args.closedOffsetENH[2]];
+        const t = dot(relative, delta) / denom;
+        const projection: V3 = [args.closedOffsetENH[0] + t * delta[0], args.closedOffsetENH[1] + t * delta[1], args.closedOffsetENH[2] + t * delta[2]];
+        if (t < -1e-6 || t > 1 + 1e-6 || Math.hypot(offset[0] - projection[0], offset[1] - projection[1], offset[2] - projection[2]) > 1e-5) throw new Error('motion offset outside authored closed/open segment');
+      }
+      motion = [offset[0], offset[1], offset[2]];
+    },
   };
 }
