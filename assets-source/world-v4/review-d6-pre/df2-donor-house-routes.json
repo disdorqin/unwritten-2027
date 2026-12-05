@@ -1,0 +1,354 @@
+[
+  {
+    "house": "house-220",
+    "outsideENH": [
+      76.57391602148675,
+      8.250002033272382,
+      0
+    ],
+    "insideENH": [
+      76.57391602148675,
+      9.750002033272382,
+      0
+    ],
+    "firstTread": [
+      74.19279289811269,
+      15.4719541141545,
+      0.16666666666666666
+    ],
+    "lastTread": [
+      74.19280187793697,
+      10.354263241266572,
+      3
+    ],
+    "exactGraphConnections": {
+      "entry": 16,
+      "lower": 0,
+      "upper": 0
+    },
+    "route": null,
+    "routePass": false,
+    "supportHeadPairsAndSweepRaysBothDirections": null,
+    "stairOnlyExactProof": [
+      612,
+      1530
+    ],
+    "stairOnlyFailure": null,
+    "failure": null,
+    "localErrors": [
+      [
+        "sweep",
+        false,
+        [
+          73.90666992280933,
+          15.823827940290155,
+          0.24
+        ],
+        [
+          0.04499672884101441,
+          -0.9989871342482886,
+          0
+        ],
+        0.0728784046246333,
+        0.0664218523903076
+      ],
+      [
+        "sweep",
+        false,
+        [
+          74.53104094140379,
+          15.782467313383448,
+          0.24
+        ],
+        [
+          -0.19818423590300568,
+          -0.9801647864719186,
+          0
+        ],
+        0.07427790672485607,
+        0.02550111540860963
+      ],
+      [
+        "sweep",
+        false,
+        [
+          74.49711715924511,
+          15.800781645661793,
+          0.24
+        ],
+        [
+          -0.6792329560018727,
+          -0.7339227421745138,
+          0
+        ],
+        0.0746735118497219,
+        0.059010948310568
+      ],
+      [
+        "sweep",
+        false,
+        [
+          73.81756677781453,
+          15.793323691751382,
+          0.24
+        ],
+        [
+          0.2805420745816945,
+          -0.9598417288227257,
+          0
+        ],
+        0.06895510752954517,
+        0.03735006312291359
+      ],
+      [
+        "sweep",
+        false,
+        [
+          73.91587291962738,
+          10.227260674670203,
+          3.24
+        ],
+        [
+          -0.05164748278429284,
+          -0.9986653781532862,
+          0
+        ],
+        0.07056787490158356,
+        0.03856364274654505
+      ],
+      [
+        "sweep",
+        false,
+        [
+          73.94614718526664,
+          10.22275087900481,
+          3.24
+        ],
+        [
+          0.22606914365826752,
+          -0.974111257652645,
+          0
+        ],
+        0.07234665744843873,
+        0.03490600323743925
+      ],
+      [
+        "sweep",
+        false,
+        [
+          74.42513404505311,
+          10.197906676916345,
+          3.24
+        ],
+        [
+          -0.31808470694887214,
+          -0.9480622971119832,
+          0
+        ],
+        0.07433445427451645,
+        0.009659242369858012
+      ],
+      [
+        "sweep",
+        false,
+        [
+          74.11410683947416,
+          10.062285002322387,
+          3.24
+        ],
+        [
+          0.7449095951513764,
+          -0.6671654180571807,
+          0
+        ],
+        0.06808854730351965,
+        0.035281974168499104
+      ]
+    ],
+    "attempts": 0,
+    "annexSourceCommit": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+    "annexPlacements": [
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-rock.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-roof.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-street.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.thresholds.i00"
+    ],
+    "scope": "actual pinned C annex street and threshold meshes, original shell/furniture, new open leaves and fixed brackets. R4 exact finite ray witnesses and step limits; not runtime controller or permission approval"
+  },
+  {
+    "house": "house-246",
+    "outsideENH": [
+      95.40231035918222,
+      8.250005186327638,
+      0
+    ],
+    "insideENH": [
+      95.40231035918222,
+      9.750005186327638,
+      0
+    ],
+    "firstTread": [
+      93.781929567624,
+      15.41522524161266,
+      0.16666666666666666
+    ],
+    "lastTread": [
+      93.78188843814587,
+      10.343249019786114,
+      3
+    ],
+    "exactGraphConnections": {
+      "entry": 17,
+      "lower": 0,
+      "upper": 0
+    },
+    "route": null,
+    "routePass": false,
+    "supportHeadPairsAndSweepRaysBothDirections": null,
+    "stairOnlyExactProof": [
+      510,
+      1224
+    ],
+    "stairOnlyFailure": null,
+    "failure": null,
+    "localErrors": [
+      [
+        "sweep",
+        false,
+        [
+          93.51085895985247,
+          15.75034977280824,
+          0.24
+        ],
+        [
+          0.003190539578867071,
+          -0.999994910215645,
+          0
+        ],
+        0.06719753739734402,
+        0.050947892127022186
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.8808575856107,
+          15.75121121849451,
+          0.24
+        ],
+        [
+          -0.2824517253348269,
+          -0.9592815138713867,
+          0
+        ],
+        0.07004950518141516,
+        0.0540125441030324
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.40208866249918,
+          15.740629517514835,
+          0.24
+        ],
+        [
+          0.28806998650389154,
+          -0.9576093581809066,
+          0
+        ],
+        0.07017182403482207,
+        0.043051214547196556
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.96096478381203,
+          15.717612620806324,
+          0.23999999999999994
+        ],
+        [
+          -0.5094710578916151,
+          -0.8604877925751175,
+          0
+        ],
+        0.07028278188322243,
+        0.021168956740710714
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.66139600697481,
+          10.062756287174956,
+          3.24
+        ],
+        [
+          0.6284462135727554,
+          -0.7778530430910885,
+          0
+        ],
+        0.07122955674646037,
+        0.04328383913640149
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.51147002462916,
+          10.205567331090348,
+          3.24
+        ],
+        [
+          -0.00302997584787522,
+          -0.9999954096126449,
+          0
+        ],
+        0.06925020897262897,
+        0.026486491516147334
+      ],
+      [
+        "sweep",
+        false,
+        [
+          93.54207159292672,
+          10.199808861066657,
+          3.24
+        ],
+        [
+          0.27477876900794235,
+          -0.9615074768832949,
+          0
+        ],
+        0.0720222075774378,
+        0.021558156870431475
+      ],
+      [
+        "sweep",
+        false,
+        [
+          94.0208665944545,
+          10.198357938940859,
+          3.24
+        ],
+        [
+          -0.28015255465904465,
+          -0.9599554917380341,
+          0
+        ],
+        0.07213864776372883,
+        0.03544905431290716
+      ]
+    ],
+    "attempts": 0,
+    "annexSourceCommit": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+    "annexPlacements": [
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-rock.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-roof.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.annex-street.i00",
+      "uw.c.connected.annex.uw.c.underground.warrior-three-source-annex.thresholds.i00"
+    ],
+    "scope": "actual pinned C annex street and threshold meshes, original shell/furniture, new open leaves and fixed brackets. R4 exact finite ray witnesses and step limits; not runtime controller or permission approval"
+  }
+]
