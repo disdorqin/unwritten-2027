@@ -48,8 +48,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []

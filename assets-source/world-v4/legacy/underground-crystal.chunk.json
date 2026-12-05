@@ -126,8 +126,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []

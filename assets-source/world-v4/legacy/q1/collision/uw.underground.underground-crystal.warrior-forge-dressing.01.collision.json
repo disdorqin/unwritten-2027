@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+  "source": "q1-real-consumer-capture-only-projection",
+  "note": "Real authored quench-trough and booster-rack solid envelopes, projected group-local at mount, transformed once by the real matrixWorld. Existing forge hall wall colliders remain the collision authority.",
+  "projectionContract": {
+    "space": "group-local source AABB -> single matrixWorld transform -> world AABB",
+    "requireKey": "bQ1CaptureColliders",
+    "captureKeys": [
+      "bQ1CaptureColliders"
+    ],
+    "noMeshInference": true
+  },
+  "capturedFrom": {
+    "url": "http://127.0.0.1:3191/tools/voxel-tavern/town-blockout.html?bCapture=1",
+    "nodeName": "warrior-forge-batch91-physical-dressing",
+    "nodePath": "Scene/underground-domain-host/u10-local-full-city-review/warrior-city-forge-hall/warrior-forge-batch91-physical-dressing",
+    "nodeUuid": "baba1a5d-4b7f-4548-bfc4-b4fdf06bbb13",
+    "matrixWorld": [
+      0.9785249261448328,
+      0,
+      0.20612852522940545,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.20612852522940545,
+      0,
+      0.9785249261448328,
+      0,
+      467.4238395586864,
+      -165,
+      -57.19070443535426,
+      1
+    ],
+    "sourcePath": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+    "sourceBlobSha": "a393d2edb22559efcd5f0eef27dee8385bcd267f",
+    "chunkPath": "underground-crystal.chunk.json",
+    "chunkCollisionUriBefore": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        464.48293585478945,
+        -165,
+        -66.2856134158175
+      ],
+      "max": [
+        466.56273758195573,
+        -164.11,
+        -64.49159835698997
+      ]
+    },
+    {
+      "min": [
+        462.976833182971,
+        -165,
+        -61.628130489989786
+      ],
+      "max": [
+        464.44286378265724,
+        -162.67,
+        -59.01895321694868
+      ]
+    }
+  ]
+}
