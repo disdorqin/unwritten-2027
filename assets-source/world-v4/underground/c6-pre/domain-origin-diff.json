@@ -1,0 +1,5468 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "3a6cb13298a1783c75a0ff8ee4f727d5c9f3d1d0",
+  "sources": [
+    {
+      "path": "src/presence/world-domain-registry.ts",
+      "sha256": "6af1131f9fc48a9e39034e35cb648fb8fbf66938a8e6ced511f06720b44a4661"
+    },
+    {
+      "path": "src/presence/protocol.ts",
+      "sha256": "8887e52c4c7b9a8e211a93766df108af982a2d7ea84a4e92dd540e17cf663eee"
+    },
+    {
+      "path": "src/presence/anonymous-guest-ledger.ts",
+      "sha256": "27cd56daf7ca7480a3e89a081feb39b9e858b28a5916666fdfd32c92d3ae0909"
+    },
+    {
+      "path": "src/presence/server.ts",
+      "sha256": "10dd980aaecad4c0a2b14298ee80a51ca207f746be7db66e67c36d428b591f42"
+    },
+    {
+      "path": "src/presence/world-domain-transfer-router.ts",
+      "sha256": "db9961fa4a0b7e7bebf27a700b8960540099247dded386ace0380fde7cfc589b"
+    },
+    {
+      "path": "src/shared/underground-zodiac-sites.ts",
+      "sha256": "16d8fcf986e283b703d0bcc15c725f928a784313a8b3d17a7c0a27ed21fff5be"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.ts",
+      "sha256": "02a18d3cd7d2bbac778e2f978753249fe7049c5bff2d01d7e993ab0f92f8512d"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c-r30-deep-assembly.ts",
+      "sha256": "c0f382550acd1abbd7c6afbb4f95c1ccd3013de3d991fe95ed131b7316560e01"
+    },
+    {
+      "path": "src/presence/mounted-crystal-runtime.ts",
+      "sha256": "d5f73d2ef805b44f63fee1ef47b571b5da9b0f3d02fb101a72448bb6961a807c"
+    }
+  ],
+  "decisions": [
+    {
+      "domainId": "underground/mine",
+      "existing": {
+        "origin": [
+          -180,
+          70,
+          -128
+        ],
+        "size": [
+          210,
+          210,
+          64
+        ]
+      },
+      "candidateWorldBounds": {
+        "min": [
+          -160.83492364635296,
+          -242.0038330041918,
+          -96
+        ],
+        "max": [
+          57.27523366137828,
+          65.47494884578434,
+          -82.6
+        ]
+      },
+      "negativeAxes": [
+        {
+          "axis": "N",
+          "shortfall": 312.0038330041918
+        }
+      ],
+      "sameOriginCanFit": false,
+      "requiredPositiveExtentIfSameOrigin": [
+        239,
+        210,
+        64
+      ],
+      "oldOutsideChunkCount": 25,
+      "oldOutsideChunks": [
+        {
+          "id": "uw.c.connected.mine-m1",
+          "bounds": {
+            "min": [
+              -58.470228686154286,
+              -41.90860464993962,
+              -91.4200000166893
+            ],
+            "max": [
+              -33.45226713534361,
+              -5.078771138129767,
+              -86.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.mine-camp-link",
+          "bounds": {
+            "min": [
+              -45.64224140279286,
+              -7.1225354657793165,
+              -91.4200000166893
+            ],
+            "max": [
+              -40.574545165559414,
+              -0.4443927326372039,
+              -86.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-campus-return-linked",
+          "bounds": {
+            "min": [
+              -63.755824088678295,
+              -2.2071956866096687,
+              -91.80000003178914
+            ],
+            "max": [
+              -26.16190683468582,
+              54.69276960826393,
+              -82.6
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-dormitory",
+          "bounds": {
+            "min": [
+              -56.360519495247935,
+              2.3388050406751417,
+              -91.22
+            ],
+            "max": [
+              -42.61325154451462,
+              13.220482344012222,
+              -84.81
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-canteen",
+          "bounds": {
+            "min": [
+              -52.80081452447432,
+              14.081104154413135,
+              -91.22
+            ],
+            "max": [
+              -39.93358071653235,
+              25.71250372089041,
+              -86.84
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-tool-house",
+          "bounds": {
+            "min": [
+              -50.32727222172145,
+              25.823403268151125,
+              -91.22
+            ],
+            "max": [
+              -37.46003841377949,
+              37.454802834628396,
+              -86.84
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-infirmary",
+          "bounds": {
+            "min": [
+              -47.85372991896859,
+              37.565702381889125,
+              -91.22
+            ],
+            "max": [
+              -34.98649611102663,
+              49.197101948366395,
+              -86.84
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.camp-return-link",
+          "bounds": {
+            "min": [
+              -59.763449944309215,
+              49.327467956614015,
+              -91.4200000166893
+            ],
+            "max": [
+              -52.96369138128175,
+              54.97249390027291,
+              -86.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-mine-gold-1-1",
+          "bounds": {
+            "min": [
+              -94.58377541865805,
+              -138.1712708832764,
+              -91.68000002702077
+            ],
+            "max": [
+              -36.556487736719454,
+              -80.14398320133783,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-mine-geology-1-2",
+          "bounds": {
+            "min": [
+              -141.04658522433007,
+              -128.27710167226496,
+              -91.68000002702077
+            ],
+            "max": [
+              -83.52568419167142,
+              -70.3564855021326,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-mine-rest-2-0",
+          "bounds": {
+            "min": [
+              -37.72040975269464,
+              -101.09624363933588,
+              -91.68000002702077
+            ],
+            "max": [
+              20.200206417437748,
+              -43.57534260667723,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-repair-0-0-extended",
+          "bounds": {
+            "min": [
+              -57.50874817471752,
+              -195.03463654923982,
+              -91.68000002702077
+            ],
+            "max": [
+              0.5185395072210852,
+              -137.00734886730123,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+          "bounds": {
+            "min": [
+              -104.47794462966948,
+              -185.14046733822838,
+              -91.68000002702077
+            ],
+            "max": [
+              -46.45065694773089,
+              -127.1131796562898,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+          "bounds": {
+            "min": [
+              -150.94075443534152,
+              -175.24629812721693,
+              -91.68000002702077
+            ],
+            "max": [
+              -93.41985340268286,
+              -117.32568195708457,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-west-sorting",
+          "bounds": {
+            "min": [
+              -67.40291738572895,
+              -242.0038330041918,
+              -91.68000002702077
+            ],
+            "max": [
+              -9.37562970379036,
+              -183.9765453222532,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-west-warehouse",
+          "bounds": {
+            "min": [
+              -114.37211384068092,
+              -232.10966379318035,
+              -91.68000002702077
+            ],
+            "max": [
+              -56.344826158742336,
+              -174.08237611124176,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-west-geology",
+          "bounds": {
+            "min": [
+              -160.83492364635296,
+              -222.2154945821689,
+              -91.68000002702077
+            ],
+            "max": [
+              -103.3140226136943,
+              -164.29487841203655,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-south-rest",
+          "bounds": {
+            "min": [
+              -0.13899585947415716,
+              -157.9596093052993,
+              -91.68000002702077
+            ],
+            "max": [
+              57.27523366137828,
+              -100.54537978444685,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+          "bounds": {
+            "min": [
+              -84.68960620764662,
+              -91.20207442832445,
+              -91.68000002702077
+            ],
+            "max": [
+              -26.76899003751423,
+              -33.68117339566579,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+          "bounds": {
+            "min": [
+              -131.15241601331866,
+              -81.307905217313,
+              -91.68000002702077
+            ],
+            "max": [
+              -73.7381864924662,
+              -23.893675696460562,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+          "bounds": {
+            "min": [
+              -47.61457896370608,
+              -148.06544009428785,
+              -91.68000002702077
+            ],
+            "max": [
+              10.412708718232523,
+              -90.03815241234926,
+              -83.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-return-station-rear-linked",
+          "bounds": {
+            "min": [
+              -78.95729539112149,
+              43.772097616608306,
+              -96
+            ],
+            "max": [
+              -57.254444161945464,
+              65.47494884578434,
+              -85
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-mine-return-west",
+          "bounds": {
+            "min": [
+              -94.52775239269354,
+              -6.047973622898214,
+              -91.22
+            ],
+            "max": [
+              -83.97839888372745,
+              26.09758325566323,
+              -86.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-mine-return-east",
+          "bounds": {
+            "min": [
+              -87.93163958535257,
+              25.264824013736437,
+              -91.22
+            ],
+            "max": [
+              -77.73270456927648,
+              55.74688851785166,
+              -86.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-mine-return-elbow",
+          "bounds": {
+            "min": [
+              -81.75190639897501,
+              54.502059607448416,
+              -91.22
+            ],
+            "max": [
+              -76.49621449087357,
+              59.38700124311045,
+              -86.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        }
+      ],
+      "routeWaypointCount": 365,
+      "oldOutOfBoundsWaypoints": 365,
+      "firstOutsideWaypoints": [
+        [
+          -50.405343077297076,
+          -38.423246484735344,
+          -91
+        ],
+        [
+          -43.850455975002,
+          -7.3061538333296605,
+          -91
+        ],
+        [
+          -50.405343077297076,
+          -38.423246484735344,
+          -91
+        ],
+        [
+          -50.405343077297076,
+          -38.423246484735344,
+          -91
+        ],
+        [
+          -48.673863465370076,
+          -30.203637105118748,
+          -91
+        ]
+      ],
+      "proposedReviewOnly": {
+        "origin": [
+          -180,
+          -244,
+          -128
+        ],
+        "size": [
+          239,
+          524,
+          64
+        ]
+      },
+      "preferred": "HOLD: old unsigned wire local has negative coordinates; do not shift origin until versioned client/server cutover and old foot proof approved; consider relocating expansion or separately authorized domain only if total-control chooses",
+      "approved": false
+    },
+    {
+      "domainId": "underground/crystal",
+      "existing": {
+        "origin": [
+          -9,
+          35,
+          -95.936
+        ],
+        "size": [
+          169,
+          226,
+          40
+        ]
+      },
+      "candidateWorldBounds": {
+        "min": [
+          -110.45597137754439,
+          -30.38376554583267,
+          -91.68
+        ],
+        "max": [
+          -87.42157672088196,
+          -2.7149924836776993,
+          -83.6
+        ]
+      },
+      "negativeAxes": [
+        {
+          "axis": "E",
+          "shortfall": 101.45597137754439
+        },
+        {
+          "axis": "N",
+          "shortfall": 65.38376554583267
+        }
+      ],
+      "sameOriginCanFit": false,
+      "requiredPositiveExtentIfSameOrigin": [
+        169,
+        226,
+        40
+      ],
+      "oldOutsideChunkCount": 1,
+      "oldOutsideChunks": [
+        {
+          "id": "uw.c.connected.r4-crystal-return-linked",
+          "bounds": {
+            "min": [
+              -110.45597137754439,
+              -30.38376554583267,
+              -91.68
+            ],
+            "max": [
+              -87.42157672088196,
+              -2.7149924836776993,
+              -83.6
+            ]
+          },
+          "lowerAxes": [
+            "E",
+            "N"
+          ]
+        }
+      ],
+      "routeWaypointCount": 13,
+      "oldOutOfBoundsWaypoints": 13,
+      "firstOutsideWaypoints": [
+        [
+          -97.35392667972611,
+          -28.431224781109414,
+          -91
+        ],
+        [
+          -96.46757402123967,
+          -24.223567598686635,
+          -91
+        ],
+        [
+          -100.381673725819,
+          -23.399053497769017,
+          -91
+        ],
+        [
+          -97.49587437260733,
+          -9.699704531741355,
+          -91
+        ],
+        [
+          -105.32407378176599,
+          -8.050676329906116,
+          -91
+        ]
+      ],
+      "proposedReviewOnly": {
+        "origin": [
+          -112,
+          -32,
+          -95.936
+        ],
+        "size": [
+          272,
+          293,
+          40
+        ]
+      },
+      "preferred": "HOLD: old unsigned wire local has negative coordinates; do not shift origin until versioned client/server cutover and old foot proof approved; consider relocating expansion or separately authorized domain only if total-control chooses",
+      "approved": false
+    },
+    {
+      "domainId": "underground/mine-2",
+      "existing": {
+        "origin": [
+          -20,
+          30,
+          -155
+        ],
+        "size": [
+          240,
+          190,
+          26
+        ]
+      },
+      "candidateWorldBounds": {
+        "min": [
+          64.13796989040966,
+          -163.69548623517608,
+          -143.05
+        ],
+        "max": [
+          319.3231544420815,
+          54.414671072555194,
+          -131.4
+        ]
+      },
+      "negativeAxes": [
+        {
+          "axis": "N",
+          "shortfall": 193.69548623517608
+        }
+      ],
+      "sameOriginCanFit": false,
+      "requiredPositiveExtentIfSameOrigin": [
+        341,
+        190,
+        26
+      ],
+      "oldOutsideChunkCount": 14,
+      "oldOutsideChunks": [
+        {
+          "id": "uw.c.connected.r2-river-docks",
+          "bounds": {
+            "min": [
+              121.0013355563731,
+              -106.83212056921266,
+              -143.05
+            ],
+            "max": [
+              178.41556507722555,
+              -49.41789104836021,
+              -131.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.river-transfer",
+          "bounds": {
+            "min": [
+              133.40056555708318,
+              -132.6167369885934,
+              -141.55
+            ],
+            "max": [
+              161.11434134667383,
+              -100.2685827935102,
+              -132.6
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.cave-falls",
+          "bounds": {
+            "min": [
+              228.07343919942772,
+              -147.12507997290763,
+              -141.2175
+            ],
+            "max": [
+              247.31456821589614,
+              -119.77378874682724,
+              -134.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-industrial-extended",
+          "bounds": {
+            "min": [
+              83.92630831243258,
+              -49.968754903249234,
+              -140.75000002980232
+            ],
+            "max": [
+              141.34053783328505,
+              7.4454746176032245,
+              -132.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-repair-extended",
+          "bounds": {
+            "min": [
+              130.89550476738455,
+              -59.86292411426069,
+              -140.75000002980232
+            ],
+            "max": [
+              188.309734288237,
+              -2.4486945934082325,
+              -132.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-upstream-extended",
+          "bounds": {
+            "min": [
+              214.93972846627707,
+              -126.62045899123558,
+              -143.05
+            ],
+            "max": [
+              272.35395798712955,
+              -69.20622947038314,
+              -131.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-west-depot",
+          "bounds": {
+            "min": [
+              93.82047752344404,
+              -2.9995584482972575,
+              -140.68000002702078
+            ],
+            "max": [
+              151.2347070442965,
+              54.414671072555194,
+              -132.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-west-workshop",
+          "bounds": {
+            "min": [
+              140.78967397839602,
+              -12.893727659308713,
+              -140.68000002702078
+            ],
+            "max": [
+              198.20390349924847,
+              44.520501861543735,
+              -132.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-river-upstream-source",
+          "bounds": {
+            "min": [
+              261.908924921229,
+              -136.51462820224702,
+              -143.05
+            ],
+            "max": [
+              319.3231544420815,
+              -79.10039868139458,
+              -131.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-downstream-extended",
+          "bounds": {
+            "min": [
+              74.03213910142112,
+              -96.9379513582012,
+              -143.05
+            ],
+            "max": [
+              131.44636862227358,
+              -39.52372183734875,
+              -131.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-river-gorge-extended",
+          "bounds": {
+            "min": [
+              167.97053201132508,
+              -116.72628978022412,
+              -143.05
+            ],
+            "max": [
+              225.38476153217755,
+              -59.31206025937166,
+              -131.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-river-east-pump",
+          "bounds": {
+            "min": [
+              64.13796989040966,
+              -143.9071478131532,
+              -140.75000002980232
+            ],
+            "max": [
+              121.55219941126212,
+              -86.49291829230071,
+              -132.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-river-east-transfer",
+          "bounds": {
+            "min": [
+              158.07636280031363,
+              -163.69548623517608,
+              -140.75000002980232
+            ],
+            "max": [
+              215.4905923211661,
+              -106.28125671432363,
+              -132.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r4-river-east-dry-gallery",
+          "bounds": {
+            "min": [
+              112.615246853678,
+              -147.67430603837403,
+              -140.22
+            ],
+            "max": [
+              160.41720255055677,
+              -133.82689612573745,
+              -135.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        }
+      ],
+      "routeWaypointCount": 323,
+      "oldOutOfBoundsWaypoints": 321,
+      "firstOutsideWaypoints": [
+        [
+          153.00650672046982,
+          -62.46860699046911,
+          -140
+        ],
+        [
+          144.19978238516632,
+          -60.61345026340446,
+          -140
+        ],
+        [
+          143.18975261154222,
+          -65.40822240151414,
+          -140
+        ],
+        [
+          144.19978238516632,
+          -60.61345026340446,
+          -140
+        ],
+        [
+          153.00650672046982,
+          -62.46860699046911,
+          -140
+        ]
+      ],
+      "proposedReviewOnly": {
+        "origin": [
+          -20,
+          -165,
+          -155
+        ],
+        "size": [
+          341,
+          385,
+          26
+        ]
+      },
+      "preferred": "HOLD: old unsigned wire local has negative coordinates; do not shift origin until versioned client/server cutover and old foot proof approved; consider relocating expansion or separately authorized domain only if total-control chooses",
+      "approved": false
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "existing": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "size": [
+          195,
+          104,
+          22
+        ]
+      },
+      "candidateWorldBounds": {
+        "min": [
+          394.8367661786999,
+          84.62334351444517,
+          -168.025
+        ],
+        "max": [
+          632.0884679070806,
+          349.43866882180544,
+          -147.1
+        ]
+      },
+      "negativeAxes": [],
+      "sameOriginCanFit": true,
+      "requiredPositiveExtentIfSameOrigin": [
+        316,
+        340,
+        32
+      ],
+      "oldOutsideChunkCount": 36,
+      "oldOutsideChunks": [
+        {
+          "id": "uw.c.connected.city-0-0",
+          "bounds": {
+            "min": [
+              515.7346856475028,
+              280.2673918364633,
+              -165.22
+            ],
+            "max": [
+              527.3487633826919,
+              294.5616850828289,
+              -156.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-0-1",
+          "bounds": {
+            "min": [
+              539.2192838749788,
+              275.11417870572814,
+              -165.22
+            ],
+            "max": [
+              551.6057580110834,
+              288.63607555117835,
+              -158.09
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-0-2",
+          "bounds": {
+            "min": [
+              562.7038821024548,
+              270.37322262545183,
+              -165.22
+            ],
+            "max": [
+              574.3179598376439,
+              284.66751587181744,
+              -156.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-1-0",
+          "bounds": {
+            "min": [
+              519.0327420511734,
+              295.92379065478065,
+              -162.22
+            ],
+            "max": [
+              530.6468197863624,
+              310.2180839011462,
+              -153.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-1-1",
+          "bounds": {
+            "min": [
+              542.5173402786494,
+              290.7705775240455,
+              -162.22
+            ],
+            "max": [
+              554.9038144147539,
+              304.29247436949566,
+              -154.8545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-1-2",
+          "bounds": {
+            "min": [
+              566.0019385061254,
+              286.0296214437692,
+              -162.22
+            ],
+            "max": [
+              577.6160162413144,
+              300.32391469013476,
+              -153.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-2-0",
+          "bounds": {
+            "min": [
+              522.3307984548438,
+              311.58018947309796,
+              -159.22
+            ],
+            "max": [
+              533.9448761900328,
+              325.8744827194635,
+              -150.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-2-1",
+          "bounds": {
+            "min": [
+              545.8153966823198,
+              306.4269763423628,
+              -159.22
+            ],
+            "max": [
+              558.2018708184244,
+              319.948873187813,
+              -151.8545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.city-2-2",
+          "bounds": {
+            "min": [
+              569.2999949097958,
+              301.6860202620865,
+              -159.22
+            ],
+            "max": [
+              580.9140726449848,
+              315.98031350845207,
+              -150.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.wall",
+          "bounds": {
+            "min": [
+              527.2880841259691,
+              321.3481755852972,
+              -159.22
+            ],
+            "max": [
+              561.5577485698009,
+              349.43866882180544,
+              -151.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.annex",
+          "bounds": {
+            "min": [
+              577.1656723843535,
+              262.73510674205164,
+              -165.22
+            ],
+            "max": [
+              621.7276154162021,
+              294.93870735925356,
+              -147.1
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-civic-1-1",
+          "bounds": {
+            "min": [
+              498.6693282996153,
+              225.5309328793011,
+              -165.22
+            ],
+            "max": [
+              555.9591692080735,
+              282.82077378775926,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-gate-2-0",
+          "bounds": {
+            "min": [
+              535.7443555435558,
+              168.6675672133377,
+              -165.22
+            ],
+            "max": [
+              593.034196452014,
+              225.95740812179585,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-market-2-1",
+          "bounds": {
+            "min": [
+              545.6385247545672,
+              215.63676366828966,
+              -165.22
+            ],
+            "max": [
+              602.9283656630255,
+              272.9266045767478,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-market-0-0-house-0",
+          "bounds": {
+            "min": [
+              450.52545698452786,
+              222.77246425609712,
+              -165.22
+            ],
+            "max": [
+              462.91193112063235,
+              236.29436110154722,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-market-0-0-house-1",
+          "bounds": {
+            "min": [
+              481.83825462116255,
+              216.17635144875618,
+              -165.22
+            ],
+            "max": [
+              494.22472875726703,
+              229.69824829420628,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-0",
+          "bounds": {
+            "min": [
+              460.41962619553937,
+              269.9477892362785,
+              -165.22
+            ],
+            "max": [
+              472.0337039307284,
+              284.24208248264404,
+              -156.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-1",
+          "bounds": {
+            "min": [
+              491.73242383217405,
+              263.3516764289375,
+              -165.22
+            ],
+            "max": [
+              503.346501567363,
+              277.6459696753031,
+              -156.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-civic-1-0-house-0",
+          "bounds": {
+            "min": [
+              497.49465343947986,
+              212.87829504508568,
+              -165.22
+            ],
+            "max": [
+              509.88112757558434,
+              226.40019189053578,
+              -158.69
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-civic-1-0-house-1",
+          "bounds": {
+            "min": [
+              528.8074510761146,
+              206.28218223774468,
+              -165.22
+            ],
+            "max": [
+              541.193925212219,
+              219.80407908319484,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-market-2-1-house-0",
+          "bounds": {
+            "min": [
+              554.3580191054433,
+              249.95332228902615,
+              -165.22
+            ],
+            "max": [
+              566.7444932415478,
+              263.47521913447633,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r2-city-market-2-1-house-1",
+          "bounds": {
+            "min": [
+              585.6708167420779,
+              243.3572094816852,
+              -165.22
+            ],
+            "max": [
+              598.0572908781825,
+              256.87910632713533,
+              -158.69
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.dwarf-column-hall",
+          "bounds": {
+            "min": [
+              584.5017052434989,
+              168.158196002319,
+              -168.025
+            ],
+            "max": [
+              632.0884679070806,
+              200.77455699389753,
+              -158.24
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-market-0-0-extended",
+          "bounds": {
+            "min": [
+              441.80596263365186,
+              188.45590563536058,
+              -165.22
+            ],
+            "max": [
+              499.09580354211005,
+              245.74574654381874,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-residential-0-1-extended",
+          "bounds": {
+            "min": [
+              451.7001318446633,
+              235.42510209031255,
+              -165.22
+            ],
+            "max": [
+              508.9899727531215,
+              292.7149429987707,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-civic-1-0-extended",
+          "bounds": {
+            "min": [
+              488.77515908860386,
+              178.56173642434914,
+              -165.22
+            ],
+            "max": [
+              546.064999997062,
+              235.8515773328073,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-trade",
+          "bounds": {
+            "min": [
+              394.8367661786999,
+              198.35007484637208,
+              -165.22
+            ],
+            "max": [
+              452.12660708715805,
+              255.63991575483024,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-residential",
+          "bounds": {
+            "min": [
+              404.73093538971136,
+              245.31927130132405,
+              -165.22
+            ],
+            "max": [
+              462.0207762981695,
+              302.6091122097822,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-trade-house-0",
+          "bounds": {
+            "min": [
+              403.5562605295759,
+              232.66663346710857,
+              -165.22
+            ],
+            "max": [
+              415.9427346656804,
+              246.18853031255873,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-trade-house-1",
+          "bounds": {
+            "min": [
+              434.86905816621055,
+              226.07052065976762,
+              -165.22
+            ],
+            "max": [
+              447.25553230231503,
+              239.59241750521772,
+              -158.4545
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-residential-house-0",
+          "bounds": {
+            "min": [
+              413.4504297405874,
+              279.8419584472899,
+              -165.22
+            ],
+            "max": [
+              425.0645074757764,
+              294.13625169365554,
+              -156.92
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-west-residential-house-1",
+          "bounds": {
+            "min": [
+              444.76322737722205,
+              273.03971711471956,
+              -165.22
+            ],
+            "max": [
+              457.1497015133265,
+              286.5616139601697,
+              -158.69
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r3-city-south-civic-extended",
+          "bounds": {
+            "min": [
+              478.8809898775924,
+              131.59253996939717,
+              -165.22
+            ],
+            "max": [
+              536.1708307860505,
+              188.88238087785533,
+              -155.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r4-city-palace-road",
+          "bounds": {
+            "min": [
+              468.9868206665809,
+              84.62334351444517,
+              -165.22
+            ],
+            "max": [
+              526.276661575039,
+              141.91318442290336,
+              -152.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r4-city-core-west",
+          "bounds": {
+            "min": [
+              511.91519425979897,
+              274.8392137641024,
+              -165.22
+            ],
+            "max": [
+              554.4385962784793,
+              329.1493848607522,
+              -150.6
+            ]
+          },
+          "lowerAxes": []
+        },
+        {
+          "id": "uw.c.connected.r4-city-core-east",
+          "bounds": {
+            "min": [
+              544.4413628048532,
+              267.98750158547693,
+              -165.22
+            ],
+            "max": [
+              586.9647648235335,
+              322.2976726821268,
+              -150.6
+            ]
+          },
+          "lowerAxes": []
+        }
+      ],
+      "routeWaypointCount": 1386,
+      "oldOutOfBoundsWaypoints": 1379,
+      "firstOutsideWaypoints": [
+        [
+          520.3595774229067,
+          281.8026980082055,
+          -165
+        ],
+        [
+          520.8542858834574,
+          284.1511578309531,
+          -165
+        ],
+        [
+          523.5452294303557,
+          283.58430438657217,
+          -165
+        ],
+        [
+          523.7307451030621,
+          284.46497682010255,
+          -165
+        ],
+        [
+          523.7822772343694,
+          284.7096080516387,
+          -164.83333333333334
+        ]
+      ],
+      "proposedReviewOnly": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "size": [
+          316,
+          340,
+          32
+        ]
+      },
+      "preferred": "retain origin and existing wire encoding; extent-only proposal after permission review",
+      "approved": false
+    },
+    {
+      "domainId": "underground/palace",
+      "existing": {
+        "origin": [
+          613,
+          -30,
+          -202
+        ],
+        "size": [
+          175,
+          74,
+          23
+        ]
+      },
+      "candidateWorldBounds": {
+        "min": [
+          625.9504772163544,
+          -284.011179525562,
+          -190.4200000166893
+        ],
+        "max": [
+          886.1443066295087,
+          -19.056214375273008,
+          -180.6
+        ]
+      },
+      "negativeAxes": [
+        {
+          "axis": "N",
+          "shortfall": 254.011179525562
+        }
+      ],
+      "sameOriginCanFit": false,
+      "requiredPositiveExtentIfSameOrigin": [
+        275,
+        74,
+        23
+      ],
+      "oldOutsideChunkCount": 18,
+      "oldOutsideChunks": [
+        {
+          "id": "uw.c.connected.palace-processional-linked",
+          "bounds": {
+            "min": [
+              788.6721506519862,
+              -188.56821796692714,
+              -190.22
+            ],
+            "max": [
+              834.08230085378,
+              -152.42682457611843,
+              -181.8
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.palace-guard-link",
+          "bounds": {
+            "min": [
+              832.8538978128386,
+              -166.80795367296298,
+              -190.4200000166893
+            ],
+            "max": [
+              839.653656375866,
+              -161.1629277293041,
+              -185.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.guard-vault-ring",
+          "bounds": {
+            "min": [
+              835.2894938664376,
+              -191.47647460974247,
+              -190.22
+            ],
+            "max": [
+              886.1443066295087,
+              -146.8008330539949,
+              -181.4
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-palace-gate-1-0",
+          "bounds": {
+            "min": [
+              645.7388156383773,
+              -170.28444819363511,
+              -190.22
+            ],
+            "max": [
+              703.0286565468356,
+              -112.99460728517698,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-palace-ritual-1-1",
+          "bounds": {
+            "min": [
+              692.7080120933293,
+              -180.17861740464656,
+              -190.22
+            ],
+            "max": [
+              749.9978530017876,
+              -122.88877649618843,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r2-palace-palace-wing-1-2",
+          "bounds": {
+            "min": [
+              739.6772085482813,
+              -190.07278661565803,
+              -190.22
+            ],
+            "max": [
+              796.9670494567395,
+              -132.7829457071999,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-archives-0-0-extended",
+          "bounds": {
+            "min": [
+              655.6329848493888,
+              -123.31525173868314,
+              -190.22
+            ],
+            "max": [
+              712.922825757847,
+              -66.02541083022498,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-treasury-0-1-extended",
+          "bounds": {
+            "min": [
+              702.6021813043408,
+              -133.2094209496946,
+              -190.22
+            ],
+            "max": [
+              759.892022212799,
+              -75.91958004123646,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+          "bounds": {
+            "min": [
+              749.5713777592928,
+              -143.10359016070606,
+              -190.22
+            ],
+            "max": [
+              806.8612186677509,
+              -85.8137492522479,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-west-archives",
+          "bounds": {
+            "min": [
+              665.5271540604002,
+              -76.34605528373118,
+              -190.22
+            ],
+            "max": [
+              722.8169949688585,
+              -19.056214375273008,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-west-treasury",
+          "bounds": {
+            "min": [
+              712.4963505153522,
+              -86.24022449474263,
+              -190.22
+            ],
+            "max": [
+              769.7861914238105,
+              -28.950383586284467,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-sealed-ship",
+          "bounds": {
+            "min": [
+              759.4655469703042,
+              -96.13439370575409,
+              -190.36
+            ],
+            "max": [
+              816.7553878787623,
+              -38.844552797295925,
+              -180.6
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+          "bounds": {
+            "min": [
+              635.8446464273659,
+              -217.2536446485871,
+              -190.22
+            ],
+            "max": [
+              693.1344873358241,
+              -159.96380374012895,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-guard-2-1-extended",
+          "bounds": {
+            "min": [
+              682.8138428823179,
+              -227.14781385959856,
+              -190.22
+            ],
+            "max": [
+              740.1036837907761,
+              -169.8579729511404,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-rest-2-2-extended",
+          "bounds": {
+            "min": [
+              729.7830393372699,
+              -237.04198307061003,
+              -190.22
+            ],
+            "max": [
+              787.072880245728,
+              -179.75214216215187,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-east-ritual",
+          "bounds": {
+            "min": [
+              625.9504772163544,
+              -264.2228411035391,
+              -190.22
+            ],
+            "max": [
+              683.2403181248126,
+              -206.93300019508092,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-east-guard",
+          "bounds": {
+            "min": [
+              672.9196736713064,
+              -274.11701031455055,
+              -190.22
+            ],
+            "max": [
+              730.2095145797646,
+              -216.82716940609237,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        },
+        {
+          "id": "uw.c.connected.r3-palace-east-treasury",
+          "bounds": {
+            "min": [
+              719.8888701262584,
+              -284.011179525562,
+              -190.22
+            ],
+            "max": [
+              777.1787110347165,
+              -226.72133861710384,
+              -181.1
+            ]
+          },
+          "lowerAxes": [
+            "N"
+          ]
+        }
+      ],
+      "routeWaypointCount": 336,
+      "oldOutOfBoundsWaypoints": 336,
+      "firstOutsideWaypoints": [
+        [
+          792.4427684319804,
+          -166.5089343083338,
+          -190
+        ],
+        [
+          827.0336245712003,
+          -173.79557767519327,
+          -190
+        ],
+        [
+          792.4427684319804,
+          -166.5089343083338,
+          -190
+        ],
+        [
+          792.4427684319804,
+          -166.5089343083338,
+          -190
+        ],
+        [
+          795.7208269345657,
+          -167.1994648678523,
+          -190
+        ]
+      ],
+      "proposedReviewOnly": {
+        "origin": [
+          613,
+          -286,
+          -202
+        ],
+        "size": [
+          275,
+          330,
+          23
+        ]
+      },
+      "preferred": "HOLD: old unsigned wire local has negative coordinates; do not shift origin until versioned client/server cutover and old foot proof approved; consider relocating expansion or separately authorized domain only if total-control chooses",
+      "approved": false
+    }
+  ],
+  "overlaps": [
+    {
+      "candidateDomain": "underground/mine",
+      "existingOtherDomain": "mine",
+      "oldOverlap": [
+        210,
+        210,
+        64
+      ],
+      "proposedOverlap": [
+        210,
+        210,
+        64
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/mine",
+      "existingOtherDomain": "underground/crystal",
+      "oldOverlap": [
+        39,
+        191,
+        31.936000000000007
+      ],
+      "proposedOverlap": [
+        68,
+        226,
+        31.936000000000007
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/crystal",
+      "existingOtherDomain": "west",
+      "oldOverlap": [
+        9,
+        226,
+        8.063999999999993
+      ],
+      "proposedOverlap": [
+        112,
+        261,
+        8.063999999999993
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/crystal",
+      "existingOtherDomain": "mine",
+      "oldOverlap": [
+        39,
+        191,
+        31.936000000000007
+      ],
+      "proposedOverlap": [
+        142,
+        191,
+        31.936000000000007
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/crystal",
+      "existingOtherDomain": "underground/mine",
+      "oldOverlap": [
+        39,
+        191,
+        31.936000000000007
+      ],
+      "proposedOverlap": [
+        142,
+        191,
+        31.936000000000007
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/mine-2",
+      "existingOtherDomain": "underground/link/minus140-to-minus165",
+      "oldOverlap": [
+        25,
+        34,
+        19
+      ],
+      "proposedOverlap": [
+        126,
+        34,
+        19
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/warrior-city",
+      "existingOtherDomain": "underground/link/minus140-to-minus165",
+      "oldOverlap": [
+        12,
+        34,
+        11
+      ],
+      "proposedOverlap": [
+        12,
+        34,
+        21
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/warrior-city",
+      "existingOtherDomain": "underground/link/minus165-to-minus190",
+      "oldOverlap": [
+        12,
+        31,
+        17
+      ],
+      "proposedOverlap": [
+        121,
+        31,
+        17
+      ],
+      "permission": "none; retain active domain and original owner"
+    },
+    {
+      "candidateDomain": "underground/palace",
+      "existingOtherDomain": "underground/link/minus165-to-minus190",
+      "oldOverlap": [
+        9,
+        27,
+        11
+      ],
+      "proposedOverlap": [
+        9,
+        27,
+        11
+      ],
+      "permission": "none; retain active domain and original owner"
+    }
+  ],
+  "oldFeet": [
+    {
+      "id": "first-shaft-landing",
+      "domain": "underground/mine",
+      "world": [
+        -119,
+        189,
+        -90
+      ],
+      "source": "legacy-survey.first",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            6100,
+            11900,
+            3800
+          ],
+          "hex": "010100d4177c2ed80e00000100",
+          "worldLocalRounded": {
+            "east": 61,
+            "north": 119,
+            "height": 38
+          }
+        },
+        "new": {
+          "cm": [
+            6100,
+            43300,
+            3800
+          ],
+          "hex": "010100d41724a9d80e00000100",
+          "worldLocalRounded": {
+            "east": 61,
+            "north": 433,
+            "height": 38
+          }
+        },
+        "oldRoundTripWorld": [
+          -119,
+          189,
+          -90
+        ],
+        "newRoundTripWorld": [
+          -119,
+          189,
+          -90
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -119,
+          -125,
+          -90
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -119,
+            "north": 189,
+            "height": -90,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "first-mine-down",
+      "domain": "underground/mine",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -91
+      ],
+      "source": "legacy-survey.firstMineDownFoot",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            18749,
+            7907,
+            3700
+          ],
+          "hex": "0101003d49e31e740e00000100",
+          "worldLocalRounded": {
+            "east": 187.49,
+            "north": 79.07,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            18749,
+            39307,
+            3700
+          ],
+          "hex": "0101003d498b99740e00000100",
+          "worldLocalRounded": {
+            "east": 187.49,
+            "north": 393.07,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          7.490000000000009,
+          149.07,
+          -91
+        ],
+        "newRoundTripWorld": [
+          7.490000000000009,
+          149.07,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          7.490000000000009,
+          -164.93,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "return-world",
+      "domain": "underground/mine",
+      "world": [
+        -124.5,
+        177.00000000000003,
+        -89.35458276044781
+      ],
+      "source": "legacy-survey.returnStation",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            5550,
+            10700,
+            3865
+          ],
+          "hex": "010100ae15cc29190f00000100",
+          "worldLocalRounded": {
+            "east": 55.5,
+            "north": 107,
+            "height": 38.65
+          }
+        },
+        "new": {
+          "cm": [
+            5550,
+            42100,
+            3865
+          ],
+          "hex": "010100ae1574a4190f00000100",
+          "worldLocalRounded": {
+            "east": 55.5,
+            "north": 421,
+            "height": 38.65
+          }
+        },
+        "oldRoundTripWorld": [
+          -124.5,
+          177,
+          -89.35
+        ],
+        "newRoundTripWorld": [
+          -124.5,
+          177,
+          -89.35
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -124.5,
+          -137,
+          -89.35
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -124.5,
+            "north": 177.00000000000003,
+            "height": -89.35458276044781,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "return-call",
+      "domain": "underground/mine",
+      "world": [
+        -123.83645353074365,
+        178.59753124637282,
+        -89.3705827604478
+      ],
+      "source": "legacy-survey.returnStation",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            5616,
+            10860,
+            3863
+          ],
+          "hex": "010100f0156c2a170f00000100",
+          "worldLocalRounded": {
+            "east": 56.16,
+            "north": 108.6,
+            "height": 38.63
+          }
+        },
+        "new": {
+          "cm": [
+            5616,
+            42260,
+            3863
+          ],
+          "hex": "010100f01514a5170f00000100",
+          "worldLocalRounded": {
+            "east": 56.16,
+            "north": 422.6,
+            "height": 38.63
+          }
+        },
+        "oldRoundTripWorld": [
+          -123.84,
+          178.6,
+          -89.37
+        ],
+        "newRoundTripWorld": [
+          -123.84,
+          178.60000000000002,
+          -89.37
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -123.84,
+          -135.4,
+          -89.37
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -123.83645353074365,
+            "north": 178.59753124637282,
+            "height": -89.3705827604478,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "return-previous",
+      "domain": "underground/mine",
+      "world": [
+        -106.46516008777951,
+        181.55635919895352,
+        -90.19
+      ],
+      "source": "legacy-survey.returnStation",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            7353,
+            11156,
+            3781
+          ],
+          "hex": "010100b91c942bc50e00000100",
+          "worldLocalRounded": {
+            "east": 73.53,
+            "north": 111.56,
+            "height": 37.81
+          }
+        },
+        "new": {
+          "cm": [
+            7353,
+            42556,
+            3781
+          ],
+          "hex": "010100b91c3ca6c50e00000100",
+          "worldLocalRounded": {
+            "east": 73.53,
+            "north": 425.56,
+            "height": 37.81
+          }
+        },
+        "oldRoundTripWorld": [
+          -106.47,
+          181.56,
+          -90.19
+        ],
+        "newRoundTripWorld": [
+          -106.47,
+          181.56,
+          -90.19
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -106.47,
+          -132.44,
+          -90.19
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -106.46516008777951,
+            "north": 181.55635919895352,
+            "height": -90.19,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "second-mine-entry",
+      "domain": "underground/mine-2",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -140
+      ],
+      "source": "legacy-survey.secondMineRegisteredFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            2749,
+            11907,
+            1500
+          ],
+          "hex": "010100bd0a832edc0500000100",
+          "worldLocalRounded": {
+            "east": 27.49,
+            "north": 119.07,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            2749,
+            31407,
+            1500
+          ],
+          "hex": "010100bd0aaf7adc0500000100",
+          "worldLocalRounded": {
+            "east": 27.49,
+            "north": 314.07,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "newRoundTripWorld": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          7.489999999999998,
+          -45.93000000000001,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "second-mine-exit",
+      "domain": "underground/mine-2",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "source": "legacy-survey.secondMineRegisteredFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            21732,
+            7908,
+            1500
+          ],
+          "hex": "010100e454e41edc0500000100",
+          "worldLocalRounded": {
+            "east": 217.32,
+            "north": 79.08,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            21732,
+            27408,
+            1500
+          ],
+          "hex": "010100e454106bdc0500000100",
+          "worldLocalRounded": {
+            "east": 217.32,
+            "north": 274.08,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "newRoundTripWorld": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          197.32,
+          -85.92,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "second-mine-nearPier",
+      "domain": "underground/mine-2",
+      "world": [
+        128.82271026509494,
+        123.51027350138943,
+        -140
+      ],
+      "source": "legacy-survey.secondMineRegisteredFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            14882,
+            9351,
+            1500
+          ],
+          "hex": "010100223a8724dc0500000100",
+          "worldLocalRounded": {
+            "east": 148.82,
+            "north": 93.51,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            14882,
+            28851,
+            1500
+          ],
+          "hex": "010100223ab370dc0500000100",
+          "worldLocalRounded": {
+            "east": 148.82,
+            "north": 288.51,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          128.82,
+          123.51,
+          -140
+        ],
+        "newRoundTripWorld": [
+          128.82,
+          123.50999999999999,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          128.82,
+          -71.49,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 128.82271026509494,
+            "north": 123.51027350138943,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "second-mine-farPier",
+      "domain": "underground/mine-2",
+      "world": [
+        150.35025864028125,
+        118.97544594634252,
+        -140
+      ],
+      "source": "legacy-survey.secondMineRegisteredFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            17035,
+            8898,
+            1500
+          ],
+          "hex": "0101008b42c222dc0500000100",
+          "worldLocalRounded": {
+            "east": 170.35,
+            "north": 88.98,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            17035,
+            28398,
+            1500
+          ],
+          "hex": "0101008b42ee6edc0500000100",
+          "worldLocalRounded": {
+            "east": 170.35,
+            "north": 283.98,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          150.35,
+          118.98,
+          -140
+        ],
+        "newRoundTripWorld": [
+          150.35,
+          118.98000000000002,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          150.35,
+          -76.02,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 150.35025864028125,
+            "north": 118.97544594634252,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus140-entry",
+      "domain": "underground/mine-2",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -140
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            2749,
+            11907,
+            1500
+          ],
+          "hex": "010100bd0a832edc0500000100",
+          "worldLocalRounded": {
+            "east": 27.49,
+            "north": 119.07,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            2749,
+            31407,
+            1500
+          ],
+          "hex": "010100bd0aaf7adc0500000100",
+          "worldLocalRounded": {
+            "east": 27.49,
+            "north": 314.07,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "newRoundTripWorld": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          7.489999999999998,
+          -45.93000000000001,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus140-exit",
+      "domain": "underground/mine-2",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            21732,
+            7908,
+            1500
+          ],
+          "hex": "010100e454e41edc0500000100",
+          "worldLocalRounded": {
+            "east": 217.32,
+            "north": 79.08,
+            "height": 15
+          }
+        },
+        "new": {
+          "cm": [
+            21732,
+            27408,
+            1500
+          ],
+          "hex": "010100e454106bdc0500000100",
+          "worldLocalRounded": {
+            "east": 217.32,
+            "north": 274.08,
+            "height": 15
+          }
+        },
+        "oldRoundTripWorld": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "newRoundTripWorld": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          197.32,
+          -85.92,
+          -140
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine-2",
+          "revision": 7,
+          "foot": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus165-entry",
+      "domain": "underground/warrior-city",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            1044,
+            7046,
+            1300
+          ],
+          "hex": "0101001404861b140500000100",
+          "worldLocalRounded": {
+            "east": 10.44,
+            "north": 70.46,
+            "height": 13
+          }
+        },
+        "new": {
+          "cm": [
+            1044,
+            7046,
+            1300
+          ],
+          "hex": "0101001404861b140500000100",
+          "worldLocalRounded": {
+            "east": 10.44,
+            "north": 70.46,
+            "height": 13
+          }
+        },
+        "oldRoundTripWorld": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "newRoundTripWorld": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/warrior-city",
+          "revision": 7,
+          "foot": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus165-exit",
+      "domain": "underground/warrior-city",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            18462,
+            3377,
+            1300
+          ],
+          "hex": "0101001e48310d140500000100",
+          "worldLocalRounded": {
+            "east": 184.62,
+            "north": 33.77,
+            "height": 13
+          }
+        },
+        "new": {
+          "cm": [
+            18462,
+            3377,
+            1300
+          ],
+          "hex": "0101001e48310d140500000100",
+          "worldLocalRounded": {
+            "east": 184.62,
+            "north": 33.77,
+            "height": 13
+          }
+        },
+        "oldRoundTripWorld": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "newRoundTripWorld": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/warrior-city",
+          "revision": 7,
+          "foot": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus190-entry",
+      "domain": "underground/palace",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            704,
+            5003,
+            1440
+          ],
+          "hex": "010100c0028b13a00500000100",
+          "worldLocalRounded": {
+            "east": 7.04,
+            "north": 50.03,
+            "height": 14.4
+          }
+        },
+        "new": {
+          "cm": [
+            704,
+            30603,
+            1440
+          ],
+          "hex": "010100c0028b77a00500000100",
+          "worldLocalRounded": {
+            "east": 7.04,
+            "north": 306.03,
+            "height": 14.4
+          }
+        },
+        "oldRoundTripWorld": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "newRoundTripWorld": [
+          620.04,
+          20.029999999999973,
+          -187.6
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          620.04,
+          -235.97,
+          -187.6
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/palace",
+          "revision": 7,
+          "foot": {
+            "east": 620.042223189801,
+            "north": 20.03375383622794,
+            "height": -187.6,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus190-antechamber",
+      "domain": "underground/palace",
+      "world": [
+        722.9830454202374,
+        -1.6509670179055043,
+        -190
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            10998,
+            2835,
+            1200
+          ],
+          "hex": "010100f62a130bb00400000100",
+          "worldLocalRounded": {
+            "east": 109.98,
+            "north": 28.35,
+            "height": 12
+          }
+        },
+        "new": {
+          "cm": [
+            10998,
+            28435,
+            1200
+          ],
+          "hex": "010100f62a136fb00400000100",
+          "worldLocalRounded": {
+            "east": 109.98,
+            "north": 284.35,
+            "height": 12
+          }
+        },
+        "oldRoundTripWorld": [
+          722.98,
+          -1.6499999999999986,
+          -190
+        ],
+        "newRoundTripWorld": [
+          722.98,
+          -1.6499999999999773,
+          -190
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          722.98,
+          -257.65,
+          -190
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/palace",
+          "revision": 7,
+          "foot": {
+            "east": 722.9830454202374,
+            "north": -1.6509670179055043,
+            "height": -190,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus190-exit",
+      "domain": "underground/palace",
+      "world": [
+        742.2599864652906,
+        -5.711698964924793,
+        -190
+      ],
+      "source": "legacy-survey.worldFeet",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            12926,
+            2429,
+            1200
+          ],
+          "hex": "0101007e327d09b00400000100",
+          "worldLocalRounded": {
+            "east": 129.26,
+            "north": 24.29,
+            "height": 12
+          }
+        },
+        "new": {
+          "cm": [
+            12926,
+            28029,
+            1200
+          ],
+          "hex": "0101007e327d6db00400000100",
+          "worldLocalRounded": {
+            "east": 129.26,
+            "north": 280.29,
+            "height": 12
+          }
+        },
+        "oldRoundTripWorld": [
+          742.26,
+          -5.710000000000001,
+          -190
+        ],
+        "newRoundTripWorld": [
+          742.26,
+          -5.7099999999999795,
+          -190
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          742.26,
+          -261.71,
+          -190
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/palace",
+          "revision": 7,
+          "foot": {
+            "east": 742.2599864652906,
+            "north": -5.711698964924793,
+            "height": -190,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "crystal-entry",
+      "domain": "underground/crystal",
+      "world": [
+        27.28947645865249,
+        158.18378547820393,
+        -91
+      ],
+      "source": "legacy-survey.crystal",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            3629,
+            12318,
+            494
+          ],
+          "hex": "0101002d0e1e30ee0100000100",
+          "worldLocalRounded": {
+            "east": 36.29,
+            "north": 123.18,
+            "height": 4.94
+          }
+        },
+        "new": {
+          "cm": [
+            13929,
+            19018,
+            494
+          ],
+          "hex": "01010069364a4aee0100000100",
+          "worldLocalRounded": {
+            "east": 139.29,
+            "north": 190.18,
+            "height": 4.94
+          }
+        },
+        "oldRoundTripWorld": [
+          27.29,
+          158.18,
+          -90.99600000000001
+        ],
+        "newRoundTripWorld": [
+          27.289999999999992,
+          158.18,
+          -90.99600000000001
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -75.71000000000001,
+          91.18,
+          -90.99600000000001
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/crystal",
+          "revision": 7,
+          "foot": {
+            "east": 27.28947645865249,
+            "north": 158.18378547820393,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "crystal-exit",
+      "domain": "underground/crystal",
+      "world": [
+        120.41307612520544,
+        129.67615167349157,
+        -93.896
+      ],
+      "source": "legacy-survey.crystal",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            12941,
+            9468,
+            204
+          ],
+          "hex": "0101008d32fc24cc0000000100",
+          "worldLocalRounded": {
+            "east": 129.41,
+            "north": 94.68,
+            "height": 2.04
+          }
+        },
+        "new": {
+          "cm": [
+            23241,
+            16168,
+            204
+          ],
+          "hex": "010100c95a283fcc0000000100",
+          "worldLocalRounded": {
+            "east": 232.41,
+            "north": 161.68,
+            "height": 2.04
+          }
+        },
+        "oldRoundTripWorld": [
+          120.41,
+          129.68,
+          -93.896
+        ],
+        "newRoundTripWorld": [
+          120.41,
+          129.68,
+          -93.896
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          17.409999999999997,
+          62.68000000000001,
+          -93.896
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/crystal",
+          "revision": 7,
+          "foot": {
+            "east": 120.41307612520544,
+            "north": 129.67615167349157,
+            "height": -93.896,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "mine-crystal-threshold",
+      "domain": "underground/mine",
+      "world": [
+        16.623554763673816,
+        160.43058640320447,
+        -91
+      ],
+      "source": "legacy-survey.crystal.threshold",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            19662,
+            9043,
+            3700
+          ],
+          "hex": "010100ce4c5323740e00000100",
+          "worldLocalRounded": {
+            "east": 196.62,
+            "north": 90.43,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            19662,
+            40443,
+            3700
+          ],
+          "hex": "010100ce4cfb9d740e00000100",
+          "worldLocalRounded": {
+            "east": 196.62,
+            "north": 404.43,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          16.620000000000005,
+          160.43,
+          -91
+        ],
+        "newRoundTripWorld": [
+          16.620000000000005,
+          160.43,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          16.620000000000005,
+          -153.57,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": 16.623554763673816,
+            "north": 160.43058640320447,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "crystal-threshold",
+      "domain": "underground/crystal",
+      "world": [
+        16.623554763673816,
+        160.43058640320447,
+        -91
+      ],
+      "source": "legacy-survey.crystal.threshold",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            2562,
+            12543,
+            494
+          ],
+          "hex": "010100020aff30ee0100000100",
+          "worldLocalRounded": {
+            "east": 25.62,
+            "north": 125.43,
+            "height": 4.94
+          }
+        },
+        "new": {
+          "cm": [
+            12862,
+            19243,
+            494
+          ],
+          "hex": "0101003e322b4bee0100000100",
+          "worldLocalRounded": {
+            "east": 128.62,
+            "north": 192.43,
+            "height": 4.94
+          }
+        },
+        "oldRoundTripWorld": [
+          16.62,
+          160.43,
+          -90.99600000000001
+        ],
+        "newRoundTripWorld": [
+          16.620000000000005,
+          160.43,
+          -90.99600000000001
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -86.38,
+          93.43,
+          -90.99600000000001
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/crystal",
+          "revision": 7,
+          "foot": {
+            "east": 16.623554763673816,
+            "north": 160.43058640320447,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus140-to-minus165-start",
+      "domain": "underground/link/minus140-to-minus165",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "source": "legacy-survey.links",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            232,
+            3108,
+            2700
+          ],
+          "hex": "010100e800240c8c0a00000100",
+          "worldLocalRounded": {
+            "east": 2.32,
+            "north": 31.08,
+            "height": 27
+          }
+        },
+        "new": {
+          "cm": [
+            232,
+            3108,
+            2700
+          ],
+          "hex": "010100e800240c8c0a00000100",
+          "worldLocalRounded": {
+            "east": 2.32,
+            "north": 31.08,
+            "height": 27
+          }
+        },
+        "oldRoundTripWorld": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "newRoundTripWorld": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/link/minus140-to-minus165",
+          "revision": 7,
+          "foot": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus140-to-minus165-end",
+      "domain": "underground/link/minus140-to-minus165",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "source": "legacy-survey.links",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            13344,
+            346,
+            200
+          ],
+          "hex": "01010020345a01c80000000100",
+          "worldLocalRounded": {
+            "east": 133.44,
+            "north": 3.46,
+            "height": 2
+          }
+        },
+        "new": {
+          "cm": [
+            13344,
+            346,
+            200
+          ],
+          "hex": "01010020345a01c80000000100",
+          "worldLocalRounded": {
+            "east": 133.44,
+            "north": 3.46,
+            "height": 2
+          }
+        },
+        "oldRoundTripWorld": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "newRoundTripWorld": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/link/minus140-to-minus165",
+          "revision": 7,
+          "foot": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus165-to-minus190-start",
+      "domain": "underground/link/minus165-to-minus190",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "source": "legacy-survey.links",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            162,
+            2777,
+            2500
+          ],
+          "hex": "010100a200d90ac40900000100",
+          "worldLocalRounded": {
+            "east": 1.62,
+            "north": 27.77,
+            "height": 25
+          }
+        },
+        "new": {
+          "cm": [
+            162,
+            2777,
+            2500
+          ],
+          "hex": "010100a200d90ac40900000100",
+          "worldLocalRounded": {
+            "east": 1.62,
+            "north": 27.77,
+            "height": 25
+          }
+        },
+        "oldRoundTripWorld": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "newRoundTripWorld": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/link/minus165-to-minus190",
+          "revision": 7,
+          "foot": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "minus165-to-minus190-end",
+      "domain": "underground/link/minus165-to-minus190",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "source": "legacy-survey.links",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            11904,
+            303,
+            240
+          ],
+          "hex": "010100802e2f01f00000000100",
+          "worldLocalRounded": {
+            "east": 119.04,
+            "north": 3.03,
+            "height": 2.4
+          }
+        },
+        "new": {
+          "cm": [
+            11904,
+            303,
+            240
+          ],
+          "hex": "010100802e2f01f00000000100",
+          "worldLocalRounded": {
+            "east": 119.04,
+            "north": 3.03,
+            "height": 2.4
+          }
+        },
+        "oldRoundTripWorld": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "newRoundTripWorld": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/link/minus165-to-minus190",
+          "revision": 7,
+          "foot": {
+            "east": 620.042223189801,
+            "north": 20.03375383622794,
+            "height": -187.6,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "old-pickaxe",
+      "domain": "underground/mine",
+      "world": [
+        -81.59345742199639,
+        182.02975808454232,
+        -91
+      ],
+      "source": "legacy-side-survey old XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            9841,
+            11203,
+            3700
+          ],
+          "hex": "0101007126c32b740e00000100",
+          "worldLocalRounded": {
+            "east": 98.41,
+            "north": 112.03,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            9841,
+            42603,
+            3700
+          ],
+          "hex": "01010071266ba6740e00000100",
+          "worldLocalRounded": {
+            "east": 98.41,
+            "north": 426.03,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -81.59,
+          182.03,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -81.59,
+          182.02999999999997,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -81.59,
+          -131.97,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -81.59345742199639,
+            "north": 182.02975808454232,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "old-recovery",
+      "domain": "underground/mine",
+      "world": [
+        -81.30073149342283,
+        183.6134283566447,
+        -91
+      ],
+      "source": "legacy-side-survey old XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            9870,
+            11361,
+            3700
+          ],
+          "hex": "0101008e26612c740e00000100",
+          "worldLocalRounded": {
+            "east": 98.7,
+            "north": 113.61,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            9870,
+            42761,
+            3700
+          ],
+          "hex": "0101008e2609a7740e00000100",
+          "worldLocalRounded": {
+            "east": 98.7,
+            "north": 427.61,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -81.3,
+          183.61,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -81.3,
+          183.61,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -81.3,
+          -130.39,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -81.30073149342283,
+            "north": 183.6134283566447,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "workface-1",
+      "domain": "underground/mine",
+      "world": [
+        -52.78747539477551,
+        152.5693592507277,
+        -91
+      ],
+      "source": "legacy-side-survey old workface XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            12721,
+            8257,
+            3700
+          ],
+          "hex": "010100b1314120740e00000100",
+          "worldLocalRounded": {
+            "east": 127.21,
+            "north": 82.57,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            12721,
+            39657,
+            3700
+          ],
+          "hex": "010100b131e99a740e00000100",
+          "worldLocalRounded": {
+            "east": 127.21,
+            "north": 396.57,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -52.790000000000006,
+          152.57,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -52.790000000000006,
+          152.57,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -52.790000000000006,
+          -161.43,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -52.78747539477551,
+            "north": 152.5693592507277,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "workface-2",
+      "domain": "underground/mine",
+      "world": [
+        -59.38358820211646,
+        121.25656161409304,
+        -91
+      ],
+      "source": "legacy-side-survey old workface XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            12062,
+            5126,
+            3700
+          ],
+          "hex": "0101001e2f0614740e00000100",
+          "worldLocalRounded": {
+            "east": 120.62,
+            "north": 51.26,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            12062,
+            36526,
+            3700
+          ],
+          "hex": "0101001e2fae8e740e00000100",
+          "worldLocalRounded": {
+            "east": 120.62,
+            "north": 365.26,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -59.379999999999995,
+          121.25999999999999,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -59.379999999999995,
+          121.25999999999999,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -59.379999999999995,
+          -192.74,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -59.38358820211646,
+            "north": 121.25656161409304,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "workface-3",
+      "domain": "underground/mine",
+      "world": [
+        -67.74104587651813,
+        90.31479532287132,
+        -91
+      ],
+      "source": "legacy-side-survey old workface XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            11226,
+            2031,
+            3700
+          ],
+          "hex": "010100da2bef07740e00000100",
+          "worldLocalRounded": {
+            "east": 112.26,
+            "north": 20.31,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            11226,
+            33431,
+            3700
+          ],
+          "hex": "010100da2b9782740e00000100",
+          "worldLocalRounded": {
+            "east": 112.26,
+            "north": 334.31,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -67.74,
+          90.31,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -67.74,
+          90.31,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -67.74,
+          -223.69,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -67.74104587651813,
+            "north": 90.31479532287132,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "workface-4",
+      "domain": "underground/mine",
+      "world": [
+        -25.542144370999196,
+        198.94933270269135,
+        -91
+      ],
+      "source": "legacy-side-survey old workface XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            15446,
+            12895,
+            3700
+          ],
+          "hex": "010100563c5f32740e00000100",
+          "worldLocalRounded": {
+            "east": 154.46,
+            "north": 128.95,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            15446,
+            44295,
+            3700
+          ],
+          "hex": "010100563c07ad740e00000100",
+          "worldLocalRounded": {
+            "east": 154.46,
+            "north": 442.95,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -25.539999999999992,
+          198.95,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -25.539999999999992,
+          198.95,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -25.539999999999992,
+          -115.05000000000001,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -25.542144370999196,
+            "north": 198.94933270269135,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "workface-5",
+      "domain": "underground/mine",
+      "world": [
+        -16.378677400901438,
+        251.18218513378037,
+        -91
+      ],
+      "source": "legacy-side-survey old workface XYZ",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            16362,
+            18118,
+            3700
+          ],
+          "hex": "010100ea3fc646740e00000100",
+          "worldLocalRounded": {
+            "east": 163.62,
+            "north": 181.18,
+            "height": 37
+          }
+        },
+        "new": {
+          "cm": [
+            16362,
+            49518,
+            3700
+          ],
+          "hex": "010100ea3f6ec1740e00000100",
+          "worldLocalRounded": {
+            "east": 163.62,
+            "north": 495.18,
+            "height": 37
+          }
+        },
+        "oldRoundTripWorld": [
+          -16.379999999999995,
+          251.18,
+          -91
+        ],
+        "newRoundTripWorld": [
+          -16.379999999999995,
+          251.18,
+          -91
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          -16.379999999999995,
+          -62.81999999999999,
+          -91
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/mine",
+          "revision": 7,
+          "foot": {
+            "east": -16.378677400901438,
+            "north": 251.18218513378037,
+            "height": -91,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "old-forge",
+      "domain": "underground/warrior-city",
+      "world": [
+        467.4238395586863,
+        57.19070443535426,
+        -165
+      ],
+      "source": "legacy-side-survey original city absolute height datum",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            14942,
+            4619,
+            1300
+          ],
+          "hex": "0101005e3a0b12140500000100",
+          "worldLocalRounded": {
+            "east": 149.42,
+            "north": 46.19,
+            "height": 13
+          }
+        },
+        "new": {
+          "cm": [
+            14942,
+            4619,
+            1300
+          ],
+          "hex": "0101005e3a0b12140500000100",
+          "worldLocalRounded": {
+            "east": 149.42,
+            "north": 46.19,
+            "height": 13
+          }
+        },
+        "oldRoundTripWorld": [
+          467.41999999999996,
+          57.19,
+          -165
+        ],
+        "newRoundTripWorld": [
+          467.41999999999996,
+          57.19,
+          -165
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          467.41999999999996,
+          57.19,
+          -165
+        ],
+        "requiresWireReencode": false,
+        "checkpointFixture": {
+          "domain": "underground/warrior-city",
+          "revision": 7,
+          "foot": {
+            "east": 467.4238395586863,
+            "north": 57.19070443535426,
+            "height": -165,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "old-guardian",
+      "domain": "underground/palace",
+      "world": [
+        739.911526642543,
+        -5.216990504374216,
+        -190
+      ],
+      "source": "legacy-side-survey palace local",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            12691,
+            2478,
+            1200
+          ],
+          "hex": "0101009331ae09b00400000100",
+          "worldLocalRounded": {
+            "east": 126.91,
+            "north": 24.78,
+            "height": 12
+          }
+        },
+        "new": {
+          "cm": [
+            12691,
+            28078,
+            1200
+          ],
+          "hex": "0101009331ae6db00400000100",
+          "worldLocalRounded": {
+            "east": 126.91,
+            "north": 280.78,
+            "height": 12
+          }
+        },
+        "oldRoundTripWorld": [
+          739.91,
+          -5.219999999999999,
+          -190
+        ],
+        "newRoundTripWorld": [
+          739.91,
+          -5.220000000000027,
+          -190
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          739.91,
+          -261.22,
+          -190
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/palace",
+          "revision": 7,
+          "foot": {
+            "east": 739.911526642543,
+            "north": -5.216990504374216,
+            "height": -190,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    },
+    {
+      "id": "old-navigation",
+      "domain": "underground/palace",
+      "world": [
+        759.2863201802106,
+        -9.298335303916446,
+        -190
+      ],
+      "source": "legacy-side-survey palace local",
+      "oldAdmittedByBounds": true,
+      "newAdmittedByBounds": true,
+      "proof": {
+        "old": {
+          "cm": [
+            14629,
+            2070,
+            1200
+          ],
+          "hex": "01010025391608b00400000100",
+          "worldLocalRounded": {
+            "east": 146.29,
+            "north": 20.7,
+            "height": 12
+          }
+        },
+        "new": {
+          "cm": [
+            14629,
+            27670,
+            1200
+          ],
+          "hex": "0101002539166cb00400000100",
+          "worldLocalRounded": {
+            "east": 146.29,
+            "north": 276.7,
+            "height": 12
+          }
+        },
+        "oldRoundTripWorld": [
+          759.29,
+          -9.3,
+          -190
+        ],
+        "newRoundTripWorld": [
+          759.29,
+          -9.300000000000011,
+          -190
+        ],
+        "staleOldWireInterpretedInNewFrame": [
+          759.29,
+          -265.3,
+          -190
+        ],
+        "requiresWireReencode": true,
+        "checkpointFixture": {
+          "domain": "underground/palace",
+          "revision": 7,
+          "foot": {
+            "east": 759.2863201802106,
+            "north": -9.298335303916446,
+            "height": -190,
+            "yaw": 0
+          }
+        },
+        "persistentWorldFootUnchanged": true
+      },
+      "permission": "geometry / wire proof only; no transfer or quest grant"
+    }
+  ],
+  "oldAnchorSource": {
+    "survey": "assets-source/world-v4/underground/r4/legacy-survey.json",
+    "sideSurvey": "assets-source/world-v4/underground/r4/legacy-side-survey.json",
+    "firstMineFrame": {
+      "landing": {
+        "east": -119,
+        "north": 189,
+        "height": -90
+      },
+      "localPool": [
+        0,
+        -90,
+        2
+      ],
+      "yaw": 1.3631794670708894
+    },
+    "crystalFrame": {
+      "frame": {
+        "east": 26.31095153250766,
+        "north": 158.38991400343335,
+        "height": -90.936,
+        "yaw": 4.504772120660682,
+        "domainId": "underground/crystal"
+      },
+      "threshold": {
+        "east": 16.623554763673816,
+        "north": 160.43058640320447,
+        "height": -91
+      },
+      "controls": [
+        {
+          "local": [
+            0,
+            0,
+            0
+          ],
+          "world": {
+            "east": 26.31095153250766,
+            "north": 158.38991400343335,
+            "height": -90.936
+          }
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "world": {
+            "east": 26.104823007278252,
+            "north": 157.4113890772885,
+            "height": -90.936
+          }
+        },
+        {
+          "local": [
+            0,
+            1,
+            0
+          ],
+          "world": {
+            "east": 27.28947645865249,
+            "north": 158.18378547820393,
+            "height": -90.936
+          }
+        },
+        {
+          "local": [
+            0,
+            0,
+            1
+          ],
+          "world": {
+            "east": 26.31095153250766,
+            "north": 158.38991400343335,
+            "height": -89.936
+          }
+        }
+      ],
+      "entry": {
+        "east": 27.28947645865249,
+        "north": 158.18378547820393,
+        "height": -91
+      },
+      "exit": {
+        "east": 120.41307612520544,
+        "north": 129.67615167349157,
+        "height": -93.896
+      }
+    },
+    "layerFrames": [
+      {
+        "id": "minus140",
+        "frame": {
+          "layer": "minus140",
+          "status": "c-certified",
+          "yaw": 4.504772120660682,
+          "certifiedBy": "C-R04 geometry datum, integration f8380557 + registered -140; palace archived shell 9ab161e8",
+          "worldOffset": {
+            "east": 5.528569570846008,
+            "north": 149.48246768029452,
+            "height": -140
+          }
+        },
+        "controls": [
+          {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "world": {
+              "east": 5.528569570846008,
+              "north": 149.48246768029452,
+              "height": -140
+            }
+          },
+          {
+            "local": [
+              1,
+              0,
+              0
+            ],
+            "world": {
+              "east": 5.3224410456166025,
+              "north": 148.50394275414968,
+              "height": -140
+            }
+          },
+          {
+            "local": [
+              0,
+              1,
+              0
+            ],
+            "world": {
+              "east": 6.507094496990841,
+              "north": 149.2763391550651,
+              "height": -140
+            }
+          },
+          {
+            "local": [
+              0,
+              0,
+              1
+            ],
+            "world": {
+              "east": 5.528569570846008,
+              "north": 149.48246768029452,
+              "height": -139
+            }
+          }
+        ]
+      },
+      {
+        "id": "minus165",
+        "frame": {
+          "layer": "minus165",
+          "status": "c-certified",
+          "yaw": 6.075568447455579,
+          "certifiedBy": "C-R04 geometry datum, integration f8380557 + registered -140; palace archived shell 9ab161e8",
+          "worldOffset": {
+            "east": 327.463270272496,
+            "north": 81.66618287982016,
+            "height": -165
+          }
+        },
+        "controls": [
+          {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "world": {
+              "east": 327.463270272496,
+              "north": 81.66618287982016,
+              "height": -165
+            }
+          },
+          {
+            "local": [
+              1,
+              0,
+              0
+            ],
+            "world": {
+              "east": 328.4417951986408,
+              "north": 81.46005435459075,
+              "height": -165
+            }
+          },
+          {
+            "local": [
+              0,
+              1,
+              0
+            ],
+            "world": {
+              "east": 327.6693987977254,
+              "north": 82.64470780596498,
+              "height": -165
+            }
+          },
+          {
+            "local": [
+              0,
+              0,
+              1
+            ],
+            "world": {
+              "east": 327.463270272496,
+              "north": 81.66618287982016,
+              "height": -164
+            }
+          }
+        ]
+      },
+      {
+        "id": "minus190",
+        "frame": {
+          "layer": "minus190",
+          "status": "c-certified",
+          "yaw": 4.504772120660682,
+          "certifiedBy": "C-R04 geometry datum, integration f8380557 + registered -140; palace archived shell 9ab161e8",
+          "worldOffset": {
+            "east": 619.5529607267285,
+            "north": 20.136818098842642,
+            "height": -187.6
+          }
+        },
+        "controls": [
+          {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "world": {
+              "east": 619.5529607267285,
+              "north": 20.136818098842642,
+              "height": -187.6
+            }
+          },
+          {
+            "local": [
+              1,
+              0,
+              0
+            ],
+            "world": {
+              "east": 619.3468322014992,
+              "north": 19.15829317269781,
+              "height": -187.6
+            }
+          },
+          {
+            "local": [
+              0,
+              1,
+              0
+            ],
+            "world": {
+              "east": 620.5314856528734,
+              "north": 19.930689573613236,
+              "height": -187.6
+            }
+          },
+          {
+            "local": [
+              0,
+              0,
+              1
+            ],
+            "world": {
+              "east": 619.5529607267285,
+              "north": 20.136818098842642,
+              "height": -186.6
+            }
+          }
+        ]
+      }
+    ],
+    "oldAnchors": {
+      "mine": {
+        "poolLanding": [
+          0,
+          -90,
+          2
+        ],
+        "poolShaftOpening": {
+          "roofY": -86.5,
+          "minX": -1,
+          "maxX": 1,
+          "minZ": 1,
+          "maxZ": 3
+        },
+        "campBackOpening": {
+          "seam": [
+            0,
+            -91,
+            45
+          ],
+          "openingWidth": 4,
+          "openingHeight": 3.5
+        },
+        "shoreExit": [
+          0,
+          -90,
+          12
+        ],
+        "campRecovery": {
+          "position": [
+            2.5,
+            -91,
+            40
+          ],
+          "kind": "campfire",
+          "scope": "underground-mine-first-layer"
+        }
+      },
+      "mineGate": [
+        0,
+        -91,
+        138.8
+      ],
+      "minePickaxe": {
+        "id": "mine-camp-old-pickaxe",
+        "aim": [
+          0.89,
+          -90.197,
+          39.190000000000005
+        ],
+        "approach": [
+          0.89,
+          -91,
+          40.04
+        ]
+      },
+      "workfaces": [
+        {
+          "id": "workface-1",
+          "x": -22,
+          "z": 72.61999999999999,
+          "y": -91,
+          "width": 2.65,
+          "depth": 1.6,
+          "height": 1.58,
+          "foot": [
+            -22,
+            -91,
+            74.3
+          ]
+        },
+        {
+          "id": "workface-2",
+          "x": -54,
+          "z": 72.61999999999999,
+          "y": -91,
+          "width": 2.65,
+          "depth": 1.6,
+          "height": 1.58,
+          "foot": [
+            -54,
+            -91,
+            74.3
+          ]
+        },
+        {
+          "id": "workface-3",
+          "x": -86,
+          "z": 70.82,
+          "y": -91,
+          "width": 2.65,
+          "depth": 1.6,
+          "height": 1.58,
+          "foot": [
+            -86,
+            -91,
+            72.5
+          ]
+        },
+        {
+          "id": "workface-4",
+          "x": 29,
+          "z": 89.72,
+          "y": -91,
+          "width": 2.65,
+          "depth": 1.6,
+          "height": 1.58,
+          "foot": [
+            29,
+            -91,
+            91.4
+          ]
+        },
+        {
+          "id": "workface-5",
+          "x": 82,
+          "z": 87.92,
+          "y": -91,
+          "width": 2.65,
+          "depth": 1.6,
+          "height": 1.58,
+          "foot": [
+            82,
+            -91,
+            89.60000000000001
+          ]
+        }
+      ],
+      "secondMine": {
+        "entry": {
+          "east": 0,
+          "north": 2
+        },
+        "supportCamp": {
+          "east": -3.5,
+          "north": 10
+        },
+        "nearPier": {
+          "east": 0,
+          "north": 126
+        },
+        "farPier": {
+          "east": 0,
+          "north": 148
+        },
+        "riverCamp": {
+          "east": -12,
+          "north": 150
+        },
+        "exit": {
+          "east": 0,
+          "north": 196
+        },
+        "bypass": [
+          {
+            "east": 0,
+            "north": 112
+          },
+          {
+            "east": 51.5,
+            "north": 112.8
+          },
+          {
+            "east": 51.5,
+            "north": 159
+          },
+          {
+            "east": 0,
+            "north": 159
+          }
+        ]
+      },
+      "forge": {
+        "east": 142,
+        "north": 4.9,
+        "height": -165
+      },
+      "palace": {
+        "entry": {
+          "east": 0,
+          "north": 0.5,
+          "height": 0
+        },
+        "arena": {
+          "centre": [
+            0,
+            126
+          ],
+          "radius": 22,
+          "floor": -2.4
+        },
+        "vaultOpening": {
+          "east": 0,
+          "north": 126,
+          "floor": -2.4,
+          "width": 7.2,
+          "height": 9
+        },
+        "guardianReserve": {
+          "east": 0,
+          "north": 123,
+          "height": -2.4
+        },
+        "fireReserve": {
+          "east": -2.6,
+          "north": 100.8,
+          "height": -2.4
+        },
+        "columnBaseHeight": 0.95,
+        "colonnadeHeight": 9
+      },
+      "vault": {
+        "id": "vault/navigation-core",
+        "foot": {
+          "east": 0,
+          "north": 142.8,
+          "height": -2.4
+        },
+        "aim": {
+          "east": 0,
+          "north": 144,
+          "height": -1.38
+        }
+      }
+    },
+    "zodiac": {
+      "horse": {
+        "number": 7,
+        "scene": "mine-camp",
+        "base": {
+          "east": 2.9,
+          "north": -36.8,
+          "height": -91
+        },
+        "stand": {
+          "east": 2.05,
+          "north": -36.8,
+          "height": -91
+        }
+      },
+      "monkey": {
+        "number": 8,
+        "scene": "crystal-cave",
+        "base": {
+          "east": 3.15,
+          "north": 9.25,
+          "height": -0.612
+        },
+        "stand": {
+          "east": 2.05,
+          "north": 9.25,
+          "height": -0.592
+        }
+      },
+      "rooster": {
+        "number": 9,
+        "scene": "warrior-city",
+        "base": {
+          "east": 98,
+          "north": -6.25,
+          "height": -165
+        },
+        "stand": {
+          "east": 98,
+          "north": -5.1,
+          "height": -165
+        }
+      },
+      "dog": {
+        "number": 10,
+        "scene": "palace",
+        "base": {
+          "east": -3.2,
+          "north": 112.3,
+          "height": -2.4
+        },
+        "stand": {
+          "east": -2.25,
+          "north": 111.76,
+          "height": -2.4
+        }
+      }
+    },
+    "returnStation": {
+      "world": {
+        "east": -124.5,
+        "north": 177.00000000000003,
+        "height": -89.35458276044781
+      },
+      "call": {
+        "east": -123.83645353074365,
+        "north": 178.59753124637282,
+        "height": -89.3705827604478
+      },
+      "previous": {
+        "east": -106.46516008777951,
+        "north": 181.55635919895352,
+        "height": -90.19
+      },
+      "path": [
+        {
+          "east": -106.46516008777951,
+          "north": 181.55635919895352,
+          "height": -90.19
+        },
+        {
+          "east": -107.53208257165332,
+          "north": 176.49150830763224,
+          "height": -90.19
+        },
+        {
+          "east": -123.88161442431178,
+          "north": 179.9355747784345,
+          "height": -89.35458276044781
+        },
+        {
+          "east": -124.5,
+          "north": 177.00000000000003,
+          "height": -89.35458276044781
+        }
+      ],
+      "planarOffset": 18.601501547168425,
+      "routeLength": 24.905223187429165,
+      "allFeetWithinPresence": true,
+      "axisError": 2.842170943040401e-14,
+      "productionReady": false,
+      "source": {
+        "surfaceAxis": {
+          "east": -124.5,
+          "north": 177
+        },
+        "oldBay": {
+          "minX": -6.8,
+          "maxX": -2,
+          "minZ": 14.2,
+          "maxZ": 17.4
+        },
+        "newBay": {
+          "minX": -14.97600600249972,
+          "maxX": -10.176006002499719,
+          "minZ": -2.508344791043722,
+          "maxZ": 0.6916552089562771
+        },
+        "offset": [
+          -8.176006002499719,
+          0.8354172395521862,
+          -16.70834479104372
+        ],
+        "dock": [
+          -12.87600600249972,
+          -89.35458276044781,
+          -0.9083447910437199
+        ],
+        "approach": [
+          -11.176006002499719,
+          -89.37058276044782,
+          -0.5883447910437205
+        ],
+        "rooms": [
+          {
+            "minX": -6.8,
+            "maxX": -2,
+            "minZ": 14.2,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -11.22600600249972,
+            "maxX": -6.8,
+            "minZ": 14.2,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -11.22600600249972,
+            "maxX": -8.52600600249972,
+            "minZ": -2.508344791043722,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -14.97600600249972,
+            "maxX": -10.176006002499719,
+            "minZ": -2.508344791043722,
+            "maxZ": 0.6916552089562771
+          }
+        ],
+        "path": [
+          [
+            -4.7,
+            15.8
+          ],
+          [
+            -9.87600600249972,
+            15.8
+          ],
+          [
+            -9.87600600249972,
+            -0.9083447910437199
+          ],
+          [
+            -12.87600600249972,
+            -0.9083447910437199
+          ]
+        ],
+        "ceiling": 3.5,
+        "grade": 0.05,
+        "productionReady": false,
+        "required": [
+          "B-certified-surface-axis-and-roof",
+          "A-public-collision-and-entry-transfer",
+          "retire-original-return-station-fixtures",
+          "approved-real-west-wall-cut",
+          "single-original-lift-authority"
+        ]
+      }
+    },
+    "links": [
+      {
+        "id": "minus140-to-minus165",
+        "from": "minus140",
+        "to": "minus165",
+        "start": {
+          "east": 197.31945509523322,
+          "north": 109.08127673533107,
+          "height": -140
+        },
+        "end": {
+          "east": 328.4417951986408,
+          "north": 81.46005435459075,
+          "height": -165
+        },
+        "length": 134,
+        "landingRun": 2,
+        "width": 3.4,
+        "clearance": 3.5,
+        "grade": 0.19230769230769232,
+        "ribs": [
+          4,
+          11,
+          18,
+          25,
+          32,
+          39,
+          46,
+          53,
+          60,
+          67,
+          74,
+          81,
+          88,
+          95,
+          102,
+          109,
+          116,
+          123,
+          130
+        ],
+        "lanterns": [
+          {
+            "along": 4,
+            "side": 1
+          },
+          {
+            "along": 18,
+            "side": -1
+          },
+          {
+            "along": 32,
+            "side": 1
+          },
+          {
+            "along": 46,
+            "side": -1
+          },
+          {
+            "along": 60,
+            "side": 1
+          },
+          {
+            "along": 74,
+            "side": -1
+          },
+          {
+            "along": 88,
+            "side": 1
+          },
+          {
+            "along": 102,
+            "side": -1
+          },
+          {
+            "along": 116,
+            "side": 1
+          },
+          {
+            "along": 130,
+            "side": -1
+          }
+        ]
+      },
+      {
+        "id": "minus165-to-minus190",
+        "from": "minus165",
+        "to": "minus190",
+        "start": {
+          "east": 502.61923205242107,
+          "north": 44.769176863756584,
+          "height": -165
+        },
+        "end": {
+          "east": 620.042223189801,
+          "north": 20.03375383622794,
+          "height": -187.6
+        },
+        "length": 120,
+        "landingRun": 2,
+        "width": 3.4,
+        "clearance": 3.5,
+        "grade": 0.1948275862068965,
+        "ribs": [
+          4,
+          11,
+          18,
+          25,
+          32,
+          39,
+          46,
+          53,
+          60,
+          67,
+          74,
+          81,
+          88,
+          95,
+          102,
+          109,
+          116
+        ],
+        "lanterns": [
+          {
+            "along": 4,
+            "side": 1
+          },
+          {
+            "along": 18,
+            "side": -1
+          },
+          {
+            "along": 32,
+            "side": 1
+          },
+          {
+            "along": 46,
+            "side": -1
+          },
+          {
+            "along": 60,
+            "side": 1
+          },
+          {
+            "along": 74,
+            "side": -1
+          },
+          {
+            "along": 88,
+            "side": 1
+          },
+          {
+            "along": 102,
+            "side": -1
+          },
+          {
+            "along": 116,
+            "side": 1
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "persistentCheckpoint": "GuestCheckpoint.foot is WORLD ENH metre plus yaw, not old local centimetres; server encodes on restore. Never rewrite real ledger merely because registry origin changes.",
+    "wire": "uint16 centimetres; changed origin changes wire bytes. No mixed old/new client session until version negotiation; stale old bytes are invalid or displaced. Preserve domain/revision/ride/authority.",
+    "rollback": "No migration performed. Before any future switch freeze admissions, snapshot old registry/protocol and guest ledger, retain old world checkpoint, test matching version restore/return and rollback in isolation. Do not change persisted principal, permissions, rewards, ride or revision.",
+    "protected": "Four closed side-wing wall alternatives, two cross-crystal seams denied, original shaft/return, pump/ferry, forge, stars, guardian, vault and original links remain authoritative. Bounds alone grant nothing.",
+    "realSavedDataInspected": false
+  },
+  "closedSideWingRefs": [
+    {
+      "group": "mine",
+      "closed": true,
+      "source": {
+        "path": "assets-source/world-v4/underground/r4/legacy-bridge/mine/adapter.json",
+        "bytes": 6709,
+        "sha256": "61241bc7bb433e21d11e03c4e0eab3fdd22ca6e2d901bdfdacb345f2359d6617"
+      }
+    },
+    {
+      "group": "river",
+      "closed": true,
+      "source": {
+        "path": "assets-source/world-v4/underground/r4/legacy-bridge/river/adapter.json",
+        "bytes": 7240,
+        "sha256": "bcc385eb73e1e89627a6869f3a62caa07bb4202ac517e9de5ccf92a100cef9fb"
+      }
+    },
+    {
+      "group": "city",
+      "closed": true,
+      "source": {
+        "path": "assets-source/world-v4/underground/r4/legacy-bridge/city/adapter.json",
+        "bytes": 6711,
+        "sha256": "b1a360e3dafcdc8c5bfaed6f02a9e89e7b1f0f172e0439fcf140c5d7212bdfa9"
+      }
+    },
+    {
+      "group": "palace",
+      "closed": true,
+      "source": {
+        "path": "assets-source/world-v4/underground/r4/legacy-bridge/palace/adapter.json",
+        "bytes": 7199,
+        "sha256": "8052e414de4e9a75f30ee3f14f618915aa8dfa3dd11bdcb2c0308775604d5b34"
+      }
+    }
+  ],
+  "deniedCrossDomainEdges": [
+    {
+      "a": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+      "b": "uw.c.connected.r4-crystal-return-linked",
+      "fromDomain": "underground/mine",
+      "toDomain": "underground/crystal",
+      "authority": "unbound",
+      "transferAllowed": false,
+      "reason": "preserve original crystal gate and original transfer router"
+    },
+    {
+      "a": "uw.c.connected.r4-crystal-return-linked",
+      "b": "uw.c.connected.r4-mine-return-west",
+      "fromDomain": "underground/crystal",
+      "toDomain": "underground/mine",
+      "authority": "unbound",
+      "transferAllowed": false,
+      "reason": "preserve original crystal gate and original transfer router"
+    }
+  ],
+  "originalActivityRef": "assets-source/world-v4/underground/c6-pre/activities.json"
+}

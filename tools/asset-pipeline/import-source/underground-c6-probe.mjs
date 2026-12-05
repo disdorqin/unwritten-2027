@@ -7,7 +7,7 @@ const reg=read(path.join(src,'registry-candidate.json')),pin=path.join(root,'.ev
 for(const x of reg.pinnedAB)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(pin,x.path))).digest('hex'),x.sha256);
 const {SupportIndex}=await import(pathToFileURL(path.join(pin,'src/client/engine/physics/support.ts')).href);
 const {parseCollisionSidecar,toSupportColliders}=await import(pathToFileURL(path.join(pin,'src/client/engine/physics/collision-sidecar.ts')).href);
-const groups=[];
+const groups=[];const contacts=[];
 for(const d of reg.domainPartitions){
  const r={group:d.domainId.split('/').at(-1),domainId:d.domainId,rooms:reg.regions.flatMap(g=>g.rooms).filter(c=>c.domainId===d.domainId)};
  const index=new SupportIndex(),candidates=reg.registryPayload.chunks.filter(c=>c.domainId===r.domainId),byId=new Map();
@@ -23,7 +23,7 @@ for(const d of reg.domainPartitions){
   for(const c of byId.values()){
    const f=c.footprint;if(f.east<p[0]-.27||f.west>p[0]+.27||f.north<p[1]-.27||f.south>p[1]+.27||c.topH<=standH+.025||c.bottomH>=standH+1.775)continue;
    const one=new SupportIndex();one.insert(c);
-   if(one.bodyBlocked({east:p[0],north:p[1],standH,radius:.27,bodyHeight:1.8}))hits.push({id:c.id,dynamic:dynamicIds.some(i=>c.id.startsWith(i+':'))});
+   if(one.bodyBlocked({east:p[0],north:p[1],standH,radius:.27,bodyHeight:1.8}))hits.push({id:c.id,walkable:c.walkable,topH:c.topH,bottomH:c.bottomH,dynamic:dynamicIds.some(i=>c.id.startsWith(i+':'))});
   }return hits;
  }
  for(const c of r.rooms)for(const q of c.routes){
@@ -47,7 +47,7 @@ for(const d of reg.domainPartitions){
     if(floor&&!body){supported++;continue}
     const hits=body?blockersAt(p,standH):[];
     if(!floor)unsupported++;else {blocked++;if(hits.length&&hits.every(x=>x.dynamic))closedDoor++}
-    bad++;first??={point:p,kind:!floor?'support-miss':'body-blocked',hit:h,raisedThreshold:adjusted,blockers:hits};
+    bad++;const finding={point:p,kind:!floor?'support-miss':'body-blocked',hit:h,raisedThreshold:adjusted,blockers:hits};first??=finding;contacts.push({domainId:r.domainId,chunkId:c.chunkId,pack:c.pack,routeId:q.id,segment:k,sample:j,standH,...finding});
    }
   }
   if(bad)problems.push({chunkId:c.chunkId,pack:c.pack,routeId:q.id,samples:n,failed:bad,first});
@@ -55,4 +55,4 @@ for(const d of reg.domainPartitions){
  groups.push({group:r.group,domainId:r.domainId,routeCount,samples,supported,blocked,unsupported,raisedThreshold,closedDoor,nonflatSegments,problems,scope:'flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer'});
  console.log('C6_ROUTE_PROBE',r.group,samples,supported,blocked,unsupported,problems.length);
 }
-fs.writeFileSync(path.join(src,'support-route-probe.json'),JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:reg.referenceAB,groups,meaning:'Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee.'},null,2)+'\n');
+fs.writeFileSync(path.join(src,'support-route-probe.json'),JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:reg.referenceAB,groups,contacts,meaning:'Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee.'},null,2)+'\n');
