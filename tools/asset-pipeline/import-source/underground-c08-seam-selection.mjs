@@ -6,7 +6,7 @@ const paths=['tools/asset-pipeline/export-legacy/compile-legacy-world.mjs','src/
 const sources=paths.map(p=>{const b=execFileSync('git',['show',ref+':'+p]),f=path.join(pin,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b);return {path:p,sha256:sha(b)}});
 fs.writeFileSync(path.join(pin,'package.json'),'{"type":"module"}');
 const imp=i=>import(pathToFileURL(path.join(pin,paths[i])).href),{buildCompiledRegistry}=await imp(0),{SupportResourceRegistry}=await imp(4),{SupportIndex}=await imp(5),{parseCollisionSidecar,toSupportColliders}=await imp(6),{LocalWalkSim,WALK_METRES_PER_SECOND}=await imp(8);
-const revision=read(base+'c08-seam-revision.json'),source=read(base+'c08-seam-source.json'),reg=read(base+'registry-candidate.json');assert.equal(hash(base+'c08-seam-source.json'),revision.sourceReceiptSha256);assert.equal(hash(base+'registry-candidate.json'),'0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7');
+const prefix=process.argv.includes('--palace')?'c08-palace-seam':'c08-seam',revision=read(base+prefix+'-revision.json'),source=read(base+prefix+'-source.json'),reg=read(base+'registry-candidate.json');assert.equal(hash(base+prefix+'-source.json'),revision.sourceReceiptSha256);assert.equal(hash(base+'registry-candidate.json'),'0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7');
 const allAssets=new Map(reg.registryPayload.chunks.flatMap(c=>c.assets.map(a=>[a.assetId,a])));
 const coord=(f,p)=>f.rotation.map((r,i)=>r.reduce((s,v,j)=>s+v*p[j],f.translation[i])),yaw=q=>2*Math.atan2(q[2],q[3]),qz=t=>[0,0,Math.sin(t/2),Math.cos(t/2)],rot=(p,t)=>[Math.cos(t)*p[0]-Math.sin(t)*p[1],Math.sin(t)*p[0]+Math.cos(t)*p[1],p[2]],pose=(f,off=[0,0,0])=>({position:coord(f,off),rotation:qz(Math.atan2(f.rotation[1][0],f.rotation[0][0])),scale:[1,1,1]}),compose=(p,t)=>({position:rot(t.position,yaw(p.rotation)).map((v,i)=>v+p.position[i]),rotation:qz(yaw(p.rotation)+yaw(t.rotation)),scale:t.scale});
 const boundsTransform=(b,t)=>{const p=[b.min[0],b.max[0]].flatMap(e=>[b.min[1],b.max[1]].flatMap(n=>[b.min[2],b.max[2]].map(h=>rot([e,n,h],yaw(t.rotation)).map((v,i)=>v+t.position[i]))));return {min:[0,1,2].map(i=>Math.min(...p.map(v=>v[i]))),max:[0,1,2].map(i=>Math.max(...p.map(v=>v[i])))};};
@@ -37,8 +37,8 @@ for(const g of revision.groups){
  // exact canonical passage floor H0 with documented visual top -.02/-.001.
  const ix=new SupportIndex(),leases=new SupportResourceRegistry(ix,async u=>read('public'+u));
  const oldPose=pose(g.oldFrame),toBox=(lo,hi)=>({min:[lo[0],lo[2],-hi[1]],max:[hi[0],hi[2],-lo[1]]}),addWitness=(id,floors,colliders)=>{let v={schemaVersion:2,assetId:id,source:'detached canonical source witness only',frame:{space:'instance-local',axes:'THREE'},floors,colliders};let b=toSupportColliders(parseCollisionSidecar(v,id),id,oldPose,{domainId});for(let x of [...b.floors,...b.blockers])ix.insert(x);return [...b.floors,...b.blockers].map(x=>x.id);};
- const f=g.group==='river'?toBox([48,134,-.32],[55,146.04,0]):toBox([0,-30,-.981],[180,30,0]);
- const floorIds=addWitness('old-floor-'+g.group,[f],[]),closedIds=addWitness('old-closed-'+g.group,[],src.selected.map(s=>toBox(s.bounds.min,s.bounds.max)));
+ const f=g.group==='palace'?src.retainedFloors.map(s=>toBox(s.bounds.min,[s.bounds.max[0],s.bounds.max[1],-2.4])):[g.group==='river'?toBox([48,134,-.32],[55,146.04,0]):toBox([0,-30,-.981],[180,30,0])];
+ const floorIds=addWitness('old-floor-'+g.group,f,[]),closedIds=addWitness('old-closed-'+g.group,[],src.selected.filter(s=>g.group!=='palace'||s.solid).map(s=>toBox(s.bounds.min,s.bounds.max)));
  const closedRoute=walk(ix,domainId,g.worldRoute.slice(0,2)); // on river second point E55, wall stops; city second point N38
  assert(!closedRoute.pass&&closedRoute.blocked>0,JSON.stringify(closedRoute));
  for(const id of closedIds)ix.remove(id);
@@ -47,4 +47,4 @@ for(const g of revision.groups){
  const active=leases.activeLeaseCount,released=leases.releaseDomain(domainId);assert.equal(released,active);for(const id of floorIds)ix.remove(id);assert.equal(ix.size,0);assert.equal(leases.activeLeaseCount,0);
  results.push({group:g.group,ownerChunk:old.chunkId,closed:{compiledSha256:sha(JSON.stringify(closedCompiled)),originalChunkHash:sha(JSON.stringify(old)),route:closedRoute,default:true},open:{compiledSha256:sha(JSON.stringify(compiled)),chunkSha256:sha(JSON.stringify(opened)),manifestRefs,instances:opened.instances.length,assets:opened.assets.length,resources:[...resource.values()].sort((a,b)=>a.uri.localeCompare(b.uri)),sidecarsReadDirectlyFromDisk:true,route:openRoute,released},scope:'old source witness floor and original selected closed boxes only, exact candidate V/S leases; no old host cut or authority'});
 }
-console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:ref,sources,revisionSha256:hash(base+'c08-seam-revision.json'),results}));
+console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:ref,sources,revisionSha256:hash(base+prefix+'-revision.json'),results}));

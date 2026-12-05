@@ -2,14 +2,14 @@
 No original builder, selected registry or actual old wall is modified.
 Generate only C-owned assets and an explicit old-source replacement contract."""
 from pathlib import Path
-import importlib.util,math,json,collections
+import importlib.util,math,json,collections,sys
 import numpy as np
 import trimesh
 from shapely.geometry import box
 from shapely.ops import unary_union
 s=importlib.util.spec_from_file_location('legacy',Path(__file__).with_name('underground-r4-legacy-bridge.py'));G=importlib.util.module_from_spec(s);s.loader.exec_module(G)
 R,F,B,C,L=G.R,G.F,G.B,G.C,G.L
-BASE=B.SRC/'c6-pre';src=BASE/'c08-seam-source.json';data=C.read(src)
+BASE=B.SRC/'c6-pre';palace='--palace' in sys.argv;src=BASE/('c08-palace-seam-source.json' if palace else 'c08-seam-source.json');data=C.read(src)
 assert all(r['triangleCount']==12 for g in data['groups'] for r in g['records'])
 def diff(lo,hi,cl,ch):
     lo=np.array(lo);hi=np.array(hi);cl=np.maximum(lo,cl);ch=np.minimum(hi,ch)
@@ -59,11 +59,11 @@ def cut(g,origin):
     closed=[];parts=[]
     for row in g['selected']:
         lo=np.array(row['bounds']['min']);hi=np.array(row['bounds']['max']);closed.append(meshbox(lo,hi))
-        mat='iron' if row['material'] in ('iron','rust') else 'stone' if row['material'] in ('granite','stone') else 'rock'
+        mat='gold' if row['material']=='gold' else 'iron' if row['material'] in ('iron','rust') else 'stone' if row['material'] in ('granite','stone') else 'rock'
         fragments=diff(lo,hi,cl,ch)
         for a,b in fragments:
-            c=(a+b)/2-origin;m.box('rail-remnants' if '/east-rail/' in row['id'] else 'jambs',mat,*c,*(b-a),'blocker',tag=row['id'])
-        parts.append(dict(sourceId=row['id'],original=row['bounds'],fragments=[dict(min=a.tolist(),max=b.tolist()) for a,b in fragments],solid=row['solid'],retainedOverheadBlocker=True))
+            c=(a+b)/2-origin;m.box('rail-remnants' if '/east-rail/' in row['id'] else 'relief-remnants' if g['id']=='palace' and not row['solid'] else 'jambs',mat,*c,*(b-a),'decor' if g['id']=='palace' and not row['solid'] else 'blocker',tag=row['id'])
+        parts.append(dict(sourceId=row['id'],original=row['bounds'],fragments=[dict(min=a.tolist(),max=b.tolist()) for a,b in fragments],solid=row['solid'],retainedOverheadBlocker=bool(g['id']!='palace' or row['solid'])))
     m.extra.update(authority='unbound',oldSourceReplacement=True,oldSourceIds=[x['id'] for x in g['selected']],sourceSha256=C.sha(src.read_bytes()))
     result=emit(m);result.update(oldOrigin=origin.tolist(),sourceReplacement=parts,cut=g['cut'],oldDefaultClosed=True,selectors=g['records'])
     return result,closed,G.rotate_render(G.actual_mesh(name),np.eye(3),origin)
@@ -141,7 +141,7 @@ def tridata(ts):
 out=[]
 for g in data['groups']:
     group=g['id'];old=G.C.read(G.DEST/group/'adapter.json');rot,off=G.frame(group)
-    origin=np.array([55,140,0] if group=='river' else [76.5,30,0],float)
+    origin=np.array([55,140,0] if group=='river' else [15,87,-2.4] if group=='palace' else [76.5,30,0],float)
     patch,closed,opened=cut(g,origin)
     if group=='river':
         side=next(x for x in G.SIDE['sides'] if x['group']=='river')
@@ -149,6 +149,12 @@ for g in data['groups']:
         seg=old['segments'][0];connector=G.rotate_render(G.actual_mesh(seg['pack']),np.array(seg['localToOld']['rotation']),np.array(seg['localToOld']['translation']))
         conn=candidate(seg['pack'],True);conn.update(reuse=True,oldOrigin=seg['localToOld']['translation'])
         route=[[54,140,0],[55,140,0],[81,140,0],[54,140,0]];normal=np.array([1,0,0]);a=np.array([54,140,0])
+    elif group=='palace':
+        assert not g['unmatched'] and data['vaultClosed']
+        oldfloor=trimesh.util.concatenate([meshbox(x['bounds']['min'],x['bounds']['max']) for x in g['retainedFloors']])
+        seg=old['segments'][0];connector=G.rotate_render(G.actual_mesh(seg['pack']),np.array(seg['localToOld']['rotation']),np.array(seg['localToOld']['translation']))
+        conn=candidate(seg['pack'],True);conn.update(reuse=True,oldOrigin=seg['localToOld']['translation'])
+        route=[[13.65,87,-2.4],[15,87,-2.4],[35,87,-2.4],[13.65,87,-2.4]];normal=np.array([1,0,0]);a=np.array(route[0])
     else:
         f=g['unmatched'][0];assert len(g['unmatched'])==1 and f['bounds']['max'][2]<0
         oldfloor=meshbox(f['bounds']['min'],f['bounds']['max'])
@@ -162,4 +168,4 @@ for g in data['groups']:
     audit=F.ray_audit(full,[dict(id=group+'-full-old-seam-r2',points=route)])
     out.append(dict(group=group,domainId=G.GROUPS[group]['domain'],oldFrame=dict(rotation=rot.tolist(),translation=off.tolist()),sourcePatch=patch,connector=conn,existingNewMouth=old['replacement'],mouthManifest=candidate(old['replacement']['newPack'],True),existingAdapterSha256=C.sha((G.DEST/group/'adapter.json').read_bytes()),originalClosedRays=blocked,openTriangleAudit=audit,oldLocalRoute=route,worldRoute=[(rot@np.array(p)+off).tolist() for p in route],mountAllowed=False))
     print('C08_SEAM_R2',group,blocked,audit['rays'],flush=True)
-C.dump(BASE/'c08-seam-revision.json',dict(candidateOnly=True,mountAllowed=False,sourceReceiptSha256=C.sha(src.read_bytes()),groups=out,scope='Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection.'))
+C.dump(BASE/('c08-palace-seam-revision.json' if palace else 'c08-seam-revision.json'),dict(candidateOnly=True,mountAllowed=False,sourceReceiptSha256=C.sha(src.read_bytes()),groups=out,scope='Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection.'))
