@@ -12,7 +12,7 @@
 |D05|OFFLINE FRAME CONTRACT PASS / AB BINDING PENDING|47条已证路线、24226坐标点，ENH[-690,-250,750]–[432,308,796]；旧帧拒绝10041点，新西东候选帧覆盖全部，195重叠点双帧一致，12-byte原编解码最大误差5mm|原sky帧与锚点冻结；AB负责同逻辑域的显式版本/帧身份、原子切换与防陈旧包，不新增游戏域或授予通行；D/AB|
 |D06|D-P01 OFFLINE STABLE CONTENT / FRONTIER + HOST HOLD|D03/04/05实物与坐标回执串联；AB compiler实际编译160 sky分片/1211放置/219资产，独立学院variant唯一替换；原112放置首件、25房室、18闭动态、唯一原星台均保留；全资源摘要固定|112放置不能单独替代原子街区；闭frontier真实provider和版本帧绑定待AB准入；D-P01离线内容已交|
 |D07|REVISED GEOMETRY + S PASS / AUTHORITY HOLD|独立D07正典两叶/铰座修订，原0.0021m²门框重叠消除，722组姿态/3933闭门/1887开门；128m实际联合双向7686支撑净空/23040扫掠；压力两对新叶消除1cm固体重叠，3698位置组合，7770闭门射线、918分段支撑/2718扫掠，始终另一对闭；AB独立S和编译通过|原封闭默认不动；权限、真实压力/占用联锁与实际控制器AB准入后接；D07新旧互斥，详见d07-joint-pressure-receipt.json|
-|D08|PARTIAL / HOLD|原Tremor BSP、上层/货梯源证据保留；下层失败机库仍封闭|复用安全上层及D07绕行，未经真实支持不打开原cap；D|
+|D08|STATIC SOURCE + ROUTE S PASS / DYNAMIC HOLD|AB 1d631d36d实际95 BSP cell租约/7三角组，五条上层/机械层1829中心脚位全过、0阻挡/残留；植物区原65缺S点以原cell-0--1-0的12真实地板三角修复；货梯/机械层11333坐标样本、旧拒9070、候选低层帧5mm；原25槽/5实物接板路线保留|18动态门及model5货梯待AB已提交动态lease；低层帧待权威，原cap与失败机库封闭不动；D/AB|
 |D09|OFFLINE PARTIAL|R5四舰27.539m登舰路线、R5真实舰体/驾驶舱；D6 39房室19门户和远模缩减98.17%|将D07实体接廊、四舰实际泊位/返程和唯一shipId接合，舷窗共用外景；D|
 |D10|HOLD|35放置原首件、七闭门依赖、far/near互斥，D07新过渡可消费|待D07/08/09剩余与新选择/哈希；D-P02|
 |D11|INPUT DELIVERED / AB REVIEW|7c06e38d9 175源记录（14精确/50障碍/52动态/59 BSP）|只处理AB实际selector/geometry/state错误，不重造公共provider|
