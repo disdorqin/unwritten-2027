@@ -59,6 +59,7 @@ interface SliceState {
   anchors: Map<string, [number, number, number]>;
   nearbyInteraction: ReturnType<typeof findInteractable>;
   domainWorksets: DomainTransitionWorksets;
+  streaming: StreamingResources<unknown>;
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -97,6 +98,9 @@ function renderDiag(s: SliceState): void {
     + `yaw=${(pose.yaw * 180 / Math.PI).toFixed(1)}° grounded=${pose.grounded} blocked=${s.sim.blockedCount}\n`
     + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
     + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
+  const queue = s.streaming.lastFrameBudgetResult;
+  diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} completed=${queue?.completed ?? 0} `
+    + `overshoot=${queue?.overshootMs.toFixed(2) ?? 'n/a'}ms failed=${queue?.failures.length ?? 0}`;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -152,11 +156,14 @@ async function main(): Promise<void> {
 
     const support = new SupportIndex();
     const containers = new ContainerRegistry(host.app);
+    const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
+      frameBudget: { ms: 2, bytes: 512 * 1024 } });
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
     });
     host.deferCleanup(() => containers.clear());
+    host.deferCleanup(() => streaming.clear());
     host.deferCleanup(() => materials.clear());
     host.deferCleanup(() => render.destroy());
     const sampler = new FrameSampler(host.app);
@@ -168,6 +175,7 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
+      scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
       assetBaseUrl: sliceBase,
       fetchSidecar: async (uri) => {
         const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
@@ -254,6 +262,7 @@ async function main(): Promise<void> {
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
       domainWorksets: new DomainTransitionWorksets(),
+      streaming,
     };
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
@@ -360,6 +369,7 @@ async function main(): Promise<void> {
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
+      state.streaming.drainFrame();
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);

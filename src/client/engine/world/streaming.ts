@@ -22,6 +22,7 @@ import { planChunk } from '../../../../tools/voxel-tavern/town-blockout/engine-p
 import { ResourceCache } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/cache/resource-cache';
 import { BudgetQueue } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/streaming/budget-queue';
 import type { Resource, FrameBudget, Clock } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/core/contracts';
+import type { BudgetJob } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/streaming/budget-queue';
 
 export interface ResidencyPlan {
   chunkId: string;
@@ -84,6 +85,8 @@ export class StreamingResources<T> {
   readonly cache: ResourceCache<T>;
   readonly queue: BudgetQueue;
   readonly budget: FrameBudget;
+  private sequence = 0;
+  private lastDrainResult: ReturnType<BudgetQueue['drain']> | null = null;
 
   constructor(options: StreamingWorldOptions) {
     this.cache = new ResourceCache<T>(options.cacheBytes);
@@ -95,7 +98,50 @@ export class StreamingResources<T> {
   acquire(key: string) { return this.cache.acquire(key); }
 
   /** Drain cooperative work under this frame's budget; reports real overshoot. */
-  drainFrame() { return this.queue.drain(this.budget); }
+  drainFrame() {
+    this.lastDrainResult = this.queue.drain(this.budget);
+    return this.lastDrainResult;
+  }
+
+  /**
+   * Run a synchronous, indivisible engine stage at a frame boundary. Network
+   * fetch/decode remains owned by PlayCanvas Asset loading; this queue bounds
+   * the main-thread instantiation/scene-staging work after a container is ready.
+   */
+  scheduleFrameTask<R>(task: Omit<BudgetJob, 'id' | 'run' | 'cancel'> & {
+    id?: string; signal?: AbortSignal; run: () => R;
+  }): Promise<R> {
+    const id = task.id ?? `frame-task:${++this.sequence}`;
+    const { signal, run, ...budget } = task;
+    if (signal?.aborted) return Promise.reject(new DOMException('frame task aborted', 'AbortError'));
+    return new Promise<R>((resolve, reject) => {
+      const removeAbort = () => signal?.removeEventListener('abort', onAbort);
+      const onAbort = () => {
+        if (!this.queue.cancel(id)) {
+          removeAbort();
+          reject(new DOMException('frame task aborted', 'AbortError'));
+        }
+      };
+      const job: BudgetJob = {
+        ...budget,
+        id,
+        run: () => {
+          removeAbort();
+          try { resolve(run()); } catch (error) { reject(error); throw error; }
+        },
+        cancel: () => {
+          removeAbort();
+          reject(new DOMException('frame task cancelled', 'AbortError'));
+        },
+      };
+      if (!this.queue.enqueue(job)) {
+        reject(new Error(`duplicate or invalid frame task ${id}`));
+        return;
+      }
+      signal?.addEventListener('abort', onAbort, { once: true });
+      if (signal?.aborted) onAbort();
+    });
+  }
 
   /** Store an uploaded resource; caller keeps ownership until this succeeds. */
   put(key: string, resource: Resource<T>): boolean { return this.cache.put(key, resource); }
@@ -105,6 +151,8 @@ export class StreamingResources<T> {
 
   get bytes(): number { return this.cache.bytes; }
   get pending(): number { return this.queue.pending; }
+  get lastFrameBudgetResult(): ReturnType<BudgetQueue['drain']> | null { return this.lastDrainResult; }
+  clear(): void { this.queue.clear(); this.cache.clear(); this.lastDrainResult = null; }
 }
 
 export type { PerfChunk, PerfFoot, PerfTier, PerfPolicy, ChunkDescriptor, Resource, FrameBudget };

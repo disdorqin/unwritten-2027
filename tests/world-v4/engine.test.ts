@@ -49,6 +49,33 @@ test('resources: pinned lease cannot be evicted; overshoot is reported', () => {
   assert.ok(drained.overshootMs >= 15); // real overshoot not hidden
 });
 
+test('A35 frame queue runs real synchronous scene-stage tasks under frame budget and cancels stale work', async () => {
+  const resources = new StreamingResources<string>({
+    cacheBytes: 1024,
+    frameBudget: { ms: 2, bytes: 16 },
+    clock: { now: () => 0 },
+  });
+  let ran = 0;
+  const result = resources.scheduleFrameTask({ id: 'chunk-1:placement-1', priority: 100,
+    bytes: 0, estimatedMs: 0.25, run: () => ++ran });
+  assert.equal(ran, 0, 'staging is deferred until the host tick drains its budget queue');
+  assert.equal(resources.pending, 1);
+  const frame = resources.drainFrame();
+  assert.equal(frame.completed, 1);
+  assert.equal(await result, 1);
+  assert.equal(resources.lastFrameBudgetResult?.pending, 0);
+
+  const controller = new AbortController();
+  const stale = resources.scheduleFrameTask({ id: 'stale-placement', priority: 1,
+    bytes: 0, estimatedMs: 0.25, signal: controller.signal, run: () => ++ran });
+  controller.abort();
+  await assert.rejects(stale, (error: Error) => error.name === 'AbortError');
+  assert.equal(resources.pending, 0, 'cancelled work is removed from the queue');
+  resources.drainFrame();
+  assert.equal(ran, 1, 'cancelled stale work never runs after a later frame drain');
+  resources.clear();
+});
+
 test('physics: support query returns highest walkable surface, never drives state', () => {
   const idx = new SupportIndex();
   idx.insert({ id: 'ground', canonicalId: 'uw:ground', footprint: { west: 0, east: 10, south: 0, north: 10 }, topH: 0, bottomH: -0.4, walkable: true });

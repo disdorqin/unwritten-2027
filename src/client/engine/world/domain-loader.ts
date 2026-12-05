@@ -93,6 +93,9 @@ export interface DomainLoaderDeps {
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
+  /** Optional frame-budgeted PlayCanvas entity instantiation stage. */
+  scheduleVisualInstance?: (task: { id: string; priority: number; bytes: number; estimatedMs: number;
+    signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
 }
 
 export interface DomainStreamRequest {
@@ -311,12 +314,31 @@ export class DomainLoader {
         continue;
       }
       if (generation !== slot.generation) throw new LoadCancelledError(`mount ${chunk.chunkId} superseded during load`);
-      if (!this.deps.containers.acquire(resolvedKey)) throw new Error(`container lease failed for ${asset.assetId}`);
 
-      let visual: Entity;
-      try { visual = container.instantiate(`${inst.instanceId}:visual`); }
-      catch (err) { this.deps.containers.release(resolvedKey); throw err; }
-      staged.loads.push({ key: resolvedKey, entry: container, visual });
+      const makeVisual = () => {
+        if (!this.deps.containers.acquire(resolvedKey)) throw new Error(`container lease failed for ${asset.assetId}`);
+        try {
+          const visual = container.instantiate(`${inst.instanceId}:visual`);
+          staged.loads.push({ key: resolvedKey, entry: container, visual });
+          return visual;
+        } catch (err) {
+          this.deps.containers.release(resolvedKey);
+          throw err;
+        }
+      };
+      const visual = this.deps.scheduleVisualInstance
+        ? await this.deps.scheduleVisualInstance({
+          id: `${chunk.chunkId}:${generation}:${inst.instanceId}:instantiate`,
+          priority: staged.lod === 0 ? 100 : 10,
+          // The GLB has already been fetched/decoded by PlayCanvas. Instantiation
+          // creates scene entities, so its scheduler byte cost is zero; LOD
+          // encoded bytes are tracked separately by ContainerRegistry.
+          bytes: 0,
+          estimatedMs: 0.25,
+          signal,
+          run: makeVisual,
+        })
+        : makeVisual();
 
       // Collision S is independent of visual V. A same-manifest LOD swap
       // reuses the old per-placement colliders and never removes/reinserts S.
