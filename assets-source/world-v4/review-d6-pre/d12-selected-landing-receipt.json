@@ -1,0 +1,535 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "registrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "sourceCommit": "8c7bc255de7b922182d6c03839e7f47690728e10",
+  "rows": [
+    {
+      "candidateDomain": "candidate-x01",
+      "sourceIndexSha256": "3dc546f95120939f347f2cdb6a7edbb5aff527f86d31005a96013193e8964333",
+      "gridSha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+      "facilityDoor": "facility-15-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 65,
+      "facilityEndActualENH": [
+        382,
+        329.6,
+        22.0899154022336
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 583.6000000000001,
+          "floorHeadPairs": 3762,
+          "sweepRays": 11277
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 599.6,
+          "floorHeadPairs": 4242,
+          "sweepRays": 12717
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.010154276633421944,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x01",
+        "frame": {
+          "id": "candidate-x01/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 48,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -1
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 2590,
+        "oldDomain": "alien-red-landing",
+        "oldOrigin": {
+          "east": 0,
+          "north": 0,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          88.24602508544922
+        ],
+        "oldReturn": [
+          80,
+          64,
+          88.24602508544922
+        ],
+        "newLanding": [
+          64,
+          64,
+          22.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          22.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          22
+        ],
+        "heightDifferenceM": 66.24602508544922,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    },
+    {
+      "candidateDomain": "candidate-x02",
+      "sourceIndexSha256": "7df1bb33d39904aebb1a8967aa451de201371d17e3244bd272151ae71819a529",
+      "gridSha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79",
+      "facilityDoor": "facility-15-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 42,
+      "facilityEndActualENH": [
+        382,
+        349.6,
+        31.0899154022336
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 603.6000000000001,
+          "floorHeadPairs": 3882,
+          "sweepRays": 11637
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 619.6,
+          "floorHeadPairs": 4362,
+          "sweepRays": 13077
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.010154276633421944,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x02",
+        "frame": {
+          "id": "candidate-x02/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 49,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -1
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 2656,
+        "oldDomain": "alien-red-quarry",
+        "oldOrigin": {
+          "east": 1024,
+          "north": 1024,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          75.8570556640625
+        ],
+        "oldReturn": [
+          80,
+          64,
+          72.24725341796875
+        ],
+        "newLanding": [
+          64,
+          64,
+          31.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          31.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          31
+        ],
+        "heightDifferenceM": 41.24725341796875,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    },
+    {
+      "candidateDomain": "candidate-x03",
+      "sourceIndexSha256": "b06ce32cb4c4d14d8311bff86c852bbb0f8a6095283ea02f266f68aa1b7c8ae4",
+      "gridSha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+      "facilityDoor": "facility-14-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 84,
+      "facilityEndActualENH": [
+        406.8,
+        405.6,
+        21.07989989221096
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 683.9313708498987,
+          "floorHeadPairs": 4377,
+          "sweepRays": 13122
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 699.9313708498985,
+          "floorHeadPairs": 4857,
+          "sweepRays": 14562
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.011963620781898499,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x03",
+        "frame": {
+          "id": "candidate-x03/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 34,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -1
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 3585,
+        "oldDomain": "alien-garden-dome",
+        "oldOrigin": {
+          "east": 0,
+          "north": 0,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          42.52898406982422
+        ],
+        "oldReturn": [
+          80,
+          64,
+          42.352787017822266
+        ],
+        "newLanding": [
+          64,
+          64,
+          21.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          21.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          21
+        ],
+        "heightDifferenceM": 21.352787017822266,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    },
+    {
+      "candidateDomain": "candidate-x04",
+      "sourceIndexSha256": "82638bf344011abf893640f5a1b820283e44a7df0ac8a7d71c9273d139888b2d",
+      "gridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+      "facilityDoor": "facility-15-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 78,
+      "facilityEndActualENH": [
+        390,
+        393.6,
+        28.0899154022336
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 655.6000000000001,
+          "floorHeadPairs": 4194,
+          "sweepRays": 12573
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 671.6,
+          "floorHeadPairs": 4674,
+          "sweepRays": 14013
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.05090909242630204,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x04",
+        "frame": {
+          "id": "candidate-x04/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 59,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -1
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 3773,
+        "oldDomain": "alien-garden-isles",
+        "oldOrigin": {
+          "east": 768,
+          "north": 768,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          57.8808708190918
+        ],
+        "oldReturn": [
+          80,
+          64,
+          57.13731384277344
+        ],
+        "newLanding": [
+          64,
+          64,
+          28.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          28.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          28
+        ],
+        "heightDifferenceM": 29.137313842773438,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    },
+    {
+      "candidateDomain": "candidate-x05",
+      "sourceIndexSha256": "a7c4112121117ded7135f13a380b5f2f843f5e60d2d827326cbc3a93566d3a53",
+      "gridSha256": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb",
+      "facilityDoor": "facility-14-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 76,
+      "facilityEndActualENH": [
+        408.8,
+        407.6,
+        26.07989989221096
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 687.9313708498987,
+          "floorHeadPairs": 4401,
+          "sweepRays": 13194
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 703.9313708498985,
+          "floorHeadPairs": 4881,
+          "sweepRays": 14634
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.011963620781898499,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x05",
+        "frame": {
+          "id": "candidate-x05/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 45,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -2
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 2834,
+        "oldDomain": "alien-signal-relay",
+        "oldOrigin": {
+          "east": 0,
+          "north": 0,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          42.08064651489258
+        ],
+        "oldReturn": [
+          80,
+          64,
+          41.425689697265625
+        ],
+        "newLanding": [
+          64,
+          64,
+          26.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          26.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          26
+        ],
+        "heightDifferenceM": 15.425689697265625,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    },
+    {
+      "candidateDomain": "candidate-x06",
+      "sourceIndexSha256": "7b2fa167adcc0608d93546f88c642ac1e554441bc828a8ff476b4613c19b180a",
+      "gridSha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
+      "facilityDoor": "facility-14-entry-leaf",
+      "closedRays": 9,
+      "openRays": 9,
+      "otherDoorsClosed": true,
+      "nearActualMeshCount": 98,
+      "facilityEndActualENH": [
+        392.8,
+        393.6,
+        25.07989989221096
+      ],
+      "paths": [
+        {
+          "id": "pad-facility-interior",
+          "routeLengthM": 767.9313708498987,
+          "floorHeadPairs": 4881,
+          "sweepRays": 14634
+        },
+        {
+          "id": "facility-pad-return-strip",
+          "routeLengthM": 783.9313708498985,
+          "floorHeadPairs": 5361,
+          "sweepRays": 16074
+        }
+      ],
+      "maxStepM": 0.07000000029802322,
+      "maxShoulderDeltaM": 0.05999999999999872,
+      "originalAndCandidateAnchors": {
+        "candidateDomain": "candidate-x06",
+        "frame": {
+          "id": "candidate-x06/frame-local-v1",
+          "width": 512,
+          "depth": 512,
+          "height": 43,
+          "origin": {
+            "east": 0,
+            "north": 0,
+            "height": -1
+          },
+          "scale": {
+            "east": 1,
+            "north": 1,
+            "height": 1
+          }
+        },
+        "routeAndPoiCoordinateSamples": 5956,
+        "oldDomain": "alien-signal-observatory",
+        "oldOrigin": {
+          "east": 1024,
+          "north": 512,
+          "height": 0
+        },
+        "oldEntry": [
+          64,
+          64,
+          52.33842468261719
+        ],
+        "oldReturn": [
+          80,
+          64,
+          52.13751220703125
+        ],
+        "newLanding": [
+          64,
+          64,
+          25.07
+        ],
+        "newReturnCandidate": [
+          64,
+          64,
+          25.07
+        ],
+        "newSurveyStripEnd": [
+          80,
+          64,
+          25
+        ],
+        "heightDifferenceM": 27.13751220703125,
+        "portalAuthority": null,
+        "frameGenerationAuthority": null
+      }
+    }
+  ],
+  "total": {
+    "routeLengthM": 8061.188225099391,
+    "floorHeadPairs": 53874,
+    "sweepRays": 161514,
+    "closedRays": 54,
+    "openRays": 54,
+    "wireSamples": 21394
+  },
+  "scope": "selected actual near GLBs, six main landing to facility and return routes with candidate 16m strip; other doors default closed. Existing auxiliary route evidence not repeated. Original candidate return at pad remains unchanged; strip end is diagnostic, not new authority.",
+  "sourceOld": "r6-old-return-receipt.json and r6-old-return-isles-detour.json",
+  "sourceNew": "r6-candidate-return-strip.json",
+  "frame": "d12-local-frames.json",
+  "limits": [
+    "no continuous capsule CCD, no production mount",
+    "not all auxiliary POIs or facility door sweep certified in this test",
+    "spherical seam remains separate C terrain ownership"
+  ]
+}

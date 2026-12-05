@@ -16,13 +16,13 @@
 |D09|REVISED FOUR-SHIP GEOMETRY + S PASS / HOST HOLD|D07港口[256,422,-6]→四舰真实驾驶舱及返程，15312支撑净空/45864扫掠、60闭门射线；6cm外移真实铰轴+固定铰座，95025网格/28832实体盒检查、轴承外0接触；AB 32 collider/720开放/12闭门/12非目标闭门/0残留；原舷窗共用外景、原舰体/唯一shipId保留|新旧门互斥、铰座近V及独立S；实际占用/压力/舰船租约/渲染性能待AB，总装D10；D|
 |D10|D-P02 OFFLINE STABLE SELECTION / HOST HOLD|AB 63e534688实际编译62分片394放置131资产，39组328房室放置/19默认闭门户，38首件+7边界闭门；四舰各22近/8远，独立S同组，D07/08/09真实增量唯一互斥；9份d10-stable-station回执、原封闭版本保留|实际旧正典墙原子替换、完整S源消费/权限/气闸联锁/双访客及真实加载待总控AB_A64；D-P02离线包交付|
 |D11|INPUT DELIVERED / AB REVIEW|7c06e38d9 175源记录（14精确/50障碍/52动态/59 BSP）|只处理AB实际selector/geometry/state错误，不重造公共provider|
-|D12|OFFLINE PARTIAL|3349fe438旧六返程及浮岛绕行、新六16m接带2898/2898支撑和净空，17280扫掠；D18旧12锚复核|旧/新高度差15–66m，原旧锚不动；真实POI与球面接续仍未批准|
+|D12|LOCAL CONTENT + FRAME PASS / SPHERE HOLD|六区实际冻结GLB主落点→设施内舱→原路返→16m接带，8061m、53874支撑/净空对、161514扫掠、54/54闭门/开门射线，21,394候选帧样本+旧12锚5mm；原X04旧浮岛绕行保留|原旧H及E80/N64不动，新候选return仍在pad；接带终点只作实测；六区球面接续D18另验，AB权限/实际host待准入|
 |D13|HOLD|704冻结总选集，原候选资源数据仍有效|D06/10/12稳定版、D02/D07原替代互斥后形成D-P03；D|
 |D14|OFFLINE PASS|c4dca64d9 固定IR Apache2纯源码闭包、LICENSE/NOTICE/UPSTREAM|不引第二运行时；D|
 |D15|OFFLINE PASS|b597be274：实际复现旋转origin错误残差16216m和参考系环；修复后2×10000重定位、误差测试0，参考图环负例通过|生产GPU渲染坐标由AB接；D|
 |D16|OFFLINE PASS|c4dca64d9/913e7f90b 同一20Hz 6DoF积分、惯性、姿态、燃料、捕获；原三紧凑夹具通过|正式输入/权限与共享tick由AB|
 |D17|OFFLINE PASS|913e7f90b：一个三体500km物理配置、星图/解析轨道、独立body-fixed survey，原12址保护|物理配置不等于最终游戏航程，AB须统一共享时钟|
-|D18|VERTICAL PASS / FULL HOLD|a863bb917、913e7f90b：实消费C17原生WASM/真实三角，75/75样本、旧12锚，三条实飞降返；448672 tick、120步、6534近地扫掠、三穿地负例；收据d18-physical-expedition-receipt.json|三条各自隔离图+4m测试chart，非三域同时运行；未验舰体/POI/水体/完整人控，旧新几何接口与权限仍HOLD|
+|D18|VERTICAL PASS / FULL HOLD|a863bb917、913e7f90b：实消费C17原生WASM/真实三角，75/75样本、旧12锚，三条实飞降返；448672 tick、120步、6534近地扫掠、三穿地负例；收据d18-physical-expedition-receipt.json|三条各自隔离图+4m测试chart；C17六真实候选站点1536边界样本+POI/接带，pad对齐仍边缘-80.068~+30.899m，六直拼拒绝；需要C单canonical authored patch合成及S/V排他，未验舰体/水体/完整人控，权限HOLD|
 |D19|PURE VERTICAL DELIVERED / D-P04完整HOLD|913e7f90b PHYSICAL-EXPEDITION.md，图模型不可变、host起始tick；14/14纯计算回归和4/4跨C地形用例|C17/AB统一正式host、物理尺度长航程6436–8808模拟秒、实际多访客/地面权限和POI；禁止个人独立时钟/第二服|
 |D20|OFFLINE PASS|2f87ac1b6 原创20Hz四舰/真实弹体/护盾/AI/三波护航|不复制AGPL；实际难度后续|
 |D21|OFFLINE PASS|207846d9f 609/623tick两胜，140tick失败负例，实际飞行dock读回，幂等候选意图；零命中挂机胜利不计个人解锁|AB唯一奖励/权限账本；协作贡献规则后续调整|
