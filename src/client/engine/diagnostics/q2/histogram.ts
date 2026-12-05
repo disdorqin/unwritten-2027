@@ -17,6 +17,7 @@ export interface HistogramStats {
   over25: number;
   over50: number;
   over100: number;
+  bins: readonly HistogramBin[];
 }
 
 function validBuckets(buckets: readonly number[]): boolean {
@@ -94,6 +95,7 @@ export class FixedHistogram {
       over25: this.over25Value,
       over50: this.over50Value,
       over100: this.over100Value,
+      bins: this.bins(),
     };
   }
 
