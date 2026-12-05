@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "body": "red",
+      "ring": {
+        "planet": "red",
+        "vertices": 30720,
+        "triangles": 57600,
+        "minVertexRadiusM": 503190.2821888869,
+        "maxVertexRadiusM": 503514.41882876225,
+        "maxAdmittedRadiusM": 517000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 503410.3684868222,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102"
+    },
+    {
+      "site": "candidate-x02",
+      "body": "red",
+      "ring": {
+        "planet": "red",
+        "vertices": 32768,
+        "triangles": 61440,
+        "minVertexRadiusM": 502959.9192022663,
+        "maxVertexRadiusM": 503072.5715214185,
+        "maxAdmittedRadiusM": 517000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 503014.2546681872,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5"
+    },
+    {
+      "site": "candidate-x03",
+      "body": "garden",
+      "ring": {
+        "planet": "garden",
+        "vertices": 30720,
+        "triangles": 57600,
+        "minVertexRadiusM": 501737.3818207552,
+        "maxVertexRadiusM": 501815.13088298636,
+        "maxAdmittedRadiusM": 509000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 501799.9489229893,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd"
+    },
+    {
+      "site": "candidate-x04",
+      "body": "garden",
+      "ring": {
+        "planet": "garden",
+        "vertices": 32768,
+        "triangles": 61440,
+        "minVertexRadiusM": 501813.62134625315,
+        "maxVertexRadiusM": 501905.04711771884,
+        "maxAdmittedRadiusM": 509000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 501907.2975220289,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a"
+    },
+    {
+      "site": "candidate-x05",
+      "body": "silent",
+      "ring": {
+        "planet": "silent",
+        "vertices": 30720,
+        "triangles": 57600,
+        "minVertexRadiusM": 501346.5605272972,
+        "maxVertexRadiusM": 501446.6779361794,
+        "maxAdmittedRadiusM": 507000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 501427.0962388544,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561"
+    },
+    {
+      "site": "candidate-x06",
+      "body": "silent",
+      "ring": {
+        "planet": "silent",
+        "vertices": 32768,
+        "triangles": 61440,
+        "minVertexRadiusM": 501249.96950425627,
+        "maxVertexRadiusM": 501312.30888280657,
+        "maxAdmittedRadiusM": 507000,
+        "mountAllowed": false
+      },
+      "authoredRadiusUpperM": 501281.96953187144,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e"
+    }
+  ],
+  "source": {
+    "C17": "ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7",
+    "wasmSha256": "5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d",
+    "radiusM": 500000,
+    "reliefM": {
+      "red": 17000,
+      "garden": 9000,
+      "silent": 7000
+    }
+  },
+  "overboundRejected": true,
+  "invalidIndexRejected": true,
+  "admittedGeometryOnly": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "native": [
+    {
+      "body": "red",
+      "patches": 18,
+      "vertices": 76050,
+      "triangles": 147456,
+      "maxVertexRadiusM": 504705.87794824323,
+      "maxAdmittedRadiusM": 517000
+    },
+    {
+      "body": "garden",
+      "patches": 18,
+      "vertices": 76050,
+      "triangles": 147456,
+      "maxVertexRadiusM": 502370.79203204584,
+      "maxAdmittedRadiusM": 509000
+    },
+    {
+      "body": "silent",
+      "patches": 18,
+      "vertices": 76050,
+      "triangles": 147456,
+      "maxVertexRadiusM": 501766.54769404297,
+      "maxAdmittedRadiusM": 507000
+    }
+  ]
+}

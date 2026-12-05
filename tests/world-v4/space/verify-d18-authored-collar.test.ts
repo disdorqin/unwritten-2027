@@ -13,6 +13,7 @@ import {SITES,createSystem,siteWorld,worldToSite,fixedFrame,COMPACT_MODEL,getFli
 import {PHYSICAL_PLANETS} from '../../../tools/asset-pipeline/import-source/sky-space-core/physical-expedition.ts';
 import {directionToFace} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/universe/regions.ts';
 import {vec3,universeToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
+import {verifyRadialMesh,ENVELOPE_SOURCE} from '../../../tools/asset-pipeline/import-source/sky-space-core/planet-envelope.ts';
 import {surveyRing} from './d18-ring-route-proof.ts';
 import {C_PROFILE} from '../../../tools/asset-pipeline/import-source/sky-space-core/terrain-bridge.ts';
 type V=[number,number,number];
@@ -52,7 +53,7 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
  const cReceipt=execFileSync('git',['-C',cRoot,'show',pinned+':assets-source/world-v4/research/space-terrain-lab/c17-site-composition-test-receipt.txt'],{encoding:'utf8'});
  const expected=new Map(cReceipt.split(/\r?\n/).filter(l=>l.startsWith('SEAMS ')).map(l=>{const m=l.match(/^SEAMS (\S+) (\{.*\})$/)!;return [m[1],JSON.parse(m[2])];}));
  assert.equal(expected.size,6);
- const rows=[],bodyChecks=[],ringRoutes=[],inputs=SITES.filter(s=>s.kind==='candidate').map(s=>({s,...inputFor(s)}));
+ const rows=[],bodyChecks=[],ringRoutes=[],envelopeRows=[],inputs=SITES.filter(s=>s.kind==='candidate').map(s=>({s,...inputFor(s)}));
  const sites=inputs.map(({s,input})=>({id:s.id,planet:s.planet,entry:s.entry,return:s.return,lat:s.lat,lon:s.lon,bodyFixedAnchorRadius:dot(input.anchor,input.up)}));
  const model={revision:'d18-authored-six-frame-offline-v1',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,segmentClear:()=>false}};
  const graph=createSystem(model),oldGraph=createSystem();
@@ -66,6 +67,24 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
   try{
    for(const d of inputs.filter(d=>d.s.planet===body)){const comp=await M.createSiteComposition(api,d.input);comps.push({...d,comp});}
    assert.equal(comps.length,2);
+   if(process.env.UW_D19_ENVELOPE==='1'){
+    const native=[];
+    for(const level of [0,6,12])for(let face=0;face<6;face++){
+     const n=2**level,i=Math.floor(n/2),j=Math.floor(n/3),p=api.patch({face,level,i,j},65);
+     native.push(verifyRadialMesh(body,p));
+    }
+    assert.equal(native.length,18);
+    for(const {comp,input,s} of comps){
+     const ring=verifyRadialMesh(body,comp.mesh);
+     const a=read(review+'d19-approach-'+s.id+'.json'),v=a.actualMaxENH,l=a.actualMinENH;
+     // All authored geometry lies in this measured actual vertex AABB.
+     // Norm is convex, so its maximum over the box occurs at a corner.
+     const authoredRadius=Math.max(...[l[0],v[0]].flatMap(e=>[l[1],v[1]].flatMap(n=>[l[2],v[2]].map(h=>Math.hypot(...comp.chartPoint(e,n,h))))));
+     assert(authoredRadius<ring.maxAdmittedRadiusM);
+     envelopeRows.push({site:s.id,body,ring,authoredRadiusUpperM:authoredRadius,sourceDigest:comp.sourceDigest,meshHash:comp.meshHash});
+    }
+    console.log('D19_ENVELOPE_NATIVE '+JSON.stringify({body,patches:native.length,vertices:native.reduce((n,r)=>n+r.vertices,0),triangles:native.reduce((n,r)=>n+r.triangles,0),maxVertexRadiusM:Math.max(...native.map(r=>r.maxVertexRadiusM)),maxAdmittedRadiusM:ENVELOPE_SOURCE.radiusM+ENVELOPE_SOURCE.reliefM[body]}));
+   }
    const seen=new Set<string>();
    for(const {comp} of comps)for(const r of comp.coverage.coveredRegions){const k=[r.face,r.level,r.i,r.j].join(':');assert(!seen.has(k),'overlapping site selection on same body');seen.add(k);}
    const owns=(c:any,d:V)=>{const f=directionToFace(vec3(...d)),n=2**c.coverage.level,u=(f.u+1)*n/2,v=(f.v+1)*n/2;return f.face===c.coverage.face&&u>=c.coverage.i0&&u<=c.coverage.i1+1&&v>=c.coverage.j0&&v<=c.coverage.j1+1;};
@@ -105,6 +124,12 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
   }finally{for(const x of comps)x.comp.dispose();api.dispose();}
  }
  assert.equal(rows.length,6);
+ if(process.env.UW_D19_ENVELOPE==='1'){
+  assert.equal(envelopeRows.length,6);
+  assert.throws(()=>verifyRadialMesh('red',{origin:[517000,0,0],positions:[1,0,0,0,1,0,0,0,1],indices:[0,1,2]}),/outside/);
+  assert.throws(()=>verifyRadialMesh('red',{origin:[500000,0,0],positions:[0,0,0,0,1,0,0,0,1],indices:[0,1,3]}),/index/);
+  console.log('D19_ENVELOPE '+JSON.stringify({rows:envelopeRows,source:ENVELOPE_SOURCE,overboundRejected:true,invalidIndexRejected:true,admittedGeometryOnly:true,candidateOnly:true,mountAllowed:false}));
+ }
  if(process.env.UW_D18_RING_SURVEY==='1'){assert.equal(ringRoutes.length,6);assert(ringRoutes.every(r=>r.route&&r.route.maxRingTriangleSlopeDegrees<=30&&r.route.maxStepM<=.18));assert(ringRoutes.filter(r=>r.steepTriangleCount>0).every(r=>r.steepRejected));}
  console.log('D18_C_COMPOSE '+JSON.stringify({C17:pinned,sourceTree,DSource:dRef,rows,bodyChecks,totalRouteAndPoiSamples:rows.reduce((n,r)=>n+r.routeAndPoiSamples,0),totalGraphSamples:rows.reduce((n,r)=>n+r.graphSamples,0),maxGraphErrorM:Math.max(...rows.map(r=>r.maxGraphErrorM)),singleSixSiteGraph:true,maxGroundM:Math.max(...rows.map(r=>r.maxGroundM)),mountAllowed:false,candidateOnly:true,limits:['local chart terrain underneath existing D route/POI; actual local geometry D12 separate','no production host or water/hull/occupancy proof','steep transition triangles require explicit route/slope gate','same-body dispatch must be exclusive; unready site never falls back to native support']}));
 });
