@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.lamps",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

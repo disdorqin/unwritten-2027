@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-well",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        5.84,
+        -5,
+        -15
+      ],
+      "max": [
+        6.16,
+        0,
+        -9
+      ]
+    },
+    {
+      "min": [
+        11.84,
+        -5,
+        -15
+      ],
+      "max": [
+        12.16,
+        0,
+        -9
+      ]
+    },
+    {
+      "min": [
+        6,
+        -5,
+        -15.16
+      ],
+      "max": [
+        12,
+        0,
+        -14.84
+      ]
+    },
+    {
+      "min": [
+        6,
+        -5,
+        -9.16
+      ],
+      "max": [
+        12,
+        0,
+        -8.84
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

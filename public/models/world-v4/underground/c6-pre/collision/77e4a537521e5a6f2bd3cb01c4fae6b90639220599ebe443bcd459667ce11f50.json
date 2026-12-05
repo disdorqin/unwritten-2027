@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.palace-processional-linked.shell.cross-wall",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -32.15
+      ],
+      "max": [
+        12,
+        7.8,
+        -31.85
+      ]
+    },
+    {
+      "min": [
+        16,
+        0,
+        -32.15
+      ],
+      "max": [
+        28,
+        7.8,
+        -31.85
+      ]
+    },
+    {
+      "min": [
+        12,
+        2.8,
+        -32.15
+      ],
+      "max": [
+        16,
+        7.8,
+        -31.85
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

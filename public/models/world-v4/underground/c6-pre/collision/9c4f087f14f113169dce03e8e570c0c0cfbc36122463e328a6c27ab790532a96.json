@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-vein-iron",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.1348860263824463,
+        -0.08224594593048096,
+        -0.675605297088623
+      ],
+      "max": [
+        1.1550440788269043,
+        1.5963013172149658,
+        0.5353818535804749
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

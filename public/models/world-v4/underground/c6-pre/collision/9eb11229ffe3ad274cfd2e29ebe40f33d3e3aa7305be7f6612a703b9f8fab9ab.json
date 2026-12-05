@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.roof",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        -0.25,
+        5.83,
+        -10.25
+      ],
+      "max": [
+        8.25,
+        6.15,
+        0.25
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.engine-cap",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        42.74,
+        5.3,
+        -31.2228
+      ],
+      "max": [
+        44.26,
+        5.9,
+        -29.7772
+      ]
+    },
+    {
+      "min": [
+        42.74,
+        5.3,
+        -42.2228
+      ],
+      "max": [
+        44.26,
+        5.9,
+        -40.7772
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.river-transfer.shell.shell",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -0.175
+      ],
+      "max": [
+        28,
+        7,
+        0.175
+      ]
+    },
+    {
+      "min": [
+        0,
+        0,
+        -22.175
+      ],
+      "max": [
+        28,
+        7,
+        -21.825
+      ]
+    },
+    {
+      "min": [
+        -0.175,
+        0,
+        -4
+      ],
+      "max": [
+        0.175,
+        7,
+        0
+      ]
+    },
+    {
+      "min": [
+        -0.175,
+        0,
+        -22
+      ],
+      "max": [
+        0.175,
+        7,
+        -8
+      ]
+    },
+    {
+      "min": [
+        27.825,
+        0,
+        -4
+      ],
+      "max": [
+        28.175,
+        7,
+        0
+      ]
+    },
+    {
+      "min": [
+        27.825,
+        0,
+        -22
+      ],
+      "max": [
+        28.175,
+        7,
+        -8
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

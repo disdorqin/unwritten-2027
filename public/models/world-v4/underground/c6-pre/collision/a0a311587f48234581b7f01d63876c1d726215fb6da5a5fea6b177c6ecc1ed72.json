@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-crystal-return-linked.shell.south",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        10,
+        -0.22,
+        -5
+      ],
+      "max": [
+        14,
+        0,
+        0
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

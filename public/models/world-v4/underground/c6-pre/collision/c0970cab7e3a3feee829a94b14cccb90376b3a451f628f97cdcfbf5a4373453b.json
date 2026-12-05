@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.palace-processional-linked.shell.nave",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        8,
+        -0.22,
+        -32
+      ],
+      "max": [
+        20,
+        0,
+        -8
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        8,
+        7.8,
+        -32
+      ],
+      "max": [
+        10,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        10,
+        7.8,
+        -32
+      ],
+      "max": [
+        12,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        12,
+        7.8,
+        -32
+      ],
+      "max": [
+        14,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        14,
+        7.8,
+        -32
+      ],
+      "max": [
+        16,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        16,
+        7.8,
+        -32
+      ],
+      "max": [
+        18,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        18,
+        7.8,
+        -32
+      ],
+      "max": [
+        20,
+        8.2,
+        -8
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

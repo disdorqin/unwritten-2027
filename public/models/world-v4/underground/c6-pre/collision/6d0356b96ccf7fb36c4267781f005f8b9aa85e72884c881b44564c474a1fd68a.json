@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.guard-vault-ring.shell.arena",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        8,
+        -0.22,
+        -29
+      ],
+      "max": [
+        28,
+        0,
+        -8
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        8,
+        8.2,
+        -29
+      ],
+      "max": [
+        11,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        11,
+        8.2,
+        -29
+      ],
+      "max": [
+        14,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        14,
+        8.2,
+        -29
+      ],
+      "max": [
+        17,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        17,
+        8.2,
+        -29
+      ],
+      "max": [
+        20,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        20,
+        8.2,
+        -29
+      ],
+      "max": [
+        23,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        23,
+        8.2,
+        -29
+      ],
+      "max": [
+        26,
+        8.6,
+        -8
+      ]
+    },
+    {
+      "min": [
+        26,
+        8.2,
+        -29
+      ],
+      "max": [
+        28,
+        8.6,
+        -8
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

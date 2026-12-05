@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.hull-armor",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        28.90996,
+        3.94994,
+        -31.8
+      ],
+      "max": [
+        32.59004,
+        6.35006,
+        -29.2
+      ]
+    },
+    {
+      "min": [
+        40.40996,
+        3.94994,
+        -31.8
+      ],
+      "max": [
+        44.09004,
+        6.35006,
+        -29.2
+      ]
+    },
+    {
+      "min": [
+        28.90996,
+        3.94994,
+        -42.8
+      ],
+      "max": [
+        32.59004,
+        6.35006,
+        -40.2
+      ]
+    },
+    {
+      "min": [
+        40.40996,
+        3.94994,
+        -42.8
+      ],
+      "max": [
+        44.09004,
+        6.35006,
+        -40.2
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}
