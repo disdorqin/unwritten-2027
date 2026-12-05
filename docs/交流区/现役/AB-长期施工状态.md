@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- HEAD at A33 consumer batch start: `a05afe16f1e3e2c31353539d1e7fdf6e5131fdf9`（prior state receipt）。
+- Functional candidate HEAD: `de1e2b04448189a38f6198e9782726a5ffb4e437`（A33 independent-consumer cancellation）。
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -92,5 +92,3 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A86|A85,USER_APPROVAL|HOLD_RELEASE|总控批准后按正式部署文档串行审合integration→release→线上，验证旧存档/实际入口/回退|待启动|按依赖选下一个可执行工包|
 
 更新规则：只在提交/push后回填HEAD与证据；PARTIAL不得升VERIFIED，候选权限、跨域accepted、硬件FPS需各自对应实证。
-
-
