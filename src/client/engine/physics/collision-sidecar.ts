@@ -20,9 +20,12 @@ export interface CollisionSidecar {
   source: string;
   /** Missing only in v1, whose compatibility frame is explicitly world/THREE. */
   frame: CollisionFrame;
-  floors: Bounds[];
-  colliders: Bounds[];
+  floors: SupportBounds[];
+  colliders: SupportBounds[];
 }
+
+/** Optional v2 semantic scope. Older boxes remain valid and unscoped. */
+export type SupportBounds = Bounds & Readonly<{ roomId?: string; layerId?: string }>;
 
 export interface ResolvedSupport {
   assetId: string;
@@ -36,10 +39,12 @@ const EPS = 1e-6;
 
 function isValidBox(v: unknown): v is Bounds {
   if (!v || typeof v !== 'object') return false;
-  const b = v as Bounds;
+  const b = v as Bounds & { roomId?: unknown; layerId?: unknown };
   return Array.isArray(b.min) && Array.isArray(b.max) && b.min.length === 3 && b.max.length === 3
     && [...b.min, ...b.max].every((n) => typeof n === 'number' && Number.isFinite(n))
-    && b.min.every((x, i) => x <= b.max[i]);
+    && b.min.every((x, i) => x <= b.max[i])
+    && (!('roomId' in b) || (typeof b.roomId === 'string' && b.roomId.length > 0))
+    && (!('layerId' in b) || (typeof b.layerId === 'string' && b.layerId.length > 0));
 }
 
 export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): CollisionSidecar {
@@ -96,7 +101,7 @@ function transformedBox(box: Bounds, frame: CollisionFrame, transform?: Transfor
 }
 
 export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform): ResolvedSupport {
-  const convert = (box: Bounds, kind: 'floor' | 'block', i: number): SupportCollider => {
+  const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
     const placementId = `${instanceId}:${sidecar.assetId}:${kind}:${i}`;
@@ -105,6 +110,8 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
       ...(placed.polygon ? { polygon: placed.polygon } : {}),
+      ...(box.roomId ? { roomId: box.roomId } : {}),
+      ...(box.layerId ? { layerId: box.layerId } : {}),
       footprint,
       topH: placed.bounds.max[2],
       bottomH: placed.bounds.min[2],

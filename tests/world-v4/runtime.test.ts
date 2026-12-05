@@ -134,6 +134,32 @@ test('R04 v2 local yaw boxes transform once and keep exact polygon traversal', (
   assert.equal(support.bodyBlocked({ east: 10, north: 20, radius: 0, standH: 4, bodyHeight: 1.8 }), true);
 });
 
+test('C6 room/layer-scoped v2 support keeps stacked floors independently queryable', () => {
+  const id = 'uw.test.multi-level-house';
+  const sidecar = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',
+    frame: { space: 'instance-local', axes: 'ENH' },
+    floors: [
+      { min: [-3, -3, 0], max: [3, 3, 0.2], roomId: 'house/main', layerId: 'L0' },
+      { min: [-3, -3, 3], max: [3, 3, 3.2], roomId: 'house/attic', layerId: 'L1' },
+    ],
+    colliders: [{ min: [0, -3, 0], max: [0.2, 3, 2.2], roomId: 'house/main', layerId: 'L0' }],
+  }, id);
+  const placed = toSupportColliders(sidecar, `${id}.i01`, {
+    position: [100, 200, -10], rotation: [0, 0, 0, 1], scale: [1, 1, 1],
+  });
+  const support = new SupportIndex();
+  for (const c of [...placed.floors, ...placed.blockers]) support.insert(c);
+  assert.equal(support.query({ east: 101, north: 201, heightH: -9.5, maxDrop: 1,
+    roomId: 'house/main', layerId: 'L0' })?.topH, -9.8);
+  assert.equal(support.query({ east: 101, north: 201, heightH: -6.5, maxDrop: 1,
+    roomId: 'house/attic', layerId: 'L1' })?.topH, -6.8);
+  assert.equal(support.query({ east: 101, north: 201, heightH: -6.5, maxDrop: 4,
+    roomId: 'house/main', layerId: 'L0' })?.topH, -9.8,
+  'a query scoped to the lower room never picks the attic despite overlapping horizontal coordinates');
+  assert.equal(support.findByCanonical(`${id}.i01:${id}:floor:0`)?.roomId, 'house/main');
+  assert.equal(support.findByCanonical(`${id}.i01:${id}:block:0`)?.layerId, 'L0');
+});
+
 test('C6-B01 continuous S provider returns exact slope normal and layered support, then unregisters', () => {
   const support = new SupportIndex();
   const ramp = createTriangleSurfaceProvider({
