@@ -269,6 +269,14 @@ test('C6 town exact terrain supersedes only its 4m fallback and retains upper de
   assert.ok(hit.normal[0] !== 0 || hit.normal[1] !== 0, 'returns the true sloped surface normal');
   assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: 12.114, supportHeight: hit.topH, domainId: 'town' }), false,
     'the replaced terrain tile is not treated as an overhead wall while stepping onto its exact slope');
+  support.insert({ ...coarse, id: 'legacy:terrain-source-child', canonicalId: 'legacy:terrain-source-child',
+    sourceCanonicalId: `${terrainSource}:floor:1658`, bottomH: 13.843, topH: 14.443 });
+  assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: hit.topH, supportHeight: hit.topH, domainId: 'town' }), false,
+    'the exact terrain provider replaces child support IDs emitted from its canonical asset, not just the bare asset ID');
+  support.insert({ ...coarse, id: 'legacy:terrain-lookalike', canonicalId: 'legacy:terrain-lookalike',
+    sourceCanonicalId: `${terrainSource}.copy:floor:0`, bottomH: 13.843, topH: 14.443 });
+  assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: hit.topH, supportHeight: hit.topH, domainId: 'town' }), true,
+    'a longer lookalike source name is not replaced by the terrain provider');
 
   support.insert({ ...coarse, id: 'unrelated:upper-deck', canonicalId: 'unrelated:upper-deck',
     sourceCanonicalId: 'unrelated.upper-floor', bottomH: 13.7, topH: 14.0 });

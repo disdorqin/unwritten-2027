@@ -233,8 +233,15 @@ export class SupportIndex {
   private replacementApplies(c: SupportCollider, east: number, north: number, domainId?: string,
     roomId?: string, layerId?: string): boolean {
     if (!c.walkable || !c.sourceCanonicalId) return false;
+    const sourceCanonicalId = c.sourceCanonicalId;
     for (const surface of this.surfaces.values()) {
-      if (!surface.replacesSourceCanonicalIds?.includes(c.sourceCanonicalId)
+      // Sidecar collider IDs are emitted as `<assetId>:<kind>:<ordinal>`,
+      // while replacement declarations name the canonical source asset. Match
+      // that explicit source namespace (not arbitrary string prefixes) so an
+      // exact provider replaces every walkable tile captured from its asset.
+      const replacesSource = surface.replacesSourceCanonicalIds?.some(source =>
+        sourceCanonicalId === source || sourceCanonicalId.startsWith(`${source}:`));
+      if (!replacesSource
         || (domainId && surface.domainId !== domainId)
         || (roomId && surface.roomId && surface.roomId !== roomId)
         || (layerId && surface.layerId && surface.layerId !== layerId)) continue;
@@ -371,17 +378,26 @@ export class SupportIndex {
     domainId?: string; roomId?: string; layerId?: string;
     /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): boolean {
     const body = q.bodyHeight ?? 1.8;
-    const landingHeight = q.supportHeight ?? q.standH;
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
       if (vertical && horizontal) return true;
     }
+    return this.bodyBlockingColliders(q).length > 0;
+  }
+
+  /** Read-only source/placement diagnostics for the same authoritative body rule. */
+  bodyBlockingColliders(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
+    domainId?: string; roomId?: string; layerId?: string;
+    /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): SupportCollider[] {
+    const body = q.bodyHeight ?? 1.8;
+    const landingHeight = q.supportHeight ?? q.standH;
     const refs = this.index.query({
       west: q.east - q.radius, east: q.east + q.radius,
       south: q.north - q.radius, north: q.north + q.radius,
     });
+    const blockers: SupportCollider[] = [];
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c) continue;
@@ -394,9 +410,9 @@ export class SupportIndex {
       // distinct upper deck: the selected landing height is the discriminator.
       if (c.walkable && c.topH <= landingHeight + 0.05) continue;
       if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025
-        && (!c.polygon || circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon))) return true;
+        && (!c.polygon || circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon))) blockers.push(c);
     }
-    return false;
+    return blockers;
   }
 }
 
