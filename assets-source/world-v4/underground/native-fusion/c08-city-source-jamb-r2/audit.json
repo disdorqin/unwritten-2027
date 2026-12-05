@@ -1,0 +1,44 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "jambs": [
+      "uw.c.native-fusion.c08-city-source-jamb-r2.shell.jambs.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "jambs",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-source-jamb-r2/jambs-lod0-af3e7663e866.glb",
+          "file": "jambs-lod0-af3e7663e866.glb",
+          "sha256": "af3e7663e86667e592f6571af0aa65b4c9e35441840ddcbac34acc31f01790da",
+          "triangles": 120,
+          "materials": 2,
+          "bytes": 15828
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-source-jamb-r2/jambs-lod0-af3e7663e866.glb",
+          "file": "jambs-lod0-af3e7663e866.glb",
+          "sha256": "af3e7663e86667e592f6571af0aa65b4c9e35441840ddcbac34acc31f01790da",
+          "triangles": 120,
+          "materials": 2,
+          "bytes": 15828
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

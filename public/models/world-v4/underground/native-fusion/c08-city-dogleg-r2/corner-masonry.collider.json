@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.corner-masonry",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -2.02,
+        0.0,
+        -10.02
+      ],
+      "max": [
+        -1.7,
+        3.5,
+        -9.7
+      ]
+    },
+    {
+      "min": [
+        81.48,
+        0.0,
+        -10.02
+      ],
+      "max": [
+        81.8,
+        3.5,
+        -9.7
+      ]
+    },
+    {
+      "min": [
+        85.2,
+        0.0,
+        -6.3
+      ],
+      "max": [
+        85.52,
+        3.5,
+        -5.98
+      ]
+    },
+    {
+      "min": [
+        1.7,
+        0.0,
+        -6.3
+      ],
+      "max": [
+        2.02,
+        3.5,
+        -5.98
+      ]
+    }
+  ]
+}
