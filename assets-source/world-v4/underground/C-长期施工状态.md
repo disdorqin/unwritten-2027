@@ -12,7 +12,7 @@
 | C07 | PARTIAL | 柱廊/宝库/沉船门外/守库883.8m、7284帧连续通过；锁闭沉船门拒绝通过，原剧情/守库运行待授权 |
 | C08 | PARTIAL | 0e37c146b 12/12坡端，沿程真实旧坡及全链/合法通道未验 |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
-| C10 | PARTIAL | 766d01508 新S/LOD/依赖，新增局部光照/room/layer绑定及实际画面未验 |
+| C10 | PARTIAL | 8新增包51唯一依赖/19独立S/20 GLB、145 bufferView逐字节解码；15个压缩更小，253464→154316B可选，原GLB默认；局部新光照及正式room/layer/画面待验 |
 | C11 | CLOSED_OFFLINE_PASS / OPEN_HOLD | c11-first-item.json：AB 094699806，9块67资产322实例1027 collider，167资源hash，2400点；两封闭件纳入原9块，编译逆序确定性，322租约释放归零；开侧墙与真实host禁止，待C02/AB_A61 |
 | C12 | HOLD | C03–08/C10未完，不能宣布完整候选 |
 | C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
@@ -23,4 +23,4 @@
 | C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
-各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。下一独立工包 C05及C03/C04/C07，按实证推进。
+各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。下一独立工包 C02/C08旧侧壁互斥选择和坡道、C06两栋楼梯连接；C10局部光照与room/layer，C12完整候选仍未收口；C18–20需总控和AB正式授权。

@@ -1,5 +1,8 @@
 # C 4.0 underground C6-fix offline handoff — 2026-12-05
 
+## C10 incremental geometry resource proof
+8 changed F1/C03 packs, 51 unique validated resource dependencies, 19 independent S, 20 GLBs and 145 exact reopened meshopt bufferView decodes. Packed attribute stride inferred from accessor component/type; index stride verified. Raw 253464B, all compressed 155744B; select only 15 beneficial alternatives: 154316B, 39.12% less geometry traffic. Original GLBs remain default and S unchanged; optional EXT_meshopt_compression requires AB consumer approval. Catalog/meshopt-catalog/selection in c6-pre/c10-incremental. Not a light bake, GPU frame or production claim.
+
 ## C03/C04/C07 continuous chains and crystal boundary closure
 AB 094699806: four uninterrupted domain-local controller runs, mine 966.6096m/8061 frames, crystal 77m/636, river 1003.8396m/8282, palace 883.8m/7284; all grounded returns, height error 0. Real three shared bulkhead meshes, four scoped placements at the two forbidden mine/crystal seams: 72/72 ray hits and 4/4 controller rejects with safe inside footholds. Ship locked-door negative preserved. See c6-pre/c03-crystal-closures.json and c03-c04-c07-chains.json. Original crystal gate permissions, old ferry/shaft, story and actual domain transitions remain unmodified; no production mount.
 

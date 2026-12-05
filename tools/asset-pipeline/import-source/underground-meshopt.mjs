@@ -9,7 +9,7 @@ import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
 await MeshoptEncoder.ready;await MeshoptDecoder.ready;
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const publicDir=path.join(root,'public');
-const source=path.join(root,'assets-source/world-v4/underground',process.argv.includes('--r5')?'r5/optimization':process.argv.includes('--scale-r3')?'scale-r2/optimization':'hlod');
+const source=path.join(root,'assets-source/world-v4/underground',process.argv.includes('--c10')?'c6-pre/c10-incremental':process.argv.includes('--r5')?'r5/optimization':process.argv.includes('--scale-r3')?'scale-r2/optimization':'hlod');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const dump=(p,d)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n')};
@@ -35,7 +35,10 @@ function compress(raw){
   const block=b.subarray(start,start+v.byteLength);
   const acc=j.accessors.filter(a=>a.bufferView===i);
   invariant(acc.length===1&&!(acc[0].byteOffset??0),'unexpected shared accessor');
-  const a=acc[0],index=v.target===34963,stride=index?4:v.byteStride,count=a.count,mode=index?'INDICES':'ATTRIBUTES'; // preserve exact index order (TRIANGLES may cyclically rotate a triangle)
+  const a=acc[0],index=v.target===34963,componentBytes={5120:1,5121:1,5122:2,5123:2,5125:4,5126:4}[a.componentType],components={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+  invariant(componentBytes&&components,'unsupported accessor layout');
+  const stride=index?componentBytes:(v.byteStride??componentBytes*components),count=a.count,mode=index?'INDICES':'ATTRIBUTES'; // preserve exact index order (TRIANGLES may cyclically rotate a triangle)
+  invariant(index?[2,4].includes(stride):stride%4===0,'unsupported meshopt stride');
   invariant(block.length===count*stride,'count stride mismatch');
   const encoded=Buffer.from(MeshoptEncoder.encodeGltfBuffer(block,count,stride,mode));
   const decoded=new Uint8Array(block.length);

@@ -1,0 +1,158 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "stats": {
+    "packs": 8,
+    "uniqueDependencies": 51,
+    "independentS": 19,
+    "glbs": 20,
+    "exactViews": 145,
+    "rawBytes": 253464,
+    "allCompressedBytes": 155744,
+    "selectedBytes": 154316,
+    "beneficial": 15
+  },
+  "selected": [
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.meshopt.glb",
+      "rawBytes": 6180,
+      "selectedBytes": 4216,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+      "rawBytes": 3228,
+      "selectedBytes": 3228,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.meshopt.glb",
+      "rawBytes": 6180,
+      "selectedBytes": 4216,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+      "rawBytes": 3228,
+      "selectedBytes": 3228,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/iron-brace-lod0-2bf97002d1c7.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/iron-brace-lod0-2bf97002d1c7.meshopt.glb",
+      "rawBytes": 6180,
+      "selectedBytes": 4216,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/iron-brace-lod0-2bf97002d1c7.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/rock-bulkhead-lod0-69c1e368fb30.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/rock-bulkhead-lod0-69c1e368fb30.glb",
+      "rawBytes": 3228,
+      "selectedBytes": 3228,
+      "fallback": "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/rock-bulkhead-lod0-69c1e368fb30.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.meshopt.glb",
+      "rawBytes": 6668,
+      "selectedBytes": 6516,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb",
+      "rawBytes": 3240,
+      "selectedBytes": 3240,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.meshopt.glb",
+      "rawBytes": 15000,
+      "selectedBytes": 9676,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.meshopt.glb",
+      "rawBytes": 13156,
+      "selectedBytes": 10040,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod1-b353b727fdf8.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod1-b353b727fdf8.meshopt.glb",
+      "rawBytes": 7284,
+      "selectedBytes": 6240,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod1-b353b727fdf8.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure-lod0-0d28e04b82d1.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure-lod0-0d28e04b82d1.meshopt.glb",
+      "rawBytes": 6676,
+      "selectedBytes": 6456,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure-lod0-0d28e04b82d1.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation-lod0-5956afa41777.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation-lod0-5956afa41777.glb",
+      "rawBytes": 3240,
+      "selectedBytes": 3240,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation-lod0-5956afa41777.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.meshopt.glb",
+      "rawBytes": 12708,
+      "selectedBytes": 8932,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.meshopt.glb",
+      "rawBytes": 9236,
+      "selectedBytes": 5836,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.meshopt.glb",
+      "rawBytes": 5640,
+      "selectedBytes": 4548,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.meshopt.glb",
+      "rawBytes": 23660,
+      "selectedBytes": 11092,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.meshopt.glb",
+      "rawBytes": 30196,
+      "selectedBytes": 13796,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.meshopt.glb",
+      "rawBytes": 70540,
+      "selectedBytes": 31916,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb"
+    },
+    {
+      "sourceUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb",
+      "selectedUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.meshopt.glb",
+      "rawBytes": 17996,
+      "selectedBytes": 10456,
+      "fallback": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb"
+    }
+  ],
+  "scope": "Optional meshopt only if smaller and approved by AB consumer; originals remain default; no S or base registry mutation; no GPU timing/light bake claim."
+}
