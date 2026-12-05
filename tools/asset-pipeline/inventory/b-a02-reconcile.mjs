@@ -30,6 +30,7 @@ const sixState = readJson(resolve(root, 'assets-source/world-v4/legacy/runtime/l
 const activityMap = readJson(resolve(root, 'assets-source/world-v4/legacy/runtime/b-activity-port-map.json'));
 
 const tsByPath = new Map(inventory.entries.map((entry) => [entry.assetId, entry]));
+const glbByPath = new Map(inventory.glbAssets.map((entry) => [entry.path, entry]));
 const chunkByAsset = new Map();
 for (const chunk of registry.chunks) {
   for (const instance of chunk.instances ?? []) {
@@ -76,6 +77,7 @@ const candidates = Object.values(registry.sharedAssets).map((asset) => {
       authority: source.authority,
       live: source.live,
     } : null,
+    sourceArtifact: !source && asset.source?.path ? glbByPath.get(asset.source.path) ?? null : null,
     domainIds: [...new Set((chunkByAsset.get(asset.assetId) ?? []).map((placement) => placement.domainId))],
     placements: chunkByAsset.get(asset.assetId) ?? [],
     visual: asset.visual,
@@ -134,6 +136,9 @@ if (!productionSources.some((entry) => entry.path === inventory.entry) || report
 }
 if (candidates.length !== Object.keys(registry.sharedAssets).length) {
   throw new Error(`candidate asset count mismatch: rows=${candidates.length}`);
+}
+if (candidates.some((asset) => !asset.sourceInventory && !asset.sourceArtifact)) {
+  throw new Error(`candidate source path did not resolve to an inventoried TS source or GLB: ${candidates.filter((asset) => !asset.sourceInventory && !asset.sourceArtifact).map((asset) => asset.assetId).join(', ')}`);
 }
 if (candidates.some((asset) => asset.placements.some((placement) => !placement.instanceId || !placement.chunkId || !placement.domainId))) {
   throw new Error('candidate placement is missing a unique instance, chunk, or domain scope');

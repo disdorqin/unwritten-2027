@@ -8,7 +8,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A02 reconciliation follow-up。任务书的760计数已精确对齐：761条入口可达TS模块=1个`town-entry.ts`入口+760个builder/source模块。A02仍PARTIAL，因为3个registry source未被静态识别为生产可达，且捕获酒馆GLB无TS source path，需要对捕获来源做明确 crosswalk；不抬高正式入口/玩法状态。A33本轮同时完成cleanup+consumer取消修复，仍待真实浏览器域往返验收。
+- Current batch: A02 reconciliation follow-up。任务书的760计数已精确对齐：761条入口可达TS模块=1个`town-entry.ts`入口+760个builder/source模块。39 registry sources现全部归档有据：35条指向production-reachable TS、3条分别是test-only/test-only/unwired TS、酒馆指向原始GLB且registry SHA与真实捕获文件SHA完全一致。A02仍PARTIAL，因为须判断这3条与生产旧入口/当前capture的真实关系，且全旧世界760源→当前39/其他资源/活动的归属语义还未闭环；不虚报迁移。A33共享取消修复已推。
 
 ## 当前可核事实（不是整项收工）
 
@@ -18,7 +18,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - 当前activity map有15 bindings，但文件内明确标为prepared-only；不等于15项玩法已接线。
 - 六态源：`assets-source/world-v4/legacy/runtime/legacy-world-six-state.json`；玩法映射：`assets-source/world-v4/legacy/runtime/b-activity-port-map.json`；历史实走与实际修复：`docs/交流区/现役/4.0-B-R06-R07-活动映射与M12实游账.md`。
 - A02实证生成器`tools/asset-pipeline/inventory/b-a02-reconcile.mjs`读取既有B清单，不重捕获资产。静态入口图结果：1023个legacy TS文件、761个reachable模块（1个`town-entry.ts`+任务书口径760个builder/source）；非production 262；全仓GLB/GLTF 102；当前4.0 registry 39资产/39 placement/12 chunk/6域；15 activity bindings仍prepared-only。逐条源清单和交叉台账在未跟踪证据`.evidence/world-v4/legacy/a02-inventory-2026-12-05.json`及`a02-reconciliation-2026-12-05.json`。
-- A02 unresolved crosswalk：`tavern-captured`资产无TS `source.path`（捕获场景路径为独立GLB）；front-ridge与starport两源当前被静态工具识别为test-only；`mounted-original-town-walk.ts`是candidate-branch-or-unwired。不能因registry里有placement而抬升旧生产入口状态。12 chunks中5 mounted、7 blocked，所有chunk的六态traversal/authority均未验证；15活动绑定均prepared-only。以上阻止A02 VERIFIED，后续应按真实捕获/入口证据逐条补齐。
+- A02 source crosswalk：39/39路径已解析；tavern `Scene_tavern.glb`原件 SHA `06da744c…`与registry `sourceRevision`完全一致，不重复捕获。35条TS source位于entry reachable graph；剩3条为front-ridge/test-only、starport/test-only、original-town-walk/candidate-branch-or-unwired。不能因registry里有placement抬升旧生产入口状态。12 chunks中5 mounted、7 blocked，所有chunk六态traversal/authority未验证；15活动绑定均prepared-only。仍须解释760个reachable builder与当前候选资产/活动归属，A02保持PARTIAL。
 - 本工包验证：`node --check tools/asset-pipeline/inventory/b-a02-reconcile.mjs`通过；reconcile一致性断言通过；schema及编译器回归12/12通过（owner/dependency冲突负例包含在内）。
 - A03本工包实现：`EngineHost.deferCleanup()`由共享`CleanupScope`持有，严格LIFO、幂等、逐项容错；candidate与vertical-slice在pagehide调用唯一host.destroy，启动异常也销毁部分构造host。输入桥、presence、远端avatar、渲染/材质、DomainLoader各域、地形S lease、容器和调试全局均注册回收；避免清理用户3.x入口。
 - A03验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-v4/runtime.test.ts` 36/36通过，新增CleanupScope逆序/幂等/异常容错测试。真实浏览器pagehide后资源计数归零与重入未测，因此保持PARTIAL。
