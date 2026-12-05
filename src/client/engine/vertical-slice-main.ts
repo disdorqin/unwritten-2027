@@ -367,8 +367,10 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
-    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
-      summary: () => sampler.summarize(host.backend, render.software),
+    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
+      network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
+      summary: () => ({ ...sampler.summarize(host.backend, render.software),
+        streaming: state.streaming.frameBudgetSummary, network: presence.networkDiagnostics }),
       reset: () => sampler.reset(),
     };
     (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {

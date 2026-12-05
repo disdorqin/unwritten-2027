@@ -289,6 +289,7 @@ test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async (
           { status: 200, headers: { 'content-type': 'application/json' } });
       }
       if (path === '/presence/poll') {
+        time += 7; // deterministic successful transport RTT fixture
         polls.push(String(init?.body ?? ''));
         return new Response(JSON.stringify({ messages: [] }), { status: 200, headers: { 'content-type': 'application/json' } });
       }
@@ -305,6 +306,9 @@ test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async (
   client.sample(true, 3, 4, 1, 0);
   client.update(0.5); // 2 Hz poll cadence -> pendingState armed
   await new Promise(r => setTimeout(r, pollIntervalMs + 120)); // real 2 Hz interval flush
+  assert.ok(client.networkDiagnostics.pollRttMs.samples >= 1);
+  assert.equal(client.networkDiagnostics.pollRttMs.p50, 7);
+  assert.equal(client.networkDiagnostics.transport, 'poll');
   client.close();
   assert.ok(polls.length >= 1, `polls=${polls.length}`);
   const body = JSON.parse(polls.at(-1)!) as { state?: string };
