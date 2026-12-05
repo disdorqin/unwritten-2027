@@ -1,0 +1,99 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "records": [
+    {
+      "ship": "interceptor",
+      "path": "assets-source/world-v4/review-d6-pre/ship-previews/interceptor.png",
+      "sha256": "06604cf1322802b27960807071c296bf7a5f7d83353e55a8b2b78c5ff49dc376",
+      "eyeENH": [
+        310.0,
+        552.0,
+        59.0
+      ],
+      "targetENH": [
+        201.99999999999997,
+        444.0,
+        -4.7
+      ],
+      "fov": 12,
+      "beforeTriangles": 739038,
+      "afterTriangles": 5090,
+      "silhouetteIoU": 0.9956673623083204,
+      "beforePixels": 44074,
+      "afterPixels": 43903,
+      "fullNearUnchanged": true,
+      "status": "same camera CPU rasterized mesh; approximate color and opaque glass; no runtime or GPU claim"
+    },
+    {
+      "ship": "escort",
+      "path": "assets-source/world-v4/review-d6-pre/ship-previews/escort.png",
+      "sha256": "c1b25595a49f016dac34f13e86c3011918cbe253f2da0577db53dfb8b63a8b88",
+      "eyeENH": [
+        346.0,
+        552.0,
+        59.0
+      ],
+      "targetENH": [
+        237.99999999999997,
+        444.0,
+        -4.7
+      ],
+      "fov": 12,
+      "beforeTriangles": 739182,
+      "afterTriangles": 5234,
+      "silhouetteIoU": 0.9960253048653598,
+      "beforePixels": 48044,
+      "afterPixels": 47873,
+      "fullNearUnchanged": true,
+      "status": "same camera CPU rasterized mesh; approximate color and opaque glass; no runtime or GPU claim"
+    },
+    {
+      "ship": "expedition",
+      "path": "assets-source/world-v4/review-d6-pre/ship-previews/expedition.png",
+      "sha256": "edc2e03e8bd0416d2b6ebbf1504464192f6ad0814970bbb9e34df02a0ca01c53",
+      "eyeENH": [
+        382.0,
+        552.0,
+        59.0
+      ],
+      "targetENH": [
+        274.0,
+        444.0,
+        -4.7
+      ],
+      "fov": 12,
+      "beforeTriangles": 739038,
+      "afterTriangles": 5090,
+      "silhouetteIoU": 0.9962542362803972,
+      "beforePixels": 50447,
+      "afterPixels": 50278,
+      "fullNearUnchanged": true,
+      "status": "same camera CPU rasterized mesh; approximate color and opaque glass; no runtime or GPU claim"
+    },
+    {
+      "ship": "transport-engineering",
+      "path": "assets-source/world-v4/review-d6-pre/ship-previews/transport-engineering.png",
+      "sha256": "e87a4b2e44cd0d8b193e7cfec4cabfb2ebfac8c6ddaaa9200907ecef67310887",
+      "eyeENH": [
+        418.0,
+        552.0,
+        59.0
+      ],
+      "targetENH": [
+        310.0,
+        444.00000000000006,
+        -4.7
+      ],
+      "fov": 12,
+      "beforeTriangles": 739230,
+      "afterTriangles": 5282,
+      "silhouetteIoU": 0.9962815093157977,
+      "beforePixels": 51086,
+      "afterPixels": 50916,
+      "fullNearUnchanged": true,
+      "status": "same camera CPU rasterized mesh; approximate color and opaque glass; no runtime or GPU claim"
+    }
+  ],
+  "rule": "far visual approximation only; original near body and S untouched, all close glass/open hatch interior visibility retained"
+}
