@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
-import { Entity } from 'playcanvas';
+import { Entity, type Application, type Asset } from 'playcanvas';
 import {
   chunkBoundsToFootprint,
   enToRender,
@@ -31,7 +31,7 @@ import { SupportResourceRegistry } from '../../src/client/engine/physics/support
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
-import { loadKeyOf } from '../../src/client/engine/assets/registry';
+import { ContainerRegistry, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
@@ -60,6 +60,40 @@ test('A03 engine cleanup scope releases owned resources in reverse order once an
   scope.add(() => order.push('late-resource'));
   assert.deepEqual(order, ['input-resource', 'faulty-resource', 'application-resource', 'late-resource'],
     'late registrations are released immediately after scope closure');
+});
+
+test('A33 ContainerRegistry.clear force-releases its own active leases, instances, and assets', () => {
+  let removed = 0;
+  let unloaded = 0;
+  let destroyed = 0;
+  const app = { assets: { remove: () => { removed++; } } } as unknown as Application;
+  const registry = new ContainerRegistry(app);
+  const key = { assetId: 'owned', revision: 'r1', level: 0, uri: '/models/owned.glb' };
+  const keyId = loadKeyOf(key);
+  const entity = new Entity('owned:visual');
+  entity.destroy = () => { destroyed++; };
+  const entry: LoadedContainer = {
+    ...key,
+    key: keyId,
+    asset: { unload: () => { unloaded++; } } as unknown as Asset,
+    instantiate: () => entity,
+  };
+  const internals = registry as unknown as {
+    loaded: Map<string, LoadedContainer>;
+    leases: Map<string, number>;
+    instances: Map<string, Set<Entity>>;
+    lastUsed: Map<string, number>;
+  };
+  internals.loaded.set(keyId, entry);
+  internals.leases.set(keyId, 1);
+  internals.instances.set(keyId, new Set([entity]));
+  internals.lastUsed.set(keyId, 1);
+
+  registry.clear();
+  assert.equal(removed, 1, 'owned Asset is removed from PlayCanvas registry');
+  assert.equal(unloaded, 1, 'owned GPU/container resource is unloaded');
+  assert.equal(destroyed, 1, 'live placement entity is destroyed even while its old lease was held');
+  assert.equal(registry.loadedCount, 0);
 });
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {

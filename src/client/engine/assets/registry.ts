@@ -251,6 +251,10 @@ export class ContainerRegistry {
     this.generation++;
     for (const id of [...this.loaded.keys()]) {
       const entry = this.loaded.get(id)!;
+      // clear() is the registry owner's final teardown, unlike unload():
+      // active domain leases are being torn down with this owner. Drop pins
+      // first so unload actually removes the Asset and its live instances.
+      this.leases.set(id, 0);
       this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
     }
     this.loaded.clear();
