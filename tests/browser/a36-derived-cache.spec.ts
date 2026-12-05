@@ -40,3 +40,31 @@ test('A36 IndexedDB derived cache persists content-addressed results and enforce
   expect(result.clearedStats).toEqual({ entries: 0, bytes: 0, budgetBytes: 8 });
   expect(deletion).toBe('deleted');
 });
+
+test('A36 production town support hydrates and reuses the canonical terrain grid from IndexedDB', async ({ page }) => {
+  test.setTimeout(45000);
+  await page.goto('/healthz');
+  const result = await page.evaluate(async () => {
+    const cacheUrl = '/src/client/engine/assets/derived-data-cache.ts';
+    const terrainUrl = '/src/client/engine/physics/legacy-town-terrain.ts';
+    const [{ DerivedDataCache }, { prepareLegacyTownTerrainSamples }] = await Promise.all([
+      import(/* @vite-ignore */ cacheUrl), import(/* @vite-ignore */ terrainUrl),
+    ]);
+    const cache = new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 });
+    await cache.clear('uw4.legacy-town.terrain');
+    const cold = await prepareLegacyTownTerrainSamples(cache);
+    const warm = await prepareLegacyTownTerrainSamples(cache);
+    const exact = cold.samples.elevation.length === warm.samples.elevation.length
+      && cold.samples.surfaces.length === warm.samples.surfaces.length
+      && cold.samples.elevation.every((height: number, index: number) => height === warm.samples.elevation[index])
+      && cold.samples.surfaces.every((surface: number, index: number) => surface === warm.samples.surfaces[index]);
+    const stats = await cache.stats();
+    await cache.clear('uw4.legacy-town.terrain');
+    cache.close();
+    return { coldHit: cold.cacheHit, warmHit: warm.cacheHit, exact, stats };
+  });
+  expect(result).toMatchObject({ coldHit: false, warmHit: true, exact: true });
+  expect(result.stats.entries).toBe(1);
+  expect(result.stats.bytes).toBeGreaterThan(0);
+  expect(result.stats.bytes).toBeLessThanOrEqual(8 * 1024 * 1024);
+});

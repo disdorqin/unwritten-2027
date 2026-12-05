@@ -1,5 +1,74 @@
-import { bridgeAt, createTerrainGrid, gridStep, worldBounds } from '../../../../tools/voxel-tavern/town-blockout/terrain';
+import { bridgeAt, createTerrainGrid, gridStep, sampleTerrainGrid, worldBounds, type TerrainGridSamples } from '../../../../tools/voxel-tavern/town-blockout/terrain';
+import { DerivedDataCache, type DerivedCacheKey } from '../assets/derived-data-cache';
 import type { SupportSurfaceProvider } from './support';
+
+// Bump SOURCE_REVISION whenever the canonical terrain sampler inputs or source
+// geometry change. The cache contains derived CPU samples only; it never owns S.
+const SOURCE_REVISION = 'town-grid-source-2026-12-05-r1';
+const ALGORITHM_REVISION = 'town-triangle-grid-v1';
+const CACHE_NAMESPACE = 'uw4.legacy-town.terrain';
+const CACHE_KEY = 'canonical-1m-elevation-and-surfaces';
+
+export interface TerrainSampleCache {
+  get(key: DerivedCacheKey): Promise<Uint8Array | undefined>;
+  put(key: DerivedCacheKey, value: ArrayBuffer | ArrayBufferView): Promise<boolean>;
+}
+
+export interface PreparedLegacyTownTerrainSamples {
+  samples: TerrainGridSamples;
+  cacheHit: boolean;
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function packSamples(samples: TerrainGridSamples): Uint8Array {
+  const bytes = new Uint8Array(samples.elevation.byteLength + samples.surfaces.byteLength);
+  bytes.set(new Uint8Array(samples.elevation.buffer, samples.elevation.byteOffset, samples.elevation.byteLength));
+  bytes.set(samples.surfaces, samples.elevation.byteLength);
+  return bytes;
+}
+
+function unpackSamples(bytes: Uint8Array, sampleCount: number): TerrainGridSamples | undefined {
+  const elevationBytes = sampleCount * Float32Array.BYTES_PER_ELEMENT;
+  if (bytes.byteLength !== elevationBytes + sampleCount) return undefined;
+  const aligned = bytes.slice(0, elevationBytes);
+  const elevation = new Float32Array(aligned.buffer, aligned.byteOffset, sampleCount).slice();
+  const surfaces = bytes.slice(elevationBytes);
+  if (elevation.some(value => !Number.isFinite(value))) return undefined;
+  return { elevation, surfaces };
+}
+
+/** Hydrate the exact original 1m builder grid from a bounded persistent cache.
+ * Invalid, unavailable, or stale cache data falls back to the canonical source
+ * sampler and is rewritten under the current source+algorithm identity.
+ */
+export async function prepareLegacyTownTerrainSamples(cache?: TerrainSampleCache): Promise<PreparedLegacyTownTerrainSamples> {
+  const ownedCache = cache ? undefined : new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 });
+  const store = cache ?? ownedCache;
+  const sampleCount = (worldBounds.width / gridStep + 1) * (worldBounds.depth / gridStep + 1);
+  try {
+    const key: DerivedCacheKey = { namespace: CACHE_NAMESPACE, key: CACHE_KEY,
+      sourceHash: await sha256Hex(`${SOURCE_REVISION}|${worldBounds.width}|${worldBounds.depth}|${gridStep}`),
+      algorithm: ALGORITHM_REVISION };
+    if (store) {
+      const cached = await store.get(key);
+      const samples = cached && unpackSamples(cached, sampleCount);
+      if (samples) return { samples, cacheHit: true };
+    }
+    const samples = sampleTerrainGrid();
+    try { if (store) await store.put(key, packSamples(samples)); } catch { /* cache is opportunistic */ }
+    return { samples, cacheHit: false };
+  } catch {
+    // Private mode, quota, or transient IDB failure must not break world entry.
+    return { samples: sampleTerrainGrid(), cacheHit: false };
+  } finally {
+    ownedCache?.close();
+  }
+}
 
 /**
  * Coarse 4 m legacy walk boxes are retained as fallback/compatibility data,
@@ -30,8 +99,8 @@ export interface LegacyTownTerrainChunkScope {
 }
 
 /** Builds one canonical 1 m sample grid; returned providers are cheap per-chunk views. */
-export function createLegacyTownTerrainSupportFactory(): (scope: LegacyTownTerrainChunkScope) => SupportSurfaceProvider {
-  const grid = createTerrainGrid();
+export function createLegacyTownTerrainSupportFactory(samples?: TerrainGridSamples): (scope: LegacyTownTerrainChunkScope) => SupportSurfaceProvider {
+  const grid = createTerrainGrid({ samples });
   const sample = (east: number, north: number) => {
     if (!Number.isFinite(east) || !Number.isFinite(north)
       || east < 0 || east > worldBounds.width || north < 0 || north > worldBounds.depth) return null;
