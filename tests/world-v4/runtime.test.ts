@@ -413,6 +413,36 @@ test('K06 v2 per-collider yaw preserves exact blocker footprint instead of its e
   }, id), /invalid collider AABB/);
 });
 
+test('K06 D hinged-leaf sample rotates around its authored pivot and updates one stable blocker', () => {
+  const id = 'uw.fixture.d-academy-left-leaf';
+  const bounds = { min: [0, -0.195, 0] as const, max: [1.233, 0.09, 4.5] as const };
+  const resolve = (yawRadians: number) => toSupportColliders(parseCollisionSidecar({
+    schemaVersion: 2, assetId: id, source: 'D academy-full-v1 door-left-collision.json',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [],
+    colliders: [{ ...bounds, yawRadians, yawPivotEN: [0, 0] as const }],
+  }, id), 'D-academy-entry-left', {
+    position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1],
+  }, { domainId: 'sky', roomId: 'academy-entry', layerId: 'ground' }).blockers[0]!;
+  const support = new SupportIndex();
+  const closed = resolve(0);
+  support.insert(closed);
+  assert.equal(support.bodyBlocked({ east: 0.6, north: 0, radius: 0.1, standH: 0, domainId: 'sky',
+    roomId: 'academy-entry', layerId: 'ground' }), true, 'closed leaf blocks the center entry line');
+
+  const opened = resolve(Math.PI / 2);
+  support.insert(opened); // same placement/canonical ID atomically replaces the closed footprint
+  assert.equal(support.bodyBlocked({ east: 0.6, north: 0, radius: 0.1, standH: 0, domainId: 'sky',
+    roomId: 'academy-entry', layerId: 'ground' }), false, 'open leaf clears the authored door opening');
+  assert.equal(support.bodyBlocked({ east: 0.05, north: 0.6, radius: 0.1, standH: 0, domainId: 'sky',
+    roomId: 'academy-entry', layerId: 'ground' }), true, 'opened leaf still blocks at its swung jamb-side location');
+  assert.equal(support.size, 1, 'state transition retains one placement lease, not duplicate stale geometry');
+
+  assert.throws(() => parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'bad-pivot',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [],
+    colliders: [{ ...bounds, yawPivotEN: [0, 0] }],
+  }, id), /invalid collider AABB/);
+});
+
 test('K06 DomainLoader mounts exact S triangles and releases them on chunk unload', async () => {
   const uri = 'collision/triangle-ramp.json';
   const id = 'uw.town.town-core.town-fill-pinewood.01';

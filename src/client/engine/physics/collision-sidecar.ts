@@ -34,8 +34,11 @@ export interface CollisionSurfaceSpec {
   layerId?: string;
 }
 
-/** Optional v2 semantic scope. Older boxes remain valid and unscoped. */
-export type SupportBounds = Bounds & Readonly<{ roomId?: string; layerId?: string; yawRadians?: number }>;
+/** Optional v2 semantic scope. Older boxes remain valid and unscoped.
+ * `yawPivotEN` is an ENH-local/world hinge pivot for moving source parts; when
+ * omitted, yaw preserves the legacy box-center rotation behavior. */
+export type SupportBounds = Bounds & Readonly<{ roomId?: string; layerId?: string;
+  yawRadians?: number; yawPivotEN?: readonly [east: number, north: number] }>;
 
 export interface ResolvedSupport {
   assetId: string;
@@ -50,13 +53,16 @@ const EPS = 1e-6;
 
 function isValidBox(v: unknown): v is Bounds {
   if (!v || typeof v !== 'object') return false;
-  const b = v as Bounds & { roomId?: unknown; layerId?: unknown; yawRadians?: unknown };
+  const b = v as Bounds & { roomId?: unknown; layerId?: unknown; yawRadians?: unknown; yawPivotEN?: unknown };
   return Array.isArray(b.min) && Array.isArray(b.max) && b.min.length === 3 && b.max.length === 3
     && [...b.min, ...b.max].every((n) => typeof n === 'number' && Number.isFinite(n))
     && b.min.every((x, i) => x <= b.max[i])
     && (!('roomId' in b) || (typeof b.roomId === 'string' && b.roomId.length > 0))
     && (!('layerId' in b) || (typeof b.layerId === 'string' && b.layerId.length > 0))
-    && (!('yawRadians' in b) || (typeof b.yawRadians === 'number' && Number.isFinite(b.yawRadians)));
+    && (!('yawRadians' in b) || (typeof b.yawRadians === 'number' && Number.isFinite(b.yawRadians)))
+    && (!('yawPivotEN' in b) || (Array.isArray(b.yawPivotEN) && b.yawPivotEN.length === 2
+      && b.yawPivotEN.every((n) => typeof n === 'number' && Number.isFinite(n))))
+    && (b.yawPivotEN === undefined || b.yawRadians !== undefined);
 }
 
 export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): CollisionSidecar {
@@ -115,18 +121,21 @@ function yawOnly(q: Transform['rotation']): boolean {
   return Math.abs(q[0]) < EPS && Math.abs(q[1]) < EPS && Math.abs(Math.hypot(...q) - 1) < 1e-3;
 }
 
-function orientedCorners(box: Bounds, yawRadians = 0): Point2[] {
+function orientedCorners(box: Bounds, yawRadians = 0, yawPivotEN?: readonly [number, number]): Point2[] {
   const centerE = (box.min[0] + box.max[0]) / 2, centerN = (box.min[1] + box.max[1]) / 2;
+  const [pivotE, pivotN] = yawPivotEN ?? [centerE, centerN];
   const c = Math.cos(yawRadians), s = Math.sin(yawRadians);
   return [[box.min[0], box.min[1]], [box.max[0], box.min[1]], [box.max[0], box.max[1]], [box.min[0], box.max[1]]]
-    .map(([e, n]) => [centerE + c * (e - centerE) - s * (n - centerN),
-      centerN + s * (e - centerE) + c * (n - centerN)] as Point2);
+    .map(([e, n]) => [pivotE + c * (e - pivotE) - s * (n - pivotN),
+      pivotN + s * (e - pivotE) + c * (n - pivotN)] as Point2);
 }
 
 function transformedBox(box: SupportBounds, frame: CollisionFrame, transform?: Transform): { bounds: Bounds; polygon?: Point2[] } {
   const enh = enhBox(box, frame.axes);
-  if (box.yawRadians !== undefined && frame.axes !== 'ENH') throw new Error('per-collider yawRadians requires ENH sidecar axes');
-  const localPolygon = box.yawRadians === undefined ? undefined : orientedCorners(enh, box.yawRadians);
+  if ((box.yawRadians !== undefined || box.yawPivotEN !== undefined) && frame.axes !== 'ENH') {
+    throw new Error('per-collider yawRadians/yawPivotEN requires ENH sidecar axes');
+  }
+  const localPolygon = box.yawRadians === undefined ? undefined : orientedCorners(enh, box.yawRadians, box.yawPivotEN);
   if (frame.space === 'world') {
     if (!localPolygon) return { bounds: enh };
     return { bounds: { min: [Math.min(...localPolygon.map((p) => p[0])), Math.min(...localPolygon.map((p) => p[1])), enh.min[2]],
