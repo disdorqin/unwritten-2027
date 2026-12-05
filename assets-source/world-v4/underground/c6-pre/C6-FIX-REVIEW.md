@@ -1,5 +1,12 @@
 # C6-fix 地下最终适配与联合准入回执
 
+## 最新补验：AB fb73264e8 房室/楼层作用域
+
+AB `93a883a3f` 公布固定复验SHA `fb73264e8ae0e297b3fe50337d66d9ed42459059` 后，C独立重跑全部286条/133561帧/504非平面段、51507点平面探针、94区块编译和S-only释放。三份实际输出除引用SHA/源码哈希外与75a6f8c7e逐字段一致；保留完整旧回执、最新[差分回执](ab-room-scope-fb73264e8.json)记录新输出SHA256与复现路径，不重复提交约1MB同内容。原固定住宅220/246均选取真实已放置上下层楼板及墙体盒，在临时fixture中添加诊断roomId/layerId（不修改资源/manifest），经实际S-only解析、lease、查询及释放，几何与旧版本完全相同；上下层H=-165/-162独立命中，错room/layer/domain拒绝，匹配scope墙阻挡，非法scope拒绝，释放回0。无scope老盒仍按旧兼容规则可查询，**绝非房室/跨域授权**。AB门禁及实际房室权限、编译器两个身份负例、原Float32三端点、D门叶问题仍为明确剩余。
+
+复现：分别用 `fb73264e8 --all`、`fb73264e8` 重跑下文walk/probe/shared三个脚本，然后 `node --import tsx tools/asset-pipeline/import-source/underground-c6-room-scope-replay.mjs`（stdout JSON）。不改变唯一候选；先前完整证据保持可读。
+
+
 ## 2026-12-05 续建：AB 75a6f8c7e 新稳定候选独立回验
 
 本轮已读 Muse 新文件：项目根 `docs/交流区/现役/4.0-C6阻塞分流与D精修收件-联合准入执行令.md`、现役README及任务看板（根checkout只读）；D新参考 `bfe6d008e`。固定AB `75a6f8c7e97d08de967cb73af24d3c52c13a39df`，其中 `811a70cc3` 原世界三角面adapter、`a163ddc7e` 5cm落地接缝诊断均实测。不重生成94区块、不改变唯一registry、不复制donor二进制、不修改AB或D。

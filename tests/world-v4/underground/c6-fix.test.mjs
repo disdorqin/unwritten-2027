@@ -94,3 +94,10 @@ test('fixed donor six leaves are closed and exact sampled wall contacts remain e
  assert.deepEqual(sweep.doors.map(d=>d.firstContactDegrees),[-15,22,20,14,24,19]);
  for(const d of sweep.doors){assert.equal(sha(blob(sweep.sourceCommit,d.sourcePath)),d.sha256);assert.equal(sha(fs.readFileSync(path.join(root,'public'+d.placedSidecar))),d.placedSidecarSha256);assert.equal(d.checkedAngles,91);assert.equal(d.closedHits.length,0);assert.ok(d.openHits.length>0);assert.equal(d.contacts.length,d.collidingAngles);assert.ok(d.closedBoundsMaxErrorM<1e-5);assert.equal(d.enabled,false);assert.deepEqual(d.worldHinge,donor.doors.find(x=>x.id===d.id).worldHinge);}
 });
+test('AB fb73264e8 real placed donor room and layer scoping, with legacy compatibility retained',()=>{
+ const r=read('ab-room-scope-fb73264e8');assert.equal(r.referenceAB,'fb73264e8ae0e297b3fe50337d66d9ed42459059');assert.equal(r.mountAllowed,false);assert.equal(r.candidateOnly,true);assert.equal(r.comparisons.length,3);
+ for(const c of r.comparisons){assert.equal(c.sameResultIgnoringReferenceAndSourceHashes,true);for(const x of c.sources)assert.equal(sha(blob(r.referenceAB,x.path)),x.sha256);}
+ assert.deepEqual(r.comparisons[0].summary,all.summary);assert.equal(r.comparisons[1].summary.reduce((n,g)=>n+g.samples,0),51507);assert.equal(r.comparisons[1].summary.reduce((n,g)=>n+g.blocked,0),28);assert.deepEqual(r.comparisons[2].summary,shared2.compiler);
+ assert.equal(r.homes.length,2);
+ for(const h of r.homes){assert.equal(h.sourceSha256,sha(fs.readFileSync(path.join(root,'public'+h.sourceSidecar))));assert.equal(h.lowerH,-165);assert.equal(h.upperH,-162);assert.equal(h.taggedIds.length,3);for(const k of ['samePlacedGeometry','lowerAndUpperIsolated','wrongRoomLayerDomainRejected','matchedWallBlocks','mismatchedWallIgnored','invalidScopeRejected','released','legacyUnscopedStillQueryable'])assert.equal(h[k],true);}
+});
