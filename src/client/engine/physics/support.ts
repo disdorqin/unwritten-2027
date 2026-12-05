@@ -39,6 +39,9 @@ export interface SupportSurfaceProvider {
   bounds: SurfaceBounds;
   polygon?: readonly Point2[];
   sample(east: number, north: number): SurfaceSample | null;
+  /** Optional exact source-backed convex-volume test, evaluated by the same
+   * canonical support index for static/dynamic brush collision. */
+  blocksBody?(q: { east: number; north: number; radius: number; standH: number; bodyHeight: number }): boolean;
 }
 
 export interface TriangleSurfaceDefinition {
@@ -377,8 +380,25 @@ export class SupportIndex {
   bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
     domainId?: string; roomId?: string; layerId?: string;
     /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): boolean {
-    if (this.bodyBlockingTraversalGates(q).length > 0) return true;
+    if (this.bodyBlockingTraversalGates(q).length > 0 || this.bodyBlockingSurfaces(q).length > 0) return true;
     return this.bodyBlockingColliders(q).length > 0;
+  }
+
+  /** Exact convex BSP providers share the same spatial/S index and lifecycle as other supports. */
+  bodyBlockingSurfaces(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
+    domainId?: string; roomId?: string; layerId?: string }): SupportSurfaceProvider[] {
+    const bodyHeight = q.bodyHeight ?? 1.8;
+    const hits: SupportSurfaceProvider[] = [];
+    for (const ref of this.surfaceIndex.queryRadius(q.east, q.north, q.radius)) {
+      const surface = this.surfaceIndex.value(ref.id);
+      if (!surface?.blocksBody || (q.domainId && surface.domainId !== q.domainId)
+        || (q.roomId && surface.roomId && q.roomId !== surface.roomId)
+        || (q.layerId && surface.layerId && q.layerId !== surface.layerId)) continue;
+      if (q.east < surface.bounds.west - q.radius || q.east > surface.bounds.east + q.radius
+        || q.north < surface.bounds.south - q.radius || q.north > surface.bounds.north + q.radius) continue;
+      if (surface.blocksBody({ east: q.east, north: q.north, radius: q.radius, standH: q.standH, bodyHeight })) hits.push(surface);
+    }
+    return hits;
   }
 
   /** Read-only diagnostics for the exact registered coverage gates intersecting a body query. */

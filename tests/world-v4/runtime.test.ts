@@ -23,6 +23,7 @@ import {
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
+import { createSourceBspCellProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
 import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
@@ -44,6 +45,38 @@ const realLegacyWorldRegistry = {
     assets: chunk.assets ?? chunk.assetIds?.map((assetId) => rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset) ?? [],
   })),
 } as CompiledRegistry;
+
+test('A13 source BSP convex cell provides exact transformed floor and body clip through the shared SupportIndex', () => {
+  const collision = parseSourceBspCollision({
+    kind: 'source-bsp-convex-halfspaces', space: 'ENH source datum, metre; inside dot(n,p)<=d',
+    planes: [[0.5, 0, 1, 0.25], [0, 0, -1, 1], [1, 0, 0, 1], [-1, 0, 0, 0],
+      [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 0, brushes: [{ brush: 42, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }],
+  });
+  const cells = parseSourceBspCellMap({ frame: 'source ENH metres', cellSizeENH: [2, 2, 2],
+    cells: [{ cell: [0, 0, -1], brushIds: [42] }] });
+  const surface = createSourceBspCellProvider({ id: 'source-bsp:test-cell', domainId: 'ship', collision, cells,
+    cell: [0, 0, -1], assembly: { translationENH: [10, 20, 5], yawRadians: Math.PI / 2 } });
+  const index = new SupportIndex();
+  const release = index.registerSurface(surface);
+  const floor = index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' });
+  assert.equal(floor?.surfaceId, 'source-bsp:test-cell');
+  assert.ok(Math.abs(floor!.topH - 5) < 1e-6);
+  assert.ok(Math.abs(floor!.normal[2] - 1 / Math.sqrt(1.25)) < 1e-6);
+  assert.ok(Math.abs(floor!.normal[1] - 0.5 / Math.sqrt(1.25)) < 1e-6,
+    'the exact sloped face normal rotates with the outer ENH placement');
+  assert.equal(index.bodyBlocked({ east: 9.5, north: 20.5, radius: 0.27, standH: 4, bodyHeight: 1.8, domainId: 'ship' }), true,
+    'the exact clip brush blocks a capsule overlapping its convex volume');
+  assert.equal(index.bodyBlocked({ east: 9.5, north: 21.5, radius: 0.27, standH: 4, bodyHeight: 1.8, domainId: 'ship' }), false,
+    'the transformed outside point stays clear; no expanded AABB is substituted');
+  release();
+  assert.equal(index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' }), null);
+  assert.equal(index.bodyBlockingSurfaces({ east: 9.5, north: 20.5, radius: 0.27, standH: 4, domainId: 'ship' }).length, 0);
+  assert.throws(() => parseSourceBspCollision({ ...collision, space: 'THREE source data' }), /frame/);
+  assert.throws(() => createSourceBspCellProvider({ id: 'broken', domainId: 'ship', collision,
+    cells: parseSourceBspCellMap({ frame: 'source ENH metres', cellSizeENH: [2, 2, 2], cells: [{ cell: [0, 0, -1], brushIds: [99] }] }),
+    cell: [0, 0, -1], assembly: { translationENH: [0, 0, 0], yawRadians: 0 } }), /missing world brush/);
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {
