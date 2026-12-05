@@ -4,8 +4,14 @@
   "sharedAssets": {
     "uw.mountain.front-ridge.ridge-proxy.01": {
       "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "e8f38a577e8a0616",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "d9c83bdfdeb6213a"
+      },
       "visual": {
         "lods": [
           {
@@ -31,12 +37,19 @@
         "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.mirror-lake.ice-palace.forecourt.01": {
       "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "8791904ee328b94e",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/ice-palace-forecourt.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "47a295cf0e55a2ac"
+      },
       "visual": {
         "lods": [
           {
@@ -62,12 +75,19 @@
         "uri": "collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.mirror-lake.ice-palace.ice-slide.01": {
       "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "640a2647dc8391c2",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/ice-palace-slide.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "a29b6bf140641a4d"
+      },
       "visual": {
         "lods": [
           {
@@ -93,12 +113,19 @@
         "uri": "collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.mountain.main-summit.cloud-terrace-art.01": {
       "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "ab94609d4cf6e5a6",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "669220c10efc1294"
+      },
       "visual": {
         "lods": [
           {
@@ -124,12 +151,19 @@
         "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.mountain.main-summit.wing-rack.01": {
       "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "1bf67dd816ec0f3a",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "13078a2ee60a20e2"
+      },
       "visual": {
         "lods": [
           {
@@ -155,12 +189,19 @@
         "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.crater.meteor-crater.floor-worklight.01": {
       "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "80075de261851544",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "01315f5fd43a5b7e"
+      },
       "visual": {
         "lods": [
           {
@@ -186,12 +227,19 @@
         "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.crater.meteor-crater.interior-dressing.01": {
       "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "377916c92a436a23",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "1e27fb760d44498a"
+      },
       "visual": {
         "lods": [
           {
@@ -217,12 +265,19 @@
         "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.mirror-lake.mirror-lake-core.sculpture-island.01": {
       "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "f8c3460f56e2cfd0",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "c9c51d298ef608a5"
+      },
       "visual": {
         "lods": [
           {
@@ -265,12 +320,19 @@
             11.2
           ]
         }
-      ]
+      ],
+      "dependencies": []
     },
     "uw.mountain.north-ridge.middle-station.01": {
       "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "cb5038b245d0931e",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "12beda93b6120ea5"
+      },
       "visual": {
         "lods": [
           {
@@ -296,12 +358,19 @@
         "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.starport.starport.carry-formation.01": {
       "assetId": "uw.starport.starport.carry-formation.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "a676bf1949207ac3",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "4a18f6a45e6b2b16"
+      },
       "visual": {
         "lods": [
           {
@@ -327,12 +396,19 @@
         "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.starport.starport.flight-site.01": {
       "assetId": "uw.starport.starport.flight-site.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "6e88c201787f9eba",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "eb135bd64b3000ae"
+      },
       "visual": {
         "lods": [
           {
@@ -358,12 +434,19 @@
         "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-b1.01": {
       "assetId": "uw.town.town-core.town-fill-b1.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "67909865566bbd97",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b1.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "3d66a83ef588e27c"
+      },
       "visual": {
         "lods": [
           {
@@ -389,12 +472,19 @@
         "uri": "collision/uw.town.town-core.town-fill-b1.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-b3.01": {
       "assetId": "uw.town.town-core.town-fill-b3.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "76bdd7d15d081235",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b3.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "0f20ab2eea68ddaa"
+      },
       "visual": {
         "lods": [
           {
@@ -420,12 +510,19 @@
         "uri": "collision/uw.town.town-core.town-fill-b3.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-b3x.01": {
       "assetId": "uw.town.town-core.town-fill-b3x.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "d9415d2f0c212869",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b3x.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "da2c3fa2fe4dd967"
+      },
       "visual": {
         "lods": [
           {
@@ -451,12 +548,19 @@
         "uri": "collision/uw.town.town-core.town-fill-b3x.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-b6.01": {
       "assetId": "uw.town.town-core.town-fill-b6.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "d2bf606ad3d76904",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b6.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "6dcea094c33a00d2"
+      },
       "visual": {
         "lods": [
           {
@@ -482,12 +586,19 @@
         "uri": "collision/uw.town.town-core.town-fill-b6.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-east.01": {
       "assetId": "uw.town.town-core.town-fill-east.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "cbb026dd26dd793b",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-east.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "f705c0392dad734f"
+      },
       "visual": {
         "lods": [
           {
@@ -513,12 +624,19 @@
         "uri": "collision/uw.town.town-core.town-fill-east.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-lake-east.01": {
       "assetId": "uw.town.town-core.town-fill-lake-east.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "d1f98e6d3087bfaf",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-lake-east.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "a8b0a62281206364"
+      },
       "visual": {
         "lods": [
           {
@@ -544,12 +662,19 @@
         "uri": "collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-north-west.01": {
       "assetId": "uw.town.town-core.town-fill-north-west.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "ac1c4a9b72bc541d",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-north-west.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "072059b07de5ca41"
+      },
       "visual": {
         "lods": [
           {
@@ -575,12 +700,19 @@
         "uri": "collision/uw.town.town-core.town-fill-north-west.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-north.01": {
       "assetId": "uw.town.town-core.town-fill-north.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "f32cd37d477eb530",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-north.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "f6b555448d765903"
+      },
       "visual": {
         "lods": [
           {
@@ -606,12 +738,19 @@
         "uri": "collision/uw.town.town-core.town-fill-north.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-pinewood.01": {
       "assetId": "uw.town.town-core.town-fill-pinewood.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "6d93560f6d6bd399",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-pinewood.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "0fd2f9580bad82af"
+      },
       "visual": {
         "lods": [
           {
@@ -637,12 +776,19 @@
         "uri": "collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-plum-slope.01": {
       "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "e78f1e561e15ee5d",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-plum-slope.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "ffffc9fcbca7cad9"
+      },
       "visual": {
         "lods": [
           {
@@ -668,12 +814,19 @@
         "uri": "collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-reed-marsh.01": {
       "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "ff0c0e9efaaf1e43",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-reed-marsh.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "cf432724ba06847e"
+      },
       "visual": {
         "lods": [
           {
@@ -699,12 +852,19 @@
         "uri": "collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-rime-grove.01": {
       "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "1aedd13b274f99f1",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-rime-grove.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "e0efad223c408114"
+      },
       "visual": {
         "lods": [
           {
@@ -730,12 +890,19 @@
         "uri": "collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.town-fill-south-gate.01": {
       "assetId": "uw.town.town-core.town-fill-south-gate.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "1f60745978ee6502",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-south-gate.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "47f63a48b0e2eeb9"
+      },
       "visual": {
         "lods": [
           {
@@ -761,12 +928,19 @@
         "uri": "collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-core.tavern-captured.01": {
       "assetId": "uw.town.town-core.tavern-captured.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "43e03f5147e1ec63",
+      "source": {
+        "path": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
+        "licenseId": "project-original",
+        "sourceRevision": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a"
+      },
       "visual": {
         "lods": [
           {
@@ -792,12 +966,19 @@
         "uri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-landmark.coaster-station.01": {
       "assetId": "uw.town.town-landmark.coaster-station.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "a4ff771d47852416",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "6d2d6442a3524f71"
+      },
       "visual": {
         "lods": [
           {
@@ -823,12 +1004,19 @@
         "uri": "collision/uw.town.town-landmark.coaster-station.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-landmark.railway-station.01": {
       "assetId": "uw.town.town-landmark.railway-station.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "a6d610aeb0e7d9e6",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "6d2d6442a3524f71"
+      },
       "visual": {
         "lods": [
           {
@@ -854,12 +1042,19 @@
         "uri": "collision/uw.town.town-landmark.railway-station.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-street.original-town-walk.01": {
       "assetId": "uw.town.town-street.original-town-walk.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "b2a99c68d293ea28",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
       "visual": {
         "lods": [
           {
@@ -885,12 +1080,19 @@
         "uri": "collision/uw.town.town-street.original-town-walk.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.town.town-street.street-props.01": {
       "assetId": "uw.town.town-street.street-props.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "e49b5dd0578762f6",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-za32-street-props.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "b6780f106f1884eb"
+      },
       "visual": {
         "lods": [
           {
@@ -916,12 +1118,19 @@
         "uri": "collision/uw.town.town-street.street-props.01.collision.json",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-crystal.crystal-vault.01": {
       "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "c0496a1dad0e10ec",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "4b528b0d4adfb42e"
+      },
       "visual": {
         "lods": [
           {
@@ -947,12 +1156,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-crystal.palace-dressing.01": {
       "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "8f8d58321be519a3",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "87f347c650395549"
+      },
       "visual": {
         "lods": [
           {
@@ -978,12 +1194,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-crystal.warrior-forge-dressing.01": {
       "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "e1d9bd931f9a249b",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "43cf2dbd4f16537c"
+      },
       "visual": {
         "lods": [
           {
@@ -1009,12 +1232,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.crystal-endcaps.01": {
       "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "124c112131524f97",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "a110aa3a730d6028"
+      },
       "visual": {
         "lods": [
           {
@@ -1040,12 +1270,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.crystal-side-art.01": {
       "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "c58de8a8175550a5",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "2aaa9884376931d7"
+      },
       "visual": {
         "lods": [
           {
@@ -1071,12 +1308,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.crystal-support.01": {
       "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "owner": "B/legacy-migration",
       "kind": "fixed-static",
       "revision": "efb6c5d86ec49cd7",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "d053cf7f9004c2a2"
+      },
       "visual": {
         "lods": [
           {
@@ -1102,12 +1346,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.crystal-vestibule.01": {
       "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "f045e7dbe68b26d0",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "34941b832e3ae86c"
+      },
       "visual": {
         "lods": [
           {
@@ -1133,12 +1384,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.first-mine-deep-works.01": {
       "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "5f890ccacce7ccda",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "7dfe6309eebe0999"
+      },
       "visual": {
         "lods": [
           {
@@ -1164,12 +1422,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.interlayer-lift.01": {
       "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "163d1136681a59e1",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "7b17a36086f23523"
+      },
       "visual": {
         "lods": [
           {
@@ -1195,12 +1460,19 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     },
     "uw.underground.underground-mine.return-relocation-candidate.01": {
       "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "owner": "B/legacy-migration",
       "kind": "repeated-static",
       "revision": "85637519155c8135",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "57f952311add3747"
+      },
       "visual": {
         "lods": [
           {
@@ -1226,49 +1498,50 @@
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
         "supportRequired": true
       },
-      "anchors": []
+      "anchors": [],
+      "dependencies": []
     }
   },
   "sharedAssetDigests": {
-    "uw.mountain.front-ridge.ridge-proxy.01": "3c27ff8797792f85658b7aeeb99ca8bdaff437f94a3950bb15a87097657d8ae2",
-    "uw.mirror-lake.ice-palace.forecourt.01": "bf9e423c854eb2a71a78e9309ced535415a45f9a7e0b3f29fcbc5b3186cfe50a",
-    "uw.mirror-lake.ice-palace.ice-slide.01": "f38e33f35b67b1d9d08df63d0ccddc4d427f3f534902c26a572f98d6926fefe8",
-    "uw.mountain.main-summit.cloud-terrace-art.01": "5849ac89344e18c534b0c27fb99f3456d6fc2145e37cb493fa973aa1475f9fc7",
-    "uw.mountain.main-summit.wing-rack.01": "d984f7a530cab05613daa8080995564c46d7a64139805faffca30b7d8ed2b234",
-    "uw.crater.meteor-crater.floor-worklight.01": "1108f27b0b1c2937cac875a7aa7e896cfe44ccf0a5b13666d699ce6673d683ac",
-    "uw.crater.meteor-crater.interior-dressing.01": "6bed9aa48ba14c7475391a62c0ae24523f1a37c3592134b1365b96e99babb83c",
-    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "aff6fa14b184036f0b9568fbe8330613d18bc17c779286a1821463209d6ca500",
-    "uw.mountain.north-ridge.middle-station.01": "13d01f063c8bd1279be4383a03e8f71e1d71adb0361f706f0181570a8df86a1f",
-    "uw.starport.starport.carry-formation.01": "86320518191b389ef44edbf89c16dcdaf01810ca42bbf1b8e20067a867535ac4",
-    "uw.starport.starport.flight-site.01": "59c2aef044062c2cf7374704733e4e42ea05d16493a23d646d43db33b106b7bc",
-    "uw.town.town-core.town-fill-b1.01": "0705f2866cc5d38dce6a6cb763edf935aa7d1b3485afbceea27507e11d5e954e",
-    "uw.town.town-core.town-fill-b3.01": "05d4d23fb7de4bc8daabbc3d4c9a223b237d82cb6c71aa6c52f97467eaec9e38",
-    "uw.town.town-core.town-fill-b3x.01": "15618bbd95af0d432904c6a9abd13d5b46faffa7da3690d998e269bcb9265951",
-    "uw.town.town-core.town-fill-b6.01": "d38787cb5b312ffafd7b85f8006f93c8c37fae1f8083440331030c73eb60ac24",
-    "uw.town.town-core.town-fill-east.01": "9f21c048c6572e3a785da6302868fefb369509f9f6ce62f3ccefc90be75b75ba",
-    "uw.town.town-core.town-fill-lake-east.01": "266b47ee998e65a0339cb249565b2ce6503ee0c45da8a5af7bec482c4c9fa0b5",
-    "uw.town.town-core.town-fill-north-west.01": "c90be094389a503cdedea8dbfe169ab2b8265d4003b3c9144ba587eb2d6ed35f",
-    "uw.town.town-core.town-fill-north.01": "6fc73bcdf0c7f91afb5116f7e9529f94e0f7b5d104698ac7d19820a96d95d85b",
-    "uw.town.town-core.town-fill-pinewood.01": "96ae08f0dafe1ece7251beafa23f0d3a9666fac58515b552e12872426bab7a88",
-    "uw.town.town-core.town-fill-plum-slope.01": "f694c5e5ba37546a9a8615eebd9e406307762a8bbbb45625c6ff76c807df08a0",
-    "uw.town.town-core.town-fill-reed-marsh.01": "7e7629cf566f03faf0f3ac35fc8dc92007b5b2243b8af3f282f896d3104c8160",
-    "uw.town.town-core.town-fill-rime-grove.01": "adf34f2f701a40823a4ffc21fed87663e7018e5f2698533364d5e6259408deb5",
-    "uw.town.town-core.town-fill-south-gate.01": "c63055425c5c150d3251bf9c38851410d24bddadaeb9ceacac9513b9738bef09",
-    "uw.town.town-core.tavern-captured.01": "c608673b4716c9a33817212b905e684f0fb7b6fc00ddbe1b2f1cc0e664c9f6d9",
-    "uw.town.town-landmark.coaster-station.01": "26e2d65b6b3618469826afb119fce08fbf523b82be7bcaa9ee90e766ab4dedc5",
-    "uw.town.town-landmark.railway-station.01": "ca85bbf98d781b35591c0ad79af1974ebe7f0bcd98397404dd825ba5dfa283f3",
-    "uw.town.town-street.original-town-walk.01": "0d4895f69323c63e62018c6f2496fe8127844e8d529e0273605f7bc70d11fcee",
-    "uw.town.town-street.street-props.01": "428c6c192a93de86c3328af5002a0fd8158cededbf03dfa9c405502ac9b4c8e0",
-    "uw.underground.underground-crystal.crystal-vault.01": "97c618d5d492c6697612ab562cfa5ddc5d234c632f88b2bd4fac03be4e040d3e",
-    "uw.underground.underground-crystal.palace-dressing.01": "3694f75701587c821d52fe45dc83a82573a13e24027dd59a2b14b6d35e472a4a",
-    "uw.underground.underground-crystal.warrior-forge-dressing.01": "6f351ba4efb9d96696b75c53d2012c75bea6a4d590e0a828837c3e201b920964",
-    "uw.underground.underground-mine.crystal-endcaps.01": "a78c853f43e1bbeb14e6fa04d26ae399d9730913ea90d4df559731a9a6454b52",
-    "uw.underground.underground-mine.crystal-side-art.01": "d32fa89985728f38cd7bf525d41214dc54a45f30336d30fba15aaed445996dbe",
-    "uw.underground.underground-mine.crystal-support.01": "adfca6eae925ed9ac475b2856ad1e601a1771375f3dad09a5b6b0f1a42371ef9",
-    "uw.underground.underground-mine.crystal-vestibule.01": "53a33a8dfcdec6a674c3530f8ecbbaab0da0168eabb9830aaec471b2da612be7",
-    "uw.underground.underground-mine.first-mine-deep-works.01": "e3b083812f1bca006af3cdbc079035cb30ca4bc01f94746ee22459e0e096f475",
-    "uw.underground.underground-mine.interlayer-lift.01": "f01e3f3983daf014611a1c08e29b505d51a98c842327da63126ac561ef69533a",
-    "uw.underground.underground-mine.return-relocation-candidate.01": "69512c3e5e57474dad6c6f20e076578938454f28e1ca0291e15268827a5e5a22"
+    "uw.mountain.front-ridge.ridge-proxy.01": "b9a1b5082d3d13058a6f6af61ddda54bee30784f0ee2aa4c52bff4fbddd86549",
+    "uw.mirror-lake.ice-palace.forecourt.01": "d46c4c01eddf446d6c34a17bd98a1aa6d6a424f0e24671b97f3cddfab687df62",
+    "uw.mirror-lake.ice-palace.ice-slide.01": "491e6bb9866e9f7e81c5bc678d07854cba0c73c3bee36b642bf26a8f9655d438",
+    "uw.mountain.main-summit.cloud-terrace-art.01": "d396347ef8b876f8a5f1abca9fa52f988429fcbd3704637990ab3f4034a8969d",
+    "uw.mountain.main-summit.wing-rack.01": "2edad2a0ff3f2a3966fc79dc17549e901a4c8d426b03f3f9f28379395d497460",
+    "uw.crater.meteor-crater.floor-worklight.01": "ac8ff77c20a566c2cbba1dc790b2f5357b6ff1d19190d1e131d3f568e7d70391",
+    "uw.crater.meteor-crater.interior-dressing.01": "46bf509cdd346d0f0e409aa001e976fe104b8f4d7066119c7902fead12ab29f8",
+    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "9aa418ffe4e6332e712fe0de80827128ab77a637c7c3d582cd4524c732777dce",
+    "uw.mountain.north-ridge.middle-station.01": "87dd0381fbc4702f6ff0f2a13a27f4a62a36bfee5e96cc5f7cb551eecb6618fe",
+    "uw.starport.starport.carry-formation.01": "736f1f181e3520ae129e72c3696b6f5b01ebc475e6da62397e105746a2575d18",
+    "uw.starport.starport.flight-site.01": "8a4053ebfece6838b9e4cafec7ea6447cc86bce8d8fc02c0c23b8e253cfb76ef",
+    "uw.town.town-core.town-fill-b1.01": "f75fa77e40a6d8a4acafb87b03ee38bd0559462f878d9b65df676162cb4a84cb",
+    "uw.town.town-core.town-fill-b3.01": "cef7fd3405d8b5b124185e745e889d1074d9f9e1d3c7c001bc50e9140bd866ba",
+    "uw.town.town-core.town-fill-b3x.01": "8f5cfcc94679b433ab01c498ee44704a79ab00b90fc996e05f38d5de5a047efd",
+    "uw.town.town-core.town-fill-b6.01": "e61ee2050061de55f5a0b1c833eb7c7a6b8ce445359f1432fdee11e53538be71",
+    "uw.town.town-core.town-fill-east.01": "3b2c48d64a0dd17300676b1c5d3a710b55f5699ea8a0c590231347d9bfd9cfd3",
+    "uw.town.town-core.town-fill-lake-east.01": "609e977f70964231d8dd487bec0ea985a1427b8acb0a828c2a1dfc288c20bcb0",
+    "uw.town.town-core.town-fill-north-west.01": "061873e204c550a4064135abde65cbfe9f6fe3f9f857ab4160c0f4e7f0916431",
+    "uw.town.town-core.town-fill-north.01": "f2cbeb042e1f596676e1983b8fb561ff740b3432a7e52af1100de16c5f64f7eb",
+    "uw.town.town-core.town-fill-pinewood.01": "f35a8b564d3f3cc77d0f539b1ef76aaf8ba3269cd736a1d1495b2105ac2590ce",
+    "uw.town.town-core.town-fill-plum-slope.01": "ef385581be26384cbe1d06fef3a7aa7f24080c94316dbb5dad44c807f7951230",
+    "uw.town.town-core.town-fill-reed-marsh.01": "7743b4a32cd4065ed0182e0cec936392d05339ee923b3d43c37bf9fe1dd63304",
+    "uw.town.town-core.town-fill-rime-grove.01": "81c797a0653d5edf763dbbc97d4a496a2e9eabe7685d6f2b3b5433756aa0d784",
+    "uw.town.town-core.town-fill-south-gate.01": "ee5482c4bc1c56702665581090986236052b5e48308e583eb746b1b3fafb5db9",
+    "uw.town.town-core.tavern-captured.01": "62478ed10cccfd35b4cd55adf54fb0fd188cc1d08a7b105e15b1842b474249bd",
+    "uw.town.town-landmark.coaster-station.01": "c78745369ef6e898f8938c70ba387ac4c3def6633ad5de798df8e3118557f406",
+    "uw.town.town-landmark.railway-station.01": "5b6ac2e405eb566ab22fe3676d45ab1a38f0767d83fec4d487f9385aa83f94cf",
+    "uw.town.town-street.original-town-walk.01": "2f34af63ebf17e4457a116288dc5f6364c9071edfa33fc96b0f35bebd9b4dc71",
+    "uw.town.town-street.street-props.01": "4f8ccfe028253713e5bce2d85816949d105dc94bbae1da449294e175fc7a1fdf",
+    "uw.underground.underground-crystal.crystal-vault.01": "6eb3c4533c0746aa600ad1f00a854d196a8f386cb1d2ef8ec3be61bb7f446693",
+    "uw.underground.underground-crystal.palace-dressing.01": "a04e21eadce8ceb4aec72eb7086cdd9696c4f2d93b241f65a4e4df0caf1dd56a",
+    "uw.underground.underground-crystal.warrior-forge-dressing.01": "e74bf2cf129f10e78f21092e56f02baee30f157831c8ab1dd2a1f6be8f95219f",
+    "uw.underground.underground-mine.crystal-endcaps.01": "08ecac58b845dd556f6d65be8a572dfb472dcdbbd0f8cea4cc8f80ed07c849df",
+    "uw.underground.underground-mine.crystal-side-art.01": "4e7dc0c0f2ffe5f78d6fb92ba15b270e00546268b1931bd37aa73947eb508ba9",
+    "uw.underground.underground-mine.crystal-support.01": "d6325502ed483a61239cfb45bcf843de77d56c28315324acf39d25b64b17cfba",
+    "uw.underground.underground-mine.crystal-vestibule.01": "96288bb2ec100ef7de0c642ab29d2f8d8626c7631eeae0a17ab01dc25d2b5a73",
+    "uw.underground.underground-mine.first-mine-deep-works.01": "a1ef34f00306e832e19987231c90232ce6cf45acf8cd4ed5ff45986aa04fce30",
+    "uw.underground.underground-mine.interlayer-lift.01": "b15ded78ec82d81b701a894342759208f6a234fed33b115f3451318562da9404",
+    "uw.underground.underground-mine.return-relocation-candidate.01": "e1dd40f94ba3c0207455c0565a98473d6c2c277b8e57ebfb77587177fbff84af"
   },
   "sidecarBaseUrl": null,
   "chunks": [

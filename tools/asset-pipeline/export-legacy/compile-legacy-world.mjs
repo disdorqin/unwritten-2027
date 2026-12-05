@@ -36,6 +36,7 @@ export function buildCompiledRegistry(chunksIn, options) {
   const instanceIds = new Set();
   const sharedAssets = {};
   const sharedAssetDigests = {};
+  const directDigests = new Map();
 
   for (const raw of chunksIn) {
     const report = validateChunk(raw);
@@ -52,10 +53,16 @@ export function buildCompiledRegistry(chunksIn, options) {
         const path = resourceFile(asset.collision.uri, 'sidecar', options, `${raw.chunkId}/${asset.assetId} collision`);
         resourceHashes.collision = createHash('sha256').update(readFileSync(path)).digest('hex');
       }
+      const dependencies = [...asset.dependencies].sort();
+      if (dependencies.some((dep) => typeof dep !== 'string' || !dep.trim())
+        || new Set(dependencies).size !== dependencies.length) {
+        throw new Error(`invalid dependency list: ${raw.chunkId}/${asset.assetId}`);
+      }
       const definition = {
-        assetId: asset.assetId, kind: asset.kind, revision: asset.revision,
+        assetId: asset.assetId, owner: asset.owner, kind: asset.kind, revision: asset.revision,
+        source: asset.source,
         visual: asset.visual, collision: asset.collision, anchors: asset.anchors ?? [],
-        stateBinding: asset.stateBinding,
+        dependencies, stateBinding: asset.stateBinding,
       };
       const digest = createHash('sha256').update(stable({ definition, resourceHashes })).digest('hex');
       const old = sharedAssetDigests[asset.assetId];
@@ -63,6 +70,7 @@ export function buildCompiledRegistry(chunksIn, options) {
       if (!old) {
         sharedAssetDigests[asset.assetId] = digest;
         sharedAssets[asset.assetId] = definition;
+        directDigests.set(asset.assetId, digest);
       }
       return definition;
     });
@@ -76,6 +84,27 @@ export function buildCompiledRegistry(chunksIn, options) {
     chunks.push({ chunkId: raw.chunkId, domainId: raw.domainId, bounds: raw.bounds,
       assetIds: assets.map((asset) => asset.assetId), instances: raw.instances });
   }
+
+  // Resolve dependencies across the complete registry after all chunks have
+  // been indexed. A matching dependency list is insufficient if the resolved
+  // immutable dependency asset has different content in another chunk.
+  const visiting = new Set();
+  const visited = new Set();
+  function digestWithDependencies(assetId) {
+    if (visited.has(assetId)) return sharedAssetDigests[assetId];
+    if (visiting.has(assetId)) throw new Error(`dependency cycle across compiled registry: ${assetId}`);
+    const definition = sharedAssets[assetId];
+    const directDigest = directDigests.get(assetId);
+    if (!definition || !directDigest) throw new Error(`unresolved registry dependency: ${assetId}`);
+    visiting.add(assetId);
+    const dependencyDigests = definition.dependencies.map((dep) => [dep, digestWithDependencies(dep)]);
+    visiting.delete(assetId);
+    const digest = createHash('sha256').update(stable({ directDigest, dependencyDigests })).digest('hex');
+    sharedAssetDigests[assetId] = digest;
+    visited.add(assetId);
+    return digest;
+  }
+  for (const assetId of Object.keys(sharedAssets).sort()) digestWithDependencies(assetId);
 
   return {
     schemaVersion: 1,

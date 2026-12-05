@@ -60,3 +60,54 @@ test('compiler fails closed on mismatched shared revision and root escape, and f
   const secondDigest = buildCompiledRegistry([f.chunkA], options).sharedAssetDigests['uw.fixture.shared'];
   assert.notEqual(firstDigest, secondDigest, 'resource-content hash participates in shared asset identity');
 });
+
+test('compiler rejects owner and dependency-list conflicts across shared placements', (t) => {
+  const owner = fixture((b) => { b.assets[0].owner = 'D/other-owner'; });
+  t.after(() => rmSync(owner.temp, { recursive: true, force: true }));
+  const options = { assetRoot: owner.temp, publicRoot: owner.publicRoot, sidecarRoot: owner.sidecarRoot };
+  assert.throws(() => buildCompiledRegistry([owner.chunkA, owner.chunkB], options), /conflicting shared asset/,
+    'owner is immutable for one assetId');
+
+  const deps = fixture();
+  t.after(() => rmSync(deps.temp, { recursive: true, force: true }));
+  const dependency = structuredClone(deps.chunkA.assets[0]);
+  dependency.assetId = 'uw.fixture.dependency';
+  dependency.revision = 'dependency-r1';
+  dependency.dependencies = [];
+  deps.chunkA.assets.push(structuredClone(dependency));
+  deps.chunkB.assets.push(structuredClone(dependency));
+  deps.chunkA.assets[0].dependencies = [];
+  deps.chunkB.assets[0].dependencies = ['uw.fixture.dependency'];
+  assert.throws(() => buildCompiledRegistry([deps.chunkA, deps.chunkB], {
+    assetRoot: deps.temp, publicRoot: deps.publicRoot, sidecarRoot: deps.sidecarRoot,
+  }), /conflicting shared asset/,
+  'a valid cross-chunk dependency-list change cannot be accepted as an identical shared asset');
+});
+
+test('compiler hashes canonical dependency closure and fails missing/cyclic dependency graphs', (t) => {
+  const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  const dep = structuredClone(f.chunkA.assets[0]);
+  dep.assetId = 'uw.fixture.dependency'; dep.revision = 'dep-r1'; dep.dependencies = [];
+  f.chunkA.assets.push(dep);
+  f.chunkB.assets.push(structuredClone(dep));
+  f.chunkA.assets[0].dependencies = ['uw.fixture.dependency'];
+  f.chunkB.assets[0].dependencies = ['uw.fixture.dependency'];
+  const options = { assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot };
+  const forward = buildCompiledRegistry([f.chunkA, f.chunkB], options);
+  f.chunkB.assets[0].dependencies = ['uw.fixture.dependency'];
+  const reordered = buildCompiledRegistry([f.chunkB, f.chunkA], options);
+  assert.deepEqual(reordered.sharedAssetDigests, forward.sharedAssetDigests,
+    'chunk order does not alter canonical asset/dependency identity');
+  assert.equal(forward.sharedAssets['uw.fixture.shared'].dependencies[0], 'uw.fixture.dependency');
+
+  const missing = structuredClone(f.chunkA);
+  missing.assets[0].dependencies = ['uw.fixture.missing'];
+  assert.throws(() => buildCompiledRegistry([missing], options), /unresolved registry dependency/);
+
+  const cyclicA = structuredClone(f.chunkA), cyclicB = structuredClone(f.chunkB);
+  cyclicA.assets[0].dependencies = ['uw.fixture.dependency'];
+  cyclicA.assets[1].dependencies = ['uw.fixture.shared'];
+  cyclicB.assets[0].dependencies = ['uw.fixture.dependency'];
+  cyclicB.assets[1].dependencies = ['uw.fixture.shared'];
+  assert.throws(() => buildCompiledRegistry([cyclicA, cyclicB], options), /dependency cycle/);
+});
