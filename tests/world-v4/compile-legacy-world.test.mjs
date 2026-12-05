@@ -98,6 +98,8 @@ test('compiler hashes canonical dependency closure and fails missing/cyclic depe
   const reordered = buildCompiledRegistry([f.chunkB, f.chunkA], options);
   assert.deepEqual(reordered.sharedAssetDigests, forward.sharedAssetDigests,
     'chunk order does not alter canonical asset/dependency identity');
+  assert.equal(JSON.stringify(reordered), JSON.stringify(forward),
+    'the entire serialized registry is byte-order deterministic for reordered chunks');
   assert.equal(forward.sharedAssets['uw.fixture.shared'].dependencies[0], 'uw.fixture.dependency');
 
   const missing = structuredClone(f.chunkA);

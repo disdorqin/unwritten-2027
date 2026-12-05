@@ -2,39 +2,77 @@
   "schemaVersion": 1,
   "domainId": "legacy-world",
   "sharedAssets": {
-    "uw.mountain.front-ridge.ridge-proxy.01": {
-      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+    "uw.crater.meteor-crater.floor-worklight.01": {
+      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
       "owner": "B/legacy-migration",
-      "kind": "fixed-static",
-      "revision": "e8f38a577e8a0616",
+      "kind": "repeated-static",
+      "revision": "80075de261851544",
       "source": {
-        "path": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
         "licenseId": "MIT",
-        "sourceRevision": "d9c83bdfdeb6213a"
+        "sourceRevision": "01315f5fd43a5b7e"
       },
       "visual": {
         "lods": [
           {
             "level": 0,
-            "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb"
+            "uri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb"
           }
         ],
-        "materialFamily": "MeshLambertMaterial",
+        "materialFamily": "MeshStandardMaterial",
         "bounds": {
           "min": [
-            -300,
-            -54,
-            -224.83700561523438
+            -13.439999997615814,
+            -10.470000177621841,
+            -2.113563098013401
           ],
           "max": [
-            300,
-            54,
-            224.83700561523438
+            13.439999997615814,
+            10.470000177621841,
+            2.113563098013401
           ]
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.crater.meteor-crater.interior-dressing.01": {
+      "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "377916c92a436a23",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "1e27fb760d44498a"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb"
+          }
+        ],
+        "materialFamily": "MeshStandardMaterial",
+        "bounds": {
+          "min": [
+            -47.100909162312746,
+            -47.69329985976219,
+            -14.203176982700825
+          ],
+          "max": [
+            47.100909162312746,
+            47.69329985976219,
+            14.203176982700825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
         "supportRequired": true
       },
       "anchors": [],
@@ -116,6 +154,99 @@
       "anchors": [],
       "dependencies": []
     },
+    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": {
+      "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+      "owner": "B/legacy-migration",
+      "kind": "repeated-static",
+      "revision": "f8c3460f56e2cfd0",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "c9c51d298ef608a5"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -6.664999827742577,
+            -7.911060094833374,
+            -1.4774999618530273
+          ],
+          "max": [
+            6.664999827742577,
+            7.911060094833374,
+            1.4774999618530273
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [
+        {
+          "id": "rotatingDisplay",
+          "position": [
+            50,
+            207,
+            11.57
+          ]
+        },
+        {
+          "id": "tigerStoneFootpoint",
+          "position": [
+            50,
+            204.35,
+            11.2
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    "uw.mountain.front-ridge.ridge-proxy.01": {
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "owner": "B/legacy-migration",
+      "kind": "fixed-static",
+      "revision": "e8f38a577e8a0616",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "d9c83bdfdeb6213a"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -300,
+            -54,
+            -224.83700561523438
+          ],
+          "max": [
+            300,
+            54,
+            224.83700561523438
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
     "uw.mountain.main-summit.cloud-terrace-art.01": {
       "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
       "owner": "B/legacy-migration",
@@ -190,137 +321,6 @@
         "supportRequired": true
       },
       "anchors": [],
-      "dependencies": []
-    },
-    "uw.crater.meteor-crater.floor-worklight.01": {
-      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
-      "owner": "B/legacy-migration",
-      "kind": "repeated-static",
-      "revision": "80075de261851544",
-      "source": {
-        "path": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
-        "licenseId": "MIT",
-        "sourceRevision": "01315f5fd43a5b7e"
-      },
-      "visual": {
-        "lods": [
-          {
-            "level": 0,
-            "uri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb"
-          }
-        ],
-        "materialFamily": "MeshStandardMaterial",
-        "bounds": {
-          "min": [
-            -13.439999997615814,
-            -10.470000177621841,
-            -2.113563098013401
-          ],
-          "max": [
-            13.439999997615814,
-            10.470000177621841,
-            2.113563098013401
-          ]
-        }
-      },
-      "collision": {
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
-        "supportRequired": true
-      },
-      "anchors": [],
-      "dependencies": []
-    },
-    "uw.crater.meteor-crater.interior-dressing.01": {
-      "assetId": "uw.crater.meteor-crater.interior-dressing.01",
-      "owner": "B/legacy-migration",
-      "kind": "repeated-static",
-      "revision": "377916c92a436a23",
-      "source": {
-        "path": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
-        "licenseId": "MIT",
-        "sourceRevision": "1e27fb760d44498a"
-      },
-      "visual": {
-        "lods": [
-          {
-            "level": 0,
-            "uri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb"
-          }
-        ],
-        "materialFamily": "MeshStandardMaterial",
-        "bounds": {
-          "min": [
-            -47.100909162312746,
-            -47.69329985976219,
-            -14.203176982700825
-          ],
-          "max": [
-            47.100909162312746,
-            47.69329985976219,
-            14.203176982700825
-          ]
-        }
-      },
-      "collision": {
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
-        "supportRequired": true
-      },
-      "anchors": [],
-      "dependencies": []
-    },
-    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": {
-      "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
-      "owner": "B/legacy-migration",
-      "kind": "repeated-static",
-      "revision": "f8c3460f56e2cfd0",
-      "source": {
-        "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
-        "licenseId": "MIT",
-        "sourceRevision": "c9c51d298ef608a5"
-      },
-      "visual": {
-        "lods": [
-          {
-            "level": 0,
-            "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
-          }
-        ],
-        "materialFamily": "MeshLambertMaterial",
-        "bounds": {
-          "min": [
-            -6.664999827742577,
-            -7.911060094833374,
-            -1.4774999618530273
-          ],
-          "max": [
-            6.664999827742577,
-            7.911060094833374,
-            1.4774999618530273
-          ]
-        }
-      },
-      "collision": {
-        "uri": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
-        "supportRequired": true
-      },
-      "anchors": [
-        {
-          "id": "rotatingDisplay",
-          "position": [
-            50,
-            207,
-            11.57
-          ]
-        },
-        {
-          "id": "tigerStoneFootpoint",
-          "position": [
-            50,
-            204.35,
-            11.2
-          ]
-        }
-      ],
       "dependencies": []
     },
     "uw.mountain.north-ridge.middle-station.01": {
@@ -432,6 +432,44 @@
       },
       "collision": {
         "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    "uw.town.town-core.tavern-captured.01": {
+      "assetId": "uw.town.town-core.tavern-captured.01",
+      "owner": "B/legacy-migration",
+      "kind": "fixed-static",
+      "revision": "43e03f5147e1ec63",
+      "source": {
+        "path": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
+        "licenseId": "project-original",
+        "sourceRevision": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "runtime/Scene_tavern-local.glb"
+          }
+        ],
+        "materialFamily": "captured-legacy-scene",
+        "bounds": {
+          "min": [
+            -8.701,
+            -9,
+            -0.225
+          ],
+          "max": [
+            8.701,
+            7,
+            9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -926,44 +964,6 @@
       },
       "collision": {
         "uri": "collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
-        "supportRequired": true
-      },
-      "anchors": [],
-      "dependencies": []
-    },
-    "uw.town.town-core.tavern-captured.01": {
-      "assetId": "uw.town.town-core.tavern-captured.01",
-      "owner": "B/legacy-migration",
-      "kind": "fixed-static",
-      "revision": "43e03f5147e1ec63",
-      "source": {
-        "path": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
-        "licenseId": "project-original",
-        "sourceRevision": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a"
-      },
-      "visual": {
-        "lods": [
-          {
-            "level": 0,
-            "uri": "runtime/Scene_tavern-local.glb"
-          }
-        ],
-        "materialFamily": "captured-legacy-scene",
-        "bounds": {
-          "min": [
-            -8.701,
-            -9,
-            -0.225
-          ],
-          "max": [
-            8.701,
-            7,
-            9
-          ]
-        }
-      },
-      "collision": {
-        "uri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -1503,17 +1503,18 @@
     }
   },
   "sharedAssetDigests": {
-    "uw.mountain.front-ridge.ridge-proxy.01": "b9a1b5082d3d13058a6f6af61ddda54bee30784f0ee2aa4c52bff4fbddd86549",
-    "uw.mirror-lake.ice-palace.forecourt.01": "d46c4c01eddf446d6c34a17bd98a1aa6d6a424f0e24671b97f3cddfab687df62",
-    "uw.mirror-lake.ice-palace.ice-slide.01": "491e6bb9866e9f7e81c5bc678d07854cba0c73c3bee36b642bf26a8f9655d438",
-    "uw.mountain.main-summit.cloud-terrace-art.01": "d396347ef8b876f8a5f1abca9fa52f988429fcbd3704637990ab3f4034a8969d",
-    "uw.mountain.main-summit.wing-rack.01": "2edad2a0ff3f2a3966fc79dc17549e901a4c8d426b03f3f9f28379395d497460",
     "uw.crater.meteor-crater.floor-worklight.01": "ac8ff77c20a566c2cbba1dc790b2f5357b6ff1d19190d1e131d3f568e7d70391",
     "uw.crater.meteor-crater.interior-dressing.01": "46bf509cdd346d0f0e409aa001e976fe104b8f4d7066119c7902fead12ab29f8",
+    "uw.mirror-lake.ice-palace.forecourt.01": "d46c4c01eddf446d6c34a17bd98a1aa6d6a424f0e24671b97f3cddfab687df62",
+    "uw.mirror-lake.ice-palace.ice-slide.01": "491e6bb9866e9f7e81c5bc678d07854cba0c73c3bee36b642bf26a8f9655d438",
     "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "9aa418ffe4e6332e712fe0de80827128ab77a637c7c3d582cd4524c732777dce",
+    "uw.mountain.front-ridge.ridge-proxy.01": "b9a1b5082d3d13058a6f6af61ddda54bee30784f0ee2aa4c52bff4fbddd86549",
+    "uw.mountain.main-summit.cloud-terrace-art.01": "d396347ef8b876f8a5f1abca9fa52f988429fcbd3704637990ab3f4034a8969d",
+    "uw.mountain.main-summit.wing-rack.01": "2edad2a0ff3f2a3966fc79dc17549e901a4c8d426b03f3f9f28379395d497460",
     "uw.mountain.north-ridge.middle-station.01": "87dd0381fbc4702f6ff0f2a13a27f4a62a36bfee5e96cc5f7cb551eecb6618fe",
     "uw.starport.starport.carry-formation.01": "736f1f181e3520ae129e72c3696b6f5b01ebc475e6da62397e105746a2575d18",
     "uw.starport.starport.flight-site.01": "8a4053ebfece6838b9e4cafec7ea6447cc86bce8d8fc02c0c23b8e253cfb76ef",
+    "uw.town.town-core.tavern-captured.01": "62478ed10cccfd35b4cd55adf54fb0fd188cc1d08a7b105e15b1842b474249bd",
     "uw.town.town-core.town-fill-b1.01": "f75fa77e40a6d8a4acafb87b03ee38bd0559462f878d9b65df676162cb4a84cb",
     "uw.town.town-core.town-fill-b3.01": "cef7fd3405d8b5b124185e745e889d1074d9f9e1d3c7c001bc50e9140bd866ba",
     "uw.town.town-core.town-fill-b3x.01": "8f5cfcc94679b433ab01c498ee44704a79ab00b90fc996e05f38d5de5a047efd",
@@ -1527,7 +1528,6 @@
     "uw.town.town-core.town-fill-reed-marsh.01": "7743b4a32cd4065ed0182e0cec936392d05339ee923b3d43c37bf9fe1dd63304",
     "uw.town.town-core.town-fill-rime-grove.01": "81c797a0653d5edf763dbbc97d4a496a2e9eabe7685d6f2b3b5433756aa0d784",
     "uw.town.town-core.town-fill-south-gate.01": "ee5482c4bc1c56702665581090986236052b5e48308e583eb746b1b3fafb5db9",
-    "uw.town.town-core.tavern-captured.01": "62478ed10cccfd35b4cd55adf54fb0fd188cc1d08a7b105e15b1842b474249bd",
     "uw.town.town-landmark.coaster-station.01": "c78745369ef6e898f8938c70ba387ac4c3def6633ad5de798df8e3118557f406",
     "uw.town.town-landmark.railway-station.01": "5b6ac2e405eb566ab22fe3676d45ab1a38f0767d83fec4d487f9385aa83f94cf",
     "uw.town.town-street.original-town-walk.01": "2f34af63ebf17e4457a116288dc5f6364c9071edfa33fc96b0f35bebd9b4dc71",

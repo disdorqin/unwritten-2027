@@ -106,11 +106,15 @@ export function buildCompiledRegistry(chunksIn, options) {
   }
   for (const assetId of Object.keys(sharedAssets).sort()) digestWithDependencies(assetId);
 
+  const canonicalSharedAssets = Object.fromEntries(Object.keys(sharedAssets).sort().map((id) => [id, sharedAssets[id]]));
+  const canonicalDigests = Object.fromEntries(Object.keys(sharedAssetDigests).sort().map((id) => [id, sharedAssetDigests[id]]));
+  chunks.sort((a, b) => a.chunkId.localeCompare(b.chunkId));
+
   return {
     schemaVersion: 1,
     domainId: 'legacy-world',
-    sharedAssets,
-    sharedAssetDigests,
+    sharedAssets: canonicalSharedAssets,
+    sharedAssetDigests: canonicalDigests,
     // null means legacy relative sidecars use assetBaseUrl; callers can provide
     // a distinct runtime sidecar base when mounting C/D packages.
     sidecarBaseUrl: options.sidecarBaseUrl ?? null,
