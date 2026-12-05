@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `2d41e79940109d42add32adc1a994ebf7fc1f6ba` (A15 traversal-gate ownership + failed S tier rollback, atop A22 accepted-target residency; pushed).
+- Functional candidate HEAD: `863747008884e61457f5bbf9523310aa34098769` (A41 PlayCanvas frame-phase sampler atop A15/A22 fixes; pushed).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -32,6 +32,8 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A15验证：`node --import tsx --test tests/world-v4/runtime.test.ts` 40/40通过；加入独立`other-owner:closed-frontier`负对照，stream更新及域退出后仍保持阻挡；`node tools/run.mjs check` exit 0，`git diff --check` exit 0。A15仍PARTIAL，尚缺多owner真实host/域楼层联机验证和A11/A12 provider生产接线。
 - A15新增事务修复：此前`atomicSwap`在注册新S provider失败时已经释放旧chunk S/V，失败回滚会留下旧`slot.mounted`引用但实际无支撑。现在先挂载staged V并尝试S切换；S注册失败时撤销新S并重建旧S lease、保留旧视觉；全部成功才释放旧V/container leases。回归用重复surface ID触发真实注册失败负例。
 - A15新增验证：`node --import tsx --test tests/world-v4/runtime.test.ts` 41/41通过，明确验证失败替换后旧mounted对象、原场景root及旧地面支撑保持；`node tools/run.mjs check` exit 0，`git diff --check` exit 0。仍无真实浏览器GPU/双域资源计数证明，维持PARTIAL。
+- A41本工包实现：`FrameSampler`订阅PlayCanvas官方`frameend`，分别采样tick interval、`cpuUpdateTime`、`cpuRenderTime`、GPU `gpuFrameTime`、draw call、可选primitive count与VRAM估算；删除以跨帧时间冒充CPU的调用；实现reset/teardown并恢复原GPU profiler enabled所有权。硬件识别改为显式renderer证据，已知SwiftShader/llvmpipe标software，已知GPU厂商标hardware，未暴露身份返回unknown，unknown不通过性能目标门。
+- A41验证：`node --import tsx --test tests/world-v4/frame-sampler.test.ts tests/world-v4/runtime.test.ts` 43/43通过；`node tools/run.mjs check` exit 0；`git diff --check`通过。A41保持PARTIAL：GPU统计为PlayCanvas异步最新结果，不保证与CPU同帧；本机/RTX4060/手机帧率与硬件身份未实测，WebGPU身份不可见时为unknown。
 
 ## 61项状态
 
@@ -63,7 +65,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
 |A38|A32,A35|TODO|公共policy适配地表网格、地下房室、天空岛图、未央PVS/门/梯、空间3D、球面patch|待启动|按依赖选下一个可执行工包|
 |A39|A34,A35,A36,A37|TODO|设备自适应预算/帧率/加载滞回，失焦暂停及恢复|待启动|按依赖选下一个可执行工包|
-|A41|A03|PARTIAL|修真实FrameSampler，rAF/CPU/GPU/加载phase/网络区分；backend真实证据与reset|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A41|A03|PARTIAL|修真实FrameSampler，rAF/CPU/GPU/加载phase/网络区分；backend真实证据与reset|`863747008`采PlayCanvas frameend tick/update/render/GPU/draw/primitive/VRAM，reset和profiler teardown；43/43+check|增加加载phase/网络RTT维度及真实浏览器数据；GPU异步、无硬件/手机证据不签FPS|
 |A42|A41,A35|TODO|真实shader变体盘点、材质族、必要实际warmShaders及有预算GPU提交|待启动|按依赖选下一个可执行工包|
 |A43|A16,A41|TODO|复用离线glTF去重/meshopt/GLB分片、局部静态batch/空间簇instancing，运行时真实消费|待启动|按依赖选下一个可执行工包|
 |A44|A43|TODO|实际lightMap/UV2/AO/材质签名绑定，C/D烘焙结果接入；原像素风、天气、灯光、雪水|待启动|按依赖选下一个可执行工包|
