@@ -453,5 +453,27 @@
         }
       }
     }
-  ]
+  ],
+  "streaming": {
+    "status": "implemented-not-scale-accepted",
+    "source": "src/client/engine/vertical-slice-main.ts + world/domain-loader.ts",
+    "currentEntry": "metadata-only registry index; streams Presence currentDomain only",
+    "plannerRadiiMeters": {
+      "near": 128,
+      "middle": 320,
+      "far": 768
+    },
+    "predictionSeconds": 1.5,
+    "transitionsPerPump": 1,
+    "maxInstancesBeforeYield": 4,
+    "gates": "active-domain unloaded/blocked chunk bounds; gates removed on domain exit",
+    "leases": "one resolved-URI container lease per instance; LOD retains S; idle LRU cap 12",
+    "verification": {
+      "runtimeTests": "21/21",
+      "check": "pass",
+      "build": "pass",
+      "registryScale676": "not tested",
+      "hardwareFps": "not measured"
+    }
+  }
 }

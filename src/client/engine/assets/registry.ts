@@ -88,9 +88,13 @@ export class ContainerRegistry {
   private readonly pending = new Map<string, PendingLoad>();
   private readonly leases = new Map<string, number>();
   private readonly instances = new Map<string, Set<Entity>>();
+  private readonly lastUsed = new Map<string, number>();
+  private useStamp = 0;
   private generation = 0;
 
-  constructor(private readonly app: Application) {}
+  constructor(private readonly app: Application, private readonly maxIdleContainers = 12) {
+    if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
+  }
 
   /** Advance the generation; in-flight loads of the old generation are cancelled. */
   nextGeneration(): number { return ++this.generation; }
@@ -149,6 +153,7 @@ export class ContainerRegistry {
         };
         this.loaded.set(id, entry);
         this.leases.set(id, 0);
+        this.lastUsed.set(id, ++this.useStamp);
         settled = true;
         signal?.removeEventListener('abort', onAbort);
         resolve(entry);
@@ -188,6 +193,7 @@ export class ContainerRegistry {
     const id = loadKeyOf(key);
     if (!this.loaded.has(id)) return false;
     this.leases.set(id, (this.leases.get(id) ?? 0) + 1);
+    this.lastUsed.set(id, ++this.useStamp);
     return true;
   }
 
@@ -197,7 +203,21 @@ export class ContainerRegistry {
     const n = this.leases.get(id) ?? 0;
     if (n <= 0) return false;
     this.leases.set(id, n - 1);
+    this.lastUsed.set(id, ++this.useStamp);
+    this.trimIdle();
     return true;
+  }
+
+  /** Keep a small hot set; evict only zero-lease assets with no live instances. */
+  private trimIdle(): void {
+    const idle = [...this.loaded.keys()].filter((id) => (this.leases.get(id) ?? 0) === 0
+      && (this.instances.get(id)?.size ?? 0) === 0)
+      .sort((a, b) => (this.lastUsed.get(a) ?? 0) - (this.lastUsed.get(b) ?? 0));
+    while (idle.length > this.maxIdleContainers) {
+      const id = idle.shift()!;
+      const entry = this.loaded.get(id);
+      if (entry) this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+    }
   }
 
   /** Destroy one instantiated visual entity and forget it. */
@@ -219,6 +239,7 @@ export class ContainerRegistry {
     entry.asset.unload();
     this.loaded.delete(id);
     this.leases.delete(id);
+    this.lastUsed.delete(id);
     this.pending.delete(id);
     return true;
   }
@@ -236,6 +257,7 @@ export class ContainerRegistry {
     this.pending.clear();
     this.leases.clear();
     this.instances.clear();
+    this.lastUsed.clear();
   }
 }
 

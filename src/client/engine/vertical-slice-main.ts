@@ -156,7 +156,7 @@ async function main(): Promise<void> {
 
     const loader = new DomainLoader({
       app: host.app,
-      planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 }),
+      planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
       assetBaseUrl: sliceBase,
@@ -192,6 +192,7 @@ async function main(): Promise<void> {
 
     // Client-led local motion: the sim is the single owner of the local player.
     const sim = new LocalWalkSim(SPAWN, support);
+    let worldGroundReady = false;
 
     // FORMAL Presence (persistent guest + WS + 12B + POLL fallback).
     const state: SliceState = {
@@ -209,7 +210,10 @@ async function main(): Promise<void> {
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
         // A server-restored durable checkpoint repositions the player (the
         // ONLY non-local landing source; ordinary walking never teleports).
-        if (info.restoredWorldFoot) sim.teleport(info.restoredWorldFoot);
+        if (info.restoredWorldFoot) {
+          sim.teleport(info.restoredWorldFoot);
+          worldGroundReady = false;
+        }
       },
       onAnnounce: text => say(state, text),
       onEvent: event => say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`),
@@ -247,11 +251,9 @@ async function main(): Promise<void> {
       transfer: domain => presence.requestWorldDomainTransfer(domain),
     };
 
-    // Mount all indexed chunks through the REAL async loader (parallel, atomic each).
-    await Promise.all(registry.chunks.map(c => loader.mountChunk(c.chunkId, { lod: 0 })));
+    // Registry indexing above is metadata-only. DomainLoader now streams only
+    // the server's current domain and one bounded V+S transition per pump.
     state.report = loader.report();
-    const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
-    if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
     renderDiag(state);
 
     // Ground the CURRENT foot on the real sidecar support. The server-restored
@@ -264,13 +266,49 @@ async function main(): Promise<void> {
 
     let frame = 0;
     let lastCpuStart = performance.now();
+    let streamBusy = false;
+    let lastStreamFrame = -12;
+    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     host.app.on('update', (dt: number) => {
       const cpuStart = sampler.begin();
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
-      const pose = sim.update(dt, walk);
+      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north)) {
+        const certified = support.query({ east: sim.pose.east, north: sim.pose.north, heightH: sim.pose.height + 6, maxDrop: 12 });
+        if (certified) {
+          // Ground only against already-mounted certified S. Hold the server
+          // checkpoint in place while its region streams; never fall through
+          // an unloaded ground gap or invent a new horizontal landing.
+          sim.teleport({ east: sim.pose.east, north: sim.pose.north, height: certified.topH });
+          worldGroundReady = true;
+        }
+      }
+      const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
+      if (frame - lastStreamFrame >= 12) {
+        lastStreamFrame = frame;
+        const elapsed = Math.max(dt, (frame - lastStreamFrame + 12) * dt);
+        const predicted = {
+          east: pose.east + (pose.east - previousStreamPose.east) / elapsed * 1.5,
+          north: pose.north + (pose.north - previousStreamPose.north) / elapsed * 1.5,
+        };
+        previousStreamPose = { east: pose.east, north: pose.north };
+        const streamUpdate = loader.updateFromFoot(pose, {
+          activeDomains: new Set([presence.currentDomain]),
+          predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
+        });
+        if (!streamBusy) {
+          streamBusy = true;
+          void streamUpdate.then(report => {
+            state.report = report;
+            if (!state.anchors.has('plaza.bell.start')) {
+              const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
+              if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
+            }
+          }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
+        }
+      }
       state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
       if (sceneInteract) {
         sceneInteract.hidden = !state.nearbyInteraction;

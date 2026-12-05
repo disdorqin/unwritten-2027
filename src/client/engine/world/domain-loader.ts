@@ -19,7 +19,7 @@ import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../share
 import type { Bounds, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
 import { SupportIndex, type SupportCollider } from '../physics/support';
-import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type ResolvedSupport } from '../physics/collision-sidecar';
+import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, type LoadedContainer } from '../assets/registry';
 
 export interface CompiledAsset {
@@ -82,6 +82,17 @@ export interface DomainLoaderDeps {
   fetchSidecar?: (uri: string) => Promise<unknown>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
+  /** Yield when staging a large chunk so scene commits are bounded per frame. */
+  maxInstancesPerFrame?: number;
+  yieldFrame?: () => Promise<void>;
+}
+
+export interface DomainStreamRequest {
+  activeDomains?: ReadonlySet<string>;
+  /** Current/predicted feet for each active or transition domain. */
+  domainFeet?: ReadonlyMap<string, { east: number; north: number }>;
+  predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number }>;
+  protectedChunkIds?: ReadonlySet<string>;
 }
 
 interface StagedTier {
@@ -90,7 +101,7 @@ interface StagedTier {
   roots: Entity[];
   entities: Entity[];
   colliders: SupportCollider[];
-  loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer }>;
+  loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
 interface ChunkSlot {
@@ -102,6 +113,7 @@ interface ChunkSlot {
   blocked: string[];
   error?: string;
   lastLod: number;
+  retryAfterMs: number;
 }
 
 function joinUrl(base: string, uri: string): string {
@@ -126,12 +138,16 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
   private readonly maxLod: number;
+  private readonly maxInstancesPerFrame: number;
   private readonly fetchSidecar: (uri: string) => Promise<unknown>;
+  private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
   private readonly sceneRoot: Entity;
   private domainGeneration = 0;
+  private updateInFlight?: Promise<DomainLoadReport>;
 
   constructor(private readonly deps: DomainLoaderDeps) {
     this.maxLod = deps.maxLod ?? 2;
+    this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
     this.fetchSidecar = deps.fetchSidecar ?? (async (uri) => {
       const res = await fetch(joinUrl(deps.assetBaseUrl, uri));
@@ -146,23 +162,31 @@ export class DomainLoader {
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
     for (const chunk of registry.chunks) {
       if (this.slots.has(chunk.chunkId)) continue; // idempotent re-index
-      // coverageRequired comes from the REAL support contract, never a blanket false.
-      const coverageRequired = chunk.assets.some((a) => !isUnresolvedUri(a.collision.uri));
       this.deps.planner.register({
         owner: chunk.domainId,
         id: chunk.chunkId,
         revision: 'compiled',
         ...footprint(chunk),
         staticGeometry: chunk.assets.every((a) => a.kind !== 'dynamic-interactive'),
-        coverageRequired,
+        // Residency pinning belongs to the active streaming workset; a
+        // resolved sidecar must not pin every inactive world chunk forever.
+        coverageRequired: false,
       });
       this.slots.set(chunk.chunkId, {
-        chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1,
+        chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
       });
     }
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
+
+  /** True only when a complete chunk owns this point in the requested domain. */
+  hasTraversableChunkAt(domainId: string, east: number, north: number): boolean {
+    return [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
+      && slot.state === 'mounted' && !!slot.mounted
+      && east >= slot.chunk.bounds.min[0] && east <= slot.chunk.bounds.max[0]
+      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]);
+  }
 
   /**
    * Mount (or hot-swap) one chunk at the requested LOD. Returns the resulting
@@ -179,8 +203,10 @@ export class DomainLoader {
     const controller = new AbortController();
     slot.inFlight = controller;
     const generation = ++slot.generation;
+    const previousState = slot.state;
+    const previousBlocked = slot.blocked;
     slot.state = 'loading';
-    slot.blocked = [];
+    slot.blocked = slot.mounted ? [...previousBlocked] : [];
     slot.error = undefined;
     if (options.signal) {
       if (options.signal.aborted) controller.abort();
@@ -188,7 +214,7 @@ export class DomainLoader {
     }
 
     const staged: StagedTier = {
-      chunkId, lod, roots: [], entities: [], colliders: [], loads: [],
+      chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [], loads: [],
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
@@ -201,14 +227,19 @@ export class DomainLoader {
       // sidecars contribute support colliders. This is the honest split the
       // 续建令 requires: unresolved must not masquerade as walkable ground.
       this.atomicSwap(slot, staged, generation);
+      slot.retryAfterMs = 0;
       if (slot.blocked.length > 0) slot.state = 'blocked';
       return this.reportChunk(slot);
     } catch (err) {
       // Rollback: destroy staged visuals, release leases, keep the old tier.
       this.rollback(staged);
       if (generation !== slot.generation) return this.reportChunk(slot); // superseded by a newer attempt
-      slot.state = 'failed';
-      slot.error = String(err);
+      // A rejected replacement must not invalidate the still-mounted safe tier.
+      slot.state = slot.mounted ? previousState : 'failed';
+      if (slot.mounted) slot.blocked = previousBlocked;
+      slot.error = controller.signal.aborted ? undefined : String(err);
+      if (controller.signal.aborted) slot.state = slot.mounted ? previousState : 'unloaded';
+      else if (!slot.mounted) slot.retryAfterMs = Date.now() + 3_000;
       return this.reportChunk(slot);
     } finally {
       if (slot.inFlight === controller) slot.inFlight = undefined;
@@ -221,6 +252,7 @@ export class DomainLoader {
     const byAsset = new Map(chunk.assets.map((a) => [a.assetId, a]));
     const instances = chunk.instances.filter((i) => byAsset.has(i.assetId));
     const containerCache = new Map<string, Promise<LoadedContainer>>();
+    let stagedInstances = 0;
 
     for (const inst of instances) {
       if (signal.aborted) throw new LoadCancelledError(`mount ${chunk.chunkId} aborted`);
@@ -231,7 +263,7 @@ export class DomainLoader {
       // resolves a bare relative url against the PAGE, so we must hand it the
       // fully-qualified url (the token key still uses the manifest uri for dedupe).
       const resolvedKey = { ...key, uri: joinUrl(this.deps.assetBaseUrl, key.uri) };
-      const keyId = JSON.stringify([key.assetId, key.revision, key.level, key.uri]);
+      const keyId = JSON.stringify([resolvedKey.assetId, resolvedKey.revision, resolvedKey.level, resolvedKey.uri]);
 
       let containerPromise = containerCache.get(keyId);
       if (!containerPromise) {
@@ -249,8 +281,24 @@ export class DomainLoader {
         continue;
       }
       if (generation !== slot.generation) throw new LoadCancelledError(`mount ${chunk.chunkId} superseded during load`);
-      if (!staged.loads.some((l) => l.key === key)) staged.loads.push({ key, entry: container });
-      this.deps.containers.acquire(key);
+      if (!this.deps.containers.acquire(resolvedKey)) throw new Error(`container lease failed for ${asset.assetId}`);
+
+      let visual: Entity;
+      try { visual = container.instantiate(`${inst.instanceId}:visual`); }
+      catch (err) { this.deps.containers.release(resolvedKey); throw err; }
+      staged.loads.push({ key: resolvedKey, entry: container, visual });
+
+      // Collision S is independent of visual V. A same-manifest LOD swap
+      // reuses the old per-placement colliders and never removes/reinserts S.
+      if (slot.mounted) {
+        const semantic = createSemanticRoot(inst.instanceId);
+        semantic.visual.addChild(visual);
+        this.applyTransform(semantic.root, inst.transform);
+        staged.roots.push(semantic.root);
+        staged.entities.push(semantic.root, semantic.visual, semantic.collider, semantic.effect, visual);
+        if (++stagedInstances % this.maxInstancesPerFrame === 0) await this.yieldFrame();
+        continue;
+      }
 
       // Consume every declared sidecar, including blocker-only assets where
       // supportRequired=false. Floors and blockers have independent readiness.
@@ -273,14 +321,22 @@ export class DomainLoader {
       // This happens for every resolved visual, regardless of support, so a
       // support-blocked asset is still visible but never walkable.
       const semantic = createSemanticRoot(inst.instanceId);
-      const visual = container.instantiate(`${inst.instanceId}:visual`);
       semantic.visual.addChild(visual);
       this.applyTransform(semantic.root, inst.transform);
       staged.roots.push(semantic.root);
       staged.entities.push(semantic.root, semantic.visual, semantic.collider, semantic.effect, visual);
+      if (++stagedInstances % this.maxInstancesPerFrame === 0) await this.yieldFrame();
     }
 
     if (signal.aborted) throw new LoadCancelledError(`mount ${chunk.chunkId} aborted`);
+  }
+
+  private yieldFrame(): Promise<void> {
+    if (this.deps.yieldFrame) return this.deps.yieldFrame();
+    return new Promise((resolve) => {
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => resolve());
+      else setTimeout(resolve, 0);
+    });
   }
 
   private pickLod(asset: CompiledAsset, desired: number): LoadKey | undefined {
@@ -292,8 +348,14 @@ export class DomainLoader {
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform): Promise<ResolvedSupport> {
-    const raw = await this.fetchSidecar(asset.collision.uri);
-    const sidecar = parseCollisionSidecar(raw, asset.assetId);
+    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri]);
+    let pending = this.sidecarCache.get(cacheKey);
+    if (!pending) {
+      pending = this.fetchSidecar(asset.collision.uri).then((raw) => parseCollisionSidecar(raw, asset.assetId));
+      this.sidecarCache.set(cacheKey, pending);
+      void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
+    }
+    const sidecar = await pending;
     return toSupportColliders(sidecar, instanceId, transform);
   }
 
@@ -310,14 +372,13 @@ export class DomainLoader {
 
   /** One synchronous commit: scene children + support colliders swap together. */
   private atomicSwap(slot: ChunkSlot, staged: StagedTier, generation: number): void {
+    const preservedSupport = !!slot.mounted && slot.mounted.colliders === staged.colliders;
     if (slot.mounted) {
-      for (const c of slot.mounted.colliders) this.deps.support.remove(c.id);
-      for (const r of slot.mounted.roots) this.sceneRoot.removeChild(r);
-      for (const l of slot.mounted.loads) this.deps.containers.release(l.key);
-      for (const r of slot.mounted.roots) r.destroy();
+      if (preservedSupport) this.releaseVisualTier(slot.mounted);
+      else this.releaseTier(slot.mounted);
     }
     for (const r of staged.roots) this.sceneRoot.addChild(r);
-    for (const c of staged.colliders) this.deps.support.insert(c);
+    if (!preservedSupport) for (const c of staged.colliders) this.deps.support.insert(c);
     slot.mounted = staged;
     slot.state = 'mounted';
     slot.lastLod = staged.lod;
@@ -326,8 +387,20 @@ export class DomainLoader {
 
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
   private rollback(staged: StagedTier): void {
+    for (const l of staged.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of staged.roots) r.destroy();
     for (const l of staged.loads) this.deps.containers.release(l.key);
+  }
+
+  private releaseTier(tier: StagedTier): void {
+    for (const c of tier.colliders) this.deps.support.remove(c.id);
+    this.releaseVisualTier(tier);
+  }
+
+  private releaseVisualTier(tier: StagedTier): void {
+    for (const l of tier.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
+    for (const r of tier.roots) { this.sceneRoot.removeChild(r); r.destroy(); }
+    for (const l of tier.loads) this.deps.containers.release(l.key);
   }
 
   /** Unmount one chunk and free all of its scene/support/lease resources. */
@@ -337,9 +410,7 @@ export class DomainLoader {
     slot.inFlight?.abort();
     slot.generation++;
     if (slot.mounted) {
-      for (const c of slot.mounted.colliders) this.deps.support.remove(c.id);
-      for (const r of slot.mounted.roots) { this.sceneRoot.removeChild(r); r.destroy(); }
-      for (const l of slot.mounted.loads) this.deps.containers.release(l.key);
+      this.releaseTier(slot.mounted);
       slot.mounted = undefined;
     }
     slot.state = 'unloaded';
@@ -354,31 +425,103 @@ export class DomainLoader {
     for (const [id, slot] of this.slots) {
       if (slot.chunk.domainId !== domainId) continue;
       this.unmountChunk(id);
+      this.deps.support.removeTraversalGate(`domain-loader:${id}`);
       count++;
     }
     return count;
   }
 
-  /** Plan and mount/unmount tiers from a player foot position. */
-  async updateFromFoot(foot: { east: number; north: number }): Promise<DomainLoadReport> {
-    const plans = this.deps.planner.plan(foot);
-    await Promise.all(plans.map(async (p) => {
-      const slot = this.slots.get(p.chunkId);
-      if (!slot) return;
-      if (p.tier === 'unloaded' && !this.isCoverageRequired(p.chunkId)) {
-        this.unmountChunk(p.chunkId);
-      } else if (p.tier !== 'unloaded') {
-        await this.mountChunk(p.chunkId, { lod: tierToLod(p.tier, this.maxLod) });
+  /** One bounded streaming pump; call from the host frame loop. */
+  updateFromFoot(foot: { east: number; north: number }, request: DomainStreamRequest = {}): Promise<DomainLoadReport> {
+    if (this.updateInFlight) {
+      this.cancelObsoleteMounts(foot, request);
+      return this.updateInFlight;
+    }
+    this.updateInFlight = this.updateStreamTick(foot, request).finally(() => { this.updateInFlight = undefined; });
+    return this.updateInFlight;
+  }
+
+  private cancelObsoleteMounts(foot: { east: number; north: number }, request: DomainStreamRequest): void {
+    const descriptors = this.deps.planner.list();
+    const active = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
+    const desiredIds = new Set<string>();
+    for (const domain of active) {
+      const at = request.domainFeet?.get(domain) ?? foot;
+      for (const p of this.deps.planner.plan(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
+    }
+    for (const p of request.predictedFeet ?? []) {
+      if (!active.has(p.domainId)) continue;
+      for (const plan of this.deps.planner.plan(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
+    }
+    for (const slot of this.slots.values()) {
+      if (slot.inFlight && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
+        && !request.protectedChunkIds?.has(slot.chunk.chunkId)))) slot.inFlight.abort();
+    }
+  }
+
+  private async updateStreamTick(foot: { east: number; north: number }, request: DomainStreamRequest): Promise<DomainLoadReport> {
+    const descriptors = this.deps.planner.list();
+    const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
+    const desired = new Map<string, ResidencyPlan>();
+    const feet = new Map<string, { east: number; north: number }>();
+    for (const domain of activeDomains) feet.set(domain, request.domainFeet?.get(domain) ?? foot);
+    const tierRank = { near: 0, middle: 1, far: 2, unloaded: 3 } as const;
+    for (const [domain, at] of feet) {
+      for (const plan of this.deps.planner.plan(at, new Set([domain]))) {
+        const old = desired.get(plan.chunkId);
+        if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
-    }));
+    }
+    for (const predicted of request.predictedFeet ?? []) {
+      if (!activeDomains.has(predicted.domainId)) continue;
+      for (const plan of this.deps.planner.plan(predicted, new Set([predicted.domainId]))) {
+        const old = desired.get(plan.chunkId);
+        if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
+      }
+    }
+
+    const protectedIds = new Set(request.protectedChunkIds ?? []);
+    for (const slot of this.slots.values()) {
+      if (activeDomains.has(slot.chunk.domainId)
+        && foot.east >= slot.chunk.bounds.min[0] && foot.east <= slot.chunk.bounds.max[0]
+        && foot.north >= slot.chunk.bounds.min[1] && foot.north <= slot.chunk.bounds.max[1]) {
+        protectedIds.add(slot.chunk.chunkId);
+      }
+      if (!activeDomains.has(slot.chunk.domainId)) slot.inFlight?.abort();
+    }
+
+    // One chunk transition per pump; near/current beats predictive/far work.
+    const mount = [...desired.values()]
+      .filter((p) => p.tier !== 'unloaded')
+      .filter((p) => {
+        const slot = this.slots.get(p.chunkId)!;
+        if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
+        return !slot.mounted || slot.mounted.lod !== tierToLod(p.tier, this.maxLod);
+      })
+      .sort((a, b) => tierRank[a.tier] - tierRank[b.tier] || a.distance - b.distance)[0];
+    if (mount) {
+      await this.mountChunk(mount.chunkId, { lod: tierToLod(mount.tier, this.maxLod) });
+    } else {
+      const evict = [...this.slots.values()].find((slot) =>
+        (!activeDomains.has(slot.chunk.domainId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
+        && slot.mounted && !protectedIds.has(slot.chunk.chunkId));
+      if (evict) this.unmountChunk(evict.chunk.chunkId);
+    }
+    this.syncTraversalGates(activeDomains);
     return this.report();
   }
 
-  private isCoverageRequired(chunkId: string): boolean {
-    // planner owns residency; a coverage-required chunk is kept mounted even
-    // when the pure planner suggests unload, so the ground never disappears.
-    const c = this.deps.planner.list().find((d) => d.id === chunkId);
-    return c?.coverageRequired === true;
+  private syncTraversalGates(activeDomains: ReadonlySet<string>): void {
+    this.deps.support.clearTraversalGates();
+    for (const slot of this.slots.values()) {
+      if (!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
+      this.deps.support.setTraversalGate({
+        id: `domain-loader:${slot.chunk.chunkId}`,
+        west: slot.chunk.bounds.min[0], east: slot.chunk.bounds.max[0],
+        south: slot.chunk.bounds.min[1], north: slot.chunk.bounds.max[1],
+        bottomH: slot.chunk.bounds.min[2], topH: slot.chunk.bounds.max[2],
+      });
+    }
   }
 
   reportChunk(slot: ChunkSlot): ChunkRuntime {

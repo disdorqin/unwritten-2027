@@ -45,6 +45,12 @@ export interface SupportHit {
   drop: number;
 }
 
+export interface TraversalGate {
+  id: string;
+  west: number; east: number; south: number; north: number;
+  bottomH: number; topH: number;
+}
+
 /**
  * Client-side support index. Insert colliders from the asset sidecar (not from
  * the rendered mesh); query returns the highest walkable surface at/below the
@@ -54,6 +60,11 @@ export class SupportIndex {
   private readonly index = new CollisionSpatialIndex<SupportCollider>();
   private readonly byCanonical = new Map<string, SupportCollider>();
   private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
+  private readonly traversalGates = new Map<string, TraversalGate>();
+
+  setTraversalGate(gate: TraversalGate): void { this.traversalGates.set(gate.id, gate); }
+  removeTraversalGate(id: string): boolean { return this.traversalGates.delete(id); }
+  clearTraversalGates(): void { this.traversalGates.clear(); }
 
   insert(collider: SupportCollider): void {
     if (!collider.canonicalId) throw new Error('canonicalId required');
@@ -116,6 +127,12 @@ export class SupportIndex {
    */
   bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): boolean {
     const body = q.bodyHeight ?? 1.8;
+    for (const gate of this.traversalGates.values()) {
+      const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
+      const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
+        && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
+      if (vertical && horizontal) return true;
+    }
     const refs = this.index.query({
       west: q.east - q.radius, east: q.east + q.radius,
       south: q.north - q.radius, north: q.north + q.radius,

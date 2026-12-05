@@ -194,6 +194,11 @@ function makeFakeApp() {
 
 class FakeContainers {
   readonly calls: string[] = [];
+  readonly acquiredKeys: string[] = [];
+  readonly releasedKeys: string[] = [];
+  acquireCount = 0;
+  releaseCount = 0;
+  disposedCount = 0;
   constructor() {}
   currentGeneration = 0;
   nextGeneration() { return ++this.currentGeneration; }
@@ -208,8 +213,8 @@ class FakeContainers {
       _probe: entity,
     };
   }
-  acquire(_key: unknown) { return true; }
-  release(_key: unknown) { return true; }
+  acquire(key: unknown) { this.acquireCount++; this.acquiredKeys.push(loadKeyOf(key as { assetId: string; revision?: string; level?: number; uri: string })); return true; }
+  release(key: unknown) { this.releaseCount++; this.releasedKeys.push(loadKeyOf(key as { assetId: string; revision?: string; level?: number; uri: string })); return true; }
   get(key: unknown) { return undefined; }
   hasPending(_key: unknown) { return false; }
   get pendingCount() { return 0; }
@@ -217,7 +222,7 @@ class FakeContainers {
   loadSimple(assetId: string, url: string) { return this.load({ assetId, uri: url }); }
   unload(_key: unknown) { return true; }
   clear() {}
-  disposeInstance(_e: unknown, _x: unknown) {}
+  disposeInstance(_e: unknown, _x: unknown) { this.disposedCount++; }
   get registry() { return undefined as never; }
 }
 
@@ -225,6 +230,8 @@ function makeDeps(opts: {
   sidecars?: Map<string, unknown>;
   containers?: FakeContainers;
   maxLod?: number;
+  maxInstancesPerFrame?: number;
+  yieldFrame?: () => Promise<void>;
 } = {}) {
   const { app } = makeFakeApp();
   const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
@@ -235,6 +242,7 @@ function makeDeps(opts: {
   const loader = new DomainLoader({
     app, planner, support, containers: containers as never,
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
+    maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
     fetchSidecar: async (uri) => {
       if (sidecars.has(uri)) return sidecars.get(uri);
       throw new Error(`sidecar ${uri} not found`);
@@ -320,6 +328,40 @@ test('K05-1 root-relative C/D visual URI stays in public namespace', async () =>
     `root-relative public visual path must remain unchanged; got ${d.containers.calls[0]}`);
 });
 
+test('K06-2 repeated visual placements acquire, dispose, and release one lease each', async () => {
+  const d = makeDeps();
+  const reg = miniRegistry({ collisionUri: 'unresolved://fixture/no-collider' });
+  reg.chunks[0].instances.push({ ...reg.chunks[0].instances[0]!, instanceId: 'pinewood-second-placement' });
+  d.loader.index(reg);
+  await d.loader.mountChunk('town-core');
+  assert.equal(d.containers.acquireCount, 2);
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+  assert.equal(d.containers.disposedCount, 2);
+  assert.equal(d.containers.releaseCount, 2);
+  assert.deepEqual(d.containers.acquiredKeys, d.containers.releasedKeys,
+    'base-resolved ContainerRegistry keys must be balanced for every placement');
+});
+
+test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverage', async () => {
+  let yields = 0;
+  const d = makeDeps({ maxInstancesPerFrame: 2, yieldFrame: async () => { yields++; } });
+  d.loader.index(realLegacyWorldRegistry);
+  assert.equal(d.containers.calls.length, 0, 'index is metadata-only');
+  const report = await d.loader.updateFromFoot({ east: 240, north: 470 }, { activeDomains: new Set(['town']) });
+  assert.ok(report.chunks.some((c) => c.state === 'blocked' || c.state === 'mounted'));
+  assert.ok(report.chunks.filter((c) => c.chunkId.startsWith('town-')).some((c) => c.state !== 'indexed'));
+  assert.ok(report.chunks.filter((c) => !c.chunkId.startsWith('town-')).every((c) => c.state === 'indexed'),
+    'inactive domains stay metadata-only');
+  assert.equal(d.containers.calls.length > 0, true);
+  assert.ok(d.loader.getSlot('town-core')!.mounted, 'the current domain chunk was streamed');
+  assert.equal(d.support.bodyBlocked({ east: 240, north: 470, radius: 0.27, standH: 5.6 }), true,
+    'an incomplete mounted chunk is gated even if adjacent certified S exists');
+  assert.ok(yields > 0, 'large asset batches yield to frame boundaries');
+  d.loader.exitDomain('town');
+  assert.equal(d.support.bodyBlocked({ east: 240, north: 470, radius: 0.27, standH: 5.6 }), false,
+    'domain exit removes its traversal gates as well as visual and S leases');
+});
+
 test('R04 repeated placements have unique canonical IDs and independent unmount', () => {
   const sidecar = parseCollisionSidecar(pinewoodSidecar, 'uw.town.town-core.town-fill-pinewood.01');
   const a = toSupportColliders(sidecar, 'placement-a'), b = toSupportColliders(sidecar, 'placement-b');
@@ -372,10 +414,13 @@ test('R02 hot-swap keeps old tier until new is ready, then atomically replaces',
   const first = await d.loader.mountChunk('town-core', { lod: 0 });
   assert.equal(first.runtime.lod, 0);
   assert.equal(d.support.size, 33);
+  const stableSupport = d.loader.getSlot('town-core')!.mounted!.colliders;
   const swapped = await d.loader.mountChunk('town-core', { lod: 1 });
   assert.equal(swapped.runtime.lod, 1);
   assert.equal(swapped.runtime.sceneEntities, 1);
   assert.equal(d.support.size, 33, 'no collider leak on swap');
+  assert.equal(d.loader.getSlot('town-core')!.mounted!.colliders, stableSupport,
+    'visual LOD swaps retain the independent S array');
 });
 
 test('R02 unmount + re-entry has no scene/support leak', async () => {
@@ -392,7 +437,7 @@ test('R02 unmount + re-entry has no scene/support leak', async () => {
   }
 });
 
-test('R02 cancel a load before sidecar resolves keeps old tier and reports failure', async () => {
+test('R02 cancel a load before sidecar resolves keeps old tier and restores neutral residency', async () => {
   const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
   let releaseSidecar: (() => void) | undefined;
   const gate = new Promise<void>((r) => { releaseSidecar = r; });
@@ -413,7 +458,7 @@ test('R02 cancel a load before sidecar resolves keeps old tier and reports failu
   ac.abort();
   releaseSidecar?.();
   const r = await mounting;
-  assert.equal(r.state, 'failed');
+  assert.equal(r.state, 'unloaded');
   assert.equal(d.support.size, 0);
 });
 

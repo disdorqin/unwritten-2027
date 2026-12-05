@@ -59,8 +59,8 @@ export class ChunkStreamPlanner {
   list(): readonly ChunkDescriptor[] { return this.registry.list(); }
 
   /** Plan every chunk from the player's E/N foot position; returns desired tiers. */
-  plan(foot: PerfFoot): ResidencyPlan[] {
-    return this.registry.list().map((c) => {
+  plan(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
+    return this.registry.list().filter((c) => !owners || owners.has(c.owner)).map((c) => {
       const key = JSON.stringify([c.owner, c.id]);
       const previous = this.tiers.get(key) ?? 'unloaded';
       const result = planChunk(c, foot as PerfFoot, previous, this.policy);
