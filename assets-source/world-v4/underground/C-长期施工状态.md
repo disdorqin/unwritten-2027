@@ -12,7 +12,7 @@
 | C07 | PARTIAL | 柱廊/宝库/沉船门外/守库883.8m、7284帧连续通过；锁闭沉船门拒绝通过，原剧情/守库运行待授权 |
 | C08 | RAMP_OFFLINE_PASS / TRANSFER_HOLD | 0e37c146b 12/12坡端；c08-ramp-clearance.json 原坡实体墙柱灯顶140328射线无碰，3042 source passage点，12/12侧向/斜向双向12550帧；min侧距.551m/min净高3.154m，中心高差≤.052m（五点支撑）；旧域合法通道/四装配实际host接驳未验 |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
-| C10 | BAKE_RESOURCE_PASS / ART_HOLD | 原8包51依赖/19S/20GLB、145 bufferView回执保留；真实上下文三处UV2及512² CPU烘焙、6张同机位对照、187次源依赖hash检查、600 UV2顶点且原几何字节不变；仓库/上层回廊偏暗，沉船内景仅审查；正式shader/room/layer与画质仍待验 |
+| C10 | OFFLINE_LIGHT_R2_PASS / RUNTIME_HOLD | 原8包资源及三处烘焙保留；R2仓库4原灯具调光、上层回廊4个共享CC0火盆真实栏顶/独立S，原几何字节不变，122依赖检查、360 UV2顶点；同机位暗部82.83→33.09%、73.97→10.43%，3/3回廊路线1414帧零阻挡；c10-light-revision-summary/check.json。正式shader/room/layer、PC/手机画质待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
 | C12 | C_OWNED_CLOSED_COMPILE_PASS / FULL_HOLD | c12-closed-aggregate.json；AB 1bfc9764c 实际合并94块/796资产/3529实例/1727资源，27块变更；21门默认闭、4晶洞cap拒绝+安全内侧；五域9013 collider、3529租约释放归零、逆序编译一致；6房/8门户元数据仅候选，17新增放置均保留域级S。D2控制器、旧域活动/坡道接驳、正式room/layer及光照仍HOLD |
 | C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
@@ -23,4 +23,4 @@
 | C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
-各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。本轮依赖刷新 AB 1bfc9764c、D bc573f283；C02/C11闭开、C08坡道已收件；C06真实几何路线收件但AB首踏面最小复现待公共修复。C10三处真实光照资源验收但仓库/回廊偏暗；C12自有闭合聚合编译通过（未含D固定住宅接入及旧域开口/坡道权威）。剩余 C10灯光画质与正式room/layer、C06公共踏步复验；C03/C04/C07原活动及C18–20需总控和AB正式授权。
+各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。本轮依赖刷新 AB 1bfc9764c、D bc573f283；C02/C11闭开、C08坡道已收件；C06真实几何路线收件但AB首踏面最小复现待公共修复。C10三处真实光照资源验收，R2仓库/回廊实渲染改善；C12自有闭合聚合编译通过（未含D固定住宅接入及旧域开口/坡道权威）。最新取件AB b03aed6d7（仅新增gate诊断，踏步未改）、D d069daf22。剩余 C10正式shader/room/layer与画质、C06公共踏步复验；C03/C04/C07原活动及C18–20需总控和AB正式授权。
