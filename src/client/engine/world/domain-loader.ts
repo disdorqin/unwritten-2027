@@ -20,13 +20,14 @@ import type { Bounds, Quat, Transform, Vec3 } from '../../../shared/world-v4/sch
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
 import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
 import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
-import { ContainerRegistry, createSemanticRoot, LoadCancelledError, type LoadedContainer } from '../assets/registry';
+import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
+  type LoadedContainer, type LoadKey } from '../assets/registry';
 
 export interface CompiledAsset {
   assetId: string;
   kind: string;
   revision: string;
-  visual: { lods: Array<{ level: number; uri: string; byteLength?: number }>; materialFamily: string; bounds?: Bounds };
+  visual: { lods: Array<{ level: number; uri: string; byteLength?: number; sha256?: string }>; materialFamily: string; bounds?: Bounds };
   collision: { uri: string; supportRequired: boolean };
   anchors?: Array<{ id: string; position: Vec3 }>;
   stateBinding?: string;
@@ -99,6 +100,8 @@ export interface DomainLoaderDeps {
   /** Optional frame-budgeted PlayCanvas entity instantiation stage. */
   scheduleVisualInstance?: (task: { id: string; priority: number; bytes: number; estimatedMs: number;
     signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
+  /** Actual runtime identity context; bumped on decoder/backend/device generation changes. */
+  resourceIdentity?: () => Pick<LoadKey, 'decoderGeneration' | 'backendGeneration' | 'deviceGeneration'>;
 }
 
 export interface DomainStreamRequest {
@@ -301,7 +304,7 @@ export class DomainLoader {
       // resolves a bare relative url against the PAGE, so we must hand it the
       // fully-qualified url (the token key still uses the manifest uri for dedupe).
       const resolvedKey = { ...key, uri: joinUrl(this.deps.assetBaseUrl, key.uri) };
-      const keyId = JSON.stringify([resolvedKey.assetId, resolvedKey.revision, resolvedKey.level, resolvedKey.uri]);
+      const keyId = loadKeyOf(resolvedKey);
 
       let containerPromise = containerCache.get(keyId);
       if (!containerPromise) {
@@ -407,7 +410,7 @@ export class DomainLoader {
     const chosen = exact ?? lods.filter((l) => l.level <= desired).pop() ?? lods[0];
     if (!chosen) return undefined;
     return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
-      byteLength: chosen.byteLength };
+      byteLength: chosen.byteLength, contentHash: chosen.sha256, ...this.deps.resourceIdentity?.() };
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
@@ -676,4 +679,3 @@ export class DomainLoader {
 }
 
 // Local type alias kept out of the public surface to avoid a circular import.
-type LoadKey = Parameters<ContainerRegistry['load']>[0];

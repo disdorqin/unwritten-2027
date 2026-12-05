@@ -49,6 +49,8 @@ test('compiler deduplicates identical shared definitions and resolves independen
   assert.equal(registry.sharedAssetDigests['uw.fixture.shared'].length, 64);
   assert.equal(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].byteLength,
     Buffer.byteLength('glTF fixture'), 'compiler records exact encoded visual resource bytes');
+  assert.match(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].sha256, /^[a-f\d]{64}$/,
+    'compiler emits a per-LOD physical content hash');
   assert.equal(registry.sidecarBaseUrl, '/c-collision/');
   assert.deepEqual([registry.chunks[0].frameId, registry.chunks[0].roomId, registry.chunks[0].layerId],
     ['tower-frame', 'upper-room', 'L2'], 'compiled spatial scope survives metadata-only indexing');

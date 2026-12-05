@@ -6,8 +6,8 @@
  * configured once by the owner; Meshopt is supported from Engine 2.24.
  *
  * A-R03 fixes from the first-pass port:
- *  - dedupe key is (assetId, revision, level, uri), not a bare assetId — the
- *    same asset can have multiple live LODs/revisions during a hot swap;
+ *  - immutable content+URL+runtime generation deduplicates physical resources;
+ *    absent a verified content hash, identity falls back to assetId/revision/LOD/URI;
  *  - in-flight loads are coalesced through a pending Promise map, so 20
  *    concurrent requests for one GLB produce ONE asset load;
  *  - a generation token lets domain exit cancel stale loads: a late resolve
@@ -58,10 +58,22 @@ export interface LoadKey {
   uri: string;
   /** Encoded resource bytes from the compiled manifest; excludes it from identity. */
   byteLength?: number;
+  /** Exact SHA-256 of the encoded resource. Enables physical-resource sharing. */
+  contentHash?: string;
+  /** Resource identity scopes: decoder config, graphics backend, and device recovery epoch. */
+  decoderGeneration?: string;
+  backendGeneration?: string;
+  deviceGeneration?: number;
 }
 
 export function loadKeyOf(key: LoadKey): string {
-  return JSON.stringify([key.assetId, key.revision ?? '', key.level ?? 0, key.uri]);
+  const scope = [key.decoderGeneration ?? 'default', key.backendGeneration ?? 'default', key.deviceGeneration ?? 0];
+  if (key.contentHash && /^[a-f\d]{64}$/i.test(key.contentHash)) {
+    // Physical GPU/container resources can be shared between logical assets
+    // only for the same immutable URL+content and the same runtime generation.
+    return JSON.stringify(['physical', key.contentHash.toLowerCase(), key.uri, ...scope]);
+  }
+  return JSON.stringify(['logical', key.assetId, key.revision ?? '', key.level ?? 0, key.uri, ...scope]);
 }
 
 export interface LoadedContainer {
@@ -71,6 +83,8 @@ export interface LoadedContainer {
   uri: string;
   byteLength?: number;
   key: string;
+  /** Original full key is needed to release physical aliases with the same identity. */
+  resourceKey?: LoadKey;
   asset: Asset;
   /** Instantiate a fresh render entity from this container. */
   instantiate(name: string): Entity;
@@ -178,6 +192,7 @@ export class ContainerRegistry {
           uri: key.uri,
           byteLength: key.byteLength,
           key: id,
+          resourceKey: { ...key },
           asset,
           instantiate: (name: string) => {
             const entity = resource.instantiateRenderEntity({ name });
@@ -312,7 +327,7 @@ export class ContainerRegistry {
       const id = idle.shift()!;
       const entry = this.loaded.get(id);
       if (entry) {
-        this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+        this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
         idleBytes -= entry.byteLength ?? 0;
       }
     }
@@ -353,7 +368,7 @@ export class ContainerRegistry {
       // active domain leases are being torn down with this owner. Drop pins
       // first so unload actually removes the Asset and its live instances.
       this.leases.set(id, 0);
-      this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+      this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
     }
     this.loaded.clear();
     this.pending.clear();

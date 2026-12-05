@@ -327,6 +327,44 @@ test('A33 shared container load lets one consumer cancel without aborting anothe
   assert.equal(registry.loadedCount, 1);
 });
 
+test('A34 identical physical GLBs share one container across logical IDs but isolate runtime generations', async () => {
+  let loads = 0;
+  let removed = 0;
+  let asset: Asset | undefined;
+  const app = { assets: {
+    add: (value: Asset) => { asset = value; },
+    load: () => { loads++; },
+    remove: () => { removed++; },
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app, 12, 0);
+  const hash = 'a'.repeat(64);
+  const firstKey = { assetId: 'logical-a', revision: 'r1', level: 0, uri: '/models/shared.glb',
+    contentHash: hash, byteLength: 14, decoderGeneration: 'meshopt-v1', backendGeneration: 'webgl2', deviceGeneration: 3 };
+  const aliasKey = { ...firstKey, assetId: 'logical-b', revision: 'r9', level: 2 };
+  assert.equal(loadKeyOf(firstKey), loadKeyOf(aliasKey));
+  const first = registry.load(firstKey);
+  const alias = registry.load(aliasKey);
+  assert.equal(loads, 1, 'same immutable URL/hash/runtime identity should share one PlayCanvas container');
+  Object.defineProperty(asset!, 'resource', { value: { instantiateRenderEntity: () => new Entity('shared-physical') }, configurable: true });
+  asset!.fire('load');
+  const [loadedA, loadedB] = await Promise.all([first, alias]);
+  assert.equal(loadedA.key, loadedB.key);
+  assert.equal(registry.get(aliasKey)?.key, loadedA.key);
+  assert.equal(registry.acquire(firstKey), true);
+  assert.equal(registry.acquire(aliasKey), true);
+  assert.equal(registry.release(firstKey), true);
+  assert.equal(registry.release(aliasKey), true);
+  assert.equal(registry.loadedCount, 0, 'physical alias retirement resolves the original resource key');
+  assert.equal(removed, 1);
+
+  for (const key of [
+    { ...firstKey, contentHash: 'b'.repeat(64) },
+    { ...firstKey, decoderGeneration: 'meshopt-v2' },
+    { ...firstKey, backendGeneration: 'webgpu' },
+    { ...firstKey, deviceGeneration: 4 },
+  ]) assert.notEqual(loadKeyOf(firstKey), loadKeyOf(key));
+});
+
 test('A35 PlayCanvas Asset network/decode load is dispatched by the frame queue and stale dispatch cancels', async () => {
   let loads = 0;
   let removed = 0;

@@ -49,7 +49,7 @@ export function buildCompiledRegistry(chunksIn, options) {
         const path = resourceFile(lod.uri, 'visual', options, `${raw.chunkId}/${asset.assetId} LOD${lod.level}`);
         const bytes = readFileSync(path);
         resourceHashes[`lod:${lod.level}`] = createHash('sha256').update(bytes).digest('hex');
-        return { ...lod, byteLength: bytes.byteLength };
+        return { ...lod, byteLength: bytes.byteLength, sha256: resourceHashes[`lod:${lod.level}`] };
       });
       if (!asset.collision.uri.startsWith('unresolved://')) {
         const path = resourceFile(asset.collision.uri, 'sidecar', options, `${raw.chunkId}/${asset.assetId} collision`);

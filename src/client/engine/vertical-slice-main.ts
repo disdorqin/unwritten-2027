@@ -162,6 +162,10 @@ async function main(): Promise<void> {
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
     const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
+    let deviceGeneration = 0;
+    const onDeviceLost = () => { deviceGeneration++; };
+    host.device.on('devicelost', onDeviceLost);
+    host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
@@ -180,6 +184,8 @@ async function main(): Promise<void> {
       support,
       containers,
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
+      resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
+        backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
       fetchSidecar: async (uri) => {
         const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
