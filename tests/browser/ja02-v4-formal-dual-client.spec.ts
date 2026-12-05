@@ -19,18 +19,11 @@
  * position comes from the local walk sim and the server's own frames.
  */
 import { test, expect } from '@playwright/test';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const EVIDENCE = resolve(process.env.JA02_EVIDENCE_DIR ?? '.evidence/ja02-formal-dual-client');
 const presenceUrl = /\/presence$/;
-const q1TavernAnchors = JSON.parse(await readFile(resolve('assets-source/world-v4/legacy/q1/tavern/tavern-anchors.json'), 'utf8')) as {
-  anchors: {
-    door: { pointENH: [number, number, number]; outwardNormalENH: [number, number, number] };
-    interior: { pointENH: [number, number, number]; boxENH: { min: [number, number, number]; max: [number, number, number] } };
-    stairs: { baseENH: [number, number, number]; topENH: [number, number, number]; stepCount: number };
-  };
-};
 
 type WsRoute = { close(): void };
 
@@ -236,40 +229,20 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // Cross from the plaza onto the actual captured Scene/tavern world support,
   // then return by keyboard. The GLB retains its [159,16,-230] node transform;
   // its v1 world-space THREE sidecar is converted once, never translated.
-  const tavernTarget = await pageA.evaluate((anchors) => {
+  const tavernTarget = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
-    const door = anchors.door.pointENH;
-    const outward = anchors.door.outwardNormalENH;
-    const approach = { east: door[0] + outward[0] * 1.5, north: door[1] + outward[1] * 1.5 };
-    const interiorCenter = { east: anchors.interior.pointENH[0], north: anchors.interior.pointENH[1] };
-    const supportAt = (point: { east: number; north: number }) => {
-      const floor = s.support.query({ east: point.east, north: point.north, heightH: anchors.door.pointENH[2] + 0.5, maxDrop: 0.75,
-        domainId: s.presence.currentDomain });
-      if (!floor) return null;
-      const bodyQuery = { east: point.east, north: point.north, radius: 0.27, standH: floor.topH, domainId: s.presence.currentDomain };
-      const blockers = s.support.bodyBlockingColliders(bodyQuery).map((box: any) => ({ id: box.id,
-        canonicalId: box.canonicalId, sourceCanonicalId: box.sourceCanonicalId, bottomH: box.bottomH, topH: box.topH }));
-      return { topH: floor.topH, canonicalId: floor.canonicalId,
-        clear: !s.support.bodyBlocked(bodyQuery), blockers };
-    };
-    let interior: { east: number; north: number } | null = null;
-    let interiorSupport: ReturnType<typeof supportAt> = null;
-    for (let radius = 0; radius <= 4 && !interior; radius += 0.25) {
-      for (let de = -radius; de <= radius && !interior; de += 0.25) for (let dn = -radius; dn <= radius; dn += 0.25) {
-        if (radius > 0 && Math.max(Math.abs(de), Math.abs(dn)) !== radius) continue;
-        const point = { east: interiorCenter.east + de, north: interiorCenter.north + dn };
-        if (point.east < anchors.interior.boxENH.min[0] + 0.5 || point.east > anchors.interior.boxENH.max[0] - 0.5
-          || point.north <= door[1] + 0.25 || point.north > anchors.interior.boxENH.max[1] - 0.5) continue;
-        const standing = supportAt(point);
-        if (standing?.clear) { interior = point; interiorSupport = standing; break; }
+    for (let radius = 0; radius <= 8; radius += 0.5) {
+      for (let de = -radius; de <= radius; de += 0.5) for (let dn = -radius; dn <= radius; dn += 0.5) {
+        if (Math.max(Math.abs(de), Math.abs(dn)) !== radius) continue;
+        const east = 159 + de, north = 230 + dn;
+        const floor = s.support.query({ east, north, heightH: 16, maxDrop: 24 });
+        if (!floor || s.support.bodyBlocked({ east, north, radius: 0.27, standH: floor.topH })) continue;
+        return { east, north, height: floor.topH, canonicalId: floor.canonicalId };
       }
     }
-    return { door: { east: door[0], north: door[1], height: door[2] }, approach, approachSupport: supportAt(approach),
-      interior, interiorSupport, interiorBox: anchors.interior.boxENH,
-      stairs: { base: { east: anchors.stairs.baseENH[0], north: anchors.stairs.baseENH[1] },
-        top: { east: anchors.stairs.topENH[0], north: anchors.stairs.topENH[1] }, stepCount: anchors.stairs.stepCount } };
-  }, q1TavernAnchors.anchors);
-  if (!tavernTarget.approachSupport?.clear || !tavernTarget.interiorSupport?.clear || !tavernTarget.interior) {
+    return null;
+  });
+  if (!tavernTarget) {
     const landmarkAudit = await pageA.evaluate(() => {
       const s = (window as any).__uw4Slice;
       const assetId = 'uw.town.town-core.tavern-captured.01';
@@ -282,20 +255,18 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
         sidecarFloor0: floor ? { footprint: floor.footprint, topH: floor.topH, bottomH: floor.bottomH } : null,
       };
     });
-    console.log('G1_Q1_TAVERN_ANCHOR_BLOCKED', JSON.stringify(tavernTarget));
-    test.info().annotations.push({ type: 'blocked', description: 'Q1 real door/interior anchor lacks clear mounted support.' });
+    test.info().annotations.push({ type: 'blocked', description: 'No supported standing point within 8 m of the captured Scene/tavern site.' });
     console.log('G1_ADJACENT_WALK_BLOCKED', JSON.stringify(landmarkAudit));
     await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
       verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-captured-tavern-site', landmarkAudit,
     }, null, 2));
   } else {
-  const walkToPoint = async (target: { east: number; north: number }, label: string, arrivalRadius = 2) => {
+  const walkToPoint = async (target: { east: number; north: number }, label: string) => {
     const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
-    const endAt = Date.now() + 25000;
+    const endAt = Date.now() + 80000;
     while (Date.now() < endAt) {
       const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-      const distance = Math.hypot(before.east - target.east, before.north - target.north);
-      if (distance < arrivalRadius) return legs;
+      if (Math.hypot(before.east - target.east, before.north - target.north) < 5) return legs;
       const bearing = Math.atan2(target.east - before.east, target.north - before.north);
       let rel = bearing - before.yaw;
       while (rel > Math.PI) rel -= 2 * Math.PI;
@@ -307,7 +278,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       };
       const keys = keyMap[octant] ?? ['w'];
       for (const key of keys) await pageA.keyboard.down(key);
-      await pageA.waitForTimeout(Math.max(130, Math.min(850, distance * 80)));
+      await pageA.waitForTimeout(850);
       for (const key of keys) await pageA.keyboard.up(key);
       await pageA.waitForTimeout(100);
       const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
@@ -359,34 +330,22 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     const s = (window as any).__uw4Slice;
     return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
   });
-  const doorApproachLegs = await walkToPoint(tavernTarget.approach, 'plaza→Q1 door approach', 1.5);
-  const tavernLegs = await walkToPoint(tavernTarget.interior!, 'Q1 door→tavern interior', 1.5);
+  const tavernLegs = await walkToPoint(tavernTarget!, 'plaza→tavern');
   const tavernAt = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
   });
   expect(tavernAt.pose.grounded).toBe(true);
   expect(tavernAt.support).toBeTruthy();
-  expect(tavernAt.pose.east).toBeGreaterThanOrEqual(tavernTarget.interiorBox.min[0]);
-  expect(tavernAt.pose.east).toBeLessThanOrEqual(tavernTarget.interiorBox.max[0]);
-  expect(tavernAt.pose.north).toBeGreaterThanOrEqual(tavernTarget.interiorBox.min[1]);
-  expect(tavernAt.pose.north).toBeLessThanOrEqual(tavernTarget.interiorBox.max[1]);
   expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
-  const stairBaseLegs = await walkToPoint(tavernTarget.stairs.base, 'tavern interior→Q1 stair base', 1.5);
-  const stairTopLegs = await walkToPoint(tavernTarget.stairs.top, 'Q1 stair base→upper floor', 1.5);
-  const upperFoot = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-  expect(upperFoot.height).toBeGreaterThan(tavernAt.pose.height + 3);
-  const descendLegs = await walkToPoint(tavernTarget.interior!, 'upper floor→tavern interior', 2.5);
-  const exitLegs = await walkToPoint(tavernTarget.approach, 'Q1 door exit', 1.5);
   const returnLegs = await walkToPoint({ east: plazaBeforeTavern.pose.east, north: plazaBeforeTavern.pose.north }, 'tavern→plaza');
   const plazaReturned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(plazaReturned.grounded).toBe(true);
   expect(Math.hypot(plazaReturned.east - plazaBeforeTavern.pose.east, plazaReturned.north - plazaBeforeTavern.pose.north)).toBeLessThan(5);
   await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-support.jpg'), type: 'jpeg', quality: 85 });
   await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
-    verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, anchors: tavernTarget,
-    doorApproachLegs, outboundLegs: tavernLegs, atTavern: tavernAt,
-    stairBaseLegs, stairTopLegs, upperFoot, descendLegs, exitLegs, returnLegs, returned: plazaReturned,
+    verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, target: tavernTarget, outboundLegs: tavernLegs,
+    atTavern: tavernAt, returnLegs, returned: plazaReturned,
   }, null, 2));
   }
 

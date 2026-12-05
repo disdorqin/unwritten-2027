@@ -15,6 +15,7 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
     const warmup = (window as any).__uw4Perf?.summary?.().shaderWarmup;
     return warmup?.status === 'rendered';
   }, null, { timeout: 60_000 });
+  await page.waitForFunction(() => ((window as any).__uw4Perf.summary().q2.frame.phases.active ?? 0) >= 30, null, { timeout: 20_000 });
   const result = await page.evaluate(() => {
     const summary = (window as any).__uw4Perf.summary();
     return {
