@@ -26,6 +26,7 @@ import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -57,6 +58,7 @@ interface SliceState {
   activities: ActivityRegistry;
   anchors: Map<string, [number, number, number]>;
   nearbyInteraction: ReturnType<typeof findInteractable>;
+  domainWorksets: DomainTransitionWorksets;
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -250,7 +252,12 @@ async function main(): Promise<void> {
       host, input, support, containers, loader, materials, render, sampler, camera, sim,
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
+      domainWorksets: new DomainTransitionWorksets(),
     };
+    // The saved/resumed authoritative domain replaces this initial spawn value
+    // in onSelfJoin before the client can issue a transfer.
+    let streamedDomain = 'town';
+    let pendingTransferDomain: string | undefined;
     // Existing plaza bell action; the server remains the authority for start,
     // capacity and rejection. This is UI affordance only, not local gameplay.
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
@@ -259,6 +266,7 @@ async function main(): Promise<void> {
       knownDomains: new Set(registry.chunks.map((chunk) => chunk.domainId)),
       onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
       onSelfJoin: info => {
+        streamedDomain = info.worldDomain;
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
         // A server-restored durable checkpoint repositions the player (the
         // ONLY non-local landing source; ordinary walking never teleports).
@@ -273,6 +281,14 @@ async function main(): Promise<void> {
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
+        // Server acceptance is the only source of this transition. Keep the
+        // source foot/workset resident while the target landing obtains real S.
+        state.domainWorksets.accept({
+          sourceDomain: streamedDomain,
+          sourceFoot: { east: sim.pose.east, north: sim.pose.north },
+          targetDomain: reply.domain,
+        });
+        streamedDomain = reply.domain;
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
         worldGroundReady = false;
@@ -309,7 +325,13 @@ async function main(): Promise<void> {
       chat: text => presence.sendChat(text),
       fireworks: () => presence.requestFireworks(),
       bell: () => presence.requestBellStart(),
-      transfer: domain => presence.requestWorldDomainTransfer(domain),
+      transfer: domain => {
+        if (pendingTransferDomain || state.domainWorksets.pending) {
+          return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transition-in-progress' });
+        }
+        pendingTransferDomain = domain;
+        return presence.requestWorldDomainTransfer(domain).finally(() => { pendingTransferDomain = undefined; });
+      },
     };
     host.deferCleanup(() => {
       const globals = window as unknown as Record<string, unknown>;
@@ -351,6 +373,7 @@ async function main(): Promise<void> {
           // an unloaded ground gap or invent a new horizontal landing.
           sim.teleport({ east: sim.pose.east, north: sim.pose.north, height: certified.topH });
           worldGroundReady = true;
+          state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
         }
       }
       const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
@@ -363,7 +386,8 @@ async function main(): Promise<void> {
         };
         previousStreamPose = { east: pose.east, north: pose.north };
         const streamUpdate = loader.updateFromFoot(pose, {
-          activeDomains: new Set([presence.currentDomain]),
+          activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
+          domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),
           predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
         });
         if (!streamBusy) {
