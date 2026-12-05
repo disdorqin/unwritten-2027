@@ -31,6 +31,18 @@ export interface ResidencyPlan {
   distance: number;
 }
 
+export interface StreamFoot2D { east: number; north: number }
+
+/** Predict only from the real elapsed interval between submitted stream plans. */
+export function predictStreamFoot(current: StreamFoot2D, previous: StreamFoot2D,
+  elapsedSeconds: number, horizonSeconds = 1.5): StreamFoot2D {
+  if (![current.east, current.north, previous.east, previous.north, elapsedSeconds, horizonSeconds].every(Number.isFinite)
+    || elapsedSeconds <= 0 || horizonSeconds < 0) return { ...current };
+  const east = current.east + (current.east - previous.east) / elapsedSeconds * horizonSeconds;
+  const north = current.north + (current.north - previous.north) / elapsedSeconds * horizonSeconds;
+  return Number.isFinite(east) && Number.isFinite(north) ? { east, north } : { ...current };
+}
+
 export interface StreamingWorldOptions {
   policy?: PerfPolicy;
   cacheBytes: number;

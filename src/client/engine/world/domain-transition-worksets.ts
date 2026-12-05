@@ -14,8 +14,15 @@ export interface AcceptedDomainTransition {
   targetDomain: string;
 }
 
+export interface DomainTransferPreflight {
+  targetDomain: string;
+  /** Explicit portal/anchor prediction only; never a server-accepted landing. */
+  targetFoot: DomainFoot2D;
+}
+
 export class DomainTransitionWorksets {
   private transition?: AcceptedDomainTransition;
+  private preflight?: DomainTransferPreflight;
 
   get pending(): AcceptedDomainTransition | undefined {
     return this.transition && {
@@ -24,17 +31,40 @@ export class DomainTransitionWorksets {
     };
   }
 
+  get preparedTarget(): DomainTransferPreflight | undefined {
+    return this.preflight && { ...this.preflight, targetFoot: { ...this.preflight.targetFoot } };
+  }
+
+  /** Prewarm only from an explicit portal target; this is not permission or a landing decision. */
+  prepareTarget(currentDomain: string, value: DomainTransferPreflight): boolean {
+    if (this.transition || this.preflight || !currentDomain || !value.targetDomain || value.targetDomain === currentDomain
+      || !Number.isFinite(value.targetFoot.east) || !Number.isFinite(value.targetFoot.north)) return false;
+    this.preflight = { ...value, targetFoot: { ...value.targetFoot } };
+    return true;
+  }
+
+  /** Clear speculative work immediately on transfer rejection/cancel. */
+  cancelPreparedTarget(targetDomain?: string): boolean {
+    if (!this.preflight || (targetDomain && this.preflight.targetDomain !== targetDomain)) return false;
+    this.preflight = undefined;
+    return true;
+  }
+
   /** Start only from a server-accepted domain change; duplicates are rejected. */
   accept(value: AcceptedDomainTransition): boolean {
     if (!value.sourceDomain || !value.targetDomain || value.sourceDomain === value.targetDomain || this.transition) return false;
     if (!Number.isFinite(value.sourceFoot.east) || !Number.isFinite(value.sourceFoot.north)) return false;
     this.transition = { ...value, sourceFoot: { ...value.sourceFoot } };
+    // Server landing is now authoritative. Drop the speculative portal pose;
+    // the caller's next stream pump uses the accepted target foot instead.
+    this.preflight = undefined;
     return true;
   }
 
   activeDomains(currentDomain: string): ReadonlySet<string> {
     const domains = new Set([currentDomain]);
     if (this.transition && this.transition.targetDomain === currentDomain) domains.add(this.transition.sourceDomain);
+    if (this.preflight) domains.add(this.preflight.targetDomain);
     return domains;
   }
 
@@ -43,6 +73,7 @@ export class DomainTransitionWorksets {
     if (this.transition && this.transition.targetDomain === currentDomain) {
       feet.set(this.transition.sourceDomain, { ...this.transition.sourceFoot });
     }
+    if (this.preflight) feet.set(this.preflight.targetDomain, { ...this.preflight.targetFoot });
     return feet;
   }
 
@@ -52,5 +83,10 @@ export class DomainTransitionWorksets {
     const completed = this.pending;
     this.transition = undefined;
     return completed;
+  }
+
+  clear(): void {
+    this.transition = undefined;
+    this.preflight = undefined;
   }
 }

@@ -26,6 +26,7 @@ import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
@@ -258,6 +259,9 @@ async function main(): Promise<void> {
     // Client-led local motion: the sim is the single owner of the local player.
     const sim = new LocalWalkSim(SPAWN, support);
     let worldGroundReady = false;
+    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
+    let streamElapsedSeconds = 0;
+    let lastStreamFrame = -12;
 
     // FORMAL Presence (persistent guest + WS + 12B + POLL fallback).
     const state: SliceState = {
@@ -304,6 +308,9 @@ async function main(): Promise<void> {
         streamedDomain = reply.domain;
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
+        previousStreamPose = { east: reply.landing.east, north: reply.landing.north };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
         worldGroundReady = false;
       },
       onRosterChange: () => { /* avatars re-sync each frame from snapshots */ },
@@ -368,10 +375,9 @@ async function main(): Promise<void> {
 
     let frame = 0;
     let streamBusy = false;
-    let lastStreamFrame = -12;
-    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
+      streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
       state.streaming.drainFrame();
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
@@ -389,30 +395,26 @@ async function main(): Promise<void> {
         }
       }
       const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
-      if (frame - lastStreamFrame >= 12) {
+      if (frame - lastStreamFrame >= 12 && !streamBusy) {
         lastStreamFrame = frame;
-        const elapsed = Math.max(dt, (frame - lastStreamFrame + 12) * dt);
-        const predicted = {
-          east: pose.east + (pose.east - previousStreamPose.east) / elapsed * 1.5,
-          north: pose.north + (pose.north - previousStreamPose.north) / elapsed * 1.5,
-        };
+        const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
+        streamElapsedSeconds = 0;
+        const predicted = predictStreamFoot(pose, previousStreamPose, elapsed, 1.5);
         previousStreamPose = { east: pose.east, north: pose.north };
         const streamUpdate = loader.updateFromFoot(pose, {
           activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
           domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),
           predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
         });
-        if (!streamBusy) {
-          streamBusy = true;
-          void streamUpdate.then(report => {
-            state.report = report;
-            syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-            if (!state.anchors.has('plaza.bell.start')) {
-              const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
-              if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
-            }
-          }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
-        }
+        streamBusy = true;
+        void streamUpdate.then(report => {
+          state.report = report;
+          syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          if (!state.anchors.has('plaza.bell.start')) {
+            const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
+            if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
+          }
+        }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
       }
       state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
       if (sceneInteract) {

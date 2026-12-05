@@ -29,8 +29,9 @@ import { createLegacyR30RampSupport } from '../../src/client/engine/physics/lega
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
+import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
-import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
+import { ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
@@ -159,6 +160,41 @@ test('A14 BSP motion path accepts only authored piecewise-linear translation and
     'the broadphase bounds contain the intermediate translated blocker');
   assert.throws(() => moving.setMotionOffsetFromAuthority([0.5, 0, 1]), /outside authored/);
   assert.equal(moving.provider.sample(1.5, 0.5)?.heightH, 2, 'invalid off-path state preserves prior support and clip');
+});
+
+test('A22 speculative target workset prewarms explicit portal scope and rejection cancels without changing authority', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
+  assert.deepEqual([...worksets.activeDomains('town')].sort(), ['sky', 'town']);
+  assert.deepEqual(worksets.domainFeet('town', { east: 1, north: 2 }).get('sky'), { east: 12, north: 34 });
+  const exposed = worksets.preparedTarget!; exposed.targetFoot.east = -999;
+  assert.deepEqual(worksets.preparedTarget?.targetFoot, { east: 12, north: 34 }, 'readers cannot mutate the staged portal anchor');
+  assert.equal(worksets.cancelPreparedTarget('underground'), false);
+  assert.equal(worksets.cancelPreparedTarget('sky'), true);
+  assert.deepEqual([...worksets.activeDomains('town')], ['town']);
+  assert.equal(worksets.pending, undefined, 'preflight does not create an accepted transition');
+});
+
+test('A22 accepted transfer replaces speculative foot with server landing and retains source until certified target S', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6 }, targetDomain: 'sky' }), true);
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'), { east: 5, north: 6 });
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('sky'), { east: 90, north: 91 });
+  assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
+  assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
+  assert.equal(worksets.completeWhenTargetReady('sky', true)?.sourceDomain, 'town');
+  assert.deepEqual([...worksets.activeDomains('sky')], ['sky']);
+});
+
+test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1.2, 1.5),
+    { east: 27, north: 13.5 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 0),
+    { east: 12, north: 6 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1, -1),
+    { east: 12, north: 6 });
 });
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
