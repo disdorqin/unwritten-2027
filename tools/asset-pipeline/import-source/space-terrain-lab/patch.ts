@@ -1,6 +1,6 @@
 import {direction,digest,type Engine,type Region,type Dir} from './engines.ts';
-export const RES=65, PATCH_REV='radial-triangle-v1';
-export type Patch={key:string,family:string,region:Region,res:number,radius:number,origin:Float64Array,heights:Float32Array,positions:Float32Array,indices:Uint16Array,bytes:number};
+export const RES=65, PATCH_REV='radial-triangle-normal-v2';
+export type Patch={key:string,family:string,region:Region,res:number,radius:number,origin:Float64Array,heights:Float32Array,positions:Float32Array,indices:Uint16Array,normals:Float32Array,bytes:number};
 export function directions(r:Region,res=RES){return Array.from({length:res*res},(_,i)=>direction(r,(i%res)/(res-1),Math.floor(i/res)/(res-1)));}
 export function familyKey(e:Engine,protectionRevision='no-old-domain-replacement'){return JSON.stringify([e.id,e.revision,e.planet,PATCH_REV,protectionRevision]);}
 export function cacheKey(e:Engine,r:Region,res=RES,protectionRevision='no-old-domain-replacement'){return JSON.stringify([familyKey(e,protectionRevision),r.face,r.level,r.i,r.j,res]);}
@@ -14,19 +14,35 @@ export function build(e:Engine,r:Region,res=RES):Patch{
  // Winding is outward for all cube faces (test radial dot); reverse if required.
  const a=vertex({origin:o,positions:pos} as Patch,indices[0]),b=vertex({origin:o,positions:pos} as Patch,indices[1]),c2=vertex({origin:o,positions:pos} as Patch,indices[2]);
  if(dot(cross(sub(b,a),sub(c2,a)),a)<0)for(let i=0;i<indices.length;i+=3){const z=indices[i+1];indices[i+1]=indices[i+2];indices[i+2]=z;}
- return {key:cacheKey(e,r,res),family:familyKey(e),region:r,res,radius:R,origin:o,heights:h,positions:pos,indices,bytes:o.byteLength+h.byteLength+pos.byteLength+indices.byteLength};
+ const normals=meshNormals(pos,indices);
+ return {key:cacheKey(e,r,res),family:familyKey(e),region:r,res,radius:R,origin:o,heights:h,positions:pos,indices,normals,bytes:o.byteLength+h.byteLength+pos.byteLength+indices.byteLength+normals.byteLength};
 }
 type V=number[];
 export const vertex=(p:Patch,i:number):V=>[0,1,2].map(k=>p.origin[k]+p.positions[i*3+k]);
 const sub=(a:V,b:V)=>a.map((v,i)=>v-b[i]),dot=(a:V,b:V)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a:V,b:V)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+// Visual vertex normals from emitted triangles; physical normal is the actual hit face.
+export function meshNormals(pos:Float32Array,idx:Uint16Array){
+ const acc=new Float64Array(pos.length);
+ for(let k=0;k<idx.length;k+=3){
+  const a=idx[k]*3,b=idx[k+1]*3,c=idx[k+2]*3;
+  const x=pos[b]-pos[a],y=pos[b+1]-pos[a+1],z=pos[b+2]-pos[a+2],u=pos[c]-pos[a],v=pos[c+1]-pos[a+1],w=pos[c+2]-pos[a+2];
+  const nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u;
+  for(const i of [a,b,c]){acc[i]+=nx;acc[i+1]+=ny;acc[i+2]+=nz;}
+ }
+ const out=new Float32Array(acc.length);
+ for(let i=0;i<acc.length;i+=3){const len=Math.hypot(acc[i],acc[i+1],acc[i+2]);if(!(len>0))throw Error('degenerate normal');out[i]=acc[i]/len;out[i+1]=acc[i+1]/len;out[i+2]=acc[i+2]/len;}
+ return out;
+}
 // The support query intersects the actual emitted triangle, not a second noise function.
-export function meshHeightAt(p:Patch,u:number,v:number):number{
+export function meshSurfaceAt(p:Patch,u:number,v:number):{height:number,normal:[number,number,number],triangle:number}{
+ if(!Number.isFinite(u)||!Number.isFinite(v))throw Error('invalid coordinates');
  if(u<0||u>1||v<0||v>1)throw Error('outside patch');
  const n=p.res-1,x=Math.min(n-1,Math.floor(u*n)),y=Math.min(n-1,Math.floor(v*n)),i=y*p.res+x,d=direction(p.region,u,v),ray=[d.x,d.y,d.z];
  const offset=(y*n+x)*6;
- for(let t=0;t<2;t++){const [a,b,c]=Array.from(p.indices.subarray(offset+t*3,offset+t*3+3),j=>vertex(p,j));const ab=sub(b,a),ac=sub(c,a),normal=cross(ab,ac),den=dot(normal,ray);if(Math.abs(den)<1e-12)continue;const r=dot(normal,a)/den,pt=ray.map(z=>z*r),ap=sub(pt,a),D=dot(ab,ab)*dot(ac,ac)-dot(ab,ac)**2,bb=(dot(ac,ac)*dot(ap,ab)-dot(ab,ac)*dot(ap,ac))/D,cc=(dot(ab,ab)*dot(ap,ac)-dot(ab,ac)*dot(ap,ab))/D;if(bb>=-1e-4&&cc>=-1e-4&&bb+cc<=1+1e-4)return r-p.radius;}
+ for(let t=0;t<2;t++){const [a,b,c]=Array.from(p.indices.subarray(offset+t*3,offset+t*3+3),j=>vertex(p,j));const ab=sub(b,a),ac=sub(c,a),normal=cross(ab,ac),den=dot(normal,ray);if(Math.abs(den)<1e-12)continue;const r=dot(normal,a)/den,pt=ray.map(z=>z*r),ap=sub(pt,a),D=dot(ab,ab)*dot(ac,ac)-dot(ab,ac)**2,bb=(dot(ac,ac)*dot(ap,ab)-dot(ab,ac)*dot(ap,ac))/D,cc=(dot(ab,ab)*dot(ap,ac)-dot(ab,ac)*dot(ap,ab))/D;if(bb>=-1e-4&&cc>=-1e-4&&bb+cc<=1+1e-4){const l=Math.hypot(...normal),sign=den>0?1:-1;return {height:r-p.radius,normal:normal.map(x=>x/l*sign) as [number,number,number],triangle:offset/3+t};}}
  throw Error('radial triangle not found '+u+','+v);
 }
+export function meshHeightAt(p:Patch,u:number,v:number){return meshSurfaceAt(p,u,v).height;}
 export class PatchCache{
  readonly map=new Map<string,Patch>();bytes=0;hits=0;misses=0;
  constructor(readonly limit=8*1024*1024){}
@@ -34,9 +50,9 @@ export class PatchCache{
 }
 export function canReplaceParent(parent:Region,children:readonly {region:Region,ready:boolean,supportReady:boolean}[]){const required=new Set([0,1].flatMap(x=>[0,1].map(y=>[parent.face,parent.level+1,parent.i*2+x,parent.j*2+y].join('/'))));return children.length===4&&children.every(c=>c.ready&&c.supportReady&&required.delete([c.region.face,c.region.level,c.region.i,c.region.j].join('/')))&&required.size===0;}
 // Transfer copies, not cached buffers; detachment cannot corrupt the cache.
-export function workerData(p:Patch,generation:number){const data={...p,generation,origin:p.origin.slice(),heights:p.heights.slice(),positions:p.positions.slice(),indices:p.indices.slice()};return {data,transfer:[data.origin.buffer,data.heights.buffer,data.positions.buffer,data.indices.buffer]};}
-export function hashPatch(p:Patch){return digest(Buffer.concat([p.heights,p.positions,p.indices].map(x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength))));}
-type Edge='west'|'east'|'south'|'north';
+export function workerData(p:Patch,generation:number){const data={...p,generation,origin:p.origin.slice(),heights:p.heights.slice(),positions:p.positions.slice(),indices:p.indices.slice(),normals:p.normals.slice()};return {data,transfer:[data.origin.buffer,data.heights.buffer,data.positions.buffer,data.indices.buffer,data.normals.buffer]};}
+export function hashPatch(p:Patch){return digest(Buffer.concat([p.heights,p.positions,p.indices,p.normals].map(x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength))));}
+export type Edge='west'|'east'|'south'|'north';
 export function edgeIndex(res:number,edge:Edge,k:number){return edge==='west'?k*res:edge==='east'?k*res+res-1:edge==='south'?k:(res-1)*res+k;}
 function faceUV(face:number,d:Dir):[number,number]{
  const {x,y,z}=d;switch(face){case 0:return [-z/x,y/x];case 1:return [z/-x,y/-x];case 2:return [x/y,-z/y];case 3:return [x/-y,z/-y];case 4:return [x/z,y/z];case 5:return [-x/-z,y/-z];default:throw Error('bad face');}
@@ -60,5 +76,23 @@ export function stitchEdge(fine:Patch,coarse:Patch,edge:Edge,coarseEdge:Edge){
   out.positions.set(target.map((x,j)=>x-fine.origin[j]),i*3);out.heights[i]=Math.hypot(...target)-fine.radius;
   maxGap=Math.max(maxGap,Math.hypot(...sub(vertex(out,i),target)));
  }
+ out.normals=meshNormals(out.positions,out.indices);
  return {patch:out,maxGap};
+}
+// Atomic, order-independent multi-edge stitch. If two coarse neighbours
+// disagree at the shared corner, keep the old parent and reject the candidate.
+export function stitchEdges(fine:Patch,neighbors:readonly {edge:Edge,coarse:Patch,coarseEdge:Edge}[]){
+ const ordered=[...neighbors].sort((a,b)=>a.edge.localeCompare(b.edge));
+ if(new Set(ordered.map(n=>n.edge)).size!==ordered.length)throw Error('duplicate fine edge');
+ const out={...fine,positions:fine.positions.slice(),heights:fine.heights.slice()};
+ const seen=new Map<number,number[]>();let maxGap=0,cornerGap=0;
+ for(const n of ordered){const r=stitchEdge(fine,n.coarse,n.edge,n.coarseEdge);maxGap=Math.max(maxGap,r.maxGap);
+  for(let k=0;k<fine.res;k++){const i=edgeIndex(fine.res,n.edge,k),v=vertex(r.patch,i),prior=seen.get(i);
+   if(prior){const gap=Math.hypot(...sub(v,prior));cornerGap=Math.max(cornerGap,gap);if(gap>.002)throw Error('inconsistent mixed-LOD corner; retain parent');continue;}
+   seen.set(i,v);out.positions.set(r.patch.positions.subarray(i*3,i*3+3),i*3);out.heights[i]=r.patch.heights[i];
+  }
+ }
+ out.key=fine.key+'|edges:'+JSON.stringify(ordered.map(n=>[n.edge,n.coarse.key,n.coarseEdge]));
+ out.normals=meshNormals(out.positions,out.indices);
+ return {patch:out,maxGap,cornerGap};
 }

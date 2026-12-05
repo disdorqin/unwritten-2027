@@ -20,7 +20,7 @@ test('actual mixed-LOD edge converges to emitted coarse segment and maintains su
  const cross=stitchEdge(fa,fb,'east','west');assert(cross.maxGap<.001);for(let k=1;k<RES-1;k++){const t=k/(RES-1);assert(Math.abs(meshHeightAt(cross.patch,1,t)-meshHeightAt(fb,0,.5+t/2))<.002);}console.log('stitched edge max M',p.id,maxGap,cross.maxGap);e.dispose();}
 });
 test('cache eviction, parent retention and no far/unready support',async()=>{
- await initCosmos();const e=makeCJ(planets[0]);const c=new PatchCache(120000);c.get(e,r);c.get(e,r);assert.equal(c.hits,1);c.get(e,{...r,i:r.i+1});assert.equal(c.map.size,1);assert(c.bytes<=c.limit);e.dispose();
+ await initCosmos();const e=makeCJ(planets[0]);const c=new PatchCache(180000);c.get(e,r);c.get(e,r);assert.equal(c.hits,1);c.get(e,{...r,i:r.i+1});assert.equal(c.map.size,1);assert(c.bytes<=c.limit);e.dispose();
  const p={face:4,level:10,i:511,j:511};const children=[0,1].flatMap(i=>[0,1].map(j=>({region:{face:4,level:11,i:p.i*2+i,j:p.j*2+j},ready:true,supportReady:true})));assert(canReplaceParent(p,children));assert(!canReplaceParent(p,children.slice(1)));assert(!canReplaceParent(p,children.map((x,i)=>({...x,supportReady:i!==0}))));assert(!canReplaceParent(p,[children[0],children[0],children[2],children[3]]));
  const lab=await createTerrainLab('lab-new-red','red-gravel');assert.equal(lab.heightAt(lab.patch(p),.5,.5,true),undefined);assert.equal(lab.heightAt(lab.patch(r),.5,.5,false),undefined);assert(Number.isFinite(lab.heightAt(lab.patch(r),.5,.5,true)));lab.dispose();
 });
@@ -35,7 +35,7 @@ test('actual separate worker returns transfer arrays and retains cache on second
  for(const p of planets)for(const name of ['cosmos','inertialref']){
   const domainId='lab-new-'+p.id,stream=name,gen=gate.begin(domainId,stream),request={domainId,stream,engine:name,profile:'authored',planetId:p.id,region:r,res:65,generation:gen};
   const e=composeLandforms(name==='cosmos'?makeCJ(p):makeIR(p)),main=build(e,r);
-  const started=performance.now();w.postMessage(request);const [a]=await once(w,'message');const cold=performance.now()-started;assert(a.ok,a.error);assert(gate.accepts(a));assert.equal(a.positions.length,RES*RES*3);assert.equal(hashPatch(main),hashPatch(a));
+  const started=performance.now();w.postMessage(request);const [a]=await once(w,'message');const cold=performance.now()-started;assert(a.ok,a.error);assert(gate.accepts(a));assert.equal(a.positions.length,RES*RES*3);assert.equal(a.normals.length,a.positions.length);assert.equal(hashPatch(main),hashPatch(a));
   const next=gate.cancel(domainId,stream);assert(!gate.accepts(a));w.postMessage({...request,generation:next,cancel:true});const [cancel]=await once(w,'message');assert(cancel.cancelled);
   w.postMessage(request);const [stale]=await once(w,'message');assert(stale.cancelled&&!gate.accepts(stale));
   const again=gate.begin(domainId,stream);const t=performance.now();w.postMessage({...request,generation:again});const [b]=await once(w,'message');assert(b.ok,b.error);assert(gate.accepts(b));assert.equal(b.cacheHits,++expectedHits);assert.equal(hashPatch(a),hashPatch(b));console.log('worker',name,p.id,'cold roundtrip',Math.round(cold*100)/100,'warm roundtrip',Math.round((performance.now()-t)*100)/100);if('dispose'in e)e.dispose();

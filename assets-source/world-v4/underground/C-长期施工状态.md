@@ -19,8 +19,8 @@
 | C14 | OFFLINE_PASS | b766334ff 实际TS；三profile固定网格与重复；见space-terrain-lab |
 | C15 | OFFLINE_PASS | b766334ff 实际上游WASM，Worker转移与确定性 |
 | C16 | OFFLINE_PASS | b766334ff 36独立进程，父覆盖/取消/旧六域；未测真实游戏性能 |
-| C17 | PARTIAL | b766334ff CJ唯一候选，补统一法线、角点多邻接与接口验证 |
+| C17 | OFFLINE_PASS | C-P03 canonical v2，8/8，真实surface/normal/mesh、双邻角点0、原6域保护，18进程P95 CJ 12.11–14.66ms，167476B/块；D/AB正式frame、浏览器/渲染另验 |
 | C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
-各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。下一独立工包 C17；C05及C03/C04/C07随后按实证推进。
+各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。下一独立工包 C05及C03/C04/C07，按实证推进。
