@@ -23,14 +23,22 @@ import {
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
-import { DomainLoader, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
+import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
+import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 import { loadKeyOf } from '../../src/client/engine/assets/registry';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
-const realLegacyWorldRegistry = JSON.parse(readFileSync(`${B_LEGACY}/legacy-world.registry.json`, 'utf8')) as CompiledRegistry;
+const rawLegacyWorldRegistry = JSON.parse(readFileSync(`${B_LEGACY}/legacy-world.registry.json`, 'utf8')) as CompiledRegistry;
+const realLegacyWorldRegistry = {
+  ...rawLegacyWorldRegistry,
+  chunks: rawLegacyWorldRegistry.chunks.map((chunk) => ({
+    ...chunk,
+    assets: chunk.assets ?? chunk.assetIds?.map((assetId) => rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset) ?? [],
+  })),
+} as CompiledRegistry;
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
@@ -75,7 +83,7 @@ test('R01/R02 real B sidecar converts THREE floor to ENH support footprint', () 
 test('R04 captured legacy tavern visual, embedded transform and world sidecar share the real site', () => {
   const assetId = 'uw.town.town-core.tavern-captured.01';
   const town = realTownRegistry.chunks.find((c) => c.chunkId === 'town-core')!;
-  const asset = town.assets.find((a) => a.assetId === assetId)!;
+  const asset = town.assets!.find((a) => a.assetId === assetId)!;
   const instance = town.instances.find((i) => i.assetId === assetId)!;
   assert.ok(asset, 'captured legacy tavern must be registered, not the goal-a room fixture');
   assert.ok(instance);
@@ -100,7 +108,7 @@ test('R04 captured legacy tavern visual, embedded transform and world sidecar sh
   assert.ok(hit.topH >= 15.7 && hit.topH <= 17.1);
   assert.equal(placed.floors.length, 30);
   assert.equal(placed.blockers.length, 92);
-  assert.equal(town.assets.some((a) => a.assetId === 'uw.town.town-landmark.tavern-surfaces.01'), false,
+  assert.equal(town.assets!.some((a) => a.assetId === 'uw.town.town-landmark.tavern-surfaces.01'), false,
     'goal-a fixture is not the source of the legacy town tavern');
 });
 
@@ -179,6 +187,33 @@ test('C6-B05 selected landing tolerates 3.5cm walkable lip but keeps upper floor
   closedDoor.insert(make(false, 0, 2.1));
   assert.equal(closedDoor.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0.035 }), true,
     'non-walkable closed-door geometry is never exempted by the step lip tolerance');
+});
+
+test('C6-B02 S-only registry shares parsed source but leases/removes each placement independently', async () => {
+  const support = new SupportIndex();
+  let fetches = 0;
+  const registry = new SupportResourceRegistry(support, async () => {
+    fetches++;
+    return { schemaVersion: 2, assetId: 'uw.d.housing.floor-set', source: 'reviewed-donor',
+      frame: { space: 'instance-local', axes: 'ENH' },
+      floors: [{ min: [-2, -2, 0], max: [2, 2, 0.18] }],
+      colliders: [{ min: [-2, -2, 0], max: [-1.8, 2, 2.4] }] };
+  });
+  const common = { assetId: 'uw.d.housing.floor-set', revision: 'sha256:fixture', uri: '/models/world-v4/d/housing/support.collider.json',
+    domainId: 'underground/warrior-city', chunkId: 'city-0-0' };
+  const first = await registry.acquire({ ...common, instanceId: 'home-220',
+    transform: { position: [520, 283, -165], rotation: [0, 0, 0, 1], scale: [1, 1, 1] } });
+  const second = await registry.acquire({ ...common, instanceId: 'home-246',
+    transform: { position: [530, 283, -165], rotation: [0, 0, 0, 1], scale: [1, 1, 1] } });
+  assert.equal(fetches, 1, 'shared source sidecar is parsed once');
+  assert.equal(registry.activeLeaseCount, 2);
+  assert.equal(support.size, 4, 'two placements each contribute one floor and one wall independently');
+  assert.equal(first.release(), true);
+  assert.equal(first.release(), false);
+  assert.equal(support.size, 2);
+  assert.equal(registry.releaseDomain('underground/warrior-city'), 1);
+  assert.equal(registry.activeLeaseCount, 0);
+  assert.equal(support.size, 0);
 });
 
 test('R04 v2 world ENH uses no instance transform and rejects unsupported tilt', () => {
@@ -307,14 +342,16 @@ function makeDeps(opts: {
 }
 
 test('K05-4 compiled legacy-world registry indexes all current domains in one host', () => {
-  const domains = new Set(realLegacyWorldRegistry.chunks.map((c) => c.domainId));
-  const assets = realLegacyWorldRegistry.chunks.flatMap((c) => c.assets);
+  const domains = new Set(rawLegacyWorldRegistry.chunks.map((c) => c.domainId));
+  const assets = Object.values(rawLegacyWorldRegistry.sharedAssets ?? {});
   assert.equal(realLegacyWorldRegistry.chunks.length, 12);
   assert.equal(domains.size, 6);
   assert.equal(assets.length, 39);
   assert.equal(new Set(assets.map((a) => a.assetId)).size, 39);
+  assert.ok(rawLegacyWorldRegistry.chunks.every((chunk) => !chunk.assets && chunk.assetIds),
+    'compiled chunk references the global immutable asset table, not copied definitions');
   const d = makeDeps();
-  d.loader.index(realLegacyWorldRegistry);
+  d.loader.index(rawLegacyWorldRegistry);
   const report = d.loader.report();
   assert.equal(report.structural.chunks, 12);
   assert.equal(report.structural.assets, 39);
@@ -363,7 +400,7 @@ test('R04 blocker-only sidecar is consumed even when supportRequired=false', asy
     floors: [], colliders: [{ min: [2, 2, 0], max: [3, 3, 2] }] };
   const d = makeDeps({ sidecars: new Map([[uri, wall]]) });
   const reg = miniRegistry({ collisionUri: uri });
-  reg.chunks[0].assets[0].collision.supportRequired = false;
+  reg.chunks[0].assets![0].collision.supportRequired = false;
   d.loader.index(reg);
   const r = await d.loader.mountChunk('town-core');
   assert.equal(r.state, 'mounted');
@@ -376,7 +413,7 @@ test('R04 blocker-only sidecar is consumed even when supportRequired=false', asy
 test('K05-1 root-relative C/D visual URI stays in public namespace', async () => {
   const d = makeDeps();
   const reg = miniRegistry({ collisionUri: 'unresolved://fixture/no-collider' });
-  reg.chunks[0].assets[0].visual.lods[0]!.uri = '/models/world-v4/alien/x01/terrain-lod0.glb';
+  reg.chunks[0].assets![0].visual.lods[0]!.uri = '/models/world-v4/alien/x01/terrain-lod0.glb';
   d.loader.index(reg);
   await d.loader.mountChunk('town-core');
   assert.ok(d.containers.calls[0]?.includes('/models/world-v4/alien/x01/terrain-lod0.glb'),
@@ -458,7 +495,7 @@ test('R02 hot-swap keeps old tier until new is ready, then atomically replaces',
     chunks: [{
       ...miniRegistry({ collisionUri: uri }).chunks[0],
       assets: [{
-        ...miniRegistry({ collisionUri: uri }).chunks[0].assets[0],
+        ...miniRegistry({ collisionUri: uri }).chunks[0].assets![0],
         visual: { lods: [
           { level: 0, uri: 'glb/pinewood-l0.glb' },
           { level: 1, uri: 'glb/pinewood-l1.glb' },

@@ -43,13 +43,17 @@ export interface CompiledChunk {
   chunkId: string;
   domainId: string;
   bounds: Bounds;
-  assets: CompiledAsset[];
+  assets?: CompiledAsset[];
+  assetIds?: string[];
   instances: CompiledInstance[];
 }
 export interface CompiledRegistry {
   schemaVersion: number;
   domainId: string;
   chunks: CompiledChunk[];
+  sharedAssets?: Record<string, CompiledAsset>;
+  sharedAssetDigests?: Record<string, string>;
+  sidecarBaseUrl?: string | null;
 }
 
 export type ChunkState = 'indexed' | 'loading' | 'mounted' | 'blocked' | 'failed' | 'unloaded';
@@ -78,6 +82,8 @@ export interface DomainLoaderDeps {
   support: SupportIndex;
   containers: ContainerRegistry;
   assetBaseUrl: string;
+  /** Optional independent relative URI base for collision/S resources. */
+  sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
   fetchSidecar?: (uri: string) => Promise<unknown>;
   /** Highest visual LOD level we are willing to build (default 2). */
@@ -105,7 +111,7 @@ interface StagedTier {
 }
 
 interface ChunkSlot {
-  chunk: CompiledChunk;
+  chunk: CompiledChunk & { assets: CompiledAsset[] };
   state: ChunkState;
   mounted?: StagedTier;
   inFlight?: AbortController;
@@ -141,6 +147,7 @@ export class DomainLoader {
   private readonly maxInstancesPerFrame: number;
   private readonly fetchSidecar: (uri: string) => Promise<unknown>;
   private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
+  private sidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
   private domainGeneration = 0;
   private updateInFlight?: Promise<DomainLoadReport>;
@@ -149,8 +156,9 @@ export class DomainLoader {
     this.maxLod = deps.maxLod ?? 2;
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
+    this.sidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
     this.fetchSidecar = deps.fetchSidecar ?? (async (uri) => {
-      const res = await fetch(joinUrl(deps.assetBaseUrl, uri));
+      const res = await fetch(joinUrl(this.sidecarBaseUrl, uri));
       if (!res.ok) throw new Error(`sidecar fetch ${uri} -> HTTP ${res.status}`);
       return res.json();
     });
@@ -159,9 +167,24 @@ export class DomainLoader {
   /** Index a compiled registry. NO network, NO scene mutation. */
   index(registry: CompiledRegistry): void {
     if (registry.schemaVersion !== 1) throw new Error(`unsupported registry schema ${registry.schemaVersion}`);
+    this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
+    const shared = new Map(Object.entries(registry.sharedAssets ?? {}));
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
-    for (const chunk of registry.chunks) {
-      if (this.slots.has(chunk.chunkId)) continue; // idempotent re-index
+    for (const rawChunk of registry.chunks) {
+      if (this.slots.has(rawChunk.chunkId)) continue; // idempotent re-index
+      for (const asset of rawChunk.assets ?? []) {
+        const prior = shared.get(asset.assetId);
+        if (prior && JSON.stringify(prior) !== JSON.stringify(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
+        shared.set(asset.assetId, asset);
+      }
+      const assets = rawChunk.assetIds
+        ? rawChunk.assetIds.map((assetId) => {
+          const asset = shared.get(assetId);
+          if (!asset) throw new Error(`chunk ${rawChunk.chunkId} references missing shared asset ${assetId}`);
+          return asset;
+        })
+        : rawChunk.assets ?? [];
+      const chunk = { ...rawChunk, assets };
       this.deps.planner.register({
         owner: chunk.domainId,
         id: chunk.chunkId,

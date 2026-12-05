@@ -1,49 +1,116 @@
-/* Deterministic registry for all currently manifested captured legacy domains.
- * Every chunk/URI is validated before becoming visible to the candidate host.
- */
+/* Deterministic candidate registry compiler. Shared immutable definitions are
+ * indexed once; chunks retain their legacy inline view for old readers. */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { validateChunk } from '../../../src/shared/world-v4/validate.ts';
 
-const root = resolve('assets-source/world-v4/legacy');
-const output = resolve(root, 'legacy-world.registry.json');
-const chunks = readdirSync(root).filter((file) => file.endsWith('.chunk.json')).sort().map((file) => {
-  const chunk = JSON.parse(readFileSync(resolve(root, file), 'utf8'));
-  const report = validateChunk(chunk);
-  if (!report.ok) throw new Error(`invalid chunk ${chunk.chunkId}: ${JSON.stringify(report.errors)}`);
-  for (const asset of chunk.assets) {
-    for (const lod of asset.visual.lods) assertLocalFile(lod.uri, `${chunk.chunkId}/${asset.assetId} LOD${lod.level}`);
-    if (!asset.collision.uri.startsWith('unresolved://')) assertLocalFile(asset.collision.uri, `${chunk.chunkId}/${asset.assetId} collision`);
+function stable(value) {
+  if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;
+  if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${stable(value[k])}`).join(',')}}`;
+  return JSON.stringify(value);
+}
+
+function confinedFile(root, relative, label) {
+  if (!relative || relative.includes('..') || relative.includes('\\') || relative.includes('?') || relative.includes('#')) {
+    throw new Error(`${label}: unsafe resource URI ${relative}`);
   }
+  const path = resolve(root, relative);
+  if (!path.startsWith(resolve(root) + sep) || !existsSync(path)) throw new Error(`${label}: missing/outside resource ${relative}`);
+  return path;
+}
+
+function resourceFile(uri, kind, options, label) {
+  if (typeof uri !== 'string' || /^(?:https?:|data:|file:|\\\\)/i.test(uri)) throw new Error(`${label}: external URI is not allowed`);
+  if (uri.startsWith('/')) {
+    if (!uri.startsWith('/models/')) throw new Error(`${label}: only safe /models/... root URI is allowed`);
+    return confinedFile(options.publicRoot, uri.slice('/models/'.length), label);
+  }
+  return confinedFile(kind === 'sidecar' ? options.sidecarRoot : options.assetRoot, uri, label);
+}
+
+export function buildCompiledRegistry(chunksIn, options) {
+  const chunks = [];
+  const chunkIds = new Set();
+  const instanceIds = new Set();
+  const sharedAssets = {};
+  const sharedAssetDigests = {};
+
+  for (const raw of chunksIn) {
+    const report = validateChunk(raw);
+    if (!report.ok) throw new Error(`invalid chunk ${raw.chunkId}: ${JSON.stringify(report.errors)}`);
+    if (chunkIds.has(raw.chunkId)) throw new Error(`duplicate chunk id ${raw.chunkId}`);
+    chunkIds.add(raw.chunkId);
+    const assets = raw.assets.map((asset) => {
+      const resourceHashes = {};
+      for (const lod of asset.visual.lods) {
+        const path = resourceFile(lod.uri, 'visual', options, `${raw.chunkId}/${asset.assetId} LOD${lod.level}`);
+        resourceHashes[`lod:${lod.level}`] = createHash('sha256').update(readFileSync(path)).digest('hex');
+      }
+      if (!asset.collision.uri.startsWith('unresolved://')) {
+        const path = resourceFile(asset.collision.uri, 'sidecar', options, `${raw.chunkId}/${asset.assetId} collision`);
+        resourceHashes.collision = createHash('sha256').update(readFileSync(path)).digest('hex');
+      }
+      const definition = {
+        assetId: asset.assetId, kind: asset.kind, revision: asset.revision,
+        visual: asset.visual, collision: asset.collision, anchors: asset.anchors ?? [],
+        stateBinding: asset.stateBinding,
+      };
+      const digest = createHash('sha256').update(stable({ definition, resourceHashes })).digest('hex');
+      const old = sharedAssetDigests[asset.assetId];
+      if (old && old !== digest) throw new Error(`conflicting shared asset definition/revision/hash/dependencies: ${asset.assetId}`);
+      if (!old) {
+        sharedAssetDigests[asset.assetId] = digest;
+        sharedAssets[asset.assetId] = definition;
+      }
+      return definition;
+    });
+    for (const instance of raw.instances) {
+      if (instanceIds.has(instance.instanceId)) throw new Error(`duplicate instance id ${instance.instanceId}`);
+      instanceIds.add(instance.instanceId);
+      if (instance.chunkId !== raw.chunkId || instance.domainId !== raw.domainId) {
+        throw new Error(`instance ownership mismatch: ${instance.instanceId}`);
+      }
+    }
+    chunks.push({ chunkId: raw.chunkId, domainId: raw.domainId, bounds: raw.bounds,
+      assetIds: assets.map((asset) => asset.assetId), instances: raw.instances });
+  }
+
   return {
-    chunkId: chunk.chunkId,
-    domainId: chunk.domainId,
-    bounds: chunk.bounds,
-    assets: chunk.assets.map(({ assetId, kind, revision, visual, collision, anchors }) => ({
-      assetId, kind, revision, visual, collision, anchors,
-    })),
-    instances: chunk.instances,
+    schemaVersion: 1,
+    domainId: 'legacy-world',
+    sharedAssets,
+    sharedAssetDigests,
+    // null means legacy relative sidecars use assetBaseUrl; callers can provide
+    // a distinct runtime sidecar base when mounting C/D packages.
+    sidecarBaseUrl: options.sidecarBaseUrl ?? null,
+    chunks,
   };
-});
-
-function assertLocalFile(uri, label) {
-  if (uri.startsWith('/') || uri.includes('..') || uri.includes('\\')) throw new Error(`${label}: unsafe/non-relative URI ${uri}`);
-  const path = resolve(root, uri);
-  if (!path.startsWith(root + sep) || !existsSync(path)) throw new Error(`${label}: missing file ${uri}`);
 }
 
-const chunkIds = new Set();
-const assetIds = new Set();
-for (const chunk of chunks) {
-  if (chunkIds.has(chunk.chunkId)) throw new Error(`duplicate chunk id ${chunk.chunkId}`);
-  chunkIds.add(chunk.chunkId);
-  for (const asset of chunk.assets) {
-    if (assetIds.has(asset.assetId)) throw new Error(`duplicate asset id ${asset.assetId}`);
-    assetIds.add(asset.assetId);
-  }
+export function compileLegacyWorld({ assetRoot, publicRoot, sidecarRoot, output, sidecarBaseUrl } = {}) {
+  const resolvedAssetRoot = resolve(assetRoot ?? 'assets-source/world-v4/legacy');
+  const resolvedPublicRoot = resolve(publicRoot ?? 'public/models');
+  const resolvedSidecarRoot = resolve(sidecarRoot ?? resolvedAssetRoot);
+  const resolvedOutput = resolve(output ?? `${resolvedAssetRoot}/legacy-world.registry.json`);
+  const sources = readdirSync(resolvedAssetRoot).filter((file) => file.endsWith('.chunk.json')).sort();
+  const chunks = sources.map((file) => JSON.parse(readFileSync(resolve(resolvedAssetRoot, file), 'utf8')));
+  const registry = buildCompiledRegistry(chunks, {
+    assetRoot: resolvedAssetRoot, publicRoot: resolvedPublicRoot,
+    sidecarRoot: resolvedSidecarRoot, sidecarBaseUrl,
+  });
+  writeFileSync(resolvedOutput, JSON.stringify(registry, null, 2) + '\n');
+  return { output: resolvedOutput, chunks: registry.chunks.length,
+    assets: Object.keys(registry.sharedAssets).length,
+    instances: registry.chunks.reduce((n, chunk) => n + chunk.instances.length, 0),
+    domains: [...new Set(registry.chunks.map((c) => c.domainId))].sort() };
 }
 
-const registry = { schemaVersion: 1, domainId: 'legacy-world', chunks };
-writeFileSync(output, JSON.stringify(registry, null, 2) + '\n');
-console.log(JSON.stringify({ output, chunks: chunks.length, assets: assetIds.size,
-  instances: chunks.reduce((n, chunk) => n + chunk.instances.length, 0), domains: [...new Set(chunks.map((c) => c.domainId))].sort() }));
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const result = compileLegacyWorld({
+    sidecarRoot: process.env.UW4_SIDECAR_ROOT,
+    sidecarBaseUrl: process.env.UW4_SIDECAR_BASE_URL,
+  });
+  console.log(JSON.stringify(result));
+}
