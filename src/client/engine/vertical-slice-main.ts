@@ -336,11 +336,18 @@ async function main(): Promise<void> {
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
-        state.domainWorksets.accept({
+        const accepted = state.domainWorksets.accept({
           sourceDomain: streamedDomain,
           sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
           targetDomain: reply.domain,
         });
+        // A duplicate, stale, same-domain, or otherwise invalid accepted event
+        // must not partially mutate the local authority view. The transfer
+        // state machine owns the only commit point for the visual/physics host.
+        if (!accepted) {
+          say(state, `域转场接受事件未提交：source=${streamedDomain} target=${reply.domain}（事务状态不匹配）`);
+          return;
+        }
         streamedDomain = reply.domain;
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);

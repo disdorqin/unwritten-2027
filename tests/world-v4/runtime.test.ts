@@ -191,6 +191,19 @@ test('A22 accepted transfer replaces speculative foot with server landing and re
   assert.deepEqual([...worksets.activeDomains('sky')], ['sky']);
 });
 
+test('A22 duplicate or invalid accepted events cannot partially commit a domain transition', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky' }), true);
+  const before = worksets.pending;
+  assert.equal(worksets.accept({ sourceDomain: 'sky', sourceFoot: { east: 90, north: 91 }, targetDomain: 'underground' }), false,
+    'a second accepted event cannot replace the currently prepared transaction');
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: Number.NaN, north: 6 }, targetDomain: 'underground' }), false,
+    'non-finite server coordinates cannot create a transaction');
+  assert.deepEqual(worksets.pending, before);
+  assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
+  assert.deepEqual([...worksets.activeDomains('underground')], ['underground']);
+});
+
 test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {
   assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1.2, 1.5),
     { east: 27, north: 13.5 });
