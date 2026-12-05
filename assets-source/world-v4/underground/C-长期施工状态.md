@@ -1,0 +1,26 @@
+# C 长期施工状态
+唯一状态；任务来源：项目根 docs/交流区/现役/4.0-最终总装长期任务池-CD.md。2026-12-05。本线 v4-underground，worktree window-c，原94块 registry SHA256 0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7 不改。正式 mountAllowed=false；旧存档/权限/宿主、AB公共核心、D内容不改。
+恢复：本地060734c4a和远端7ab3f6ce5树完全一致，已正常fetch/rebase对齐7ab3f6ce5。D b70867899；AB 094699806（最新取件时）；无Codex在飞任务。以下 PASS 仅指明示离线范围。
+| Task | status | actual evidence / dependency / next |
+|---|---|---|
+| C01 | PASS | 7ab3f6ce5；94块、原五域、286/504历史回执不重跑；HANDOFF恢复 |
+| C02 | PARTIAL | c68ae2d48、f1-frontier-caps、f1-old-route；旧壁闭合，12m原R4桥/开壁互斥需新统一选择与真实host授权 |
+| C03 | PARTIAL | 766d01508 西仓增量；原矿井/晶洞/返程环证据保留，需实际长链跨区支撑和返回锚 |
+| C04 | PARTIAL | 原暗河铁板修复、0缺S；补实际岸/渡船旧锚及净空定向证据 |
+| C05 | PARTIAL | 766d01508 上层闭环实体；23栋分类/实际门及上下层未收齐 |
+| C06 | PARTIAL | 7ab3f6ce5 独立六门546角、360+360射线、108踏面，D be299f985；两栋楼梯前后全链仍HOLD |
+| C07 | PARTIAL | 766d01508 沉船隔间；旧锁闭剧情不变，其他地宫空间逐项核 |
+| C08 | PARTIAL | 0e37c146b 12/12坡端，沿程真实旧坡及全链/合法通道未验 |
+| C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
+| C10 | PARTIAL | 766d01508 新S/LOD/依赖，新增局部光照/room/layer绑定及实际画面未验 |
+| C11 | CLOSED_OFFLINE_PASS / OPEN_HOLD | c11-first-item.json：AB 094699806，9块67资产322实例1027 collider，167资源hash，2400点；两封闭件纳入原9块，编译逆序确定性，322租约释放归零；开侧墙与真实host禁止，待C02/AB_A61 |
+| C12 | HOLD | C03–08/C10未完，不能宣布完整候选 |
+| C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
+| C14 | OFFLINE_PASS | b766334ff 实际TS；三profile固定网格与重复；见space-terrain-lab |
+| C15 | OFFLINE_PASS | b766334ff 实际上游WASM，Worker转移与确定性 |
+| C16 | OFFLINE_PASS | b766334ff 36独立进程，父覆盖/取消/旧六域；未测真实游戏性能 |
+| C17 | PARTIAL | b766334ff CJ唯一候选，补统一法线、角点多邻接与接口验证 |
+| C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
+| C19 | BLOCKED | C12 + AB_A62/逐域授权 |
+| C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
+各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。下一独立工包 C17；C05及C03/C04/C07随后按实证推进。
