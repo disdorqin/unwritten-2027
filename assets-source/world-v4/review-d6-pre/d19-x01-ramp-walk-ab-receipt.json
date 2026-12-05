@@ -1,0 +1,49 @@
+{
+  "AB": "05abb22f0",
+  "tiles": 2,
+  "terrainTriangles": 64,
+  "apronTriangles": 6,
+  "frames": 293,
+  "legs": [
+    {
+      "from": 54.16,
+      "target": 46.76,
+      "pose": {
+        "east": 64,
+        "north": 46.810000000000414,
+        "height": 22.097454376220675,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "frames": 147,
+      "blocked": 0,
+      "reached": true
+    },
+    {
+      "from": 46.810000000000414,
+      "target": 54.16,
+      "pose": {
+        "east": 64,
+        "north": 54.11,
+        "height": 25.888,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "frames": 146,
+      "blocked": 0,
+      "reached": true
+    }
+  ],
+  "maxStep": 0.08288681511538343,
+  "maxFootError": 0.23178397703930287,
+  "allReached": true,
+  "railBlockedFrames": 35,
+  "wrongDomainBlocked": true,
+  "removedLeaseBlocked": true,
+  "zeroResidual": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual local locomotion, exact source apron+chart support and v2 ramp guards, no whole-ship blockers or host"
+}
