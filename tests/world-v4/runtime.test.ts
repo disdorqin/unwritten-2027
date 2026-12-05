@@ -1172,10 +1172,11 @@ test('K05-1 root-relative C/D visual URI stays in public namespace', async () =>
   const d = makeDeps();
   const reg = miniRegistry({ collisionUri: 'unresolved://fixture/no-collider' });
   reg.chunks[0].assets![0].visual.lods[0]!.uri = '/models/world-v4/alien/x01/terrain-lod0.glb';
+  reg.chunks[0].assets![0].visual.lods[0]!.sha256 = 'a'.repeat(64);
   d.loader.index(reg);
   await d.loader.mountChunk('town-core');
-  assert.ok(d.containers.calls[0]?.includes('/models/world-v4/alien/x01/terrain-lod0.glb'),
-    `root-relative public visual path must remain unchanged; got ${d.containers.calls[0]}`);
+  assert.equal(JSON.parse(d.containers.calls[0]!)[2], `/models/world-v4/alien/x01/terrain-lod0.glb?v=${'a'.repeat(64)}`,
+    'root-relative path stays in public namespace and its verified content hash versions the request URL');
 });
 
 test('K06-2 repeated visual placements acquire, dispose, and release one lease each', async () => {

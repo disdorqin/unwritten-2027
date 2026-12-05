@@ -19,7 +19,7 @@ test('G1 tavern stalled capsule diagnostic at observed real route pose', async (
   await expect.poll(() => page.evaluate(() => (window as any).__uw4Slice?.loader.report()?.chunks.some((c: any) => c.chunkId === 'town-core' && c.state === 'mounted')), { timeout: 30000 }).toBe(true);
   const result = await page.evaluate(() => {
     const s = (window as any).__uw4Slice;
-    const observed = { east: 156.5559509900333, north: 222.2804571732329, height: 16.675, yaw: 0 };
+    const observed = { east: 156.55398340565998, north: 220.9268020881758, height: 16, yaw: 0 };
     const step = (east: number, north: number, maxDrop: number) => {
       let best: any;
       for (const [de, dn] of [[0,0],[-.27,0],[.27,0],[0,-.27],[0,.27]]) {

@@ -143,6 +143,18 @@ function joinUrl(base: string, uri: string): string {
   return `${base.replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
 }
 
+function versionedResourceUrl(uri: string, contentHash?: string): string {
+  if (!contentHash || !/^[a-f\d]{64}$/i.test(contentHash)) return uri;
+  const hashAt = uri.indexOf('#');
+  const resource = hashAt < 0 ? uri : uri.slice(0, hashAt);
+  const fragment = hashAt < 0 ? '' : uri.slice(hashAt);
+  const queryAt = resource.indexOf('?');
+  const path = queryAt < 0 ? resource : resource.slice(0, queryAt);
+  const query = new URLSearchParams(queryAt < 0 ? '' : resource.slice(queryAt + 1));
+  query.set('v', contentHash.toLowerCase());
+  return `${path}?${query.toString()}${fragment}`;
+}
+
 /** Tier -> desired visual LOD. Near is always full detail. */
 function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
   if (tier === 'near') return 0;
@@ -310,7 +322,7 @@ export class DomainLoader {
       // A-R05: the manifest LOD uri is relative to assetBaseUrl. PlayCanvas Asset
       // resolves a bare relative url against the PAGE, so we must hand it the
       // fully-qualified url (the token key still uses the manifest uri for dedupe).
-      const resolvedKey = { ...key, uri: joinUrl(this.deps.assetBaseUrl, key.uri) };
+      const resolvedKey = { ...key, uri: versionedResourceUrl(joinUrl(this.deps.assetBaseUrl, key.uri), key.contentHash) };
       const keyId = loadKeyOf(resolvedKey);
 
       let containerPromise = containerCache.get(keyId);
