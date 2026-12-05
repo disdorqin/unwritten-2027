@@ -826,6 +826,19 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
     'domain exit removes its traversal gates as well as visual and S leases');
 });
 
+test('A15 DomainLoader replaces only its own traversal gates and preserves other owners', async () => {
+  const d = makeDeps();
+  d.loader.index(realLegacyWorldRegistry);
+  d.support.setTraversalGate({ id: 'other-owner:closed-frontier', west: 900, east: 910,
+    south: 900, north: 910, bottomH: -10, topH: 100 });
+  await d.loader.updateFromFoot({ east: 240, north: 470 }, { activeDomains: new Set(['town']) });
+  assert.equal(d.support.bodyBlocked({ east: 905, north: 905, radius: 0.1, standH: 0 }), true,
+    'the domain loader must not erase a separately-owned closed frontier gate');
+  d.loader.exitDomain('town');
+  assert.equal(d.support.bodyBlocked({ east: 905, north: 905, radius: 0.1, standH: 0 }), true,
+    'domain exit removes its gates but leaves the independent gate intact');
+});
+
 test('R04 repeated placements have unique canonical IDs and independent unmount', () => {
   const sidecar = parseCollisionSidecar(pinewoodSidecar, 'uw.town.town-core.town-fill-pinewood.01');
   const a = toSupportColliders(sidecar, 'placement-a'), b = toSupportColliders(sidecar, 'placement-b');

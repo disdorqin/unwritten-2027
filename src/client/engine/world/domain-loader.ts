@@ -153,6 +153,8 @@ export class DomainLoader {
   private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
   private sidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
+  /** Only gates owned by this loader may be replaced/removed by a stream tick. */
+  private readonly traversalGateIds = new Set<string>();
   private domainGeneration = 0;
   private updateInFlight?: Promise<DomainLoadReport>;
 
@@ -468,7 +470,9 @@ export class DomainLoader {
     for (const [id, slot] of this.slots) {
       if (slot.chunk.domainId !== domainId) continue;
       this.unmountChunk(id);
-      this.deps.support.removeTraversalGate(`domain-loader:${id}`);
+      const gateId = `domain-loader:${id}`;
+      this.deps.support.removeTraversalGate(gateId);
+      this.traversalGateIds.delete(gateId);
       count++;
     }
     return count;
@@ -555,15 +559,18 @@ export class DomainLoader {
   }
 
   private syncTraversalGates(activeDomains: ReadonlySet<string>): void {
-    this.deps.support.clearTraversalGates();
+    for (const id of this.traversalGateIds) this.deps.support.removeTraversalGate(id);
+    this.traversalGateIds.clear();
     for (const slot of this.slots.values()) {
       if (!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
+      const id = `domain-loader:${slot.chunk.chunkId}`;
       this.deps.support.setTraversalGate({
-        id: `domain-loader:${slot.chunk.chunkId}`,
+        id,
         west: slot.chunk.bounds.min[0], east: slot.chunk.bounds.max[0],
         south: slot.chunk.bounds.min[1], north: slot.chunk.bounds.max[1],
         bottomH: slot.chunk.bounds.min[2], topH: slot.chunk.bounds.max[2],
       });
+      this.traversalGateIds.add(id);
     }
   }
 
