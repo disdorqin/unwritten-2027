@@ -19,6 +19,7 @@ const handler: http.RequestListener = (req, res) => {
     res.end(JSON.stringify(healthConfig()));
     return;
   }
+  setStaticCacheHeaders(res, new URL(req.url ?? "/", "http://localhost").pathname);
   res.setHeader("Permissions-Policy", "microphone=(self)");
   serve(req, res);
 };
