@@ -76,6 +76,11 @@ export function stepFlight(g:FrameGraph,s:Flight,input:ControlInput):Flight{
       }
     }else collided ||=hit(a,z,p.radius);
   }
+  // A point segment cannot authorize full hull motion, even in empty space.
+  // Actual host owns hull witness and source leases, not the client.
+  if(model.physical?.landingPolicy==='hull-required'){
+    collided ||= model.physical.hullSegmentClear?.({role:s.role,tick:s.tick,start:b,end:body})!==true;
+  }
   return {...s,tick:s.tick+1,body,fuel:Math.max(0,s.fuel-consumption),phase:collided?'failed':'flight'};
 }
 export interface Waypoint {frame:FrameId;point:Vec3;orientation:Quat|null;radius:number;speed:number;capture:boolean}
