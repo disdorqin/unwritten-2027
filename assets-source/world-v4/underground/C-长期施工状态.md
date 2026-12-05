@@ -12,7 +12,7 @@
 | C07 | PARTIAL | 柱廊/宝库/沉船门外/守库883.8m、7284帧连续通过；锁闭沉船门拒绝通过，原剧情/守库运行待授权 |
 | C08 | RAMP_OFFLINE_PASS / TRANSFER_HOLD | 0e37c146b 12/12坡端；c08-ramp-clearance.json 原坡实体墙柱灯顶140328射线无碰，3042 source passage点，12/12侧向/斜向双向12550帧；min侧距.551m/min净高3.154m，中心高差≤.052m（五点支撑）；旧域合法通道/四装配实际host接驳未验 |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
-| C10 | PARTIAL | 8新增包51唯一依赖/19独立S/20 GLB、145 bufferView逐字节解码；15个压缩更小，253464→154316B可选，原GLB默认；局部新光照及正式room/layer/画面待验 |
+| C10 | BAKE_RESOURCE_PASS / ART_HOLD | 原8包51依赖/19S/20GLB、145 bufferView回执保留；真实上下文三处UV2及512² CPU烘焙、6张同机位对照、187次源依赖hash检查、600 UV2顶点且原几何字节不变；仓库/上层回廊偏暗，沉船内景仅审查；正式shader/room/layer与画质仍待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
 | C12 | HOLD | C03–08/C10未完，不能宣布完整候选 |
 | C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
