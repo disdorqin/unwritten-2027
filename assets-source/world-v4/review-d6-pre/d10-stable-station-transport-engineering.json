@@ -1,0 +1,451 @@
+{
+  "id": "transport-engineering",
+  "near": {
+    "placementIds": [
+      "port-dock-transport-engineering",
+      "port-transport-engineering-cabin-0",
+      "port-transport-engineering-cabin-1",
+      "port-transport-engineering-cabin-10",
+      "port-transport-engineering-cabin-11",
+      "port-transport-engineering-cabin-12",
+      "port-transport-engineering-cabin-13",
+      "port-transport-engineering-cabin-14",
+      "port-transport-engineering-cabin-15",
+      "port-transport-engineering-cabin-16",
+      "port-transport-engineering-cabin-17",
+      "port-transport-engineering-cabin-2",
+      "port-transport-engineering-cabin-3",
+      "port-transport-engineering-cabin-4",
+      "port-transport-engineering-cabin-5",
+      "port-transport-engineering-cabin-6",
+      "port-transport-engineering-cabin-7",
+      "port-transport-engineering-cabin-8",
+      "port-transport-engineering-cabin-9",
+      "port-transport-engineering-d09-hinge-mount",
+      "port-transport-engineering-exterior",
+      "port-transport-engineering-r4-engine-bank"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.bulkhead",
+      "uw.alien.shared-r2.cockpit-body",
+      "uw.alien.shared-r2.cockpit-glazing",
+      "uw.alien.shared-r2.corr_bay",
+      "uw.alien.shared-r2.hab_bay",
+      "uw.space.d09-hatch.leaf",
+      "uw.space.d09-hatch.mount",
+      "uw.space.fleet-r3.aft-dock-apron",
+      "uw.space.fleet-r3.aft-dock-bulkhead",
+      "uw.space.fleet-r3.cabin-props-refit",
+      "uw.space.fleet-r3.dock-deck",
+      "uw.space.fleet-r3.transport-engineering-hull",
+      "uw.space.fleet-r3.transport-engineering-r4-engines"
+    ],
+    "visualUris": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "/models/world-v4/space/tls-v1/shared/kit_ao.png"
+    ],
+    "supportReferences": [
+      "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
+    ],
+    "resourceHashes": {
+      "public/models/world-v4/space/fleet-r3/dock-deck-lod0.glb": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+      "public/models/world-v4/space/tls-v1/cockpit-glazing.glb": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+      "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+      "public/models/world-v4/d-materials-r5/space-surface.png": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+      "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+      "public/models/world-v4/space/d09-hatch-mount/mount.glb": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+      "public/models/world-v4/space/tls-v1/shared/kit_ao.png": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+      "public/models/world-v4/space/tls-v1/corr_bay.glb": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+      "public/models/world-v4/space/tls-v1/bulkhead.glb": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "public/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+      "public/models/world-v4/space/tls-v1/hab_bay.glb": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "public/models/world-v4/space/tls-v1/cockpit-body.glb": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json": "60f5f8216325d72f0608b57c1ec4b26ec5ad06a30c5b4e59edd5fed6436b0a7b",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+      "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json": "766fe3f620e8259bcbbc0972cfa6497a01b00d1e76f95a9a7d09d306a6c5d95c",
+      "assets-source/world-v4/alien/shared-r2/corr_bay.support.json": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+      "assets-source/world-v4/alien/shared-r2/bulkhead.support.json": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
+      "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879"
+    },
+    "visualBytes": 22264123,
+    "mountAllowed": false
+  },
+  "far": {
+    "placementIds": [
+      "port-dock-transport-engineering",
+      "port-transport-engineering-cabin-0",
+      "port-transport-engineering-cabin-1",
+      "port-transport-engineering-cabin-10",
+      "port-transport-engineering-cabin-11",
+      "port-transport-engineering-cabin-12",
+      "port-transport-engineering-cabin-13",
+      "port-transport-engineering-cabin-14",
+      "port-transport-engineering-cabin-15",
+      "port-transport-engineering-cabin-16",
+      "port-transport-engineering-cabin-17",
+      "port-transport-engineering-cabin-2",
+      "port-transport-engineering-cabin-3",
+      "port-transport-engineering-cabin-4",
+      "port-transport-engineering-cabin-5",
+      "port-transport-engineering-cabin-6",
+      "port-transport-engineering-cabin-7",
+      "port-transport-engineering-cabin-8",
+      "port-transport-engineering-cabin-9",
+      "port-transport-engineering-d09-hinge-mount",
+      "port-transport-engineering-exterior",
+      "port-transport-engineering-r4-engine-bank"
+    ],
+    "assetIds": [
+      "uw.alien.shared-r2.bulkhead",
+      "uw.alien.shared-r2.cockpit-body",
+      "uw.alien.shared-r2.cockpit-glazing",
+      "uw.alien.shared-r2.corr_bay",
+      "uw.alien.shared-r2.hab_bay",
+      "uw.space.d09-hatch.leaf",
+      "uw.space.d09-hatch.mount",
+      "uw.space.fleet-r3.aft-dock-apron",
+      "uw.space.fleet-r3.aft-dock-bulkhead",
+      "uw.space.fleet-r3.cabin-props-refit",
+      "uw.space.fleet-r3.dock-deck",
+      "uw.space.fleet-r3.transport-engineering-hull",
+      "uw.space.fleet-r3.transport-engineering-r4-engines"
+    ],
+    "visualUris": [
+      "/models/world-v4/d-materials-r5/space-surface.png",
+      "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+      "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb"
+    ],
+    "supportReferences": [
+      "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
+    ],
+    "resourceHashes": {
+      "public/models/world-v4/space/fleet-r3/dock-deck-lod1.glb": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90",
+      "public/models/world-v4/space/tls-v1/cockpit-glazing.glb": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+      "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+      "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
+      "public/models/world-v4/d-materials-r5/space-surface.png": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+      "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
+      "public/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d",
+      "assets-source/world-v4/space/fleet-r3/dock-deck.support.json": "60f5f8216325d72f0608b57c1ec4b26ec5ad06a30c5b4e59edd5fed6436b0a7b",
+      "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
+      "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+      "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json": "766fe3f620e8259bcbbc0972cfa6497a01b00d1e76f95a9a7d09d306a6c5d95c",
+      "assets-source/world-v4/alien/shared-r2/corr_bay.support.json": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+      "assets-source/world-v4/alien/shared-r2/bulkhead.support.json": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
+      "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879"
+    },
+    "visualBytes": 320857,
+    "mountAllowed": false
+  },
+  "farPlacements": [
+    {
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "level": 1,
+      "placementId": "port-dock-transport-engineering",
+      "replacementOnly": false,
+      "revision": "d8ef5b6855cf90b6",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "level": 0,
+      "placementId": "port-transport-engineering-cabin-13",
+      "replacementOnly": false,
+      "revision": "cb661b968d40e3a8",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-dock-apron",
+      "level": 0,
+      "placementId": "port-transport-engineering-cabin-15",
+      "replacementOnly": false,
+      "revision": "e283c249fde4157b",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+      "level": 0,
+      "placementId": "port-transport-engineering-cabin-16",
+      "replacementOnly": false,
+      "revision": "905edb8b1d4a089d",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb"
+    },
+    {
+      "assetId": "uw.space.d09-hatch.leaf",
+      "level": 0,
+      "placementId": "port-transport-engineering-cabin-17",
+      "replacementOnly": false,
+      "revision": "590e66cc7fb6ab81",
+      "transform": {
+        "position": [
+          309.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "level": 2,
+      "placementId": "port-transport-engineering-exterior",
+      "replacementOnly": false,
+      "revision": "08911ea421f6e34a",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "level": 2,
+      "placementId": "port-transport-engineering-r4-engine-bank",
+      "replacementOnly": false,
+      "revision": "2e84946d19d4d6b1",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+      "level": 1,
+      "placementId": "port-transport-engineering-cabin-12",
+      "replacementOnly": true,
+      "revision": "fb8e5502e521c123",
+      "transform": {
+        "position": [
+          310,
+          444.00000000000006,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb"
+    }
+  ],
+  "sameSupport": true,
+  "closedHatch": "port-transport-engineering-cabin-17",
+  "nearFarExclusive": true,
+  "return": [
+    [
+      310.92,
+      448.53,
+      -6
+    ],
+    [
+      310.92,
+      448.05,
+      -6
+    ],
+    [
+      310,
+      448.05,
+      -6
+    ],
+    [
+      310,
+      437.6,
+      -6
+    ],
+    [
+      310,
+      434.12,
+      -6
+    ],
+    [
+      310,
+      422,
+      -6
+    ],
+    [
+      256,
+      422,
+      -6
+    ]
+  ]
+}

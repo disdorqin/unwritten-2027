@@ -1,0 +1,646 @@
+{
+  "bunk-reserve": {
+    "instances": [
+      "bunk-reserve-0",
+      "bunk-reserve-1",
+      "bunk-reserve-10",
+      "bunk-reserve-11",
+      "bunk-reserve-12",
+      "bunk-reserve-13",
+      "bunk-reserve-14",
+      "bunk-reserve-15",
+      "bunk-reserve-2",
+      "bunk-reserve-3",
+      "bunk-reserve-4",
+      "bunk-reserve-5",
+      "bunk-reserve-6",
+      "bunk-reserve-7",
+      "bunk-reserve-8",
+      "bunk-reserve-9"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "cargo-sorting": {
+    "instances": [
+      "cargo-sorting-0",
+      "cargo-sorting-1",
+      "cargo-sorting-10",
+      "cargo-sorting-11",
+      "cargo-sorting-12",
+      "cargo-sorting-13",
+      "cargo-sorting-14",
+      "cargo-sorting-15",
+      "cargo-sorting-2",
+      "cargo-sorting-3",
+      "cargo-sorting-4",
+      "cargo-sorting-5",
+      "cargo-sorting-6",
+      "cargo-sorting-7",
+      "cargo-sorting-8",
+      "cargo-sorting-9"
+    ],
+    "P": [
+      "deck--6"
+    ]
+  },
+  "charts-archive": {
+    "instances": [
+      "charts-archive-0",
+      "charts-archive-1",
+      "charts-archive-10",
+      "charts-archive-11",
+      "charts-archive-12",
+      "charts-archive-13",
+      "charts-archive-14",
+      "charts-archive-2",
+      "charts-archive-3",
+      "charts-archive-4",
+      "charts-archive-5",
+      "charts-archive-6",
+      "charts-archive-7",
+      "charts-archive-8",
+      "charts-archive-9"
+    ],
+    "P": [
+      "deck-+6"
+    ]
+  },
+  "cockpit-escort": {
+    "instances": [
+      "port-escort-cabin-12"
+    ],
+    "P": [
+      "corridor-escort",
+      "habitat-escort",
+      "exterior-escort"
+    ]
+  },
+  "cockpit-expedition": {
+    "instances": [
+      "port-expedition-cabin-12"
+    ],
+    "P": [
+      "corridor-expedition",
+      "habitat-expedition",
+      "exterior-expedition"
+    ]
+  },
+  "cockpit-interceptor": {
+    "instances": [
+      "port-interceptor-cabin-12"
+    ],
+    "P": [
+      "corridor-interceptor",
+      "habitat-interceptor",
+      "exterior-interceptor"
+    ]
+  },
+  "cockpit-transport-engineering": {
+    "instances": [
+      "port-transport-engineering-cabin-12"
+    ],
+    "P": [
+      "corridor-transport-engineering",
+      "habitat-transport-engineering",
+      "exterior-transport-engineering"
+    ]
+  },
+  "comms-backup": {
+    "instances": [
+      "comms-backup-0",
+      "comms-backup-1",
+      "comms-backup-10",
+      "comms-backup-11",
+      "comms-backup-12",
+      "comms-backup-13",
+      "comms-backup-14",
+      "comms-backup-15",
+      "comms-backup-2",
+      "comms-backup-3",
+      "comms-backup-4",
+      "comms-backup-5",
+      "comms-backup-6",
+      "comms-backup-7",
+      "comms-backup-8",
+      "comms-backup-9"
+    ],
+    "P": [
+      "deck-+6"
+    ]
+  },
+  "communications-briefing": {
+    "instances": [
+      "communications-briefing",
+      "core-catwalk-0"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "corridor-escort": {
+    "instances": [
+      "port-escort-cabin-0",
+      "port-escort-cabin-1",
+      "port-escort-cabin-10",
+      "port-escort-cabin-11",
+      "port-escort-cabin-2",
+      "port-escort-cabin-3"
+    ],
+    "P": [
+      "habitat-escort",
+      "cockpit-escort",
+      "exterior-escort"
+    ]
+  },
+  "corridor-expedition": {
+    "instances": [
+      "port-expedition-cabin-0",
+      "port-expedition-cabin-1",
+      "port-expedition-cabin-10",
+      "port-expedition-cabin-11",
+      "port-expedition-cabin-2",
+      "port-expedition-cabin-3"
+    ],
+    "P": [
+      "habitat-expedition",
+      "cockpit-expedition",
+      "exterior-expedition"
+    ]
+  },
+  "corridor-interceptor": {
+    "instances": [
+      "port-interceptor-cabin-0",
+      "port-interceptor-cabin-1",
+      "port-interceptor-cabin-10",
+      "port-interceptor-cabin-11",
+      "port-interceptor-cabin-2",
+      "port-interceptor-cabin-3"
+    ],
+    "P": [
+      "habitat-interceptor",
+      "cockpit-interceptor",
+      "exterior-interceptor"
+    ]
+  },
+  "corridor-transport-engineering": {
+    "instances": [
+      "port-transport-engineering-cabin-0",
+      "port-transport-engineering-cabin-1",
+      "port-transport-engineering-cabin-10",
+      "port-transport-engineering-cabin-11",
+      "port-transport-engineering-cabin-2",
+      "port-transport-engineering-cabin-3"
+    ],
+    "P": [
+      "habitat-transport-engineering",
+      "cockpit-transport-engineering",
+      "exterior-transport-engineering"
+    ]
+  },
+  "deck-+0": {
+    "instances": [
+      "landing-0",
+      "r5-close-sign-bunk-reserve",
+      "r5-close-sign-galley-supply",
+      "r5-close-sign-hydro-samples",
+      "r5-close-sign-medical-reserve",
+      "spine-0",
+      "west-leaf-0--1",
+      "west-leaf-0-1"
+    ],
+    "P": [
+      "bunk-reserve",
+      "galley-supply",
+      "medical-reserve",
+      "hydro-samples",
+      "stair-0"
+    ]
+  },
+  "deck-+6": {
+    "instances": [
+      "landing-6",
+      "r5-close-sign-charts-archive",
+      "r5-close-sign-comms-backup",
+      "r5-close-sign-nav-backup",
+      "r5-close-sign-observation-lab",
+      "spine-6"
+    ],
+    "P": [
+      "nav-backup",
+      "charts-archive",
+      "comms-backup",
+      "observation-lab",
+      "stair-0"
+    ]
+  },
+  "deck--6": {
+    "instances": [
+      "landing--6",
+      "r5-close-sign-cargo-sorting",
+      "r5-close-sign-engine-reserve",
+      "r5-close-sign-expedition-outfit",
+      "r5-close-sign-repair-tools",
+      "spine--6",
+      "west-leaf--6--1",
+      "west-leaf--6-1"
+    ],
+    "P": [
+      "cargo-sorting",
+      "repair-tools",
+      "engine-reserve",
+      "expedition-outfit",
+      "stair--6"
+    ]
+  },
+  "engine-reserve": {
+    "instances": [
+      "engine-reserve-0",
+      "engine-reserve-1",
+      "engine-reserve-10",
+      "engine-reserve-11",
+      "engine-reserve-12",
+      "engine-reserve-13",
+      "engine-reserve-14",
+      "engine-reserve-15",
+      "engine-reserve-2",
+      "engine-reserve-3",
+      "engine-reserve-4",
+      "engine-reserve-5",
+      "engine-reserve-6",
+      "engine-reserve-7",
+      "engine-reserve-8",
+      "engine-reserve-9"
+    ],
+    "P": [
+      "deck--6"
+    ]
+  },
+  "expedition-outfit": {
+    "instances": [
+      "expedition-outfit-0",
+      "expedition-outfit-1",
+      "expedition-outfit-10",
+      "expedition-outfit-11",
+      "expedition-outfit-12",
+      "expedition-outfit-13",
+      "expedition-outfit-14",
+      "expedition-outfit-15",
+      "expedition-outfit-2",
+      "expedition-outfit-3",
+      "expedition-outfit-4",
+      "expedition-outfit-5",
+      "expedition-outfit-6",
+      "expedition-outfit-7",
+      "expedition-outfit-8",
+      "expedition-outfit-9"
+    ],
+    "P": [
+      "deck--6"
+    ]
+  },
+  "expedition-outfit-airlock": {
+    "instances": [
+      "core-catwalk--6",
+      "expedition-outfit-airlock",
+      "outfit-airlock-left",
+      "outfit-airlock-right"
+    ],
+    "P": [
+      "deck--6",
+      "port-common"
+    ]
+  },
+  "exterior-escort": {
+    "instances": [
+      "port-dock-escort",
+      "port-escort-cabin-13",
+      "port-escort-cabin-15",
+      "port-escort-cabin-16",
+      "port-escort-cabin-17",
+      "port-escort-exterior",
+      "port-escort-r4-engine-bank",
+      "port-escort-d09-hinge-mount"
+    ],
+    "P": [
+      "port-common"
+    ]
+  },
+  "exterior-expedition": {
+    "instances": [
+      "port-dock-expedition",
+      "port-expedition-cabin-13",
+      "port-expedition-cabin-15",
+      "port-expedition-cabin-16",
+      "port-expedition-cabin-17",
+      "port-expedition-exterior",
+      "port-expedition-r4-engine-bank",
+      "port-expedition-d09-hinge-mount"
+    ],
+    "P": [
+      "port-common"
+    ]
+  },
+  "exterior-interceptor": {
+    "instances": [
+      "port-dock-interceptor",
+      "port-interceptor-cabin-13",
+      "port-interceptor-cabin-15",
+      "port-interceptor-cabin-16",
+      "port-interceptor-cabin-17",
+      "port-interceptor-exterior",
+      "port-interceptor-r4-engine-bank",
+      "port-interceptor-d09-hinge-mount"
+    ],
+    "P": [
+      "port-common"
+    ]
+  },
+  "exterior-transport-engineering": {
+    "instances": [
+      "port-dock-transport-engineering",
+      "port-transport-engineering-cabin-13",
+      "port-transport-engineering-cabin-15",
+      "port-transport-engineering-cabin-16",
+      "port-transport-engineering-cabin-17",
+      "port-transport-engineering-exterior",
+      "port-transport-engineering-r4-engine-bank",
+      "port-transport-engineering-d09-hinge-mount"
+    ],
+    "P": [
+      "port-common"
+    ]
+  },
+  "galley-supply": {
+    "instances": [
+      "galley-supply-0",
+      "galley-supply-1",
+      "galley-supply-10",
+      "galley-supply-11",
+      "galley-supply-12",
+      "galley-supply-13",
+      "galley-supply-14",
+      "galley-supply-15",
+      "galley-supply-2",
+      "galley-supply-3",
+      "galley-supply-4",
+      "galley-supply-5",
+      "galley-supply-6",
+      "galley-supply-7",
+      "galley-supply-8",
+      "galley-supply-9"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "habitat-escort": {
+    "instances": [
+      "port-escort-cabin-14",
+      "port-escort-cabin-4",
+      "port-escort-cabin-5",
+      "port-escort-cabin-6",
+      "port-escort-cabin-7",
+      "port-escort-cabin-8",
+      "port-escort-cabin-9"
+    ],
+    "P": [
+      "corridor-escort",
+      "exterior-escort",
+      "cockpit-escort"
+    ]
+  },
+  "habitat-expedition": {
+    "instances": [
+      "port-expedition-cabin-14",
+      "port-expedition-cabin-4",
+      "port-expedition-cabin-5",
+      "port-expedition-cabin-6",
+      "port-expedition-cabin-7",
+      "port-expedition-cabin-8",
+      "port-expedition-cabin-9"
+    ],
+    "P": [
+      "corridor-expedition",
+      "exterior-expedition",
+      "cockpit-expedition"
+    ]
+  },
+  "habitat-interceptor": {
+    "instances": [
+      "port-interceptor-cabin-14",
+      "port-interceptor-cabin-4",
+      "port-interceptor-cabin-5",
+      "port-interceptor-cabin-6",
+      "port-interceptor-cabin-7",
+      "port-interceptor-cabin-8",
+      "port-interceptor-cabin-9"
+    ],
+    "P": [
+      "corridor-interceptor",
+      "exterior-interceptor",
+      "cockpit-interceptor"
+    ]
+  },
+  "habitat-transport-engineering": {
+    "instances": [
+      "port-transport-engineering-cabin-14",
+      "port-transport-engineering-cabin-4",
+      "port-transport-engineering-cabin-5",
+      "port-transport-engineering-cabin-6",
+      "port-transport-engineering-cabin-7",
+      "port-transport-engineering-cabin-8",
+      "port-transport-engineering-cabin-9"
+    ],
+    "P": [
+      "corridor-transport-engineering",
+      "exterior-transport-engineering",
+      "cockpit-transport-engineering"
+    ]
+  },
+  "hydro-samples": {
+    "instances": [
+      "hydro-samples-0",
+      "hydro-samples-1",
+      "hydro-samples-10",
+      "hydro-samples-11",
+      "hydro-samples-12",
+      "hydro-samples-13",
+      "hydro-samples-14",
+      "hydro-samples-2",
+      "hydro-samples-3",
+      "hydro-samples-4",
+      "hydro-samples-5",
+      "hydro-samples-6",
+      "hydro-samples-7",
+      "hydro-samples-8",
+      "hydro-samples-9"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "medical-reserve": {
+    "instances": [
+      "medical-reserve-0",
+      "medical-reserve-1",
+      "medical-reserve-10",
+      "medical-reserve-11",
+      "medical-reserve-12",
+      "medical-reserve-13",
+      "medical-reserve-14",
+      "medical-reserve-2",
+      "medical-reserve-3",
+      "medical-reserve-4",
+      "medical-reserve-5",
+      "medical-reserve-6",
+      "medical-reserve-7",
+      "medical-reserve-8",
+      "medical-reserve-9"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "nav-backup": {
+    "instances": [
+      "nav-backup-0",
+      "nav-backup-1",
+      "nav-backup-10",
+      "nav-backup-11",
+      "nav-backup-12",
+      "nav-backup-13",
+      "nav-backup-14",
+      "nav-backup-2",
+      "nav-backup-3",
+      "nav-backup-4",
+      "nav-backup-5",
+      "nav-backup-6",
+      "nav-backup-7",
+      "nav-backup-8",
+      "nav-backup-9"
+    ],
+    "P": [
+      "deck-+6"
+    ]
+  },
+  "observation-lab": {
+    "instances": [
+      "observation-lab-0",
+      "observation-lab-1",
+      "observation-lab-10",
+      "observation-lab-11",
+      "observation-lab-12",
+      "observation-lab-13",
+      "observation-lab-14",
+      "observation-lab-2",
+      "observation-lab-3",
+      "observation-lab-4",
+      "observation-lab-5",
+      "observation-lab-6",
+      "observation-lab-7",
+      "observation-lab-8",
+      "observation-lab-9"
+    ],
+    "P": [
+      "deck-+6"
+    ]
+  },
+  "panoramic-navigation": {
+    "instances": [
+      "core-catwalk-6",
+      "observation-glass",
+      "panoramic-navigation"
+    ],
+    "P": [
+      "deck-+6"
+    ]
+  },
+  "port-common": {
+    "instances": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right",
+      "port-connector",
+      "port-dock-spine"
+    ],
+    "P": [
+      "expedition-outfit-airlock",
+      "exterior-interceptor",
+      "exterior-escort",
+      "exterior-expedition",
+      "exterior-transport-engineering"
+    ]
+  },
+  "repair-tools": {
+    "instances": [
+      "repair-tools-0",
+      "repair-tools-1",
+      "repair-tools-10",
+      "repair-tools-11",
+      "repair-tools-12",
+      "repair-tools-13",
+      "repair-tools-14",
+      "repair-tools-15",
+      "repair-tools-2",
+      "repair-tools-3",
+      "repair-tools-4",
+      "repair-tools-5",
+      "repair-tools-6",
+      "repair-tools-7",
+      "repair-tools-8",
+      "repair-tools-9"
+    ],
+    "P": [
+      "deck--6"
+    ]
+  },
+  "sealed-canonical-approach": {
+    "instances": [
+      "r4-lower-approach",
+      "r4-west-vestibule--6",
+      "df2-joint-frame",
+      "df2-joint-left",
+      "df2-joint-right",
+      "d07-joint-hinge-mount"
+    ],
+    "P": [
+      "deck--6"
+    ]
+  },
+  "sealed-tremor-approach": {
+    "instances": [
+      "r4-middle-elbow",
+      "r4-middle-first",
+      "r4-tremor-cap",
+      "r4-tremor-tail",
+      "r4-tremor-tube-0",
+      "r4-tremor-tube-1",
+      "r4-tremor-tube-2",
+      "r4-tremor-tube-3",
+      "r4-tremor-tube-4",
+      "r4-west-vestibule-0"
+    ],
+    "P": [
+      "deck-+0"
+    ]
+  },
+  "stair--6": {
+    "instances": [
+      "stairs--6"
+    ],
+    "P": [
+      "deck--6",
+      "deck-+0"
+    ]
+  },
+  "stair-0": {
+    "instances": [
+      "stairs-0"
+    ],
+    "P": [
+      "deck-+0",
+      "deck-+6"
+    ]
+  }
+}

@@ -1,0 +1,1030 @@
+[
+  {
+    "approachAssemblyENH": [
+      202,
+      434.12,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "closedPoseLocal": {
+      "position": [
+        92.63000005722046,
+        54.85000002384186,
+        -6
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "from": "port-common",
+    "id": "hatch-interceptor",
+    "insideAssemblyENH": [
+      202,
+      437.6,
+      -6
+    ],
+    "insideLocalENH": [
+      93.6,
+      54,
+      -6
+    ],
+    "leafPlacementId": "port-interceptor-cabin-17",
+    "openPoseLocalOfflineOnly": {
+      "position": [
+        92.63000005722046,
+        54.85000002384186,
+        -6
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "physicalApproachLocalENH": [
+      90.11999999999999,
+      54,
+      -6
+    ],
+    "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+    "return": "reverse same surveyed route",
+    "to": "habitat-interceptor"
+  },
+  {
+    "approachAssemblyENH": [
+      238,
+      434.12,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "closedPoseLocal": {
+      "position": [
+        92.63000005722046,
+        18.850000023841858,
+        -6
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "from": "port-common",
+    "id": "hatch-escort",
+    "insideAssemblyENH": [
+      238,
+      437.6,
+      -6
+    ],
+    "insideLocalENH": [
+      93.6,
+      18,
+      -6
+    ],
+    "leafPlacementId": "port-escort-cabin-17",
+    "openPoseLocalOfflineOnly": {
+      "position": [
+        92.63000005722046,
+        18.850000023841858,
+        -6
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "physicalApproachLocalENH": [
+      90.12,
+      18,
+      -6
+    ],
+    "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+    "return": "reverse same surveyed route",
+    "to": "habitat-escort"
+  },
+  {
+    "approachAssemblyENH": [
+      274,
+      434.12,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "closedPoseLocal": {
+      "position": [
+        92.63000005722046,
+        -17.149999976158142,
+        -6
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "from": "port-common",
+    "id": "hatch-expedition",
+    "insideAssemblyENH": [
+      274,
+      437.6,
+      -6
+    ],
+    "insideLocalENH": [
+      93.6,
+      -18,
+      -6
+    ],
+    "leafPlacementId": "port-expedition-cabin-17",
+    "openPoseLocalOfflineOnly": {
+      "position": [
+        92.63000005722046,
+        -17.149999976158142,
+        -6
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "physicalApproachLocalENH": [
+      90.12,
+      -18,
+      -6
+    ],
+    "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+    "return": "reverse same surveyed route",
+    "to": "habitat-expedition"
+  },
+  {
+    "approachAssemblyENH": [
+      310,
+      434.12,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "closedPoseLocal": {
+      "position": [
+        92.63000005722046,
+        -53.14999997615814,
+        -6
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "from": "port-common",
+    "id": "hatch-transport-engineering",
+    "insideAssemblyENH": [
+      310,
+      437.6,
+      -6
+    ],
+    "insideLocalENH": [
+      93.60000000000001,
+      -54,
+      -6
+    ],
+    "leafPlacementId": "port-transport-engineering-cabin-17",
+    "openPoseLocalOfflineOnly": {
+      "position": [
+        92.63000005722046,
+        -53.14999997615814,
+        -6
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "physicalApproachLocalENH": [
+      90.12,
+      -54,
+      -6
+    ],
+    "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+    "return": "reverse same surveyed route",
+    "to": "habitat-transport-engineering"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      334,
+      -6
+    ],
+    "approachLocalENH": [
+      -10,
+      4.3,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck--6",
+    "id": "room-cargo-sorting",
+    "insideAssemblyENH": [
+      241.05,
+      334,
+      -6
+    ],
+    "insideLocalENH": [
+      -10,
+      14.95,
+      -6
+    ],
+    "leafPlacementIds": [
+      "cargo-sorting-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "cargo-sorting-15": {
+        "position": [
+          -11.2,
+          5.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "cargo-sorting"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      354,
+      -6
+    ],
+    "approachLocalENH": [
+      10,
+      4.3,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck--6",
+    "id": "room-repair-tools",
+    "insideAssemblyENH": [
+      241.05,
+      354,
+      -6
+    ],
+    "insideLocalENH": [
+      10,
+      14.95,
+      -6
+    ],
+    "leafPlacementIds": [
+      "repair-tools-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "repair-tools-15": {
+        "position": [
+          8.8,
+          5.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "repair-tools"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      334,
+      -6
+    ],
+    "approachLocalENH": [
+      -10,
+      -4.3,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck--6",
+    "id": "room-engine-reserve",
+    "insideAssemblyENH": [
+      270.95,
+      334,
+      -6
+    ],
+    "insideLocalENH": [
+      -10.000000000000002,
+      -14.95,
+      -6
+    ],
+    "leafPlacementIds": [
+      "engine-reserve-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "engine-reserve-15": {
+        "position": [
+          -8.8,
+          -5.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "engine-reserve"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      354,
+      -6
+    ],
+    "approachLocalENH": [
+      10,
+      -4.3,
+      -6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck--6",
+    "id": "room-expedition-outfit",
+    "insideAssemblyENH": [
+      270.95,
+      354,
+      -6
+    ],
+    "insideLocalENH": [
+      9.999999999999998,
+      -14.95,
+      -6
+    ],
+    "leafPlacementIds": [
+      "expedition-outfit-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "expedition-outfit-15": {
+        "position": [
+          11.2,
+          -5.35,
+          -6
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "expedition-outfit"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      334,
+      0
+    ],
+    "approachLocalENH": [
+      -10,
+      4.3,
+      0
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+0",
+    "id": "room-bunk-reserve",
+    "insideAssemblyENH": [
+      241.05,
+      334,
+      0
+    ],
+    "insideLocalENH": [
+      -10,
+      14.95,
+      0
+    ],
+    "leafPlacementIds": [
+      "bunk-reserve-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "bunk-reserve-15": {
+        "position": [
+          -11.2,
+          5.35,
+          0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "bunk-reserve"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      354,
+      0
+    ],
+    "approachLocalENH": [
+      10,
+      4.3,
+      0
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+0",
+    "id": "room-galley-supply",
+    "insideAssemblyENH": [
+      241.05,
+      354,
+      0
+    ],
+    "insideLocalENH": [
+      10,
+      14.95,
+      0
+    ],
+    "leafPlacementIds": [
+      "galley-supply-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "galley-supply-15": {
+        "position": [
+          8.8,
+          5.35,
+          0
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "galley-supply"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      334,
+      0
+    ],
+    "approachLocalENH": [
+      -10,
+      -4.3,
+      0
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+0",
+    "id": "room-medical-reserve",
+    "insideAssemblyENH": [
+      270.95,
+      333.2,
+      0
+    ],
+    "insideLocalENH": [
+      -10.8,
+      -14.95,
+      0
+    ],
+    "leafPlacementIds": [
+      "medical-reserve-14"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "medical-reserve-14": {
+        "position": [
+          -8.8,
+          -5.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "medical-reserve"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      354,
+      0
+    ],
+    "approachLocalENH": [
+      10,
+      -4.3,
+      0
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+0",
+    "id": "room-hydro-samples",
+    "insideAssemblyENH": [
+      270.95,
+      353.2,
+      0
+    ],
+    "insideLocalENH": [
+      9.2,
+      -14.95,
+      0
+    ],
+    "leafPlacementIds": [
+      "hydro-samples-14"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "hydro-samples-14": {
+        "position": [
+          11.2,
+          -5.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "hydro-samples"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      334,
+      6
+    ],
+    "approachLocalENH": [
+      -10,
+      4.3,
+      6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+6",
+    "id": "room-nav-backup",
+    "insideAssemblyENH": [
+      241.05,
+      334.8,
+      6
+    ],
+    "insideLocalENH": [
+      -9.2,
+      14.95,
+      6
+    ],
+    "leafPlacementIds": [
+      "nav-backup-14"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "nav-backup-14": {
+        "position": [
+          -11.2,
+          5.35,
+          6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "nav-backup"
+  },
+  {
+    "approachAssemblyENH": [
+      251.7,
+      354,
+      6
+    ],
+    "approachLocalENH": [
+      10,
+      4.3,
+      6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+6",
+    "id": "room-charts-archive",
+    "insideAssemblyENH": [
+      241.05,
+      354.8,
+      6
+    ],
+    "insideLocalENH": [
+      10.8,
+      14.95,
+      6
+    ],
+    "leafPlacementIds": [
+      "charts-archive-14"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "charts-archive-14": {
+        "position": [
+          8.8,
+          5.35,
+          6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "charts-archive"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      334,
+      6
+    ],
+    "approachLocalENH": [
+      -10,
+      -4.3,
+      6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+6",
+    "id": "room-comms-backup",
+    "insideAssemblyENH": [
+      270.95,
+      334,
+      6
+    ],
+    "insideLocalENH": [
+      -10.000000000000002,
+      -14.95,
+      6
+    ],
+    "leafPlacementIds": [
+      "comms-backup-15"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "comms-backup-15": {
+        "position": [
+          -8.8,
+          -5.35,
+          6
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "comms-backup"
+  },
+  {
+    "approachAssemblyENH": [
+      260.3,
+      354,
+      6
+    ],
+    "approachLocalENH": [
+      10,
+      -4.3,
+      6
+    ],
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "deck-+6",
+    "id": "room-observation-lab",
+    "insideAssemblyENH": [
+      270.95,
+      353.2,
+      6
+    ],
+    "insideLocalENH": [
+      9.2,
+      -14.95,
+      6
+    ],
+    "leafPlacementIds": [
+      "observation-lab-14"
+    ],
+    "openPoseLocalOfflineOnly": {
+      "observation-lab-14": {
+        "position": [
+          11.2,
+          -5.35,
+          6
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "to": "observation-lab"
+  },
+  {
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "from": "expedition-outfit-airlock",
+    "id": "port-pressure-vestibule",
+    "interlock": {
+      "closedByDefault": true,
+      "innerPair": [
+        "outfit-airlock-left",
+        "outfit-airlock-right"
+      ],
+      "interlock": "both-open only in offline geometry witness; production pressure/authorization/occupancy and sequenced door motion must be approved separately",
+      "outerPair": [
+        "dock-outer-airlock-left",
+        "dock-outer-airlock-right"
+      ]
+    },
+    "leaves": [
+      {
+        "closedENH": [
+          65.24,
+          -0.93,
+          -6
+        ],
+        "id": "outfit-airlock-left",
+        "motion": "slide sideways into frame pocket; actuator authority unbound",
+        "openENH": [
+          65.24,
+          -3.02,
+          -6
+        ]
+      },
+      {
+        "closedENH": [
+          65.24,
+          0.93,
+          -6
+        ],
+        "id": "outfit-airlock-right",
+        "motion": "slide sideways into frame pocket; actuator authority unbound",
+        "openENH": [
+          65.24,
+          3.02,
+          -6
+        ]
+      },
+      {
+        "closedENH": [
+          75.34,
+          -0.93,
+          -6
+        ],
+        "id": "dock-outer-airlock-left",
+        "motion": "slide sideways outside outer frame; independent interlock unbound",
+        "openENH": [
+          75.34,
+          -3.02,
+          -6
+        ]
+      },
+      {
+        "closedENH": [
+          75.34,
+          0.93,
+          -6
+        ],
+        "id": "dock-outer-airlock-right",
+        "motion": "slide sideways outside outer frame; independent interlock unbound",
+        "openENH": [
+          75.34,
+          3.02,
+          -6
+        ]
+      }
+    ],
+    "to": "port-common"
+  },
+  {
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "endpoint": {
+      "id": "canonical",
+      "newCapWorldENH": [
+        256,
+        296.8,
+        -6
+      ],
+      "oldSealedWallWorldENH": [
+        256,
+        296,
+        -6
+      ],
+      "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+    },
+    "id": "sealed-canonical",
+    "traversalEdge": false,
+    "variantOnly": {
+      "from": "canonical-lower-ring",
+      "to": "r4-lower-approach",
+      "closedDefault": true,
+      "atomicReplacementRequired": true,
+      "authority": null,
+      "requireOccupancyClear": true,
+      "return": "same physical route",
+      "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+      "openSequence": [
+        "df2-joint-left",
+        "df2-joint-right"
+      ],
+      "closeSequence": [
+        "df2-joint-right",
+        "df2-joint-left"
+      ],
+      "leafPlacementIds": [
+        "df2-joint-left",
+        "df2-joint-right"
+      ],
+      "enabled": false
+    }
+  },
+  {
+    "authority": null,
+    "closedDefault": true,
+    "enabled": false,
+    "endpoint": {
+      "id": "tremor",
+      "newCapWorldENH": [
+        393,
+        310,
+        0
+      ],
+      "originalInnerAirlockWorldENH": [
+        406.5,
+        310,
+        0
+      ],
+      "originalVisibleWestWallWorldENH": [
+        399.125,
+        310,
+        0
+      ],
+      "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+    },
+    "id": "sealed-tremor",
+    "traversalEdge": false
+  }
+]
