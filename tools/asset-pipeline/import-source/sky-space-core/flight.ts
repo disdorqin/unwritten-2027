@@ -142,9 +142,24 @@ export function guidance(g:FrameGraph,s:Flight,w:Waypoint):ControlInput{
   const goal=waypointRelative(g,s,w), delta=Vec.sub(goal.position,s.body.position), distance=Vec.length(delta);
   const profile=SHIPS[s.role];
   const speed=Math.min(w.speed,Math.sqrt(Math.max(0,2*profile.rcsThrust*.5*distance)),distance*1.5);
-  const velocity=Vec.add(goal.velocity,Vec.scale(Vec.normalize(delta),speed));
+  const relative=Vec.scale(Vec.normalize(delta),speed);
   const nextGoal=waypointRelative(g,{...s,tick:s.tick+1},w);
-  const feed=Vec.scale(Vec.sub(nextGoal.velocity,goal.velocity),1/DT);
+  let frameVelocity=goal.velocity,feed=Vec.scale(Vec.sub(nextGoal.velocity,goal.velocity),1/DT);
+  // Authored physical sites use a rotating body-fixed chart. At kilometre
+  // heights the velocity of the pad differs from the velocity of the same
+  // chart at the craft's CURRENT position (omega cross displacement).
+  // Track that point, not the pad's inertial velocity. Keep compact/legacy
+  // fixture guidance unchanged; no independent clock or frame.
+  if(systemModel(g).physical&&systemModel(g).sites.some(x=>x.bodyFixedAnchorRadius!==undefined&&siteFrame(x.id)===w.frame)){
+    const t=time(s),sys=g.pose(SYSTEM,t),frame=g.pose(w.frame,t),wp=localToUniverse(sys,s.body.position);
+    const here=universeToLocal(frame,wp);
+    frameVelocity=universeVelocityToLocal(sys,wp,localVelocityToUniverse(frame,here,Vec.ZERO));
+    const nextFrame=g.pose(w.frame,t+DT),nextSys=g.pose(SYSTEM,t+DT),nextWorld=localToUniverse(nextFrame,here);
+    const nextVelocity=universeVelocityToLocal(nextSys,nextWorld,localVelocityToUniverse(nextFrame,here,Vec.ZERO));
+    const omega=Q.rotateInverse(sys.orientation,Vec.sub(frame.angularVelocity,sys.angularVelocity));
+    feed=Vec.add(Vec.scale(Vec.sub(nextVelocity,frameVelocity),1/DT),Vec.scale(Vec.cross(omega,relative),2));
+  }
+  const velocity=Vec.add(frameVelocity,relative);
   const acceleration=cap(Vec.sub(Vec.add(Vec.scale(Vec.sub(velocity,s.body.velocity),2.2),feed),gravity(g,s.body.position,time(s))),profile.rcsThrust*.95);
   const local=Q.rotateInverse(s.body.orientation,acceleration);
   const desired=goal.orientation;
