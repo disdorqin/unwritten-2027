@@ -6,3 +6,9 @@ Pure computational package. Apache-2.0 InertialRef subset (pinned Git commit; LI
 
 Test: node --import tsx --test tests/world-v4/space/df3-flight.test.ts
 Three full roundtrips via integrated ticks: X01 9025 + 8307, X03 8909 + 13880, X05 13306 + 15534. No remote teleport; final local capture at <=0.15 m. Six legacy return anchors remain unchanged.
+
+## D-F4 battle core
+
+`combat.ts` is an independently authored 20 Hz PvE candidate: actual four fleet role names (interceptor, escort, expedition, transport-engineering), six-axis acceleration, finite projectile travel with relative swept-sphere hit resolution, cooldowns, shield-first damage and regeneration, seeded wave spawning, threat-directed raider AI, convoy and station objective, three waves, terminal failure/success, port-capture precondition and idempotent campaign unlock intent. No AGPL code copied. Offline permit and port-capture argument are test inputs, not authoritative claims. Default balance is provisional; the assisted heavy transport wins both reference missions in 609 and 623 ticks while an exposed objective loses in 140 ticks. The initial interceptor replay lost; no claim of final balance or all-role victories. Tests exercise both outcomes and duplicate-return rejection.
+
+Test: node --import tsx --test tests/world-v4/space/df4-combat.test.ts
