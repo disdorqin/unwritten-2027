@@ -1,4 +1,6 @@
-import {direction,digest,type Engine,type Region,type Dir} from './engines.ts';
+import {direction,type Region,type Dir} from './cosmos-core.ts';
+import type {Engine} from './engines.ts';
+import {digest,concatBytes} from './byte-hash.ts';
 export const RES=65, PATCH_REV='radial-triangle-normal-v2';
 export type Patch={key:string,family:string,region:Region,res:number,radius:number,origin:Float64Array,heights:Float32Array,positions:Float32Array,indices:Uint16Array,normals:Float32Array,bytes:number};
 export function directions(r:Region,res=RES){return Array.from({length:res*res},(_,i)=>direction(r,(i%res)/(res-1),Math.floor(i/res)/(res-1)));}
@@ -51,7 +53,7 @@ export class PatchCache{
 export function canReplaceParent(parent:Region,children:readonly {region:Region,ready:boolean,supportReady:boolean}[]){const required=new Set([0,1].flatMap(x=>[0,1].map(y=>[parent.face,parent.level+1,parent.i*2+x,parent.j*2+y].join('/'))));return children.length===4&&children.every(c=>c.ready&&c.supportReady&&required.delete([c.region.face,c.region.level,c.region.i,c.region.j].join('/')))&&required.size===0;}
 // Transfer copies, not cached buffers; detachment cannot corrupt the cache.
 export function workerData(p:Patch,generation:number){const data={...p,generation,origin:p.origin.slice(),heights:p.heights.slice(),positions:p.positions.slice(),indices:p.indices.slice(),normals:p.normals.slice()};return {data,transfer:[data.origin.buffer,data.heights.buffer,data.positions.buffer,data.indices.buffer,data.normals.buffer]};}
-export function hashPatch(p:Patch){return digest(Buffer.concat([p.heights,p.positions,p.indices,p.normals].map(x=>Buffer.from(x.buffer,x.byteOffset,x.byteLength))));}
+export function hashPatch(p:Patch){return digest(concatBytes([p.heights,p.positions,p.indices,p.normals]));}
 export type Edge='west'|'east'|'south'|'north';
 export function edgeIndex(res:number,edge:Edge,k:number){return edge==='west'?k*res:edge==='east'?k*res+res-1:edge==='south'?k:(res-1)*res+k;}
 function faceUV(face:number,d:Dir):[number,number]{

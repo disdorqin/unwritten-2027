@@ -2,8 +2,8 @@
 import {GOAL_A_DOMAINS,createGoalADomainSampler} from '../../../voxel-tavern/town-blockout/alien-world/core/goal-a-domains.ts';
 import {PLANET_SPECS,PLANET_BOUNDS,createTerrainSampler,buildTerrainChunk,supportOnChunk,type TerrainChunk} from '../../../voxel-tavern/town-blockout/alien-world/core/index.ts';
 import {getGoalBExpeditionManifest} from '../../../voxel-tavern/town-blockout/goal-b-expedition-manifest.ts';
-export const LEGACY_IDS=['alien-red-landing','alien-red-quarry','alien-garden-dome','alien-garden-isles','alien-signal-relay','alien-signal-observatory'] as const;
-export function assertNewSphereScope(domainId:string){if(!domainId.startsWith('lab-new-')||LEGACY_IDS.some(id=>id===domainId))throw Error('new sphere cannot replace an old domain or unknown scope');}
+import {LEGACY_IDS} from './sphere-scope.ts';
+export {LEGACY_IDS,assertNewSphereScope} from './sphere-scope.ts';
 export function legacyGround(domainId:string){
  if(!LEGACY_IDS.some(id=>id===domainId))throw Error('not a fixed old domain');
  const a=GOAL_A_DOMAINS.find(x=>x.id===domainId),b=getGoalBExpeditionManifest(domainId);

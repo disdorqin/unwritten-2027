@@ -1,13 +1,15 @@
 /** C17 authored-site composition: one surface selection, exact immutable chart
  * and exact native cube-window border. No renderer, old domain, or authority.
  * Local projected triangulation only produces the connecting annulus. */
-import {createTerrainLab} from './candidate.ts';
+import type {createCanonicalTerrainLab} from './canonical.ts';
 import {directionToFace} from './vendor/inertialref/packages/universe/src/regions.ts';
 import {vertex,edgeIndex} from './patch.ts';
-import {digest,type Planet,type Region,type Dir} from './engines.ts';
+import type {Planet,Region,Dir} from './cosmos-core.ts';
+import {digest,digestAsync,concatBytes} from './byte-hash.ts';
 type V=[number,number,number];type XY=[number,number];
-type API=Awaited<ReturnType<typeof createTerrainLab>>;
+type API=ReturnType<typeof createCanonicalTerrainLab>;
 export type SiteInput={id:string;planetId:Planet['id'];sourceRevision:string;sourceDigest:string;lat:number;lon:number;anchor:V;east:V;north:V;up:V;grid:Float32Array;size:number;spacing:number;tileRefs:readonly {id:string;visualSha256:string;supportSha256:string}[]};
+export type FrozenSiteMesh={key:string;meshHash:string;origin:Float64Array;positions:Float32Array;indices:Uint16Array;normals:Float32Array};
 type Node={p:V;q:XY;angle:number};
 const TAU=2*Math.PI,LEVEL=12,RES=65,REV='authored-site-exact-annulus-v1';
 const add=(a:V,b:V):V=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a:V,b:V):V=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],scale=(a:V,k:number):V=>[a[0]*k,a[1]*k,a[2]*k],dot=(a:V,b:V)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a:V,b:V):V=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=(a:V)=>Math.hypot(...a),unit=(a:V):V=>{const l=len(a);if(!(l>0)||!Number.isFinite(l))throw Error('invalid direction');return scale(a,1/l)},mix=(a:V,b:V,t:number)=>add(scale(a,1-t),scale(b,t)),vec=(d:V):Dir=>({x:d[0],y:d[1],z:d[2]});
@@ -21,7 +23,7 @@ function rayTriangle(d:V,a:V,b:V,c:V,radius:number,triangle:number,kind:Hit['kin
  const u=(cc*dot(ap,ab)-bc*dot(ap,ac))/D,v=(aa*dot(ap,ac)-bc*dot(ap,ab))/D;
  if(u< -1e-5||v< -1e-5||u+v>1+1e-5)return;return {height:t-radius,normal:scale(unit(normal),den>0?1:-1),bodyFixed:p,triangle,kind,key};
 }
-export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8){
+export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8,frozen?:FrozenSiteMesh){
  requireTrue(/^candidate-x0[1-6]$/.test(s.id)&&api.domainId.startsWith('lab-new-')&&api.planetId===s.planetId&&!api.mountAllowed,'not a new authored chart');
  requireTrue(s.size===257&&s.spacing===2&&s.grid.length===s.size*s.size&&s.grid.every(Number.isFinite)&&s.tileRefs.length===64,'bad authored chart');
  requireTrue(Number.isInteger(margin)&&margin>=2&&margin<=5&&Number.isInteger(rings)&&rings>=4&&rings<=12,'bad transition budget');
@@ -82,6 +84,20 @@ export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8
  let edgeGap=0;for(const k of [0,loops.length-1])for(let i=0;i<loops[k].length;i++)edgeGap=Math.max(edgeGap,len(sub(actual(offsets[k]+i),loops[k][i].p)));
  requireTrue(edgeGap<.002,'Float32 transition edge mismatch');
  const nativeFamily=patch(i0,j0).family,key=JSON.stringify([REV,nativeFamily,s.id,s.sourceRevision,s.sourceDigest,sha(grid),face,LEVEL,i0,i1,j0,j1,RES,margin,rings,s.anchor,s.east,s.north,s.up]),mesh={key,origin,positions:pos,indices,normals,bytes:origin.byteLength+pos.byteLength+indices.byteLength+normals.byteLength};
+ // Cross-runtime Math.* last-bit drift is NOT another support identity.
+ // Host may supply the immutable canonical packet (generated once by this
+ // exact algorithm). Verify SHA, identity, topology, and bounded numerical
+ // agreement before substituting its exact bytes for BOTH V and S.
+ const regeneratedHash=await digestAsync(concatBytes([pos,indices,normals]));let canonicalMaxPositionDeltaM=0,canonicalMaxNormalDelta=0;
+ if(frozen){
+  requireTrue(frozen.key===key&&frozen.origin.length===3&&frozen.origin.every((v,i)=>v===origin[i])&&frozen.positions.length===pos.length&&frozen.normals.length===normals.length&&frozen.indices.length===indices.length,'canonical packet identity/shape mismatch');
+  requireTrue(await digestAsync(concatBytes([frozen.positions,frozen.indices,frozen.normals]))===frozen.meshHash,'canonical packet byte hash mismatch');
+  requireTrue(frozen.indices.every((v,i)=>v===indices[i]),'canonical topology mismatch');
+  for(let i=0;i<pos.length;i+=3){canonicalMaxPositionDeltaM=Math.max(canonicalMaxPositionDeltaM,Math.hypot(pos[i]-frozen.positions[i],pos[i+1]-frozen.positions[i+1],pos[i+2]-frozen.positions[i+2]));canonicalMaxNormalDelta=Math.max(canonicalMaxNormalDelta,Math.hypot(normals[i]-frozen.normals[i],normals[i+1]-frozen.normals[i+1],normals[i+2]-frozen.normals[i+2]));}
+  requireTrue(Number.isFinite(canonicalMaxPositionDeltaM)&&canonicalMaxPositionDeltaM<=.0005&&Number.isFinite(canonicalMaxNormalDelta)&&canonicalMaxNormalDelta<=.001,'canonical packet numerical mismatch');
+  pos.set(frozen.positions);normals.set(frozen.normals);
+ }
+ const meshHash=frozen?.meshHash??regeneratedHash;
  // Spatial bins in gnomonic projection, actual emitted vertices. No
  // separate height/noise function for the connecting surface.
  const bin=32,bins=new Map<string,number[]>(),binKey=(x:number,y:number)=>x+'/'+y;
@@ -96,11 +112,10 @@ export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8
  // Ready is an explicit caller/generation contract, never inferred by
  // geometry. An unready region cannot grant landing support; parent stays V.
  const sampleGround=(d:V,ready:boolean):Hit|undefined=>{if(disposed)throw Error('disposed site composition');d=unit(d);if(!ready)return undefined;if(!inside(d))return native(d);return chartHit(d)??transitionHit(d);};
- const meshHash=digest(Buffer.concat([Buffer.from(pos.buffer),Buffer.from(indices.buffer),Buffer.from(normals.buffer)]));
  type SelectionState={selectionKey:string;chartV:boolean;chartS:boolean;transitionV:boolean;transitionS:boolean;borderReady:readonly Region[];generation:number;expectedGeneration:number};
  function readySelection(state:SelectionState){if(disposed)throw Error('disposed site composition');const B=new Set(state.borderReady.filter(r=>r.level===LEVEL&&r.face===face).map(r=>pkey(r.i,r.j)));return state.selectionKey===key&&state.generation===state.expectedGeneration&&state.chartV&&state.chartS&&state.transitionV&&state.transitionS&&[...borderRegions.keys()].every(k=>B.has(k))?'exclusive-chart-transition':'native-parent-visual-only';}
  function sampleReadyGround(d:V,state:SelectionState,maxSlopeDegrees?:number){if(readySelection(state)!=='exclusive-chart-transition')return undefined;const h=sampleGround(d,true);if(h&&maxSlopeDegrees!==undefined){requireTrue(Number.isFinite(maxSlopeDegrees)&&maxSlopeDegrees>=0&&maxSlopeDegrees<=90,'invalid slope policy');const slope=Math.acos(Math.min(1,dot(unit(d),h.normal)))*180/Math.PI;if(slope>maxSlopeDegrees)return undefined;}return h;}
  function workerData(generation:number){if(disposed)throw Error('disposed site composition');const data={...mesh,generation,origin:mesh.origin.slice(),positions:pos.slice(),indices:indices.slice(),normals:normals.slice()};return {data,transfer:[data.origin.buffer,data.positions.buffer,data.indices.buffer,data.normals.buffer]};}
  const nativePatches=patches.size;constructing=false;patches.clear();
- return {key,mesh,meshHash,coverage,site:s.id,planetId:s.planetId,tileRefs:s.tileRefs,sourceDigest:s.sourceDigest,readySelection,sampleGround,sampleReadyGround,workerData,dispose(){disposed=true;bins.clear();patches.clear();},chartPoint,chartHit,transitionHit,inner:I.map(x=>x.p),outer:O.map(x=>x.p),metrics:{edgeGap,nativeNeighborGap,minWidth,maxResidual,maxSlopeDegrees:maxSlope*180/Math.PI,minTriangleAreaM2:minArea,vertices:vertices.length,triangles:indices.length/3,bytes:mesh.bytes,nativePatches,retainedConstructionPatches:patches.size},mountAllowed:false,authority:'none'};
+ return {key,mesh,meshHash,coverage,site:s.id,planetId:s.planetId,tileRefs:s.tileRefs,sourceDigest:s.sourceDigest,readySelection,sampleGround,sampleReadyGround,workerData,dispose(){disposed=true;bins.clear();patches.clear();},chartPoint,chartHit,transitionHit,inner:I.map(x=>x.p),outer:O.map(x=>x.p),metrics:{regeneratedHash,canonicalPacketConsumed:!!frozen,canonicalMaxPositionDeltaM,canonicalMaxNormalDelta,edgeGap,nativeNeighborGap,minWidth,maxResidual,maxSlopeDegrees:maxSlope*180/Math.PI,minTriangleAreaM2:minArea,vertices:vertices.length,triangles:indices.length/3,bytes:mesh.bytes,nativePatches,retainedConstructionPatches:patches.size},mountAllowed:false,authority:'none'};
 }

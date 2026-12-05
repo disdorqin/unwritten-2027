@@ -38,7 +38,7 @@ test('actual separate worker returns transfer arrays and retains cache on second
   const started=performance.now();w.postMessage(request);const [a]=await once(w,'message');const cold=performance.now()-started;assert(a.ok,a.error);assert(gate.accepts(a));assert.equal(a.positions.length,RES*RES*3);assert.equal(a.normals.length,a.positions.length);assert.equal(hashPatch(main),hashPatch(a));
   const next=gate.cancel(domainId,stream);assert(!gate.accepts(a));w.postMessage({...request,generation:next,cancel:true});const [cancel]=await once(w,'message');assert(cancel.cancelled);
   w.postMessage(request);const [stale]=await once(w,'message');assert(stale.cancelled&&!gate.accepts(stale));
-  const again=gate.begin(domainId,stream);const t=performance.now();w.postMessage({...request,generation:again});const [b]=await once(w,'message');assert(b.ok,b.error);assert(gate.accepts(b));assert.equal(b.cacheHits,++expectedHits);assert.equal(hashPatch(a),hashPatch(b));console.log('worker',name,p.id,'cold roundtrip',Math.round(cold*100)/100,'warm roundtrip',Math.round((performance.now()-t)*100)/100);if('dispose'in e)e.dispose();
+  const again=gate.begin(domainId,stream);const t=performance.now();w.postMessage({...request,generation:again});const [b]=await once(w,'message'),warm=performance.now()-t,verifyStart=performance.now();assert(b.ok,b.error);assert(gate.accepts(b));assert.equal(b.cacheHits,++expectedHits);assert.equal(hashPatch(a),hashPatch(b));console.log('worker',name,p.id,'cold roundtrip',Math.round(cold*100)/100,'warm roundtrip',Math.round(warm*100)/100,'separate hash verification',Math.round((performance.now()-verifyStart)*100)/100);if('dispose'in e)e.dispose();
  }
  }finally{await w.terminate();}
 });
