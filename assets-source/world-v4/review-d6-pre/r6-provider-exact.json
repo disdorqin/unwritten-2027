@@ -1,0 +1,546 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "category": "exact-provider-required",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "count": 14,
+  "placements": 249,
+  "visualTriangles": 575740,
+  "byKind": {
+    "actual-source-mesh-collision-reference": 6,
+    "source-local exact mesh reference": 3,
+    "exact-adapter": 5
+  },
+  "bspSharedSource": null,
+  "assets": [
+    {
+      "assetId": "uw.alien.shared-r2.bulkhead",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "sourceSha256": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+        "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+        "vertices": 3605,
+        "triangles": 4296,
+        "boundsLocalENH": [
+          [
+            -2.049999952316284,
+            -0.18992215394973755,
+            0.03961244970560074
+          ],
+          [
+            2.049999952316284,
+            0.23499999940395355,
+            2.549983024597168
+          ]
+        ],
+        "decodedGeometrySha256": "6663f4749edff8b7d5ee7e00826b09e4eaada75ed77c87054c4db0a80f7341f2"
+      },
+      "placementCount": 8,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 610,
+        "triangles": 894,
+        "sourceVertexMaxErrorM": 8.004459251803142e-7,
+        "nonVertical": 894,
+        "nearHorizontal": 16,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.cockpit-body",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "sourceSha256": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+        "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+        "vertices": 444057,
+        "triangles": 491434,
+        "boundsLocalENH": [
+          [
+            -2.0770270824432373,
+            3.3800604343414307,
+            -0.012000000104308128
+          ],
+          [
+            2.076948404312134,
+            7.6620001792907715,
+            2.6198179721832275
+          ]
+        ],
+        "decodedGeometrySha256": "4ffcdb138a1a99dc0628272647c49e8047cf619bb3188186b3042a57df022f7a"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 6952,
+        "triangles": 9910,
+        "sourceVertexMaxErrorM": 8.268242040551702e-7,
+        "nonVertical": 9910,
+        "nearHorizontal": 2335,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.corr_bay",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "sourceSha256": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+        "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+        "vertices": 17671,
+        "triangles": 20080,
+        "boundsLocalENH": [
+          [
+            -1.2230000495910645,
+            -0.5199985504150391,
+            -0.016247617080807686
+          ],
+          [
+            1.2230000495910645,
+            0.5199999809265137,
+            2.323002338409424
+          ]
+        ],
+        "decodedGeometrySha256": "3b609a267126ba94662f9bacfb32c0be18227b8bb9185d4067f288fac2c5f641"
+      },
+      "placementCount": 16,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 3164,
+        "triangles": 5158,
+        "sourceVertexMaxErrorM": 8.489606172425284e-7,
+        "nonVertical": 5158,
+        "nearHorizontal": 188,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "sourceSha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+        "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+        "vertices": 64,
+        "triangles": 96,
+        "boundsLocalENH": [
+          [
+            -2.0999999046325684,
+            -0.33500000834465027,
+            0
+          ],
+          [
+            2.0999999046325684,
+            0.14499999582767487,
+            2.5999999046325684
+          ]
+        ],
+        "decodedGeometrySha256": "be5e8d10fc6eea57a471485bca48753d9f953c098ae5c32089edc9216feb218e"
+      },
+      "placementCount": 18,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 24,
+        "triangles": 14,
+        "sourceVertexMaxErrorM": 9.536929435640427e-8,
+        "nonVertical": 14,
+        "nearHorizontal": 14,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "sourceSha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+        "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+        "vertices": 24,
+        "triangles": 36,
+        "boundsLocalENH": [
+          [
+            -1.5800000429153442,
+            -1.4500000476837158,
+            0
+          ],
+          [
+            1.5800000429153442,
+            1.4500000476837158,
+            1.0499999523162842
+          ]
+        ],
+        "decodedGeometrySha256": "aa600f56e694ee384c2c1c340385abbec0b66cba341b71bf4345c4e7a8781dfd"
+      },
+      "placementCount": 18,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 16,
+        "triangles": 8,
+        "sourceVertexMaxErrorM": 6.42582302511066e-8,
+        "nonVertical": 8,
+        "nearHorizontal": 8,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "sourceSha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+        "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+        "vertices": 16349,
+        "triangles": 18804,
+        "boundsLocalENH": [
+          [
+            -2.122999906539917,
+            -0.5701164603233337,
+            -0.0013929471606388688
+          ],
+          [
+            2.122999906539917,
+            0.5699999928474426,
+            2.622973680496216
+          ]
+        ],
+        "decodedGeometrySha256": "ccfc4722524f2fe222698b73903fa5807efb7f13fc9465196ade3b7087c09251"
+      },
+      "placementCount": 168,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "lowSupport",
+        "vertices": 3108,
+        "triangles": 5054,
+        "sourceVertexMaxErrorM": 8.028052268311579e-7,
+        "nonVertical": 5054,
+        "nearHorizontal": 198,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-dock-apron",
+      "kind": "source-local exact mesh reference",
+      "source": "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "sourceSha256": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+        "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+        "vertices": 24,
+        "triangles": 36,
+        "boundsLocalENH": [
+          [
+            -1.5800000429153442,
+            -10.239999771118164,
+            0
+          ],
+          [
+            1.5800000429153442,
+            -7.139999866485596,
+            1.0499999523162842
+          ]
+        ],
+        "decodedGeometrySha256": "5800dbf5702a103feefee0a1b9f2312b8cd7c836b2b47748810b9ec090f6559a"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "supportTriangles",
+        "vertices": 16,
+        "triangles": 8,
+        "sourceVertexMaxErrorM": 2.3289971729488124e-7,
+        "nonVertical": 8,
+        "nearHorizontal": 8,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+      "kind": "source-local exact mesh reference",
+      "source": "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "sourceSha256": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+        "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+        "vertices": 32,
+        "triangles": 48,
+        "boundsLocalENH": [
+          [
+            -2.0999999046325684,
+            -7.309999942779541,
+            0
+          ],
+          [
+            2.0999999046325684,
+            -7.150000095367432,
+            2.5999999046325684
+          ]
+        ],
+        "decodedGeometrySha256": "6fafbed4b4e0060e8c6cbe6693135b5688cb2768e73b6fcd79933801ba355758"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "supportTriangles",
+        "vertices": 12,
+        "triangles": 8,
+        "sourceVertexMaxErrorM": 1.348699150464498e-7,
+        "nonVertical": 8,
+        "nearHorizontal": 8,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.cabin-props-refit",
+      "kind": "source-local exact mesh reference",
+      "source": "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "sourceSha256": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+        "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+        "vertices": 52553,
+        "triangles": 40850,
+        "boundsLocalENH": [
+          [
+            -1.7039999961853027,
+            -7.1020002365112305,
+            0.08017521351575851
+          ],
+          [
+            2.0260000228881836,
+            -4.8580002784729,
+            2.5
+          ]
+        ],
+        "decodedGeometrySha256": "e4674e1eadcd09bb2eb87916c691148dfb5471381bf22a5b226f251db263131b"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "supportTriangles",
+        "vertices": 1739,
+        "triangles": 2964,
+        "sourceVertexMaxErrorM": 7.688048983126855e-7,
+        "nonVertical": 2926,
+        "nearHorizontal": 38,
+        "rule": "source-authored low structural candidates, NOT all walkable; select reachable slope/face layer and test actual mesh obstacles before registration"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.airlock-sill",
+      "kind": "exact-adapter",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/airlock-sill.support.json",
+      "sourceSha256": "df9497b9071fe9e3d9a7fe53e620035d20ba139754c8ddf06877cc57ed9c85ef",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/airlock-sill.glb",
+        "sha256": "d1bc772d404937309ad2b4ca9f6b28554cd1b2d119dc66fcb26df26beeffc2ec",
+        "vertices": 8,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -10.149999618530273,
+            -11.199999809265137,
+            0.0949999988079071
+          ],
+          [
+            -8.850000381469727,
+            -8.800000190734863,
+            0.1550000011920929
+          ]
+        ],
+        "decodedGeometrySha256": "6073868cca46710b58c4ff1032159bc25256410b979cbdb9ca22bb5dfdec2bdc"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "verticesENH + triangles",
+        "vertices": 4,
+        "triangles": 2,
+        "state": "deployed only at group 00 fully-open stop; retract before any door motion; no runtime authority",
+        "rule": "register only after original deployment state accepted; use same candidate assembly transform exactly once"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.central-trench-bridge",
+      "kind": "exact-adapter",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/central-trench-bridge.support.json",
+      "sourceSha256": "f65e92f0dc5c72a2abac529c2b8862edae7db2185f318da91d84ff12cac7478b",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb",
+        "sha256": "b0cd320063fb68dce1c832e874bd2635a32f98d043444a32522583fb7cc309f1",
+        "vertices": 8,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            10.100000381469727,
+            24,
+            -0.07999999821186066
+          ],
+          [
+            17.899999618530273,
+            26,
+            0.03999999910593033
+          ]
+        ],
+        "decodedGeometrySha256": "784ba9aa37d5a4195afe861aa4e7a7a978bfbaa3b66d8c22b9593563f216e57e"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "verticesENH + triangles",
+        "vertices": 4,
+        "triangles": 2,
+        "state": "fixed candidate; original trench retained",
+        "rule": "register only after original deployment state accepted; use same candidate assembly transform exactly once"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.hangar-door-sill",
+      "kind": "exact-adapter",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/hangar-door-sill.support.json",
+      "sourceSha256": "bf0cd2c8176d5fa94d8162b1ac1f79fab8ca6d9a69c9009a729fdcc5d3a8d2ab",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb",
+        "sha256": "177c8d173f07c64b080e51b364c7c88f23807be9e6286569c3759165c4c55651",
+        "vertices": 8,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            42.54999923706055,
+            3,
+            0.0949999988079071
+          ],
+          [
+            43.95000076293945,
+            5,
+            0.1550000011920929
+          ]
+        ],
+        "decodedGeometrySha256": "ca65cc90f6bc51d5e73d632ebdbd055c3cad3a1780c83e5e0478c3ce34cb4cbf"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "verticesENH + triangles",
+        "vertices": 4,
+        "triangles": 2,
+        "state": "group 10 fully open before deploy; stow before motion",
+        "rule": "register only after original deployment state accepted; use same candidate assembly transform exactly once"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.plant-entry-landing",
+      "kind": "exact-adapter",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-landing.support.json",
+      "sourceSha256": "124222a1b70ee433db330f401b3773cbf23392088366df701220ccf6df423e64",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb",
+        "sha256": "bcc40c3bc6b20530002e0340b9f0d92f955c95b896871e087f938181a0b73f00",
+        "vertices": 8,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            39.29999923706055,
+            -30.75,
+            0.3449999988079071
+          ],
+          [
+            40.70000076293945,
+            -29.25,
+            0.4050000011920929
+          ]
+        ],
+        "decodedGeometrySha256": "accce0324a2f0659397e31b48486ff483192bf4efea9b16fdaa108fa830773e7"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "verticesENH + triangles",
+        "vertices": 4,
+        "triangles": 2,
+        "state": "fixed candidate landing overlaps original planting-bed curb",
+        "rule": "register only after original deployment state accepted; use same candidate assembly transform exactly once"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.plant-entry-ramp",
+      "kind": "exact-adapter",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-ramp.support.json",
+      "sourceSha256": "eb9eb73a430dc4e608d5c58f260c29162ec01f2dc018e59be28d576a4a2d8b27",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb",
+        "sha256": "80a4ac80087d3ef2adc099c34a132b8fb19ef3cfb76757cdf79bca80fb0cd95f",
+        "vertices": 8,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            39.29999923706055,
+            -29.25,
+            -0.052000001072883606
+          ],
+          [
+            40.70000076293945,
+            -27.950000762939453,
+            0.4050000011920929
+          ]
+        ],
+        "decodedGeometrySha256": "35972062fa550560f9a45c62b9ea9c8cc7596daa0ad7acad93177d5aa1e2ab6b"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "supportInput": {
+        "field": "verticesENH + triangles",
+        "vertices": 4,
+        "triangles": 2,
+        "state": "fixed candidate only; source plant wall and floor retained",
+        "rule": "register only after original deployment state accepted; use same candidate assembly transform exactly once"
+      }
+    }
+  ],
+  "scope": "verified exact source geometry references + payload selectors; not a physical runtime acceptance. Original source assets are not copied or mutated.",
+  "range": [
+    0,
+    14
+  ],
+  "categoryTotal": 14
+}

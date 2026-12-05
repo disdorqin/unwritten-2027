@@ -1,0 +1,1766 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "category": "bsp-provider-required",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "count": 20,
+  "placements": 20,
+  "visualTriangles": 261927,
+  "byKind": {
+    "source-bsp-cell": 20
+  },
+  "bspSharedSource": {
+    "files": {
+      "planes": {
+        "path": "assets-source/world-v4/space/usstremor-v1/collision.json",
+        "sha256": "9973335eb7927c2e2fc3e29a07c5038544641716d050a844db942f503c5d49b7"
+      },
+      "supportCells": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json",
+        "sha256": "96d6d31dd5a89b4ca79ca89750d507f72b6fe1870cbf18f79797351d5eb677d6"
+      },
+      "leafLookup": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/bsp-leaf-lookup.json",
+        "sha256": "fcb7e5e5fed6fc162dda3cea293b96171fd9a8b8f33a88d579d25ed7ab8ec38b"
+      },
+      "machineDeck": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json",
+        "sha256": "42d9a9dcc61e08814d57ab5e064115a8af534c0b65918b7ac37de166b1281428"
+      },
+      "dynamicGeometry": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "sha256": "c0956fe86ce1bd45e1fe200b04d474bd25f0159fe0c310e45e51af831f5a7629"
+      }
+    },
+    "planeCount": 29860,
+    "brushCount": 6203,
+    "worldBrushes": 6170,
+    "modelCount": 22,
+    "supportCellCount": 95,
+    "nodes": 4279,
+    "leaves": 4314,
+    "machineDeckVertices": 995,
+    "machineDeckTriangles": 1668,
+    "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+    "outerAssemblyTransform": {
+      "translationENH": [
+        425,
+        320,
+        0
+      ],
+      "yawRadians": 0
+    },
+    "frameRule": "absolute original source ENH planes: static/dynamic CLOSED brush world placement uses outer assembly once; moving brushes apply authoritative motion delta only then assembly; never add visual cell/model origin twice",
+    "machineDeckRule": "actual triangle height within source clip footprint only; keep original convex brush obstacles; do not use visual bounds as support",
+    "supportCellsRule": "union neighbor cell brush IDs then evaluate exact convex halfspaces; no AABB floor or support",
+    "invisibleModels": [
+      8,
+      9
+    ],
+    "unbound": true
+  },
+  "assets": [
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell--1-1-1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1-1.support.json",
+      "sourceSha256": "54bc0430e5e15d73fd470e22259207641b46a4cd40e803edfbeac7297523fa31",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+        "sha256": "129f649bb201194c0a197d04c49a68f09f7e3da38b81126fb28dcb73c4c8a5eb",
+        "vertices": 540,
+        "triangles": 730,
+        "boundsLocalENH": [
+          [
+            57.423919677734375,
+            -2.514129638671875,
+            1.5510025024414062
+          ],
+          [
+            68.74876403808594,
+            15.173843383789062,
+            17.639446258544922
+          ]
+        ],
+        "decodedGeometrySha256": "f38679672237b055317cc24581542f32af6ba8bc6bec9e2da31b79ac4a9a1127"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            2
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            -1,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "uniqueBrushCount": 11,
+        "brushIdDigest": "b590bb1b13ba86e5c360347b98c224ecc06489eee3cf29d55b28234390505a77",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--1--1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--1.support.json",
+      "sourceSha256": "6ffc33c359e4ac7552ce2f1c21cd8d34341479a697139c10a0d17780b68cb0c7",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+        "sha256": "f126a620e2991e39a931f4ea5d4311d702a4b981b1804e1ec42359a457a2bd65",
+        "vertices": 65409,
+        "triangles": 86876,
+        "boundsLocalENH": [
+          [
+            -0.78125,
+            -8.53125,
+            -3.046875
+          ],
+          [
+            68,
+            67.75,
+            18
+          ]
+        ],
+        "decodedGeometrySha256": "79264436c68d601524eb43cec18122478359349ff8b625dc473f7266579be4b8"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -2
+          ],
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            0
+          ],
+          [
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -2
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            -2,
+            -2
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -2,
+            0
+          ],
+          [
+            0,
+            -1,
+            -2
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -2
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 6119,
+        "brushIdDigest": "36994546d7c41f2e628025cfbe8aa2ac6d41eb86749c3435897c50dd8dffb5ac",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--1--2",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--2.support.json",
+      "sourceSha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+        "sha256": "4d7d56a0d12f9309360891492f748f4e7d67103f201bef98f414db68321691ca",
+        "vertices": 301,
+        "triangles": 289,
+        "boundsLocalENH": [
+          [
+            -0.59375,
+            -5.390625,
+            12.029478073120117
+          ],
+          [
+            17.75,
+            16.03125,
+            18
+          ]
+        ],
+        "decodedGeometrySha256": "4e47cd133d38c3427d1fc0cf5ff5127c6ac863430abd8c875cd9a33b49dd6dfe"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -2
+          ],
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -2,
+            -2
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -2
+          ],
+          [
+            0,
+            -1,
+            -1
+          ]
+        ],
+        "uniqueBrushCount": 1893,
+        "brushIdDigest": "6ac65d70b70fb4a43c322c66a3dd942e3066c25d0e5c546b93d28731e9e80df6",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--1-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-0.support.json",
+      "sourceSha256": "b6e5a2ea812b467a25884779c8232fc6a47eadd48aadab53501dc0e8c1c7289c",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+        "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
+        "vertices": 38007,
+        "triangles": 44329,
+        "boundsLocalENH": [
+          [
+            -8.5,
+            -0.34375,
+            -2.5
+          ],
+          [
+            73.71875,
+            75.90625,
+            20.75
+          ]
+        ],
+        "decodedGeometrySha256": "05c773c27c3a5d7f8e4693385b0f433f69d34c221fc3432bf41be31b26dd594b"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            0
+          ],
+          [
+            -1,
+            -2,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -2,
+            0
+          ],
+          [
+            0,
+            -2,
+            1
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "uniqueBrushCount": 6126,
+        "brushIdDigest": "6d5eca2afcac06d52524ce1ef995b43318b337e4e1f00685760e844a4df0e771",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--1-1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-1.support.json",
+      "sourceSha256": "d23f9f1c69d10cb2422e908155e17de9a0b8c41008553191f04f05470da5e243",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+        "sha256": "7604c41d6bf38b0acc005418d47f0e2c336309cf7d85a8958687cfddd5b6e17d",
+        "vertices": 180,
+        "triangles": 250,
+        "boundsLocalENH": [
+          [
+            28.50000762939453,
+            27,
+            -1
+          ],
+          [
+            51.500003814697266,
+            32,
+            4.75
+          ]
+        ],
+        "decodedGeometrySha256": "a5becb96313ec7f3ae7a206f467399f0f029b1cc1fd6af395e6fc8cef096c2b2"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        "uniqueBrushCount": 767,
+        "brushIdDigest": "b93d96376c5547ee1b9ffc5fce2763c282bfec8089c410d6628ba092c59e4330",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--2--1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--1.support.json",
+      "sourceSha256": "9a12e35c379da06367f1db837d9c28a09f2340d6d5485a0c34dbf930ea6a5983",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+        "sha256": "86d1f9d492c7ebc493298db45f28ffa75a3e538ba824fc6d9973c0e4bb1ed2f8",
+        "vertices": 10201,
+        "triangles": 13146,
+        "boundsLocalENH": [
+          [
+            -37.34375,
+            5.25,
+            -1.46875
+          ],
+          [
+            26.28125,
+            72.5,
+            18.30078125
+          ]
+        ],
+        "decodedGeometrySha256": "0f2e8f85b81ae40c58d10aae1a2301741e9688b31f05b0554225d8a767f27de1"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -2
+          ],
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            0
+          ],
+          [
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            -2,
+            -2
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -2,
+            0
+          ],
+          [
+            0,
+            -1,
+            -2
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 4259,
+        "brushIdDigest": "2fd01b9517499db8b1220562b3c3be9c3c627c1c2cadb9244a901d3549f7587b",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--2--2",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--2.support.json",
+      "sourceSha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+        "sha256": "ccef12036d15dc13ecdbc7d887a9f4a162a004b2005763763e6455a59de53557",
+        "vertices": 5,
+        "triangles": 3,
+        "boundsLocalENH": [
+          [
+            -0.78125,
+            55.46875,
+            14.75
+          ],
+          [
+            1.21875,
+            71.0625,
+            19.90625
+          ]
+        ],
+        "decodedGeometrySha256": "d40d8db439c070231228e752292f292d57389128d0b4e11aa9f8cc0f1b93dda0"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -2
+          ],
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -2,
+            -2
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -2
+          ],
+          [
+            0,
+            -1,
+            -1
+          ]
+        ],
+        "uniqueBrushCount": 1893,
+        "brushIdDigest": "6ac65d70b70fb4a43c322c66a3dd942e3066c25d0e5c546b93d28731e9e80df6",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--2-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-0.support.json",
+      "sourceSha256": "e01f72e42f91e7ee29b5383eacdc2249dd7e8a9bf96b8106c380a0e418991f92",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+        "sha256": "3c66764a1288ad306088e6fffd116f92f0b3135a588dc4938998872fe1b351ee",
+        "vertices": 14325,
+        "triangles": 16761,
+        "boundsLocalENH": [
+          [
+            -0.9375,
+            5.25,
+            -6.8125
+          ],
+          [
+            26.53125,
+            70.40625,
+            16.83984375
+          ]
+        ],
+        "decodedGeometrySha256": "95b2676351f6a618addd60552a74404fd37507838c5b813becfa83794b2e952d"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -2,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            0
+          ],
+          [
+            -1,
+            -2,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            0,
+            -2,
+            -1
+          ],
+          [
+            0,
+            -2,
+            0
+          ],
+          [
+            0,
+            -2,
+            1
+          ],
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ]
+        ],
+        "uniqueBrushCount": 4264,
+        "brushIdDigest": "ba3f52a67166b355d822926309b6926cd81a1bdc0112fcba67e73b9722a29217",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--2-1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-1.support.json",
+      "sourceSha256": "d193752314027f03d4b1fc3b402736bc7f1cd6bad9aec1a90a3555e2dd02079c",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+        "sha256": "1b73cabb9756cb5161e03db6351a8ca98897515a65e375a8da51e463dcb73333",
+        "vertices": 252,
+        "triangles": 350,
+        "boundsLocalENH": [
+          [
+            0.03125,
+            19.71875,
+            -4.03125
+          ],
+          [
+            14.125,
+            36,
+            8.125
+          ]
+        ],
+        "decodedGeometrySha256": "844682e22d03f4d552d0c86286995a875315face14f5e794c3a131df4e54287c"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -2,
+            0
+          ],
+          [
+            0,
+            -2,
+            1
+          ]
+        ],
+        "uniqueBrushCount": 369,
+        "brushIdDigest": "a9eb9a8f63732883c4e54657d2a34aa947294424731210f0fb1aa69cdaa566f1",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--2-2",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-2.support.json",
+      "sourceSha256": "559f83368ab3fc182605b792a777a5118b4d55fc1d820bd70cd7aa85f1565fa1",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+        "sha256": "22e938bc3c8e75fd851906e70daee485fbbd0afc328ee4d9e4cbe8729b4aebd7",
+        "vertices": 432,
+        "triangles": 590,
+        "boundsLocalENH": [
+          [
+            -6.201083183288574,
+            -5.717559814453125,
+            -7.875
+          ],
+          [
+            14.125,
+            36,
+            18.639446258544922
+          ]
+        ],
+        "decodedGeometrySha256": "5b85947248a702d7cd231744838a878e9efaee6dcd41ac5cb0275c28bec794d8"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -3,
+            1
+          ],
+          [
+            -1,
+            -3,
+            2
+          ],
+          [
+            -1,
+            -3,
+            3
+          ],
+          [
+            -1,
+            -2,
+            1
+          ],
+          [
+            -1,
+            -2,
+            2
+          ],
+          [
+            -1,
+            -2,
+            3
+          ],
+          [
+            0,
+            -3,
+            1
+          ],
+          [
+            0,
+            -3,
+            2
+          ],
+          [
+            0,
+            -3,
+            3
+          ],
+          [
+            0,
+            -2,
+            1
+          ],
+          [
+            0,
+            -2,
+            2
+          ],
+          [
+            0,
+            -2,
+            3
+          ]
+        ],
+        "uniqueBrushCount": 49,
+        "brushIdDigest": "521e5c26f58e9a5d7778621bafa4a11835d27622cc0b8748f0e8fdb7e5788708",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--3-2",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-2.support.json",
+      "sourceSha256": "559f83368ab3fc182605b792a777a5118b4d55fc1d820bd70cd7aa85f1565fa1",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+        "sha256": "e554ab28d8eddb9f07633de7981360987e0804c1da9b3518993e2e355455c2e8",
+        "vertices": 540,
+        "triangles": 730,
+        "boundsLocalENH": [
+          [
+            -6.114479064941406,
+            46.055694580078125,
+            -4.010744094848633
+          ],
+          [
+            5.762266159057617,
+            65.7480239868164,
+            21.498580932617188
+          ]
+        ],
+        "decodedGeometrySha256": "ed9ad83690f4da9279e5f4eb74f344978b61850e35f7ae6728c93d6893e09a9c"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            -3,
+            1
+          ],
+          [
+            -1,
+            -3,
+            2
+          ],
+          [
+            -1,
+            -3,
+            3
+          ],
+          [
+            -1,
+            -2,
+            1
+          ],
+          [
+            -1,
+            -2,
+            2
+          ],
+          [
+            -1,
+            -2,
+            3
+          ],
+          [
+            0,
+            -3,
+            1
+          ],
+          [
+            0,
+            -3,
+            2
+          ],
+          [
+            0,
+            -3,
+            3
+          ],
+          [
+            0,
+            -2,
+            1
+          ],
+          [
+            0,
+            -2,
+            2
+          ],
+          [
+            0,
+            -2,
+            3
+          ]
+        ],
+        "uniqueBrushCount": 49,
+        "brushIdDigest": "521e5c26f58e9a5d7778621bafa4a11835d27622cc0b8748f0e8fdb7e5788708",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0--3-3",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-3.support.json",
+      "sourceSha256": "90ec9c9740c5f029d61a3fded9963745f1cc7960581e9b985c2b2e31eec293e2",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+        "sha256": "9a2c4bb9f39c0388ab059289060441f23170132ab102eec6b8e4076fd2d6e89c",
+        "vertices": 108,
+        "triangles": 150,
+        "boundsLocalENH": [
+          [
+            0.5055111646652222,
+            41.89454650878906,
+            -10.608844757080078
+          ],
+          [
+            5.502056121826172,
+            62.10858154296875,
+            12.82669448852539
+          ]
+        ],
+        "decodedGeometrySha256": "8babfaacb123e807ce7ca2ba53326d23e5aba8fef6a0c6aee2b687a0962434fb"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -3,
+            2
+          ],
+          [
+            0,
+            -3,
+            3
+          ]
+        ],
+        "uniqueBrushCount": 3,
+        "brushIdDigest": "c9cf31bdb59e98676e9e2b586e0d85d083e66428a738e3bea49a6fe62c1cf10a",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0-0--1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--1.support.json",
+      "sourceSha256": "158494938d9824288c1265358dad517e099b5cf34b52485be72cc5da98f50f2a",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+        "sha256": "01fad118a6f1fc88d3f2c3487ef97f835aec3a42801906a1d081c91847f72961",
+        "vertices": 4699,
+        "triangles": 5119,
+        "boundsLocalENH": [
+          [
+            -0.34375,
+            0.0625,
+            -7.8125
+          ],
+          [
+            64.53125,
+            64.75,
+            16.53125
+          ]
+        ],
+        "decodedGeometrySha256": "d767b0711d1ab47af383e2e285379ddb7fe58cde2c0ab0f2c6dbbb6390a6958b"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            0,
+            -2
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            1,
+            -2
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            -2
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 1488,
+        "brushIdDigest": "3554e5c9ca829c100f978c022a849b9ac21788b1b9a9be3ae9e8342e87bff314",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0-0--2",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--2.support.json",
+      "sourceSha256": "48c911d7b8dd0930ba2e626defe1fa14985483a7fcc5ffb9edc0619ecba6dca4",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+        "sha256": "c2ca7a479e81622f85f705f923212eeaca9bb036eb8a17b8b83312afbc4e066c",
+        "vertices": 144,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            -0.28125,
+            34,
+            -2.46875
+          ],
+          [
+            5.28125,
+            64.75,
+            16.9375
+          ]
+        ],
+        "decodedGeometrySha256": "c50b7216a3b34f3b8a3490d08ef7500453c9ac5f312292fd611b45f9de273401"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            0,
+            -3
+          ],
+          [
+            -1,
+            0,
+            -2
+          ],
+          [
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            1,
+            -3
+          ],
+          [
+            -1,
+            1,
+            -2
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            0,
+            0,
+            -3
+          ],
+          [
+            0,
+            0,
+            -2
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            1,
+            -3
+          ],
+          [
+            0,
+            1,
+            -2
+          ],
+          [
+            0,
+            1,
+            -1
+          ]
+        ],
+        "uniqueBrushCount": 360,
+        "brushIdDigest": "70d070203203ac8b92dbf71ef61ac0e972840d591c471a7258cd500cb2052d88",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0-0-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0-0.support.json",
+      "sourceSha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+        "sha256": "1c9efe6ed61f72fe69eeb91976fb7551333b60ad5bece4765023fed3152a522c",
+        "vertices": 24108,
+        "triangles": 29355,
+        "boundsLocalENH": [
+          [
+            1.5,
+            -17.5,
+            -0.75
+          ],
+          [
+            75.46875,
+            41.25,
+            12.4375
+          ]
+        ],
+        "decodedGeometrySha256": "b56119686f8f4600407c2937907a3a7f4836c48dc83cf02b2991343e17af215d"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 3155,
+        "brushIdDigest": "16e85373db06e03c6d610caacddbbaaa8ab4b9ab95ef1bed84b6d535ceffd58e",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-0-1-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-1-0.support.json",
+      "sourceSha256": "dc40d561cba8fd273247c0a47513841d27aa995b9e43d5a58f8a27ec35b75f6b",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+        "sha256": "e430b0041a7c74aba798c70784052a7348f94ebc475698f0d8623b7bfaa0ac86",
+        "vertices": 216,
+        "triangles": 290,
+        "boundsLocalENH": [
+          [
+            -5.850982666015625,
+            8.675445556640625,
+            10.989255905151367
+          ],
+          [
+            5.387264251708984,
+            19.597305297851562,
+            20.814489364624023
+          ]
+        ],
+        "decodedGeometrySha256": "5d7ffc154374f6757a260d6709deae8da549ce8a7ef3b148d3a815a3ea959214"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "uniqueBrushCount": 6,
+        "brushIdDigest": "e345283bce07db4efa787e3c7b363f0873f8aca5fdad27f4ad0e92d115ae35b0",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-1--1--1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1--1.support.json",
+      "sourceSha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+        "sha256": "f0afcd81ad407d95da74ab378041b958a9508f8486b042695c33dd9c7ceef484",
+        "vertices": 16022,
+        "triangles": 21554,
+        "boundsLocalENH": [
+          [
+            -13.03125,
+            9.3125,
+            3.75
+          ],
+          [
+            58.125,
+            71.46875,
+            18
+          ]
+        ],
+        "decodedGeometrySha256": "6c4c2979451f43ff1e9852ceddbd1b2e80edd4374f5579864f97810c06f0607d"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 3155,
+        "brushIdDigest": "16e85373db06e03c6d610caacddbbaaa8ab4b9ab95ef1bed84b6d535ceffd58e",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-1--1-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1-0.support.json",
+      "sourceSha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+        "sha256": "63c0a0c5b645917967e4c4bc5f403686b0b8a6062a9d9dfdb7ba7cd866735e2a",
+        "vertices": 10301,
+        "triangles": 11628,
+        "boundsLocalENH": [
+          [
+            -8.125,
+            14.5,
+            -2.75
+          ],
+          [
+            42.99542236328125,
+            71,
+            12
+          ]
+        ],
+        "decodedGeometrySha256": "c418b25adb6be7435387740e39193cdd78f330cd6dc9ab40d17955942f9c9820"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 3155,
+        "brushIdDigest": "16e85373db06e03c6d610caacddbbaaa8ab4b9ab95ef1bed84b6d535ceffd58e",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-1-0--1",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0--1.support.json",
+      "sourceSha256": "6de47332699ce6bc4b878dd31db525533d0c7e2833a11210cdb8d5f7ebee648b",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+        "sha256": "fb8b73417901026c6fe6cb1e5c2e0144181036f252b48f1e0229e6f480fe2b17",
+        "vertices": 3473,
+        "triangles": 4335,
+        "boundsLocalENH": [
+          [
+            -0.4375,
+            0.0625,
+            13.25
+          ],
+          [
+            37.1875,
+            12.25,
+            16.75
+          ]
+        ],
+        "decodedGeometrySha256": "c7f1e79405c674c0fcaeafedcb58d9bd7c84c19706f8a1adfcde7a6162c8ce0a"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 1120,
+        "brushIdDigest": "30d8c7c63898f0793ac72ca3d68d1212d885f5fdbc9984dcca757d2a6cb62073",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.cell-1-0-0",
+      "kind": "source-bsp-cell",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0-0.support.json",
+      "sourceSha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+        "sha256": "9160d915c0830502653c5b5b251a87839b613239524ec51a6abe5900975bc5d5",
+        "vertices": 19843,
+        "triangles": 25242,
+        "boundsLocalENH": [
+          [
+            -4.96875,
+            -17.5,
+            -2
+          ],
+          [
+            44.90625,
+            14,
+            12
+          ]
+        ],
+        "decodedGeometrySha256": "dc682a34c5c285962ba8345156c203ebbf60fe391de083fc6610c1ac638b572b"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 0,
+        "sourceCells": [
+          [
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "uniqueBrushCount": 3155,
+        "brushIdDigest": "16e85373db06e03c6d610caacddbbaaa8ab4b9ab95ef1bed84b6d535ceffd58e",
+        "query": "union exact cell brush IDs; preserve shared source brush identity and source halfspace planes"
+      }
+    }
+  ],
+  "scope": "verified exact source geometry references + payload selectors; not a physical runtime acceptance. Original source assets are not copied or mutated.",
+  "range": [
+    20,
+    40
+  ],
+  "categoryTotal": 59
+}

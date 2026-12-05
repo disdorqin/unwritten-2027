@@ -1,0 +1,1792 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "category": "bsp-provider-required",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "count": 19,
+  "placements": 19,
+  "visualTriangles": 8376,
+  "byKind": {
+    "source-moving-bsp-model": 19
+  },
+  "bspSharedSource": {
+    "files": {
+      "planes": {
+        "path": "assets-source/world-v4/space/usstremor-v1/collision.json",
+        "sha256": "9973335eb7927c2e2fc3e29a07c5038544641716d050a844db942f503c5d49b7"
+      },
+      "supportCells": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json",
+        "sha256": "96d6d31dd5a89b4ca79ca89750d507f72b6fe1870cbf18f79797351d5eb677d6"
+      },
+      "leafLookup": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/bsp-leaf-lookup.json",
+        "sha256": "fcb7e5e5fed6fc162dda3cea293b96171fd9a8b8f33a88d579d25ed7ab8ec38b"
+      },
+      "machineDeck": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json",
+        "sha256": "42d9a9dcc61e08814d57ab5e064115a8af534c0b65918b7ac37de166b1281428"
+      },
+      "dynamicGeometry": {
+        "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "sha256": "c0956fe86ce1bd45e1fe200b04d474bd25f0159fe0c310e45e51af831f5a7629"
+      }
+    },
+    "planeCount": 29860,
+    "brushCount": 6203,
+    "worldBrushes": 6170,
+    "modelCount": 22,
+    "supportCellCount": 95,
+    "nodes": 4279,
+    "leaves": 4314,
+    "machineDeckVertices": 995,
+    "machineDeckTriangles": 1668,
+    "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+    "outerAssemblyTransform": {
+      "translationENH": [
+        425,
+        320,
+        0
+      ],
+      "yawRadians": 0
+    },
+    "frameRule": "absolute original source ENH planes: static/dynamic CLOSED brush world placement uses outer assembly once; moving brushes apply authoritative motion delta only then assembly; never add visual cell/model origin twice",
+    "machineDeckRule": "actual triangle height within source clip footprint only; keep original convex brush obstacles; do not use visual bounds as support",
+    "supportCellsRule": "union neighbor cell brush IDs then evaluate exact convex halfspaces; no AABB floor or support",
+    "invisibleModels": [
+      8,
+      9
+    ],
+    "unbound": true
+  },
+  "assets": [
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-1",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-1.support.json",
+      "sourceSha256": "20d31076103b51ec785835830237f2337d6c9a818e5fa491f6a0917cdfa4e731",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-01.glb",
+        "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -1.625,
+            -0.125,
+            -3.25
+          ],
+          [
+            1.625,
+            0.125,
+            3.25
+          ]
+        ],
+        "decodedGeometrySha256": "070d22bf6bd4c238ac84241bfafa6010cc431541aa2f6654b3f1120d1d589a41"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 1,
+        "brushIds": [
+          6576
+        ],
+        "sourceMove": {
+          "angle": "180",
+          "speed": "52",
+          "lip": "0",
+          "group": "60"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 1,
+          "visualAsset": "model-01",
+          "brushIds": [
+            6576
+          ],
+          "sourceGroup": "60",
+          "closedPlacementENH": [
+            -6.875,
+            -54.0625,
+            1
+          ],
+          "openOffsetENH": [
+            -3.25,
+            0,
+            0
+          ],
+          "openPlacementENH": [
+            -10.125,
+            -54.0625,
+            1
+          ],
+          "travelMetres": 3.25,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              -8.5,
+              -54.1875,
+              -2.25
+            ],
+            "max": [
+              -5.25,
+              -53.9375,
+              4.25
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -11.75,
+              -54.1875,
+              -2.25
+            ],
+            "max": [
+              -8.5,
+              -53.9375,
+              4.25
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-10",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-10.support.json",
+      "sourceSha256": "8838927d7bebc0921b01e5dcc1113f5bb421a39a5d1da5e0fdf1d9e2c3693aeb",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-10.glb",
+        "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -2.125,
+            -3.359375
+          ],
+          [
+            0.125,
+            2.125,
+            3.359375
+          ]
+        ],
+        "decodedGeometrySha256": "f91a3ea92c2ed898d7052f57d0025d47f931170248f27ea4becf7de8c67d870c"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 10,
+        "brushIds": [
+          6597
+        ],
+        "sourceMove": {
+          "angle": "90",
+          "speed": "54",
+          "lip": "0",
+          "group": "00"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 10,
+          "visualAsset": "model-10",
+          "brushIds": [
+            6597
+          ],
+          "sourceGroup": "00",
+          "closedPlacementENH": [
+            -9.15625,
+            -7.875,
+            3.359375
+          ],
+          "openOffsetENH": [
+            0,
+            4.25,
+            0
+          ],
+          "openPlacementENH": [
+            -9.15625,
+            -3.625,
+            3.359375
+          ],
+          "travelMetres": 4.25,
+          "sourceSpeedMetresPerSecond": 1.6875,
+          "closedBounds": {
+            "min": [
+              -9.28125,
+              -10,
+              0
+            ],
+            "max": [
+              -9.03125,
+              -5.75,
+              6.71875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -9.28125,
+              -5.75,
+              0
+            ],
+            "max": [
+              -9.03125,
+              -1.5,
+              6.71875
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-11",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-11.support.json",
+      "sourceSha256": "7cf9008d85ad2f02dba3aadb370c8a5ebb1f3fa1146409ad4b2b0f1849eeea99",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-11.glb",
+        "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -2.125,
+            -3.359375
+          ],
+          [
+            0.125,
+            2.125,
+            3.359375
+          ]
+        ],
+        "decodedGeometrySha256": "efcdea2bb8bb5c19d04bf413cf3035c37f58ec4a03b77d58fc2f48b332fd30fe"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 11,
+        "brushIds": [
+          6598
+        ],
+        "sourceMove": {
+          "angle": "270",
+          "speed": "54",
+          "lip": "0",
+          "group": "00"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 11,
+          "visualAsset": "model-11",
+          "brushIds": [
+            6598
+          ],
+          "sourceGroup": "00",
+          "closedPlacementENH": [
+            -9.15625,
+            -12.125,
+            3.359375
+          ],
+          "openOffsetENH": [
+            0,
+            -4.25,
+            0
+          ],
+          "openPlacementENH": [
+            -9.15625,
+            -16.375,
+            3.359375
+          ],
+          "travelMetres": 4.25,
+          "sourceSpeedMetresPerSecond": 1.6875,
+          "closedBounds": {
+            "min": [
+              -9.28125,
+              -14.25,
+              0
+            ],
+            "max": [
+              -9.03125,
+              -10,
+              6.71875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -9.28125,
+              -18.5,
+              0
+            ],
+            "max": [
+              -9.03125,
+              -14.25,
+              6.71875
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-12",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-12.support.json",
+      "sourceSha256": "11b4596fe44cfa67898a20c93ca918052e4027d440ee689c1722f6f63acff88d",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-12.glb",
+        "sha256": "67b4cefdd28cac732664216840fc0c945f257fc345370935db2883badd3083c2",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.140625,
+            -5,
+            -1.6875
+          ],
+          [
+            0.140625,
+            5,
+            1.6875
+          ]
+        ],
+        "decodedGeometrySha256": "cc7a97a8cff82373098feed9a78c9479ee8cc66fd489cbcfd75af870e5454d09"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 12,
+        "brushIds": [
+          6599
+        ],
+        "sourceMove": {
+          "angle": "-2",
+          "speed": "40",
+          "lip": "4",
+          "group": "00"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 12,
+          "visualAsset": "model-12",
+          "brushIds": [
+            6599
+          ],
+          "sourceGroup": "00",
+          "closedPlacementENH": [
+            -9.421875,
+            -10,
+            1.6875
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            -3.25
+          ],
+          "openPlacementENH": [
+            -9.421875,
+            -10,
+            -1.5625
+          ],
+          "travelMetres": 3.25,
+          "sourceSpeedMetresPerSecond": 1.25,
+          "closedBounds": {
+            "min": [
+              -9.5625,
+              -15,
+              0
+            ],
+            "max": [
+              -9.28125,
+              -5,
+              3.375
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -9.5625,
+              -15,
+              -3.25
+            ],
+            "max": [
+              -9.28125,
+              -5,
+              0.125
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-13",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-13.support.json",
+      "sourceSha256": "5cccca7dbaf7effbb6133c849ffd3358c3a82e443b339fc43761bd0f51ec3ae9",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-13.glb",
+        "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.140625,
+            -5,
+            -1.671875
+          ],
+          [
+            0.140625,
+            5,
+            1.671875
+          ]
+        ],
+        "decodedGeometrySha256": "13c8ff6de1c52f38fc22d397146ec117d0a29dd55fed5faaf01316f85221bcbf"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 13,
+        "brushIds": [
+          6600
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "40",
+          "lip": "4",
+          "group": "00"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 13,
+          "visualAsset": "model-13",
+          "brushIds": [
+            6600
+          ],
+          "sourceGroup": "00",
+          "closedPlacementENH": [
+            -9.421875,
+            -10,
+            5.046875
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            3.21875
+          ],
+          "openPlacementENH": [
+            -9.421875,
+            -10,
+            8.265625
+          ],
+          "travelMetres": 3.21875,
+          "sourceSpeedMetresPerSecond": 1.25,
+          "closedBounds": {
+            "min": [
+              -9.5625,
+              -15,
+              3.375
+            ],
+            "max": [
+              -9.28125,
+              -5,
+              6.71875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -9.5625,
+              -15,
+              6.59375
+            ],
+            "max": [
+              -9.28125,
+              -5,
+              9.9375
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-14",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-14.support.json",
+      "sourceSha256": "22ce9a3ae0cbc63a51a44567e20dfb5a310a86af9c971b598df8a74657eb2ae8",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-14.glb",
+        "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -1.5,
+            -3
+          ],
+          [
+            0.125,
+            1.5,
+            3
+          ]
+        ],
+        "decodedGeometrySha256": "5c72d478a4e2724be25f262fd546873d3daca62272b5de9f07634741f51de9d3"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 14,
+        "brushIds": [
+          6601
+        ],
+        "sourceMove": {
+          "angle": "270",
+          "speed": "52",
+          "lip": "0",
+          "group": "10"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 14,
+          "visualAsset": "model-14",
+          "brushIds": [
+            6601
+          ],
+          "sourceGroup": "10",
+          "closedPlacementENH": [
+            43.0625,
+            2.5,
+            3
+          ],
+          "openOffsetENH": [
+            0,
+            -3,
+            0
+          ],
+          "openPlacementENH": [
+            43.0625,
+            -0.5,
+            3
+          ],
+          "travelMetres": 3,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              42.9375,
+              1,
+              0
+            ],
+            "max": [
+              43.1875,
+              4,
+              6
+            ]
+          },
+          "openBounds": {
+            "min": [
+              42.9375,
+              -2,
+              0
+            ],
+            "max": [
+              43.1875,
+              1,
+              6
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-15",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-15.support.json",
+      "sourceSha256": "4cde0c432597ad3e07dead7975b15262b938f23f324f89440c089719f18c9388",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-15.glb",
+        "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -1.5,
+            -3
+          ],
+          [
+            0.125,
+            1.5,
+            3
+          ]
+        ],
+        "decodedGeometrySha256": "0a8935b6bfd5f38b3670eac70d4651d8de71d095a8089f59419b86383420eb04"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 15,
+        "brushIds": [
+          6602
+        ],
+        "sourceMove": {
+          "angle": "90",
+          "speed": "52",
+          "lip": "0",
+          "group": "10"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 15,
+          "visualAsset": "model-15",
+          "brushIds": [
+            6602
+          ],
+          "sourceGroup": "10",
+          "closedPlacementENH": [
+            43.0625,
+            5.5,
+            3
+          ],
+          "openOffsetENH": [
+            0,
+            3,
+            0
+          ],
+          "openPlacementENH": [
+            43.0625,
+            8.5,
+            3
+          ],
+          "travelMetres": 3,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              42.9375,
+              4,
+              0
+            ],
+            "max": [
+              43.1875,
+              7,
+              6
+            ]
+          },
+          "openBounds": {
+            "min": [
+              42.9375,
+              7,
+              0
+            ],
+            "max": [
+              43.1875,
+              10,
+              6
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-16",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-16.support.json",
+      "sourceSha256": "247c100803d12f5d3ed8f375a3b5ba363a51651f614c87a9765d630fed3cbf8b",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-16.glb",
+        "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -3,
+            -1.515625
+          ],
+          [
+            0.125,
+            3,
+            1.515625
+          ]
+        ],
+        "decodedGeometrySha256": "ac81cdc412bc8a52c7d1764178a66738020eb63377c9125dfe683278817fc91d"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 16,
+        "brushIds": [
+          6603
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "52",
+          "lip": "4",
+          "group": "10"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 16,
+          "visualAsset": "model-16",
+          "brushIds": [
+            6603
+          ],
+          "sourceGroup": "10",
+          "closedPlacementENH": [
+            43.3125,
+            4,
+            4.484375
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            2.90625
+          ],
+          "openPlacementENH": [
+            43.3125,
+            4,
+            7.390625
+          ],
+          "travelMetres": 2.90625,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              43.1875,
+              1,
+              2.96875
+            ],
+            "max": [
+              43.4375,
+              7,
+              6
+            ]
+          },
+          "openBounds": {
+            "min": [
+              43.1875,
+              1,
+              5.875
+            ],
+            "max": [
+              43.4375,
+              7,
+              8.90625
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-17",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-17.support.json",
+      "sourceSha256": "ecfee0bc7e7bd2b06aa76a26fa166b422deadf77d26d30a0d2ce3839a9d661b8",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-17.glb",
+        "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -0.125,
+            -3,
+            -1.484375
+          ],
+          [
+            0.125,
+            3,
+            1.484375
+          ]
+        ],
+        "decodedGeometrySha256": "a40263ee218ff917c38d3210d532f5a53c1519d3c9e9c62ef878dfb5e9542f49"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 17,
+        "brushIds": [
+          6604
+        ],
+        "sourceMove": {
+          "angle": "-2",
+          "speed": "52",
+          "lip": "4",
+          "group": "10"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 17,
+          "visualAsset": "model-17",
+          "brushIds": [
+            6604
+          ],
+          "sourceGroup": "10",
+          "closedPlacementENH": [
+            43.3125,
+            4,
+            1.484375
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            -2.84375
+          ],
+          "openPlacementENH": [
+            43.3125,
+            4,
+            -1.359375
+          ],
+          "travelMetres": 2.84375,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              43.1875,
+              1,
+              0
+            ],
+            "max": [
+              43.4375,
+              7,
+              2.96875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              43.1875,
+              1,
+              -2.84375
+            ],
+            "max": [
+              43.4375,
+              7,
+              0.125
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-18",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-18.support.json",
+      "sourceSha256": "c80f4423eb174167b7f263960e548f51d1cff9d3a5a384a340ef208ad9e38ada",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-18.glb",
+        "sha256": "8a5b2e369816ae0c35e4ce46e8224db3fe01b792799515ca2f221ea953f419cb",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -1.5,
+            -0.125,
+            -3
+          ],
+          [
+            1.5,
+            0.125,
+            3
+          ]
+        ],
+        "decodedGeometrySha256": "3383ee6a277d42a0ecad4b45f38a192a5c25ff5a9210583a9fcfb70ca69d33e7"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 18,
+        "brushIds": [
+          6605
+        ],
+        "sourceMove": {
+          "angle": "360",
+          "speed": "52",
+          "lip": "10",
+          "group": "20"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 18,
+          "visualAsset": "model-18",
+          "brushIds": [
+            6605
+          ],
+          "sourceGroup": "20",
+          "closedPlacementENH": [
+            77.75,
+            -15.75,
+            1
+          ],
+          "openOffsetENH": [
+            2.6875,
+            0,
+            0
+          ],
+          "openPlacementENH": [
+            80.4375,
+            -15.75,
+            1
+          ],
+          "travelMetres": 2.6875,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              76.25,
+              -15.875,
+              -2
+            ],
+            "max": [
+              79.25,
+              -15.625,
+              4
+            ]
+          },
+          "openBounds": {
+            "min": [
+              78.9375,
+              -15.875,
+              -2
+            ],
+            "max": [
+              81.9375,
+              -15.625,
+              4
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-19",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-19.support.json",
+      "sourceSha256": "645a02db75745f107edef347179d03817e211c26f881f743bfaf38439e5f109e",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-19.glb",
+        "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -1.5,
+            -0.125,
+            -3
+          ],
+          [
+            1.5,
+            0.125,
+            3
+          ]
+        ],
+        "decodedGeometrySha256": "eb7610527823ae86bea9fb1fc29dffecdbe6e127d7cb2871bd8a4164c35f40e4"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 19,
+        "brushIds": [
+          6606
+        ],
+        "sourceMove": {
+          "angle": "180",
+          "speed": "52",
+          "lip": "10",
+          "group": "20"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 19,
+          "visualAsset": "model-19",
+          "brushIds": [
+            6606
+          ],
+          "sourceGroup": "20",
+          "closedPlacementENH": [
+            74.75,
+            -15.75,
+            1
+          ],
+          "openOffsetENH": [
+            -2.6875,
+            0,
+            0
+          ],
+          "openPlacementENH": [
+            72.0625,
+            -15.75,
+            1
+          ],
+          "travelMetres": 2.6875,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              73.25,
+              -15.875,
+              -2
+            ],
+            "max": [
+              76.25,
+              -15.625,
+              4
+            ]
+          },
+          "openBounds": {
+            "min": [
+              70.5625,
+              -15.875,
+              -2
+            ],
+            "max": [
+              73.5625,
+              -15.625,
+              4
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-2",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-2.support.json",
+      "sourceSha256": "40e77fc84612ca093171bdd4dd741c28dce829b357c9a9c071f0c0d80a556563",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-02.glb",
+        "sha256": "3f1e2be856d2a441224096f1fd3a49775cce98f839e2833ebc0fd8fc3cc1bf1b",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -1.625,
+            -0.125,
+            -3.25
+          ],
+          [
+            1.625,
+            0.125,
+            3.25
+          ]
+        ],
+        "decodedGeometrySha256": "f20df47cbc9c8ff541e1b2023242ca5cbd34cf21e243c166c25a5eba024c42ff"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 2,
+        "brushIds": [
+          6577
+        ],
+        "sourceMove": {
+          "angle": "360",
+          "speed": "52",
+          "lip": "0",
+          "group": "60"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 2,
+          "visualAsset": "model-02",
+          "brushIds": [
+            6577
+          ],
+          "sourceGroup": "60",
+          "closedPlacementENH": [
+            -3.625,
+            -54.0625,
+            1
+          ],
+          "openOffsetENH": [
+            3.25,
+            0,
+            0
+          ],
+          "openPlacementENH": [
+            -0.375,
+            -54.0625,
+            1
+          ],
+          "travelMetres": 3.25,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              -5.25,
+              -54.1875,
+              -2.25
+            ],
+            "max": [
+              -2,
+              -53.9375,
+              4.25
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -2,
+              -54.1875,
+              -2.25
+            ],
+            "max": [
+              1.25,
+              -53.9375,
+              4.25
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-20",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-20.support.json",
+      "sourceSha256": "6a25937119646cb430bd6feb00e8f3fc20d58d2b52a987bd700cbdae7628a20e",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-20.glb",
+        "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -3,
+            -0.125,
+            -1.515625
+          ],
+          [
+            3,
+            0.125,
+            1.515625
+          ]
+        ],
+        "decodedGeometrySha256": "dab6cc4725a76ab5708057984110dbbd3e447aa74b11f9f919087e6700169fa5"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 20,
+        "brushIds": [
+          6607
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "52",
+          "lip": "4",
+          "group": "20"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 20,
+          "visualAsset": "model-20",
+          "brushIds": [
+            6607
+          ],
+          "sourceGroup": "20",
+          "closedPlacementENH": [
+            76.25,
+            -15.5,
+            2.484375
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            2.90625
+          ],
+          "openPlacementENH": [
+            76.25,
+            -15.5,
+            5.390625
+          ],
+          "travelMetres": 2.90625,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              73.25,
+              -15.625,
+              0.96875
+            ],
+            "max": [
+              79.25,
+              -15.375,
+              4
+            ]
+          },
+          "openBounds": {
+            "min": [
+              73.25,
+              -15.625,
+              3.875
+            ],
+            "max": [
+              79.25,
+              -15.375,
+              6.90625
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-21",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-21.support.json",
+      "sourceSha256": "1c0a45bd5b27b3205d66b606aa60e47cea041ffdbeae6be35aa416ace22c9c8a",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-21.glb",
+        "sha256": "4cd933f3d3309ba971dcffbc0ddd85eb44e84218f93645f924aa3b70abd84b3a",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -3,
+            -0.125,
+            -1.484375
+          ],
+          [
+            3,
+            0.125,
+            1.484375
+          ]
+        ],
+        "decodedGeometrySha256": "ddc398376861f88f72d4fca4c0b7deca0def5fe32954e00d3f3b6a3129aae490"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 21,
+        "brushIds": [
+          6608
+        ],
+        "sourceMove": {
+          "angle": "-2",
+          "speed": "52",
+          "lip": "4",
+          "group": "20"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 21,
+          "visualAsset": "model-21",
+          "brushIds": [
+            6608
+          ],
+          "sourceGroup": "20",
+          "closedPlacementENH": [
+            76.25,
+            -15.5,
+            -0.515625
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            -2.84375
+          ],
+          "openPlacementENH": [
+            76.25,
+            -15.5,
+            -3.359375
+          ],
+          "travelMetres": 2.84375,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              73.25,
+              -15.625,
+              -2
+            ],
+            "max": [
+              79.25,
+              -15.375,
+              0.96875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              73.25,
+              -15.625,
+              -4.84375
+            ],
+            "max": [
+              79.25,
+              -15.375,
+              -1.875
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-3",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-3.support.json",
+      "sourceSha256": "3772e4b8e0c8fd117a9eea263a8352b2002a90da780e4208dcd382cad6227039",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-03.glb",
+        "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -3.25,
+            -0.125,
+            -1.640625
+          ],
+          [
+            3.25,
+            0.125,
+            1.640625
+          ]
+        ],
+        "decodedGeometrySha256": "cd1e189d9e526fca431b88b4383e77eec53bf2f92bea32c9d8a0592a705b6baf"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 3,
+        "brushIds": [
+          6578
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "52",
+          "lip": "4",
+          "group": "60"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 3,
+          "visualAsset": "model-03",
+          "brushIds": [
+            6578
+          ],
+          "sourceGroup": "60",
+          "closedPlacementENH": [
+            -5.25,
+            -54.3125,
+            2.609375
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            3.15625
+          ],
+          "openPlacementENH": [
+            -5.25,
+            -54.3125,
+            5.765625
+          ],
+          "travelMetres": 3.15625,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              -8.5,
+              -54.4375,
+              0.96875
+            ],
+            "max": [
+              -2,
+              -54.1875,
+              4.25
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -8.5,
+              -54.4375,
+              4.125
+            ],
+            "max": [
+              -2,
+              -54.1875,
+              7.40625
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-4",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-4.support.json",
+      "sourceSha256": "63f04dec6cbd17056ffd374f966722c712dcd22c300f8aec8689f59942842e01",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-04.glb",
+        "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba",
+        "vertices": 12,
+        "triangles": 6,
+        "boundsLocalENH": [
+          [
+            -3.25,
+            -0.125,
+            -1.609375
+          ],
+          [
+            3.25,
+            0.125,
+            1.609375
+          ]
+        ],
+        "decodedGeometrySha256": "269d44d3be2c8ba9e7563947b60d7bc475491229c2691e9abefefcb0f38f2a7b"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 4,
+        "brushIds": [
+          6579
+        ],
+        "sourceMove": {
+          "angle": "-2",
+          "speed": "52",
+          "lip": "4",
+          "group": "60"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 4,
+          "visualAsset": "model-04",
+          "brushIds": [
+            6579
+          ],
+          "sourceGroup": "60",
+          "closedPlacementENH": [
+            -5.25,
+            -54.3125,
+            -0.640625
+          ],
+          "openOffsetENH": [
+            0,
+            0,
+            -3.09375
+          ],
+          "openPlacementENH": [
+            -5.25,
+            -54.3125,
+            -3.734375
+          ],
+          "travelMetres": 3.09375,
+          "sourceSpeedMetresPerSecond": 1.625,
+          "closedBounds": {
+            "min": [
+              -8.5,
+              -54.4375,
+              -2.25
+            ],
+            "max": [
+              -2,
+              -54.1875,
+              0.96875
+            ]
+          },
+          "openBounds": {
+            "min": [
+              -8.5,
+              -54.4375,
+              -5.34375
+            ],
+            "max": [
+              -2,
+              -54.1875,
+              -2.125
+            ]
+          },
+          "authority": "not bound; source candidate only"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-5",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-5.support.json",
+      "sourceSha256": "be8ce9b4d1e706c4b18d340145dc9840b4da76ac4651b5d062dd4ba89672d55d",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-05.glb",
+        "sha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
+        "vertices": 5976,
+        "triangles": 8236,
+        "boundsLocalENH": [
+          [
+            -4.21875,
+            -4.265625,
+            -13.5625
+          ],
+          [
+            4.21875,
+            4.265625,
+            1.5625
+          ]
+        ],
+        "decodedGeometrySha256": "ceb64c5a7ecfc387fe456b7bd694987f20a58bb12ae3f178e969eb7a02664fe5"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 5,
+        "brushIds": [
+          6580,
+          6581,
+          6582,
+          6583,
+          6584,
+          6585,
+          6586,
+          6587,
+          6588
+        ],
+        "sourceMove": {
+          "speed": "130",
+          "target": "lift6",
+          "targetname": "lift5"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": {
+          "model": 5,
+          "assetId": "model-05",
+          "initialPlacementENH": [
+            -5,
+            -74.234375,
+            -3.15625
+          ],
+          "sourceBoundsLocal": {
+            "min": [
+              -4.21875,
+              -4.265625476837158,
+              -13.5625
+            ],
+            "max": [
+              4.21875,
+              4.265625476837158,
+              1.5625
+            ]
+          },
+          "brushIds": [
+            6580,
+            6581,
+            6582,
+            6583,
+            6584,
+            6585,
+            6586,
+            6587,
+            6588
+          ],
+          "sourcePath": [
+            {
+              "id": "lift8",
+              "next": "lift9",
+              "sourceENH": [
+                -5,
+                -53.1875,
+                -17.03125
+              ]
+            },
+            {
+              "id": "lift6",
+              "next": "lift7",
+              "sourceENH": [
+                -5,
+                -74.25,
+                -3.25
+              ]
+            },
+            {
+              "id": "lift7",
+              "next": "lift8",
+              "sourceENH": [
+                -5,
+                -74.25,
+                -12
+              ]
+            },
+            {
+              "id": "lift9",
+              "next": "lift6",
+              "sourceENH": [
+                -5,
+                -74.25,
+                -12
+              ]
+            }
+          ],
+          "sourceSpeedMetresPerSecond": 4.0625,
+          "state": "unmounted; not route support or an accepted passenger lift"
+        },
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-6",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-6.support.json",
+      "sourceSha256": "c32a600e02e90e3eb77e0bd8f054eb9ea9c0a7b4689d741c1a91d466c78152cb",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-06.glb",
+        "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d",
+        "vertices": 40,
+        "triangles": 22,
+        "boundsLocalENH": [
+          [
+            -0.234375,
+            0.03125,
+            -0.046875
+          ],
+          [
+            0.234375,
+            0.09375,
+            0.046875
+          ]
+        ],
+        "decodedGeometrySha256": "feabe4a11b181d1733ca9a4eb3dccc9081bc13de29472b7ef2e7795ff085bca0"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 6,
+        "brushIds": [
+          6589,
+          6590,
+          6591
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "40",
+          "lip": "17",
+          "target": "lifta1"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": null,
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-tremor-r2.model-7",
+      "kind": "source-moving-bsp-model",
+      "source": "assets-source/world-v4/space/weiyang-tremor-r2/model-7.support.json",
+      "sourceSha256": "3dd1051efe48e3b3ca24e6a1eb8877ffb5176baab3e867dcd66a66457f1a69c0",
+      "geometry": {
+        "uri": "/models/world-v4/space/usstremor-v1/model-07.glb",
+        "sha256": "5c01087c459f8d9d719632b13d7a768324d9b1a56b9506f587c0f5f2d6ea3067",
+        "vertices": 38,
+        "triangles": 22,
+        "boundsLocalENH": [
+          [
+            -0.234375,
+            0.03125,
+            -0.046875
+          ],
+          [
+            0.234375,
+            0.09375,
+            0.046875
+          ]
+        ],
+        "decodedGeometrySha256": "d5e3cc8b9abc8eb4f16983a2fbeedeae3e85d705b368dc4b0d6e2af55bd0083d"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "brushInput": {
+        "model": 7,
+        "brushIds": [
+          6592,
+          6593,
+          6594
+        ],
+        "sourceMove": {
+          "angle": "-1",
+          "speed": "40",
+          "lip": "17",
+          "target": "liftb1"
+        },
+        "dynamicGeometryRef": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+        "motionRecord": null,
+        "enabled": false,
+        "query": "source absolute closed planes; apply accepted motion delta once, not closed visual origin"
+      }
+    }
+  ],
+  "scope": "verified exact source geometry references + payload selectors; not a physical runtime acceptance. Original source assets are not copied or mutated.",
+  "range": [
+    40,
+    59
+  ],
+  "categoryTotal": 59
+}
