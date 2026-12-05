@@ -1,0 +1,1450 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        24.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          22.12026516914367
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.7497348308563296
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          24.70501591014862
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.16498408985137977
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 348,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        25.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          22.12026516914367
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.2497348308563296
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          25.17501591014862
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.19498408985137977
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 352,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "expedition",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        25.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.26,
+          22.158910017013554
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6.5,
+          3.711089982986447
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.37,
+          25.647334601020813
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.39,
+          0.22266539897918683
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 326,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.0390065,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        26.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.76,
+          22.192284803390507
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.927715196609494
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.339999999999996,
+          25.88433708820343
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.23566291179656965
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 302,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        33.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          31.00896797180176
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.861032028198238
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          33.698338078308105
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.1716619216918943
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 368,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        34.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          31.00896797180176
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.361032028198238
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          34.1683380783081
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.20166192169189429
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 368,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "expedition",
+      "yawRadians": 3.141592653589793,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        74.24000000000001,
+        34.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          81.24000000000001,
+          31.1
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          7,
+          3.769999999999996
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          74.66000000000001,
+          34.6438
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.22619999999999976
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 6,
+      "trianglePairChecks": 280,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "transport-engineering",
+      "yawRadians": 3.141592653589793,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        74.24000000000001,
+        35.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          81.24000000000001,
+          31.1
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          7,
+          4.019999999999996
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          74.66000000000001,
+          34.8788
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.24119999999999975
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 6,
+      "trianglePairChecks": 280,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        23.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          21.08707595825195
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.78292404174805
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          23.70302455749512
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.166975442504883
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 6,
+      "trianglePairChecks": 280,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        24.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          21.08707595825195
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.28292404174805
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          24.17302455749512
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.196975442504883
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 6,
+      "trianglePairChecks": 280,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "expedition",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        24.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.76,
+          21.033225784301756
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.836774215698245
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.339999999999996,
+          24.639793547058105
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.2302064529418947
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 368,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        25.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.26,
+          21.006300697326658
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7.5,
+          4.113699302673343
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.309999999999995,
+          24.8731780418396
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.44999999999999996,
+          0.24682195816040056
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 368,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.0450075,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        30.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          28.057195892333986
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.8128041076660146
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          30.70123175354004
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.16876824645996086
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 6,
+      "trianglePairChecks": 280,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        31.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          28.057195892333986
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.3128041076660146
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          31.17123175354004
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.19876824645996086
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 368,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "expedition",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        31.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.76,
+          27.878845443725595
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.991154556274406
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.339999999999996,
+          31.630530726623537
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.23946927337646434
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 22,
+      "trianglePairChecks": 568,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        32.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          45.76,
+          27.634699249267584
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          8,
+          4.485300750732414
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.28,
+          31.85088195495605
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.48,
+          0.2691180450439448
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 26,
+      "trianglePairChecks": 627,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.048008,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        28.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          26.124723863601687
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.7452761363983136
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          28.705283431816103
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.16471656818389882
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 348,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        29.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          26.124723863601687
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.2452761363983136
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          29.1752834318161
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.19471656818389882
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 352,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "expedition",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        29.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.26,
+          26.173930902481075
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6.5,
+          3.696069097518926
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.37,
+          29.648235854148865
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.39,
+          0.22176414585113555
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 352,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.0390065,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        30.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.76,
+          26.220130701065067
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.8998692989349344
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.339999999999996,
+          29.886007842063904
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.23399215793609607
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 302,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        27.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.7453001689910828
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          27.705281989860538
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.16471801013946497
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 348,
+      "apronContacts": {
+        "port-interceptor-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "escort",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        28.37
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.2453001689910828
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.4,
+          28.175281989860537
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.36,
+          0.19471801013946496
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 352,
+      "apronContacts": {
+        "port-escort-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.036006,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "expedition",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        28.87
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          47.26,
+          25.173866405487054
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6.5,
+          3.696133594512947
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.37,
+          28.648231984329225
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.39,
+          0.2217680156707768
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 352,
+      "apronContacts": {
+        "port-expedition-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.0390065,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "fractionMin": 0.06,
+      "pivotENH": [
+        64,
+        53.76,
+        29.12
+      ],
+      "deployedTransform": {
+        "position": [
+          64,
+          46.76,
+          25.22004140853882
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.899958591461182
+        ]
+      },
+      "contractedTransform": {
+        "position": [
+          64,
+          53.339999999999996,
+          28.88600248451233
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          0.42,
+          0.23399751548767092
+        ]
+      },
+      "actualRampTriangles": 228,
+      "nearObstacleTriangles": 10,
+      "trianglePairChecks": 302,
+      "apronContacts": {
+        "port-transport-engineering-cabin-15": 24
+      },
+      "upperPostSeatContacts": 14,
+      "maxPostSeatOverlapH": 0.02,
+      "maxPostSeatLengthM": 0.042007,
+      "unexpectedContacts": {},
+      "certified": true,
+      "candidateOnly": true,
+      "mountAllowed": false
+    }
+  ],
+  "totalCases": 24,
+  "passed": 24,
+  "trianglePairChecks": 8471,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual convex swept triangle endpoint hull; narrow upper post/apron intentional seat; no live ownership"
+}
