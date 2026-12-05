@@ -1,0 +1,11 @@
+{
+  "frames": 648,
+  "componentTransforms": 10368,
+  "denied": 36,
+  "roles": 4,
+  "sceneCases": 24,
+  "strictTypecheck": "PASS",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Actual deployed GLB box topology and stationary nominal contact swept envelope. External compression, no hidden stow; deterministic transform output only; host applies V/S together, no permission."
+}
