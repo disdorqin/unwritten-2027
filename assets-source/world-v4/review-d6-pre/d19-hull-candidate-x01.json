@@ -1,0 +1,326 @@
+{
+  "site": "candidate-x01",
+  "siteSourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+  "siteMeshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+  "rows": [
+    {
+      "role": "interceptor",
+      "shipDatumAtStationENH": [
+        201.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.239999771118164,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "penetratingVerticesAtOldPointCapture": 3546,
+      "deepestBelowTerrainM": 1.1020000505447385,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.10473085425756537,
+      "expandedFootprintEN": [
+        [
+          55.745269145742434,
+          53.50526937462427
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "maxObstacleTopH": 23,
+      "sweptHullMinH": 23.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        24.676730904802305
+      ],
+      "hoverAbovePadM": 2.606730904802305,
+      "nominalAftApronFloorGapM": 2.606730904802305,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x01-red-canyon-mining:landing-pad",
+          "triangleAabbCount": 74,
+          "maxH": 23
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-0",
+          "triangleAabbCount": 60,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-1",
+          "triangleAabbCount": 40,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-0",
+          "triangleAabbCount": 60,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-1",
+          "triangleAabbCount": 40,
+          "maxH": 22
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "escort",
+      "shipDatumAtStationENH": [
+        237.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690492,
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "penetratingVerticesAtOldPointCapture": 4321,
+      "deepestBelowTerrainM": 1.510000042915344,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.1326152704621654,
+      "expandedFootprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "maxObstacleTopH": 23,
+      "sweptHullMinH": 23.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        25.11261531337751
+      ],
+      "hoverAbovePadM": 3.0426153133775102,
+      "nominalAftApronFloorGapM": 3.0426153133775102,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x01-red-canyon-mining:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 23
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-0",
+          "triangleAabbCount": 72,
+          "maxH": 22.044700622558594
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-1",
+          "triangleAabbCount": 72,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-0",
+          "triangleAabbCount": 72,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-1",
+          "triangleAabbCount": 72,
+          "maxH": 22
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "expedition",
+      "shipDatumAtStationENH": [
+        274,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "penetratingVerticesAtOldPointCapture": 5101,
+      "deepestBelowTerrainM": 2.425355236029354,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.17070446806222916,
+      "expandedFootprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "maxObstacleTopH": 23,
+      "sweptHullMinH": 23.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        25.76270461874277
+      ],
+      "hoverAbovePadM": 3.69270461874277,
+      "nominalAftApronFloorGapM": 3.69270461874277,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x01-red-canyon-mining:landing-pad",
+          "triangleAabbCount": 80,
+          "maxH": 23
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-0",
+          "triangleAabbCount": 90,
+          "maxH": 22.976299285888672
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-1",
+          "triangleAabbCount": 70,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-0",
+          "triangleAabbCount": 90,
+          "maxH": 22.191600799560547
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-1",
+          "triangleAabbCount": 70,
+          "maxH": 22
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "transport-engineering",
+      "shipDatumAtStationENH": [
+        310,
+        444.00000000000006,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690524,
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "penetratingVerticesAtOldPointCapture": 4854,
+      "deepestBelowTerrainM": 1.9781225548719519,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.16651096440559204,
+      "expandedFootprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "maxObstacleTopH": 23.276899337768555,
+      "sweptHullMinH": 23.526899337768555,
+      "safeHoverRootENH": [
+        64,
+        64,
+        25.831410337460095
+      ],
+      "hoverAbovePadM": 3.761410337460095,
+      "nominalAftApronFloorGapM": 3.761410337460095,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x01-red-canyon-mining:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 23
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-0",
+          "triangleAabbCount": 112,
+          "maxH": 23.276899337768555
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-1",
+          "triangleAabbCount": 84,
+          "maxH": 22
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-0",
+          "triangleAabbCount": 112,
+          "maxH": 22.055400848388672
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-1",
+          "triangleAabbCount": 84,
+          "maxH": 22
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "fixed attitude conservative hover, actual GLB hull negative and local obstacle upper bound; no full hull flight, ground latch or ramp"
+}

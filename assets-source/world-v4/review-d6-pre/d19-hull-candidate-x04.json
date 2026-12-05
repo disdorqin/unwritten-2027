@@ -1,0 +1,326 @@
+{
+  "site": "candidate-x04",
+  "siteSourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+  "siteMeshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+  "rows": [
+    {
+      "role": "interceptor",
+      "shipDatumAtStationENH": [
+        201.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.239999771118164,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "penetratingVerticesAtOldPointCapture": 3546,
+      "deepestBelowTerrainM": 1.1020000505447385,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.10473085425756537,
+      "expandedFootprintEN": [
+        [
+          55.745269145742434,
+          53.50526937462427
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "maxObstacleTopH": 29,
+      "sweptHullMinH": 29.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        30.676730904802305
+      ],
+      "hoverAbovePadM": 2.606730904802305,
+      "nominalAftApronFloorGapM": 2.606730904802305,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+          "triangleAabbCount": 74,
+          "maxH": 29
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+          "triangleAabbCount": 60,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+          "triangleAabbCount": 40,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+          "triangleAabbCount": 60,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-1",
+          "triangleAabbCount": 40,
+          "maxH": 28
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "escort",
+      "shipDatumAtStationENH": [
+        237.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690492,
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "penetratingVerticesAtOldPointCapture": 4321,
+      "deepestBelowTerrainM": 1.510000042915344,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.1326152704621654,
+      "expandedFootprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "maxObstacleTopH": 29,
+      "sweptHullMinH": 29.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        31.11261531337751
+      ],
+      "hoverAbovePadM": 3.0426153133775102,
+      "nominalAftApronFloorGapM": 3.0426153133775102,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 29
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+          "triangleAabbCount": 72,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+          "triangleAabbCount": 72,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+          "triangleAabbCount": 72,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-1",
+          "triangleAabbCount": 72,
+          "maxH": 28
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "expedition",
+      "shipDatumAtStationENH": [
+        274,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "penetratingVerticesAtOldPointCapture": 4861,
+      "deepestBelowTerrainM": 2.121882551038361,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.17070446806222916,
+      "expandedFootprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "maxObstacleTopH": 29,
+      "sweptHullMinH": 29.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        31.76270461874277
+      ],
+      "hoverAbovePadM": 3.69270461874277,
+      "nominalAftApronFloorGapM": 3.69270461874277,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+          "triangleAabbCount": 80,
+          "maxH": 29
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+          "triangleAabbCount": 90,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+          "triangleAabbCount": 70,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+          "triangleAabbCount": 90,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-1",
+          "triangleAabbCount": 70,
+          "maxH": 28
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "transport-engineering",
+      "shipDatumAtStationENH": [
+        310,
+        444.00000000000006,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690524,
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "penetratingVerticesAtOldPointCapture": 4732,
+      "deepestBelowTerrainM": 1.9180000352859494,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.16651096440559204,
+      "expandedFootprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "maxObstacleTopH": 29,
+      "sweptHullMinH": 29.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        31.55451099969154
+      ],
+      "hoverAbovePadM": 3.4845109996915404,
+      "nominalAftApronFloorGapM": 3.4845109996915404,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 29
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+          "triangleAabbCount": 112,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+          "triangleAabbCount": 84,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+          "triangleAabbCount": 112,
+          "maxH": 28
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-1",
+          "triangleAabbCount": 84,
+          "maxH": 28
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "fixed attitude conservative hover, actual GLB hull negative and local obstacle upper bound; no full hull flight, ground latch or ramp"
+}
