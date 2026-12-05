@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: pending this A22 source/target workset package (A21 request-bound accepted reply remains its base).
+- Functional candidate HEAD: `328ee450d1bf0d30df1d3daa753770a0cf13d414` (A15 traversal-gate owner isolation, atop A22 accepted-target residency; pushed).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -28,6 +28,8 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A21验证：`node tools/run.mjs check`通过；专项联合回归35/35，含`player-network`15、server world transfer10、accepted-domain source contract及transfer-client tests。转移回复必须与本次精确请求域一致，mismatch映射rejected而非本地消费accepted。没有真实双访客切图、frame转换及目标双工作集ready实证，保持PARTIAL。
 - A22本工包实现：新增`DomainTransitionWorksets`，只由server accepted回调启动；记录原domain/原脚位，accepted目标landing仍由服务端提供。目标脚位由真实支持查询确认并落地前，stream pump同时激活源/目标域及各自脚位；目标S ready后才撤销源保护，后续由原loader逐块回收。测试入口拒绝并发转场，reject/timeout/disconnect不进入transition，因此不影响源域。未新增服务端权限或客户端landing字段。
 - A22验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-domain-transition-worksets.test.ts tests/world-domain-transfer-client.test.ts tests/town-presence-accepted-domain.test.ts` 13/13通过；`git diff --check`通过。保持PARTIAL：当前现有router没有转场preflight/prepare协议，target workset只能在服务端accepted并提供权威landing后准备，尚不能达到严格prepare→server commit顺序；无真实浏览器双访客目标加载/失败回退/资源释放记录。
+- A15工包实现：DomainLoader不再用`SupportIndex.clearTraversalGates()`全局清空，而只替换/移除自己登记的`domain-loader:<chunkId>` gate；exitDomain也只注销本loader持有的gate，避免双域/其他owner门控被误清。
+- A15验证：`node --import tsx --test tests/world-v4/runtime.test.ts` 40/40通过；加入独立`other-owner:closed-frontier`负对照，stream更新及域退出后仍保持阻挡；`node tools/run.mjs check` exit 0，`git diff --check` exit 0。A15仍PARTIAL，尚缺多owner真实host/域楼层联机验证和A11/A12 provider生产接线。
 
 ## 61项状态
 
@@ -40,11 +42,11 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A13|A12|TODO|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|待启动|按依赖选下一个可执行工包|
 |A14|A12|PARTIAL|D52动态及C交通/门状态S接口；真实yawPivot、连续扫掠、closed/open原子更新|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
-|A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|本轮修复loader全局clear gates：仅维护自身ID；runtime40/40含其他owner闭门负例，typecheck通过|补多owner生产host/真实域及楼层验证；继续A11/A12精确支撑|
 |A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A17|A11,A12,A13,A14,A15,A16|TODO|形成稳定公共接口与自动适配校验、按源选择输出S/V/动态覆盖矩阵|待启动|按依赖选下一个可执行工包|
 |A21|A03,A15|PARTIAL|去除formal-presence固定wireDomain=town；复用旧router/codec/endpoint/session，host消费accepted|动态域/revision + registry allowlist；候选host consumed server landing；check、client15/15、server10/10|双真实访客跨域accepted/拒绝和恢复；按真实frame回到目标S域，未达ready保持gate|
-|A22|A21|PARTIAL|按源/目标双工作集实现prepare→ready→commit→retire；失败、取消和断线恢复|实现accepted后源/目标并行S工作集、ready后源退休；13/13单测 + check；严格commit前prepare、浏览器双访客与资源计数未验|下一步补正式preflight能力或用真实已存在的目标锚点先准备；同时继续独立A11/A12/A13工包|
+|A22|A21|PARTIAL|按源/目标双工作集实现prepare→ready→commit→retire；失败、取消和断线恢复|`d663d5a15`实现accepted后源/目标并行S工作集、ready后源退休；13/13单测 + check；严格commit前prepare、浏览器双访客与资源计数未验|下一步补正式preflight能力或用真实已存在的目标锚点先准备；同时继续独立A11/A12/A13工包|
 |A23|A21|TODO|统一domain/frame/room/layer/placement实际选择和域内3D门户，解决sky网络跨度/地下范围方案|待启动|按依赖选下一个可执行工包|
 |A24|A22,A23|PARTIAL|活动绑定器推广原bell：M12 15端口、C25类、D189项以权威状态映射|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A25|A21|PARTIAL|整合输入/相机/音频/时间/天气/旧普通移动与运输/驾驶模式|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
