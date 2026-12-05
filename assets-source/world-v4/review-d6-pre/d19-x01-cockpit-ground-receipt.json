@@ -1,0 +1,69 @@
+{
+  "site": "candidate-x01",
+  "role": "expedition",
+  "rootENH": [
+    64,
+    64,
+    25.82
+  ],
+  "routeENH": [
+    [
+      64.92000000000002,
+      68.52999999999997,
+      25.82
+    ],
+    [
+      64.92000000000002,
+      68.05000000000001,
+      25.82
+    ],
+    [
+      64,
+      68.05000000000001,
+      25.82
+    ],
+    [
+      64,
+      57.60000000000002,
+      25.82
+    ],
+    [
+      64,
+      54.120000000000005,
+      25.82
+    ],
+    [
+      64,
+      53.76,
+      25.87
+    ],
+    [
+      64,
+      47.26,
+      22.158910017013554
+    ],
+    [
+      64,
+      47.16,
+      22.056069641113282
+    ],
+    [
+      64,
+      46.76,
+      22.082769470214842
+    ]
+  ],
+  "floorHeadPairs": 2790,
+  "bidirectionalSweepRays": 8226,
+  "maxActualStepM": 0.107290347417198,
+  "maxFootPredictionErrorM": 0.1498281435936866,
+  "closedLeafBlockedRays": 15,
+  "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+  "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+  "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+  "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+  "stationDeckExcluded": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual fixed deployed stance geometry, original open/closed hatch, cockpit to true ground and back; no host movement, pressure, occupancy or land latch"
+}
