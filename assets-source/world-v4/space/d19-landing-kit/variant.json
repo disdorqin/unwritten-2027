@@ -1,0 +1,1452 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "defaultSelection": "no deployed landing kit; all legacy and frozen D13 selections retained",
+  "sourceCommit": "30b739062",
+  "assetDefinitions": [
+    {
+      "assetId": "uw.space.d19-landing-kit.interceptor",
+      "uri": "/models/world-v4/space/d19-landing-kit/interceptor.glb",
+      "sha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "bytes": 5320,
+      "triangles": 192,
+      "boundsENH": {
+        "min": [
+          -2.2699999809265137,
+          -3.819999933242798,
+          -2.75
+        ],
+        "max": [
+          2.2699999809265137,
+          2.819999933242798,
+          -0.3154284954071045
+        ]
+      },
+      "supportTrianglesLocalENH": [],
+      "boxesLocalENH": [
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -2.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -1.5027142476159847
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.2145715047680303
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -0.35542849523196945
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -2.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -2.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -1.5027142476159847
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.2145715047680303
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -0.35542849523196945
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -2.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -2.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -1.544999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -2.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -2.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -1.544999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -2.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "details": {
+        "role": "interceptor",
+        "deployedRootAbovePadM": 2.75,
+        "feet": [
+          {
+            "EN": [
+              -2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.3354284952319695,
+            "contactRays": 25,
+            "footBottomLocalH": -2.75
+          },
+          {
+            "EN": [
+              2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.3354284952319695,
+            "contactRays": 25,
+            "footBottomLocalH": -2.75
+          },
+          {
+            "EN": [
+              -1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -2.75
+          },
+          {
+            "EN": [
+              1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -2.75
+          }
+        ],
+        "contact": "mount plate intentionally intersects original hull only at attachment; bottom pad rests on real landing deck"
+      },
+      "sidecar": "assets-source/world-v4/space/d19-landing-kit/interceptor.support.json",
+      "owner": "D",
+      "licenseId": "Project-authored",
+      "revision": "ec744fb1e856e5b2",
+      "kind": "dynamic-interactive",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d19-landing-kit/interceptor.glb"
+        }
+      ],
+      "sourceTriangleProvider": false,
+      "supportRequired": false,
+      "roomScope": "deployed-landing-kit",
+      "dependencies": []
+    },
+    {
+      "assetId": "uw.space.d19-landing-kit.escort",
+      "uri": "/models/world-v4/space/d19-landing-kit/escort.glb",
+      "sha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "bytes": 5320,
+      "triangles": 192,
+      "boundsENH": {
+        "min": [
+          -2.2699999809265137,
+          -3.819999933242798,
+          -3.25
+        ],
+        "max": [
+          2.2699999809265137,
+          2.819999933242798,
+          -0.3999999761581421
+        ]
+      },
+      "supportTrianglesLocalENH": [],
+      "boxesLocalENH": [
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.18
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -1.794999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.6300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.04
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.18
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -1.794999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.6300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.04
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.18
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -1.794999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.6300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.04
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.18
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -1.794999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            2.6300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.04
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "details": {
+        "role": "escort",
+        "deployedRootAbovePadM": 3.25,
+        "feet": [
+          {
+            "EN": [
+              -2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.25
+          },
+          {
+            "EN": [
+              2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.25
+          },
+          {
+            "EN": [
+              -1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.25
+          },
+          {
+            "EN": [
+              1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.25
+          }
+        ],
+        "contact": "mount plate intentionally intersects original hull only at attachment; bottom pad rests on real landing deck"
+      },
+      "sidecar": "assets-source/world-v4/space/d19-landing-kit/escort.support.json",
+      "owner": "D",
+      "licenseId": "Project-authored",
+      "revision": "e71539de1033705c",
+      "kind": "dynamic-interactive",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d19-landing-kit/escort.glb"
+        }
+      ],
+      "sourceTriangleProvider": false,
+      "supportRequired": false,
+      "roomScope": "deployed-landing-kit",
+      "dependencies": []
+    },
+    {
+      "assetId": "uw.space.d19-landing-kit.expedition",
+      "uri": "/models/world-v4/space/d19-landing-kit/expedition.glb",
+      "sha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "bytes": 5320,
+      "triangles": 192,
+      "boundsENH": {
+        "min": [
+          -2.2699999809265137,
+          -3.819999933242798,
+          -3.75
+        ],
+        "max": [
+          2.2699999809265137,
+          2.819999933242798,
+          -0.3999999761581421
+        ]
+      },
+      "supportTrianglesLocalENH": [],
+      "boxesLocalENH": [
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -2.044999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -2.044999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -2.044999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.68
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -2.044999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.1300000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.54
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "details": {
+        "role": "expedition",
+        "deployedRootAbovePadM": 3.75,
+        "feet": [
+          {
+            "EN": [
+              -2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.75
+          },
+          {
+            "EN": [
+              2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.75
+          },
+          {
+            "EN": [
+              -1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.75
+          },
+          {
+            "EN": [
+              1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -3.75
+          }
+        ],
+        "contact": "mount plate intentionally intersects original hull only at attachment; bottom pad rests on real landing deck"
+      },
+      "sidecar": "assets-source/world-v4/space/d19-landing-kit/expedition.support.json",
+      "owner": "D",
+      "licenseId": "Project-authored",
+      "revision": "9324a3a4e696365e",
+      "kind": "dynamic-interactive",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d19-landing-kit/expedition.glb"
+        }
+      ],
+      "sourceTriangleProvider": false,
+      "supportRequired": false,
+      "roomScope": "deployed-landing-kit",
+      "dependencies": []
+    },
+    {
+      "assetId": "uw.space.d19-landing-kit.transport-engineering",
+      "uri": "/models/world-v4/space/d19-landing-kit/transport-engineering.glb",
+      "sha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "bytes": 5320,
+      "triangles": 192,
+      "boundsENH": {
+        "min": [
+          -2.2699999809265137,
+          -3.819999933242798,
+          -4
+        ],
+        "max": [
+          2.2699999809265137,
+          2.819999933242798,
+          -0.3999999761581421
+        ]
+      },
+      "supportTrianglesLocalENH": [],
+      "boxesLocalENH": [
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.93
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -2.169999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.3800000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -2,
+            -3.5,
+            -3.79
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.93
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -2.169999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.3800000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            2,
+            -3.5,
+            -3.79
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.93
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -2.169999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.3800000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -1.5,
+            2.5,
+            -3.79
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.93
+          ],
+          "sizeENH": [
+            0.54,
+            0.64,
+            0.14
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -2.169999993443489
+          ],
+          "sizeENH": [
+            0.22,
+            0.22,
+            3.3800000131130217
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -0.4399999868869781
+          ],
+          "sizeENH": [
+            0.36,
+            0.36,
+            0.08
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            1.5,
+            2.5,
+            -3.79
+          ],
+          "sizeENH": [
+            0.32,
+            0.32,
+            0.14
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "details": {
+        "role": "transport-engineering",
+        "deployedRootAbovePadM": 4,
+        "feet": [
+          {
+            "EN": [
+              -2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -4
+          },
+          {
+            "EN": [
+              2,
+              -3.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -4
+          },
+          {
+            "EN": [
+              -1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -4
+          },
+          {
+            "EN": [
+              1.5,
+              2.5
+            ],
+            "mountMinH": -0.41999998688697815,
+            "mountMaxH": -0.41999998688697815,
+            "contactRays": 25,
+            "footBottomLocalH": -4
+          }
+        ],
+        "contact": "mount plate intentionally intersects original hull only at attachment; bottom pad rests on real landing deck"
+      },
+      "sidecar": "assets-source/world-v4/space/d19-landing-kit/transport-engineering.support.json",
+      "owner": "D",
+      "licenseId": "Project-authored",
+      "revision": "9634baf235a2dfc8",
+      "kind": "dynamic-interactive",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d19-landing-kit/transport-engineering.glb"
+        }
+      ],
+      "sourceTriangleProvider": false,
+      "supportRequired": false,
+      "roomScope": "deployed-landing-kit",
+      "dependencies": []
+    },
+    {
+      "assetId": "uw.space.d19-landing-kit.ramp",
+      "uri": "/models/world-v4/space/d19-landing-kit/ramp.glb",
+      "sha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "bytes": 6152,
+      "triangles": 228,
+      "boundsENH": {
+        "min": [
+          -0.6424999833106995,
+          -0.006000000052154064,
+          -0.017999999225139618
+        ],
+        "max": [
+          0.6424999833106995,
+          1.00600004196167,
+          1.309999942779541
+        ]
+      },
+      "supportTrianglesLocalENH": [
+        [
+          [
+            -0.55,
+            0,
+            0
+          ],
+          [
+            0.55,
+            0,
+            0
+          ],
+          [
+            0.55,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            -0.55,
+            0,
+            0
+          ],
+          [
+            0.55,
+            1,
+            1
+          ],
+          [
+            -0.55,
+            1,
+            1
+          ]
+        ]
+      ],
+      "boxesLocalENH": [
+        {
+          "centerENH": [
+            -0.605,
+            0,
+            0.155
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            0.16666666666666666,
+            0.32166666666666666
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            0.3333333333333333,
+            0.4883333333333333
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            0.5,
+            0.655
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            0.6666666666666666,
+            0.8216666666666667
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            0.8333333333333333,
+            0.9883333333333333
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            -0.605,
+            1,
+            1.155
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0,
+            0.155
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0.16666666666666666,
+            0.32166666666666666
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0.3333333333333333,
+            0.4883333333333333
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0.5,
+            0.655
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0.6666666666666666,
+            0.8216666666666667
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            0.8333333333333333,
+            0.9883333333333333
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        },
+        {
+          "centerENH": [
+            0.605,
+            1,
+            1.155
+          ],
+          "sizeENH": [
+            0.075,
+            0.012,
+            0.31
+          ],
+          "yawRadians": 0
+        }
+      ],
+      "details": {
+        "normalizedFrame": "N length scale, H drop scale; top H=N; transform at lower endpoint; separate source triangles",
+        "minimumClearWidthM": 1.1,
+        "deployedOnly": true
+      },
+      "sidecar": "assets-source/world-v4/space/d19-landing-kit/ramp.support.json",
+      "owner": "D",
+      "licenseId": "Project-authored",
+      "revision": "86c53239dfd3be1f",
+      "kind": "dynamic-interactive",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d19-landing-kit/ramp.glb"
+        }
+      ],
+      "sourceTriangleProvider": true,
+      "supportRequired": true,
+      "roomScope": "deployed-landing-kit",
+      "dependencies": []
+    }
+  ],
+  "geometryProofs": [
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x01.json",
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x02.json",
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x03.json",
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x04.json",
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x05.json",
+    "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x06.json"
+  ],
+  "selectionRules": [
+    "Exactly one role and one site with positive rampCertified; gear and ramp exclusive with stowed/no kit state; no mount or state binding yet",
+    "Ship center datum from actual raised gearPlacementENH, never old ground foot datum",
+    "Retain prior station assembly and D09 hatch revision, do not attach original station deck to moving ship",
+    "Source exact ramp triangles are separate S; rail guards conservative narrow lateral boxes, not support",
+    "No animated deploy, stow, pressure, occupancy or server authority; closed hatch default; X02 expedition and transport remain blocked"
+  ],
+  "authority": null
+}
