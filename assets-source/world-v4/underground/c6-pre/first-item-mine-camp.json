@@ -1,0 +1,2593 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "registryRef": {
+    "path": "assets-source/world-v4/underground/c6-pre/registry-candidate.json",
+    "sha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+    "baseCommit": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6"
+  },
+  "referenceAB": "fb73264e8ae0e297b3fe50337d66d9ed42459059",
+  "sources": [
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "2fdb74132651eb45f3ae297ec6344ce91566c62b0c9ca632bdd0259c97ad4558"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "19ec2b3c282c7aa383cc588252a8e40f803f5b41c0f70f094b1b5ab3a35eed39"
+    }
+  ],
+  "domainId": "underground/mine",
+  "rooms": [
+    {
+      "chunkId": "uw.c.connected.mine-m1",
+      "pack": "mine-m1",
+      "rooms": [
+        {
+          "id": "crystal",
+          "bounds": [
+            [
+              21,
+              12,
+              0
+            ],
+            [
+              30,
+              18,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -53.539258108703464,
+              -18.152145203536644,
+              -91
+            ],
+            "max": [
+              -45.81295182476982,
+              -8.10864971685672,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "gold",
+          "bounds": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              15,
+              18,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -57.867957138520964,
+              -38.70116865257813,
+              -91
+            ],
+            "max": [
+              -48.904879703210895,
+              -22.78652360902921,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "haul-east",
+          "bounds": [
+            [
+              16.5,
+              9,
+              0
+            ],
+            [
+              33,
+              12,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -48.59568691536679,
+              -23.173892946876606,
+              -91
+            ],
+            "max": [
+              -42.2589914706471,
+              -6.409846089798649,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "haul-west",
+          "bounds": [
+            [
+              0,
+              9,
+              0
+            ],
+            [
+              16.5,
+              12,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -51.99680758165197,
+              -39.31955422826635,
+              -91
+            ],
+            "max": [
+              -45.66011213693229,
+              -22.55550737118839,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "iron",
+          "bounds": [
+            [
+              22.5,
+              3,
+              0
+            ],
+            [
+              31.5,
+              9,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -44.42334098555586,
+              -18.53951454138404,
+              -91
+            ],
+            "max": [
+              -36.69703470162222,
+              -8.496019054704117,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "shaft",
+          "bounds": [
+            [
+              12,
+              1.5,
+              0
+            ],
+            [
+              22.5,
+              9,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -46.58769050046461,
+              -29.123219053748894,
+              -91
+            ],
+            "max": [
+              -37.08440403946962,
+              -17.30274339000761,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "store",
+          "bounds": [
+            [
+              1.5,
+              3,
+              0
+            ],
+            [
+              9,
+              9,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -48.75204001537337,
+              -39.08853799042553,
+              -91
+            ],
+            "max": [
+              -41.33492651928383,
+              -30.512829892962856,
+              -86.8
+            ]
+          }
+        },
+        {
+          "id": "entry-apron",
+          "bounds": [
+            [
+              -0.75,
+              9,
+              0
+            ],
+            [
+              0,
+              12,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -52.15140397557403,
+              -40.05344792287497,
+              -91
+            ],
+            "max": [
+              -49.06123280321747,
+              -38.70116865257813,
+              -86.8
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "entry": [
+          -50.405343077297076,
+          -38.423246484735344,
+          -91
+        ],
+        "return": [
+          -43.850455975002,
+          -7.3061538333296605,
+          -91
+        ],
+        "gold-workface": [
+          -53.077225633021826,
+          -29.276058741586425,
+          -91
+        ],
+        "crystal-approach": [
+          -49.186842503664224,
+          -13.233461722811386,
+          -91
+        ],
+        "shaft-safety": [
+          -44.501517535559145,
+          -24.950873123937964,
+          -91
+        ],
+        "entry-apron": [
+          -50.611471602526485,
+          -39.40177141088018,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.mine-camp-link",
+      "pack": "mine-camp-link",
+      "rooms": [
+        {
+          "id": "passage",
+          "bounds": [
+            [
+              33,
+              9,
+              0
+            ],
+            [
+              39,
+              12,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -45.1945662490816,
+              -7.028231665486865,
+              -91
+            ],
+            "max": [
+              -41.02222031927067,
+              -0.5386965329296567,
+              -86.8
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "mine-side": [
+          -43.6443274497726,
+          -6.327628907184828,
+          -91
+        ],
+        "camp-side": [
+          -42.57245911857969,
+          -1.239299291231693,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-campus-return-linked",
+      "pack": "camp-campus-return-linked",
+      "rooms": [
+        {
+          "id": "street",
+          "bounds": [
+            [
+              39,
+              5,
+              0
+            ],
+            [
+              91,
+              15,
+              8
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -46.89336987613967,
+              -1.9815962095354918,
+              -91
+            ],
+            "max": [
+              -26.389437302762285,
+              50.962985202289865,
+              -83
+            ]
+          }
+        },
+        {
+          "id": "rear",
+          "bounds": [
+            [
+              39,
+              25,
+              0
+            ],
+            [
+              91,
+              32,
+              8
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -63.52829362060183,
+              2.140974295052609,
+              -91
+            ],
+            "max": [
+              -45.959935825658945,
+              54.46717013118975,
+              -83
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "mine-connector": [
+          -42.3251048883044,
+          -0.06506937985790007,
+          -91
+        ],
+        "return": [
+          -42.3251048883044,
+          -0.06506937985790007,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "pack": "camp-dormitory",
+      "rooms": [
+        {
+          "id": "lower",
+          "bounds": [
+            [
+              42,
+              15,
+              0
+            ],
+            [
+              50,
+              25,
+              3
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -56.06023356189979,
+              3.0152638211930585,
+              -91
+            ],
+            "max": [
+              -44.62595609861622,
+              12.904748482645772,
+              -88
+            ]
+          }
+        },
+        {
+          "id": "upper",
+          "bounds": [
+            [
+              42,
+              15,
+              3
+            ],
+            [
+              50,
+              25,
+              6
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -56.06023356189979,
+              3.0152638211930585,
+              -88
+            ],
+            "max": [
+              -44.62595609861622,
+              12.904748482645772,
+              -85
+            ]
+          }
+        },
+        {
+          "id": "stair",
+          "bounds": [
+            [
+              47.85,
+              17,
+              0
+            ],
+            [
+              50,
+              22.4,
+              3
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -52.3102168813312,
+              9.151891689599143,
+              -91
+            ],
+            "max": [
+              -46.583005950905886,
+              12.36881431704932,
+              -88
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "entry": [
+          -44.080535302931075,
+          6.640783590451219,
+          -91
+        ],
+        "return": [
+          -44.080535302931075,
+          6.640783590451219,
+          -91
+        ],
+        "hinge": [
+          -45.64522652175393,
+          6.2959047860305635,
+          -91
+        ],
+        "upper-landing": [
+          -52.80966865692612,
+          11.289948127028858,
+          -88
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-canteen",
+      "pack": "camp-canteen",
+      "rooms": [
+        {
+          "id": "interior",
+          "bounds": [
+            [
+              54,
+              15,
+              0
+            ],
+            [
+              63,
+              24,
+              3.8
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -52.60816633300209,
+              14.757562934931052,
+              -91
+            ],
+            "max": [
+              -41.94628527063395,
+              25.41944399729919,
+              -87.2
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "hinge": [
+          -43.014031031322276,
+          18.49552815280431,
+          -91
+        ],
+        "entry": [
+          -41.50392873756351,
+          18.872345167261635,
+          -91
+        ],
+        "return": [
+          -41.50392873756351,
+          18.872345167261635,
+          -91
+        ],
+        "canteen": [
+          -50.310653072867005,
+          20.72750189432628,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "pack": "camp-tool-house",
+      "rooms": [
+        {
+          "id": "interior",
+          "bounds": [
+            [
+              66,
+              15,
+              0
+            ],
+            [
+              75,
+              24,
+              3.8
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -50.13462403024923,
+              26.49986204866905,
+              -91
+            ],
+            "max": [
+              -39.472742967881096,
+              37.16174311103718,
+              -87.2
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "hinge": [
+          -40.540488728569414,
+          30.237827266542304,
+          -91
+        ],
+        "entry": [
+          -39.03038643481065,
+          30.61464428099962,
+          -91
+        ],
+        "return": [
+          -39.03038643481065,
+          30.61464428099962,
+          -91
+        ],
+        "tools": [
+          -47.837110770114144,
+          32.469801008064266,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "pack": "camp-infirmary",
+      "rooms": [
+        {
+          "id": "interior",
+          "bounds": [
+            [
+              78,
+              15,
+              0
+            ],
+            [
+              87,
+              24,
+              3.8
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -47.66108172749637,
+              38.24216116240704,
+              -91
+            ],
+            "max": [
+              -36.999200665128235,
+              48.90404222477518,
+              -87.2
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "hinge": [
+          -38.06694642581655,
+          41.98012638028029,
+          -91
+        ],
+        "entry": [
+          -36.55684413205779,
+          42.35694339473762,
+          -91
+        ],
+        "return": [
+          -36.55684413205779,
+          42.35694339473762,
+          -91
+        ],
+        "infirmary": [
+          -45.36356846736129,
+          44.212100121802266,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.camp-return-link",
+      "pack": "camp-return-link",
+      "rooms": [
+        {
+          "id": "passage",
+          "bounds": [
+            [
+              86.3,
+              32,
+              0
+            ],
+            [
+              89.7,
+              38,
+              4.2
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -59.649563934119975,
+              49.868102978309025,
+              -91
+            ],
+            "max": [
+              -53.077577391470996,
+              54.4318588785779,
+              -86.8
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "entry": [
+          -53.81940585481892,
+          51.61404676284701,
+          -91
+        ],
+        "return": [
+          -58.90773547077205,
+          52.68591509403992,
+          -91
+        ]
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "pack": "r4-return-station-rear-linked",
+      "rooms": [
+        {
+          "id": "waiting",
+          "bounds": [
+            [
+              79,
+              38,
+              0
+            ],
+            [
+              97,
+              47,
+              5.6
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -69.96102650359812,
+              43.96164216882818,
+              -91
+            ],
+            "max": [
+              -57.44398871416534,
+              63.43024756649982,
+              -85.4
+            ]
+          }
+        },
+        {
+          "id": "west-bay",
+          "bounds": [
+            [
+              79,
+              47,
+              0
+            ],
+            [
+              85,
+              56,
+              5.6
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -78.76775083890162,
+              45.81679889589282,
+              -91
+            ],
+            "max": [
+              -68.72425535222169,
+              53.54310517982647,
+              -85.4
+            ]
+          }
+        },
+        {
+          "id": "east-bay",
+          "bounds": [
+            [
+              91,
+              47,
+              0
+            ],
+            [
+              97,
+              56,
+              5.6
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -76.29420853614876,
+              57.55909800963082,
+              -91
+            ],
+            "max": [
+              -66.25071304946883,
+              65.28540429356447,
+              -85.4
+            ]
+          }
+        },
+        {
+          "id": "rear-service",
+          "bounds": [
+            [
+              85,
+              53,
+              0
+            ],
+            [
+              91,
+              56,
+              5.6
+            ]
+          ],
+          "worldBounds": {
+            "min": [
+              -77.53097968752519,
+              52.924719604138254,
+              -91
+            ],
+            "max": [
+              -73.35863375771426,
+              59.41425473669547,
+              -85.4
+            ]
+          }
+        }
+      ],
+      "anchors": {
+        "entry": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "recall-stand": [
+          -65.63871038117051,
+          56.147703180504244,
+          -91
+        ],
+        "landing-wait": [
+          -67.22519734300313,
+          54.43800755848986,
+          -91
+        ],
+        "return": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "service": [
+          -75.54265921523421,
+          56.1901000229398,
+          -91
+        ],
+        "rear-exit": [
+          -76.27655290984283,
+          56.34469641686186,
+          -91
+        ]
+      }
+    }
+  ],
+  "portals": [
+    {
+      "a": "mine-m1/haul-west",
+      "b": "mine-m1/haul-east",
+      "point": [
+        16.5,
+        10.5,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -47.12789952614954,
+        -22.8647001590325,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/haul-west",
+      "b": "mine-m1/gold",
+      "point": [
+        9,
+        12,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -50.141650854587326,
+        -29.89444431727464,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/haul-east",
+      "b": "mine-m1/crystal",
+      "point": [
+        25.5,
+        12,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -46.740530188302145,
+        -13.748783035884898,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/haul-west",
+      "b": "mine-m1/store",
+      "point": [
+        4.5,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -48.13365443968515,
+        -34.9161920606146,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/haul-west",
+      "b": "mine-m1/shaft",
+      "point": [
+        13.5,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -46.278497712620506,
+        -26.109467725311106,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/haul-east",
+      "b": "mine-m1/iron",
+      "point": [
+        30,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -42.87737704633532,
+        -9.963806443921364,
+        -91
+      ]
+    },
+    {
+      "a": "mine-m1/entry-apron",
+      "b": "mine-m1/haul-west",
+      "point": [
+        0,
+        10.5,
+        0
+      ],
+      "width": 2.75,
+      "height": 4.2,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -50.52902019243472,
+        -39.010361440422244,
+        -91
+      ]
+    },
+    {
+      "a": "mine-camp-link/mine-seam",
+      "b": "mine-camp-link/passage",
+      "point": [
+        33,
+        10.5,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -43.72677885986435,
+        -6.719038877642757,
+        -91
+      ]
+    },
+    {
+      "a": "mine-camp-link/passage",
+      "b": "mine-camp-link/camp-seam",
+      "point": [
+        39,
+        10.5,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -42.49000770848792,
+        -0.8478893207737643,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/street",
+      "b": "camp-campus-return-linked/camp-dormitory",
+      "point": [
+        46,
+        13.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -44.080535302931075,
+        6.640783590451219,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/street",
+      "b": "camp-campus-return-linked/camp-canteen",
+      "point": [
+        58.5,
+        13.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -41.50392873756351,
+        18.872345167261635,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/street",
+      "b": "camp-campus-return-linked/camp-tool-house",
+      "point": [
+        70.5,
+        13.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -39.03038643481065,
+        30.61464428099962,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/street",
+      "b": "camp-campus-return-linked/camp-infirmary",
+      "point": [
+        82.5,
+        13.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -36.55684413205779,
+        42.35694339473762,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/rear",
+      "b": "camp-campus-return-linked/return-link",
+      "point": [
+        88,
+        32,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -53.42799588436098,
+        51.53159535275525,
+        -91
+      ]
+    },
+    {
+      "a": "camp-dormitory/porch",
+      "b": "camp-dormitory/lower",
+      "point": [
+        46,
+        15,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound",
+      "worldPoint": [
+        -45.45047019953384,
+        6.929363525772387,
+        -91
+      ]
+    },
+    {
+      "a": "camp-dormitory/lower",
+      "b": "camp-dormitory/stair",
+      "point": [
+        48.75,
+        17,
+        0
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -46.84066660744264,
+        10.032564123129486,
+        -91
+      ]
+    },
+    {
+      "a": "camp-dormitory/stair",
+      "b": "camp-dormitory/upper",
+      "point": [
+        48.75,
+        22.4,
+        3
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -52.12470120862474,
+        11.145658159368274,
+        -88
+      ]
+    },
+    {
+      "a": "camp-canteen/porch",
+      "b": "camp-canteen/interior",
+      "point": [
+        58.5,
+        15,
+        0
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound",
+      "worldPoint": [
+        -42.87386363416628,
+        19.1609251025828,
+        -91
+      ]
+    },
+    {
+      "a": "camp-tool-house/porch",
+      "b": "camp-tool-house/interior",
+      "point": [
+        70.5,
+        15,
+        0
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound",
+      "worldPoint": [
+        -40.400321331413416,
+        30.903224216320787,
+        -91
+      ]
+    },
+    {
+      "a": "camp-infirmary/porch",
+      "b": "camp-infirmary/interior",
+      "point": [
+        82.5,
+        15,
+        0
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound",
+      "worldPoint": [
+        -37.92677902866056,
+        42.645523330058786,
+        -91
+      ]
+    },
+    {
+      "a": "camp-return-link/in",
+      "b": "camp-return-link/passage",
+      "point": [
+        88,
+        32,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -53.42799588436098,
+        51.53159535275525,
+        -91
+      ]
+    },
+    {
+      "a": "camp-return-link/passage",
+      "b": "camp-return-link/out",
+      "point": [
+        88,
+        38,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound",
+      "worldPoint": [
+        -59.29914544122998,
+        52.76836650413168,
+        -91
+      ]
+    },
+    {
+      "a": "camp-campus-return-linked/rear",
+      "b": "camp-return-link/passage",
+      "point": [
+        88,
+        32,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "authority": "unbound",
+      "worldPoint": [
+        -53.42799588436098,
+        51.53159535275525,
+        -91
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "uw.c.connected.mine-m1",
+      "b": "uw.c.connected.mine-camp-link",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/mine-camp-return-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.mine-camp-link",
+      "b": "uw.c.connected.camp-campus-return-linked",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/mine-camp-return-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-campus-return-linked",
+      "b": "uw.c.connected.camp-return-link",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/mine-camp-return-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-return-link",
+      "b": "uw.c.connected.r4-return-station-rear-linked",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/mine-camp-return-connected/route-audit.json",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-campus-return-linked",
+      "b": "uw.c.connected.camp-dormitory",
+      "kind": "retained-campus-tour",
+      "receipt": "native-assembly/mine-camp-finished/route-audit.json",
+      "scope": "same home geometry and placements; campus rear aperture changed",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-campus-return-linked",
+      "b": "uw.c.connected.camp-canteen",
+      "kind": "retained-campus-tour",
+      "receipt": "native-assembly/mine-camp-finished/route-audit.json",
+      "scope": "same home geometry and placements; campus rear aperture changed",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-campus-return-linked",
+      "b": "uw.c.connected.camp-tool-house",
+      "kind": "retained-campus-tour",
+      "receipt": "native-assembly/mine-camp-finished/route-audit.json",
+      "scope": "same home geometry and placements; campus rear aperture changed",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    },
+    {
+      "a": "uw.c.connected.camp-campus-return-linked",
+      "b": "uw.c.connected.camp-infirmary",
+      "kind": "retained-campus-tour",
+      "receipt": "native-assembly/mine-camp-finished/route-audit.json",
+      "scope": "same home geometry and placements; campus rear aperture changed",
+      "scopeR5": "same underlying route; R4/R5 remote aperture or unchanged geometry"
+    }
+  ],
+  "frontiers": [
+    {
+      "a": "uw.c.connected.r4-return-station-rear-linked",
+      "b": "uw.c.connected.r4-mine-return-elbow",
+      "kind": "retained-R4-seam",
+      "point": [
+        88,
+        56,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          88,
+          54.7,
+          0
+        ],
+        [
+          88,
+          57.3,
+          0
+        ],
+        [
+          88,
+          54.7,
+          0
+        ]
+      ],
+      "worldPoint": [
+        -76.91259411183697,
+        56.47867995826097,
+        -91
+      ],
+      "status": "must retain physical closure at omitted edge before isolated mounting; not installed"
+    },
+    {
+      "a": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+      "b": "uw.c.connected.mine-m1",
+      "kind": "r5-recast-seam",
+      "point": [
+        0,
+        10.5,
+        0
+      ],
+      "source": "R4 affected seam",
+      "localRouteGap": [
+        0,
+        0
+      ],
+      "samples": 68,
+      "rays": 510,
+      "failed": 0,
+      "route": [
+        [
+          -1.65,
+          10.5,
+          0
+        ],
+        [
+          1.65,
+          10.5,
+          0
+        ],
+        [
+          -1.65,
+          10.5,
+          0
+        ]
+      ],
+      "worldPoint": [
+        -50.52902019243472,
+        -39.010361440422244,
+        -91
+      ],
+      "status": "must retain physical closure at omitted edge before isolated mounting; not installed"
+    }
+  ],
+  "offline": {
+    "sourceAudit": "assets-source/world-v4/underground/native-assembly/mine-camp-return-connected/route-audit.json",
+    "sourceAuditSha256": "1f7ce5dfae9d2b5158231ab2592dc202428e31409d970ee2b87d75a24a7994df",
+    "historicalConnector108": 108,
+    "routes": [
+      {
+        "id": "mine-camp-recall-and-return",
+        "points": [
+          [
+            -50.405343077297076,
+            -38.423246484735344,
+            -91
+          ],
+          [
+            -42.34571774082734,
+            -0.16292187247237866,
+            -91
+          ],
+          [
+            -32.18358144701767,
+            48.07835698646787,
+            -91
+          ],
+          [
+            -49.30776765455225,
+            51.68560617798246,
+            -91
+          ],
+          [
+            -49.51389617978165,
+            50.70708125183763,
+            -91
+          ],
+          [
+            -53.03658591390305,
+            51.44914394266349,
+            -91
+          ],
+          [
+            -59.88626039691688,
+            52.89204361926932,
+            -91
+          ],
+          [
+            -66.05096743162933,
+            54.19065332821457,
+            -91
+          ],
+          [
+            -65.63871038117051,
+            56.147703180504244,
+            -91
+          ],
+          [
+            -66.05096743162933,
+            54.19065332821457,
+            -91
+          ],
+          [
+            -67.22519734300313,
+            54.43800755848986,
+            -91
+          ],
+          [
+            -66.05096743162933,
+            54.19065332821457,
+            -91
+          ],
+          [
+            -65.63871038117051,
+            56.147703180504244,
+            -91
+          ],
+          [
+            -66.05096743162933,
+            54.19065332821457,
+            -91
+          ],
+          [
+            -59.88626039691688,
+            52.89204361926932,
+            -91
+          ],
+          [
+            -53.03658591390305,
+            51.44914394266349,
+            -91
+          ],
+          [
+            -49.51389617978165,
+            50.70708125183763,
+            -91
+          ],
+          [
+            -49.30776765455225,
+            51.68560617798246,
+            -91
+          ],
+          [
+            -32.18358144701767,
+            48.07835698646787,
+            -91
+          ],
+          [
+            -42.34571774082734,
+            -0.16292187247237866,
+            -91
+          ],
+          [
+            -50.405343077297076,
+            -38.423246484735344,
+            -91
+          ]
+        ],
+        "flatSamples": 1064,
+        "failures": []
+      },
+      {
+        "id": "mine-camp-station-service-return",
+        "points": [
+          [
+            -50.405343077297076,
+            -38.423246484735344,
+            -91
+          ],
+          [
+            -42.34571774082734,
+            -0.16292187247237866,
+            -91
+          ],
+          [
+            -32.18358144701767,
+            48.07835698646787,
+            -91
+          ],
+          [
+            -49.30776765455225,
+            51.68560617798246,
+            -91
+          ],
+          [
+            -49.51389617978165,
+            50.70708125183763,
+            -91
+          ],
+          [
+            -53.03658591390305,
+            51.44914394266349,
+            -91
+          ],
+          [
+            -59.88626039691688,
+            52.89204361926932,
+            -91
+          ],
+          [
+            -62.08070939443727,
+            49.26652385001116,
+            -91
+          ],
+          [
+            -76.36717331615182,
+            52.276000318360474,
+            -91
+          ],
+          [
+            -74.71814511431658,
+            60.10419972751913,
+            -91
+          ],
+          [
+            -60.43168119260203,
+            57.09472325916982,
+            -91
+          ],
+          [
+            -59.93518664322413,
+            52.902350045530795,
+            -91
+          ],
+          [
+            -60.43168119260203,
+            57.09472325916982,
+            -91
+          ],
+          [
+            -74.71814511431658,
+            60.10419972751913,
+            -91
+          ],
+          [
+            -76.36717331615182,
+            52.276000318360474,
+            -91
+          ],
+          [
+            -62.08070939443727,
+            49.26652385001116,
+            -91
+          ],
+          [
+            -59.88626039691688,
+            52.89204361926932,
+            -91
+          ],
+          [
+            -53.03658591390305,
+            51.44914394266349,
+            -91
+          ],
+          [
+            -49.51389617978165,
+            50.70708125183763,
+            -91
+          ],
+          [
+            -49.30776765455225,
+            51.68560617798246,
+            -91
+          ],
+          [
+            -32.18358144701767,
+            48.07835698646787,
+            -91
+          ],
+          [
+            -42.34571774082734,
+            -0.16292187247237866,
+            -91
+          ],
+          [
+            -50.405343077297076,
+            -38.423246484735344,
+            -91
+          ]
+        ],
+        "flatSamples": 1336,
+        "failures": []
+      }
+    ],
+    "scope": "actual selected v2 sidecars and original route samples only; not host, no accepted transfer"
+  },
+  "entryAndReturn": {
+    "originalEntry": {
+      "east": -119,
+      "north": 189,
+      "height": -90
+    },
+    "originalSideSocket": [
+      -70.6268452297298,
+      76.61544635684366,
+      -91
+    ],
+    "conditionalConnection": {
+      "adapter": {
+        "path": "assets-source/world-v4/underground/r4/legacy-bridge/mine/adapter.json",
+        "bytes": 6709,
+        "sha256": "61241bc7bb433e21d11e03c4e0eab3fdd22ca6e2d901bdfdacb345f2359d6617"
+      },
+      "sourceOldFoot": [
+        -100,
+        -72.5,
+        -91
+      ],
+      "oldBoundary": [
+        -70.6268452297298,
+        76.61544635684366,
+        -91
+      ],
+      "newBoundary": [
+        -73.10038753248266,
+        64.87314724310568,
+        -91
+      ],
+      "length": 12,
+      "oldClosedRays": 9,
+      "openTrial": {
+        "rays": 2010,
+        "byType": {
+          "support": 402,
+          "headroom": 402,
+          "sweep": 1206
+        },
+        "failed": 0
+      },
+      "replacement": {
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "oldPack": "r4-return-station-rear-linked",
+        "newPack": "r4-legacy-mouth-mine",
+        "localOffset": [
+          79,
+          38,
+          0
+        ]
+      },
+      "segments": [
+        {
+          "pack": "r4-legacy-bridge-mine-0",
+          "localToOld": {
+            "rotation": [
+              [
+                6.123233995736766e-17,
+                -1,
+                0
+              ],
+              [
+                1,
+                6.123233995736766e-17,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              -100,
+              -72.5,
+              -91
+            ]
+          },
+          "world": {
+            "rotation": [
+              [
+                -0.9785249261448328,
+                -0.20612852522940509,
+                0
+              ],
+              [
+                0.20612852522940509,
+                -0.9785249261448328,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              -70.6268452297298,
+              76.61544635684366,
+              -91
+            ]
+          },
+          "support": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/placement-support.json"
+        }
+      ],
+      "status": "excluded from selection, old wall closed, no approved actual passage"
+    },
+    "candidateInspectionEntry": [
+      -50.405343077297076,
+      -38.423246484735344,
+      -91
+    ],
+    "originalReturnSurvey": {
+      "world": {
+        "east": -124.5,
+        "north": 177.00000000000003,
+        "height": -89.35458276044781
+      },
+      "call": {
+        "east": -123.83645353074365,
+        "north": 178.59753124637282,
+        "height": -89.3705827604478
+      },
+      "previous": {
+        "east": -106.46516008777951,
+        "north": 181.55635919895352,
+        "height": -90.19
+      },
+      "path": [
+        {
+          "east": -106.46516008777951,
+          "north": 181.55635919895352,
+          "height": -90.19
+        },
+        {
+          "east": -107.53208257165332,
+          "north": 176.49150830763224,
+          "height": -90.19
+        },
+        {
+          "east": -123.88161442431178,
+          "north": 179.9355747784345,
+          "height": -89.35458276044781
+        },
+        {
+          "east": -124.5,
+          "north": 177.00000000000003,
+          "height": -89.35458276044781
+        }
+      ],
+      "planarOffset": 18.601501547168425,
+      "routeLength": 24.905223187429165,
+      "allFeetWithinPresence": true,
+      "axisError": 2.842170943040401e-14,
+      "productionReady": false,
+      "source": {
+        "surfaceAxis": {
+          "east": -124.5,
+          "north": 177
+        },
+        "oldBay": {
+          "minX": -6.8,
+          "maxX": -2,
+          "minZ": 14.2,
+          "maxZ": 17.4
+        },
+        "newBay": {
+          "minX": -14.97600600249972,
+          "maxX": -10.176006002499719,
+          "minZ": -2.508344791043722,
+          "maxZ": 0.6916552089562771
+        },
+        "offset": [
+          -8.176006002499719,
+          0.8354172395521862,
+          -16.70834479104372
+        ],
+        "dock": [
+          -12.87600600249972,
+          -89.35458276044781,
+          -0.9083447910437199
+        ],
+        "approach": [
+          -11.176006002499719,
+          -89.37058276044782,
+          -0.5883447910437205
+        ],
+        "rooms": [
+          {
+            "minX": -6.8,
+            "maxX": -2,
+            "minZ": 14.2,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -11.22600600249972,
+            "maxX": -6.8,
+            "minZ": 14.2,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -11.22600600249972,
+            "maxX": -8.52600600249972,
+            "minZ": -2.508344791043722,
+            "maxZ": 17.4
+          },
+          {
+            "minX": -14.97600600249972,
+            "maxX": -10.176006002499719,
+            "minZ": -2.508344791043722,
+            "maxZ": 0.6916552089562771
+          }
+        ],
+        "path": [
+          [
+            -4.7,
+            15.8
+          ],
+          [
+            -9.87600600249972,
+            15.8
+          ],
+          [
+            -9.87600600249972,
+            -0.9083447910437199
+          ],
+          [
+            -12.87600600249972,
+            -0.9083447910437199
+          ]
+        ],
+        "ceiling": 3.5,
+        "grade": 0.05,
+        "productionReady": false,
+        "required": [
+          "B-certified-surface-axis-and-roof",
+          "A-public-collision-and-entry-transfer",
+          "retire-original-return-station-fixtures",
+          "approved-real-west-wall-cut",
+          "single-original-lift-authority"
+        ]
+      }
+    },
+    "originalReturnAuthority": {
+      "host": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
+      "adapter": "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts",
+      "policy": "src/presence/underground-return-transport.ts",
+      "mineApproach": {
+        "east": -123.83645353074365,
+        "north": 178.59753124637282,
+        "height": -89.3705827604478
+      },
+      "surfaceApproach": "runtime top.survey.approach; host-derived only",
+      "departureGuard": "firstShaftPolicy.hasMineArrival; original mounted returnPort.supportsDeparture <=0.4m horizontal/0.035m vertical; real support on both domains; 25000ms original ride",
+      "status": "source contract only; no host or actual trip tested"
+    },
+    "returnRule": "walk back through same approved side socket to original mine route and original sole return-shaft owner; no new cage, no candidate recall grant, no invented shortcut",
+    "oldWireDecision": "versioned wire origin, old geometry/checkpoint remains world ENH"
+  },
+  "activities": [
+    {
+      "id": "first-shaft",
+      "owner": "src/presence/underground-first-shaft-runtime.ts",
+      "domain": "west",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "first-shaft",
+          "operation": [
+            "crank",
+            "release",
+            "depart"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "wrong domain/revision, closed well, no certified departure or existing receipt",
+      "return": "original mine pool through sole router",
+      "enable": false
+    },
+    {
+      "id": "return-shaft",
+      "owner": "src/presence/underground-return-transport.ts",
+      "domain": [
+        "west",
+        "underground/mine"
+      ],
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "return-shaft",
+          "operation": "depart",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "stale revision, ineligible, active trip, unsafe landing",
+      "return": "same original return cage, no second shaft",
+      "enable": false
+    },
+    {
+      "id": "interlayer-lift",
+      "owner": "src/presence/underground-interlayer-transport.ts",
+      "domain": [
+        "underground/mine",
+        "underground/mine-2"
+      ],
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "lift",
+          "operation": [
+            "depart",
+            "arrive"
+          ],
+          "targetDomain": "opposite original layer",
+          "tripId": "existing receipt on arrive"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "wrong target/rider, no receipt, early arrival, unsafe landing",
+      "return": "same cabin via original lift policy",
+      "enable": false
+    },
+    {
+      "id": "local-door",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "domain": [
+        "underground/mine",
+        "underground/warrior-city"
+      ],
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "reject": "always reject until identity and ownership approved",
+      "return": "exterior route; never remove closed leaf",
+      "enable": false
+    },
+    {
+      "id": "crystal-gate",
+      "owner": "src/presence/mounted-crystal-runtime.ts",
+      "domain": [
+        "underground/mine",
+        "underground/crystal"
+      ],
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "crystal-gate",
+          "operation": [
+            "open-mine",
+            "open-crystal"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "closed or wrong side/revision/uncleared/no reach",
+      "return": "old gate traversal router only",
+      "enable": false
+    },
+    {
+      "id": "mining",
+      "owner": "src/presence/underground-gameplay-runtime.ts",
+      "domain": [
+        "underground/mine",
+        "underground/mine-2"
+      ],
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "mining",
+          "operation": [
+            "strike",
+            "pickup"
+          ],
+          "targetId": "host registered ID"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "unregistered decorative ore, stale sequence, wrong reach/slot",
+      "return": "walk original route; no reward from new decorative ore",
+      "enable": false
+    },
+    {
+      "id": "pickaxe",
+      "owner": "src/presence/underground-gameplay-runtime.ts",
+      "domain": "underground/mine",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "pickaxe",
+          "operation": "claim",
+          "siteId": "original undergroundCampPickaxe.siteId"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "no arrival, wrong site, duplicate grant, no reach",
+      "return": "original camp exit",
+      "enable": false
+    },
+    {
+      "id": "mine-combat",
+      "owner": "src/presence/mounted-mine-combat-runtime.ts",
+      "domain": "underground/mine",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "combat",
+          "operation": "strike",
+          "targetId": "host registered mine1 target"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "reject": "invalid target, dead/down, cooldown or bad sight",
+      "return": "original recovery fire/route",
+      "enable": false
+    },
+    {
+      "id": "cart",
+      "owner": "src/presence/underground-mainline-cart.ts",
+      "domain": "underground/mine",
+      "wire": {
+        "kind": null,
+        "reason": "original reducer exists; pinned server whitelist has no cart event"
+      },
+      "reject": "no registered wire, wrong revision/foot/rider, excessive speed",
+      "return": "stopped own rider leaves at certified foot; no eject",
+      "enable": false
+    },
+    {
+      "id": "turnout",
+      "owner": "src/presence/underground-mainline-cart.ts",
+      "domain": "underground/mine",
+      "wire": {
+        "kind": null,
+        "reason": "switchTurnout reducer exists but no accepted wire"
+      },
+      "reject": "wrong revision, occupied or rolling cart, invalid branch",
+      "return": "original walking track and repaired mainline",
+      "enable": false
+    }
+  ],
+  "dynamic": [
+    {
+      "instanceId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.door-leaf.i00",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "activityId": "local-door",
+      "closedCollisionBoxes": 1,
+      "enabled": false,
+      "rejection": "always reject until identity and ownership approved"
+    },
+    {
+      "instanceId": "uw.c.connected.camp-canteen.uw.c.native-fusion.camp-canteen.shell.door-leaf.i00",
+      "chunkId": "uw.c.connected.camp-canteen",
+      "assetId": "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+      "activityId": "local-door",
+      "closedCollisionBoxes": 1,
+      "enabled": false,
+      "rejection": "always reject until identity and ownership approved"
+    },
+    {
+      "instanceId": "uw.c.connected.camp-tool-house.uw.c.native-fusion.camp-tool-house.shell.door-leaf.i00",
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "assetId": "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+      "activityId": "local-door",
+      "closedCollisionBoxes": 1,
+      "enabled": false,
+      "rejection": "always reject until identity and ownership approved"
+    },
+    {
+      "instanceId": "uw.c.connected.camp-infirmary.uw.c.native-fusion.camp-infirmary.shell.door-leaf.i00",
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "activityId": "local-door",
+      "closedCollisionBoxes": 1,
+      "enabled": false,
+      "rejection": "always reject until identity and ownership approved"
+    },
+    {
+      "instanceId": "uw.c.connected.r4-return-station-rear-linked.uw.c.native-fusion.r4-return-station-rear-linked.shell.cage.i00",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.cage",
+      "activityId": "return-shaft",
+      "closedCollisionBoxes": 0,
+      "enabled": false,
+      "rejection": "stale revision, ineligible, active trip, unsafe landing"
+    },
+    {
+      "instanceId": "uw.c.connected.r4-return-station-rear-linked.uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate.i00",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate",
+      "activityId": "return-shaft",
+      "closedCollisionBoxes": 1,
+      "enabled": false,
+      "rejection": "stale revision, ineligible, active trip, unsafe landing"
+    }
+  ],
+  "admissionChecklist": [
+    "total-control approves exact isolated host, registry hash and test fixture; original first-shaft authority and valid accepted foot",
+    "AB implements versioned mine wire origin or approves other legal layout; old client cannot enter negative-local expansion",
+    "AB verifies real old route from original pool to side socket and original return shaft; current wall remains closed until specifically authorized",
+    "separate approval of conditional R4 mouth replacement and exact 12m bridge; recheck real wall cut and continuous support; no duplicate replacement",
+    "AB closes two omitted frontiers and denies all unbound dynamic doors, ore, new rail actions, crystal seams",
+    "two visitors: accepted old entry, physical V/S, scope, denial, return, release and restore; no production registry/ledger changes"
+  ],
+  "blocking": "No isolated host or side-wall opening authorized, no versioned wire implementation, no approved new activities; candidate route samples are not production readiness.",
+  "selection": {
+    "chunkIds": [
+      "uw.c.connected.mine-m1",
+      "uw.c.connected.mine-camp-link",
+      "uw.c.connected.camp-campus-return-linked",
+      "uw.c.connected.camp-dormitory",
+      "uw.c.connected.camp-canteen",
+      "uw.c.connected.camp-tool-house",
+      "uw.c.connected.camp-infirmary",
+      "uw.c.connected.camp-return-link",
+      "uw.c.connected.r4-return-station-rear-linked"
+    ],
+    "chunkDigests": [
+      {
+        "id": "uw.c.connected.mine-m1",
+        "sha256": "d3fb640a7b7d11b6aafbba68444bdeaeb13d3288380205171494c83cf422c7a4",
+        "instances": 173,
+        "assets": [
+          "uw.c.native-fusion.mine-m1.shell.crystal",
+          "uw.c.native-fusion.mine-m1.shell.entry-apron",
+          "uw.c.native-fusion.mine-m1.shell.gold",
+          "uw.c.native-fusion.mine-m1.shell.haul-east",
+          "uw.c.native-fusion.mine-m1.shell.haul-west",
+          "uw.c.native-fusion.mine-m1.shell.iron",
+          "uw.c.native-fusion.mine-m1.shell.shaft",
+          "uw.c.native-fusion.mine-m1.shell.store",
+          "uw.c.native-vki.prop-crystals",
+          "uw.c.native-vki.prop-mine-set-lamp",
+          "uw.c.native-vki.prop-mine-set",
+          "uw.c.native-vki.prop-mine-cart-ore",
+          "uw.c.native-vki.prop-vein-gold",
+          "uw.c.native-vki.prop-vein-iron",
+          "uw.c.native-vki.overlay-track-straight",
+          "uw.c.native-vki.overlay-track-tee",
+          "uw.c.native-vki.overlay-track-end",
+          "uw.c.native-vki.overlay-track-curve",
+          "uw.c.native-vki.rock-cave-ffoo-c",
+          "uw.c.native-vki.rock-cave-ffoo-a",
+          "uw.c.native-vki.rock-cave-ffoo-b"
+        ]
+      },
+      {
+        "id": "uw.c.connected.mine-camp-link",
+        "sha256": "42003f5e8d523fde0187679bbf00fb30615b03a58a077e23243aba141cb9b9cc",
+        "instances": 11,
+        "assets": [
+          "uw.c.native-fusion.mine-camp-link.shell.passage",
+          "uw.c.native-vki.rock-cave-ffoo-a",
+          "uw.c.native-vki.rock-cave-ffoo-b",
+          "uw.c.native-vki.prop-mine-set-lamp"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-campus-return-linked",
+        "sha256": "5d3286766b11fbafdddad1a0c03b2a9ca017e9b195b28e3fda7e729f68c935fd",
+        "instances": 81,
+        "assets": [
+          "uw.c.native-fusion.camp-campus-return-linked.shell.alleys",
+          "uw.c.native-fusion.camp-campus-return-linked.shell.ceiling",
+          "uw.c.native-fusion.camp-campus-return-linked.shell.rear",
+          "uw.c.native-fusion.camp-campus-return-linked.shell.shell",
+          "uw.c.native-fusion.camp-campus-return-linked.shell.street",
+          "uw.c.native-vki.rock-cave-ffoo-b",
+          "uw.c.native-vki.rock-cave-ffoo-c",
+          "uw.c.native-vki.rock-cave-ffoo-a",
+          "uw.c.native-vki.prop-mine-bench",
+          "uw.c.native-vki.prop-mine-orepile",
+          "uw.c.native-vki.prop-mine-lanternpole"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-dormitory",
+        "sha256": "51956510cf6e3ff086d49f07521000280e56e1819685c3be24b637a17a97c78d",
+        "instances": 7,
+        "assets": [
+          "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+          "uw.c.native-fusion.camp-dormitory.shell.facade",
+          "uw.c.native-fusion.camp-dormitory.shell.lower",
+          "uw.c.native-fusion.camp-dormitory.shell.porch",
+          "uw.c.native-fusion.camp-dormitory.shell.roof",
+          "uw.c.native-fusion.camp-dormitory.shell.stair",
+          "uw.c.native-fusion.camp-dormitory.shell.upper"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-canteen",
+        "sha256": "7c5251b58875a03f3c60f4e3ea163cb4b7451fbaf9d004e1ea0a3c3c9c245f0b",
+        "instances": 4,
+        "assets": [
+          "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+          "uw.c.native-fusion.camp-canteen.shell.facade",
+          "uw.c.native-fusion.camp-canteen.shell.interior",
+          "uw.c.native-fusion.camp-canteen.shell.porch"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-tool-house",
+        "sha256": "6dc9a989fb0e6fc7360e2105c1f7550f6d6db230823d8302ddda162912f1739a",
+        "instances": 9,
+        "assets": [
+          "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+          "uw.c.native-fusion.camp-tool-house.shell.facade",
+          "uw.c.native-fusion.camp-tool-house.shell.interior",
+          "uw.c.native-fusion.camp-tool-house.shell.porch",
+          "uw.c.native-vki.prop-mine-bench",
+          "uw.c.native-vki.prop-mine-toolrack"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-infirmary",
+        "sha256": "69352a5f1b81f157d0b22980680a87eda9421ef0d4dfeb2099b224f2c719f0b9",
+        "instances": 4,
+        "assets": [
+          "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+          "uw.c.native-fusion.camp-infirmary.shell.facade",
+          "uw.c.native-fusion.camp-infirmary.shell.interior",
+          "uw.c.native-fusion.camp-infirmary.shell.porch"
+        ]
+      },
+      {
+        "id": "uw.c.connected.camp-return-link",
+        "sha256": "a0c49c733b421c85d9d2ade555b963b1e285a3c3e4b510ee1caecefe681cff0d",
+        "instances": 11,
+        "assets": [
+          "uw.c.native-fusion.camp-return-link.shell.passage",
+          "uw.c.native-vki.rock-cave-ffoo-a",
+          "uw.c.native-vki.rock-cave-ffoo-b",
+          "uw.c.native-vki.rock-cave-ffoo-c",
+          "uw.c.native-vki.prop-mine-set-lamp"
+        ]
+      },
+      {
+        "id": "uw.c.connected.r4-return-station-rear-linked",
+        "sha256": "4b67bdd4d384d314381536e1a07291dc817a3f4fca182903d8c2713c48d65b52",
+        "instances": 18,
+        "assets": [
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.cage",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.ceiling",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.east-bay",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.hoist",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.rear-service",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.recall-post",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-rail",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-well",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.shell",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.waiting",
+          "uw.c.native-fusion.r4-return-station-rear-linked.shell.west-bay",
+          "uw.c.native-vki.prop-mine-bench",
+          "uw.c.native-vki.prop-mine-toolrack",
+          "uw.c.native-vki.prop-mine-lanternpole"
+        ]
+      }
+    ],
+    "uniqueAssetIds": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.alleys",
+      "uw.c.native-fusion.camp-campus-return-linked.shell.ceiling",
+      "uw.c.native-fusion.camp-campus-return-linked.shell.rear",
+      "uw.c.native-fusion.camp-campus-return-linked.shell.shell",
+      "uw.c.native-fusion.camp-campus-return-linked.shell.street",
+      "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+      "uw.c.native-fusion.camp-canteen.shell.facade",
+      "uw.c.native-fusion.camp-canteen.shell.interior",
+      "uw.c.native-fusion.camp-canteen.shell.porch",
+      "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "uw.c.native-fusion.camp-dormitory.shell.facade",
+      "uw.c.native-fusion.camp-dormitory.shell.lower",
+      "uw.c.native-fusion.camp-dormitory.shell.porch",
+      "uw.c.native-fusion.camp-dormitory.shell.roof",
+      "uw.c.native-fusion.camp-dormitory.shell.stair",
+      "uw.c.native-fusion.camp-dormitory.shell.upper",
+      "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "uw.c.native-fusion.camp-infirmary.shell.facade",
+      "uw.c.native-fusion.camp-infirmary.shell.interior",
+      "uw.c.native-fusion.camp-infirmary.shell.porch",
+      "uw.c.native-fusion.camp-return-link.shell.passage",
+      "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+      "uw.c.native-fusion.camp-tool-house.shell.facade",
+      "uw.c.native-fusion.camp-tool-house.shell.interior",
+      "uw.c.native-fusion.camp-tool-house.shell.porch",
+      "uw.c.native-fusion.mine-camp-link.shell.passage",
+      "uw.c.native-fusion.mine-m1.shell.crystal",
+      "uw.c.native-fusion.mine-m1.shell.entry-apron",
+      "uw.c.native-fusion.mine-m1.shell.gold",
+      "uw.c.native-fusion.mine-m1.shell.haul-east",
+      "uw.c.native-fusion.mine-m1.shell.haul-west",
+      "uw.c.native-fusion.mine-m1.shell.iron",
+      "uw.c.native-fusion.mine-m1.shell.shaft",
+      "uw.c.native-fusion.mine-m1.shell.store",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.cage",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.ceiling",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.east-bay",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.hoist",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.rear-service",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.recall-post",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-rail",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shaft-well",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.shell",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.waiting",
+      "uw.c.native-fusion.r4-return-station-rear-linked.shell.west-bay",
+      "uw.c.native-vki.overlay-track-curve",
+      "uw.c.native-vki.overlay-track-end",
+      "uw.c.native-vki.overlay-track-straight",
+      "uw.c.native-vki.overlay-track-tee",
+      "uw.c.native-vki.prop-crystals",
+      "uw.c.native-vki.prop-mine-bench",
+      "uw.c.native-vki.prop-mine-cart-ore",
+      "uw.c.native-vki.prop-mine-lanternpole",
+      "uw.c.native-vki.prop-mine-orepile",
+      "uw.c.native-vki.prop-mine-set",
+      "uw.c.native-vki.prop-mine-set-lamp",
+      "uw.c.native-vki.prop-mine-toolrack",
+      "uw.c.native-vki.prop-vein-gold",
+      "uw.c.native-vki.prop-vein-iron",
+      "uw.c.native-vki.rock-cave-ffoo-a",
+      "uw.c.native-vki.rock-cave-ffoo-b",
+      "uw.c.native-vki.rock-cave-ffoo-c"
+    ],
+    "instances": 318,
+    "resources": {
+      "visual": 96,
+      "support": 63,
+      "visualBytes": 10032512,
+      "supportBytes": 123325
+    },
+    "visualUris": [
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/alleys-lod0-ba0a37bcabd1.glb",
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/ceiling-lod0-3916c41910d9.glb",
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/rear-lod0-f005918b2ce1.glb",
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/shell-lod0-48dd0b38f195.glb",
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/street-lod0-86e3077d0edb.glb",
+      "/models/world-v4/underground/native-fusion/camp-campus-return-linked/street-lod1-efc5a4dc16d5.glb",
+      "/models/world-v4/underground/native-fusion/camp-canteen/door-leaf-lod0-c0f94956b366.glb",
+      "/models/world-v4/underground/native-fusion/camp-canteen/facade-lod0-1f60283b9a9f.glb",
+      "/models/world-v4/underground/native-fusion/camp-canteen/interior-lod0-d84b89f652e6.glb",
+      "/models/world-v4/underground/native-fusion/camp-canteen/interior-lod1-e00e2980ff3d.glb",
+      "/models/world-v4/underground/native-fusion/camp-canteen/porch-lod0-f9cfb0b2e239.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/facade-lod0-af9503f7ace6.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod0-5a0ea859473d.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod1-a3fdb12548b2.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/porch-lod0-bee5bb5013e3.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/roof-lod0-488afb62d2b6.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/stair-lod0-495403e24438.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod0-42ac9f01acac.glb",
+      "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod1-32aeb2578623.glb",
+      "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb",
+      "/models/world-v4/underground/native-fusion/camp-infirmary/facade-lod0-1f60283b9a9f.glb",
+      "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod0-8f3ad680b6d5.glb",
+      "/models/world-v4/underground/native-fusion/camp-infirmary/interior-lod1-85d623d89f0f.glb",
+      "/models/world-v4/underground/native-fusion/camp-infirmary/porch-lod0-f9cfb0b2e239.glb",
+      "/models/world-v4/underground/native-fusion/camp-return-link/passage-lod0-741e8ecd8748.glb",
+      "/models/world-v4/underground/native-fusion/camp-tool-house/door-leaf-lod0-c0f94956b366.glb",
+      "/models/world-v4/underground/native-fusion/camp-tool-house/facade-lod0-1f60283b9a9f.glb",
+      "/models/world-v4/underground/native-fusion/camp-tool-house/interior-lod0-07832ed1b539.glb",
+      "/models/world-v4/underground/native-fusion/camp-tool-house/interior-lod1-214423c1b2d9.glb",
+      "/models/world-v4/underground/native-fusion/camp-tool-house/porch-lod0-f9cfb0b2e239.glb",
+      "/models/world-v4/underground/native-fusion/mine-camp-link/passage-lod0-3bb3164e0f04.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/crystal-lod0-ec05c45d84a7.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/entry-apron-lod0-e6f307d89842.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/gold-lod0-9a9dc41eeeba.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/haul-east-lod0-19dea99f0948.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/haul-east-lod1-0a91d48108e5.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/haul-west-lod0-aef2e02de1d5.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/haul-west-lod1-62298e54bc91.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/iron-lod0-ba0025b0b414.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/shaft-lod0-5b824d6d2f08.glb",
+      "/models/world-v4/underground/native-fusion/mine-m1/store-lod0-f24d9eacfc6c.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/cage-lod0-98edba9e6aa1.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/ceiling-lod0-a530fd60ffee.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/east-bay-lod0-724eb43dfcfa.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/hoist-lod0-0b199ca9c14e.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/landing-gate-lod0-c42f0848f9df.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/rear-service-lod0-35425a92b1a1.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/recall-post-lod0-80971de8e357.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-rail-lod0-52d3601e8b8f.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shaft-well-lod0-61820841e560.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/shell-lod0-215925289693.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/waiting-lod0-db0ca0614612.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/waiting-lod1-20d9f8a37665.glb",
+      "/models/world-v4/underground/native-fusion/r4-return-station-rear-linked/west-bay-lod0-cbb2073e9872.glb",
+      "/models/world-v4/underground/native-materials/T_VKI_Boards_NS_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_Boards_NS_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_Boards_NS_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveFloor_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveFloor_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveFloor_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_Flagstone_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_Flagstone_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_Flagstone_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_PlasterIn_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_PlasterIn_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_PlasterIn_R.png",
+      "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+      "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+      "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+      "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+      "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+      "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+      "/models/world-v4/underground/native-vki/compiled/overlay_track_curve-68b03eb76f5a.glb",
+      "/models/world-v4/underground/native-vki/compiled/overlay_track_end-eaaa7af35b33.glb",
+      "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb",
+      "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_set-548bdb59fe86.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_vein_gold-abdb20d92232.glb",
+      "/models/world-v4/underground/native-vki/compiled/prop_vein_iron-4d0920b7ae0b.glb",
+      "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb",
+      "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb",
+      "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+    ],
+    "supportUris": [
+      "/models/world-v4/underground/c6-pre/collision/03a64cb76e7bb337efe45d1d55ae4ac29920cf52dafda54105350e6652c9590a.json",
+      "/models/world-v4/underground/c6-pre/collision/0584fb07e7f11fa89e8c3fd1d7e3e721582648205931493aee1eb8395664ce36.json",
+      "/models/world-v4/underground/c6-pre/collision/08dece535d9c0f068aa96b99c1a0aec78247a4b18e648a08c182b14fadaf976f.json",
+      "/models/world-v4/underground/c6-pre/collision/0b3b308a6c8cd7037a70393b854ae41cd2e1220139ddf2aba7d0c79945fe78e8.json",
+      "/models/world-v4/underground/c6-pre/collision/0b7bccf8a2ef995ed78634cb6a4cf92a2b422eea36c9ea2696133574a0c39568.json",
+      "/models/world-v4/underground/c6-pre/collision/0cb8f379a53736153a0941abd7541b27c7247fcdc87e53f6cdfb773c55a6d636.json",
+      "/models/world-v4/underground/c6-pre/collision/0fb2decc353ce7e23ae3aea275667056fe1441cb0e4c52c2a710f4de9a0e7e9c.json",
+      "/models/world-v4/underground/c6-pre/collision/12e92949a511762d49316e7359136704c302574d345190b7a35f1ce3e1cfe742.json",
+      "/models/world-v4/underground/c6-pre/collision/13b817935e4e5ec9b023335dbe4e13ab7359e99356ec8113bc92a6dbf40470cf.json",
+      "/models/world-v4/underground/c6-pre/collision/1b987db4e9a5d4365a89e9ee1cb44c281a0283d505b85ebc80e8263cefedff92.json",
+      "/models/world-v4/underground/c6-pre/collision/1cc7ee1a6a45a647eb9ca98db9924c9ba715f8080f1f7fdff6840af12340a9cf.json",
+      "/models/world-v4/underground/c6-pre/collision/1d37dcedf7a42c7260eabb94565ca4160f99f812c7269d0ceb760c336875d943.json",
+      "/models/world-v4/underground/c6-pre/collision/1f57b36c01de81b6432926a3aa23a77a91b75105df1ecd6e938772315aaf877d.json",
+      "/models/world-v4/underground/c6-pre/collision/2216847a42f2176c81a5c91a762e7fbabffcd3725f0a0924ff5ee78b5614cd9d.json",
+      "/models/world-v4/underground/c6-pre/collision/26a6617021ac8157b4315c7e3f3e4e0709d815cb216375a98cc03d711faa7fe4.json",
+      "/models/world-v4/underground/c6-pre/collision/3429d8dd0437da4b0a59a1295fe01ce22c25cd484a654b8e84dbe65b215886a6.json",
+      "/models/world-v4/underground/c6-pre/collision/3a2151ad4ed8cd5dd60c196905ee67be7528ea374b0a8c191eadad701bc3be5b.json",
+      "/models/world-v4/underground/c6-pre/collision/41d05e61a7c1dc2a6f307ec1a4c7b24255f7d558667b6fe3895a18bac4b44224.json",
+      "/models/world-v4/underground/c6-pre/collision/47b6c16f6288f6f98ea4a5bd32b797fbe9aeaaaaf869e08553b417813f14107a.json",
+      "/models/world-v4/underground/c6-pre/collision/48a349a0fbb24d2062d3f7b338f8c7b045941def614936689fc036a83abfc94d.json",
+      "/models/world-v4/underground/c6-pre/collision/492c6766edb7e47db9ce25a4487d4b2163ec3267ac946039692e7ac99eddd3fa.json",
+      "/models/world-v4/underground/c6-pre/collision/4a673c0ed64825878e23017a2a38ddb3da1b8fe0283e5ced98104aa8f058ca6e.json",
+      "/models/world-v4/underground/c6-pre/collision/4c1d9810eab0b72f553b4ebba026b21946fcd82b3a5f16f2a22b0f78a47d452e.json",
+      "/models/world-v4/underground/c6-pre/collision/4fe58cf8cc5e39874b6bd6a623fe321703afaa58fc495764362ef40b84066b41.json",
+      "/models/world-v4/underground/c6-pre/collision/50f63383d7eb942af0e08cfc3df5749ec27fc541914d180681a7c0639e517db5.json",
+      "/models/world-v4/underground/c6-pre/collision/53d4b184a05a75b0b0ce07bf9435c91f1010ef06bca18d9dfaee016fad4d270f.json",
+      "/models/world-v4/underground/c6-pre/collision/58e9436c35cbab57152cb550b3dfbeed682e09584b9230869f9cd830f9110111.json",
+      "/models/world-v4/underground/c6-pre/collision/5a738159cfff25788c1842c61c90f9617cbb55ffc2b4ccfe3f53f95a967fb926.json",
+      "/models/world-v4/underground/c6-pre/collision/5f5cff7d8575c85f7cbc0be7b0799068a02d590f6c56f635bdabc8d4b032decc.json",
+      "/models/world-v4/underground/c6-pre/collision/61d5d6cd3ce1d9f0284fe8943af8f8c9fe2075a3db66962ebab3af8cdb2e3c27.json",
+      "/models/world-v4/underground/c6-pre/collision/6530106b2b54c106f88b5b2a1b38d64e7a486073837d0d707ffbb6a5dd97034b.json",
+      "/models/world-v4/underground/c6-pre/collision/65d328ccc7672c6dd9f10188e1c9ec69eb90d534d8fce87ec066ab503468a3e7.json",
+      "/models/world-v4/underground/c6-pre/collision/6be2e7cd96e3b931079096a9bbe421bbe0f7c836d6af985cfb9147d68219b8b8.json",
+      "/models/world-v4/underground/c6-pre/collision/6ca4a10a1f861144d94d373a902fc60f9605b567ae53fd0d6a49282b6d8bada0.json",
+      "/models/world-v4/underground/c6-pre/collision/743b53a41eaf7f3c0ce2809f1f5fe9ade1bc7b73843f52ff4a78d72430864587.json",
+      "/models/world-v4/underground/c6-pre/collision/7cf749d23c2da1156d03fe164e1353df5e54ce2039463ddd7275a14bdc36c4c8.json",
+      "/models/world-v4/underground/c6-pre/collision/8158502bf771971bb813317171934a81c9777ecd5a034635b34b165a74ee1bdf.json",
+      "/models/world-v4/underground/c6-pre/collision/84181543e652f48ec708f9c7b6c2e969251c92f0a340870e2b7cd956e9590678.json",
+      "/models/world-v4/underground/c6-pre/collision/8c3c13744a93b158d8b18bfcfc894eb3ff6dd4d2bb3d9d17085823d08db56e71.json",
+      "/models/world-v4/underground/c6-pre/collision/921ec40fbfac7676fe4c1fa33e3e3dc51c00f108631156eb81edc5f85f5a8057.json",
+      "/models/world-v4/underground/c6-pre/collision/942184396abe01ee84b3da7994e3750e86d6cfe9dc8d4f08d5b25b1450cfe91d.json",
+      "/models/world-v4/underground/c6-pre/collision/9726453a81576dcaba6b65973f6290e8112fa82e55cf2a5f25fb8d9098abb681.json",
+      "/models/world-v4/underground/c6-pre/collision/9c4f087f14f113169dce03e8e570c0c0cfbc36122463e328a6c27ab790532a96.json",
+      "/models/world-v4/underground/c6-pre/collision/9cf030e0f238ea7468e833ad3e5fcd3d978dda38e1ee861058405b878cf72aa3.json",
+      "/models/world-v4/underground/c6-pre/collision/9d57df61c551e538ccf0e89fdc11b7464a8c611511065c0aa391198607d0acea.json",
+      "/models/world-v4/underground/c6-pre/collision/a0d747324006618b35c5e8f94df61d9063bbd44e59895a3b093f7acc9d9fde8a.json",
+      "/models/world-v4/underground/c6-pre/collision/a27c554838c6a548e87ff131a0c8fcdf7db9e5e9aaa23807147657ec5b78f7e3.json",
+      "/models/world-v4/underground/c6-pre/collision/aa7cd3f6c7c365782d4415de021620468582c4e94647cc9a96c9eadc92a61c28.json",
+      "/models/world-v4/underground/c6-pre/collision/b5ea2ff186a17b371837e1b37e874caac31920685823807a795f8de42bec2aec.json",
+      "/models/world-v4/underground/c6-pre/collision/b7d0847ef1d2671b8b6a82fd9efd6052397bd8bff331869eb0c6d26e7ddf2855.json",
+      "/models/world-v4/underground/c6-pre/collision/c74465266eed55be808da60650a961e5b9202f17c05fb515f4c1b14124891632.json",
+      "/models/world-v4/underground/c6-pre/collision/ccf8247182272f7b107e912b1c62e183c19947efbb547dd07023196cf0891d0b.json",
+      "/models/world-v4/underground/c6-pre/collision/cd5c1e805dc00c886d7d316ed677c25f5475e433aaef6c1995a777e8a5c5ff3c.json",
+      "/models/world-v4/underground/c6-pre/collision/cd7c278e5526c957b92033601cb36296212cf782115b493ae6ed8ad661db498c.json",
+      "/models/world-v4/underground/c6-pre/collision/d4978e474fd5cf09cc70add14e3beab190cc237a0805ad98a56c90c354e06ad3.json",
+      "/models/world-v4/underground/c6-pre/collision/d4e7c8edebee9c488ee9d1c384696346ba929b35af5cf1c9291d25be10bbae2e.json",
+      "/models/world-v4/underground/c6-pre/collision/d76be1c91402b2d5922f0d640ffaf7ffd7f73d734a23ad01899bb163a19fc9cb.json",
+      "/models/world-v4/underground/c6-pre/collision/dcedd1f6312576a26d70f6868940cead1d640de6c581d36083428d714e9909ea.json",
+      "/models/world-v4/underground/c6-pre/collision/dd6dfc7f761419a8ce2731477a3539938f210afbd8fb63335f45a59b5673b165.json",
+      "/models/world-v4/underground/c6-pre/collision/e1cb4d7919f86a7802e2fea428e85073c97579ab7681b8c137184a2eefc7b975.json",
+      "/models/world-v4/underground/c6-pre/collision/e67e328239a6e400d092d194cb5d42bcb58c8fe63614238f8a20767c59d9db6b.json",
+      "/models/world-v4/underground/c6-pre/collision/ecae40f7fb5b8229ca4111a5bec682c9232a9dcd96501429e41c3b0af3988589.json",
+      "/models/world-v4/underground/c6-pre/collision/f2ad826b419156fb032445c5b6c5d57b9254df02c94f60366c88499cefae39ad.json"
+    ],
+    "resourceHashSource": "registry-candidate.json resourceDependencies, all selected bytes verified",
+    "collisionCounts": {
+      "floors": 205,
+      "blockers": 814
+    },
+    "scope": "nine exact selected chunks, four building shells retained because campus cutouts and closed door blockers are real; no alternate registry"
+  }
+}

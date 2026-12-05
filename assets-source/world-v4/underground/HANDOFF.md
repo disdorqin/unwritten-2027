@@ -1,5 +1,8 @@
 # C 4.0 underground C6-fix offline handoff — 2026-12-05
 
+**最新有限收尾：** 总控CD联合阻塞收敛令后完成[坡道四端/相邻层](c6-pre/ramp-endpoint-review.json)、[五域坐标差分](c6-pre/domain-admission-final.json)、[矿井营地首件](c6-pre/first-item-mine-camp.json)。12/12精确端点双侧支撑，五域40角点/30边界/34旧脚位/8双向交接编码验证；勇士城保留原点，其他四域待版本化wire批准。首件9块63资产318实例、局部2400/2400，不含条件侧翼接驳，旧墙未开、两个省略邻块frontier尚待封闭、原唯一返程权限未改。D 2e131d3f0仅六门铰链位姿候选（门框及闭门射线仍待实质修复），AB 62f29c64d公共编译修复未在C独立重跑。本轮不重复286路线/504段，保持唯一registry及94块冻结。详见[C6-FIX-REVIEW.md](c6-pre/C6-FIX-REVIEW.md)。等待总控首件隔离挂载授权，不部署。
+
+
 **最新固定AB复验：** `fb73264e8`（AB 93a883a3f正式公布）全路线、平面探针、编译与S-only读数同75a6f8c7e逐字段一致；两栋真实上下层楼板/墙体scope隔离验证通过。见 [差分回执](c6-pre/ab-room-scope-fb73264e8.json)。未赋予实际房室/域授权；D门叶、公共compiler和正式R6仍HOLD。
 
 **最新续建：** 固定AB `75a6f8c7e`，全286/286路线、133561帧、504/504非平面段，51507平面点仅28原踏面告警、0无S，103/103离线回归。详见 [C6-FIX-REVIEW.md 最新续建](c6-pre/C6-FIX-REVIEW.md)。[固定D六门逐角度诊断](c6-pre/donor-leaf-sweep.json)确认闭位无碰撞、原开角均与已放置墙体盒接触，需D原始几何/门框复核及AB权威状态；未删墙、改门、升级donor。AB依赖/owner冲突拒绝与Float32端点三漏点仍未关闭。原94区块/唯一候选保持冻结；等待实质公共修复或正式R6另令，不挂载、不改存档/权限、不合主干、不部署。
