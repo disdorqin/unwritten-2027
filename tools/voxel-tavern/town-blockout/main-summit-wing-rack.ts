@@ -49,6 +49,14 @@ export function mountMainSummitWingRack(owner: Group) {
     addPart('rack-wing-plaque-tip', 67.94, north, .70, [.02, .025, .065], 'brass', false);
   }
 
+  // Q1 capture-only projection: the REAL authored frame colliders, kept in
+  // this group's local space so the opt-in adapter's single matrixWorld
+  // transform yields world AABBs. The wing cloth is dynamic (visibility is
+  // owned by setClaimed) and is deliberately NOT projected as a static solid.
+  group.userData.bQ1CaptureColliders = frameColliders.map((box, index) => ({
+    id: 'wing-rack/frame/' + index,
+    min: box.min.toArray(), max: box.max.toArray(),
+  }));
   const wing = createSnowWingVisual();
   wing.group.name = 'snow-wing-rack-cloth';
   // Turn the cloth toward the aisle and keep its span parallel to the hut's east wall.

@@ -76,6 +76,17 @@ export function mountR30CrystalSideArt(parent:Group){
   list.forEach((p,i)=>{matrix.compose(new Vector3(p.e,p.y,-p.n),q.setFromAxisAngle(axis,p.angle),new Vector3(p.w,p.h,p.d));mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,col.setHex(p.color))});
   mesh.computeBoundingSphere();group.add(mesh);batches.push(mesh);
  }
+ // Q1 capture-only projection: dry-stone shoulders/end stop AABBs in this
+ // group's local space. The conservative rotated bounds match blocks() below
+ // (|w*cos|+|d*sin| envelope); the centre aperture stays unblocked and no
+ // ore/reward authority is added. Never promoted unless AB mounts the host.
+ group.userData.bQ1CaptureColliders=bounds.map((p,i)=>{
+  const c=Math.abs(Math.cos(p.angle)),s=Math.abs(Math.sin(p.angle));
+  const w=p.w*c+p.d*s,d=p.w*s+p.d*c;
+  return {id:'crystal-side-art/'+i,
+   min:[p.e-w/2,p.y-p.h/2,-p.n-d/2],
+   max:[p.e+w/2,p.y+p.h/2,-p.n+d/2]};
+ });
  function blocks(e:number,n:number,y:number,r:number,h:number){
   return bounds.some(p=>{
    const de=e-p.e,dn=n-p.n,c=Math.cos(p.angle),s=Math.sin(p.angle),x=de*c+dn*s,z=-de*s+dn*c;
