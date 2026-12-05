@@ -1,7 +1,7 @@
 /** C-only offline replay of exact AB LocalWalkSim, no alternate physics. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
 const root=process.cwd(),base='assets-source/world-v4/underground/c6-pre',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),r=read(base+'/registry-candidate.json'),probe=read(base+'/support-route-probe.json');
-const ref=execFileSync('git',['rev-parse',process.argv[2]??r.referenceAB],{encoding:'utf8'}).trim(),dir=path.resolve('.evidence/c6-walk-pinned',ref);
+const ref=execFileSync('git',['rev-parse',process.argv[2]??r.referenceAB],{encoding:'utf8'}).trim(),dir=path.resolve('.evidence/c6-walk-pinned',ref),allRoutes=process.argv.includes('--all');
 const paths=['src/client/engine/player/walk-sim.ts','src/client/engine/physics/support.ts','src/client/engine/physics/collision-sidecar.ts','src/shared/world-v4/coordinates.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const sources=paths.map(p=>{const b=execFileSync('git',['show',ref+':'+p]),f=path.join(dir,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b);return {path:p,sha256:crypto.createHash('sha256').update(b).digest('hex')}});
 fs.writeFileSync(path.join(dir,'package.json'),'{"type":"module"}');
@@ -30,7 +30,7 @@ for(const p of contacts){assert.equal(p.blockers.length,1);const b=p.blockers[0]
 const routeKeys=new Set(contacts.map(c=>c.chunkId+'|'+c.routeId));
 for(const g of r.regions)for(const c of g.rooms)for(const q of c.routes){if(q.id==='inside-inspection-only')continue;
  const key=c.chunkId+'|'+q.id,nonflat=q.worldPoints.slice(1).filter((p,i)=>Math.abs(p[2]-q.worldPoints[i][2])>1e-5).length;
- if(!routeKeys.has(key)&&!nonflat&&c.pack!=='river-transfer')continue;
+ if(!allRoutes&&!routeKeys.has(key)&&!nonflat&&c.pack!=='river-transfer')continue;
  const result=replay(models.get(c.domainId).ix,q.worldPoints);
  routes.push({chunkId:c.chunkId,pack:c.pack,routeId:q.id,domainId:c.domainId,nonflatSegments:nonflat,points:q.worldPoints,...result})
 }
@@ -61,4 +61,4 @@ const wall=city.rows.find(c=>!c.walkable&&c.id.includes('.shell.outer.')&&c.topH
 assert.ok(wall);const wp=wall.polygon.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]),wallBlocked=city.ix.bodyBlocked({east:wp[0],north:wp[1],standH:wall.bottomH,radius:BODY_RADIUS,bodyHeight:1.8,supportHeight:wall.bottomH});assert.equal(wallBlocked,true);
 const counts={};for(const g of grouped.values())counts[g.rootCause]=(counts[g.rootCause]??0)+g.points.length;
 const report={candidateOnly:true,mountAllowed:false,referenceAB:ref,sources,constants:{dt,STEP_HEIGHT,BODY_RADIUS},counts,clusters:[...grouped.values()],fixtures,negative,highNegative,wallNegative:{collider:byId.get(wall.id),point:wp,blocked:wallBlocked},routes,summary:{routes:routes.length,passed:routes.filter(x=>x.pass).length,nonflatSegments:routes.reduce((n,x)=>n+x.nonflatSegments,0),nonflatReached:routes.reduce((n,x)=>n+x.nonflatReached,0),frames:routes.reduce((n,x)=>n+x.frames,0)},scope:'offline LocalWalkSim exact version; no input host, no authority, no donor support; failed route not force-completed'};
-fs.writeFileSync(base+(ref===r.referenceAB?'/walk-replay.json':'/walk-replay-'+ref.slice(0,9)+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({counts,summary:report.summary,failures:routes.filter(x=>!x.pass).map(x=>[x.pack,x.routeId,x.firstFailure?.segment,x.firstFailure?.horizontalError]),fixtures:fixtures.map(x=>[x.id,x.pairReplay.pass,x.fullReplay?.pass]),negative:negative.map(x=>[x.id,x.replay.pass,!!x.startSupport,!!x.endSupport])}));
+fs.writeFileSync(base+(allRoutes?'/walk-replay-'+ref.slice(0,9)+'-all.json':ref===r.referenceAB?'/walk-replay.json':'/walk-replay-'+ref.slice(0,9)+'.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({counts,summary:report.summary,failures:routes.filter(x=>!x.pass).map(x=>[x.pack,x.routeId,x.firstFailure?.segment,x.firstFailure?.horizontalError]),fixtures:fixtures.map(x=>[x.id,x.pairReplay.pass,x.fullReplay?.pass]),negative:negative.map(x=>[x.id,x.replay.pass,!!x.startSupport,!!x.endSupport])}));

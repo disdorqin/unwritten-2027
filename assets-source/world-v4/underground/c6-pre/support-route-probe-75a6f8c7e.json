@@ -1,0 +1,1522 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "75a6f8c7e97d08de967cb73af24d3c52c13a39df",
+  "groups": [
+    {
+      "group": "mine",
+      "domainId": "underground/mine",
+      "routeCount": 75,
+      "samples": 11661,
+      "supported": 11659,
+      "blocked": 2,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 36,
+      "problems": [
+        {
+          "chunkId": "uw.c.connected.camp-dormitory",
+          "pack": "camp-dormitory",
+          "routeId": "two-level-return",
+          "samples": 84,
+          "failed": 2,
+          "first": {
+            "point": [
+              -46.74281411482816,
+              10.011951270606545,
+              -91
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+              "topH": -91,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.stair.i00:uw.c.native-fusion.camp-dormitory.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -90.83333,
+                "bottomH": -90.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "crystal",
+      "domainId": "underground/crystal",
+      "routeCount": 2,
+      "samples": 324,
+      "supported": 324,
+      "blocked": 0,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "mine-2",
+      "domainId": "underground/mine-2",
+      "routeCount": 68,
+      "samples": 13223,
+      "supported": 13223,
+      "blocked": 0,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "warrior-city",
+      "domainId": "underground/warrior-city",
+      "routeCount": 73,
+      "samples": 12657,
+      "supported": 12631,
+      "blocked": 26,
+      "unsupported": 0,
+      "raisedThreshold": 108,
+      "closedDoor": 0,
+      "nonflatSegments": 468,
+      "problems": [
+        {
+          "chunkId": "uw.c.connected.city-0-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              523.7307451030621,
+              284.46497682010255,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -164.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-0-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              570.6999415580141,
+              274.5708076090911,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -164.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-1-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              527.0288015067326,
+              300.12137563841986,
+              -162
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -162,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -161.83333,
+                "bottomH": -161.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-1-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              573.9979979616846,
+              290.2272064274084,
+              -162
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -162,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -161.83333,
+                "bottomH": -161.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-2-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              530.3268579104031,
+              315.7777744567372,
+              -159
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -159,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -158.83333,
+                "bottomH": -158.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-2-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              577.2960543653551,
+              305.88360524572573,
+              -159
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -159,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -158.83333,
+                "bottomH": -158.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 84,
+          "failed": 2,
+          "first": {
+            "point": [
+              468.41568565109856,
+              274.14537421991776,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -164.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              499.72848328773324,
+              267.54926141257675,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -164.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 2,
+          "first": {
+            "point": [
+              421.4464891961466,
+              284.0395434309292,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -164.99333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r4-city-core-west",
+          "pack": "r4-city-core-west",
+          "routeId": "three-terrace-return",
+          "samples": 284,
+          "failed": 4,
+          "first": {
+            "point": [
+              534.4050700217359,
+              287.8371107929125,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -165.00333,
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r4-city-core-west",
+          "pack": "r4-city-core-west",
+          "routeId": "upper-to-wall-seam",
+          "samples": 308,
+          "failed": 4,
+          "first": {
+            "point": [
+              534.4050700217359,
+              287.8371107929125,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "topH": -165,
+              "normal": [
+                0,
+                0,
+                1
+              ],
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+                "walkable": true,
+                "topH": -164.83333,
+                "bottomH": -165.00333,
+                "dynamic": false
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "palace",
+      "domainId": "underground/palace",
+      "routeCount": 68,
+      "samples": 13642,
+      "supported": 13642,
+      "blocked": 0,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    }
+  ],
+  "contacts": [
+    {
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "pack": "camp-dormitory",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -91,
+      "point": [
+        -46.74281411482816,
+        10.011951270606545,
+        -91
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+        "topH": -91,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.stair.i00:uw.c.native-fusion.camp-dormitory.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -90.83333,
+          "bottomH": -90.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "pack": "camp-dormitory",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -91,
+      "point": [
+        -46.74281411482816,
+        10.011951270606545,
+        -91
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+        "topH": -91,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.stair.i00:uw.c.native-fusion.camp-dormitory.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -90.83333,
+          "bottomH": -90.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-0-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -165,
+      "point": [
+        523.7307451030621,
+        284.46497682010255,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-0-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        523.7307451030621,
+        284.46497682010255,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-0-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -165,
+      "point": [
+        570.6999415580141,
+        274.5708076090911,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-0-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        570.6999415580141,
+        274.5708076090911,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-1-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -162,
+      "point": [
+        527.0288015067326,
+        300.12137563841986,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -161.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-1-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -162,
+      "point": [
+        527.0288015067326,
+        300.12137563841986,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -161.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-1-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -162,
+      "point": [
+        573.9979979616846,
+        290.2272064274084,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -161.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-1-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -162,
+      "point": [
+        573.9979979616846,
+        290.2272064274084,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -161.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-2-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -159,
+      "point": [
+        530.3268579104031,
+        315.7777744567372,
+        -159
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -159,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -158.83333,
+          "bottomH": -158.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-2-0",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -159,
+      "point": [
+        530.3268579104031,
+        315.7777744567372,
+        -159
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -159,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -158.83333,
+          "bottomH": -158.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-2-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -159,
+      "point": [
+        577.2960543653551,
+        305.88360524572573,
+        -159
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -159,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -158.83333,
+          "bottomH": -158.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.city-2-2",
+      "pack": "r5-warrior-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -159,
+      "point": [
+        577.2960543653551,
+        305.88360524572573,
+        -159
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+        "topH": -159,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.stair.i00:uw.c.native-fusion.r5-warrior-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -158.83333,
+          "bottomH": -158.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -165,
+      "point": [
+        468.41568565109856,
+        274.14537421991776,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        468.41568565109856,
+        274.14537421991776,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -165,
+      "point": [
+        499.72848328773324,
+        267.54926141257675,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        499.72848328773324,
+        267.54926141257675,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 3,
+      "sample": 4,
+      "standH": -165,
+      "point": [
+        421.4464891961466,
+        284.0395434309292,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+      "pack": "r5-city-house-residence",
+      "routeId": "two-level-return",
+      "segment": 44,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        421.4464891961466,
+        284.0395434309292,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "canonicalId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.lower.i00:uw.c.native-fusion.r5-city-house-residence.shell.lower:floor:0",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.stair.i00:uw.c.native-fusion.r5-city-house-residence.shell.stair:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -164.99333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "three-terrace-return",
+      "segment": 1,
+      "sample": 40,
+      "standH": -165,
+      "point": [
+        534.4050700217359,
+        287.8371107929125,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -165.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "three-terrace-return",
+      "segment": 21,
+      "sample": 40,
+      "standH": -162,
+      "point": [
+        537.7031264254065,
+        303.4935096112298,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-2.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-2:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -162.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "three-terrace-return",
+      "segment": 62,
+      "sample": 0,
+      "standH": -162,
+      "point": [
+        537.7031264254065,
+        303.4935096112298,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-2.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-2:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -162.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "three-terrace-return",
+      "segment": 82,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        534.4050700217359,
+        287.8371107929125,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -165.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "upper-to-wall-seam",
+      "segment": 1,
+      "sample": 40,
+      "standH": -165,
+      "point": [
+        534.4050700217359,
+        287.8371107929125,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -165.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "upper-to-wall-seam",
+      "segment": 21,
+      "sample": 40,
+      "standH": -162,
+      "point": [
+        537.7031264254065,
+        303.4935096112298,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-2.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-2:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -162.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "upper-to-wall-seam",
+      "segment": 64,
+      "sample": 0,
+      "standH": -162,
+      "point": [
+        537.7031264254065,
+        303.4935096112298,
+        -162
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-2.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-2:floor:4",
+        "topH": -162,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-2.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-2:floor:0",
+          "walkable": true,
+          "topH": -161.83333,
+          "bottomH": -162.00333,
+          "dynamic": false
+        }
+      ]
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.connected.r4-city-core-west",
+      "pack": "r4-city-core-west",
+      "routeId": "upper-to-wall-seam",
+      "segment": 84,
+      "sample": 0,
+      "standH": -165,
+      "point": [
+        534.4050700217359,
+        287.8371107929125,
+        -165
+      ],
+      "kind": "body-blocked",
+      "hit": {
+        "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+        "topH": -165,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "drop": 0.025000000000005684
+      },
+      "raisedThreshold": false,
+      "blockers": [
+        {
+          "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+          "walkable": true,
+          "topH": -164.83333,
+          "bottomH": -165.00333,
+          "dynamic": false
+        }
+      ]
+    }
+  ],
+  "meaning": "Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee."
+}

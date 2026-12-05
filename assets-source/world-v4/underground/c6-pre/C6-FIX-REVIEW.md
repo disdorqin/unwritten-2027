@@ -1,5 +1,32 @@
 # C6-fix 地下最终适配与联合准入回执
 
+## 2026-12-05 续建：AB 75a6f8c7e 新稳定候选独立回验
+
+本轮已读 Muse 新文件：项目根 `docs/交流区/现役/4.0-C6阻塞分流与D精修收件-联合准入执行令.md`、现役README及任务看板（根checkout只读）；D新参考 `bfe6d008e`。固定AB `75a6f8c7e97d08de967cb73af24d3c52c13a39df`，其中 `811a70cc3` 原世界三角面adapter、`a163ddc7e` 5cm落地接缝诊断均实测。不重生成94区块、不改变唯一registry、不复制donor二进制、不修改AB或D。
+
+- [全路线连续回放](walk-replay-75a6f8c7e-all.json)：从原完整286条候选路线逐一以真实LocalWalkSim 60Hz连续运行，286/286通过，133561帧，504/504非平面段到达；不做段间teleport。封闭沉船门/核心门两侧有支撑仍拒绝；真实墙与上层楼板负例保持。范围是逐条候选域内路线，不等于跨域生产实游、动态门或D住宅内部通行。
+- [全51507点平面探针](support-route-probe-75a6f8c7e.json)：51479通过、28静态踏面阻挡、0无S。矿11659/11661、晶324/324、河13223/13223、城12631/12657、宫13642/13642；282个35mm porch告警全部消除，28个166.67mm tread为原有静态告警子集且全路径控制器通过。原310点逐点证据保留，未删墙或碰撞。
+- [新AB坡面adapter](ab-provider-replay-75a6f8c7e.json)：实际消费原 `originalWorldMesh`，明确floor mesh allow-list；空、未知、重复名称及重复mesh拒绝。原Float32 3051/3054，3个原第二段端点漏点未消失；正典双精度3054/3054。四次上下坡、错域、闭门和卸载负例通过。中心线离线测试不等于所有肋柱、顶、灯、capsule净空或原入口/返程权限。
+- [新AB编译/S-only](ab-shared-replay-75a6f8c7e.json)：94/782/3513，468共享引用，105个donor S实体、54真实楼板采样、2次S fetch/0次V fetch，释放回0。**仍有两个明确公共负例失败**：依赖列表、owner单独改变均未拒绝；不授权接入。
+- [固定D门叶逐角度扫掠诊断](donor-leaf-sweep.json)：从347130b6真实六个GLB读取原字节，在C已放置city local ENH转换一次（闭门实际render bounds误差≤1e-5m），按固定开门delta每1°采91个姿态，总546。使用实际门叶三角面与已放置sidecar盒的分离轴测试（2mm内缩），六门闭位0接触、六门均在旋转中接触墙体盒，具体最早角度 -15/+22/+20/+14/+24/+19°，碰撞姿态数76/69/71/77/67/72。每门原hash、world hinge、contact box索引/坐标和逐角度清单齐备。仅证明**现有S碰撞契约下不能批准原开门动作**，不是连续扫掠或静态真实网格互穿的最终证明，未测家具/其他门同时运动。不改变原donor SHA/hinge/开角、不开门、不削墙；D唯一资源owner需复核原墙/门框真实几何及原始门扫掠，AB接权威门状态和阻挡。若需升级原型由D另提交固定差分、总控批准并让C复验。
+- 全地下回归 **103/103，0 fail/skip**（99原+4新）；旧已知负例依然如实保留，103不等于正式R6通过。
+
+复现（从C根，固定Git对象可用）：
+```sh
+node --import tsx tools/asset-pipeline/import-source/underground-c6-walk-replay.mjs 75a6f8c7e --all
+node --import tsx tools/asset-pipeline/import-source/underground-c6-probe.mjs 75a6f8c7e
+node --import tsx tools/asset-pipeline/import-source/underground-c6-ab-provider-replay.mjs 75a6f8c7e
+node --import tsx tools/asset-pipeline/import-source/underground-c6-ab-shared-replay.mjs 75a6f8c7e
+python tools/asset-pipeline/import-source/underground-c6-donor-sweep.py
+node --import tsx --test tests/world-v4/underground/*.test.*
+```
+门扫掠脚本只读资源并输出JSON stdout，不更新生产文件；原独立证据不覆盖。状态：**C6-B05 离线路线复验完成；B01/B02/B03/B04/B06仍需相应owner和总控准入**。候选94区块、93/100主体自评、`candidateOnly=true`、`mountAllowed=false`。C新稳定接口后已有相关复验，等D/AB实质新修复或R6另令，不重复扩图或无意义重测。
+
+---
+
+以下为上一轮技术收件基线（755291d17），其中99/99和37条路线均为历史阶段证据。
+
+
 状态：C独立事项交付，R6正式挂载仍HOLD。内容提交 6e3ea255742e868e3ad481231a33a752099c1486，暗河几何提交 9b8cf7258f49e653f6bda3e622171bff7cc2426e。基线 d10b57491。唯一选择 [registry-candidate.json](registry-candidate.json)，candidateOnly=true / mountAllowed=false。94区块、93/100主体范围冻结；3513实例（+1真实桥接板）、782唯一资产、956 floors、7914 blockers、1698去重V/S文件、46动态候选不变。原23房室光照贴图、Meshopt、共享资源及全部闭墙/剧情门不改。禁止正式宿主挂载、修改公共核心、原域、持久存档或权限、合integration/release、部署。
 
 ## 1 C6-B05 独立修复及运动复验

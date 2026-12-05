@@ -55,3 +55,42 @@ test('old world checkpoints retained; only proposed wire origin shifts; no grant
  assert.ok(domains.decisions.every(d=>d.approved===false));assert.ok(domains.closedSideWingRefs.every(d=>d.closed));assert.ok(domains.deniedCrossDomainEdges.every(d=>d.transferAllowed===false));
  assert.ok(registry.domainPartitions.every(d=>d.persistentWorldCheckpointRewriteRequired===false&&d.approved===false));
 });
+
+// Preserve previous receipts; this is an additional immutable AB reference.
+const ab2='75a6f8c7e97d08de967cb73af24d3c52c13a39df',suffix='-75a6f8c7e';
+const all=read('walk-replay'+suffix+'-all'),flat=read('support-route-probe'+suffix),provider2=read('ab-provider-replay'+suffix),shared2=read('ab-shared-replay'+suffix),sweep=read('donor-leaf-sweep');
+test('new public SHA: all 286 candidate routes, all 504 nonflat segments and the full flat probe',()=>{
+ for(const receipt of [all,flat,provider2,shared2]){assert.equal(receipt.referenceAB,ab2);assert.equal(receipt.candidateOnly,true);assert.equal(receipt.mountAllowed,false);for(const x of receipt.sources??[])assert.equal(sha(blob(ab2,x.path)),x.sha256);}
+ const keys=r=>r.chunkId+'|'+(r.routeId??r.id);
+ const expected=registry.regions.flatMap(g=>g.rooms.flatMap(c=>c.routes.filter(q=>q.id!=='inside-inspection-only').map(q=>keys({...q,chunkId:c.chunkId})))).sort();
+ assert.deepEqual(all.routes.map(keys).sort(),expected);
+ assert.deepEqual(all.summary,{routes:286,passed:286,nonflatSegments:504,nonflatReached:504,frames:133561});
+ assert.ok(all.routes.every(r=>r.pass));assert.ok(all.negative.every(r=>!r.replay.pass&&r.startSupport&&r.endSupport));assert.equal(all.highNegative.ceilingRejected,true);assert.equal(all.wallNegative.blocked,true);
+ assert.equal(flat.groups.reduce((n,g)=>n+g.samples,0),51507);assert.equal(flat.groups.reduce((n,g)=>n+g.supported,0),51479);assert.equal(flat.groups.reduce((n,g)=>n+g.unsupported,0),0);
+ assert.equal(flat.contacts.length,28);
+ const oldContacts=new Map(probe.contacts.map(x=>[[x.chunkId,x.routeId,x.segment,x.sample].join('|'),x]));
+ for(const x of flat.contacts){const old=oldContacts.get([x.chunkId,x.routeId,x.segment,x.sample].join('|'));assert.ok(old);assert.deepEqual(x.point,old.point);assert.equal(x.blockers.length,1);assert.equal(x.blockers[0].id,old.blockers[0].id);assert.ok(x.blockers[0].walkable&&x.blockers[0].id.includes('.stair')&&!x.blockers[0].dynamic);}
+});
+test('new AB world-mesh adapter: real input allow-list and exact support remain fail-closed',async()=>{
+ const dir2=path.join(root,'.evidence/c6-fix-test-pinned',ab2);
+ for(const x of all.sources){const b=blob(ab2,x.path);assert.equal(sha(b),x.sha256);const f=path.join(dir2,x.path);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b);}
+ fs.writeFileSync(path.join(dir2,'package.json'),'{"type":"module"}');
+ const {SupportIndex:IX,createWorldTriangleSurfaceProvider:make}=await import(pathToFileURL(path.join(dir2,'src/client/engine/physics/support.ts')).href);
+ for(const l of ramps.links){const input={id:l.id,domainId:l.domainId,meshes:l.originalWorldMesh,surfaceMeshNames:['depth-link-floor']},ix=new IX();
+  assert.throws(()=>make({...input,surfaceMeshNames:['missing']}));assert.throws(()=>make({...input,surfaceMeshNames:[]}));assert.throws(()=>make({...input,surfaceMeshNames:['depth-link-floor','depth-link-floor']}));
+  const release=ix.registerSurface(make(input)),p=l.legacyContractSamples.find(p=>p.along===.25&&p.lateralOriginal===0),q={east:p.world[0],north:p.world[1],heightH:p.floor+.02,maxDrop:.05,domainId:l.domainId};assert.ok(ix.query(q));assert.equal(ix.query({...q,domainId:'town'}),null);release();assert.equal(ix.query(q),null);
+ }
+ assert.equal(provider2.links.reduce((n,l)=>n+l.rawMeshSamples.miss,0),3);assert.equal(provider2.links.reduce((n,l)=>n+l.exactPlaneSamples.pass,0),3054);
+ assert.ok(provider2.links.every(l=>l.adapterUsed&&Object.values(l.adapterNegative).every(Boolean)&&l.downhill.pass&&l.uphill.pass&&!l.closedGate.pass&&!l.unloadedWalk.pass));
+});
+test('new AB compiler and isolated donor lease retain explicit unresolved identity conflicts',()=>{
+ assert.equal(shared2.compiler.chunks,94);assert.equal(shared2.compiler.uniqueAssets,782);assert.equal(shared2.compiler.instances,3513);assert.equal(shared2.compiler.sharedReferences,468);
+ assert.ok(shared2.compiler.cases.revisionConflictRejected&&shared2.compiler.cases.rootEscapeRejected);assert.equal(shared2.compiler.cases.dependencyOnlyConflictRejected,false);assert.equal(shared2.compiler.cases.ownerOnlyConflictRejected,false);
+ assert.equal(shared2.sOnly.actualColliders,105);assert.equal(shared2.sOnly.actualFloorSamples,54);assert.equal(shared2.sOnly.visualFetches,0);assert.equal(shared2.sOnly.allReleased,true);assert.equal(shared2.sOnly.doorStateBound,false);
+});
+test('fixed donor six leaves are closed and exact sampled wall contacts remain explicit',()=>{
+ assert.equal(sweep.sourceCommit,donor.sourceCommit);assert.equal(sweep.mountAllowed,false);assert.equal(sweep.candidateOnly,true);assert.equal(sweep.doors.length,6);
+ assert.deepEqual(sweep.doors.map(d=>d.collidingAngles),[76,69,71,77,67,72]);
+ assert.deepEqual(sweep.doors.map(d=>d.firstContactDegrees),[-15,22,20,14,24,19]);
+ for(const d of sweep.doors){assert.equal(sha(blob(sweep.sourceCommit,d.sourcePath)),d.sha256);assert.equal(sha(fs.readFileSync(path.join(root,'public'+d.placedSidecar))),d.placedSidecarSha256);assert.equal(d.checkedAngles,91);assert.equal(d.closedHits.length,0);assert.ok(d.openHits.length>0);assert.equal(d.contacts.length,d.collidingAngles);assert.ok(d.closedBoundsMaxErrorM<1e-5);assert.equal(d.enabled,false);assert.deepEqual(d.worldHinge,donor.doors.find(x=>x.id===d.id).worldHinge);}
+});

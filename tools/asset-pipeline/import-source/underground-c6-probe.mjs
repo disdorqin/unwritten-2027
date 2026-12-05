@@ -1,10 +1,11 @@
 /** Probe ALL existing flat route segments on exact pinned AB SupportIndex.
  * Not a movement controller or permission proof. Locked/dynamic sites remain
  * closed. Results are diagnosis, not a blanket assertion of traversability. */
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import crypto from 'node:crypto';
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 const root=process.cwd(),src=path.join(root,'assets-source/world-v4/underground/c6-pre'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const reg=read(path.join(src,'registry-candidate.json')),pin=path.join(root,'.evidence/c6-pre-ab-pinned',reg.referenceAB);
-for(const x of reg.pinnedAB)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(pin,x.path))).digest('hex'),x.sha256);
+const reg=read(path.join(src,'registry-candidate.json')),ref=execFileSync('git',['rev-parse',process.argv[2]??reg.referenceAB],{encoding:'utf8'}).trim(),original=ref===reg.referenceAB,pin=original?path.join(root,'.evidence/c6-pre-ab-pinned',ref):path.join(root,'.evidence/c6-walk-pinned',ref);
+const pinned=original?reg.pinnedAB:read(path.join(src,'walk-replay-'+ref.slice(0,9)+'-all.json')).sources;
+for(const x of pinned){const b=fs.readFileSync(path.join(pin,x.path));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),x.sha256);assert.ok(b.equals(execFileSync('git',['show',ref+':'+x.path])))}
 const {SupportIndex}=await import(pathToFileURL(path.join(pin,'src/client/engine/physics/support.ts')).href);
 const {parseCollisionSidecar,toSupportColliders}=await import(pathToFileURL(path.join(pin,'src/client/engine/physics/collision-sidecar.ts')).href);
 const groups=[];const contacts=[];
@@ -55,4 +56,4 @@ for(const d of reg.domainPartitions){
  groups.push({group:r.group,domainId:r.domainId,routeCount,samples,supported,blocked,unsupported,raisedThreshold,closedDoor,nonflatSegments,problems,scope:'flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer'});
  console.log('C6_ROUTE_PROBE',r.group,samples,supported,blocked,unsupported,problems.length);
 }
-fs.writeFileSync(path.join(src,'support-route-probe.json'),JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:reg.referenceAB,groups,contacts,meaning:'Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee.'},null,2)+'\n');
+fs.writeFileSync(path.join(src,original?'support-route-probe.json':'support-route-probe-'+ref.slice(0,9)+'.json'),JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:ref,groups,contacts,meaning:'Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee.'},null,2)+'\n');
