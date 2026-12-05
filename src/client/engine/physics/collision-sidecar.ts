@@ -35,7 +35,7 @@ export interface CollisionSurfaceSpec {
 }
 
 /** Optional v2 semantic scope. Older boxes remain valid and unscoped. */
-export type SupportBounds = Bounds & Readonly<{ roomId?: string; layerId?: string }>;
+export type SupportBounds = Bounds & Readonly<{ roomId?: string; layerId?: string; yawRadians?: number }>;
 
 export interface ResolvedSupport {
   assetId: string;
@@ -50,12 +50,13 @@ const EPS = 1e-6;
 
 function isValidBox(v: unknown): v is Bounds {
   if (!v || typeof v !== 'object') return false;
-  const b = v as Bounds & { roomId?: unknown; layerId?: unknown };
+  const b = v as Bounds & { roomId?: unknown; layerId?: unknown; yawRadians?: unknown };
   return Array.isArray(b.min) && Array.isArray(b.max) && b.min.length === 3 && b.max.length === 3
     && [...b.min, ...b.max].every((n) => typeof n === 'number' && Number.isFinite(n))
     && b.min.every((x, i) => x <= b.max[i])
     && (!('roomId' in b) || (typeof b.roomId === 'string' && b.roomId.length > 0))
-    && (!('layerId' in b) || (typeof b.layerId === 'string' && b.layerId.length > 0));
+    && (!('layerId' in b) || (typeof b.layerId === 'string' && b.layerId.length > 0))
+    && (!('yawRadians' in b) || (typeof b.yawRadians === 'number' && Number.isFinite(b.yawRadians)));
 }
 
 export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): CollisionSidecar {
@@ -114,9 +115,23 @@ function yawOnly(q: Transform['rotation']): boolean {
   return Math.abs(q[0]) < EPS && Math.abs(q[1]) < EPS && Math.abs(Math.hypot(...q) - 1) < 1e-3;
 }
 
-function transformedBox(box: Bounds, frame: CollisionFrame, transform?: Transform): { bounds: Bounds; polygon?: Point2[] } {
+function orientedCorners(box: Bounds, yawRadians = 0): Point2[] {
+  const centerE = (box.min[0] + box.max[0]) / 2, centerN = (box.min[1] + box.max[1]) / 2;
+  const c = Math.cos(yawRadians), s = Math.sin(yawRadians);
+  return [[box.min[0], box.min[1]], [box.max[0], box.min[1]], [box.max[0], box.max[1]], [box.min[0], box.max[1]]]
+    .map(([e, n]) => [centerE + c * (e - centerE) - s * (n - centerN),
+      centerN + s * (e - centerE) + c * (n - centerN)] as Point2);
+}
+
+function transformedBox(box: SupportBounds, frame: CollisionFrame, transform?: Transform): { bounds: Bounds; polygon?: Point2[] } {
   const enh = enhBox(box, frame.axes);
-  if (frame.space === 'world') return { bounds: enh };
+  if (box.yawRadians !== undefined && frame.axes !== 'ENH') throw new Error('per-collider yawRadians requires ENH sidecar axes');
+  const localPolygon = box.yawRadians === undefined ? undefined : orientedCorners(enh, box.yawRadians);
+  if (frame.space === 'world') {
+    if (!localPolygon) return { bounds: enh };
+    return { bounds: { min: [Math.min(...localPolygon.map((p) => p[0])), Math.min(...localPolygon.map((p) => p[1])), enh.min[2]],
+      max: [Math.max(...localPolygon.map((p) => p[0])), Math.max(...localPolygon.map((p) => p[1])), enh.max[2]] }, polygon: localPolygon };
+  }
   if (!transform) throw new Error('instance-local collision requires instance transform');
   if (!yawOnly(transform.rotation)) throw new Error('unsupported tilted instance-local collision; use an exact mesh/heightfield sidecar');
   if (![...transform.position, ...transform.scale].every(Number.isFinite) || transform.scale.some((v) => v <= 0)) {
@@ -126,10 +141,10 @@ function transformedBox(box: Bounds, frame: CollisionFrame, transform?: Transfor
   const [se, sn, sh] = transform.scale;
   const theta = 2 * Math.atan2(transform.rotation[2], transform.rotation[3]);
   const c = Math.cos(theta), s = Math.sin(theta);
-  const corners: Point2[] = [
+  const corners: Point2[] = (localPolygon ?? [
     [enh.min[0], enh.min[1]], [enh.max[0], enh.min[1]],
     [enh.max[0], enh.max[1]], [enh.min[0], enh.max[1]],
-  ].map(([e, n]) => {
+  ]).map(([e, n]) => {
     const x = e * se, y = n * sn;
     return [e0 + c * x - s * y, n0 + s * x + c * y] as Point2;
   });

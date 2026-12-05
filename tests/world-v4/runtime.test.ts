@@ -383,6 +383,28 @@ test('K06 exact triangle sidecar rejects degenerate or vertical-only support dat
   }, id), /no non-degenerate.*floor triangles/);
 });
 
+test('K06 v2 per-collider yaw preserves exact blocker footprint instead of its expanded AABB', () => {
+  const id = 'uw.fixture.oriented-blocker';
+  const sidecar = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'source-authored-oriented-blocker',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [],
+    colliders: [{ min: [-2, -0.2, 0], max: [2, 0.2, 2], yawRadians: Math.PI / 4, roomId: 'room', layerId: 'L0' }],
+  }, id);
+  const placed = toSupportColliders(sidecar, 'placement-rotated', {
+    position: [10, 20, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1],
+  }, { domainId: 'house', roomId: 'room', layerId: 'L0' });
+  assert.ok(placed.blockers[0]!.polygon);
+  const support = new SupportIndex(); placed.blockers.forEach((b) => support.insert({ ...b, domainId: 'house' }));
+  assert.equal(support.bodyBlocked({ east: 10, north: 20, radius: 0.1, standH: 0, bodyHeight: 1.8,
+    domainId: 'house', roomId: 'room', layerId: 'L0' }), true);
+  assert.equal(support.bodyBlocked({ east: 11.4, north: 18.6, radius: 0.1, standH: 0, bodyHeight: 1.8,
+    domainId: 'house', roomId: 'room', layerId: 'L0' }), false,
+  'point in the rotated rectangle AABB but outside its exact footprint stays passable');
+  assert.throws(() => parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'negative',
+    frame: { space: 'instance-local', axes: 'THREE' }, floors: [],
+    colliders: [{ min: [0, 0, 0], max: [1, 1, 1], yawRadians: NaN }],
+  }, id), /invalid collider AABB/);
+});
+
 test('K06 DomainLoader mounts exact S triangles and releases them on chunk unload', async () => {
   const uri = 'collision/triangle-ramp.json';
   const id = 'uw.town.town-core.town-fill-pinewood.01';
