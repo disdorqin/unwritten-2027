@@ -1,0 +1,37 @@
+{
+  "AB": "1616ad85f625d9c15a7daec042e72191ee562d0a",
+  "rows": [
+    {
+      "role": "expedition",
+      "rotation": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "zeroResidual": true
+    },
+    {
+      "role": "transport-engineering",
+      "rotation": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "zeroResidual": true
+    }
+  ],
+  "supportSamples": 594,
+  "railBlocks": 396,
+  "wrongDomain": 594,
+  "maxErrorM": 1.4210854715202004e-14,
+  "zeroResidual": true,
+  "originalZeroYawRejected": true,
+  "candidateOnly": true,
+  "mountAllowed": false
+}

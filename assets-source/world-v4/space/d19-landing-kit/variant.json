@@ -1446,7 +1446,8 @@
     "Ship center datum from actual raised gearPlacementENH, never old ground foot datum",
     "Retain prior station assembly and D09 hatch revision, do not attach original station deck to moving ship",
     "Source exact ramp triangles are separate S; rail guards conservative narrow lateral boxes, not support",
-    "No animated deploy, stow, pressure, occupancy or server authority; closed hatch default; X02 expedition and transport remain blocked"
+    "No animated deploy, stow, pressure, occupancy or server authority; closed hatch default; X02 expedition and transport zero-yaw rejected; independently certified 180-degree alternative only"
   ],
+  "rotatedAlternatives": {"candidate-x02": {"roles": ["expedition", "transport-engineering"], "exclusiveYawRadians": 3.141592653589793, "geometryProof": "assets-source/world-v4/review-d6-pre/d19-kit-x02-rotated-receipt.json", "supportProof": "assets-source/world-v4/review-d6-pre/d19-kit-x02-rotated-provider-receipt.json", "originalZeroYawDenied": true, "captureAuthority": null}},
   "authority": null
 }
