@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.f1-west-warehouse-rooms",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      44.61,
+      30.0,
+      3.2
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.ore-bins",
+      "owner": "C",
+      "revision": "85ca56b1640814d5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-west-warehouse-rooms/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.925,
+            19.51,
+            0.26
+          ],
+          "max": [
+            43.075,
+            28.49,
+            2.22
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.racks",
+      "owner": "C",
+      "revision": "ce4da0ccdaff3d84",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-west-warehouse-rooms/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.7,
+            19.39,
+            0.0
+          ],
+          "max": [
+            43.3,
+            28.61,
+            2.3
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions",
+      "owner": "C",
+      "revision": "eb83b30a4c7d39d6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-west-warehouse-rooms/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.39,
+            18.0,
+            0.0
+          ],
+          "max": [
+            44.61,
+            30.0,
+            3.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.ore-bins.i00",
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.ore-bins",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.f1-west-warehouse-rooms",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.racks.i00",
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.racks",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.f1-west-warehouse-rooms",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions.i00",
+      "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.f1-west-warehouse-rooms",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

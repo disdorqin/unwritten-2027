@@ -1,0 +1,122 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "gallery-piers": [
+      "uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-piers.i00"
+    ],
+    "gallery-rails": [
+      "uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-rails.i00"
+    ],
+    "new-gallery": [
+      "uw.c.native-fusion.f1-upper-wall-loop.shell.new-gallery.i00"
+    ],
+    "walkway": [
+      "uw.c.native-fusion.f1-upper-wall-loop.shell.walkway.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "gallery-piers",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb",
+          "file": "gallery-piers-lod0-95be94812a13.glb",
+          "sha256": "95be94812a134dffe6b5b02f2400d86e989baa2e3ac89e2ee233073612f8abab",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 12708
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb",
+          "file": "gallery-piers-lod0-95be94812a13.glb",
+          "sha256": "95be94812a134dffe6b5b02f2400d86e989baa2e3ac89e2ee233073612f8abab",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 12708
+        }
+      ]
+    },
+    {
+      "region": "gallery-rails",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb",
+          "file": "gallery-rails-lod0-c2fcb38accca.glb",
+          "sha256": "c2fcb38accca5de85072f89ddb6bb2673afe556353ab969c356a4eaf7f819403",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9236
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb",
+          "file": "gallery-rails-lod0-c2fcb38accca.glb",
+          "sha256": "c2fcb38accca5de85072f89ddb6bb2673afe556353ab969c356a4eaf7f819403",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9236
+        }
+      ]
+    },
+    {
+      "region": "new-gallery",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb",
+          "file": "new-gallery-lod0-a7903adee397.glb",
+          "sha256": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5640
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb",
+          "file": "new-gallery-lod0-a7903adee397.glb",
+          "sha256": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5640
+        }
+      ]
+    },
+    {
+      "region": "walkway",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb",
+          "file": "walkway-lod0-2e8ad732cc98.glb",
+          "sha256": "2e8ad732cc98de06fccea4f958c00f75070f0b1472bbe6a3eb0dee1efd0fa8dc",
+          "triangles": 216,
+          "materials": 1,
+          "bytes": 23660
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb",
+          "file": "walkway-lod0-2e8ad732cc98.glb",
+          "sha256": "2e8ad732cc98de06fccea4f958c00f75070f0b1472bbe6a3eb0dee1efd0fa8dc",
+          "triangles": 216,
+          "materials": 1,
+          "bytes": 23660
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

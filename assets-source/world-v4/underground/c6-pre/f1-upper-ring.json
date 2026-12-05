@@ -1,0 +1,246 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "baseSha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "baseChunk": "uw.c.connected.wall",
+  "omitAsset": "uw.c.native-fusion.warrior-wall-loop.shell.walkway",
+  "pack": "f1-upper-wall-loop",
+  "manifest": "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/f1-upper-wall-loop.f1.chunk.json",
+  "manifestSha256": "ff3edd377e2c90d4439b8c7a432938d979e02fb5a3b4d6eb05d14c06f73f3ac5",
+  "dependencies": {
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers.collider.v2.json": {
+      "sha256": "a247b33a56abb92c141e16edb80c6b2f93da193767ff60a27a69ca913737b101",
+      "bytes": 1521,
+      "kind": "S"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb": {
+      "sha256": "95be94812a134dffe6b5b02f2400d86e989baa2e3ac89e2ee233073612f8abab",
+      "bytes": 12708,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+      "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+      "bytes": 173058,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+      "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+      "bytes": 250619,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+      "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+      "bytes": 282419,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails.collider.v2.json": {
+      "sha256": "83e76a7a5bde9f36ae7124feda3599fdc5d951cff1fa7bebb662e7cf1c995027",
+      "bytes": 1182,
+      "kind": "S"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb": {
+      "sha256": "c2fcb38accca5de85072f89ddb6bb2673afe556353ab969c356a4eaf7f819403",
+      "bytes": 9236,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery.collider.v2.json": {
+      "sha256": "32cb34f5223bc6e9dec791d5cd7f78f0e6eae0c77acc8244565945fdc6d4710e",
+      "bytes": 725,
+      "kind": "S"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb": {
+      "sha256": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+      "bytes": 5640,
+      "kind": "V"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway.collider.v2.json": {
+      "sha256": "0cff2a222435e8400e53c7ea28bbf95f944ec6b9fb1ec3e4dc9712fde4c94562",
+      "bytes": 1965,
+      "kind": "S"
+    },
+    "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb": {
+      "sha256": "2e8ad732cc98de06fccea4f958c00f75070f0b1472bbe6a3eb0dee1efd0fa8dc",
+      "bytes": 23660,
+      "kind": "V"
+    }
+  },
+  "domainId": "underground/warrior-city",
+  "assemblyOffset": [
+    5.5,
+    48,
+    6
+  ],
+  "worldOrigin": [
+    527.4776286781891,
+    327.7215758943992,
+    -159.0
+  ],
+  "rotation": [
+    0,
+    0,
+    -0.1036220870644074,
+    0.9946167418017939
+  ],
+  "rooms": [
+    {
+      "id": "upper-gallery",
+      "bounds": [
+        [
+          6.5,
+          7.5,
+          3
+        ],
+        [
+          23.5,
+          16,
+          6.99
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "upper-gallery",
+      "b": "retained-walkway",
+      "point": [
+        7.8,
+        16,
+        3
+      ],
+      "width": 2.4,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "upper-gallery",
+      "b": "retained-walkway",
+      "point": [
+        22.2,
+        16,
+        3
+      ],
+      "width": 2.4,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "upper-ring-lookout": [
+      543.9694335923804,
+      333.24066736603265,
+      -156.0
+    ]
+  },
+  "routes": [
+    {
+      "id": "ground-ring",
+      "points": [
+        [
+          542.3100989642836,
+          325.3635417105668,
+          -159.0
+        ],
+        [
+          544.0106592974263,
+          333.43637235126164,
+          -159.0
+        ],
+        [
+          538.1395097405573,
+          334.6731435026381,
+          -159.0
+        ],
+        [
+          539.3762808919337,
+          340.5442930595071,
+          -159.0
+        ],
+        [
+          551.1185800056717,
+          338.0707507567542,
+          -159.0
+        ],
+        [
+          549.8818088542953,
+          332.1996011998852,
+          -159.0
+        ],
+        [
+          544.0106592974263,
+          333.43637235126164,
+          -159.0
+        ],
+        [
+          542.3100989642836,
+          325.3635417105668,
+          -159.0
+        ]
+      ]
+    },
+    {
+      "id": "upper-wall-flat",
+      "points": [
+        [
+          535.1174429194205,
+          344.09848764110774,
+          -156.0
+        ],
+        [
+          556.4492863093778,
+          339.60488579110665,
+          -156.0
+        ],
+        [
+          535.1174429194205,
+          344.09848764110774,
+          -156.0
+        ]
+      ]
+    },
+    {
+      "id": "upper-wall-full-ring",
+      "points": [
+        [
+          535.1174429194205,
+          344.09848764110774,
+          -156.0
+        ],
+        [
+          538.7379851461563,
+          343.33581209775895,
+          -156.0
+        ],
+        [
+          536.9240541241376,
+          334.7247927476844,
+          -156.0
+        ],
+        [
+          551.0148130606232,
+          331.756541984381,
+          -156.0
+        ],
+        [
+          552.828744082642,
+          340.3675613344555,
+          -156.0
+        ],
+        [
+          556.4492863093778,
+          339.60488579110665,
+          -156.0
+        ],
+        [
+          535.1174429194205,
+          344.09848764110774,
+          -156.0
+        ]
+      ]
+    }
+  ],
+  "samples": 1589,
+  "triangleRays": 11835,
+  "lighting": "no new bake, unchanged parts retain source lightmaps; new gallery requires local light validation"
+}

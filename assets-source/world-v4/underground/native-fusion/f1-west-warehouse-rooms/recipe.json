@@ -1,0 +1,1679 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        3.5,
+        20,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        3.5,
+        28,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "beam",
+      "c": [
+        3.5,
+        24,
+        2.95
+      ],
+      "s": [
+        0.22,
+        4,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        12.5,
+        20,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        12.5,
+        28,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "beam",
+      "c": [
+        12.5,
+        24,
+        2.95
+      ],
+      "s": [
+        0.22,
+        4,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        4.8,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        4.8,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        6.2,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        6.2,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        19.8,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        19.8,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        19.8,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        19.8,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        19.8,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        19.8,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        9.8,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        9.8,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        11.2,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        11.2,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        19.8,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        19.8,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        19.8,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        19.8,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        19.8,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        19.8,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        4.8,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        4.8,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        6.2,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        6.2,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        28.2,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        28.2,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        28.2,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        28.2,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        5.5,
+        28.2,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        5.5,
+        28.2,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        9.8,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        9.8,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        11.2,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        11.2,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        28.2,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        28.2,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        28.2,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        28.2,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        10.5,
+        28.2,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        10.5,
+        28.2,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        35.5,
+        20,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        35.5,
+        28,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "beam",
+      "c": [
+        35.5,
+        24,
+        2.95
+      ],
+      "s": [
+        0.22,
+        4,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        44.5,
+        20,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "rock",
+      "c": [
+        44.5,
+        28,
+        1.6
+      ],
+      "s": [
+        0.22,
+        4,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "store-partitions",
+      "mat": "beam",
+      "c": [
+        44.5,
+        24,
+        2.95
+      ],
+      "s": [
+        0.22,
+        4,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        36.8,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        36.8,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        38.2,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        38.2,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        19.8,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        19.8,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        19.8,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        19.8,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        19.8,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        19.8,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        41.8,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        41.8,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        43.2,
+        19.46,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        43.2,
+        20.14,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        19.8,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        19.8,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        19.8,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        19.8,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        19.8,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        19.8,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        36.8,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        36.8,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        38.2,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        38.2,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        28.2,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        28.2,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        28.2,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        28.2,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        37.5,
+        28.2,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        37.5,
+        28.2,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        41.8,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        41.8,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        43.2,
+        27.86,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "beam",
+      "c": [
+        43.2,
+        28.54,
+        1.15
+      ],
+      "s": [
+        0.14,
+        0.14,
+        2.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        28.2,
+        0.2
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        28.2,
+        0.44
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        28.2,
+        1.0
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        28.2,
+        1.24
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "racks",
+      "mat": "wood",
+      "c": [
+        42.5,
+        28.2,
+        1.8
+      ],
+      "s": [
+        1.6,
+        0.8,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ore-bins",
+      "mat": "iron",
+      "c": [
+        42.5,
+        28.2,
+        2.04
+      ],
+      "s": [
+        1.15,
+        0.58,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "storage-8",
+      "bounds": [
+        [
+          3.6100000000000003,
+          18.12,
+          0
+        ],
+        [
+          12.39,
+          29.88,
+          3.2
+        ]
+      ]
+    },
+    {
+      "id": "storage-40",
+      "bounds": [
+        [
+          35.61,
+          18.12,
+          0
+        ],
+        [
+          44.39,
+          29.88,
+          3.2
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "base-room",
+      "b": "storage-8",
+      "point": [
+        3.5,
+        24,
+        0
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "base-room",
+      "b": "storage-8",
+      "point": [
+        12.5,
+        24,
+        0
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "base-room",
+      "b": "storage-40",
+      "point": [
+        35.5,
+        24,
+        0
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "base-room",
+      "b": "storage-40",
+      "point": [
+        44.5,
+        24,
+        0
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "inspection-8": [
+      8,
+      24,
+      0
+    ],
+    "inspection-40": [
+      40,
+      24,
+      0
+    ]
+  },
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "candidateOnly": true,
+    "authority": "unbound",
+    "retainedFoundation": "r3-mine-west-warehouse",
+    "requiresBase": "r3-mine-west-warehouse"
+  }
+}

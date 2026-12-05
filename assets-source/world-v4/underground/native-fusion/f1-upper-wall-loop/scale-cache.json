@@ -1,0 +1,13 @@
+{
+  "key": "b8b61418d24963361e2ddb78e943c553292183018337a9cae1f1f1a3e1e6b00a",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb": "95be94812a134dffe6b5b02f2400d86e989baa2e3ac89e2ee233073612f8abab",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers.collider.json": "4c0f79c5fdee8b22f359007422072d7fd65cb4bda714023ff79ccdc71623e71e",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb": "c2fcb38accca5de85072f89ddb6bb2673afe556353ab969c356a4eaf7f819403",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails.collider.json": "e8286c1229c0a0968f72d0faf32b86dded30c638ae3da7e88ca5695839a2d011",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery.collider.json": "94d915ae43094a23a85b6b638484a13740375cb2a4c23f2854db0dead568880d",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb": "2e8ad732cc98de06fccea4f958c00f75070f0b1472bbe6a3eb0dee1efd0fa8dc",
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway.collider.json": "c5c4fad86d812c938800ee5011d685094f4145769a5821efb51d964335001952"
+  }
+}
