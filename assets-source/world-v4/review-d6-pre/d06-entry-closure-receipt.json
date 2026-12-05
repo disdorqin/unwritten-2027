@@ -1,0 +1,326 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "originalPieceChunks": [
+    "main-island-r2-1-0-0",
+    "sky-v4-annex-0-0"
+  ],
+  "requiredWholeChunks": [
+    "civic-r3-1--1-0",
+    "civic-r3-1-0-0",
+    "core-link-r3-0--1-0",
+    "core-link-r3-1--1-0",
+    "main-island-r2-1--1-0",
+    "main-island-r2-1-0-0",
+    "sky-v4-annex-0-0",
+    "sky-v4-annex-0-1"
+  ],
+  "additionalChunks": [
+    "civic-r3-1--1-0",
+    "civic-r3-1-0-0",
+    "core-link-r3-0--1-0",
+    "core-link-r3-1--1-0",
+    "main-island-r2-1--1-0",
+    "sky-v4-annex-0-1"
+  ],
+  "placementCount": 174,
+  "routes": [
+    {
+      "id": "annex-house-25",
+      "pointsENH": [
+        [
+          101,
+          -5,
+          750
+        ],
+        [
+          101,
+          32,
+          750
+        ],
+        [
+          120,
+          32,
+          750
+        ],
+        [
+          128,
+          32,
+          750
+        ],
+        [
+          131.6,
+          32,
+          750
+        ],
+        [
+          131.6,
+          64,
+          750
+        ],
+        [
+          144,
+          64,
+          750
+        ],
+        [
+          144,
+          51,
+          750
+        ]
+      ],
+      "closedDoorStopENH": [
+        144,
+        51,
+        750
+      ],
+      "thresholdENH": [
+        144,
+        50,
+        750
+      ],
+      "interiorProof": "annex-house-25",
+      "lod": 0,
+      "supportRays": 3774,
+      "headRays": 3774,
+      "bidirectionalSweepRays": 22518,
+      "maxSupportErrorM": 4.546363285840016e-14,
+      "actualSelectedInstances": [
+        "annex-house-25",
+        "annex-terrain-0-0",
+        "annex-terrain-0-1",
+        "east-ring-inlay",
+        "main-residential-bridge",
+        "main-terrain-1--1",
+        "main-terrain-1-0",
+        "r5-close-arch-main-east",
+        "r5-close-ring-pavers-28",
+        "r5-close-ring-pavers-29",
+        "r5-close-ring-pavers-30"
+      ]
+    },
+    {
+      "id": "annex-house-25",
+      "pointsENH": [
+        [
+          101,
+          -5,
+          750
+        ],
+        [
+          101,
+          32,
+          750
+        ],
+        [
+          120,
+          32,
+          750
+        ],
+        [
+          128,
+          32,
+          750
+        ],
+        [
+          131.6,
+          32,
+          750
+        ],
+        [
+          131.6,
+          64,
+          750
+        ],
+        [
+          144,
+          64,
+          750
+        ],
+        [
+          144,
+          51,
+          750
+        ]
+      ],
+      "closedDoorStopENH": [
+        144,
+        51,
+        750
+      ],
+      "thresholdENH": [
+        144,
+        50,
+        750
+      ],
+      "interiorProof": "annex-house-25",
+      "lod": 1,
+      "supportRays": 3774,
+      "headRays": 3774,
+      "bidirectionalSweepRays": 22518,
+      "maxSupportErrorM": 4.546363285840016e-14,
+      "actualSelectedInstances": [
+        "annex-house-25",
+        "annex-terrain-0-0",
+        "annex-terrain-0-1",
+        "east-ring-inlay",
+        "main-residential-bridge",
+        "main-terrain-1--1",
+        "main-terrain-1-0",
+        "r5-close-arch-main-east",
+        "r5-close-ring-pavers-28",
+        "r5-close-ring-pavers-29",
+        "r5-close-ring-pavers-30"
+      ]
+    },
+    {
+      "id": "annex-house-89",
+      "pointsENH": [
+        [
+          101,
+          -5,
+          750
+        ],
+        [
+          101,
+          32,
+          750
+        ],
+        [
+          120,
+          32,
+          750
+        ],
+        [
+          128,
+          32,
+          750
+        ],
+        [
+          131.6,
+          32,
+          750
+        ],
+        [
+          131.6,
+          64,
+          750
+        ],
+        [
+          176,
+          64,
+          750
+        ],
+        [
+          176,
+          51,
+          750
+        ]
+      ],
+      "closedDoorStopENH": [
+        176,
+        51,
+        750
+      ],
+      "thresholdENH": [
+        176,
+        50,
+        750
+      ],
+      "interiorProof": "annex-house-89",
+      "lod": 0,
+      "supportRays": 4734,
+      "headRays": 4734,
+      "bidirectionalSweepRays": 28278,
+      "maxSupportErrorM": 4.546363285840016e-14,
+      "actualSelectedInstances": [
+        "annex-house-89",
+        "annex-terrain-0-0",
+        "annex-terrain-0-1",
+        "east-ring-inlay",
+        "main-residential-bridge",
+        "main-terrain-1--1",
+        "main-terrain-1-0",
+        "r5-close-arch-main-east",
+        "r5-close-ring-pavers-28",
+        "r5-close-ring-pavers-29",
+        "r5-close-ring-pavers-30"
+      ]
+    },
+    {
+      "id": "annex-house-89",
+      "pointsENH": [
+        [
+          101,
+          -5,
+          750
+        ],
+        [
+          101,
+          32,
+          750
+        ],
+        [
+          120,
+          32,
+          750
+        ],
+        [
+          128,
+          32,
+          750
+        ],
+        [
+          131.6,
+          32,
+          750
+        ],
+        [
+          131.6,
+          64,
+          750
+        ],
+        [
+          176,
+          64,
+          750
+        ],
+        [
+          176,
+          51,
+          750
+        ]
+      ],
+      "closedDoorStopENH": [
+        176,
+        51,
+        750
+      ],
+      "thresholdENH": [
+        176,
+        50,
+        750
+      ],
+      "interiorProof": "annex-house-89",
+      "lod": 1,
+      "supportRays": 4734,
+      "headRays": 4734,
+      "bidirectionalSweepRays": 28278,
+      "maxSupportErrorM": 4.546363285840016e-14,
+      "actualSelectedInstances": [
+        "annex-house-89",
+        "annex-terrain-0-0",
+        "annex-terrain-0-1",
+        "east-ring-inlay",
+        "main-residential-bridge",
+        "main-terrain-1--1",
+        "main-terrain-1-0",
+        "r5-close-arch-main-east",
+        "r5-close-ring-pavers-28",
+        "r5-close-ring-pavers-29",
+        "r5-close-ring-pavers-30"
+      ]
+    }
+  ],
+  "scope": "closed exterior route plus prior D03 and original tower receipt; all intersecting selected GLB obstacles at both LODs; whole chunk dependency proposal, omitted frontier still requires AB real guard; no isolated replacement of full city"
+}
