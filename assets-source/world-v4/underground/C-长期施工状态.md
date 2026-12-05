@@ -10,7 +10,7 @@
 | C05 | OWN21_OFFLINE_PASS / D2_HOLD | c05-doors/house-replay.json：八原型728角、200+200实体射线，21实际放置42闭门拒绝/42开门通过/21整栋往返，13497帧324非平面段；23栋分类=21物理可入（需批准门状态）+2 D楼梯连接待修，0纯装饰；上层闭环766d01508 |
 | C06 | PARTIAL | 7ab3f6ce5 独立六门546角、360+360射线、108踏面，D be299f985；两栋楼梯前后全链仍HOLD |
 | C07 | PARTIAL | 柱廊/宝库/沉船门外/守库883.8m、7284帧连续通过；锁闭沉船门拒绝通过，原剧情/守库运行待授权 |
-| C08 | PARTIAL | 0e37c146b 12/12坡端，沿程真实旧坡及全链/合法通道未验 |
+| C08 | RAMP_OFFLINE_PASS / TRANSFER_HOLD | 0e37c146b 12/12坡端；c08-ramp-clearance.json 原坡实体墙柱灯顶140328射线无碰，3042 source passage点，12/12侧向/斜向双向12550帧；min侧距.551m/min净高3.154m，中心高差≤.052m（五点支撑）；旧域合法通道/四装配实际host接驳未验 |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
 | C10 | PARTIAL | 8新增包51唯一依赖/19独立S/20 GLB、145 bufferView逐字节解码；15个压缩更小，253464→154316B可选，原GLB默认；局部新光照及正式room/layer/画面待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
