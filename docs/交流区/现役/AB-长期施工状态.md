@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- HEAD at batch start: `8a5bffd9ecdead640c59d3b602fdb2464cb629f6`（docs receipt）；本工包提交后更新为新SHA。
+- HEAD: `a168ef35b53244fcfdb212d4658f95ea341f0b96`（A02 reconciler + state-table batch）。
 - Remote check: fetched `origin/v4-legacy-migration`，与HEAD一致；A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先。tracked files clean。只保留已存在untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `b766334ff69489334ffaaa7289e24f087c0ef349`，D `be299f9859a52ff6131b6b968cbe8ff3e5b03cb1`；两边均有进行中的未跟踪交付，未修改。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
