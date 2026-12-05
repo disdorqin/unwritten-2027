@@ -1,4 +1,8 @@
-# C 4.0 underground R4/R5 offline delivery — 2026-12-05
+# C 4.0 underground C6-pre offline handoff — 2026-12-05
+
+**最新交接：[C6-pre审核书](c6-pre/REVIEW.md)、[唯一接入候选](c6-pre/registry-candidate.json)、[活动映射](c6-pre/activities.json)、[实际AB支撑探针](c6-pre/support-route-probe.json)。92/92离线测试；94块、3512实例、五个原有域。312个平面采样未通过；R6接线与正式宿主安装仍禁止。下面R5交付为已收件历史输入。**
+
+# Accepted R4/R5 offline delivery — 2026-12-05
 
 **最新交接：[R4/R5审核书](r5/REVIEW.md)、[唯一选择/适配/证据索引](r5/delivery-index.json)、[固定预算](scale-r2/BUDGET.md)。83/83 offline PASS，94唯一块，四个旧侧翼接驳候选均通过真实几何试验但禁止安装。R6/R7另令，原权限/旧井/晶门/泵船/星石/守库/服务器未动。以下R3及更早内容为历史证据，不再作为当前选择。**
 

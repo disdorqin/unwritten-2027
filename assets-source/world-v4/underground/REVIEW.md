@@ -1,4 +1,8 @@
-# C 4.0 R4/R5 current offline review candidate — 2026-12-05
+# C 4.0 C6-pre current offline admission candidate — 2026-12-05
+
+**当前审查入口：[C6-pre REVIEW](c6-pre/REVIEW.md)；唯一接入候选 [registry-candidate.json](c6-pre/registry-candidate.json)。94块，92/92离线回归，固定AB f0aa740e；312个平面采样待解决，精确坡道、D独立支撑、旧域迁移及活动权威仍待R6。candidateOnly=true / mountAllowed=false。R5以下为已收件历史输入，不另选取或挂载。**
+
+# Accepted R4/R5 offline review candidate — 2026-12-05
 
 **当前送审请先读 [R4/R5 REVIEW](r5/REVIEW.md) 与 [唯一交付索引](r5/delivery-index.json)。只选 scale-r2/{mine-r5,river-r5,city-r5,palace-r5}。94块、83/83离线回归，固定预算自评93/100；未获G2/R6/R7，不得挂载。以下R3记录保留为历史证据，不再作为当前选择或剩余任务清单。**
 
