@@ -23,7 +23,7 @@ import {
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
-import { createSourceBspCellProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
+import { createSourceBspCellProvider, createSourceBspModelProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
 import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
@@ -140,6 +140,25 @@ test('A14 failed shared BSP placement validation does not consume another lease 
   assert.equal(resources.releaseDomain('ship'), 1);
   assert.equal(cache.size, 0, 'last domain release trims the idle shared source');
   assert.equal(lease.release(), false);
+});
+
+test('A14 BSP motion path accepts only authored piecewise-linear translation and covers intermediate poses', () => {
+  const collision = parseSourceBspCollision({ kind: 'source-bsp-convex-halfspaces',
+    space: 'ENH source datum, metre; inside dot(n,p)<=d', planes: [[0, 0, 1, 1], [0, 0, -1, 0],
+      [1, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 1, brushes: [{ brush: 77, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }] });
+  const moving = createSourceBspModelProvider({ id: 'lift-path', domainId: 'ship', collision, modelId: 1, brushIds: [77],
+    supportBrushIds: [77], assembly: { translationENH: [0, 0, 0], yawRadians: 0 }, closedOffsetENH: [0, 0, 0],
+    openOffsetENH: [1, 0, 2], motionPathENH: [[0, 0, 0], [1, 0, 0], [1, 0, 2]] });
+  assert.throws(() => createSourceBspModelProvider({ id: 'bad-lift-path', domainId: 'ship', collision, modelId: 1,
+    brushIds: [77], assembly: { translationENH: [0, 0, 0], yawRadians: 0 }, closedOffsetENH: [0, 0, 0],
+    openOffsetENH: [1, 0, 2], motionPathENH: [[0, 0, 0], [0.5, 0, 1]] }), /match the authored closed\/open/);
+  moving.setMotionOffsetFromAuthority([1, 0, 1]);
+  assert.equal(moving.provider.sample(1.5, 0.5)?.heightH, 2, 'support follows a point in the second authored path segment');
+  assert.equal(moving.provider.blocksBody?.({ east: 1.5, north: 0.5, standH: 1, radius: 0.2, bodyHeight: 1.7 }), true,
+    'the broadphase bounds contain the intermediate translated blocker');
+  assert.throws(() => moving.setMotionOffsetFromAuthority([0.5, 0, 1]), /outside authored/);
+  assert.equal(moving.provider.sample(1.5, 0.5)?.heightH, 2, 'invalid off-path state preserves prior support and clip');
 });
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 

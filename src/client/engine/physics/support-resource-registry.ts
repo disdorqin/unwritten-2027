@@ -181,6 +181,7 @@ export class SupportResourceRegistry {
   acquireSourceBspModel(spec: Omit<SourceBspSupportCellSpec, 'cell'> & {
     modelId: number; brushIds: readonly number[]; supportBrushIds?: readonly number[];
     closedOffsetENH: readonly [number, number, number]; openOffsetENH: readonly [number, number, number];
+    motionPathENH?: readonly (readonly [number, number, number])[];
   }, source: { collision: unknown }): SourceBspMovingModelLease {
     if (!spec.assetId || !spec.revision || !spec.uri || !spec.domainId || !spec.chunkId || !spec.instanceId) {
       throw new Error('BSP moving S-only resource requires asset/revision/uri/domain/chunk/instance identity');
@@ -197,6 +198,7 @@ export class SupportResourceRegistry {
       moving = createSourceBspModelProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
         collision: cached.collision, modelId: spec.modelId, brushIds: spec.brushIds, supportBrushIds: spec.supportBrushIds,
         assembly: spec.assembly, closedOffsetENH: spec.closedOffsetENH, openOffsetENH: spec.openOffsetENH,
+        motionPathENH: spec.motionPathENH,
         roomId: spec.roomId, layerId: spec.layerId });
       if (spec.signal?.aborted) throw new Error('BSP moving resource request aborted during validation');
       releaseSurface = this.support.registerSurface(moving.provider);

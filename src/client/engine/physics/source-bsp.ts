@@ -192,11 +192,20 @@ export function createSourceBspCellProvider(args: {
 export function createSourceBspModelProvider(args: {
   id: string; domainId: string; collision: SourceBspCollision; modelId: number; brushIds: readonly number[];
   assembly: SourceBspAssembly; closedOffsetENH: V3; openOffsetENH: V3;
+  /** Optional authoritative piecewise-linear translation path; endpoints must match closed/open. */
+  motionPathENH?: readonly V3[];
   supportBrushIds?: readonly number[]; roomId?: string; layerId?: string;
 }): { provider: SupportSurfaceProvider; setMotionOffsetFromAuthority(offset: V3): void } {
   if (!args.id || !args.domainId || !Number.isSafeInteger(args.modelId) || args.brushIds.length === 0) throw new Error('BSP model identity/brush allow-list required');
   tuple3(args.assembly.translationENH, 'assembly.translationENH'); tuple3(args.closedOffsetENH, 'closedOffsetENH'); tuple3(args.openOffsetENH, 'openOffsetENH');
   if (!finite(args.assembly.yawRadians)) throw new TypeError('finite assembly yaw required');
+  const motionPath = (args.motionPathENH ?? [args.closedOffsetENH, args.openOffsetENH]).map((point, index) => {
+    tuple3(point, `motionPathENH[${index}]`); return point;
+  });
+  const samePoint = (a: V3, b: V3, tolerance = 1e-6) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) <= tolerance;
+  if (motionPath.length < 2 || !samePoint(motionPath[0]!, args.closedOffsetENH) || !samePoint(motionPath[motionPath.length - 1]!, args.openOffsetENH)) {
+    throw new Error('BSP motion path must contain at least two points and match the authored closed/open offsets');
+  }
   if (new Set(args.brushIds).size !== args.brushIds.length || new Set(args.supportBrushIds ?? []).size !== (args.supportBrushIds ?? []).length) throw new Error('duplicate dynamic BSP brush id');
   const model = args.collision.models.find((m) => m.model === args.modelId);
   if (!model) throw new Error(`BSP model ${args.modelId} missing`);
@@ -213,7 +222,7 @@ export function createSourceBspModelProvider(args: {
   if (verticesByBrush.some((vertices) => vertices.length < 4)) throw new Error(`BSP model ${args.modelId} has an unbounded or degenerate convex brush`);
   const vertices = verticesByBrush.flat();
   let motion: V3 = [args.closedOffsetENH[0], args.closedOffsetENH[1], args.closedOffsetENH[2]];
-  const envelopeOffsets = [args.closedOffsetENH, args.openOffsetENH];
+  const envelopeOffsets = motionPath;
   const world = envelopeOffsets.flatMap((offset) => vertices.map((p) => worldPoint([p[0] + offset[0], p[1] + offset[1], p[2] + offset[2]], args.assembly)));
   const west = Math.min(...world.map((p) => p[0])), east = Math.max(...world.map((p) => p[0]));
   const south = Math.min(...world.map((p) => p[1])), north = Math.max(...world.map((p) => p[1]));
@@ -264,16 +273,16 @@ export function createSourceBspModelProvider(args: {
     provider: supportProvider,
     setMotionOffsetFromAuthority(offset: V3) {
       tuple3(offset, 'authoritative motion offset');
-      const delta: V3 = [args.openOffsetENH[0] - args.closedOffsetENH[0], args.openOffsetENH[1] - args.closedOffsetENH[1], args.openOffsetENH[2] - args.closedOffsetENH[2]];
-      const denom = dot(delta, delta);
-      if (denom < 1e-12) {
-        if (Math.hypot(offset[0] - args.closedOffsetENH[0], offset[1] - args.closedOffsetENH[1], offset[2] - args.closedOffsetENH[2]) > 1e-6) throw new Error('motion has no authored travel');
-      } else {
-        const relative: V3 = [offset[0] - args.closedOffsetENH[0], offset[1] - args.closedOffsetENH[1], offset[2] - args.closedOffsetENH[2]];
-        const t = dot(relative, delta) / denom;
-        const projection: V3 = [args.closedOffsetENH[0] + t * delta[0], args.closedOffsetENH[1] + t * delta[1], args.closedOffsetENH[2] + t * delta[2]];
-        if (t < -1e-6 || t > 1 + 1e-6 || Math.hypot(offset[0] - projection[0], offset[1] - projection[1], offset[2] - projection[2]) > 1e-5) throw new Error('motion offset outside authored closed/open segment');
+      let nearest = Infinity;
+      for (let i = 0; i < motionPath.length - 1; i++) {
+        const a = motionPath[i]!, b = motionPath[i + 1]!, delta: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const denom = dot(delta, delta);
+        const relative: V3 = [offset[0] - a[0], offset[1] - a[1], offset[2] - a[2]];
+        const t = denom < 1e-12 ? 0 : Math.max(0, Math.min(1, dot(relative, delta) / denom));
+        const projection: V3 = [a[0] + t * delta[0], a[1] + t * delta[1], a[2] + t * delta[2]];
+        nearest = Math.min(nearest, Math.hypot(offset[0] - projection[0], offset[1] - projection[1], offset[2] - projection[2]));
       }
+      if (nearest > 1e-5) throw new Error('motion offset outside authored closed/open path');
       motion = [offset[0], offset[1], offset[2]];
     },
   };
