@@ -1,0 +1,40 @@
+# C-F2: isolated terrain selection, 2026-12-05
+
+**Decision:** select Cosmos Journeyer Apache terrain-generation 2.0.0 WASM plus the project-authored continuous three-profile modifier as the single *candidate* for new spherical patches. Preserve the six original local terrain domains as an exact fallback. InertialRef terrain remains a comparison source; not a second production terrain engine. mountAllowed=false, no renderer/physics/server/permissions, no D maps edited.
+
+## Reproducible evidence
+
+- IR ebc469eae1247fa41f390d2b3d644ba1621893c1 and CJ 10d95a4bb477e03b532bb0da8b4ddf492a323554: [source-lock.json](source-lock.json) verifies 49 exact upstream text blob hashes. Apache license and IR NOTICE preserved. CJ package only, no AGPL game. Official LFS media binary size 50,954 and SHA256 5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d, verified after decoding the three locally committed base64 parts. Windows Git TLS error bypassed by using the authenticated connector for text and official TLS media endpoint for WASM; no unsafe TLS switches, no global upgrade. This is the upstream published binary, not a local Rust rebuild.
+- [crate-license-audit.json](crate-license-audit.json): all 12 reachable locked Rust packages' official archives matched SHA256; MIT/Apache and Unicode-3.0 only. Exact MIT/Unicode notice texts preserved in vendor/cosmos-terrain/DEPENDENCY-NOTICES.md. Lock dependency graph is not a binary SBOM. IR imports are actual runtime TS closure; type-only system/kernel/physics references not vendored. tsx execution, not a standalone upstream tsc build.
+- [benchmark.json](benchmark.json): initial exploratory run with a shared process; retained 217ms Cosmos tail, not used for headline timing.
+- [repeat-3.json](repeat-3.json): isolated raw kernel comparison; [repeat-authored-3.json](repeat-authored-3.json): same authored terrain requirements and identical sample/mesh/request sequence. Each = 18 isolated processes; 3 repeats per engine/planet; 12 requests each, 8 cold and 4 cache hits. 65x65 vertices, 8192 triangles/patch, radius500km, level11 near and level10 parent; fixed seed 41001/43003/45005 (exactly representable by f32), distinct from old 20270101/2/3. CPU i9-14900HX, Windows 10.0.26200, Node v24.11.1. Same direction grid and mesh path for both; raw native methods separately measured. No GPU/VRAM/FPS inference. Memory values are process deltas, not peak usage.
+- [test-receipt.txt](test-receipt.txt): 7/7 isolated tests passed, both algorithms and all 3 profiles compared across CPU/Worker; six-face edge tests, exact blob check, cache eviction, parent retention, old-domain rejection/height protection, mixed LOD edge convergence, cancellation and transfer.
+
+### Three-repetition authored-profile timings (ms)
+
+| profile | IR P50/P95 | Cosmos P50/P95 |
+|---|---:|---:|
+| red-gravel | 49.34/73.00 | 6.70/10.07 |
+| floating-garden | 51.27/71.20 | 6.85/9.87 |
+| silent-signal | 52.93/81.55 | 7.09/10.64 |
+
+Profile setup maximum: IR 179.28ms (wet drainage), CJ 0.772ms. Raw independent P95 IR 80.00/242.45/81.46, CJ 9.20/9.17/9.89. Authored patch = 116,776B (origin f64, height f32, local positions f32, triangle u16); 8 resident = 934,208B. Cache hit 4/12; CJ warm P95 <=0.019ms, copy P95 <=0.179ms, local structuredClone transfer P95 <=0.250ms. Actual worker cold first includes initialization 673.6ms in the combined test; later CJ 14.89/17.3ms, warm 0.53/0.59/0.69ms. Start workers before visual request; these are not game frame times. Memory deltas for authored CJ maximum 16.53–17.78MB RSS vs IR 13.99–15.63MB, GC/no peak sampling; no claim of memory superiority.
+
+### Numerical/terrain gates
+- Shared authored landform layer applies same requirements to both raw engines, with continuous falloff (800–1600m tangent-chart radius): dry channel/rim/shelf, lake basin/island/rolling shores, impact bowl/rim/rift. Actual CJ feature contrast 39.046/13.274/43.634m; IR 39.239/13.047/40.873m. Outside band exactly original height field. This is a test profile, not final landing art. Actual water and POI object collision are not generated here.
+- Independent run hashes match 3/3 for all six engine/planet pairs. All six faces at coarse level0 have <=0.02210m edge disagreement from Float32 local storage; near same-face <=0.00000566m and cross-face <=0.0002094m. Actual CJ unstitched LOD odd edge gap up to 0.872m, so do not mount naked fine edges. stitchEdge intersects the actual coarse chord along the fine radial direction, copies only affected patch buffers and includes coarse identity in key. Three profiles actual same-face and cross-face one-level edge error <=0.000136m, radial support along matched edges <=0.002m. No skirts used as S. Multineighbor corner stitching and transitions over more than one level still require integration tests.
+- Actual radial triangle support uses emitted vertex/index data and Float64 patch origin. Chosen CJ vertex support error <=0.000122m. At interior analytic-vs-triangle sample difference <=0.224m in authored tests; **do not use analytic noise as accepted support**, refine near gameplay or use actual triangles. Native raw CJ float32 mesh vs raw common analytic mesh differs up to cm-scale; raw native and profile geometry explicitly not interchangeable.
+- Six old local domains are rejected by new-sphere API. Protected fallback calls original GA21 source sampler and exact triangles (both Goal A and garden origins). Entry/return 12 heights exactly match D's prior receipt, all registered POI centers retain original support; actual old POI models, permissions and old return coordinates unchanged. This is strict preservation, not a claimed legal mapping from a new sphere to an old domain. The old/new geometric transition awaits D mapping/owner approval; no invented seam or teleport.
+- Parent replacement only when 4 distinct expected children ready + supportReady; ready is a caller gate, not authority. No support on unloaded/far-only patches. Cache bounded LRU 8MiB lab default, actual parent/physics pin leases remain AB's responsibility.
+
+## Minimal API for D/AB
+
+In `tools/asset-pipeline/import-source/space-terrain-lab`: candidate.ts exports createTerrainLab(new lab scope, planet ID), patch(region,res), heightAt(patch,u,v,ready), stitch(fine,coarse,edge,coarseEdge), workerData(patch,generation), cacheStats(), dispose(). Region = {face:0..5,level:0..22,i,j}; body-fixed direction is normalized cube face, patch local origin Float64. Patch = {key,family,region,res,radius,origin,heights,positions,indices,bytes}. The family key includes engine/source revision, authored profile rev, entire planet parameters, mesh revision and legacy protection policy; patch key adds region and resolution, stitch key adds coarse edge identity. Client receives copies of ArrayBuffers, not cached buffers. Treat typed arrays as read-only after handoff. Research worker.mjs supports both engines for comparison; candidate selects CJ only. Worker request includes domainId, stream, generation, engine/profile, planetId, region/res. Cancel increments generation; generation-gate.ts rejects obsolete completion and worker rejects older messages. Running synchronous WASM cannot be interrupted by the message itself; terminate worker if hard cancellation required. Do not authorize support from stale or untrusted messages.
+
+Reproduce from C worktree root (existing node_modules, no installs):
+```
+node node_modules/tsx/dist/cli.mjs --tsconfig tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json --test tests/world-v4/space-terrain-lab/*.test.*
+node node_modules/tsx/dist/cli.mjs --tsconfig tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json tools/asset-pipeline/import-source/space-terrain-lab/repeat.ts raw
+node node_modules/tsx/dist/cli.mjs --tsconfig tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json tools/asset-pipeline/import-source/space-terrain-lab/repeat.ts authored
+```
+All execution offline after original source/WASM acquisition. For lock archive licence re-audit: python .../verify-crate-licenses.py (network, official HTTPS).
