@@ -1,0 +1,353 @@
+{
+  "site": "candidate-x04",
+  "assetDefinitionsSource": "assets-source/world-v4/review-d6-pre/d-final-ab-compiler-receipt.json#/kitAssets",
+  "defaultSelection": null,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "alternatives": [
+    {
+      "id": "candidate-x04/interceptor",
+      "domainId": "candidate-x04",
+      "role": "interceptor",
+      "sourceGeometryProof": "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x04.json",
+      "sourceGeometrySha256": "910cc5f5414adda18ca5c42f1dbcb6101718e1dbc1b2ff4bb5f288378697d52b",
+      "compiledDigest": "06ece39cf4064470935c1a15294dbf59af6201ef98981454ee73929b88ba3c8c",
+      "required": "sole host reviewed deployment, matching hull pose, selected S/V leases and pressure/occupancy state",
+      "defaultEnabled": false,
+      "mountAllowed": false,
+      "authority": null,
+      "chunk": {
+        "schemaVersion": 1,
+        "chunkId": "d19-deployed-kit-candidate-x04-interceptor",
+        "domainId": "candidate-x04",
+        "roomId": "deployed-interceptor",
+        "bounds": {
+          "min": [
+            61.730000019073486,
+            47.723999999687074,
+            28.00656542057553
+          ],
+          "max": [
+            66.26999998092651,
+            66.8199999332428,
+            31.741969112426524
+          ]
+        },
+        "assets": [
+          "uw.space.d19-landing-kit.interceptor",
+          "uw.space.d19-landing-kit.ramp"
+        ],
+        "instances": [
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-interceptor/gear",
+            "assetId": "uw.space.d19-landing-kit.interceptor",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-interceptor",
+            "roomId": "deployed-interceptor",
+            "transform": {
+              "position": [
+                64,
+                64,
+                30.82
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-interceptor/ramp",
+            "assetId": "uw.space.d19-landing-kit.ramp",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-interceptor",
+            "roomId": "deployed-interceptor",
+            "transform": {
+              "position": [
+                64,
+                47.76,
+                28.057195892333986
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                6,
+                2.8128041076660146
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-x04/escort",
+      "domainId": "candidate-x04",
+      "role": "escort",
+      "sourceGeometryProof": "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x04.json",
+      "sourceGeometrySha256": "910cc5f5414adda18ca5c42f1dbcb6101718e1dbc1b2ff4bb5f288378697d52b",
+      "compiledDigest": "ce44103881150e91c7c2c8b7b8100e614f1bbc6b5677eb2c4b82153d140b0fba",
+      "required": "sole host reviewed deployment, matching hull pose, selected S/V leases and pressure/occupancy state",
+      "defaultEnabled": false,
+      "mountAllowed": false,
+      "authority": null,
+      "chunk": {
+        "schemaVersion": 1,
+        "chunkId": "d19-deployed-kit-candidate-x04-escort",
+        "domainId": "candidate-x04",
+        "roomId": "deployed-escort",
+        "bounds": {
+          "min": [
+            61.730000019073486,
+            47.723999999687074,
+            27.99756542096296
+          ],
+          "max": [
+            66.26999998092651,
+            66.8199999332428,
+            32.396969083816295
+          ]
+        },
+        "assets": [
+          "uw.space.d19-landing-kit.escort",
+          "uw.space.d19-landing-kit.ramp"
+        ],
+        "instances": [
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-escort/gear",
+            "assetId": "uw.space.d19-landing-kit.escort",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-escort",
+            "roomId": "deployed-escort",
+            "transform": {
+              "position": [
+                64,
+                64,
+                31.32
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-escort/ramp",
+            "assetId": "uw.space.d19-landing-kit.ramp",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-escort",
+            "roomId": "deployed-escort",
+            "transform": {
+              "position": [
+                64,
+                47.76,
+                28.057195892333986
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                6,
+                3.3128041076660146
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-x04/expedition",
+      "domainId": "candidate-x04",
+      "role": "expedition",
+      "sourceGeometryProof": "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x04.json",
+      "sourceGeometrySha256": "910cc5f5414adda18ca5c42f1dbcb6101718e1dbc1b2ff4bb5f288378697d52b",
+      "compiledDigest": "3fc2168a0f983662e7620d1fe4822d4b9b7bd698a7b509922f1367a92d06b4f1",
+      "required": "sole host reviewed deployment, matching hull pose, selected S/V leases and pressure/occupancy state",
+      "defaultEnabled": false,
+      "mountAllowed": false,
+      "authority": null,
+      "chunk": {
+        "schemaVersion": 1,
+        "chunkId": "d19-deployed-kit-candidate-x04-expedition",
+        "domainId": "candidate-x04",
+        "roomId": "deployed-expedition",
+        "bounds": {
+          "min": [
+            61.730000019073486,
+            46.71799999963492,
+            27.807004664805245
+          ],
+          "max": [
+            66.26999998092651,
+            66.8199999332428,
+            33.107257684069374
+          ]
+        },
+        "assets": [
+          "uw.space.d19-landing-kit.expedition",
+          "uw.space.d19-landing-kit.ramp"
+        ],
+        "instances": [
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-expedition/gear",
+            "assetId": "uw.space.d19-landing-kit.expedition",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-expedition",
+            "roomId": "deployed-expedition",
+            "transform": {
+              "position": [
+                64,
+                64,
+                31.82
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-expedition/ramp",
+            "assetId": "uw.space.d19-landing-kit.ramp",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-expedition",
+            "roomId": "deployed-expedition",
+            "transform": {
+              "position": [
+                64,
+                46.76,
+                27.878845443725595
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                7,
+                3.991154556274406
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-x04/transport-engineering",
+      "domainId": "candidate-x04",
+      "role": "transport-engineering",
+      "sourceGeometryProof": "assets-source/world-v4/review-d6-pre/d19-kit-candidate-x04.json",
+      "sourceGeometrySha256": "910cc5f5414adda18ca5c42f1dbcb6101718e1dbc1b2ff4bb5f288378697d52b",
+      "compiledDigest": "69e94923c88ca44196f070fd157d533426582a52c14204f60717eca680f9121a",
+      "required": "sole host reviewed deployment, matching hull pose, selected S/V leases and pressure/occupancy state",
+      "defaultEnabled": false,
+      "mountAllowed": false,
+      "authority": null,
+      "chunk": {
+        "schemaVersion": 1,
+        "chunkId": "d19-deployed-kit-candidate-x04-transport-engineering",
+        "domainId": "candidate-x04",
+        "roomId": "deployed-transport-engineering",
+        "bounds": {
+          "min": [
+            61.730000019073486,
+            45.711999999582765,
+            27.553963839229883
+          ],
+          "max": [
+            66.26999998092651,
+            66.8199999332428,
+            33.51044297607608
+          ]
+        },
+        "assets": [
+          "uw.space.d19-landing-kit.transport-engineering",
+          "uw.space.d19-landing-kit.ramp"
+        ],
+        "instances": [
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-transport-engineering/gear",
+            "assetId": "uw.space.d19-landing-kit.transport-engineering",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-transport-engineering",
+            "roomId": "deployed-transport-engineering",
+            "transform": {
+              "position": [
+                64,
+                64,
+                32.07
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "instanceId": "d19-deployed-kit-candidate-x04-transport-engineering/ramp",
+            "assetId": "uw.space.d19-landing-kit.ramp",
+            "domainId": "candidate-x04",
+            "chunkId": "d19-deployed-kit-candidate-x04-transport-engineering",
+            "roomId": "deployed-transport-engineering",
+            "transform": {
+              "position": [
+                64,
+                45.76,
+                27.634699249267584
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                8,
+                4.485300750732414
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

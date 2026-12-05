@@ -253,6 +253,6 @@
   "candidateOnly": true,
   "mountAllowed": false,
   "strictTypecheck": "PASS",
-  "regression": "14/14",
+  "regression": "13/13",
   "sourceCommit": "86f676cee012cec3a248082b6f9fd1d06cba9a72"
 }
