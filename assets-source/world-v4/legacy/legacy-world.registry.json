@@ -253,8 +253,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
-        "supportRequired": true
+        "uri": "collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -1586,7 +1586,7 @@
     "uw.mirror-lake.ice-palace.forecourt.01": "2f8059cc9a9f1124c3627748f65fe003413a1c1d957954171aa77e0bc49749c2",
     "uw.mirror-lake.ice-palace.ice-slide.01": "a9a38a2aef6a3e591b0426312c0d24f49cf24b2d1125523fd101803c661fd5b1",
     "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "d8e3532042fcb4c06c6d01d2b38c0a7bc202357df7069c072852ab8946b5402c",
-    "uw.mountain.front-ridge.ridge-proxy.01": "a72090d69bf40f4cb334309855ae8b4870e25c5031d92f02fa23e175661ae8d4",
+    "uw.mountain.front-ridge.ridge-proxy.01": "25b0521adc4fc06ac87e44a7fd487efa28ebb1ed4d09d9e627c65c31be6c2f0b",
     "uw.mountain.main-summit.cloud-terrace-art.01": "d4a80e0ceb04748939423d1106c1cb698e6cd6cb33200f76ff38fa9c5e49c065",
     "uw.mountain.main-summit.wing-rack.01": "dddc81bcb141155ff34f5a1e1c8900b89af057392ba547ee7bc4727be03fb620",
     "uw.mountain.north-ridge.middle-station.01": "b614f85afdc08afeb6119bb31763161b65c7bdfddc4a41d9993e6fd9e7b18084",

@@ -1018,6 +1018,25 @@ test('A11 visual-only mounted chunk is not traversal-ready without independent s
   release();
 });
 
+test('A11 legacy front-ridge shell mounts as V-only while route readiness remains closed without mountain S', async () => {
+  const assetId = 'uw.mountain.front-ridge.ridge-proxy.01';
+  const uri = 'collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json';
+  const sidecar = JSON.parse(readFileSync(`${B_LEGACY}/${uri}`, 'utf8'));
+  const definition = rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset;
+  assert.equal(definition.collision.uri, uri);
+  assert.equal(definition.collision.supportRequired, false);
+  assert.deepEqual([sidecar.floors.length, sidecar.colliders.length], [0, 0],
+    'the source builder expressly declares a scenic shell, not a mountain floor/wall');
+  const d = makeDeps({ sidecars: new Map([[uri, sidecar]]) });
+  d.loader.index(rawLegacyWorldRegistry);
+  const mounted = await d.loader.mountChunk('front-ridge');
+  assert.equal(mounted.state, 'mounted');
+  assert.equal(mounted.runtime.sceneEntities, 1, 'visual root is mounted through the shared DomainLoader');
+  assert.equal(mounted.runtime.colliders, 0, 'the scenic proxy contributes no fake support');
+  assert.equal(d.loader.hasTraversableChunkAt('mountain', 320, 746, 170.84), false,
+    'no mountain support provider means no entry readiness, even though the visual shell is mounted');
+});
+
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {
   return {
     schemaVersion: 1,

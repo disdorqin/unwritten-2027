@@ -48,8 +48,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
-        "supportRequired": true
+        "uri": "collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
