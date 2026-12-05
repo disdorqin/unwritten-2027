@@ -1,0 +1,96 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "cargo-crates": [
+      "uw.c.native-fusion.c6-detail-warehouse.shell.cargo-crates.i00"
+    ],
+    "rack-shelves": [
+      "uw.c.native-fusion.c6-detail-warehouse.shell.rack-shelves.i00"
+    ],
+    "rack-uprights": [
+      "uw.c.native-fusion.c6-detail-warehouse.shell.rack-uprights.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "cargo-crates",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod0-51631a99e731.glb",
+          "file": "cargo-crates-lod0-51631a99e731.glb",
+          "sha256": "51631a99e731d5fb9a57e5804e66c03b2ccb3cac39569b1a16464e7df5c16518",
+          "triangles": 1296,
+          "materials": 2,
+          "bytes": 132736
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod1-d2de093530f3.glb",
+          "file": "cargo-crates-lod1-d2de093530f3.glb",
+          "sha256": "d2de093530f359eab7e29117184990fb14066a0f7896b3edd52aa689173fc1b9",
+          "triangles": 432,
+          "materials": 1,
+          "bytes": 45220
+        }
+      ]
+    },
+    {
+      "region": "rack-shelves",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb",
+          "file": "rack-shelves-lod0-b5f4d905f459.glb",
+          "sha256": "b5f4d905f4592e0392a7641a4b08878df0126075e4c641e640bbe87464d3bd79",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16396
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb",
+          "file": "rack-shelves-lod0-b5f4d905f459.glb",
+          "sha256": "b5f4d905f4592e0392a7641a4b08878df0126075e4c641e640bbe87464d3bd79",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16396
+        }
+      ]
+    },
+    {
+      "region": "rack-uprights",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb",
+          "file": "rack-uprights-lod0-71835138f5e6.glb",
+          "sha256": "71835138f5e6c31ee42a806581bc7e6a214f9d0425e551e0fce3b59cc170b21a",
+          "triangles": 288,
+          "materials": 1,
+          "bytes": 30260
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb",
+          "file": "rack-uprights-lod0-71835138f5e6.glb",
+          "sha256": "71835138f5e6c31ee42a806581bc7e6a214f9d0425e551e0fce3b59cc170b21a",
+          "triangles": 288,
+          "materials": 1,
+          "bytes": 30260
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

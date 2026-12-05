@@ -1,0 +1,4935 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "f0aa740eabd77991d51b613e224a573737a2ae59",
+  "authority": "unbound",
+  "serverSource": "src/presence/server.ts",
+  "sourceHashes": [
+    {
+      "path": "src/presence/mounted-crystal-runtime.ts",
+      "sha256": "d5f73d2ef805b44f63fee1ef47b571b5da9b0f3d02fb101a72448bb6961a807c"
+    },
+    {
+      "path": "src/presence/mounted-forge-runtime.ts",
+      "sha256": "62d26646a69e11e745d9d4c13e8537ab83daeccf59f274a05a44104b1843a604"
+    },
+    {
+      "path": "src/presence/mounted-mine-combat-runtime.ts",
+      "sha256": "0f38c9a5400f847f30ccecb38f73ae447146a9eb5d3dcb34e45b04e159b56e9d"
+    },
+    {
+      "path": "src/presence/mounted-pump-ferry-runtime.ts",
+      "sha256": "3a32a70d39d612470ceb819eb6dba1bcf9f211047915e3b91e4106c9e723c2e6"
+    },
+    {
+      "path": "src/presence/mounted-vault-combat-runtime.ts",
+      "sha256": "7766755927ccdd09eb889f591bc97affbfeff04ce4e5fc094d81cfe7bb4acbaa"
+    },
+    {
+      "path": "src/presence/mounted-vault-navigation-runtime.ts",
+      "sha256": "410aa33e444b6053985d4610cd8b8290f5ca226b270692ef18b3fce888fd81a1"
+    },
+    {
+      "path": "src/presence/mounted-zodiac-runtime.ts",
+      "sha256": "9fe22afe8c26b9ae57f346f36882d5766c23b36ff126371ae05442b4bc9efa79"
+    },
+    {
+      "path": "src/presence/server.ts",
+      "sha256": "10dd980aaecad4c0a2b14298ee80a51ca207f746be7db66e67c36d428b591f42"
+    },
+    {
+      "path": "src/presence/underground-first-shaft-runtime.ts",
+      "sha256": "cb6c2252fd77a1ce177fb2d086d7249b403c8622a6af1a5df0798785ad393783"
+    },
+    {
+      "path": "src/presence/underground-gameplay-runtime.ts",
+      "sha256": "44afd50f0abd5a934f2450d1af68eefd54efc371ca23782b2c2bbdbf223f0773"
+    },
+    {
+      "path": "src/presence/underground-interlayer-transport.ts",
+      "sha256": "2cbb000ac60573fc8a7b718ed9dfcec9607fe62cea65e036c6da8ce44ac44849"
+    },
+    {
+      "path": "src/presence/underground-mainline-cart.ts",
+      "sha256": "483b101fe510a9919f49e8946024bfe609d0efa083feb7a041070d46dc4f352d"
+    },
+    {
+      "path": "src/presence/underground-mine-cart.ts",
+      "sha256": "bd97bd55f0dfb8c7241be384ab9f0bc0b1c9baf65d19dc981845a4dd68dcd942"
+    },
+    {
+      "path": "src/presence/underground-return-transport.ts",
+      "sha256": "b6b73198fa70afb74448dd73ef04d4b6064ad5a99b2b9b8408d378b5aeb37c1a"
+    },
+    {
+      "path": "src/presence/underground-warrior-district-interactions.ts",
+      "sha256": "05bab23bbe6c598b76fee902c41d8c3081d55f26271f13cebbd602ff68aa310a"
+    },
+    {
+      "path": "src/presence/underground-water-state.ts",
+      "sha256": "736e2b0191a34ce17cdd8f13be38b64825563cc1c98ecb2646040efe57739b5e"
+    },
+    {
+      "path": "src/shared/underground-gameplay-protocol.ts",
+      "sha256": "9687d0c5eb216f085455b5213a802f846e8efbb6209dd2bbf89530b073d38afa"
+    },
+    {
+      "path": "src/shared/underground-mainline-track.ts",
+      "sha256": "956f7662c894f02173c76f319594f265d3520a50a701844efccb92688403825e"
+    },
+    {
+      "path": "src/shared/underground-warrior-district.ts",
+      "sha256": "0a9303d0dd63ed6f56a00f71f119306b71df36b9bea4abef33b41a4748f1035f"
+    },
+    {
+      "path": "src/shared/underground-zodiac-sites.ts",
+      "sha256": "16d8fcf986e283b703d0bcc15c725f928a784313a8b3d17a7c0a27ed21fff5be"
+    },
+    {
+      "path": "src/shared/vault-guardian-protocol.ts",
+      "sha256": "08cb62fe80066831814cdbf752e556b52e770c688e8222874d15e061caede47f"
+    }
+  ],
+  "activities": [
+    {
+      "id": "first-shaft",
+      "domain": "west",
+      "owner": "src/presence/underground-first-shaft-runtime.ts",
+      "entry": {
+        "source": "original shaft/winch/pool",
+        "survey": {
+          "landing": {
+            "east": -119,
+            "north": 189,
+            "height": -90
+          },
+          "localPool": [
+            0,
+            -90,
+            2
+          ],
+          "yaw": 1.3631794670708894
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "first-shaft",
+          "operation": [
+            "crank",
+            "release",
+            "depart"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "durable well/first fall receipt",
+      "trigger": "original well opening, eligible first rider",
+      "reject": "wrong domain/revision, closed well, no certified departure or existing receipt",
+      "return": "original mine pool through sole router",
+      "dependencies": [
+        "old west geometry",
+        "ledger",
+        "original winch and pool"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "return-shaft",
+      "domain": [
+        "west",
+        "underground/mine"
+      ],
+      "owner": "src/presence/underground-return-transport.ts",
+      "entry": {
+        "source": "original return station",
+        "survey": {
+          "world": {
+            "east": -124.5,
+            "north": 177.00000000000003,
+            "height": -89.35458276044781
+          },
+          "call": {
+            "east": -123.83645353074365,
+            "north": 178.59753124637282,
+            "height": -89.3705827604478
+          },
+          "previous": {
+            "east": -106.46516008777951,
+            "north": 181.55635919895352,
+            "height": -90.19
+          },
+          "path": [
+            {
+              "east": -106.46516008777951,
+              "north": 181.55635919895352,
+              "height": -90.19
+            },
+            {
+              "east": -107.53208257165332,
+              "north": 176.49150830763224,
+              "height": -90.19
+            },
+            {
+              "east": -123.88161442431178,
+              "north": 179.9355747784345,
+              "height": -89.35458276044781
+            },
+            {
+              "east": -124.5,
+              "north": 177.00000000000003,
+              "height": -89.35458276044781
+            }
+          ],
+          "planarOffset": 18.601501547168425,
+          "routeLength": 24.905223187429165,
+          "allFeetWithinPresence": true,
+          "axisError": 2.842170943040401e-14,
+          "productionReady": false,
+          "source": {
+            "surfaceAxis": {
+              "east": -124.5,
+              "north": 177
+            },
+            "oldBay": {
+              "minX": -6.8,
+              "maxX": -2,
+              "minZ": 14.2,
+              "maxZ": 17.4
+            },
+            "newBay": {
+              "minX": -14.97600600249972,
+              "maxX": -10.176006002499719,
+              "minZ": -2.508344791043722,
+              "maxZ": 0.6916552089562771
+            },
+            "offset": [
+              -8.176006002499719,
+              0.8354172395521862,
+              -16.70834479104372
+            ],
+            "dock": [
+              -12.87600600249972,
+              -89.35458276044781,
+              -0.9083447910437199
+            ],
+            "approach": [
+              -11.176006002499719,
+              -89.37058276044782,
+              -0.5883447910437205
+            ],
+            "rooms": [
+              {
+                "minX": -6.8,
+                "maxX": -2,
+                "minZ": 14.2,
+                "maxZ": 17.4
+              },
+              {
+                "minX": -11.22600600249972,
+                "maxX": -6.8,
+                "minZ": 14.2,
+                "maxZ": 17.4
+              },
+              {
+                "minX": -11.22600600249972,
+                "maxX": -8.52600600249972,
+                "minZ": -2.508344791043722,
+                "maxZ": 17.4
+              },
+              {
+                "minX": -14.97600600249972,
+                "maxX": -10.176006002499719,
+                "minZ": -2.508344791043722,
+                "maxZ": 0.6916552089562771
+              }
+            ],
+            "path": [
+              [
+                -4.7,
+                15.8
+              ],
+              [
+                -9.87600600249972,
+                15.8
+              ],
+              [
+                -9.87600600249972,
+                -0.9083447910437199
+              ],
+              [
+                -12.87600600249972,
+                -0.9083447910437199
+              ]
+            ],
+            "ceiling": 3.5,
+            "grade": 0.05,
+            "productionReady": false,
+            "required": [
+              "B-certified-surface-axis-and-roof",
+              "A-public-collision-and-entry-transfer",
+              "retire-original-return-station-fixtures",
+              "approved-real-west-wall-cut",
+              "single-original-lift-authority"
+            ]
+          }
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "return-shaft",
+          "operation": "depart",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "dock/revision/receipt/ownRide",
+      "trigger": "eligible principal at original departure, safe opposite landing",
+      "reject": "stale revision, ineligible, active trip, unsafe landing",
+      "return": "same original return cage, no second shaft",
+      "dependencies": [
+        "old arrival eligibility",
+        "sole router",
+        "original return departure and landing"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "interlayer-lift",
+      "domain": [
+        "underground/mine",
+        "underground/mine-2"
+      ],
+      "owner": "src/presence/underground-interlayer-transport.ts",
+      "entry": {
+        "source": "original second shaft",
+        "registeredFeet": {
+          "entry": {
+            "east": 7.485619423135674,
+            "north": 149.0702106298357,
+            "height": -140
+          },
+          "exit": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140
+          },
+          "nearPier": {
+            "east": 128.82271026509494,
+            "north": 123.51027350138943,
+            "height": -140
+          },
+          "farPier": {
+            "east": 150.35025864028125,
+            "north": 118.97544594634252,
+            "height": -140
+          }
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "lift",
+          "operation": [
+            "depart",
+            "arrive"
+          ],
+          "targetDomain": "opposite original layer",
+          "tripId": "existing receipt on arrive"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "one cabin; dock/trip/rider; 25s travel",
+      "trigger": "certified departure and exact own trip",
+      "reject": "wrong target/rider, no receipt, early arrival, unsafe landing",
+      "return": "same cabin via original lift policy",
+      "dependencies": [
+        "old shaft geometry",
+        "guest checkpoint revision",
+        "sole router"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "pump",
+      "domain": "underground/mine-2",
+      "owner": "src/presence/mounted-pump-ferry-runtime.ts",
+      "entry": {
+        "source": "old pump site; expanded maintenance stations are not aliases",
+        "survey": {
+          "entry": {
+            "east": 0,
+            "north": 2
+          },
+          "supportCamp": {
+            "east": -3.5,
+            "north": 10
+          },
+          "nearPier": {
+            "east": 0,
+            "north": 126
+          },
+          "farPier": {
+            "east": 0,
+            "north": 148
+          },
+          "riverCamp": {
+            "east": -12,
+            "north": 150
+          },
+          "exit": {
+            "east": 0,
+            "north": 196
+          },
+          "bypass": [
+            {
+              "east": 0,
+              "north": 112
+            },
+            {
+              "east": 51.5,
+              "north": 112.8
+            },
+            {
+              "east": 51.5,
+              "north": 159
+            },
+            {
+              "east": 0,
+              "north": 159
+            }
+          ]
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "pump",
+          "role": [
+            "pump",
+            "journal",
+            "open-cover",
+            "strike-blockage",
+            "reset-lever"
+          ],
+          "hold": "boolean",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "pump snapshot, passageOpen, stamina; night-specific water offset",
+      "trigger": "original certified interaction, operator heartbeat and stamina",
+      "reject": "wrong domain, stale revision, wrong role, busy operator, missing original geometry",
+      "return": "release pump, existing dry path",
+      "dependencies": [
+        "original pump station",
+        "water owner",
+        "inventory stamina"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "ferry",
+      "domain": "underground/mine-2",
+      "owner": "src/presence/mounted-pump-ferry-runtime.ts",
+      "entry": {
+        "source": "old near/far pier accepted feet",
+        "survey": {
+          "entry": {
+            "east": 0,
+            "north": 2
+          },
+          "supportCamp": {
+            "east": -3.5,
+            "north": 10
+          },
+          "nearPier": {
+            "east": 0,
+            "north": 126
+          },
+          "farPier": {
+            "east": 0,
+            "north": 148
+          },
+          "riverCamp": {
+            "east": -12,
+            "north": 150
+          },
+          "exit": {
+            "east": 0,
+            "north": 196
+          },
+          "bypass": [
+            {
+              "east": 0,
+              "north": 112
+            },
+            {
+              "east": 51.5,
+              "north": 112.8
+            },
+            {
+              "east": 51.5,
+              "north": 159
+            },
+            {
+              "east": 0,
+              "north": 159
+            }
+          ]
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "ferry",
+          "operation": [
+            "board",
+            "pole",
+            "travel",
+            "disembark"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "dock/revision/rider stage; mid water; 6s travel",
+      "trigger": "original certified pier, mid water, correct stage and own rider",
+      "reject": "non-mid water, busy, wrong stage/revision, moved from departure",
+      "return": "certified opposite pier same-domain router landing",
+      "dependencies": [
+        "pump/water",
+        "inventory ferry row",
+        "original pier support"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false,
+      "singleVisualProjection": true,
+      "duplicateCandidateVessels": "decorative only until exact original hull binding selected"
+    },
+    {
+      "id": "water",
+      "domain": "underground/*",
+      "owner": "src/presence/underground-water-state.ts",
+      "entry": {
+        "source": "original authoritative night/water state"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "state": "underground-water snapshot",
+      "trigger": "receive existing snapshot",
+      "reject": "no client writes or support from visual water",
+      "return": "dry route unchanged",
+      "dependencies": [
+        "primary room water feed"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "local-door",
+      "domain": [
+        "underground/mine",
+        "underground/warrior-city"
+      ],
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "entry": {
+        "source": "individual new building threshold and door leaf; no legacy identity assigned"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "state": "closed initial leaf; no authority assignment",
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "reject": "always reject until identity and ownership approved",
+      "return": "exterior route; never remove closed leaf",
+      "dependencies": [
+        "dynamic collision state API",
+        "placement-specific door mapping"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false,
+      "ownerCandidateOnly": true
+    },
+    {
+      "id": "crystal-gate",
+      "domain": [
+        "underground/mine",
+        "underground/crystal"
+      ],
+      "owner": "src/presence/mounted-crystal-runtime.ts",
+      "entry": {
+        "source": "old crystal lever/threshold",
+        "survey": {
+          "frame": {
+            "east": 26.31095153250766,
+            "north": 158.38991400343335,
+            "height": -90.936,
+            "yaw": 4.504772120660682,
+            "domainId": "underground/crystal"
+          },
+          "threshold": {
+            "east": 16.623554763673816,
+            "north": 160.43058640320447,
+            "height": -91
+          },
+          "controls": [
+            {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "world": {
+                "east": 26.31095153250766,
+                "north": 158.38991400343335,
+                "height": -90.936
+              }
+            },
+            {
+              "local": [
+                1,
+                0,
+                0
+              ],
+              "world": {
+                "east": 26.104823007278252,
+                "north": 157.4113890772885,
+                "height": -90.936
+              }
+            },
+            {
+              "local": [
+                0,
+                1,
+                0
+              ],
+              "world": {
+                "east": 27.28947645865249,
+                "north": 158.18378547820393,
+                "height": -90.936
+              }
+            },
+            {
+              "local": [
+                0,
+                0,
+                1
+              ],
+              "world": {
+                "east": 26.31095153250766,
+                "north": 158.38991400343335,
+                "height": -89.936
+              }
+            }
+          ],
+          "entry": {
+            "east": 27.28947645865249,
+            "north": 158.18378547820393,
+            "height": -91
+          },
+          "exit": {
+            "east": 120.41307612520544,
+            "north": 129.67615167349157,
+            "height": -93.896
+          }
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "crystal-gate",
+          "operation": [
+            "open-mine",
+            "open-crystal"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "closed/ajar/open revision 0/1/2",
+      "trigger": "original cleared section, certified supported foot and lever sight",
+      "reject": "closed or wrong side/revision/uncleared/no reach",
+      "return": "old gate traversal router only",
+      "dependencies": [
+        "original encounter clear",
+        "original winch/switch",
+        "inventory persisted open"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "mining",
+      "domain": [
+        "underground/mine",
+        "underground/mine-2"
+      ],
+      "owner": "src/presence/underground-gameplay-runtime.ts",
+      "entry": {
+        "source": "old surveyed registered ore ids and actual workfaces",
+        "survey": [
+          {
+            "id": "workface-1",
+            "x": -22,
+            "z": 72.61999999999999,
+            "y": -91,
+            "width": 2.65,
+            "depth": 1.6,
+            "height": 1.58,
+            "foot": [
+              -22,
+              -91,
+              74.3
+            ]
+          },
+          {
+            "id": "workface-2",
+            "x": -54,
+            "z": 72.61999999999999,
+            "y": -91,
+            "width": 2.65,
+            "depth": 1.6,
+            "height": 1.58,
+            "foot": [
+              -54,
+              -91,
+              74.3
+            ]
+          },
+          {
+            "id": "workface-3",
+            "x": -86,
+            "z": 70.82,
+            "y": -91,
+            "width": 2.65,
+            "depth": 1.6,
+            "height": 1.58,
+            "foot": [
+              -86,
+              -91,
+              72.5
+            ]
+          },
+          {
+            "id": "workface-4",
+            "x": 29,
+            "z": 89.72,
+            "y": -91,
+            "width": 2.65,
+            "depth": 1.6,
+            "height": 1.58,
+            "foot": [
+              29,
+              -91,
+              91.4
+            ]
+          },
+          {
+            "id": "workface-5",
+            "x": 82,
+            "z": 87.92,
+            "y": -91,
+            "width": 2.65,
+            "depth": 1.6,
+            "height": 1.58,
+            "foot": [
+              82,
+              -91,
+              89.60000000000001
+            ]
+          }
+        ]
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "mining",
+          "operation": [
+            "strike",
+            "pickup"
+          ],
+          "targetId": "host registered ID"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "mine layer state and inventory atomic commit",
+      "trigger": "original accepted ray, held tool, registered target, durable sequence",
+      "reject": "unregistered decorative ore, stale sequence, wrong reach/slot",
+      "return": "walk original route; no reward from new decorative ore",
+      "dependencies": [
+        "original ore survey",
+        "inventory",
+        "accepted input"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "pickaxe",
+      "domain": "underground/mine",
+      "owner": "src/presence/underground-gameplay-runtime.ts",
+      "entry": {
+        "source": "original camp tool",
+        "survey": {
+          "id": "mine-camp-old-pickaxe",
+          "aim": [
+            0.89,
+            -90.197,
+            39.190000000000005
+          ],
+          "approach": [
+            0.89,
+            -91,
+            40.04
+          ]
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "pickaxe",
+          "operation": "claim",
+          "siteId": "original undergroundCampPickaxe.siteId"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "private tool receipt",
+      "trigger": "accepted mine arrival and old pickup sight",
+      "reject": "no arrival, wrong site, duplicate grant, no reach",
+      "return": "original camp exit",
+      "dependencies": [
+        "old pickaxe site",
+        "inventory"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "mine-combat",
+      "domain": "underground/mine",
+      "owner": "src/presence/mounted-mine-combat-runtime.ts",
+      "entry": {
+        "source": "original mine bestiary spawns"
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "combat",
+          "operation": "strike",
+          "targetId": "host registered mine1 target"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "survival/encounter snapshot",
+      "trigger": "survival alive, server ray and attack timing",
+      "reject": "invalid target, dead/down, cooldown or bad sight",
+      "return": "original recovery fire/route",
+      "dependencies": [
+        "old encounter spawns",
+        "survival ledger",
+        "inventory"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "snow-combat",
+      "domain": [
+        "underground/mine",
+        "underground/palace"
+      ],
+      "owner": "src/presence/mounted-mine-combat-runtime.ts",
+      "entry": {
+        "source": "original six snow collection sites and server combat targets"
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "snow-combat",
+          "operation": [
+            "gather",
+            "throw"
+          ],
+          "siteId": "registered site for gather",
+          "direction": "unit ENH vector for throw; never supplied hit"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "private ammo and encounter damage",
+      "trigger": "registered site or valid throw plus original target geometry",
+      "reject": "no ammo, wrong site, invalid direction or cooldown",
+      "return": "original survival recovery",
+      "dependencies": [
+        "inventory",
+        "original guardian owner for palace throw"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false,
+      "additionalOwner": "src/presence/mounted-vault-combat-runtime.ts"
+    },
+    {
+      "id": "cart",
+      "domain": "underground/mine",
+      "owner": "src/presence/underground-mainline-cart.ts",
+      "entry": {
+        "source": "original U19 track only; 583 new rail tiles are unbound",
+        "railGraph": "scale-r2/mine-r3-reviewed/rail-graph.json"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "original reducer exists; pinned server whitelist has no cart event"
+      },
+      "state": "repairing/stopped/rolling/derailed/recalling; rider, cargo, chainage",
+      "trigger": "host-certified original route and fault repairs",
+      "reject": "no registered wire, wrong revision/foot/rider, excessive speed",
+      "return": "stopped own rider leaves at certified foot; no eject",
+      "dependencies": [
+        "original mainline track",
+        "inventory atomic cargo",
+        "future approved server dispatch"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false,
+      "additionalOwner": "src/presence/underground-mine-cart.ts"
+    },
+    {
+      "id": "turnout",
+      "domain": "underground/mine",
+      "owner": "src/presence/underground-mainline-cart.ts",
+      "entry": {
+        "source": "original U19 turnout work station; new visual rail graph not switch authority"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "switchTurnout reducer exists but no accepted wire"
+      },
+      "state": "unset/gate/branch",
+      "trigger": "stopped, no rider, actual turnout work site and correct chainage",
+      "reject": "wrong revision, occupied or rolling cart, invalid branch",
+      "return": "original walking track and repaired mainline",
+      "dependencies": [
+        "cart",
+        "original work station",
+        "approved dispatch"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "district",
+      "domain": "underground/warrior-city",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "entry": {
+        "source": "original warriorDistrictStations, not all new houses"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "original district reducer not in current server whitelist"
+      },
+      "state": "revision and atomic request receipt",
+      "trigger": "certified original frame and registered action station",
+      "reject": "invalid location/role, no sight/reach, stale revision",
+      "return": "original street and upper plaza",
+      "dependencies": [
+        "old district station source",
+        "approved dispatch"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "forge",
+      "domain": "underground/warrior-city",
+      "owner": "src/presence/mounted-forge-runtime.ts",
+      "entry": {
+        "source": "original forge socket survey",
+        "survey": {
+          "east": 142,
+          "north": 4.9,
+          "height": -165
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "forge",
+          "operation": [
+            "install-core",
+            "place",
+            "stoke",
+            "collect",
+            "fuel"
+          ],
+          "socketId": "warrior-forge/<operation>",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "phase/revision/core/owner/heat/stock",
+      "trigger": "original socket and original single ring authority plus material receipt",
+      "reject": "missing approved recipe/stock, wrong socket, stale revision, wrong owner",
+      "return": "original forge exit; no extra equipment reward",
+      "dependencies": [
+        "original ring",
+        "inventory",
+        "original recipe/heating policy"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "material-stock",
+      "domain": "underground/warrior-city",
+      "owner": "src/presence/mounted-forge-runtime.ts",
+      "entry": {
+        "source": "original warrior-forge/place socket"
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "material-stock",
+          "operation": [
+            "store",
+            "donate"
+          ],
+          "requestId": "unique original id"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "private/public ledger stock",
+      "trigger": "approved material ledger and original socket",
+      "reject": "no ledger/stock, wrong reach, duplicate request",
+      "return": "original forge exit",
+      "dependencies": [
+        "ice rite materials",
+        "inventory"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "guardian",
+      "domain": "underground/palace",
+      "owner": "src/presence/mounted-vault-combat-runtime.ts",
+      "entry": {
+        "source": "old guardian arena/body/targets",
+        "survey": {
+          "entry": {
+            "east": 0,
+            "north": 0.5,
+            "height": 0
+          },
+          "arena": {
+            "centre": [
+              0,
+              126
+            ],
+            "radius": 22,
+            "floor": -2.4
+          },
+          "vaultOpening": {
+            "east": 0,
+            "north": 126,
+            "floor": -2.4,
+            "width": 7.2,
+            "height": 9
+          },
+          "guardianReserve": {
+            "east": 0,
+            "north": 123,
+            "height": -2.4
+          },
+          "fireReserve": {
+            "east": -2.6,
+            "north": 100.8,
+            "height": -2.4
+          },
+          "columnBaseHeight": 0.95,
+          "colonnadeHeight": 9
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "guardian",
+          "operation": "strike",
+          "targetId": "registered guardian target"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "three stages, armour/core window, yielded",
+      "trigger": "alive accepted contact, original arena/ray and damage rules",
+      "reject": "wrong target, down, no reach, stage/cooldown",
+      "return": "original recovery fire, never client-open door",
+      "dependencies": [
+        "survival ledger",
+        "original guardian geometry"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "vault",
+      "domain": "underground/palace",
+      "owner": "src/presence/mounted-vault-navigation-runtime.ts",
+      "entry": {
+        "source": "original navigation core socket",
+        "survey": {
+          "id": "vault/navigation-core",
+          "foot": {
+            "east": 0,
+            "north": 142.8,
+            "height": -2.4
+          },
+          "aim": {
+            "east": 0,
+            "north": 144,
+            "height": -1.38
+          }
+        }
+      },
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "vault",
+          "operation": "claim-navigation-core"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "state": "vaultOpened and per-player navigation receipt",
+      "trigger": "original guardian durable yielded/doorway clear plus supported interaction",
+      "reject": "locked, no reach, already claimed",
+      "return": "original chamber return",
+      "dependencies": [
+        "guardian",
+        "inventory",
+        "original vault gate"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "ship-gate",
+      "domain": "underground/palace",
+      "owner": "src/presence/mounted-vault-navigation-runtime.ts",
+      "entry": {
+        "source": "new ship exterior; no verified equivalence to original core chamber"
+      },
+      "wire": {
+        "kind": null,
+        "reason": "no ship-gate opening wire in original server"
+      },
+      "state": "locked; preserve original coreChamberDoorOpen=false",
+      "trigger": "no current unlock",
+      "reject": "always reject; inspection interior not navigation edge",
+      "return": "outside airlock return",
+      "dependencies": [
+        "original story authorization",
+        "future physical gate identity"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false,
+      "ownerCandidateOnly": true
+    },
+    {
+      "id": "zodiac-horse",
+      "domain": "underground/mine",
+      "owner": "src/presence/mounted-zodiac-runtime.ts",
+      "entry": {
+        "source": "original local stone survey; original host supplies world transform",
+        "survey": {
+          "number": 7,
+          "scene": "mine-camp",
+          "base": {
+            "east": 2.9,
+            "north": -36.8,
+            "height": -91
+          },
+          "stand": {
+            "east": 2.05,
+            "north": -36.8,
+            "height": -91
+          }
+        }
+      },
+      "wire": {
+        "kind": "zodiac-star-action",
+        "intent": {
+          "action": [
+            "prepare",
+            "pickup",
+            "deposit"
+          ],
+          "id": "horse",
+          "revision": "authoritative"
+        },
+        "snapshot": "zodiac-star-runtime"
+      },
+      "state": "origin/carried/dropped/ring revision",
+      "trigger": "original site-specific prepare, supported reach, availability and one carrier",
+      "reject": "wrong site/revision, unprepared, already carrying, down or unavailable",
+      "return": "original ring and actual physical route, no cloned stone",
+      "dependencies": [
+        "original zodiac store",
+        "original site resolver",
+        "original ring"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "zodiac-monkey",
+      "domain": "underground/crystal",
+      "owner": "src/presence/mounted-zodiac-runtime.ts",
+      "entry": {
+        "source": "original local stone survey; original host supplies world transform",
+        "survey": {
+          "number": 8,
+          "scene": "crystal-cave",
+          "base": {
+            "east": 3.15,
+            "north": 9.25,
+            "height": -0.612
+          },
+          "stand": {
+            "east": 2.05,
+            "north": 9.25,
+            "height": -0.592
+          }
+        }
+      },
+      "wire": {
+        "kind": "zodiac-star-action",
+        "intent": {
+          "action": [
+            "prepare",
+            "pickup",
+            "deposit"
+          ],
+          "id": "monkey",
+          "revision": "authoritative"
+        },
+        "snapshot": "zodiac-star-runtime"
+      },
+      "state": "origin/carried/dropped/ring revision",
+      "trigger": "original site-specific prepare, supported reach, availability and one carrier",
+      "reject": "wrong site/revision, unprepared, already carrying, down or unavailable",
+      "return": "original ring and actual physical route, no cloned stone",
+      "dependencies": [
+        "original zodiac store",
+        "original site resolver",
+        "original ring"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "zodiac-rooster",
+      "domain": "underground/warrior-city",
+      "owner": "src/presence/mounted-zodiac-runtime.ts",
+      "entry": {
+        "source": "original local stone survey; original host supplies world transform",
+        "survey": {
+          "number": 9,
+          "scene": "warrior-city",
+          "base": {
+            "east": 98,
+            "north": -6.25,
+            "height": -165
+          },
+          "stand": {
+            "east": 98,
+            "north": -5.1,
+            "height": -165
+          }
+        }
+      },
+      "wire": {
+        "kind": "zodiac-star-action",
+        "intent": {
+          "action": [
+            "prepare",
+            "pickup",
+            "deposit"
+          ],
+          "id": "rooster",
+          "revision": "authoritative"
+        },
+        "snapshot": "zodiac-star-runtime"
+      },
+      "state": "origin/carried/dropped/ring revision",
+      "trigger": "original site-specific prepare, supported reach, availability and one carrier",
+      "reject": "wrong site/revision, unprepared, already carrying, down or unavailable",
+      "return": "original ring and actual physical route, no cloned stone",
+      "dependencies": [
+        "original zodiac store",
+        "original site resolver",
+        "original ring"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "zodiac-dog",
+      "domain": "underground/palace",
+      "owner": "src/presence/mounted-zodiac-runtime.ts",
+      "entry": {
+        "source": "original local stone survey; original host supplies world transform",
+        "survey": {
+          "number": 10,
+          "scene": "palace",
+          "base": {
+            "east": -3.2,
+            "north": 112.3,
+            "height": -2.4
+          },
+          "stand": {
+            "east": -2.25,
+            "north": 111.76,
+            "height": -2.4
+          }
+        }
+      },
+      "wire": {
+        "kind": "zodiac-star-action",
+        "intent": {
+          "action": [
+            "prepare",
+            "pickup",
+            "deposit"
+          ],
+          "id": "dog",
+          "revision": "authoritative"
+        },
+        "snapshot": "zodiac-star-runtime"
+      },
+      "state": "origin/carried/dropped/ring revision",
+      "trigger": "original site-specific prepare, supported reach, availability and one carrier",
+      "reject": "wrong site/revision, unprepared, already carrying, down or unavailable",
+      "return": "original ring and actual physical route, no cloned stone",
+      "dependencies": [
+        "original zodiac store",
+        "original site resolver",
+        "original ring"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    },
+    {
+      "id": "zodiac-key-one",
+      "domain": "town",
+      "owner": "src/presence/mounted-zodiac-runtime.ts",
+      "entry": {
+        "source": "old ring/Xiaowei/finale witness"
+      },
+      "wire": {
+        "kind": "zodiac-star-action",
+        "intent": {
+          "action": "handoff",
+          "id": "goat",
+          "revision": 0
+        },
+        "snapshot": "zodiac-star-runtime"
+      },
+      "state": "11 stones → resonance → goat witness → firstKeyLit",
+      "trigger": "old witness ceremony window, original supported approach and no carried stone",
+      "reject": "wrong phase, off-window, wrong revision, unreachable",
+      "return": "original town witness route",
+      "dependencies": [
+        "all original zodiac sites",
+        "original ceremony window"
+      ],
+      "commonAdmission": [
+        "authenticated principal and current domainRevision",
+        "fresh server-accepted foot and physical reach/sight",
+        "strict existing intent/sequence/revision",
+        "single original durable owner and original transfer router"
+      ],
+      "mountAllowed": false,
+      "enabled": false
+    }
+  ],
+  "dynamicBindings": [
+    {
+      "instanceId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -46.274984300451464,
+          3.0152638211930585,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          -44.080535302931075,
+          6.640783590451219,
+          -91
+        ],
+        "return": [
+          -44.080535302931075,
+          6.640783590451219,
+          -91
+        ],
+        "hinge": [
+          -45.64522652175393,
+          6.2959047860305635,
+          -91
+        ],
+        "upper-landing": [
+          -52.80966865692612,
+          11.289948127028858,
+          -88
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.camp-canteen.uw.c.native-fusion.camp-canteen.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+      "chunkId": "uw.c.connected.camp-canteen",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -43.8014419976986,
+          14.757562934931052,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          -43.014031031322276,
+          18.49552815280431,
+          -91
+        ],
+        "entry": [
+          -41.50392873756351,
+          18.872345167261635,
+          -91
+        ],
+        "return": [
+          -41.50392873756351,
+          18.872345167261635,
+          -91
+        ],
+        "canteen": [
+          -50.310653072867005,
+          20.72750189432628,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "enter-use-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.camp-tool-house.uw.c.native-fusion.camp-tool-house.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -41.32789969494574,
+          26.49986204866905,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          -40.540488728569414,
+          30.237827266542304,
+          -91
+        ],
+        "entry": [
+          -39.03038643481065,
+          30.61464428099962,
+          -91
+        ],
+        "return": [
+          -39.03038643481065,
+          30.61464428099962,
+          -91
+        ],
+        "tools": [
+          -47.837110770114144,
+          32.469801008064266,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "enter-use-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.camp-infirmary.uw.c.native-fusion.camp-infirmary.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -38.85435739219288,
+          38.24216116240704,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          -38.06694642581655,
+          41.98012638028029,
+          -91
+        ],
+        "entry": [
+          -36.55684413205779,
+          42.35694339473762,
+          -91
+        ],
+        "return": [
+          -36.55684413205779,
+          42.35694339473762,
+          -91
+        ],
+        "infirmary": [
+          -45.36356846736129,
+          44.212100121802266,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "enter-use-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r5-crystal-return-linked.shell.water",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          -92.60559201666254,
+          -30.146834855557827,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "entry": [
+          -97.35392667972611,
+          -28.431224781109414,
+          -91
+        ],
+        "return": [
+          -97.35392667972611,
+          -28.431224781109414,
+          -91
+        ],
+        "bridge": [
+          -98.93877404921317,
+          -16.54937901475519,
+          -91
+        ],
+        "east-return": [
+          -92.6851155832801,
+          -6.267635203928954,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "pool-bridge-and-north-return",
+        "east-return-spur"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r4-return-station-rear-linked.uw.c.native-fusion.r4-return-station-rear-linked.shell.cage.i00",
+      "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.cage",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -61.154302168294635,
+          43.96164216882818,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "return-shaft",
+      "bindingStatus": "unbound-review-only",
+      "why": "candidate projection only; cannot replace old cabin or gate yet",
+      "entryAnchors": {
+        "entry": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "recall-stand": [
+          -65.63871038117051,
+          56.147703180504244,
+          -91
+        ],
+        "landing-wait": [
+          -67.22519734300313,
+          54.43800755848986,
+          -91
+        ],
+        "return": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "service": [
+          -75.54265921523421,
+          56.1901000229398,
+          -91
+        ],
+        "rear-exit": [
+          -76.27655290984283,
+          56.34469641686186,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "recall",
+        "dry-service-loop",
+        "rear-service-return"
+      ],
+      "trigger": "eligible principal at original departure, safe opposite landing",
+      "rejection": "stale revision, ineligible, active trip, unsafe landing",
+      "owner": "src/presence/underground-return-transport.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "return-shaft",
+          "operation": "depart",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r4-return-station-rear-linked.uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate.i00",
+      "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          -61.154302168294635,
+          43.96164216882818,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "return-shaft",
+      "bindingStatus": "unbound-review-only",
+      "why": "candidate projection only; cannot replace old cabin or gate yet",
+      "entryAnchors": {
+        "entry": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "recall-stand": [
+          -65.63871038117051,
+          56.147703180504244,
+          -91
+        ],
+        "landing-wait": [
+          -67.22519734300313,
+          54.43800755848986,
+          -91
+        ],
+        "return": [
+          -59.93518664322413,
+          52.902350045530795,
+          -91
+        ],
+        "service": [
+          -75.54265921523421,
+          56.1901000229398,
+          -91
+        ],
+        "rear-exit": [
+          -76.27655290984283,
+          56.34469641686186,
+          -91
+        ]
+      },
+      "returnRoutes": [
+        "recall",
+        "dry-service-loop",
+        "rear-service-return"
+      ],
+      "trigger": "eligible principal at original departure, safe opposite landing",
+      "rejection": "stale revision, ineligible, active trip, unsafe landing",
+      "owner": "src/presence/underground-return-transport.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "return-shaft",
+          "operation": "depart",
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-river-docks.uw.c.native-fusion.r5-river-docks.shell.ferry-deck.i00",
+      "assetId": "uw.c.native-fusion.r5-river-docks.shell.ferry-deck",
+      "chunkId": "uw.c.connected.r2-river-docks",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          131.17093669482907,
+          -49.69332297580472,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "ferry",
+      "bindingStatus": "unbound-review-only",
+      "why": "candidate vessel component; exactly one original moving vessel; no new cabin/ride",
+      "entryAnchors": {
+        "dock-west": [
+          143.18975261154222,
+          -65.40822240151414,
+          -140
+        ],
+        "dock-east": [
+          138.61369935144944,
+          -87.13147576192944,
+          -140
+        ],
+        "bridge": [
+          149.70845031679931,
+          -78.12500580878643,
+          -140
+        ],
+        "S0": [
+          130.15794969498796,
+          -57.655505926362494,
+          -140
+        ],
+        "S1": [
+          123.561836887647,
+          -88.96830356299714,
+          -140
+        ],
+        "N0": [
+          175.85506374595167,
+          -67.28170805457572,
+          -140
+        ],
+        "N1": [
+          169.25895093861067,
+          -98.59450569121037,
+          -140
+        ],
+        "W0": [
+          154.52155138090592,
+          -55.27644878330459,
+          -140
+        ],
+        "E0": [
+          144.8953492526927,
+          -100.97356283426826,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "west-dock-return",
+        "east-dock-return",
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1",
+        "bank-port-N0",
+        "bank-port-N1",
+        "bank-port-W0",
+        "bank-port-E0"
+      ],
+      "trigger": "original certified pier, mid water, correct stage and own rider",
+      "rejection": "non-mid water, busy, wrong stage/revision, moved from departure",
+      "owner": "src/presence/mounted-pump-ferry-runtime.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "ferry",
+          "operation": [
+            "board",
+            "pole",
+            "travel",
+            "disembark"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-river-docks.uw.c.native-fusion.r5-river-docks.shell.ferry-hull.i00",
+      "assetId": "uw.c.native-fusion.r5-river-docks.shell.ferry-hull",
+      "chunkId": "uw.c.connected.r2-river-docks",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          131.17093669482907,
+          -49.69332297580472,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "ferry",
+      "bindingStatus": "unbound-review-only",
+      "why": "candidate vessel component; exactly one original moving vessel; no new cabin/ride",
+      "entryAnchors": {
+        "dock-west": [
+          143.18975261154222,
+          -65.40822240151414,
+          -140
+        ],
+        "dock-east": [
+          138.61369935144944,
+          -87.13147576192944,
+          -140
+        ],
+        "bridge": [
+          149.70845031679931,
+          -78.12500580878643,
+          -140
+        ],
+        "S0": [
+          130.15794969498796,
+          -57.655505926362494,
+          -140
+        ],
+        "S1": [
+          123.561836887647,
+          -88.96830356299714,
+          -140
+        ],
+        "N0": [
+          175.85506374595167,
+          -67.28170805457572,
+          -140
+        ],
+        "N1": [
+          169.25895093861067,
+          -98.59450569121037,
+          -140
+        ],
+        "W0": [
+          154.52155138090592,
+          -55.27644878330459,
+          -140
+        ],
+        "E0": [
+          144.8953492526927,
+          -100.97356283426826,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "west-dock-return",
+        "east-dock-return",
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1",
+        "bank-port-N0",
+        "bank-port-N1",
+        "bank-port-W0",
+        "bank-port-E0"
+      ],
+      "trigger": "original certified pier, mid water, correct stage and own rider",
+      "rejection": "non-mid water, busy, wrong stage/revision, moved from departure",
+      "owner": "src/presence/mounted-pump-ferry-runtime.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "ferry",
+          "operation": [
+            "board",
+            "pole",
+            "travel",
+            "disembark"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-river-docks.uw.c.native-fusion.r5-river-docks.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r5-river-docks.shell.water",
+      "chunkId": "uw.c.connected.r2-river-docks",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          131.17093669482907,
+          -49.69332297580472,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "dock-west": [
+          143.18975261154222,
+          -65.40822240151414,
+          -140
+        ],
+        "dock-east": [
+          138.61369935144944,
+          -87.13147576192944,
+          -140
+        ],
+        "bridge": [
+          149.70845031679931,
+          -78.12500580878643,
+          -140
+        ],
+        "S0": [
+          130.15794969498796,
+          -57.655505926362494,
+          -140
+        ],
+        "S1": [
+          123.561836887647,
+          -88.96830356299714,
+          -140
+        ],
+        "N0": [
+          175.85506374595167,
+          -67.28170805457572,
+          -140
+        ],
+        "N1": [
+          169.25895093861067,
+          -98.59450569121037,
+          -140
+        ],
+        "W0": [
+          154.52155138090592,
+          -55.27644878330459,
+          -140
+        ],
+        "E0": [
+          144.8953492526927,
+          -100.97356283426826,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "west-dock-return",
+        "east-dock-return",
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1",
+        "bank-port-N0",
+        "bank-port-N1",
+        "bank-port-W0",
+        "bank-port-E0"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.river-transfer.uw.c.native-fusion.river-transfer.shell.ferry-hull.i00",
+      "assetId": "uw.c.native-fusion.river-transfer.shell.ferry-hull",
+      "chunkId": "uw.c.connected.river-transfer",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          139.379478617497,
+          -100.47589714750069,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "ferry",
+      "bindingStatus": "unbound-review-only",
+      "why": "candidate vessel component; exactly one original moving vessel; no new cabin/ride",
+      "entryAnchors": {
+        "entry": [
+          144.617075743633,
+          -102.2945714845638,
+          -140
+        ],
+        "return": [
+          144.617075743633,
+          -102.2945714845638,
+          -140
+        ],
+        "near-dock": [
+          145.3009891682837,
+          -111.17628091617563,
+          -140
+        ],
+        "far-dock": [
+          143.34276817860433,
+          -120.47226771455155,
+          -140
+        ],
+        "maintenance-1": [
+          151.56413426430547,
+          -107.64138155322647,
+          -140
+        ],
+        "maintenance-2": [
+          151.35800573907608,
+          -108.61990647937131,
+          -140
+        ],
+        "maintenance-3": [
+          153.91259408705304,
+          -108.13609001377704,
+          -140
+        ],
+        "ferry-request": [
+          145.3009891682837,
+          -111.17628091617563,
+          -140
+        ],
+        "dry-bridge": [
+          156.064177787182,
+          -118.29781661811646,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "pump-near-dock-dry-bridge-far-dock-return"
+      ],
+      "trigger": "original certified pier, mid water, correct stage and own rider",
+      "rejection": "non-mid water, busy, wrong stage/revision, moved from departure",
+      "owner": "src/presence/mounted-pump-ferry-runtime.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "ferry",
+          "operation": [
+            "board",
+            "pole",
+            "travel",
+            "disembark"
+          ],
+          "expectedRevision": "authoritative"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.river-transfer.uw.c.native-fusion.river-transfer.shell.water.i00",
+      "assetId": "uw.c.native-fusion.river-transfer.shell.water",
+      "chunkId": "uw.c.connected.river-transfer",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          139.379478617497,
+          -100.47589714750069,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "entry": [
+          144.617075743633,
+          -102.2945714845638,
+          -140
+        ],
+        "return": [
+          144.617075743633,
+          -102.2945714845638,
+          -140
+        ],
+        "near-dock": [
+          145.3009891682837,
+          -111.17628091617563,
+          -140
+        ],
+        "far-dock": [
+          143.34276817860433,
+          -120.47226771455155,
+          -140
+        ],
+        "maintenance-1": [
+          151.56413426430547,
+          -107.64138155322647,
+          -140
+        ],
+        "maintenance-2": [
+          151.35800573907608,
+          -108.61990647937131,
+          -140
+        ],
+        "maintenance-3": [
+          153.91259408705304,
+          -108.13609001377704,
+          -140
+        ],
+        "ferry-request": [
+          145.3009891682837,
+          -111.17628091617563,
+          -140
+        ],
+        "dry-bridge": [
+          156.064177787182,
+          -118.29781661811646,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "pump-near-dock-dry-bridge-far-dock-return"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.cave-falls.uw.c.native-fusion.cave-falls.shell.water.i00",
+      "assetId": "uw.c.native-fusion.cave-falls.shell.water",
+      "chunkId": "uw.c.connected.cave-falls",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          233.56250275893717,
+          -120.31576770083095,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "entry": [
+          238.5451622272755,
+          -122.13183615289395,
+          -140
+        ],
+        "return": [
+          238.5451622272755,
+          -122.13183615289395,
+          -140
+        ],
+        "far-bank": [
+          236.8428451880484,
+          -144.7670325668409,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "source-west-east-dry-return"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-river-upstream-extended.uw.c.native-fusion.r3-river-upstream-extended.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r3-river-upstream-extended.shell.water",
+      "chunkId": "uw.c.connected.r3-river-upstream-extended",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          225.109329604733,
+          -69.48166139782764,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "bridge": [
+          243.64684322670328,
+          -97.91334423080934,
+          -140
+        ],
+        "S0": [
+          224.0963426048919,
+          -77.44384434838541,
+          -140
+        ],
+        "S1": [
+          217.50022979755096,
+          -108.75664198502005,
+          -140
+        ],
+        "E0": [
+          238.83374216259665,
+          -120.76190125629118,
+          -140
+        ],
+        "N0": [
+          269.7934566558556,
+          -87.07004647659863,
+          -140
+        ],
+        "N1": [
+          263.1973438485146,
+          -118.38284411323329,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1",
+        "bank-port-E0",
+        "new-port-N0",
+        "new-port-N1"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-river-upstream-source.uw.c.native-fusion.r5-river-upstream-source.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r5-river-upstream-source.shell.water",
+      "chunkId": "uw.c.connected.r2-river-upstream-source",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          272.078526059685,
+          -79.3758306088391,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "bridge": [
+          290.61603968165525,
+          -107.8075134418208,
+          -140
+        ],
+        "S0": [
+          271.0655390598439,
+          -87.33801355939687,
+          -140
+        ],
+        "S1": [
+          264.46942625250296,
+          -118.65081119603153,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-river-downstream-extended.uw.c.native-fusion.r3-river-downstream-extended.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r3-river-downstream-extended.shell.water",
+      "chunkId": "uw.c.connected.r3-river-downstream-extended",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          84.2017402398771,
+          -39.79915376479326,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "bridge": [
+          102.73925386184736,
+          -68.23083659777497,
+          -140
+        ],
+        "N0": [
+          128.8858672909997,
+          -57.38753884356427,
+          -140
+        ],
+        "N1": [
+          122.28975448365873,
+          -88.70033648019891,
+          -140
+        ],
+        "W0": [
+          107.55235492595396,
+          -45.38227957229313,
+          -140
+        ],
+        "E0": [
+          97.92615279774074,
+          -91.0793936232568,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-N0",
+        "bank-port-N1",
+        "bank-port-W0",
+        "new-port-E0"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-river-gorge-extended.uw.c.native-fusion.r3-river-gorge-extended.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r3-river-gorge-extended.shell.water",
+      "chunkId": "uw.c.connected.r3-river-gorge-extended",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          178.14013314978104,
+          -59.58749218681618,
+          -140
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "read-only original river state where source identity matches; no added support",
+      "entryAnchors": {
+        "bridge": [
+          196.6776467717513,
+          -88.01917501979788,
+          -140
+        ],
+        "S0": [
+          177.12714614993996,
+          -67.54967513737395,
+          -140
+        ],
+        "S1": [
+          170.531033342599,
+          -98.86247277400861,
+          -140
+        ],
+        "N0": [
+          222.8242602009036,
+          -77.17587726558719,
+          -140
+        ],
+        "N1": [
+          216.22814739356267,
+          -108.48867490222183,
+          -140
+        ],
+        "E0": [
+          191.8645457076447,
+          -110.86773204527972,
+          -140
+        ]
+      },
+      "returnRoutes": [
+        "bank-to-bank-return",
+        "dry-bypass-return",
+        "bank-port-S0",
+        "bank-port-S1",
+        "bank-port-N0",
+        "bank-port-N1",
+        "new-port-E0"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-0-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          516.7340576536486,
+          283.9971470057259,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          520.3595774229067,
+          281.8026980082055,
+          -165
+        ],
+        "return": [
+          520.3595774229067,
+          281.8026980082055,
+          -165
+        ],
+        "hinge": [
+          520.0146986184861,
+          283.36738922702835,
+          -165
+        ],
+        "upper-landing": [
+          525.0087419594844,
+          290.5318313622005,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-market.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-0-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          540.2186558811246,
+          279.05006240022016,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          543.7902718615532,
+          278.2976932831328,
+          -165
+        ],
+        "entry": [
+          544.3334381134551,
+          276.752549140085,
+          -165
+        ],
+        "return": [
+          544.3334381134551,
+          276.752549140085,
+          -165
+        ],
+        "service": [
+          546.1885948405198,
+          285.5592734753885,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "enter-service-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-0-2",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          563.7032541086005,
+          274.10297779471443,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          567.3287738778587,
+          271.908528797194,
+          -165
+        ],
+        "return": [
+          567.3287738778587,
+          271.908528797194,
+          -165
+        ],
+        "hinge": [
+          566.983895073438,
+          273.47322001601685,
+          -165
+        ],
+        "upper-landing": [
+          571.9779384144364,
+          280.63766215118903,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-1-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          520.0321140573192,
+          299.6535458240432,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          523.6576338265772,
+          297.4590968265228,
+          -162
+        ],
+        "return": [
+          523.6576338265772,
+          297.4590968265228,
+          -162
+        ],
+        "hinge": [
+          523.3127550221566,
+          299.02378804534567,
+          -162
+        ],
+        "upper-landing": [
+          528.3067983631549,
+          306.18823018051785,
+          -159
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-1-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          543.5167122847952,
+          294.70646121853747,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          547.0883282652237,
+          293.9540921014501,
+          -162
+        ],
+        "entry": [
+          547.6314945171257,
+          292.40894795840234,
+          -162
+        ],
+        "return": [
+          547.6314945171257,
+          292.40894795840234,
+          -162
+        ],
+        "service": [
+          549.4866512441903,
+          301.21567229370584,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "enter-service-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-1-2",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          567.0013105122711,
+          289.75937661303175,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          570.6268302815292,
+          287.56492761551135,
+          -162
+        ],
+        "return": [
+          570.6268302815292,
+          287.56492761551135,
+          -162
+        ],
+        "hinge": [
+          570.2819514771085,
+          289.12961883433417,
+          -162
+        ],
+        "upper-landing": [
+          575.2759948181069,
+          296.2940609695064,
+          -159
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-2-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          523.3301704609896,
+          315.3099446423605,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          526.9556902302477,
+          313.11549564484017,
+          -159
+        ],
+        "return": [
+          526.9556902302477,
+          313.11549564484017,
+          -159
+        ],
+        "hinge": [
+          526.6108114258271,
+          314.68018686366304,
+          -159
+        ],
+        "upper-landing": [
+          531.6048547668254,
+          321.84462899883516,
+          -156
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-2-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          546.8147686884656,
+          310.3628600368548,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          550.3863846688942,
+          309.6104909197674,
+          -159
+        ],
+        "entry": [
+          550.9295509207961,
+          308.0653467767197,
+          -159
+        ],
+        "return": [
+          550.9295509207961,
+          308.0653467767197,
+          -159
+        ],
+        "service": [
+          552.7847076478608,
+          316.8720711120232,
+          -159
+        ]
+      },
+      "returnRoutes": [
+        "enter-service-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.city-2-2",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          570.2993669159415,
+          305.41577543134906,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          573.9248866851997,
+          303.22132643382866,
+          -159
+        ],
+        "return": [
+          573.9248866851997,
+          303.22132643382866,
+          -159
+        ],
+        "hinge": [
+          573.580007880779,
+          304.78601765265154,
+          -159
+        ],
+        "upper-landing": [
+          578.5740512217774,
+          311.9504597878237,
+          -156
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-0.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          451.5248289906736,
+          226.70834795058906,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          455.2627942085469,
+          225.92093698421272,
+          -165
+        ],
+        "entry": [
+          455.6396112230042,
+          224.410834690454,
+          -165
+        ],
+        "return": [
+          455.6396112230042,
+          224.410834690454,
+          -165
+        ],
+        "workshop": [
+          457.4947679500689,
+          233.2175590257575,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.bath-water.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.bath-water",
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-1",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          482.8376266273083,
+          220.1122351432481,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "local ornamental continuous visual only; not authoritative hydraulic level",
+      "entryAnchors": {
+        "hinge": [
+          486.5755918451815,
+          219.32482417687177,
+          -165
+        ],
+        "entry": [
+          486.9524088596388,
+          217.814721883113,
+          -165
+        ],
+        "return": [
+          486.9524088596388,
+          217.814721883113,
+          -165
+        ],
+        "bath": [
+          488.8075655867035,
+          226.6214462184165,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          482.8376266273083,
+          220.1122351432481,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          486.5755918451815,
+          219.32482417687177,
+          -165
+        ],
+        "entry": [
+          486.9524088596388,
+          217.814721883113,
+          -165
+        ],
+        "return": [
+          486.9524088596388,
+          217.814721883113,
+          -165
+        ],
+        "bath": [
+          488.8075655867035,
+          226.6214462184165,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          461.41899820168504,
+          273.677544405541,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          465.0445179709433,
+          271.48309540802063,
+          -165
+        ],
+        "return": [
+          465.0445179709433,
+          271.48309540802063,
+          -165
+        ],
+        "hinge": [
+          464.69963916652256,
+          273.0477866268435,
+          -165
+        ],
+        "upper-landing": [
+          469.69368250752086,
+          280.2122287620157,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          492.7317958383197,
+          267.0814315982001,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          496.3573156075779,
+          264.8869826006797,
+          -165
+        ],
+        "return": [
+          496.3573156075779,
+          264.8869826006797,
+          -165
+        ],
+        "hinge": [
+          496.01243680315724,
+          266.4516738195025,
+          -165
+        ],
+        "upper-landing": [
+          501.00648014415555,
+          273.6161159546747,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-0.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          498.4940254456256,
+          216.8141787395776,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          502.23199066349883,
+          216.02676777320127,
+          -165
+        ],
+        "entry": [
+          502.6088076779561,
+          214.5166654794425,
+          -165
+        ],
+        "return": [
+          502.6088076779561,
+          214.5166654794425,
+          -165
+        ],
+        "guard": [
+          504.4639644050208,
+          223.323389814746,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          529.8068230822602,
+          210.2180659322366,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          533.5447883001334,
+          209.43065496586033,
+          -165
+        ],
+        "entry": [
+          533.9216053145908,
+          207.92055267210156,
+          -165
+        ],
+        "return": [
+          533.9216053145908,
+          207.92055267210156,
+          -165
+        ],
+        "workshop": [
+          535.7767620416554,
+          216.72727700740506,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.bath-water.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.bath-water",
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-0",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          555.3573911115891,
+          253.88920598351814,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "local ornamental continuous visual only; not authoritative hydraulic level",
+      "entryAnchors": {
+        "hinge": [
+          559.0953563294623,
+          253.1017950171418,
+          -165
+        ],
+        "entry": [
+          559.4721733439196,
+          251.59169272338303,
+          -165
+        ],
+        "return": [
+          559.4721733439196,
+          251.59169272338303,
+          -165
+        ],
+        "bath": [
+          561.3273300709842,
+          260.3984170586865,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          555.3573911115891,
+          253.88920598351814,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          559.0953563294623,
+          253.1017950171418,
+          -165
+        ],
+        "entry": [
+          559.4721733439196,
+          251.59169272338303,
+          -165
+        ],
+        "return": [
+          559.4721733439196,
+          251.59169272338303,
+          -165
+        ],
+        "bath": [
+          561.3273300709842,
+          260.3984170586865,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          586.6701887482237,
+          247.29309317617714,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          590.408153966097,
+          246.5056822098008,
+          -165
+        ],
+        "entry": [
+          590.7849709805542,
+          244.9955799160421,
+          -165
+        ],
+        "return": [
+          590.7849709805542,
+          244.9955799160421,
+          -165
+        ],
+        "guard": [
+          592.6401277076188,
+          253.80230425134556,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.dwarf-column-hall.uw.c.native-fusion.dwarf-column-hall.shell.lava.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.lava",
+      "chunkId": "uw.c.connected.dwarf-column-hall",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          584.6582692316822,
+          177.10041421420163,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "local ornamental continuous visual only; not authoritative hydraulic level",
+      "entryAnchors": {
+        "column-hall": [
+          611.1111182224615,
+          186.2440885451815,
+          -165
+        ],
+        "foundry": [
+          622.6060631059242,
+          182.59631633105482,
+          -165
+        ],
+        "treasury": [
+          617.4755708750135,
+          175.705884597951,
+          -165
+        ],
+        "vestibule": [
+          609.255961495397,
+          177.437364209878,
+          -165
+        ],
+        "entry": [
+          589.0481041366346,
+          192.11804883178576,
+          -165
+        ],
+        "return": [
+          589.0481041366346,
+          192.11804883178576,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "visit-column-hall",
+        "visit-foundry",
+        "visit-treasury",
+        "visit-vestibule"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.civic-water.i00",
+      "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.civic-water",
+      "chunkId": "uw.c.connected.r3-city-west-trade",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          395.05000379994726,
+          208.45748167863087,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "local ornamental continuous visual only; not authoritative hydraulic level",
+      "entryAnchors": {
+        "activity": [
+          423.481686632929,
+          226.99499530060115,
+          -165
+        ],
+        "E0": [
+          446.33024365841084,
+          222.18189423649454,
+          -165
+        ],
+        "merchant-15.8": [
+          417.12742329289955,
+          236.6113011092554,
+          -165
+        ],
+        "merchant-32.2": [
+          433.17523208167484,
+          233.23079329549313,
+          -165
+        ],
+        "well-view": [
+          426.9652587093059,
+          243.53206655244878,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "walk-E0",
+        "house-approach-0",
+        "house-approach-1",
+        "market-arcade-return",
+        "merchant-approach-15.8",
+        "merchant-approach-32.2"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.bath-water.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.bath-water",
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-0",
+      "kind": "continuous-visual",
+      "worldTransform": {
+        "position": [
+          404.55563253572166,
+          236.60251716160056,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 0,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "water",
+      "bindingStatus": "unbound-review-only",
+      "why": "local ornamental continuous visual only; not authoritative hydraulic level",
+      "entryAnchors": {
+        "hinge": [
+          408.2935977535949,
+          235.81510619522422,
+          -165
+        ],
+        "entry": [
+          408.6704147680522,
+          234.30500390146545,
+          -165
+        ],
+        "return": [
+          408.6704147680522,
+          234.30500390146545,
+          -165
+        ],
+        "bath": [
+          410.5255714951169,
+          243.11172823676895,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "receive existing snapshot",
+      "rejection": "no client writes or support from visual water",
+      "owner": "src/presence/underground-water-state.ts",
+      "wire": {
+        "kind": null,
+        "reason": "read-only visual projection; no water-level input"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.door-leaf",
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          404.55563253572166,
+          236.60251716160056,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          408.2935977535949,
+          235.81510619522422,
+          -165
+        ],
+        "entry": [
+          408.6704147680522,
+          234.30500390146545,
+          -165
+        ],
+        "return": [
+          408.6704147680522,
+          234.30500390146545,
+          -165
+        ],
+        "bath": [
+          410.5255714951169,
+          243.11172823676895,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf",
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          435.8684301723563,
+          230.00640435425956,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          439.6063953902296,
+          229.21899338788322,
+          -165
+        ],
+        "entry": [
+          439.98321240468687,
+          227.70889109412445,
+          -165
+        ],
+        "return": [
+          439.98321240468687,
+          227.70889109412445,
+          -165
+        ],
+        "workshop": [
+          441.83836913175156,
+          236.51561542942795,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-residence.shell.door-leaf",
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          414.4498017467331,
+          283.57171361655253,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "entry": [
+          418.0753215159913,
+          281.3772646190321,
+          -165
+        ],
+        "return": [
+          418.0753215159913,
+          281.3772646190321,
+          -165
+        ],
+        "hinge": [
+          417.7304427115706,
+          282.94195583785495,
+          -165
+        ],
+        "upper-landing": [
+          422.7244860525689,
+          290.10639797302713,
+          -162
+        ]
+      },
+      "returnRoutes": [
+        "two-level-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-1",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          445.76259938336773,
+          276.9756008092115,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "local-door",
+      "bindingStatus": "unbound-review-only",
+      "why": "new per-placement door; not a legacy story gate",
+      "entryAnchors": {
+        "hinge": [
+          449.500564601241,
+          276.1881898428352,
+          -165
+        ],
+        "entry": [
+          449.87738161569837,
+          274.6780875490764,
+          -165
+        ],
+        "return": [
+          449.87738161569837,
+          274.6780875490764,
+          -165
+        ],
+        "guard": [
+          451.732538342763,
+          283.4848118843799,
+          -165
+        ]
+      },
+      "returnRoutes": [
+        "use-and-return"
+      ],
+      "trigger": "requires approved per-placement door identity and synchronized physical collision",
+      "rejection": "always reject until identity and ownership approved",
+      "owner": "src/presence/underground-warrior-district-interactions.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no general new house door event accepted by pinned server"
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.palace-processional-linked.uw.c.native-fusion.palace-processional-linked.shell.sealed-gate.i00",
+      "assetId": "uw.c.native-fusion.palace-processional-linked.shell.sealed-gate",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          794.6925265831981,
+          -152.67560180090703,
+          -190
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "vault",
+      "bindingStatus": "unbound-review-only",
+      "why": "retain closed geometry; no opening until original guardian mapping and durable state; core gate distinct",
+      "entryAnchors": {
+        "entry": [
+          792.4427684319804,
+          -166.5089343083338,
+          -190
+        ],
+        "guard-approach": [
+          827.0336245712003,
+          -173.79557767519327,
+          -190
+        ],
+        "west-gallery": [
+          813.438511005177,
+          -160.71227201007449,
+          -190
+        ],
+        "east-gallery": [
+          809.3159405005889,
+          -180.28277053297114,
+          -190
+        ],
+        "return": [
+          792.4427684319804,
+          -166.5089343083338,
+          -190
+        ]
+      },
+      "returnRoutes": [
+        "procession-and-return",
+        "west-gallery-return",
+        "east-gallery-return",
+        "guard-wing-approach"
+      ],
+      "trigger": "original guardian durable yielded/doorway clear plus supported interaction",
+      "rejection": "locked, no reach, already claimed",
+      "owner": "src/presence/mounted-vault-navigation-runtime.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "vault",
+          "operation": "claim-navigation-core"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.guard-vault-ring.uw.c.native-fusion.guard-vault-ring.shell.core-gate.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          842.8996653269161,
+          -146.99037760621476,
+          -190
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "vault",
+      "bindingStatus": "unbound-review-only",
+      "why": "retain closed geometry; no opening until original guardian mapping and durable state; core gate distinct",
+      "entryAnchors": {
+        "entry": [
+          839.9721718137027,
+          -164.7687290970053,
+          -190
+        ],
+        "guard-ready": [
+          851.9101759126697,
+          -167.28349710480404,
+          -190
+        ],
+        "retreat-west": [
+          859.6885998966055,
+          -154.6147907649234,
+          -190
+        ],
+        "retreat-east": [
+          853.9170011901821,
+          -182.01348869697873,
+          -190
+        ],
+        "vault-approach": [
+          869.5236245832766,
+          -170.99381055893335,
+          -190
+        ],
+        "core-locked-view": [
+          871.6242617207931,
+          -176.5460464703916,
+          -190
+        ],
+        "return": [
+          839.9721718137027,
+          -164.7687290970053,
+          -190
+        ]
+      },
+      "returnRoutes": [
+        "arena-to-locked-core-return",
+        "retreat-4",
+        "retreat-32"
+      ],
+      "trigger": "original guardian durable yielded/doorway clear plus supported interaction",
+      "rejection": "locked, no reach, already claimed",
+      "owner": "src/presence/mounted-vault-navigation-runtime.ts",
+      "wire": {
+        "kind": "underground-action",
+        "intent": {
+          "action": "vault",
+          "operation": "claim-navigation-core"
+        },
+        "snapshot": "underground-runtime",
+        "requires": [
+          "domainRevision",
+          "sequence"
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "instanceId": "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r5-palace-sealed-ship.shell.locked-ship-gate.i00",
+      "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.locked-ship-gate",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "kind": "dynamic-interactive",
+      "worldTransform": {
+        "position": [
+          769.572953802563,
+          -39.057790418543306,
+          -190
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "closedCollisionBoxes": 1,
+      "floorBoxes": 0,
+      "authority": "unbound",
+      "activityId": "ship-gate",
+      "bindingStatus": "unbound-review-only",
+      "why": "locked inspection only",
+      "entryAnchors": {
+        "activity": [
+          788.1104674245333,
+          -67.48947325152503,
+          -190
+        ],
+        "E0": [
+          783.2973663604267,
+          -90.33803027700687,
+          -190
+        ],
+        "S0": [
+          765.2619103990515,
+          -62.67637218741841,
+          -190
+        ],
+        "locked-ship-view": [
+          799.0694781423996,
+          -73.68141027362825,
+          -190
+        ]
+      },
+      "returnRoutes": [
+        "walk-E0",
+        "walk-S0",
+        "ship-exterior-return"
+      ],
+      "trigger": "no current unlock",
+      "rejection": "always reject; inspection interior not navigation edge",
+      "owner": "src/presence/mounted-vault-navigation-runtime.ts",
+      "wire": {
+        "kind": null,
+        "reason": "no ship-gate opening wire in original server"
+      },
+      "enabled": false
+    }
+  ],
+  "donorDoorBindings": [
+    {
+      "instanceId": "c-annex-house-220-door-0",
+      "assetId": "uw.sky.dwelling.220.door-0",
+      "sourceStateBinding": "sky-v4/house-220/f0/opening1",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          75.9865274399028,
+          0,
+          -9.065001309799317
+        ],
+        [
+          77.16131013671642,
+          2.190000057220459,
+          -8.935000628014475
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    },
+    {
+      "instanceId": "c-annex-house-246-door-0",
+      "assetId": "uw.sky.dwelling.246.door-0",
+      "sourceStateBinding": "sky-v4/house-246/f0/opening1",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          97.76989881556558,
+          0,
+          -14.575303016345984
+        ],
+        [
+          98.68911316939585,
+          2.0899999141693115,
+          -14.465296969587843
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    },
+    {
+      "instanceId": "c-annex-house-246-door-1",
+      "assetId": "uw.sky.dwelling.246.door-1",
+      "sourceStateBinding": "sky-v4/house-246/f0/opening2",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          97.09656145597864,
+          0,
+          -17.212849568557118
+        ],
+        [
+          97.20656893670623,
+          2.0899999141693115,
+          -16.231025358282977
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    },
+    {
+      "instanceId": "c-annex-house-246-door-2",
+      "assetId": "uw.sky.dwelling.246.door-2",
+      "sourceStateBinding": "sky-v4/house-246/f0/opening3",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          94.81508975001552,
+          0,
+          -9.065008113236967
+        ],
+        [
+          95.98953249938216,
+          2.190000057220459,
+          -8.934999002719199
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    },
+    {
+      "instanceId": "c-annex-house-246-door-3",
+      "assetId": "uw.sky.dwelling.246.door-3",
+      "sourceStateBinding": "sky-v4/house-246/f1/opening1",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          97.7108642793482,
+          3,
+          -12.367174149097579
+        ],
+        [
+          98.65973105962865,
+          5.0899999141693115,
+          -12.257167876841951
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    },
+    {
+      "instanceId": "c-annex-house-246-door-4",
+      "assetId": "uw.sky.dwelling.246.door-4",
+      "sourceStateBinding": "sky-v4/house-246/f1/opening2",
+      "activityId": "local-door",
+      "owner": "unbound",
+      "enabled": false,
+      "closedLeafBounds": [
+        [
+          97.83033896721815,
+          3,
+          -14.57530326719584
+        ],
+        [
+          98.73654848870476,
+          5.0899999141693115,
+          -14.46529731933504
+        ]
+      ],
+      "reason": "pinned D source binding not a new city authority"
+    }
+  ],
+  "globalReject": [
+    "no new event dispatch",
+    "no new authoritative site IDs",
+    "no visual-derived permission",
+    "no installed side wing or gate opening",
+    "no client-supplied reward, damage, teleport or completion"
+  ]
+}

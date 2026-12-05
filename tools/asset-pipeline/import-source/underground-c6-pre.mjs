@@ -32,14 +32,32 @@ function boxPlacement(b,t){const q=t.rotation,a=2*Math.atan2(q[2],q[3]),c=Math.c
 function checkCollider(raw,inst,res){assert.equal(res.truncated,false);for(const [key,rows] of [['floors',res.floors],['colliders',res.blockers]]){assert.equal(raw[key].length,rows.length);for(let i=0;i<rows.length;i++){const expected=bounds(boxPlacement(raw[key][i],inst.transform)),c=rows[i];near([c.footprint.west,c.footprint.south,c.bottomH],expected.min);near([c.footprint.east,c.footprint.north,c.topH],expected.max);assert.equal(c.polygon.length,4)}}}
 function worldTransform(t,raw,oldRenderScale){return {position:mapPoint(t,raw.position),rotation:mul(outerQ(t),raw.rotation),scale:oldRenderScale?[raw.scale[0],raw.scale[2],raw.scale[1]]:raw.scale}}
 const unique=new Map(),colliders=new Set(),chunks=[],regions=[],stats={instances:0,scaleCorrected:0,floors:0,blockers:0,emptySidecars:0,blockerOnly:0,sharedAssetReferences:0};
-const allIds=new Set(),dynamic=[],prototypes={},world={schemaVersion:1,worldId:'uw.c.c6-pre.review',domains:[]};
+const allIds=new Set(),dynamic=[],world={schemaVersion:1,worldId:'uw.c.c6-pre.review',domains:[]};
+const detailPaths=['warehouse','upper-wall','ship'].map(k=>path.join(out,'details',k,'addition.json'));
+const additions=detailPaths.filter(p=>fs.existsSync(p)).map(p=>({...read(p),receipt:ref(p)}));
+const detailByChunk=new Map(additions.map(d=>[d.chunkId,d]));
+assert.equal(detailByChunk.size,additions.length);
+const refs=new Map(delivery.resources.map(r=>[r.uri,r]));
+function resource(u){const p=file(u),q={uri:u,bytes:fs.statSync(p).size,sha256:sha(fs.readFileSync(p))};if(refs.has(u))assert.deepEqual(q,refs.get(u));else refs.set(u,q);return q}
+function glbDependencies(u){const p=file(u),b=fs.readFileSync(p);assert.equal(b.toString('ascii',0,4),'glTF');const j=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));return (j.images??[]).filter(x=>x.uri&&!x.uri.startsWith('data:')).map(x=>uri(path.resolve(path.dirname(p),x.uri)))}
+function costWorkset(chunks,rooms,keys){const ids=new Set(keys),v=new Set(),s=new Set();for(const r of rooms.filter(r=>ids.has(r.chunkId))){r.V.forEach(x=>v.add(x));r.S.forEach(x=>s.add(x))}
+ return {chunks:[...ids],VFiles:v.size,VBytes:[...v].reduce((n,u)=>n+refs.get(u).bytes,0),SFiles:s.size,SBytes:[...s].reduce((n,u)=>n+refs.get(u).bytes,0),instances:chunks.filter(c=>ids.has(c.chunkId)).reduce((n,c)=>n+c.instances.length,0),scope:'unique on-disk V/S dependencies; not resident GPU/network'};
+}
 for(const g of delivery.groups){
  const a=read(path.join(root,g.legacyAdapter.path)),m=read(path.join(root,g.assembly.path)),r=read(path.join(root,g.index.path)),t=a.localToWorld;
- const dom=a.oldDomain;const declared={domainId:dom,legacyDomainId:dom,chunks:[]};world.domains.push(declared);
- const region={group:g.group,domainId:dom,oldDomainOrigin:a.registryCandidate.existing.origin,proposedDomainOrigin:a.registryCandidate.candidateOrigin,proposedDomainSize:a.registryCandidate.candidateSize,requiresCheckpointReencode:a.registryCandidate.requiresCheckpointReencode,assemblyToWorld:t,oldFoot:a.oldFoot,oldWorld:a.oldWorld,source:g.assembly,sourceIndex:g.index,closedWall:a.closedOriginalRays===9,conditionalSideWing:g.legacyAdapter,rooms:[],portals:[],current:r.worksets.current,predicted:r.worksets.predicted,total:r.worksets.total};
+ const dom=a.oldDomain;
+ const oldOrigin=['east','north','height'].map(k=>a.registryCandidate.existing.origin[k]);const proposedOrigin=a.registryCandidate.candidateOrigin;
+ const oldToWorld={rotation:t.rotation,translation:mapPoint(t,a.localToOld.translation.map(x=>-x))};near(mapPoint(oldToWorld,a.oldFoot),a.oldWorld);
+ const region={group:g.group,domainId:dom,oldDomainOrigin:a.registryCandidate.existing.origin,proposedDomainOrigin:proposedOrigin,proposedDomainSize:a.registryCandidate.candidateSize,requiresCheckpointReencode:a.registryCandidate.requiresCheckpointReencode,assemblyToWorld:t,assemblyToOriginalLocal:a.localToOld,originalLocalToWorld:oldToWorld,wireFrames:{old:{worldToLocalTranslation:oldOrigin.map(x=>-x),localToWorldTranslation:oldOrigin},proposed:{worldToLocalTranslation:proposedOrigin.map(x=>-x),localToWorldTranslation:proposedOrigin},encoding:'metres -> unsigned centimetres, no checkpoint rewritten'},oldFoot:a.oldFoot,oldWorld:a.oldWorld,source:g.assembly,sourceIndex:g.index,closedWall:a.closedOriginalRays===9,conditionalSideWing:g.legacyAdapter,rooms:[],portals:[]};
  for(const p of t.controls)near(mapPoint(t,p.local),p.world);
  for(const c0 of m.chunks){
-  const c=clone(c0);c.bounds=bmap(t,c0.bounds);const placed=m.placements.find(p=>p.chunkId===c.chunkId);assert.ok(placed);
+  const base=clone(c0),addition=detailByChunk.get(base.chunkId);
+  if(addition){assert.equal(addition.group,g.group);assert.equal(addition.localProof.rayAudit.failed,0);assert.ok(addition.localProof.withinOriginalBounds);base.assets.push(...clone(addition.assets));base.instances.push(...clone(addition.instances))}
+  const c=clone(base);c.bounds=bmap(t,c0.bounds);const placed=m.placements.find(p=>p.chunkId===c.chunkId);assert.ok(placed);
+  for(const p of boxCorners(c.bounds))p.forEach((x,i)=>assert.ok(x>=proposedOrigin[i]-1e-6&&x<=proposedOrigin[i]+region.proposedDomainSize[i]+1e-6,'world outside proposed domain '+c.chunkId));
+  const declared=world.domains.find(d=>d.domainId===c.domainId)??{domainId:c.domainId,legacyDomainId:c.domainId,chunks:[]};
+  if(!world.domains.includes(declared))world.domains.push(declared);
+  assert.ok(c.instances.every(i=>i.domainId===c.domainId),'mixed domain '+c.chunkId);
   declared.chunks.push(c.chunkId);const assetMap=new Map();
   for(const asset of c.assets){
    const old=clone(asset),p=file(asset.collision.uri),raw=read(p);assert.equal(raw.schemaVersion,1);assert.equal(raw.assetId,asset.assetId);
@@ -54,10 +72,10 @@ for(const g of delivery.groups){
    }
    asset.collision.uri=uri(dest);asset.revision=sha(json([old.revision,sig])).slice(0,16);
    assert.equal(asset.collision.supportRequired,raw.floors.length>0);
-   asset.visual.lods.forEach(l=>file(l.uri));assetMap.set(asset.assetId,{asset,raw,adapted});
+   asset.visual.lods.forEach(l=>{resource(l.uri);if(addition?.assets.some(x=>x.assetId===asset.assetId))glbDependencies(l.uri).forEach(resource)});resource(asset.collision.uri);assetMap.set(asset.assetId,{asset,raw,adapted});
   }
   for(let k=0;k<c.instances.length;k++){
-   const i=c.instances[k],prior=c0.instances[k],{asset,raw,adapted}=assetMap.get(i.assetId);assert.ok(!allIds.has(i.instanceId));allIds.add(i.instanceId);
+   const i=c.instances[k],prior=base.instances[k],{asset,raw,adapted}=assetMap.get(i.assetId);assert.ok(!allIds.has(i.instanceId));allIds.add(i.instanceId);
    assert.ok(!i.stateBinding);i.transform=worldTransform(t,prior.transform,true);
    if(prior.transform.scale[1]!==prior.transform.scale[2])stats.scaleCorrected++;
    // Render-axis scale matches the exact old offline mesh placement.
@@ -70,14 +88,39 @@ for(const g of delivery.groups){
   }
   const rep=validateChunk(c);assert.ok(rep.ok,JSON.stringify(rep.errors));
   chunks.push(c);const rr=r.records.find(x=>x.chunkId===c.chunkId);
-  region.rooms.push({chunkId:c.chunkId,pack:placed.pack,bounds:c.bounds,rooms:rr.P.rooms.map(x=>({...x,worldBounds:bmap(t,{min:x.bounds[0],max:x.bounds[1]})})),routes:rr.P.routes.map(x=>({...x,worldPoints:x.points.map(p=>mapPoint(t,p))})),anchors:Object.fromEntries(Object.entries(rr.N.anchors).map(([k,p])=>[k,mapPoint(t,p)])),V:rr.V,S:rr.S,authority:'unbound'});
+  region.rooms.push({chunkId:c.chunkId,domainId:c.domainId,pack:placed.pack,bounds:c.bounds,rooms:rr.P.rooms.map(x=>({...x,worldBounds:bmap(t,{min:x.bounds[0],max:x.bounds[1]})})),routes:rr.P.routes.map(x=>({...x,worldPoints:x.points.map(p=>mapPoint(t,p))})),anchors:Object.fromEntries(Object.entries(rr.N.anchors).map(([k,p])=>[k,mapPoint(t,p)])),V:[...new Set([...rr.V,...(addition?addition.assets.flatMap(a=>a.visual.lods.flatMap(l=>[l.uri,...glbDependencies(l.uri)])):[])])].sort(),S:[...new Set(c.assets.map(a=>a.collision.uri))].sort(),historicalLocalUnionS:rr.S,detailReceipt:addition?.receipt??null,authority:'unbound'});
  }
- region.portals=m.portals.map(p=>({...p,worldPoint:mapPoint(t,p.point),authority:'unbound'}));region.reviewEdges=r.edges;
+ region.portals=m.portals.map(p=>({...p,worldPoint:mapPoint(t,p.point),authority:'unbound'}));region.reviewEdges=r.edges;for(const k of ['current','predicted','total'])region[k]=costWorkset(chunks,region.rooms,r.worksets[k].chunks);
  regions.push(region);
 }
-assert.equal(chunks.length,94);assert.equal(dynamic.length,46);assert.equal(stats.instances,3500);
+assert.equal(chunks.length,94);assert.equal(dynamic.length,46);assert.equal(stats.instances,3500+additions.reduce((n,a)=>n+a.instances.length,0));
+// Physical graph is review evidence, NEVER a legal domain transition.
+const originalDomains=read(path.join(src,'r4/legacy-side-survey.json')).registeredDomains;
+const chunkDomain=new Map(chunks.map(c=>[c.chunkId,c.domainId]));
+const crossDomainEdges=[];
+for(const region of regions){
+  for(const e of region.reviewEdges){
+    const a=chunkDomain.get(e.a),b=chunkDomain.get(e.b);
+    if(a&&b&&a!==b)crossDomainEdges.push({a:e.a,b:e.b,fromDomain:a,toDomain:b,authority:'unbound',transferAllowed:false,reason:'preserve original crystal gate and original transfer router'});
+  }
+  for(const p of region.portals){const a=chunkDomain.get(p.a),b=chunkDomain.get(p.b);if(a&&b&&a!==b){p.transferAllowed=false;p.reason='cross-domain physical review seam; not the original gate';}}
+  region.activeDomainWorkingSets={};
+  for(const k of ['current','predicted','total'])region.activeDomainWorkingSets[k]=costWorkset(chunks,region.rooms,region[k].chunks.filter(id=>chunkDomain.get(id)===region.domainId));
+}
+const domainPartitions=world.domains.map(d=>{
+ const old=originalDomains.find(x=>x.id===d.domainId);assert.ok(old,'unregistered domain '+d.domainId);
+ const cc=chunks.filter(c=>c.domainId===d.domainId);assert.deepEqual(d.chunks,cc.map(c=>c.chunkId));
+ const o=['east','north','height'].map(k=>old.origin[k]),size=[old.width,old.depth,old.height];
+ const b=bounds(cc.flatMap(c=>boxCorners(c.bounds)));
+ const proposedOrigin=o.map((v,i)=>Math.min(v,Math.floor(b.min[i]-1)));
+ const proposedSize=size.map((v,i)=>Math.ceil(Math.max(o[i]+v,b.max[i]+1)-proposedOrigin[i]));
+ assert.ok(proposedSize.every(v=>v<=655.35),'wire extent overflow '+d.domainId);
+ return {domainId:d.domainId,chunkIds:d.chunks,existingOrigin:o,existingSize:size,proposedOrigin,proposedSize,requiresCheckpointReencode:proposedOrigin.some((v,i)=>v!==o[i]),globalCandidateBounds:b,worldToOldWireLocal:o.map(v=>-v),worldToProposedWireLocal:proposedOrigin.map(v=>-v),wireScale:100,approved:false,activation:d.domainId==='underground/crystal'?'HOLD: original crystal gate and existing crystal-domain geometry/registry reconciliation; no direct mine crossing':'HOLD: R6 per-domain admission and registry review'};
+});
+assert.equal(crossDomainEdges.length,2);
+assert.equal(world.domains.length,5);
 const report=validateWorld(world,chunks);assert.ok(report.ok,JSON.stringify(report.errors));
-const compiled={schemaVersion:1,domainId:'underground-content-review',chunks:chunks.map(c=>({...c,assets:c.assets.map(({assetId,kind,revision,visual,collision,anchors})=>({assetId,kind,revision,visual,collision,anchors}))}))};
+const compiled={schemaVersion:1,domainId:'underground-content-review',chunks}; // Full ChunkManifest is structural superset of AB CompiledChunk.
 // Donor overlay is a separate REQUIRED dependency, not an invented visual
 // placeholder and not a second application of a house placement.
 const city=regions.find(r=>r.group==='city'),t=city.assemblyToWorld;
@@ -99,7 +142,8 @@ for(const i of entry.instances){const a=entryAssets.get(i.assetId),r=toSupportCo
 const room=regions[0].rooms.find(r=>r.chunkId===entry.chunkId),route=room.routes[0].worldPoints;
 const feet=[];for(let k=1;k<route.length;k++){const a=route[k-1],b=route[k],n=Math.ceil(Math.hypot(...a.map((v,i)=>v-b[i]))/.1);for(let j=0;j<=n;j++){const p=a.map((v,i)=>v+(b[i]-v)*j/n),hit=index.query({east:p[0],north:p[1],heightH:p[2]+.01,maxDrop:.03});assert.ok(hit&&Math.abs(hit.topH-p[2])<.001,JSON.stringify(p));assert.equal(index.bodyBlocked({east:p[0],north:p[1],radius:.27,standH:p[2],bodyHeight:1.8}),false);feet.push(p)}}
 const ramps=delivery.analyticRampAlternatives.map(x=>({source:x.assembly,support:x.support,reason:'AB v2 boxes are yaw-only with constant topH; exact mesh/analytic provider required, not horizontal approximation',mountAllowed:false}));
-const payload={candidateOnly:true,mountAllowed:false,referenceAB:AB,pinnedAB:pinned,sourceDelivery:ref(path.join(src,'r5/delivery-index.json')),world,registryPayload:compiled,sourceManifest:chunks.map(c=>({chunkId:c.chunkId,assets:c.assets.map(a=>({assetId:a.assetId,source:a.source,dependencies:a.dependencies,visualBounds:a.visual.bounds}))})),stats:{...stats,uniqueAssets:unique.size,placementColliders:colliders.size,validationWarnings:report.warnings},regions,dynamic,donor:{sourceCommit:D,assets:donorAssets,homes:donor,mountAllowed:false},ramps,resourceDependencies:delivery.resources,optimization:delivery.optimization,bakes:delivery.bakes,closedAlternativePolicy:'only closed R5 assemblies; original side-wall cut/mouth/bridge and original slope provider alternatives not in registry',blockers:['AB loader does not enforce candidate envelope; no unwrap/mount before R6','legacy compiler forbids shared asset IDs globally and absolute public URIs; per-chunk schema and loader accept both; reconcile compiler without duplicating meshes','AB exact analytic slope and independent S-only attachment needed','D pinned GLBs not present in C tree, require exact content at integration; no duplicate donor binary','world-domain origin expansion and checkpoint compatibility need approval','dynamic door/transport state and old protected story authority not installed','AB streaming active-domain gating and blocked partial-S behavior need G1/G2 proof']};
+const selectedUris=new Set(regions.flatMap(r=>r.rooms.flatMap(c=>[...c.V,...c.S])));
+const payload={candidateOnly:true,mountAllowed:false,referenceAB:AB,pinnedAB:pinned,sourceDelivery:ref(path.join(src,'r5/delivery-index.json')),world,registryPayload:compiled,domainPartitions,crossDomainEdges,sourceManifest:chunks.map(c=>({chunkId:c.chunkId,assets:c.assets.map(a=>({assetId:a.assetId,source:a.source,dependencies:a.dependencies,visualBounds:a.visual.bounds}))})),stats:{...stats,uniqueAssets:unique.size,placementColliders:colliders.size,validationWarnings:report.warnings},regions,dynamic,donor:{sourceCommit:D,assets:donorAssets,homes:donor,mountAllowed:false},ramps,resourceDependencies:[...refs.values()].filter(r=>selectedUris.has(r.uri)).sort((a,b)=>a.uri.localeCompare(b.uri)),historicalResourceIndex:ref(path.join(src,'r5/delivery-index.json')),details:additions.map(a=>({chunkId:a.chunkId,sourcePack:a.sourcePack,detailPack:a.detailPack,receipt:a.receipt,localProof:a.localProof})),optimization:delivery.optimization,bakes:delivery.bakes,closedAlternativePolicy:'only closed R5 assemblies; original side-wall cut/mouth/bridge and original slope provider alternatives not in registry',blockers:['AB loader does not enforce candidate envelope; no unwrap/mount before R6','legacy compiler forbids shared asset IDs globally and absolute public URIs; per-chunk schema and loader accept both; reconcile compiler without duplicating meshes','AB exact analytic slope and independent S-only attachment needed','D pinned GLBs not present in C tree, require exact content at integration; no duplicate donor binary','world-domain origin expansion and checkpoint compatibility need approval; crystal retains its original domain, two physical cross-domain seams explicitly denied and require original gate reconciliation','dynamic door/transport state and old protected story authority not installed','AB streaming active-domain gating and blocked partial-S behavior need G1/G2 proof']};
 write(path.join(out,'registry-candidate.json'),payload);write(path.join(out,'sidecar-index.json'),{candidateOnly:true,mountAllowed:false,assets:[...unique.values()].sort((a,b)=>a.assetId.localeCompare(b.assetId))});
 write(path.join(out,'minimal-entry.json'),{candidateOnly:true,mountAllowed:false,scope:'isolated original C corridor only; not an authorized world entry or transfer',chunkId:entry.chunkId,registryPayload:{schemaVersion:1,domainId:entry.domainId,chunks:[entry]},routeWorld:route,actualABSupportSamples:feet.length,source:'AB pinned SupportIndex and sidecar v2; no renderer/server'});
 console.log('C6_PRE',JSON.stringify({...stats,unique:unique.size,chunks:chunks.length,dynamic:dynamic.length,donorFloors:donor.reduce((n,h)=>n+h.floors,0),donorWalls:donor.reduce((n,h)=>n+h.blockers,0),entrySamples:feet.length,warnings:report.warnings.length}));

@@ -3,6 +3,498 @@
   "mountAllowed": false,
   "assets": [
     {
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter",
+      "originalDefinition": "7cb984177f01068861ee275de404c2790cca267d22f116ab4bc379f41a8267df",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter.collider.json",
+        "sha256": "ba195fa4e8c46290644b416d38857d0c035d9971a45ba065371d46d1e3f38b7b",
+        "bytes": 190
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/6b248b52556faeef5b1e6e2756f32ca1e1433407a630ff7fe7854ba80ee69d8d.json",
+        "sha256": "6b248b52556faeef5b1e6e2756f32ca1e1433407a630ff7fe7854ba80ee69d8d",
+        "bytes": 252
+      },
+      "sidecarHash": "6b248b52556faeef5b1e6e2756f32ca1e1433407a630ff7fe7854ba80ee69d8d",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.52,
+            30.85,
+            2.4
+          ],
+          "max": [
+            44.6,
+            41.15,
+            3.1
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-nozzle",
+      "originalDefinition": "1597770a8e38792cb3e2df88947cb7532fdcbf120f1f81579ca6f821900999b1",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle.collider.json",
+        "sha256": "8e9d5c5deb8b3395bc49262de28337f2eafd7b9995dc3fd1be6299e4ffa6d881",
+        "bytes": 3556
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/7cc85ce9eddaa55a558018c894c52d703dff8da1ad92b2dc1723dff45ffc22f1.json",
+        "sha256": "7cc85ce9eddaa55a558018c894c52d703dff8da1ad92b2dc1723dff45ffc22f1",
+        "bytes": 3377
+      },
+      "sidecarHash": "7cc85ce9eddaa55a558018c894c52d703dff8da1ad92b2dc1723dff45ffc22f1",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.45,
+            29.78,
+            1.3995
+          ],
+          "max": [
+            46.15,
+            42.22,
+            4.1005
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-recess",
+      "originalDefinition": "07d8b056a8dd804f60393cf7379566a1680a20f742183d070fa3e143b932315c",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess.collider.json",
+        "sha256": "6907c226f6eaa960f205b887e7802997e6a647a450bc388119ff451108c4a562",
+        "bytes": 508
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/f40205994e10e80d986d02572409429b136eac0fb1576c82c21368445ea69b15.json",
+        "sha256": "f40205994e10e80d986d02572409429b136eac0fb1576c82c21368445ea69b15",
+        "bytes": 545
+      },
+      "sidecarHash": "f40205994e10e80d986d02572409429b136eac0fb1576c82c21368445ea69b15",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.28,
+            30.3,
+            1.85
+          ],
+          "max": [
+            44.52,
+            41.7,
+            3.65
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.hull-ridge-detail",
+      "originalDefinition": "3ebe3376959565c47ab8e338b076eb064a0f2e4d220b2e75316943393b96dafe",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail.collider.json",
+        "sha256": "a96775cc2858e960abc8dd5973883039bef525b2359ab8294bdf7a67b8bab4ed",
+        "bytes": 193
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/ad732d03377700facc5bf58b63302e80034a4d4274f1ecc56cef58fb8ac8034b.json",
+        "sha256": "ad732d03377700facc5bf58b63302e80034a4d4274f1ecc56cef58fb8ac8034b",
+        "bytes": 255
+      },
+      "sidecarHash": "ad732d03377700facc5bf58b63302e80034a4d4274f1ecc56cef58fb8ac8034b",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            32.8,
+            30.94,
+            5.925
+          ],
+          "max": [
+            40.3,
+            41.06,
+            6.035
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.ship-panel",
+      "originalDefinition": "11f55852008f8a257142b2ac27d591ae897fc16d3dd83d987fa09e209bbd41e1",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel.collider.json",
+        "sha256": "a90ca5c1557d161d8b8509d43df9a364806783abceb7cfd90c1e640a103361ef",
+        "bytes": 669
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/4403bb9e7313c31b35ff5fe701cd140bd95d0999b743cf7ef771b2f065e46780.json",
+        "sha256": "4403bb9e7313c31b35ff5fe701cd140bd95d0999b743cf7ef771b2f065e46780",
+        "bytes": 694
+      },
+      "sidecarHash": "4403bb9e7313c31b35ff5fe701cd140bd95d0999b743cf7ef771b2f065e46780",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod0-e3dada480ef5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod1-d9185c2565d6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            30.05,
+            27.495,
+            1.85
+          ],
+          "max": [
+            40.25,
+            27.72,
+            2.95
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-coping",
+      "originalDefinition": "21ac3d7cba7af4f3c3fad269b92d039e3efcf38e08677eca2866a76202451107",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping.collider.json",
+        "sha256": "de0d479bf995784711ce3426879da57165726643a904bf4547f8c42c3f695c9a",
+        "bytes": 196
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/3858f5974930ee26572d0fc0e67654e067482de6452df5e6da2ed57e039b7a69.json",
+        "sha256": "3858f5974930ee26572d0fc0e67654e067482de6452df5e6da2ed57e039b7a69",
+        "bytes": 258
+      },
+      "sidecarHash": "3858f5974930ee26572d0fc0e67654e067482de6452df5e6da2ed57e039b7a69",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.59,
+            19.735,
+            4.38
+          ],
+          "max": [
+            24.41,
+            20.165,
+            4.52
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-relief",
+      "originalDefinition": "9c6c1b241f6c435bfa7345ac95e4d12f94d447e6b9d8837ebea915f13c203503",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief.collider.json",
+        "sha256": "da1dd5f667a0d0d86d04f65eeab476e9fb754fc2bffdaaf25f85bbd3db08ef78",
+        "bytes": 196
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/b3e2ee62707fc0e98f41808f80d0027b75c214ffb96bc4a601d7f19cb89cba9c.json",
+        "sha256": "b3e2ee62707fc0e98f41808f80d0027b75c214ffb96bc4a601d7f19cb89cba9c",
+        "bytes": 258
+      },
+      "sidecarHash": "b3e2ee62707fc0e98f41808f80d0027b75c214ffb96bc4a601d7f19cb89cba9c",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.8,
+            19.775,
+            3.51
+          ],
+          "max": [
+            24.2,
+            19.845,
+            3.99
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.rear-pilaster",
+      "originalDefinition": "f6cbb966314ec435fab49af4b65a37c4dae9dcc7c1fca4447928f41d4c31317b",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster.collider.json",
+        "sha256": "fe5fc63bedeb79877f5a68bba8a2f1ccbb8b479a8e61126a0159307c3a913ba5",
+        "bytes": 1172
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/50fab4ad7cc3d84a99f84245a1b65d4242a3e437e29d269b336d59248648d008.json",
+        "sha256": "50fab4ad7cc3d84a99f84245a1b65d4242a3e437e29d269b336d59248648d008",
+        "bytes": 1161
+      },
+      "sidecarHash": "50fab4ad7cc3d84a99f84245a1b65d4242a3e437e29d269b336d59248648d008",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.07,
+            21.125,
+            3.25
+          ],
+          "max": [
+            22.93,
+            21.975,
+            6.775
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.sconce",
+      "originalDefinition": "5d3c897fef63c49ef59361ac346277d89c81d129ce5a1845fd953f2d5a68f60f",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce.collider.json",
+        "sha256": "353d8140605886f479e581f4dcc4fe4020d8c5285ebc33e226022e1cc94c8bbf",
+        "bytes": 188
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/60b0014f3b67484506cff1d84f9702e6ab22f396acc275bf7e0c7f0e76f2f4d2.json",
+        "sha256": "60b0014f3b67484506cff1d84f9702e6ab22f396acc275bf7e0c7f0e76f2f4d2",
+        "bytes": 250
+      },
+      "sidecarHash": "60b0014f3b67484506cff1d84f9702e6ab22f396acc275bf7e0c7f0e76f2f4d2",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.375,
+            20.785,
+            4.595
+          ],
+          "max": [
+            22.625,
+            21.2,
+            4.955
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.cargo-crates",
+      "originalDefinition": "83b1fdfb63a09d4431a752b3a9820c7472f7f89dbc0b9f8993761a7f2265997d",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates.collider.json",
+        "sha256": "34d40b0ec0feacb9c267692062c2fe84e47bad69c30c6c10e544919d48c80344",
+        "bytes": 5998
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/430792479c09e4c41d104ad3950ee36a155a4cc4bf4783d0386783bbf81f52ca.json",
+        "sha256": "430792479c09e4c41d104ad3950ee36a155a4cc4bf4783d0386783bbf81f52ca",
+        "bytes": 5627
+      },
+      "sidecarHash": "430792479c09e4c41d104ad3950ee36a155a4cc4bf4783d0386783bbf81f52ca",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod0-51631a99e731.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod1-d2de093530f3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.925,
+            19.5525,
+            0.375
+          ],
+          "max": [
+            42.075,
+            28.41,
+            2.665
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-shelves",
+      "originalDefinition": "0743551b872e69727d4f7eb83f2db63756c9f1ed239d7152ef9859614a59d567",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves.collider.json",
+        "sha256": "65675ce32e36346ae3a16195e36fbef6593d582ca4c3010f3ef36fcf4c3d2654",
+        "bytes": 2110
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/5ab291aa1663e8cd83224ed561659cf339162dc473c590a70fcbc8b7fbf6d9b2.json",
+        "sha256": "5ab291aa1663e8cd83224ed561659cf339162dc473c590a70fcbc8b7fbf6d9b2",
+        "bytes": 2027
+      },
+      "sidecarHash": "5ab291aa1663e8cd83224ed561659cf339162dc473c590a70fcbc8b7fbf6d9b2",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.25,
+            19.45,
+            0.26
+          ],
+          "max": [
+            42.75,
+            28.55,
+            2.16
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-uprights",
+      "originalDefinition": "ea1ab94ed80d69cf0b540b5db5b15eff50d18dffe389788ed703ab8f224b1298",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights.collider.json",
+        "sha256": "1866266a21449d1bb39ce753218a9374e1852adb11081b462ca660b9854f838b",
+        "bytes": 3973
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/6d532d89ac037b55a5afc312765b63d99967ba59080325e1e3e5b83f48720896.json",
+        "sha256": "6d532d89ac037b55a5afc312765b63d99967ba59080325e1e3e5b83f48720896",
+        "bytes": 3698
+      },
+      "sidecarHash": "6d532d89ac037b55a5afc312765b63d99967ba59080325e1e3e5b83f48720896",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.34,
+            19.46,
+            0
+          ],
+          "max": [
+            42.66,
+            28.54,
+            2.5
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
       "assetId": "uw.c.native-fusion.camp-campus-return-linked.shell.alleys",
       "originalDefinition": "83ddd9650996de1ba933f8b677084a504cacce4ca05ea4245257e8a8f23cc028",
       "source": {

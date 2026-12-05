@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.c6-detail-ship",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      46.15,
+      42.22,
+      6.035
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter",
+      "owner": "C",
+      "revision": "505d01d1c63c9d09",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.52,
+            30.85,
+            2.4
+          ],
+          "max": [
+            44.6,
+            41.15,
+            3.1
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-nozzle",
+      "owner": "C",
+      "revision": "1fd044edadec0739",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.45,
+            29.78,
+            1.3995
+          ],
+          "max": [
+            46.15,
+            42.22,
+            4.1005
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-recess",
+      "owner": "C",
+      "revision": "7bdb4b9fa5631aca",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            44.28,
+            30.3,
+            1.85
+          ],
+          "max": [
+            44.52,
+            41.7,
+            3.65
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.hull-ridge-detail",
+      "owner": "C",
+      "revision": "9977a02d406afa12",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            32.8,
+            30.94,
+            5.925
+          ],
+          "max": [
+            40.3,
+            41.06,
+            6.035
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.ship-panel",
+      "owner": "C",
+      "revision": "e3dada480ef51b1b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod0-e3dada480ef5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod1-d9185c2565d6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            30.05,
+            27.495,
+            1.85
+          ],
+          "max": [
+            40.25,
+            27.72,
+            2.95
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c6-detail-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-ship.shell.engine-nozzle.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-nozzle",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c6-detail-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-ship.shell.engine-recess.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-recess",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c6-detail-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-ship.shell.hull-ridge-detail.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.hull-ridge-detail",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c6-detail-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-ship.shell.ship-panel.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-ship.shell.ship-panel",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c6-detail-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

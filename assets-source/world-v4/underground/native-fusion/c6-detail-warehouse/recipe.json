@@ -1,0 +1,2495 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        5.4,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        5.4,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        8,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        8,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        10.6,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        10.6,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        0.32
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        1.2
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        2.1
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        5.4,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        5.4,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        8,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        8,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        10.6,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        10.6,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        0.32
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        1.2
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        2.1
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        6.4,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.08,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        6.72,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        8,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        7.68,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        8.32,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        9.6,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.28,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        9.92,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        37.4,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        37.4,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        40,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        40,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        42.6,
+        19.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        42.6,
+        20.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        0.32
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        20.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        19.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        1.2
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        20.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        19.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        2.1
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        20.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        19.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        37.4,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        37.4,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        40,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        40,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        42.6,
+        27.52,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-uprights",
+      "mat": "iron",
+      "c": [
+        42.6,
+        28.48,
+        1.25
+      ],
+      "s": [
+        0.12,
+        0.12,
+        2.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        0.32
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        28.0,
+        0.63
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        27.57,
+        0.63
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        1.2
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        28.0,
+        1.51
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        27.57,
+        1.51
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rack-shelves",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        2.1
+      ],
+      "s": [
+        5.5,
+        1.1,
+        0.12
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        38.4,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.08,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        38.72,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        40,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        39.68,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        40.32,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "wood",
+      "c": [
+        41.6,
+        28.0,
+        2.41
+      ],
+      "s": [
+        0.95,
+        0.82,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.28,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "cargo-crates",
+      "mat": "iron",
+      "c": [
+        41.92,
+        27.57,
+        2.41
+      ],
+      "s": [
+        0.08,
+        0.035,
+        0.51
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "warehouse-access",
+      "bounds": [
+        [
+          3.5,
+          18,
+          0
+        ],
+        [
+          44.5,
+          30,
+          3.2
+        ]
+      ]
+    }
+  ],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [
+    [
+      8,
+      22.0,
+      2.85
+    ],
+    [
+      40,
+      22.0,
+      2.85
+    ]
+  ],
+  "extra": {
+    "candidateOnly": true,
+    "authority": "unbound",
+    "detailOf": "r3-mine-west-warehouse",
+    "materialProfile": {}
+  }
+}

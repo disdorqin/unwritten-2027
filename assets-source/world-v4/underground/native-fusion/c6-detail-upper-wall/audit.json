@@ -1,0 +1,122 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "parapet-coping": [
+      "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-coping.i00"
+    ],
+    "parapet-relief": [
+      "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-relief.i00"
+    ],
+    "rear-pilaster": [
+      "uw.c.native-fusion.c6-detail-upper-wall.shell.rear-pilaster.i00"
+    ],
+    "sconce": [
+      "uw.c.native-fusion.c6-detail-upper-wall.shell.sconce.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "parapet-coping",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb",
+          "file": "parapet-coping-lod0-0b996e8be11c.glb",
+          "sha256": "0b996e8be11c8247700838d5edcb3c6207ef6a3b0a80611f20b1541b1e91c43c",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10448
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb",
+          "file": "parapet-coping-lod0-0b996e8be11c.glb",
+          "sha256": "0b996e8be11c8247700838d5edcb3c6207ef6a3b0a80611f20b1541b1e91c43c",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10448
+        }
+      ]
+    },
+    {
+      "region": "parapet-relief",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb",
+          "file": "parapet-relief-lod0-f9136614f733.glb",
+          "sha256": "f9136614f73317483da6dff7b27b8f813ba04d7599f73f59f0b3640d3f915e96",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 9780
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb",
+          "file": "parapet-relief-lod0-f9136614f733.glb",
+          "sha256": "f9136614f73317483da6dff7b27b8f813ba04d7599f73f59f0b3640d3f915e96",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 9780
+        }
+      ]
+    },
+    {
+      "region": "rear-pilaster",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb",
+          "file": "rear-pilaster-lod0-81a601ea782c.glb",
+          "sha256": "81a601ea782c1683437cfc769c5fbc407fb7ec7a2114afe57a09f76251c82e65",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9288
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb",
+          "file": "rear-pilaster-lod0-81a601ea782c.glb",
+          "sha256": "81a601ea782c1683437cfc769c5fbc407fb7ec7a2114afe57a09f76251c82e65",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9288
+        }
+      ]
+    },
+    {
+      "region": "sconce",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb",
+          "file": "sconce-lod0-b3d15894c7fe.glb",
+          "sha256": "b3d15894c7fe6aff967f3aa1c3db2d901a9efd5cc0e07aaf7978c7d91d4aba8e",
+          "triangles": 72,
+          "materials": 2,
+          "bytes": 9640
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb",
+          "file": "sconce-lod0-b3d15894c7fe.glb",
+          "sha256": "b3d15894c7fe6aff967f3aa1c3db2d901a9efd5cc0e07aaf7978c7d91d4aba8e",
+          "triangles": 72,
+          "materials": 2,
+          "bytes": 9640
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

@@ -1,0 +1,148 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "engine-emitter": [
+      "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter.i00"
+    ],
+    "engine-nozzle": [
+      "uw.c.native-fusion.c6-detail-ship.shell.engine-nozzle.i00"
+    ],
+    "engine-recess": [
+      "uw.c.native-fusion.c6-detail-ship.shell.engine-recess.i00"
+    ],
+    "hull-ridge-detail": [
+      "uw.c.native-fusion.c6-detail-ship.shell.hull-ridge-detail.i00"
+    ],
+    "ship-panel": [
+      "uw.c.native-fusion.c6-detail-ship.shell.ship-panel.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "engine-emitter",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb",
+          "file": "engine-emitter-lod0-505d01d1c63c.glb",
+          "sha256": "505d01d1c63c9d0917b8741643ea86fefd86a7f52abcdd21375b58b3dfa6831d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3788
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb",
+          "file": "engine-emitter-lod0-505d01d1c63c.glb",
+          "sha256": "505d01d1c63c9d0917b8741643ea86fefd86a7f52abcdd21375b58b3dfa6831d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3788
+        }
+      ]
+    },
+    {
+      "region": "engine-nozzle",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb",
+          "file": "engine-nozzle-lod0-1fd044edadec.glb",
+          "sha256": "1fd044edadec07395baaea059cafcc43f623f01c2fbc82779839d4d7b57c8648",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26120
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb",
+          "file": "engine-nozzle-lod0-1fd044edadec.glb",
+          "sha256": "1fd044edadec07395baaea059cafcc43f623f01c2fbc82779839d4d7b57c8648",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26120
+        }
+      ]
+    },
+    {
+      "region": "engine-recess",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb",
+          "file": "engine-recess-lod0-7bdb4b9fa563.glb",
+          "sha256": "7bdb4b9fa5631acabd97b3dc8c308b5429ef717ffac0122eb4bb87e5c132ed28",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3808
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb",
+          "file": "engine-recess-lod0-7bdb4b9fa563.glb",
+          "sha256": "7bdb4b9fa5631acabd97b3dc8c308b5429ef717ffac0122eb4bb87e5c132ed28",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3808
+        }
+      ]
+    },
+    {
+      "region": "hull-ridge-detail",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb",
+          "file": "hull-ridge-detail-lod0-9977a02d406a.glb",
+          "sha256": "9977a02d406afa12c4daae853f02369c812275af88c69e5e684f62abde671386",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3820
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb",
+          "file": "hull-ridge-detail-lod0-9977a02d406a.glb",
+          "sha256": "9977a02d406afa12c4daae853f02369c812275af88c69e5e684f62abde671386",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3820
+        }
+      ]
+    },
+    {
+      "region": "ship-panel",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod0-e3dada480ef5.glb",
+          "file": "ship-panel-lod0-e3dada480ef5.glb",
+          "sha256": "e3dada480ef51b1bd3a03430b1e50706d613cf921f5c3159bc7c3bd2bea44b5f",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13916
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod1-d9185c2565d6.glb",
+          "file": "ship-panel-lod1-d9185c2565d6.glb",
+          "sha256": "d9185c2565d67667f7b5f42d9572519546bd645b1508793fbbea108ac3ac3d4c",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5652
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

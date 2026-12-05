@@ -1,0 +1,41 @@
+{
+  "before": {
+    "candidateOnly": true,
+    "scope": "actual CPU GLB preview, not live game",
+    "phase": "before",
+    "cameraEyeLocal": [
+      45.8,
+      25,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      44.9,
+      32,
+      2.8
+    ],
+    "sha256": "35b85f49fcc74002782b341a747e17d283ae7662ad90038a66df7cb0e3ad07d3",
+    "actualImportedMeshes": 25,
+    "mean": 70.79633420138889,
+    "std": 48.316734742529704
+  },
+  "after": {
+    "candidateOnly": true,
+    "scope": "actual CPU GLB preview, not live game",
+    "phase": "after",
+    "cameraEyeLocal": [
+      45.8,
+      25,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      44.9,
+      32,
+      2.8
+    ],
+    "sha256": "56c2e6d68c04d48e466b9dc9a3c24fb0d2e7da32e731c7730b0afd676d06621a",
+    "actualImportedMeshes": 30,
+    "mean": 72.84953038194445,
+    "std": 50.45622079982792
+  },
+  "sha256": "e33900d71672924ee6fbe2bb03c364f451101419ea7a3ca57583fa21a5d45d10"
+}

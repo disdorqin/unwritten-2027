@@ -1,0 +1,1107 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "f0aa740eabd77991d51b613e224a573737a2ae59",
+  "groups": [
+    {
+      "group": "mine",
+      "domainId": "underground/mine",
+      "routeCount": 75,
+      "samples": 11661,
+      "supported": 11659,
+      "blocked": 2,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 36,
+      "problems": [
+        {
+          "chunkId": "uw.c.connected.camp-dormitory",
+          "pack": "camp-dormitory",
+          "routeId": "two-level-return",
+          "samples": 84,
+          "failed": 2,
+          "first": {
+            "point": [
+              -46.74281411482816,
+              10.011951270606545,
+              -91
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.lower.i00:uw.c.native-fusion.camp-dormitory.shell.lower:floor:0",
+              "topH": -91,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.stair.i00:uw.c.native-fusion.camp-dormitory.shell.stair:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "crystal",
+      "domainId": "underground/crystal",
+      "routeCount": 2,
+      "samples": 324,
+      "supported": 324,
+      "blocked": 0,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "mine-2",
+      "domainId": "underground/mine-2",
+      "routeCount": 68,
+      "samples": 13223,
+      "supported": 13221,
+      "blocked": 0,
+      "unsupported": 2,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [
+        {
+          "chunkId": "uw.c.connected.river-transfer",
+          "pack": "river-transfer",
+          "routeId": "pump-near-dock-dry-bridge-far-dock-return",
+          "samples": 560,
+          "failed": 2,
+          "first": {
+            "point": [
+              156.8886918880996,
+              -114.38371691353713,
+              -140
+            ],
+            "kind": "support-miss",
+            "hit": null,
+            "raisedThreshold": false,
+            "blockers": []
+          }
+        }
+      ],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "warrior-city",
+      "domainId": "underground/warrior-city",
+      "routeCount": 73,
+      "samples": 12657,
+      "supported": 12349,
+      "blocked": 308,
+      "unsupported": 0,
+      "raisedThreshold": 108,
+      "closedDoor": 0,
+      "nonflatSegments": 468,
+      "problems": [
+        {
+          "chunkId": "uw.c.connected.city-0-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              520.6564024992371,
+              283.21177390185403,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-0-1",
+          "pack": "r5-warrior-market",
+          "routeId": "enter-service-return",
+          "samples": 76,
+          "failed": 2,
+          "first": {
+            "point": [
+              544.6342743394656,
+              278.18066659986397,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.interior.i00:uw.c.native-fusion.r5-warrior-market.shell.interior:floor:0",
+              "canonicalId": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.interior.i00:uw.c.native-fusion.r5-warrior-market.shell.interior:floor:0",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.porch.i00:uw.c.native-fusion.r5-warrior-market.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-0-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              567.6255989541891,
+              273.31760469084253,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-1-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              523.9544589029076,
+              298.86817272017134,
+              -162
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -162,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-1-1",
+          "pack": "r5-warrior-tavern",
+          "routeId": "enter-service-return",
+          "samples": 74,
+          "failed": 2,
+          "first": {
+            "point": [
+              547.9406873049697,
+              293.8767353476196,
+              -162
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.interior.i00:uw.c.native-fusion.r5-warrior-tavern.shell.interior:floor:0",
+              "canonicalId": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.interior.i00:uw.c.native-fusion.r5-warrior-tavern.shell.interior:floor:0",
+              "topH": -162,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.porch.i00:uw.c.native-fusion.r5-warrior-tavern.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-1-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              570.9236553578596,
+              288.9740035091599,
+              -162
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -162,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-2-0",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              527.2525153065781,
+              314.5245715384887,
+              -159
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -159,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-2-1",
+          "pack": "r5-warrior-forge",
+          "routeId": "enter-service-return",
+          "samples": 76,
+          "failed": 2,
+          "first": {
+            "point": [
+              551.2303871468066,
+              309.49346423649865,
+              -159
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.interior.i00:uw.c.native-fusion.r5-warrior-forge.shell.interior:floor:0",
+              "canonicalId": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.interior.i00:uw.c.native-fusion.r5-warrior-forge.shell.interior:floor:0",
+              "topH": -159,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.porch.i00:uw.c.native-fusion.r5-warrior-forge.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.city-2-2",
+          "pack": "r5-warrior-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 4,
+          "first": {
+            "point": [
+              574.2217117615301,
+              304.6304023274772,
+              -159
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "canonicalId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.lower.i00:uw.c.native-fusion.r5-warrior-residence.shell.lower:floor:0",
+              "topH": -159,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.porch.i00:uw.c.native-fusion.r5-warrior-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-2-1",
+          "pack": "r2-city-market-2-1",
+          "routeId": "house-approach-0",
+          "samples": 168,
+          "failed": 8,
+          "first": {
+            "point": [
+              559.3230332933125,
+              250.88370115917235,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-2-1",
+          "pack": "r2-city-market-2-1",
+          "routeId": "house-approach-1",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              590.6358309299471,
+              244.2875883518314,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-2-1-house-1.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-0-0-house-0",
+          "pack": "r5-city-house-workshop",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              455.6396112230042,
+              224.410834690454,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-0-0-house-0.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-0-0-house-1",
+          "pack": "r5-city-house-bath",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              486.9524088596388,
+              217.814721883113,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 84,
+          "failed": 16,
+          "first": {
+            "point": [
+              465.0445179709433,
+              271.48309540802063,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 16,
+          "first": {
+            "point": [
+              496.3573156075779,
+              264.8869826006797,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-civic-1-0-house-0",
+          "pack": "r5-city-house-guard",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              502.6088076779561,
+              214.5166654794425,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-civic-1-0-house-0.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-civic-1-0-house-1",
+          "pack": "r5-city-house-workshop",
+          "routeId": "use-and-return",
+          "samples": 74,
+          "failed": 14,
+          "first": {
+            "point": [
+              533.9216053145908,
+              207.92055267210156,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-civic-1-0-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-2-1-house-0",
+          "pack": "r5-city-house-bath",
+          "routeId": "use-and-return",
+          "samples": 74,
+          "failed": 14,
+          "first": {
+            "point": [
+              559.4721733439196,
+              251.59169272338303,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r2-city-market-2-1-house-1",
+          "pack": "r5-city-house-guard",
+          "routeId": "use-and-return",
+          "samples": 74,
+          "failed": 14,
+          "first": {
+            "point": [
+              590.7849709805542,
+              244.9955799160421,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r2-city-market-2-1.uw.c.native-fusion.r2-city-market-2-1.shell.floor.i00:uw.c.native-fusion.r2-city-market-2-1.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-2-1-house-1.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-market-0-0-extended",
+          "pack": "r3-city-market-0-0-extended",
+          "routeId": "house-approach-0",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              455.490471172397,
+              223.70284312624335,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-0-0-house-0.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-market-0-0-extended",
+          "pack": "r3-city-market-0-0-extended",
+          "routeId": "house-approach-1",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              486.80326880903164,
+              217.10673031890235,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-market-0-0-extended.uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-market-0-0-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-residential-0-1-extended",
+          "pack": "r3-city-residential-0-1-extended",
+          "routeId": "house-approach-0",
+          "samples": 170,
+          "failed": 8,
+          "first": {
+            "point": [
+              464.8953779203361,
+              270.77510384381,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-residential-0-1-extended",
+          "pack": "r3-city-residential-0-1-extended",
+          "routeId": "house-approach-1",
+          "samples": 162,
+          "failed": 8,
+          "first": {
+            "point": [
+              496.20817555697073,
+              264.17899103646903,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-residential-0-1-extended.uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00:uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-civic-1-0-extended",
+          "pack": "r3-city-civic-1-0-extended",
+          "routeId": "house-approach-0",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              502.45966762734895,
+              213.80867391523185,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-civic-1-0-house-0.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-civic-1-0-extended",
+          "pack": "r3-city-civic-1-0-extended",
+          "routeId": "house-approach-1",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              533.7724652639837,
+              207.2125611078909,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-civic-1-0-extended.uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor.i00:uw.c.native-fusion.r3-city-civic-1-0-extended.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r2-city-civic-1-0-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "pack": "r5b-city-west-trade",
+          "routeId": "house-approach-0",
+          "samples": 166,
+          "failed": 8,
+          "first": {
+            "point": [
+              408.521274717445,
+              233.5970123372548,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-trade",
+          "pack": "r5b-city-west-trade",
+          "routeId": "house-approach-1",
+          "samples": 168,
+          "failed": 8,
+          "first": {
+            "point": [
+              439.8340723540797,
+              227.0008995299138,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-trade-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-residential",
+          "pack": "r3-city-west-residential",
+          "routeId": "house-approach-0",
+          "samples": 170,
+          "failed": 8,
+          "first": {
+            "point": [
+              417.9261814653841,
+              280.6692730548214,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:4",
+              "canonicalId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:4",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-residential",
+          "pack": "r3-city-west-residential",
+          "routeId": "house-approach-1",
+          "samples": 168,
+          "failed": 8,
+          "first": {
+            "point": [
+              449.7282415650912,
+              273.97009598486574,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:10",
+              "canonicalId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:10",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-residential-house-1.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-trade-house-0",
+          "pack": "r5-city-house-bath",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              408.6704147680522,
+              234.30500390146545,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:3",
+              "canonicalId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:3",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.porch.i00:uw.c.native-fusion.r5-city-house-bath.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-trade-house-1",
+          "pack": "r5-city-house-workshop",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              439.98321240468687,
+              227.70889109412445,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:8",
+              "canonicalId": "uw.c.connected.r3-city-west-trade.uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00:uw.c.native-fusion.r5b-city-west-trade.shell.floor:floor:8",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-trade-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.porch.i00:uw.c.native-fusion.r5-city-house-workshop.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+          "pack": "r5-city-house-residence",
+          "routeId": "two-level-return",
+          "samples": 86,
+          "failed": 16,
+          "first": {
+            "point": [
+              418.0753215159913,
+              281.3772646190321,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:4",
+              "canonicalId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:4",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.porch.i00:uw.c.native-fusion.r5-city-house-residence.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r3-city-west-residential-house-1",
+          "pack": "r5-city-house-guard",
+          "routeId": "use-and-return",
+          "samples": 76,
+          "failed": 14,
+          "first": {
+            "point": [
+              449.87738161569837,
+              274.6780875490764,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:10",
+              "canonicalId": "uw.c.connected.r3-city-west-residential.uw.c.native-fusion.r3-city-west-residential.shell.floor.i00:uw.c.native-fusion.r3-city-west-residential.shell.floor:floor:10",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r3-city-west-residential-house-1.uw.c.native-fusion.r5-city-house-guard.shell.porch.i00:uw.c.native-fusion.r5-city-house-guard.shell.porch:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r4-city-core-west",
+          "pack": "r4-city-core-west",
+          "routeId": "three-terrace-return",
+          "samples": 284,
+          "failed": 4,
+          "first": {
+            "point": [
+              534.4050700217359,
+              287.8371107929125,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        },
+        {
+          "chunkId": "uw.c.connected.r4-city-core-west",
+          "pack": "r4-city-core-west",
+          "routeId": "upper-to-wall-seam",
+          "samples": 308,
+          "failed": 4,
+          "first": {
+            "point": [
+              534.4050700217359,
+              287.8371107929125,
+              -165
+            ],
+            "kind": "body-blocked",
+            "hit": {
+              "colliderId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "canonicalId": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.terrace-1.i00:uw.c.native-fusion.r4-city-core-west.shell.terrace-1:floor:4",
+              "topH": -165,
+              "drop": 0.025000000000005684
+            },
+            "raisedThreshold": false,
+            "blockers": [
+              {
+                "id": "uw.c.connected.r4-city-core-west.uw.c.native-fusion.r4-city-core-west.shell.stairs-1.i00:uw.c.native-fusion.r4-city-core-west.shell.stairs-1:floor:0",
+                "dynamic": false
+              }
+            ]
+          }
+        }
+      ],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    },
+    {
+      "group": "palace",
+      "domainId": "underground/palace",
+      "routeCount": 68,
+      "samples": 13642,
+      "supported": 13642,
+      "blocked": 0,
+      "unsupported": 0,
+      "raisedThreshold": 0,
+      "closedDoor": 0,
+      "nonflatSegments": 0,
+      "problems": [],
+      "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
+    }
+  ],
+  "meaning": "Actual pinned AB queries. Miss/block counts retained; nonflat ramps require exact provider, dynamic doors and external donor not opened/mounted. No traversal guarantee."
+}
