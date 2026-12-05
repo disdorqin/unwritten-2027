@@ -1340,7 +1340,10 @@
   "chunks": [
     "fleet-r3--1-0-0.chunk.json",
     "fleet-r3--1-11-0.chunk.json",
+    "fleet-r3--1-14-0.chunk.json",
     "fleet-r3--1-19-0.chunk.json",
+    "fleet-r3--1-22-0.chunk.json",
+    "fleet-r3--1-8-0.chunk.json",
     "fleet-r3--10-11-0.chunk.json",
     "fleet-r3--10-12-0.chunk.json",
     "fleet-r3--10-18-0.chunk.json",
@@ -1396,8 +1399,11 @@
     "fleet-r3-0--1-0.chunk.json",
     "fleet-r3-0-0-0.chunk.json",
     "fleet-r3-0-0-1.chunk.json",
+    "fleet-r3-0-14-0.chunk.json",
     "fleet-r3-0-18-0.chunk.json",
+    "fleet-r3-0-22-0.chunk.json",
     "fleet-r3-0-3-0.chunk.json",
+    "fleet-r3-0-8-0.chunk.json",
     "fleet-r3-1-0-1.chunk.json",
     "fleet-r3-1-11-0.chunk.json",
     "fleet-r3-1-16-0.chunk.json",
@@ -1431,8 +1437,63 @@
     "fleet-r3-8-16-0.chunk.json",
     "fleet-r3-9-11-0.chunk.json"
   ],
-  "instanceCount": 213,
-  "uniqueAssets": 32,
+  "instanceCount": 219,
+  "uniqueAssets": 33,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5CloseNavigationMarkers": {
+    "markers": [
+      {
+        "id": "station-exterior-r5-close-beacon-0",
+        "positionENH": [
+          -22,
+          550,
+          0
+        ]
+      },
+      {
+        "id": "station-exterior-r5-close-beacon-1",
+        "positionENH": [
+          22,
+          550,
+          0
+        ]
+      },
+      {
+        "id": "station-exterior-r5-close-beacon-2",
+        "positionENH": [
+          -22,
+          900,
+          0
+        ]
+      },
+      {
+        "id": "station-exterior-r5-close-beacon-3",
+        "positionENH": [
+          22,
+          900,
+          0
+        ]
+      },
+      {
+        "id": "station-exterior-r5-close-beacon-4",
+        "positionENH": [
+          -22,
+          1450,
+          0
+        ]
+      },
+      {
+        "id": "station-exterior-r5-close-beacon-5",
+        "positionENH": [
+          22,
+          1450,
+          0
+        ]
+      }
+    ],
+    "escortAxisClearanceMetres": 20,
+    "visualOnly": true,
+    "originalReturnAnchorUnchanged": true
+  }
 }

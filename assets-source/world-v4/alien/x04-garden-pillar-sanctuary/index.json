@@ -123,6 +123,7 @@
     },
     {
       "id": "r4-raised-island",
+      "instanceId": "r5-glide-island",
       "kind": "elevated floating garden terrace",
       "positionENH": [
         270,

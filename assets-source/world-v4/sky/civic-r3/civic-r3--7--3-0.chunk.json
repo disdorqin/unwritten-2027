@@ -4,17 +4,60 @@
   "domainId": "sky",
   "bounds": {
     "min": [
-      -390.37,
+      -439.0,
       -176.37,
       750.0
     ],
     "max": [
-      -389.63,
-      -175.63,
+      -367.0,
+      -165.06,
       753.08
     ]
   },
   "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "owner": "D",
+      "revision": "ab4a0a4468e6e60f",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -4.94,
+            0.008
+          ],
+          "max": [
+            24.0,
+            4.94,
+            0.008
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
     {
       "schemaVersion": 1,
       "assetId": "uw.sky.civic-r3.r5-street-lantern",
@@ -69,6 +112,78 @@
         "position": [
           -390.0,
           -176.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-ring-pavers-1",
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--3-0",
+      "transform": {
+        "position": [
+          -439.0,
+          -170.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-ring-pavers-2",
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--3-0",
+      "transform": {
+        "position": [
+          -415.0,
+          -170.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-ring-pavers-3",
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--3-0",
+      "transform": {
+        "position": [
+          -391.0,
+          -170.0,
           750.0
         ],
         "rotation": [

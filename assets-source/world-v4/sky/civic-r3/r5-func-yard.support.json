@@ -1,0 +1,384 @@
+{
+  "kind": "solid furnishing on existing terrain",
+  "boxes": [
+    {
+      "centerENH": [
+        -3.8,
+        -3.5,
+        0.17
+      ],
+      "sizeENH": [
+        0.8,
+        0.8,
+        0.34
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        -3.5,
+        1.85
+      ],
+      "sizeENH": [
+        0.27,
+        0.27,
+        3.05
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        3.5,
+        0.17
+      ],
+      "sizeENH": [
+        0.8,
+        0.8,
+        0.34
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        3.5,
+        1.85
+      ],
+      "sizeENH": [
+        0.27,
+        0.27,
+        3.05
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        0,
+        3.4
+      ],
+      "sizeENH": [
+        0.32,
+        7.8,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        -2.4,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        -2.4,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        -0.8999999999999999,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        -0.8999999999999999,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        0.6000000000000001,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        0.6000000000000001,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        2.1,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -3.8,
+        2.1,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -3.5,
+        0.17
+      ],
+      "sizeENH": [
+        0.8,
+        0.8,
+        0.34
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -3.5,
+        1.85
+      ],
+      "sizeENH": [
+        0.27,
+        0.27,
+        3.05
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        3.5,
+        0.17
+      ],
+      "sizeENH": [
+        0.8,
+        0.8,
+        0.34
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        3.5,
+        1.85
+      ],
+      "sizeENH": [
+        0.27,
+        0.27,
+        3.05
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        0,
+        3.4
+      ],
+      "sizeENH": [
+        0.32,
+        7.8,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -2.4,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -2.4,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -0.8999999999999999,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        -0.8999999999999999,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        0.6000000000000001,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        0.6000000000000001,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        2.1,
+        0.55
+      ],
+      "sizeENH": [
+        1.65,
+        1.3,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3.8,
+        2.1,
+        1.12
+      ],
+      "sizeENH": [
+        1.74,
+        1.35,
+        0.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        -3.5,
+        3.5
+      ],
+      "sizeENH": [
+        8.2,
+        0.3,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0,
+        3.5
+      ],
+      "sizeENH": [
+        8.2,
+        0.3,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        3.5,
+        3.5
+      ],
+      "sizeENH": [
+        8.2,
+        0.3,
+        0.3
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "terrainOwnsSupport": true,
+  "authority": false
+}

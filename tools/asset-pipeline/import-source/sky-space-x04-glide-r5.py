@@ -39,6 +39,8 @@ def island(lod):
     return m
 m=island(0);id=p.make('r5-glide-island',m,island(1),{'kind':'actual R4 rock shell and deck with revised south guard, independent closed gate leaves','polygonENH':[[-8,-6,0],[8,-6,0],[8,6,0],[-8,6,0]],'guardBoxes':m.boxes,'closedGateIds':['r5-glide-left','r5-glide-right'],'floorUnchanged':True,'launchPermission':False},True)
 p.place(id,'r5-glide-island',[270,286,48])
+for poi in d['pois']:
+    if poi['id']=='r4-raised-island':poi['instanceId']='r5-glide-island'
 # Leaf pivots lie at the edge of the opening. Closed both wings meet;
 # inward open leaves run along opposite sides of the lane.
 m=Mesh()

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3-3-3-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      187.55,
+      198.98,
+      750.0
+    ],
+    "max": [
+      223.05,
+      223.62,
+      755.38
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "owner": "D",
+      "revision": "6ba2f648a41140a8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.45,
+            -1.02,
+            0.0
+          ],
+          "max": [
+            4.45,
+            1.02,
+            5.38
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-func-nursery",
+      "owner": "D",
+      "revision": "a5d424f62006803d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-func-nursery-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-func-nursery-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -5.05,
+            -3.62,
+            0.0
+          ],
+          "max": [
+            5.05,
+            3.62,
+            3.325
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-func-nursery.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-close-arch-ecology",
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "domainId": "sky",
+      "chunkId": "civic-r3-3-3-0",
+      "transform": {
+        "position": [
+          192.0,
+          200.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-func-nursery-0",
+      "assetId": "uw.sky.civic-r3.r5-func-nursery",
+      "domainId": "sky",
+      "chunkId": "civic-r3-3-3-0",
+      "transform": {
+        "position": [
+          218.0,
+          220.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

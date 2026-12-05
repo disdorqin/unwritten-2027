@@ -18,6 +18,8 @@
     }
   ],
   "closedGateNegativeControl": true,
+  "gateMotionVertexFaceCentreSamples": 3960,
+  "gateMotionScope": "91 poses per leaf against actual fixed island body, non-hinge sample points; not simultaneous interlock or full swept-volume proof",
   "spanMetres": 2.4,
   "sampledBodyHeight": 1.7,
   "route": "actual original snow-wing integrator; near/far static mesh clearance and touchdown return; test gate open only",

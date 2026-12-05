@@ -124,10 +124,18 @@
       "chunkId": "weiyang-service-r2-0-0--6",
       "V": [
         "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+        "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+        "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+        "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
         "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
       ],
       "S": [
         "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
         "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
       ],
       "P": [
@@ -140,17 +148,25 @@
         "weiyang-service-r2-1-0-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 12284,
-      "farUniqueBytes": 12284
+      "nearUniqueBytes": 20892,
+      "farUniqueBytes": 20892
     },
     {
       "chunkId": "weiyang-service-r2-0-0-0",
       "V": [
         "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+        "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+        "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+        "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
         "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
       ],
       "S": [
         "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
         "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
       ],
       "P": [
@@ -167,16 +183,24 @@
         "weiyang-service-r2-1-0-6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 12284,
-      "farUniqueBytes": 12284
+      "nearUniqueBytes": 20892,
+      "farUniqueBytes": 20892
     },
     {
       "chunkId": "weiyang-service-r2-0-0-6",
       "V": [
-        "uw.space.weiyang-service-r2.deck-spine"
+        "uw.space.weiyang-service-r2.deck-spine",
+        "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+        "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+        "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+        "uw.space.weiyang-service-r2.r5-close-sign-observation-lab"
       ],
       "S": [
-        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json"
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json"
       ],
       "P": [
         "weiyang-service-r2-0--1-0",
@@ -189,8 +213,8 @@
         "weiyang-service-r2-1-0-6"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 9948,
-      "farUniqueBytes": 9948
+      "nearUniqueBytes": 18556,
+      "farUniqueBytes": 18556
     },
     {
       "chunkId": "weiyang-service-r2-0-1--6",

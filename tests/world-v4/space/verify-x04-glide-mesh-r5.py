@@ -19,6 +19,26 @@ o=pc([[e,281.4,48.75] for e in [274,275,276]]);v=np.tile(pc([0,-1,0]),(3,1));L=n
 for k in G['defaultGatePoses']:
     closed=np.minimum(closed,ray(m(I[k],0),o,v,L))
 assert np.isfinite(closed).all()
+# Sample actual leaf motion against the fixed island body;
+# hinge contact is excluded, nothing is removed from the mesh.
+island=m(I['r5-glide-island'],0)
+gateMotion=0
+for name,sign in [('r5-glide-left',1),('r5-glide-right',-1)]:
+    inst=I[name];a=A[inst['assetId']]
+    leaf=mesh(a['visual']['lods'][0]['uri'])
+    p0=np.array(inst['transform']['position'])
+    v0=enh(np.vstack([leaf.vertices,leaf.triangles_center]))
+    v0=v0[(v0[:,0]>.12)&(v0[:,2]>.02)&(v0[:,2]<1.095)]
+    def at(ang):
+        e,n,h=v0.T;return np.column_stack([e*np.cos(ang)-n*np.sin(ang),e*np.sin(ang)+n*np.cos(ang),h])+p0
+    start=0 if sign==1 else math.pi
+    angles=np.linspace(start,math.pi/2,91)
+    for a0,b0 in zip(angles,angles[1:]):
+        q0=at(a0);q1=at(b0);dd=q1-q0;L0=np.linalg.norm(dd,axis=1)
+        z0=ray(island,pc(q0),pc(dd/np.maximum(L0[:,None],1e-9)),L0)
+        bad=np.flatnonzero(np.isfinite(z0)&(z0>.001))
+        assert not len(bad),(name,'gate sweep',q0[bad[:4]].tolist())
+        gateMotion+=len(q0)
 results=[]
 for level in [0,1]:
     lo=pc(q).min(0)-[2.0,.3,3];hi=pc(q).max(0)+[2.0,2.1,3]
@@ -66,4 +86,4 @@ for level in [0,1]:
     assert np.allclose(floor,.12,atol=.025) and not np.isfinite(head).any(),(level,'return road',pts[np.flatnonzero(abs(floor-.12)>.025)[:5]].tolist(),pts[np.flatnonzero(np.isfinite(head))[:5]].tolist())
     results.append({'lod':level,'actualMeshes':len(near),'flightSweepRays':len(O),'verticalSurfaceSamples':len(q),'returnSupportHeadSamples':len(pts),'touchdownFloorDifferenceMetres':float(abs(z[-1]-.04))})
     print('PASS',results[-1],flush=True)
-(P/'r5-glide-mesh-receipt.json').write_text(json.dumps({'results':results,'closedGateNegativeControl':True,'spanMetres':2.4,'sampledBodyHeight':1.7,'route':'actual original snow-wing integrator; near/far static mesh clearance and touchdown return; test gate open only','authority':'unbound, closed default; not real flight/controller or full swept volume'},indent=2)+'\n',encoding='utf8')
+(P/'r5-glide-mesh-receipt.json').write_text(json.dumps({'results':results,'closedGateNegativeControl':True,'gateMotionVertexFaceCentreSamples':gateMotion,'gateMotionScope':'91 poses per leaf against actual fixed island body, non-hinge sample points; not simultaneous interlock or full swept-volume proof','spanMetres':2.4,'sampledBodyHeight':1.7,'route':'actual original snow-wing integrator; near/far static mesh clearance and touchdown return; test gate open only','authority':'unbound, closed default; not real flight/controller or full swept volume'},indent=2)+'\n',encoding='utf8')

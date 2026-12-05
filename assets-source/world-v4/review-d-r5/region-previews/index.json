@@ -1,0 +1,3930 @@
+{
+  "status": "CPU reference render of actual selected assemblies, identical cameras; approximate source material sampling, no live engine/GPU",
+  "shots": [
+    {
+      "shot": {
+        "id": "main-east-ring",
+        "packages": [
+          "sky/main-island-r2",
+          "sky/residential-island-main-link-v2",
+          "sky/functional-islands-v1",
+          "sky/core-link-r3",
+          "sky/civic-r3"
+        ],
+        "eye": [
+          101,
+          -150,
+          754.2
+        ],
+        "target": [
+          101,
+          -83,
+          751.0
+        ],
+        "fov": 62,
+        "box": [
+          [
+            72,
+            -180,
+            720
+          ],
+          [
+            120,
+            -60,
+            790
+          ]
+        ]
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/main-east-ring.png",
+      "sha256": "243b4c9a1e0cf4278741d75df138823fbbdd9136c345d1a023d73fd75966b464",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 5,
+        "triangles": 7394,
+        "pixels": 176688,
+        "actualSelection": [
+          {
+            "instanceId": "main-terrain-1--1",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--1",
+            "lod": 1,
+            "sha256": "51f98118a32cc57c62864111708c6ebf4863447fafa48856a8a1dbfd33d8ed81"
+          },
+          {
+            "instanceId": "new-tree-23",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "main-terrain-1--2",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--2",
+            "lod": 0,
+            "sha256": "203cc2c46032d58ab2524535b7673c03e3f2659826df5b32ca4ac1c1f80742f5"
+          },
+          {
+            "instanceId": "main-terrain-1--3",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--3",
+            "lod": 0,
+            "sha256": "c327b35d01619145bdccd053dd0fa2ea2de845a4a55d418f6b6169b2f7692a18"
+          },
+          {
+            "instanceId": "r5-rim-roots-6",
+            "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+            "lod": 0,
+            "sha256": "40dc941bb66825b2eec1be69f5ac4808762a1a00778d4b992613361ae93876d1"
+          }
+        ]
+      },
+      "after": {
+        "instances": 10,
+        "triangles": 8206,
+        "pixels": 176828,
+        "actualSelection": [
+          {
+            "instanceId": "main-terrain-1--1",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--1",
+            "lod": 1,
+            "sha256": "51f98118a32cc57c62864111708c6ebf4863447fafa48856a8a1dbfd33d8ed81"
+          },
+          {
+            "instanceId": "new-tree-23",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "main-terrain-1--2",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--2",
+            "lod": 0,
+            "sha256": "203cc2c46032d58ab2524535b7673c03e3f2659826df5b32ca4ac1c1f80742f5"
+          },
+          {
+            "instanceId": "main-terrain-1--3",
+            "assetId": "uw.sky.main-island-r2.main-terrain-1--3",
+            "lod": 0,
+            "sha256": "c327b35d01619145bdccd053dd0fa2ea2de845a4a55d418f6b6169b2f7692a18"
+          },
+          {
+            "instanceId": "r5-close-ring-pavers-24",
+            "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+            "lod": 0,
+            "sha256": "ba2091cc6629e0be12a2a6f5b376eb8a8714d5d680dcb88cce7b615048a0249e"
+          },
+          {
+            "instanceId": "r5-close-ring-pavers-25",
+            "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+            "lod": 0,
+            "sha256": "ba2091cc6629e0be12a2a6f5b376eb8a8714d5d680dcb88cce7b615048a0249e"
+          },
+          {
+            "instanceId": "r5-close-ring-pavers-26",
+            "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+            "lod": 1,
+            "sha256": "9ad6a787c1ccd8469863f8a7a26c3f6dd21f6d5fa3382b88bf41e22885d7804f"
+          },
+          {
+            "instanceId": "r5-rim-roots-6",
+            "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+            "lod": 0,
+            "sha256": "40dc941bb66825b2eec1be69f5ac4808762a1a00778d4b992613361ae93876d1"
+          },
+          {
+            "instanceId": "r5-close-ring-pavers-22",
+            "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+            "lod": 0,
+            "sha256": "ba2091cc6629e0be12a2a6f5b376eb8a8714d5d680dcb88cce7b615048a0249e"
+          },
+          {
+            "instanceId": "r5-close-ring-pavers-23",
+            "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+            "lod": 0,
+            "sha256": "ba2091cc6629e0be12a2a6f5b376eb8a8714d5d680dcb88cce7b615048a0249e"
+          }
+        ]
+      },
+      "meanPixelDelta": 1.2241234769958174
+    },
+    {
+      "shot": {
+        "id": "residential-craft-crossing",
+        "packages": [
+          "sky/main-island-r2",
+          "sky/residential-island-main-link-v2",
+          "sky/functional-islands-v1",
+          "sky/core-link-r3",
+          "sky/civic-r3"
+        ],
+        "eye": [
+          240,
+          64,
+          758.0
+        ],
+        "target": [
+          330,
+          64,
+          751.0
+        ],
+        "fov": 54,
+        "box": [
+          [
+            218,
+            28,
+            714
+          ],
+          [
+            430,
+            100,
+            790
+          ]
+        ]
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/residential-craft-crossing.png",
+      "sha256": "7093cc7b152708a4185dd363ce91456e8b698fb2fd159c4d70063869558deb30",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 80,
+        "triangles": 123034,
+        "pixels": 126623,
+        "actualSelection": [
+          {
+            "instanceId": "annex-terrain-1-0",
+            "assetId": "uw.sky.annex.terrain-1-0",
+            "lod": 0,
+            "sha256": "338ed963784b413afa86f93284c6151c2ac3a34edb29a7eba8031b1247f7c0f6"
+          },
+          {
+            "instanceId": "annex-house-106",
+            "assetId": "uw.sky.dwelling.106.d-r5-aligned",
+            "lod": 0,
+            "sha256": "50b7401fb2588f833ca37498a07e6048b6417877dccf668d694f2b961b9d27ef"
+          },
+          {
+            "instanceId": "annex-terrain-1-1",
+            "assetId": "uw.sky.annex.terrain-1-1",
+            "lod": 0,
+            "sha256": "7a579a1533e6972892b93732543749add6efd08aaf8a59b4a3e551008ad105c7"
+          },
+          {
+            "instanceId": "annex-house-257",
+            "assetId": "uw.sky.dwelling.257.d-r5-aligned",
+            "lod": 0,
+            "sha256": "8410ab4202d91ac1cd6ab7af329d792c22270646ee8bf20492a847c62ef9c825"
+          },
+          {
+            "instanceId": "craft-terrain-0-0",
+            "assetId": "uw.sky.annex.craft-terrain-0-0",
+            "lod": 1,
+            "sha256": "d6c56b6d1a9036420efd8bd769419f8c7fc2f97d0bf96e211fa5944fb6d91b8c"
+          },
+          {
+            "instanceId": "forge-canopy",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "forge-chimney",
+            "assetId": "uw.sky.craft.chimney",
+            "lod": 0,
+            "sha256": "56347ef4ec5443d136ca13aa70446df118cebe501a71875e21c9b2400479e1eb"
+          },
+          {
+            "instanceId": "forge-bellows",
+            "assetId": "uw.sky.craft.bellows",
+            "lod": 0,
+            "sha256": "8cbeaef7c566fc825a10a861d3ec1cc58eb4b58006b4ae882176045daf6280a6"
+          },
+          {
+            "instanceId": "forge-anvil",
+            "assetId": "uw.sky.craft.anvil",
+            "lod": 0,
+            "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f"
+          },
+          {
+            "instanceId": "forge-quench",
+            "assetId": "uw.sky.craft.quenchtub",
+            "lod": 0,
+            "sha256": "a68d70a15c56662bd430a03a9ce9c29ab9a263c20671bee99bc1f4dceca10adc"
+          },
+          {
+            "instanceId": "forge-coal",
+            "assetId": "uw.sky.craft.coalpile",
+            "lod": 0,
+            "sha256": "8ab8b952d878c2ad0e2e75a4cf40475f323c86e4b5588698c4ea13b8613998c1"
+          },
+          {
+            "instanceId": "repair-canopy",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "repair-grindstone",
+            "assetId": "uw.sky.craft.grindstone",
+            "lod": 0,
+            "sha256": "b9815032d32fae09eaf7462c2282d056f1311afebfe0db66896c2df96c44a220"
+          },
+          {
+            "instanceId": "repair-anvil",
+            "assetId": "uw.sky.craft.anvil",
+            "lod": 0,
+            "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f"
+          },
+          {
+            "instanceId": "repair-quench",
+            "assetId": "uw.sky.craft.quenchtub",
+            "lod": 0,
+            "sha256": "a68d70a15c56662bd430a03a9ce9c29ab9a263c20671bee99bc1f4dceca10adc"
+          },
+          {
+            "instanceId": "forge-board-backing",
+            "assetId": "uw.sky.craft.toolboard-backing",
+            "lod": 0,
+            "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335"
+          },
+          {
+            "instanceId": "forge-toolwall",
+            "assetId": "uw.sky.craft.toolwall",
+            "lod": 0,
+            "sha256": "e3458f7ee2c08e1d952bce91c8410a2ddea0f51e12436d286dc1fdfc4b25b7e8"
+          },
+          {
+            "instanceId": "repair-board-backing",
+            "assetId": "uw.sky.craft.toolboard-backing",
+            "lod": 0,
+            "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335"
+          },
+          {
+            "instanceId": "repair-toolwall",
+            "assetId": "uw.sky.craft.toolwall",
+            "lod": 0,
+            "sha256": "e3458f7ee2c08e1d952bce91c8410a2ddea0f51e12436d286dc1fdfc4b25b7e8"
+          },
+          {
+            "instanceId": "craft-tree-0",
+            "assetId": "uw.sky.tree.4101",
+            "lod": 1,
+            "sha256": "c94356f2a95eb759441bc2fd7116d5542384e0d81e7f936018282519d4ba4f08"
+          },
+          {
+            "instanceId": "craft-terrain-0-1",
+            "assetId": "uw.sky.annex.craft-terrain-0-1",
+            "lod": 1,
+            "sha256": "6642cf5770ce93492b670e6ede0f0a64924c5962f0f1a17725ca78676dc2b31a"
+          },
+          {
+            "instanceId": "assembly-canopy-a",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "assembly-canopy-b",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "assembly-table-348",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "assembly-crate-348",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "assembly-chest-348",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "assembly-table-360",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "assembly-crate-360",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "assembly-chest-360",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "craft-terrain-1-0",
+            "assetId": "uw.sky.annex.craft-terrain-1-0",
+            "lod": 1,
+            "sha256": "13289cd953a4ec073427d29a111a22f18c3886a54dd34bc2d9d5dc75e0787e71"
+          },
+          {
+            "instanceId": "craft-tree-4",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 1,
+            "sha256": "17b15a0632a0236f2a8dbfa3e3c4ff3ad72c5636d4330d779553c23578ea70ac"
+          },
+          {
+            "instanceId": "craft-terrain-1-1",
+            "assetId": "uw.sky.annex.craft-terrain-1-1",
+            "lod": 1,
+            "sha256": "b5789df6d72e50ac1ddb7e96f8eea98d3140b2a74c14b23fd34034ed988e9f2b"
+          },
+          {
+            "instanceId": "engineering-store-house-89",
+            "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+            "lod": 1,
+            "sha256": "ab145b3a5165d25f8b0ca6d3b40bf6dec92624a3f4a554a65584891861e0f2a3"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop0",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop1",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop2",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop3",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop4",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop5",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop8",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop11",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop12",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop16",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop17",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop18",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop0",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop6",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop11",
+            "assetId": "uw.sky.vki.form_150",
+            "lod": 0,
+            "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window4",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window5",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window6",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window7",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window8",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window9",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window10",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window11",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window12",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window13",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window14",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window15",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window4",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window5",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window6",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window7",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window8",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window9",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window10",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window11",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window12",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window13",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window14",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window15",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window16",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-0",
+            "assetId": "uw.sky.dwelling.89.door-0",
+            "lod": 0,
+            "sha256": "e6e1a9b0236d9a4288f0b7288ce656c33d83c3f38203deb0fdcced81a4803498"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-1",
+            "assetId": "uw.sky.dwelling.89.door-1",
+            "lod": 0,
+            "sha256": "5766011a3df880e8392a3329e79da8f475998f5de7fe6baa8b840ca8f64d5f39"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-2",
+            "assetId": "uw.sky.dwelling.89.door-2",
+            "lod": 0,
+            "sha256": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-3",
+            "assetId": "uw.sky.dwelling.89.door-3",
+            "lod": 0,
+            "sha256": "a51ac1605e0df2b450fdaf78a4be7910f2e6a522b995b14447ea9c663f6eedc8"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-4",
+            "assetId": "uw.sky.dwelling.89.door-4",
+            "lod": 0,
+            "sha256": "303e4c54b81b7fb1a3b88e055a280c1070bcd98f7e426f8fc7f8e133c5d239ba"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-5",
+            "assetId": "uw.sky.dwelling.89.door-5",
+            "lod": 0,
+            "sha256": "3bda7d17cdb21c6c0067bdb361d466943b9a7748ceb58654dd8ecf05ad302c32"
+          },
+          {
+            "instanceId": "bridge-residential-craft",
+            "assetId": "uw.sky.annex.bridge64",
+            "lod": 0,
+            "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3"
+          }
+        ]
+      },
+      "after": {
+        "instances": 83,
+        "triangles": 123994,
+        "pixels": 141104,
+        "actualSelection": [
+          {
+            "instanceId": "annex-terrain-1-0",
+            "assetId": "uw.sky.annex.terrain-1-0",
+            "lod": 0,
+            "sha256": "338ed963784b413afa86f93284c6151c2ac3a34edb29a7eba8031b1247f7c0f6"
+          },
+          {
+            "instanceId": "annex-house-106",
+            "assetId": "uw.sky.dwelling.106.d-r5-aligned",
+            "lod": 0,
+            "sha256": "50b7401fb2588f833ca37498a07e6048b6417877dccf668d694f2b961b9d27ef"
+          },
+          {
+            "instanceId": "annex-terrain-1-1",
+            "assetId": "uw.sky.annex.terrain-1-1",
+            "lod": 0,
+            "sha256": "7a579a1533e6972892b93732543749add6efd08aaf8a59b4a3e551008ad105c7"
+          },
+          {
+            "instanceId": "annex-house-257",
+            "assetId": "uw.sky.dwelling.257.d-r5-aligned",
+            "lod": 0,
+            "sha256": "8410ab4202d91ac1cd6ab7af329d792c22270646ee8bf20492a847c62ef9c825"
+          },
+          {
+            "instanceId": "craft-terrain-0-0",
+            "assetId": "uw.sky.annex.craft-terrain-0-0",
+            "lod": 1,
+            "sha256": "d6c56b6d1a9036420efd8bd769419f8c7fc2f97d0bf96e211fa5944fb6d91b8c"
+          },
+          {
+            "instanceId": "forge-canopy",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "forge-chimney",
+            "assetId": "uw.sky.craft.chimney",
+            "lod": 0,
+            "sha256": "56347ef4ec5443d136ca13aa70446df118cebe501a71875e21c9b2400479e1eb"
+          },
+          {
+            "instanceId": "forge-bellows",
+            "assetId": "uw.sky.craft.bellows",
+            "lod": 0,
+            "sha256": "8cbeaef7c566fc825a10a861d3ec1cc58eb4b58006b4ae882176045daf6280a6"
+          },
+          {
+            "instanceId": "forge-anvil",
+            "assetId": "uw.sky.craft.anvil",
+            "lod": 0,
+            "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f"
+          },
+          {
+            "instanceId": "forge-quench",
+            "assetId": "uw.sky.craft.quenchtub",
+            "lod": 0,
+            "sha256": "a68d70a15c56662bd430a03a9ce9c29ab9a263c20671bee99bc1f4dceca10adc"
+          },
+          {
+            "instanceId": "forge-coal",
+            "assetId": "uw.sky.craft.coalpile",
+            "lod": 0,
+            "sha256": "8ab8b952d878c2ad0e2e75a4cf40475f323c86e4b5588698c4ea13b8613998c1"
+          },
+          {
+            "instanceId": "repair-canopy",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "repair-grindstone",
+            "assetId": "uw.sky.craft.grindstone",
+            "lod": 0,
+            "sha256": "b9815032d32fae09eaf7462c2282d056f1311afebfe0db66896c2df96c44a220"
+          },
+          {
+            "instanceId": "repair-anvil",
+            "assetId": "uw.sky.craft.anvil",
+            "lod": 0,
+            "sha256": "9905f00413651bbacb3102585fe6ec28a652e4f8d19bf256f2c9221bf2ca872f"
+          },
+          {
+            "instanceId": "repair-quench",
+            "assetId": "uw.sky.craft.quenchtub",
+            "lod": 0,
+            "sha256": "a68d70a15c56662bd430a03a9ce9c29ab9a263c20671bee99bc1f4dceca10adc"
+          },
+          {
+            "instanceId": "forge-board-backing",
+            "assetId": "uw.sky.craft.toolboard-backing",
+            "lod": 0,
+            "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335"
+          },
+          {
+            "instanceId": "forge-toolwall",
+            "assetId": "uw.sky.craft.toolwall",
+            "lod": 0,
+            "sha256": "e3458f7ee2c08e1d952bce91c8410a2ddea0f51e12436d286dc1fdfc4b25b7e8"
+          },
+          {
+            "instanceId": "repair-board-backing",
+            "assetId": "uw.sky.craft.toolboard-backing",
+            "lod": 0,
+            "sha256": "c515a1b03c939647843abe63c1cd934ddf1860c99eeb170744776036c1c13335"
+          },
+          {
+            "instanceId": "repair-toolwall",
+            "assetId": "uw.sky.craft.toolwall",
+            "lod": 0,
+            "sha256": "e3458f7ee2c08e1d952bce91c8410a2ddea0f51e12436d286dc1fdfc4b25b7e8"
+          },
+          {
+            "instanceId": "craft-tree-0",
+            "assetId": "uw.sky.tree.4101",
+            "lod": 1,
+            "sha256": "c94356f2a95eb759441bc2fd7116d5542384e0d81e7f936018282519d4ba4f08"
+          },
+          {
+            "instanceId": "craft-terrain-0-1",
+            "assetId": "uw.sky.annex.craft-terrain-0-1",
+            "lod": 1,
+            "sha256": "6642cf5770ce93492b670e6ede0f0a64924c5962f0f1a17725ca78676dc2b31a"
+          },
+          {
+            "instanceId": "assembly-canopy-a",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "assembly-canopy-b",
+            "assetId": "uw.sky.craft.canopy",
+            "lod": 0,
+            "sha256": "c3e067773af40eb9e095e842f412037aba05a118483043f6d669cd96314a9cec"
+          },
+          {
+            "instanceId": "assembly-table-348",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "assembly-crate-348",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "assembly-chest-348",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "assembly-table-360",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "assembly-crate-360",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "assembly-chest-360",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "craft-terrain-1-0",
+            "assetId": "uw.sky.annex.craft-terrain-1-0",
+            "lod": 1,
+            "sha256": "13289cd953a4ec073427d29a111a22f18c3886a54dd34bc2d9d5dc75e0787e71"
+          },
+          {
+            "instanceId": "craft-tree-4",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 1,
+            "sha256": "17b15a0632a0236f2a8dbfa3e3c4ff3ad72c5636d4330d779553c23578ea70ac"
+          },
+          {
+            "instanceId": "craft-terrain-1-1",
+            "assetId": "uw.sky.annex.craft-terrain-1-1",
+            "lod": 1,
+            "sha256": "b5789df6d72e50ac1ddb7e96f8eea98d3140b2a74c14b23fd34034ed988e9f2b"
+          },
+          {
+            "instanceId": "engineering-store-house-89",
+            "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+            "lod": 1,
+            "sha256": "ab145b3a5165d25f8b0ca6d3b40bf6dec92624a3f4a554a65584891861e0f2a3"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop0",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop1",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop2",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop3",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop4",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop5",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop8",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop11",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop12",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop16",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop17",
+            "assetId": "uw.sky.vki.barrel",
+            "lod": 0,
+            "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-prop18",
+            "assetId": "uw.sky.vki.crate",
+            "lod": 0,
+            "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop0",
+            "assetId": "uw.sky.vki.chest",
+            "lod": 0,
+            "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop6",
+            "assetId": "uw.sky.vki.table_small",
+            "lod": 0,
+            "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-prop11",
+            "assetId": "uw.sky.vki.form_150",
+            "lod": 0,
+            "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window4",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window5",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window6",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window7",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window8",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window9",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window10",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window11",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window12",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window13",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window14",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f0-window15",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window4",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window5",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window6",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window7",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window8",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window9",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window10",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window11",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window12",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window13",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window14",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window15",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-f1-window16",
+            "assetId": "uw.sky.ircss.casement01",
+            "lod": 0,
+            "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-0",
+            "assetId": "uw.sky.dwelling.89.door-0",
+            "lod": 0,
+            "sha256": "e6e1a9b0236d9a4288f0b7288ce656c33d83c3f38203deb0fdcced81a4803498"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-1",
+            "assetId": "uw.sky.dwelling.89.door-1",
+            "lod": 0,
+            "sha256": "5766011a3df880e8392a3329e79da8f475998f5de7fe6baa8b840ca8f64d5f39"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-2",
+            "assetId": "uw.sky.dwelling.89.door-2",
+            "lod": 0,
+            "sha256": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-3",
+            "assetId": "uw.sky.dwelling.89.door-3",
+            "lod": 0,
+            "sha256": "a51ac1605e0df2b450fdaf78a4be7910f2e6a522b995b14447ea9c663f6eedc8"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-4",
+            "assetId": "uw.sky.dwelling.89.door-4",
+            "lod": 0,
+            "sha256": "303e4c54b81b7fb1a3b88e055a280c1070bcd98f7e426f8fc7f8e133c5d239ba"
+          },
+          {
+            "instanceId": "engineering-store-house-89-door-5",
+            "assetId": "uw.sky.dwelling.89.door-5",
+            "lod": 0,
+            "sha256": "3bda7d17cdb21c6c0067bdb361d466943b9a7748ceb58654dd8ecf05ad302c32"
+          },
+          {
+            "instanceId": "bridge-residential-craft",
+            "assetId": "uw.sky.annex.bridge64",
+            "lod": 0,
+            "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3"
+          },
+          {
+            "instanceId": "r5-close-arch-residential-east",
+            "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+            "lod": 0,
+            "sha256": "76616a3e7bc2e24d04a256ebf864e62c8b8ead58a06bf8c18ca3f1c382b01dd9"
+          },
+          {
+            "instanceId": "r5-func-yard-0",
+            "assetId": "uw.sky.civic-r3.r5-func-yard",
+            "lod": 1,
+            "sha256": "a357fce7f59b108dd233deaa23e636f5e893c87435c8ff733b32733890ec130d"
+          },
+          {
+            "instanceId": "r5-close-arch-craft",
+            "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+            "lod": 0,
+            "sha256": "76616a3e7bc2e24d04a256ebf864e62c8b8ead58a06bf8c18ca3f1c382b01dd9"
+          }
+        ]
+      },
+      "meanPixelDelta": 4.817646844880888
+    },
+    {
+      "shot": {
+        "id": "ecology-bridge-head",
+        "packages": [
+          "sky/main-island-r2",
+          "sky/residential-island-main-link-v2",
+          "sky/functional-islands-v1",
+          "sky/core-link-r3",
+          "sky/civic-r3"
+        ],
+        "eye": [
+          192,
+          180,
+          754.5
+        ],
+        "target": [
+          174,
+          221,
+          752.0
+        ],
+        "fov": 65,
+        "box": [
+          [
+            128,
+            170,
+            710
+          ],
+          [
+            256,
+            260,
+            790
+          ]
+        ]
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/ecology-bridge-head.png",
+      "sha256": "0a4dca37b1567ded98941788cfdec5bfc3fda90bc8b9f2dd27c2a5951697cd40",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 10,
+        "triangles": 48346,
+        "pixels": 179450,
+        "actualSelection": [
+          {
+            "instanceId": "ecology-terrain-0-0",
+            "assetId": "uw.sky.annex.ecology-terrain-0-0",
+            "lod": 0,
+            "sha256": "dc05319d664ce03127b9f1f7f793f184cc3bdb290035741f890e75c587e4fe70"
+          },
+          {
+            "instanceId": "ecology-conservatory-body",
+            "assetId": "uw.sky.ecology.conservatory-body",
+            "lod": 0,
+            "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a"
+          },
+          {
+            "instanceId": "ecology-conservatory-glass",
+            "assetId": "uw.sky.ecology.conservatory-glass",
+            "lod": 0,
+            "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816"
+          },
+          {
+            "instanceId": "ecology-tree-0",
+            "assetId": "uw.sky.tree.4101",
+            "lod": 0,
+            "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644"
+          },
+          {
+            "instanceId": "ecology-tree-1",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "ecology-terrain-0-1",
+            "assetId": "uw.sky.annex.ecology-terrain-0-1",
+            "lod": 1,
+            "sha256": "b9e0b6f09dfa2f696199ed9b21ad01c38c446fb566e4bdfdb7714a27473ca57e"
+          },
+          {
+            "instanceId": "ecology-terrain-1-0",
+            "assetId": "uw.sky.annex.ecology-terrain-1-0",
+            "lod": 0,
+            "sha256": "073a7b21c1a2e88d0b385608497cc0bdfc6deabbdb8ff6f58c9ce7572c7b8132"
+          },
+          {
+            "instanceId": "ecology-tree-8",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "ecology-terrain-1-1",
+            "assetId": "uw.sky.annex.ecology-terrain-1-1",
+            "lod": 1,
+            "sha256": "a5f66295894878806e118033019dc280bbdf79b8d6845a0afbf32067b5784795"
+          },
+          {
+            "instanceId": "bridge-residential-ecology",
+            "assetId": "uw.sky.annex.bridge64",
+            "lod": 0,
+            "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3"
+          }
+        ]
+      },
+      "after": {
+        "instances": 12,
+        "triangles": 49910,
+        "pixels": 183336,
+        "actualSelection": [
+          {
+            "instanceId": "ecology-terrain-0-0",
+            "assetId": "uw.sky.annex.ecology-terrain-0-0",
+            "lod": 0,
+            "sha256": "dc05319d664ce03127b9f1f7f793f184cc3bdb290035741f890e75c587e4fe70"
+          },
+          {
+            "instanceId": "ecology-conservatory-body",
+            "assetId": "uw.sky.ecology.conservatory-body",
+            "lod": 0,
+            "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a"
+          },
+          {
+            "instanceId": "ecology-conservatory-glass",
+            "assetId": "uw.sky.ecology.conservatory-glass",
+            "lod": 0,
+            "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816"
+          },
+          {
+            "instanceId": "ecology-tree-0",
+            "assetId": "uw.sky.tree.4101",
+            "lod": 0,
+            "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644"
+          },
+          {
+            "instanceId": "ecology-tree-1",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "ecology-terrain-0-1",
+            "assetId": "uw.sky.annex.ecology-terrain-0-1",
+            "lod": 1,
+            "sha256": "b9e0b6f09dfa2f696199ed9b21ad01c38c446fb566e4bdfdb7714a27473ca57e"
+          },
+          {
+            "instanceId": "ecology-terrain-1-0",
+            "assetId": "uw.sky.annex.ecology-terrain-1-0",
+            "lod": 0,
+            "sha256": "073a7b21c1a2e88d0b385608497cc0bdfc6deabbdb8ff6f58c9ce7572c7b8132"
+          },
+          {
+            "instanceId": "ecology-tree-8",
+            "assetId": "uw.sky.tree.4103",
+            "lod": 0,
+            "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94"
+          },
+          {
+            "instanceId": "ecology-terrain-1-1",
+            "assetId": "uw.sky.annex.ecology-terrain-1-1",
+            "lod": 1,
+            "sha256": "a5f66295894878806e118033019dc280bbdf79b8d6845a0afbf32067b5784795"
+          },
+          {
+            "instanceId": "bridge-residential-ecology",
+            "assetId": "uw.sky.annex.bridge64",
+            "lod": 0,
+            "sha256": "5aeabb4fe4884bf7e93fcd2db3eb8b9ff9b08f94a1f20307a80bc44449b190d3"
+          },
+          {
+            "instanceId": "r5-close-arch-ecology",
+            "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+            "lod": 0,
+            "sha256": "76616a3e7bc2e24d04a256ebf864e62c8b8ead58a06bf8c18ca3f1c382b01dd9"
+          },
+          {
+            "instanceId": "r5-func-nursery-1",
+            "assetId": "uw.sky.civic-r3.r5-func-nursery",
+            "lod": 0,
+            "sha256": "0fd8001cb4ff2f98c99946456b448b5320b7dd2633be0baa835f031a148411db"
+          }
+        ]
+      },
+      "meanPixelDelta": 1.1724649936352065
+    },
+    {
+      "shot": {
+        "id": "station-lower-spine",
+        "packages": [
+          "space/weiyang-service-r2",
+          "space/weiyang-expedition-r3"
+        ],
+        "eye": [
+          -20,
+          0,
+          -4.35
+        ],
+        "target": [
+          7,
+          0,
+          -4.3
+        ],
+        "fov": 68,
+        "box": [
+          [
+            -25,
+            -17,
+            -6.6
+          ],
+          [
+            24,
+            17,
+            -2.3
+          ]
+        ],
+        "inside": true,
+        "far": 80
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/station-lower-spine.png",
+      "sha256": "07f6a0651036d5aca563ae4ad12ce699ab09364e5f46b533358e82680ba4c876",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 57,
+        "triangles": 639128,
+        "pixels": 363644,
+        "actualSelection": [
+          {
+            "instanceId": "engine-reserve-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "engine-reserve-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "engine-reserve-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "engine-reserve-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "expedition-outfit-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "expedition-outfit-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "expedition-outfit-10",
+            "assetId": "uw.alien.shared-r2.rear-endcap",
+            "lod": 0,
+            "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+          },
+          {
+            "instanceId": "expedition-outfit-11",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "expedition-outfit-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "expedition-outfit-13",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "expedition-outfit-14",
+            "assetId": "uw.alien.shared-r2.crate_a",
+            "lod": 0,
+            "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+          },
+          {
+            "instanceId": "expedition-outfit-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "spine--6",
+            "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+            "lod": 0,
+            "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28"
+          },
+          {
+            "instanceId": "cargo-sorting-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "cargo-sorting-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "cargo-sorting-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "cargo-sorting-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "cargo-sorting-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "repair-tools-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "repair-tools-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "repair-tools-10",
+            "assetId": "uw.alien.shared-r2.rear-endcap",
+            "lod": 0,
+            "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+          },
+          {
+            "instanceId": "repair-tools-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "repair-tools-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "repair-tools-13",
+            "assetId": "uw.alien.shared-r2.crate_a",
+            "lod": 0,
+            "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+          },
+          {
+            "instanceId": "repair-tools-14",
+            "assetId": "uw.alien.shared-r2.crate_b",
+            "lod": 0,
+            "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db"
+          },
+          {
+            "instanceId": "repair-tools-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "landing--6",
+            "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+            "lod": 0,
+            "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c"
+          }
+        ]
+      },
+      "after": {
+        "instances": 61,
+        "triangles": 639176,
+        "pixels": 363644,
+        "actualSelection": [
+          {
+            "instanceId": "engine-reserve-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "engine-reserve-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "engine-reserve-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "engine-reserve-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "engine-reserve-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "expedition-outfit-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "expedition-outfit-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "expedition-outfit-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "expedition-outfit-10",
+            "assetId": "uw.alien.shared-r2.rear-endcap",
+            "lod": 0,
+            "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+          },
+          {
+            "instanceId": "expedition-outfit-11",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "expedition-outfit-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "expedition-outfit-13",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "expedition-outfit-14",
+            "assetId": "uw.alien.shared-r2.crate_a",
+            "lod": 0,
+            "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+          },
+          {
+            "instanceId": "expedition-outfit-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "spine--6",
+            "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+            "lod": 0,
+            "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28"
+          },
+          {
+            "instanceId": "r5-close-sign-cargo-sorting",
+            "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+            "lod": 0,
+            "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5"
+          },
+          {
+            "instanceId": "r5-close-sign-repair-tools",
+            "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+            "lod": 0,
+            "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d"
+          },
+          {
+            "instanceId": "r5-close-sign-engine-reserve",
+            "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+            "lod": 0,
+            "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c"
+          },
+          {
+            "instanceId": "r5-close-sign-expedition-outfit",
+            "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+            "lod": 0,
+            "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd"
+          },
+          {
+            "instanceId": "cargo-sorting-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "cargo-sorting-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "cargo-sorting-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "cargo-sorting-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "cargo-sorting-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "cargo-sorting-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "repair-tools-0",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-1",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-2",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-3",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "repair-tools-8",
+            "assetId": "uw.alien.shared-r2.entry-frame",
+            "lod": 0,
+            "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516"
+          },
+          {
+            "instanceId": "repair-tools-9",
+            "assetId": "uw.alien.shared-r2.entry-landing",
+            "lod": 0,
+            "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919"
+          },
+          {
+            "instanceId": "repair-tools-10",
+            "assetId": "uw.alien.shared-r2.rear-endcap",
+            "lod": 0,
+            "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd"
+          },
+          {
+            "instanceId": "repair-tools-11",
+            "assetId": "uw.alien.shared-r2.rack",
+            "lod": 0,
+            "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf"
+          },
+          {
+            "instanceId": "repair-tools-12",
+            "assetId": "uw.alien.shared-r2.locker",
+            "lod": 0,
+            "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5"
+          },
+          {
+            "instanceId": "repair-tools-13",
+            "assetId": "uw.alien.shared-r2.crate_a",
+            "lod": 0,
+            "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5"
+          },
+          {
+            "instanceId": "repair-tools-14",
+            "assetId": "uw.alien.shared-r2.crate_b",
+            "lod": 0,
+            "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db"
+          },
+          {
+            "instanceId": "repair-tools-15",
+            "assetId": "uw.alien.shared-r2.entry-leaf",
+            "lod": 0,
+            "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3"
+          },
+          {
+            "instanceId": "landing--6",
+            "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+            "lod": 0,
+            "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c"
+          }
+        ]
+      },
+      "meanPixelDelta": 0.19870612838697946
+    },
+    {
+      "shot": {
+        "id": "expedition-port-overview",
+        "packages": [
+          "space/weiyang-service-r2",
+          "space/weiyang-expedition-r3"
+        ],
+        "eye": [
+          65,
+          45,
+          22
+        ],
+        "target": [
+          94,
+          0,
+          -4.0
+        ],
+        "fov": 57,
+        "box": [
+          [
+            64,
+            -80,
+            -8
+          ],
+          [
+            130,
+            80,
+            18
+          ]
+        ],
+        "far": 90
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/expedition-port-overview.png",
+      "sha256": "cb3972986b3787b3ceda4e7915546dc2577f9f165a87ac2322e4982ee30035df",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 75,
+        "triangles": 2258628,
+        "pixels": 112762,
+        "actualSelection": [
+          {
+            "instanceId": "expedition-outfit-airlock",
+            "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+            "lod": 0,
+            "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e"
+          },
+          {
+            "instanceId": "communications-briefing",
+            "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+            "lod": 0,
+            "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1"
+          },
+          {
+            "instanceId": "panoramic-navigation",
+            "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+            "lod": 0,
+            "sha256": "08553021c0c52efbfa4d502fb7dd7fbab19d32eea9e1cf9601e8948e7e292ae3"
+          },
+          {
+            "instanceId": "observation-glass",
+            "assetId": "uw.space.weiyang-expedition-r3.observation-glass",
+            "lod": 0,
+            "sha256": "1642fa361d7f54089ffab26f10c67e05a205dd82e09bd0cb93d137525cddc0e1"
+          },
+          {
+            "instanceId": "port-dock-expedition",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-dock-spine",
+            "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+            "lod": 0,
+            "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7"
+          },
+          {
+            "instanceId": "port-dock-transport-engineering",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 1,
+            "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90"
+          },
+          {
+            "instanceId": "port-expedition-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-expedition-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-expedition-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-expedition-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-expedition-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-expedition-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-expedition-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-expedition-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-expedition-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-exterior",
+            "assetId": "uw.space.fleet-r3.expedition-hull",
+            "lod": 0,
+            "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943"
+          },
+          {
+            "instanceId": "port-expedition-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+            "lod": 0,
+            "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-exterior",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "port-transport-engineering-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "outfit-airlock-left",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "outfit-airlock-right",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "port-connector",
+            "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+            "lod": 0,
+            "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89"
+          },
+          {
+            "instanceId": "dock-outer-airlock-left",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "dock-outer-airlock-right",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "port-dock-escort",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-dock-interceptor",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-escort-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-escort-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-escort-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-escort-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-escort-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-escort-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-escort-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-escort-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-escort-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-exterior",
+            "assetId": "uw.space.fleet-r3.escort-hull",
+            "lod": 0,
+            "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+          },
+          {
+            "instanceId": "port-escort-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.escort-r4-engines",
+            "lod": 0,
+            "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+          },
+          {
+            "instanceId": "port-interceptor-exterior",
+            "assetId": "uw.space.fleet-r3.interceptor-hull",
+            "lod": 0,
+            "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0"
+          }
+        ]
+      },
+      "after": {
+        "instances": 75,
+        "triangles": 2258628,
+        "pixels": 112762,
+        "actualSelection": [
+          {
+            "instanceId": "expedition-outfit-airlock",
+            "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+            "lod": 0,
+            "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e"
+          },
+          {
+            "instanceId": "communications-briefing",
+            "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+            "lod": 0,
+            "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1"
+          },
+          {
+            "instanceId": "panoramic-navigation",
+            "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+            "lod": 0,
+            "sha256": "08553021c0c52efbfa4d502fb7dd7fbab19d32eea9e1cf9601e8948e7e292ae3"
+          },
+          {
+            "instanceId": "observation-glass",
+            "assetId": "uw.space.weiyang-expedition-r3.observation-glass",
+            "lod": 0,
+            "sha256": "1642fa361d7f54089ffab26f10c67e05a205dd82e09bd0cb93d137525cddc0e1"
+          },
+          {
+            "instanceId": "port-dock-expedition",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-dock-spine",
+            "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+            "lod": 0,
+            "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7"
+          },
+          {
+            "instanceId": "port-dock-transport-engineering",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 1,
+            "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90"
+          },
+          {
+            "instanceId": "port-expedition-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-expedition-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-expedition-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-expedition-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-expedition-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-expedition-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-expedition-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-expedition-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-expedition-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-expedition-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-expedition-exterior",
+            "assetId": "uw.space.fleet-r3.expedition-hull",
+            "lod": 0,
+            "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943"
+          },
+          {
+            "instanceId": "port-expedition-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+            "lod": 0,
+            "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-transport-engineering-exterior",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "port-transport-engineering-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "outfit-airlock-left",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "outfit-airlock-right",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "port-connector",
+            "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+            "lod": 0,
+            "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89"
+          },
+          {
+            "instanceId": "dock-outer-airlock-left",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "dock-outer-airlock-right",
+            "assetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+            "lod": 0,
+            "sha256": "f817c101d045d260714f09d44e6b7c5e8b7216f059f9dab72e606b6886e7650c"
+          },
+          {
+            "instanceId": "port-dock-escort",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-dock-interceptor",
+            "assetId": "uw.space.fleet-r3.dock-deck",
+            "lod": 0,
+            "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996"
+          },
+          {
+            "instanceId": "port-escort-cabin-0",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-1",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-10",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-escort-cabin-11",
+            "assetId": "uw.alien.shared-r2.bulkhead",
+            "lod": 0,
+            "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f"
+          },
+          {
+            "instanceId": "port-escort-cabin-12",
+            "assetId": "uw.alien.shared-r2.cockpit-body",
+            "lod": 0,
+            "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444"
+          },
+          {
+            "instanceId": "port-escort-cabin-13",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "port-escort-cabin-14",
+            "assetId": "uw.space.fleet-r3.cabin-props-refit",
+            "lod": 0,
+            "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1"
+          },
+          {
+            "instanceId": "port-escort-cabin-15",
+            "assetId": "uw.space.fleet-r3.aft-dock-apron",
+            "lod": 0,
+            "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9"
+          },
+          {
+            "instanceId": "port-escort-cabin-16",
+            "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+            "lod": 0,
+            "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c"
+          },
+          {
+            "instanceId": "port-escort-cabin-17",
+            "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+            "lod": 0,
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+          },
+          {
+            "instanceId": "port-escort-cabin-2",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-3",
+            "assetId": "uw.alien.shared-r2.corr_bay",
+            "lod": 0,
+            "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083"
+          },
+          {
+            "instanceId": "port-escort-cabin-4",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-5",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-6",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-7",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-8",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-cabin-9",
+            "assetId": "uw.alien.shared-r2.hab_bay",
+            "lod": 0,
+            "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d"
+          },
+          {
+            "instanceId": "port-escort-exterior",
+            "assetId": "uw.space.fleet-r3.escort-hull",
+            "lod": 0,
+            "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3"
+          },
+          {
+            "instanceId": "port-escort-r4-engine-bank",
+            "assetId": "uw.space.fleet-r3.escort-r4-engines",
+            "lod": 0,
+            "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071"
+          },
+          {
+            "instanceId": "port-interceptor-exterior",
+            "assetId": "uw.space.fleet-r3.interceptor-hull",
+            "lod": 0,
+            "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0"
+          }
+        ]
+      },
+      "meanPixelDelta": 0.0
+    },
+    {
+      "shot": {
+        "id": "garden-launch-island",
+        "packages": [
+          "alien/x04-garden-pillar-sanctuary"
+        ],
+        "eye": [
+          292,
+          268,
+          65
+        ],
+        "target": [
+          270,
+          283,
+          42
+        ],
+        "fov": 55,
+        "box": [
+          [
+            238,
+            235,
+            15
+          ],
+          [
+            306,
+            320,
+            60
+          ]
+        ]
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/garden-launch-island.png",
+      "sha256": "76df58cabdd39fa984e06d19247376672643c0c0fc7c85d968e3a80f9adc1190",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 9,
+        "triangles": 11586,
+        "pixels": 316841,
+        "actualSelection": [
+          {
+            "instanceId": "terrain-3-3",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-3",
+            "lod": 0,
+            "sha256": "061ec12d44662c0b75e67a8412ac5b44597613dc21a2eb2519b91b5b62b431c2"
+          },
+          {
+            "instanceId": "terrain-3-4",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-4",
+            "lod": 0,
+            "sha256": "fb93d177c379523e42acc9a424ae1770159d42f31c8cc264f1f678649e5277f5"
+          },
+          {
+            "instanceId": "terrain-3-5",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-5",
+            "lod": 1,
+            "sha256": "a2cda803887df090e6b560fbe269f0c764f6c67b192301aabbb4866f78e02530"
+          },
+          {
+            "instanceId": "terrain-4-3",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-3",
+            "lod": 0,
+            "sha256": "7d1f4866d8b831c5656ca7cbe81c29105332d480618e91605da61e694f2df9c8"
+          },
+          {
+            "instanceId": "r4-island-ramp-05",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+            "lod": 0,
+            "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8"
+          },
+          {
+            "instanceId": "terrain-4-4",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-4",
+            "lod": 0,
+            "sha256": "667b8c1c5d5b750eca8a3a71755272b5dbfb74f53236daba84875f7b94068117"
+          },
+          {
+            "instanceId": "r4-island-ramp-06",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06",
+            "lod": 0,
+            "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1"
+          },
+          {
+            "instanceId": "r4-raised-island",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+            "lod": 0,
+            "sha256": "59025f9c4301c39b3b91fb32db1b288f77bfec89ae11f56c6404f954ecff251c"
+          },
+          {
+            "instanceId": "terrain-4-5",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-5",
+            "lod": 0,
+            "sha256": "6570d78cd8e03a14aeb0cabf4046f5b7be11348cd17e0852b6e2335b0920b8fd"
+          }
+        ]
+      },
+      "after": {
+        "instances": 11,
+        "triangles": 11674,
+        "pixels": 316841,
+        "actualSelection": [
+          {
+            "instanceId": "terrain-3-3",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-3",
+            "lod": 0,
+            "sha256": "061ec12d44662c0b75e67a8412ac5b44597613dc21a2eb2519b91b5b62b431c2"
+          },
+          {
+            "instanceId": "terrain-3-4",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-4",
+            "lod": 0,
+            "sha256": "fb93d177c379523e42acc9a424ae1770159d42f31c8cc264f1f678649e5277f5"
+          },
+          {
+            "instanceId": "terrain-3-5",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-3-5",
+            "lod": 1,
+            "sha256": "a2cda803887df090e6b560fbe269f0c764f6c67b192301aabbb4866f78e02530"
+          },
+          {
+            "instanceId": "terrain-4-3",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-3",
+            "lod": 0,
+            "sha256": "7d1f4866d8b831c5656ca7cbe81c29105332d480618e91605da61e694f2df9c8"
+          },
+          {
+            "instanceId": "r4-island-ramp-05",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+            "lod": 0,
+            "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8"
+          },
+          {
+            "instanceId": "terrain-4-4",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-4",
+            "lod": 0,
+            "sha256": "667b8c1c5d5b750eca8a3a71755272b5dbfb74f53236daba84875f7b94068117"
+          },
+          {
+            "instanceId": "r4-island-ramp-06",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06",
+            "lod": 0,
+            "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1"
+          },
+          {
+            "instanceId": "r5-glide-island",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island",
+            "lod": 0,
+            "sha256": "333fcc4ea1bc423a3339b17f57440f13e48133a1783444a3ebdd987c2382ce69"
+          },
+          {
+            "instanceId": "r5-glide-left",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+            "lod": 0,
+            "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191"
+          },
+          {
+            "instanceId": "r5-glide-right",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+            "lod": 0,
+            "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191"
+          },
+          {
+            "instanceId": "terrain-4-5",
+            "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-5",
+            "lod": 0,
+            "sha256": "6570d78cd8e03a14aeb0cabf4046f5b7be11348cd17e0852b6e2335b0920b8fd"
+          }
+        ]
+      },
+      "meanPixelDelta": 1.303217857792326
+    },
+    {
+      "shot": {
+        "id": "fleet-escort-markers",
+        "packages": [
+          "space/fleet-r3"
+        ],
+        "eye": [
+          0,
+          440,
+          13
+        ],
+        "target": [
+          0,
+          900,
+          0
+        ],
+        "fov": 63,
+        "box": [
+          [
+            -350,
+            440,
+            -150
+          ],
+          [
+            350,
+            1500,
+            150
+          ]
+        ],
+        "far": 170
+      },
+      "path": "assets-source/world-v4/review-d-r5/region-previews/fleet-escort-markers.png",
+      "sha256": "ef2d96facc62385a74001d4ebb426927bbd9936036ec8187625e4a07eae04f21",
+      "baseline": "4929ec51d",
+      "before": {
+        "instances": 50,
+        "triangles": 32696,
+        "pixels": 6398,
+        "actualSelection": [
+          {
+            "instanceId": "asteroid-34",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-45",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-39",
+            "assetId": "uw.alien.shared-r2.rock6",
+            "lod": 1,
+            "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b"
+          },
+          {
+            "instanceId": "asteroid-9",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "asteroid-0",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "formation-expedition-0",
+            "assetId": "uw.space.fleet-r3.expedition-hull",
+            "lod": 1,
+            "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4"
+          },
+          {
+            "instanceId": "formation-expedition-0-r4-engines",
+            "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+            "lod": 1,
+            "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762"
+          },
+          {
+            "instanceId": "formation-expedition-0-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-expedition-0-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-30",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-70",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-52",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-3",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-35",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-25",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-22",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-11",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-79",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-74",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-26",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-37",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-29",
+            "assetId": "uw.alien.shared-r2.rock7",
+            "lod": 1,
+            "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8"
+          },
+          {
+            "instanceId": "asteroid-20",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "asteroid-63",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-36",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-32",
+            "assetId": "uw.alien.shared-r2.rock10",
+            "lod": 1,
+            "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e"
+          },
+          {
+            "instanceId": "asteroid-23",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-66",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-38",
+            "assetId": "uw.alien.shared-r2.rock5",
+            "lod": 1,
+            "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2"
+          },
+          {
+            "instanceId": "asteroid-24",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-58",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-4",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-48",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-1",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-68",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-64",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "asteroid-44",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-28",
+            "assetId": "uw.alien.shared-r2.rock6",
+            "lod": 1,
+            "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b"
+          }
+        ]
+      },
+      "after": {
+        "instances": 56,
+        "triangles": 33512,
+        "pixels": 6676,
+        "actualSelection": [
+          {
+            "instanceId": "asteroid-34",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-45",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-2",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 1,
+            "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900"
+          },
+          {
+            "instanceId": "asteroid-39",
+            "assetId": "uw.alien.shared-r2.rock6",
+            "lod": 1,
+            "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-4",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 1,
+            "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-0",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 0,
+            "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e"
+          },
+          {
+            "instanceId": "asteroid-9",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "asteroid-0",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "formation-expedition-0",
+            "assetId": "uw.space.fleet-r3.expedition-hull",
+            "lod": 1,
+            "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4"
+          },
+          {
+            "instanceId": "formation-expedition-0-r4-engines",
+            "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+            "lod": 1,
+            "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762"
+          },
+          {
+            "instanceId": "formation-expedition-0-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-expedition-0-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-0-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-30",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-70",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-52",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-3",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-1-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-35",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-25",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-22",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-11",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2",
+            "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+            "lod": 1,
+            "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-r4-engines",
+            "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+            "lod": 1,
+            "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-nose",
+            "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+            "lod": 1,
+            "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d"
+          },
+          {
+            "instanceId": "formation-transport-engineering-2-glazing",
+            "assetId": "uw.alien.shared-r2.cockpit-glazing",
+            "lod": 0,
+            "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820"
+          },
+          {
+            "instanceId": "asteroid-79",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-74",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "asteroid-26",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-37",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-29",
+            "assetId": "uw.alien.shared-r2.rock7",
+            "lod": 1,
+            "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8"
+          },
+          {
+            "instanceId": "asteroid-20",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-3",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 1,
+            "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900"
+          },
+          {
+            "instanceId": "asteroid-63",
+            "assetId": "uw.alien.shared-r2.rock8",
+            "lod": 1,
+            "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-5",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 1,
+            "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900"
+          },
+          {
+            "instanceId": "station-exterior-r5-close-beacon-1",
+            "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+            "lod": 0,
+            "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e"
+          },
+          {
+            "instanceId": "asteroid-36",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-32",
+            "assetId": "uw.alien.shared-r2.rock10",
+            "lod": 1,
+            "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e"
+          },
+          {
+            "instanceId": "asteroid-23",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-66",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-38",
+            "assetId": "uw.alien.shared-r2.rock5",
+            "lod": 1,
+            "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2"
+          },
+          {
+            "instanceId": "asteroid-24",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-58",
+            "assetId": "uw.alien.shared-r2.rock3",
+            "lod": 1,
+            "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5"
+          },
+          {
+            "instanceId": "asteroid-4",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-48",
+            "assetId": "uw.alien.shared-r2.rock4",
+            "lod": 1,
+            "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d"
+          },
+          {
+            "instanceId": "asteroid-1",
+            "assetId": "uw.alien.shared-r2.rock1",
+            "lod": 1,
+            "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe"
+          },
+          {
+            "instanceId": "asteroid-68",
+            "assetId": "uw.alien.shared-r2.rock2",
+            "lod": 1,
+            "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae"
+          },
+          {
+            "instanceId": "asteroid-64",
+            "assetId": "uw.alien.shared-r2.rock9",
+            "lod": 1,
+            "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef"
+          },
+          {
+            "instanceId": "asteroid-44",
+            "assetId": "uw.alien.shared-r2.rock0",
+            "lod": 1,
+            "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8"
+          },
+          {
+            "instanceId": "asteroid-28",
+            "assetId": "uw.alien.shared-r2.rock6",
+            "lod": 1,
+            "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b"
+          }
+        ]
+      },
+      "meanPixelDelta": 0.053063284233497
+    }
+  ]
+}

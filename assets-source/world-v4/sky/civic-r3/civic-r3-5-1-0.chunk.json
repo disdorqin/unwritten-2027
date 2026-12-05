@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3-5-1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      324.98,
+      59.55,
+      750.0
+    ],
+    "max": [
+      327.02,
+      68.45,
+      755.38
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "owner": "D",
+      "revision": "6ba2f648a41140a8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.45,
+            -1.02,
+            0.0
+          ],
+          "max": [
+            4.45,
+            1.02,
+            5.38
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-close-arch-craft",
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "domainId": "sky",
+      "chunkId": "civic-r3-5-1-0",
+      "transform": {
+        "position": [
+          326.0,
+          64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -710,5 +710,45 @@
         ]
       }
     }
+  ],
+  "uw.space.fleet-r3.r5-close-nav-beacon": [
+    {
+      "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+      "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e",
+      "bytes": 4788,
+      "triangles": 168,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.775,
+          -0.85,
+          -1.846045546013619
+        ],
+        "max": [
+          1.775,
+          0.85,
+          1.9100000000000001
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod1.glb",
+      "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900",
+      "bytes": 3696,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.775,
+          -0.85,
+          -1.846045546013619
+        ],
+        "max": [
+          1.775,
+          0.85,
+          1.9100000000000001
+        ]
+      }
+    }
   ]
 }

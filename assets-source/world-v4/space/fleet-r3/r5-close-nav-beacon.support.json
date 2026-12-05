@@ -1,0 +1,10 @@
+{
+  "kind": "actual exterior navigation marker; visual candidate only",
+  "support": false,
+  "lightAnchorLocalENH": [
+    0,
+    0,
+    1.15
+  ],
+  "flightPermission": false
+}

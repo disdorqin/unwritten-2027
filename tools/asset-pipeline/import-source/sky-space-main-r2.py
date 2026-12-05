@@ -98,7 +98,7 @@ P.place(bridge,'starport-bridge',[-580,-32,H],0,(50/64,1,1))
 # Existing tree source reused, selected locations clear of roads/structures.
 tree_positions=[(-493,-210),(-450,-210),(-390,-215),(-330,-214),(-271,-216),(-210,-215),(-84,-216),(30,-218),
                 (-492,211),(-410,219),(-340,213),(-275,212),(-200,212),(-127,218),(20,216),(-505,78),
-                (-380,77),(-320,82),(-180,94),(-117,120),(-376,-97),(-322,-100),(-177,-87),(101,-105),
+                (-380,77),(-320,82),(-180,94),(-117,120),(-376,-97),(-322,-100),(-177,-87),(113,-105),
                 (-713,-60),(-714,-12),(-663,18)]
 for i,(e,n) in enumerate(tree_positions):
     assert (land if e>-530 else port).covers(Point(e,n))
@@ -176,7 +176,7 @@ def route(id,pts,exempt=()):
     routes.append({'id':id,'pointsENH':[[*p,H] for p in pts],'lengthMetres':l.length,'supportWitness':'actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending'})
 route('main-ring',loop)
 route('main-to-residential',[(101,32),(120,32),(128,32),(131.6,32),(131.6,64),(192,64)])
-route('main-to-starport',[(-470,-32),(-530,-32),(-580,-32),(-625,-32),(-625,-80),(-680,-80),(-690,-80)])
+route('main-to-starport',[(-470,-32),(-530,-32),(-580,-32),(-625,-32),(-625,-80),(-680,-80),(-680,-76),(-690,-76),(-690,-80)])
 for h in house_records:
     e,n,_=h['approachENH'];x,y,_=h['entranceENH']
     start=(e,-32) if h['zone']=='main' else (-625,n)

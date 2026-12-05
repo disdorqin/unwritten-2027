@@ -5,6 +5,39 @@
   "fallback": "LOD0 when no authored distant mesh",
   "cells": [
     {
+      "chunkId": "civic-r3--1--3-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--2--3-0",
+        "civic-r3-0--3-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3--1-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--2-2-0",
+        "civic-r3-0-2-0",
+        "civic-r3-1-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
       "chunkId": "civic-r3--10--1-0",
       "V": [
         "uw.sky.civic-r3.r5-street-lantern"
@@ -92,6 +125,24 @@
       "farUniqueBytes": 8004
     },
     {
+      "chunkId": "civic-r3--2--3-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--1--3-0",
+        "civic-r3--3--3-0",
+        "civic-r3--4--3-0",
+        "civic-r3-0--3-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
       "chunkId": "civic-r3--2--4-0",
       "V": [
         "uw.sky.civic-r3.r5-rock-root-bundle"
@@ -120,35 +171,91 @@
       "farUniqueBytes": 44744
     },
     {
+      "chunkId": "civic-r3--2-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--1-2-0",
+        "civic-r3--3-2-0",
+        "civic-r3--4-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
       "chunkId": "civic-r3--3--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
+        "civic-r3--2--3-0",
         "civic-r3--4--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
+    },
+    {
+      "chunkId": "civic-r3--3-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--2-2-0",
+        "civic-r3--4-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3--4--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
+        "civic-r3--2--3-0",
         "civic-r3--3--3-0",
         "civic-r3--5--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
+    },
+    {
+      "chunkId": "civic-r3--4-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--2-2-0",
+        "civic-r3--3-2-0",
+        "civic-r3--5-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3--4-3-0",
@@ -166,18 +273,38 @@
     {
       "chunkId": "civic-r3--5--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
         "civic-r3--4--3-0",
-        "civic-r3--6--3-0"
+        "civic-r3--6--3-0",
+        "civic-r3--7--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
+    },
+    {
+      "chunkId": "civic-r3--5-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--4-2-0",
+        "civic-r3--6-2-0",
+        "civic-r3--7-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3--6--1-0",
@@ -197,9 +324,11 @@
     {
       "chunkId": "civic-r3--6--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
@@ -207,8 +336,24 @@
         "civic-r3--7--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
+    },
+    {
+      "chunkId": "civic-r3--6-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--5-2-0",
+        "civic-r3--7-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3--6-3-0",
@@ -234,7 +379,10 @@
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
-        "civic-r3--6--1-0"
+        "civic-r3--6--1-0",
+        "civic-r3--8--1-0",
+        "civic-r3--8--2-0",
+        "civic-r3--8-0-0"
       ],
       "N": "unbound",
       "nearUniqueBytes": 24732,
@@ -243,18 +391,22 @@
     {
       "chunkId": "civic-r3--7--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
+        "civic-r3--5--3-0",
         "civic-r3--6--3-0",
+        "civic-r3--8--2-0",
         "civic-r3--8--3-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
     },
     {
       "chunkId": "civic-r3--7--4-0",
@@ -272,19 +424,133 @@
       "farUniqueBytes": 12988
     },
     {
+      "chunkId": "civic-r3--7-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--5-2-0",
+        "civic-r3--6-2-0",
+        "civic-r3--8-1-0",
+        "civic-r3--8-2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3--8--1-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--7--1-0",
+        "civic-r3--8--2-0",
+        "civic-r3--8-0-0",
+        "civic-r3--8-1-0",
+        "civic-r3--9--2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3--8--2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--7--1-0",
+        "civic-r3--7--3-0",
+        "civic-r3--8--1-0",
+        "civic-r3--8--3-0",
+        "civic-r3--9--2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
       "chunkId": "civic-r3--8--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
-        "civic-r3--7--3-0"
+        "civic-r3--7--3-0",
+        "civic-r3--8--2-0",
+        "civic-r3--9--2-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
+    },
+    {
+      "chunkId": "civic-r3--8-0-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--7--1-0",
+        "civic-r3--8--1-0",
+        "civic-r3--8-1-0",
+        "civic-r3--9-1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3--8-1-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--7-2-0",
+        "civic-r3--8--1-0",
+        "civic-r3--8-0-0",
+        "civic-r3--8-2-0",
+        "civic-r3--9-1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3--8-2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--7-2-0",
+        "civic-r3--8-1-0",
+        "civic-r3--9-1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3--9--2-0",
@@ -294,7 +560,11 @@
       "S": [
         "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json"
       ],
-      "P": [],
+      "P": [
+        "civic-r3--8--1-0",
+        "civic-r3--8--2-0",
+        "civic-r3--8--3-0"
+      ],
       "N": "unbound",
       "nearUniqueBytes": 45052,
       "farUniqueBytes": 10880
@@ -309,88 +579,245 @@
         "assets-source/world-v4/sky/civic-r3/r5-cloudfall.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json"
       ],
-      "P": [],
+      "P": [
+        "civic-r3--8-0-0",
+        "civic-r3--8-1-0",
+        "civic-r3--8-2-0"
+      ],
       "N": "unbound",
       "nearUniqueBytes": 48216,
       "farUniqueBytes": 12988
+    },
+    {
+      "chunkId": "civic-r3-0--3-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3--1--3-0",
+        "civic-r3--2--3-0",
+        "civic-r3-1--2-0",
+        "civic-r3-1--3-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3-0-2-0",
       "V": [
         "uw.sky.civic-r3.cloud-watchtower",
-        "uw.sky.civic-r3.r5-clock-face"
+        "uw.sky.civic-r3.r5-clock-face",
+        "uw.sky.civic-r3.r5-close-ring-pavers"
       ],
       "S": [
         "assets-source/world-v4/sky/civic-r3/cloud-watchtower.support.json",
-        "assets-source/world-v4/sky/civic-r3/r5-clock-face.support.json"
+        "assets-source/world-v4/sky/civic-r3/r5-clock-face.support.json",
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
       ],
       "P": [
-        "civic-r3-1-1-0"
+        "civic-r3--1-2-0",
+        "civic-r3-1-0-0",
+        "civic-r3-1-1-0",
+        "civic-r3-1-2-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 166156,
-      "farUniqueBytes": 29044
+      "nearUniqueBytes": 175736,
+      "farUniqueBytes": 31224
+    },
+    {
+      "chunkId": "civic-r3-1--1-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3-1--2-0",
+        "civic-r3-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
+    },
+    {
+      "chunkId": "civic-r3-1--2-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3-0--3-0",
+        "civic-r3-1--1-0",
+        "civic-r3-1--3-0",
+        "civic-r3-1-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9580,
+      "farUniqueBytes": 2180
     },
     {
       "chunkId": "civic-r3-1--3-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-rock-root-bundle"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json"
       ],
-      "P": [],
+      "P": [
+        "civic-r3-0--3-0",
+        "civic-r3-1--2-0"
+      ],
       "N": "unbound",
-      "nearUniqueBytes": 45052,
-      "farUniqueBytes": 10880
+      "nearUniqueBytes": 54632,
+      "farUniqueBytes": 13060
+    },
+    {
+      "chunkId": "civic-r3-1-0-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-bridge-gateway",
+        "uw.sky.civic-r3.r5-close-ring-pavers"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json"
+      ],
+      "P": [
+        "civic-r3-0-2-0",
+        "civic-r3-1--1-0",
+        "civic-r3-1--2-0",
+        "civic-r3-1-1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 18608,
+      "farUniqueBytes": 6856
     },
     {
       "chunkId": "civic-r3-1-1-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [
         "civic-r3-0-2-0",
+        "civic-r3-1-0-0",
         "civic-r3-1-2-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 24732,
-      "farUniqueBytes": 6832
+      "nearUniqueBytes": 34312,
+      "farUniqueBytes": 9012
     },
     {
       "chunkId": "civic-r3-1-2-0",
       "V": [
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-cloudfall",
         "uw.sky.civic-r3.r5-rock-root-bundle"
       ],
       "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-cloudfall.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json"
       ],
       "P": [
+        "civic-r3--1-2-0",
+        "civic-r3-0-2-0",
         "civic-r3-1-1-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 48216,
-      "farUniqueBytes": 12988
+      "nearUniqueBytes": 57796,
+      "farUniqueBytes": 15168
     },
     {
       "chunkId": "civic-r3-3-1-0",
       "V": [
         "uw.sky.civic-r3.academy-entry-court",
+        "uw.sky.civic-r3.r5-close-bridge-gateway",
         "uw.sky.civic-r3.r5-street-lantern"
       ],
       "S": [
         "assets-source/world-v4/sky/civic-r3/academy-entry-court.support.json",
+        "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
         "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json"
       ],
       "P": [],
       "N": "unbound",
-      "nearUniqueBytes": 39728,
-      "farUniqueBytes": 11880
+      "nearUniqueBytes": 48756,
+      "farUniqueBytes": 16556
+    },
+    {
+      "chunkId": "civic-r3-3-3-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-bridge-gateway",
+        "uw.sky.civic-r3.r5-func-nursery"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
+        "assets-source/world-v4/sky/civic-r3/r5-func-nursery.support.json"
+      ],
+      "P": [
+        "civic-r3-3-4-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 37468,
+      "farUniqueBytes": 14072
+    },
+    {
+      "chunkId": "civic-r3-3-4-0",
+      "V": [
+        "uw.sky.civic-r3.r5-func-nursery"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-func-nursery.support.json"
+      ],
+      "P": [
+        "civic-r3-3-3-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 28440,
+      "farUniqueBytes": 9396
+    },
+    {
+      "chunkId": "civic-r3-5-0-0",
+      "V": [
+        "uw.sky.civic-r3.r5-func-yard"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-func-yard.support.json"
+      ],
+      "P": [
+        "civic-r3-5-1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9028,
+      "farUniqueBytes": 6852
+    },
+    {
+      "chunkId": "civic-r3-5-1-0",
+      "V": [
+        "uw.sky.civic-r3.r5-close-bridge-gateway"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json"
+      ],
+      "P": [
+        "civic-r3-5-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 9028,
+      "farUniqueBytes": 4676
     }
   ]
 }

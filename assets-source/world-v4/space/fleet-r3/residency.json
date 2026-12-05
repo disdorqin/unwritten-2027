@@ -46,6 +46,21 @@
       "farUniqueBytes": 3528
     },
     {
+      "chunkId": "fleet-r3--1-14-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3-0-14-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
+    },
+    {
       "chunkId": "fleet-r3--1-19-0",
       "V": [
         "uw.alien.shared-r2.rock6"
@@ -57,6 +72,36 @@
       "N": "unbound",
       "nearUniqueBytes": 50232,
       "farUniqueBytes": 3868
+    },
+    {
+      "chunkId": "fleet-r3--1-22-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3-0-22-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
+    },
+    {
+      "chunkId": "fleet-r3--1-8-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3-0-8-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
     },
     {
       "chunkId": "fleet-r3--10-11-0",
@@ -942,6 +987,21 @@
       "farUniqueBytes": 21088168
     },
     {
+      "chunkId": "fleet-r3-0-14-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-14-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
+    },
+    {
       "chunkId": "fleet-r3-0-18-0",
       "V": [
         "uw.alien.shared-r2.rock8"
@@ -955,6 +1015,21 @@
       "farUniqueBytes": 3428
     },
     {
+      "chunkId": "fleet-r3-0-22-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-22-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
+    },
+    {
       "chunkId": "fleet-r3-0-3-0",
       "V": [
         "uw.space.fleet-r3.station-exterior"
@@ -966,6 +1041,21 @@
       "N": "unbound",
       "nearUniqueBytes": 105064,
       "farUniqueBytes": 22864
+    },
+    {
+      "chunkId": "fleet-r3-0-8-0",
+      "V": [
+        "uw.space.fleet-r3.r5-close-nav-beacon"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json"
+      ],
+      "P": [
+        "fleet-r3--1-8-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 4788,
+      "farUniqueBytes": 3696
     },
     {
       "chunkId": "fleet-r3-1-0-1",

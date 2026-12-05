@@ -4,7 +4,7 @@
   "sameGeometry": true,
   "sameCollision": true,
   "sameInstanceIds": true,
-  "geometrySha256": "831b0d5d9a5b3e5e1e595e3a189a305f7f379643e4fc2f0bb79f2be3117579c9",
+  "geometrySha256": "d1beb9ef8cda0931278496679b8941024547c07f93f47ccd23c0977e1ad4b665",
   "variants": [
     {
       "materialFamily": "sky-storybook",
@@ -139,7 +139,11 @@
         "uw.sky.civic-r3.r4-runway-furniture",
         "uw.sky.civic-r3.r4-taxi-guide",
         "uw.sky.civic-r3.r5-clock-face",
+        "uw.sky.civic-r3.r5-close-bridge-gateway",
+        "uw.sky.civic-r3.r5-close-ring-pavers",
         "uw.sky.civic-r3.r5-cloudfall",
+        "uw.sky.civic-r3.r5-func-nursery",
+        "uw.sky.civic-r3.r5-func-yard",
         "uw.sky.civic-r3.r5-hangar-roof-ribs",
         "uw.sky.civic-r3.r5-rock-root-bundle",
         "uw.sky.civic-r3.r5-street-lantern",

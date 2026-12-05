@@ -4,14 +4,14 @@
   "domainId": "sky",
   "bounds": {
     "min": [
-      220.3,
-      86.63,
+      187.55,
+      59.55,
       750.0
     ],
     "max": [
-      227.87,
-      94.3,
-      753.08
+      251.02,
+      123.02,
+      755.38
     ]
   },
   "assets": [
@@ -53,6 +53,49 @@
       },
       "collision": {
         "uri": "assets-source/world-v4/sky/civic-r3/academy-entry-court.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "owner": "D",
+      "revision": "6ba2f648a41140a8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.45,
+            -1.02,
+            0.0
+          ],
+          "max": [
+            4.45,
+            1.02,
+            5.38
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-close-bridge-gateway.support.json",
         "supportRequired": false
       },
       "anchors": [],
@@ -136,6 +179,54 @@
         "position": [
           227.5,
           87.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-arch-residential-east",
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "domainId": "sky",
+      "chunkId": "civic-r3-3-1-0",
+      "transform": {
+        "position": [
+          250.0,
+          64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-arch-residential-north",
+      "assetId": "uw.sky.civic-r3.r5-close-bridge-gateway",
+      "domainId": "sky",
+      "chunkId": "civic-r3-3-1-0",
+      "transform": {
+        "position": [
+          192.0,
+          122.0,
           750.0
         ],
         "rotation": [

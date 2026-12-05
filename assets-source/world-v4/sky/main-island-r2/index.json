@@ -490,12 +490,22 @@
           750.0
         ],
         [
+          -680,
+          -76,
+          750.0
+        ],
+        [
+          -690,
+          -76,
+          750.0
+        ],
+        [
           -690,
           -80,
           750.0
         ]
       ],
-      "lengthMetres": 268.0,
+      "lengthMetres": 276.0,
       "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
     },
     {

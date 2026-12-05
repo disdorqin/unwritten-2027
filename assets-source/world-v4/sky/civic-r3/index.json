@@ -307,34 +307,56 @@
   "schemaVersion": 1,
   "domainId": "sky",
   "chunks": [
+    "civic-r3--1--3-0.chunk.json",
+    "civic-r3--1-2-0.chunk.json",
     "civic-r3--10--1-0.chunk.json",
     "civic-r3--11--1-0.chunk.json",
     "civic-r3--11-0-0.chunk.json",
     "civic-r3--12-0-0.chunk.json",
     "civic-r3--2--1-0.chunk.json",
+    "civic-r3--2--3-0.chunk.json",
     "civic-r3--2--4-0.chunk.json",
     "civic-r3--2-0-0.chunk.json",
+    "civic-r3--2-2-0.chunk.json",
     "civic-r3--3--3-0.chunk.json",
+    "civic-r3--3-2-0.chunk.json",
     "civic-r3--4--3-0.chunk.json",
+    "civic-r3--4-2-0.chunk.json",
     "civic-r3--4-3-0.chunk.json",
     "civic-r3--5--3-0.chunk.json",
+    "civic-r3--5-2-0.chunk.json",
     "civic-r3--6--1-0.chunk.json",
     "civic-r3--6--3-0.chunk.json",
+    "civic-r3--6-2-0.chunk.json",
     "civic-r3--6-3-0.chunk.json",
     "civic-r3--7--1-0.chunk.json",
     "civic-r3--7--3-0.chunk.json",
     "civic-r3--7--4-0.chunk.json",
+    "civic-r3--7-2-0.chunk.json",
+    "civic-r3--8--1-0.chunk.json",
+    "civic-r3--8--2-0.chunk.json",
     "civic-r3--8--3-0.chunk.json",
+    "civic-r3--8-0-0.chunk.json",
+    "civic-r3--8-1-0.chunk.json",
+    "civic-r3--8-2-0.chunk.json",
     "civic-r3--9--2-0.chunk.json",
     "civic-r3--9-1-0.chunk.json",
+    "civic-r3-0--3-0.chunk.json",
     "civic-r3-0-2-0.chunk.json",
+    "civic-r3-1--1-0.chunk.json",
+    "civic-r3-1--2-0.chunk.json",
     "civic-r3-1--3-0.chunk.json",
+    "civic-r3-1-0-0.chunk.json",
     "civic-r3-1-1-0.chunk.json",
     "civic-r3-1-2-0.chunk.json",
-    "civic-r3-3-1-0.chunk.json"
+    "civic-r3-3-1-0.chunk.json",
+    "civic-r3-3-3-0.chunk.json",
+    "civic-r3-3-4-0.chunk.json",
+    "civic-r3-5-0-0.chunk.json",
+    "civic-r3-5-1-0.chunk.json"
   ],
-  "instanceCount": 37,
-  "uniqueAssets": 13,
+  "instanceCount": 116,
+  "uniqueAssets": 17,
   "assetStats": "asset-stats.json",
   "state": "offline candidate; no network/domain registration or runtime permission",
   "r4Runway": {
@@ -357,5 +379,100 @@
     "rockRootBundles": 8,
     "cloudfallSheets": 4,
     "originalCoreUnchanged": true
+  },
+  "r5CloseDistrict": {
+    "pavedRuns": 70,
+    "runLengthMetres": 24,
+    "bridgeGateways": [
+      {
+        "id": "r5-close-arch-craft",
+        "positionENH": [
+          326,
+          64,
+          750
+        ],
+        "yawRadians": 1.5707963267948966
+      },
+      {
+        "id": "r5-close-arch-ecology",
+        "positionENH": [
+          192,
+          200,
+          750
+        ],
+        "yawRadians": 0.0
+      },
+      {
+        "id": "r5-close-arch-residential-east",
+        "positionENH": [
+          250,
+          64,
+          750
+        ],
+        "yawRadians": 1.5707963267948966
+      },
+      {
+        "id": "r5-close-arch-residential-north",
+        "positionENH": [
+          192,
+          122,
+          750
+        ],
+        "yawRadians": 0.0
+      },
+      {
+        "id": "r5-close-arch-main-east",
+        "positionENH": [
+          110,
+          32,
+          750
+        ],
+        "yawRadians": 1.5707963267948966
+      }
+    ],
+    "noNewPortal": true
+  },
+  "r5FunctionalDetail": {
+    "placements": [
+      {
+        "id": "r5-func-nursery-0",
+        "positionENH": [
+          218,
+          220,
+          750
+        ],
+        "kind": "nursery"
+      },
+      {
+        "id": "r5-func-nursery-1",
+        "positionENH": [
+          220,
+          256,
+          750
+        ],
+        "kind": "nursery"
+      },
+      {
+        "id": "r5-func-yard-0",
+        "positionENH": [
+          338,
+          48,
+          750
+        ],
+        "kind": "yard"
+      },
+      {
+        "id": "r5-func-yard-1",
+        "positionENH": [
+          370,
+          22,
+          750
+        ],
+        "kind": "yard"
+      }
+    ],
+    "prototypeCount": 2,
+    "existingIslandsOnly": true,
+    "newGameplay": false
   }
 }

@@ -1,0 +1,1403 @@
+{
+  "status": "offline selected-instance partition; host integration pending; no room authority or cache implementation",
+  "selectionSha256": "38b7d38503aa7b8f32c389a92c2db340d7fb473d7f786ff0f036f09d104d2013",
+  "frameSource": "space/weiyang-expedition-r3/r4-joint-frames.json",
+  "groups": [
+    {
+      "id": "cargo-sorting",
+      "role": "interior",
+      "instances": [
+        "cargo-sorting-0",
+        "cargo-sorting-1",
+        "cargo-sorting-10",
+        "cargo-sorting-11",
+        "cargo-sorting-12",
+        "cargo-sorting-13",
+        "cargo-sorting-14",
+        "cargo-sorting-15",
+        "cargo-sorting-2",
+        "cargo-sorting-3",
+        "cargo-sorting-4",
+        "cargo-sorting-5",
+        "cargo-sorting-6",
+        "cargo-sorting-7",
+        "cargo-sorting-8",
+        "cargo-sorting-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        4.3,
+        -6.0
+      ],
+      "nearUniqueGlbBytes": 1852832,
+      "farUniqueGlbBytes": 1852832,
+      "SBytes": 555430,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "repair-tools",
+      "role": "interior",
+      "instances": [
+        "repair-tools-0",
+        "repair-tools-1",
+        "repair-tools-10",
+        "repair-tools-11",
+        "repair-tools-12",
+        "repair-tools-13",
+        "repair-tools-14",
+        "repair-tools-15",
+        "repair-tools-2",
+        "repair-tools-3",
+        "repair-tools-4",
+        "repair-tools-5",
+        "repair-tools-6",
+        "repair-tools-7",
+        "repair-tools-8",
+        "repair-tools-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        4.3,
+        -6.0
+      ],
+      "nearUniqueGlbBytes": 1852832,
+      "farUniqueGlbBytes": 1852832,
+      "SBytes": 555430,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "engine-reserve",
+      "role": "interior",
+      "instances": [
+        "engine-reserve-0",
+        "engine-reserve-1",
+        "engine-reserve-10",
+        "engine-reserve-11",
+        "engine-reserve-12",
+        "engine-reserve-13",
+        "engine-reserve-14",
+        "engine-reserve-15",
+        "engine-reserve-2",
+        "engine-reserve-3",
+        "engine-reserve-4",
+        "engine-reserve-5",
+        "engine-reserve-6",
+        "engine-reserve-7",
+        "engine-reserve-8",
+        "engine-reserve-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        -4.3,
+        -6.0
+      ],
+      "nearUniqueGlbBytes": 1852832,
+      "farUniqueGlbBytes": 1852832,
+      "SBytes": 555430,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "expedition-outfit",
+      "role": "interior",
+      "instances": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-10",
+        "expedition-outfit-11",
+        "expedition-outfit-12",
+        "expedition-outfit-13",
+        "expedition-outfit-14",
+        "expedition-outfit-15",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7",
+        "expedition-outfit-8",
+        "expedition-outfit-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        -4.3,
+        -6.0
+      ],
+      "nearUniqueGlbBytes": 1668252,
+      "farUniqueGlbBytes": 1668252,
+      "SBytes": 555136,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "bunk-reserve",
+      "role": "interior",
+      "instances": [
+        "bunk-reserve-0",
+        "bunk-reserve-1",
+        "bunk-reserve-10",
+        "bunk-reserve-11",
+        "bunk-reserve-12",
+        "bunk-reserve-13",
+        "bunk-reserve-14",
+        "bunk-reserve-15",
+        "bunk-reserve-2",
+        "bunk-reserve-3",
+        "bunk-reserve-4",
+        "bunk-reserve-5",
+        "bunk-reserve-6",
+        "bunk-reserve-7",
+        "bunk-reserve-8",
+        "bunk-reserve-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        4.3,
+        0.0
+      ],
+      "nearUniqueGlbBytes": 1668252,
+      "farUniqueGlbBytes": 1668252,
+      "SBytes": 555136,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "galley-supply",
+      "role": "interior",
+      "instances": [
+        "galley-supply-0",
+        "galley-supply-1",
+        "galley-supply-10",
+        "galley-supply-11",
+        "galley-supply-12",
+        "galley-supply-13",
+        "galley-supply-14",
+        "galley-supply-15",
+        "galley-supply-2",
+        "galley-supply-3",
+        "galley-supply-4",
+        "galley-supply-5",
+        "galley-supply-6",
+        "galley-supply-7",
+        "galley-supply-8",
+        "galley-supply-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        4.3,
+        0.0
+      ],
+      "nearUniqueGlbBytes": 1668252,
+      "farUniqueGlbBytes": 1668252,
+      "SBytes": 555136,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "medical-reserve",
+      "role": "interior",
+      "instances": [
+        "medical-reserve-0",
+        "medical-reserve-1",
+        "medical-reserve-10",
+        "medical-reserve-11",
+        "medical-reserve-12",
+        "medical-reserve-13",
+        "medical-reserve-14",
+        "medical-reserve-2",
+        "medical-reserve-3",
+        "medical-reserve-4",
+        "medical-reserve-5",
+        "medical-reserve-6",
+        "medical-reserve-7",
+        "medical-reserve-8",
+        "medical-reserve-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        -4.3,
+        0.0
+      ],
+      "nearUniqueGlbBytes": 2592732,
+      "farUniqueGlbBytes": 2592732,
+      "SBytes": 555140,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "hydro-samples",
+      "role": "interior",
+      "instances": [
+        "hydro-samples-0",
+        "hydro-samples-1",
+        "hydro-samples-10",
+        "hydro-samples-11",
+        "hydro-samples-12",
+        "hydro-samples-13",
+        "hydro-samples-14",
+        "hydro-samples-2",
+        "hydro-samples-3",
+        "hydro-samples-4",
+        "hydro-samples-5",
+        "hydro-samples-6",
+        "hydro-samples-7",
+        "hydro-samples-8",
+        "hydro-samples-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        -4.3,
+        0.0
+      ],
+      "nearUniqueGlbBytes": 2592732,
+      "farUniqueGlbBytes": 2592732,
+      "SBytes": 555140,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "nav-backup",
+      "role": "interior",
+      "instances": [
+        "nav-backup-0",
+        "nav-backup-1",
+        "nav-backup-10",
+        "nav-backup-11",
+        "nav-backup-12",
+        "nav-backup-13",
+        "nav-backup-14",
+        "nav-backup-2",
+        "nav-backup-3",
+        "nav-backup-4",
+        "nav-backup-5",
+        "nav-backup-6",
+        "nav-backup-7",
+        "nav-backup-8",
+        "nav-backup-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        4.3,
+        6.0
+      ],
+      "nearUniqueGlbBytes": 2592732,
+      "farUniqueGlbBytes": 2592732,
+      "SBytes": 555140,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "charts-archive",
+      "role": "interior",
+      "instances": [
+        "charts-archive-0",
+        "charts-archive-1",
+        "charts-archive-10",
+        "charts-archive-11",
+        "charts-archive-12",
+        "charts-archive-13",
+        "charts-archive-14",
+        "charts-archive-2",
+        "charts-archive-3",
+        "charts-archive-4",
+        "charts-archive-5",
+        "charts-archive-6",
+        "charts-archive-7",
+        "charts-archive-8",
+        "charts-archive-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        4.3,
+        6.0
+      ],
+      "nearUniqueGlbBytes": 2592732,
+      "farUniqueGlbBytes": 2592732,
+      "SBytes": 555140,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "comms-backup",
+      "role": "interior",
+      "instances": [
+        "comms-backup-0",
+        "comms-backup-1",
+        "comms-backup-10",
+        "comms-backup-11",
+        "comms-backup-12",
+        "comms-backup-13",
+        "comms-backup-14",
+        "comms-backup-15",
+        "comms-backup-2",
+        "comms-backup-3",
+        "comms-backup-4",
+        "comms-backup-5",
+        "comms-backup-6",
+        "comms-backup-7",
+        "comms-backup-8",
+        "comms-backup-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_a",
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.rack",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -10.0,
+        -4.3,
+        6.0
+      ],
+      "nearUniqueGlbBytes": 1852832,
+      "farUniqueGlbBytes": 1852832,
+      "SBytes": 555430,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "observation-lab",
+      "role": "interior",
+      "instances": [
+        "observation-lab-0",
+        "observation-lab-1",
+        "observation-lab-10",
+        "observation-lab-11",
+        "observation-lab-12",
+        "observation-lab-13",
+        "observation-lab-14",
+        "observation-lab-2",
+        "observation-lab-3",
+        "observation-lab-4",
+        "observation-lab-5",
+        "observation-lab-6",
+        "observation-lab-7",
+        "observation-lab-8",
+        "observation-lab-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.crate_b",
+        "uw.alien.shared-r2.entry-frame",
+        "uw.alien.shared-r2.entry-landing",
+        "uw.alien.shared-r2.entry-leaf",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.alien.shared-r2.locker",
+        "uw.alien.shared-r2.navtable",
+        "uw.alien.shared-r2.rear-endcap"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+        "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json"
+      ],
+      "P": [
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        10.0,
+        -4.3,
+        6.0
+      ],
+      "nearUniqueGlbBytes": 2592732,
+      "farUniqueGlbBytes": 2592732,
+      "SBytes": 555140,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "deck--6",
+      "role": "always-required corridor shell within active deck",
+      "instances": [
+        "landing--6",
+        "r5-close-sign-cargo-sorting",
+        "r5-close-sign-engine-reserve",
+        "r5-close-sign-expedition-outfit",
+        "r5-close-sign-repair-tools",
+        "spine--6",
+        "west-leaf--6--1",
+        "west-leaf--6-1"
+      ],
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+        "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+        "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+        "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+        "uw.space.weiyang-service-r2.stair-entry-landing",
+        "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
+      ],
+      "P": [
+        "cargo-sorting",
+        "repair-tools",
+        "engine-reserve",
+        "expedition-outfit",
+        "stair--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 22640,
+      "farUniqueGlbBytes": 22640,
+      "SBytes": 7042,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "deck-+0",
+      "role": "always-required corridor shell within active deck",
+      "instances": [
+        "landing-0",
+        "r5-close-sign-bunk-reserve",
+        "r5-close-sign-galley-supply",
+        "r5-close-sign-hydro-samples",
+        "r5-close-sign-medical-reserve",
+        "spine-0",
+        "west-leaf-0--1",
+        "west-leaf-0-1"
+      ],
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+        "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+        "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+        "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+        "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
+        "uw.space.weiyang-service-r2.stair-entry-landing",
+        "uw.space.weiyang-service-r2.west-pressure-leaf-r4"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
+      ],
+      "P": [
+        "bunk-reserve",
+        "galley-supply",
+        "medical-reserve",
+        "hydro-samples",
+        "stair-0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 22640,
+      "farUniqueGlbBytes": 22640,
+      "SBytes": 7035,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "deck-+6",
+      "role": "always-required corridor shell within active deck",
+      "instances": [
+        "landing-6",
+        "r5-close-sign-charts-archive",
+        "r5-close-sign-comms-backup",
+        "r5-close-sign-nav-backup",
+        "r5-close-sign-observation-lab",
+        "spine-6"
+      ],
+      "V": [
+        "uw.space.weiyang-service-r2.deck-spine",
+        "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+        "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+        "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+        "uw.space.weiyang-service-r2.r5-close-sign-observation-lab",
+        "uw.space.weiyang-service-r2.stair-entry-landing"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json",
+        "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json"
+      ],
+      "P": [
+        "nav-backup",
+        "charts-archive",
+        "comms-backup",
+        "observation-lab",
+        "stair-0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 20304,
+      "farUniqueGlbBytes": 20304,
+      "SBytes": 5785,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "stair--6",
+      "role": "independent vertical support",
+      "instances": [
+        "stairs--6"
+      ],
+      "V": [
+        "uw.space.weiyang-service-r2.switchback-6m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json"
+      ],
+      "P": [
+        "deck--6",
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        24,
+        0,
+        -6
+      ],
+      "nearUniqueGlbBytes": 17312,
+      "farUniqueGlbBytes": 17312,
+      "SBytes": 6600,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "stair-0",
+      "role": "independent vertical support",
+      "instances": [
+        "stairs-0"
+      ],
+      "V": [
+        "uw.space.weiyang-service-r2.switchback-6m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json"
+      ],
+      "P": [
+        "deck-+0",
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        24,
+        0,
+        0
+      ],
+      "nearUniqueGlbBytes": 17312,
+      "farUniqueGlbBytes": 17312,
+      "SBytes": 6600,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "sealed-canonical-approach",
+      "role": "fixed closed legacy boundary",
+      "instances": [
+        "r4-canonical-cap",
+        "r4-lower-approach",
+        "r4-west-vestibule--6"
+      ],
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-lower-approach",
+        "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+        "uw.space.weiyang-expedition-r3.r4-west-vestibule"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json"
+      ],
+      "P": [
+        "deck--6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -24,
+        0,
+        -6
+      ],
+      "nearUniqueGlbBytes": 62856,
+      "farUniqueGlbBytes": 17332,
+      "SBytes": 19091,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "sealed-tremor-approach",
+      "role": "fixed closed source boundary",
+      "instances": [
+        "r4-middle-elbow",
+        "r4-middle-first",
+        "r4-tremor-cap",
+        "r4-tremor-tail",
+        "r4-tremor-tube-0",
+        "r4-tremor-tube-1",
+        "r4-tremor-tube-2",
+        "r4-tremor-tube-3",
+        "r4-tremor-tube-4",
+        "r4-west-vestibule-0"
+      ],
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+        "uw.space.weiyang-expedition-r3.r4-corridor-elbow",
+        "uw.space.weiyang-expedition-r3.r4-middle-first",
+        "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+        "uw.space.weiyang-expedition-r3.r4-tremor-tail",
+        "uw.space.weiyang-expedition-r3.r4-west-vestibule"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-middle-first.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        -24,
+        0,
+        0
+      ],
+      "nearUniqueGlbBytes": 252460,
+      "farUniqueGlbBytes": 31992,
+      "SBytes": 39220,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "communications-briefing",
+      "role": "interior",
+      "instances": [
+        "communications-briefing",
+        "core-catwalk-0"
+      ],
+      "V": [
+        "uw.space.weiyang-expedition-r3.comms-room",
+        "uw.space.weiyang-expedition-r3.core-catwalk"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json"
+      ],
+      "P": [
+        "deck-+0"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        27,
+        0,
+        0
+      ],
+      "nearUniqueGlbBytes": 388924,
+      "farUniqueGlbBytes": 27824,
+      "SBytes": 34554,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "panoramic-navigation",
+      "role": "interior",
+      "instances": [
+        "core-catwalk-6",
+        "observation-glass",
+        "panoramic-navigation"
+      ],
+      "V": [
+        "uw.space.weiyang-expedition-r3.core-catwalk",
+        "uw.space.weiyang-expedition-r3.observation-glass",
+        "uw.space.weiyang-expedition-r3.observation-room"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/observation-glass.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/observation-room.support.json"
+      ],
+      "P": [
+        "deck-+6"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        27,
+        0,
+        6
+      ],
+      "nearUniqueGlbBytes": 192900,
+      "farUniqueGlbBytes": 33012,
+      "SBytes": 16368,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "expedition-outfit-airlock",
+      "role": "interior",
+      "instances": [
+        "core-catwalk--6",
+        "expedition-outfit-airlock",
+        "outfit-airlock-left",
+        "outfit-airlock-right"
+      ],
+      "V": [
+        "uw.space.weiyang-expedition-r3.core-catwalk",
+        "uw.space.weiyang-expedition-r3.expedition-room",
+        "uw.space.weiyang-expedition-r3.outfit-airlock-leaf"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json"
+      ],
+      "P": [
+        "deck--6",
+        "port-common"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        27,
+        0,
+        -6
+      ],
+      "nearUniqueGlbBytes": 308468,
+      "farUniqueGlbBytes": 27456,
+      "SBytes": 25185,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "exterior-interceptor",
+      "role": "visible exterior/dock and independent hatch support",
+      "instances": [
+        "port-dock-interceptor",
+        "port-interceptor-cabin-15",
+        "port-interceptor-cabin-16",
+        "port-interceptor-cabin-17",
+        "port-interceptor-exterior",
+        "port-interceptor-r4-engine-bank"
+      ],
+      "V": [
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json"
+      ],
+      "P": [
+        "port-common",
+        "cabin-interceptor"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 575300,
+      "farUniqueGlbBytes": 283148,
+      "SBytes": 9235,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "cabin-interceptor",
+      "role": "on actual cabin approach prewarm; not globally drawn in far exterior view",
+      "instances": [
+        "port-interceptor-cabin-0",
+        "port-interceptor-cabin-1",
+        "port-interceptor-cabin-10",
+        "port-interceptor-cabin-11",
+        "port-interceptor-cabin-12",
+        "port-interceptor-cabin-13",
+        "port-interceptor-cabin-14",
+        "port-interceptor-cabin-2",
+        "port-interceptor-cabin-3",
+        "port-interceptor-cabin-4",
+        "port-interceptor-cabin-5",
+        "port-interceptor-cabin-6",
+        "port-interceptor-cabin-7",
+        "port-interceptor-cabin-8",
+        "port-interceptor-cabin-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "exterior-interceptor"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 20878856,
+      "farUniqueGlbBytes": 20878856,
+      "SBytes": 2661071,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "exterior-escort",
+      "role": "visible exterior/dock and independent hatch support",
+      "instances": [
+        "port-dock-escort",
+        "port-escort-cabin-15",
+        "port-escort-cabin-16",
+        "port-escort-cabin-17",
+        "port-escort-exterior",
+        "port-escort-r4-engine-bank"
+      ],
+      "V": [
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json"
+      ],
+      "P": [
+        "port-common",
+        "cabin-escort"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 651040,
+      "farUniqueGlbBytes": 295824,
+      "SBytes": 9929,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "cabin-escort",
+      "role": "on actual cabin approach prewarm; not globally drawn in far exterior view",
+      "instances": [
+        "port-escort-cabin-0",
+        "port-escort-cabin-1",
+        "port-escort-cabin-10",
+        "port-escort-cabin-11",
+        "port-escort-cabin-12",
+        "port-escort-cabin-13",
+        "port-escort-cabin-14",
+        "port-escort-cabin-2",
+        "port-escort-cabin-3",
+        "port-escort-cabin-4",
+        "port-escort-cabin-5",
+        "port-escort-cabin-6",
+        "port-escort-cabin-7",
+        "port-escort-cabin-8",
+        "port-escort-cabin-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "exterior-escort"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 20878856,
+      "farUniqueGlbBytes": 20878856,
+      "SBytes": 2661071,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "exterior-expedition",
+      "role": "visible exterior/dock and independent hatch support",
+      "instances": [
+        "port-dock-expedition",
+        "port-expedition-cabin-15",
+        "port-expedition-cabin-16",
+        "port-expedition-cabin-17",
+        "port-expedition-exterior",
+        "port-expedition-r4-engine-bank"
+      ],
+      "V": [
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json"
+      ],
+      "P": [
+        "port-common",
+        "cabin-expedition"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 575292,
+      "farUniqueGlbBytes": 283148,
+      "SBytes": 9205,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "cabin-expedition",
+      "role": "on actual cabin approach prewarm; not globally drawn in far exterior view",
+      "instances": [
+        "port-expedition-cabin-0",
+        "port-expedition-cabin-1",
+        "port-expedition-cabin-10",
+        "port-expedition-cabin-11",
+        "port-expedition-cabin-12",
+        "port-expedition-cabin-13",
+        "port-expedition-cabin-14",
+        "port-expedition-cabin-2",
+        "port-expedition-cabin-3",
+        "port-expedition-cabin-4",
+        "port-expedition-cabin-5",
+        "port-expedition-cabin-6",
+        "port-expedition-cabin-7",
+        "port-expedition-cabin-8",
+        "port-expedition-cabin-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "exterior-expedition"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 20878856,
+      "farUniqueGlbBytes": 20878856,
+      "SBytes": 2661071,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "exterior-transport-engineering",
+      "role": "visible exterior/dock and independent hatch support",
+      "instances": [
+        "port-dock-transport-engineering",
+        "port-transport-engineering-cabin-15",
+        "port-transport-engineering-cabin-16",
+        "port-transport-engineering-cabin-17",
+        "port-transport-engineering-exterior",
+        "port-transport-engineering-r4-engine-bank"
+      ],
+      "V": [
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
+      ],
+      "P": [
+        "port-common",
+        "cabin-transport-engineering"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 652128,
+      "farUniqueGlbBytes": 296916,
+      "SBytes": 9957,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "cabin-transport-engineering",
+      "role": "on actual cabin approach prewarm; not globally drawn in far exterior view",
+      "instances": [
+        "port-transport-engineering-cabin-0",
+        "port-transport-engineering-cabin-1",
+        "port-transport-engineering-cabin-10",
+        "port-transport-engineering-cabin-11",
+        "port-transport-engineering-cabin-12",
+        "port-transport-engineering-cabin-13",
+        "port-transport-engineering-cabin-14",
+        "port-transport-engineering-cabin-2",
+        "port-transport-engineering-cabin-3",
+        "port-transport-engineering-cabin-4",
+        "port-transport-engineering-cabin-5",
+        "port-transport-engineering-cabin-6",
+        "port-transport-engineering-cabin-7",
+        "port-transport-engineering-cabin-8",
+        "port-transport-engineering-cabin-9"
+      ],
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.cabin-props-refit"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json"
+      ],
+      "P": [
+        "exterior-transport-engineering"
+      ],
+      "N": "unbound",
+      "portalLocalENH": null,
+      "nearUniqueGlbBytes": 20878856,
+      "farUniqueGlbBytes": 20878856,
+      "SBytes": 2661071,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    },
+    {
+      "id": "port-common",
+      "role": "always-required port corridor and pressure gates",
+      "instances": [
+        "dock-outer-airlock-left",
+        "dock-outer-airlock-right",
+        "port-connector",
+        "port-dock-spine"
+      ],
+      "V": [
+        "uw.space.fleet-r3.hangar-approach-spine",
+        "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+        "uw.space.weiyang-expedition-r3.port-connector"
+      ],
+      "S": [
+        "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json"
+      ],
+      "P": [
+        "expedition-outfit-airlock",
+        "exterior-interceptor",
+        "exterior-escort",
+        "exterior-expedition",
+        "exterior-transport-engineering"
+      ],
+      "N": "unbound",
+      "portalLocalENH": [
+        78,
+        0,
+        -6
+      ],
+      "nearUniqueGlbBytes": 65884,
+      "farUniqueGlbBytes": 11472,
+      "SBytes": 6460,
+      "frame": "service local ENH, same original rigid frame; apply exactly once"
+    }
+  ],
+  "groupCount": 31,
+  "partitionedInstances": 321,
+  "rule": "S is independent and must remain ready while V changes; P only candidates from actual adjacent routes. Never drop support or unlock a sealed cap. Gate permission stays original server. Same asset IDs deduplicate within current+predicted sets. No simultaneous whole-port interior preload assumed."
+}

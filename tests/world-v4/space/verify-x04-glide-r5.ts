@@ -38,5 +38,10 @@ for(let t=0;t<1200&&f.phase!=='landed';t++){
 }
 console.log('touchdown',JSON.stringify(f));assert.equal(f.phase,'landed');assert.equal(f.touchdown,'soft');assert(f.north<180&&f.north>155);
 assert(f.horizontalMetres>100);
-writeFileSync(base+'/r5-glide-integrator.json',JSON.stringify({testOnly:true,spec:snowWingSpec,path,touchdown:f,source:'original snow-wing.ts; actual original terrain triangles from independent support grid; open gate fixture, no permissions',flightStartSpeed:15},null,2)+'\n');
+const neutral=createSnowWingFlight(ground);
+assert(neutral.launch({east,north,height,heading:Math.PI,speed:15,drop:20,claimed:true,pathClear:true}));
+let n=neutral.snapshot()!;
+for(let t=0;t<1200&&n.phase!=='landed';t++)n=neutral.advance(1/60,{pitch:0,turn:0})!;
+assert.equal(n.phase,'landed');assert(n.north<155,'neutral pitch must not be reported as the road landing');
+writeFileSync(base+'/r5-glide-integrator.json',JSON.stringify({testOnly:true,spec:snowWingSpec,path,touchdown:f,source:'original snow-wing.ts; actual original terrain triangles from independent support grid; open gate fixture, no permissions',flightStartSpeed:15,controls:{pitch:-.15,turn:0},rejectedNeutralPitchControl:{reason:'misses original flat return road',touchdown:n,controls:{pitch:0,turn:0}}},null,2)+'\n');
 console.log('PASS original snow-wing integrator',f.horizontalMetres,f.elapsed,f.east,f.north,f.height,path.length);

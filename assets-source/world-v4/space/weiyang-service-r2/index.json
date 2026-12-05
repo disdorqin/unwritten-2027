@@ -1505,8 +1505,14 @@
     "weiyang-service-r2-1-0-0.chunk.json",
     "weiyang-service-r2-1-0-6.chunk.json"
   ],
-  "instanceCount": 199,
-  "uniqueAssets": 15,
+  "instanceCount": 211,
+  "uniqueAssets": 27,
   "assetStats": "asset-stats.json",
-  "state": "offline candidate; no network/domain registration or runtime permission"
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5CloseSignage": {
+    "count": 12,
+    "sharedAtlas": "/models/world-v4/d-materials-r5/station-signage.png",
+    "atlasSha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+    "allDoorsUnchanged": true
+  }
 }

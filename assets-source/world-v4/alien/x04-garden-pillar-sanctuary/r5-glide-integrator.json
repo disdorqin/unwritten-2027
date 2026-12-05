@@ -2139,5 +2139,33 @@
     "needsCloudReference": false
   },
   "source": "original snow-wing.ts; actual original terrain triangles from independent support grid; open gate fixture, no permissions",
-  "flightStartSpeed": 15
+  "flightStartSpeed": 15,
+  "controls": {
+    "pitch": -0.15,
+    "turn": 0
+  },
+  "rejectedNeutralPitchControl": {
+    "reason": "misses original flat return road",
+    "touchdown": {
+      "east": 275,
+      "north": 131.5,
+      "height": 23.526224613189697,
+      "heading": 3.141592653589793,
+      "speed": 0,
+      "bank": 0,
+      "elapsed": 9.900000000000071,
+      "horizontalMetres": 148.5,
+      "phase": "landed",
+      "touchdown": "soft",
+      "unreferencedCloudSeconds": 0,
+      "usesBothHands": false,
+      "stallCue": "clear",
+      "visibilityMetres": null,
+      "needsCloudReference": false
+    },
+    "controls": {
+      "pitch": 0,
+      "turn": 0
+    }
+  }
 }
