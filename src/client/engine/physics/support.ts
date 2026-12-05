@@ -347,6 +347,7 @@ export class SupportIndex {
     domainId?: string; roomId?: string; layerId?: string;
     /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): boolean {
     const body = q.bodyHeight ?? 1.8;
+    const landingHeight = q.supportHeight ?? q.standH;
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
@@ -366,7 +367,7 @@ export class SupportIndex {
       // A walkable S top within 5 cm of the candidate landing is the step/floor
       // contact, not a vertical wall. Do not exempt non-walkable blockers or a
       // distinct upper deck: the selected landing height is the discriminator.
-      if (c.walkable && q.supportHeight !== undefined && c.topH <= q.supportHeight + 0.05) continue;
+      if (c.walkable && c.topH <= landingHeight + 0.05) continue;
       if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025
         && (!c.polygon || circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon))) return true;
     }

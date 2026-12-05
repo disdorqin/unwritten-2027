@@ -196,11 +196,18 @@ test('C6-B05 selected landing tolerates 3.5cm walkable lip but keeps upper floor
   const lip = new SupportIndex();
   lip.insert(make(true, -0.1, 0.035));
   assert.equal(lip.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0 }), false);
+  assert.equal(lip.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0 }), false,
+    'diagnostic callers without a selected landing use the current stand height for the same 5cm seam tolerance');
 
   const upperDeck = new SupportIndex();
   upperDeck.insert(make(true, 1.7, 2.1));
   assert.equal(upperDeck.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0 }), true,
     'an upper floor intersecting the body remains a blocker');
+
+  const stairRiser = new SupportIndex();
+  stairRiser.insert(make(true, -0.1, 0.16667));
+  assert.equal(stairRiser.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0 }), true,
+    'a 16.7cm stair tread remains a step candidate, not a globally ignored floor');
 
   const closedDoor = new SupportIndex();
   closedDoor.insert(make(false, 0, 2.1));
