@@ -1,0 +1,333 @@
+{
+  "sourceCommit": "262cf899895266e726eea5d9a34136a9751b0cae",
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "padENH": [
+        64,
+        64,
+        22.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        22.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        57.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x01-red-canyon-mining:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-0",
+          "sha256": "5dfcfbcb8affaa9314e504f5c95ec94d1c2658e61d1dda65991b4d25210b17e9",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-0-1",
+          "sha256": "2a69f92e542de3a89b0513607db2f4789d16607134c4c97552c80ec6552589e6",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-0",
+          "sha256": "ec966d12501f2ee364a24a1d40ec225a3a0f3f92e254641dbf79afa273acd32e",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x01-red-canyon-mining:terrain-1-1",
+          "sha256": "8753f0d0215ca5c29d3fd0d9da818efe10ba80175e5cdbe4158d1df528615b60",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x01-red-canyon-mining:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "padENH": [
+        64,
+        64,
+        31.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        31.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        66.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x02-red-plateau-power:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x02-red-plateau-power:terrain-0-0",
+          "sha256": "1143b9b87905b6cec5edf324375b3a3925254aeba6391f68fddbe672252e9205",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x02-red-plateau-power:terrain-0-1",
+          "sha256": "5ce0d149a4af723a2af0c16d510daa2ee12e25b8682c8202099f2bdd9f92b3d3",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x02-red-plateau-power:terrain-1-0",
+          "sha256": "3f3921389ba3136ebb35d865145b55bceb5f67f605d1dbdbb6a4673fcae7b3e4",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x02-red-plateau-power:terrain-1-1",
+          "sha256": "29e6aa362f7471885b5ef3cdf68913f38bc2cb9c671ade1fc168a333eee56d4b",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x02-red-plateau-power:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "padENH": [
+        64,
+        64,
+        21.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        21.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        56.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:terrain-0-0",
+          "sha256": "c2561c6f3020d8df88c881b84cbdbd47ac716b5451b0591e0d448984b721d8f9",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:terrain-0-1",
+          "sha256": "2192359a9268434300e434a8b474452ba298a3e1aec2a9a4de04d807ff499524",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:terrain-1-0",
+          "sha256": "f35bc0fd0fb76dc9fa377c871a4379b7628431e634bc7fef5ff69843a4087e47",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:terrain-1-1",
+          "sha256": "61cbebbc47ea244da91bf2c91d2802c6e0501cac8bd792c49c3e8e33f226abdd",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x03-garden-lakeside-ecology:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "padENH": [
+        64,
+        64,
+        28.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        28.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        63.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+          "sha256": "162a30224f5dc91bd6c65b78aa7057fdb441487bad1e3768c5d6ca32042008bb",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+          "sha256": "3d79ffd596c4f96be174964b061bc56a9f32742e8618fe1a0f5f187f19429bd7",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+          "sha256": "a16a5b52c49683da4fd9759c5c9e117cae448ec10451de03cbfdfe30b218145a",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:terrain-1-1",
+          "sha256": "99ffce848ef1d9cafd69adfdda554cfb8ecc138aed8f17b6a148c804fdb77a5b",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "padENH": [
+        64,
+        64,
+        26.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        26.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        61.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x05-silent-rift-antenna:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x05-silent-rift-antenna:terrain-0-0",
+          "sha256": "38f32d5e22a876b3cd43260846a3040110405a28e510d12fb99f359cc5d703f9",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x05-silent-rift-antenna:terrain-0-1",
+          "sha256": "3a4dcc88d69ce4c61552fba8629849a261f6880fb60df22edd7785f01e5c1f87",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x05-silent-rift-antenna:terrain-1-0",
+          "sha256": "0d9bf06cbc5cbced995165e34f7a2b47fd383c9dce2a75c43a33047f49811d04",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x05-silent-rift-antenna:terrain-1-1",
+          "sha256": "ded4e32be12ddab113416072d025904275e72e7e55db2149aaa62269585e1d92",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x05-silent-rift-antenna:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "padENH": [
+        64,
+        64,
+        25.07
+      ],
+      "columnMinENH": [
+        63,
+        63,
+        25.072
+      ],
+      "columnMaxENH": [
+        65,
+        65,
+        60.07
+      ],
+      "actualNearMeshes": [
+        {
+          "placement": "alien/x06-silent-crater-archive:landing-pad",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "triangles": 84
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-0",
+          "sha256": "3159ca66688cd8710913f33a99e5c37f3c43de15dc58ff5d592d40aec3b760ef",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-1",
+          "sha256": "f4e3444311f610dc871ba1e8fc66629c85c381ae47888665096a17486a63a32f",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-0",
+          "sha256": "2f8ca09890858b624a619c94bd6375976efcd75e4514898660ce963e923342a9",
+          "triangles": 2048
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-1",
+          "sha256": "d8968c6894ea5e0170d288392d55884386dd90ee538690ec76c16e98a688e0b5",
+          "triangles": 2048
+        }
+      ],
+      "actualPad": {
+        "placement": "alien/x06-silent-crater-archive:landing-pad",
+        "supportSha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+        "topRayCount": 81,
+        "maxTopErrorM": 2.980229396598588e-10
+      },
+      "conservativeOverlappingTriangles": 0,
+      "candidateOnly": true,
+      "mountAllowed": false
+    }
+  ],
+  "totalTopRays": 486,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual selected GLB conservative triangle bounds for a bounded central point-flight column; no hull, no water/players, no full orbital transit"
+}

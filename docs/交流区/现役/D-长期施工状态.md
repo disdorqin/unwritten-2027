@@ -22,7 +22,7 @@
 |D15|OFFLINE PASS|b597be274：实际复现旋转origin错误残差16216m和参考系环；修复后2×10000重定位、误差测试0，参考图环负例通过|生产GPU渲染坐标由AB接；D|
 |D16|OFFLINE PASS|c4dca64d9/913e7f90b 同一20Hz 6DoF积分、惯性、姿态、燃料、捕获；原三紧凑夹具通过|正式输入/权限与共享tick由AB|
 |D17|OFFLINE PASS|913e7f90b：一个三体500km物理配置、星图/解析轨道、独立body-fixed survey，原12址保护|物理配置不等于最终游戏航程，AB须统一共享时钟|
-|D18|VERTICAL + C17 COMPOSED TERRAIN PASS / HOST HOLD|a863bb917、913e7f90b：实消费C17原生WASM/真实三角，75/75样本、旧12锚，三条实飞降返；448672 tick、120步、6534近地扫掠、三穿地负例；262cf8998实测六站点拒直拼；C ce5bbaa05已交唯一环带合成，D独立实消费同体一API双站点，六源/网格hash与C完全一致、10811路线/POI地形下方采样、误差<2e-10m、每体264互斥cell；同一六站点图真实anchor半径，32433跨时转换最大0.1571mm，原模型/权限保持，联合12/12；d18-c17-composed-route-receipt.json|原直拼拒绝保留，环带几何已证非正式通行；X01/02/05环带最大坡>35°，需明确坡限/合法路线；桥/设施/水/舰体S、实飞到六新站点、原子S/V选面、权限和实际host仍待联验；不复制C引擎，不动旧域|
+|D18|VERTICAL + C17 COMPOSED TERRAIN PASS / HOST HOLD|a863bb917、913e7f90b：实消费C17原生WASM/真实三角，75/75样本、旧12锚，三条实飞降返；448672 tick、120步、6534近地扫掠、三穿地负例；262cf8998实测六站点拒直拼；C ce5bbaa05已交唯一环带合成，D独立实消费同体一API双站点，六源/网格hash与C完全一致、10811路线/POI地形下方采样、误差<2e-10m、每体264互斥cell；同一六站点图真实anchor半径，32433跨时转换最大0.1571mm，原模型/权限保持，联合12/12；d18-c17-composed-route-receipt.json|原直拼拒绝保留，环带几何已证非正式通行；X01/02/05环带最大坡>35°，需明确坡限/合法路线；六站点真实GLB中心2×2m、35m柱486顶面射线/0重叠三角，点飞行器30m悬停夹具末段降落/步行/登舰/起飞六处通过，4398段检查含12故意拒绝，48步；d18-pad-column及authored-pad-approach回执。非完整跨星实飞；桥/设施/水/舰体S、原子S/V选面、权限及实际host仍待联验；不复制C引擎，不动旧域|
 |D19|PURE VERTICAL DELIVERED / D-P04完整HOLD|913e7f90b PHYSICAL-EXPEDITION.md，图模型不可变、host起始tick；14/14纯计算回归和4/4跨C地形用例|C17/AB统一正式host、物理尺度长航程6436–8808模拟秒、实际多访客/地面权限和POI；禁止个人独立时钟/第二服|
 |D20|OFFLINE PASS|2f87ac1b6 原创20Hz四舰/真实弹体/护盾/AI/三波护航|不复制AGPL；实际难度后续|
 |D21|OFFLINE PASS|207846d9f 609/623tick两胜，140tick失败负例，实际飞行dock读回，幂等候选意图；零命中挂机胜利不计个人解锁|AB唯一奖励/权限账本；协作贡献规则后续调整|
