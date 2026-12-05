@@ -14,7 +14,7 @@
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
 | C10 | OFFLINE_LIGHT_R2_PASS / RUNTIME_HOLD | 原8包资源及三处烘焙保留；R2仓库4原灯具调光、上层回廊4个共享CC0火盆真实栏顶/独立S，原几何字节不变，122依赖检查、360 UV2顶点；同机位暗部82.83→33.09%、73.97→10.43%，3/3回廊路线1414帧零阻挡；c10-light-revision-summary/check.json。正式shader/room/layer、PC/手机画质待验 |
 | C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
-| C12 | C_OWNED_CLOSED_COMPILE_PASS / FULL_HOLD | c12-closed-aggregate.json；AB 1bfc9764c 实际合并94块/796资产/3529实例/1727资源，27块变更；21门默认闭、4晶洞cap拒绝+安全内侧；五域9013 collider、3529租约释放归零、逆序编译一致；6房/8门户元数据仅候选，17新增放置均保留域级S。R2另选 c12-closed-aggregate-light-r2.json：94块/796资产/3533实例/1727原资源，9017 collider、3533租约释放归零，仅wall块摘要改变、原资源摘要一致；2个UV2绑定及4个可选文件哈希已校验，runtimeEnabled=false。D2控制器、旧域活动/坡道接驳、正式room/layer及光照仍HOLD |
+| C12 | C_OWNED_CLOSED_COMPILE_PASS / FULL_HOLD | c12-closed-aggregate.json；AB 1bfc9764c 实际合并94块/796资产/3529实例/1727资源，27块变更；21门默认闭、4晶洞cap拒绝+安全内侧；五域9013 collider、3529租约释放归零、逆序编译一致；6房/8门户元数据仅候选，17新增放置均保留域级S。R2另选 c12-closed-aggregate-light-r2.json：94块/796资产/3533实例/1727原资源，9017 collider、3533租约释放归零，仅wall块摘要改变、原资源摘要一致；2个UV2绑定及4个可选文件哈希已校验，runtimeEnabled=false。三接驳R2组合另选 c12-seams-r2-aggregate.json：94块/842资产/3578实例/1822资源、9142 collider、3578租约释放，91块与R2全闭摘要相同，3 owner精确互斥替换；16房20门户+6跨包链接（均未授权），三完整候选域S+局部旧floor回放2450帧零阻；AB caa220eb2 与63e534688相关源码一致。D2控制器、矿井旧开口/旧域活动/坡道接驳、正式room/layer及光照仍HOLD |
 | C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
 | C14 | OFFLINE_PASS | b766334ff 实际TS；三profile固定网格与重复；见space-terrain-lab |
 | C15 | OFFLINE_PASS | b766334ff 实际上游WASM，Worker转移与确定性 |
@@ -23,4 +23,4 @@
 | C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
-各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。本轮依赖刷新 AB 1bfc9764c、D bc573f283；C02/C11闭开、C08坡道已收件；C06真实几何路线收件但AB首踏面最小复现待公共修复。C10三处真实光照资源验收，R2仓库/回廊实渲染改善；C12自有闭合聚合编译通过（未含D固定住宅接入及旧域开口/坡道权威）。最新取件AB caa220eb2（实际S租约用于C08-R2，walk-sim仍未变；更新远端2be9c56e9待相关差分）、D d5c8d0330（未改变C固定住宅）。剩余 C10正式shader/room/layer与画质、C06公共踏步复验；C03/C04/C07原活动及C18–20需总控和AB正式授权。
+各包实际提交SHA由git历史和对应证据文件追溯。不得把候选或局部闭合冒充正式实玩。本轮依赖刷新 AB 1bfc9764c、D bc573f283；C02/C11闭开、C08坡道已收件；C06真实几何路线收件但AB首踏面最小复现待公共修复。C10三处真实光照资源验收，R2仓库/回廊实渲染改善；C12自有闭合聚合编译通过（未含D固定住宅接入及旧域开口/坡道权威）。最新取件AB 63e534688（与caa220eb2上述6文件字节一致，walk-sim未改）、D b45780e5d（D09舰船舱门，不改变C固定住宅）。剩余 C10正式shader/room/layer与画质、C06公共踏步复验；C03/C04/C07原活动及C18–20需总控和AB正式授权。
