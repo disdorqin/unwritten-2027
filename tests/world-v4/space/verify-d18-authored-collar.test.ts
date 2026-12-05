@@ -13,6 +13,7 @@ import {SITES,createSystem,siteWorld,worldToSite,fixedFrame,COMPACT_MODEL,getFli
 import {PHYSICAL_PLANETS} from '../../../tools/asset-pipeline/import-source/sky-space-core/physical-expedition.ts';
 import {directionToFace} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/universe/regions.ts';
 import {vec3,universeToLocal} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
+import {surveyRing} from './d18-ring-route-proof.ts';
 import {C_PROFILE} from '../../../tools/asset-pipeline/import-source/sky-space-core/terrain-bridge.ts';
 type V=[number,number,number];
 const cRoot=resolve(process.env.UW_C_WORKTREE??'../window-c'),prefix='tools/asset-pipeline/import-source/space-terrain-lab',pinned='ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7',sourceTree='7ebefd55975054bbf05f8199fb10f22e32ed120d',dRef='262cf899895266e726eea5d9a34136a9751b0cae';
@@ -51,7 +52,7 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
  const cReceipt=execFileSync('git',['-C',cRoot,'show',pinned+':assets-source/world-v4/research/space-terrain-lab/c17-site-composition-test-receipt.txt'],{encoding:'utf8'});
  const expected=new Map(cReceipt.split(/\r?\n/).filter(l=>l.startsWith('SEAMS ')).map(l=>{const m=l.match(/^SEAMS (\S+) (\{.*\})$/)!;return [m[1],JSON.parse(m[2])];}));
  assert.equal(expected.size,6);
- const rows=[],bodyChecks=[],inputs=SITES.filter(s=>s.kind==='candidate').map(s=>({s,...inputFor(s)}));
+ const rows=[],bodyChecks=[],ringRoutes=[],inputs=SITES.filter(s=>s.kind==='candidate').map(s=>({s,...inputFor(s)}));
  const sites=inputs.map(({s,input})=>({id:s.id,planet:s.planet,entry:s.entry,return:s.return,lat:s.lat,lon:s.lon,bodyFixedAnchorRadius:dot(input.anchor,input.up)}));
  const model={revision:'d18-authored-six-frame-offline-v1',starMu:2e12,starRadius:100000,dockOrbit:2800000,planets:PHYSICAL_PLANETS,sites,physical:{planeY:1600000,cruiseSpeed:6000,approachSpeed:1800,segmentClear:()=>false}};
  const graph=createSystem(model),oldGraph=createSystem();
@@ -93,6 +94,7 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
     for(const p of [anchors.newLanding,anchors.newReturnCandidate,anchors.newSurveyStripEnd,dr.facilityEndActualENH])check(p);
     assert(maxGround<.002&&maxRoundtrip<.000001&&maxGraphError<.002&&maxGraphRoundtrip<.002);
     const pad=unit(comp.chartPoint(64,64,ground(64,64)));
+    if(process.env.UW_D18_RING_SURVEY==='1'){const route=surveyRing(comp,input);ringRoutes.push(route);console.log('D18_RING '+JSON.stringify(route));}
     assert.equal(query(pad)?.key,comp.key);
     const stale=new Map(states);stale.set(comp.key,{...states.get(comp.key),generation:6});assert.equal(query(pad,stale),undefined);
     const missing=new Map(states);missing.set(comp.key,{...states.get(comp.key),transitionS:false});assert.equal(query(pad,missing),undefined);
@@ -103,5 +105,6 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
   }finally{for(const x of comps)x.comp.dispose();api.dispose();}
  }
  assert.equal(rows.length,6);
+ if(process.env.UW_D18_RING_SURVEY==='1'){assert.equal(ringRoutes.length,6);assert(ringRoutes.every(r=>r.route&&r.route.maxRingTriangleSlopeDegrees<=30&&r.route.maxStepM<=.18));assert(ringRoutes.filter(r=>r.steepTriangleCount>0).every(r=>r.steepRejected));}
  console.log('D18_C_COMPOSE '+JSON.stringify({C17:pinned,sourceTree,DSource:dRef,rows,bodyChecks,totalRouteAndPoiSamples:rows.reduce((n,r)=>n+r.routeAndPoiSamples,0),totalGraphSamples:rows.reduce((n,r)=>n+r.graphSamples,0),maxGraphErrorM:Math.max(...rows.map(r=>r.maxGraphErrorM)),singleSixSiteGraph:true,maxGroundM:Math.max(...rows.map(r=>r.maxGroundM)),mountAllowed:false,candidateOnly:true,limits:['local chart terrain underneath existing D route/POI; actual local geometry D12 separate','no production host or water/hull/occupancy proof','steep transition triangles require explicit route/slope gate','same-body dispatch must be exclusive; unready site never falls back to native support']}));
 });

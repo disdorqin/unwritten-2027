@@ -1,0 +1,343 @@
+{
+  "C17": "ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "limitDegrees": 30,
+      "triangleCount": 57600,
+      "steepTriangleCount": 207,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 525.0748368950647,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 33,
+        "maxRingTriangleSlopeDegrees": 9.97557474002925,
+        "maxSampleSlopeDegrees": 9.971043649767457,
+        "maxStepM": 0.035296170026157994,
+        "minRadialHeightM": 3387.792236393376,
+        "actualSampleBoundsENH": {
+          "min": [
+            510.000094291466,
+            255.7254949296078,
+            22.71626206190132
+          ],
+          "max": [
+            1039.1885285103956,
+            256.3032469232663,
+            69.13564872555128
+          ]
+        },
+        "surfaceQueries": 6366,
+        "startENH": [
+          510.00010087760893,
+          256.0055873843457,
+          22.937841073993525
+        ],
+        "endENH": [
+          1039.1884772961112,
+          256.02319695903304,
+          69.10548013197257
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+        "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    },
+    {
+      "site": "candidate-x02",
+      "limitDegrees": 30,
+      "triangleCount": 61440,
+      "steepTriangleCount": 31,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 516.7844779289385,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 44,
+        "maxRingTriangleSlopeDegrees": 6.894960521148761,
+        "maxSampleSlopeDegrees": 6.8948697173323925,
+        "maxStepM": 0.027926176561303667,
+        "minRadialHeightM": 2985.3403327178094,
+        "actualSampleBoundsENH": {
+          "min": [
+            510.00011434694954,
+            255.7102443862584,
+            17.71210537547705
+          ],
+          "max": [
+            1030.8442983731275,
+            256.2793014438534,
+            41.36636033951612
+          ]
+        },
+        "surfaceQueries": 6267,
+        "startENH": [
+          510.0001209261317,
+          255.99033415211633,
+          17.933757884545543
+        ],
+        "endENH": [
+          1030.844255905956,
+          255.99849351769632,
+          39.31004842720483
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+        "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    },
+    {
+      "site": "candidate-x03",
+      "limitDegrees": 30,
+      "triangleCount": 57600,
+      "steepTriangleCount": 0,
+      "steepRejected": false,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 521.9860010521622,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 47,
+        "maxRingTriangleSlopeDegrees": 4.741302881764399,
+        "maxSampleSlopeDegrees": 7.4877406456625915,
+        "maxStepM": 0.030961098254337335,
+        "minRadialHeightM": 1761.1398036835017,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99969688580194,
+            255.7154498074865,
+            -7.532597887763814
+          ],
+          "max": [
+            1035.9529486323565,
+            256.28629099997477,
+            20.80852984560846
+          ]
+        },
+        "surfaceQueries": 6327,
+        "startENH": [
+          509.9997068482637,
+          256.0061836920162,
+          20.558437723830195
+        ],
+        "endENH": [
+          1035.9529211379054,
+          255.9954500984874,
+          -7.492696308678433
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+        "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    },
+    {
+      "site": "candidate-x04",
+      "limitDegrees": 30,
+      "triangleCount": 61440,
+      "steepTriangleCount": 0,
+      "steepRejected": false,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 514.6494133452718,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 36,
+        "maxRingTriangleSlopeDegrees": 5.300674852776566,
+        "maxSampleSlopeDegrees": 11.405627438020009,
+        "maxStepM": 0.047504988436111326,
+        "minRadialHeightM": 1845.1221344827209,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99956275945385,
+            255.7065010016102,
+            -6.515683393553047
+          ],
+          "max": [
+            1028.6148805528478,
+            256.27845679960586,
+            24.709705920283625
+          ]
+        },
+        "surfaceQueries": 6240,
+        "startENH": [
+          509.9995780781053,
+          255.99829577320008,
+          24.32482726286787
+        ],
+        "endENH": [
+          1028.6148655654179,
+          255.98650032427324,
+          -6.50795122938149
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+        "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    },
+    {
+      "site": "candidate-x05",
+      "limitDegrees": 30,
+      "triangleCount": 57600,
+      "steepTriangleCount": 657,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 521.2513710542628,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 47,
+        "maxRingTriangleSlopeDegrees": 6.450413528110355,
+        "maxSampleSlopeDegrees": 7.097343398907002,
+        "maxStepM": 0.02256414876208429,
+        "minRadialHeightM": 1411.8368954398902,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99976611367714,
+            255.7221787685846,
+            26.893451367521948
+          ],
+          "max": [
+            1035.324645061406,
+            256.2911916146968,
+            50.3177947364087
+          ]
+        },
+        "surfaceQueries": 6321,
+        "startENH": [
+          509.9997886325565,
+          256.00220348169455,
+          26.918768058545965
+        ],
+        "endENH": [
+          1035.3246387482582,
+          256.01115420452214,
+          50.29348160098249
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+        "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    },
+    {
+      "site": "candidate-x06",
+      "limitDegrees": 30,
+      "triangleCount": 61440,
+      "steepTriangleCount": 2,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 513.4824116241754,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 34,
+        "maxRingTriangleSlopeDegrees": 4.423549234647897,
+        "maxSampleSlopeDegrees": 7.09132193809428,
+        "maxStepM": 0.018112789928485,
+        "minRadialHeightM": 1267.54273787915,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.9997702767571,
+            255.72863490131624,
+            25.808036004772532
+          ],
+          "max": [
+            1027.5269578125906,
+            256.29229241974423,
+            35.28042432937457
+          ]
+        },
+        "surfaceQueries": 6225,
+        "startENH": [
+          509.99979273389965,
+          256.00869155674064,
+          25.91830632194373
+        ],
+        "endENH": [
+          1027.5269452113528,
+          256.0122751717888,
+          35.27386849366525
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+        "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "rejectedAngles": {
+        "slope": 0,
+        "support": 0,
+        "edge": 0
+      },
+      "scope": "terrain-only ring crossing; chart/native approach sampled, no facility, water, dynamic body or actual controller authority"
+    }
+  ],
+  "totalSurfaceQueries": 37746,
+  "totalRingTriangles": 357120,
+  "totalSteepTriangles": 897,
+  "maxRingSlopeDegrees": 9.97557474002925,
+  "maxStepM": 0.047504988436111326,
+  "scope": "six terrain-only crossings using C17 selected exact triangle queries; does not authorize walking or claim authored facilities, water, or production S checked"
+}
