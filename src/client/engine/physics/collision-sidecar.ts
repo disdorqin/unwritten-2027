@@ -7,7 +7,7 @@
  */
 import { enBoundsToFootprint, threeBoundsToEn } from '../../../shared/world-v4/coordinates';
 import type { Bounds, Transform } from '../../../shared/world-v4/schema';
-import type { SupportCollider, Point2 } from './support';
+import { createTriangleSurfaceProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
 
 export type CollisionFrame = Readonly<{
   space: 'world' | 'instance-local';
@@ -22,6 +22,16 @@ export interface CollisionSidecar {
   frame: CollisionFrame;
   floors: SupportBounds[];
   colliders: SupportBounds[];
+  /** Optional exact piecewise-planar S meshes in the declared sidecar frame. */
+  surfaces?: CollisionSurfaceSpec[];
+}
+
+export interface CollisionSurfaceSpec {
+  id: string;
+  vertices: ReadonlyArray<readonly [number, number, number]>;
+  triangles: ReadonlyArray<readonly [number, number, number]>;
+  roomId?: string;
+  layerId?: string;
 }
 
 /** Optional v2 semantic scope. Older boxes remain valid and unscoped. */
@@ -31,6 +41,7 @@ export interface ResolvedSupport {
   assetId: string;
   floors: SupportCollider[];
   blockers: SupportCollider[];
+  surfaces: SupportSurfaceProvider[];
   truncated: boolean;
 }
 
@@ -53,6 +64,35 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
   if (s.schemaVersion !== 1 && s.schemaVersion !== 2) throw new Error(`unsupported collision sidecar version ${String(s.schemaVersion)}`);
   if (s.assetId !== expectedAssetId) throw new Error(`collision sidecar assetId mismatch: ${String(s.assetId)} != ${expectedAssetId}`);
   if (!Array.isArray(s.floors) || !Array.isArray(s.colliders)) throw new Error('collision sidecar floors/colliders must be arrays');
+  if (s.schemaVersion === 1 && s.surfaces?.length) throw new Error('world-space v1 sidecar cannot declare v2 triangle surfaces');
+  if (s.surfaces !== undefined && !Array.isArray(s.surfaces)) throw new Error('collision sidecar surfaces must be an array');
+  const surfaceIds = new Set<string>();
+  for (const surface of s.surfaces ?? []) {
+    if (!surface || typeof surface.id !== 'string' || !surface.id.trim() || surfaceIds.has(surface.id)) {
+      throw new Error('collision surface ids must be non-empty and unique');
+    }
+    surfaceIds.add(surface.id);
+    if (!Array.isArray(surface.vertices) || surface.vertices.length < 3
+      || surface.vertices.some((p) => !Array.isArray(p) || p.length !== 3 || !p.every(Number.isFinite))) {
+      throw new Error(`invalid triangle vertices for collision surface ${surface.id}`);
+    }
+    if (!Array.isArray(surface.triangles) || surface.triangles.length === 0
+      || surface.triangles.some((t) => !Array.isArray(t) || t.length !== 3
+        || t.some((i) => !Number.isInteger(i) || i < 0 || i >= surface.vertices!.length))) {
+      throw new Error(`invalid triangle indices for collision surface ${surface.id}`);
+    }
+    const hasUsableS = surface.triangles.some(([ia, ib, ic]) => {
+      const a = surface.vertices![ia]!, b = surface.vertices![ib]!, c = surface.vertices![ic]!;
+      const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]];
+      const length = Math.hypot(...n);
+      return length >= 1e-9 && Math.abs(n[2]) / length >= 1e-5;
+    });
+    if (!hasUsableS) throw new Error(`collision surface ${surface.id} has no non-degenerate upward/downward floor triangles`);
+    if (surface.roomId !== undefined && (typeof surface.roomId !== 'string' || !surface.roomId.trim())) throw new Error('invalid collision surface roomId');
+    if (surface.layerId !== undefined && (typeof surface.layerId !== 'string' || !surface.layerId.trim())) throw new Error('invalid collision surface layerId');
+  }
   for (const box of s.floors) if (!isValidBox(box)) throw new Error('invalid floor AABB in collision sidecar');
   for (const box of s.colliders) if (!isValidBox(box)) throw new Error('invalid collider AABB in collision sidecar');
   const frame = s.schemaVersion === 1
@@ -61,7 +101,8 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
   if (!frame || !['world', 'instance-local'].includes(frame.space) || !['THREE', 'ENH'].includes(frame.axes)) {
     throw new Error('v2 collision sidecar requires frame.space and frame.axes');
   }
-  return { schemaVersion: s.schemaVersion, assetId: expectedAssetId, source: String(s.source ?? 'unknown'), frame, floors: s.floors, colliders: s.colliders };
+  return { schemaVersion: s.schemaVersion, assetId: expectedAssetId, source: String(s.source ?? 'unknown'), frame,
+    floors: s.floors, colliders: s.colliders, ...(s.surfaces ? { surfaces: s.surfaces } : {}) };
 }
 
 function enhBox(box: Bounds, axes: CollisionFrame['axes']): Bounds {
@@ -101,7 +142,7 @@ function transformedBox(box: Bounds, frame: CollisionFrame, transform?: Transfor
 }
 
 export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
-  scope: Readonly<{ roomId?: string; layerId?: string }> = {}): ResolvedSupport {
+  scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): ResolvedSupport {
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
@@ -122,7 +163,36 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
   const floors = sidecar.floors.map((box, i) => convert(box, 'floor', i));
   const blockers: SupportCollider[] = [];
   for (let i = 0; i < sidecar.colliders.length && blockers.length < MAX_BLOCKERS; i++) blockers.push(convert(sidecar.colliders[i], 'block', i));
-  return { assetId: sidecar.assetId, floors, blockers, truncated: sidecar.colliders.length > MAX_BLOCKERS };
+  const surfaces = (sidecar.surfaces ?? []).map((surface) => {
+    if (!scope.domainId) throw new Error(`exact collision surface requires placement domain: ${instanceId}/${surface.id}`);
+    const vertices = surface.vertices.map(([a, b, c]) => {
+      const p = sidecar.frame.axes === 'THREE' ? [a, -c, b] as const : [a, b, c] as const;
+      if (sidecar.frame.space === 'world') return p;
+      if (!transform) throw new Error('instance-local triangle surface requires instance transform');
+      if (![...transform.position, ...transform.scale, ...transform.rotation].every(Number.isFinite)
+        || transform.scale.some((v) => v <= 0) || Math.abs(Math.hypot(...transform.rotation) - 1) > 1e-3) {
+        throw new Error('instance-local triangle surface requires finite positive scale and normalized rotation');
+      }
+      const v = [p[0] * transform.scale[0], p[1] * transform.scale[1], p[2] * transform.scale[2]] as const;
+      const [qx, qy, qz, qw] = transform.rotation;
+      const tx = 2 * (qy * v[2] - qz * v[1]);
+      const ty = 2 * (qz * v[0] - qx * v[2]);
+      const tz = 2 * (qx * v[1] - qy * v[0]);
+      return [
+        transform.position[0] + v[0] + qw * tx + qy * tz - qz * ty,
+        transform.position[1] + v[1] + qw * ty + qz * tx - qx * tz,
+        transform.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
+      ] as const;
+    });
+    return createTriangleSurfaceProvider({
+      id: `${instanceId}:${sidecar.assetId}:surface:${surface.id}`,
+      domainId: scope.domainId,
+      roomId: surface.roomId ?? scope.roomId,
+      layerId: surface.layerId ?? scope.layerId,
+      vertices, triangles: surface.triangles,
+    });
+  });
+  return { assetId: sidecar.assetId, floors, blockers, surfaces, truncated: sidecar.colliders.length > MAX_BLOCKERS };
 }
 
 export function isUnresolvedUri(uri: string): boolean {

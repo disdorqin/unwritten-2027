@@ -344,6 +344,66 @@ test('C6-B02 S-only registry shares parsed source but leases/removes each placem
   assert.equal(support.size, 0);
 });
 
+test('K06 v2 exact triangle S sidecar is transformed once, scoped, and released by its S-only lease', async () => {
+  const support = new SupportIndex();
+  let fetches = 0;
+  const registry = new SupportResourceRegistry(support, async () => {
+    fetches++;
+    return { schemaVersion: 2, assetId: 'uw.d.house.ramp', source: 'reviewed-original-mesh',
+      frame: { space: 'instance-local', axes: 'ENH' }, floors: [],
+      colliders: [{ min: [-0.2, -1, 0], max: [0.2, 1, 2], roomId: 'shared-stairwell', layerId: 'L1' }],
+      surfaces: [{ id: 'ramp-surface', roomId: 'shared-stairwell', layerId: 'L1',
+        vertices: [[-2, -2, 0], [2, -2, 0.4], [0, 2, 0.2]], triangles: [[0, 1, 2]] }],
+    };
+  });
+  const lease = await registry.acquire({ assetId: 'uw.d.house.ramp', revision: 'r1', uri: 'support/ramp.json',
+    domainId: 'sky/house-220', chunkId: 'house-220', instanceId: 'house-220/ramp',
+    roomId: 'house-220', layerId: 'fallback',
+    transform: { position: [100, 50, -165], rotation: [0, 0, Math.SQRT1_2, Math.SQRT1_2], scale: [2, 1, 1] } });
+  assert.equal(fetches, 1);
+  assert.equal(lease.surfaceIds.length, 1);
+  const hit = support.query({ east: 100, north: 50, heightH: -164.7, maxDrop: 0.2,
+    domainId: 'sky/house-220', roomId: 'shared-stairwell', layerId: 'L1' });
+  assert.ok(hit);
+  assert.ok(Math.hypot(hit.normal[0], hit.normal[1]) > 0.01, 'inclined surface returns a real upward-facing slope normal');
+  assert.equal(support.query({ east: 100, north: 50, heightH: -164.7, maxDrop: 0.2, domainId: 'other-domain' }), null);
+  assert.equal(support.bodyBlocked({ east: 100, north: 50, radius: 0.1, standH: -164.7, bodyHeight: 1.8,
+    domainId: 'sky/house-220', roomId: 'shared-stairwell', layerId: 'L1', supportHeight: hit.topH }), true,
+  'the exact S surface does not erase the independent wall/blocker channel');
+  assert.equal(lease.release(), true);
+  assert.equal(registry.activeLeaseCount, 0);
+  assert.equal(support.query({ east: 100, north: 50, heightH: -164.7, maxDrop: 0.2, domainId: 'sky/house-220' }), null);
+});
+
+test('K06 exact triangle sidecar rejects degenerate or vertical-only support data', () => {
+  const id = 'uw.fixture.vertical-only';
+  assert.throws(() => parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'negative',
+    frame: { space: 'world', axes: 'ENH' }, floors: [], colliders: [],
+    surfaces: [{ id: 'wall-is-not-floor', vertices: [[0, 0, 0], [0, 1, 0], [0, 0, 1]], triangles: [[0, 1, 2]] }],
+  }, id), /no non-degenerate.*floor triangles/);
+});
+
+test('K06 DomainLoader mounts exact S triangles and releases them on chunk unload', async () => {
+  const uri = 'collision/triangle-ramp.json';
+  const id = 'uw.town.town-core.town-fill-pinewood.01';
+  const sidecar = { schemaVersion: 2, assetId: id, source: 'exact-triangle-fixture',
+    frame: { space: 'world', axes: 'ENH' }, floors: [], colliders: [],
+    surfaces: [{ id: 'slope', vertices: [[198, 474, 23.5], [202, 474, 23.9], [200, 478, 23.7]], triangles: [[0, 1, 2]] }],
+  };
+  const d = makeDeps({ sidecars: new Map([[uri, sidecar]]) });
+  const reg = miniRegistry({ collisionUri: uri });
+  reg.chunks[0]!.instances[0]!.roomId = 'tavern/main';
+  reg.chunks[0]!.instances[0]!.layerId = 'ground';
+  d.loader.index(reg);
+  const mounted = await d.loader.mountChunk('town-core');
+  assert.equal(mounted.state, 'mounted');
+  assert.equal(mounted.runtime.colliders, 1);
+  const hit = d.support.query({ east: 200, north: 475, heightH: 24, maxDrop: 1, domainId: 'town', roomId: 'tavern/main', layerId: 'ground' });
+  assert.ok(hit?.surfaceId?.includes(':surface:slope'));
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+  assert.equal(d.support.query({ east: 200, north: 475, heightH: 24, maxDrop: 1, domainId: 'town' }), null);
+});
+
 test('R04 v2 world ENH uses no instance transform and rejects unsupported tilt', () => {
   const id = 'uw.test.world';
   const world = parseCollisionSidecar({ schemaVersion: 2, assetId: id, source: 'fixture',

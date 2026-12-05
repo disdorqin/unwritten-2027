@@ -18,7 +18,7 @@ import { Entity, type Application } from 'playcanvas';
 import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../shared/world-v4/coordinates';
 import type { Bounds, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
-import { SupportIndex, type SupportCollider } from '../physics/support';
+import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
 import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, type LoadedContainer } from '../assets/registry';
 
@@ -109,6 +109,8 @@ interface StagedTier {
   roots: Entity[];
   entities: Entity[];
   colliders: SupportCollider[];
+  supportSurfaces: SupportSurfaceProvider[];
+  surfaceLeases: Array<() => void>;
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
@@ -239,7 +241,8 @@ export class DomainLoader {
     }
 
     const staged: StagedTier = {
-      chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [], loads: [],
+      chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [],
+      supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [],
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
@@ -330,11 +333,12 @@ export class DomainLoader {
       if (!isUnresolvedUri(asset.collision.uri)) {
         try {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, inst);
+          staged.supportSurfaces.push(...support.surfaces);
           staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));
           if (support.truncated) slot.blocked.push(`${asset.assetId}: blocker sidecar truncated at runtime cap`);
-          if (asset.collision.supportRequired && support.floors.length === 0) {
+          if (asset.collision.supportRequired && support.floors.length === 0 && support.surfaces.length === 0) {
             slot.blocked.push(`${asset.assetId}: supportRequired but sidecar contains no walkable floor`);
           }
         } catch (err) {
@@ -375,7 +379,7 @@ export class DomainLoader {
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
-    scope: Readonly<{ roomId?: string; layerId?: string }> = {}): Promise<ResolvedSupport> {
+    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): Promise<ResolvedSupport> {
     const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri]);
     let pending = this.sidecarCache.get(cacheKey);
     if (!pending) {
@@ -384,7 +388,7 @@ export class DomainLoader {
       void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
     }
     const sidecar = await pending;
-    return toSupportColliders(sidecar, instanceId, transform, scope);
+    return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
   }
 
   private applyTransform(root: Entity, t: Transform): void {
@@ -400,13 +404,22 @@ export class DomainLoader {
 
   /** One synchronous commit: scene children + support colliders swap together. */
   private atomicSwap(slot: ChunkSlot, staged: StagedTier, generation: number): void {
-    const preservedSupport = !!slot.mounted && slot.mounted.colliders === staged.colliders;
+    const preservedSupport = !!slot.mounted && slot.mounted.colliders === staged.colliders
+      && slot.mounted.supportSurfaces === staged.supportSurfaces;
     if (slot.mounted) {
       if (preservedSupport) this.releaseVisualTier(slot.mounted);
       else this.releaseTier(slot.mounted);
     }
     for (const r of staged.roots) this.sceneRoot.addChild(r);
-    if (!preservedSupport) for (const c of staged.colliders) this.deps.support.insert(c);
+    if (!preservedSupport) {
+      for (const c of staged.colliders) this.deps.support.insert(c);
+      try { for (const surface of staged.supportSurfaces) staged.surfaceLeases.push(this.deps.support.registerSurface(surface)); }
+      catch (error) {
+        for (const c of staged.colliders) this.deps.support.remove(c.id);
+        for (const release of staged.surfaceLeases.splice(0)) release();
+        throw error;
+      }
+    } else if (slot.mounted) staged.surfaceLeases = slot.mounted.surfaceLeases;
     slot.mounted = staged;
     slot.state = 'mounted';
     slot.lastLod = staged.lod;
@@ -415,6 +428,7 @@ export class DomainLoader {
 
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
   private rollback(staged: StagedTier): void {
+    for (const release of staged.surfaceLeases.splice(0)) release();
     for (const l of staged.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of staged.roots) r.destroy();
     for (const l of staged.loads) this.deps.containers.release(l.key);
@@ -422,6 +436,7 @@ export class DomainLoader {
 
   private releaseTier(tier: StagedTier): void {
     for (const c of tier.colliders) this.deps.support.remove(c.id);
+    for (const release of tier.surfaceLeases.splice(0)) release();
     this.releaseVisualTier(tier);
   }
 
@@ -560,7 +575,7 @@ export class DomainLoader {
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {
         sceneEntities: m?.roots.length ?? 0,
-        colliders: m?.colliders.filter((c) => c.walkable).length ?? 0,
+        colliders: (m?.colliders.filter((c) => c.walkable).length ?? 0) + (m?.supportSurfaces.length ?? 0),
         blockers: m?.colliders.filter((c) => !c.walkable).length ?? 0,
         lod: m?.lod ?? -1,
       },

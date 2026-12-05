@@ -18,6 +18,7 @@ export interface SupportResourceSpec {
 export interface SupportResourceLease {
   readonly key: string;
   readonly colliderIds: readonly string[];
+  readonly surfaceIds: readonly string[];
   release(): boolean;
 }
 
@@ -55,15 +56,25 @@ export class SupportResourceRegistry {
     if (spec.signal?.aborted) throw new Error('S-only resource request aborted after fetch');
     this.sidecarRefs.set(cacheKey, (this.sidecarRefs.get(cacheKey) ?? 0) + 1);
     this.sidecarUse.set(cacheKey, ++this.useStamp);
-    let colliders: SupportCollider[];
+    let colliders: SupportCollider[] = [];
+    let surfaceLeases: Array<() => void> = [];
+    let surfaceIds: string[] = [];
     try {
-      const resolved = toSupportColliders(parsed, spec.instanceId, spec.transform, spec);
+      const resolved = toSupportColliders(parsed, spec.instanceId, spec.transform, { ...spec, domainId: spec.domainId });
       colliders = [...resolved.floors, ...resolved.blockers].map((c) => ({
         ...c, domainId: spec.domainId, chunkId: spec.chunkId, instanceId: spec.instanceId,
       }));
-      if (parsed.floors.length && resolved.floors.length === 0) throw new Error(`S-only resource produced no floors: ${spec.assetId}`);
+      if (parsed.floors.length && resolved.floors.length === 0 && resolved.surfaces.length === 0) {
+        throw new Error(`S-only resource produced no floors: ${spec.assetId}`);
+      }
       for (const collider of colliders) this.support.insert(collider);
+      for (const surface of resolved.surfaces) {
+        surfaceLeases.push(this.support.registerSurface(surface));
+        surfaceIds.push(surface.id);
+      }
     } catch (error) {
+      for (const collider of colliders) this.support.remove(collider.id);
+      for (const release of surfaceLeases.splice(0)) release();
       this.releaseSidecarRef(cacheKey);
       throw error;
     }
@@ -71,10 +82,12 @@ export class SupportResourceRegistry {
     const lease: SupportResourceLease = {
       key,
       colliderIds: colliders.map((c) => c.id),
+      surfaceIds,
       release: () => {
         if (released || this.leases.get(key) !== lease) return false;
         released = true;
         for (const collider of colliders) this.support.remove(collider.id);
+        for (const release of surfaceLeases.splice(0)) release();
         this.leases.delete(key);
         this.releaseSidecarRef(cacheKey);
         return true;
