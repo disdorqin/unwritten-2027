@@ -16,13 +16,7 @@ const add=(a:V,b:V):V=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a:V,b:V):V=>[a[0]-b[
 const det=(a:XY,b:XY)=>a[0]*b[1]-a[1]*b[0],d2=(a:XY,b:XY):XY=>[a[0]-b[0],a[1]-b[1]],angle=(a:XY)=>{const v=Math.atan2(a[1],a[0]);return v<0?v+TAU:v;};
 const sha=(a:ArrayBufferView)=>digest(new Uint8Array(a.buffer,a.byteOffset,a.byteLength));
 const requireTrue=(v:boolean,msg:string)=>{if(!v)throw Error(msg);};
-type Hit={height:number;normal:V;bodyFixed:V;triangle:number;kind:'chart'|'transition'|'native';key:string};
-function rayTriangle(d:V,a:V,b:V,c:V,radius:number,triangle:number,kind:Hit['kind'],key:string):Hit|undefined{
- const ab=sub(b,a),ac=sub(c,a),normal=cross(ab,ac),den=dot(normal,d);if(Math.abs(den)<1e-12)return;
- const t=dot(normal,a)/den;if(!(t>0))return;const p=scale(d,t),ap=sub(p,a),aa=dot(ab,ab),cc=dot(ac,ac),bc=dot(ab,ac),D=aa*cc-bc*bc;if(!(D>1e-14))return;
- const u=(cc*dot(ap,ab)-bc*dot(ap,ac))/D,v=(aa*dot(ap,ac)-bc*dot(ap,ab))/D;
- if(u< -1e-5||v< -1e-5||u+v>1+1e-5)return;return {height:t-radius,normal:scale(unit(normal),den>0?1:-1),bodyFixed:p,triangle,kind,key};
-}
+import {createSiteSurface,type Hit} from './site-surface.ts';
 export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8,frozen?:FrozenSiteMesh){
  requireTrue(/^candidate-x0[1-6]$/.test(s.id)&&api.domainId.startsWith('lab-new-')&&api.planetId===s.planetId&&!api.mountAllowed,'not a new authored chart');
  requireTrue(s.size===257&&s.spacing===2&&s.grid.length===s.size*s.size&&s.grid.every(Number.isFinite)&&s.tileRefs.length===64,'bad authored chart');
@@ -98,14 +92,7 @@ export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8
   pos.set(frozen.positions);normals.set(frozen.normals);
  }
  const meshHash=frozen?.meshHash??regeneratedHash;
- // Spatial bins in gnomonic projection, actual emitted vertices. No
- // separate height/noise function for the connecting surface.
- const bin=32,bins=new Map<string,number[]>(),binKey=(x:number,y:number)=>x+'/'+y;
- for(let k=0;k<indices.length;k+=3){const pts=[indices[k],indices[k+1],indices[k+2]].map(i=>project(actual(i)));const lo=[0,1].map(i=>Math.floor(Math.min(...pts.map(p=>p[i]))/bin)),hi=[0,1].map(i=>Math.floor(Math.max(...pts.map(p=>p[i]))/bin));for(let x=lo[0];x<=hi[0];x++)for(let y=lo[1];y<=hi[1];y++){const q=binKey(x,y),v=bins.get(q)??[];v.push(k);bins.set(q,v);}}
- function transitionHit(d:V){const q=project(d),x=Math.floor(q[0]/bin),y=Math.floor(q[1]/bin);for(const k of bins.get(binKey(x,y))??[]){const t=rayTriangle(d,actual(indices[k]),actual(indices[k+1]),actual(indices[k+2]),R,k/3,'transition',key);if(t)return t;}return undefined;}
- let minH=Infinity,maxH=-Infinity;for(const h of grid){minH=Math.min(minH,h);maxH=Math.max(maxH,h);}
- function chartHit(d:V){const z=dot(d,s.up),u=dot(d,s.east)/z,v=dot(d,s.north)/z,range=(k:number)=>{const a=(K+minH)*k+64,b=(K+maxH)*k+64;return [Math.max(0,Math.floor(Math.min(a,b)/2)-1),Math.min(255,Math.floor(Math.max(a,b)/2)+1)];},[a,b]=range(u),[c,e]=range(v);
-  for(let x=a;x<=b;x++)for(let y=c;y<=e;y++){const p=chartVertex(x,y),q=chartVertex(x+1,y),r=chartVertex(x+1,y+1),t=chartVertex(x,y+1),ix=(x*256+y)*2;const hit=rayTriangle(d,p,q,r,R,ix,'chart',key)??rayTriangle(d,p,r,t,R,ix+1,'chart',key);if(hit)return hit;}return undefined;}
+ const surface=createSiteSurface(s,grid,mesh,R),{chartHit,transitionHit}=surface;
  const inside=(d:V)=>{const f=directionToFace(vec(d) as any);return f.face===face&&(f.u+1)*N/2>=i0-1e-9&&(f.u+1)*N/2<=i1+1+1e-9&&(f.v+1)*N/2>=j0-1e-9&&(f.v+1)*N/2<=j1+1+1e-9;};
  const coveredRegions=Array.from({length:i1-i0+1},(_,i)=>Array.from({length:j1-j0+1},(_,j)=>region(i+i0,j+j0))).flat();
  const coverage={face,level:LEVEL,i0,i1,j0,j1,coveredRegions,borderRegions:[...borderRegions.values()],nativeParentUntilAtomicReady:true,exclusive:true,requiresFixedBorderLevel:LEVEL,oldDomainsUntouched:true};
@@ -117,5 +104,5 @@ export async function createSiteComposition(api:API,s:SiteInput,margin=3,rings=8
  function sampleReadyGround(d:V,state:SelectionState,maxSlopeDegrees?:number){if(readySelection(state)!=='exclusive-chart-transition')return undefined;const h=sampleGround(d,true);if(h&&maxSlopeDegrees!==undefined){requireTrue(Number.isFinite(maxSlopeDegrees)&&maxSlopeDegrees>=0&&maxSlopeDegrees<=90,'invalid slope policy');const slope=Math.acos(Math.min(1,dot(unit(d),h.normal)))*180/Math.PI;if(slope>maxSlopeDegrees)return undefined;}return h;}
  function workerData(generation:number){if(disposed)throw Error('disposed site composition');const data={...mesh,generation,origin:mesh.origin.slice(),positions:pos.slice(),indices:indices.slice(),normals:normals.slice()};return {data,transfer:[data.origin.buffer,data.positions.buffer,data.indices.buffer,data.normals.buffer]};}
  const nativePatches=patches.size;constructing=false;patches.clear();
- return {key,mesh,meshHash,coverage,site:s.id,planetId:s.planetId,tileRefs:s.tileRefs,sourceDigest:s.sourceDigest,readySelection,sampleGround,sampleReadyGround,workerData,dispose(){disposed=true;bins.clear();patches.clear();},chartPoint,chartHit,transitionHit,inner:I.map(x=>x.p),outer:O.map(x=>x.p),metrics:{regeneratedHash,canonicalPacketConsumed:!!frozen,canonicalMaxPositionDeltaM,canonicalMaxNormalDelta,edgeGap,nativeNeighborGap,minWidth,maxResidual,maxSlopeDegrees:maxSlope*180/Math.PI,minTriangleAreaM2:minArea,vertices:vertices.length,triangles:indices.length/3,bytes:mesh.bytes,nativePatches,retainedConstructionPatches:patches.size},mountAllowed:false,authority:'none'};
+ return {key,mesh,meshHash,coverage,site:s.id,planetId:s.planetId,tileRefs:s.tileRefs,sourceDigest:s.sourceDigest,readySelection,sampleGround,sampleReadyGround,workerData,dispose(){disposed=true;surface.dispose();patches.clear();},chartPoint,chartHit,transitionHit,inner:I.map(x=>x.p),outer:O.map(x=>x.p),metrics:{regeneratedHash,canonicalPacketConsumed:!!frozen,canonicalMaxPositionDeltaM,canonicalMaxNormalDelta,edgeGap,nativeNeighborGap,minWidth,maxResidual,maxSlopeDegrees:maxSlope*180/Math.PI,minTriangleAreaM2:minArea,vertices:vertices.length,triangles:indices.length/3,bytes:mesh.bytes,nativePatches,retainedConstructionPatches:patches.size},mountAllowed:false,authority:'none'};
 }

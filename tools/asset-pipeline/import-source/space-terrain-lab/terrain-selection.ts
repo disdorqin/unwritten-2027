@@ -31,7 +31,7 @@ function assertSite(s:SiteResource){
 }
 export function createTerrainSelection(domainId:string,family:string){
  assertNewSphereScope(domainId);
- type SiteState={resource:SiteResource;oldNative:NativeResource[];status:'pending'|'active'};
+ type SiteState={resource:SiteResource;oldNative:NativeResource[];status:'pending'|'active';covered:Set<string>};
  let revision=0,native=new Map<string,NativeResource>(),sites=new Map<string,SiteState>();const verifiedNative=new WeakSet<NativeResource>(),verifiedSite=new WeakSet<SiteResource>();
  const assertNative=(n:NativeResource)=>{if(!verifiedNative.has(n)||n.patch.family!==family||!validRegion(n.patch.region)||!readyNative(n,false))throw Error('native not verified/prepared');};
  const commit=(n:Map<string,NativeResource>,s:Map<string,SiteState>)=>{native=n;sites=s;revision++;return snapshot();};
@@ -59,7 +59,7 @@ export function createTerrainSelection(domainId:string,family:string){
  }
  function stageSite(s:SiteResource,occupants:number){
   if(!verifiedSite.has(s)||occupants!==0||sites.has(s.site)||[...sites.values()].some(x=>x.resource.coverage.coveredRegions.some(r=>relation(r,s)!=='outside')))throw Error('site unavailable/overlapping/occupied');
-  const next=new Map(sites);next.set(s.site,{resource:s,oldNative:[],status:'pending'});return commit(new Map(native),next);
+  const next=new Map(sites);next.set(s.site,{resource:s,oldNative:[],status:'pending',covered:new Set(s.coverage.coveredRegions.map(key))});return commit(new Map(native),next);
  }
  function activateSite(site:string,generation:number,r:SiteReady){
   const s=sites.get(site);if(!s||s.status!=='pending'||s.resource.generation!==generation)throw Error('stale site');
@@ -75,8 +75,14 @@ export function createTerrainSelection(domainId:string,family:string){
   const next=new Map(native),ss=new Map(sites);for(const n of s.oldNative){assertNative(n);if([...next.values()].some(q=>overlaps(q.patch.region,n.patch.region)))throw Error('rollback overlap');next.set(key(n.patch.region),n);}ss.delete(site);return commit(next,ss);
  }
  function supportOwner(region:Region){
-  const hit=[...sites.values()].filter(s=>relation(region,s.resource)!=='outside');if(hit.length){if(hit.length!==1||hit[0].status!=='active'||relation(region,hit[0].resource)!=='inside')return;return {kind:'site' as const,resource:hit[0].resource};}
-  const q=[...native.values()].find(n=>contains(n.patch.region,region)&&readyNative(n,true)&&n.patch.region.level>=11);return q?{kind:'native' as const,resource:q}:undefined;
+  if(!validRegion(region))return;
+  const parentAt=(l:number)=>{const d=2**(region.level-l);return {face:region.face,level:l,i:Math.floor(region.i/d),j:Math.floor(region.j/d)};};
+  let owner:SiteState|undefined;for(const s of sites.values()){const rel=region.level>=s.resource.coverage.level?(s.covered.has(key(parentAt(s.resource.coverage.level)))?'inside':'outside'):relation(region,s.resource);if(rel==='outside')continue;if(rel!=='inside'||s.status!=='active'||owner)return;owner=s;}
+  if(owner)return {kind:'site' as const,resource:owner.resource};
+  // Native ownership is non-overlapping: lookup the exact cell and ancestors,
+  // not a linear search over every resident terrain patch.
+  for(let l=region.level;l>=11;l--){const q=native.get(key(parentAt(l)));if(q&&readyNative(q,true))return {kind:'native' as const,resource:q};}
+  return undefined;
  }
  function siteQueryState(site:string){
   const s=sites.get(site);if(!s||s.status!=='active')return undefined;
@@ -89,5 +95,5 @@ export function createTerrainSelection(domainId:string,family:string){
   const p=owner.resource.patch,r=p.region,d=2**(region.level-r.level),a=(region.i+u)/d-r.i,b=(region.j+v)/d-r.j;
   return {key:p.key,...meshSurfaceAt(p,a,b)};
  }
- return {snapshot,verifyNative,verifySite,installNative,replaceParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
+ return {snapshot,currentRevision:()=>revision,isSiteActive:(s:SiteResource)=>sites.get(s.site)?.status==='active'&&sites.get(s.site)?.resource===s,verifyNative,verifySite,installNative,replaceParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
 }
