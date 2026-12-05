@@ -25,9 +25,11 @@ import {
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
 import { createSourceBspCellProvider, createSourceBspModelProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
 import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
+import { createNorthRidgeTerrainSupportProvider } from '../../src/client/engine/physics/north-ridge-terrain';
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
+import { sampleNorthRidge350 } from '../../tools/voxel-tavern/town-blockout/north-ridge-350-terrain';
 import { mountNorthRidgeMiddleStation } from '../../tools/voxel-tavern/town-blockout/north-ridge-middle-station';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
@@ -1072,6 +1074,30 @@ test('A11 north-ridge middle station mounts source-exact S and blocks only autho
   d.loader.unmountChunk('north-ridge');
   assert.equal(d.support.query({ east: 440, north: 520, heightH: 140.2, maxDrop: 1, domainId: 'mountain' }), null,
     'unload releases the station support lease with its visual chunk');
+});
+
+test('A11 north-ridge support adapter samples the canonical continuous mountain height and slope normal', () => {
+  const chunk = rawLegacyWorldRegistry.chunks.find(row => row.chunkId === 'north-ridge')!;
+  const provider = createNorthRidgeTerrainSupportProvider('north-ridge', {
+    west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350,
+  });
+  const station = provider.sample(440, 520);
+  assert.equal(station?.heightH, sampleNorthRidge350(440, 520));
+  assert.equal(station?.heightH, 140, 'midstation terrace comes from the source terrain function');
+  const slopeProvider = createNorthRidgeTerrainSupportProvider('north-ridge-slope-probe', {
+    west: 490, east: 510, south: 510, north: 530, bottomH: 18, topH: 350,
+  });
+  const slope = slopeProvider.sample(500, 520);
+  assert.equal(slope?.heightH, sampleNorthRidge350(500, 520));
+  assert.ok(slope && (Math.abs(slope.normal[0]) + Math.abs(slope.normal[1])) > 0,
+    'continuous slope returns its sampled source normal rather than a flat tile top');
+  assert.equal(provider.sample(600, 520), null, 'outside exact profile domain is not extrapolated');
+  const index = new SupportIndex();
+  const release = index.registerSurface(slopeProvider);
+  assert.equal(index.query({ east: 500, north: 520, heightH: slope!.heightH + 0.1, maxDrop: 0.2, domainId: 'mountain' })?.topH, slope!.heightH);
+  release();
+  assert.equal(index.query({ east: 500, north: 520, heightH: slope!.heightH + 0.1, maxDrop: 0.2, domainId: 'mountain' }), null,
+    'the source provider is removed with its mounted-chunk lease');
 });
 
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {

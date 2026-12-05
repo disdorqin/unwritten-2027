@@ -21,6 +21,7 @@ import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import { createLegacyTownTerrainSupportFactory, LEGACY_TOWN_TERRAIN_SOURCES } from './physics/legacy-town-terrain';
+import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
@@ -216,6 +217,15 @@ async function main(): Promise<void> {
     }));
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
+    const northRidgeScopes = new Map(registry.chunks.flatMap(chunk => {
+      // Only the authored station chunk currently carries visible station
+      // geometry and a matching sidecar. The scenic front-ridge proxy is V-only;
+      // do not attach hidden ground to it before the terrain mesh is mounted.
+      if (chunk.domainId !== 'mountain' || chunk.chunkId !== 'north-ridge') return [];
+      return [[chunk.chunkId, { west: chunk.bounds.min[0], east: chunk.bounds.max[0],
+        south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350 }] as const];
+    }));
+    const northRidgeLeases = new Map<string, () => void>();
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
       for (const [chunkId, release] of terrainLeases) {
         if (!mountedIds.has(chunkId)) { release(); terrainLeases.delete(chunkId); }
@@ -224,6 +234,13 @@ async function main(): Promise<void> {
         if (!mountedIds.has(chunkId) || terrainLeases.has(chunkId)) continue;
         makeTerrainProvider ??= createLegacyTownTerrainSupportFactory();
         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+      }
+      for (const [chunkId, release] of northRidgeLeases) {
+        if (!mountedIds.has(chunkId)) { release(); northRidgeLeases.delete(chunkId); }
+      }
+      for (const [chunkId, bounds] of northRidgeScopes) {
+        if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
+        northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
       }
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
