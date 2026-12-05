@@ -352,9 +352,9 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if (message.type === 'world-domain-transfer-result') {
-      const matched = this.transfer.receive(message);
-      if (matched && (message as { kind?: string }).kind === 'accepted') {
-        const reply = message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>;
+      const result = this.transfer.receive(message);
+      if (result && result.kind === 'accepted') {
+        const reply = result;
         if (!validDomainId(reply.domain) || !this.knownDomains.has(reply.domain) || reply.revision <= this.domainRevision) {
           this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: 'unknown-domain-or-stale-revision' });
           return;

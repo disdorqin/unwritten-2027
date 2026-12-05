@@ -25,7 +25,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A33本工包实现：`ContainerRegistry.clear()`作为最终owner teardown先解除本registry的pin，再通过统一`unload()`销毁持有的实体、移除并unload PlayCanvas Asset；普通`unload()`的lease保护不变。
 - A33验证：`node tools/run.mjs check`通过；runtime suite 39/39通过，覆盖active-lease clear、共享Asset一次加载、单consumer取消后另一个消费者成功、最后consumer取消删除Asset及迟到load不可复活。Asset事件由真实PlayCanvas Asset对象、fake App registry驱动；并非浏览器GPU/多域压力证据，整体仍PARTIAL。
 - A21实现：`FormalPresenceOptions.knownDomains`接候选registry域清单；self-join必须处于登记域，活动域/revision随server join或accepted transfer更新；目标未知时发包前拒绝。accepted landing传给LocalWalkSim，目标域support未ready之前保持停步。无坐标伪造或权限本地授予。
-- A21验证：`node tools/run.mjs check`通过；`tests/world-v4/player-network.test.ts` 15/15，`tests/server/world-domain-transfer.test.ts` 10/10。覆盖accept往返/revision、reject不改域、unknown不发包及join reject。没有真实双访客切图、frame转换及目标域事务ready实证，保持PARTIAL。
+- A21验证：`node tools/run.mjs check`通过；专项联合回归35/35，含`player-network`15、server world transfer10、accepted-domain source contract及transfer-client tests。转移回复必须与本次精确请求域一致，mismatch映射rejected而非本地消费accepted。没有真实双访客切图、frame转换及目标双工作集ready实证，保持PARTIAL。
 
 ## 61项状态
 
