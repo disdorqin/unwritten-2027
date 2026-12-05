@@ -1,0 +1,90 @@
+# AB-长期施工状态
+
+Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，任务定义/验收仍以项目根任务池为准。
+
+- Worktree: `.worktrees/window-b`
+- Branch: `v4-legacy-migration`
+- HEAD at batch start: `8a5bffd9ecdead640c59d3b602fdb2464cb629f6`（docs receipt）；本工包提交后更新为新SHA。
+- Remote check: fetched `origin/v4-legacy-migration`，与HEAD一致；A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先。tracked files clean。只保留已存在untracked证据与探针，不清理。
+- C/D只读当前HEAD：C `b766334ff69489334ffaaa7289e24f087c0ef349`，D `be299f9859a52ff6131b6b968cbe8ff3e5b03cb1`；两边均有进行中的未跟踪交付，未修改。
+- C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
+- Current batch: A02。A01 VERIFIED；A02 PARTIAL；A03 PARTIAL。A02建立了完整静态入口模块账及39资产→源码/placement/域/六态交叉账；异常和未闭合项见下。下一独立工包推进A03候选host生命周期。
+
+## 当前可核事实（不是整项收工）
+
+- 旧候选注册表：12 chunks / 39 assets / 39 placements / 6 domain IDs；六态快照记5 chunks mounted、7 blocked，39个visual已导入。BLOCKED不是“允许无碰撞加载”。
+- 六态快照仍将所有12 chunk的 traversal/authority记为not-verified；本轮已知额外G1证据是M12记录的town-core正典地面与广场79.7m实键盘双向通行、铃场双访客受理。该路径不替代酒馆入室/上层、域accepted、五项P0或G2。
+- 旧六态快照backend标注softwareRendering=true、hardwarePerformance=not measured；不得作为PC/手机性能结果。
+- 当前activity map有15 bindings，但文件内明确标为prepared-only；不等于15项玩法已接线。
+- 六态源：`assets-source/world-v4/legacy/runtime/legacy-world-six-state.json`；玩法映射：`assets-source/world-v4/legacy/runtime/b-activity-port-map.json`；历史实走与实际修复：`docs/交流区/现役/4.0-B-R06-R07-活动映射与M12实游账.md`。
+- A02实证生成器`tools/asset-pipeline/inventory/b-a02-reconcile.mjs`读取现有B清单，不重捕获资产。独立静态图结果：1023个legacy TS文件，761个production-import-reachable模块（不是761个GLB/唯一资产；与任务书的“760”口径有1项差异，须以路径清单解释而非改数字）；非production 262；全仓GLB/GLTF 102；当前4.0 registry 39资产/39 placement/12 chunk/6域；15 activity bindings仍prepared-only。逐条源清单和交叉台账在未跟踪证据`.evidence/world-v4/legacy/a02-inventory-2026-12-05.json`及`a02-reconciliation-2026-12-05.json`。
+- A02 unresolved crosswalk：`tavern-captured`资产无TS `source.path`（捕获场景路径为独立GLB）；front-ridge与starport两源当前被静态工具识别为test-only；`mounted-original-town-walk.ts`是candidate-branch-or-unwired。不能因registry里有placement而抬升旧生产入口状态。12 chunks中5 mounted、7 blocked，所有chunk的六态traversal/authority均未验证；15活动绑定均prepared-only。以上阻止A02 VERIFIED，后续应按真实捕获/入口证据逐条补齐。
+- 本工包验证：`node --check tools/asset-pipeline/inventory/b-a02-reconcile.mjs`通过；reconcile一致性断言通过；schema及编译器回归12/12通过（owner/dependency冲突负例包含在内）。
+
+## 61项状态
+
+|ID|依赖|实际状态|任务定义（短摘）|证据/责任边界|下一步|
+|---|---|---|---|---|
+|A01|—|VERIFIED|核原工作树、当前Git、远端、合并祖先、证据与现有编译器；接收8a5bffd9e/ef7bdcba0，保原A/C/D|M12 §当前联合候选指针；git fetch origin v4-legacy-migration（远端=HEAD）；243d5a0c0为HEAD祖先；tracked clean；C/D当前SHA只读核对|按依赖选下一个可执行工包|
+|A02|A01|DOING|冻结旧世界清单：760生产reachable的历史盘点→真实当前builder/域/活动/资源账，复用39资产及消费捕获|assets-source/world-v4/legacy/legacy-world.registry.json；runtime/legacy-world-six-state.json；runtime/b-activity-port-map.json；现状账仅12块/39资产/39放置，不足760历史reachable盘点|梳理760历史reachable builder→入口/域/资源/活动来源并与39资产/六态逐条关联|
+|A03|A01|PARTIAL|将真实候选入口与测试入口统一；抽取唯一host生命周期，3.x正式入口保留|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A11|A01|PARTIAL|将D14精确支撑、C实际连续坡/邻层以已有surface/S-only接口消费；选择真实承重mesh|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A13|A12|TODO|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|待启动|按依赖选下一个可执行工包|
+|A14|A12|PARTIAL|D52动态及C交通/门状态S接口；真实yawPivot、连续扫掠、closed/open原子更新|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A17|A11,A12,A13,A14,A15,A16|TODO|形成稳定公共接口与自动适配校验、按源选择输出S/V/动态覆盖矩阵|待启动|按依赖选下一个可执行工包|
+|A21|A03,A15|TODO|去除formal-presence固定wireDomain=town；复用旧router/codec/endpoint/session，host消费accepted|待启动|按依赖选下一个可执行工包|
+|A22|A21|TODO|按源/目标双工作集实现prepare→ready→commit→retire；失败、取消和断线恢复|待启动|按依赖选下一个可执行工包|
+|A23|A21|TODO|统一domain/frame/room/layer/placement实际选择和域内3D门户，解决sky网络跨度/地下范围方案|待启动|按依赖选下一个可执行工包|
+|A24|A22,A23|PARTIAL|活动绑定器推广原bell：M12 15端口、C25类、D189项以权威状态映射|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A25|A21|PARTIAL|整合输入/相机/音频/时间/天气/旧普通移动与运输/驾驶模式|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A26|A22,A24|TODO|原井/缆车/电梯/列车/雪翼/飞行载具权威与移动平台S接线|待启动|按依赖选下一个可执行工包|
+|A27|A21,A22,A23|TODO|原域/版本/用户存档回滚兼容与候选ledger备份验证|待启动|按依赖选下一个可执行工包|
+|A31|A15,A16|PARTIAL|将现有二维planner扩展domain/frame/region/3D room/layer/portal图索引；观测与滞回commit分离|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A32|A31,A22|TODO|V/S/P/N分离及真正current/predicted/transition双scope|待启动|按依赖选下一个可执行工包|
+|A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A36|A35|TODO|HTTP immutable/session revision；IndexedDB可再生terrain/derived缓存，CPU/GPU两层实计|待启动|按依赖选下一个可执行工包|
+|A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
+|A38|A32,A35|TODO|公共policy适配地表网格、地下房室、天空岛图、未央PVS/门/梯、空间3D、球面patch|待启动|按依赖选下一个可执行工包|
+|A39|A34,A35,A36,A37|TODO|设备自适应预算/帧率/加载滞回，失焦暂停及恢复|待启动|按依赖选下一个可执行工包|
+|A41|A03|PARTIAL|修真实FrameSampler，rAF/CPU/GPU/加载phase/网络区分；backend真实证据与reset|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A42|A41,A35|TODO|真实shader变体盘点、材质族、必要实际warmShaders及有预算GPU提交|待启动|按依赖选下一个可执行工包|
+|A43|A16,A41|TODO|复用离线glTF去重/meshopt/GLB分片、局部静态batch/空间簇instancing，运行时真实消费|待启动|按依赖选下一个可执行工包|
+|A44|A43|TODO|实际lightMap/UV2/AO/材质签名绑定，C/D烘焙结果接入；原像素风、天气、灯光、雪水|待启动|按依赖选下一个可执行工包|
+|A45|A43|TODO|Meshopt真实decoder、纹理共享/外部引用、KTX2可得则比较、mips/色空间|待启动|按依赖选下一个可执行工包|
+|A46|A41,A35|PARTIAL|UW-RUM本地诊断：stage/lease/queue/LOD/S/长帧、RTT/tick，固定窗口直方图|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A47|A46|TODO|独立同源遥测接收/白名单/限流/异步滚动NDJSON，Faro/轻量fetch对照及prom-client候选|待启动|按依赖选下一个可执行工包|
+|A48|A42,A44,A45,A46|TODO|全局光照、天气、天空/星景/舷窗共享、透明/动态及原画风收敛|待启动|按依赖选下一个可执行工包|
+|A51|A02,A15|PARTIAL|酒馆实际门→室内→上层/退出，镇区原地标、市场、博物馆、钟楼等按旧源补齐|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A52|A02,A11,A12|TODO|陨石坑与原西区、N159窄门、E-70.53栅栏双向，原terrain与障碍恢复|待启动|按依赖选下一个可执行工包|
+|A53|A02,A11,A12,A22|TODO|前后山3blocked、主峰、后山接缝与星港真实支持/域受理|待启动|按依赖选下一个可执行工包|
+|A54|A26,A53|TODO|原缆车上下行、车站与盘山路/铁路/雪橇|待启动|按依赖选下一个可执行工包|
+|A55|A02,A11,A22,A26|TODO|旧地下mine/crystal/mine-2/warrior-city/palace实际域、原坡、井及返程|待启动|按依赖选下一个可执行工包|
+|A56|A02,A24|TODO|镜湖冰雕岛、冰宫、虎石、原礼仪及返回|待启动|按依赖选下一个可执行工包|
+|A57|A02,A22,A23,A26|TODO|旧天空城及唯一星台入口、原飞行与返回|待启动|按依赖选下一个可执行工包|
+|A58|A13,A22,A24,A57|TODO|旧未央号原三层五舱、广播电话、原升降/远征；不替换旧核心|待启动|按依赖选下一个可执行工包|
+|A59|A22,A23,A58|TODO|六个旧外星域真实登记、原落点/地貌/活动及返回|待启动|按依赖选下一个可执行工包|
+|A61|A15,A16,A21,A22,A31,C-P01|WAIT_C_RECEIPT|C矿井营地最小首件：9块63资产318实例（按新修订实际），旧入口及两frontier|待启动|按依赖选下一个可执行工包|
+|A62|A61,A11,A14,A23,C-P02|WAIT_C_RECEIPT|逐层矿/晶洞/暗河/勇士城/地宫：按C唯一修订selection,坡/门/轨/返程|待启动|按依赖选下一个可执行工包|
+|A63|A15,A16,A21,A22,A31,D-P01|WAIT_D_RECEIPT|天空住宅/主岛首件实际接入，候选112放置；sky独立域及真实frame|待启动|按依赖选下一个可执行工包|
+|A64|A63,A13,A14,A22,D-P02|WAIT_D_RECEIPT|未央远征翼首件及完整合法主环连接；BSP、三层舱室、四舰外壳与内舱|待启动|按依赖选下一个可执行工包|
+|A65|A63,A64,A23,A37,D-P03|WAIT_D_RECEIPT|D全部通过的天空/未央/六新增落区分批接入；frame/wire与原六域保护|待启动|按依赖选下一个可执行工包|
+|A66|A62,A65,A48|TODO|全域唯一选件/版本、材质、资源根、旧状态、编译器与回滚审合|待启动|按依赖选下一个可执行工包|
+|A71|A23,A36,C-P03,D-P04|WAIT_CD_RECEIPT|接C实际选择的terrain算法与D合法纯IR坐标/flight模块，保单canonical height|待启动|按依赖选下一个可执行工包|
+|A72|A64,A71|TODO|单一宿主步行↔登舰↔驾驶↔出港↔归港，真实输入owner切换|待启动|按依赖选下一个可执行工包|
+|A73|A71,A72|TODO|一完整星系，星图/轨道/航线/一星实际降落→步行→起飞→返航，再三颗及六新落区|待启动|按依赖选下一个可执行工包|
+|A74|A72,D-P05|WAIT_D_RECEIPT|D原创战斗纯核心接唯一Node权威，固定tick/输入校验/AI/盾/伤害/冷却/奖励幂等|待启动|按依赖选下一个可执行工包|
+|A75|A74,A73|TODO|未央保卫战→开放宇宙解锁、任务恢复与失败；保持PC-only|待启动|按依赖选下一个可执行工包|
+|A76|A74,A39,A46|TODO|新宇宙3D AOI/20Hz候选/预测插值、可靠事件/快照合并、背压及分级压测|待启动|按依赖选下一个可执行工包|
+|A81|A51,A52,A53,A54,A55,A56,A57,A58,A59|TODO|原G2完整旧世界六态复审，五P0闭合或用户逐项批准后置|待启动|按依赖选下一个可执行工包|
+|A82|A66,A75,A76|TODO|全部CD新内容及宇宙线最终玩法回归，三条线路统一候选|待启动|按依赖选下一个可执行工包|
+|A83|A39,A42,A46,A48,A81|TODO|PC RTX4060及手机真机性能：冷/热首转、稳态、5轮往返，软硬件标识|待启动|按依赖选下一个可执行工包|
+|A84|A82,A83|TODO|64总在线、真实/模拟分层压测及稳定性、device lost/断网/回滚、遥测开销|待启动|按依赖选下一个可执行工包|
+|A85|A81,A82,A83,A84|TODO|冻结唯一release candidate、全量check/build/回归/资源hash、原入口及回滚包|待启动|按依赖选下一个可执行工包|
+|A86|A85,USER_APPROVAL|HOLD_RELEASE|总控批准后按正式部署文档串行审合integration→release→线上，验证旧存档/实际入口/回退|待启动|按依赖选下一个可执行工包|
+
+更新规则：只在提交/push后回填HEAD与证据；PARTIAL不得升VERIFIED，候选权限、跨域accepted、硬件FPS需各自对应实证。
