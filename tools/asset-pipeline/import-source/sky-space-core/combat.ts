@@ -12,7 +12,7 @@ export type Outcome='active'|'victory'|'defeat'|'returned';
 type Team='allied'|'hostile';
 export interface Actor {id:string;role:ShipRole;team:Team;position:Vec3;velocity:Vec3;orientation:Quat;angularVelocity:Vec3;shield:number;hull:number;nextFire:number;lastHit:number;objective:boolean}
 export interface Bolt {id:number;owner:string;team:Team;position:Vec3;velocity:Vec3;damage:number;expires:number}
-export interface Battle {mission:string;mode:Mode;seed:string;tick:number;outcome:Outcome;result:'victory'|'defeat'|null;actors:Actor[];bolts:Bolt[];nextBolt:number;wave:number;unlockIntent:null|string;events:string[]}
+export interface Battle {mission:string;mode:Mode;seed:string;tick:number;outcome:Outcome;result:'victory'|'defeat'|null;actors:Actor[];bolts:Bolt[];nextBolt:number;wave:number;playerHits:number;playerDamage:number;unlockIntent:null|string;events:string[]}
 export interface Campaign {wins:Mode[];completed:string[];unlockProposed:boolean}
 export interface Pilot {move:Vec3;turn:Vec3;fire:boolean}
 const v=(x:number,y:number,z:number)=>vec3(x,y,z);
@@ -35,7 +35,7 @@ export function createBattle(mode:Mode,seed:string,role:ShipRole,permit:OfflineP
  // Mission objective is a reinforced convoy transport or station defense core,
  // not an ordinary player transport. Gameplay tuning, not final balance.
  const target={...actor('objective','transport-engineering','allied',v(0,0,0),true),hull:mode==='defense'?1000:600,shield:mode==='defense'?450:350};
- return {mission:mode+':'+seed,mode,seed,tick:0,outcome:'active',result:null,actors:[actor('player',role,'allied',v(0,12,18)),actor('wing-escort','escort','allied',v(-15,6,12)),actor('wing-interceptor','interceptor','allied',v(15,6,12)),target,...spawn(seed,1)],bolts:[],nextBolt:0,wave:1,unlockIntent:null,events:['start']};
+ return {mission:mode+':'+seed,mode,seed,tick:0,outcome:'active',result:null,actors:[actor('player',role,'allied',v(0,12,18)),actor('wing-escort','escort','allied',v(-15,6,12)),actor('wing-interceptor','interceptor','allied',v(15,6,12)),target,...spawn(seed,1)],bolts:[],nextBolt:0,wave:1,playerHits:0,playerDamage:0,unlockIntent:null,events:['start']};
 }
 function choose(a:Actor,actors:Actor[],target:Actor):Actor|undefined{
  const candidates=actors.filter(b=>b.team!==a.team&&alive(b)).sort((b,c)=>Vec.distance(a.position,b.position)-Vec.distance(a.position,c.position)||b.id.localeCompare(c.id));
@@ -101,6 +101,7 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
  });
  const byId=new Map(actors.map(a=>[a.id,a]));
  const surviving:Bolt[]=[];
+ let playerHits=s.playerHits,playerDamage=s.playerDamage;
  for(const b of bolts.sort((a,b)=>a.id-b.id)){
    if(b.expires<tick)continue;
    const end=Vec.add(b.position,Vec.scale(b.velocity,DT));
@@ -109,6 +110,9 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
    const a=byId.get(hits[0]!.a.id)!;
    const shield=Math.max(0,a.shield-b.damage),hull=Math.max(0,a.hull-Math.max(0,b.damage-a.shield));
    byId.set(a.id,{...a,shield,hull,lastHit:tick});
+   if(b.owner==='player'){
+     playerHits++;playerDamage+=(a.shield-shield)+(a.hull-hull);
+   }
    if(hull===0)events.push('destroyed:'+a.id);
  }
  actors=actors.map(a=>{
@@ -124,7 +128,7 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
    else if(s.mode==='defense'||goal.position.z<=-150)outcome='victory';
  }
  if(outcome!=='active')events.push(outcome);
- return {...s,tick,actors,bolts:surviving,nextBolt,wave,outcome,result:outcome==='active'?null:outcome,events:[...s.events,...events]};
+ return {...s,tick,actors,bolts:surviving,nextBolt,wave,playerHits,playerDamage,outcome,result:outcome==='active'?null:outcome,events:[...s.events,...events]};
 }
 export function returnToPort(s:Battle,p:OfflinePermit,physicalDockCaptured:boolean):Battle{
  if(!permitted(p)||!physicalDockCaptured||!['victory','defeat'].includes(s.outcome))throw Error('return denied');
@@ -132,7 +136,9 @@ export function returnToPort(s:Battle,p:OfflinePermit,physicalDockCaptured:boole
 }
 export function campaignReceipt(c:Campaign,s:Battle):{campaign:Campaign;unlockIntent:string|null}{
  if(s.outcome!=='returned'||!s.result||c.completed.includes(s.mission))return {campaign:c,unlockIntent:null};
- const wins=s.result==='victory'?[...new Set([...c.wins,s.mode])]:c.wins.slice();
+ // A squad can win while an idle guest never engages. Record completion
+ // but do not grant personal progression for a zero-contribution victory.
+ const wins=s.result==='victory'&&s.playerHits>0&&s.playerDamage>0?[...new Set([...c.wins,s.mode])]:c.wins.slice();
  const unlock=wins.length===2&&!c.unlockProposed;
  return {campaign:{wins,completed:[...c.completed,s.mission],unlockProposed:c.unlockProposed||unlock},unlockIntent:unlock?'candidate:weiyang-pve-complete':null};
 }
