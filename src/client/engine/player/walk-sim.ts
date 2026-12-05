@@ -71,6 +71,7 @@ export class LocalWalkSim {
   private jumpWasPressed = false;
   /** Diagnostics: frames the horizontal probe blocked movement. */
   private blockedFrames = 0;
+  private domainId?: string;
 
   constructor(spawn: { east: number; north: number; height: number }, private readonly support: SupportIndex) {
     this.east = spawn.east;
@@ -86,6 +87,8 @@ export class LocalWalkSim {
   }
   get blockedCount(): number { return this.blockedFrames; }
 
+  setDomainId(domainId: string | undefined): void { this.domainId = domainId; }
+
   teleport(foot: { east: number; north: number; height: number }): void {
     // Only for server-accepted landings (restored checkpoints / transfers),
     // never a client invention: the host gates every call.
@@ -100,7 +103,7 @@ export class LocalWalkSim {
   private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46): number | undefined {
     let best: number | undefined;
     const probe = (e: number, n: number) => {
-      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop });
+      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });
       if (hit && (best === undefined || hit.topH > best)) best = hit.topH;
     };
     probe(east, north);
@@ -135,10 +138,10 @@ export class LocalWalkSim {
         ? this.surfaceAt(candidateE, candidateN, MAX_WALK_OFF_DROP + STEP_HEIGHT)
         : surface;
       const blockedAtCurrentHeight = this.support.bodyBlocked({
-        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height,
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: landing, domainId: this.domainId,
       });
       const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
-        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing,
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, domainId: this.domainId,
       });
       if ((!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
         this.blockedFrames++;

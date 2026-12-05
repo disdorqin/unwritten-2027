@@ -305,7 +305,9 @@ export class DomainLoader {
       if (!isUnresolvedUri(asset.collision.uri)) {
         try {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform);
-          staged.colliders.push(...support.floors, ...support.blockers);
+          staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
+            ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
+          })));
           if (support.truncated) slot.blocked.push(`${asset.assetId}: blocker sidecar truncated at runtime cap`);
           if (asset.collision.supportRequired && support.floors.length === 0) {
             slot.blocked.push(`${asset.assetId}: supportRequired but sidecar contains no walkable floor`);

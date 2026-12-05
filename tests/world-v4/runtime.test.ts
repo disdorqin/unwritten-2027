@@ -22,7 +22,7 @@ import {
   parseCollisionSidecar,
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
-import { SupportIndex } from '../../src/client/engine/physics/support';
+import { createTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
 import { DomainLoader, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -124,6 +124,61 @@ test('R04 v2 local yaw boxes transform once and keep exact polygon traversal', (
   assert.equal(support.bodyBlocked({ east: 13.4, north: 23.4, radius: 0, standH: 4, bodyHeight: 1.8 }), false,
     'expanded broadphase AABB must not become a false wall');
   assert.equal(support.bodyBlocked({ east: 10, north: 20, radius: 0, standH: 4, bodyHeight: 1.8 }), true);
+});
+
+test('C6-B01 continuous S provider returns exact slope normal and layered support, then unregisters', () => {
+  const support = new SupportIndex();
+  const ramp = createTriangleSurfaceProvider({
+    id: 'fixture:real-triangle-ramp-134m', domainId: 'underground/mine-2', roomId: 'ramp-room', layerId: 'L-140',
+    vertices: [[0, 0, -10], [134, 0, 0.05], [134, 8, 0.05], [0, 8, -10]],
+    triangles: [[0, 1, 2], [0, 2, 3]],
+  });
+  const releaseRamp = support.registerSurface(ramp);
+  const low = support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 });
+  assert.ok(low);
+  assert.ok(Math.abs(low.topH + 4.975) < 1e-12);
+  assert.equal(low.surfaceId, ramp.id);
+  assert.equal(low.roomId, 'ramp-room');
+  assert.ok(Math.abs(Math.hypot(...low.normal) - 1) < 1e-12);
+  assert.equal(support.query({ east: 134.01, north: 4, heightH: 0, maxDrop: 12 }), null,
+    'support is clipped to its certified domain extent');
+  assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12, domainId: 'town' }), null,
+    'coincident coordinate spaces in other domains are not support');
+  assert.ok(low.normal[0] < -0.07 && low.normal[2] > 0.99,
+    'the exact source-triangle slope normal is retained');
+
+  const upper = { ...ramp, id: 'fixture:upper-deck', layerId: 'L-136',
+    bounds: { west: 60, east: 74, south: 0, north: 8, bottomH: -3, topH: -2 },
+    sample: () => ({ heightH: -2.5, normal: [0, 0, 1] as const }) };
+  const releaseUpper = support.registerSurface(upper);
+  assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 })?.surfaceId, upper.id,
+    'highest eligible layer wins');
+  releaseUpper(); releaseUpper();
+  assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 } )?.surfaceId, ramp.id);
+  releaseRamp();
+  assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 }), null,
+    'unload releases the analytic S lease');
+});
+
+test('C6-B05 selected landing tolerates 3.5cm walkable lip but keeps upper floor and door blockers', () => {
+  const make = (walkable: boolean, bottomH: number, topH: number) => ({
+    id: `fixture:${walkable}:${bottomH}:${topH}`, canonicalId: `fixture:${walkable}:${topH}`,
+    sourceCanonicalId: 'fixture', footprint: { west: 0, east: 2, south: 0, north: 2 },
+    topH, bottomH, walkable,
+  });
+  const lip = new SupportIndex();
+  lip.insert(make(true, -0.1, 0.035));
+  assert.equal(lip.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0 }), false);
+
+  const upperDeck = new SupportIndex();
+  upperDeck.insert(make(true, 1.7, 2.1));
+  assert.equal(upperDeck.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0 }), true,
+    'an upper floor intersecting the body remains a blocker');
+
+  const closedDoor = new SupportIndex();
+  closedDoor.insert(make(false, 0, 2.1));
+  assert.equal(closedDoor.bodyBlocked({ east: 1, north: 1, radius: 0.27, standH: 0, supportHeight: 0.035 }), true,
+    'non-walkable closed-door geometry is never exempted by the step lip tolerance');
 });
 
 test('R04 v2 world ENH uses no instance transform and rejects unsupported tilt', () => {

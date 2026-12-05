@@ -10,6 +10,101 @@
  */
 import { CollisionSpatialIndex, type Footprint } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index';
 
+export interface SurfaceBounds {
+  west: number; east: number; south: number; north: number;
+  bottomH: number; topH: number;
+}
+
+export interface SurfaceSample {
+  heightH: number;
+  /** Unit normal in canonical ENH coordinates (east, north, up). */
+  normal: readonly [east: number, north: number, up: number];
+}
+
+/** Exact/analytic S surface. Its sampler must be backed by a reviewed source,
+ * not a visual AABB or a coarse horizontal tile approximation. */
+export interface SupportSurfaceProvider {
+  id: string;
+  domainId: string;
+  roomId?: string;
+  layerId?: string;
+  bounds: SurfaceBounds;
+  polygon?: readonly Point2[];
+  sample(east: number, north: number): SurfaceSample | null;
+}
+
+export interface TriangleSurfaceDefinition {
+  id: string;
+  domainId: string;
+  roomId?: string;
+  layerId?: string;
+  vertices: ReadonlyArray<readonly [east: number, north: number, height: number]>;
+  triangles: ReadonlyArray<readonly [a: number, b: number, c: number]>;
+  polygon?: readonly Point2[];
+}
+
+/** Build an exact piecewise-planar S provider from the source triangle mesh.
+ * Up-facing, non-degenerate triangles only; no resampling or tile/AABB fit. */
+export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): SupportSurfaceProvider {
+  type Triangle = { id: string; footprint: Footprint; vertices: [typeof def.vertices[number], typeof def.vertices[number], typeof def.vertices[number]];
+    bounds: SurfaceBounds; normal: readonly [number, number, number] };
+  const index = new CollisionSpatialIndex<Triangle>();
+  const all = def.vertices;
+  if (!def.id || !def.domainId || all.length < 3) throw new Error('invalid triangle surface definition');
+  const vertices = all.map((v) => {
+    if (v.length !== 3 || !v.every(Number.isFinite)) throw new RangeError(`invalid surface vertex in ${def.id}`);
+    return v;
+  });
+  const bounds: SurfaceBounds = {
+    west: Math.min(...vertices.map((v) => v[0])), east: Math.max(...vertices.map((v) => v[0])),
+    south: Math.min(...vertices.map((v) => v[1])), north: Math.max(...vertices.map((v) => v[1])),
+    bottomH: Math.min(...vertices.map((v) => v[2])), topH: Math.max(...vertices.map((v) => v[2])),
+  };
+  let triangleNo = 0;
+  for (const ids of def.triangles) {
+    if (ids.some((i) => !Number.isInteger(i) || i < 0 || i >= vertices.length)) {
+      throw new RangeError(`invalid triangle index in ${def.id}`);
+    }
+    const vs = ids.map((i) => vertices[i]) as Triangle['vertices'];
+    const [a, b, c] = vs;
+    const ab: [number, number, number] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const ac: [number, number, number] = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let normal: [number, number, number] = [
+      ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0],
+    ];
+    const length = Math.hypot(...normal);
+    if (length < 1e-9 || Math.abs(normal[2]) / length < 1e-5) continue; // vertical/degenerate: not a floor
+    if (normal[2] < 0) normal = normal.map((v) => -v) as [number, number, number];
+    normal = normal.map((v) => v / length) as [number, number, number];
+    const footprint = {
+      west: Math.min(a[0], b[0], c[0]), east: Math.max(a[0], b[0], c[0]),
+      south: Math.min(a[1], b[1], c[1]), north: Math.max(a[1], b[1], c[1]),
+    };
+    if (footprint.east - footprint.west < 1e-9 || footprint.north - footprint.south < 1e-9) continue;
+    const t: Triangle = { id: `${def.id}:triangle:${triangleNo++}`, footprint, vertices: vs,
+      bounds: { ...footprint, bottomH: Math.min(a[2], b[2], c[2]), topH: Math.max(a[2], b[2], c[2]) }, normal };
+    index.insert(t.id, footprint, t);
+  }
+  const sample = (east: number, north: number): SurfaceSample | null => {
+    let best: SurfaceSample | null = null;
+    for (const ref of index.queryRadius(east, north, 0)) {
+      const t = index.value(ref.id)!;
+      const [a, b, c] = t.vertices;
+      const d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+      if (Math.abs(d) < 1e-12) continue;
+      const u = ((b[1] - c[1]) * (east - c[0]) + (c[0] - b[0]) * (north - c[1])) / d;
+      const v = ((c[1] - a[1]) * (east - c[0]) + (a[0] - c[0]) * (north - c[1])) / d;
+      const w = 1 - u - v;
+      if (u < -1e-8 || v < -1e-8 || w < -1e-8) continue;
+      const heightH = u * a[2] + v * b[2] + w * c[2];
+      if (!best || heightH > best.heightH) best = { heightH, normal: t.normal };
+    }
+    return best;
+  };
+  return { id: def.id, domainId: def.domainId, roomId: def.roomId, layerId: def.layerId,
+    bounds, polygon: def.polygon, sample };
+}
+
 export interface SupportCollider {
   id: string;
   footprint: Footprint;
@@ -22,6 +117,11 @@ export interface SupportCollider {
   canonicalId: string;
   /** Asset-level stable identity retained across different placements. */
   sourceCanonicalId?: string;
+  domainId?: string;
+  chunkId?: string;
+  instanceId?: string;
+  roomId?: string;
+  layerId?: string;
   /** Exact yaw-rotated box footprint; footprint remains broadphase only. */
   polygon?: readonly Point2[];
 }
@@ -35,12 +135,22 @@ export interface SupportQuery {
   heightH: number;
   /** Maximum vertical distance below the query point to accept support. */
   maxDrop: number;
+  domainId?: string;
+  roomId?: string;
+  layerId?: string;
 }
 
 export interface SupportHit {
   colliderId: string;
   canonicalId: string;
   topH: number;
+  normal: readonly [east: number, north: number, up: number];
+  surfaceId?: string;
+  domainId?: string;
+  roomId?: string;
+  layerId?: string;
+  chunkId?: string;
+  instanceId?: string;
   /** How far below the query foot height this surface is (>=0). */
   drop: number;
 }
@@ -58,6 +168,8 @@ export interface TraversalGate {
  */
 export class SupportIndex {
   private readonly index = new CollisionSpatialIndex<SupportCollider>();
+  private readonly surfaceIndex = new CollisionSpatialIndex<SupportSurfaceProvider>();
+  private readonly surfaces = new Map<string, SupportSurfaceProvider>();
   private readonly byCanonical = new Map<string, SupportCollider>();
   private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
   private readonly traversalGates = new Map<string, TraversalGate>();
@@ -92,6 +204,35 @@ export class SupportIndex {
   }
   get size(): number { return this.index.size; }
 
+  /** Register a source-backed continuous S surface. The returned idempotent
+   * lease removes only this provider, so stale unloads cannot remove a newer
+   * placement/revision registered under the same id. */
+  registerSurface(provider: SupportSurfaceProvider): () => void {
+    if (!provider.id || !provider.domainId) throw new Error('surface id/domainId required');
+    const b = provider.bounds;
+    if (![b.west, b.east, b.south, b.north, b.bottomH, b.topH].every(Number.isFinite)
+      || b.west > b.east || b.south > b.north || b.bottomH > b.topH) {
+      throw new RangeError(`invalid support surface bounds: ${provider.id}`);
+    }
+    if (this.surfaces.has(provider.id)) throw new Error(`support surface already registered: ${provider.id}`);
+    this.surfaces.set(provider.id, provider);
+    this.surfaceIndex.insert(provider.id, {
+      west: b.west, east: b.east, south: b.south, north: b.north,
+    }, provider);
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      if (this.surfaces.get(provider.id) === provider) this.unregisterSurface(provider.id);
+    };
+  }
+
+  unregisterSurface(id: string): boolean {
+    const removed = this.surfaces.delete(id);
+    if (removed) this.surfaceIndex.remove(id);
+    return removed;
+  }
+
   /** Highest walkable top surface at/below feet within maxDrop, or null. */
   query(q: SupportQuery): SupportHit | null {
     if (![q.east, q.north, q.heightH, q.maxDrop].every(Number.isFinite) || q.maxDrop < 0) {
@@ -102,11 +243,40 @@ export class SupportIndex {
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c || !c.walkable) continue;
+      if ((q.domainId && c.domainId && q.domainId !== c.domainId)
+        || (q.roomId && c.roomId && q.roomId !== c.roomId)
+        || (q.layerId && c.layerId && q.layerId !== c.layerId)) continue;
       if (c.polygon && !pointInPolygon(q.east, q.north, c.polygon)) continue;
       const drop = q.heightH - c.topH;
       if (drop < -1e-6 || drop > q.maxDrop) continue;
       if (!best || c.topH > best.topH) {
-        best = { colliderId: c.id, canonicalId: c.canonicalId, topH: c.topH, drop: Math.max(0, drop) };
+        best = { colliderId: c.id, canonicalId: c.canonicalId, topH: c.topH,
+          normal: [0, 0, 1], domainId: c.domainId, chunkId: c.chunkId,
+          instanceId: c.instanceId, roomId: c.roomId, layerId: c.layerId,
+          drop: Math.max(0, drop) };
+      }
+    }
+    for (const ref of this.surfaceIndex.queryRadius(q.east, q.north, 0)) {
+      const surface = this.surfaceIndex.value(ref.id);
+      if (!surface || (q.domainId && q.domainId !== surface.domainId)
+        || (q.roomId && q.roomId !== surface.roomId) || (q.layerId && q.layerId !== surface.layerId)
+        || (surface.polygon && !pointInPolygon(q.east, q.north, surface.polygon))) continue;
+      const sample = surface.sample(q.east, q.north);
+      if (!sample || !Number.isFinite(sample.heightH)
+        || !sample.normal.every(Number.isFinite)
+        || sample.heightH < surface.bounds.bottomH - 1e-5 || sample.heightH > surface.bounds.topH + 1e-5) continue;
+      const drop = q.heightH - sample.heightH;
+      if (drop < -1e-6 || drop > q.maxDrop) continue;
+      const length = Math.hypot(...sample.normal);
+      if (length < 1e-8) continue;
+      if (!best || sample.heightH > best.topH) {
+        best = {
+          colliderId: surface.id, canonicalId: surface.id, surfaceId: surface.id,
+          domainId: surface.domainId, roomId: surface.roomId, layerId: surface.layerId,
+          topH: sample.heightH,
+          normal: [sample.normal[0] / length, sample.normal[1] / length, sample.normal[2] / length],
+          drop: Math.max(0, drop),
+        };
       }
     }
     return best;
@@ -125,7 +295,9 @@ export class SupportIndex {
    * at the candidate stand height blocks horizontal movement. This mirrors
    * the viewer's `h+.025 < b.max[1] && h+body-.025 > b.min[1]` check.
    */
-  bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): boolean {
+  bodyBlocked(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
+    domainId?: string; roomId?: string; layerId?: string;
+    /** Support selected by the same locomotion step for this candidate. */ supportHeight?: number }): boolean {
     const body = q.bodyHeight ?? 1.8;
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
@@ -140,6 +312,13 @@ export class SupportIndex {
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c) continue;
+      if ((q.domainId && c.domainId && q.domainId !== c.domainId)
+        || (q.roomId && c.roomId && q.roomId !== c.roomId)
+        || (q.layerId && c.layerId && q.layerId !== c.layerId)) continue;
+      // A walkable S top within 5 cm of the candidate landing is the step/floor
+      // contact, not a vertical wall. Do not exempt non-walkable blockers or a
+      // distinct upper deck: the selected landing height is the discriminator.
+      if (c.walkable && q.supportHeight !== undefined && c.topH <= q.supportHeight + 0.05) continue;
       if (c.topH > q.standH + 0.025 && c.bottomH < q.standH + body - 0.025
         && (!c.polygon || circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon))) return true;
     }
