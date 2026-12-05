@@ -1,0 +1,1352 @@
+[
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.106.door-0",
+    "defaultTransform": {
+      "position": [
+        -314.0130496252452,
+        -50.64876342881176,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071065203390506,
+        0.7071070420339483
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-4-house-106-door-0",
+    "originalCandidateBinding": "candidate.main-house-4.sky-v4/house-106/f0/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-4-house-106-door-0"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.106.door-1",
+    "defaultTransform": {
+      "position": [
+        -316.2398702689128,
+        -51.90685301248382,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071070111253387,
+        -0.7071065512476816
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-4-house-106-door-1",
+    "originalCandidateBinding": "candidate.main-house-4.sky-v4/house-106/f0/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-4-house-106-door-1"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.106.door-2",
+    "defaultTransform": {
+      "position": [
+        -318.55568412403284,
+        -49.999996370507006,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -8.397687177976925e-7,
+        -0.9999999999996474
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-4-house-106-door-2",
+    "originalCandidateBinding": "candidate.main-house-4.sky-v4/house-106/f0/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-4-house-106-door-2"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.106.door-3",
+    "defaultTransform": {
+      "position": [
+        -314.0130499601245,
+        -50.68785341166329,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071065203390506,
+        0.7071070420339483
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-4-house-106-door-3",
+    "originalCandidateBinding": "candidate.main-house-4.sky-v4/house-106/f1/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-4-house-106-door-3"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.106.door-4",
+    "defaultTransform": {
+      "position": [
+        -318.9401370201103,
+        -52.442864208989604,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        -8.397687177976925e-7,
+        -0.9999999999996474
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-4-house-106-door-4",
+    "originalCandidateBinding": "candidate.main-house-4.sky-v4/house-106/f1/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-4-house-106-door-4"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
+    "defaultTransform": {
+      "position": [
+        -434.40961171292986,
+        -13.99999865514782,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9999999999999467,
+        -3.266866145877252e-7
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-5-house-220-door-0",
+    "originalCandidateBinding": "candidate.main-house-5.sky-v4/house-220/f0/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-5-house-220-door-0"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.246.door-0",
+    "defaultTransform": {
+      "position": [
+        -396.63541169757366,
+        -8.479696603119812,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.0000038023458481714592,
+        0.9999999999927711
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-6-house-246-door-0",
+    "originalCandidateBinding": "candidate.main-house-6.sky-v4/house-246/f0/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-6-house-246-door-0"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.246.door-1",
+    "defaultTransform": {
+      "position": [
+        -397.25074134049737,
+        -5.7841506373687785,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.707109864620305,
+        0.7071036977393442
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-6-house-246-door-1",
+    "originalCandidateBinding": "candidate.main-house-6.sky-v4/house-246/f0/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-6-house-246-door-1"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.246.door-2",
+    "defaultTransform": {
+      "position": [
+        -399.59022068872656,
+        -13.999991450497628,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.000004338787651145525,
+        0.9999999999905875
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-6-house-246-door-2",
+    "originalCandidateBinding": "candidate.main-house-6.sky-v4/house-246/f0/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-6-house-246-door-2"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.246.door-3",
+    "defaultTransform": {
+      "position": [
+        -396.69444622334845,
+        -10.687825470368217,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.0000038023458481714592,
+        0.9999999999927711
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-6-house-246-door-3",
+    "originalCandidateBinding": "candidate.main-house-6.sky-v4/house-246/f1/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-6-house-246-door-3"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.246.door-4",
+    "defaultTransform": {
+      "position": [
+        -396.5749715810087,
+        -8.479696352269954,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.0000038023458481714592,
+        0.9999999999927711
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-6-house-246-door-4",
+    "originalCandidateBinding": "candidate.main-house-6.sky-v4/house-246/f1/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-6-house-246-door-4"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-0",
+    "defaultTransform": {
+      "position": [
+        -352.47587572639577,
+        -8.33028051686741,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        8.087550553702812e-7,
+        0.999999999999673
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-0",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f0/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-0"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-1",
+    "defaultTransform": {
+      "position": [
+        -351.0526142248689,
+        -5.97512116994317,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071064579752988,
+        -0.7071071043976485
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-1",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f0/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-1"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-2",
+    "defaultTransform": {
+      "position": [
+        -354.6182356609449,
+        -14.000002960335912,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        0.0000011663829240224486,
+        0.9999999999993198
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-2",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f0/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-2"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-3",
+    "defaultTransform": {
+      "position": [
+        -349.64897606030956,
+        -11.732102325620438,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9999999999997089,
+        -7.630594782090718e-7
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-3",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f1/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-3"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-4",
+    "defaultTransform": {
+      "position": [
+        -351.05261336658725,
+        -10.59077926813561,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071070945624569,
+        0.7071064678104992
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-4",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f1/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-4"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.255.door-5",
+    "defaultTransform": {
+      "position": [
+        -351.05261395119965,
+        -6.006791543873914,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071064579752988,
+        -0.7071071043976485
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-7-house-255-door-5",
+    "originalCandidateBinding": "candidate.main-house-7.sky-v4/house-255/f1/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-7-house-255-door-5"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-0",
+    "defaultTransform": {
+      "position": [
+        -316.3890884625393,
+        -9.64561132082746,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        2.418350455446448e-7,
+        0.9999999999999708
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-0",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f0/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-0"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-1",
+    "defaultTransform": {
+      "position": [
+        -315.8868003011091,
+        -7.468435263680067,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9999999999992322,
+        -0.0000012392207519524425
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-1",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f0/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-1"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-2",
+    "defaultTransform": {
+      "position": [
+        -318.5985765946119,
+        -6.379845504892414,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9999999999988185,
+        -0.0000015372439758291074
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-2",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f0/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-2"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-3",
+    "defaultTransform": {
+      "position": [
+        -318.6270213484125,
+        -14.00000091930273,
+        750
+      ],
+      "rotation": [
+        0,
+        0,
+        9.570907828491886e-7,
+        0.999999999999542
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-3",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f0/opening4",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-3"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-4",
+    "defaultTransform": {
+      "position": [
+        -316.54189082091244,
+        -10.734210526361998,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        2.418350455446448e-7,
+        0.9999999999999708
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-4",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f1/opening1",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-4"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-5",
+    "defaultTransform": {
+      "position": [
+        -315.89848492743266,
+        -7.468434899271777,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9999999999992322,
+        -0.0000012392207519524425
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-5",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f1/opening2",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-5"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.sky.dwelling.257.door-6",
+    "defaultTransform": {
+      "position": [
+        -317.39952284247465,
+        -6.0734931107769405,
+        753
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071064373797875,
+        -0.7071071249931404
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "main-house-8-house-257-door-6",
+    "originalCandidateBinding": "candidate.main-house-8.sky-v4/house-257/f1/opening3",
+    "package": "sky/main-island-r2",
+    "sourceInstanceId": "main-house-8-house-257-door-6"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.alien.shared-r2.entry-leaf",
+    "defaultTransform": {
+      "position": [
+        262.55,
+        334,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865476,
+        -0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "medical-reserve-14",
+    "originalCandidateBinding": "candidate.service.medical-reserve.door",
+    "package": "space/weiyang-service-r2",
+    "sourceInstanceId": "medical-reserve-14"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-1",
+    "defaultTransform": {
+      "position": [
+        418.125,
+        265.9375,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-1",
+    "originalCandidateBinding": "candidate.tremor.model1",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-1"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-10",
+    "defaultTransform": {
+      "position": [
+        415.84375,
+        312.125,
+        3.359375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-10",
+    "originalCandidateBinding": "candidate.tremor.model10",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-10"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-11",
+    "defaultTransform": {
+      "position": [
+        415.84375,
+        307.875,
+        3.359375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-11",
+    "originalCandidateBinding": "candidate.tremor.model11",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-11"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-12",
+    "defaultTransform": {
+      "position": [
+        415.578125,
+        310,
+        1.6875
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-12",
+    "originalCandidateBinding": "candidate.tremor.model12",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-12"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-13",
+    "defaultTransform": {
+      "position": [
+        415.578125,
+        310,
+        5.046875
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-13",
+    "originalCandidateBinding": "candidate.tremor.model13",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-13"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-14",
+    "defaultTransform": {
+      "position": [
+        468.0625,
+        322.5,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-14",
+    "originalCandidateBinding": "candidate.tremor.model14",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-14"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-15",
+    "defaultTransform": {
+      "position": [
+        468.0625,
+        325.5,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-15",
+    "originalCandidateBinding": "candidate.tremor.model15",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-15"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-16",
+    "defaultTransform": {
+      "position": [
+        468.3125,
+        324,
+        4.484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-16",
+    "originalCandidateBinding": "candidate.tremor.model16",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-16"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-17",
+    "defaultTransform": {
+      "position": [
+        468.3125,
+        324,
+        1.484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-17",
+    "originalCandidateBinding": "candidate.tremor.model17",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-17"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-18",
+    "defaultTransform": {
+      "position": [
+        502.75,
+        304.25,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-18",
+    "originalCandidateBinding": "candidate.tremor.model18",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-18"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-19",
+    "defaultTransform": {
+      "position": [
+        499.75,
+        304.25,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-19",
+    "originalCandidateBinding": "candidate.tremor.model19",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-19"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-2",
+    "defaultTransform": {
+      "position": [
+        421.375,
+        265.9375,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-2",
+    "originalCandidateBinding": "candidate.tremor.model2",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-2"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-20",
+    "defaultTransform": {
+      "position": [
+        501.25,
+        304.5,
+        2.484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-20",
+    "originalCandidateBinding": "candidate.tremor.model20",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-20"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-21",
+    "defaultTransform": {
+      "position": [
+        501.25,
+        304.5,
+        -0.515625
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-21",
+    "originalCandidateBinding": "candidate.tremor.model21",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-21"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-3",
+    "defaultTransform": {
+      "position": [
+        419.75,
+        265.6875,
+        2.609375
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-3",
+    "originalCandidateBinding": "candidate.tremor.model3",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-3"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-4",
+    "defaultTransform": {
+      "position": [
+        419.75,
+        265.6875,
+        -0.640625
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-4",
+    "originalCandidateBinding": "candidate.tremor.model4",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-4"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-5",
+    "defaultTransform": {
+      "position": [
+        420,
+        245.765625,
+        -3.15625
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-5",
+    "originalCandidateBinding": "candidate.tremor.model5",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-5"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-6",
+    "defaultTransform": {
+      "position": [
+        420.359375,
+        251.3125,
+        -1.015625
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-6",
+    "originalCandidateBinding": "candidate.tremor.model6",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-6"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.weiyang-tremor-r2.model-7",
+    "defaultTransform": {
+      "position": [
+        425.609375,
+        268.03125,
+        -14.765625
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "model-7",
+    "originalCandidateBinding": "candidate.tremor.model7",
+    "package": "space/weiyang-tremor-r2",
+    "sourceInstanceId": "model-7"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.alien.shared-r2.entry-leaf",
+    "defaultTransform": {
+      "position": [
+        249.45,
+        334,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "nav-backup-14",
+    "originalCandidateBinding": "candidate.service.nav-backup.door",
+    "package": "space/weiyang-service-r2",
+    "sourceInstanceId": "nav-backup-14"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.alien.shared-r2.entry-leaf",
+    "defaultTransform": {
+      "position": [
+        262.55,
+        354,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865476,
+        -0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "observation-lab-14",
+    "originalCandidateBinding": "candidate.service.observation-lab.door",
+    "package": "space/weiyang-service-r2",
+    "sourceInstanceId": "observation-lab-14"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.d07-pressure.left",
+    "defaultTransform": {
+      "position": [
+        256.93,
+        409.24,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "outfit-airlock-left",
+    "originalCandidateBinding": "candidate.weiyang.outfit.outfit-airlock-left",
+    "package": "space/weiyang-expedition-r3",
+    "sourceInstanceId": "outfit-airlock-left"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.d07-pressure.right",
+    "defaultTransform": {
+      "position": [
+        255.07,
+        409.24,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "outfit-airlock-right",
+    "originalCandidateBinding": "candidate.weiyang.outfit.outfit-airlock-right",
+    "package": "space/weiyang-expedition-r3",
+    "sourceInstanceId": "outfit-airlock-right"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.d09-hatch.leaf",
+    "defaultTransform": {
+      "position": [
+        237.1499999761581,
+        436.63000005722046,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1.0000000000000002
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "port-escort-cabin-17",
+    "originalCandidateBinding": "candidate.weiyang.port.escort-cabin-17",
+    "package": "space/weiyang-expedition-r3",
+    "sourceInstanceId": "port-escort-cabin-17"
+  },
+  {
+    "approvedBinding": null,
+    "assetId": "uw.space.d09-hatch.leaf",
+    "defaultTransform": {
+      "position": [
+        273.14999997615814,
+        436.63000005722046,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1.0000000000000002
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "enabled": false,
+    "instanceId": "port-expedition-cabin-17",
+    "originalCandidateBinding": "candidate.weiyang.port.expedition-cabin-17",
+    "package": "space/weiyang-expedition-r3",
+    "sourceInstanceId": "port-expedition-cabin-17"
+  }
+]

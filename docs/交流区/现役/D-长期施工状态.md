@@ -17,7 +17,7 @@
 |D10|D-P02 OFFLINE STABLE SELECTION / HOST HOLD|AB 63e534688实际编译62分片394放置131资产，39组328房室放置/19默认闭门户，38首件+7边界闭门；四舰各22近/8远，独立S同组，D07/08/09真实增量唯一互斥；9份d10-stable-station回执、原封闭版本保留|实际旧正典墙原子替换、完整S源消费/权限/气闸联锁/双访客及真实加载待总控AB_A64；D-P02离线包交付|
 |D11|INPUT DELIVERED / AB REVIEW|7c06e38d9 175源记录（14精确/50障碍/52动态/59 BSP）|只处理AB实际selector/geometry/state错误，不重造公共provider|
 |D12|LOCAL CONTENT + FRAME PASS / SPHERE HOLD|六区实际冻结GLB主落点→设施内舱→原路返→16m接带，8061m、53874支撑/净空对、161514扫掠、54/54闭门/开门射线，21,394候选帧样本+旧12锚5mm；原X04旧浮岛绕行保留|原旧H及E80/N64不动，新候选return仍在pad；接带终点只作实测；六区球面接续D18另验，AB权限/实际host待准入|
-|D13|HOLD|704冻结总选集，原候选资源数据仍有效|D06/10/12稳定版、D02/D07原替代互斥后形成D-P03；D|
+|D13|D-P03 LOCAL CONTENT STABLE / HOST HOLD|AB 63e534688 全量实际编译704分片、2537放置、813资产、2282资源哈希183.36MB、191禁用动态；11新增4移除、D06/10互斥、六parent×64 child、旧域/星台/封闭保持；D13八份可重复清单|D02原donor单列不叠D新版；六球面直拼实测拒绝，需C canonical合成；全量S及正式准入、实际PC/手机未验；D-P03离线内容交付|
 |D14|OFFLINE PASS|c4dca64d9 固定IR Apache2纯源码闭包、LICENSE/NOTICE/UPSTREAM|不引第二运行时；D|
 |D15|OFFLINE PASS|b597be274：实际复现旋转origin错误残差16216m和参考系环；修复后2×10000重定位、误差测试0，参考图环负例通过|生产GPU渲染坐标由AB接；D|
 |D16|OFFLINE PASS|c4dca64d9/913e7f90b 同一20Hz 6DoF积分、惯性、姿态、燃料、捕获；原三紧凑夹具通过|正式输入/权限与共享tick由AB|
