@@ -1,0 +1,285 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "registrySha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "assets": [
+    {
+      "pack": "c03-crystal-west-mine-cap",
+      "width": 5,
+      "height": 3.8,
+      "manifest": "public/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/c03-crystal-west-mine-cap.c03.chunk.json",
+      "manifestSha256": "768df82d220b57e6851db536ca290ab66f3038f9f93b05797ba9db1fb21973dd",
+      "dependencies": {
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/iron-brace.collider.v2.json": {
+          "sha256": "c74f3cafc56c70efe85c08734695c921af68361b0506afeb981daf4e28285bf8",
+          "bytes": 895,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/iron-brace-lod0-2bf97002d1c7.glb": {
+          "sha256": "2bf97002d1c7688ebbf0b0016564b3ea7945c57cf6fa30ded23165aad81a3bd7",
+          "bytes": 6180,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/rock-bulkhead.collider.v2.json": {
+          "sha256": "0b7cb793c0112abf10dd3553dfd9f228d0035b387396004735b7271f629908df",
+          "bytes": 428,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-mine-cap/rock-bulkhead-lod0-69c1e368fb30.glb": {
+          "sha256": "69c1e368fb302ad37c1b53851089ae53c0cc164955ae901ac5e38df85d0ca6ef",
+          "bytes": 3228,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "kind": "V"
+        }
+      },
+      "meshRayCount": 24,
+      "meshRayPassed": 24,
+      "noFloor": true
+    },
+    {
+      "pack": "c03-crystal-west-crystal-cap",
+      "width": 2,
+      "height": 7,
+      "manifest": "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/c03-crystal-west-crystal-cap.c03.chunk.json",
+      "manifestSha256": "81be2c3d33eff8247f9ee257dbde03cfefeb53501151da33fcca39e8edd47b20",
+      "dependencies": {
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace.collider.v2.json": {
+          "sha256": "b676f06417fdca61b97614f93a46f347f34de6289ca0fc33b0673c2a3867658d",
+          "bytes": 898,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb": {
+          "sha256": "e3d97060fa433a64f291a41a0aee01803a8caf05119307241460627ed6db69e8",
+          "bytes": 6180,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead.collider.v2.json": {
+          "sha256": "cb55d808f6018d91d2a5f27d16f4e3c26000c135b9e6783e8ca63d10b63ea186",
+          "bytes": 431,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb": {
+          "sha256": "038415759ee24a3a57f18a9e17958cf5b0bb68af6dc445bba613dbdaa7004a93",
+          "bytes": 3228,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "kind": "V"
+        }
+      },
+      "meshRayCount": 24,
+      "meshRayPassed": 24,
+      "noFloor": true
+    },
+    {
+      "pack": "c03-crystal-east-shared-cap",
+      "width": 3.4,
+      "height": 3.5,
+      "manifest": "public/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/c03-crystal-east-shared-cap.c03.chunk.json",
+      "manifestSha256": "e6833ca80165c41d5899d7a3ebb309e340afaba6c52edaaf84fe0b4e179d153f",
+      "dependencies": {
+        "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace.collider.v2.json": {
+          "sha256": "18d44128ef57e4556e8b1f5e4410bf85d04b256a147ac40f80462a5e004489b3",
+          "bytes": 897,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb": {
+          "sha256": "fd50c8c36a7e4cd0d3984ccfb370905cf868d7b20b7f27fa10289e3ff2dd64c1",
+          "bytes": 6180,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead.collider.v2.json": {
+          "sha256": "07c0f35101146b9415b1081b5724b6b4c8acb01deb28c888f067d52dc5e1c04e",
+          "bytes": 430,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb": {
+          "sha256": "182ec3dd51156fd45c23fb426b5cce7ea01fa7e405f9813ebddc3b9e78c73cd0",
+          "bytes": 3228,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "kind": "V"
+        }
+      },
+      "meshRayCount": 24,
+      "meshRayPassed": 24,
+      "noFloor": true
+    }
+  ],
+  "placements": [
+    {
+      "id": "c03-cap-west-mine",
+      "domainId": "underground/mine",
+      "ownerChunk": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+      "assetPack": "c03-crystal-west-mine-cap",
+      "localOrigin": [
+        0,
+        58.5,
+        0
+      ],
+      "worldOrigin": [
+        -97.4982166473867,
+        -29.1161922294108,
+        -91.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.6300283623657728,
+        0.7765721232536631
+      ],
+      "safeInsideWorld": [
+        -97.65281304130875,
+        -29.850085924019425,
+        -91.0
+      ],
+      "normalLocal": [
+        -1,
+        0,
+        0
+      ],
+      "scope": "domain-isolated; retain until approved original transfer, never automatic unlock"
+    },
+    {
+      "id": "c03-cap-west-crystal",
+      "domainId": "underground/crystal",
+      "ownerChunk": "uw.c.connected.r4-crystal-return-linked",
+      "assetPack": "c03-crystal-west-crystal-cap",
+      "localOrigin": [
+        0,
+        58.5,
+        0
+      ],
+      "worldOrigin": [
+        -97.4982166473867,
+        -29.1161922294108,
+        -91.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.6300283623657728,
+        0.7765721232536631
+      ],
+      "safeInsideWorld": [
+        -97.34362025346465,
+        -28.382298534802175,
+        -91.0
+      ],
+      "normalLocal": [
+        1,
+        0,
+        0
+      ],
+      "scope": "domain-isolated; retain until approved original transfer, never automatic unlock"
+    },
+    {
+      "id": "c03-cap-east-crystal",
+      "domainId": "underground/crystal",
+      "ownerChunk": "uw.c.connected.r4-crystal-return-linked",
+      "assetPack": "c03-crystal-east-shared-cap",
+      "localOrigin": [
+        24,
+        58.5,
+        0
+      ],
+      "worldOrigin": [
+        -92.55113204188098,
+        -5.631594001934815,
+        -91.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.6300283623657728,
+        0.7765721232536631
+      ],
+      "safeInsideWorld": [
+        -92.70572843580302,
+        -6.36548769654344,
+        -91.0
+      ],
+      "normalLocal": [
+        -1,
+        0,
+        0
+      ],
+      "scope": "domain-isolated; retain until approved original transfer, never automatic unlock"
+    },
+    {
+      "id": "c03-cap-east-mine",
+      "domainId": "underground/mine",
+      "ownerChunk": "uw.c.connected.r4-mine-return-west",
+      "assetPack": "c03-crystal-east-shared-cap",
+      "localOrigin": [
+        24,
+        58.5,
+        0
+      ],
+      "worldOrigin": [
+        -92.55113204188098,
+        -5.631594001934815,
+        -91.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.6300283623657728,
+        0.7765721232536631
+      ],
+      "safeInsideWorld": [
+        -92.39653564795893,
+        -4.89770030732619,
+        -91.0
+      ],
+      "normalLocal": [
+        1,
+        0,
+        0
+      ],
+      "scope": "domain-isolated; retain until approved original transfer, never automatic unlock"
+    }
+  ],
+  "closedDefault": true,
+  "allowedTransfer": false,
+  "reason": "original gate only; physical review seam not authority"
+}

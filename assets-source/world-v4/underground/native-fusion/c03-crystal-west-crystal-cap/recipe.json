@@ -1,0 +1,105 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "rock-bulkhead",
+      "mat": "rock",
+      "c": [
+        0,
+        0,
+        3.5
+      ],
+      "s": [
+        0.28,
+        2,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "iron-brace",
+      "mat": "iron",
+      "c": [
+        0,
+        -0.6,
+        3.425
+      ],
+      "s": [
+        0.36,
+        0.12,
+        6.85
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "iron-brace",
+      "mat": "iron",
+      "c": [
+        0,
+        0.6,
+        3.425
+      ],
+      "s": [
+        0.36,
+        0.12,
+        6.85
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "iron-brace",
+      "mat": "iron",
+      "c": [
+        0,
+        0,
+        0.4
+      ],
+      "s": [
+        0.36,
+        1.92,
+        0.14
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "iron-brace",
+      "mat": "iron",
+      "c": [
+        0,
+        0,
+        2.8
+      ],
+      "s": [
+        0.36,
+        1.92,
+        0.14
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "authority": "unbound",
+    "reason": "original crystal gate only; sealed non-authoritative seam",
+    "kind": "fixed-static",
+    "requiresNoExtraFloor": true
+  }
+}

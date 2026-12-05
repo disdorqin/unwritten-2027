@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.c03-crystal-west-mine-cap.shell.rock-bulkhead",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.14,
+        0.0,
+        -2.5
+      ],
+      "max": [
+        0.14,
+        3.8,
+        2.5
+      ]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # C 4.0 underground C6-fix offline handoff — 2026-12-05
 
+## C03/C04/C07 continuous chains and crystal boundary closure
+AB 094699806: four uninterrupted domain-local controller runs, mine 966.6096m/8061 frames, crystal 77m/636, river 1003.8396m/8282, palace 883.8m/7284; all grounded returns, height error 0. Real three shared bulkhead meshes, four scoped placements at the two forbidden mine/crystal seams: 72/72 ray hits and 4/4 controller rejects with safe inside footholds. Ship locked-door negative preserved. See c6-pre/c03-crystal-closures.json and c03-c04-c07-chains.json. Original crystal gate permissions, old ferry/shaft, story and actual domain transitions remain unmodified; no production mount.
+
 **C05 23栋可入性与门位姿真实修正：** [8原型/21门候选](c6-pre/c05-doors.json)、[实际AB控制器逐栋](c6-pre/c05-house-replay.json)。原叶GLB为开姿而旧C6 dynamic称闭门，修正为原GLB绕真实轴的独立开/闭world transform，门轴最小移位约0.049–0.062m；原mesh/原94块不变，新增候选禁止叠挂。八原型728角无静态盒互穿，200/200闭、200/200开实体射线。实际AB 094699806完整城市S+上层回廊修订，21栋逐栋42闭拒/42开通/21完整往返、13497帧、324非平面段；未执行原无改动整城路线。21几何可入（需授权），D两栋门已定向通过但全楼路线未验，0纯装饰；原门/候选互斥、默认闭、未绑定权威，新增铰链装饰及真实运行时同步需后续验证。
 
 **长期池入口：** [C-长期施工状态.md](C-长期施工状态.md)。C11 [九块闭合首件](c6-pre/c11-first-item.json)：原九块纳入两实物封闭，AB 094699806 编译67资产322实例、167资源hash、逆序编译相同、1027碰撞、322租约全部释放，2400点定向复验。仍禁止开启旧侧墙和真实宿主；C02开路选择及C18准入另验。

@@ -1,0 +1,1325 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "ref": "094699806cd90d698dc66f02861c52f8a56f0cf8",
+  "sourceRegistrySha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "interiorOverlaysSha256": "85f99386acbe8dc598b4aa66fc9b102aba672efb40b51781ec148742ffd6a821",
+  "chains": [
+    {
+      "taskId": "C03",
+      "id": "mine-full-loop-closed-crystal",
+      "domainId": "underground/mine",
+      "localPoints": [
+        [
+          0.6,
+          10.5,
+          0
+        ],
+        [
+          -24,
+          10.5,
+          0
+        ],
+        [
+          -72,
+          10.5,
+          0
+        ],
+        [
+          -120,
+          10.5,
+          0
+        ],
+        [
+          -168,
+          10.5,
+          0
+        ],
+        [
+          -184,
+          10.5,
+          0
+        ],
+        [
+          -184,
+          8,
+          0
+        ],
+        [
+          -184,
+          10.5,
+          0
+        ],
+        [
+          -168,
+          10.5,
+          0
+        ],
+        [
+          -168,
+          2.5,
+          0
+        ],
+        [
+          -168,
+          10.5,
+          0
+        ],
+        [
+          -168,
+          58.5,
+          0
+        ],
+        [
+          -120,
+          58.5,
+          0
+        ],
+        [
+          -72,
+          58.5,
+          0
+        ],
+        [
+          -24,
+          58.5,
+          0
+        ],
+        [
+          -0.75,
+          58.5,
+          0
+        ],
+        [
+          -24,
+          58.5,
+          0
+        ],
+        [
+          -24,
+          10.5,
+          0
+        ],
+        [
+          0.6,
+          10.5,
+          0
+        ],
+        [
+          39.7,
+          10.5,
+          0
+        ],
+        [
+          89,
+          10.5,
+          0
+        ],
+        [
+          89,
+          28,
+          0
+        ],
+        [
+          88,
+          28,
+          0
+        ],
+        [
+          88,
+          31.6,
+          0
+        ],
+        [
+          88,
+          38.6,
+          0
+        ],
+        [
+          84,
+          40,
+          0
+        ],
+        [
+          84,
+          54.6,
+          0
+        ],
+        [
+          88,
+          54.6,
+          0
+        ],
+        [
+          88,
+          58.5,
+          0
+        ],
+        [
+          24.75,
+          58.5,
+          0
+        ],
+        [
+          88,
+          58.5,
+          0
+        ],
+        [
+          88,
+          54.6,
+          0
+        ],
+        [
+          84,
+          54.6,
+          0
+        ],
+        [
+          84,
+          40,
+          0
+        ],
+        [
+          88,
+          38.65,
+          0
+        ],
+        [
+          88,
+          44.9,
+          0
+        ],
+        [
+          90,
+          44.9,
+          0
+        ],
+        [
+          88,
+          44.9,
+          0
+        ],
+        [
+          88,
+          46.1,
+          0
+        ],
+        [
+          88,
+          44.9,
+          0
+        ],
+        [
+          88,
+          38.6,
+          0
+        ],
+        [
+          88,
+          31.6,
+          0
+        ],
+        [
+          88,
+          28,
+          0
+        ],
+        [
+          89,
+          28,
+          0
+        ],
+        [
+          89,
+          10.5,
+          0
+        ],
+        [
+          39.7,
+          10.5,
+          0
+        ],
+        [
+          0.6,
+          10.5,
+          0
+        ]
+      ],
+      "metres": 966.6095943056458,
+      "pass": true,
+      "frames": 8061,
+      "maxHError": 0,
+      "final": {
+        "east": -50.404341716905485,
+        "north": -38.41849286753399,
+        "height": -91,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "segmentCount": 46
+    },
+    {
+      "taskId": "C03",
+      "id": "crystal-isolated-return",
+      "domainId": "underground/crystal",
+      "localPoints": [
+        [
+          0.75,
+          58.5,
+          0
+        ],
+        [
+          5,
+          58.5,
+          0
+        ],
+        [
+          5,
+          62.5,
+          0
+        ],
+        [
+          19,
+          62.5,
+          0
+        ],
+        [
+          19,
+          70.5,
+          0
+        ],
+        [
+          19,
+          62.5,
+          0
+        ],
+        [
+          19,
+          58.5,
+          0
+        ],
+        [
+          23.25,
+          58.5,
+          0
+        ],
+        [
+          19,
+          58.5,
+          0
+        ],
+        [
+          19,
+          62.5,
+          0
+        ],
+        [
+          5,
+          62.5,
+          0
+        ],
+        [
+          5,
+          58.5,
+          0
+        ],
+        [
+          0.75,
+          58.5,
+          0
+        ]
+      ],
+      "metres": 77,
+      "pass": true,
+      "frames": 636,
+      "maxHError": 0,
+      "final": {
+        "east": -97.34362025346465,
+        "north": -28.38229853480215,
+        "height": -91,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "segmentCount": 12
+    },
+    {
+      "taskId": "C04",
+      "id": "river-industrial-banks-falls-loop",
+      "domainId": "underground/mine-2",
+      "localPoints": [
+        [
+          8,
+          24,
+          0
+        ],
+        [
+          -24,
+          24,
+          0
+        ],
+        [
+          -72,
+          24,
+          0
+        ],
+        [
+          -72,
+          16,
+          0
+        ],
+        [
+          -72,
+          24,
+          0
+        ],
+        [
+          -72,
+          72,
+          0
+        ],
+        [
+          -24,
+          72,
+          0
+        ],
+        [
+          8,
+          72,
+          0
+        ],
+        [
+          40,
+          72,
+          0
+        ],
+        [
+          48.7,
+          72,
+          0
+        ],
+        [
+          53,
+          72,
+          0
+        ],
+        [
+          53,
+          76.5,
+          0
+        ],
+        [
+          53,
+          80.5,
+          0
+        ],
+        [
+          53,
+          82.3,
+          0
+        ],
+        [
+          53,
+          80.5,
+          0
+        ],
+        [
+          53,
+          76.5,
+          0
+        ],
+        [
+          53,
+          74.5,
+          0
+        ],
+        [
+          57.25,
+          74.5,
+          0
+        ],
+        [
+          56.5,
+          74.5,
+          0
+        ],
+        [
+          56.5,
+          76.3,
+          0
+        ],
+        [
+          57.5,
+          76.5,
+          0
+        ],
+        [
+          57.5,
+          86.5,
+          0
+        ],
+        [
+          68,
+          86.5,
+          0
+        ],
+        [
+          68,
+          74.5,
+          0
+        ],
+        [
+          66.75,
+          74.5,
+          0
+        ],
+        [
+          68,
+          74.5,
+          0
+        ],
+        [
+          68,
+          86.5,
+          0
+        ],
+        [
+          57.5,
+          86.5,
+          0
+        ],
+        [
+          57.5,
+          76.5,
+          0
+        ],
+        [
+          56.5,
+          76.3,
+          0
+        ],
+        [
+          56.5,
+          74.5,
+          0
+        ],
+        [
+          57.25,
+          74.5,
+          0
+        ],
+        [
+          53,
+          74.5,
+          0
+        ],
+        [
+          53,
+          76.5,
+          0
+        ],
+        [
+          53,
+          80.5,
+          0
+        ],
+        [
+          53,
+          82.3,
+          0
+        ],
+        [
+          53,
+          80.5,
+          0
+        ],
+        [
+          53,
+          76.5,
+          0
+        ],
+        [
+          53,
+          72,
+          0
+        ],
+        [
+          48.7,
+          72,
+          0
+        ],
+        [
+          40,
+          72,
+          0
+        ],
+        [
+          40,
+          120,
+          0
+        ],
+        [
+          40,
+          168,
+          0
+        ],
+        [
+          48.75,
+          168,
+          0
+        ],
+        [
+          50.25,
+          168,
+          0
+        ],
+        [
+          51.75,
+          168,
+          0
+        ],
+        [
+          53.25,
+          168,
+          0
+        ],
+        [
+          54.75,
+          168,
+          0
+        ],
+        [
+          56.25,
+          168,
+          0
+        ],
+        [
+          57.75,
+          168,
+          0
+        ],
+        [
+          59.25,
+          168,
+          0
+        ],
+        [
+          60.75,
+          168,
+          0
+        ],
+        [
+          62.25,
+          168,
+          0
+        ],
+        [
+          63.75,
+          168,
+          0
+        ],
+        [
+          65.25,
+          168,
+          0
+        ],
+        [
+          65.25,
+          169.5,
+          0
+        ],
+        [
+          65.25,
+          171,
+          0
+        ],
+        [
+          65.25,
+          172.5,
+          0
+        ],
+        [
+          66.75,
+          172.5,
+          0
+        ],
+        [
+          68.25,
+          172.5,
+          0
+        ],
+        [
+          69.75,
+          172.5,
+          0
+        ],
+        [
+          71.25,
+          172.5,
+          0
+        ],
+        [
+          71.25,
+          171,
+          0
+        ],
+        [
+          71.25,
+          172.5,
+          0
+        ],
+        [
+          69.75,
+          172.5,
+          0
+        ],
+        [
+          68.25,
+          172.5,
+          0
+        ],
+        [
+          66.75,
+          172.5,
+          0
+        ],
+        [
+          65.25,
+          172.5,
+          0
+        ],
+        [
+          65.25,
+          171,
+          0
+        ],
+        [
+          65.25,
+          169.5,
+          0
+        ],
+        [
+          65.25,
+          168,
+          0
+        ],
+        [
+          63.75,
+          168,
+          0
+        ],
+        [
+          62.25,
+          168,
+          0
+        ],
+        [
+          60.75,
+          168,
+          0
+        ],
+        [
+          59.25,
+          168,
+          0
+        ],
+        [
+          57.75,
+          168,
+          0
+        ],
+        [
+          56.25,
+          168,
+          0
+        ],
+        [
+          54.75,
+          168,
+          0
+        ],
+        [
+          53.25,
+          168,
+          0
+        ],
+        [
+          51.75,
+          168,
+          0
+        ],
+        [
+          50.25,
+          168,
+          0
+        ],
+        [
+          48.75,
+          168,
+          0
+        ],
+        [
+          40,
+          168,
+          0
+        ],
+        [
+          40,
+          216,
+          0
+        ],
+        [
+          8,
+          216,
+          0
+        ],
+        [
+          8,
+          168,
+          0
+        ],
+        [
+          8,
+          120,
+          0
+        ],
+        [
+          40,
+          120,
+          0
+        ],
+        [
+          72,
+          120,
+          0
+        ],
+        [
+          88,
+          120,
+          0
+        ],
+        [
+          88,
+          24,
+          0
+        ],
+        [
+          72,
+          24,
+          0
+        ],
+        [
+          40,
+          24,
+          0
+        ],
+        [
+          8,
+          24,
+          0
+        ]
+      ],
+      "metres": 1003.8396078054371,
+      "pass": true,
+      "frames": 8282,
+      "maxHError": 0,
+      "final": {
+        "east": 106.03731026551748,
+        "north": -52.5744377794594,
+        "height": -140,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "segmentCount": 93
+    },
+    {
+      "taskId": "C07",
+      "id": "palace-treasury-ship-guard-loop",
+      "domainId": "underground/palace",
+      "localPoints": [
+        [
+          14,
+          -120,
+          0
+        ],
+        [
+          14,
+          -72,
+          0
+        ],
+        [
+          -34,
+          -72,
+          0
+        ],
+        [
+          -82,
+          -72,
+          0
+        ],
+        [
+          -82,
+          -56.6,
+          0
+        ],
+        [
+          -94,
+          -56.6,
+          0
+        ],
+        [
+          -82,
+          -56.6,
+          0
+        ],
+        [
+          -82,
+          -72,
+          0
+        ],
+        [
+          -82,
+          -24,
+          0
+        ],
+        [
+          -82,
+          -12,
+          0
+        ],
+        [
+          -78.2,
+          -12,
+          0
+        ],
+        [
+          -82,
+          -12,
+          0
+        ],
+        [
+          -82,
+          -24,
+          0
+        ],
+        [
+          -34,
+          -24,
+          0
+        ],
+        [
+          14,
+          -24,
+          0
+        ],
+        [
+          14,
+          36,
+          0
+        ],
+        [
+          2.5,
+          36,
+          0
+        ],
+        [
+          2.5,
+          46.8,
+          0
+        ],
+        [
+          2.5,
+          77,
+          0
+        ],
+        [
+          7.5,
+          77,
+          0
+        ],
+        [
+          7.5,
+          80.2,
+          0
+        ],
+        [
+          7.5,
+          77,
+          0
+        ],
+        [
+          2.5,
+          77,
+          0
+        ],
+        [
+          2.5,
+          51,
+          0
+        ],
+        [
+          -11.5,
+          51,
+          0
+        ],
+        [
+          -11.5,
+          80,
+          0
+        ],
+        [
+          -11.5,
+          51,
+          0
+        ],
+        [
+          2.5,
+          51,
+          0
+        ],
+        [
+          16.5,
+          51,
+          0
+        ],
+        [
+          16.5,
+          80,
+          0
+        ],
+        [
+          16.5,
+          51,
+          0
+        ],
+        [
+          2.5,
+          51,
+          0
+        ],
+        [
+          2.5,
+          46.8,
+          0
+        ],
+        [
+          2.5,
+          36,
+          0
+        ],
+        [
+          14,
+          36,
+          0
+        ],
+        [
+          14,
+          -24,
+          0
+        ],
+        [
+          14,
+          -120,
+          0
+        ]
+      ],
+      "metres": 883.8,
+      "pass": true,
+      "frames": 7284,
+      "maxHError": 0,
+      "final": {
+        "east": 674.3837360930644,
+        "north": -141.63952773950254,
+        "height": -190,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "segmentCount": 36
+    }
+  ],
+  "negative": {
+    "id": "locked-ship-candidate",
+    "attempt": {
+      "pass": false,
+      "frames": 18,
+      "firstFailure": {
+        "segment": 1,
+        "goalLocal": [
+          -75.6,
+          -12,
+          0
+        ],
+        "goalWorld": [
+          798.5335439768031,
+          -76.22557508160482,
+          -190
+        ],
+        "final": {
+          "east": 798.9148817484776,
+          "north": -74.41530396823686,
+          "height": -190,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "horizontalError": 1.8500000000000303,
+        "heightError": 0,
+        "nextPoint": [
+          798.8891156828239,
+          -74.53761958400496
+        ],
+        "support": {
+          "colliderId": "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r5-palace-sealed-ship.shell.floor.i00:uw.c.native-fusion.r5-palace-sealed-ship.shell.floor:floor:1",
+          "canonicalId": "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r5-palace-sealed-ship.shell.floor.i00:uw.c.native-fusion.r5-palace-sealed-ship.shell.floor:floor:1",
+          "topH": -190,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "domainId": "underground/palace",
+          "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+          "instanceId": "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r5-palace-sealed-ship.shell.floor.i00",
+          "drop": 0.4300000000000068
+        },
+        "blockers": [
+          "uw.c.connected.r3-palace-sealed-ship.uw.c.native-fusion.r5-palace-sealed-ship.shell.locked-ship-gate.i00:uw.c.native-fusion.r5-palace-sealed-ship.shell.locked-ship-gate:block:0"
+        ]
+      },
+      "maxHError": 0
+    },
+    "blocked": true
+  },
+  "frontierNegatives": [
+    {
+      "id": "c03-cap-west-mine",
+      "safe": true,
+      "physical": true,
+      "blocked": true,
+      "result": {
+        "pass": false,
+        "frames": 14,
+        "firstFailure": {
+          "segment": 1,
+          "goalLocal": [
+            0.75,
+            58.5,
+            0
+          ],
+          "goalWorld": [
+            -97.34362025346465,
+            -28.382298534802175,
+            -91
+          ],
+          "final": {
+            "east": -97.6012809100014,
+            "north": -29.605454692483214,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "horizontalError": 1.2499999999999984,
+          "heightError": 0,
+          "nextPoint": [
+            -97.57551484434774,
+            -29.48313907671511
+          ],
+          "support": {
+            "colliderId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed.uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.floor.i00:uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.floor:floor:0",
+            "canonicalId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed.uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.floor.i00:uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.floor:floor:0",
+            "topH": -91,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "domainId": "underground/mine",
+            "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+            "instanceId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed.uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.floor.i00",
+            "drop": 0.4300000000000068
+          },
+          "blockers": [
+            "c03-cap-west-mine.uw.c.native-fusion.c03-crystal-west-mine-cap.shell.iron-brace.i00:uw.c.native-fusion.c03-crystal-west-mine-cap.shell.iron-brace:block:2",
+            "c03-cap-west-mine.uw.c.native-fusion.c03-crystal-west-mine-cap.shell.rock-bulkhead.i00:uw.c.native-fusion.c03-crystal-west-mine-cap.shell.rock-bulkhead:block:0"
+          ]
+        },
+        "maxHError": 0
+      }
+    },
+    {
+      "id": "c03-cap-west-crystal",
+      "safe": true,
+      "physical": true,
+      "blocked": true,
+      "result": {
+        "pass": false,
+        "frames": 14,
+        "firstFailure": {
+          "segment": 1,
+          "goalLocal": [
+            -0.75,
+            58.5,
+            0
+          ],
+          "goalWorld": [
+            -97.65281304130875,
+            -29.850085924019425,
+            -91
+          ],
+          "final": {
+            "east": -97.39515238477199,
+            "north": -28.626929766338385,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "horizontalError": 1.2499999999999984,
+          "heightError": 0,
+          "nextPoint": [
+            -97.42091845042566,
+            -28.74924538210649
+          ],
+          "support": {
+            "colliderId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.west.i00:uw.c.native-fusion.r5-crystal-return-linked.shell.west:floor:0",
+            "canonicalId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.west.i00:uw.c.native-fusion.r5-crystal-return-linked.shell.west:floor:0",
+            "topH": -91,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "domainId": "underground/crystal",
+            "chunkId": "uw.c.connected.r4-crystal-return-linked",
+            "instanceId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.west.i00",
+            "drop": 0.4300000000000068
+          },
+          "blockers": [
+            "c03-cap-west-crystal.uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace.i00:uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace:block:2",
+            "c03-cap-west-crystal.uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead.i00:uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead:block:0"
+          ]
+        },
+        "maxHError": 0
+      }
+    },
+    {
+      "id": "c03-cap-east-crystal",
+      "safe": true,
+      "physical": true,
+      "blocked": true,
+      "result": {
+        "pass": false,
+        "frames": 14,
+        "firstFailure": {
+          "segment": 1,
+          "goalLocal": [
+            24.75,
+            58.5,
+            0
+          ],
+          "goalWorld": [
+            -92.39653564795893,
+            -4.89770030732619,
+            -91
+          ],
+          "final": {
+            "east": -92.65419630449568,
+            "north": -6.120856465007227,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "horizontalError": 1.2499999999999967,
+          "heightError": 0,
+          "nextPoint": [
+            -92.62843023884201,
+            -5.998540849239123
+          ],
+          "support": {
+            "colliderId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.east.i00:uw.c.native-fusion.r5-crystal-return-linked.shell.east:floor:0",
+            "canonicalId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.east.i00:uw.c.native-fusion.r5-crystal-return-linked.shell.east:floor:0",
+            "topH": -91,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "domainId": "underground/crystal",
+            "chunkId": "uw.c.connected.r4-crystal-return-linked",
+            "instanceId": "uw.c.connected.r4-crystal-return-linked.uw.c.native-fusion.r5-crystal-return-linked.shell.east.i00",
+            "drop": 0.4300000000000068
+          },
+          "blockers": [
+            "c03-cap-east-crystal.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace.i00:uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace:block:2",
+            "c03-cap-east-crystal.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead.i00:uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead:block:0"
+          ]
+        },
+        "maxHError": 0
+      }
+    },
+    {
+      "id": "c03-cap-east-mine",
+      "safe": true,
+      "physical": true,
+      "blocked": true,
+      "result": {
+        "pass": false,
+        "frames": 14,
+        "firstFailure": {
+          "segment": 1,
+          "goalLocal": [
+            23.25,
+            58.5,
+            0
+          ],
+          "goalWorld": [
+            -92.70572843580302,
+            -6.365487696543436,
+            -91
+          ],
+          "final": {
+            "east": -92.44806777926627,
+            "north": -5.142331538862399,
+            "height": -91,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "horizontalError": 1.2499999999999967,
+          "heightError": 0,
+          "nextPoint": [
+            -92.47383384491994,
+            -5.264647154630503
+          ],
+          "support": {
+            "colliderId": "uw.c.connected.r4-mine-return-west.uw.c.native-fusion.r4-mine-return-west.shell.walk.i00:uw.c.native-fusion.r4-mine-return-west.shell.walk:floor:0",
+            "canonicalId": "uw.c.connected.r4-mine-return-west.uw.c.native-fusion.r4-mine-return-west.shell.walk.i00:uw.c.native-fusion.r4-mine-return-west.shell.walk:floor:0",
+            "topH": -91,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "domainId": "underground/mine",
+            "chunkId": "uw.c.connected.r4-mine-return-west",
+            "instanceId": "uw.c.connected.r4-mine-return-west.uw.c.native-fusion.r4-mine-return-west.shell.walk.i00",
+            "drop": 0.4300000000000068
+          },
+          "blockers": [
+            "c03-cap-east-mine.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace.i00:uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace:block:2",
+            "c03-cap-east-mine.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead.i00:uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead:block:0"
+          ]
+        },
+        "maxHError": 0
+      }
+    }
+  ],
+  "closuresSha256": "f15ff9c6d7b8d4f24ef6bec709305f9402133f1382867f1ba2cbb1d1ceff719e",
+  "scope": "one continuous actual AB 60Hz controller per chain; retained all original selected chunks for each same domain and actual new interior S, no cross-domain transfer or new cart/boat/shaft/ship authority"
+}
