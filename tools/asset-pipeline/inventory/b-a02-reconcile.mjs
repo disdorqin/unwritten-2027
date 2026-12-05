@@ -49,6 +49,7 @@ const productionSources = inventory.entries
   .filter((entry) => entry.status === 'production-import-reachable')
   .map((entry) => ({
     path: entry.assetId,
+    role: entry.assetId === inventory.entry ? 'production-entry' : 'production-reachable-builder-source',
     sourceRevision: entry.sourceRevision,
     kind: entry.kind,
     renderMount: entry.renderMount,
@@ -95,6 +96,8 @@ const report = {
   counts: {
     legacyTypeScriptFiles: inventory.totals.tsFiles,
     productionReachableTypeScriptModules: productionSources.length,
+    productionEntryModule: inventory.entry,
+    productionReachableBuilderSources: productionSources.filter((entry) => entry.role === 'production-reachable-builder-source').length,
     nonProductionReachableTypeScriptModules: inventory.entries.length - productionSources.length,
     glbGltfFiles: inventory.totals.glbGlftAssets,
     candidateRegistryAssets: candidates.length,
@@ -103,7 +106,7 @@ const report = {
     candidateDomains: [...new Set(registry.chunks.map((chunk) => chunk.domainId))],
     activityBindings: activityMap.bindings.length,
   },
-  scopeNote: 'Production-reachable is a static TypeScript import-graph property, not a count of unique historical models or proof that every module mounts. Candidate registry rows are unique assets; placements, GLB files, and modules have separate denominators.',
+  scopeNote: 'Production-reachable is a static TypeScript import-graph property, not a count of unique historical models or proof that every module mounts. The historical 760 denominator excludes the single root entry module: 761 reachable modules = 1 entry + 760 builder/source modules. Candidate registry rows are unique assets; placements, GLB files, and modules have separate denominators.',
   acceptanceNote: 'Mounted/loaded status never implies walkable support, a legal return path, server authority acceptance, cross-client state, or hardware performance. Preserve blocked and unverified rows as such.',
   productionSources,
   candidateAssets: candidates,
@@ -125,6 +128,9 @@ const report = {
 
 if (productionSources.length !== inventory.totals.productionReachable) {
   throw new Error(`production source count mismatch: rows=${productionSources.length}, summary=${inventory.totals.productionReachable}`);
+}
+if (!productionSources.some((entry) => entry.path === inventory.entry) || report.counts.productionReachableBuilderSources !== productionSources.length - 1) {
+  throw new Error('production entry / builder-source denominator mismatch');
 }
 if (candidates.length !== Object.keys(registry.sharedAssets).length) {
   throw new Error(`candidate asset count mismatch: rows=${candidates.length}`);

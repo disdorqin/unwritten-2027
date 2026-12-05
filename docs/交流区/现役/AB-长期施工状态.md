@@ -8,7 +8,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A33。A01 VERIFIED；A02 PARTIAL；A03 PARTIAL；A33 PARTIAL。已修复clear() active lease泄漏并重构shared inflight为per-consumer取消；两个消费方只取消一个则另一可完成，最后取消才abort/removes资源，generation推进取消旧批。PlayCanvas Asset事件级fixture通过；真实应用/浏览器、多域往返仍未验。
+- Current batch: A02 reconciliation follow-up。任务书的760计数已精确对齐：761条入口可达TS模块=1个`town-entry.ts`入口+760个builder/source模块。A02仍PARTIAL，因为3个registry source未被静态识别为生产可达，且捕获酒馆GLB无TS source path，需要对捕获来源做明确 crosswalk；不抬高正式入口/玩法状态。A33本轮同时完成cleanup+consumer取消修复，仍待真实浏览器域往返验收。
 
 ## 当前可核事实（不是整项收工）
 
@@ -17,7 +17,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - 旧六态快照backend标注softwareRendering=true、hardwarePerformance=not measured；不得作为PC/手机性能结果。
 - 当前activity map有15 bindings，但文件内明确标为prepared-only；不等于15项玩法已接线。
 - 六态源：`assets-source/world-v4/legacy/runtime/legacy-world-six-state.json`；玩法映射：`assets-source/world-v4/legacy/runtime/b-activity-port-map.json`；历史实走与实际修复：`docs/交流区/现役/4.0-B-R06-R07-活动映射与M12实游账.md`。
-- A02实证生成器`tools/asset-pipeline/inventory/b-a02-reconcile.mjs`读取现有B清单，不重捕获资产。独立静态图结果：1023个legacy TS文件，761个production-import-reachable模块（不是761个GLB/唯一资产；与任务书的“760”口径有1项差异，须以路径清单解释而非改数字）；非production 262；全仓GLB/GLTF 102；当前4.0 registry 39资产/39 placement/12 chunk/6域；15 activity bindings仍prepared-only。逐条源清单和交叉台账在未跟踪证据`.evidence/world-v4/legacy/a02-inventory-2026-12-05.json`及`a02-reconciliation-2026-12-05.json`。
+- A02实证生成器`tools/asset-pipeline/inventory/b-a02-reconcile.mjs`读取既有B清单，不重捕获资产。静态入口图结果：1023个legacy TS文件、761个reachable模块（1个`town-entry.ts`+任务书口径760个builder/source）；非production 262；全仓GLB/GLTF 102；当前4.0 registry 39资产/39 placement/12 chunk/6域；15 activity bindings仍prepared-only。逐条源清单和交叉台账在未跟踪证据`.evidence/world-v4/legacy/a02-inventory-2026-12-05.json`及`a02-reconciliation-2026-12-05.json`。
 - A02 unresolved crosswalk：`tavern-captured`资产无TS `source.path`（捕获场景路径为独立GLB）；front-ridge与starport两源当前被静态工具识别为test-only；`mounted-original-town-walk.ts`是candidate-branch-or-unwired。不能因registry里有placement而抬升旧生产入口状态。12 chunks中5 mounted、7 blocked，所有chunk的六态traversal/authority均未验证；15活动绑定均prepared-only。以上阻止A02 VERIFIED，后续应按真实捕获/入口证据逐条补齐。
 - 本工包验证：`node --check tools/asset-pipeline/inventory/b-a02-reconcile.mjs`通过；reconcile一致性断言通过；schema及编译器回归12/12通过（owner/dependency冲突负例包含在内）。
 - A03本工包实现：`EngineHost.deferCleanup()`由共享`CleanupScope`持有，严格LIFO、幂等、逐项容错；candidate与vertical-slice在pagehide调用唯一host.destroy，启动异常也销毁部分构造host。输入桥、presence、远端avatar、渲染/材质、DomainLoader各域、地形S lease、容器和调试全局均注册回收；避免清理用户3.x入口。
@@ -30,7 +30,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |ID|依赖|实际状态|任务定义（短摘）|证据/责任边界|下一步|
 |---|---|---|---|---|
 |A01|—|VERIFIED|核原工作树、当前Git、远端、合并祖先、证据与现有编译器；接收8a5bffd9e/ef7bdcba0，保原A/C/D|M12 §当前联合候选指针；git fetch origin v4-legacy-migration（远端=HEAD）；243d5a0c0为HEAD祖先；tracked clean；C/D当前SHA只读核对|按依赖选下一个可执行工包|
-|A02|A01|DOING|冻结旧世界清单：760生产reachable的历史盘点→真实当前builder/域/活动/资源账，复用39资产及消费捕获|assets-source/world-v4/legacy/legacy-world.registry.json；runtime/legacy-world-six-state.json；runtime/b-activity-port-map.json；现状账仅12块/39资产/39放置，不足760历史reachable盘点|梳理760历史reachable builder→入口/域/资源/活动来源并与39资产/六态逐条关联|
+|A02|A01|PARTIAL|冻结旧世界清单：760生产reachable的历史盘点→真实当前builder/域/活动/资源账，复用39资产及消费捕获|`b-a02-reconcile.mjs`证实761 reachable modules=1 entry+760 source modules，并关联39 asset placements/12 chunk/6 domain/15 prepared activity; exceptions in current facts|逐项交叉捕获GLB source与3个registry source的实际入口、builder、domain及当前六态，不把candidate-only升级production|
 |A03|A01|PARTIAL|将真实候选入口与测试入口统一；抽取唯一host生命周期，3.x正式入口保留|bootstrap已有单Application创建；本批补LIFO host-owned cleanup、两个候选pagehide和异常teardown；check及runtime36/36|真实浏览器pagehide卸载/重进、资源计数及3.x入口保留实测|
 |A11|A01|PARTIAL|将D14精确支撑、C实际连续坡/邻层以已有surface/S-only接口消费；选择真实承重mesh|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
