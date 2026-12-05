@@ -1,0 +1,121 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceD": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+  "originalD": "347130b692850a2eddbf96604f6b12193d0b8faf",
+  "doors": [
+    {
+      "id": "c-annex-house-220-door-0",
+      "home": "house-220",
+      "leafSha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+      "jambSha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    },
+    {
+      "id": "c-annex-house-246-door-0",
+      "home": "house-246",
+      "leafSha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    },
+    {
+      "id": "c-annex-house-246-door-1",
+      "home": "house-246",
+      "leafSha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+      "jambSha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    },
+    {
+      "id": "c-annex-house-246-door-2",
+      "home": "house-246",
+      "leafSha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+      "jambSha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    },
+    {
+      "id": "c-annex-house-246-door-3",
+      "home": "house-246",
+      "leafSha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+      "jambSha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    },
+    {
+      "id": "c-annex-house-246-door-4",
+      "home": "house-246",
+      "leafSha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "sampledAngles": 91,
+      "collisionAngles": [],
+      "rayCount": 60,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "candidateOnly": true,
+      "enabled": false,
+      "scope": "exact pinned GLB bytes; 1 degree sampled leaf sweep vs old C inset S, actual mesh closed/open rays through aperture, not full controller"
+    }
+  ],
+  "houses": [
+    {
+      "house": "house-220",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 16,
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    {
+      "house": "house-246",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 17,
+        "lower": 0,
+        "upper": 0
+      }
+    }
+  ],
+  "admission": "HOLD: whole-house stair approach and landing connections still fail D exact route; no state binding or production registry change"
+}
