@@ -1,0 +1,65 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceD": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+  "verifierD": "bc573f2833bbfc31a540a5831db208d831adaae7",
+  "controllerReceiptSha256": "14ff6d70ca57719441584d28424056750b1f33b889607ff14b8fb20bbfef436f",
+  "offsetReceiptSha256": "89a8fde1482c9d3fbac861f9e802a85bfb5145ad3b4baf7dfad9976a40b731f8",
+  "rows": [
+    {
+      "house": "house-220",
+      "originalOffsetPathProof": [
+        3840,
+        8910
+      ],
+      "originalOffsetPathFailure": null,
+      "ABFlatLegPathProof": null,
+      "ABFlatLegPathFailure": [
+        "sweep",
+        false,
+        [
+          77.85541902495831,
+          9.99091723309563,
+          0.24000000000000005
+        ],
+        [
+          0.7071067811866228,
+          0.7071067811864721,
+          0
+        ],
+        0.0707106781186633,
+        0.06765155063579759
+      ],
+      "bodyHeight": 1.8,
+      "radius": 0.27
+    },
+    {
+      "house": "house-246",
+      "originalOffsetPathProof": [
+        4320,
+        9918
+      ],
+      "originalOffsetPathFailure": null,
+      "ABFlatLegPathProof": null,
+      "ABFlatLegPathFailure": [
+        "sweep",
+        false,
+        [
+          97.26030761360384,
+          16.20316234273391,
+          0.24000000000000005
+        ],
+        [
+          -0.7071067811866187,
+          0.7071067811864764,
+          0
+        ],
+        0.07487012977269802,
+        0.012361157298164204
+      ],
+      "bodyHeight": 1.8,
+      "radius": 0.27
+    }
+  ],
+  "scope": "actual real mesh exact finite sweep at 1.8m body height; preserves D previous 1.7m evidence"
+}
