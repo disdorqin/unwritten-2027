@@ -77,6 +77,25 @@ test('A13 source BSP convex cell provides exact transformed floor and body clip 
     cells: parseSourceBspCellMap({ frame: 'source ENH metres', cellSizeENH: [2, 2, 2], cells: [{ cell: [0, 0, -1], brushIds: [99] }] }),
     cell: [0, 0, -1], assembly: { translationENH: [0, 0, 0], yawRadians: 0 } }), /missing world brush/);
 });
+
+test('A13 source BSP cell can be S-only leased and released without a visual asset', () => {
+  const collision = { kind: 'source-bsp-convex-halfspaces', space: 'ENH source datum, metre; inside dot(n,p)<=d',
+    planes: [[0, 0, 1, 0], [0, 0, -1, 1], [1, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 0, brushes: [{ brush: 42, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }] };
+  const cells = { frame: 'source ENH metres', cellSizeENH: [2, 2, 2], cells: [{ cell: [0, 0, -1], brushIds: [42] }] };
+  const support = new SupportIndex();
+  const registry = new SupportResourceRegistry(support, async () => { throw new Error('visual/fetch path must not be used'); });
+  const lease = registry.acquireSourceBspCell({ assetId: 'ship-clip', revision: 'r1', uri: '/models/ship-clip.glb',
+    domainId: 'ship', chunkId: 'ship-room', instanceId: 'ship-place-1', cell: [0, 0, -1],
+    assembly: { translationENH: [10, 20, 5], yawRadians: 0 } }, { collision, cells });
+  assert.equal(registry.activeLeaseCount, 1);
+  assert.equal(lease.colliderIds.length, 0);
+  assert.equal(support.query({ east: 10.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' })?.surfaceId, lease.surfaceIds[0]);
+  assert.equal(registry.releaseDomain('ship'), 1);
+  assert.equal(registry.activeLeaseCount, 0);
+  assert.equal(support.query({ east: 10.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' }), null);
+  assert.equal(lease.release(), false, 'domain release makes stale cell leases inert');
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {

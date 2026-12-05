@@ -1,6 +1,7 @@
 import { parseCollisionSidecar, toSupportColliders, type CollisionSidecar } from './collision-sidecar';
 import type { SupportCollider, SupportIndex } from './support';
 import type { Transform } from '../../../shared/world-v4/schema';
+import { createSourceBspCellProvider, parseSourceBspCellMap, parseSourceBspCollision } from './source-bsp';
 
 export interface SupportResourceSpec {
   assetId: string;
@@ -20,6 +21,13 @@ export interface SupportResourceLease {
   readonly colliderIds: readonly string[];
   readonly surfaceIds: readonly string[];
   release(): boolean;
+}
+
+export interface SourceBspSupportCellSpec extends Omit<SupportResourceSpec, 'transform'> {
+  cell: readonly [east: number, north: number, height: number];
+  assembly: { translationENH: readonly [east: number, north: number, height: number]; yawRadians: number };
+  roomId?: string;
+  layerId?: string;
 }
 
 /** Independent S-only resource path for shared housing/terrain support. It
@@ -90,6 +98,40 @@ export class SupportResourceRegistry {
         for (const release of surfaceLeases.splice(0)) release();
         this.leases.delete(key);
         this.releaseSidecarRef(cacheKey);
+        return true;
+      },
+    };
+    this.leases.set(key, lease);
+    return lease;
+  }
+
+  /**
+   * Lease one exact BSP S cell independently from its visual GLB. Caller owns
+   * source fetching/hash verification; this registry owns only provider
+   * validation, SupportIndex registration and placement-scoped release.
+   */
+  acquireSourceBspCell(spec: SourceBspSupportCellSpec, source: { collision: unknown; cells: unknown }): SupportResourceLease {
+    if (!spec.assetId || !spec.revision || !spec.uri || !spec.domainId || !spec.chunkId || !spec.instanceId) {
+      throw new Error('BSP S-only resource requires asset/revision/uri/domain/chunk/instance identity');
+    }
+    if (spec.signal?.aborted) throw new Error('BSP S-only resource request aborted before registration');
+    const key = JSON.stringify([spec.assetId, spec.revision, spec.uri, spec.domainId, spec.chunkId,
+      spec.instanceId, 'source-bsp-cell', spec.cell]);
+    if (this.leases.has(key)) throw new Error(`BSP S-only placement lease already exists: ${spec.instanceId}/${spec.cell.join(',')}`);
+    const collision = parseSourceBspCollision(source.collision);
+    const cells = parseSourceBspCellMap(source.cells);
+    const provider = createSourceBspCellProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
+      collision, cells, cell: spec.cell, assembly: spec.assembly, roomId: spec.roomId, layerId: spec.layerId });
+    if (spec.signal?.aborted) throw new Error('BSP S-only resource request aborted during validation');
+    const releaseSurface = this.support.registerSurface(provider);
+    let released = false;
+    const lease: SupportResourceLease = {
+      key, colliderIds: [], surfaceIds: [provider.id],
+      release: () => {
+        if (released || this.leases.get(key) !== lease) return false;
+        released = true;
+        releaseSurface();
+        this.leases.delete(key);
         return true;
       },
     };
