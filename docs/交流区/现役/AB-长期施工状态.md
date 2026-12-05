@@ -4,8 +4,8 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- HEAD at A03 batch start: `094699806cd90d698dc66f02861c52f8a56f0cf8`（A02状态回执）。本批完成后更新。
-- Remote check at batch start: `origin/v4-legacy-migration`与HEAD一致；A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先。保留所有既有untracked证据与探针，不清理。
+- HEAD: `cd9ad578a6779b1908292bbe7bd122987b16f7f8`（A33 registry teardown batch），origin/v4-legacy-migration同步。
+- Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `b766334ff69489334ffaaa7289e24f087c0ef349`，D `be299f9859a52ff6131b6b968cbe8ff3e5b03cb1`；两边均有进行中的未跟踪交付，未修改。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
 - Current batch: A33。A01 VERIFIED；A02 PARTIAL；A03 PARTIAL；A33 PARTIAL。A33发现并修复`ContainerRegistry.clear()`在lease>0时unload被拒、随后清空owner map而遗留真实Asset/entity的漏洞；补有界单测。共享inflight多consumer取消/真实浏览器往返继续未验。
@@ -92,3 +92,4 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A86|A85,USER_APPROVAL|HOLD_RELEASE|总控批准后按正式部署文档串行审合integration→release→线上，验证旧存档/实际入口/回退|待启动|按依赖选下一个可执行工包|
 
 更新规则：只在提交/push后回填HEAD与证据；PARTIAL不得升VERIFIED，候选权限、跨域accepted、硬件FPS需各自对应实证。
+
