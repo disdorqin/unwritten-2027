@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `984be7bf711c669e19345144cd743e4de2fe0a6f` (A34 per-LOD SHA-256 is regenerated into the canonical legacy registry and consumed by physical-resource identity; pushed to `origin/v4-legacy-migration`).
+- Functional candidate HEAD: `0d206681a6bc4dda9822bde9cfcef779576fc909` (A11 traversal readiness now requires an actual clear SupportIndex landing; A34 hashed physical resources remain integrated; pushed to `origin/v4-legacy-migration`).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读HEAD（2026-12-05）：C `413cb8452dea5a8c731ad5ed683966b8cdee30e2`，D `95279fe26b1c518900f2f24264343362238b0af1`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
