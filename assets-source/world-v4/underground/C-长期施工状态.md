@@ -19,7 +19,7 @@
 | C14 | OFFLINE_PASS | b766334ff 实际TS；三profile固定网格与重复；见space-terrain-lab |
 | C15 | OFFLINE_PASS | b766334ff 实际上游WASM，Worker转移与确定性 |
 | C16 | OFFLINE_PASS | b766334ff 36独立进程，父覆盖/取消/旧六域；未测真实游戏性能 |
-| C17 | OFFLINE_PASS | C-P03 canonical v2，8/8，真实surface/normal/mesh、双邻角点0、原6域保护，18进程P95 CJ 12.11–14.66ms，167476B/块；D/AB正式frame、浏览器/渲染另验 |
+| C17 | OFFLINE_PASS / SITE_SEAM_R3_PASS / HOST_HOLD | canonical v2原8/8；R3固定D 262cf8998六实际登陆区，384原GLB/S/NPY精确核验，原80.162m差值经真实过渡环内外接缝≤0.269mm；357120过渡三角面、21原POI引用不改，六区+原回归14/14；互斥V/S选择key/代次/边界ready，35°仅测试策略，部分面最大52.97°不可宣称可走；固定L12边界、旧六域不改、mountAllowed=false。D/AB正式frame、父覆盖、浏览器/渲染与硬件另验 |
 | C18 | BLOCKED | AB_A61 + 总控隔离首件授权，正式host/双访客/25s原返程未验 |
 | C19 | BLOCKED | C12 + AB_A62/逐域授权 |
 | C20 | BLOCKED | C17/C19/AB_A83及硬件验收 |
