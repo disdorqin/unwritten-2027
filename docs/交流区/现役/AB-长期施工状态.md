@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `d4bbd2c5d42ba7dbbebcf69a7fe7c075dad6d60d` (`d4bbd2c` real Q1 tavern door/stair entry and return on the Q1/Q2 runtime candidate; pushed to `v4-legacy-migration`).
+- Functional code candidate: `ef49942fe2a2b861e542c38952b3548161feffab` (A41 overlapping stream/shader loading-phase leases; pushed). Latest status-only commit before this pointer correction: `7ab3dd4a0df626dfff87a09c458ca7f093ecc758`. The earlier `d4bbd2c` remains the real Q1 tavern entry/return test commit.
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读HEAD（本轮实查并与origin核对）：C `ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7`（C17 compose six immutable authored landing charts with canonical sphere seams），D `667dde555994aaa46b71c699c5d25a25416eec80`（D19 validate closed real hull terminal motion and reject missing hull witness）；两边均有大量未跟踪在飞资产/证据，未修改。未发现固定总控receipt，A61/A62/A63/A64/A65/A71/A74仍按WAIT处理。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
