@@ -1,0 +1,56 @@
+{
+  "_note": "SYNTHETIC-FIXTURE-NOT-A-REAL-DEVICE — schedules/flags only, no measured compile/upload trace",
+  "materials": [
+    {
+      "materialId": "tavern-oak-fixed",
+      "pass": "forward",
+      "alpha": "opaque",
+      "lightCount": 3,
+      "shadows": true,
+      "clusteredLighting": true,
+      "vertexFeatures": ["uv2"],
+      "textureSlots": ["diffuse", "lightmap"],
+      "shaderChunksVersion": "2.24",
+      "workingSet": "current"
+    },
+    {
+      "materialId": "tavern-pine-fixed",
+      "pass": "forward",
+      "alpha": "opaque",
+      "lightCount": 3,
+      "shadows": true,
+      "clusteredLighting": true,
+      "vertexFeatures": ["uv2"],
+      "textureSlots": ["diffuse", "lightmap"],
+      "shaderChunksVersion": "2.24",
+      "workingSet": "current"
+    },
+    {
+      "materialId": "forest-tree-instanced",
+      "pass": "forward",
+      "alpha": "test",
+      "lightCount": 3,
+      "shadows": true,
+      "clusteredLighting": true,
+      "vertexFeatures": ["instancing", "uv2"],
+      "textureSlots": ["diffuse"],
+      "shaderChunksVersion": "2.24",
+      "workingSet": "current"
+    },
+    {
+      "materialId": "custom-water-no-wgsl",
+      "pass": "forward",
+      "alpha": "blend",
+      "lightCount": 3,
+      "shadows": false,
+      "clusteredLighting": true,
+      "vertexFeatures": [],
+      "textureSlots": ["normal"],
+      "customChunks": true,
+      "shaderChunksVersion": "2.24",
+      "glslChunksDeclared": true,
+      "wgslChunksDeclared": false,
+      "workingSet": "predicted"
+    }
+  ]
+}
