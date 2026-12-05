@@ -68,3 +68,21 @@ test('terrain cache fingerprint requires every real registry source digest and c
   delete changed.sharedAssets[LEGACY_TOWN_TERRAIN_SOURCES[1]!];
   assert.equal(legacyTownTerrainSourceRevision(changed), undefined, 'incomplete provenance disables caching');
 });
+
+test('legacy town source sampler remains available when persistent cache fails or lacks a version', async () => {
+  const canonical = sampleTerrainGrid();
+  const failingCache: TerrainSampleCache = {
+    async get() { throw new Error('simulated IndexedDB quota/transaction failure'); },
+    async put() { throw new Error('simulated quota exceeded'); },
+  };
+  const onFailure = await prepareLegacyTownTerrainSamples({ cache: failingCache, sourceRevision: 'valid-source' });
+  assert.equal(onFailure.cacheHit, false);
+  assert.deepEqual(onFailure.samples.elevation, canonical.elevation);
+  assert.deepEqual(onFailure.samples.surfaces, canonical.surfaces);
+
+  const cache = new MemoryCache();
+  const unversioned = await prepareLegacyTownTerrainSamples({ cache });
+  assert.equal(unversioned.cacheHit, false);
+  assert.equal(cache.putCount, 0, 'unversioned source data must never create reusable persistent bytes');
+  assert.deepEqual(unversioned.samples.elevation, canonical.elevation);
+});
