@@ -30,29 +30,49 @@ export interface RenderProfile {
 
 export interface FrameSample {
   frame: number;
-  cpuMs: number;
+  /** Interval between PlayCanvas application ticks; includes time outside engine. */
+  frameMs: number;
+  /** PlayCanvas update and render CPU phases, sampled after frameend. */
+  cpuUpdateMs: number;
+  cpuRenderMs: number;
   gpuMs: number | null;
   draws: number;
-  triangles: number;
+  triangles: number | null;
+  vramBytes: number | null;
   t: number;
 }
 
 export interface PerfSummary {
   backend: string;
-  software: boolean;
+  /** null means the browser/backend did not expose a classifiable renderer. */
+  software: boolean | null;
   frames: number;
+  frameMs: { p50: number; p95: number; p99: number; max: number };
+  cpuUpdateMs: { p50: number; p95: number; p99: number; max: number };
+  cpuRenderMs: { p50: number; p95: number; p99: number; max: number };
+  /** Backward-compatible alias for CPU update time; not whole-frame time. */
   cpuMs: { p50: number; p95: number; p99: number; max: number };
   gpuMs: { p50: number; p95: number; p99: number; max: number } | null;
   draws: number;
-  triangles: number;
+  triangles: number | null;
+  vramBytes: number | null;
   /** True PC 60FPS / mobile 30FPS gate can only be judged on real hardware. */
   targetEvaluable: boolean;
 }
 
-export function isSoftwareBackend(device: GraphicsDevice): boolean {
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  const renderer = String((device as unknown as { renderer?: string }).renderer ?? '');
-  return /swiftshader|llvmpipe|software/i.test(renderer) || /headlesschrome/i.test(ua);
+export function isSoftwareBackend(device: GraphicsDevice): boolean | null {
+  const raw = device as unknown as { renderer?: string; gl?: WebGL2RenderingContext };
+  let renderer = String(raw.renderer ?? '');
+  if (!renderer && raw.gl) {
+    try {
+      const extension = raw.gl.getExtension('WEBGL_debug_renderer_info') as { UNMASKED_RENDERER_WEBGL?: number } | null;
+      const value = extension?.UNMASKED_RENDERER_WEBGL;
+      if (value !== undefined) renderer = String(raw.gl.getParameter(value) ?? '');
+    } catch { /* renderer disclosure is optional and privacy-restricted */ }
+  }
+  if (/swiftshader|llvmpipe|software|microsoft basic render|warp/i.test(renderer)) return true;
+  if (/nvidia|geforce|radeon|amd|intel|apple|mali|adreno|qualcomm|arm/i.test(renderer)) return false;
+  return null;
 }
 
 export function percentile(sorted: number[], p: number): number {
@@ -65,7 +85,7 @@ export function percentile(sorted: number[], p: number): number {
 export class RenderPipeline {
   private readonly materials = new Map<string, StandardMaterial>();
   private readonly decisions = new Map<string, CompileDecision>();
-  readonly software: boolean;
+  readonly software: boolean | null;
 
   constructor(private readonly app: Application, profile: RenderProfile) {
     this.software = isSoftwareBackend(app.graphicsDevice);
@@ -147,52 +167,78 @@ export class RenderPipeline {
 export class FrameSampler {
   private readonly samples: FrameSample[] = [];
   private frame = 0;
-  private readonly gpuProfiler: { enabled: boolean; gpuTime: number } | null;
+  private readonly gpuProfiler: { enabled: boolean } | null;
+  private readonly previousProfilerEnabled: boolean;
+  private destroyed = false;
+  private readonly onFrameEnd = () => this.record();
 
   constructor(private readonly app: Application) {
-    const gp = (app.graphicsDevice as unknown as { gpuProfiler?: { enabled: boolean; gpuTime: number } }).gpuProfiler;
+    const gp = (app.graphicsDevice as unknown as { gpuProfiler?: { enabled: boolean } }).gpuProfiler;
     this.gpuProfiler = gp ?? null;
+    this.previousProfilerEnabled = this.gpuProfiler?.enabled ?? false;
     if (this.gpuProfiler) this.gpuProfiler.enabled = true;
+    this.app.on('frameend', this.onFrameEnd);
   }
 
-  begin(): number { return performance.now(); }
-
-  record(cpuStart: number): void {
-    const gpuMs = this.gpuProfiler && this.gpuProfiler.enabled ? this.gpuProfiler.gpuTime : null;
+  /** `frameend` is after PlayCanvas update/render; phase stats refer to real engine phases. */
+  record(): void {
+    if (this.destroyed) return;
     const stats = this.app.stats as unknown as {
-      drawCalls?: { total?: number };
-      frame?: { primitives?: number };
+      frameTime?: number; cpuUpdateTime?: number; cpuRenderTime?: number; gpuFrameTime?: number;
+      drawCallCount?: number; primitiveCount?: number; vramTotalBytes?: number;
     };
+    const finite = (value: number | undefined): number | null =>
+      typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+    const frameMs = finite(stats.frameTime);
+    const cpuUpdateMs = finite(stats.cpuUpdateTime);
+    const cpuRenderMs = finite(stats.cpuRenderTime);
+    if (frameMs === null || cpuUpdateMs === null || cpuRenderMs === null) return;
+    const gpu = this.gpuProfiler?.enabled ? finite(stats.gpuFrameTime) : null;
     this.samples.push({
       frame: this.frame++,
-      cpuMs: performance.now() - cpuStart,
-      gpuMs,
-      draws: stats.drawCalls?.total ?? 0,
-      triangles: stats.frame?.primitives ?? 0,
+      frameMs,
+      cpuUpdateMs,
+      cpuRenderMs,
+      // PlayCanvas GPU time resolves asynchronously and may describe an older frame.
+      gpuMs: gpu !== null && gpu > 0 ? gpu : null,
+      draws: Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0,
+      triangles: finite(stats.primitiveCount),
+      vramBytes: finite(stats.vramTotalBytes),
       t: performance.now(),
     });
     if (this.samples.length > 4096) this.samples.shift();
   }
 
-  /** Summarise a measured window; `targetEvaluable` is false on software. */
-  summarize(backend: string, software: boolean): PerfSummary {
-    const cpus = this.samples.map((s) => s.cpuMs).sort((a, b) => a - b);
+  reset(): void { this.samples.length = 0; this.frame = 0; }
+
+  destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.app.off('frameend', this.onFrameEnd);
+    if (this.gpuProfiler) this.gpuProfiler.enabled = this.previousProfilerEnabled;
+  }
+
+  /** Summarise real tick, update, render and asynchronous GPU measurements. */
+  summarize(backend: string, software: boolean | null): PerfSummary {
+    const frames = this.samples.map((s) => s.frameMs).sort((a, b) => a - b);
+    const updates = this.samples.map((s) => s.cpuUpdateMs).sort((a, b) => a - b);
+    const renders = this.samples.map((s) => s.cpuRenderMs).sort((a, b) => a - b);
     const gpus = this.samples.map((s) => s.gpuMs).filter((v): v is number => v !== null && v > 0).sort((a, b) => a - b);
     const last = this.samples[this.samples.length - 1];
+    const stats = (values: number[]) => ({
+      p50: percentile(values, 0.5), p95: percentile(values, 0.95),
+      p99: percentile(values, 0.99), max: values[values.length - 1] ?? 0,
+    });
     return {
       backend, software,
       frames: this.samples.length,
-      cpuMs: {
-        p50: percentile(cpus, 0.5), p95: percentile(cpus, 0.95),
-        p99: percentile(cpus, 0.99), max: cpus[cpus.length - 1] ?? 0,
-      },
-      gpuMs: gpus.length > 0 ? {
-        p50: percentile(gpus, 0.5), p95: percentile(gpus, 0.95),
-        p99: percentile(gpus, 0.99), max: gpus[gpus.length - 1],
-      } : null,
+      frameMs: stats(frames), cpuUpdateMs: stats(updates), cpuRenderMs: stats(renders),
+      cpuMs: stats(updates),
+      gpuMs: gpus.length > 0 ? stats(gpus) : null,
       draws: last?.draws ?? 0,
-      triangles: last?.triangles ?? 0,
-      targetEvaluable: !software,
+      triangles: last?.triangles ?? null,
+      vramBytes: last?.vramBytes ?? null,
+      targetEvaluable: software === false,
     };
   }
 }

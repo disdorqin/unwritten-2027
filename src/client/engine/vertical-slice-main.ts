@@ -160,6 +160,7 @@ async function main(): Promise<void> {
     host.deferCleanup(() => materials.clear());
     host.deferCleanup(() => render.destroy());
     const sampler = new FrameSampler(host.app);
+    host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
 
     const loader = new DomainLoader({
@@ -319,7 +320,7 @@ async function main(): Promise<void> {
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
       summary: () => sampler.summarize(host.backend, render.software),
-      reset: () => { /* sampling window continues; callers compare frame indices */ },
+      reset: () => sampler.reset(),
     };
     (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
       chat: text => presence.sendChat(text),
@@ -354,13 +355,11 @@ async function main(): Promise<void> {
     if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
 
     let frame = 0;
-    let lastCpuStart = performance.now();
     let streamBusy = false;
     let lastStreamFrame = -12;
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
-      const cpuStart = sampler.begin();
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
@@ -411,8 +410,6 @@ async function main(): Promise<void> {
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw);
       presence.update(dt);
       remotes.sync(presence.remoteActors());
-      if (frame > 0) sampler.record(lastCpuStart);
-      lastCpuStart = cpuStart;
       if (++frame % 30 === 0) renderDiag(state);
     };
     host.app.on('update', onUpdate);
