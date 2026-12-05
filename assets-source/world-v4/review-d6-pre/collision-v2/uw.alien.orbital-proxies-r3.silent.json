@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.alien.orbital-proxies-r3.silent",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/alien/orbital-proxies-r3/silent.support.json"
+}

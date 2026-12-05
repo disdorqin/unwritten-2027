@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.tree.4101",
+  "colliders": [
+    {
+      "max": [
+        1.3137896537307983,
+        0.23595943820342594,
+        1.79901886709908
+      ],
+      "min": [
+        -1.0301651046945768,
+        -3.0023557367904976,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json"
+}

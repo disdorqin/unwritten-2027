@@ -1,0 +1,48 @@
+{
+  "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+  "colliders": [
+    {
+      "max": [
+        0.1,
+        0.94,
+        2.54
+      ],
+      "min": [
+        -0.1,
+        -0.94,
+        0.040000000000000036
+      ]
+    },
+    {
+      "max": [
+        -0.0975,
+        -0.6200000000000001,
+        1.56
+      ],
+      "min": [
+        -0.1625,
+        -0.74,
+        0.94
+      ]
+    },
+    {
+      "max": [
+        -0.0975,
+        0.74,
+        1.56
+      ],
+      "min": [
+        -0.1625,
+        0.6200000000000001,
+        0.94
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json"
+}

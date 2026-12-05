@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.sky.civic-r3.court-approach",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/civic-r3/court-approach.support.json"
+}

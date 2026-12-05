@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.academy.bookcase_150_sparse",
+  "colliders": [
+    {
+      "max": [
+        0.7149999737739563,
+        0.18000000715255737,
+        2.0
+      ],
+      "min": [
+        -0.7149999737739563,
+        -0.20000000298023224,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/academy-full-v1/bookcase_150_sparse-occupancy.json"
+}

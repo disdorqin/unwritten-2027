@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.craft.grindstone",
+  "colliders": [
+    {
+      "max": [
+        0.5,
+        0.41999998688697815,
+        1.3199999332427979
+      ],
+      "min": [
+        -0.44999998807907104,
+        -0.41999998688697815,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/grindstone.json"
+}

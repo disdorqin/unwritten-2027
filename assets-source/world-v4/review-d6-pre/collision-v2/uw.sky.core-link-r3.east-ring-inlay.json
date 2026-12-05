@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.sky.core-link-r3.east-ring-inlay",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/core-link-r3/east-ring-inlay.support.json"
+}

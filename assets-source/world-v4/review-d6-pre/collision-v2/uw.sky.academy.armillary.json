@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.academy.armillary",
+  "colliders": [
+    {
+      "max": [
+        0.995,
+        0.995,
+        3.145
+      ],
+      "min": [
+        -0.995,
+        -0.995,
+        -5.551115123125783e-17
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/academy-full-v1/armillary-occupancy.json"
+}

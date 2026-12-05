@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.craft.toolwall",
+  "colliders": [
+    {
+      "max": [
+        0.8999999761581421,
+        -0.009999999776482582,
+        2.0999999046325684
+      ],
+      "min": [
+        -0.8999999761581421,
+        -0.15000000596046448,
+        1.100000023841858
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/toolwall.json"
+}
