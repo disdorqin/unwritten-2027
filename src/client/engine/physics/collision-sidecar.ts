@@ -100,7 +100,8 @@ function transformedBox(box: Bounds, frame: CollisionFrame, transform?: Transfor
   return { bounds, polygon: corners };
 }
 
-export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform): ResolvedSupport {
+export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
+  scope: Readonly<{ roomId?: string; layerId?: string }> = {}): ResolvedSupport {
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
@@ -110,8 +111,8 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
       ...(placed.polygon ? { polygon: placed.polygon } : {}),
-      ...(box.roomId ? { roomId: box.roomId } : {}),
-      ...(box.layerId ? { layerId: box.layerId } : {}),
+      ...(box.roomId ?? scope.roomId ? { roomId: box.roomId ?? scope.roomId } : {}),
+      ...(box.layerId ?? scope.layerId ? { layerId: box.layerId ?? scope.layerId } : {}),
       footprint,
       topH: placed.bounds.max[2],
       bottomH: placed.bounds.min[2],

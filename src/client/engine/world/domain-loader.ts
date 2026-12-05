@@ -37,6 +37,8 @@ export interface CompiledInstance {
   domainId: string;
   chunkId: string;
   transform: Transform;
+  roomId?: string;
+  layerId?: string;
   stateBinding?: string;
 }
 export interface CompiledChunk {
@@ -327,7 +329,7 @@ export class DomainLoader {
       // supportRequired=false. Floors and blockers have independent readiness.
       if (!isUnresolvedUri(asset.collision.uri)) {
         try {
-          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform);
+          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, inst);
           staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));
@@ -372,7 +374,8 @@ export class DomainLoader {
     return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri };
   }
 
-  private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform): Promise<ResolvedSupport> {
+  private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
+    scope: Readonly<{ roomId?: string; layerId?: string }> = {}): Promise<ResolvedSupport> {
     const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri]);
     let pending = this.sidecarCache.get(cacheKey);
     if (!pending) {
@@ -381,7 +384,7 @@ export class DomainLoader {
       void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
     }
     const sidecar = await pending;
-    return toSupportColliders(sidecar, instanceId, transform);
+    return toSupportColliders(sidecar, instanceId, transform, scope);
   }
 
   private applyTransform(root: Entity, t: Transform): void {

@@ -78,6 +78,9 @@ export interface InstanceRecord {
   domainId: string;
   chunkId: string;
   transform: Transform;
+  /** Optional canonical room/layer placement scope; absent legacy values stay unscoped. */
+  roomId?: string;
+  layerId?: string;
   /** Optional binding to authoritative state; never stored in GLB extras as authority. */
   stateBinding?: string;
 }

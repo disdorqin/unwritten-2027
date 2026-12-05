@@ -72,3 +72,14 @@ test('validator rejects dependency cycle', () => {
   assert.equal(r.ok, false);
   assert.ok(r.errors.some((e) => e.message.includes('cycle')));
 });
+
+test('validator accepts optional placement room/layer scope and rejects empty scope ids', () => {
+  const chunk = load('static-floor.chunk.json');
+  chunk.instances[0]!.roomId = 'tavern/main-room';
+  chunk.instances[0]!.layerId = 'ground';
+  assert.equal(validateChunk(chunk).ok, true);
+  chunk.instances[0]!.roomId = '  ';
+  const invalid = validateChunk(chunk);
+  assert.equal(invalid.ok, false);
+  assert.ok(invalid.errors.some((e) => e.path.endsWith('.roomId')));
+});

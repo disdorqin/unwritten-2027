@@ -90,6 +90,8 @@ export function validateChunk(chunk: ChunkManifest): ValidationReport {
     instanceIds.add(inst.instanceId);
     if (!assetIds.has(inst.assetId)) err(p, `references missing assetId ${inst.assetId}`);
     if (inst.domainId !== chunk.domainId || inst.chunkId !== chunk.chunkId) err(p, 'domain/chunk mismatch with parent manifest');
+    if (inst.roomId !== undefined && (typeof inst.roomId !== 'string' || !inst.roomId.trim())) err(`${p}.roomId`, 'roomId must be a non-empty string when present');
+    if (inst.layerId !== undefined && (typeof inst.layerId !== 'string' || !inst.layerId.trim())) err(`${p}.layerId`, 'layerId must be a non-empty string when present');
     if (!isFiniteVec3(inst.transform?.position)) err(`${p}.transform`, 'position must be finite [e,n,h]');
     if (!isFiniteQuat(inst.transform?.rotation)) err(`${p}.transform`, 'rotation must be finite [x,y,z,w]');
     else if (!isNormalized(inst.transform.rotation)) err(`${p}.transform`, 'rotation quaternion not normalized');

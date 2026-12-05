@@ -10,6 +10,8 @@ export interface SupportResourceSpec {
   chunkId: string;
   instanceId: string;
   transform?: Transform;
+  roomId?: string;
+  layerId?: string;
   signal?: AbortSignal;
 }
 
@@ -55,7 +57,7 @@ export class SupportResourceRegistry {
     this.sidecarUse.set(cacheKey, ++this.useStamp);
     let colliders: SupportCollider[];
     try {
-      const resolved = toSupportColliders(parsed, spec.instanceId, spec.transform);
+      const resolved = toSupportColliders(parsed, spec.instanceId, spec.transform, spec);
       colliders = [...resolved.floors, ...resolved.blockers].map((c) => ({
         ...c, domainId: spec.domainId, chunkId: spec.chunkId, instanceId: spec.instanceId,
       }));

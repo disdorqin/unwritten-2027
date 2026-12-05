@@ -291,12 +291,18 @@ test('C6-B02 S-only registry shares parsed source but leases/removes each placem
   const common = { assetId: 'uw.d.housing.floor-set', revision: 'sha256:fixture', uri: '/models/world-v4/d/housing/support.collider.json',
     domainId: 'underground/warrior-city', chunkId: 'city-0-0' };
   const first = await registry.acquire({ ...common, instanceId: 'home-220',
+    roomId: 'home-220/kitchen', layerId: 'ground',
     transform: { position: [520, 283, -165], rotation: [0, 0, 0, 1], scale: [1, 1, 1] } });
   const second = await registry.acquire({ ...common, instanceId: 'home-246',
+    roomId: 'home-246/kitchen', layerId: 'ground',
     transform: { position: [530, 283, -165], rotation: [0, 0, 0, 1], scale: [1, 1, 1] } });
   assert.equal(fetches, 1, 'shared source sidecar is parsed once');
   assert.equal(registry.activeLeaseCount, 2);
   assert.equal(support.size, 4, 'two placements each contribute one floor and one wall independently');
+  assert.equal(support.query({ east: 520, north: 283, heightH: -164, maxDrop: 2, roomId: 'home-246/kitchen' }), null,
+    'independent S-only placements remain isolated by room scope');
+  assert.equal(support.query({ east: 520, north: 283, heightH: -164, maxDrop: 2, roomId: 'home-220/kitchen', layerId: 'ground' })?.roomId,
+    'home-220/kitchen');
   assert.equal(first.release(), true);
   assert.equal(first.release(), false);
   assert.equal(support.size, 2);
@@ -483,6 +489,23 @@ test('R02 real sidecar => mounted with real scene entities and support colliders
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
 });
 
+test('K06 DomainLoader applies manifest placement room/layer scope to legacy sidecar support', async () => {
+  const uri = 'collision/placement-scope-v1.json';
+  const id = 'uw.town.town-core.town-fill-pinewood.01';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  const reg = miniRegistry({ collisionUri: uri });
+  reg.chunks[0]!.instances[0]!.roomId = 'tavern/main';
+  reg.chunks[0]!.instances[0]!.layerId = 'ground';
+  d.loader.index(reg);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2, roomId: 'other-room' }), null);
+  const hit = d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2, roomId: 'tavern/main', layerId: 'ground' });
+  assert.equal(hit?.roomId, 'tavern/main');
+  assert.equal(hit?.layerId, 'ground');
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+  assert.equal(d.support.size, 0, 'placement-scoped support is released with its chunk lease');
+});
+
 test('R04 blocker-only sidecar is consumed even when supportRequired=false', async () => {
   const uri = 'collision/wall-only.json', id = 'uw.town.town-core.town-fill-pinewood.01';
   const wall = { schemaVersion: 2, assetId: id, source: 'fixture', frame: { space: 'world', axes: 'ENH' },
@@ -554,6 +577,30 @@ test('R04 repeated placements have unique canonical IDs and independent unmount'
   assert.equal(support.remove(a.floors[0].id), true);
   assert.equal(support.size, 1);
   assert.equal(support.findByCanonical(a.floors[0].sourceCanonicalId!)?.id, b.floors[0].id);
+});
+
+test('K06 room/layer placement scope binds legacy unscoped sidecars without overriding sidecar subscopes', () => {
+  const sidecar = parseCollisionSidecar({
+    schemaVersion: 2, assetId: 'uw.fixture.house', source: 'room-scope-fixture',
+    frame: { space: 'world', axes: 'ENH' },
+    floors: [
+      { min: [0, 0, 0], max: [2, 2, 0.2] },
+      { min: [3, 0, 3], max: [5, 2, 3.2], roomId: 'private-room', layerId: 'mezzanine' },
+    ], colliders: [],
+  }, 'uw.fixture.house');
+  const resolved = toSupportColliders(sidecar, 'house-east-placement', undefined,
+    { roomId: 'house-east', layerId: 'ground' });
+  assert.deepEqual([resolved.floors[0]!.roomId, resolved.floors[0]!.layerId], ['house-east', 'ground']);
+  assert.deepEqual([resolved.floors[1]!.roomId, resolved.floors[1]!.layerId], ['private-room', 'mezzanine'],
+    'explicit per-surface rooms/layers remain more specific than placement fallback');
+
+  const support = new SupportIndex(); resolved.floors.forEach((floor) => support.insert(floor));
+  const outsideRoom = support.query({ east: 1, north: 1, heightH: 1, maxDrop: 2, roomId: 'other-room' });
+  assert.equal(outsideRoom, null, 'placement-scoped support cannot leak into another room');
+  const houseFloor = support.query({ east: 1, north: 1, heightH: 1, maxDrop: 2, roomId: 'house-east', layerId: 'ground' });
+  assert.equal(houseFloor?.colliderId, resolved.floors[0]!.id);
+  const mezzanine = support.query({ east: 4, north: 1, heightH: 4, maxDrop: 2, roomId: 'private-room', layerId: 'mezzanine' });
+  assert.equal(mezzanine?.colliderId, resolved.floors[1]!.id);
 });
 
 test('R02 unresolved sidecar => visible but BLOCKED, NO support, never walkable', async () => {
