@@ -8,7 +8,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A02 reconciliation follow-up。任务书的760计数已精确对齐：761条入口可达TS模块=1个`town-entry.ts`入口+760个builder/source模块。39 registry sources现全部归档有据：35条指向production-reachable TS、3条分别是test-only/test-only/unwired TS、酒馆指向原始GLB且registry SHA与真实捕获文件SHA完全一致。A02仍PARTIAL，因为须判断这3条与生产旧入口/当前capture的真实关系，且全旧世界760源→当前39/其他资源/活动的归属语义还未闭环；不虚报迁移。A33共享取消修复已推。
+- Current batch: A21。Presence客户端改为候选registry白名单约束的活动domain/revision；只在server accepted后采用权威landing并通知host；unknown target/self-join拒绝。A21 PARTIAL，缺双访客跨域真实切图与A22双工作集事务。
 
 ## 当前可核事实（不是整项收工）
 
@@ -24,6 +24,8 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A03验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-v4/runtime.test.ts` 36/36通过，新增CleanupScope逆序/幂等/异常容错测试。真实浏览器pagehide后资源计数归零与重入未测，因此保持PARTIAL。
 - A33本工包实现：`ContainerRegistry.clear()`作为最终owner teardown先解除本registry的pin，再通过统一`unload()`销毁持有的实体、移除并unload PlayCanvas Asset；普通`unload()`的lease保护不变。
 - A33验证：`node tools/run.mjs check`通过；runtime suite 39/39通过，覆盖active-lease clear、共享Asset一次加载、单consumer取消后另一个消费者成功、最后consumer取消删除Asset及迟到load不可复活。Asset事件由真实PlayCanvas Asset对象、fake App registry驱动；并非浏览器GPU/多域压力证据，整体仍PARTIAL。
+- A21实现：`FormalPresenceOptions.knownDomains`接候选registry域清单；self-join必须处于登记域，活动域/revision随server join或accepted transfer更新；目标未知时发包前拒绝。accepted landing传给LocalWalkSim，目标域support未ready之前保持停步。无坐标伪造或权限本地授予。
+- A21验证：`node tools/run.mjs check`通过；`tests/world-v4/player-network.test.ts` 15/15，`tests/server/world-domain-transfer.test.ts` 10/10。覆盖accept往返/revision、reject不改域、unknown不发包及join reject。没有真实双访客切图、frame转换及目标域事务ready实证，保持PARTIAL。
 
 ## 61项状态
 
@@ -39,7 +41,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A17|A11,A12,A13,A14,A15,A16|TODO|形成稳定公共接口与自动适配校验、按源选择输出S/V/动态覆盖矩阵|待启动|按依赖选下一个可执行工包|
-|A21|A03,A15|TODO|去除formal-presence固定wireDomain=town；复用旧router/codec/endpoint/session，host消费accepted|待启动|按依赖选下一个可执行工包|
+|A21|A03,A15|PARTIAL|去除formal-presence固定wireDomain=town；复用旧router/codec/endpoint/session，host消费accepted|动态域/revision + registry allowlist；候选host consumed server landing；check、client15/15、server10/10|双真实访客跨域accepted/拒绝和恢复；按真实frame回到目标S域，未达ready保持gate|
 |A22|A21|TODO|按源/目标双工作集实现prepare→ready→commit→retire；失败、取消和断线恢复|待启动|按依赖选下一个可执行工包|
 |A23|A21|TODO|统一domain/frame/room/layer/placement实际选择和域内3D门户，解决sky网络跨度/地下范围方案|待启动|按依赖选下一个可执行工包|
 |A24|A22,A23|PARTIAL|活动绑定器推广原bell：M12 15端口、C25类、D189项以权威状态映射|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|

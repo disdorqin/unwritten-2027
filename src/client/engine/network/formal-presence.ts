@@ -87,6 +87,8 @@ export interface FormalPresenceOptions {
   /** clock injection for tests (default: performance.now). */
   now?: () => number;
   visibility?: () => DocumentVisibilityState;
+  /** Domains present in this candidate's indexed world. Server authority still decides transfers. */
+  knownDomains?: ReadonlySet<string>;
   onStatus?(status: PresenceStatus, detail?: string): void;
   onSelfJoin?(info: SelfJoinInfo): void;
   /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
@@ -119,8 +121,9 @@ const sampleInterval = 0.1; // WS: 10 Hz, matching town-presence.ts.
 const retryDelays = [1000, 2000, 5000, 10000, 30000] as const;
 const maximumBufferedBytes = 1024;
 
-/** G1 candidate host lives in the default town room (identity mapping). */
-const wireDomain = 'town';
+const defaultDomain = 'town';
+const validDomainId = (value: unknown): value is string => typeof value === 'string'
+  && value.length <= 64 && /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(value);
 
 export class FormalPresenceClient {
   private readonly getName: () => string;
@@ -128,6 +131,7 @@ export class FormalPresenceClient {
   private readonly fetchImpl: typeof fetch;
   private readonly now: () => number;
   private readonly visibility: () => DocumentVisibilityState;
+  private readonly knownDomains: ReadonlySet<string>;
 
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
@@ -143,6 +147,7 @@ export class FormalPresenceClient {
   private joinedName: string | undefined;
   private haveId = false;
   private clientLed = false;
+  private domain = defaultDomain;
   private domainRevision = 0;
   private worldResumeToken: string | undefined;
   private restoredFoot: PresencePose | undefined;
@@ -183,6 +188,7 @@ export class FormalPresenceClient {
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
     this.visibility = options.visibility ?? (() => document.visibilityState);
+    this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
   }
@@ -202,7 +208,7 @@ export class FormalPresenceClient {
   }
   get id(): number | null { return this.selfId; }
   get clientLedGuestMotion(): boolean { return this.clientLed; }
-  get currentDomain(): string { return wireDomain; }
+  get currentDomain(): string { return this.domain; }
   get domainRevisionValue(): number { return this.domainRevision; }
   get onlineCount(): number { return this.roster.size + (this.haveId ? 1 : 0); }
   get guestMode(): 'persistent' | 'legacy' | undefined { return this.guestHandshake.mode(); }
@@ -346,11 +352,20 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if (message.type === 'world-domain-transfer-result') {
-      const accepted = this.transfer.receive(message) &&
-        (message as { kind?: string }).kind === 'accepted';
-      if (accepted) {
-        this.options.onWorldDomainTransferAccepted?.(
-          message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>);
+      const matched = this.transfer.receive(message);
+      if (matched && (message as { kind?: string }).kind === 'accepted') {
+        const reply = message as unknown as Extract<WorldDomainTransferReply, { kind: 'accepted' }>;
+        if (!validDomainId(reply.domain) || !this.knownDomains.has(reply.domain) || reply.revision <= this.domainRevision) {
+          this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: 'unknown-domain-or-stale-revision' });
+          return;
+        }
+        this.domain = reply.domain;
+        this.domainRevision = reply.revision;
+        Object.assign(this.local, reply.landing);
+        this.lastPosition = this.lastHeightYaw = -1;
+        this.remaining = 0;
+        this.moving = false;
+        this.options.onWorldDomainTransferAccepted?.(reply);
       }
       return;
     }
@@ -362,7 +377,7 @@ export class FormalPresenceClient {
       const domain = (message as { domain?: string }).domain;
       const revision = (message as { revision?: number }).revision;
       if (this.haveId && this.guestHandshake.mode() === 'persistent' &&
-          domain === wireDomain && revision === this.domainRevision && foot &&
+          domain === this.domain && revision === this.domainRevision && foot &&
           [foot.east, foot.north, foot.height, foot.yaw].every(Number.isFinite)) {
         Object.assign(this.local, foot, { yaw: this.local.yaw });
         this.lastPosition = this.lastHeightYaw = -1;
@@ -424,12 +439,18 @@ export class FormalPresenceClient {
 
   private acceptSelfJoin(message: Record<string, unknown>): void {
     const id = message.id as number;
+    const joinedDomain = message.worldDomain ?? (this.guestHandshake.mode() === 'persistent' ? undefined : defaultDomain);
+    if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain)) {
+      this.connectionLost();
+      return;
+    }
     if (this.guestHandshake.mode() === 'persistent') {
-      if (message.persistentGuest !== true || message.worldDomain !== wireDomain ||
+      if (message.persistentGuest !== true ||
           !Number.isSafeInteger(message.worldRevision) || Number(message.worldRevision) < 0) {
         this.connectionLost();
         return;
       }
+      this.domain = joinedDomain;
       this.domainRevision = Number(message.worldRevision);
       const restored = message.restoredWorldFoot as PresencePose | undefined;
       if (restored) {
@@ -443,6 +464,7 @@ export class FormalPresenceClient {
         Object.assign(this.local, restored);
       }
     }
+    this.domain = joinedDomain;
     if (typeof message.worldResumeToken === 'string' && /^[A-Za-z0-9_-]{43}$/.test(message.worldResumeToken)) {
       this.worldResumeToken = message.worldResumeToken;
     }
@@ -465,7 +487,7 @@ export class FormalPresenceClient {
       id, name: message.name as string,
       clientLedGuestMotion: this.clientLed,
       persistentGuest: message.persistentGuest === true,
-      worldDomain: String(message.worldDomain ?? wireDomain),
+      worldDomain: this.domain,
       worldRevision: this.domainRevision,
       worldResumeToken: this.worldResumeToken,
       restoredWorldFoot: this.restoredFoot ? { ...this.restoredFoot } : undefined,
@@ -579,6 +601,9 @@ export class FormalPresenceClient {
 
   /** Server-owned domain transfer; only an 'accepted' result ever moves us. */
   requestWorldDomainTransfer(targetDomain: string): Promise<WorldDomainTransferReply> {
+    if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain)) {
+      return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'unknown-domain' });
+    }
     return this.transfer.request(targetDomain);
   }
 

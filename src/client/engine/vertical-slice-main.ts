@@ -256,6 +256,7 @@ async function main(): Promise<void> {
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
     const presence = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
+      knownDomains: new Set(registry.chunks.map((chunk) => chunk.domainId)),
       onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
       onSelfJoin: info => {
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
@@ -271,6 +272,11 @@ async function main(): Promise<void> {
       onChat: event => say(state, `${event.name}：${event.text}`),
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),
+      onWorldDomainTransferAccepted: reply => {
+        sim.setDomainId(reply.domain);
+        sim.teleport(reply.landing);
+        worldGroundReady = false;
+      },
       onRosterChange: () => { /* avatars re-sync each frame from snapshots */ },
     });
     state.presence = presence;

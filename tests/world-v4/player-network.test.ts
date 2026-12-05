@@ -81,7 +81,7 @@ interface Harness {
   tick(): void;
 }
 
-function harness(options: { wsFail?: boolean } = {}): Harness {
+function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string> } = {}): Harness {
   const sockets: FakeSocket[] = [];
   let guestCalls = 0;
   let info: SelfJoinInfo | null = null;
@@ -107,6 +107,7 @@ function harness(options: { wsFail?: boolean } = {}): Harness {
     }) as unknown as typeof fetch,
     now: () => time,
     visibility: () => 'visible',
+    knownDomains: options.knownDomains ?? new Set(['town', 'mountain']),
     onSelfJoin: i => { info = i; },
     onMotionCorrection: foot => { corrections.push(foot.east); },
     onRejection: r => { rejections.push(r); },
@@ -322,6 +323,48 @@ test('J-A01 domain transfer: rejected result only; never a local move', async ()
   }));
   assert.deepEqual(await reply, { kind: 'rejected', requestId: request.requestId, reason: 'fixture-locked' });
   assert.equal(h.client.currentDomain, 'town');
+  h.client.close();
+});
+
+test('A21 server-accepted transfer updates the active domain, revision, and server landing only', async () => {
+  const h = await joinedHarness();
+  const replyPromise = h.client.requestWorldDomainTransfer('mountain');
+  const request = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-transfer-result', kind: 'accepted', requestId: request.requestId,
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+  }));
+  assert.deepEqual(await replyPromise, {
+    kind: 'accepted', requestId: request.requestId, domain: 'mountain', revision: 1,
+    landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+  });
+  assert.equal(h.client.currentDomain, 'mountain');
+  assert.equal(h.client.domainRevisionValue, 1);
+
+  const backPromise = h.client.requestWorldDomainTransfer('town');
+  const backRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-transfer-result', kind: 'accepted', requestId: backRequest.requestId,
+    domain: 'town', revision: 2, landing: { east: 4, north: 5, height: 6, yaw: 0 },
+  }));
+  assert.equal((await backPromise).kind, 'accepted');
+  assert.equal(h.client.currentDomain, 'town');
+  assert.equal(h.client.domainRevisionValue, 2);
+  h.client.close();
+});
+
+test('A21 domain registry rejects unknown targets and unknown self-join domains', async () => {
+  const h = harness({ knownDomains: new Set(['town']) });
+  h.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  const sentBefore = h.socket.sent.length;
+  assert.deepEqual(await h.client.requestWorldDomainTransfer('mountain'), {
+    kind: 'rejected', requestId: '', reason: 'unknown-domain',
+  });
+  assert.equal(h.socket.sent.length, sentBefore, 'unknown target never reaches server');
+  h.socket.deliver(selfJoin({ worldDomain: 'mountain', worldRevision: 3 }));
+  assert.equal(h.info, null, 'unknown persisted domain is not accepted as an identity join');
+  assert.notEqual(h.client.currentStatus, 'connected');
   h.client.close();
 });
 
