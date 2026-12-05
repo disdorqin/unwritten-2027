@@ -4,7 +4,7 @@
 | Task | status | actual evidence / dependency / next |
 |---|---|---|
 | C01 | PASS | 7ab3f6ce5；94块、原五域、286/504历史回执不重跑；HANDOFF恢复 |
-| C02 | PARTIAL | c68ae2d48、f1-frontier-caps、f1-old-route；旧壁闭合，12m原R4桥/开壁互斥需新统一选择与真实host授权 |
+| C02 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c02-selection.json，AB 1bfc9764c，原9块互斥闭/开（67/72资产、322/327实例），原R4桥+新口复用17个真实v2 S；桥内至营地往返305.53m/2798帧，两frontier和原新门保持闭合。旧墙真实cut与原水/蹲、唯一返程须正式host批准；无跨旧墙实游 |
 | C03 | PARTIAL | 同域连续矿井966.61m/8061帧、晶洞77m/636帧均通过；新增三种实体封闭四处独立放置、72射线及四边拒绝通过；原晶洞权限/旧井返回待正式接线 |
 | C04 | PARTIAL | 暗河工业区/双岸/瀑布/干绕路1003.84m、8282帧连续通过；原渡船运行和旧岸锚仍待接线 |
 | C05 | OWN21_OFFLINE_PASS / D2_HOLD | c05-doors/house-replay.json：八原型728角、200+200实体射线，21实际放置42闭门拒绝/42开门通过/21整栋往返，13497帧324非平面段；23栋分类=21物理可入（需批准门状态）+2 D楼梯连接待修，0纯装饰；上层闭环766d01508 |
@@ -13,7 +13,7 @@
 | C08 | PARTIAL | 0e37c146b 12/12坡端，沿程真实旧坡及全链/合法通道未验 |
 | C09 | OFFLINE_PASS | 0e37c146b domain-admission-final.json；34旧脚位/40角/30边/8双向，勇士城旧原点；AB版本化wire/授权仍需 |
 | C10 | PARTIAL | 8新增包51唯一依赖/19独立S/20 GLB、145 bufferView逐字节解码；15个压缩更小，253464→154316B可选，原GLB默认；局部新光照及正式room/layer/画面待验 |
-| C11 | CLOSED_OFFLINE_PASS / OPEN_HOLD | c11-first-item.json：AB 094699806，9块67资产322实例1027 collider，167资源hash，2400点；两封闭件纳入原9块，编译逆序确定性，322租约释放归零；开侧墙与真实host禁止，待C02/AB_A61 |
+| C11 | CLOSED/OPEN_OFFLINE_PASS / HOST_HOLD | c11-first-item.json 保留2400点回执；c02-selection.json AB 1bfc9764c 增量闭/开两唯一互斥模式、167/178资源hash，编译逆序确定性，322/327租约释放归零。默认闭，开模式仅离线；待AB_A61和总控批准 |
 | C12 | HOLD | C03–08/C10未完，不能宣布完整候选 |
 | C13 | OFFLINE_PASS | b766334ff 固定IR/CJ 49文本、50,954B WASM、12依赖许可；无Rust本地重建 |
 | C14 | OFFLINE_PASS | b766334ff 实际TS；三profile固定网格与重复；见space-terrain-lab |

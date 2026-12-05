@@ -1,5 +1,8 @@
 # C 4.0 underground C6-fix offline handoff — 2026-12-05
 
+## C02/C11 explicit mutually exclusive mine intake
+Latest AB 1bfc9764c, see [c02-selection.json](c6-pre/c02-selection.json) and executable underground-c02-selection.mjs. Closed original 9 chunks/67 assets/322 placements/1027 colliders/167 resources; open-review-only same 9 chunk IDs, replace only station asset group by R4 mouth and actual 12m bridge (72 assets/327 placements/1043 colliders/178 resources), 17 retained v1 local bounds explicitly converted to v2 THREE local with new hashes and 3 identical canonical shared prop definitions reused. Both frontier caps, locked landing gate, reversed compiler input identity and lease release zero pass. Actual AB controller from 0.65m inside bridge to mine camp and back 305.53m/2798 frames, no reset. Original source wall closed; old cut review meshes hashed, not installed; no source-world crossover, old pool crouch/water or 25s lift trip replay. Open branch not eligible for actual mounting without explicit old wall replacement and authorization. No new authority. Original C11 2400-sample receipt retained.
+
 ## C10 incremental geometry resource proof
 8 changed F1/C03 packs, 51 unique validated resource dependencies, 19 independent S, 20 GLBs and 145 exact reopened meshopt bufferView decodes. Packed attribute stride inferred from accessor component/type; index stride verified. Raw 253464B, all compressed 155744B; select only 15 beneficial alternatives: 154316B, 39.12% less geometry traffic. Original GLBs remain default and S unchanged; optional EXT_meshopt_compression requires AB consumer approval. Catalog/meshopt-catalog/selection in c6-pre/c10-incremental. Not a light bake, GPU frame or production claim.
 
