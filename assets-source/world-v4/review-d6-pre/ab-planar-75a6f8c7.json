@@ -1,0 +1,174 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "75a6f8c7e97d08de967cb73af24d3c52c13a39df",
+  "referenceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "assets": 138,
+  "placements": 152,
+  "groups": 284,
+  "triangles": 10938,
+  "samples": 10938,
+  "wrongDomains": 284,
+  "releases": 284,
+  "guardBoxes": 490,
+  "guardQueries": 490,
+  "guardWrongDomains": 490,
+  "maxError": 2.2737367544323206e-13,
+  "skipped": [
+    {
+      "id": "landing--6",
+      "reason": "no explicit floor source"
+    },
+    {
+      "id": "landing-0",
+      "reason": "no explicit floor source"
+    },
+    {
+      "id": "landing-6",
+      "reason": "no explicit floor source"
+    }
+  ],
+  "byKind": {
+    "pad": {
+      "assets": 6,
+      "placements": 6,
+      "groups": 6,
+      "triangles": 12,
+      "guardBoxes": 0
+    },
+    "actual-bridge-deck": {
+      "assets": 2,
+      "placements": 2,
+      "groups": 2,
+      "triangles": 4,
+      "guardBoxes": 91
+    },
+    "exact-structural-support": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 56,
+      "triangles": 116,
+      "guardBoxes": 0
+    },
+    "planar-support-with-perimeter-guards": {
+      "assets": 4,
+      "placements": 4,
+      "groups": 4,
+      "triangles": 8,
+      "guardBoxes": 9
+    },
+    "physical-bridge": {
+      "assets": 1,
+      "placements": 4,
+      "groups": 4,
+      "triangles": 8,
+      "guardBoxes": 8
+    },
+    "independent stair and deck support": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 21,
+      "triangles": 42,
+      "guardBoxes": 0
+    },
+    "actual room shell and furniture": {
+      "assets": 3,
+      "placements": 3,
+      "groups": 3,
+      "triangles": 6,
+      "guardBoxes": 0
+    },
+    "actual bridge support": {
+      "assets": 1,
+      "placements": 3,
+      "groups": 3,
+      "triangles": 6,
+      "guardBoxes": 42
+    },
+    "planar-polygon-support": {
+      "assets": 8,
+      "placements": 8,
+      "groups": 8,
+      "triangles": 24,
+      "guardBoxes": 24
+    },
+    "independent-stepped-bridge": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 25,
+      "triangles": 50,
+      "guardBoxes": 66
+    },
+    "exact-independent-support-triangles": {
+      "assets": 97,
+      "placements": 97,
+      "groups": 97,
+      "triangles": 10552,
+      "guardBoxes": 163
+    },
+    "enclosed pressure vestibule and exterior apron": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 2,
+      "triangles": 4,
+      "guardBoxes": 0
+    },
+    "independent planar dock": {
+      "assets": 1,
+      "placements": 4,
+      "groups": 16,
+      "triangles": 32,
+      "guardBoxes": 64
+    },
+    "planar support": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 1,
+      "triangles": 2,
+      "guardBoxes": 0
+    },
+    "local-enclosed-corridor": {
+      "assets": 4,
+      "placements": 8,
+      "groups": 8,
+      "triangles": 16,
+      "guardBoxes": 0
+    },
+    "local-enclosed-elbow": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 1,
+      "triangles": 2,
+      "guardBoxes": 0
+    },
+    "local-enclosed-vestibule": {
+      "assets": 1,
+      "placements": 2,
+      "groups": 2,
+      "triangles": 4,
+      "guardBoxes": 0
+    },
+    "actual R4 rock shell and deck with revised south guard, independent closed gate leaves": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 1,
+      "triangles": 2,
+      "guardBoxes": 16
+    },
+    "explicit-structure": {
+      "assets": 2,
+      "placements": 3,
+      "groups": 3,
+      "triangles": 6,
+      "guardBoxes": 0
+    },
+    "stepped-terrace": {
+      "assets": 1,
+      "placements": 1,
+      "groups": 21,
+      "triangles": 42,
+      "guardBoxes": 7
+    }
+  },
+  "scope": "exact authored static floor sources and explicit perimeter guards only; isolated actual AB queries; no full-room capsule clearance, furniture/mesh/BSP/door or movement authority, no mounting"
+}
