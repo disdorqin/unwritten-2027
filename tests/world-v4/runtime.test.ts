@@ -24,6 +24,8 @@ import {
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
 import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
+import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
+import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
@@ -194,6 +196,37 @@ test('C6-B01 continuous S provider returns exact slope normal and layered suppor
   releaseRamp();
   assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 }), null,
     'unload releases the analytic S lease');
+});
+
+test('K06 canonical R30 ramps provide bounded exact endpoint S and preserve authored passage clearance', () => {
+  for (const link of r30DepthLinks) {
+    const ramp = createLegacyR30RampSupport(link, {
+      domainId: `underground/link/${link.id}`, roomId: `r30/${link.id}`, layerId: 'connector-floor',
+    });
+    const support = new SupportIndex();
+    const release = support.registerSurface(ramp);
+    for (const along of [0, link.length]) for (const lateral of [-1, 0, 1]) {
+      const expected = r30LinkPoint(link, along, lateral)!;
+      const hit = support.query({ east: expected.east, north: expected.north,
+        heightH: expected.height + 0.001, maxDrop: 0.01, domainId: ramp.domainId,
+        roomId: ramp.roomId, layerId: ramp.layerId });
+      assert.ok(hit, `${link.id} exact endpoint support at along=${along}, lateral=${lateral}`);
+      assert.ok(Math.abs(hit.topH - expected.height) < 1e-9);
+      assert.ok(r30LinkPassage(link, expected.east, expected.north, 0.27, 1.8),
+        `${link.id} authored endpoint passage retains the original radius/head-height check`);
+    }
+    const center = r30LinkPoint(link, link.length / 2)!;
+    assert.ok(Math.abs((ramp.sample(center.east, center.north)?.heightH ?? Infinity) - center.height) < 1e-12);
+    const beyond = r30LinkPoint(link, link.length)!;
+    const noExtrapolation = support.query({ east: beyond.east + 1e-4, north: beyond.north + 1e-4,
+      heightH: beyond.height + 1, maxDrop: 2, domainId: ramp.domainId });
+    assert.equal(noExtrapolation, null, 'the provider never extends beyond the authored ramp footprint');
+    assert.equal(support.size, 0, 'continuous provider leases are not colliders');
+    release();
+    assert.equal(support.query({ east: link.end.east, north: link.end.north,
+      heightH: link.end.height + 0.01, maxDrop: 0.1, domainId: ramp.domainId }), null,
+    'unregister removes exact endpoint support');
+  }
 });
 
 test('C6-B01 world-space source mesh adapter preserves an exact inclined plane', () => {
