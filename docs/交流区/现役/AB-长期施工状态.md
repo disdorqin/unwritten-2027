@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `1c4e28e43f13a422d439570acfb8810605dfec00` (A35 frame-budgeted PlayCanvas visual instantiation + 120-frame P95/overshoot telemetry atop A34; pushed to `origin/v4-legacy-migration`).
+- Functional candidate HEAD: `1c4e28e43f13a422d439570acfb8810605dfec00` (A35 frame-budgeted PlayCanvas visual instantiation + 120-frame P95/overshoot telemetry atop A34; pushed to `origin/v4-legacy-migration`; later state/evidence-only commits follow).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -62,7 +62,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A32|A31,A22|TODO|V/S/P/N分离及真正current/predicted/transition双scope|待启动|按依赖选下一个可执行工包|
 |A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|本批修clear() active-lease泄漏并实现独立consumer subscriptions/generation abort；真实PlayCanvas Asset事件+fake registry测试，runtime39/39，typecheck通过|浏览器真实双consumer域切换、实际设备资源计数与迟到结果隔离|
 |A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|compiler记录实际LOD encoded bytes；ContainerRegistry enforce idle-only byte+count LRU；46/46+check通过；39 LOD共51,909,372 bytes|物理键、decoder/backend代际隔离；GPU/CPU实存计量与真实浏览器域切换证据|
-|A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|DomainLoader实例化经BudgetQueue/host update逐帧执行；AbortSignal取消、120帧队列P95/overshoot诊断；engine/runtime 49/49 + check + build；隔离J-A02 headless双访客1/1；样本total=3,p95Drain=.10ms,p95Overshoot=0，证据`.evidence/ab-a35-queue-metrics/playwright/`|fetch/decode/upload/销毁仍由PlayCanvas Asset独立完成；多chunk压力、稳定P95和真实GPU证据|
+|A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|DomainLoader实例化经BudgetQueue/host update逐帧执行；AbortSignal取消、120帧队列P95/overshoot诊断；engine/runtime 49/49 + check + build；隔离J-A02 headless双访客1/1；样本total=3,p95Drain=.10ms,p95Overshoot=0，证据`.evidence/ab-a35-queue-metrics/playwright/`（保留）|fetch/decode/upload/销毁仍由PlayCanvas Asset独立完成；多chunk压力、稳定P95和真实GPU证据|
 |A36|A35|TODO|HTTP immutable/session revision；IndexedDB可再生terrain/derived缓存，CPU/GPU两层实计|待启动|按依赖选下一个可执行工包|
 |A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
 |A38|A32,A35|TODO|公共policy适配地表网格、地下房室、天空岛图、未央PVS/门/梯、空间3D、球面patch|待启动|按依赖选下一个可执行工包|
