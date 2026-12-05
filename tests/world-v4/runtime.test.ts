@@ -96,6 +96,41 @@ test('A33 ContainerRegistry.clear force-releases its own active leases, instance
   assert.equal(registry.loadedCount, 0);
 });
 
+test('A34 ContainerRegistry evicts idle containers by encoded-byte LRU without evicting pinned entries', () => {
+  const removed: unknown[] = [];
+  const app = { assets: { remove: (asset: Asset) => { removed.push(asset.id); } } } as unknown as Application;
+  const registry = new ContainerRegistry(app, 12, 5);
+  const internals = registry as unknown as {
+    loaded: Map<string, LoadedContainer>;
+    leases: Map<string, number>;
+    instances: Map<string, Set<Entity>>;
+    lastUsed: Map<string, number>;
+  };
+  const add = (assetId: string, byteLength: number, lease: number, stamp: number) => {
+    const key = { assetId, revision: 'r1', level: 0, uri: `/${assetId}.glb`, byteLength };
+    const id = loadKeyOf(key);
+    internals.loaded.set(id, { ...key, key: id, asset: { id, unload() {} } as unknown as Asset, instantiate: () => new Entity(assetId) });
+    internals.leases.set(id, lease);
+    internals.instances.set(id, new Set());
+    internals.lastUsed.set(id, stamp);
+    return key;
+  };
+  const pinned = add('pinned', 8, 1, 1);
+  const old = add('old-idle', 7, 1, 2);
+  const recent = add('recent-idle', 6, 1, 3);
+  assert.equal(registry.loadedResourceBytes, 21);
+  assert.equal(registry.unknownResourceSizeCount, 0);
+  assert.equal(registry.release(old), true);
+  assert.equal(registry.get(old), undefined, 'oldest idle resource is evicted to satisfy the byte budget');
+  assert.ok(registry.get(pinned), 'an active lease is never evicted to satisfy idle budget');
+  assert.ok(registry.get(recent), 'the newer resource remains warm until its own lease is released');
+  assert.deepEqual(removed, [loadKeyOf(old)]);
+  assert.equal(registry.loadedResourceBytes, 14, 'diagnostic counts remaining loaded resource bytes, including pinned');
+  registry.release(recent);
+  assert.equal(registry.get(recent), undefined, 'idle byte cap is enforced when a lease is released');
+  assert.ok(registry.get(pinned));
+});
+
 test('A33 shared container load lets one consumer cancel without aborting another', async () => {
   let loads = 0;
   let removed = 0;

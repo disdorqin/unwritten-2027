@@ -33,6 +33,8 @@ export interface Bounds {
 export interface LodLevel {
   level: number;
   uri: string;
+  /** Exact encoded resource size from the compiler; not a GPU-memory estimate. */
+  byteLength?: number;
 }
 
 export interface VisualSpec {

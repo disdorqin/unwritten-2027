@@ -51,6 +51,8 @@ export interface LoadKey {
   revision?: string;
   level?: number;
   uri: string;
+  /** Encoded resource bytes from the compiled manifest; excludes it from identity. */
+  byteLength?: number;
 }
 
 export function loadKeyOf(key: LoadKey): string {
@@ -62,6 +64,7 @@ export interface LoadedContainer {
   revision: string;
   level: number;
   uri: string;
+  byteLength?: number;
   key: string;
   asset: Asset;
   /** Instantiate a fresh render entity from this container. */
@@ -94,8 +97,10 @@ export class ContainerRegistry {
   private useStamp = 0;
   private generation = 0;
 
-  constructor(private readonly app: Application, private readonly maxIdleContainers = 12) {
+  constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
+    private readonly maxIdleBytes = 64 * 1024 * 1024) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
+    if (!Number.isSafeInteger(maxIdleBytes) || maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
   }
 
   /** Advance the generation and cancel all shared loads owned by the old one. */
@@ -165,6 +170,7 @@ export class ContainerRegistry {
           revision: key.revision ?? '',
           level: key.level ?? 0,
           uri: key.uri,
+          byteLength: key.byteLength,
           key: id,
           asset,
           instantiate: (name: string) => {
@@ -244,6 +250,17 @@ export class ContainerRegistry {
   hasPending(key: LoadKey): boolean { return this.pending.has(loadKeyOf(key)); }
   get pendingCount(): number { return this.pending.size; }
   get loadedCount(): number { return this.loaded.size; }
+  /** Encoded source-byte residency estimate; it is not decoded/GPU memory. */
+  get loadedResourceBytes(): number {
+    let bytes = 0;
+    for (const entry of this.loaded.values()) bytes += entry.byteLength ?? 0;
+    return bytes;
+  }
+  get unknownResourceSizeCount(): number {
+    let count = 0;
+    for (const entry of this.loaded.values()) if (entry.byteLength === undefined) count++;
+    return count;
+  }
 
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
   acquire(key: LoadKey): boolean {
@@ -265,15 +282,19 @@ export class ContainerRegistry {
     return true;
   }
 
-  /** Keep a small hot set; evict only zero-lease assets with no live instances. */
+  /** Keep a small byte-bounded hot set; never evict leased or instanced containers. */
   private trimIdle(): void {
     const idle = [...this.loaded.keys()].filter((id) => (this.leases.get(id) ?? 0) === 0
       && (this.instances.get(id)?.size ?? 0) === 0)
       .sort((a, b) => (this.lastUsed.get(a) ?? 0) - (this.lastUsed.get(b) ?? 0));
-    while (idle.length > this.maxIdleContainers) {
+    let idleBytes = idle.reduce((n, id) => n + (this.loaded.get(id)?.byteLength ?? 0), 0);
+    while (idle.length > this.maxIdleContainers || idleBytes > this.maxIdleBytes) {
       const id = idle.shift()!;
       const entry = this.loaded.get(id);
-      if (entry) this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+      if (entry) {
+        this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+        idleBytes -= entry.byteLength ?? 0;
+      }
     }
   }
 

@@ -26,7 +26,7 @@ export interface CompiledAsset {
   assetId: string;
   kind: string;
   revision: string;
-  visual: { lods: Array<{ level: number; uri: string }>; materialFamily: string; bounds?: Bounds };
+  visual: { lods: Array<{ level: number; uri: string; byteLength?: number }>; materialFamily: string; bounds?: Bounds };
   collision: { uri: string; supportRequired: boolean };
   anchors?: Array<{ id: string; position: Vec3 }>;
   stateBinding?: string;
@@ -377,7 +377,8 @@ export class DomainLoader {
     const exact = lods.find((l) => l.level === desired);
     const chosen = exact ?? lods.filter((l) => l.level <= desired).pop() ?? lods[0];
     if (!chosen) return undefined;
-    return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri };
+    return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
+      byteLength: chosen.byteLength };
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,

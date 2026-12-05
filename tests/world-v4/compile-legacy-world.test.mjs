@@ -46,6 +46,8 @@ test('compiler deduplicates identical shared definitions and resolves independen
   assert.equal(registry.chunks[0].assets, undefined);
   assert.deepEqual(registry.chunks.map((c) => c.assetIds), [['uw.fixture.shared'], ['uw.fixture.shared']]);
   assert.equal(registry.sharedAssetDigests['uw.fixture.shared'].length, 64);
+  assert.equal(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].byteLength,
+    Buffer.byteLength('glTF fixture'), 'compiler records exact encoded visual resource bytes');
   assert.equal(registry.sidecarBaseUrl, '/c-collision/');
 });
 

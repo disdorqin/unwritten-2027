@@ -4,11 +4,11 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `863747008884e61457f5bbf9523310aa34098769` (A41 PlayCanvas frame-phase sampler atop A15/A22 fixes; pushed).
+- Functional candidate HEAD: `ba39d5f7377360dd148d5456b98cb5a1f8ac34be` before current A34 cache-budget package; prior A41 sampler and A15/A22 fixes pushed.
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
-- Current batch: A22 + A15 gate ownership。A21的registry domain allowlist、server-accepted landing与request-bound reply已保留；A22继续在accepted后并行保源/目标workset，target S ready才退出source。A21/A22仍PARTIAL，缺浏览器双访客跨域真实切图、严格prepare-before-server-commit与资源计数。
+- Current batch: A34 byte-bounded container residency。A21/A22 workset gates remain PARTIAL; current package adds exact encoded GLB byte sizes and idle-only LRU budgeting, without claiming decoded/GPU bytes or hardware measurements.
 
 ## 当前可核事实（不是整项收工）
 
@@ -24,6 +24,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 - A03验证：`node tools/run.mjs check`通过；`node --import tsx --test tests/world-v4/runtime.test.ts` 36/36通过，新增CleanupScope逆序/幂等/异常容错测试。真实浏览器pagehide后资源计数归零与重入未测，因此保持PARTIAL。
 - A33本工包实现：`ContainerRegistry.clear()`作为最终owner teardown先解除本registry的pin，再通过统一`unload()`销毁持有的实体、移除并unload PlayCanvas Asset；普通`unload()`的lease保护不变。
 - A33验证：`node tools/run.mjs check`通过；runtime suite 39/39通过，覆盖active-lease clear、共享Asset一次加载、单consumer取消后另一个消费者成功、最后consumer取消删除Asset及迟到load不可复活。Asset事件由真实PlayCanvas Asset对象、fake App registry驱动；并非浏览器GPU/多域压力证据，整体仍PARTIAL。
+- A34本工包：compiler在哈希同一资源时写入LOD `byteLength`；DomainLoader将估算带到ContainerRegistry，容器仍按逻辑asset/revision/LOD/URI去重；idle cache以最近使用优先，受容器数与encoded-resource-byte双预算限制，只回收无lease/无live instance项。39资产/39LOD累计51,909,372 encoded bytes；此值不是解码CPU内存或VRAM。未知大小仍受数量上限约束并通过`unknownResourceSizeCount`暴露。验证：编译器/runtime 46/46，`node tools/run.mjs check`通过，`git diff --check`通过；A34仍PARTIAL，尚缺deviceGeneration/decoder/backend物理键、运行时加载进度计量及浏览器/GPU/设备资源证据。
 - A21实现：`FormalPresenceOptions.knownDomains`接候选registry域清单；self-join必须处于登记域，活动域/revision随server join或accepted transfer更新；目标未知时发包前拒绝。accepted landing传给LocalWalkSim，目标域support未ready之前保持停步。无坐标伪造或权限本地授予。
 - A21验证：`node tools/run.mjs check`通过；专项联合回归35/35，含`player-network`15、server world transfer10、accepted-domain source contract及transfer-client tests。转移回复必须与本次精确请求域一致，mismatch映射rejected而非本地消费accepted。没有真实双访客切图、frame转换及目标双工作集ready实证，保持PARTIAL。
 - A22本工包实现：新增`DomainTransitionWorksets`，只由server accepted回调启动；记录原domain/原脚位，accepted目标landing仍由服务端提供。目标脚位由真实支持查询确认并落地前，stream pump同时激活源/目标域及各自脚位；目标S ready后才撤销源保护，后续由原loader逐块回收。测试入口拒绝并发转场，reject/timeout/disconnect不进入transition，因此不影响源域。未新增服务端权限或客户端landing字段。
@@ -59,7 +60,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A31|A15,A16|PARTIAL|将现有二维planner扩展domain/frame/region/3D room/layer/portal图索引；观测与滞回commit分离|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A32|A31,A22|TODO|V/S/P/N分离及真正current/predicted/transition双scope|待启动|按依赖选下一个可执行工包|
 |A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|本批修clear() active-lease泄漏并实现独立consumer subscriptions/generation abort；真实PlayCanvas Asset事件+fake registry测试，runtime39/39，typecheck通过|浏览器真实双consumer域切换、实际设备资源计数与迟到结果隔离|
-|A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
+|A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|compiler记录实际LOD encoded bytes；ContainerRegistry enforce idle-only byte+count LRU；46/46+check通过；39 LOD共51,909,372 bytes|物理键、decoder/backend代际隔离；GPU/CPU实存计量与真实浏览器域切换证据|
 |A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A36|A35|TODO|HTTP immutable/session revision；IndexedDB可再生terrain/derived缓存，CPU/GPU两层实计|待启动|按依赖选下一个可执行工包|
 |A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
