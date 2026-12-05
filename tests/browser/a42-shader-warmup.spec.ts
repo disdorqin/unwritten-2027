@@ -25,11 +25,19 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       draws: summary.draws,
       triangles: summary.triangles,
       vramBytes: summary.vramBytes,
+      q2: { frameCount: summary.q2.frame.frames, activeFrames: summary.q2.frame.phases.active,
+        loadingFrames: summary.q2.frame.phases.loading, pairedGpu: summary.q2.frame.gpu,
+        stageRecords: summary.q2.stage.records, staging: summary.q2.stage.stages.staging ?? null,
+        backendEvidence: summary.q2.capabilities.backendEvidence, assessment: summary.q2.assessment },
     };
   });
   expect(result.shaderWarmup.cameraCount).toBeGreaterThan(0);
   expect(result.shaderWarmup.renderCpuMs).not.toBeNull();
   expect(result.postWarmupFrames).toBeGreaterThan(0);
+  expect(result.q2.frameCount).toBeGreaterThan(0);
+  expect(result.q2.activeFrames).toBeGreaterThan(0);
+  expect(result.q2.stageRecords).toBeGreaterThan(0);
+  expect(result.q2.pairedGpu.matched, 'async GPU values stay unpaired without a proven frame id').toBe(0);
   expect(pageErrors).toEqual([]);
   await writeFile(resolve(EVIDENCE, 'a42-live-render.json'), JSON.stringify({ result, pageErrors }, null, 2));
   await page.screenshot({ path: resolve(EVIDENCE, 'a42-live-render.png') });

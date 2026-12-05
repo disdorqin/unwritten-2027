@@ -108,6 +108,9 @@ function renderDiag(s: SliceState): void {
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
   const warm = s.shaderWarmup;
   diag.innerHTML += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
+  const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
+  diag.innerHTML += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
+    + `staging n=${q2.stage.stages.staging?.count ?? 0} gpuPaired=${q2.frame.gpu.matched}; ${q2.assessment.kind}`;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -414,7 +417,10 @@ async function main(): Promise<void> {
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
       streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
-      state.streaming.drainFrame();
+      const drain = state.streaming.drainFrame();
+      sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
+        completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
+        budget: state.streaming.frameBudgetSummary });
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
@@ -450,8 +456,10 @@ async function main(): Promise<void> {
           if (!state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
             // Warm actual loaded scene materials through PlayCanvas' one-shot
             // frame loop before beginning the measured gameplay sample window.
+            sampler.setPhase('loading');
             void render.warmShaders([camera]).then(result => {
               state.shaderWarmup = result;
+              sampler.setPhase('active');
               sampler.reset();
               renderDiag(state);
             });

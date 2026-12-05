@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-tavern-extract.mjs",
+  "line": "Q1",
+  "task": "Q1-02",
+  "frozenAt": "2026-12-05T09:41:06.847Z",
+  "asset": {
+    "assetId": "uw.town.town-core.tavern-captured.01",
+    "domainId": "town",
+    "chunkId": "town-core",
+    "kind": "fixed-static",
+    "sourcePath": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
+    "sourceKind": "glb-capture",
+    "licenseId": "project-original",
+    "glbUri": "runtime/Scene_tavern-local.glb",
+    "glbBytes": 16371592,
+    "glbSha256_16": "43e03f5147e1ec63",
+    "registryRevision": "43e03f5147e1ec63",
+    "collisionUri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
+    "collisionBytes": 24071,
+    "collisionSha256_16": "2181012fe8a38fc4",
+    "capturedFrom": "http://127.0.0.1:3187/tools/voxel-tavern/town-blockout.html?bCapture=1",
+    "instanceOriginENH": [
+      159,
+      230,
+      16
+    ],
+    "localBounds": {
+      "min": [
+        -9.943502,
+        -0.9,
+        -8.125
+      ],
+      "max": [
+        9.943502,
+        13.5,
+        9
+      ]
+    },
+    "nodeStats": {
+      "nodeCount": 281,
+      "namedNodeCount": 243,
+      "meshCount": 96,
+      "materialCount": 59,
+      "sceneRoots": [
+        "b-legacy-capture"
+      ],
+      "extensionsUsed": [
+        "EXT_mesh_gpu_instancing",
+        "KHR_materials_unlit"
+      ]
+    },
+    "groupCounts": {
+      "b-legacy-capture": 1,
+      "tavern": 1,
+      "未写酒馆": 4,
+      "酒馆案台": 24,
+      "酒馆": 205,
+      "tavern-peanut-dish": 3,
+      "p2-instance-cell": 2,
+      "可开启窗框": 1,
+      "可开启窗扇": 1,
+      "生肖寻宝": 1
+    },
+    "interiorMarkers": {
+      "nearInterior": 2,
+      "farShell": 1,
+      "barCounter": 24,
+      "peanutDish": 3,
+      "openableWindow": 2,
+      "lantern": 12,
+      "furnitureMaterialNodes": 82
+    }
+  },
+  "collision": {
+    "floors": 30,
+    "colliders": 92,
+    "footprintENH": {
+      "min": [
+        150.299435,
+        223,
+        16
+      ],
+      "max": [
+        167.700565,
+        237,
+        16.9
+      ]
+    },
+    "footprintTHREE": {
+      "min": [
+        150.299435,
+        16,
+        -237
+      ],
+      "max": [
+        167.700565,
+        16.9,
+        -223
+      ],
+      "enh": {
+        "min": [
+          150.299435,
+          223,
+          16
+        ],
+        "max": [
+          167.700565,
+          237,
+          16.9
+        ]
+      }
+    }
+  },
+  "anchors": {
+    "door": {
+      "kind": "door",
+      "pointENH": [
+        159,
+        225,
+        16.9
+      ],
+      "width": 2.485876,
+      "height": 2.7,
+      "headENH": [
+        159,
+        225,
+        19.6
+      ],
+      "outwardNormalENH": [
+        0,
+        -1,
+        0
+      ],
+      "derivedFrom": "front-wall collider gap at THREE z=-225, y 16.9..19.6"
+    },
+    "interior": {
+      "kind": "interior",
+      "pointENH": [
+        159,
+        230,
+        16.9
+      ],
+      "boxENH": {
+        "min": [
+          150.299435,
+          223,
+          16
+        ],
+        "max": [
+          167.700565,
+          237,
+          16.9
+        ]
+      },
+      "derivedFrom": "largest lowest floor slab"
+    },
+    "upperFloor": {
+      "kind": "upper-floor",
+      "pointENH": [
+        159,
+        230,
+        21.4
+      ],
+      "boxENH": {
+        "min": [
+          150.299435,
+          223,
+          20.5
+        ],
+        "max": [
+          167.700565,
+          237,
+          21.4
+        ]
+      },
+      "derivedFrom": "floor cluster y 20.5..21.4"
+    },
+    "stairs": {
+      "kind": "stairs",
+      "stepCount": 20,
+      "baseENH": [
+        165.214689,
+        227.3125,
+        17.125
+      ],
+      "topENH": [
+        165.214689,
+        234.4375,
+        21.4
+      ],
+      "monotonicRise": true,
+      "derivedFrom": "small floor slabs, east 164.3..166.1, rising 16.9..21.4"
+    },
+    "shell": {
+      "kind": "shell-center",
+      "pointENH": [
+        159,
+        230,
+        20.95
+      ],
+      "boxENH": {
+        "min": [
+          150.299435,
+          223,
+          16
+        ],
+        "max": [
+          167.700565,
+          237,
+          16.9
+        ]
+      },
+      "roofY": 25
+    }
+  },
+  "activities": {
+    "interiorVisibility": {
+      "semanticId": "tavern.interiorVisibility",
+      "source": "real Scene/tavern userData",
+      "actionId": "visual-only",
+      "radius": 0,
+      "stateSource": "presence tavern door state",
+      "port": "state",
+      "wired": false,
+      "owner": "AB"
+    },
+    "original": [
+      {
+        "id": "tavern.mix",
+        "source": "tools/voxel-tavern/town-blockout/tavern-activity.ts",
+        "exports": [
+          "createTavernActivity"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.dice",
+        "source": "tools/voxel-tavern/town-blockout/tavern-dice.ts",
+        "exports": [
+          "compareTavernDice",
+          "openTavernDice"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.drink",
+        "source": "tools/voxel-tavern/town-blockout/tavern-drink-effects.ts",
+        "exports": [
+          "createTavernDrinkEffects"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.mix-book",
+        "source": "tools/voxel-tavern/town-blockout/tavern-mix-book.ts",
+        "exports": [
+          "tavernRecipes",
+          "getTavernRecipe"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.waiter",
+        "source": "tools/voxel-tavern/town-blockout/tavern-waiter.ts",
+        "exports": [
+          "tavernWaiterName",
+          "tavernWaiterLines"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.warm-shed",
+        "source": "tools/voxel-tavern/town-blockout/tavern-warm-shed.ts",
+        "exports": [
+          "buildTavernWarmShed"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.peanut-dish",
+        "source": "tools/voxel-tavern/town-blockout/tavern-peanut-dish.ts",
+        "exports": [
+          "PEANUT_DISH_PICKUP_ID",
+          "createPeanutDish"
+        ],
+        "state": "blocked-builder",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.hidden-story",
+        "source": "tools/voxel-tavern/town-blockout/tavern-story.ts",
+        "exports": [
+          "createTavernStory"
+        ],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.seats",
+        "source": "tools/voxel-tavern/town-blockout/tavern-seats.ts",
+        "exports": [],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.table-cups",
+        "source": "tools/voxel-tavern/town-blockout/tavern-table-cups.ts",
+        "exports": [],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.ancestor-glimpse",
+        "source": "tools/voxel-tavern/town-blockout/tavern-ancestor-glimpse.ts",
+        "exports": [],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      },
+      {
+        "id": "tavern.craft-bench",
+        "source": "tools/voxel-tavern/town-blockout/tavern-craft-bench.ts",
+        "exports": [],
+        "state": "prepared-source-candidate",
+        "sourceExists": true
+      }
+    ]
+  },
+  "honesty": {
+    "anchorsDerivedFrom": "real collision sidecar (world-space), not guessed",
+    "doorEdge": "south wall THREE z=-225, door gap x 157.757..160.243, head y 19.6",
+    "negotiationUnit": "ENH [east, north, height]; THREE [x, y, z] with z = -north",
+    "runtimeWiring": "not performed; AB owns viewer, Presence, protocol and integration",
+    "staticExportReachable": false
+  }
+}

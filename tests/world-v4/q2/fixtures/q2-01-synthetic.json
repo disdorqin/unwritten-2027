@@ -1,0 +1,43 @@
+{
+  "source": "SYNTHETIC-FIXTURE-NOT-REAL-DEVICE",
+  "buildId": "q2-01-fixture",
+  "manifestRevision": "e2db9d469",
+  "software": null,
+  "samples": [
+    {"frame":1,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":2,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":3,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":4,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":5,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":6,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":7,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":8,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":9,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":10,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":11,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":12,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":13,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":14,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":15,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":16,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":17,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":18,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":19,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":20,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":21,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":22,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":23,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":24,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":25,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":26,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":27,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":28,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":29,"frameMs":16.7,"cpuUpdateMs":4.2,"cpuRenderMs":3.1},
+    {"frame":30,"frameMs":142,"cpuUpdateMs":4.2,"cpuRenderMs":3.1,"phase":"active"}
+  ],
+  "stages": [
+    {"stage":"decode","ms":120,"bytes":8192,"assetId":"tavern-wall"},
+    {"stage":"upload","ms":8,"bytes":4096,"assetId":"tavern-wall"}
+  ],
+  "budget": {"samples":30,"completed":28,"failed":2,"p95DrainMs":3.4,"p95OvershootMs":1.2}
+}

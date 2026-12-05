@@ -18,6 +18,10 @@ import {
   type GraphicsDevice,
 } from 'playcanvas';
 import { decideCompile, type CompileDecision } from './materials';
+import { FrameWindow, type SamplePhase } from '../diagnostics/q2/frame-window';
+import { StageWindow } from '../diagnostics/q2/stage-window';
+import { detectTimingCapabilities, type TimingCapabilities } from '../diagnostics/q2/capabilities';
+import { assessBottleneck, formatLocalReport, type BottleneckAssessment } from '../diagnostics/q2/report';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
 export interface RenderProfile {
@@ -58,6 +62,9 @@ export interface PerfSummary {
   vramBytes: number | null;
   /** True PC 60FPS / mobile 30FPS gate can only be judged on real hardware. */
   targetEvaluable: boolean;
+  /** Q2 fixed-bucket report fed by actual PlayCanvas frame and BudgetQueue observations. */
+  q2: { frame: ReturnType<FrameWindow['summary']>; stage: ReturnType<StageWindow['summary']>;
+    capabilities: TimingCapabilities; assessment: BottleneckAssessment; report: string };
 }
 
 export interface ShaderWarmupResult {
@@ -204,6 +211,9 @@ export class RenderPipeline {
 /** Real frame sampler — CPU wall time + GPU timer query when the build exposes it. */
 export class FrameSampler {
   private readonly samples: FrameSample[] = [];
+  private readonly frameWindow = new FrameWindow(4096);
+  private readonly stageWindow = new StageWindow();
+  private phase: SamplePhase = 'active';
   private frame = 0;
   private readonly gpuProfiler: { enabled: boolean } | null;
   private readonly previousProfilerEnabled: boolean;
@@ -232,22 +242,41 @@ export class FrameSampler {
     const cpuRenderMs = finite(stats.cpuRenderTime);
     if (frameMs === null || cpuUpdateMs === null || cpuRenderMs === null) return;
     const gpu = this.gpuProfiler?.enabled ? finite(stats.gpuFrameTime) : null;
+    const frame = this.frame++;
+    const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+    const phase = hidden ? 'hidden' : this.phase;
+    const draws = Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0;
+    const triangles = finite(stats.primitiveCount);
     this.samples.push({
-      frame: this.frame++,
+      frame,
       frameMs,
       cpuUpdateMs,
       cpuRenderMs,
       // PlayCanvas GPU time resolves asynchronously and may describe an older frame.
       gpuMs: gpu !== null && gpu > 0 ? gpu : null,
-      draws: Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0,
-      triangles: finite(stats.primitiveCount),
+      draws,
+      triangles,
       vramBytes: finite(stats.vramTotalBytes),
       t: performance.now(),
     });
+    // Q2 does not attach PlayCanvas' asynchronous profiler value to the current
+    // frame: no public frame ID proves that pairing, so its GPU bucket stays null.
+    this.frameWindow.record({ frame, frameMs, cpuUpdateMs, cpuRenderMs, draws, triangles, phase,
+      t: performance.now() });
     if (this.samples.length > 4096) this.samples.shift();
   }
 
-  reset(): void { this.samples.length = 0; this.frame = 0; }
+  setPhase(phase: SamplePhase): void { this.phase = phase; }
+
+  recordStreamingFrame(input: { elapsedMs: number; overshootMs: number; completed: number; failed: number;
+    pending: number; budget: { samples: number; completed: number; failed: number; p95DrainMs: number; p95OvershootMs: number } }): void {
+    this.stageWindow.recordStage({ stage: 'staging', ms: Math.max(0, input.elapsedMs) });
+    this.stageWindow.recordQueueDepth(input.pending);
+    this.stageWindow.recordOvershoot(input.overshootMs);
+    this.stageWindow.ingestBudgetSummary(input.budget);
+  }
+
+  reset(): void { this.samples.length = 0; this.frame = 0; this.frameWindow.reset(); this.stageWindow.reset(); }
 
   destroy(): void {
     if (this.destroyed) return;
@@ -267,6 +296,11 @@ export class FrameSampler {
       p50: percentile(values, 0.5), p95: percentile(values, 0.95),
       p99: percentile(values, 0.99), max: values[values.length - 1] ?? 0,
     });
+    const frameWindow = this.frameWindow.summary();
+    const stageWindow = this.stageWindow.summary();
+    const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
+      windowLike: globalThis as unknown as Record<string, unknown> });
+    const reportInput = { frame: frameWindow, stage: stageWindow, capabilities, software, buildId: 'uw4-playcanvas-2.24.3' };
     return {
       backend, software,
       frames: this.samples.length,
@@ -277,6 +311,8 @@ export class FrameSampler {
       triangles: last?.triangles ?? null,
       vramBytes: last?.vramBytes ?? null,
       targetEvaluable: software === false,
+      q2: { frame: frameWindow, stage: stageWindow, capabilities,
+        assessment: assessBottleneck(reportInput), report: formatLocalReport(reportInput) },
     };
   }
 }

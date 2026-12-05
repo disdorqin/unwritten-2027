@@ -17,6 +17,9 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
     off: (event: string, callback: () => void) => { if (listeners.get(event) === callback) listeners.delete(event); },
   } as unknown as Application;
   const sampler = new FrameSampler(app);
+  sampler.setPhase('loading');
+  sampler.recordStreamingFrame({ elapsedMs: 1.25, overshootMs: 0.25, completed: 3, failed: 0, pending: 2,
+    budget: { samples: 1, completed: 3, failed: 0, p95DrainMs: 1.25, p95OvershootMs: 0.25 } });
   assert.equal(profiler.enabled, true);
   listeners.get('frameend')?.();
   const first = sampler.summarize('webgpu', false);
@@ -30,6 +33,12 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(first.triangles, 128_000);
   assert.equal(first.vramBytes, 8_192);
   assert.equal(first.targetEvaluable, true);
+  assert.equal(first.q2.frame.phases.loading, 1);
+  assert.equal(first.q2.frame.gpu.matched, 0, 'asynchronous GPU timing is not assigned to an unproven frame id');
+  assert.equal(first.q2.frame.active.gpuMs, null);
+  assert.equal(first.q2.stage.stages.staging?.p50, 8.3, 'fixed histogram conservatively buckets real BudgetQueue drain time');
+  assert.equal(first.q2.stage.queueDepth.count, 1);
+  assert.match(first.q2.report, /gpuMs: null \(no frame-paired asynchronous GPU samples\)/);
 
   sampler.reset();
   assert.equal(sampler.summarize('webgpu', false).frames, 0);
