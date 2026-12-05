@@ -43,6 +43,54 @@ export interface TriangleSurfaceDefinition {
   polygon?: readonly Point2[];
 }
 
+/** Input shape emitted by the legacy world capture/ramp handoff. Coordinates
+ * are already canonical world ENH; consumers must not apply a placement
+ * transform a second time. */
+export interface WorldTriangleMesh {
+  name?: string;
+  trianglesWorldENH: ReadonlyArray<readonly [
+    readonly [east: number, north: number, height: number],
+    readonly [east: number, north: number, height: number],
+    readonly [east: number, north: number, height: number],
+  ]>;
+}
+
+/** Adapt source-exported world-space triangles into the shared SupportIndex.
+ * This preserves exact mesh planes; it never substitutes a top-face box. */
+export function createWorldTriangleSurfaceProvider(def: Omit<TriangleSurfaceDefinition, 'vertices' | 'triangles'> & {
+  meshes: ReadonlyArray<WorldTriangleMesh>;
+  /** Explicit allow-list; prevents stairs, decorations or roofs becoming S. */
+  surfaceMeshNames: ReadonlyArray<string>;
+}): SupportSurfaceProvider {
+  const vertices: Array<readonly [number, number, number]> = [];
+  const triangles: Array<readonly [number, number, number]> = [];
+  if (!def.surfaceMeshNames.length || new Set(def.surfaceMeshNames).size !== def.surfaceMeshNames.length) {
+    throw new Error(`explicit unique support mesh names required: ${def.id}`);
+  }
+  const selected = def.meshes.filter((mesh) => mesh.name && def.surfaceMeshNames.includes(mesh.name));
+  if (selected.length !== def.surfaceMeshNames.length
+    || def.surfaceMeshNames.some((name) => selected.filter((mesh) => mesh.name === name).length !== 1)) {
+    throw new Error(`support mesh allow-list does not resolve one-to-one: ${def.id}`);
+  }
+  for (const mesh of selected) {
+    if (!Array.isArray(mesh.trianglesWorldENH)) throw new TypeError(`missing world triangles in ${def.id}`);
+    for (const tri of mesh.trianglesWorldENH) {
+      if (!Array.isArray(tri) || tri.length !== 3) throw new TypeError(`invalid world triangle in ${def.id}`);
+      const start = vertices.length;
+      for (const point of tri) {
+        if (!Array.isArray(point) || point.length !== 3 || !point.every(Number.isFinite)) {
+          throw new RangeError(`invalid ENH coordinate in ${def.id}`);
+        }
+        vertices.push(point as unknown as readonly [number, number, number]);
+      }
+      triangles.push([start, start + 1, start + 2]);
+    }
+  }
+  if (!triangles.length) throw new Error(`world triangle surface is empty: ${def.id}`);
+  const { meshes: _meshes, surfaceMeshNames: _surfaceMeshNames, ...metadata } = def;
+  return createTriangleSurfaceProvider({ ...metadata, vertices, triangles });
+}
+
 /** Build an exact piecewise-planar S provider from the source triangle mesh.
  * Up-facing, non-degenerate triangles only; no resampling or tile/AABB fit. */
 export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): SupportSurfaceProvider {

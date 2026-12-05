@@ -22,7 +22,7 @@ import {
   parseCollisionSidecar,
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
-import { createTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
+import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
@@ -166,6 +166,25 @@ test('C6-B01 continuous S provider returns exact slope normal and layered suppor
   releaseRamp();
   assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 }), null,
     'unload releases the analytic S lease');
+});
+
+test('C6-B01 world-space source mesh adapter preserves an exact inclined plane', () => {
+  const support = new SupportIndex();
+  const provider = createWorldTriangleSurfaceProvider({ id: 'fixture:world-mesh', domainId: 'underground/link',
+    surfaceMeshNames: ['floor'], meshes: [{ name: 'roof', trianglesWorldENH: [
+      [[0, 0, 30], [134, 0, 30], [134, 8, 30]],
+    ] }, { name: 'floor', trianglesWorldENH: [
+      [[0, 0, -10], [134, 0, 0], [134, 8, 0]],
+      [[0, 0, -10], [134, 8, 0], [0, 8, -10]],
+    ] }] });
+  const release = support.registerSurface(provider);
+  const hit = support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12, domainId: 'underground/link' });
+  assert.ok(hit);
+  assert.ok(Math.abs(hit.topH + 5) < 1e-10);
+  assert.ok(hit.normal[0] < -0.07 && hit.normal[2] > 0.99);
+  assert.equal(support.query({ east: 134.01, north: 4, heightH: 0, maxDrop: 12 }), null);
+  release();
+  assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 }), null);
 });
 
 test('C6-B05 selected landing tolerates 3.5cm walkable lip but keeps upper floor and door blockers', () => {
