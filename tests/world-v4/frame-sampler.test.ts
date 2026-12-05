@@ -58,6 +58,28 @@ test('A41 unknown graphics identity remains unevaluable; known software is class
   assert.equal(isSoftwareBackend(hardware), false);
 });
 
+test('A41 overlapping real load activities remain classified as loading until all settle', () => {
+  const listeners = new Map<string, () => void>();
+  const app = {
+    stats: { frameTime: 16, cpuUpdateTime: 4, cpuRenderTime: 2, drawCallCount: 1 },
+    graphicsDevice: { gpuProfiler: { enabled: false } },
+    on: (event: string, callback: () => void) => { listeners.set(event, callback); },
+    off: (event: string, callback: () => void) => { if (listeners.get(event) === callback) listeners.delete(event); },
+  } as unknown as Application;
+  const sampler = new FrameSampler(app);
+  const endStream = sampler.beginLoading();
+  const endWarmup = sampler.beginLoading();
+  endStream();
+  listeners.get('frameend')?.();
+  assert.equal(sampler.summarize('test', null).q2.frame.phases.loading, 1,
+    'a settled stream cannot hide a still-running shader warmup');
+  endWarmup();
+  listeners.get('frameend')?.();
+  assert.equal(sampler.summarize('test', null).q2.frame.phases.active, 1);
+  endWarmup(); // release is idempotent
+  sampler.destroy();
+});
+
 test('A42 schedules one real PlayCanvas loop render for shader warmup and restores render policy', async () => {
   const listeners = new Map<string, () => void>();
   const app = {

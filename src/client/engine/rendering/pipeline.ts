@@ -214,6 +214,7 @@ export class FrameSampler {
   private readonly frameWindow = new FrameWindow(4096);
   private readonly stageWindow = new StageWindow();
   private phase: SamplePhase = 'active';
+  private readonly loadingActivities = new Set<symbol>();
   private frame = 0;
   private readonly gpuProfiler: { enabled: boolean } | null;
   private readonly previousProfilerEnabled: boolean;
@@ -244,7 +245,7 @@ export class FrameSampler {
     const gpu = this.gpuProfiler?.enabled ? finite(stats.gpuFrameTime) : null;
     const frame = this.frame++;
     const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
-    const phase = hidden ? 'hidden' : this.phase;
+    const phase = hidden ? 'hidden' : this.loadingActivities.size > 0 ? 'loading' : this.phase;
     const draws = Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0;
     const triangles = finite(stats.primitiveCount);
     this.samples.push({
@@ -267,6 +268,19 @@ export class FrameSampler {
   }
 
   setPhase(phase: SamplePhase): void { this.phase = phase; }
+
+  /** Mark real asynchronous host work as loading; overlapping work cannot
+   * prematurely return the frame classification to active. */
+  beginLoading(): () => void {
+    const activity = Symbol('frame-sampler-loading');
+    this.loadingActivities.add(activity);
+    let ended = false;
+    return () => {
+      if (ended) return;
+      ended = true;
+      this.loadingActivities.delete(activity);
+    };
+  }
 
   recordStreamingFrame(input: { elapsedMs: number; overshootMs: number; completed: number; failed: number;
     pending: number; budget: { samples: number; completed: number; failed: number; p95DrainMs: number; p95OvershootMs: number } }): void {

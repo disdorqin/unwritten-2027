@@ -450,25 +450,26 @@ async function main(): Promise<void> {
           predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
         });
         streamBusy = true;
+        const endStreamLoading = sampler.beginLoading();
         void streamUpdate.then(report => {
           state.report = report;
           syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
           if (!state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
             // Warm actual loaded scene materials through PlayCanvas' one-shot
             // frame loop before beginning the measured gameplay sample window.
-            sampler.setPhase('loading');
+            const endWarmupLoading = sampler.beginLoading();
             void render.warmShaders([camera]).then(result => {
               state.shaderWarmup = result;
-              sampler.setPhase('active');
+              endWarmupLoading();
               sampler.reset();
               renderDiag(state);
-            });
+            }).catch(err => { endWarmupLoading(); say(state, `Shader warmup error: ${String(err)}`); });
           }
           if (!state.anchors.has('plaza.bell.start')) {
             const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
             if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
           }
-        }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
+        }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
       if (sceneInteract) {
