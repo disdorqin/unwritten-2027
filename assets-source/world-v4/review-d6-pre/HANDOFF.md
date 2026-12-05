@@ -1,6 +1,6 @@
 # D6-pre → 总控 / AB / C
 
-**最新续建：先读 [R6-HANDOFF.md](R6-HANDOFF.md)。** 四批独立交付均已推送，175 份真实源数据与两项离线首件已备齐；联合准入仍 HOLD。下文保留 D6-pre 原回执历史口径。
+**最新最终收件：先读 [D-FINAL-HANDOFF.md](D-FINAL-HANDOFF.md) 与 [D-FINAL-RECEIPT.json](D-FINAL-RECEIPT.json)。正式收工门仍 HOLD。** 以下为历史 R6 入口：[R6-HANDOFF.md](R6-HANDOFF.md)。 四批独立交付均已推送，175 份真实源数据与两项离线首件已备齐；联合准入仍 HOLD。下文保留 D6-pre 原回执历史口径。
 以同目录 REVIEW.md 为本轮唯一回执。原 D R5 22包704分片已冻结，选择仍在 review-d-r3/selection.json + integrity.json。只读审查，不直接导入游戏。固定AB 1f451eec5。D 分支 v4-sky-space，禁止直接 merge integration/release、开旧墙、改旧权限。
 
 ## 最新实测增量（优先阅读）

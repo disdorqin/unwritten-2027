@@ -1,0 +1,119 @@
+{
+  "schema": "uw.d.final.handoff.v1",
+  "sourceCommit": "431778b8231d3e4d465317bfeaf26a78ece9d502",
+  "ABObserved": "a3639b65cc99f73cad27e033fd4626e7da1c04f1",
+  "ABCompiler": "1d424274238e7630531b0fc7ecc82af69378640e",
+  "CObserved": "ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7",
+  "C17Tree": "7ebefd55975054bbf05f8199fb10f22e32ed120d",
+  "integration": "53992122f72afcbb0922f275f969bb5f4e229fbf",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "finalGatePassed": false,
+  "authority": null,
+  "packages": {
+    "D-P01": {
+      "state": "offline-ready",
+      "entry": "assets-source/world-v4/review-d6-pre/d06-stable-sky-package-receipt.json"
+    },
+    "D-P02": {
+      "state": "offline-ready",
+      "entry": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json"
+    },
+    "D-P03": {
+      "state": "offline-ready",
+      "entry": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "latestCompiler": "assets-source/world-v4/review-d6-pre/d-final-ab-compiler-receipt.json"
+    },
+    "D-P04": {
+      "state": "offline-partial",
+      "entry": "tools/asset-pipeline/import-source/sky-space-core/PHYSICAL-EXPEDITION.md",
+      "pointVoyages": 6,
+      "terminalClosedHullCases": 24,
+      "deployedStanceCandidates": 24,
+      "globalHullFlight": false,
+      "gearMotion": false
+    },
+    "D-P05": {
+      "state": "offline-ready",
+      "entry": "assets-source/world-v4/review-d6-pre/d22-mission-session-receipt.json"
+    }
+  },
+  "regression": {
+    "actualAffectedTestsPassed": 18,
+    "actualAffectedTestsFailed": 0,
+    "strictTypecheck": "PASS (new hull modules)",
+    "frozenChunks": 704,
+    "frozenPlacements": 2537,
+    "frozenAssets": 813,
+    "encodedLodSlots": 1452,
+    "baseResources": 2282,
+    "extraKitAlternatives": 24,
+    "extraKitAssets": 5,
+    "kitDefaultSelection": null
+  },
+  "blockedGates": [
+    {
+      "task": "D02/C06",
+      "dependency": "AB rotated tread controller",
+      "state": "two-house full controller remains failed; fixed six door and offset geometry passed"
+    },
+    {
+      "task": "D23",
+      "dependency": "A63",
+      "observed": "WAIT_D_RECEIPT, not started"
+    },
+    {
+      "task": "D24",
+      "dependency": "A64",
+      "observed": "WAIT_D_RECEIPT, not started"
+    },
+    {
+      "task": "D25",
+      "dependency": "A65",
+      "observed": "WAIT_D_RECEIPT, not started"
+    },
+    {
+      "task": "D26",
+      "dependency": "A72/A73/A74",
+      "observed": "TODO/TODO/WAIT_D_RECEIPT; no formal host or two actual visitors"
+    },
+    {
+      "task": "D27",
+      "dependency": "A83",
+      "observed": "TODO; no real PC/mobile performance validation"
+    }
+  ],
+  "ownRemaining": [
+    "Actual global closed hull transit collision: C canonical relief bound not certified, complete point voyages not hull voyages",
+    "Actual continuous gear deployment/retraction, physical landing latch, complete ship-to-ground authority/pressure/occupancy",
+    "Full C-composed ring safe traversal, facility/water integrated S not production-certified"
+  ],
+  "protection": "Original starport, old anchor coordinates, old permissions and saves, frozen 704 base and release untouched; no candidate mounted; do not duplicate or activate old/new variants",
+  "receiptHashes": {
+    "assets-source/world-v4/review-d6-pre/d06-stable-sky-package-receipt.json": "bd82dd39116a5cd5021edc8273e7b3b11ca0125ddb5850d34b612c1d6831ee12",
+    "assets-source/world-v4/review-d6-pre/d03-core-link-receipt.json": "76e0c93553e1307ebcb877b205b375931390578fdabf74caf245f6b92a73a119",
+    "assets-source/world-v4/review-d6-pre/d04-function-route-receipt.json": "75433633c4f70224d80f977ea1b057eacab066ccac8abe5f380d5866c7107e88",
+    "assets-source/world-v4/review-d6-pre/d05-sky-frame-receipt.json": "18a691d267bee4b5806f5ca1bf6fd1ea06e4c76ad31ff09deb0cf645cf14c92e",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f",
+    "assets-source/world-v4/review-d6-pre/d08-cargo-single-lease-receipt.json": "1e95ff1f2e426873ef778f1a9ca660c8341bd637bd1b814710ccb82a863a4d13",
+    "assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json": "b9042a1234054fe6178a7d0463786ad8363a8e354855b06f7fe16d6e0fd7306d",
+    "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932",
+    "assets-source/world-v4/review-d6-pre/d-final-ab-compiler-receipt.json": "bbdf6c31425739bada8ae3e2ce3e1e0143a241de40263553e1399cf754b02e65",
+    "assets-source/world-v4/review-d6-pre/d12-selected-landing-receipt.json": "32616f92fbbb5c5e109a786b14a05e4b650b522234756b1f217206a1620495fa",
+    "assets-source/world-v4/review-d6-pre/d18-c17-composed-route-receipt.json": "9933ef189b33ac2b6e5f6641df6d4f1823036701b545550cec3787c45ca99d95",
+    "assets-source/world-v4/review-d6-pre/d19-full-voyage-receipt.json": "e6850637a56e26c836e6dc7f7de2f196d9315b4cc6a0de616df3986687454821",
+    "assets-source/world-v4/review-d6-pre/d19-hull-terminal-motion-receipt.json": "b37f32843ec9e383b2b2952284c79149c752e53b12351a5bd5a196f017143209",
+    "assets-source/world-v4/review-d6-pre/d19-hull-landing-intent-receipt.json": "43ba9755a0b934e9d7ec7c748eea5cc7e79329950c14cafd8235f936d360bbb1",
+    "assets-source/world-v4/review-d6-pre/d19-landing-kit-provider-receipt.json": "97e0533b0ccb1132cdb2e91d6291a20f0381e1c5ab03bf778847574ccf46bbf8",
+    "assets-source/world-v4/review-d6-pre/d19-kit-x02-rotated-provider-receipt.json": "3ea7199c428d4f5674aab5831b0b9207c120ea1699495309dffda66729f3d047",
+    "assets-source/world-v4/review-d6-pre/d22-mission-session-receipt.json": "af4770cfd019772afa38b01ccc7684d05cd35df3821da09e41d4a5efb581a9d6",
+    "assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json": "6392750c95a7d83cff685e3af111cf7e57c0c77c78a7b3d91d9955768fc525aa",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x01.json": "f656f8845d87cd0a604e749b6bd56a0bf81bf444e231a4cc72c1338e09a8e528",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x02.json": "6ced7810f7c4997054abfe9c037868d9d99fa05d671248c2dacf30b6759251b3",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x03.json": "aa0c7cbe0c1aaa1b067a010ea5b8b595ce113ed3fd16186ae6ce34ff32056dbd",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x04.json": "6485411e4b4d225e176338f7e9f7576dcfa4f3c3cb5b8189e85e7985a33ce567",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x05.json": "319dbc99e39a94182e64c4602f755ff3840c98f1009b78c60b074451c20f6b6f",
+    "assets-source/world-v4/review-d6-pre/d-final-kit-candidate-x06.json": "c2009a78bd641a3015ce03a8b1739b0b0e857e0de32bb8e9971bbea48aaae613"
+  }
+}
