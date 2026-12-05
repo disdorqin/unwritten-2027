@@ -1,7 +1,7 @@
 {
   "candidateOnly": true,
   "mountAllowed": false,
-  "referenceAB": "f0aa740eabd77991d51b613e224a573737a2ae59",
+  "referenceAB": "1f451eec550a0904c66c263244d8f0677b934ca1",
   "groups": [
     {
       "group": "mine",
@@ -65,32 +65,13 @@
       "domainId": "underground/mine-2",
       "routeCount": 68,
       "samples": 13223,
-      "supported": 13221,
+      "supported": 13223,
       "blocked": 0,
-      "unsupported": 2,
+      "unsupported": 0,
       "raisedThreshold": 0,
       "closedDoor": 0,
       "nonflatSegments": 0,
-      "problems": [
-        {
-          "chunkId": "uw.c.connected.river-transfer",
-          "pack": "river-transfer",
-          "routeId": "pump-near-dock-dry-bridge-far-dock-return",
-          "samples": 560,
-          "failed": 2,
-          "first": {
-            "point": [
-              156.8886918880996,
-              -114.38371691353713,
-              -140
-            ],
-            "kind": "support-miss",
-            "hit": null,
-            "raisedThreshold": false,
-            "blockers": []
-          }
-        }
-      ],
+      "problems": [],
       "scope": "flat route samples in closed-state selected assembly; D external S not inserted; no authorized movement or domain transfer"
     },
     {

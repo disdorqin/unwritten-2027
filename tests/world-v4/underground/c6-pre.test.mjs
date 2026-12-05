@@ -10,10 +10,10 @@ const {validateWorld}=await import(pathToFileURL(path.join(pin,'src/shared/world
 const {SupportIndex}=await import(pathToFileURL(path.join(pin,'src/client/engine/physics/support.ts')).href);
 const file=u=>path.join(root,'public',u.slice(1)),chunks=r.registryPayload.chunks;
 test('pinned C6 closed review envelope and complete 94-chunk schema',()=>{
- assert.equal(r.referenceAB,'f0aa740eabd77991d51b613e224a573737a2ae59');assert.equal(r.mountAllowed,false);assert.equal(r.candidateOnly,true);assert.equal(r.schemaVersion,undefined);assert.equal(r.chunks,undefined);
+ assert.equal(r.referenceAB,'1f451eec550a0904c66c263244d8f0677b934ca1');assert.equal(r.mountAllowed,false);assert.equal(r.candidateOnly,true);assert.equal(r.schemaVersion,undefined);assert.equal(r.chunks,undefined);
  const rep=validateWorld(r.world,chunks);assert.equal(rep.ok,true);assert.deepEqual(rep.warnings,[]);
  assert.equal(chunks.length,94);assert.equal(new Set(chunks.map(c=>c.chunkId)).size,94);
- assert.equal(chunks.flatMap(c=>c.instances).length,3512);assert.equal(new Set(chunks.flatMap(c=>c.instances.map(i=>i.instanceId))).size,3512);
+ assert.equal(chunks.flatMap(c=>c.instances).length,3513);assert.equal(new Set(chunks.flatMap(c=>c.instances.map(i=>i.instanceId))).size,3513);
 });
 test('five existing domains partition 94 exactly; crystal seams denied',()=>{
  assert.equal(r.domainPartitions.length,5);assert.equal(r.crossDomainEdges.length,2);
@@ -29,7 +29,7 @@ test('all actual v2 boxes use pinned reader and unique placement identity',()=>{
  const x=toSupportColliders(parseCollisionSidecar(raw,a.assetId),i.instanceId,i.transform);assert.equal(x.truncated,false);assert.equal(a.collision.supportRequired,x.floors.length>0);
  for(const q of [...x.floors,...x.blockers]){assert.ok(!ids.has(q.id));ids.add(q.id);assert.equal(q.polygon.length,4)}
  floors+=x.floors.length;blocks+=x.blockers.length;const s=JSON.stringify(a);if(defs.has(a.assetId))assert.equal(defs.get(a.assetId),s);else defs.set(a.assetId,s);
- }}assert.equal(floors,955);assert.equal(blocks,7914);assert.equal(ids.size,8869);assert.equal(defs.size,781);assert.equal(side.assets.length,781);
+ }}assert.equal(floors,956);assert.equal(blocks,7914);assert.equal(ids.size,8870);assert.equal(defs.size,782);assert.equal(side.assets.length,782);
 });
 test('negative contract cases fail closed; pure blocker retained',()=>{
  const raw={schemaVersion:2,assetId:'uw.test',source:'negative test only',frame:{space:'instance-local',axes:'THREE'},floors:[],colliders:[{min:[0,0,0],max:[1,1,1]}]};
@@ -56,12 +56,12 @@ test('all dynamic and original activities remain unbound with no new event',()=>
  for(const k of ['cart','turnout','ship-gate','local-door'])assert.equal(a.activities.find(x=>x.id===k).wire.kind,null);
 });
 test('three incremental detail groups preserve bounds, route and closed leaf',()=>{
- assert.equal(r.details.length,3);assert.equal(r.details.reduce((n,x)=>n+x.localProof.rayAudit.rays,0),34590);assert.equal(r.details.reduce((n,x)=>n+x.localProof.stairRays,0),216);
+ assert.equal(r.details.length,4);assert.equal(r.details.filter(x=>!x.detailPack.includes('river-seam')).reduce((n,x)=>n+x.localProof.rayAudit.rays,0),34590);const seam=r.details.find(x=>x.detailPack.includes('river-seam'));assert.equal(seam.localProof.rayAudit.rays,9810);assert.equal(seam.localProof.rayAudit.jointRays,375);assert.ok(seam.localProof.rayAudit.jointMaxHeightDeviation<=.002);assert.equal(r.details.reduce((n,x)=>n+x.localProof.stairRays,0),216);
  for(const k of ['warehouse','upper-wall','ship']){const dir=path.join(base,'details',k),p=read(path.join(dir,'comparison.json'));assert.deepEqual(p.before.cameraEyeLocal,p.after.cameraEyeLocal);assert.deepEqual(p.before.cameraTargetLocal,p.after.cameraTargetLocal);for(const stage of ['before','after'])assert.equal(sha(fs.readFileSync(path.join(dir,stage+'.png'))),p[stage].sha256);assert.equal(sha(fs.readFileSync(path.join(dir,'comparison.png'))),p.sha256)}
 });
 test('minimal original corridor uses actual AB support; known misses not hidden',()=>{
  const m=read(path.join(base,'minimal-entry.json'));assert.equal(m.mountAllowed,false);assert.equal(m.actualABSupportSamples,108);const ix=new SupportIndex(),c=m.registryPayload.chunks[0],assets=new Map(c.assets.map(a=>[a.assetId,a]));
  for(const i of c.instances){const a=assets.get(i.assetId),x=toSupportColliders(parseCollisionSidecar(read(file(a.collision.uri)),a.assetId),i.instanceId,i.transform);for(const b of [...x.floors,...x.blockers])ix.insert(b)}
  for(const p of m.routeWorld){assert.ok(ix.query({east:p[0],north:p[1],heightH:p[2]+.01,maxDrop:.03}));assert.equal(ix.bodyBlocked({east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8}),false)}
- assert.equal(probe.groups.reduce((n,g)=>n+g.samples,0),51507);assert.equal(probe.groups.reduce((n,g)=>n+g.unsupported,0),2);assert.equal(probe.groups.reduce((n,g)=>n+g.blocked,0),310);assert.equal(probe.groups.find(g=>g.group==='crystal').supported,324);
+ assert.equal(probe.groups.reduce((n,g)=>n+g.samples,0),51507);assert.equal(probe.groups.reduce((n,g)=>n+g.unsupported,0),0);assert.equal(probe.groups.reduce((n,g)=>n+g.blocked,0),310);assert.equal(probe.groups.find(g=>g.group==='crystal').supported,324);
 });

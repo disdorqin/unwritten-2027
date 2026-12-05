@@ -3,6 +3,47 @@
   "mountAllowed": false,
   "assets": [
     {
+      "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+      "originalDefinition": "64eabdbd278c0f0e973e4fda8374271d405634ccf6e5505b5c8fa503a47c311f",
+      "source": {
+        "path": "public/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint.collider.json",
+        "sha256": "09b0e60a823de0cfe51db76d177df5edcb6b468c29067fc0d121ebedcfc02093",
+        "bytes": 357
+      },
+      "sidecar": {
+        "path": "public/models/world-v4/underground/c6-pre/collision/43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152.json",
+        "sha256": "43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152",
+        "bytes": 406
+      },
+      "sidecarHash": "43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152",
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            9.88,
+            19.1,
+            -0.099
+          ],
+          "max": [
+            10.12,
+            20.9,
+            0.001
+          ]
+        }
+      },
+      "kind": "fixed-static"
+    },
+    {
       "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter",
       "originalDefinition": "7cb984177f01068861ee275de404c2790cca267d22f116ab4bc379f41a8267df",
       "source": {

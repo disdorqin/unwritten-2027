@@ -1,7 +1,7 @@
 {
   "candidateOnly": true,
   "mountAllowed": false,
-  "referenceAB": "f0aa740eabd77991d51b613e224a573737a2ae59",
+  "referenceAB": "1f451eec550a0904c66c263244d8f0677b934ca1",
   "pinnedAB": [
     {
       "path": "src/client/engine/physics/collision-sidecar.ts",
@@ -9,11 +9,11 @@
     },
     {
       "path": "src/client/engine/physics/support.ts",
-      "sha256": "2402df2132673993bdabcaf9e56776e094c0d1e239d250c6b50bfec45b78ecdc"
+      "sha256": "556aae5a43fed738bfd424f0f40bfb2b69b035d8d249018975712022bfd5dc9c"
     },
     {
       "path": "src/client/engine/world/domain-loader.ts",
-      "sha256": "6748013f9e8cc90f0bf0775fccc71b05e2d2931da85dd18a161e00758f23a481"
+      "sha256": "8637e1f66b855345237653550b70cf23607a459feaf932f251a0359e8608848c"
     },
     {
       "path": "src/shared/world-v4/schema.ts",
@@ -58769,6 +58769,49 @@
             },
             "anchors": [],
             "dependencies": []
+          },
+          {
+            "schemaVersion": 1,
+            "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+            "owner": "C",
+            "revision": "4520a159613e4c67",
+            "kind": "fixed-static",
+            "source": {
+              "path": "assets-source/world-v4/underground/native-fusion/c6-detail-river-seam/recipe.json",
+              "licenseId": "CC0-1.0+local-original",
+              "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+            },
+            "visual": {
+              "lods": [
+                {
+                  "level": 0,
+                  "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+                },
+                {
+                  "level": 1,
+                  "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+                }
+              ],
+              "materialFamily": "uw-vki-native-shell",
+              "bounds": {
+                "min": [
+                  9.88,
+                  19.1,
+                  -0.099
+                ],
+                "max": [
+                  10.12,
+                  20.9,
+                  0.001
+                ]
+              }
+            },
+            "collision": {
+              "uri": "/models/world-v4/underground/c6-pre/collision/43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152.json",
+              "supportRequired": true
+            },
+            "anchors": [],
+            "dependencies": []
           }
         ],
         "instances": [
@@ -59021,6 +59064,30 @@
               "position": [
                 148.41487691586195,
                 -127.92788391694789,
+                -140
+              ],
+              "rotation": [
+                0,
+                0,
+                -0.7765721232536632,
+                0.6300283623657726
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "instanceId": "uw.c.connected.c6-detail-river-seam.uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint.i00",
+            "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+            "domainId": "underground/mine-2",
+            "chunkId": "uw.c.connected.river-transfer",
+            "transform": {
+              "position": [
+                139.379478617497,
+                -100.47589714750069,
                 -140
               ],
               "rotation": [
@@ -147900,6 +147967,27 @@
               1.0200752019882202
             ]
           }
+        },
+        {
+          "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/c6-detail-river-seam/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "dependencies": [],
+          "visualBounds": {
+            "min": [
+              9.88,
+              19.1,
+              -0.099
+            ],
+            "max": [
+              10.12,
+              20.9,
+              0.001
+            ]
+          }
         }
       ]
     },
@@ -167219,15 +167307,15 @@
     }
   ],
   "stats": {
-    "instances": 3512,
+    "instances": 3513,
     "scaleCorrected": 1665,
-    "floors": 955,
+    "floors": 956,
     "blockers": 7914,
     "emptySidecars": 156,
     "blockerOnly": 468,
     "sharedAssetReferences": 468,
-    "uniqueAssets": 781,
-    "placementColliders": 8869,
+    "uniqueAssets": 782,
+    "placementColliders": 8870,
     "validationWarnings": []
   },
   "regions": [
@@ -179023,6 +179111,7 @@
             ]
           },
           "V": [
+            "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb",
             "/models/world-v4/underground/native-fusion/river-transfer/ceiling-lod0-ada733d8c9a5.glb",
             "/models/world-v4/underground/native-fusion/river-transfer/depot-lod0-283a4ecb52e6.glb",
             "/models/world-v4/underground/native-fusion/river-transfer/depot-lod1-b2bb7e3726ba.glb",
@@ -179053,6 +179142,7 @@
           "S": [
             "/models/world-v4/underground/c6-pre/collision/1c7d1a3a2d0a6487a99fa05a3441b020757f8a6e2a8adb41f4d593f18c564b7b.json",
             "/models/world-v4/underground/c6-pre/collision/33902f7d7020befba445b2fea3bef5bdb9c5a4b2bec5e258f1f8bf0f9c87ef61.json",
+            "/models/world-v4/underground/c6-pre/collision/43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152.json",
             "/models/world-v4/underground/c6-pre/collision/51e9ca23ea6b738782a84cfcfb48e8ffeccbdffd1e041955f1721c731c0de43d.json",
             "/models/world-v4/underground/c6-pre/collision/91c372df68e55b653c39a494e3748dbaf6a6caf750cc48b72e17a139f4b1f841.json",
             "/models/world-v4/underground/c6-pre/collision/921ec40fbfac7676fe4c1fa33e3e3dc51c00f108631156eb81edc5f85f5a8057.json",
@@ -179075,7 +179165,11 @@
             "/models/world-v4/underground/native-fusion/river-transfer/water.collider.json",
             "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore.collider.json"
           ],
-          "detailReceipt": null,
+          "detailReceipt": {
+            "path": "assets-source/world-v4/underground/c6-pre/details/river-seam/addition.json",
+            "sha256": "9097c3ebe6bb4eba1dbc2da3b7e04d4f0a045f1e6c180061cca0811ce83385e5",
+            "bytes": 2641
+          },
           "authority": "unbound"
         },
         {
@@ -184913,11 +185007,11 @@
           "uw.c.connected.r4-river-east-pump",
           "uw.c.connected.river-transfer"
         ],
-        "VFiles": 132,
-        "VBytes": 6387254,
-        "SFiles": 105,
-        "SBytes": 101842,
-        "instances": 447,
+        "VFiles": 133,
+        "VBytes": 6389850,
+        "SFiles": 106,
+        "SBytes": 102248,
+        "instances": 448,
         "scope": "unique on-disk V/S dependencies; not resident GPU/network"
       },
       "total": {
@@ -184937,11 +185031,11 @@
           "uw.c.connected.r4-river-east-transfer",
           "uw.c.connected.river-transfer"
         ],
-        "VFiles": 190,
-        "VBytes": 7311374,
-        "SFiles": 159,
-        "SBytes": 188282,
-        "instances": 753,
+        "VFiles": 191,
+        "VBytes": 7313970,
+        "SFiles": 160,
+        "SBytes": 188688,
+        "instances": 754,
         "scope": "unique on-disk V/S dependencies; not resident GPU/network"
       },
       "activeDomainWorkingSets": {
@@ -184971,11 +185065,11 @@
             "uw.c.connected.r4-river-east-pump",
             "uw.c.connected.river-transfer"
           ],
-          "VFiles": 132,
-          "VBytes": 6387254,
-          "SFiles": 105,
-          "SBytes": 101842,
-          "instances": 447,
+          "VFiles": 133,
+          "VBytes": 6389850,
+          "SFiles": 106,
+          "SBytes": 102248,
+          "instances": 448,
           "scope": "unique on-disk V/S dependencies; not resident GPU/network"
         },
         "total": {
@@ -184995,11 +185089,11 @@
             "uw.c.connected.r4-river-east-transfer",
             "uw.c.connected.river-transfer"
           ],
-          "VFiles": 190,
-          "VBytes": 7311374,
-          "SFiles": 159,
-          "SBytes": 188282,
-          "instances": 753,
+          "VFiles": 191,
+          "VBytes": 7313970,
+          "SFiles": 160,
+          "SBytes": 188688,
+          "instances": 754,
           "scope": "unique on-disk V/S dependencies; not resident GPU/network"
         }
       }
@@ -222649,6 +222743,11 @@
       "sha256": "43c17bb0bd2abbf55bf4ce90252be7070e6ba2dd976f04416eb43bc2e48d5a30"
     },
     {
+      "uri": "/models/world-v4/underground/c6-pre/collision/43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152.json",
+      "bytes": 406,
+      "sha256": "43f43acd87a99b7f000049cd63429598da6f14a3c61273a22fb6d63cc83b9152"
+    },
+    {
       "uri": "/models/world-v4/underground/c6-pre/collision/4403bb9e7313c31b35ff5fe701cd140bd95d0999b743cf7ef771b2f065e46780.json",
       "bytes": 694,
       "sha256": "4403bb9e7313c31b35ff5fe701cd140bd95d0999b743cf7ef771b2f065e46780"
@@ -225482,6 +225581,11 @@
       "uri": "/models/world-v4/underground/c6-pre/collision/ff6b2c2884aafbe3752e89d4c50a5d538f1d6487c447ff02227364809865410d.json",
       "bytes": 382,
       "sha256": "ff6b2c2884aafbe3752e89d4c50a5d538f1d6487c447ff02227364809865410d"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb",
+      "bytes": 2596,
+      "sha256": "f6137e2bab7086b3ce733835a07798648c915eedf60062ceb3f7780bcf0287da"
     },
     {
       "uri": "/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb",
@@ -230136,6 +230240,34 @@
             "sweep": 6498
           },
           "failed": 0
+        },
+        "stairRays": 0,
+        "oldGateUnchanged": true,
+        "allOriginalRoutesUnchanged": true,
+        "withinOriginalBounds": true
+      }
+    },
+    {
+      "chunkId": "uw.c.connected.river-transfer",
+      "sourcePack": "river-transfer",
+      "detailPack": "c6-detail-river-seam",
+      "receipt": {
+        "path": "assets-source/world-v4/underground/c6-pre/details/river-seam/addition.json",
+        "sha256": "9097c3ebe6bb4eba1dbc2da3b7e04d4f0a045f1e6c180061cca0811ce83385e5",
+        "bytes": 2641
+      },
+      "localProof": {
+        "pathSamples": 1320,
+        "rayAudit": {
+          "rays": 9810,
+          "byType": {
+            "support": 1962,
+            "headroom": 1962,
+            "sweep": 5886
+          },
+          "failed": 0,
+          "jointRays": 375,
+          "jointMaxHeightDeviation": 0.0010000000474974513
         },
         "stairRays": 0,
         "oldGateUnchanged": true,

@@ -8,7 +8,7 @@ import trimesh
 s=importlib.util.spec_from_file_location('art',Path(__file__).with_name('underground-r5-art.py'));A=importlib.util.module_from_spec(s);s.loader.exec_module(A)
 R,F,B,C,G=A.R,A.F,A.B,A.C,A.G
 D=B.SRC/'c6-pre';L=R.L
-SPECS=[('mine','r3-mine-west-warehouse','warehouse'),('city','warrior-wall-loop','upper-wall'),('palace','r5-palace-sealed-ship','ship')]
+SPECS=[('mine','r3-mine-west-warehouse','warehouse'),('city','warrior-wall-loop','upper-wall'),('palace','r5-palace-sealed-ship','ship'),('river','river-transfer','river-seam')]
 def warehouse(m):
     # Distinct rack rows, each with real feet and shelves, keep the
     # full E/N rail axes and both 24m cross-aisles unobstructed.
@@ -54,10 +54,16 @@ def ship(m):
     for e in (31.3,35.0,39.0):
         m.box('ship-panel','slate',e,27.63,2.4,2.5,.18,1.1,'blocker')
         for h in (2.16,2.64):m.box('ship-panel','cyan',e,27.52,h,1.75,.05,.045,'decor',True)
+def river_seam(m):
+    # One coincident bank/bridge edge at E=10,N=20. Both directions
+    # reproduce the exact edge exclusion; a real narrow metal joining
+    # plate overlaps both existing floor meshes by 0.12m.
+    # 1mm proud of deck avoids coplanar z-fighting; no added route/area.
+    m.box('bridge-joint','iron',10,20,-.049,.24,1.8,.10,'floor')
 def main(group,old,kind):
     original=C.read(F.SRC/old/'recipe.json')
-    m=B.Model('c6-detail-'+kind, {'mine':'underground/mine','city':'underground/warrior-city','palace':'underground/palace'}[group],original['source']);m.native=[]
-    {'warehouse':warehouse,'upper-wall':upper,'ship':ship}[kind](m)
+    m=B.Model('c6-detail-'+kind, {'mine':'underground/mine','city':'underground/warrior-city','palace':'underground/palace','river':'underground/mine-2'}[group],original['source']);m.native=[]
+    {'warehouse':warehouse,'upper-wall':upper,'ship':ship,'river-seam':river_seam}[kind](m)
     m.extra.update(candidateOnly=True,authority='unbound',detailOf=old,materialProfile=original['extra'].get('materialProfile',{}))
     F.emit(m)
     a=C.read(R.ROOT/(group+'-r5')/'assembly.json')
@@ -81,7 +87,16 @@ def main(group,old,kind):
     # Do not expand selected chunk bounds or alter any original dynamic leaf.
     for i in (0,1,2):
         assert add['bounds']['min'][i]>=oldchunk['bounds']['min'][i]-.001 and add['bounds']['max'][i]<=oldchunk['bounds']['max'][i]+.001,(kind,add['bounds'],oldchunk['bounds'])
-    assert all(x['kind'] not in ('dynamic-interactive','continuous-visual') and not x['collision']['supportRequired'] for x in add['assets'])
+    assert all(x['kind'] not in ('dynamic-interactive','continuous-visual') for x in add['assets'])
+    assert sum(bool(x['collision']['supportRequired']) for x in add['assets'])==(1 if kind=='river-seam' else 0)
+    if kind=='river-seam':
+        # Independent exact mesh rays across the overlap and capsule width.
+        pts=np.array([[x,.12,-n] for x in np.linspace(9.88,10.12,25) for n in np.linspace(19.3,20.7,15)])
+        dirs=np.tile([0,-1,0],(len(pts),1)); hits,ids,_=full.ray.intersects_location(pts,dirs,multiple_hits=True)
+        heights=np.full(len(pts),-np.inf)
+        for hit,i in zip(hits,ids):heights[i]=max(heights[i],hit[1])
+        assert np.isfinite(heights).all() and np.max(np.abs(heights))<=.002
+        rays['jointRays']=len(pts);rays['jointMaxHeightDeviation']=float(np.max(np.abs(heights)))
     dest=D/'details'/kind;dest.mkdir(parents=True,exist_ok=True)
     C.dump(dest/'addition.json',dict(candidateOnly=True,mountAllowed=False,group=group,chunkId=oldchunk['chunkId'],sourcePack=old,detailPack=m.name,assets=add['assets'],instances=add['instances'],localProof=dict(pathSamples=n,rayAudit=rays,stairRays=stairs,oldGateUnchanged=True,allOriginalRoutesUnchanged=True,withinOriginalBounds=True),authority='unbound'))
     print('C6_DETAIL',kind,n,rays['rays'],stairs,flush=True)

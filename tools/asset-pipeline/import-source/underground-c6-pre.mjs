@@ -3,7 +3,7 @@
  * is not a top-level CompiledRegistry, so accidental loader.index rejects it. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
 const root=process.cwd(),src=path.join(root,'assets-source/world-v4/underground'),pub=path.join(root,'public'),out=path.join(src,'c6-pre'),sideDir=path.join(pub,'models/world-v4/underground/c6-pre/collision');
-const AB='f0aa740eabd77991d51b613e224a573737a2ae59',D='347130b692850a2eddbf96604f6b12193d0b8faf';
+const AB='1f451eec550a0904c66c263244d8f0677b934ca1',D='347130b692850a2eddbf96604f6b12193d0b8faf';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),json=o=>JSON.stringify(o,null,2)+'\n',clone=o=>structuredClone(o);
 function write(p,o){fs.mkdirSync(path.dirname(p),{recursive:true});const b=json(o);if(!fs.existsSync(p)||fs.readFileSync(p,'utf8')!==b)fs.writeFileSync(p,b);return ref(p)}
 const rel=p=>path.relative(root,p).split(path.sep).join('/'),uri=p=>'/'+path.relative(pub,p).split(path.sep).join('/');
@@ -33,7 +33,7 @@ function checkCollider(raw,inst,res){assert.equal(res.truncated,false);for(const
 function worldTransform(t,raw,oldRenderScale){return {position:mapPoint(t,raw.position),rotation:mul(outerQ(t),raw.rotation),scale:oldRenderScale?[raw.scale[0],raw.scale[2],raw.scale[1]]:raw.scale}}
 const unique=new Map(),colliders=new Set(),chunks=[],regions=[],stats={instances:0,scaleCorrected:0,floors:0,blockers:0,emptySidecars:0,blockerOnly:0,sharedAssetReferences:0};
 const allIds=new Set(),dynamic=[],world={schemaVersion:1,worldId:'uw.c.c6-pre.review',domains:[]};
-const detailPaths=['warehouse','upper-wall','ship'].map(k=>path.join(out,'details',k,'addition.json'));
+const detailPaths=['warehouse','upper-wall','ship','river-seam'].map(k=>path.join(out,'details',k,'addition.json'));
 const additions=detailPaths.filter(p=>fs.existsSync(p)).map(p=>({...read(p),receipt:ref(p)}));
 const detailByChunk=new Map(additions.map(d=>[d.chunkId,d]));
 assert.equal(detailByChunk.size,additions.length);
