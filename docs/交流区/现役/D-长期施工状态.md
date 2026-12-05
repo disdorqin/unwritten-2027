@@ -1,0 +1,43 @@
+# D｜4.0最终总装长期施工状态
+2026-12-05 · 原 `.worktrees/window-d` / `v4-sky-space`。实际已推功能基线 `913e7f90b189c5478abb015ab6abdd2a8ed386c3`（本状态提交另计）。integration `53992122f`；AB `673617a4b`；C `b377c6aad`，C17 地形固定 `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`、tree `1750865548632ac679adbfe55ab39a49682f321c`。候选离线验收不等于正式准入。mountAllowed=false，原权限、正典星台、旧存档、town-release、公共核心不动。
+
+恢复依据：根 AGENTS、项目脑 §7、现役 README、《4.0-最终总装长期任务池-CD》《4.0-CD世界深度融合与宇宙核心加速施工令》、统一运行时总装架构、D R5 REVIEW/HANDOFF、D6 R6-HANDOFF。冻结选择 `review-d-r3/selection.json` + `integrity.json`：22包/704分片/2529放置/806唯一资产；新六门、正典北口、球面算法均是独立修订或纯模块，不叠挂原选集。新几何最终纳入选择清单须有明确互斥 variant 与审核。
+
+|TaskID|status|实物/证据|下一步、依赖、owner|
+|---|---|---|---|
+|D01|RESTORED|原704唯一选择、D6回执、真实分支与 C/AB SHA|D 自行滚动恢复，禁止重做已收件成果|
+|D02|PARTIAL / 在飞|acf8e3ef7/be299f985：6叶+6铰链GLB，闭/开射线360/360各；C 7ab3f6ce5 独立复核六门通过|220/246全屋梯道端门洞仍失败，当前另一D施工流程已有独立梯口variant未提交；不覆盖其文件。D→C06定向复验；原347130b6保留|
+|D03|OFFLINE PARTIAL|core-link-r3实际桥/地面，R5八条跨包路2805.92m，原母树/星台/栏杆保留|核旧核心完整路径、实际法线/地基及所有新增连接；D|
+|D04|OFFLINE PARTIAL|R5 20/20放置真实入户、楼梯、返程，104688支撑/净空、258300扫掠；学院/功能岛已有资产|逐建筑可入/装饰/独立内景分类，缺陷定向修；D|
+|D05|PARTIAL|r6-first-piece-sky旧域脚位编码通过，原域冻结|全区真实脚位范围与版本化wire帧待D03/04；AB统一协议|
+|D06|HOLD|b6216e2cb 112放置首件闭合、资源hash，未正式挂载|D03/04/05完成后重新固定唯一版本、房室与闭合frontier；D-P01|
+|D07|OFFLINE GEOMETRY PASS / 权威HOLD|a113e902a：128m正典下层主环→远征港，7686支撑/净空各、23040扫掠，0失败；原墙/叶默认封闭，候选替换互斥|真实门扫掠/夹人、压力互锁及实际控制器仍需D/AB；不能擅开|
+|D08|PARTIAL / HOLD|原Tremor BSP、上层/货梯源证据保留；下层失败机库仍封闭|复用安全上层及D07绕行，未经真实支持不打开原cap；D|
+|D09|OFFLINE PARTIAL|R5四舰27.539m登舰路线、R5真实舰体/驾驶舱；D6 39房室19门户和远模缩减98.17%|将D07实体接廊、四舰实际泊位/返程和唯一shipId接合，舷窗共用外景；D|
+|D10|HOLD|35放置原首件、七闭门依赖、far/near互斥，D07新过渡可消费|待D07/08/09剩余与新选择/哈希；D-P02|
+|D11|INPUT DELIVERED / AB REVIEW|7c06e38d9 175源记录（14精确/50障碍/52动态/59 BSP）|只处理AB实际selector/geometry/state错误，不重造公共provider|
+|D12|OFFLINE PARTIAL|3349fe438旧六返程及浮岛绕行、新六16m接带2898/2898支撑和净空，17280扫掠；D18旧12锚复核|旧/新高度差15–66m，原旧锚不动；真实POI与球面接续仍未批准|
+|D13|HOLD|704冻结总选集，原候选资源数据仍有效|D06/10/12稳定版、D02/D07原替代互斥后形成D-P03；D|
+|D14|OFFLINE PASS|c4dca64d9 固定IR Apache2纯源码闭包、LICENSE/NOTICE/UPSTREAM|不引第二运行时；D|
+|D15|OFFLINE PASS|b597be274：实际复现旋转origin错误残差16216m和参考系环；修复后2×10000重定位、误差测试0，参考图环负例通过|生产GPU渲染坐标由AB接；D|
+|D16|OFFLINE PASS|c4dca64d9/913e7f90b 同一20Hz 6DoF积分、惯性、姿态、燃料、捕获；原三紧凑夹具通过|正式输入/权限与共享tick由AB|
+|D17|OFFLINE PASS|913e7f90b：一个三体500km物理配置、星图/解析轨道、独立body-fixed survey，原12址保护|物理配置不等于最终游戏航程，AB须统一共享时钟|
+|D18|VERTICAL PASS / FULL HOLD|a863bb917、913e7f90b：实消费C17原生WASM/真实三角，75/75样本、旧12锚，三条实飞降返；448672 tick、120步、6534近地扫掠、三穿地负例；收据d18-physical-expedition-receipt.json|三条各自隔离图+4m测试chart，非三域同时运行；未验舰体/POI/水体/完整人控，旧新几何接口与权限仍HOLD|
+|D19|PURE VERTICAL DELIVERED / D-P04完整HOLD|913e7f90b PHYSICAL-EXPEDITION.md，图模型不可变、host起始tick；14/14纯计算回归和4/4跨C地形用例|C17/AB统一正式host、物理尺度长航程6436–8808模拟秒、实际多访客/地面权限和POI；禁止个人独立时钟/第二服|
+|D20|OFFLINE PASS|2f87ac1b6 原创20Hz四舰/真实弹体/护盾/AI/三波护航|不复制AGPL；实际难度后续|
+|D21|OFFLINE PASS|207846d9f 609/623tick两胜，140tick失败负例，实际飞行dock读回，幂等候选意图；零命中挂机胜利不计个人解锁|AB唯一奖励/权限账本；协作贡献规则后续调整|
+|D22|D-P05 PURE CANDIDATE READY|207846d9f mission-session.ts：输入序列、身份绑定、受信日志恢复、返港校验与重复拒绝；严格类型/联合14/14|只供AB审查，真实host必须持有header/日志/capture/账本；不是客户端授权|
+|D23|BLOCKED_APPROVAL|D06/AB_A63|等待总控隔离天空准入，双访客真实host；D+AB|
+|D24|BLOCKED_APPROVAL|D10/AB_A64|等待未央首件及隔离权限；D+AB|
+|D25|BLOCKED_APPROVAL|D13/D19/AB_A65|六落区逐域接入，不能混旧新位置；D+AB|
+|D26|BLOCKED_APPROVAL|D19/D22/AB_A72/A73/A74|真实PC飞行战斗、1–2访客/服务器权威；D+AB|
+|D27|BLOCKED_APPROVAL|D23–26/AB_A83|真实PC/手机性能、画质、资源退出及原功能回归；无硬件/准入不宣称完成|
+
+## 本次独立提交
+- a863bb917：C17前版真实球面三角支持消费；随后更新固定C17 native surfaceAt。
+- 207846d9f：D22可恢复任务日志，实际返港读回，个人贡献与幂等解锁意图。
+- b597be274：修复旋转参考系浮动原点和环检测，明确记录上游变更。
+- 913e7f90b：同一飞行积分器与C17 500km真实网格，三星飞行/降落/10m行走/起飞/返港纵切。
+
+## 继续施工
+本轮主要新增纯计算及跨C实际地形工包，未抢同工作树的D02在飞几何文件。下一件：D02梯口独立variant完成后与C06配对复核；D03/D04/D05实际核心接缝与天空坐标/功能房差额；D07–D10合法门、压力/航港接合；D12/D18真实POI与球面接口；D19/22供AB接唯一host。任何正式挂载、权限、存档、生产入口、主干合并或部署仍需总控批准。尚不满足本线最终收工门槛。
