@@ -4,12 +4,13 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `87adc64b2` (A35 frame-budgeted PlayCanvas Asset load dispatch + visual instantiation, cancellation, telemetry and J-A02 readiness gates; pushed to `origin/v4-legacy-migration`).
+- Functional candidate HEAD: `5b9765de4` (A35 frame-budgeted PlayCanvas Asset load dispatch/visual instantiation plus A13 exact source-BSP support-cell provider; pushed to `origin/v4-legacy-migration`).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
 - Current batch: A35 now queues PlayCanvas AssetRegistry load dispatch and DomainLoader visual instantiation on host update frames; undispatched work cancels with its lease, and stage queue/overshoot are observable. This controls when the PlayCanvas fetch/decode/upload pipeline starts, not its internal CPU/GPU work or upload budget.
 - Latest A35/J-A02 validation (2026-12-05): `node tools/run.mjs check`, `node tools/run.mjs build`, and engine/runtime tests passed; isolated headless formal browser test passed 1/1 in 45.5s after waiting for independently streamed, certified support for both WS and POLL visitors. It exercised real keyboard out-and-back, actual streamed visual/S, Bell interaction + server authority, client sync, reconnect/resume and poll fallback. Evidence: `.evidence/ab-a35-live-final-9af4de2285dd4371b68c803529852f0c/` (including `g1-adjacent-chunk-walk.json`, `g1-bell-authority.json`, captures and isolated service logs). Earlier runs exposed that a visitor can be connected before local streamed S is ready; the test now awaits actual mounted support rather than weakening movement thresholds. Test-owned service PID exited after the run.
+- Latest A13 public provider slice: strict source-frame BSP collision/cell parsing; one 3-D support-cell provider resolves convex brush halfspaces for exact sampled support and body-volume clipping, including yaw/translation, no AABB substitution, model-0 static/world separation from dynamic models, S-index lifecycle and explicit missing-brush failure. Synthetic sloped/rotated positive and outside-volume negative regressions pass. Read-only compatibility against D's current candidate at `ef3a9131` parsed 29,860 planes, 6,170 world brushes and 95 cells; instantiated 95 providers and sampled 272 exact floor points / 108 body-brush overlaps on 16 grid probes per cell. Evidence `.evidence/ab-a13-bsp/read-only-provider-proof.json`; source remained `candidateOnly=true,mountAllowed=false`, no D files copied or mounted. This is a public provider/compatibility proof only, not authorized domain integration or full 59/59 completion.
 
 ## 当前可核事实（不是整项收工）
 
@@ -47,7 +48,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A03|A01|PARTIAL|将真实候选入口与测试入口统一；抽取唯一host生命周期，3.x正式入口保留|bootstrap已有单Application创建；本批补LIFO host-owned cleanup、两个候选pagehide和异常teardown；check及runtime36/36|真实浏览器pagehide卸载/重进、资源计数及3.x入口保留实测|
 |A11|A01|PARTIAL|将D14精确支撑、C实际连续坡/邻层以已有surface/S-only接口消费；选择真实承重mesh|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
-|A13|A12|TODO|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|待启动|按依赖选下一个可执行工包|
+|A13|A12|PARTIAL|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|新增`source-bsp.ts`严格halfspace/cell parser与同一SupportIndex exact support/body clip provider；runtime positive/negative/yaw/slope/unload regression；check/build及engine/runtime 51/51通过。只读D候选hash下解析6170 world brushes/95 S cells并建95 provider，未复制、未挂载|实际59 sidecar→95 cell和brush/material/contents逐项编译覆盖；真实舱门墙/机库坡及楼板正负、moving model隔离和域卸载联机验收；等待固定稳定D receipt后再准入挂载|
 |A14|A12|PARTIAL|D52动态及C交通/门状态S接口；真实yawPivot、连续扫掠、closed/open原子更新|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|本轮修复全局clear gates及失败S注册回滚；runtime41/41含其它owner闭门和旧tier保留负例，typecheck通过|补多owner生产host/真实域及楼层验证；继续A11/A12精确支撑|
 |A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
