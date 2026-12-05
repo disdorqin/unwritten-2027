@@ -6,6 +6,7 @@
 export interface DomainFoot2D {
   east: number;
   north: number;
+  height?: number;
 }
 
 export interface AcceptedDomainTransition {

@@ -93,6 +93,10 @@ export interface ChunkManifest {
   domainId: string;
   /** Bounds of this chunk in E/N/H metres; also drives streaming hysteresis. */
   bounds: Bounds;
+  /** Optional spatial hierarchy labels. Omitted on legacy manifests. */
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
   assets: AssetDefinition[];
   instances: InstanceRecord[];
 }

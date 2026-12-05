@@ -259,7 +259,7 @@ async function main(): Promise<void> {
     // Client-led local motion: the sim is the single owner of the local player.
     const sim = new LocalWalkSim(SPAWN, support);
     let worldGroundReady = false;
-    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
+    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
     let streamElapsedSeconds = 0;
     let lastStreamFrame = -12;
 
@@ -302,13 +302,13 @@ async function main(): Promise<void> {
         // source foot/workset resident while the target landing obtains real S.
         state.domainWorksets.accept({
           sourceDomain: streamedDomain,
-          sourceFoot: { east: sim.pose.east, north: sim.pose.north },
+          sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
           targetDomain: reply.domain,
         });
         streamedDomain = reply.domain;
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
-        previousStreamPose = { east: reply.landing.east, north: reply.landing.north };
+        previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
         streamElapsedSeconds = 0;
         lastStreamFrame = -12;
         worldGroundReady = false;
@@ -400,7 +400,7 @@ async function main(): Promise<void> {
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
         streamElapsedSeconds = 0;
         const predicted = predictStreamFoot(pose, previousStreamPose, elapsed, 1.5);
-        previousStreamPose = { east: pose.east, north: pose.north };
+        previousStreamPose = { east: pose.east, north: pose.north, height: pose.height };
         const streamUpdate = loader.updateFromFoot(pose, {
           activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
           domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),

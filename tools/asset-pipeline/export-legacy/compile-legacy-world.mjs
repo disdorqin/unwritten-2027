@@ -84,6 +84,9 @@ export function buildCompiledRegistry(chunksIn, options) {
       }
     }
     chunks.push({ chunkId: raw.chunkId, domainId: raw.domainId, bounds: raw.bounds,
+      ...(raw.frameId ? { frameId: raw.frameId } : {}),
+      ...(raw.roomId ? { roomId: raw.roomId } : {}),
+      ...(raw.layerId ? { layerId: raw.layerId } : {}),
       assetIds: assets.map((asset) => asset.assetId), instances: raw.instances });
   }
 

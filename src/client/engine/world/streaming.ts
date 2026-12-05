@@ -31,7 +31,7 @@ export interface ResidencyPlan {
   distance: number;
 }
 
-export interface StreamFoot2D { east: number; north: number }
+export interface StreamFoot2D { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }
 
 /** Predict only from the real elapsed interval between submitted stream plans. */
 export function predictStreamFoot(current: StreamFoot2D, previous: StreamFoot2D,
@@ -40,7 +40,10 @@ export function predictStreamFoot(current: StreamFoot2D, previous: StreamFoot2D,
     || elapsedSeconds <= 0 || horizonSeconds < 0) return { ...current };
   const east = current.east + (current.east - previous.east) / elapsedSeconds * horizonSeconds;
   const north = current.north + (current.north - previous.north) / elapsedSeconds * horizonSeconds;
-  return Number.isFinite(east) && Number.isFinite(north) ? { east, north } : { ...current };
+  const height = Number.isFinite(current.height) && Number.isFinite(previous.height)
+    ? current.height! + (current.height! - previous.height!) / elapsedSeconds * horizonSeconds : current.height;
+  return Number.isFinite(east) && Number.isFinite(north)
+    ? { ...current, east, north, ...(height === undefined ? {} : { height }) } : { ...current };
 }
 
 export interface StreamingWorldOptions {

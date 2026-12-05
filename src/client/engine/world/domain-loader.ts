@@ -45,6 +45,9 @@ export interface CompiledChunk {
   chunkId: string;
   domainId: string;
   bounds: Bounds;
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
   assets?: CompiledAsset[];
   assetIds?: string[];
   instances: CompiledInstance[];
@@ -100,9 +103,9 @@ export interface DomainLoaderDeps {
 
 export interface DomainStreamRequest {
   activeDomains?: ReadonlySet<string>;
-  /** Current/predicted feet for each active or transition domain. */
-  domainFeet?: ReadonlyMap<string, { east: number; north: number }>;
-  predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number }>;
+  /** Current/predicted E/N/H feet plus optional canonical frame/room/layer scope. */
+  domainFeet?: ReadonlyMap<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
+  predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   protectedChunkIds?: ReadonlySet<string>;
 }
 
@@ -199,6 +202,8 @@ export class DomainLoader {
         id: chunk.chunkId,
         revision: 'compiled',
         ...footprint(chunk),
+        bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2],
+        frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId,
         staticGeometry: chunk.assets.every((a) => a.kind !== 'dynamic-interactive'),
         // Residency pinning belongs to the active streaming workset; a
         // resolved sidecar must not pin every inactive world chunk forever.
@@ -356,7 +361,9 @@ export class DomainLoader {
       // supportRequired=false. Floors and blockers have independent readiness.
       if (!isUnresolvedUri(asset.collision.uri)) {
         try {
-          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, inst);
+          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
+            domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
+          });
           staged.supportSurfaces.push(...support.surfaces);
           staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
@@ -523,7 +530,7 @@ export class DomainLoader {
   }
 
   /** One bounded streaming pump; call from the host frame loop. */
-  updateFromFoot(foot: { east: number; north: number }, request: DomainStreamRequest = {}): Promise<DomainLoadReport> {
+  updateFromFoot(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest = {}): Promise<DomainLoadReport> {
     if (this.updateInFlight) {
       this.cancelObsoleteMounts(foot, request);
       return this.updateInFlight;
@@ -550,11 +557,11 @@ export class DomainLoader {
     }
   }
 
-  private async updateStreamTick(foot: { east: number; north: number }, request: DomainStreamRequest): Promise<DomainLoadReport> {
+  private async updateStreamTick(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest): Promise<DomainLoadReport> {
     const descriptors = this.deps.planner.list();
     const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
     const desired = new Map<string, ResidencyPlan>();
-    const feet = new Map<string, { east: number; north: number }>();
+    const feet = new Map<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>();
     for (const domain of activeDomains) feet.set(domain, request.domainFeet?.get(domain) ?? foot);
     const tierRank = { near: 0, middle: 1, far: 2, unloaded: 3 } as const;
     for (const [domain, at] of feet) {

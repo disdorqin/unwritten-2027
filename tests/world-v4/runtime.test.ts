@@ -178,9 +178,9 @@ test('A22 speculative target workset prewarms explicit portal scope and rejectio
 test('A22 accepted transfer replaces speculative foot with server landing and retains source until certified target S', () => {
   const worksets = new DomainTransitionWorksets();
   assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
-  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6 }, targetDomain: 'sky' }), true);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky' }), true);
   assert.equal(worksets.preparedTarget, undefined);
-  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'), { east: 5, north: 6 });
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'), { east: 5, north: 6, height: 7 });
   assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('sky'), { east: 90, north: 91 });
   assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
   assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
@@ -195,6 +195,9 @@ test('A32 predicted streaming foot uses actual elapsed time and fails closed on 
     { east: 12, north: 6 });
   assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1, -1),
     { east: 12, north: 6 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6, height: 20, frameId: 'tower' },
+    { east: 0, north: 0, height: 8, frameId: 'tower' }, 1, 1.5),
+  { east: 30, north: 15, height: 38, frameId: 'tower' });
 });
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 

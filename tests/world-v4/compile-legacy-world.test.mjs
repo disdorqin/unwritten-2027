@@ -39,6 +39,7 @@ function fixture(tweak = () => {}) {
 
 test('compiler deduplicates identical shared definitions and resolves independent roots', (t) => {
   const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  f.chunkA.frameId = 'tower-frame'; f.chunkA.roomId = 'upper-room'; f.chunkA.layerId = 'L2';
   const registry = buildCompiledRegistry([f.chunkA, f.chunkB], {
     assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot, sidecarBaseUrl: '/c-collision/',
   });
@@ -49,6 +50,8 @@ test('compiler deduplicates identical shared definitions and resolves independen
   assert.equal(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].byteLength,
     Buffer.byteLength('glTF fixture'), 'compiler records exact encoded visual resource bytes');
   assert.equal(registry.sidecarBaseUrl, '/c-collision/');
+  assert.deepEqual([registry.chunks[0].frameId, registry.chunks[0].roomId, registry.chunks[0].layerId],
+    ['tower-frame', 'upper-room', 'L2'], 'compiled spatial scope survives metadata-only indexing');
 });
 
 test('compiler fails closed on mismatched shared revision and root escape, and fingerprints resource bytes', (t) => {
