@@ -44,7 +44,14 @@ for r in d['assets']:
     a,_,_,_,t0=parse(old);j,b,pr,acc,t=parse(raw)
     assert np.array_equal(t,t0),(p,'geometry')
     assert sha(np.ascontiguousarray(t,dtype='<f4').tobytes())==r['triangleSurfaceSha256']
-    assert integrity['visualFiles'][r['uri']]['sha256']==sha(raw)
+    if r['assetId']=='uw.alien.x04-garden-pillar-sanctuary.r4-raised-island' and r['uri'] not in integrity['visualFiles']:
+        # R5 close selects the new gated island only. Historical baked body
+        # remains byte-identical and must not be counted as mounted again.
+        current=read(B/'alien/x04-garden-pillar-sanctuary/index.json')
+        assert current['r4GlideCandidate']['retiredAsset']==r['assetId']
+        old_integrity=json.loads(subprocess.check_output(['git','show','7cea2be80:assets-source/world-v4/review-d-r3/integrity.json'],cwd=ROOT))
+        assert old_integrity['visualFiles'][r['uri']]['sha256']==sha(raw)
+    else:assert integrity['visualFiles'][r['uri']]['sha256']==sha(raw)
     m=j['materials'][pr['material']];at=pr['attributes'];assert len(t)==r['triangleCount']
     totals[r['lod']][0]+=len(old);totals[r['lod']][1]+=len(raw)
     if 'cloudfall' in r['assetId']:

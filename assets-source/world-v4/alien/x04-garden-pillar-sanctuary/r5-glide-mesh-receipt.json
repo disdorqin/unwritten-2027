@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "lod": 0,
+      "actualMeshes": 6,
+      "flightSweepRays": 4190,
+      "verticalSurfaceSamples": 420,
+      "returnSupportHeadSamples": 840,
+      "touchdownFloorDifferenceMetres": 8.534839501805891e-16
+    },
+    {
+      "lod": 1,
+      "actualMeshes": 6,
+      "flightSweepRays": 4190,
+      "verticalSurfaceSamples": 420,
+      "returnSupportHeadSamples": 840,
+      "touchdownFloorDifferenceMetres": 8.534839501805891e-16
+    }
+  ],
+  "closedGateNegativeControl": true,
+  "spanMetres": 2.4,
+  "sampledBodyHeight": 1.7,
+  "route": "actual original snow-wing integrator; near/far static mesh clearance and touchdown return; test gate open only",
+  "authority": "unbound, closed default; not real flight/controller or full swept volume"
+}

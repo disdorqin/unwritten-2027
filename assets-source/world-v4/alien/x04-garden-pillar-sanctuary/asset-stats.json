@@ -741,9 +741,9 @@
     },
     {
       "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod1.glb",
-      "sha256": "2718a3a0815eaee17bc77ce23ee1ec895d90ca31a7c676953b302a82218277b5",
-      "bytes": 6432,
-      "triangles": 224,
+      "sha256": "e404f40ddbbced1bd1d9f97c589f8016801a5f39145bcabd76f6894bab800abe",
+      "bytes": 13596,
+      "triangles": 582,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -1061,9 +1061,9 @@
     },
     {
       "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-2-lod1.glb",
-      "sha256": "b3e8ae79618805bddcc73667b4b7289b5c9e42b1a3bbc95e8c05cebd8da51691",
-      "bytes": 6448,
-      "triangles": 224,
+      "sha256": "d9949ba8d1c603a86dca262670f4abed99793c224aecf2db3821a8416e39db07",
+      "bytes": 13612,
+      "triangles": 582,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -1381,9 +1381,9 @@
     },
     {
       "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod1.glb",
-      "sha256": "b6c4ed2c6767a27f1872c0c455e727598a6ef0e31efed65a7761f61bba456b5b",
-      "bytes": 6432,
-      "triangles": 224,
+      "sha256": "07d6b57729d999c93714e000566c9d2ccd0a9a1b4629443c0d9c1b93b8f2cafd",
+      "bytes": 13596,
+      "triangles": 582,
       "primitives": 1,
       "bounds": {
         "min": [
@@ -2955,6 +2955,86 @@
           8.0,
           6.0,
           2.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-island-lod0.glb",
+      "sha256": "333fcc4ea1bc423a3339b17f57440f13e48133a1783444a3ebdd987c2382ce69",
+      "bytes": 8864,
+      "triangles": 280,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-island-lod1.glb",
+      "sha256": "9c6673c45973fb8b97903c5fbcbf3f005e4d065dfc85b676d643b0aa72e1a635",
+      "bytes": 7808,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf-lod0.glb",
+      "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191",
+      "bytes": 1760,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          1.7,
+          0.1,
+          1.1
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf-lod1.glb",
+      "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191",
+      "bytes": 1760,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          1.7,
+          0.1,
+          1.1
         ]
       }
     }

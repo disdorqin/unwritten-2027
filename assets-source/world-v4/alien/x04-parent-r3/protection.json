@@ -10,7 +10,7 @@
     "4": "actual POI or structure bounds"
   },
   "gridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
-  "maskSha256": "61497adedd44122f47ab884480daa668815bf70027a4c5a254134b30aaf09935",
+  "maskSha256": "142c58d27819ec79fa8c6849c25583a53d7b874421da76a2e6f85ff3ac8c44c8",
   "protectedSampleCount": 4274,
   "protectedHeightSha256": "eee48a1f1927a06369d8a1edcb3fdfca3190763ac4c433268cc1d55fd500bbef",
   "regions": [
@@ -401,6 +401,60 @@
       "halfWidthMetres": 8
     },
     {
+      "id": "r5-glide-staging",
+      "type": "route",
+      "pointsENH": [
+        [
+          270,
+          286,
+          48
+        ],
+        [
+          270,
+          283,
+          48
+        ],
+        [
+          275,
+          283,
+          48
+        ],
+        [
+          275,
+          280.4,
+          48
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "r5-glide-touchdown-return",
+      "type": "route",
+      "pointsENH": [
+        [
+          275,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
       "id": "landing-pad",
       "type": "actual placed feature bounds",
       "assetId": "uw.alien.x04-garden-pillar-sanctuary.landing-pad",
@@ -522,14 +576,36 @@
       ]
     },
     {
-      "id": "r4-raised-island",
+      "id": "r5-glide-island",
       "type": "actual placed feature bounds",
-      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island",
       "boundsEN": [
         256.0,
         274.0,
         284.0,
         298.0
+      ]
+    },
+    {
+      "id": "r5-glide-left",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+      "boundsEN": [
+        267.3,
+        274.04999999999995,
+        281.0,
+        286.25
+      ]
+    },
+    {
+      "id": "r5-glide-right",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+      "boundsEN": [
+        269.0,
+        274.04999999999995,
+        282.7,
+        286.25
       ]
     },
     {

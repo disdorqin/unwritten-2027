@@ -2718,7 +2718,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-2-2-0.chunk.json",
-        "sha256": "47c51486af526653831b301bcdec1a91f74aa9404123acfdff4c20d9d0e7c236",
+        "sha256": "41ca8855d4ff310f7bb29b856132270c0e8b7d5ac91c5168fb373157cc0b4094",
         "includedInstances": "all"
       },
       {
@@ -2758,7 +2758,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-3-2-0.chunk.json",
-        "sha256": "8da60df7203dcd5e97c8c738eb3e039ad35385772ba9640a7d861a52383d11f1",
+        "sha256": "aa9fd6cd4100f2cba83d56ec2560c49a2b47c5d8d6fa7ef1ec247fde7f9bf7b7",
         "includedInstances": "all"
       },
       {
@@ -2798,7 +2798,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-2-0.chunk.json",
-        "sha256": "1568715745b855f2712d200c20130a1129814a4b6fc2bae24ee65d111a02c344",
+        "sha256": "66dc39191dea18ca7d77d78fed46bb176b8b92c56634b21b5585dd167d6a755f",
         "includedInstances": "all"
       },
       {
@@ -2808,7 +2808,7 @@
       },
       {
         "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/x04-garden-pillar-sanctuary-4-4-0.chunk.json",
-        "sha256": "378ea5311c575923a741f44007c084fe27a76269bdd86b2441d3cf786c1e0296",
+        "sha256": "3f681b79cb455494208cbd3c5c8cd55eb887294c60c765e752125777b84dd58d",
         "includedInstances": "all"
       },
       {

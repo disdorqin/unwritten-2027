@@ -573,7 +573,7 @@
       ],
       "N": "unbound",
       "nearUniqueBytes": 46600,
-      "farUniqueBytes": 10112
+      "farUniqueBytes": 17276
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-2-3-0",
@@ -855,7 +855,7 @@
       ],
       "N": "unbound",
       "nearUniqueBytes": 42936,
-      "farUniqueBytes": 6448
+      "farUniqueBytes": 13612
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-3-3-0",
@@ -1149,7 +1149,7 @@
       ],
       "N": "unbound",
       "nearUniqueBytes": 117428,
-      "farUniqueBytes": 38420
+      "farUniqueBytes": 45584
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-3-0",
@@ -1201,12 +1201,14 @@
       "chunkId": "x04-garden-pillar-sanctuary-4-4-0",
       "V": [
         "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06",
-        "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+        "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island",
+        "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
         "uw.alien.x04-garden-pillar-sanctuary.terrain-4-4"
       ],
       "S": [
         "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06.support.json",
-        "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island.support.json",
+        "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-island.support.json",
+        "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf.support.json",
         "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-4.support.json"
       ],
       "P": [
@@ -1236,8 +1238,8 @@
         "x04-garden-pillar-sanctuary-6-6-0"
       ],
       "N": "unbound",
-      "nearUniqueBytes": 94216,
-      "farUniqueBytes": 30364
+      "nearUniqueBytes": 64552,
+      "farUniqueBytes": 27008
     },
     {
       "chunkId": "x04-garden-pillar-sanctuary-4-5-0",

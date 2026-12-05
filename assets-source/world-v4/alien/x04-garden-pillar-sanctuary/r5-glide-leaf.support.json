@@ -1,0 +1,46 @@
+{
+  "kind": "independent actual gate leaf local pivot at origin",
+  "boxes": [
+    {
+      "centerENH": [
+        0.85,
+        0,
+        0.55
+      ],
+      "sizeENH": [
+        1.7,
+        0.12,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.85,
+        0,
+        0.97
+      ],
+      "sizeENH": [
+        1.7,
+        0.17,
+        0.11
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.07,
+        0,
+        0.55
+      ],
+      "sizeENH": [
+        0.12,
+        0.2,
+        1.1
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "closedByDefault": true,
+  "permission": "unbound; do not authorize flight from geometry"
+}
