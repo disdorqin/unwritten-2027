@@ -1,0 +1,37 @@
+{
+  "legacyBoundsENH": {
+    "min": [
+      201.92,
+      203.76,
+      -6.16
+    ],
+    "max": [
+      350.08,
+      302.64499992132187,
+      9.76
+    ]
+  },
+  "legacyOuterRadiusM": 108.05240210194312,
+  "legacyMeshes": 3408,
+  "legacyInstancedOccurrences": 1256,
+  "legacyAssetHashes": {
+    "/models/goal-world/B/weiyang/quaternius/Props_Computer.glb.b64": "26a92df2658fd073dc80f0a815ac1ca1cbfc88b34c86e78f7aba8e69d6faf32f",
+    "/models/goal-world/B/weiyang/quaternius/Props_ComputerSmall.glb.b64": "8414112e88e5cb7d81904684c59fe33b6d46e89b0f4d61ec78fd07ef6df0f1f9",
+    "/models/goal-world/B/weiyang/quaternius/Props_Vessel_Tall.glb.b64": "a6e0e59e168d9885c06223e504e23e7e48ce4c0161c365ba045c99703e9e312b",
+    "/models/goal-world/B/weiyang/quaternius/Details_Pipes_Long.glb.b64": "4f51c50deb5799a8a6c18755211ecb977decaeae69c42ceda24b522539e05b44",
+    "/models/goal-world/B/weiyang/quaternius/Wall_3.glb.b64": "f837aaa9b709cdaa13705aa79db6e0090417002f0f6d8f3c6957bd70fb21b304",
+    "/models/goal-world/B/weiyang/quaternius/RoofTile_Pipes1.glb.b64": "fabdd5a71967a3af69b687cf6f0defd1d0b4589ac90363e1280af33f42fb9a7d",
+    "/models/goal-world/B/weiyang/quaternius/FloorTile_Basic2.glb.b64": "7e705011e05ddb2b7773df5e01b92dba327630b84d7b3b52475a64bba78009d5",
+    "/models/goal-world/B/weiyang/quaternius/Chair_3.glb.b64": "044a36448336ef7a9f7d22fb55132ee827bee828f1f98be1eb6c9b0b800f8b3f",
+    "/models/goal-world/B/weiyang/modular-space-kit/corridor-wide.glb": "2033c7cc0da6c2fdb2d3df6799b746c01c72537661f04b6e369f79b04ed15fa8",
+    "/models/goal-world/B/weiyang/modular-space-kit/cables.glb": "f689e942aad71167bde86c559061aea03537bfb07f2851aeac9fb538fec72526",
+    "/models/goal-world/B/weiyang/modular-space-kit/gate-door.glb": "53e943314ba317a20bf0021d9cd474809779d25124f677f082cf28bad653812a",
+    "/models/goal-world/B/weiyang/modular-space-kit/template-floor-detail-a.glb": "f70e62bdcb5c70be6b08949b3739bbad8301ae2069d183c9d5ab9095dd0365b9"
+  },
+  "legacyColumnHits": [],
+  "combinedOuterRadiusM": 363.47457356051746,
+  "columnHeightM": 434,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual original authored station including loaded licensed geometry; bounding volumes include all traversed mesh instances; no visual/production host changes"
+}

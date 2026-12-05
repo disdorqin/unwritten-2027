@@ -1,0 +1,13 @@
+{
+  "AB": "b7e0deda18370e27de8e8ef3fdd315958951d9df",
+  "actualAssetSha256": "4f173da512eebc73260664bc7f4c66aa493db3062bd627a930a2a07c1d2094ef",
+  "compiledChunks": 1,
+  "oldNewDuplicateRejected": true,
+  "deckSupportSamples": 612,
+  "railBlocks": 152,
+  "centralVoidDenials": 348,
+  "wrongRoomDenied": true,
+  "zeroResidual": true,
+  "candidateOnly": true,
+  "mountAllowed": false
+}
