@@ -15,6 +15,8 @@ const supplied = process.env.PRESENCE_LOCAL_WEB_DIR;
 if (!supplied) throw Error('PRESENCE_LOCAL_WEB_DIR must identify the built dist/client directory.');
 const root = await realpath(supplied);
 if (!(await stat(resolve(root, 'v4-slice.html'))).isFile()) throw Error('Build the v4-slice entry first (npx vite build).');
+const suppliedAssets = process.env.PRESENCE_LOCAL_ASSET_DIR;
+const assetRoot = suppliedAssets ? await realpath(suppliedAssets) : resolve(root, 'vertical-slice');
 const ledger = process.env.PRESENCE_GUEST_LEDGER_DIR;
 if (!ledger) throw Error('PRESENCE_GUEST_LEDGER_DIR must point at an isolated guest ledger directory.');
 await mkdir(ledger, { recursive: true });
@@ -34,10 +36,13 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : 'v4-slice ja02 ' + process.env.JA02_TAG);
     return;
   }
-  const path = resolve(root, pathname === '/' ? 'v4-slice.html' : '.' + pathname);
-  if (!path.startsWith(root + sep)) { res.writeHead(404).end(); return; }
+  const isLegacyAsset = pathname.startsWith('/vertical-slice/');
+  const routeRoot = isLegacyAsset ? assetRoot : root;
+  const routePath = isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
+  const path = resolve(routeRoot, routePath);
+  if (!path.startsWith(routeRoot + sep)) { res.writeHead(404).end(); return; }
   void realpath(path).then(async file => {
-    if (!file.startsWith(root + sep)) throw Error('outside static root');
+    if (!file.startsWith(routeRoot + sep)) throw Error('outside static root');
     const info = await stat(file);
     if (!info.isFile()) throw Error('not a file');
     res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size });

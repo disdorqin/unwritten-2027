@@ -1,0 +1,2408 @@
+{
+  "schemaVersion": 1,
+  "domainId": "legacy-world",
+  "chunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          20,
+          692,
+          -60
+        ],
+        "max": [
+          620,
+          800,
+          389.67401123046875
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+          "kind": "fixed-static",
+          "revision": "e8f38a577e8a0616",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -300,
+                -54,
+                -224.83700561523438
+              ],
+              "max": [
+                300,
+                54,
+                224.83700561523438
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.front-ridge.ridge-proxy.01.i01",
+          "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+          "domainId": "mountain",
+          "chunkId": "front-ridge",
+          "transform": {
+            "position": [
+              320,
+              746,
+              164.83700561523438
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "bounds": {
+        "min": [
+          -24,
+          -33,
+          -0.11999999463558275
+        ],
+        "max": [
+          24.000000532716513,
+          -19,
+          2.9375000968575478
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+          "kind": "repeated-static",
+          "revision": "8791904ee328b94e",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.ice-palace.forecourt.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -24.000000266358256,
+                -7,
+                -1.219999997317791
+              ],
+              "max": [
+                24.000000266358256,
+                7,
+                1.2199999973177909
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+          "kind": "repeated-static",
+          "revision": "640a2647dc8391c2",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.ice-palace.ice-slide.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -2.3700001686811447,
+                -5.372499480843544,
+                -1.4987500505521894
+              ],
+              "max": [
+                2.3700001686811447,
+                5.372499480843544,
+                1.4987500505521894
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mirror-lake.ice-palace.forecourt.01.i01",
+          "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+          "domainId": "mirror-lake",
+          "chunkId": "ice-palace",
+          "transform": {
+            "position": [
+              2.6635825634002686e-7,
+              -26,
+              1.1000000026822083
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.mirror-lake.ice-palace.ice-slide.01.i01",
+          "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+          "domainId": "mirror-lake",
+          "chunkId": "ice-palace",
+          "transform": {
+            "position": [
+              -21.57000021636486,
+              -26.82250015437603,
+              1.4387500463053584
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          -11.966503951698542,
+          -21.466504905372858,
+          346.65498657524586
+        ],
+        "max": [
+          68.37,
+          1017.999999961257,
+          802.3400000177323
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+          "kind": "repeated-static",
+          "revision": "ab94609d4cf6e5a6",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -24.193252505734563,
+                -4.826504562050104,
+                -3.7447976106777787
+              ],
+              "max": [
+                24.193252505734563,
+                4.826504562050104,
+                3.7447976106777787
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.mountain.main-summit.wing-rack.01",
+          "kind": "repeated-static",
+          "revision": "1bf67dd816ec0f3a",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.main-summit.wing-rack.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -0.4557499986887029,
+                -1.899999961256981,
+                -1.1700000088661227
+              ],
+              "max": [
+                0.45574999868869953,
+                1.899999961256981,
+                1.1700000088661682
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.main-summit.cloud-terrace-art.01.i01",
+          "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+          "domainId": "mountain",
+          "chunkId": "main-summit",
+          "transform": {
+            "position": [
+              12.226748554036021,
+              -16.640000343322754,
+              350.39978418592364
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.mountain.main-summit.wing-rack.01.i01",
+          "assetId": "uw.mountain.main-summit.wing-rack.01",
+          "domainId": "mountain",
+          "chunkId": "main-summit",
+          "transform": {
+            "position": [
+              67.9142500013113,
+              1016.1,
+              801.1700000088662
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "bounds": {
+        "min": [
+          -44.3618178665638,
+          -47.88598597049713,
+          -35.02000030875206
+        ],
+        "max": [
+          49.840000458061695,
+          47.50061374902725,
+          12.851703263819218
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+          "kind": "repeated-static",
+          "revision": "80075de261851544",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -13.439999997615814,
+                -10.470000177621841,
+                -2.113563098013401
+              ],
+              "max": [
+                13.439999997615814,
+                10.470000177621841,
+                2.113563098013401
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+          "kind": "repeated-static",
+          "revision": "377916c92a436a23",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -47.100909162312746,
+                -47.69329985976219,
+                -14.203176982700825
+              ],
+              "max": [
+                47.100909162312746,
+                47.69329985976219,
+                14.203176982700825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.crater.meteor-crater.floor-worklight.01.i01",
+          "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+          "domainId": "crater",
+          "chunkId": "meteor-crater",
+          "transform": {
+            "position": [
+              2,
+              -0.5500001907348633,
+              10.738140165805817
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.crater.meteor-crater.interior-dressing.01.i01",
+          "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+          "domainId": "crater",
+          "chunkId": "meteor-crater",
+          "transform": {
+            "position": [
+              2.739091295748949,
+              -0.19268611073493958,
+              -20.816823326051235
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "bounds": {
+        "min": [
+          43.33500017225742,
+          198.19999980926514,
+          10
+        ],
+        "max": [
+          56.66499982774258,
+          214.02211999893188,
+          12.954999923706055
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "kind": "repeated-static",
+          "revision": "f8c3460f56e2cfd0",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.664999827742577,
+                -7.911060094833374,
+                -1.4774999618530273
+              ],
+              "max": [
+                6.664999827742577,
+                7.911060094833374,
+                1.4774999618530273
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": [
+            {
+              "id": "rotatingDisplay",
+              "position": [
+                50,
+                207,
+                11.57
+              ]
+            },
+            {
+              "id": "tigerStoneFootpoint",
+              "position": [
+                50,
+                204.35,
+                11.2
+              ]
+            }
+          ]
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01.i01",
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "domainId": "mirror-lake",
+          "chunkId": "mirror-lake-core",
+          "transform": {
+            "position": [
+              50,
+              206.1110599040985,
+              11.477499961853027
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "bounds": {
+        "min": [
+          433.9549877643585,
+          515.7749755978584,
+          139.47999511659145
+        ],
+        "max": [
+          446.0249927043915,
+          524.2250244021416,
+          143.79500122368336
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mountain.north-ridge.middle-station.01",
+          "kind": "repeated-static",
+          "revision": "cb5038b245d0931e",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mountain.north-ridge.middle-station.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.0350024700164795,
+                -4.225024402141571,
+                -2.157503053545952
+              ],
+              "max": [
+                6.0350024700164795,
+                4.225024402141571,
+                2.157503053545952
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mountain.north-ridge.middle-station.01.i01",
+          "assetId": "uw.mountain.north-ridge.middle-station.01",
+          "domainId": "mountain",
+          "chunkId": "north-ridge",
+          "transform": {
+            "position": [
+              439.989990234375,
+              520,
+              141.6374981701374
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "bounds": {
+        "min": [
+          -0.6899999864399433,
+          -1.399999976158142,
+          -0.5
+        ],
+        "max": [
+          332.09,
+          682.09,
+          349.79
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.starport.starport.carry-formation.01",
+          "kind": "repeated-static",
+          "revision": "a676bf1949207ac3",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.starport.starport.carry-formation.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -0.6899999864399433,
+                -1.399999976158142,
+                -0.5
+              ],
+              "max": [
+                0.6899999864399433,
+                1.399999976158142,
+                0.5
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.starport.starport.flight-site.01",
+          "kind": "repeated-static",
+          "revision": "6e88c201787f9eba",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.starport.starport.flight-site.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -21.944999999999983,
+                -12.09,
+                -1.3949999999999818
+              ],
+              "max": [
+                21.945000000000018,
+                12.09,
+                1.3950000000000136
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.starport.starport.carry-formation.01.i01",
+          "assetId": "uw.starport.starport.carry-formation.01",
+          "domainId": "starport",
+          "chunkId": "starport",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.starport.starport.flight-site.01.i01",
+          "assetId": "uw.starport.starport.flight-site.01",
+          "domainId": "starport",
+          "chunkId": "starport",
+          "transform": {
+            "position": [
+              310.145,
+              670,
+              348.395
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-core",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          1.7999999999999998,
+          7.4,
+          2.879999876022339
+        ],
+        "max": [
+          636.4000244140625,
+          666.2999877929688,
+          56.71092987060547
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.town.town-core.town-fill-b1.01",
+          "kind": "fixed-static",
+          "revision": "67909865566bbd97",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-b1.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -95.30001831054688,
+                -171.48822021484375,
+                -18.33080005645752
+              ],
+              "max": [
+                95.30001831054688,
+                171.48822021484375,
+                18.33080005645752
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-b1.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-b3.01",
+          "kind": "fixed-static",
+          "revision": "76bdd7d15d081235",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-b3.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -264.0249996185303,
+                -73.89999389648438,
+                -4.317896127700806
+              ],
+              "max": [
+                264.0249996185303,
+                73.89999389648438,
+                4.317896127700806
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-b3.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-b3x.01",
+          "kind": "fixed-static",
+          "revision": "d9415d2f0c212869",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-b3x.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -164.15999603271484,
+                -117.39280700683594,
+                -3.809314250946045
+              ],
+              "max": [
+                164.15999603271484,
+                117.39280700683594,
+                3.809314250946045
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-b3x.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-b6.01",
+          "kind": "fixed-static",
+          "revision": "d2bf606ad3d76904",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-b6.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -64.76434326171875,
+                -40.19746398925781,
+                -18.474360466003418
+              ],
+              "max": [
+                64.76434326171875,
+                40.19746398925781,
+                18.474360466003418
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-b6.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-east.01",
+          "kind": "fixed-static",
+          "revision": "cbb026dd26dd793b",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-east.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -145.80284118652344,
+                -148.45000457763672,
+                -24.61160182952881
+              ],
+              "max": [
+                145.80284118652344,
+                148.45000457763672,
+                24.61160182952881
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-east.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-lake-east.01",
+          "kind": "fixed-static",
+          "revision": "d1f98e6d3087bfaf",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-lake-east.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -116.87097080946667,
+                -68.46865600000001,
+                -3.166886968612671
+              ],
+              "max": [
+                116.87097080946675,
+                68.468656,
+                3.166886968612671
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-north-west.01",
+          "kind": "fixed-static",
+          "revision": "ac1c4a9b72bc541d",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-north-west.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -15.797808130272731,
+                -51.7,
+                -13.86164873123169
+              ],
+              "max": [
+                15.797808130272731,
+                51.7,
+                13.86164873123169
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-north-west.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-north.01",
+          "kind": "fixed-static",
+          "revision": "f32cd37d477eb530",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-north.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -260.8206958770752,
+                -96.74751281738281,
+                -20.355233192443848
+              ],
+              "max": [
+                260.8206958770752,
+                96.74751281738281,
+                20.355233192443848
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-north.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-pinewood.01",
+          "kind": "repeated-static",
+          "revision": "6d93560f6d6bd399",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-pinewood.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -125.08166551589966,
+                -45.6514493227005,
+                -20.621548295021057
+              ],
+              "max": [
+                125.08166551589966,
+                45.6514493227005,
+                20.621548295021057
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+          "kind": "fixed-static",
+          "revision": "e78f1e561e15ee5d",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-plum-slope.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -12.559740937554533,
+                -16.19649411056788,
+                -2.184303817749022
+              ],
+              "max": [
+                12.559740937554581,
+                16.196494110567883,
+                2.184303817749025
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+          "kind": "fixed-static",
+          "revision": "ff0c0e9efaaf1e43",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-reed-marsh.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -24.510374114501822,
+                -7.823457673830927,
+                -1.8411271737516817
+              ],
+              "max": [
+                24.51037411450182,
+                7.823457673830908,
+                1.8411271737516823
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+          "kind": "fixed-static",
+          "revision": "1aedd13b274f99f1",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-rime-grove.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -5.331972516061442,
+                -20.304947151672323,
+                -2.8200592231750505
+              ],
+              "max": [
+                5.33197251606144,
+                20.304947151672284,
+                2.8200592231750474
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.town-fill-south-gate.01",
+          "kind": "fixed-static",
+          "revision": "1f60745978ee6502",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-core.town-fill-south-gate.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -40.325,
+                -11.499999999999998,
+                -3.7825350570678715
+              ],
+              "max": [
+                40.325,
+                11.500000000000002,
+                3.78253505706787
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-core.tavern-captured.01",
+          "kind": "fixed-static",
+          "revision": "43e03f5147e1ec63",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "runtime/Scene_tavern-local.glb"
+              }
+            ],
+            "materialFamily": "captured-legacy-scene",
+            "bounds": {
+              "min": [
+                -8.701,
+                -9,
+                -0.225
+              ],
+              "max": [
+                8.701,
+                7,
+                9
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-core.tavern-captured.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-core.town-fill-b1.01.i01",
+          "assetId": "uw.town.town-core.town-fill-b1.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              541.1000061035156,
+              309.8882141113281,
+              26.666922569274902
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-b3.01.i01",
+          "assetId": "uw.town.town-core.town-fill-b3.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              321.2250003814697,
+              592.3999938964844,
+              10.215908765792847
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-b3x.01.i01",
+          "assetId": "uw.town.town-core.town-fill-b3x.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              342.85999298095703,
+              443.9071807861328,
+              6.809314250946045
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-b6.01.i01",
+          "assetId": "uw.town.town-core.town-fill-b6.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              490.33416748046875,
+              352.99745178222656,
+              34.806599617004395
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-east.01.i01",
+          "assetId": "uw.town.town-core.town-fill-east.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              454.47218322753906,
+              228.75000762939453,
+              32.09932804107666
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-lake-east.01.i01",
+          "assetId": "uw.town.town-core.town-fill-lake-east.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              514.4209708094667,
+              78.76865600000001,
+              10.761485261917114
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-north-west.01.i01",
+          "assetId": "uw.town.town-core.town-fill-north-west.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              21.150167384329468,
+              422,
+              22.195471935272217
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-north.01.i01",
+          "assetId": "uw.town.town-core.town-fill-north.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              320.09586906433105,
+              410.45249938964844,
+              27.111929893493652
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-pinewood.01.i01",
+          "assetId": "uw.town.town-core.town-fill-pinewood.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              200.28166246414185,
+              476.7394942045212,
+              23.501548171043396
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-plum-slope.01.i01",
+          "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              590.3597409375545,
+              146.49649411056788,
+              9.555035171508788
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-reed-marsh.01.i01",
+          "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              53.68962588549818,
+              121.12345767383093,
+              11.883804099410861
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-rime-grove.01.i01",
+          "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              7.131972516061442,
+              207.06495550975893,
+              16.321538372039797
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.town-fill-south-gate.01.i01",
+          "assetId": "uw.town.town-core.town-fill-south-gate.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              317.875,
+              18.9,
+              8.177424411773682
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-core.tavern-captured.01.i01",
+          "assetId": "uw.town.town-core.tavern-captured.01",
+          "domainId": "town",
+          "chunkId": "town-core",
+          "transform": {
+            "position": [
+              159,
+              230,
+              16
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-landmark",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          -28.99999988079071,
+          -21.199999809265137,
+          -0.27000001072883606
+        ],
+        "max": [
+          130.07499980926514,
+          24.124999809265137,
+          13.334999769926071
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.town.town-landmark.coaster-station.01",
+          "kind": "repeated-static",
+          "revision": "a4ff771d47852416",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-landmark.coaster-station.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -13.300000011920929,
+                -21.199999809265137,
+                -4.134999994188547
+              ],
+              "max": [
+                13.300000011920929,
+                21.199999809265137,
+                4.134999994188547
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-landmark.coaster-station.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-landmark.railway-station.01",
+          "kind": "repeated-static",
+          "revision": "a6d610aeb0e7d9e6",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-landmark.railway-station.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -28.425000250339508,
+                -16.825000271201134,
+                -6.777499888092279
+              ],
+              "max": [
+                28.425000250339508,
+                16.825000271201134,
+                6.777499888092279
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-landmark.railway-station.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-landmark.coaster-station.01.i01",
+          "assetId": "uw.town.town-landmark.coaster-station.01",
+          "domainId": "town",
+          "chunkId": "town-landmark",
+          "transform": {
+            "position": [
+              -0.7000002264976501,
+              0,
+              3.864999983459711
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-landmark.railway-station.01.i01",
+          "assetId": "uw.town.town-landmark.railway-station.01",
+          "domainId": "town",
+          "chunkId": "town-landmark",
+          "transform": {
+            "position": [
+              -0.5749996304512024,
+              -0.17499952018260956,
+              6.557499881833792
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "town-street",
+      "domainId": "town",
+      "bounds": {
+        "min": [
+          60.88499999791384,
+          60.853068992651366,
+          5.224447727203369
+        ],
+        "max": [
+          413.55000019073486,
+          325.7499997019768,
+          129.125
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.town.town-street.original-town-walk.01",
+          "kind": "repeated-static",
+          "revision": "b2a99c68d293ea28",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-street.original-town-walk.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+            "bounds": {
+              "min": [
+                -176.3325000964105,
+                -132.4484653546627,
+                -60.44249999523163
+              ],
+              "max": [
+                176.3325000964105,
+                132.44846535466272,
+                60.44249999523163
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-street.original-town-walk.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.town.town-street.street-props.01",
+          "kind": "fixed-static",
+          "revision": "e49b5dd0578762f6",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.town.town-street.street-props.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -130.06080441253627,
+                -57.93685323521159,
+                -4.706624784469605
+              ],
+              "max": [
+                130.06080441253627,
+                57.93685323521158,
+                4.706624784469604
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.town.town-street.street-props.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.town.town-street.original-town-walk.01.i01",
+          "assetId": "uw.town.town-street.original-town-walk.01",
+          "domainId": "town",
+          "chunkId": "town-street",
+          "transform": {
+            "position": [
+              237.21750009432435,
+              193.30153434731406,
+              68.68250000476837
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.town.town-street.street-props.01.i01",
+          "assetId": "uw.town.town-street.street-props.01",
+          "domainId": "town",
+          "chunkId": "town-street",
+          "transform": {
+            "position": [
+              192.88809214367163,
+              143.0368532352116,
+              9.931072511672975
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "bounds": {
+        "min": [
+          -70.78817749023438,
+          -12.401731491088867,
+          -2.547499991953373
+        ],
+        "max": [
+          73.78817749023438,
+          126.44000121951103,
+          28.661653518676758
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+          "kind": "fixed-static",
+          "revision": "c0496a1dad0e10ec",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.crystal-vault.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -72.28817749023438,
+                -65.05725765228271,
+                -10.330826759338379
+              ],
+              "max": [
+                72.28817749023438,
+                65.05725765228271,
+                10.330826759338379
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+          "kind": "repeated-static",
+          "revision": "8f8d58321be519a3",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.palace-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -21.97499915957451,
+                -63.185000613331795,
+                -7.993750052526593
+              ],
+              "max": [
+                21.97499915957451,
+                63.185000613331795,
+                7.993750052526593
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+          "kind": "repeated-static",
+          "revision": "e1d9bd931f9a249b",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb"
+              }
+            ],
+            "materialFamily": "MeshStandardMaterial",
+            "bounds": {
+              "min": [
+                -4.860000133514404,
+                -4.521250069141388,
+                -1.6249999403953552
+              ],
+              "max": [
+                4.860000133514404,
+                4.521250069141388,
+                1.6249999403953552
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.underground.underground-crystal.crystal-vault.01.i01",
+          "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              1.5,
+              52.65552616119385,
+              18.33082675933838
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-crystal.palace-dressing.01.i01",
+          "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              0,
+              63.25500060617924,
+              5.44625006057322
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-crystal.warrior-forge-dressing.01.i01",
+          "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+          "domainId": "underground",
+          "chunkId": "underground-crystal",
+          "transform": {
+            "position": [
+              0,
+              4.85125008225441,
+              1.6249999403953552
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "bounds": {
+        "min": [
+          -90.00000262260437,
+          -136.70149389654398,
+          -140
+        ],
+        "max": [
+          90.00000214576721,
+          150.72872546882073,
+          33.50000083446503
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+          "kind": "repeated-static",
+          "revision": "124c112131524f97",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.crystal-endcaps.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -90.00000238418579,
+                -61.92499923706055,
+                -19.000000476837158
+              ],
+              "max": [
+                90.00000238418579,
+                61.92499923706055,
+                19.000000476837158
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+          "kind": "repeated-static",
+          "revision": "c58de8a8175550a5",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.crystal-side-art.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -29.24624954164028,
+                -6.050070500001311,
+                -1.6671219617128372
+              ],
+              "max": [
+                29.24624954164028,
+                6.050070500001311,
+                1.6671219617128372
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.crystal-support.01",
+          "kind": "fixed-static",
+          "revision": "efb6c5d86ec49cd7",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.crystal-support.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -42.60000038146973,
+                -54.70000076293945,
+                -3.1980000734329224
+              ],
+              "max": [
+                42.60000038146973,
+                54.70000076293945,
+                3.1980000734329224
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+          "kind": "repeated-static",
+          "revision": "f045e7dbe68b26d0",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.crystal-vestibule.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -8.244090922176838,
+                -52.65750017762184,
+                -3.1698175594210625
+              ],
+              "max": [
+                8.244090922176838,
+                52.65750017762184,
+                3.1698175594210625
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+          "kind": "repeated-static",
+          "revision": "5f890ccacce7ccda",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -67.39500000327826,
+                -43.805747862905264,
+                -1.8225024417042732
+              ],
+              "max": [
+                67.39500000327826,
+                43.805747862905264,
+                1.8225024417042732
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+          "kind": "repeated-static",
+          "revision": "163d1136681a59e1",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.interlayer-lift.01.glb"
+              }
+            ],
+            "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -1.6585148389850182,
+                -1.6585148389850182,
+                -26.231250047683716
+              ],
+              "max": [
+                1.6585148389850182,
+                1.6585148389850182,
+                26.231250047683716
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+          "kind": "repeated-static",
+          "revision": "85637519155c8135",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.488002777099609,
+                -9.954172253608704,
+                -2.2477073669433594
+              ],
+              "max": [
+                6.488002777099609,
+                9.954172253608704,
+                2.2477073669433594
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.underground.underground-mine.crystal-endcaps.01.i01",
+          "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -2.384185791015625e-7,
+              48.92499923706055,
+              14.500000357627869
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.crystal-side-art.01.i01",
+          "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -22.57874970138073,
+              58.700487369671464,
+              -0.758749857544899
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.crystal-support.01.i01",
+          "assetId": "uw.underground.underground-mine.crystal-support.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -8.600000381469727,
+              44.20000076293945,
+              0.2380000352859497
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.crystal-vestibule.01.i01",
+          "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              5.150909073650837,
+              43.05249980092049,
+              0.25938453525304794
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
+          "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -20.094999991357327,
+              -92.89574603363872,
+              -89.17750030010939
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.interlayer-lift.01.i01",
+          "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              7.485619423135674,
+              149.0702106298357,
+              -113.76874995231628
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.underground.underground-mine.return-relocation-candidate.01.i01",
+          "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+          "domainId": "underground",
+          "chunkId": "underground-mine",
+          "transform": {
+            "position": [
+              -8.48800277709961,
+              -7.44582736492157,
+              -88.02228927612305
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

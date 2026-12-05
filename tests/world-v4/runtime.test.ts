@@ -30,6 +30,7 @@ import { loadKeyOf } from '../../src/client/engine/assets/registry';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
+const realLegacyWorldRegistry = JSON.parse(readFileSync(`${B_LEGACY}/legacy-world.registry.json`, 'utf8')) as CompiledRegistry;
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
@@ -242,6 +243,22 @@ function makeDeps(opts: {
   return { loader, planner, support, containers, resources };
 }
 
+test('K05-4 compiled legacy-world registry indexes all current domains in one host', () => {
+  const domains = new Set(realLegacyWorldRegistry.chunks.map((c) => c.domainId));
+  const assets = realLegacyWorldRegistry.chunks.flatMap((c) => c.assets);
+  assert.equal(realLegacyWorldRegistry.chunks.length, 12);
+  assert.equal(domains.size, 6);
+  assert.equal(assets.length, 39);
+  assert.equal(new Set(assets.map((a) => a.assetId)).size, 39);
+  const d = makeDeps();
+  d.loader.index(realLegacyWorldRegistry);
+  const report = d.loader.report();
+  assert.equal(report.structural.chunks, 12);
+  assert.equal(report.structural.assets, 39);
+  assert.equal(report.structural.instances, 39);
+  assert.ok(report.chunks.every((chunk) => chunk.state === 'indexed'));
+});
+
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {
   return {
     schemaVersion: 1,
@@ -291,6 +308,16 @@ test('R04 blocker-only sidecar is consumed even when supportRequired=false', asy
   assert.equal(r.runtime.blockers, 1);
   assert.equal(d.support.size, 1);
   assert.equal(d.support.bodyBlocked({ east: 2.5, north: 2.5, radius: 0.1, standH: 0, bodyHeight: 1.8 }), true);
+});
+
+test('K05-1 root-relative C/D visual URI stays in public namespace', async () => {
+  const d = makeDeps();
+  const reg = miniRegistry({ collisionUri: 'unresolved://fixture/no-collider' });
+  reg.chunks[0].assets[0].visual.lods[0]!.uri = '/models/world-v4/alien/x01/terrain-lod0.glb';
+  d.loader.index(reg);
+  await d.loader.mountChunk('town-core');
+  assert.ok(d.containers.calls[0]?.includes('/models/world-v4/alien/x01/terrain-lod0.glb'),
+    `root-relative public visual path must remain unchanged; got ${d.containers.calls[0]}`);
 });
 
 test('R04 repeated placements have unique canonical IDs and independent unmount', () => {

@@ -84,7 +84,7 @@ function renderDiag(s: SliceState): void {
   diag.innerHTML =
     `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
     + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
-    + `source: B v4-legacy-migration @86ff572d5 (read-only)\n`
+    + `source: B compiled legacy-world registry\n`
     + `loader: ${fmt(s.report)}\n`
     + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
     + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
@@ -167,8 +167,9 @@ async function main(): Promise<void> {
       },
     });
 
-    // Fetch the REAL registry (compiled by B at fixed SHA).
-    const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/town.registry.json`);
+    // One PlayCanvas host indexes every currently manifested captured domain.
+    // Authority remains per-domain/server; this only unifies legacy rendering.
+    const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
     if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
     const registry = await regRes.json() as CompiledRegistry;
     loader.index(registry);

@@ -105,6 +105,10 @@ interface ChunkSlot {
 }
 
 function joinUrl(base: string, uri: string): string {
+  // C/D canonical assets may be served from the project-root public namespace
+  // (e.g. `/models/world-v4/...`). Do not silently relocate those into the
+  // legacy asset base; ordinary legacy relative URIs remain base-relative.
+  if (uri.startsWith('/')) return uri;
   return `${base.replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
 }
 
