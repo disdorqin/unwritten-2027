@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Application, GraphicsDevice } from 'playcanvas';
-import { FrameSampler, isSoftwareBackend } from '../../src/client/engine/rendering/pipeline';
+import { FrameSampler, isSoftwareBackend, RenderPipeline } from '../../src/client/engine/rendering/pipeline';
 
 test('A41 samples engine tick/update/render/GPU/memory separately at frameend and resets cleanly', () => {
   const listeners = new Map<string, () => void>();
@@ -47,4 +47,27 @@ test('A41 unknown graphics identity remains unevaluable; known software is class
   assert.equal(isSoftwareBackend(noIdentity), null);
   assert.equal(isSoftwareBackend(software), true);
   assert.equal(isSoftwareBackend(hardware), false);
+});
+
+test('A42 schedules one real PlayCanvas loop render for shader warmup and restores render policy', async () => {
+  const listeners = new Map<string, () => void>();
+  const app = {
+    autoRender: true,
+    renderNextFrame: false,
+    stats: { cpuRenderTime: 2.75, drawCallCount: 12 },
+    graphicsDevice: { renderer: 'test-gpu' },
+    scene: { clusteredLightingEnabled: false, lighting: { shadowsEnabled: false }, ambientLight: {}, exposure: 1 },
+    on: (event: string, callback: () => void) => { listeners.set(event, callback); },
+    off: (event: string, callback: () => void) => { if (listeners.get(event) === callback) listeners.delete(event); },
+  } as unknown as Application;
+  const pipeline = new RenderPipeline(app, { clusteredLighting: false, shadows: false, dayNight: false, weather: 'none', backend: 'test' });
+  const promise = pipeline.warmShaders([{ enabled: true, camera: { enabled: true } } as unknown as import('playcanvas').Entity]);
+  assert.equal(app.autoRender, false);
+  assert.equal(app.renderNextFrame, true, 'asks the normal PlayCanvas frame loop for one render');
+  listeners.get('frameend')?.();
+  assert.deepEqual(await promise, { status: 'rendered', cameraCount: 1, renderCpuMs: 2.75, draws: 12 });
+  assert.equal(app.autoRender, true);
+  assert.equal(app.renderNextFrame, false);
+  assert.equal(listeners.has('frameend'), false);
+  pipeline.destroy();
 });

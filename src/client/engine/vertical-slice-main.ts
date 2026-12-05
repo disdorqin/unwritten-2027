@@ -30,7 +30,7 @@ import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './wo
 import { predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { MaterialFamilyRegistry } from './rendering/materials';
-import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
+import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -62,6 +62,7 @@ interface SliceState {
   nearbyInteraction: ReturnType<typeof findInteractable>;
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
+  shaderWarmup: ShaderWarmupResult | null;
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -105,6 +106,8 @@ function renderDiag(s: SliceState): void {
   diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
     + `p95Drain=${budget.p95DrainMs.toFixed(2)}ms p95Over=${budget.p95OvershootMs.toFixed(2)}ms `
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
+  const warm = s.shaderWarmup;
+  diag.innerHTML += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -299,7 +302,7 @@ async function main(): Promise<void> {
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
       domainWorksets: new DomainTransitionWorksets(),
-      streaming,
+      streaming, shaderWarmup: null,
     };
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
@@ -368,9 +371,10 @@ async function main(): Promise<void> {
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
+      shaderWarmup: ShaderWarmupResult | null;
       network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
       summary: () => ({ ...sampler.summarize(host.backend, render.software),
-        streaming: state.streaming.frameBudgetSummary, network: presence.networkDiagnostics }),
+        streaming: state.streaming.frameBudgetSummary, shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics }),
       reset: () => sampler.reset(),
     };
     (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
@@ -443,6 +447,15 @@ async function main(): Promise<void> {
         void streamUpdate.then(report => {
           state.report = report;
           syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          if (!state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+            // Warm actual loaded scene materials through PlayCanvas' one-shot
+            // frame loop before beginning the measured gameplay sample window.
+            void render.warmShaders([camera]).then(result => {
+              state.shaderWarmup = result;
+              sampler.reset();
+              renderDiag(state);
+            });
+          }
           if (!state.anchors.has('plaza.bell.start')) {
             const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
             if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);

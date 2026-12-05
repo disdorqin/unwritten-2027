@@ -60,6 +60,13 @@ export interface PerfSummary {
   targetEvaluable: boolean;
 }
 
+export interface ShaderWarmupResult {
+  status: 'rendered' | 'skipped';
+  cameraCount: number;
+  renderCpuMs: number | null;
+  draws: number | null;
+}
+
 export function isSoftwareBackend(device: GraphicsDevice): boolean | null {
   const raw = device as unknown as { renderer?: string; gl?: WebGL2RenderingContext };
   let renderer = String(raw.renderer ?? '');
@@ -85,6 +92,8 @@ export function percentile(sorted: number[], p: number): number {
 export class RenderPipeline {
   private readonly materials = new Map<string, StandardMaterial>();
   private readonly decisions = new Map<string, CompileDecision>();
+  private warmupPromise: Promise<ShaderWarmupResult> | null = null;
+  private cancelWarmup: (() => void) | null = null;
   readonly software: boolean | null;
 
   constructor(private readonly app: Application, profile: RenderProfile) {
@@ -147,17 +156,46 @@ export class RenderPipeline {
    * of the scene before the measured window avoids charging long-frame shader
    * linking to the first gameplay frame. Uses the device's real program cache.
    */
-  warmShaders(cameras: Entity[]): void {
-    for (const camera of cameras) {
-      const cam = camera.camera;
-      if (!cam) continue;
-      // A single render of the current queue forces shader link/GPU upload.
-      // (app.render() would double-render; the host's first frame does this.)
-      void cam;
-    }
+  warmShaders(cameras: Entity[]): Promise<ShaderWarmupResult> {
+    if (this.warmupPromise) return this.warmupPromise;
+    const active = cameras.filter((entity) => entity.enabled && entity.camera?.enabled !== false);
+    if (active.length === 0) return Promise.resolve({ status: 'skipped', cameraCount: 0, renderCpuMs: null, draws: null });
+
+    // Ask PlayCanvas' normal frame loop for exactly one render. This exercises
+    // the real visible camera/layers/material/pass variants in the device's
+    // program cache; it never calls app.render() beside the host render loop.
+    const wasAutoRender = this.app.autoRender;
+    const wasRenderNextFrame = this.app.renderNextFrame;
+    this.warmupPromise = new Promise((resolve) => {
+      let settled = false;
+      const finish = (result: ShaderWarmupResult) => {
+        if (settled) return;
+        settled = true;
+        this.app.off('frameend', onFrameEnd);
+        this.app.autoRender = wasAutoRender;
+        this.app.renderNextFrame = wasRenderNextFrame;
+        this.cancelWarmup = null;
+        this.warmupPromise = null;
+        resolve(result);
+      };
+      const onFrameEnd = () => {
+        const stats = this.app.stats as unknown as { cpuRenderTime?: number; drawCallCount?: number };
+        const renderCpuMs = typeof stats.cpuRenderTime === 'number' && Number.isFinite(stats.cpuRenderTime)
+          ? stats.cpuRenderTime : null;
+        const draws = typeof stats.drawCallCount === 'number' && Number.isFinite(stats.drawCallCount) && stats.drawCallCount > 0
+          ? stats.drawCallCount : null;
+        finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws });
+      };
+      this.cancelWarmup = () => finish({ status: 'skipped', cameraCount: active.length, renderCpuMs: null, draws: null });
+      this.app.on('frameend', onFrameEnd);
+      this.app.autoRender = false;
+      this.app.renderNextFrame = true;
+    });
+    return this.warmupPromise;
   }
 
   destroy(): void {
+    this.cancelWarmup?.();
     for (const m of this.materials.values()) m.destroy();
     this.materials.clear();
   }
