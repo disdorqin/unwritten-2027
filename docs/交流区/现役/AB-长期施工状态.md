@@ -4,7 +4,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 
 - Worktree: `.worktrees/window-b`
 - Branch: `v4-legacy-migration`
-- Functional candidate HEAD: `5b9765de4` (A35 frame-budgeted PlayCanvas Asset load dispatch/visual instantiation plus A13 exact source-BSP support-cell provider; pushed to `origin/v4-legacy-migration`).
+- Functional candidate HEAD: `0a953372c` (A35 frame-budgeted PlayCanvas Asset load dispatch/visual instantiation plus A13 exact BSP providers and independent S-only cell leases; pushed to `origin/v4-legacy-migration`).
 - Remote check: A固定SHA `243d5a0c011f10b69fd9b01ca952819e54ccfeb7` 是HEAD祖先；本轮各功能提交均推送到自有分支。保留既有untracked证据与探针，不清理。
 - C/D只读当前HEAD：C `c4e5c1a457c64010522d5ff2e8efeb2a09562bec`，D `a863bb917aae5f6dfef70fb2408110e2924d4b54`；两边均有进行中的证据/交付，未修改。C `ramp-provider-handoff.json`当前仍`candidateOnly=true,mountAllowed=false`；source proof称坡/顶净空扫描完整，不能当AB已装载或授权。
 - C/D执行令以固定receipt准入，当前A61/A62、A63/A64/A65、A71/A74保持WAIT；不以目录存在改变权限。A86保留USER_APPROVAL发布门。
@@ -48,7 +48,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A03|A01|PARTIAL|将真实候选入口与测试入口统一；抽取唯一host生命周期，3.x正式入口保留|bootstrap已有单Application创建；本批补LIFO host-owned cleanup、两个候选pagehide和异常teardown；check及runtime36/36|真实浏览器pagehide卸载/重进、资源计数及3.x入口保留实测|
 |A11|A01|PARTIAL|将D14精确支撑、C实际连续坡/邻层以已有surface/S-only接口消费；选择真实承重mesh|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A12|A11|PARTIAL|D50障碍真实yaw/凸形/斜壁适配；按源几何选择精确窄相位|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
-|A13|A12|PARTIAL|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|新增`source-bsp.ts`严格halfspace/cell parser与同一SupportIndex exact support/body clip provider；runtime positive/negative/yaw/slope/unload regression；check/build及engine/runtime 51/51通过。只读D候选hash下解析6170 world brushes/95 S cells并建95 provider，未复制、未挂载|实际59 sidecar→95 cell和brush/material/contents逐项编译覆盖；真实舱门墙/机库坡及楼板正负、moving model隔离和域卸载联机验收；等待固定稳定D receipt后再准入挂载|
+|A13|A12|PARTIAL|D59 BSP实际clip/brush/contents适配至唯一S索引，分区/动态模型保持|新增`source-bsp.ts`严格halfspace/cell parser与同一SupportIndex exact support/body clip provider；`SupportResourceRegistry.acquireSourceBspCell()`提供独立S-only注册/域释放；runtime positive/negative/yaw/slope/unload回归；check/build及engine/runtime 52/52通过。只读D候选hash下解析6170 world brushes/95 S cells并建95 provider，未复制、未挂载|实际59 sidecar→95 cell和brush/material/contents逐项编译覆盖；真实舱门墙/机库坡及楼板正负、moving model隔离和域卸载联机验收；等待固定稳定D receipt后再准入挂载|
 |A14|A12|PARTIAL|D52动态及C交通/门状态S接口；真实yawPivot、连续扫掠、closed/open原子更新|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
 |A15|A01|PARTIAL|修DomainLoader事务、scope和gate：先准备后swap；保旧tier、S/V独立、域/层/owner|本轮修复全局clear gates及失败S注册回滚；runtime41/41含其它owner闭门和旧tier保留负例，typecheck通过|补多owner生产host/真实域及楼层验证；继续A11/A12精确支撑|
 |A16|A15|PARTIAL|共享registry生产根URI和版本/digest隔离、候选审批envelope、相同chunk ID冲突/跨版本策略|历史只作PARTIAL；M12/当前源码重新逐项核实后才能升状态|核现有实现和生产接线，列实测证据及缺口|
@@ -64,7 +64,7 @@ Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，
 |A32|A31,A22|TODO|V/S/P/N分离及真正current/predicted/transition双scope|待启动|按依赖选下一个可执行工包|
 |A33|A15|PARTIAL|ContainerRegistry共享inflight consumer独立取消、迟到结果与代际隔离|本批修clear() active-lease泄漏并实现独立consumer subscriptions/generation abort；真实PlayCanvas Asset事件+fake registry测试，runtime39/39，typecheck通过|浏览器真实双consumer域切换、实际设备资源计数与迟到结果隔离|
 |A34|A33,A16|PARTIAL|物理hash/decoder/backend/deviceGeneration资源键与逻辑placement分离；按字节预算LRU及pin|compiler记录实际LOD encoded bytes；ContainerRegistry enforce idle-only byte+count LRU；46/46+check通过；39 LOD共51,909,372 bytes|物理键、decoder/backend代际隔离；GPU/CPU实存计量与真实浏览器域切换证据|
-|A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|新增AssetRegistry load dispatch与visual instantiate均由BudgetQueue/host update帧调度；AbortSignal取消待派发load；`engine/runtime` 50/50 + `node tools/run.mjs check/build`；隔离J-A02 headless 1/1 (45.5s)，含真实双访客键鼠双向路径、Bell互动/authority、WS恢复与POLL访客；证据`.evidence/ab-a35-live-final-9af4de2285dd4371b68c803529852f0c/`。队列只调度load dispatch，不管理PlayCanvas内部网络/解码/上传工作|fetch/decode/upload内部阶段、GPU提交/销毁的分帧预算仍未接；多chunk压力、稳定P95和真实RTX4060/手机证据|
+|A35|A31,A33|PARTIAL|接现有BudgetQueue/ResourceCache至真实fetch/decode/instantiate/upload/销毁|新增AssetRegistry load dispatch与visual instantiate均由BudgetQueue/host update帧调度；AbortSignal取消待派发load；`engine/runtime` 52/52 + `node tools/run.mjs check/build`；隔离J-A02 headless 1/1 (45.5s)，含真实双访客键鼠双向路径、Bell互动/authority、WS恢复与POLL访客；证据`.evidence/ab-a35-live-final-9af4de2285dd4371b68c803529852f0c/`。队列只调度load dispatch，不管理PlayCanvas内部网络/解码/上传工作|fetch/decode/upload内部阶段、GPU提交/销毁的分帧预算仍未接；多chunk压力、稳定P95和真实RTX4060/手机证据|
 |A36|A35|TODO|HTTP immutable/session revision；IndexedDB可再生terrain/derived缓存，CPU/GPU两层实计|待启动|按依赖选下一个可执行工包|
 |A37|A31,A32,A35|TODO|HLOD父覆盖/孩子整组ready及实际SSE/滞回、独立S；可见≠卸载|待启动|按依赖选下一个可执行工包|
 |A38|A32,A35|TODO|公共policy适配地表网格、地下房室、天空岛图、未央PVS/门/梯、空间3D、球面patch|待启动|按依赖选下一个可执行工包|
