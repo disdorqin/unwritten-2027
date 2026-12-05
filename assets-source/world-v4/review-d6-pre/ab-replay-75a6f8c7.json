@@ -1,0 +1,68 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "75a6f8c7e97d08de967cb73af24d3c52c13a39df",
+  "referenceD": "bfe6d008e8aca18ebccbcde0fac63a36517b801e",
+  "registrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "sourceHashes": {
+    "src/shared/world-v4/schema.ts": "7c3ac5375a32fc09e94931a60552f25a3de50276650adeb4eb6635ddd82e1874",
+    "src/shared/world-v4/validate.ts": "80c780295df8347607b91e6c6a6f5a562bb951d50dab7b6b78967174b5372b61",
+    "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+    "src/client/engine/physics/support.ts": "2fdb74132651eb45f3ae297ec6344ce91566c62b0c9ca632bdd0259c97ad4558",
+    "src/client/engine/physics/collision-sidecar.ts": "f1a28683b6512e5f0e7256fb678ff754f046bfa9dd9e2d3a403a9e228d6af83b",
+    "src/client/engine/physics/support-resource-registry.ts": "bae4cdd007f21dbee31bec64e993ad297d9ba3061583c1d380241a384c030101",
+    "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3",
+    "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs": "10cae6f15fb9e737c020873433226aef690647e82e5022562c47eff8a1815a01"
+  },
+  "compiler": {
+    "chunks": 704,
+    "assets": 806,
+    "instances": 2529,
+    "sharedReferences": 723,
+    "digest": "809d3953ee770b1c93abce866efb965d9f0546de549f4e8ec1c59a754873c0ec",
+    "deterministic": true,
+    "conflicts": {
+      "revision": {
+        "rejected": true,
+        "reason": "conflicting shared asset definition/revision/hash/dependencies: uw.sky.civic-r3.r5-close-ring-pavers"
+      },
+      "owner": {
+        "rejected": false
+      },
+      "dependencies": {
+        "rejected": false
+      }
+    }
+  },
+  "surfaces": {
+    "terrainTiles": 384,
+    "terrainTriangles": 786432,
+    "terrainSamples": 132864,
+    "terrainBoundarySamples": 49152,
+    "deckAssets": 32,
+    "deckPlacements": 32,
+    "deckTriangles": 510,
+    "deckSamples": 510,
+    "wrongDomainChecks": 416,
+    "releaseChecks": 416,
+    "maxError": 5.3290705182007514e-14,
+    "minNormalDot": 0.9999999999999996,
+    "countsByDomain": {
+      "candidate-x01": 64,
+      "candidate-x02": 64,
+      "candidate-x03": 64,
+      "candidate-x04": 64,
+      "candidate-x05": 64,
+      "candidate-x06": 64
+    }
+  },
+  "sOnly": {
+    "leases": 265,
+    "colliders": 563,
+    "fetches": 47,
+    "emptyLeases": 109,
+    "activeAfterRelease": 0,
+    "visualFetches": 0
+  },
+  "scope": "offline public API only; candidate terrain and deck support, no capsule/guard/mesh/BSP/door authority or host readiness; no registry mount"
+}
