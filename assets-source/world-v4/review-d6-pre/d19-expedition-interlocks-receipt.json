@@ -1,0 +1,20 @@
+{
+  "positive": 12,
+  "negative": 215,
+  "selectionDigest": "0b384f1fe839cffecc5c67a1472a870ab3277a697d78859134c0857e20952fa8",
+  "sourceFiles": [
+    "d19-expedition-berth-route-receipt.json",
+    "d19-station-transit-envelope-receipt.json",
+    "d19-x01-contact-motion-receipt.json",
+    "d19-x01-measured-foot-paths.json",
+    "d19-expedition-berth-voyage-receipt.json",
+    "d19-x01-ramp-walk-ab-receipt.json"
+  ],
+  "actualDatum": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "requiresAuthority": true,
+  "liveHost": false,
+  "strictTypeScript": "pass",
+  "scope": "Host readback fixture only; no actual permissions, CAS, capture, live occupant or control-owner changes. Caller must recheck atomically."
+}
