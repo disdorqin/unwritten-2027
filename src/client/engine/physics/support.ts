@@ -28,6 +28,14 @@ export interface SupportSurfaceProvider {
   domainId: string;
   roomId?: string;
   layerId?: string;
+  /**
+   * Optional exact-S replacement for named legacy support sources. This is
+   * deliberately source-scoped (never a global floor exemption): when this
+   * provider returns a valid sample, those coarse walkable boxes are ignored
+   * for support and body-contact queries. Non-walkable blockers and unrelated
+   * decks remain authoritative.
+   */
+  replacesSourceCanonicalIds?: ReadonlyArray<string>;
   bounds: SurfaceBounds;
   polygon?: readonly Point2[];
   sample(east: number, north: number): SurfaceSample | null;
@@ -222,6 +230,21 @@ export class SupportIndex {
   private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
   private readonly traversalGates = new Map<string, TraversalGate>();
 
+  private replacementApplies(c: SupportCollider, east: number, north: number, domainId?: string,
+    roomId?: string, layerId?: string): boolean {
+    if (!c.walkable || !c.sourceCanonicalId) return false;
+    for (const surface of this.surfaces.values()) {
+      if (!surface.replacesSourceCanonicalIds?.includes(c.sourceCanonicalId)
+        || (domainId && surface.domainId !== domainId)
+        || (roomId && surface.roomId && surface.roomId !== roomId)
+        || (layerId && surface.layerId && surface.layerId !== layerId)) continue;
+      const b = surface.bounds;
+      if (east < b.west || east > b.east || north < b.south || north > b.north) continue;
+      if (surface.sample(east, north)) return true;
+    }
+    return false;
+  }
+
   setTraversalGate(gate: TraversalGate): void { this.traversalGates.set(gate.id, gate); }
   removeTraversalGate(id: string): boolean { return this.traversalGates.delete(id); }
   clearTraversalGates(): void { this.traversalGates.clear(); }
@@ -291,6 +314,7 @@ export class SupportIndex {
     for (const ref of refs) {
       const c = this.index.value(ref.id);
       if (!c || !c.walkable) continue;
+      if (this.replacementApplies(c, q.east, q.north, q.domainId, q.roomId, q.layerId)) continue;
       if ((q.domainId && c.domainId && q.domainId !== c.domainId)
         || (q.roomId && c.roomId && q.roomId !== c.roomId)
         || (q.layerId && c.layerId && q.layerId !== c.layerId)) continue;
@@ -364,6 +388,7 @@ export class SupportIndex {
       if ((q.domainId && c.domainId && q.domainId !== c.domainId)
         || (q.roomId && c.roomId && q.roomId !== c.roomId)
         || (q.layerId && c.layerId && q.layerId !== c.layerId)) continue;
+      if (this.replacementApplies(c, q.east, q.north, q.domainId, q.roomId, q.layerId)) continue;
       // A walkable S top within 5 cm of the candidate landing is the step/floor
       // contact, not a vertical wall. Do not exempt non-walkable blockers or a
       // distinct upper deck: the selected landing height is the discriminator.

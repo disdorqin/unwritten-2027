@@ -22,7 +22,7 @@ import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const EVIDENCE = resolve('.evidence/ja02-formal-dual-client');
+const EVIDENCE = resolve(process.env.JA02_EVIDENCE_DIR ?? '.evidence/ja02-formal-dual-client');
 const presenceUrl = /\/presence$/;
 
 type WsRoute = { close(): void };
@@ -259,7 +259,19 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) continue;
     }
     const end = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-    throw new Error(`${label} timed out at ${JSON.stringify(end)} after ${legs.length} real-input steps`);
+    const diagnostics = await pageA.evaluate(() => {
+      const s = (window as any).__uw4Slice, p = s.sim.pose;
+      const directions = [[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
+      return directions.map(([de,dn]) => {
+        const east=p.east+de*.2,north=p.north+dn*.2;
+        const support=s.support.query({east,north,heightH:p.height+.89,maxDrop:4,domainId:s.presence.currentDomain});
+        const landing=support?.topH;
+        return {de,dn,landing,blocked:s.support.bodyBlocked({east,north,radius:.27,standH:p.height,supportHeight:landing,domainId:s.presence.currentDomain})};
+      });
+    });
+    console.log('G1_TAVERN_ROUTE_DIAGNOSTIC', JSON.stringify({ target, start: plazaBeforeTavern, end,
+      finalSteps: legs.slice(-8), localDirections: diagnostics }));
+    throw new Error(`${label} timed out at ${JSON.stringify(end)} target=${JSON.stringify(target)} after ${legs.length} real-input steps`);
   };
   const plazaBeforeTavern = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;

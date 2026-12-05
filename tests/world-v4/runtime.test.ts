@@ -23,6 +23,8 @@ import {
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
+import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
+import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
@@ -211,6 +213,41 @@ test('C6-B01 world-space source mesh adapter preserves an exact inclined plane',
   assert.equal(support.query({ east: 134.01, north: 4, heightH: 0, maxDrop: 12 }), null);
   release();
   assert.equal(support.query({ east: 67, north: 4, heightH: 0, maxDrop: 12 }), null);
+});
+
+test('C6 town exact terrain supersedes only its 4m fallback and retains upper decks and walls', () => {
+  const east = 163.715, north = 214.502;
+  const canonical = createTerrainGrid();
+  const expected = canonical.heightAt(east, north);
+  const terrainSource = 'uw.town.town-street.original-town-walk.01';
+  const support = new SupportIndex();
+  const coarse = { id: 'legacy:4m-terrain-cell', canonicalId: 'legacy:4m-terrain-cell',
+    sourceCanonicalId: terrainSource, footprint: { west: 162.885, east: 166.885, south: 210.853, north: 214.853 },
+    topH: 12.114, bottomH: 11.514, walkable: true };
+  support.insert(coarse);
+  const makeProvider = createLegacyTownTerrainSupportFactory();
+  const release = support.registerSurface(makeProvider({ chunkId: 'town-street',
+    bounds: { west: 0, east: worldBounds.width, south: 0, north: worldBounds.depth, bottomH: -10, topH: 80 },
+    sourceCanonicalIds: [terrainSource] }));
+  const hit = support.query({ east, north, heightH: expected + 0.2, maxDrop: 0.5, domainId: 'town' });
+  assert.ok(hit);
+  assert.equal(hit.surfaceId, 'legacy-town.canonical-terrain.v1:town-street');
+  assert.ok(Math.abs(hit.topH - expected) < 1e-6, 'uses original 1m Float32 triangle interpolation instead of the 4m tile top');
+  assert.ok(hit.normal[0] !== 0 || hit.normal[1] !== 0, 'returns the true sloped surface normal');
+  assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: 12.114, supportHeight: hit.topH, domainId: 'town' }), false,
+    'the replaced terrain tile is not treated as an overhead wall while stepping onto its exact slope');
+
+  support.insert({ ...coarse, id: 'unrelated:upper-deck', canonicalId: 'unrelated:upper-deck',
+    sourceCanonicalId: 'unrelated.upper-floor', bottomH: 13.7, topH: 14.0 });
+  assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: hit.topH, supportHeight: hit.topH, domainId: 'town' }), true,
+    'an unrelated upper floor remains a real head-clearance blocker');
+  support.insert({ ...coarse, id: 'unrelated:closed-wall', canonicalId: 'unrelated:closed-wall',
+    sourceCanonicalId: 'unrelated.closed-door', walkable: false, bottomH: 12, topH: 15 });
+  assert.equal(support.bodyBlocked({ east, north, radius: 0.27, standH: hit.topH, supportHeight: hit.topH, domainId: 'town' }), true,
+    'non-walkable wall/door colliders are never replaced');
+  release();
+  assert.equal(support.query({ east, north, heightH: 12.2, maxDrop: 0.2, domainId: 'town' })?.topH, 12.114,
+    'unregister restores the old fallback support when the exact-S lease unloads');
 });
 
 test('C6-B05 selected landing tolerates 3.5cm walkable lip but keeps upper floor and door blockers', () => {

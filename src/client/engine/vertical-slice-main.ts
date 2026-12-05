@@ -20,6 +20,7 @@
 import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
+import { createLegacyTownTerrainSupportFactory, LEGACY_TOWN_TERRAIN_SOURCES } from './physics/legacy-town-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
@@ -174,6 +175,33 @@ async function main(): Promise<void> {
     const registry = await regRes.json() as CompiledRegistry;
     loader.index(registry);
 
+    // S is sourced from the original 1 m Float32 town height triangles, not
+    // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
+    // a mounted chunk and only supersedes that chunk's named terrain sources.
+    const terrainSourceIds = new Set(LEGACY_TOWN_TERRAIN_SOURCES);
+    const terrainScopes = new Map(registry.chunks.flatMap(chunk => {
+      if (chunk.domainId !== 'town') return [];
+      const assetIds = chunk.assets?.map(asset => asset.assetId) ?? chunk.assetIds ?? [];
+      const sourceCanonicalIds = assetIds.filter(id => terrainSourceIds.has(id));
+      if (!sourceCanonicalIds.length) return [];
+      return [[chunk.chunkId, { chunkId: chunk.chunkId,
+        bounds: { west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1],
+          bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2] }, sourceCanonicalIds }] as const];
+    }));
+    let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
+    const terrainLeases = new Map<string, () => void>();
+    const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      for (const [chunkId, release] of terrainLeases) {
+        if (!mountedIds.has(chunkId)) { release(); terrainLeases.delete(chunkId); }
+      }
+      for (const [chunkId, scope] of terrainScopes) {
+        if (!mountedIds.has(chunkId) || terrainLeases.has(chunkId)) continue;
+        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory();
+        terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+      }
+    };
+    window.addEventListener('pagehide', () => syncTerrainLeases(new Set()), { once: true });
+
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
     const input = new InputBridge({ canvas });
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
@@ -303,6 +331,7 @@ async function main(): Promise<void> {
           streamBusy = true;
           void streamUpdate.then(report => {
             state.report = report;
+            syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
             if (!state.anchors.has('plaza.bell.start')) {
               const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
               if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
