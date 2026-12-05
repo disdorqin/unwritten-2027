@@ -1,0 +1,483 @@
+{
+  "candidateOnly": true,
+  "candidateReturnDifferentials": [
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x01",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          22.07
+        ],
+        [
+          74.0,
+          74.0,
+          22.07
+        ]
+      ],
+      "candidatePadH": 22.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-red-landing",
+      "oldReturnCandidateTerrainGridH": 22.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    },
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x02",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          31.07
+        ],
+        [
+          74.0,
+          74.0,
+          31.07
+        ]
+      ],
+      "candidatePadH": 31.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-red-quarry",
+      "oldReturnCandidateTerrainGridH": 31.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    },
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x03",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          21.07
+        ],
+        [
+          74.0,
+          74.0,
+          21.07
+        ]
+      ],
+      "candidatePadH": 21.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-garden-dome",
+      "oldReturnCandidateTerrainGridH": 21.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    },
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x04",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          28.07
+        ],
+        [
+          74.0,
+          74.0,
+          28.07
+        ]
+      ],
+      "candidatePadH": 28.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-garden-isles",
+      "oldReturnCandidateTerrainGridH": 28.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    },
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x05",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          26.07
+        ],
+        [
+          74.0,
+          74.0,
+          26.07
+        ]
+      ],
+      "candidatePadH": 26.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-signal-relay",
+      "oldReturnCandidateTerrainGridH": 26.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    },
+    {
+      "approved": false,
+      "candidateDomain": "candidate-x06",
+      "candidatePadBoundsENH": [
+        [
+          54.0,
+          54.0,
+          25.07
+        ],
+        [
+          74.0,
+          74.0,
+          25.07
+        ]
+      ],
+      "candidatePadH": 25.07,
+      "oldCanonicalSupportNotTested": true,
+      "oldReferenceDomain": "alien-signal-observatory",
+      "oldReturnCandidateTerrainGridH": 25.0,
+      "oldReturnLocalEN": [
+        80,
+        64
+      ],
+      "oldReturnOutsideCandidatePad": true
+    }
+  ],
+  "mountAllowed": false,
+  "ramps": [
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084796240648e-08,
+          "samples": 16,
+          "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084796240648e-08,
+          "samples": 16,
+          "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.178885438199983,
+        0.9838699100999075
+      ],
+      "placementId": "r4-island-ramp-00",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4662,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00.support.json",
+        "sha256": "26545f29fde2dc503ecaf0257a10eea62461b2de9fad644e0769299bef8ecb54",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          170.0,
+          28.0
+        ],
+        [
+          271.8,
+          186.0,
+          30.90909090909091
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084574196043e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084574196043e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.178885438199983,
+        0.9838699100999075
+      ],
+      "placementId": "r4-island-ramp-01",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4668,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01.support.json",
+        "sha256": "9f8016eb7d4c0d74959011bffd09af149db9b56b6f8425387c93024b52bdab82",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          186.0,
+          30.90909090909091
+        ],
+        [
+          271.8,
+          202.0,
+          33.81818181818182
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084663013885e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084663013885e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.17888543819998132,
+        0.9838699100999078
+      ],
+      "placementId": "r4-island-ramp-02",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4686,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02.support.json",
+        "sha256": "93be5b5bd88cbef85304b754380542b20da582d26705c4fc9546cc73124a0ccf",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          202.0,
+          33.81818181818182
+        ],
+        [
+          271.8,
+          218.0,
+          36.72727272727273
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084663013885e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084663013885e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.17888543819998473,
+        0.9838699100999072
+      ],
+      "placementId": "r4-island-ramp-03",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4686,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03.support.json",
+        "sha256": "5000e0721636a76fba6d38b372cbd5d6a0b010bbe441601540213018b2e28311",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          218.0,
+          36.72727272727273
+        ],
+        [
+          271.8,
+          234.0,
+          39.63636363636364
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084929467411e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084929467411e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.17888543819998132,
+        0.9838699100999078
+      ],
+      "placementId": "r4-island-ramp-04",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4680,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04.support.json",
+        "sha256": "c8573e0d97685f3ff569d5341bab3bd6ad3525d97dca0f3c0b5beba2109d2c27",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          234.0,
+          39.63636363636364
+        ],
+        [
+          271.8,
+          250.0,
+          42.54545454545455
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084929467411e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084929467411e-08,
+          "samples": 16,
+          "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.17888543819998132,
+        0.9838699100999078
+      ],
+      "placementId": "r4-island-ramp-05",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4680,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05.support.json",
+        "sha256": "ea172d52801ab99b88b9f6c6428f35b1104e023c4960f76ead1c06699b490a37",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          250.0,
+          42.54545454545455
+        ],
+        [
+          271.8,
+          266.0,
+          45.45454545454545
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06",
+      "checks": [
+        {
+          "level": 0,
+          "maxErrorMetres": 6.141084218924675e-08,
+          "samples": 14,
+          "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod0.glb"
+        },
+        {
+          "level": 1,
+          "maxErrorMetres": 6.141084218924675e-08,
+          "samples": 14,
+          "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+          "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod1.glb"
+        }
+      ],
+      "frame": "asset-local ENH; add compiled placement exactly once",
+      "normalENH": [
+        0.0,
+        -0.17888543819998132,
+        0.9838699100999078
+      ],
+      "placementId": "r4-island-ramp-06",
+      "providerStatus": "blocked: exact triangles, not AB horizontal box",
+      "rawSource": {
+        "bytes": 4115,
+        "path": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06.support.json",
+        "sha256": "3c98c34afa9971dabb4c74fa97dd8bebf9b45b93a31ae019f1d827be2a60f9a2",
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06.support.json"
+      },
+      "riseRun": 0.18181818181818182,
+      "worldBoundsENH": [
+        [
+          268.2,
+          266.0,
+          45.45454545454545
+        ],
+        [
+          271.8,
+          280.0,
+          48.0
+        ]
+      ]
+    }
+  ],
+  "referenceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "scope": "analytic source triangles vs selected GLB; candidate grid only at old return; no legacy terrain substitution or runtime provider",
+  "totalRampMeshSamples": 220
+}

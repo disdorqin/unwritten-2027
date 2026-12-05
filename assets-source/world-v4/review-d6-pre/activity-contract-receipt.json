@@ -1,0 +1,11 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "1f451eec550a0904c66c263244d8f0677b934ca1",
+  "activitySha256": "044de2a1ddacf3dcbe10efddf75220880f7239540a1a47f1dae0b942a4bb706e",
+  "protocolShapeChecks": 22,
+  "negativeTransferChecks": 14,
+  "oldManifestChecks": 6,
+  "dynamicUnbound": 189,
+  "scope": "actual pinned validators and resolver denial only; no positive permission, no server or game boot"
+}
